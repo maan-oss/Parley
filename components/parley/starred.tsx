@@ -69,8 +69,8 @@ export function StarredList({ chatId, onOpen }: { chatId?: string; onOpen?: () =
         return (
           <motion.li
             key={m.id}
-            initial={firstShow ? { opacity: 0, y: 6 } : false}
-            animate={{ opacity: 1, y: 0 }}
+            initial={firstShow ? { opacity: 0, transform: "translateY(6px)" } : false}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
             transition={{ ...spring, delay: stagger(i) }}
             className="flex items-center gap-1 rounded-2xl pe-1 transition-colors hover:bg-foreground/[0.04]"
           >

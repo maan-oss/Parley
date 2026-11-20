@@ -410,9 +410,9 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
               !menu.below && "-translate-y-full",
             )}
             style={{ left: menu.x, top: menu.y }}
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.12 } }}
+            initial={{ opacity: 0, transform: "scale(0.94)" }}
+            animate={{ opacity: 1, transform: "scale(1)" }}
+            exit={{ opacity: 0, transform: "scale(0.96)", transition: { duration: 0.12 } }}
             transition={spring}
           >
             <MenuButton

@@ -195,8 +195,8 @@ export function CallsScreen() {
           {favorites.map((u, i) => (
               <motion.button
                 key={u.id}
-                initial={firstShow ? { opacity: 0, y: 8 } : false}
-                animate={{ opacity: 1, y: 0 }}
+                initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : false}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                 transition={{ ...spring, delay: stagger(i, 0.04) }}
                 onClick={() => void dial(u.id, "voice")}
                 className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5"
@@ -250,7 +250,7 @@ export function CallsScreen() {
             const link = c.link;
             if (link) {
               return (
-                <motion.li key={c.id} initial={firstShow ? { opacity: 0, x: dir === "rtl" ? 6 : -6 } : false} animate={{ opacity: 1, x: 0 }} transition={{ ...spring, delay: stagger(i) }}>
+                <motion.li key={c.id} initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : false} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i) }}>
                   <CallLinkEntry call={{ ...c, link }} onOpen={() => setLinkSheet({ open: true, id: link.id })} onMenu={(x, y) => setMenu({ call: c, x, y })} />
                 </motion.li>
               );
@@ -271,7 +271,7 @@ export function CallsScreen() {
             ];
             const callBack = () => (grp ? router.push(groupCallHref(grp.id, c.media, group.live[grp.id])) : void dial(c.userId, c.media));
             return (
-              <motion.li key={c.id} initial={firstShow ? { opacity: 0, x: dir === "rtl" ? 6 : -6 } : false} animate={{ opacity: 1, x: 0 }} transition={{ ...spring, delay: stagger(i) }}>
+              <motion.li key={c.id} initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : false} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i) }}>
                 <div
                   className={cn("group flex items-center gap-1 px-3 transition-colors select-none hover:bg-foreground/[0.04] [-webkit-touch-callout:none] md:rounded-2xl md:px-1", split && info?.[0] === c.id && "bg-foreground/[0.06] hover:bg-foreground/[0.06]")}
                   onContextMenu={(e) => {
@@ -341,9 +341,9 @@ export function CallsScreen() {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={info ? `info-${info[0]}` : "keypad"}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
+                initial={{ opacity: 0, transform: "translateY(8px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-6px)" }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className="flex min-h-0 flex-1 flex-col"
               >
@@ -488,8 +488,8 @@ function KeypadPad({ listen, onDial }: { listen: boolean; onDial: (id: string) =
             {shown.map((u, i) => (
               <motion.button
                 key={u.id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, transform: "translateY(6px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                 transition={{ ...spring, delay: i * 0.03 }}
                 onClick={() => dial(u.id)}
                 className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"

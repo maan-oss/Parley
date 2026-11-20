@@ -36,7 +36,8 @@ import { catchMediaDownloads } from "@/lib/save-media";
 import { trackInputMode } from "@/lib/input-mode";
 import { advance } from "@/lib/sync";
 import { keepEverything, keepScreens, registerWorker } from "@/lib/sw-client";
-import { BootShell } from "./boot-shell";
+import { BootShell, bootWasShown } from "./boot-shell";
+import { motionReduced } from "./spring-css";
 import { setDrawingFromDevice } from "./first-draw";
 import { groupKeysMayWait, storeGroupKeys, takeGroupKeys } from "@/lib/e2e/sender-keys";
 import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
@@ -533,6 +534,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, [router]);
   // The first screen is in the page: what shows from now on rises in as usual (first-draw.ts).
   useLayoutEffect(() => setDrawingFromDevice(false), []);
+  // Taking over from the splash once it has been painted: the chats fade in over it (on the compositor), as an app's first
+  // screen comes in over its launch screen, instead of replacing it in one frame.
+  useLayoutEffect(() => {
+    if (!bootWasShown() || !performance.getEntriesByName("first-contentful-paint").length || motionReduced()) return;
+    document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }, []);
   // The service worker learns which account is active as the app opens (its kept screens and files are that account's,
   // lib/account-space.ts). Another tab switching this browser to another account loads this page again: it belongs to the
   // account it was drawn for.

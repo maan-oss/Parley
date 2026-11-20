@@ -355,7 +355,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
                           <span className={cn("grid size-[22px] place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-200", right ? "border-transparent bg-[#22A06B] text-white" : "border-foreground/30")}>
                             <AnimatePresence initial={false}>
                               {right && (
-                                <motion.span key="tick" initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0, opacity: 0 }} transition={popSpring} className="grid place-items-center">
+                                <motion.span key="tick" initial={{ transform: "scale(0)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0)", opacity: 0 }} transition={popSpring} className="grid place-items-center">
                                   <Check size={13} strokeWidth={2.8} />
                                 </motion.span>
                               )}
@@ -377,9 +377,9 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
                     {options.length > 2 && (
                       <motion.button
                         key="minus"
-                        initial={{ scale: 0, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0, opacity: 0 }}
+                        initial={{ transform: "scale(0)", opacity: 0 }}
+                        animate={{ transform: "scale(1)", opacity: 1 }}
+                        exit={{ transform: "scale(0)", opacity: 0 }}
                         transition={spring}
                         aria-label={t("thread.poll.removeOption")}
                         onClick={() => removeOption(i)}
@@ -687,7 +687,7 @@ function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: stri
         {on && (
           <>
             <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
-            <motion.span initial={reduce ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={spring} aria-hidden className="relative grid place-items-center">
+            <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center">
               <Check size={14} strokeWidth={2.8} />
             </motion.span>
           </>
@@ -767,7 +767,7 @@ function CustomColourTile({ hex, on, name, onPick }: { hex: string; on: boolean;
           {on && (
             <>
               <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
-              <motion.span initial={reduce ? false : { opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
+              <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
                 <Check size={14} strokeWidth={2.8} />
               </motion.span>
             </>
@@ -800,9 +800,9 @@ function ColourSquarePopover({
       ref={ref}
       role="dialog"
       aria-label={name}
-      initial={reduce ? false : { opacity: 0, scale: 0.35 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={reduce ? undefined : { opacity: 0, scale: 0.35, transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } }}
+      initial={reduce ? false : { opacity: 0, transform: "scale(0.35)" }}
+      animate={{ opacity: 1, transform: "scale(1)" }}
+      exit={reduce ? undefined : { opacity: 0, transform: "scale(0.35)", transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } }}
       transition={spring}
       style={{ position: "fixed", left: spot.left, top: spot.top, width: SQUARE_W, height: SQUARE_H, transformOrigin: spot.origin, zIndex: 60 }}
       className="rounded-[22px] bg-background p-3 shadow-[0_10px_24px_-10px_rgb(31_29_26/0.35)] ring-1 ring-foreground/10"
@@ -1054,7 +1054,7 @@ export function WallpaperSheet({
   };
   // Select turns into the count, Cancel and Delete in place, and back: the line changes over rather than jumping.
   const photosHead = selecting ? (
-    <motion.div key="selecting" className="flex min-w-0 flex-1 items-center gap-2" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring}>
+    <motion.div key="selecting" className="flex min-w-0 flex-1 items-center gap-2" initial={{ opacity: 0, transform: "translateY(-6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={spring}>
       <span className="min-w-0 flex-1 text-[13px] text-muted-foreground" aria-live="polite">
         {t("thread.wallpaper.selected", { n: format.number(picked.length) })}
       </span>
@@ -1067,7 +1067,7 @@ export function WallpaperSheet({
     </motion.div>
   ) : (
     photos.length > 0 && (
-      <motion.div key="select" className="ms-auto" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring}>
+      <motion.div key="select" className="ms-auto" initial={{ opacity: 0, transform: "translateY(-6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={spring}>
         <Button variant="glass" size="sm" onClick={() => setSelecting(true)}>
           {t("thread.wallpaper.select")}
         </Button>
@@ -1186,9 +1186,9 @@ export function WallpaperSheet({
           {note && (
             <motion.p
               key={note.id}
-              initial={reduce ? false : { opacity: 0, y: 5 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -5 }}
+              initial={reduce ? false : { opacity: 0, transform: "translateY(5px)" }}
+              animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+              exit={reduce ? undefined : { opacity: 0, transform: "translateY(-5px)" }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-x-0 top-0 flex items-center justify-center gap-1.5 text-center text-[12.5px] font-medium text-muted-foreground"
             >
@@ -1199,7 +1199,7 @@ export function WallpaperSheet({
         </AnimatePresence>
       </div>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={tab} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -4 }} transition={{ duration: 0.16 }}>
+        <motion.div key={tab} initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={reduce ? undefined : { opacity: 0, transform: "translateY(-4px)" }} transition={{ duration: 0.16 }}>
           {tab === "background" ? background : bubbles}
         </motion.div>
       </AnimatePresence>
@@ -1281,8 +1281,8 @@ function ThemeTile({
             {picked && <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[15px] shadow-[inset_0_0_0_2px_var(--foreground),inset_0_0_0_4px_var(--background)]" />}
             <motion.span
               aria-hidden
-              initial={{ scale: 0.4, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
+              initial={{ transform: "scale(0.4)", opacity: 0 }}
+              animate={{ transform: "scale(1)", opacity: 1 }}
               transition={popSpring}
               className={cn("absolute end-2 top-2 grid size-5 place-items-center rounded-full border-2 transition-colors duration-base", picked ? "metal border-transparent text-(--metal-text)" : "border-white bg-black/25")}
             >

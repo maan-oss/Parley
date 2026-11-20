@@ -151,9 +151,9 @@ function QuickList({ id, options, active, onHover, onPick, onManage }: { id: str
     <motion.div
       data-quick-list
       className="absolute inset-x-0 bottom-full z-30 mb-2 md:end-auto md:w-[400px]"
-      initial={{ opacity: 0, y: 10, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+      initial={{ opacity: 0, transform: "translateY(10px) scale(0.98)" }}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+      exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
       transition={spring}
     >
       <div className="menu-surface overflow-hidden rounded-[22px]">
@@ -1608,9 +1608,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           <motion.div
             key="notice"
             // Folds open; once open, nothing clips its shadow.
-            initial={{ opacity: 0, y: 8, height: 0, overflow: "hidden" }}
-            animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
-            exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+            initial={{ opacity: 0, transform: "translateY(8px)", height: 0, overflow: "hidden" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", height: "auto", transitionEnd: { overflow: "visible", transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(6px)", height: 0, overflow: "hidden" }}
             transition={spring}
           >
             <div role="alert" className="glass-strong mb-2 flex items-start gap-3 rounded-2xl py-2.5 ps-3.5 pe-2" data-composer-notice>
@@ -1631,9 +1631,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           <motion.div
             key={editing ? `e-${editing.id}` : `r-${replyTo?.id}`}
             // Folds open; once open, nothing clips its shadow.
-            initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
-            animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
-            exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+            initial={{ opacity: 0, transform: "translateY(10px)", height: 0, overflow: "hidden" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", height: "auto", transitionEnd: { overflow: "visible", transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(6px)", height: 0, overflow: "hidden" }}
             transition={spring}
           >
             {(() => {
@@ -1686,9 +1686,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         {ask && !editing && !broadcast && (
           <motion.div
             key={`ask-${ask.id}`}
-            initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
-            animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
-            exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+            initial={{ opacity: 0, transform: "translateY(10px)", height: 0, overflow: "hidden" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", height: "auto", transitionEnd: { overflow: "visible", transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(6px)", height: 0, overflow: "hidden" }}
             transition={spring}
           >
             <div data-ask-bar className="glass-strong mb-2 flex items-center gap-3 overflow-hidden rounded-2xl py-2 ps-3 pe-2">
@@ -1726,9 +1726,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             <motion.div
               key="mentions"
               className="absolute inset-x-0 bottom-full z-30 mb-2 md:end-auto md:w-[360px]"
-              initial={{ opacity: 0, y: 10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 6, scale: 0.98 }}
+              initial={{ opacity: 0, transform: "translateY(10px) scale(0.98)" }}
+              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
               transition={spring}
             >
               <ul
@@ -1852,9 +1852,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
               key="hint"
               role="status"
               className="menu-surface pointer-events-none absolute end-0 bottom-full z-30 mb-2 rounded-full px-3.5 py-2 text-[13px] font-medium"
-              initial={{ opacity: 0, y: 8, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 4, scale: 0.97 }}
+              initial={{ opacity: 0, transform: "translateY(8px) scale(0.95)" }}
+              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(4px) scale(0.97)" }}
               transition={spring}
             >
               {hint}
@@ -1914,7 +1914,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-[0.92]"
               >
                 {/* The + turns into a × as the panel opens, on a spring. */}
-                <motion.span className="grid" initial={false} animate={{ rotate: panel === "attach" ? 135 : 0 }} transition={TURN}>
+                <motion.span className="grid" initial={false} animate={{ transform: `rotate(${panel === "attach" ? 135 : 0}deg)` }} transition={TURN}>
                   <Plus size={24} strokeWidth={1.9} />
                 </motion.span>
               </motion.button>
@@ -2073,9 +2073,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       data-record-switch={recordMode === "voice" ? "video" : "voice"}
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => switchMode(false)}
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.6 }}
+                      initial={{ opacity: 0, transform: "scale(0.6)" }}
+                      animate={{ opacity: 1, transform: "scale(1)" }}
+                      exit={{ opacity: 0, transform: "scale(0.6)" }}
                       transition={spring}
                       className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
                     >
@@ -2095,9 +2095,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       data-composer-camera
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => camera.open()}
-                      initial={{ opacity: 0, scale: 0.6 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.6 }}
+                      initial={{ opacity: 0, transform: "scale(0.6)" }}
+                      animate={{ opacity: 1, transform: "scale(1)" }}
+                      exit={{ opacity: 0, transform: "scale(0.6)" }}
                       transition={spring}
                       className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 active:scale-[0.92] active:bg-foreground/[0.07]"
                     >
@@ -2118,9 +2118,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   title={t("meet.translate.action")}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => setSheet("translate")}
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.6 }}
+                  initial={{ opacity: 0, transform: "scale(0.6)" }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
+                  exit={{ opacity: 0, transform: "scale(0.6)" }}
                   transition={spring}
                   className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-[0.92] active:bg-foreground/[0.07]"
                 >
@@ -2142,9 +2142,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   aria-label={editing ? t("thread.composer.saveEdit") : t("thread.composer.send")}
                   onMouseDown={(e) => desktop && e.preventDefault()}
                   onClick={() => submit()}
-                  initial={{ scale: 0.5, opacity: 0, rotate: -45 }}
-                  animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                  exit={{ scale: 0.5, opacity: 0, rotate: 30 }}
+                  initial={{ transform: "scale(0.5) rotate(-45deg)", opacity: 0 }}
+                  animate={{ transform: "scale(1) rotate(0deg)", opacity: 1 }}
+                  exit={{ transform: "scale(0.5) rotate(30deg)", opacity: 0 }}
                   transition={spring}
                   className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-[0.92]"
                 >
@@ -2399,9 +2399,9 @@ function PhotoTray({
     >
       <motion.div
         className="flex min-h-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
-        initial={{ y: 28 }}
-        animate={{ y: 0 }}
-        exit={{ y: 16 }}
+        initial={{ transform: "translateY(28px)" }}
+        animate={{ transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+        exit={{ transform: "translateY(16px)" }}
         transition={{ duration: 0.34, ease: EASE }}
       >
         <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pt-2.5 pb-2 md:px-5">
@@ -2491,8 +2491,8 @@ function PhotoTray({
                 onClick={() => go(i)}
                 aria-label={t("thread.tray.show", { index: i + 1, total: count })}
                 aria-current={i === index}
-                initial={{ opacity: 0, scale: 0.86 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, transform: "scale(0.86)" }}
+                animate={{ opacity: 1, transform: "scale(1)" }}
                 transition={{ duration: 0.22, ease: EASE }}
                 className="relative size-14 shrink-0 rounded-[12px]"
               >
@@ -2612,7 +2612,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
           <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
             <AnimatePresence initial={false}>
               {on && (
-                <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
                   <Check size={14} strokeWidth={2.8} />
                 </motion.span>
               )}

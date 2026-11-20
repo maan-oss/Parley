@@ -169,9 +169,9 @@ export function useMentionPicker({
           id={listId}
           role="listbox"
           aria-label={t("status.mention.list")}
-          initial={{ opacity: 0, y: 10, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 6, scale: 0.98 }}
+          initial={{ opacity: 0, transform: "translateY(10px) scale(0.98)" }}
+          animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+          exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
           transition={spring}
           className="glass-dark max-h-[236px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5 text-white shadow-[0_18px_44px_-22px_rgb(0_0_0/0.7)]"
         >

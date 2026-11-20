@@ -117,7 +117,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
               </p>
               <AnimatePresence initial={false} mode="popLayout">
                 {isVerified ? (
-                  <motion.div key="yes" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring} className="glass flex items-center gap-3 rounded-2xl py-2.5 ps-3.5 pe-2">
+                  <motion.div key="yes" initial={{ opacity: 0, transform: "scale(0.96)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.96)" }} transition={spring} className="glass flex items-center gap-3 rounded-2xl py-2.5 ps-3.5 pe-2">
                     <span aria-hidden className="metal grid size-7 shrink-0 place-items-center rounded-full">
                       <Check size={15} strokeWidth={2.6} />
                     </span>
@@ -127,7 +127,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
                     </Button>
                   </motion.div>
                 ) : (
-                  <motion.div key="no" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={spring}>
+                  <motion.div key="no" initial={{ opacity: 0, transform: "scale(0.96)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.96)" }} transition={spring}>
                     <Button variant="glass" className="w-full" onClick={() => void setVerified(partner, digits)}>
                       <ShieldCheck size={16} strokeWidth={1.9} /> {t("info.encryption.markVerified")}
                     </Button>
@@ -144,16 +144,16 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
               ) : (
                 <motion.div
                   key={scan}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, transform: "scale(0.94)" }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
                   transition={spring}
                   role="status"
                   className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-[26px] bg-foreground/[0.04] px-6 text-center ring-1 ring-foreground/[0.06] ring-inset"
                 >
                   <motion.span
                     aria-hidden
-                    initial={{ scale: 0.4, rotate: -12 }}
-                    animate={{ scale: 1, rotate: 0 }}
+                    initial={{ transform: "scale(0.4) rotate(-12deg)" }}
+                    animate={{ transform: "scale(1) rotate(0deg)" }}
                     transition={{ type: "spring", visualDuration: 0.42, bounce: 0.38 }}
                     className={cn("grid size-[72px] place-items-center rounded-full", scan === "match" ? "metal" : "bg-foreground/[0.07] text-foreground/80")}
                   >
@@ -232,9 +232,9 @@ function DirectoryLine({ view, name, onHow }: { view: DirectoryView; name: strin
           key="failed"
           role="alert"
           data-key-directory="failed"
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, transform: "scale(0.96)" }}
+          animate={{ opacity: 1, transform: "scale(1)" }}
+          exit={{ opacity: 0, transform: "scale(0.96)" }}
           transition={spring}
           className="flex items-start gap-2.5 rounded-2xl bg-(--danger)/10 py-3 ps-3.5 pe-4 text-(--danger)"
         >

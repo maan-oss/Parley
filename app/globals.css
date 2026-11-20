@@ -1077,6 +1077,14 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   --badge-text: #1b1a17;
 }
 
+/* A profile photo's place while it is on its way (ui.tsx, Avatar): a quiet circle of the ink, which the photo fades in over. */
+:root {
+  --avatar-wait: rgb(31 29 26 / 0.09);
+}
+:root.dark {
+  --avatar-wait: rgb(243 239 230 / 0.1);
+}
+
 /* Close friends: a status update shared with the close friends list carries a green mark, and a green ring where a ring shows.
    Green is the one colour the status screens use besides the ink, so the mark reads at a glance. --close fills the mark (its
    star is --close-ink), --close-text is the green as small words on the page (AA on the cream and on the night background),

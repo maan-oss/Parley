@@ -242,7 +242,7 @@ function CodeSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     <Sheet open={open} onClose={close} title={t("settings.family.code.title")}>
       <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
         <AnimatePresence initial={false} mode="wait">
-          <motion.div key={arrived ? "arrived" : expired ? "expired" : phase.kind} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring} className="flex flex-col gap-5">
+          <motion.div key={arrived ? "arrived" : expired ? "expired" : phase.kind} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={spring} className="flex flex-col gap-5">
             {arrived ? (
               <ConfirmPanel link={arrived} onDone={close} />
             ) : phase.kind === "loading" ? (
@@ -423,7 +423,7 @@ function JoinSheet({ open, onClose, initial }: { open: boolean; onClose: () => v
     <Sheet open={open} onClose={onClose} title={t("settings.family.join.title")}>
       <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
         <AnimatePresence initial={false} mode="wait">
-          <motion.div key={phase.kind} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring} className="flex flex-col gap-4">
+          <motion.div key={phase.kind} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={spring} className="flex flex-col gap-4">
             {phase.kind === "check" ? (
               <WhatJoiningMeans parent={phase.parent} busy={busy} onJoin={() => void join()} onBack={() => setPhase({ kind: "enter" })} />
             ) : phase.kind === "scan" ? (
@@ -658,7 +658,7 @@ function ParentView({ links }: { links: FamilyLink[] }) {
         </div>
       )}
       <AnimatePresence initial={false} mode="wait">
-        <motion.div key={link.teen.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={spring}>
+        <motion.div key={link.teen.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={spring}>
           {link.state === "pending" ? <ConfirmPanel link={link} card /> : <TeenControls link={link} />}
         </motion.div>
       </AnimatePresence>

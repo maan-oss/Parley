@@ -136,7 +136,7 @@ export function MotionStrip({
           <motion.span
             className="absolute start-[3px] top-[3px] size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.35)]"
             initial={false}
-            animate={{ x: on ? (rtl ? -16 : 16) : 0 }}
+            animate={{ transform: `translateX(${on ? (rtl ? -16 : 16) : 0}px)` }}
             transition={spring}
           />
         </span>

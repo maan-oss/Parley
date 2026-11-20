@@ -15,20 +15,79 @@ export function useLatch(on: boolean): boolean {
 
 // Fetches code the person is likely to need soon, once the page has settled: after the first load is done and the main
 // thread is idle, so it never competes with drawing the chat list. Returns a cancel for an effect's cleanup.
+// The loads wait their turn in one line, one at a time, and never while the person is touching, typing or scrolling, or
+// while something is moving on screen: a part's code arriving costs the page a moment, and that moment must not land in
+// the middle of a tap's answer or a sheet rising.
 export function whenIdle(load: () => Promise<unknown>, delay = 2500): () => void {
   if (typeof window === "undefined") return () => {};
-  let idle = 0;
-  const run = () => {
-    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    if (w.requestIdleCallback) idle = w.requestIdleCallback(() => void load().catch(() => {}), { timeout: 4000 });
-    else void load().catch(() => {});
-  };
-  const timer = window.setTimeout(run, delay);
+  const job = { load, cancelled: false };
+  const timer = window.setTimeout(() => {
+    queue.push(job);
+    pump();
+  }, delay);
   return () => {
     window.clearTimeout(timer);
-    const w = window as Window & { cancelIdleCallback?: (id: number) => void };
-    if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+    job.cancelled = true;
   };
+}
+
+type Job = { load: () => Promise<unknown>; cancelled: boolean };
+const queue: Job[] = [];
+let pumping = false;
+let lastInput = 0;
+let watching = false;
+
+function watchInput() {
+  if (watching) return;
+  watching = true;
+  const note = () => (lastInput = performance.now());
+  for (const type of ["pointerdown", "keydown", "wheel", "touchstart"] as const) window.addEventListener(type, note, { capture: true, passive: true });
+}
+
+// Something with an end is moving: a sheet, a screen, a press. Endless ones (a spinner, a live dot) don't count.
+function moving(): boolean {
+  if (typeof document.getAnimations !== "function") return false;
+  for (const a of document.getAnimations()) {
+    if (a.playState !== "running") continue;
+    const end = a.effect?.getComputedTiming().endTime;
+    if (typeof end === "number" && Number.isFinite(end)) return true;
+  }
+  return false;
+}
+
+function pump() {
+  if (pumping) return;
+  pumping = true;
+  watchInput();
+  const w = window as Window & { requestIdleCallback?: (cb: (d: { timeRemaining: () => number; didTimeout: boolean }) => void, o?: { timeout: number }) => number };
+  const next = () => {
+    const job = queue.shift();
+    if (!job) {
+      pumping = false;
+      return;
+    }
+    if (job.cancelled) return next();
+    let waited = 0;
+    const attempt = () => {
+      // Busy: try again shortly. After a long wait it goes anyway, at the next idle moment, so nothing is put off for good.
+      const busy = performance.now() - lastInput < 900 || moving() || document.visibilityState !== "visible";
+      if (busy && waited < 20_000) {
+        waited += 300;
+        window.setTimeout(attempt, 300);
+        return;
+      }
+      const go = () => {
+        if (job.cancelled) return next();
+        // The next one waits for this one's code to arrive, but not for long work that goes on after (keeping media).
+        const done = Promise.resolve().then(job.load).catch(() => {});
+        void Promise.race([done, new Promise((r) => window.setTimeout(r, 1500))]).then(() => window.setTimeout(next, 120));
+      };
+      if (w.requestIdleCallback) w.requestIdleCallback((d) => (d.timeRemaining() > 8 || d.didTimeout ? go() : window.setTimeout(attempt, 100)), { timeout: 3000 });
+      else go();
+    };
+    attempt();
+  };
+  next();
 }
 
 // Starts loading a part's code on a pointer coming near (hover, or a finger landing) so it is there by the tap.

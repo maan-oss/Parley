@@ -170,7 +170,7 @@ export function GroupSafetyCard({ chat }: { chat: Chat }) {
 
   return (
     <div data-safety-card className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 [--head-h:inherit] pt-[calc(var(--head-h,64px)+20px)] pb-[calc(env(safe-area-inset-bottom)+24px)]">
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="mx-auto flex w-full max-w-[440px] flex-col items-center">
+      <motion.div initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="mx-auto flex w-full max-w-[440px] flex-col items-center">
         <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={76} />
         <h2 className="mt-3 max-w-full truncate text-center text-[20px] leading-tight font-bold tracking-[-0.01em]" dir="auto">
           {chat.name}

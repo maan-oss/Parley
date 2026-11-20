@@ -459,7 +459,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           band, and its colour from the band's menu. */}
       <div className="px-4 pt-1 md:px-5">
         {isGroup && canEditPhoto ? (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} data-info-banner={banner ? "photo" : "tone"}>
+          <motion.div initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} data-info-banner={banner ? "photo" : "tone"}>
             <EditableBanner
               name={chat.name}
               hue={bandHue}
@@ -579,7 +579,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* While anyone shares their live location here: who, and the map of them all. */}
         <AnimatePresence initial={false}>
           {liveShares.length > 0 && (
-            <motion.div key="live-now" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={spring}>
+            <motion.div key="live-now" initial={{ opacity: 0, transform: "translateY(-6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-6px)" }} transition={spring}>
               <Group className="mb-0">
                 <Row icon={Radio} title={t("thread.liveNow.title")} subtitle={<OneLine>{liveNowLine(liveShares, state, t, locale)}</OneLine>} onClick={() => setLiveOpen(true)} />
               </Group>

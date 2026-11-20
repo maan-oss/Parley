@@ -70,8 +70,8 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
   return (
     <div className="app-canvas flex min-h-dvh items-center justify-center p-5">
       <motion.main
-        initial={{ opacity: 0, y: 14, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={{ opacity: 0, transform: "translateY(14px) scale(0.98)" }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
         transition={spring}
         data-contact-card
         className="glass-strong flex w-full max-w-[380px] flex-col items-center rounded-[28px] px-7 pt-6 pb-7 text-center"

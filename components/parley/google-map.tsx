@@ -152,12 +152,12 @@ export function GoogleMap({
       {pinNode && createPortal(who ? <PhotoPin who={who} size={interactive ? 40 : 36} /> : <RedPin />, pinNode)}
       {movable && (
         <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full">
-          <motion.div animate={still ? undefined : { y: moving ? -12 : 0 }} transition={{ type: "spring", stiffness: 520, damping: 34 }}>
+          <motion.div animate={still ? undefined : { transform: `translateY(${moving ? -12 : 0}px)` }} transition={{ type: "spring", stiffness: 520, damping: 34 }}>
             <RedPin />
           </motion.div>
           <motion.span
             className="absolute top-full left-1/2 h-[6px] w-4 -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-black/30 blur-[1.5px]"
-            animate={{ scale: moving ? 0.6 : 1, opacity: moving ? 0.5 : 1 }}
+            animate={{ transform: `scale(${moving ? 0.6 : 1})`, opacity: moving ? 0.5 : 1 }}
             transition={{ duration: 0.2 }}
           />
         </div>

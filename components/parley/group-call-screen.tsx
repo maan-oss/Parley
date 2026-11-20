@@ -576,9 +576,9 @@ export function GroupStage({
                 role="alertdialog"
                 aria-label={t("group-call.voiceChat.askTitle", { name: firstName(group.speakAsk) })}
                 data-speak-ask
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                initial={{ opacity: 0, transform: "translateY(10px) scale(0.97)" }}
+                animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+                exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
                 transition={{ duration: 0.2 }}
                 className="pointer-events-auto mb-2 flex w-full max-w-[380px] items-center gap-3 rounded-[20px] bg-(--call-card)/95 p-2.5 ps-3 text-(--call-ink) shadow-[0_14px_36px_-14px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.07] backdrop-blur-md"
               >
@@ -599,9 +599,9 @@ export function GroupStage({
                 key={`ask-${asking}`}
                 role="group"
                 aria-label={t("calls.request.text", { name: askingName })}
-                initial={{ opacity: 0, y: 10, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                initial={{ opacity: 0, transform: "translateY(10px) scale(0.97)" }}
+                animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+                exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
                 transition={{ duration: 0.2 }}
                 className="pointer-events-auto mb-2 w-full max-w-[380px] rounded-[20px] bg-(--call-card)/95 p-2.5 text-(--call-ink) shadow-[0_14px_36px_-14px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.07] backdrop-blur-md"
               >

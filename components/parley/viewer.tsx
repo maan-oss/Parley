@@ -735,10 +735,10 @@ function PlayOverlay({ show, label, onPlay }: { show: boolean; label: string; on
           type="button"
           aria-label={label}
           onClick={onPlay}
-          initial={{ opacity: 0, scale: 0.85 }}
+          initial={{ opacity: 0, transform: "scale(0.85)" }}
           // A moment's wait, so it doesn't flash up while a video that plays by itself is starting.
-          animate={{ opacity: 1, scale: 1, transition: { ...fade, delay: 0.3 } }}
-          exit={{ opacity: 0, scale: 0.85, transition: fade }}
+          animate={{ opacity: 1, transform: "scale(1)", transition: { ...fade, delay: 0.3 } }}
+          exit={{ opacity: 0, transform: "scale(0.85)", transition: fade }}
           className="pointer-events-auto absolute top-1/2 left-1/2 z-10 -mt-8 -ml-8 grid size-16 place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform hover:scale-105 active:scale-[0.96] focus-light"
         >
           <Play size={26} strokeWidth={1.8} fill="currentColor" className="translate-x-[2px]" />
@@ -1334,7 +1334,7 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
       <motion.div aria-hidden className="absolute inset-0 bg-black" style={{ opacity: ground }} />
       <div ref={stageRef} className={cn("absolute inset-0 touch-none select-none", zoom.zoomed ? "cursor-grab active:cursor-grabbing" : kind === "image" ? "cursor-zoom-in" : "cursor-default")} {...gestures}>
         {/* The photo or video rises into place as it opens and sinks back as it closes, under the dark coming and going. */}
-        <motion.div className="absolute inset-0" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94, transition: fadeFast }} transition={spring}>
+        <motion.div className="absolute inset-0" initial={{ opacity: 0, transform: "scale(0.9)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.94)", transition: fadeFast }} transition={spring}>
         <motion.div className="absolute inset-0 flex items-center justify-center" style={{ y: dragY, scale: shrink }}>
           <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
             {kind === "video" ? (

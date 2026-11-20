@@ -665,8 +665,8 @@ function ArchiveRow() {
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, transform: "translateY(6px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
       transition={spring}
       onClick={() => router.push("/updates/archive")}
       aria-label={t("status.archive.open", { count: kept.length })}

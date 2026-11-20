@@ -106,8 +106,8 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
       <div className="flex flex-col items-center gap-7 px-5 pb-6">
         <motion.div
           key={`${style}-${tone}`}
-          initial={reduce ? false : { scale: 0.92, opacity: 0.5 }}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={reduce ? false : { transform: "scale(0.92)", opacity: 0.5 }}
+          animate={{ transform: "scale(1)", opacity: 1 }}
           transition={spring}
           className="rounded-full shadow-[0_22px_44px_-18px_rgb(0_0_0/0.45)]"
         >
@@ -118,8 +118,8 @@ export function AvatarMaker({ open, name, onClose, onUse }: { open: boolean; nam
         <div className="-mt-2 flex flex-col items-center gap-1 text-center" aria-live="polite">
           <motion.p
             key={style}
-            initial={reduce ? false : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { opacity: 0, transform: "translateY(4px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
             transition={spring}
             className="text-[18px] leading-tight font-semibold tracking-[-0.015em] text-foreground"
           >

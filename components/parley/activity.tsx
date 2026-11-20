@@ -35,7 +35,7 @@ export function TypingDots({ className, tone = "muted" }: { className?: string; 
         <motion.span
           key={d}
           className={cn("size-[5px] rounded-full", tone === "green" ? "bg-(--fresh)" : "bg-foreground/55", still && "opacity-70")}
-          animate={still ? undefined : { y: [0, -3.5, 0], opacity: [0.35, 1, 0.35] }}
+          animate={still ? undefined : { transform: ["translateY(0px)", "translateY(-3.5px)", "translateY(0px)"], opacity: [0.35, 1, 0.35] }}
           transition={{ duration: 1.05, repeat: Infinity, delay: d * 0.16, ease: "easeInOut" }}
         />
       ))}
@@ -79,7 +79,7 @@ export function ActivityMark({ kind, className }: { kind: TypingKind; className?
       aria-hidden
       data-recording-mark
       className={cn("inline-grid place-items-center text-(--fresh)", className)}
-      animate={still ? undefined : { opacity: [0.45, 1, 0.45], scale: [0.92, 1.05, 0.92] }}
+      animate={still ? undefined : { opacity: [0.45, 1, 0.45], transform: ["scale(0.92)", "scale(1.05)", "scale(0.92)"] }}
       transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
     >
       {kind === "recordingVideo" ? <Video size={14} strokeWidth={2.3} /> : <Mic size={13} strokeWidth={2.4} />}

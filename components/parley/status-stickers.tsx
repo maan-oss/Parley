@@ -131,7 +131,7 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
         <AutoHeight>
         <AnimatePresence initial={false} mode="popLayout">
         {kind === "question" ? (
-          <motion.div key="question" initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={spring} className="flex flex-col gap-2">
+          <motion.div key="question" initial={{ opacity: 0, transform: "translateX(-24px)" }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateX(-24px)" }} transition={spring} className="flex flex-col gap-2">
             <input
               ref={firstRef}
               value={prompt}
@@ -145,7 +145,7 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
             />
           </motion.div>
         ) : (
-          <motion.div key="poll" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 24 }} transition={spring} className="flex flex-col gap-2.5">
+          <motion.div key="poll" initial={{ opacity: 0, transform: "translateX(24px)" }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateX(24px)" }} transition={spring} className="flex flex-col gap-2.5">
             <input ref={firstRef} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={STICKER_PROMPT_MAX} placeholder={t("status.sticker.pollQuestion")} aria-label={t("status.sticker.pollQuestion")} dir="auto" className={field} />
             <AnimatePresence initial={false}>
             {options.map((o, i) => (
@@ -174,9 +174,9 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
                       type="button"
                       aria-label={t("thread.poll.removeOption")}
                       onClick={() => removeOption(i)}
-                      initial={{ opacity: 0, scale: 0.5 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.5 }}
+                      initial={{ opacity: 0, transform: "scale(0.5)" }}
+                      animate={{ opacity: 1, transform: "scale(1)" }}
+                      exit={{ opacity: 0, transform: "scale(0.5)" }}
                       transition={spring}
                       className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]"
                     >
@@ -313,7 +313,7 @@ export function QuestionSticker({ prompt, mode, ownerName, onAnswer, onTyping }:
       </p>
       {mode === "other" ? (
         sent ? (
-          <motion.p initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={spring} role="status" className="mt-3 flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#1d1b18]/[0.06] text-[14px] font-medium">
+          <motion.p initial={{ opacity: 0, transform: "translateY(4px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} role="status" className="mt-3 flex h-11 items-center justify-center gap-1.5 rounded-2xl bg-[#1d1b18]/[0.06] text-[14px] font-medium">
             <Check size={16} strokeWidth={2.4} /> {t("status.sticker.answerSent", { name: ownerName ?? "" })}
           </motion.p>
         ) : (
@@ -343,9 +343,9 @@ export function QuestionSticker({ prompt, mode, ownerName, onAnswer, onTyping }:
                   type="submit"
                   disabled={busy}
                   aria-label={t("status.sticker.answerSend")}
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
+                  initial={{ opacity: 0, transform: "scale(0.7)" }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
+                  exit={{ opacity: 0, transform: "scale(0.7)" }}
                   transition={spring}
                   className="metal-ink grid size-9 shrink-0 place-items-center rounded-xl"
                 >
@@ -440,7 +440,7 @@ export function PollSticker({
                 {o}
               </span>
               {picked && (
-                <motion.span initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring}>
+                <motion.span initial={{ transform: "scale(0.4)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} transition={spring}>
                   <Check size={16} strokeWidth={2.6} />
                 </motion.span>
               )}

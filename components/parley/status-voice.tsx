@@ -131,7 +131,7 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
           ) : recording ? (
             <WaveBars wave={liveWave} light={light} live className="h-full w-full" />
           ) : (
-            <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="text-center text-[22px] leading-snug font-bold tracking-[-0.01em]">
+            <motion.p initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="text-center text-[22px] leading-snug font-bold tracking-[-0.01em]">
               {t("status.voice.prompt")}
             </motion.p>
           )}
@@ -178,9 +178,9 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span
                   key={recording ? "stop" : "mic"}
-                  initial={{ scale: 0.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  exit={{ scale: 0.6, opacity: 0 }}
+                  initial={{ transform: "scale(0.6)", opacity: 0 }}
+                  animate={{ transform: "scale(1)", opacity: 1 }}
+                  exit={{ transform: "scale(0.6)", opacity: 0 }}
                   transition={spring}
                   className={cn("grid size-[80px] place-items-center rounded-full", recording ? "bg-(--call-end) text-white" : light ? "metal-ink" : "metal-bright")}
                 >

@@ -159,9 +159,9 @@ export function BusinessSettings() {
           <motion.button
             key="card"
             type="button"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+            initial={{ opacity: 0, transform: "translateY(8px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(-6px)" }}
             transition={spring}
             onClick={() => setSheet("preview")}
             className="glass mb-6 flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-transform duration-150 active:scale-[0.98] md:p-5"
@@ -175,9 +175,9 @@ export function BusinessSettings() {
         ) : (
           <motion.section
             key="intro"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
+            initial={{ opacity: 0, transform: "translateY(8px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(-6px)" }}
             transition={spring}
             className="glass mb-6 flex flex-col items-center gap-3 rounded-[24px] px-6 py-7 text-center"
           >

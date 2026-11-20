@@ -683,9 +683,9 @@ function Speaker({
           {hand && (
             <motion.span
               key="hand"
-              initial={{ scale: 0, rotate: -30 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0 }}
+              initial={{ transform: "scale(0) rotate(-30deg)" }}
+              animate={{ transform: "scale(1) rotate(0deg)" }}
+              exit={{ transform: "scale(0) rotate(0deg)" }}
               transition={spring}
               className="absolute -end-1.5 -top-1 flex h-5 min-w-5 items-center justify-center gap-px rounded-full bg-[#f5b400] px-1 text-[#1f1d1a] ring-2 ring-(--glass-strong)"
               role="img"
@@ -699,9 +699,9 @@ function Speaker({
           {reaction && (
             <motion.span
               key={reaction.id}
-              initial={{ opacity: 0, y: 6, scale: 0.6 }}
-              animate={{ opacity: 1, y: -18, scale: 1 }}
-              exit={{ opacity: 0, y: -30 }}
+              initial={{ opacity: 0, transform: "translateY(6px) scale(0.6)" }}
+              animate={{ opacity: 1, transform: "translateY(-18px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(-30px) scale(1)" }}
               transition={spring}
               className="emoji-text pointer-events-none absolute start-1/2 top-0 -translate-x-1/2 text-[20px] rtl:translate-x-1/2"
               aria-hidden

@@ -107,9 +107,9 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
   return (
     <>
       <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
+        initial={{ opacity: 0, transform: "translateY(-10px)" }}
+        animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+        exit={{ opacity: 0, transform: "translateY(-10px)" }}
         transition={spring}
         className="banner-band w-full"
         role="note"

@@ -1857,9 +1857,9 @@ export function PhotoEditor({
                   aria-label={t("media.editor.undoStep")}
                   title={t("media.editor.undoStep")}
                   onClick={undo}
-                  initial={{ opacity: 0, scale: reduce ? 1 : 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: reduce ? 1 : 0.7 }}
+                  initial={{ opacity: 0, transform: `scale(${reduce ? 1 : 0.7})` }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
+                  exit={{ opacity: 0, transform: `scale(${reduce ? 1 : 0.7})` }}
                   transition={spring}
                   className={tool}
                 >
@@ -2243,9 +2243,9 @@ export function PhotoEditor({
             aria-hidden
             data-editor-trash
             className="pointer-events-none absolute inset-x-0 bottom-[max(22px,calc(env(safe-area-inset-bottom)+14px))] flex justify-center"
-            initial={{ opacity: 0, y: reduce ? 0 : 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : 12 }}
+            initial={{ opacity: 0, transform: `translateY(${reduce ? 0 : 12}px)` }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: `translateY(${reduce ? 0 : 12}px)` }}
             transition={spring}
           >
             <span

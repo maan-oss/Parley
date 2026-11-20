@@ -40,8 +40,8 @@ export function StatusScreen({
     <Root className={cn("flex min-h-0 flex-1 flex-col items-center justify-center px-8 py-16 text-center", full && "app-canvas min-h-dvh", className)}>
       <motion.div
         className="flex max-w-[420px] flex-col items-center"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, transform: "translateY(10px)" }}
+        animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
         transition={spring}
       >
         {/* Drawn as every empty screen is (Empty, ui.tsx): the icon as a fine line, large, on nothing. */}

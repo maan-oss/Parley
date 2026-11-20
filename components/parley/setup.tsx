@@ -178,9 +178,9 @@ export function Setup({ next }: { next: string | null }) {
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={last ? "finish" : "next"}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, transform: "translateY(8px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+          exit={{ opacity: 0, transform: "translateY(-8px)" }}
           transition={{ duration: 0.18 }}
           className="inline-block"
         >
@@ -293,8 +293,8 @@ function DoneStep({ name, reduce, from }: { name: string; reduce: boolean; from:
       <motion.h1
         ref={ref}
         tabIndex={-1}
-        initial={reduce ? false : { opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={reduce ? false : { opacity: 0, transform: "translateY(10px)" }}
+        animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
         transition={reduce ? instant : { ...fade, delay: 0.32 }}
         className="mt-8 text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance outline-none md:text-[44px]"
       >
@@ -378,7 +378,7 @@ function FieldNote({ id, error, value, max }: { id?: string; error?: string | nu
       <div className="min-w-0 flex-1">
         <AnimatePresence initial={false}>
           {error && (
-            <motion.p key="error" id={id} role="alert" initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
+            <motion.p key="error" id={id} role="alert" initial={{ opacity: 0, transform: "translateY(-3px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
               <CircleAlert size={14} className="mt-[2px] shrink-0" />
               {error}
             </motion.p>
@@ -596,7 +596,7 @@ function AlertsStep({ focus, alerts }: { focus: boolean; alerts: Alerts }) {
 
       <div className="pt-5" role="status" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={asking ? "asking" : status.kind} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: fadeFast }} transition={fade}>
+          <motion.div key={asking ? "asking" : status.kind} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: fadeFast, transform: "translateY(0px)" }} transition={fade}>
             {status.kind === "on" && (
               <div className="glass rounded-[22px] p-4">
                 <p className="flex items-center gap-2.5 text-[15.5px] font-semibold">

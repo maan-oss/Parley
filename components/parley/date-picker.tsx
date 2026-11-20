@@ -163,7 +163,7 @@ export function Calendar({
       <div className="relative h-[300px] overflow-hidden">
         <AnimatePresence initial={false} mode="popLayout">
           {view === "days" ? (
-            <motion.div key="days" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={turn} className="absolute inset-0">
+            <motion.div key="days" initial={{ opacity: 0, transform: "scale(0.98)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.98)" }} transition={turn} className="absolute inset-0">
               <div className="grid grid-cols-7 text-center" aria-hidden>
                 {heads.map((h, i) => (
                   <span key={i} className="py-1.5 text-[11.5px] font-semibold text-muted-foreground">
@@ -236,7 +236,7 @@ export function Calendar({
               </div>
             </motion.div>
           ) : view === "years" ? (
-            <motion.div key="years" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.02 }} transition={turn} className="absolute inset-0">
+            <motion.div key="years" initial={{ opacity: 0, transform: "scale(1.02)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(1.02)" }} transition={turn} className="absolute inset-0">
               <Years
                 from={lo ? lo.getFullYear() : new Date().getFullYear() - 120}
                 to={hi ? hi.getFullYear() : new Date().getFullYear() + 10}
@@ -249,7 +249,7 @@ export function Calendar({
               />
             </motion.div>
           ) : (
-            <motion.div key="months" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={turn} className="absolute inset-0 grid grid-cols-3 content-start gap-2 px-1 pt-2">
+            <motion.div key="months" initial={{ opacity: 0, transform: "scale(1.02)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.98)" }} transition={turn} className="absolute inset-0 grid grid-cols-3 content-start gap-2 px-1 pt-2">
               {Array.from({ length: 12 }, (_, m) => {
                 const key = shown.getFullYear() * 12 + m;
                 const off = key < loKey || key > hiKey;
@@ -411,9 +411,9 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
         aria-label={title}
         tabIndex={-1}
         data-date-picker
-        initial={{ opacity: 0, scale: 0.94, y: at.up ? 8 : -8 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.97, y: at.up ? 4 : -4, transition: { duration: 0.14 } }}
+        initial={{ opacity: 0, transform: `translateY(${at.up ? 8 : -8}px) scale(0.94)` }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+        exit={{ opacity: 0, transform: `translateY(${at.up ? 4 : -4}px) scale(0.97)`, transition: { duration: 0.14 } }}
         transition={spring}
         style={{ left: at.left, top: at.top, width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${dir === "rtl" ? "left" : "right"} ${at.up ? "bottom" : "top"}` }}
         className="glass-strong absolute rounded-[26px] p-3 outline-none shadow-[inset_0_1px_0_var(--glass-edge),0_30px_70px_-24px_rgb(0_0_0/0.5)]"

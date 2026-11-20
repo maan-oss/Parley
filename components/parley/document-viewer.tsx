@@ -404,8 +404,8 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
             <motion.span
               key={copied ? "done" : "idle"}
               aria-hidden
-              initial={reduce ? false : { opacity: 0, scale: 0.4 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }}
+              animate={{ opacity: 1, transform: "scale(1)" }}
               transition={reduce ? { duration: 0 } : popSpring}
               className="inline-flex"
             >
@@ -1391,9 +1391,9 @@ function PdfBody({
             aria-hidden
             onClick={onPages}
             className="glass-strong absolute start-1/2 bottom-[calc(env(safe-area-inset-bottom)+18px)] -translate-x-1/2 cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-semibold tabular-nums select-none rtl:translate-x-1/2"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, transform: "translateY(8px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(6px)" }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             {t("thread.pdf.pageOf", { n: page, count: total })}

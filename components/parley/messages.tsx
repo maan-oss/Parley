@@ -409,9 +409,9 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           <motion.span
             key="pick"
             aria-hidden
-            initial={{ opacity: 0, x: -14 * sign }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -14 * sign }}
+            initial={{ opacity: 0, transform: `translateX(${-14 * sign}px)` }}
+            animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: `translateX(${-14 * sign}px)` }}
             transition={spring}
             className={cn(
               "grid size-[22px] shrink-0 place-items-center self-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150",
@@ -420,7 +420,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
           >
             <AnimatePresence initial={false}>
               {picked && (
-                <motion.span key="tick" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                <motion.span key="tick" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
                   <Check size={13} strokeWidth={2.8} />
                 </motion.span>
               )}
@@ -554,9 +554,9 @@ function ReactionChip({ reactions, meId, onOpen, disabled, atEnd }: { reactions:
         onOpen?.();
       }}
       aria-label={t("thread.react.summary", { count: total })}
-      initial={{ opacity: 0, scale: 0.5 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.5 }}
+      initial={{ opacity: 0, transform: "scale(0.5)" }}
+      animate={{ opacity: 1, transform: "scale(1)" }}
+      exit={{ opacity: 0, transform: "scale(0.5)" }}
       transition={spring}
       className={cn(
         "absolute -bottom-[30px] z-[1] flex h-[26px] origin-top items-center gap-px rounded-full bg-background ring-1 ring-foreground/10 ps-1.5 pe-1.5 text-[14px] leading-none shadow-[0_4px_12px_-6px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-[0.96]",
@@ -566,7 +566,7 @@ function ReactionChip({ reactions, meId, onOpen, disabled, atEnd }: { reactions:
     >
       <AnimatePresence initial={false} mode="popLayout">
         {top.map(([emoji]) => (
-          <motion.span key={emoji} initial={{ scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.3, opacity: 0 }} transition={spring} className="emoji-text grid place-items-center">
+          <motion.span key={emoji} initial={{ transform: "scale(0.3)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.3)", opacity: 0 }} transition={spring} className="emoji-text grid place-items-center">
             {emoji}
           </motion.span>
         ))}
@@ -737,9 +737,9 @@ function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
           role="status"
           data-paused={held === "paused" ? "" : undefined}
           data-waiting-line={held === "waiting" ? "" : undefined}
-          initial={{ opacity: 0, y: -4 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, transition: fadeFast }}
+          initial={{ opacity: 0, transform: "translateY(-4px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+          exit={{ opacity: 0, transition: fadeFast, transform: "translateY(0px)" }}
           transition={spring}
           className={cn("mt-1.5 flex w-[300px] max-w-full items-center gap-2 text-muted-foreground", mine ? "self-end" : "self-start")}
         >
@@ -781,8 +781,8 @@ function FailedLine({ mine }: { mine: boolean }) {
     <motion.div
       role="alert"
       data-failed
-      initial={{ opacity: 0, y: -4 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, transform: "translateY(-4px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
       transition={spring}
       className={cn("mt-1.5 flex w-[300px] max-w-full items-center gap-2 text-(--danger)", mine ? "self-end" : "self-start")}
     >
@@ -955,9 +955,9 @@ function TickMark({ ticks, tone }: { ticks: Message["ticks"]; tone: "bubble" | "
           key={shape}
           data-shape={shape}
           className={cn("grid place-items-center", shape !== first && shape !== "sending" && "tick-draw")}
-          initial={{ scale: 0.55, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.3, opacity: 0, transition: fadeFast }}
+          initial={{ transform: "scale(0.55)", opacity: 0 }}
+          animate={{ transform: "scale(1)", opacity: 1 }}
+          exit={{ transform: "scale(0.3)", opacity: 0, transition: fadeFast }}
           transition={popSpring}
         >
           <Ticks ticks={ticks} className="size-[14px] transition-colors duration-500" />
@@ -2652,7 +2652,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
                 >
                   <AnimatePresence initial={false}>
                     {(voted || right) && (
-                      <motion.span key={wrong ? "x" : "on"} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                      <motion.span key={wrong ? "x" : "on"} initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
                         {wrong ? <X size={12} strokeWidth={3} /> : <Check size={12} strokeWidth={3} className={mine && !right ? "text-(--bubble-out)" : undefined} />}
                       </motion.span>
                     )}
@@ -3165,7 +3165,7 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
           className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.92]", mine ? "bg-(--bubble-out-wash)/18 hover:bg-(--bubble-out-wash)/25" : "metal")}
         >
           <AnimatePresence initial={false} mode="popLayout">
-            <motion.span key={playing ? "pause" : "play"} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={spring} className="grid place-items-center">
+            <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
               {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" className="ml-0.5" />}
             </motion.span>
           </AnimatePresence>
@@ -3215,16 +3215,16 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
                 type="button"
                 onClick={cycleSpeed}
                 aria-label={t("thread.voice.speed", { speed: `${format.number(speed)}×` })}
-                initial={{ scale: 0.6, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.6, opacity: 0 }}
+                initial={{ transform: "scale(0.6)", opacity: 0 }}
+                animate={{ transform: "scale(1)", opacity: 1 }}
+                exit={{ transform: "scale(0.6)", opacity: 0 }}
                 transition={spring}
                 className={cn("h-[26px] min-w-[40px] rounded-full px-1.5 text-[12px] font-semibold tabular-nums transition-colors", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/22" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]")}
               >
                 <bdi dir="ltr">{format.number(speed)}×</bdi>
               </motion.button>
             ) : !showWho ? null : (
-              <motion.span key="who" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} transition={spring} className="relative">
+              <motion.span key="who" initial={{ transform: "scale(0.6)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.6)", opacity: 0 }} transition={spring} className="relative">
                 <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={38} />
                 <span className={cn("absolute -end-1 -bottom-0.5 grid size-[18px] place-items-center rounded-full", mine ? "bg-(--bubble-out) text-(--bubble-out-text)" : "bg-(--bubble-in) text-foreground")}>
                   <Mic size={11} strokeWidth={2.2} />
@@ -3261,9 +3261,9 @@ export function TypingBubble({ name, hue, photo, isGroup }: { name?: string; hue
   return (
     <motion.div
       key="typing"
-      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 4, scale: 0.96, transition: fadeFast }}
+      initial={{ opacity: 0, transform: "translateY(8px) scale(0.96)" }}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+      exit={{ opacity: 0, transform: "translateY(4px) scale(0.96)", transition: fadeFast }}
       transition={spring}
       className="mt-3 flex items-end gap-2"
       role="status"

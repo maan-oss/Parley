@@ -266,8 +266,8 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
                   data-scan-stack
                   aria-label={t("media.scan.review", { count: pages.length })}
                   onClick={() => setStage({ kind: "review", at: pages.length - 1 })}
-                  initial={{ scale: 0.6, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
+                  initial={{ transform: "scale(0.6)", opacity: 0 }}
+                  animate={{ transform: "scale(1)", opacity: 1 }}
                   transition={spring}
                   className="relative size-14 rounded-[10px] focus-light"
                 >
@@ -388,8 +388,8 @@ function Flight({ src, from, to, onDone }: { src: string; from: DOMRect; to: () 
       alt=""
       aria-hidden
       className="pointer-events-none fixed top-0 left-0 z-[71] rounded-[10px] bg-white object-cover shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)]"
-      initial={{ x: from.x, y: from.y, width: from.width, height: from.height, rotate: 0, opacity: 1 }}
-      animate={{ x: end.x, y: end.y, width: end.width, height: end.height, rotate: -4 }}
+      initial={{ transform: `translateX(${from.x}px) translateY(${from.y}px) rotate(0deg)`, width: from.width, height: from.height, opacity: 1 }}
+      animate={{ transform: `translateX(${end.x}px) translateY(${end.y}px) rotate(-4deg)`, width: end.width, height: end.height }}
       transition={{ type: "spring", visualDuration: 0.5, bounce: 0.18 }}
       onAnimationComplete={onDone}
     />
@@ -470,7 +470,7 @@ function Adjust({ frame, initial, onRetake, onKeep, retakeLabel }: { frame: HTML
                 style={{ left: p.x, top: p.y }}
               >
                 <motion.span
-                  animate={{ scale: held === i ? 1.25 : 1 }}
+                  animate={{ transform: `scale(${held === i ? 1.25 : 1})` }}
                   transition={spring}
                   className="size-[22px] rounded-full border-[2.5px] border-white bg-white/25 shadow-[0_2px_10px_rgb(0_0_0/0.5)] backdrop-blur-sm"
                 />
@@ -584,9 +584,9 @@ function Review({
               alt={t("media.scan.pageOf", { n: at + 1, count: pages.length })}
               data-scan-page
               onClick={() => !busy && onAdjust(page)}
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
+              initial={{ opacity: 0, transform: "scale(0.97)" }}
+              animate={{ opacity: 1, transform: "scale(1)" }}
+              exit={{ opacity: 0, transform: "scale(1)" }}
               transition={spring}
               className="absolute inset-0 m-auto max-h-full max-w-[calc(100%-48px)] cursor-pointer rounded-[6px] object-contain shadow-[0_20px_50px_-20px_rgb(0_0_0/0.8)]"
             />

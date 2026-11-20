@@ -354,9 +354,9 @@ export function CallMore({ onReact, hand, items, noise, quality }: { onReact?: (
               role="dialog"
               aria-label={t("thread.moreOptions")}
               tabIndex={-1}
-              initial={{ opacity: 0, y: 8, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.97 }}
+              initial={{ opacity: 0, transform: "translateY(8px) scale(0.97)" }}
+              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(8px) scale(0.97)" }}
               transition={{ duration: 0.16, ease: [0.2, 0.7, 0.3, 1] }}
               className="absolute start-0 bottom-[calc(100%+16px)] z-30 w-[320px] origin-bottom-left rounded-[22px] bg-(--call-card) shadow-[0_24px_56px_-18px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.06] outline-none rtl:origin-bottom-right"
             >
@@ -394,9 +394,9 @@ function KeyPopover({ open, onClose, label, anchor, width = 280, children }: { o
           role="dialog"
           aria-label={label}
           tabIndex={-1}
-          initial={{ opacity: 0, y: 8, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 8, scale: 0.97 }}
+          initial={{ opacity: 0, transform: "translateY(8px) scale(0.97)" }}
+          animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+          exit={{ opacity: 0, transform: "translateY(8px) scale(0.97)" }}
           transition={{ duration: 0.16, ease: [0.2, 0.7, 0.3, 1] }}
           style={{ width }}
           className="absolute start-1/2 bottom-[calc(100%+16px)] z-30 origin-bottom -translate-x-1/2 rounded-[20px] bg-(--call-card) py-2 shadow-[0_24px_56px_-18px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.06] outline-none rtl:translate-x-1/2"
@@ -562,9 +562,9 @@ export function CallSheet({ open, onClose, label, children }: { open: boolean; o
             aria-modal="true"
             aria-label={label}
             tabIndex={-1}
-            initial={{ y: 28, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 28, opacity: 0 }}
+            initial={{ transform: "translateY(28px)", opacity: 0 }}
+            animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
+            exit={{ transform: "translateY(28px)", opacity: 0 }}
             transition={spring}
             className="focus-light relative max-h-[78dvh] w-full overflow-y-auto overscroll-contain rounded-t-[24px] bg-(--call-card) pb-[max(14px,env(safe-area-inset-bottom))] text-(--call-ink) shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.85)] outline-none md:w-[400px] md:rounded-[24px] md:pt-3.5 md:pb-3"
           >
@@ -717,9 +717,9 @@ export function CallNotices({ items, lifted = false, onDismiss, before }: { item
           <motion.div
             key={n.id}
             aria-hidden
-            initial={{ opacity: 0, y: 10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.98 }}
+            initial={{ opacity: 0, transform: "translateY(10px) scale(0.97)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
             transition={{ duration: 0.2 }}
             className="pointer-events-auto flex w-full max-w-[360px] items-center gap-3 rounded-[18px] bg-(--call-card)/95 py-2 ps-2.5 pe-1.5 text-(--call-ink) shadow-[0_14px_36px_-14px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.07] backdrop-blur-md"
           >
@@ -1029,9 +1029,9 @@ function RaisedHand({ label, className }: { label: string; className?: string })
     <motion.span
       role="img"
       aria-label={label}
-      initial={{ opacity: 0, scale: 0.6, rotate: -12 }}
-      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      exit={{ opacity: 0, scale: 0.7 }}
+      initial={{ opacity: 0, transform: "scale(0.6) rotate(-12deg)" }}
+      animate={{ opacity: 1, transform: "scale(1) rotate(0deg)" }}
+      exit={{ opacity: 0, transform: "scale(0.7) rotate(0deg)" }}
       transition={spring}
       className={cn("pointer-events-none absolute start-4 z-20 text-[54px] leading-none drop-shadow-[0_4px_12px_rgb(0_0_0/0.45)] md:start-6", className)}
     >
@@ -1442,9 +1442,9 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
               {active && call.remoteMuted && (
                 <motion.p
                   key="muted"
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
+                  initial={{ opacity: 0, transform: "translateY(-4px)" }}
+                  animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                  exit={{ opacity: 0, transform: "translateY(-4px)" }}
                   transition={spring}
                   className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.1] px-3 py-1 text-[13px] whitespace-nowrap text-(--call-ink)"
                 >
@@ -1549,7 +1549,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
                 </ControlBar>
               </motion.div>
             ) : ended ? (
-              <motion.div key="ended" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={spring}>
+              <motion.div key="ended" initial={{ opacity: 0, transform: "translateY(18px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring}>
                 <EndedActions
                   onDone={done}
                   doneLabel={noAnswer ? t("common.cancel") : undefined}

@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { Component, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, Copy, Lock, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -258,7 +258,10 @@ function MotionPhoto({ src, onError }: { src: string; onError: () => void }) {
   }, [src]);
   return (
     <video
-      ref={ref}
+      ref={(v) => {
+        ref.current = v;
+        return revealWhenLoaded(v);
+      }}
       src={src}
       muted
       loop
@@ -273,6 +276,22 @@ function MotionPhoto({ src, onError }: { src: string; onError: () => void }) {
       className="absolute inset-0 z-20 size-full object-cover"
     />
   );
+}
+
+// A photo still on its way fades in when it arrives, rather than popping in; one the browser already has (a list drawn
+// again, a reopen) is simply there, with nothing to wait for. For a ref callback; returns the cleanup.
+function revealWhenLoaded(el: HTMLImageElement | HTMLVideoElement | null): (() => void) | undefined {
+  if (!el) return;
+  const ready = el instanceof HTMLImageElement ? el.complete && el.naturalWidth > 0 : el.readyState >= 2;
+  if (ready) return;
+  el.style.opacity = "0";
+  const show = () => {
+    el.style.opacity = "";
+    if (!motionReduced()) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: EASE_CSS });
+  };
+  const type = el instanceof HTMLImageElement ? "load" : "loadeddata";
+  el.addEventListener(type, show, { once: true });
+  return () => el.removeEventListener(type, show);
 }
 
 export function Avatar({
@@ -301,14 +320,16 @@ export function Avatar({
     <div className={cn("relative shrink-0", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : "initials"} data-row-avatar={lead ? "" : undefined}>
       <div
         className="relative isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full font-semibold text-white select-none"
-        style={{ background: hueGradient(hue), fontSize: Math.round(size * 0.36) }}
+        // With a photo, a quiet circle holds its place until it arrives (it fades in over it), not the initials on a colour
+        // that the photo would then replace. Only a photo that can't be shown falls back to them.
+        style={{ background: shown ? "var(--avatar-wait)" : hueGradient(hue), fontSize: Math.round(size * 0.36) }}
       >
         {/* The initials are a picture of the name, which the control around it already says. */}
-        <span aria-hidden className="relative z-10 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]">{glyph ?? initials(name)}</span>
+        {!shown && <span aria-hidden className="relative z-10 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]">{glyph ?? initials(name)}</span>}
         {shown && isMotionPath(shown) && <MotionPhoto src={shown} onError={() => setFailed(shown)} />}
         {shown && !isMotionPath(shown) && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(shown)} className="absolute inset-0 z-20 size-full object-cover" />
+          <img ref={revealWhenLoaded} src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(shown)} className="absolute inset-0 z-20 size-full object-cover" />
         )}
         <span
           aria-hidden
@@ -415,24 +436,52 @@ export function NotchedField({ id, label, value, onChange, className, inputClass
 // A short label in a fixed slot (a tab, a rail item, a round action's name) that shrinks to fit rather than losing its end,
 // as a phone's own tab bar does with a long word ("Einstellungen"). It never goes below `min` of its size; past that it
 // ends in an ellipsis. Measured again when its slot changes size and once the fonts have loaded.
+// Runs `then` once the page's fonts have loaded, if they haven't yet. Asked for once per page, not by every label: reading
+// document.fonts.ready brings the page's styles up to date, a cost each label paid again on every return to a list.
+let fontsLoaded = false;
+let fontWaiters: Set<() => void> | null = null;
+function afterFonts(then: () => void): () => void {
+  if (fontsLoaded || typeof document === "undefined" || !document.fonts) return () => {};
+  if (!fontWaiters) {
+    fontWaiters = new Set();
+    void document.fonts.ready.then(() => {
+      fontsLoaded = true;
+      const all = fontWaiters;
+      fontWaiters = null;
+      all?.forEach((f) => f());
+    });
+  }
+  fontWaiters.add(then);
+  return () => fontWaiters?.delete(then);
+}
+
 export function FitText({ children, className, min = 0.78, dir }: { children: ReactNode; className?: string; min?: number; dir?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Measured only where the page has just been laid out anyway (a ResizeObserver's first call comes before the first
+    // paint), never by clearing the size and reading it back: with a label in every tab, that forced the whole page to be
+    // laid out again for each one, on every return to the list. The width the label needs at its own size is worked out
+    // from the width it takes at the current one.
+    el.style.fontSize = "";
+    let base = 0;
     const fit = () => {
-      el.style.fontSize = "";
       const box = el.clientWidth;
-      const need = el.scrollWidth;
-      if (!box || need <= box + 0.5) return;
-      const base = parseFloat(getComputedStyle(el).fontSize);
-      el.style.fontSize = `${Math.max(base * min, (base * box) / need - 0.05).toFixed(2)}px`;
+      if (!box) return;
+      if (!base) base = parseFloat(getComputedStyle(el).fontSize);
+      const now = el.style.fontSize ? parseFloat(el.style.fontSize) : base;
+      const need = (el.scrollWidth * base) / now;
+      const size = need <= box + 0.5 ? "" : `${Math.max(base * min, (base * box) / need - 0.05).toFixed(2)}px`;
+      if (el.style.fontSize !== size) el.style.fontSize = size;
     };
-    fit();
     const ro = new ResizeObserver(fit);
     if (el.parentElement) ro.observe(el.parentElement);
-    void document.fonts?.ready.then(fit);
-    return () => ro.disconnect();
+    const unfont = afterFonts(fit);
+    return () => {
+      ro.disconnect();
+      unfont();
+    };
   }, [children, min]);
   return (
     <span ref={ref} dir={dir} className={cn("block max-w-full overflow-hidden text-ellipsis whitespace-nowrap", className)}>
@@ -460,7 +509,7 @@ export function PopBadge({ show, value, label, quiet, className, children, ...da
           className={cn("relative overflow-hidden", className)}
         >
           <AnimatePresence initial={false} mode="popLayout">
-            <motion.span key={value} initial={{ y: "80%", opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: "-80%", opacity: 0 }} transition={{ duration: 0.24, ease: EASE }} className="block">
+            <motion.span key={value} initial={{ transform: "translateY(80%)", opacity: 0 }} animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }} exit={{ transform: "translateY(-80%)", opacity: 0 }} transition={{ duration: 0.24, ease: EASE }} className="block">
               {children}
             </motion.span>
           </AnimatePresence>
@@ -610,14 +659,14 @@ export function ActionButton({
       <motion.span
         key={done ? "done" : "idle"}
         aria-hidden
-        initial={reduce ? false : { opacity: 0, scale: 0.4 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }}
+        animate={{ opacity: 1, transform: "scale(1)" }}
         transition={reduce ? { duration: 0 } : popSpring}
         className="inline-flex"
       >
         {done ? <Check size={16} strokeWidth={2.4} /> : <Icon size={16} strokeWidth={1.9} />}
       </motion.span>
-      <motion.span key={done ? "doneLabel" : "label"} initial={reduce ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={reduce ? { duration: 0 } : fadeFast}>
+      <motion.span key={done ? "doneLabel" : "label"} initial={reduce ? false : { opacity: 0, transform: "translateY(5px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={reduce ? { duration: 0 } : fadeFast}>
         {done ? doneLabel : label}
       </motion.span>
     </Button>
@@ -747,9 +796,9 @@ export function Tick({ on, size = 13, strokeWidth = 2.6, className }: { on: bool
           key="tick"
           aria-hidden
           className={cn("grid place-items-center", className)}
-          initial={{ scale: 0.3, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          exit={{ scale: 0.3, opacity: 0, transition: fadeFast }}
+          initial={{ transform: "scale(0.3)", opacity: 0 }}
+          animate={{ transform: "scale(1)", opacity: 1 }}
+          exit={{ transform: "scale(0.3)", opacity: 0, transition: fadeFast }}
           transition={popSpring}
         >
           <Check size={size} strokeWidth={strokeWidth} />
@@ -923,8 +972,8 @@ export function CharCount({ value, max }: { value: string; max: number }) {
   return (
     <motion.span
       key={full ? "full" : n}
-      initial={{ opacity: 0.35, y: -2 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0.35, transform: "translateY(-2px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
       transition={fadeFast}
       aria-live={full ? "polite" : undefined}
       className={cn("shrink-0 text-[12px] tabular-nums", full ? "font-medium text-foreground" : "text-muted-foreground")}
@@ -1865,6 +1914,41 @@ export function Group({ title, note, children, className, plain = false }: { tit
 // brings its options, a choice that hides one), the card glides to its new height and the rows that moved slide to their new
 // places, and a new row fades in once there is room for it. A row whose own height eases (one opening) is simply followed.
 const ROWS = springCss(0.3, 0);
+
+// Items that glide to their new places when the list's order changes (a chat moving to the top, one leaving, a shortcut
+// coming), on the compositor. Each item carries `data-flip` with its key, directly inside `box`. It measures only when
+// `order` changed, before and after that one change, and never on the list's other redraws: a motion `layout` on every row
+// measured the whole page twice on each of them.
+type FlipProps = { order: string; box: RefObject<HTMLElement | null>; children: ReactNode };
+const flips = new WeakMap<Element, Animation>();
+export class FlipList extends Component<FlipProps> {
+  getSnapshotBeforeUpdate(prev: Readonly<FlipProps>): Map<string, DOMRect> | null {
+    const box = this.props.box.current;
+    if (prev.order === this.props.order || !box || motionReduced()) return null;
+    const at = new Map<string, DOMRect>();
+    for (const el of box.querySelectorAll<HTMLElement>(":scope > [data-flip]")) at.set(el.dataset.flip!, el.getBoundingClientRect());
+    return at;
+  }
+  componentDidUpdate(_prev: Readonly<FlipProps>, _state: unknown, at: Map<string, DOMRect> | null) {
+    const box = this.props.box.current;
+    if (!at || !box) return;
+    const items = [...box.querySelectorAll<HTMLElement>(":scope > [data-flip]")];
+    // Any glide still going stops where it is first, so the new one starts from what is on screen.
+    for (const el of items) flips.get(el)?.cancel();
+    for (const el of items) {
+      const was = at.get(el.dataset.flip!);
+      if (!was) continue;
+      const now = el.getBoundingClientRect();
+      const dx = was.left - now.left;
+      const dy = was.top - now.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+      flips.set(el, el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: ROWS.duration, easing: ROWS.easing, composite: "add" }));
+    }
+  }
+  render() {
+    return this.props.children;
+  }
+}
 export function RowsCard({ children, className }: { children: ReactNode; className?: string }) {
   const clip = useRef<HTMLDivElement>(null);
   const rows = useRef<HTMLDivElement>(null);

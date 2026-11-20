@@ -77,7 +77,7 @@ function Person({ u, trailing, onClick, index = 0 }: { u: User; trailing?: React
     </>
   );
   return (
-    <motion.li initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: Math.min(index, 10) * 0.03 }}>
+    <motion.li initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: Math.min(index, 10) * 0.03 }}>
       {onClick ? (
         <button onClick={onClick} className="flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:px-6">
           {body}

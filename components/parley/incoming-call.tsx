@@ -175,9 +175,9 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
       <motion.div
         role="dialog"
         aria-label={label}
-        initial={{ opacity: 0, y: -16, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: -10, scale: 0.98, transition: fade }}
+        initial={{ opacity: 0, transform: "translateY(-16px) scale(0.97)" }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+        exit={{ opacity: 0, transform: "translateY(-10px) scale(0.98)", transition: fade }}
         transition={spring}
         className="fixed end-6 top-6 z-[70] w-[344px] rounded-[22px] bg-(--call-card) p-4 text-(--call-ink) shadow-[0_30px_70px_-24px_rgb(0_0_0/0.75)] ring-1 ring-white/[0.08]"
       >
@@ -309,9 +309,9 @@ function WaitingCard({ label, name, hue, photo, kind, note, video, group, onDecl
     <motion.div
       role="dialog"
       aria-label={label}
-      initial={{ opacity: 0, y: -16, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -12, scale: 0.98 }}
+      initial={{ opacity: 0, transform: "translateY(-16px) scale(0.97)" }}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+      exit={{ opacity: 0, transform: "translateY(-12px) scale(0.98)" }}
       transition={spring}
       className="fixed inset-x-3 top-[calc(env(safe-area-inset-top)+10px)] z-[75] mx-auto max-w-[400px] rounded-[22px] bg-(--call-card) p-3.5 text-(--call-ink) shadow-[0_30px_70px_-24px_rgb(0_0_0/0.85)] ring-1 ring-white/[0.08] md:inset-x-auto md:end-6 md:top-6 md:w-[360px]"
     >

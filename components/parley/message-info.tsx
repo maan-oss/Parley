@@ -83,8 +83,8 @@ function InfoBody({ message: m, state, chat, scope }: { message: Message; state:
           return (
             <motion.li
               key={s.key}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, transform: "translateY(6px)" }}
+              animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
               transition={{ ...spring, delay: 0.05 + i * 0.06 }}
               data-info-step={s.key}
               data-done={s.done ? "true" : "false"}

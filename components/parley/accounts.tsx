@@ -299,7 +299,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
               {accounts.map((a, i) => {
                 const actionsOpen = opened === a.id;
                 return (
-                  <motion.li key={a.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="flex flex-col">
+                  <motion.li key={a.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="flex flex-col">
                     <div className="flex items-center">
                       <button
                         type="button"

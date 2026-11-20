@@ -29,8 +29,8 @@ export function WaitingSheet({ open, onClose, list }: { open: boolean; onClose: 
             key={m.id}
             type="button"
             data-waiting-row={m.id}
-            initial={reduce ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
             transition={{ ...spring, delay: reduce ? 0 : Math.min(i, 8) * 0.03 }}
             onClick={() => {
               onClose();

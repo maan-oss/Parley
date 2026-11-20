@@ -360,9 +360,9 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
           <motion.span
             key="lifted"
             aria-hidden
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, transform: "scale(0.8)" }}
+            animate={{ opacity: 1, transform: "scale(1)" }}
+            exit={{ opacity: 0, transform: "scale(0.8)" }}
             transition={spring}
             className="pointer-events-none fixed z-[70] size-24 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[18px] shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-2 ring-white"
             style={{ left: lifted.x, top: lifted.y }}
@@ -382,7 +382,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
         <span className="flex-1" />
         <AnimatePresence initial={false}>
           {sel !== null && (
-            <motion.div key="tools" className="flex items-center gap-2" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={spring}>
+            <motion.div key="tools" className="flex items-center gap-2" initial={{ opacity: 0, transform: "translateY(-6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-6px)" }} transition={spring}>
               <StageButton label={t("media.photo.zoomOut")} onClick={() => setCrops((cs) => cs.map((c, j) => (j === sel ? zoomCrop(c, c.zoom / 1.25) : c)))} disabled={(crops[sel]?.zoom ?? 1) <= 1.001}>
                 <ZoomOut size={18} />
               </StageButton>

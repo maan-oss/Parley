@@ -71,9 +71,9 @@ export function CallMini() {
       {awayShown && away && (
         <BarIn key="call-elsewhere" landed={false}>
           <motion.div
-            initial={{ opacity: 0, y: -14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.97 }}
+            initial={{ opacity: 0, transform: "translateY(-14px) scale(0.97)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(-10px) scale(0.97)" }}
             transition={spring}
             role="region"
             aria-label={t("calls.mini.elsewhereLabel", { name: away.other.name })}
@@ -105,9 +105,9 @@ export function CallMini() {
       {show && person && (
         <BarIn key="call-mini" landed={landed}>
           <motion.div
-            initial={landed ? false : { opacity: 0, y: -14, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.97 }}
+            initial={landed ? false : { opacity: 0, transform: "translateY(-14px) scale(0.97)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(-10px) scale(0.97)" }}
             transition={spring}
             role="region"
             aria-label={t("calls.mini.label")}
@@ -205,9 +205,9 @@ export function GroupCallMini() {
         {show && chat && (
           <BarIn key="group-call-mini" landed={landed}>
             <motion.div
-              initial={landed ? false : { opacity: 0, y: -14, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10, scale: 0.97 }}
+              initial={landed ? false : { opacity: 0, transform: "translateY(-14px) scale(0.97)" }}
+              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(-10px) scale(0.97)" }}
               transition={spring}
               role="region"
               aria-label={linkRoom ? t("calls.mini.linkLabel") : t("group-call.mini.label")}

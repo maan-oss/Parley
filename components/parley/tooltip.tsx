@@ -142,9 +142,9 @@ function TipBubble({ id, text, keys, at, side, rtl }: { id: string; text: string
         ref={box}
         id={id}
         role="tooltip"
-        initial={{ opacity: 0, x: dx, y: dy }}
-        animate={{ opacity: 1, x: 0, y: 0 }}
-        exit={{ opacity: 0, x: dx, y: dy }}
+        initial={{ opacity: 0, transform: `translateX(${dx}px) translateY(${dy}px)` }}
+        animate={{ opacity: 1, transform: "translateX(0px) translateY(0px)", transitionEnd: { transform: "none" } }}
+        exit={{ opacity: 0, transform: `translateX(${dx}px) translateY(${dy}px)` }}
         transition={reduce ? { duration: 0 } : { duration: 0.15, ease: "easeOut" }}
         className="rounded-[10px] bg-card px-2.5 py-1.5 text-[12.5px] leading-tight font-medium whitespace-nowrap text-foreground shadow-[0_10px_26px_-12px_rgb(0_0_0/0.4)] ring-1 ring-foreground/10"
       >

@@ -279,7 +279,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
       <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
         <AnimatePresence initial={false}>
           {bad && (
-            <motion.p key="bad" role="alert" initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fade} className="text-center text-[12.5px] leading-snug text-(--danger)">
+            <motion.p key="bad" role="alert" initial={{ opacity: 0, transform: "translateY(4px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fade} className="text-center text-[12.5px] leading-snug text-(--danger)">
               {t("errors.channels.scheduleBadTime")}
             </motion.p>
           )}

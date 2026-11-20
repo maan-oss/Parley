@@ -196,8 +196,8 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
   return (
     <div className="app-canvas flex min-h-dvh items-center justify-center p-4">
       <motion.main
-        initial={{ opacity: 0, y: 14, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
+        initial={{ opacity: 0, transform: "translateY(14px) scale(0.98)" }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
         transition={spring}
         aria-labelledby="call-link-title"
         className="glass-strong w-full max-w-[400px] overflow-hidden rounded-[30px]"

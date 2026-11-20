@@ -192,7 +192,7 @@ function Thread({ postId, channelId, onCount }: { postId: string; channelId: str
         {thread.comments.map((c) => {
           const fresh = firstIds !== null && !firstIds.has(c.id);
           return (
-            <motion.li key={c.id} data-comment initial={fresh ? { opacity: 0, y: 8 } : false} animate={{ opacity: 1, y: 0 }} transition={fade} className="flex items-start gap-2.5">
+            <motion.li key={c.id} data-comment initial={fresh ? { opacity: 0, transform: "translateY(8px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fade} className="flex items-start gap-2.5">
               <Avatar name={c.author.name} hue={c.author.hue} photo={c.author.photo || undefined} size={34} className="mt-0.5" />
               <div className="min-w-0 flex-1">
                 <div className="inline-block max-w-full rounded-[18px] rounded-ss-[6px] bg-foreground/[0.06] px-3.5 py-2">

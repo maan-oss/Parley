@@ -508,7 +508,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
         </div>
         <AnimatePresence initial={false}>
           {want !== null && !value && (
-            <motion.p key="need" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex items-center gap-1.5 px-1 pt-3 text-[13px] text-muted-foreground">
+            <motion.p key="need" initial={{ opacity: 0, transform: "translateY(-4px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fadeFast} className="flex items-center gap-1.5 px-1 pt-3 text-[13px] text-muted-foreground">
               <MapPin size={14} strokeWidth={1.9} aria-hidden className="shrink-0" />
               {t("meet.nearby.needPlace")}
             </motion.p>
@@ -556,7 +556,7 @@ export function VisibilityChoice({ id, value, onChange }: { id: string; value: V
             )}
           >
             <span aria-hidden className={cn("mt-px grid size-[22px] shrink-0 place-items-center rounded-full transition-colors duration-base", on ? "metal" : "border-[1.5px] border-foreground/25")}>
-              {on && <motion.span initial={{ scale: 0.3 }} animate={{ scale: 1 }} transition={popSpring} className="size-2 rounded-full bg-(--metal-text)" />}
+              {on && <motion.span initial={{ transform: "scale(0.3)" }} animate={{ transform: "scale(1)" }} transition={popSpring} className="size-2 rounded-full bg-(--metal-text)" />}
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[15.5px] leading-snug font-medium">{t(o.label)}</span>

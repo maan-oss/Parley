@@ -498,7 +498,7 @@ export function ChannelFeed({ id }: { id: string }) {
           <div className="mx-auto flex w-full max-w-[640px] flex-col gap-2">
             <AnimatePresence initial={false}>
               {(picked || poll) && (
-                <motion.div key="attached" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={fade} className="flex flex-wrap items-start gap-2 ps-14">
+                <motion.div key="attached" initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={fade} className="flex flex-wrap items-start gap-2 ps-14">
                   {picked && (
                     <div className="relative w-fit">
                       {/* A browser address for the picture before it is sent, which next/image can't take. */}

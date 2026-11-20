@@ -483,7 +483,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
               <motion.span
                 aria-hidden
                 className="absolute top-1/2 left-1/2 -mt-6 -ml-6 size-12 rounded-full bg-foreground/20"
-                animate={{ scale: [0.6, 1.8], opacity: [0.6, 0] }}
+                animate={{ transform: ["scale(0.6)", "scale(1.8)"], opacity: [0.6, 0] }}
                 transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
               />
             )}

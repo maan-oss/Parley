@@ -183,9 +183,9 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
         {!pick ? (
           <motion.button
             key="choose"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, transform: "translateY(10px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(-10px)" }}
             transition={spring}
             type="button"
             onClick={() => input.current?.click()}
@@ -197,7 +197,7 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
             <span className="text-[16px] font-semibold">{t("status.music.choose")}</span>
           </motion.button>
         ) : (
-          <motion.div key={`song-${pick.title}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={spring} className="flex flex-col gap-4">
+          <motion.div key={`song-${pick.title}`} initial={{ opacity: 0, transform: "translateY(10px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-10px)" }} transition={spring} className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.07]">
                 <Music size={20} strokeWidth={1.9} />

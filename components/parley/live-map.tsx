@@ -59,8 +59,8 @@ export function AvatarPin({ user, running = true, size = 34, ripple = true, labe
     <span className="relative block">
       {running && ripple && !still && (
         <>
-          <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/35" animate={{ scale: [1, 2.3], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
-          <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/30" animate={{ scale: [1, 2.3], opacity: [0.6, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 1.1 }} />
+          <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/35" animate={{ transform: ["scale(1)", "scale(2.3)"], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} />
+          <motion.span aria-hidden className="absolute inset-0 rounded-full bg-(--fresh)/30" animate={{ transform: ["scale(1)", "scale(2.3)"], opacity: [0.6, 0] }} transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut", delay: 1.1 }} />
         </>
       )}
       <span className={cn("relative block rounded-full p-[3px] shadow-[0_8px_18px_-8px_rgb(0_0_0/0.6)]", running ? "bg-(--fresh)" : "bg-white/80")}>
@@ -111,13 +111,13 @@ export function DrawnTrail({ id, from, to, user, running = true, className }: { 
             />
           </svg>
         )}
-        <motion.span className="absolute top-1/2 left-1/2" initial={false} animate={{ x: b.x, y: b.y }} transition={glide}>
+        <motion.span className="absolute top-1/2 left-1/2" initial={false} animate={{ transform: `translateX(${b.x}px) translateY(${b.y}px)` }} transition={glide}>
           <span className="absolute -translate-x-1/2 -translate-y-1/2">
             <DestFlag size={26} />
           </span>
         </motion.span>
         {a && (
-          <motion.span className="absolute top-1/2 left-1/2" initial={false} animate={{ x: a.x, y: a.y }} transition={glide}>
+          <motion.span className="absolute top-1/2 left-1/2" initial={false} animate={{ transform: `translateX(${a.x}px) translateY(${a.y}px)` }} transition={glide}>
             <span className="absolute -translate-x-1/2 -translate-y-1/2">{user === null ? <HereDot /> : <AvatarPin user={user} running={running} size={30} />}</span>
           </motion.span>
         )}

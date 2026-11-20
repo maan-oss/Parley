@@ -119,8 +119,8 @@ export function ScreeningPanel({ name, onSend }: { name: string; onSend: (text: 
   return (
     <motion.section
       aria-labelledby="screening-title"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, transform: "translateY(12px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
       transition={spring}
       className="w-full max-w-[400px] rounded-[24px] bg-(--call-island) p-4 text-start shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06]"
     >
@@ -214,7 +214,7 @@ function Listening() {
 // What the caller sent, after it's sent: their words as a message bubble, and that the person has them.
 export function ScreeningSent({ name, text }: { name: string; text: string }) {
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="flex w-full max-w-[360px] flex-col items-end gap-1.5">
+    <motion.div initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="flex w-full max-w-[360px] flex-col items-end gap-1.5">
       <p dir="auto" className="max-w-full rounded-[20px] rounded-ee-[6px] bg-white/[0.12] px-4 py-2.5 text-start text-[15px] leading-snug break-words text-white">
         {text}
       </p>
@@ -237,7 +237,7 @@ function SentLine({ name }: { name: string }) {
 export function ScreenedWords({ text, className }: { text: string; className?: string }) {
   const t = useT();
   return (
-    <motion.figure initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={spring} className={cn("flex flex-col items-start gap-1.5", className)}>
+    <motion.figure initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className={cn("flex flex-col items-start gap-1.5", className)}>
       <figcaption className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-(--call-dim)">
         <ShieldQuestionMark size={13} strokeWidth={2.3} aria-hidden />
         {t("calls.screening.ring")}

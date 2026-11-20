@@ -39,7 +39,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { fadeFast, ActionMenu, Avatar, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { fadeFast, ActionMenu, Avatar, FlipList, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -315,6 +315,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const showRequestsRow = requests.length > 0 && view === "chats" && !searching && activeFilter === "all";
   // The shortcuts over the list (rendered as tiles further down): what's waiting for you first, then the places to go.
   const shelfOpen = view === "chats" && !searching && activeFilter === "all";
+  const shelfRef = useRef<HTMLDivElement>(null);
   const count = (n: number, loud = false) => (
     <span className={cn("grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums", loud ? "bg-(--badge) text-(--badge-text)" : "bg-foreground/[0.07] text-muted-foreground")}>
       {format.number(n)}
@@ -782,9 +783,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
             {query && (
               <motion.button
                 type="button"
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.6 }}
+                initial={{ opacity: 0, transform: "scale(0.6)" }}
+                animate={{ opacity: 1, transform: "scale(1)" }}
+                exit={{ opacity: 0, transform: "scale(0.6)" }}
                 transition={fadeFast}
                 aria-label={t("chats.search.clear")}
                 onClick={() => {
@@ -816,36 +817,38 @@ export function ChatList({ className, selectedId }: { className?: string; select
             <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
               {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
                   to a row when there are two or four, and five as three and two. */}
-              <div data-shortcuts className="grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6">
-                <AnimatePresence initial={false} mode="popLayout">
-                  {shortcuts.map((s, i) => (
-                    <motion.button
-                      key={s.key}
-                      layout
-                      type="button"
-                      initial={{ opacity: 0, scale: 0.92 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.92 }}
-                      transition={spring}
-                      onClick={s.onClick}
-                      aria-label={s.ariaLabel}
-                      data-shortcut={s.key}
-                      className={cn(
-                        "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.96]",
-                        tileSpan(shortcuts.length, i) === 2
-                          ? "col-span-2 flex h-[76px] flex-col items-center justify-center gap-1.5 px-1.5 text-center"
-                          : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
-                      )}
-                    >
-                      <span className={cn("grid size-8 shrink-0 place-items-center rounded-[11px]", s.urgent ? "metal" : "bg-foreground/[0.06] text-foreground/75")}>
-                        <s.icon size={18} strokeWidth={1.8} />
-                      </span>
-                      {/* A long name takes a second line rather than losing its end; a word is only broken where it could never fit. */}
-                      <span className={cn("min-w-0 font-medium tracking-[-0.01em] wrap-break-word hyphens-auto", tileSpan(shortcuts.length, i) === 2 ? "line-clamp-1 w-full text-[12.5px] leading-[1.2]" : "line-clamp-2 flex-1 text-[14px] leading-[1.2] max-[380px]:text-[13.5px]")}>{tileSpan(shortcuts.length, i) === 2 ? (s.short ?? s.label) : s.label}</span>
-                      {tileSpan(shortcuts.length, i) === 2 ? s.badge && <span className="absolute end-2 top-2">{s.badge}</span> : s.badge}
-                    </motion.button>
-                  ))}
-                </AnimatePresence>
+              <div ref={shelfRef} data-shortcuts className="grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6">
+                <FlipList box={shelfRef} order={shortcuts.map((s) => s.key).join(",")}>
+                  <AnimatePresence initial={false} mode="popLayout">
+                    {shortcuts.map((s, i) => (
+                      <motion.button
+                        key={s.key}
+                        data-flip={s.key}
+                        type="button"
+                        initial={{ opacity: 0, transform: "scale(0.92)" }}
+                        animate={{ opacity: 1, transform: "scale(1)" }}
+                        exit={{ opacity: 0, transform: "scale(0.92)" }}
+                        transition={spring}
+                        onClick={s.onClick}
+                        aria-label={s.ariaLabel}
+                        data-shortcut={s.key}
+                        className={cn(
+                          "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.96]",
+                          tileSpan(shortcuts.length, i) === 2
+                            ? "col-span-2 flex h-[76px] flex-col items-center justify-center gap-1.5 px-1.5 text-center"
+                            : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
+                        )}
+                      >
+                        <span className={cn("grid size-8 shrink-0 place-items-center rounded-[11px]", s.urgent ? "metal" : "bg-foreground/[0.06] text-foreground/75")}>
+                          <s.icon size={18} strokeWidth={1.8} />
+                        </span>
+                        {/* A long name takes a second line rather than losing its end; a word is only broken where it could never fit. */}
+                        <span className={cn("min-w-0 font-medium tracking-[-0.01em] wrap-break-word hyphens-auto", tileSpan(shortcuts.length, i) === 2 ? "line-clamp-1 w-full text-[12.5px] leading-[1.2]" : "line-clamp-2 flex-1 text-[14px] leading-[1.2] max-[380px]:text-[13.5px]")}>{tileSpan(shortcuts.length, i) === 2 ? (s.short ?? s.label) : s.label}</span>
+                        {tileSpan(shortcuts.length, i) === 2 ? s.badge && <span className="absolute end-2 top-2">{s.badge}</span> : s.badge}
+                      </motion.button>
+                    ))}
+                  </AnimatePresence>
+                </FlipList>
               </div>
             </motion.div>
           )}
@@ -927,8 +930,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
             {shortcutChats.map((c, i) => (
               <motion.button
                 key={c.id}
-                initial={shortcutsRise ? { opacity: 0, scale: 0.8 } : false}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={shortcutsRise ? { opacity: 0, transform: "scale(0.8)" } : false}
+                animate={{ opacity: 1, transform: "scale(1)" }}
                 transition={{ ...spring, delay: i * 0.04 }}
                 onClick={() => router.push(`/chats/${c.id}`)}
                 onContextMenu={(e) => {
@@ -1125,21 +1128,23 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, label }: { chats: Chat
   }, [swapped]);
   return (
     <ul ref={list} key={swap} role="list" aria-label={label} className="relative flex flex-col">
-      <AnimatePresence mode="popLayout" initial={firstShow && swapped === null}>
-        {shown.map((chat, i) => (
-          <motion.li
-            key={chat.id}
-            layout="position"
-            initial={firstRows && i >= firstRows ? false : { opacity: 0, y: 8 }}
-            // The delay only plays when a row first appears; after that the row only moves (layout) or leaves.
-            animate={{ opacity: 1, y: 0, transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
-            exit={{ opacity: 0, x: -32 * sign, transition: fadeFast }}
-            transition={spring}
-          >
-            <ChatRow {...rowProps(chat)} />
-          </motion.li>
-        ))}
-      </AnimatePresence>
+      <FlipList box={list} order={shown.map((c) => c.id).join(",")}>
+        <AnimatePresence mode="popLayout" initial={firstShow && swapped === null}>
+          {shown.map((chat, i) => (
+            <motion.li
+              key={chat.id}
+              data-flip={chat.id}
+              initial={firstRows && i >= firstRows ? false : { opacity: 0, transform: "translateX(0px) translateY(8px)" }}
+              // The delay only plays when a row first appears; after that the row only moves (FlipList) or leaves.
+              animate={{ opacity: 1, transform: "translateX(0px) translateY(0px)", transition: { ...spring, delay: stagger(i, 0.022, 12) }, transitionEnd: { transform: "none" } }}
+              exit={{ opacity: 0, transform: `translateX(${-32 * sign}px) translateY(0px)`, transition: fadeFast }}
+              transition={spring}
+            >
+              <ChatRow {...rowProps(chat)} />
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </FlipList>
     </ul>
   );
 }
@@ -1155,6 +1160,7 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
     if (selectedId === chat.id) router.push("/chats");
   });
   const firstShow = useFirstShow("request-rows");
+  const list = useRef<HTMLUListElement>(null);
   const items = (chat: Chat): MenuItem[] => [
     { key: "accept", label: t("chats.requests.accept"), icon: Check, onSelect: () => void actions.accept(chat) },
     { key: "delete", label: t("chats.requests.delete"), icon: Trash2, onSelect: () => actions.remove(chat) },
@@ -1163,21 +1169,23 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
   ];
   return (
     <>
-      <ul role="list" aria-label={t("chats.requests.title")} className="relative flex flex-col">
-        <AnimatePresence mode="popLayout" initial={firstShow}>
-          {chats.map((chat, i) => (
-            <motion.li
-              key={chat.id}
-              layout="position"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0, transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
-              exit={{ opacity: 0, scale: 0.98, transition: fadeFast }}
-              transition={spring}
-            >
-              <RequestRow chat={chat} selected={selectedId === chat.id} desktop={desktop} now={now} onMenu={(x, y) => setMenu({ chat, x, y })} />
-            </motion.li>
-          ))}
-        </AnimatePresence>
+      <ul ref={list} role="list" aria-label={t("chats.requests.title")} className="relative flex flex-col">
+        <FlipList box={list} order={chats.map((c) => c.id).join(",")}>
+          <AnimatePresence mode="popLayout" initial={firstShow}>
+            {chats.map((chat, i) => (
+              <motion.li
+                key={chat.id}
+                data-flip={chat.id}
+                initial={{ opacity: 0, transform: "translateY(8px) scale(1)" }}
+                animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
+                exit={{ opacity: 0, transform: "translateY(0px) scale(0.98)", transition: fadeFast }}
+                transition={spring}
+              >
+                <RequestRow chat={chat} selected={selectedId === chat.id} desktop={desktop} now={now} onMenu={(x, y) => setMenu({ chat, x, y })} />
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </FlipList>
       </ul>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? items(menu.chat) : []} anchor={menu ? { x: menu.x, y: menu.y } : null} title={menu?.chat.name} />
       {actions.sheets}
@@ -1709,9 +1717,9 @@ function ChatRowView({
               <motion.span
                 key="pick"
                 aria-hidden
-                initial={{ width: 0, marginInlineEnd: -12, opacity: 0, scale: 0.4 }}
-                animate={{ width: 22, marginInlineEnd: 0, opacity: 1, scale: 1 }}
-                exit={{ width: 0, marginInlineEnd: -12, opacity: 0, scale: 0.4 }}
+                initial={{ width: 0, marginInlineEnd: -12, opacity: 0, transform: "scale(0.4)" }}
+                animate={{ width: 22, marginInlineEnd: 0, opacity: 1, transform: "scale(1)" }}
+                exit={{ width: 0, marginInlineEnd: -12, opacity: 0, transform: "scale(0.4)" }}
                 transition={spring}
                 className="flex shrink-0 justify-center"
               >
@@ -1754,9 +1762,9 @@ function ChatRowView({
                 ) : activity ? (
                   <motion.span
                     key={activity.kind}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
+                    initial={{ opacity: 0, transform: "translateY(6px)" }}
+                    animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                    exit={{ opacity: 0, transform: "translateY(-6px)" }}
                     transition={fadeFast}
                     className="flex min-w-0 flex-1 items-center gap-2 text-[0.875rem] font-medium text-(--fresh-ink)"
                   >
@@ -1766,9 +1774,9 @@ function ChatRowView({
                 ) : (
                   <motion.span
                     key="preview"
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
+                    initial={{ opacity: 0, transform: "translateY(6px)" }}
+                    animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                    exit={{ opacity: 0, transform: "translateY(-6px)" }}
                     transition={fadeFast}
                     className="flex min-w-0 flex-1 items-center gap-1.5"
                   >

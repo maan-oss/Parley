@@ -55,7 +55,7 @@ export function LiveNowBand({ shares, onOpen }: { shares: Message[]; onOpen: () 
           </span>
         ))}
         <span aria-hidden className="absolute -end-0.5 -bottom-0.5 z-10 grid size-3 place-items-center">
-          {!still && <motion.span className="absolute inset-0 rounded-full bg-(--fresh)/40" animate={{ scale: [1, 2], opacity: [0.7, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }} />}
+          {!still && <motion.span className="absolute inset-0 rounded-full bg-(--fresh)/40" animate={{ transform: ["scale(1)", "scale(2)"], opacity: [0.7, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }} />}
           <span className="relative size-2.5 rounded-full bg-(--fresh) ring-2 ring-background" />
         </span>
       </span>

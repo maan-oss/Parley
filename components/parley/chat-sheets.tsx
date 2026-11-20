@@ -176,11 +176,11 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal }
           >
             <AnimatePresence initial={false} mode="popLayout">
               {shown ? (
-                <motion.span key="digit" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.4 }} transition={fadeFast} className="text-[22px] leading-none font-semibold tabular-nums">
+                <motion.span key="digit" initial={{ opacity: 0, transform: "translateY(6px) scale(1)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} exit={{ opacity: 0, transform: "translateY(0px) scale(0.4)" }} transition={fadeFast} className="text-[22px] leading-none font-semibold tabular-nums">
                   {value[i]}
                 </motion.span>
               ) : filled ? (
-                <motion.span key="dot" initial={{ opacity: 0, scale: 0.3 }} animate={{ opacity: 1, scale: 1 }} transition={popSpring} className="size-3 rounded-full bg-foreground" />
+                <motion.span key="dot" initial={{ opacity: 0, transform: "scale(0.3)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} className="size-3 rounded-full bg-foreground" />
               ) : null}
             </AnimatePresence>
           </span>
@@ -282,9 +282,9 @@ export function PinFlow({
       <AnimatePresence mode="popLayout" initial={false} custom={index}>
         <motion.div
           key={step.key}
-          initial={{ opacity: 0, x: 28 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -28 }}
+          initial={{ opacity: 0, transform: "translateX(28px)" }}
+          animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
+          exit={{ opacity: 0, transform: "translateX(-28px)" }}
           transition={spring}
           className="flex w-full flex-col items-center gap-4"
         >
@@ -482,8 +482,8 @@ function SheetFoot({ children }: { children: ReactNode }) {
 function DoneFace({ title, text, extra, onClose }: { title: string; text?: string; extra?: string | null; onClose: () => void }) {
   const { t } = useI18n();
   return (
-    <motion.div key="done" role="status" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="flex flex-col items-center gap-4 px-6 pt-3 pb-7 text-center">
-      <motion.span initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ ...popSpring, delay: 0.05 }} className="metal grid size-16 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
+    <motion.div key="done" role="status" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="flex flex-col items-center gap-4 px-6 pt-3 pb-7 text-center">
+      <motion.span initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} transition={{ ...popSpring, delay: 0.05 }} className="metal grid size-16 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
         <Check size={28} strokeWidth={2.2} />
       </motion.span>
       <div>
@@ -682,7 +682,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
   return (
     <AnimatePresence mode="wait" initial={false}>
       {step === "reason" && (
-        <motion.div key="reason" initial={{ opacity: 0, x: -16 * s }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 * s }} transition={spring} className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+        <motion.div key="reason" initial={{ opacity: 0, transform: `translateX(${-16 * s}px)` }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: `translateX(${-16 * s}px)` }} transition={spring} className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
           <p className="text-[14px] leading-relaxed text-muted-foreground">{chat.kind === "direct" ? t("info.report.introContact", { name: first }) : t("info.report.introGroup")}</p>
           <ul role="list" aria-label={t("info.report.reasonLabel")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
             {REASONS.map((r) => (
@@ -714,7 +714,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
         </motion.div>
       )}
       {step === "details" && picked && (
-        <motion.div key="details" initial={{ opacity: 0, x: 16 * s }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 16 * s }} transition={spring} className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+        <motion.div key="details" initial={{ opacity: 0, transform: `translateX(${16 * s}px)` }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: `translateX(${16 * s}px)` }} transition={spring} className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
           <div className="glass flex items-center gap-3.5 rounded-[20px] px-4 py-3">
             <span className="danger-tile grid size-9 shrink-0 place-items-center rounded-[11px]">
               <picked.icon size={18} strokeWidth={1.8} />
@@ -933,7 +933,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
             the empty card takes the list's place. */}
         <AnimatePresence initial={false} mode="popLayout">
         {lines.length === 0 ? (
-          <motion.div key="empty" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={spring} className="glass flex flex-col items-center gap-2 rounded-[20px] px-6 py-8 text-center">
+          <motion.div key="empty" initial={{ opacity: 0, transform: "scale(0.97)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.97)" }} transition={spring} className="glass flex flex-col items-center gap-2 rounded-[20px] px-6 py-8 text-center">
             <span className="grid size-12 place-items-center rounded-[16px] bg-foreground/[0.06] text-muted-foreground">
               <FileText size={22} strokeWidth={1.6} />
             </span>

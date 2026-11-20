@@ -515,8 +515,8 @@ function Celebration({ onDone }: { onDone: () => void }) {
     >
       <motion.div
         className="glass flex w-full max-w-[340px] flex-col items-center gap-5 rounded-[28px] p-7 text-center"
-        initial={reduce ? false : { scale: 0.94, y: 12 }}
-        animate={{ scale: 1, y: 0 }}
+        initial={reduce ? false : { transform: "translateY(12px) scale(0.94)" }}
+        animate={{ transform: "translateY(0px) scale(1)" }}
         transition={reduce ? { duration: 0 } : spring}
       >
         <Seal reduce={reduce} />
@@ -525,8 +525,8 @@ function Celebration({ onDone }: { onDone: () => void }) {
         <motion.div
           aria-hidden
           className="relative h-[120px] w-full overflow-hidden rounded-[18px] bg-foreground/[0.05]"
-          initial={reduce ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduce ? false : { opacity: 0, transform: "translateY(10px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
           transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.7, ease }}
         >
           <motion.span
@@ -539,8 +539,8 @@ function Celebration({ onDone }: { onDone: () => void }) {
           <motion.span
             data-chat-bubble="plain"
             className="absolute start-4 top-4 inline-flex h-7 items-center rounded-[14px] rounded-ss-[6px] bg-background/90 px-3 text-[13px] text-foreground shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
-            initial={reduce ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
             transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : 1.05, ease }}
           >
             {t("settings.plus.previewIn")}
@@ -548,8 +548,8 @@ function Celebration({ onDone }: { onDone: () => void }) {
           <motion.span
             data-chat-bubble="plain"
             className="absolute end-4 bottom-4 inline-flex h-7 items-center rounded-[14px] rounded-se-[6px] bg-(--bubble-out) px-3 text-[13px] text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
-            initial={reduce ? false : { opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={reduce ? false : { opacity: 0, transform: "scale(0.9)" }}
+            animate={{ opacity: 1, transform: "scale(1)" }}
             transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 1.25, ease }}
           >
             {t("settings.plus.previewOut")}
@@ -560,16 +560,16 @@ function Celebration({ onDone }: { onDone: () => void }) {
           <motion.h2
             id="plus-welcome"
             className="text-[22px] font-bold tracking-[-0.02em]"
-            initial={reduce ? false : { opacity: 0, y: 8, filter: "blur(6px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            initial={reduce ? false : { opacity: 0, transform: "translateY(8px)", filter: "blur(6px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)", transitionEnd: { transform: "none" } }}
             transition={{ duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.95, ease }}
           >
             {t("settings.plus.celebrateTitle")}
           </motion.h2>
           <motion.p
             className="text-[14.5px] leading-relaxed text-muted-foreground"
-            initial={reduce ? false : { opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
             transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : 1.1, ease }}
           >
             {t("settings.plus.celebrateBody")}
@@ -577,8 +577,8 @@ function Celebration({ onDone }: { onDone: () => void }) {
         </div>
         <motion.div
           className="w-full"
-          initial={reduce ? false : { opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
           transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 1.4, ease }}
         >
           <Button autoFocus className="w-full" onClick={onDone}>{t("settings.plus.done")}</Button>
@@ -597,8 +597,8 @@ function Seal({ reduce }: { reduce: boolean }) {
         <motion.span
           aria-hidden
           className="absolute inset-0 rounded-full bg-[color-mix(in_oklab,var(--metal-top)_32%,transparent)]"
-          initial={{ scale: 0.6, opacity: 0.8 }}
-          animate={{ scale: 1.9, opacity: 0 }}
+          initial={{ transform: "scale(0.6)", opacity: 0.8 }}
+          animate={{ transform: "scale(1.9)", opacity: 0 }}
           transition={{ duration: 1.2, delay: 0.35, ease }}
         />
       )}
@@ -622,8 +622,8 @@ function Seal({ reduce }: { reduce: boolean }) {
           <motion.span
             aria-hidden
             className="absolute inset-y-0 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/45 to-transparent"
-            initial={{ x: "-120%" }}
-            animate={{ x: "240%" }}
+            initial={{ transform: "translateX(-120%)" }}
+            animate={{ transform: "translateX(240%)" }}
             transition={{ duration: 0.85, delay: 0.55, ease: "easeInOut" }}
           />
         )}

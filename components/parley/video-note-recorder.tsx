@@ -498,9 +498,9 @@ export function VideoNoteStage({
       <span aria-hidden className="pointer-events-auto absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_42%,rgb(28_25_21/0.66),rgb(12_11_9/0.86))] backdrop-blur-[18px] backdrop-saturate-[1.1]" />
       <motion.div
         className="relative size-[min(76vw,340px,50vh)] shrink-0"
-        initial={still ? false : { scale: 0.86, y: 24 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={still ? undefined : { scale: 0.92, y: 12, transition: fadeFast }}
+        initial={still ? false : { transform: "translateY(24px) scale(0.86)" }}
+        animate={{ transform: "translateY(0px) scale(1)" }}
+        exit={still ? undefined : { transform: "translateY(12px) scale(0.92)", transition: fadeFast }}
         transition={spring}
       >
         {/* A soft light under the circle, so it sits on the dimmed chat rather than in a hole. */}
@@ -556,9 +556,9 @@ export function VideoNoteStage({
               aria-label={t("thread.videoNote.flip")}
               title={t("thread.videoNote.flip")}
               data-note-flip
-              initial={{ opacity: 0, scale: 0.7 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.7 }}
+              initial={{ opacity: 0, transform: "scale(0.7)" }}
+              animate={{ opacity: 1, transform: "scale(1)" }}
+              exit={{ opacity: 0, transform: "scale(0.7)" }}
               transition={spring}
               className="glass-dark focus-light hit-area relative grid size-11 place-items-center rounded-full transition-transform active:scale-[0.92]"
             >
@@ -647,9 +647,9 @@ export function RecordFace({ mode }: { mode: RecordMode }) {
       <motion.span
         key={mode}
         className="grid place-items-center"
-        initial={{ opacity: 0, scale: 0.5, rotate: mode === "video" ? -90 : 90 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        exit={{ opacity: 0, scale: 0.5, rotate: mode === "video" ? 90 : -90 }}
+        initial={{ opacity: 0, transform: `scale(0.5) rotate(${mode === "video" ? -90 : 90}deg)` }}
+        animate={{ opacity: 1, transform: "scale(1) rotate(0deg)" }}
+        exit={{ opacity: 0, transform: `scale(0.5) rotate(${mode === "video" ? 90 : -90}deg)` }}
         transition={spring}
       >
         {mode === "video" ? <VideoNoteIcon size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}

@@ -2571,7 +2571,7 @@ function TickButton({ idle, done, busy: busyLabel, icon: Icon, run, className, h
       }}
       className={cn("min-w-[10.5rem] justify-center gap-2", className)}
     >
-      <motion.span key={look} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={spring} className="inline-flex">
+      <motion.span key={look} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} className="inline-flex">
         {ticked ? <Check size={16} strokeWidth={2.2} aria-hidden /> : working ? <Spinner size={15} /> : <Icon size={16} strokeWidth={1.9} aria-hidden />}
       </motion.span>
       <span>{ticked ? done : working ? busyLabel : idle}</span>

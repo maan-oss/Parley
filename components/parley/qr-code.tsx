@@ -68,7 +68,7 @@ function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
       inert={k !== tab || undefined}
       className={cn("col-start-1 row-start-1 flex min-w-0 flex-col", k !== tab && "pointer-events-none")}
       initial={false}
-      animate={{ opacity: k === tab ? 1 : 0, x: still ? 0 : side(k) }}
+      animate={{ opacity: k === tab ? 1 : 0, transform: `translateX(${still ? 0 : side(k)}px)` }}
       transition={{ type: "spring", visualDuration: 0.24, bounce: 0 }}
     >
       {body}

@@ -117,9 +117,9 @@ export function SelectBar(props: SelectProps) {
     <motion.div
       role="toolbar"
       aria-label={t("chats.select.bar")}
-      initial={{ opacity: 0, y: 96 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 96 }}
+      initial={{ opacity: 0, transform: "translateY(96px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+      exit={{ opacity: 0, transform: "translateY(96px)" }}
       transition={spring}
       className="glass-strong absolute inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+10px)] z-30 mx-auto grid max-w-[400px] grid-cols-5 gap-0.5 rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]"
     >

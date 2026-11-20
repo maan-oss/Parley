@@ -325,7 +325,7 @@ export function LinkWithCode({ initialToken, onSignedIn, onBack }: { initialToke
 
       <AnimatePresence initial={false} mode="wait">
         {scanning ? (
-          <motion.div key="scan" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} transition={spring} className="flex flex-col gap-3">
+          <motion.div key="scan" initial={{ opacity: 0, transform: "scale(0.97)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.97)" }} transition={spring} className="flex flex-col gap-3">
             <QrScanner
               onFound={onScanned}
               onClose={(problem) => {

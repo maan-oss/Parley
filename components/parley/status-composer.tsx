@@ -192,7 +192,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
     <>
       <button type="button" onClick={() => setOpen("who")} aria-label={t("status.compose.audience", { audience: who })} data-audience={choice.circle} className={cn(chip, "shrink justify-start", close ? "ps-1.5 pe-2.5" : "ps-3 pe-2.5")}>
         <AnimatePresence initial={false} mode="popLayout">
-          <motion.span key={choice.circle} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid shrink-0 place-items-center">
+          <motion.span key={choice.circle} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.6)" }} transition={spring} className="grid shrink-0 place-items-center">
             {close ? <CloseMark size={22} /> : <Lock size={13} strokeWidth={2} className="opacity-80" />}
           </motion.span>
         </AnimatePresence>
@@ -208,9 +208,9 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             onClick={() => setOpen("when")}
             aria-label={t("status.schedule.button")}
             title={t("status.schedule.button")}
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, transform: "scale(0.9)" }}
+            animate={{ opacity: 1, transform: "scale(1)" }}
+            exit={{ opacity: 0, transform: "scale(0.9)" }}
             transition={spring}
             className={cn(chip, "w-10 shrink-0 justify-center")}
             data-schedule-button
@@ -218,7 +218,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
             <CalendarClock size={16} strokeWidth={1.9} />
           </motion.button>
         ) : (
-          <motion.span key="later" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={spring} className={cn(chip, "gap-0 p-0")} data-scheduled-at={choice.at}>
+          <motion.span key="later" initial={{ opacity: 0, transform: "scale(0.9)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.9)" }} transition={spring} className={cn(chip, "gap-0 p-0")} data-scheduled-at={choice.at}>
             <button type="button" onClick={() => setOpen("when")} aria-label={t("status.schedule.set", { when: when(choice.at) })} className="hit-area relative inline-flex h-10 min-w-0 items-center gap-1.5 rounded-full ps-2.5 pe-1">
               <CalendarClock size={14} strokeWidth={2} className="shrink-0" />
               <span suppressHydrationWarning className="truncate tabular-nums">
@@ -506,7 +506,7 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
       className={cn("grid size-13 shrink-0 place-items-center rounded-full focus-light disabled:cursor-not-allowed", light ? "metal-ink" : "metal-bright")}
     >
       <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="grid place-items-center">
+        <motion.span key={later ? "later" : icon ? "icon" : "send"} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.6)" }} transition={spring} className="grid place-items-center">
           {mark ?? <Send size={22} strokeWidth={2} className="rtl:-scale-x-100" />}
         </motion.span>
       </AnimatePresence>
@@ -787,9 +787,9 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
                 <motion.div
                   key="colours"
                   className="absolute end-full top-0 z-30 me-3 origin-top-right rtl:origin-top-left"
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.94, transition: fadeFast }}
+                  initial={{ opacity: 0, transform: "scale(0.9)" }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
+                  exit={{ opacity: 0, transform: "scale(0.94)", transition: fadeFast }}
                   transition={spring}
                 >
                   <ColourPopover
@@ -856,7 +856,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         />
         <AnimatePresence>
           {preview && (
-            <motion.div key={preview.url} className="mt-5 w-full max-w-[320px]" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 6 }} transition={spring} onClick={(e) => e.stopPropagation()}>
+            <motion.div key={preview.url} className="mt-5 w-full max-w-[320px]" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={spring} onClick={(e) => e.stopPropagation()}>
               <StatusLinkCard preview={preview} light={light} onRemove={() => setCard((c) => (c ? { ...c, off: true } : c))} />
             </motion.div>
           )}
@@ -866,9 +866,9 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
             <motion.span
               key={flash}
               aria-live="polite"
-              initial={{ opacity: 0, y: 6, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -4 }}
+              initial={{ opacity: 0, transform: "translateY(6px) scale(0.94)" }}
+              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
               transition={spring}
               className={cn("pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[12.5px] font-semibold", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
             >
@@ -980,7 +980,7 @@ function Sharing({ sentKey, onClose }: { sentKey: Id; onClose: () => void }) {
   if (!item) return null;
   if (item.error) {
     return (
-      <motion.div role="alert" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="glass-dark flex flex-col gap-4 rounded-[24px] p-4 text-white">
+      <motion.div role="alert" initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="glass-dark flex flex-col gap-4 rounded-[24px] p-4 text-white">
         <div>
           <p className="text-[15px] font-semibold">{t("status.compose.failed")}</p>
           <p className="mt-1 text-[13px] leading-snug text-white/75">{errorText(item.error)}</p>
@@ -997,7 +997,7 @@ function Sharing({ sentKey, onClose }: { sentKey: Id; onClose: () => void }) {
     );
   }
   return (
-    <motion.div role="status" aria-live="polite" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} className="glass-dark flex flex-col gap-3 rounded-[24px] px-5 py-4 text-white">
+    <motion.div role="status" aria-live="polite" initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="glass-dark flex flex-col gap-3 rounded-[24px] px-5 py-4 text-white">
       <p className="text-[14.5px] font-semibold">{t("status.compose.sharing")}</p>
       <div role="progressbar" aria-label={t("status.compose.sharing")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(item.progress * 100)} className="h-1.5 overflow-hidden rounded-full bg-white/20">
         <span className="block h-full origin-left rounded-full bg-white transition-transform duration-300 rtl:origin-right" style={{ transform: `scaleX(${item.progress})` }} />
@@ -1085,9 +1085,9 @@ export function PhotoComposer({ file, onClose, onPosted, reshare, caption: start
                   key="add"
                   type="button"
                   onClick={() => setMusicOpen(true)}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, transform: "scale(0.9)" }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
+                  exit={{ opacity: 0, transform: "scale(0.9)" }}
                   transition={spring}
                   className="glass-dark inline-flex h-9 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-black/50 active:scale-[0.96]"
                 >
@@ -1227,7 +1227,7 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
       <div className="relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))] text-white">
         {picker.open && <div className="absolute inset-x-3 bottom-full mb-2">{picker.list}</div>}
         {tooLong ? (
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={spring} role="alert" className="glass-dark mx-1 flex flex-col items-center gap-3 rounded-[24px] px-5 py-5 text-center">
+          <motion.div initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} role="alert" className="glass-dark mx-1 flex flex-col items-center gap-3 rounded-[24px] px-5 py-5 text-center">
             <span className="grid size-11 place-items-center rounded-full bg-white/12">
               <Clock3 size={22} strokeWidth={1.8} />
             </span>

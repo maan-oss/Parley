@@ -255,18 +255,18 @@ function ArchiveViewer({
       <motion.div
         className="relative flex h-dvh w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         style={{ background }}
-        initial={{ opacity: 0, y: 28, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 18, scale: 0.98 }}
+        initial={{ opacity: 0, transform: "translateY(28px) scale(0.98)" }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+        exit={{ opacity: 0, transform: "translateY(18px) scale(0.98)" }}
         transition={spring}
       >
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div
             key={u.id}
             className="absolute inset-0"
-            initial={{ opacity: 0, x: step * (dir === "rtl" ? -36 : 36) }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: step * (dir === "rtl" ? 36 : -36), transition: fadeFast }}
+            initial={{ opacity: 0, transform: `translateX(${step * (dir === "rtl" ? -36 : 36)}px)` }}
+            animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: `translateX(${step * (dir === "rtl" ? 36 : -36)}px)`, transition: fadeFast }}
             transition={spring}
           >
             <ArchivedBody update={u} />

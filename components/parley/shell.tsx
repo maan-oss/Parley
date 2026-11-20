@@ -124,6 +124,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   // The palette's code comes once the app has settled, and is drawn from its first opening on.
   const paletteSeen = useLatch(paletteOpen);
   useEffect(() => whenIdle(loadPalette, 3000), []);
+  // The tabs' screens are ready before their first tap: their code is in and set up once Parley has settled, one at a time
+  // and never during a touch or a move (lazy.tsx), so the first visit to a tab answers as quickly as the second.
+  useEffect(() => {
+    const stops = [() => import("./updates"), () => import("./calls"), () => import("./people"), () => import("./settings")].map((load, i) => whenIdle(load, 3500 + i * 400));
+    return () => stops.forEach((stop) => stop());
+  }, []);
   // A new account goes through the first-run setup before anything else. Calls still get through. Drawn from this device's
   // copy, the app waits for the server's word first: the copy may predate the setup being finished or skipped.
   const fullScreen = pathname.startsWith("/call/") || pathname.startsWith("/group-call/") || pathname.startsWith("/call-room/") || pathname === "/setup";
@@ -218,7 +224,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             {children}
           </main>
         </div>
-        <AnimatePresence>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
+        {/* The bar is simply there when Parley opens (it rises in only when coming back from a chat or a selection). */}
+        <AnimatePresence initial={false}>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
         {paletteSeen && <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />}
         <Toasts />
         <Bump />
@@ -413,9 +420,9 @@ function ConnectionBar() {
                   <motion.span
                     key="count"
                     data-waiting-label
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.85 }}
+                    initial={{ opacity: 0, transform: "scale(0.85)" }}
+                    animate={{ opacity: 1, transform: "scale(1)" }}
+                    exit={{ opacity: 0, transform: "scale(0.85)" }}
                     transition={spring}
                     className="flex items-center gap-0.5 rounded-full bg-foreground/[0.07] py-0.5 ps-2 pe-1 text-foreground/80 tabular-nums"
                   >
@@ -667,9 +674,12 @@ const RailView = memo(function RailView({
       pill.style.opacity = "1";
       pill.dataset.placed = "1";
     };
-    place(!first);
-    first = false;
-    const ro = new ResizeObserver(() => place(false));
+    // Placed from a ResizeObserver, whose first call comes once the page has been laid out and before it is painted: reading
+    // the tab's place then costs nothing, where reading it here would lay the whole page out early, on every tab change.
+    const ro = new ResizeObserver(() => {
+      place(!first);
+      first = false;
+    });
     ro.observe(nav);
     return () => ro.disconnect();
   }, [activeTab, railStill]);
@@ -911,9 +921,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     <motion.nav
       data-tab-bar
       aria-label={t("chats.nav.label")}
-      initial={{ y: 40, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      exit={{ y: 40, opacity: 0 }}
+      initial={{ transform: "translateY(40px)", opacity: 0 }}
+      animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
+      exit={{ transform: "translateY(40px)", opacity: 0 }}
       transition={spring}
       className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
     >

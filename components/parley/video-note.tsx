@@ -314,9 +314,9 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
                   <motion.span
                     key="mark"
                     aria-hidden
-                    initial={{ opacity: 0, scale: 0.7 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.7, transition: fadeFast }}
+                    initial={{ opacity: 0, transform: "scale(0.7)" }}
+                    animate={{ opacity: 1, transform: "scale(1)" }}
+                    exit={{ opacity: 0, transform: "scale(0.7)", transition: fadeFast }}
                     transition={spring}
                     className="absolute inset-0 grid place-items-center"
                   >
@@ -364,9 +364,9 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
             <motion.div
               key="speed"
               className="pointer-events-none absolute inset-x-0 top-[6%] z-[1] flex justify-center"
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4, transition: fadeFast }}
+              initial={{ opacity: 0, transform: "translateY(-4px)" }}
+              animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+              exit={{ opacity: 0, transform: "translateY(-4px)", transition: fadeFast }}
               transition={spring}
             >
               <button

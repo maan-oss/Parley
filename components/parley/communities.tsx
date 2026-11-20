@@ -345,7 +345,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
                 </Link>
               );
             return (
-              <motion.div key={c.id} initial={firstShow ? { opacity: 0, y: 10 } : false} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: stagger(i, 0.05) }}>
+              <motion.div key={c.id} initial={firstShow ? { opacity: 0, transform: "translateY(10px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i, 0.05) }}>
                 <Link
                   href={`/communities/${c.id}`}
                   onClick={(e) => {
@@ -813,7 +813,7 @@ function CommunityEvents({ community }: { community: Community }) {
           const month = monthOf.format(at);
           const where = chat.kind === "announcement" ? t("groups.community.announcementsShort") : chat.name;
           return (
-            <motion.li key={m.id} initial={firstShow ? { opacity: 0, y: 8 } : false} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: stagger(i, 0.04) }} className="group/row">
+            <motion.li key={m.id} initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i, 0.04) }} className="group/row">
               <button
                 type="button"
                 onClick={() => openAt(router, chat.id, m.id)}

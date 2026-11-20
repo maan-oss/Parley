@@ -84,7 +84,7 @@ export function ChannelPollView({ poll, canVote, staff, onVote }: { poll: Channe
                 >
                   <AnimatePresence initial={false}>
                     {voted && (
-                      <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                      <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
                         <Check size={12} strokeWidth={3} />
                       </motion.span>
                     )}

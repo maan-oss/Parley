@@ -1137,9 +1137,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             {picked ? (
               <motion.header
                 key="selecting"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                initial={{ opacity: 0, transform: "translateY(-10px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-10px)" }}
                 transition={spring}
                 className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
               >
@@ -1151,9 +1151,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             ) : (
               <motion.header
                 key="chat"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
+                initial={{ opacity: 0, transform: "translateY(-10px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-10px)" }}
                 transition={spring}
                 className="glass-strong relative flex items-center gap-0 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! ps-0.5 pe-0.5 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:gap-2 md:px-4 md:py-0"
               >
@@ -1189,9 +1189,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.span
                           key={activity ? activity.kind : "status"}
-                          initial={{ opacity: 0, y: 9 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -9 }}
+                          initial={{ opacity: 0, transform: "translateY(9px)" }}
+                          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                          exit={{ opacity: 0, transform: "translateY(-9px)" }}
                           transition={spring}
                           data-activity={activity?.kind}
                           className={cn("flex min-w-0 items-center gap-1.5", activity ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
@@ -1533,9 +1533,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               type="button"
               onClick={toBottom}
               aria-label={below ? `${t("thread.scrollDown")}. ${t("thread.newBelow", { count: below })}` : t("thread.scrollDown")}
-              initial={{ opacity: 0, scale: 0.6, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.6, y: 12 }}
+              initial={{ opacity: 0, transform: "translateY(12px) scale(0.6)" }}
+              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+              exit={{ opacity: 0, transform: "translateY(12px) scale(0.6)" }}
               transition={spring}
               className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-[0.96] md:end-6"
             >
@@ -2090,8 +2090,8 @@ function FocusLayer({
                   <motion.button
                     key={e}
                     type="button"
-                    initial={{ opacity: 0, y: 8, scale: 0.6 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ opacity: 0, transform: "translateY(8px) scale(0.6)" }}
+                    animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
                     transition={{ ...spring, delay: 0.02 + i * 0.025 }}
                     // A tap picks (or takes back) the reaction; the row closes a beat later, once the highlight has moved to it.
                     // The tap that ends a slide along the row has picked already.
@@ -2114,8 +2114,8 @@ function FocusLayer({
                 ))}
                 <motion.button
                   type="button"
-                  initial={{ opacity: 0, scale: 0.6 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, transform: "scale(0.6)" }}
+                  animate={{ opacity: 1, transform: "scale(1)" }}
                   transition={{ ...spring, delay: 0.17 }}
                   onClick={onMore}
                   aria-label={t("thread.react.more")}
@@ -2240,8 +2240,8 @@ function SelectionBar({
   return (
     <motion.div
       data-selection-bar
-      initial={{ y: 24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
+      initial={{ transform: "translateY(24px)", opacity: 0 }}
+      animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
       transition={spring}
       className="glass-strong flex items-stretch justify-around gap-1 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:pb-3"
     >
@@ -2326,7 +2326,7 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
                 <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", on ? "metal border-transparent" : "border-foreground/30")}>
                   <AnimatePresence initial={false}>
                     {on && (
-                      <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                      <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
                         <Check size={13} strokeWidth={2.8} />
                       </motion.span>
                     )}
@@ -2380,9 +2380,9 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
   return (
     <motion.div
       data-pinned-bar
-      initial={{ opacity: 0, y: -8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
+      initial={{ opacity: 0, transform: "translateY(-8px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+      exit={{ opacity: 0, transform: "translateY(-8px)" }}
       transition={spring}
       className="pointer-events-none flex w-full justify-end"
     >
@@ -2423,9 +2423,9 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                   <AnimatePresence initial={false} mode="popLayout">
                     <motion.span
                       key={current.id}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
+                      initial={{ opacity: 0, transform: "translateY(12px)" }}
+                      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                      exit={{ opacity: 0, transform: "translateY(-12px)" }}
                       transition={spring}
                       className="block"
                     >

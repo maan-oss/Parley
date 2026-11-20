@@ -17,7 +17,7 @@ function Count({ n }: { n: number }) {
   // The count moved on since the last render: say so, so the new number pops in (React's pattern for state from props).
   if (shown.n !== n) setShown({ n, changed: true });
   return (
-    <motion.span key={n} initial={shown.changed ? { scale: 0.7 } : false} animate={{ scale: 1 }} transition={popSpring} className="inline-block tabular-nums">
+    <motion.span key={n} initial={shown.changed ? { transform: "scale(0.7)" } : false} animate={{ transform: "scale(1)" }} transition={popSpring} className="inline-block tabular-nums">
       {n}
     </motion.span>
   );
@@ -89,7 +89,7 @@ export function PostCard({
     ...(mayChange && onDelete ? [{ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: onDelete }] : []),
   ];
   return (
-    <motion.article initial={fresh ? { opacity: 0, y: 8 } : false} animate={{ opacity: 1, y: 0 }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
+    <motion.article initial={fresh ? { opacity: 0, transform: "translateY(8px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fade} className="glass rounded-[22px] p-4 md:p-5">
       <header className="flex items-center gap-2.5">
         <ChannelAvatar name={name} hue={hue} size={30} />
         <span className="min-w-0 flex-1 truncate text-[14px] font-semibold" dir="auto">

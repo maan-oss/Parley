@@ -701,7 +701,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     >
       <AnimatePresence mode="wait" initial={false}>
         {mode === "recover" ? (
-          <motion.div key="recover" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-4 text-center">
+          <motion.div key="recover" initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={fadeFast} className="flex flex-col items-center gap-4 text-center">
             <Logo size={56} className="drop-shadow-[0_16px_22px_rgb(0_0_0/0.22)]" />
             <div>
               <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
@@ -710,7 +710,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         ) : intro || asked ? null : (
           // Over the app (adding an account) the mark and the name head sign in only; a create-account question is its own
           // heading under Back and the progress.
-          <motion.div key="brand" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
+          <motion.div key="brand" initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
             <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
             <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
           </motion.div>
@@ -1227,7 +1227,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
       />
       {error && (
         <div className="px-1 pt-1.5">
-          <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
+          <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, transform: "translateY(-3px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
             <CircleAlert size={14} className="mt-[2px] shrink-0" />
             {error}
           </motion.p>
@@ -1327,7 +1327,7 @@ function TextField({
           <div className="min-w-0 flex-1">
             <AnimatePresence initial={false} mode="wait">
               {error ? (
-                <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, y: -3 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
+                <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, transform: "translateY(-3px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
                   <CircleAlert size={14} className="mt-[2px] shrink-0" />
                   {error}
                 </motion.p>

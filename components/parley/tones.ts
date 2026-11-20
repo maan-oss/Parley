@@ -23,8 +23,26 @@ function context(): AudioContext | null {
 
 // Browsers only start sound after someone has tapped or typed on the page. The first tap or key press
 // wakes the audio, so a message arriving later can play its tone. Returns a cleanup function.
+// Making the audio costs the page a moment (on some computers a long one: it opens the sound device), so where the browser
+// remembers that the page was tapped (Chrome, Edge, Firefox), it is made once the first tap has been answered, at the next
+// quiet moment, rather than inside it. Safari, and every browser on an iPhone, wants it during the tap itself.
+const LATER = typeof navigator !== "undefined" && !(/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
+
 export function primeAudio(): () => void {
+  let waiting = false;
   const wake = () => {
+    if (!ctx && LATER) {
+      if (waiting) return;
+      waiting = true;
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+      const make = () => {
+        waiting = false;
+        context();
+      };
+      if (w.requestIdleCallback) w.requestIdleCallback(make, { timeout: 3000 });
+      else window.setTimeout(make, 800);
+      return;
+    }
     const c = context();
     if (c && c.state === "suspended") void c.resume().catch(() => {});
   };

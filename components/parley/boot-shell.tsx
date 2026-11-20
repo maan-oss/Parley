@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Logo, Spinner } from "./ui";
 import { useI18n } from "./i18n";
 
@@ -8,8 +8,18 @@ import { useI18n } from "./i18n";
 // lib/device-store.ts) between the page's first paint and its code starting, and, when the device has no copy to draw from,
 // while the state is fetched. Most opens draw the chats in the very next frame, so the mark only fades in after a beat;
 // a slow phone shows it, as a native app shows its splash. Without a copy and without a network, it says what it waits for.
+// Whether the splash was on screen before the chats took over (the page came without the state), so the hand-over can be a
+// quick fade, as a phone's own launch screen gives way to the app, rather than a cut.
+let shown = false;
+export function bootWasShown(): boolean {
+  return shown;
+}
+
 export function BootShell({ waiting }: { waiting: boolean }) {
   const { t } = useI18n();
+  useLayoutEffect(() => {
+    shown = true;
+  }, []);
   const [offline, setOffline] = useState(false);
   useEffect(() => {
     if (!waiting) return;

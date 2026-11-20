@@ -97,9 +97,9 @@ export function BumpSheet() {
             aria-label={t("settings.bump.title")}
             tabIndex={-1}
             className="app-canvas relative flex h-dvh w-full flex-col overflow-hidden pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] outline-none md:h-[min(780px,calc(100dvh-48px))] md:max-w-[420px] md:rounded-[30px] md:pt-0 md:pb-0"
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%", transition: settleSpring }}
+            initial={{ transform: "translateY(100%)" }}
+            animate={{ transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ transform: "translateY(100%)", transition: settleSpring }}
             transition={sheetSpring}
           >
             {/* The screens cross-fade on top of each other, so a match starts the moment the phones meet, with nothing blank. */}
@@ -147,8 +147,8 @@ function Rise({ delay = 0, className, children }: { delay?: number; className?: 
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 14, filter: "blur(10px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduce ? false : { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)", transitionEnd: { transform: "none" } }}
       transition={{ duration: 0.6, ease: EASE, delay }}
     >
       {children}
@@ -166,8 +166,8 @@ function Rings({ reduce }: { reduce: boolean | null }) {
           key={i}
           className="absolute top-1/2 left-1/2 size-[140cqmax] rounded-full border border-foreground/25"
           style={{ marginLeft: "-70cqmax", marginTop: "-70cqmax" }}
-          initial={{ scale: 0.05, opacity: 0 }}
-          animate={{ scale: [0.05, 1], opacity: [0.7, 0] }}
+          initial={{ transform: "scale(0.05)", opacity: 0 }}
+          animate={{ transform: ["scale(0.05)", "scale(1)"], opacity: [0.7, 0] }}
           transition={{ duration: 3.6, delay: i * 1.2, repeat: Infinity, ease: "easeOut" }}
         />
       ))}
@@ -185,10 +185,10 @@ function Listening({ me }: { me: User }) {
       <Rise className="relative z-10">
         <h2 className="max-w-[18ch] text-[28px] leading-[1.15] font-bold tracking-[-0.02em]">{t("settings.bump.listenTitle")}</h2>
       </Rise>
-      <motion.div className="relative z-10" initial={reduce ? false : { opacity: 0, scale: 0.86 }} animate={{ opacity: 1, scale: 1 }} transition={glide}>
+      <motion.div className="relative z-10" initial={reduce ? false : { opacity: 0, transform: "scale(0.86)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={glide}>
         <motion.div
           className="rounded-full ring-[6px] ring-background"
-          animate={reduce ? undefined : { scale: [1, 1.035, 1] }}
+          animate={reduce ? undefined : { transform: ["scale(1)", "scale(1.035)", "scale(1)"] }}
           transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
         >
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={112} />
@@ -292,8 +292,8 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
             aria-hidden
             className="pointer-events-none absolute top-1/2 left-1/2 size-[140cqmax] rounded-full border-2 border-foreground/35"
             style={{ marginLeft: "-70cqmax", marginTop: "-70cqmax" }}
-            initial={{ scale: 0.15, opacity: 0.9 }}
-            animate={{ scale: 1.05, opacity: 0 }}
+            initial={{ transform: "scale(0.15)", opacity: 0.9 }}
+            animate={{ transform: "scale(1.05)", opacity: 0 }}
             transition={{ duration: 1.1, delay: i * 0.14, ease: EASE }}
           />
         ))}
@@ -355,8 +355,8 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
       {revealed && (
         <motion.div
           className="glass absolute inset-x-4 bottom-4 flex flex-col items-center gap-1 rounded-[30px] p-2.5"
-          initial={reduce ? false : { y: 110, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
+          initial={reduce ? false : { transform: "translateY(110px)", opacity: 0 }}
+          animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
           transition={{ ...glide, delay: 0.28 }}
         >
           <Button className="h-[52px] w-full" onClick={onSave}>
@@ -385,16 +385,16 @@ function Saved({ person }: { person: User }) {
       <PosterReveal person={person} w={box.w} h={box.h} open instant reduce={reduce} />
       <motion.div
         className="relative z-10 rounded-full ring-[5px] ring-white/80 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)]"
-        initial={reduce ? false : { scale: 0.86, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
+        initial={reduce ? false : { transform: "scale(0.86)", opacity: 0 }}
+        animate={{ transform: "scale(1)", opacity: 1 }}
         transition={glide}
       >
         {!reduce && (
           <motion.span
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-full border-2 border-white/70"
-            initial={{ scale: 1, opacity: 0.9 }}
-            animate={{ scale: 2.6, opacity: 0 }}
+            initial={{ transform: "scale(1)", opacity: 0.9 }}
+            animate={{ transform: "scale(2.6)", opacity: 0 }}
             transition={{ duration: 1.1, ease: EASE, delay: 0.05 }}
           />
         )}
@@ -402,8 +402,8 @@ function Saved({ person }: { person: User }) {
         <motion.span
           aria-hidden
           className="metal absolute right-0 bottom-0 grid size-11 place-items-center rounded-full ring-[4px] ring-background"
-          initial={reduce ? false : { scale: 0 }}
-          animate={{ scale: 1 }}
+          initial={reduce ? false : { transform: "scale(0)" }}
+          animate={{ transform: "scale(1)" }}
           transition={{ type: "spring", stiffness: 600, damping: 22, mass: 0.6, delay: 0.22 }}
         >
           <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
@@ -427,8 +427,8 @@ function Stopped({ line, action }: { line: string; action: ReactNode }) {
     <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-8 px-6 text-center">
       <motion.span
         aria-hidden
-        initial={reduce ? false : { scale: 0.7, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
+        initial={reduce ? false : { transform: "scale(0.7)", opacity: 0 }}
+        animate={{ transform: "scale(1)", opacity: 1 }}
         transition={glide}
         className="glass grid size-[104px] place-items-center rounded-full text-muted-foreground"
       >

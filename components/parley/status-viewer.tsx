@@ -720,8 +720,8 @@ function Story({
       <motion.div
         key={current.userId}
         className="absolute inset-0"
-        initial={slide ? { y: slide * 72, opacity: 0.25 } : false}
-        animate={{ y: 0, opacity: 1 }}
+        initial={slide ? { transform: `translateY(${slide * 72}px)`, opacity: 0.25 } : false}
+        animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
         transition={reduce ? { duration: 0 } : spring}
       >
         {/* The update itself. */}
@@ -740,9 +740,9 @@ function Story({
               <motion.div
                 key={current.id}
                 className="flex w-full flex-col items-center"
-                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -8, filter: "blur(6px)" }}
+                initial={{ opacity: 0, transform: "translateY(12px)", filter: "blur(6px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-8px)", filter: "blur(6px)" }}
                 transition={reduce ? { duration: 0 } : fadeSlow}
               >
                 {current.body && <StatusWords status={current} box={textBox(card.w, room ? room.h : card.h - 224)} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
@@ -843,7 +843,7 @@ function Story({
 
         {/* The top: a segment for each of the person's updates, then who and when, and the controls. */}
         <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-x-0 top-0 z-10">
-          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? -8 : 0 }} transition={fade} className="pointer-events-auto">
+          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, transform: `translateY(${chromeHidden ? -8 : 0}px)` }} transition={fade} className="pointer-events-auto">
             <div className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
               {group.map((id, i) => (
                 <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")} data-segment-close={present.get(id)?.audience === "close" ? "" : undefined}>
@@ -873,7 +873,7 @@ function Story({
                   )}
                   <AnimatePresence>
                     {stopped && (
-                      <motion.span key="paused" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} className="shrink-0 rounded-full bg-current/15 px-1.5 text-[11px] font-medium">
+                      <motion.span key="paused" initial={{ opacity: 0, transform: "scale(0.9)" }} animate={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(0.9)" }} className="shrink-0 rounded-full bg-current/15 px-1.5 text-[11px] font-medium">
                         {t("status.story.paused")}
                       </motion.span>
                     )}
@@ -957,7 +957,7 @@ function Story({
 
         {/* The foot: who has seen your own update, or the reply bar under someone else's. */}
         <motion.div style={{ opacity: chrome }} className="absolute inset-x-0 bottom-0 z-10">
-          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, y: chromeHidden ? 10 : 0 }} transition={fade}>
+          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, transform: `translateY(${chromeHidden ? 10 : 0}px)` }} transition={fade}>
             {own ? (
               <div className="flex justify-center px-3 pb-[max(16px,env(safe-area-inset-bottom))]">
                 <button
@@ -1008,7 +1008,7 @@ function Story({
                 )}
                 <AnimatePresence>
                   {moreOpen && (
-                    <motion.div key="more" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={spring}>
+                    <motion.div key="more" initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(8px)" }} transition={spring}>
                       <EmojiPanel onPick={react} />
                     </motion.div>
                   )}
@@ -1017,9 +1017,9 @@ function Story({
                       key="quick"
                       role="group"
                       aria-label={t("status.story.quick")}
-                      initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                      initial={{ opacity: 0, transform: "translateY(12px) scale(0.96)" }}
+                      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+                      exit={{ opacity: 0, transform: "translateY(8px) scale(0.97)" }}
                       transition={spring}
                       className="glass-dark mx-auto flex items-center gap-0.5 rounded-full p-1.5"
                     >
@@ -1029,8 +1029,8 @@ function Story({
                           type="button"
                           aria-label={t("status.story.reactWith", { emoji })}
                           aria-pressed={current.myReaction === emoji}
-                          initial={{ opacity: 0, y: 8, scale: 0.6 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          initial={{ opacity: 0, transform: "translateY(8px) scale(0.6)" }}
+                          animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
                           transition={{ ...spring, delay: 0.02 * i }}
                           onClick={() => react(emoji)}
                           className={cn(
@@ -1094,7 +1094,7 @@ function Story({
                         type="submit"
                         aria-label={t("status.story.sendReply")}
                         disabled={!reply.trim()}
-                        animate={{ scale: reply.trim() ? 1 : 0.92, opacity: reply.trim() ? 1 : 0.55 }}
+                        animate={{ transform: `scale(${reply.trim() ? 1 : 0.92})`, opacity: reply.trim() ? 1 : 0.55 }}
                         transition={spring}
                         className="metal-bright grid size-10 shrink-0 place-items-center rounded-full"
                       >
@@ -1277,8 +1277,8 @@ function ViewersSheet({ open, onClose, status }: { open: boolean; onClose: () =>
               return (
                 <motion.li
                   key={v.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, transform: "translateY(6px)" }}
+                  animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                   transition={{ ...spring, delay: 0.04 + Math.min(i, 12) * 0.035 }}
                   className="flex items-center gap-3.5 rounded-2xl px-2 py-2.5"
                 >
@@ -1295,8 +1295,8 @@ function ViewersSheet({ open, onClose, status }: { open: boolean; onClose: () =>
                       role="img"
                       aria-label={t("status.viewers.reacted", { emoji: r.emoji })}
                       title={t("status.viewers.reacted", { emoji: r.emoji })}
-                      initial={{ scale: 0.4, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
+                      initial={{ transform: "scale(0.4)", opacity: 0 }}
+                      animate={{ transform: "scale(1)", opacity: 1 }}
                       transition={{ ...spring, delay: 0.12 + Math.min(i, 12) * 0.035 }}
                       className="glass grid size-10 shrink-0 place-items-center rounded-full text-[20px] leading-none"
                     >

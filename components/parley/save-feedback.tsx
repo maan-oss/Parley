@@ -52,8 +52,8 @@ export function SaveGlyph({ state, icon, iconSize = 20, size = 40, className }: 
   return (
     <motion.span
       key={state.phase}
-      initial={reduce || state.phase === "idle" ? false : { opacity: 0, scale: 0.4 }}
-      animate={{ opacity: 1, scale: 1 }}
+      initial={reduce || state.phase === "idle" ? false : { opacity: 0, transform: "scale(0.4)" }}
+      animate={{ opacity: 1, transform: "scale(1)" }}
       transition={reduce ? { duration: 0 } : popSpring}
       className="inline-flex"
     >

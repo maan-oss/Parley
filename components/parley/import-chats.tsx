@@ -125,13 +125,13 @@ function SourceMark({ source, size = "md", pulse = false }: { source: ImportSour
         <motion.span
           aria-hidden
           className={cn("absolute inset-0 rounded-[20px]", s.tile)}
-          animate={reduce ? undefined : { scale: [1, 1.22], opacity: [0.45, 0] }}
+          animate={reduce ? undefined : { transform: ["scale(1)", "scale(1.22)"], opacity: [0.45, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
         />
       )}
       <motion.span
-        initial={reduce ? false : { scale: 0.5, rotate: -10 }}
-        animate={{ scale: 1, rotate: 0 }}
+        initial={reduce ? false : { transform: "scale(0.5) rotate(-10deg)" }}
+        animate={{ transform: "scale(1) rotate(0deg)" }}
         transition={reduce ? { duration: 0 } : popSpring}
         className={cn("relative grid place-items-center rounded-[20px] text-white shadow-[0_14px_26px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]", s.tile, size === "lg" ? "size-20" : "size-14")}
       >
@@ -184,9 +184,9 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={phase === "reading" || phase === "saving" ? "work" : phase}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4, transition: fadeFast }}
+            initial={{ opacity: 0, transform: "translateY(6px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "translateY(-4px)", transition: fadeFast }}
             transition={fade}
             className="flex flex-col pt-1"
           >
@@ -259,7 +259,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
 
             {phase === "done" && result && (
               <div className="glass flex gap-4 rounded-[22px] p-5">
-                <motion.span initial={reduce ? false : { scale: 0.3, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={popSpring} className="metal grid size-12 shrink-0 place-items-center rounded-full">
+                <motion.span initial={reduce ? false : { transform: "scale(0.3)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} transition={popSpring} className="metal grid size-12 shrink-0 place-items-center rounded-full">
                   <Check size={21} strokeWidth={2.4} aria-hidden />
                 </motion.span>
                 <div className="min-w-0 flex-1">

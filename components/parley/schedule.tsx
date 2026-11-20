@@ -103,8 +103,8 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
           return (
             <motion.article
               key={s.id}
-              initial={firstShow ? { opacity: 0, y: 8 } : false}
-              animate={{ opacity: 1, y: 0 }}
+              initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : false}
+              animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
               transition={{ ...spring, delay: stagger(i, 0.05) }}
               className="group relative w-[276px] shrink-0 snap-start overflow-visible rounded-[28px] shadow-[0_24px_40px_-26px_rgb(0_0_0/0.55)] transition-shadow duration-300 md:w-auto"
             >

@@ -199,7 +199,7 @@ export function CatalogueGrid({ items, seller, limit, onOpen }: { items: Catalog
   return (
     <ul role="list" className="grid grid-cols-3 gap-2.5 md:gap-3" data-catalogue-grid>
       {shown.map((item, i) => (
-        <motion.li key={item.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: Math.min(i, 8) * 0.03 }}>
+        <motion.li key={item.id} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: Math.min(i, 8) * 0.03 }}>
           <button
             type="button"
             data-catalogue-item={item.name}
@@ -488,8 +488,8 @@ export function GreetingCard({ user }: { user: User }) {
   return (
     <motion.div
       data-business-greeting
-      initial={reduce ? false : { opacity: 0, y: 10, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={reduce ? false : { opacity: 0, transform: "translateY(10px) scale(0.98)" }}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
       transition={spring}
       className="mx-auto mb-3 w-full max-w-[360px] rounded-[22px] bg-surface p-4 shadow-[0_10px_28px_-18px_rgb(0_0_0/0.45)]"
     >
@@ -529,9 +529,9 @@ export function AwayBar({ chat }: { chat: Chat }) {
       {showing && !hidden && partner && card && (
         <motion.div
           key="away"
-          initial={{ opacity: 0, y: 10, height: 0, overflow: "hidden" }}
-          animate={{ opacity: 1, y: 0, height: "auto", transitionEnd: { overflow: "visible" } }}
-          exit={{ opacity: 0, y: 6, height: 0, overflow: "hidden" }}
+          initial={{ opacity: 0, transform: "translateY(10px)", height: 0, overflow: "hidden" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", height: "auto", transitionEnd: { overflow: "visible", transform: "none" } }}
+          exit={{ opacity: 0, transform: "translateY(6px)", height: 0, overflow: "hidden" }}
           transition={spring}
         >
           <div data-business-away role="status" className="glass-strong mb-2 flex items-start gap-3 rounded-2xl py-2.5 ps-3 pe-2">

@@ -313,7 +313,7 @@ function StatusPeopleSheet({
           <p className="relative min-w-0 flex-1 overflow-hidden text-[13px] text-muted-foreground" aria-live="polite">
             {/* The count rolls to its new value. */}
             <AnimatePresence initial={false} mode="popLayout">
-              <motion.span key={summary} className="block truncate" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={spring}>
+              <motion.span key={summary} className="block truncate" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-8px)" }} transition={spring}>
                 {summary}
               </motion.span>
             </AnimatePresence>
@@ -387,7 +387,7 @@ function StatusPeopleSheet({
                 >
                   <AnimatePresence initial={false}>
                     {on && (
-                      <motion.span key="on" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={spring} className="grid place-items-center">
+                      <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
                         {shown === "except" ? <span className="block h-[2.5px] w-2.5 rounded-full bg-current" /> : <Check size={13} strokeWidth={3} />}
                       </motion.span>
                     )}

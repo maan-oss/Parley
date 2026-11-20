@@ -225,8 +225,8 @@ export function EditablePhoto({
         className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.96]")}
       >
         <motion.span
-          initial={!reduce && size >= 96 ? { scale: 0.88, opacity: 0 } : false}
-          animate={{ scale: 1, opacity: 1 }}
+          initial={!reduce && size >= 96 ? { transform: "scale(0.88)", opacity: 0 } : false}
+          animate={{ transform: "scale(1)", opacity: 1 }}
           transition={spring}
           className="block"
         >

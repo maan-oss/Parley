@@ -359,9 +359,9 @@ export function LockPill({ dragY }: { dragY: MotionValue<number> }) {
   const glow = useTransform(dragY, [-90, -10], [1, 0.55]);
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16, scale: 0.8 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 10, scale: 0.85, transition: fadeFast }}
+      initial={{ opacity: 0, transform: "translateY(16px) scale(0.8)" }}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+      exit={{ opacity: 0, transform: "translateY(10px) scale(0.85)", transition: fadeFast }}
       transition={spring}
       aria-label={t("thread.voice.lockHint")}
       role="img"
@@ -450,7 +450,7 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
       </button>
       <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.08] transition-[background-color,transform] hover:bg-foreground/[0.12] active:scale-[0.92]">
         <AnimatePresence initial={false} mode="popLayout">
-          <motion.span key={playing ? "pause" : "play"} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={spring} className="grid place-items-center">
+          <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
             {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ms-0.5" />}
           </motion.span>
         </AnimatePresence>
@@ -494,9 +494,9 @@ export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: (
       title={name}
       autoFocus={autoFocus}
       onClick={onClick}
-      initial={{ scale: 0.6, opacity: 0, rotate: -30 }}
-      animate={{ scale: 1, opacity: 1, rotate: 0 }}
-      exit={{ scale: 0.6, opacity: 0, transition: fadeFast }}
+      initial={{ transform: "scale(0.6) rotate(-30deg)", opacity: 0 }}
+      animate={{ transform: "scale(1) rotate(0deg)", opacity: 1 }}
+      exit={{ transform: "scale(0.6) rotate(0deg)", opacity: 0, transition: fadeFast }}
       transition={spring}
       className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-[0.92]"
     >
