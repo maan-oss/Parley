@@ -406,19 +406,21 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
           </button>
         )}
         <div className="glass flex flex-col rounded-2xl">
+          {/* Why it's right belongs to the quiz, so it opens inside the quiz's own row, under its note. */}
           <PollSwitch label={t("thread.poll.quizMode")} note={quiz && answer === null ? t("thread.poll.pickRightFirst") : undefined} checked={quiz} onChange={(on) => {
             setQuiz(on);
             if (on) setAddable(false);
-          }} />
-          <AnimatePresence initial={false}>
-            {quiz && (
-              <motion.div key="why" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
-                <div className="px-4 pb-3">
-                  <input value={explain} onChange={(e) => setExplain(e.target.value)} maxLength={200} placeholder={t("thread.poll.explain")} aria-label={t("thread.poll.explain")} className="h-10 w-full rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground" />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          }}>
+            <AnimatePresence initial={false}>
+              {quiz && (
+                <motion.div key="why" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+                  <div className="pt-2.5">
+                    <input value={explain} onChange={(e) => setExplain(e.target.value)} maxLength={200} placeholder={t("thread.poll.explain")} aria-label={t("thread.poll.explain")} className="h-10 w-full rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground" />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </PollSwitch>
           <PollSwitch label={t("thread.poll.multiple")} checked={multi && !quiz} disabled={quiz} onChange={setMulti} />
           <PollSwitch label={t("thread.poll.hideVoters")} checked={hideVoters} onChange={setHideVoters} />
           <PollSwitch label={t("thread.poll.letAdd")} checked={addable && !quiz} disabled={quiz} onChange={setAddable} />
@@ -452,7 +454,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
 
 // One of a new poll's switches, a row of the card that holds them, with a note under it when it needs one. A channel's poll
 // sheet uses it too (channel-poll.tsx).
-export function PollSwitch({ label, note, checked, disabled, onChange }: { label: string; note?: string; checked: boolean; disabled?: boolean; onChange: (on: boolean) => void }) {
+export function PollSwitch({ label, note, checked, disabled, onChange, children }: { label: string; note?: string; checked: boolean; disabled?: boolean; onChange: (on: boolean) => void; children?: ReactNode }) {
   return (
     <div className="flex flex-col border-b border-foreground/[0.07] px-4 py-3 last:border-b-0">
       <div className="flex items-center justify-between gap-3">
@@ -474,6 +476,7 @@ export function PollSwitch({ label, note, checked, disabled, onChange }: { label
           </motion.p>
         )}
       </AnimatePresence>
+      {children}
     </div>
   );
 }

@@ -158,3 +158,66 @@ function TipBubble({ id, text, keys, at, side, rtl }: { id: string; text: string
     </div>
   );
 }
+
+// The browser's own tooltip (an element's title) is the system's grey box, unlike everything else in Parley. This takes over
+// every title on the page instead: on hover it is moved to data-tip (so the browser has nothing to show) and Parley's own
+// label shows under the element, as useTooltip's does (above it near the foot of the window). A control with no name of
+// its own keeps the words as its aria-label. Mounted once, at the root (app/layout.tsx).
+export function TitleTips() {
+  const [tip, setTip] = useState<{ text: string; at: { x: number; y: number }; side: TipSide; n: number } | null>(null);
+  const { dir } = useI18n();
+  const mounted = useSyncExternalStore(noopStore, onClient, onServer);
+  useEffect(() => {
+    let timer = 0;
+    let current: HTMLElement | null = null;
+    let n = 0;
+    const take = (el: HTMLElement) => {
+      const title = el.getAttribute("title");
+      if (title) {
+        el.dataset.tip = title;
+        el.removeAttribute("title");
+        if (!el.hasAttribute("aria-label") && !el.hasAttribute("aria-labelledby") && !el.textContent?.trim()) el.setAttribute("aria-label", title);
+      }
+      return el.dataset.tip ?? "";
+    };
+    const hide = () => {
+      window.clearTimeout(timer);
+      current = null;
+      setTip(null);
+    };
+    const over = (e: globalThis.PointerEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      const el = target?.closest<HTMLElement>("[title], [data-tip]") ?? null;
+      if (el === current) return;
+      window.clearTimeout(timer);
+      setTip(null);
+      current = el;
+      if (!el || el instanceof SVGElement || el.closest("iframe, [data-native-title]")) return;
+      const text = take(el);
+      if (!text || e.pointerType === "touch") return;
+      timer = window.setTimeout(() => {
+        if (current !== el || !el.isConnected) return;
+        const r = el.getBoundingClientRect();
+        const below = r.bottom + 44 < window.innerHeight;
+        setTip({ text, at: { x: r.left + r.width / 2, y: below ? r.bottom + GAP : r.top - GAP }, side: below ? "bottom" : "top", n: ++n });
+      }, DELAY_MS);
+    };
+    document.addEventListener("pointerover", over, true);
+    document.addEventListener("pointerdown", hide, true);
+    document.addEventListener("keydown", hide, true);
+    window.addEventListener("scroll", hide, true);
+    window.addEventListener("resize", hide);
+    window.addEventListener("blur", hide);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("pointerover", over, true);
+      document.removeEventListener("pointerdown", hide, true);
+      document.removeEventListener("keydown", hide, true);
+      window.removeEventListener("scroll", hide, true);
+      window.removeEventListener("resize", hide);
+      window.removeEventListener("blur", hide);
+    };
+  }, []);
+  if (!mounted) return null;
+  return createPortal(<AnimatePresence>{tip && <TipBubble key={tip.n} id="title-tip" text={tip.text} at={tip.at} side={tip.side} rtl={dir === "rtl"} />}</AnimatePresence>, document.body);
+}

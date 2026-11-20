@@ -60,7 +60,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useShake, Tick, ConfirmSheet } from "./ui";
+import { Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -418,12 +418,23 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   );
 }
 
+// Plus where it is offered; where it isn't (no billing on this server, or the phone app), its address says so rather than
+// showing an empty page under the title.
+function PlusOrMissing() {
+  const t = useT();
+  const offered = usePlusOffered();
+  const mounted = useMounted();
+  if (!mounted) return null;
+  if (!offered) return <Pad><p className="py-10 text-center text-muted-foreground">{t("settings.section.missing")}</p></Pad>;
+  return <PlusPanel />;
+}
+
 function SectionBody({ section }: { section: string }) {
   switch (section) {
     case "account":
       return <AccountSection />;
     case "plus":
-      return <PlusPanel />;
+      return <PlusOrMissing />;
     case "privacy":
       return <PrivacySection />;
     case "safety":
@@ -2412,12 +2423,16 @@ function AppearanceSection() {
           onChange={(v) => set({ theme: v })}
         />
       </Group>
-      {/* Automatic follows the phone, or a schedule of this person's own; and at night, true black if they want it. Light has
-          no night, so these show only with Dark or Automatic. */}
-      <AnimatePresence initial={false}>
-        {s.theme !== "light" && (
-      <Reveal key="dark">
+      {/* One card under the choice, always there, so choosing never splits, merges or drops a card: the chat theme and pure
+          black stay put, and Automatic's schedule, then its hours, join at the foot of the card (RowsCard glides them in). */}
       <Group>
+        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
+        <Row
+          icon={MoonStar}
+          title={t("settings.appearance.black")}
+          chevron={false}
+          trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />}
+        />
         {(s.theme === "auto" || s.theme === "schedule") && (
           <Row
             icon={Clock3}
@@ -2427,28 +2442,8 @@ function AppearanceSection() {
             trailing={<Switch checked={s.theme === "schedule"} onChange={(v) => set(v ? { theme: "schedule", darkHours: hours } : { theme: "auto" })} label={t("settings.appearance.schedule")} />}
           />
         )}
-        <Row
-          icon={MoonStar}
-          title={t("settings.appearance.black")}
-          chevron={false}
-          trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />}
-        />
-      </Group>
-      </Reveal>
-        )}
-      </AnimatePresence>
-      <AnimatePresence initial={false}>
-        {s.theme === "schedule" && (
-          <motion.div key="hours" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
-            <Group title={t("settings.appearance.darkHours")}>
-              <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />
-              <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />
-            </Group>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <Group>
-        <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
+        {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkFrom")} minutes={hours.from} onChange={(from) => from !== hours.to && set({ darkHours: { ...hours, from } })} />}
+        {s.theme === "schedule" && <TimeRow label={t("settings.appearance.darkTo")} minutes={hours.to} onChange={(to) => to !== hours.from && set({ darkHours: { ...hours, to } })} />}
       </Group>
       <WallpaperSheet open={wall} onClose={() => setWall(false)} current={s.wallpaperDefault} onPick={(id) => set({ wallpaperDefault: id })} />
       <Group title={t("settings.a11y.textSize")} plain>

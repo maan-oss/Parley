@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, useReducedMotionConfig } from "motion/react";
+import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
 import { Check, CheckCheck, ChevronRight, Clock, Copy, Lock, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -36,8 +36,9 @@ export function useNow(every = 30_000): number | null {
 
 // ----- Motion: the one set of springs, durations and curve the whole app moves with (./motion.ts) -----
 export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheetSpring, progressSpring, statusRingFade, fade, fadeFast, fadeSlow, stagger } from "./motion";
-import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, sheetSpring, fade, fadeFast } from "./motion";
+import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, fade, fadeFast } from "./motion";
 import { haptic } from "@/lib/haptics";
+import { motionReduced, springCss } from "./spring-css";
 import { playAppSound } from "./tones";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
@@ -191,7 +192,7 @@ export function slideIn(el: HTMLElement | null, direction: "forward" | "back" | 
   const s = rtl ? -1 : 1;
   const from =
     direction === "forward"
-      ? { transform: `translateX(${s * 56}px)`, opacity: 0.35 }
+      ? { transform: `translateX(${s * 40}px)`, opacity: 0.35 }
       : direction === "back"
         ? { transform: `translateX(${s * -36}px)`, opacity: 0.5 }
         : { transform: "translateY(6px)", opacity: 0.4 };
@@ -644,6 +645,8 @@ export function CopyButton({ text, label, doneLabel, onCopied, ...rest }: Omit<C
 // The track is 50 wide with the knob 3 in from either end. Held down, the knob stretches from 24 to 28 toward the
 // middle of the track, as on iOS: it grows from the end it rests at, so it never leaves the track's shape.
 const SWITCH = { track: 50, inset: 3, knob: 24, held: 28 } as const;
+const KNOB = springCss(0.28, 0.14);
+const THUMB = springCss(0.3, 0.1);
 
 export function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   const { dir } = useI18n();
@@ -677,13 +680,17 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
         disabled && "opacity-50",
       )}
     >
-      <motion.span
+      <span
         aria-hidden
-        // At night the switch turns over as the accent does: on, an ivory track with an ink knob.
+        // At night the switch turns over as the accent does: on, an ivory track with an ink knob. The knob runs on the
+        // compositor with a CSS transition on Apple's snappy spring (a touch of give as it lands), so it never stutters
+        // while the page redraws for what the switch changed, and a flick mid-way turns it from where it is.
         className={cn("absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]", checked && "dark:bg-(--metal-text)")}
-        initial={false}
-        animate={{ x: dir === "rtl" ? -travel : travel, width }}
-        transition={reduce ? { duration: 0 } : spring}
+        style={{
+          width,
+          transform: `translateX(${dir === "rtl" ? -travel : travel}px)`,
+          transition: reduce ? "none" : `transform ${KNOB.duration}ms ${KNOB.easing}, width 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease`,
+        }}
       />
     </button>
   );
@@ -772,6 +779,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   const { dir } = useI18n();
+  const reduce = useReduceMotion();
   const at = Math.max(0, options.findIndex((o) => o.value === value));
   // Arrow keys move between the options, as in any tab list, following the reading direction.
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
@@ -786,13 +794,16 @@ export function Segmented<T extends string>({
     <div role="tablist" aria-label={label} className="glass relative isolate flex w-full rounded-full p-1" onKeyDown={onKeyDown}>
       {/* One thumb that slides between the options. It starts where the choice is (no flight in when the control first
           shows, as a shared-layout thumb had: it came in from where the last one was, across whatever was below). */}
-      <motion.span
+      <span
         aria-hidden
         className="metal absolute top-1 bottom-1 -z-10 rounded-full"
-        style={{ width: `calc((100% - 8px) / ${options.length})`, insetInlineStart: 4 }}
-        initial={false}
-        animate={{ x: `${(dir === "rtl" ? -at : at) * 100}%` }}
-        transition={spring}
+        style={{
+          width: `calc((100% - 8px) / ${options.length})`,
+          insetInlineStart: 4,
+          transform: `translateX(${(dir === "rtl" ? -at : at) * 100}%)`,
+          // On the compositor, on the snappy spring: it glides even while the page redraws for the choice (a theme, say).
+          transition: reduce ? "none" : `transform ${THUMB.duration}ms ${THUMB.easing}`,
+        }}
       />
       {options.map((o) => {
         const active = o.value === value;
@@ -1063,32 +1074,78 @@ function SheetPanel({
   // The sheet's place, which the handle's drag, a pull on its body and its own coming and going all move.
   const y = useMotionValue(0);
   const still = usePrefersReducedMotion();
-  // A sheet sized by what is in it follows its content's height as it changes (a choice opening, a list filling), gliding to
-  // the new size instead of jumping. A sheet given its own height (className h-…) keeps it.
+  // A sheet sized by what is in it follows its content's height as it changes, by one rule so nothing fights: a step in
+  // the content (a tab or a mode switched, a list filled) glides there on a spring, and a glide already under way is turned
+  // towards the newest height, keeping its speed, so a change during a change never snaps. Small steps frame after frame are
+  // something inside easing its own height (a row opening), which the sheet follows exactly. A sheet given its own height
+  // (className h-…) keeps it.
   const fits = !/(^|\s)(md:)?h-\[/.test(className ?? "");
   const body = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
-  const [fit, setFit] = useState<{ h: number; glide: boolean } | null>(null);
+  const bodyH = useMotionValue(0);
+  const [sized, setSized] = useState(false);
+  const [gliding, setGliding] = useState(false);
   useLayoutEffect(() => {
     const el = inner.current;
     if (!fits || !el) return;
     let first = true;
-    let lastAt = 0;
+    let target = 0;
+    let run = 0;
+    let moving = false;
     const measure = () => {
       const h = el.offsetHeight;
-      // A change on its own (a step swapped, a list filled) glides. One that comes frame after frame is something inside
-      // already easing its own height (a row opening), which the sheet simply follows.
-      const at = performance.now();
-      const glide = !first && at - lastAt > 90;
-      lastAt = at;
-      first = false;
-      setFit((was) => (was && was.h === h ? was : { h, glide }));
+      if (first || still) {
+        first = false;
+        target = h;
+        bodyH.jump(h);
+        setSized(true);
+        return;
+      }
+      if (Math.abs(h - target) < 0.5) return;
+      target = h;
+      if (moving || Math.abs(h - bodyH.get()) > 24) {
+        const id = ++run;
+        moving = true;
+        setGliding(true);
+        void animate(bodyH, h, { type: "spring", visualDuration: 0.3, bounce: 0 }).then(() => {
+          if (id !== run) return;
+          moving = false;
+          setGliding(false);
+        });
+      } else bodyH.jump(h);
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [fits]);
+    return () => {
+      ro.disconnect();
+      run++;
+    };
+  }, [fits, still, bodyH]);
+  // On a computer the dialog is placed once, in the middle, and then holds its top edge: a change inside it grows or shrinks
+  // it from the bottom, so what is above the change (a map, a row of tabs) doesn't move. Only when it would run off the foot
+  // of the window does it rise to keep clear of it. The window resizing places it again.
+  const top = useMotionValue(0);
+  const [placed, setPlaced] = useState(false);
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!desktop || !el) return;
+    let home = 0;
+    const place = () => {
+      home = Math.max(24, Math.round((window.innerHeight - el.offsetHeight) / 2));
+      top.jump(home);
+    };
+    const keepClear = () => top.jump(Math.max(24, Math.min(home, window.innerHeight - 24 - el.offsetHeight)));
+    place();
+    setPlaced(true);
+    const ro = new ResizeObserver(keepClear);
+    ro.observe(el);
+    window.addEventListener("resize", place);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", place);
+    };
+  }, [desktop, top]);
   // On a phone the whole sheet can be pulled down, not just its handle: from anywhere in it, once its content is scrolled to
   // the top (a pull lower down scrolls the content, as it should). Pulled far enough, or flicked, it goes; otherwise it springs
   // back. Fields and sliders keep their own touches.
@@ -1150,6 +1207,51 @@ function SheetPanel({
     playAppSound("open");
   }, []);
 
+  // Coming and going run on the compositor (element.animate), not frame by frame in script, so a sheet whose contents take a
+  // moment to draw still rises without a stutter, as on an iPhone. A phone's sheet slides up from the foot on Apple's smooth
+  // spring (no bounce, so it never lifts off the edge); a computer's dialog settles in from a touch smaller and lower. Going,
+  // it leaves quickly on iOS's own curve, from wherever a finger left it.
+  const shade = useRef<HTMLDivElement>(null);
+  const [present, safeToRemove] = usePresence();
+  useLayoutEffect(() => {
+    const el = panel.current;
+    const bg = shade.current;
+    if (!el || !bg) return;
+    const quiet = motionReduced();
+    bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: quiet ? 120 : 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    if (quiet) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
+      return;
+    }
+    if (desktop) {
+      const settle = springCss(0.3, 0.06);
+      el.animate([{ transform: "translateY(12px) scale(0.96)" }, { transform: "none" }], { duration: settle.duration, easing: settle.easing });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    } else {
+      const rise = springCss(0.36, 0);
+      el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+    }
+    // Only as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (present) return;
+    const el = panel.current;
+    const bg = shade.current;
+    if (!el || !bg) return void safeToRemove?.();
+    el.style.pointerEvents = "none";
+    bg.style.pointerEvents = "none";
+    const quiet = motionReduced();
+    const iosOut = "cubic-bezier(0.32, 0.72, 0, 1)";
+    bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 220, easing: "ease-out", fill: "forwards" });
+    const run = quiet
+      ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
+      : desktop
+        ? el.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
+        : el.animate([{ transform: `translateY(${y.get()}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
+    void run.finished.catch(() => {}).then(() => safeToRemove?.());
+  }, [present, safeToRemove, desktop, y]);
+
   // Only the handle and the title start a drag, so the sheet's own lists still scroll with a finger.
   const grab = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (desktop || (e.target as HTMLElement).closest("button, a, input")) return;
@@ -1157,16 +1259,8 @@ function SheetPanel({
   };
 
   return (
-    <div className={cn("fixed inset-0 flex items-end justify-center md:items-center md:p-6", layer)}>
-      <motion.div
-        aria-hidden
-        className="absolute inset-0 bg-black/35 dark:bg-black/55"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={fade}
-        onClick={onClose}
-      />
+    <div className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
+      <div ref={shade} aria-hidden className="absolute inset-0 bg-black/35 dark:bg-black/55" onClick={onClose} />
       <motion.div
         ref={panel}
         role="dialog"
@@ -1176,15 +1270,10 @@ function SheetPanel({
         aria-describedby={title && description && !bare ? `${titleId}-d` : undefined}
         tabIndex={-1}
         className={cn(
-          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none! md:max-h-[82vh] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
+          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none! md:max-h-[min(86vh,calc(100dvh-48px))] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
-        style={{ y }}
-        initial={desktop ? { opacity: 0, scale: 0.96, y: 10 } : { y: "100%" }}
-        animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
-        // Away on a spring with no bounce, keeping the speed of a flick that sent it.
-        exit={desktop ? { opacity: 0, scale: 0.97, y: 6, transition: fadeFast } : { y: "100%", transition: settleSpring }}
-        transition={desktop ? spring : sheetSpring}
+        style={desktop && placed ? { y, marginTop: top } : { y }}
         drag={desktop ? false : "y"}
         dragControls={drag}
         dragListener={false}
@@ -1220,16 +1309,15 @@ function SheetPanel({
             it is, rather than flying in from where it was when this sheet last closed. */}
         <LayoutGroup id={titleId}>
           {fits ? (
-            <div
+            <motion.div
               ref={body}
-              className={cn("min-h-0 shrink overflow-y-auto overscroll-contain", fit?.glide && !still && "transition-[height] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [scrollbar-width:none]")}
-              style={fit ? { height: fit.h } : undefined}
-              onTransitionEnd={(e) => e.target === e.currentTarget && setFit((f) => (f?.glide ? { ...f, glide: false } : f))}
+              className={cn("min-h-0 shrink overscroll-contain", gliding ? "overflow-hidden" : "overflow-y-auto")}
+              style={sized ? { height: bodyH } : undefined}
             >
               <div ref={inner} className={bodyClassName}>
                 {children}
               </div>
-            </div>
+            </motion.div>
           ) : (
             <div ref={body} className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
               {children}
@@ -1350,87 +1438,157 @@ function ActionMenuView({
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className={cn("fixed inset-0 flex flex-col justify-end md:block", layer)}>
-          <motion.div
-            className={cn("absolute inset-0", !desktop && (preview ? "bg-black/35 backdrop-blur-[14px] dark:bg-black/55" : "bg-black/35 dark:bg-black/55"))}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={fade}
-            onClick={onClose}
-            onContextMenu={(e) => {
-              e.preventDefault();
-              onClose();
-            }}
-          />
-          {preview && !desktop && (
-            // The held thing rises out of the screen as the menu comes up under it, and settles with a little spring.
-            <div className="pointer-events-none relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-4">
-              <motion.div
-                data-menu-preview
-                className="pointer-events-auto flex max-h-full min-h-0 origin-bottom flex-col"
-                initial={{ opacity: 0, scale: 0.86, y: 28 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.94, y: 12, transition: fadeFast }}
-                transition={{ type: "spring", stiffness: 420, damping: 30, mass: 0.9 }}
-                onClick={() => {
-                  onClose();
-                  onPreview?.();
-                }}
-              >
-                {preview}
-              </motion.div>
+        <MenuLayer
+          key="menu"
+          layer={layer}
+          desktop={desktop}
+          onClose={onClose}
+          preview={preview}
+          onPreview={onPreview}
+          backdrop={!desktop ? (preview ? "bg-black/35 backdrop-blur-[14px] dark:bg-black/55" : "bg-black/35 dark:bg-black/55") : undefined}
+          label={title ?? t("common.menu")}
+          // It grows out of the corner nearest the point it was opened at.
+          menuStyle={desktop && at ? { left: x, top: y, transformOrigin: `${at.x - x <= 132 ? "left" : "right"} ${up ? "bottom" : "top"}` } : undefined}
+        >
+          {!desktop && (
+            <div className="flex justify-center pt-2.5 pb-1">
+              <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
             </div>
           )}
-          <motion.div
-            role="menu"
-            aria-label={title ?? t("common.menu")}
-            // It grows out of the corner nearest the point it was opened at.
-            style={desktop && at ? { left: x, top: y, transformOrigin: `${at.x - x <= 132 ? "left" : "right"} ${up ? "bottom" : "top"}` } : undefined}
-            className={cn(
-              "menu-surface relative w-full shrink-0 overflow-hidden md:absolute rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5",
-            )}
-            // On a computer it opens where it was asked for in a quick fade and scale, not a spring.
-            initial={desktop ? { opacity: 0, scale: 0.96 } : { y: "100%" }}
-            animate={desktop ? { opacity: 1, scale: 1 } : { y: 0 }}
-            exit={desktop ? { opacity: 0, scale: 0.97, transition: fadeFast } : { y: "100%", transition: settleSpring }}
-            transition={desktop ? { duration: 0.14, ease: EASE } : sheetSpring}
-          >
-            {!desktop && (
-              <div className="flex justify-center pt-2.5 pb-1">
-                <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
+          {title && !desktop && !preview && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
+          <div ref={listRef} className="flex flex-col" onKeyDown={onMenuKey}>
+            {items.map((item) => (
+              <div key={item.key}>
+                {item.divider && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />}
+                <button
+                  role="menuitem"
+                  onClick={() => {
+                    onClose();
+                    item.onSelect();
+                  }}
+                  className={cn(
+                    "focus-inset flex w-full items-center gap-3 px-5 text-start text-[15.5px] transition-colors duration-fast md:rounded-xl md:px-3 md:py-2 md:text-[14px]",
+                    desktop ? "py-2" : "py-3.5 active:bg-foreground/[0.06]",
+                    item.danger ? "text-(--danger)" : "text-foreground",
+                    "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
+                  )}
+                >
+                  {item.icon && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
+                  <span className="flex-1">{item.label}</span>
+                  {item.hint && <span className="text-[12px] text-muted-foreground">{item.hint}</span>}
+                </button>
               </div>
-            )}
-            {title && !desktop && !preview && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
-            <div ref={listRef} className="flex flex-col" onKeyDown={onMenuKey}>
-              {items.map((item) => (
-                <div key={item.key}>
-                  {item.divider && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />}
-                  <button
-                    role="menuitem"
-                    onClick={() => {
-                      onClose();
-                      item.onSelect();
-                    }}
-                    className={cn(
-                      "focus-inset flex w-full items-center gap-3 px-5 text-start text-[15.5px] transition-colors duration-fast md:rounded-xl md:px-3 md:py-2 md:text-[14px]",
-                      desktop ? "py-2" : "py-3.5 active:bg-foreground/[0.06]",
-                      item.danger ? "text-(--danger)" : "text-foreground",
-                      "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
-                    )}
-                  >
-                    {item.icon && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
-                    <span className="flex-1">{item.label}</span>
-                    {item.hint && <span className="text-[12px] text-muted-foreground">{item.hint}</span>}
-                  </button>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+            ))}
+          </div>
+        </MenuLayer>
       )}
     </AnimatePresence>,
     document.body,
+  );
+}
+
+// A menu's layer: the dimmed screen, on a phone what was held lifted above it, and the menu itself. Its coming and going run
+// on the compositor (element.animate), like a sheet's: on a computer a quick fade and scale out of the corner it was opened
+// at; on a phone the menu slides up on the smooth spring while the held thing rises with a little give, and both leave
+// quickly on iOS's curve.
+function MenuLayer({
+  layer,
+  desktop,
+  onClose,
+  preview,
+  onPreview,
+  backdrop,
+  label,
+  menuStyle,
+  children,
+}: {
+  layer: string;
+  desktop: boolean;
+  onClose: () => void;
+  preview?: ReactNode;
+  onPreview?: () => void;
+  backdrop?: string;
+  label: string;
+  menuStyle?: CSSProperties;
+  children: ReactNode;
+}) {
+  const shade = useRef<HTMLDivElement>(null);
+  const lifted = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const [present, safeToRemove] = usePresence();
+  useLayoutEffect(() => {
+    const el = menu.current;
+    if (!el) return;
+    const quiet = motionReduced();
+    shade.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: quiet ? 120 : 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    if (quiet) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
+      return;
+    }
+    if (desktop) {
+      el.animate([{ opacity: 0, transform: "scale(0.95)" }, { opacity: 1, transform: "none" }], { duration: 150, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      return;
+    }
+    const rise = springCss(0.34, 0);
+    el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+    if (lifted.current) {
+      const lift = springCss(0.34, 0.18);
+      lifted.current.animate([{ transform: "translateY(28px) scale(0.88)" }, { transform: "none" }], { duration: lift.duration, easing: lift.easing });
+      lifted.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" });
+    }
+    // Only as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (present) return;
+    const el = menu.current;
+    if (!el) return void safeToRemove?.();
+    const quiet = motionReduced();
+    for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
+    shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
+    lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
+    const run = quiet || desktop
+      ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 120, easing: "ease-out", fill: "forwards" })
+      : el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+    void run.finished.catch(() => {}).then(() => safeToRemove?.());
+  }, [present, safeToRemove, desktop]);
+  return (
+    <div className={cn("fixed inset-0 flex flex-col justify-end md:block", layer)}>
+      <div
+        ref={shade}
+        className={cn("absolute inset-0", backdrop)}
+        onClick={onClose}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          onClose();
+        }}
+      />
+      {preview && !desktop && (
+        // The held thing rises out of the screen as the menu comes up under it, and settles with a little spring.
+        <div className="pointer-events-none relative flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4 pt-[calc(env(safe-area-inset-top)+16px)] pb-4">
+          <div
+            ref={lifted}
+            data-menu-preview
+            className="pointer-events-auto flex max-h-full min-h-0 origin-bottom flex-col"
+            onClick={() => {
+              onClose();
+              onPreview?.();
+            }}
+          >
+            {preview}
+          </div>
+        </div>
+      )}
+      <div
+        ref={menu}
+        role="menu"
+        aria-label={label}
+        style={menuStyle}
+        className="menu-surface relative w-full shrink-0 overflow-hidden rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)] md:absolute md:right-auto md:bottom-auto md:w-[264px] md:rounded-[18px] md:p-1.5 md:pb-1.5"
+      >
+        {children}
+      </div>
+    </div>
   );
 }
 
@@ -1619,9 +1777,73 @@ export function Group({ title, note, children, className, plain = false }: { tit
       {/* A label and a note sit in from the edge by the same step whether the group is a card or a plain control (a
           segmented row), so every label on a page starts on one line. */}
       {title && <SectionLabel>{title}</SectionLabel>}
-      {plain ? children : <div className="glass scroll-rise inset-rows overflow-hidden rounded-[22px]">{children}</div>}
+      {plain ? children : <RowsCard>{children}</RowsCard>}
       {note && <p className="px-4 pt-2.5 text-[13px] leading-relaxed text-muted-foreground">{note}</p>}
     </section>
+  );
+}
+
+// The card a group's rows sit in. Rows come and go in it without a jump: when a row is added or taken away (a switch that
+// brings its options, a choice that hides one), the card glides to its new height and the rows that moved slide to their new
+// places, and a new row fades in once there is room for it. A row whose own height eases (one opening) is simply followed.
+const ROWS = springCss(0.3, 0);
+export function RowsCard({ children, className }: { children: ReactNode; className?: string }) {
+  const clip = useRef<HTMLDivElement>(null);
+  const rows = useRef<HTMLDivElement>(null);
+  const still = useReduceMotion();
+  useLayoutEffect(() => {
+    const box = clip.current;
+    const list = rows.current;
+    if (!box || !list) return;
+    let h = list.offsetHeight;
+    let tops = new Map<Element, number>();
+    const record = () => {
+      tops = new Map();
+      for (const c of list.children) tops.set(c, (c as HTMLElement).offsetTop);
+    };
+    record();
+    let run: Animation | null = null;
+    const ro = new ResizeObserver(() => {
+      const next = list.offsetHeight;
+      const from = run ? box.offsetHeight : h;
+      h = next;
+      if (still || Math.abs(next - from) <= 24 || box.offsetParent === null) {
+        record();
+        return;
+      }
+      run?.cancel();
+      const mine = box.animate([{ height: `${from}px` }, { height: `${next}px` }], { duration: ROWS.duration, easing: ROWS.easing });
+      run = mine;
+      mine.onfinish = () => {
+        if (run === mine) run = null;
+      };
+      for (const c of list.children) {
+        const el = c as HTMLElement;
+        const was = tops.get(c);
+        if (was === undefined) {
+          // New: it waits until the rows around it have mostly made room, then fades in.
+          el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, delay: 110, easing: "ease-out", fill: "backwards" });
+          continue;
+        }
+        const dy = was - el.offsetTop;
+        if (dy) el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: ROWS.duration, easing: ROWS.easing });
+      }
+      record();
+    });
+    ro.observe(list);
+    return () => {
+      ro.disconnect();
+      run?.cancel();
+    };
+  }, [still]);
+  return (
+    <div className={cn("glass scroll-rise overflow-hidden rounded-[22px]", className)}>
+      <div ref={clip} className="overflow-hidden">
+        <div ref={rows} className="inset-rows">
+          {children}
+        </div>
+      </div>
+    </div>
   );
 }
 

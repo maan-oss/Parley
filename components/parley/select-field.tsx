@@ -1,0 +1,122 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Check, ChevronsUpDown, Search } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { Sheet } from "./ui";
+import { useI18n } from "./i18n";
+
+// Parley's own choice-of-many, where a browser would draw its <select>: the field shows the choice with a mark that it opens,
+// and opens a sheet of the choices over the one it is in, the picked one ticked and in view. A long list (a time zone, a
+// currency) has a search at its top. Picking closes it.
+export interface SelectOption {
+  value: string;
+  label: string;
+  // A second line, quieter: a currency's name, a time zone's region.
+  sub?: string;
+  // Extra words a search finds it by.
+  keywords?: string;
+}
+
+export function SelectField({
+  value,
+  options,
+  onChange,
+  label,
+  title,
+  display,
+  bare = false,
+  className,
+}: {
+  value: string;
+  options: SelectOption[];
+  onChange: (value: string) => void;
+  // What the field is, for screen readers and as the sheet's title unless `title` is given.
+  label: string;
+  title?: string;
+  // What the closed field shows; the picked option's label by default.
+  display?: ReactNode;
+  // Inside a box that is already a field (a labelled card): just the words and the mark.
+  bare?: boolean;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const picked = options.find((o) => o.value === value);
+  return (
+    <>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`${label}: ${picked?.label ?? value}`}
+        onClick={() => setOpen(true)}
+        className={cn(
+          "flex min-w-0 items-center justify-between gap-2 text-start outline-none",
+          bare ? "w-full text-[16px] leading-snug" : "field h-12 w-full rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.03]",
+          className,
+        )}
+      >
+        <span className="min-w-0 truncate">{display ?? picked?.label ?? value}</span>
+        <ChevronsUpDown size={15} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title={title ?? label} layer="z-[60]" bodyClassName="px-3 pb-4">
+        <SelectList
+          value={value}
+          options={options}
+          onPick={(v) => {
+            onChange(v);
+            setOpen(false);
+          }}
+        />
+      </Sheet>
+    </>
+  );
+}
+
+function SelectList({ value, options, onPick }: { value: string; options: SelectOption[]; onPick: (value: string) => void }) {
+  const { t } = useI18n();
+  const [query, setQuery] = useState("");
+  const list = useRef<HTMLDivElement>(null);
+  const searchable = options.length > 12;
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return options;
+    return options.filter((o) => `${o.label} ${o.sub ?? ""} ${o.keywords ?? ""} ${o.value}`.toLowerCase().includes(q));
+  }, [options, query]);
+  // The picked choice is in view when the sheet opens, in the middle of the list rather than at its edge.
+  useEffect(() => {
+    list.current?.querySelector<HTMLElement>("[aria-selected=true]")?.scrollIntoView({ block: "center" });
+  }, []);
+  return (
+    <div className="flex flex-col gap-2.5">
+      {searchable && (
+        // The same search field as the other pickers' (pickers.tsx, SearchField), drawn here so this doesn't load them.
+        <label data-search-field className="search-field flex h-11 shrink-0 items-center gap-2.5 rounded-full px-4">
+          <Search size={17} className="text-muted-foreground" aria-hidden />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+        </label>
+      )}
+      <div ref={list} role="listbox" className={cn("flex flex-col gap-0.5", searchable && "h-[min(52dvh,420px)] overflow-y-auto overscroll-contain")}>
+        {shown.map((o) => {
+          const on = o.value === value;
+          return (
+            <button
+              key={o.value}
+              type="button"
+              role="option"
+              aria-selected={on}
+              onClick={() => onPick(o.value)}
+              className={cn("flex min-h-12 w-full shrink-0 items-center gap-3 rounded-2xl px-3 py-2 text-start transition-colors", on ? "bg-foreground/[0.07]" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]")}
+            >
+              <span className="min-w-0 flex-1">
+                <span dir="auto" className="block truncate text-[15px] font-medium">{o.label}</span>
+                {o.sub && <span dir="auto" className="block truncate text-[12.5px] text-muted-foreground">{o.sub}</span>}
+              </span>
+              {on && <Check size={17} strokeWidth={2.2} aria-hidden className="shrink-0" />}
+            </button>
+          );
+        })}
+        {shown.length === 0 && <p className="px-3 py-6 text-center text-[14px] text-muted-foreground">{t("chats.palette.noMatch", { query: query.trim() })}</p>}
+      </div>
+    </div>
+  );
+}

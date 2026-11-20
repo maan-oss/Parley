@@ -154,7 +154,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const pageOpen = split && showingPage;
   const chatLeft = rtl ? (pageOpen ? "50%" : "0px") : pageOpen ? "0px" : `${edge}px`;
   const chatRight = rtl ? (pageOpen ? "0px" : `${edge}px`) : pageOpen ? "50%" : "0px";
-  const paneDur = dragging || reduce ? "0ms" : "400ms";
+  const paneDur = dragging || reduce ? "0ms" : "300ms";
 
   const startDrag = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.button !== 0) return;
@@ -426,9 +426,9 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
       <motion.div
         key={chatId}
         ref={threadRef}
-        initial={split ? { opacity: 0 } : false}
+        initial={split ? { opacity: 0.55 } : false}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
+        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
         className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both && !covered ? "hidden trio:flex" : "flex")}
       >
         {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" covered={covered} />}
@@ -440,7 +440,7 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
             key="info"
             ref={infoRef}
             className={cn("relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:overflow-hidden trio:border-s trio:border-foreground/[0.07]", push.both && PUSHED)}
-            exit={trio && !still ? { width: 0, opacity: 0, transition: { duration: 0.32, ease: [0.32, 0.72, 0, 1] } } : { opacity: 1, transition: { duration: 0 } }}
+            exit={trio && !still ? { width: 0, opacity: 0, transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] } } : { opacity: 1, transition: { duration: 0 } }}
           >
             <PanelIn className="min-h-0 flex-1 trio:w-[400px] trio:shrink-0">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
             <PullEdge push={push} />

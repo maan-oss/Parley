@@ -16,7 +16,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow } from "./ui";
+import { Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -234,6 +234,16 @@ function CommunityIndex() {
   const { t } = useI18n();
   const { state } = useApp();
   const none = !state.communities.some((c) => c.joined);
+  // With none yet, the list beside this already shows the picture and New community; saying it twice side by side reads as
+  // a broken page, so this side rests on the mark, as Chats does with nothing open.
+  if (none) {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-10 pb-[6vh] text-center">
+        <Logo size={88} className="drop-shadow-[0_22px_28px_rgb(0_0_0/0.22)]" />
+        <h2 className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">{t("chats.desktop.title")}</h2>
+      </div>
+    );
+  }
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <Empty

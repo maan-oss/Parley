@@ -59,5 +59,17 @@ export function setPageTheme(mode?: ThemeMode, extra?: { black?: boolean; hours?
     writeCookie(BLACK_COOKIE, extra.black ? "1" : null);
     writeCookie(HOURS_COOKIE, extra.hours && darkHoursOk(extra.hours) ? `${extra.hours.from}-${extra.hours.to}` : null);
   }
-  (window as Window & { __parleyTheme?: (mode?: ThemeMode) => void }).__parleyTheme?.(mode);
+  const apply = () => (window as Window & { __parleyTheme?: (mode?: ThemeMode) => void }).__parleyTheme?.(mode);
+  // A change of light or dark that someone chose crossfades the whole page (a View Transition, 180 ms in globals.css) rather
+  // than every colour snapping at once. The first call, as the app starts, and a call that changes nothing just apply.
+  const key = `${mode ?? ""}|${extra?.black ? 1 : 0}`;
+  const before = lastApplied;
+  lastApplied = key;
+  const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
+  if (before !== null && before !== key && mode && doc.startViewTransition && document.visibilityState === "visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.reduceMotion !== "true") {
+    doc.startViewTransition(apply);
+    return;
+  }
+  apply();
 }
+let lastApplied: string | null = null;

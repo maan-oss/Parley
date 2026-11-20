@@ -9,7 +9,8 @@ import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { memo, startTransition, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useSlidingPill } from "./sliding-pill";
+import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, type Glyph } from "./nav-glyphs";
@@ -454,6 +455,14 @@ export function ChatList({ className, selectedId }: { className?: string; select
   // The filter row and the shortcut row scroll sideways: a mouse wheel and a mouse drag both move them.
   const filterRowRef = useChipRow();
   const still = useReduceMotion();
+  const { row: filterRowElRef, pill: filterPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(liveFilter, still);
+  const filterRow = useCallback(
+    (el: HTMLDivElement | null) => {
+      filterRowRef(el);
+      filterRowElRef.current = el;
+    },
+    [filterRowRef, filterRowElRef],
+  );
   // The picked filter is always in view: picked from elsewhere ("Show all chats", a folder from the menu), the row glides
   // across to it, so its pill is seen sliding into place rather than going off the edge.
   useEffect(() => {
@@ -831,9 +840,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
 
         {view === "chats" ? (
           <div
-            ref={filterRowRef}
+            ref={filterRow}
             data-chat-filters
-            className="no-scrollbar edge-fade flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-5 md:cursor-grab md:px-5 md:pe-8"
+            className="no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-5 md:cursor-grab md:px-5 md:pe-8"
             role="tablist"
             aria-label={t("chats.filter.label")}
             // One stop in the tab order; the arrow keys move between the filters, as in any tab list.
@@ -848,6 +857,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
               e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
             }}
           >
+            <span ref={filterPillRef} aria-hidden className="metal pointer-events-none absolute top-0 left-0 rounded-full opacity-0" />
             {tabs.map((f) => {
               const active = liveFilter === f.value;
               return (
@@ -856,6 +866,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  data-pill-on={active ? "" : undefined}
                   tabIndex={active ? 0 : -1}
                   onClick={() => {
                     // A second tap on the folder you are in opens it for editing, as Telegram's folder tabs do.
@@ -869,7 +880,6 @@ export function ChatList({ className, selectedId }: { className?: string; select
                     active ? "text-(--metal-text)" : "glass text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {active && <motion.span layoutId="filter-pill" className="metal absolute inset-0 rounded-full" transition={spring} />}
                   <span className="relative">
                     {/* A label's chip carries its colour as a dot before its name. */}
                     {f.color !== undefined && <span aria-hidden className="me-1.5 inline-block size-2 rounded-full align-[1px]" style={{ background: labelColor(f.color) }} />}

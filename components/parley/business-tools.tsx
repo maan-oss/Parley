@@ -5,6 +5,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { AlignLeft, Check, Clock, Eye, Globe, ImagePlus, LayoutGrid, Mail, MapPin, MessageSquareText, MoonStar, Plus, ShoppingBag, Store, Tags, Timer, Trash2, X, Zap } from "lucide-react";
 import { TimeField } from "./time-field";
+import { SelectField } from "./select-field";
 import { cn } from "@/lib/cn";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { deviceZone } from "@/lib/events";
@@ -606,16 +607,19 @@ function HoursForm({ hours, onClose, onSave }: { hours: BusinessHours | null; on
           );
         })}
       </div>
-      <label className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-1.5">
         <span className="px-1 text-[12.5px] font-semibold text-muted-foreground">{t("settings.business.hoursZone")}</span>
-        <select value={tz} onChange={(e) => setTz(e.target.value)} aria-label={t("settings.business.hoursZone")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none">
-          {zones.map((z) => (
-            <option key={z} value={z}>
-              {z.replace(/_/g, " ")}
-            </option>
-          ))}
-        </select>
-      </label>
+        <SelectField
+          value={tz}
+          onChange={setTz}
+          label={t("settings.business.hoursZone")}
+          display={tz.replace(/_/g, " ")}
+          options={zones.map((z) => {
+            const parts = z.split("/");
+            return { value: z, label: (parts.pop() ?? z).replace(/_/g, " "), sub: parts.join(" / ").replace(/_/g, " ") || undefined };
+          })}
+        />
+      </div>
       {problem && <p role="alert" className="px-1 text-[13px] text-(--danger)">{problem}</p>}
       <div className="mt-1 grid grid-cols-2 gap-2.5">
         <Button variant="glass" onClick={onClose}>{t("common.cancel")}</Button>
@@ -970,13 +974,15 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
           <input value={price} onChange={(e) => setPrice(e.target.value.slice(0, 20))} inputMode="decimal" dir="ltr" aria-label={t("settings.business.items.price")} placeholder={t("settings.business.items.priceHint")} className={cn(field, "tabular-nums")} />
         </Labelled>
         <Labelled label={t("settings.business.items.currency")}>
-          <select value={currency} onChange={(e) => setCurrency(e.target.value)} aria-label={t("settings.business.items.currency")} className="w-[6.5rem] bg-transparent text-[16px] leading-snug outline-none">
-            {CURRENCIES.map((c) => (
-              <option key={c} value={c}>
-                {c} · {names(c)}
-              </option>
-            ))}
-          </select>
+          <SelectField
+            bare
+            className="w-[6.5rem]"
+            value={currency}
+            onChange={setCurrency}
+            label={t("settings.business.items.currency")}
+            display={currency}
+            options={CURRENCIES.map((c) => ({ value: c, label: c, sub: names(c) }))}
+          />
         </Labelled>
       </div>
       <Labelled label={t("settings.business.items.description")} count={`${f.number(description.length)}/${f.number(ITEM_DESCRIPTION_MAX)}`}>

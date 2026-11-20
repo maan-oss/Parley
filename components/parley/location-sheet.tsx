@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, ExternalLink, Flag, MapPin, MapPinOff, MapPinPlus, Radio, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { findDestination, placeAtSpot } from "@/app/actions";
@@ -21,16 +21,18 @@ import { PickerSheet, SearchField } from "./pickers";
 import { useI18n } from "./i18n";
 import type { Key } from "@/lib/i18n";
 import { LocateFixed } from "lucide-react";
+import { springCss } from "./spring-css";
 
 // The mode highlight glides across in a fraction of a second, so switching never feels slow; the mode's own part of the
 // sheet slides in from the side it was picked on, and the sheet takes its new height on the same curve.
-const glide = { type: "spring", stiffness: 560, damping: 42, mass: 0.8 } as const;
+// The mode highlight: a CSS transition on the snappy spring, so it runs on the compositor while the part below changes.
+const GLIDE = springCss(0.3, 0.1);
 const paneSlide = {
-  enter: (dir: number) => ({ opacity: 0, x: dir * 32 }),
+  enter: (dir: number) => ({ opacity: 0, x: dir * 24 }),
   center: { opacity: 1, x: 0 },
-  exit: (dir: number) => ({ opacity: 0, x: dir * -32 }),
+  exit: (dir: number) => ({ opacity: 0, x: dir * -24 }),
 };
-const paneMove = { x: { type: "spring", stiffness: 420, damping: 38 }, opacity: { duration: 0.18 } } as const;
+const paneMove = { x: { type: "spring", visualDuration: 0.24, bounce: 0 }, opacity: { duration: 0.14 } } as const;
 
 // The sheet that shares a place from the composer: a pin, a live location, a search, or a spot picked on the map. Kept apart
 // from the other pickers, so the map (google-map.tsx, map-art.tsx) loads with the composer, not with every sheet.
@@ -156,7 +158,8 @@ function noteAsked() {
 }
 
 function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: number; lng: number; place?: string }) => void; onShareLive: (pos: { lat: number; lng: number }, ms: number, dest?: LiveDest) => void }) {
-  const { t, locale, lang, format } = useI18n();
+  const { t, locale, lang, format, dir: textDir } = useI18n();
+  const rtl = textDir === "rtl";
   const { state } = useApp();
   const still = useReduceMotion();
   // Opens on the last spot found, when it's from the last few minutes; the watch below sharpens it.
@@ -386,7 +389,6 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
       // while in use is allowed (which Android needs first).
       const askable = now?.background === "prompt" || now?.background === "prompt-with-rationale";
       if (!now || !askable || now.location !== "granted") return go();
-      heightBefore.current = paneInner.current?.offsetHeight ?? null;
       setDir(1);
       setStep("background");
     });
@@ -420,33 +422,16 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
     );
   };
 
-  // Switching modes: the part under the modes slides across from the side picked, and the sheet eases to its new height.
-  const pane = useRef<HTMLDivElement>(null);
-  const paneInner = useRef<HTMLDivElement>(null);
-  const heightBefore = useRef<number | null>(null);
+  // Switching modes: the part under the modes slides across from the side picked, and the sheet glides to its new height
+  // (Sheet does that for whatever is in it, so nothing here animates a height of its own).
   const [dir, setDir] = useState(1);
   const paneKey = step === "background" ? "background" : mode;
   const switchTo = (m: LocationMode) => {
     if (m === mode && step === "pick") return;
-    heightBefore.current = paneInner.current?.offsetHeight ?? null;
     setDir(modes.indexOf(m) >= modes.indexOf(mode) ? 1 : -1);
     setMode(m);
     setStep("pick");
   };
-  useLayoutEffect(() => {
-    const el = pane.current;
-    const from = heightBefore.current;
-    heightBefore.current = null;
-    const to = paneInner.current?.offsetHeight;
-    if (!el || from === null || to === undefined || still || Math.abs(to - from) < 1) return;
-    el.style.overflow = "hidden";
-    const run = el.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 420, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
-    const done = () => {
-      el.style.overflow = "";
-    };
-    run.onfinish = done;
-    run.oncancel = done;
-  }, [paneKey, still]);
 
   const moveTo = (at: LatLng) => setPinSpot((prev) => (prev && Math.abs(prev.lat - at.lat) < SAME_SPOT && Math.abs(prev.lng - at.lng) < SAME_SPOT ? prev : at));
 
@@ -547,7 +532,17 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
       </div>
 
       {modes.length > 1 && (
-        <div role="radiogroup" aria-label={t("thread.location.modes")} className="grid gap-1 rounded-full bg-foreground/[0.05] p-1" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }}>
+        <div role="radiogroup" aria-label={t("thread.location.modes")} className="relative isolate grid rounded-full bg-foreground/[0.05] p-1" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }}>
+          <span
+            aria-hidden
+            className="metal absolute top-1 bottom-1 -z-10 rounded-full"
+            style={{
+              width: `calc((100% - 8px) / ${modes.length})`,
+              insetInlineStart: 4,
+              transform: `translateX(${(rtl ? -1 : 1) * Math.max(0, modes.indexOf(mode)) * 100}%)`,
+              transition: still ? "none" : `transform ${GLIDE.duration}ms ${GLIDE.easing}`,
+            }}
+          />
           {modes.map((m) => {
             const on = mode === m;
             return (
@@ -557,18 +552,16 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                 role="radio"
                 aria-checked={on}
                 onClick={() => switchTo(m)}
-                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
+                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
               >
-                {on && <motion.span layoutId="location-mode" className="metal absolute inset-0 rounded-full" transition={glide} />}
-                <span className="relative">{t(MODE_LABEL[m])}</span>
+                {t(MODE_LABEL[m])}
               </button>
             );
           })}
         </div>
       )}
 
-      <div ref={pane}>
-      <div ref={paneInner} className="relative">
+      <div className="relative">
       <AnimatePresence mode="popLayout" initial={false} custom={dir}>
         <motion.div key={paneKey} custom={dir} variants={paneSlide} initial={still ? false : "enter"} animate="center" exit={still ? undefined : "exit"} transition={paneMove}>
           {step === "background" && (
@@ -742,7 +735,6 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
           )}
         </motion.div>
       </AnimatePresence>
-      </div>
       </div>
     </div>
   );

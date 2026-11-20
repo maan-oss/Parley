@@ -74,9 +74,9 @@
 /* The durations behind the motion tokens: quick feedback (a press, a hover), the usual change (a fade, a
    colour), and a screen or panel moving in. */
 :root {
-  --dur-fast: 120ms;
-  --dur-base: 180ms;
-  --dur-slow: 260ms;
+  --dur-fast: 100ms;
+  --dur-base: 160ms;
+  --dur-slow: 220ms;
 }
 @utility duration-fast {
   --tw-duration: var(--dur-fast);
@@ -1750,4 +1750,45 @@ button[data-ready="false"]:not([aria-busy="true"]) {
   background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
   color: color-mix(in oklab, var(--foreground) 38%, transparent);
   box-shadow: none;
+}
+
+/* Light to dark (and back) crossfades the page once, quickly (lib/theme.ts, setPageTheme). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A primary button that can't be pressed yet is a quiet tint of the ink (as the sign-up's Next is), never a faded metal. */
+:is(.metal-sheen, .danger-metal, button.metal):disabled {
+  background-image: none;
+  background-color: color-mix(in oklab, var(--foreground) 8%, transparent);
+  color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* A line saying something went wrong opens to its height and fades in, rather than appearing at once and knocking the
+   button under it down a line in a single frame. Every alert does this, wherever it is drawn. */
+[role="alert"] {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+  transition:
+    height 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 160ms ease-out;
+}
+@starting-style {
+  [role="alert"] {
+    height: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [role="alert"] {
+    transition: none;
+  }
+}
+html[data-reduce-motion="true"] [role="alert"] {
+  transition: none;
 }

@@ -20,8 +20,8 @@ import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, 
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
-import { lensSpring, popSpring } from "./motion";
-import { springTo } from "./motion-lazy";
+import { popSpring } from "./motion";
+import { springCss } from "./spring-css";
 import { setListHidden } from "./list-layout";
 import type { Chat, Id, State } from "@/lib/types";
 import type { WaitingMessage } from "./waiting-sheet";
@@ -78,10 +78,10 @@ function TabIcon({ tab, active, size = NAV_ICON }: { tab: RootTab; active: boole
   const solid = tab.solid ? <tab.solid size={size} /> : <tab.icon size={size} strokeWidth={2} fill="currentColor" />;
   return (
     <span aria-hidden className="grid place-items-center">
-      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-200 ease-out", active ? "scale-90 opacity-0" : "scale-100 opacity-100")}>
+      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-150 ease-out", active ? "scale-95 opacity-0" : "scale-100 opacity-100")}>
         <tab.icon size={size} strokeWidth={1.7} />
       </span>
-      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]", active ? "scale-100 opacity-100" : "scale-75 opacity-0")}>
+      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]", active ? "scale-100 opacity-100" : "scale-90 opacity-0")}>
         {solid}
       </span>
     </span>
@@ -240,20 +240,18 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
     el.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: DUR.base * 1000, easing: EASE_CSS });
     return;
   }
-  const frames: Keyframe[] =
-    move === "forward"
-      ? [{ transform: `translate3d(${s * 72}px,0,0)`, opacity: 0.15 }, { transform: "none", opacity: 1 }]
-      : move === "back"
-        ? [{ transform: `translate3d(${s * -44}px,0,0)`, opacity: 0.3 }, { transform: "none", opacity: 1 }]
-        : move === "swap"
-          ? [{ opacity: 0.4 }, { opacity: 1 }]
-          : move === "tab-forward"
-            ? [{ transform: `translate3d(${s * 28}px,0,0)`, opacity: 0.45 }, { transform: "none", opacity: 1 }]
-            : move === "tab-back"
-              ? [{ transform: `translate3d(${s * -28}px,0,0)`, opacity: 0.45 }, { transform: "none", opacity: 1 }]
-              : [{ transform: "translate3d(0,8px,0)", opacity: 0.2 }, { transform: "none", opacity: 1 }];
-  const ms = move === "forward" ? 380 : move === "back" ? 340 : move === "swap" ? DUR.base * 1000 : move.startsWith("tab") ? 240 : 260;
-  el.animate(frames, { duration: ms, easing: EASE_CSS });
+  // A screen opened from another slides in on the smooth spring (no bounce), the screen before it a shorter way back; its
+  // fade is quicker than its slide, so it is solid before it lands. A tab or an area changes in place: only the quickest
+  // settle of the new screen, as a tab does on an iPhone.
+  if (move === "forward" || move === "back") {
+    const slide = springCss(0.32, 0);
+    const dx = move === "forward" ? s * 48 : s * -32;
+    el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
+    el.animate([{ opacity: move === "forward" ? 0.25 : 0.4 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS });
+    return;
+  }
+  const from = move === "swap" ? 0.4 : move === "tab-forward" || move === "tab-back" ? 0.55 : 0.5;
+  el.animate([{ opacity: from }, { opacity: 1 }], { duration: move === "swap" ? DUR.base * 1000 : move.startsWith("tab") ? 140 : 160, easing: EASE_CSS });
 }
 
 // A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
@@ -336,7 +334,7 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
       el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: DUR.base * 1000, easing: EASE_CSS });
       return;
     }
-    el.animate([{ transform: `translate3d(${s * 40}px,0,0)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 360, easing: EASE_CSS });
+    el.animate([{ transform: `translate3d(${s * 40}px,0,0)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: EASE_CSS });
   });
   useLayoutEffect(() => {
     slideIn();
@@ -600,6 +598,9 @@ const RAIL_ITEM =
 // A name may run past its item's edges into the rail's own margin ("Communities"), and is cut short only at the rail's width.
 const RAIL_LABEL = "relative max-w-[72px] shrink-0 text-[10.5px] leading-[1.25] font-medium tracking-[-0.01em]";
 
+const PILL = springCss(0.3, 0.1);
+const LENS = springCss(0.32, 0.12);
+
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.
 function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }) {
@@ -637,13 +638,45 @@ const RailView = memo(function RailView({
   }, [tapped]);
   const here = tapped ?? pathname;
   const meActive = isActive(here, "/settings/account");
+  // The pill behind the open item is one shape that slides from item to item (a CSS transition on the snappy spring, run by
+  // the compositor), so it moves at full smoothness while the screen it opens is still being drawn. It lands without a
+  // slide the first time, and follows the items without one if the rail's layout shifts.
+  const railRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  const railStill = usePrefersReducedMotion();
+  const activeTab = railTabs(showUpdates).find((tab) => tab.href !== "/settings" && isActive(here, tab.href))?.href ?? (isActive(here, RAIL_ONLY.href) ? RAIL_ONLY.href : "");
+  useLayoutEffect(() => {
+    const nav = railRef.current;
+    const pill = pillRef.current;
+    if (!nav || !pill) return;
+    let first = pill.dataset.placed !== "1";
+    const place = (glide: boolean) => {
+      const item = nav.querySelector<HTMLElement>('[data-rail-tab="on"]');
+      if (!item) {
+        pill.style.opacity = "0";
+        return;
+      }
+      pill.style.transition = glide && !railStill ? `transform ${PILL.duration}ms ${PILL.easing}, opacity 120ms ease-out` : "none";
+      pill.style.width = `${item.offsetWidth}px`;
+      pill.style.height = `${item.offsetHeight}px`;
+      pill.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
+      pill.style.opacity = "1";
+      pill.dataset.placed = "1";
+    };
+    place(!first);
+    first = false;
+    const ro = new ResizeObserver(() => place(false));
+    ro.observe(nav);
+    return () => ro.disconnect();
+  }, [activeTab, railStill]);
   // The rail has no Settings item: your photo at its top is the way in, to your profile and the settings beside it.
   const tabs = railTabs(showUpdates).flatMap((tab) => (tab.href === "/settings" ? [] : tab.href === "/channels" ? [tab, RAIL_ONLY] : [tab]));
   // Pressing and holding (or right-clicking) your photo opens the Accounts sheet (accounts-store.tsx).
   const press = useAccountsPress();
 
   return (
-    <nav aria-label={t("chats.nav.label")} className="no-scrollbar hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
+    <nav ref={railRef} aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
+      <span ref={pillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-[18px] bg-foreground/[0.08] opacity-0" />
       <Tooltip text={me.name} side="end">
       <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
         <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
@@ -664,6 +697,7 @@ const RailView = memo(function RailView({
           <Tooltip key={tab.href} text={label} side="end">
           <Link
             href={tab.href}
+            data-rail-tab={active ? "on" : ""}
             aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label}
             aria-current={isActive(pathname, tab.href) ? "page" : undefined}
             className={RAIL_ITEM}
@@ -671,13 +705,12 @@ const RailView = memo(function RailView({
               if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(pathname, tab.href)) setTapped(tab.href);
             }}
           >
-            {active && <motion.span layoutId="rail-pill" aria-hidden className="absolute inset-0 rounded-[18px] bg-foreground/[0.08]" transition={lensSpring} />}
-            <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
+            <span className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} />
               <PopBadge show={badge > 0} value={badge} quiet className="absolute! -top-1.5 -end-2.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-none font-bold text-(--badge-text) tabular-nums ring-2 ring-sidebar">
                 {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
               </PopBadge>
-            </motion.span>
+            </span>
             <FitText className={cn(RAIL_LABEL, active && "text-foreground")}>{label}</FitText>
           </Link>
           </Tooltip>
@@ -772,6 +805,25 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     return () => ro.disconnect();
   }, [tabs.length]);
 
+  // The lens's glides run on the compositor (element.animate on the snappy spring), not in script, so a tap's glide is smooth
+  // even while the tab it opens is drawing. Each starts from where the lens is on screen, so a glide cut short by another
+  // tap, or by a finger, carries on from there.
+  const lensRun = useRef<Animation | null>(null);
+  const lensNow = () => {
+    const el = lensEl.current;
+    if (!el) return lens.get();
+    const t = getComputedStyle(el).transform;
+    return t && t !== "none" ? new DOMMatrixReadOnly(t).m41 : 0;
+  };
+  const glideLens = (to: number) => {
+    const el = lensEl.current;
+    const from = lensNow();
+    lensRun.current?.cancel();
+    lensRun.current = null;
+    lens.set(to);
+    if (!el || Math.abs(from - to) < 0.5) return;
+    lensRun.current = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: LENS.duration, easing: LENS.easing });
+  };
   // The lens goes to the open tab. Its first placement is a jump, so nothing slides in on load; calm motion jumps too.
   useEffect(() => {
     if (!cell || gesture.current?.on) return;
@@ -780,13 +832,22 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       placed.current = true;
       lens.set(to);
     } else {
-      springTo(lens, to, lensSpring);
+      glideLens(to);
     }
+    // glideLens reads refs only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, cell, still, lens]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary) return;
     dragged.current = false;
+    // A finger on the bar catches the lens where it is, mid-glide or not.
+    if (lensRun.current) {
+      const at = lensNow();
+      lensRun.current.cancel();
+      lensRun.current = null;
+      lens.set(at);
+    }
     gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: lens.get(), on: false };
   };
 
@@ -819,7 +880,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
     const to = sign.current * at * cell;
     if (still) lens.set(to);
-    else springTo(lens, to, lensSpring);
+    else glideLens(to);
     if (!cancelled && at !== index) router.push(tabs[at].href);
   };
 

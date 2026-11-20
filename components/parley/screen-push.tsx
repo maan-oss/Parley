@@ -14,8 +14,8 @@ import { appBackAt } from "./app-nav";
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 // A released pull carries on at the finger's speed and eases to rest.
 const RELEASE_EASE = "cubic-bezier(0.2, 0.8, 0.3, 1)";
-const IN_MS = 460;
-const OUT_MS = 400;
+const IN_MS = 340;
+const OUT_MS = 290;
 // How far the screen beneath steps back, as a share of the width.
 const BACK = 0.28;
 // How far a finger moves before it is a pull rather than a tap or a scroll.
