@@ -97,7 +97,7 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
             data-haptic={a.tone === "danger" ? "warning" : undefined}
             onClick={a.run}
             className={cn(
-              "flex h-[54px] min-w-0 flex-col items-center justify-center gap-1 rounded-[16px] bg-foreground/[0.045] px-1 text-[12px] leading-none font-semibold transition-[background-color,transform] duration-150 select-none hover:bg-foreground/[0.08] active:scale-[0.95]",
+              "flex h-[54px] min-w-0 flex-col items-center justify-center gap-1 rounded-[16px] bg-foreground/[0.045] px-1 text-[12px] leading-none font-semibold transition-[background-color,transform] duration-150 select-none hover:bg-foreground/[0.08] active:scale-[0.92]",
               "@md/req:h-10 @md/req:flex-row @md/req:gap-1.5 @md/req:rounded-full @md/req:bg-transparent @md/req:px-3.5 @md/req:text-[14px] @md/req:font-medium",
               a.tone === "danger" ? "text-(--danger) @md/req:hover:bg-(--danger)/[0.08]" : "text-foreground/75 @md/req:hover:bg-foreground/[0.06]",
             )}

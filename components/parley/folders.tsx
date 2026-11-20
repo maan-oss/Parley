@@ -85,7 +85,7 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
                     role="checkbox"
                     aria-checked={on}
                     onClick={() => toggle(c.id)}
-                    className="glass flex w-full items-center gap-3 rounded-[18px] px-3 py-2.5 text-start transition-transform duration-base active:scale-[0.985]"
+                    className="glass flex w-full items-center gap-3 rounded-[18px] px-3 py-2.5 text-start transition-transform duration-base active:scale-[0.98]"
                   >
                     <Avatar name={c.name} hue={c.hue} photo={c.photo} size={38} />
                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
@@ -200,7 +200,7 @@ function AddToFolderForm({ chatId, onClose }: { chatId: Id; onClose: () => void 
                     aria-checked={on}
                     disabled={full}
                     onClick={() => toggle(f.id)}
-                    className="glass flex w-full items-center gap-3 rounded-[18px] px-4 py-3 text-start transition-transform duration-base active:scale-[0.985] disabled:opacity-45"
+                    className="glass flex w-full items-center gap-3 rounded-[18px] px-4 py-3 text-start transition-transform duration-base active:scale-[0.98] disabled:opacity-45"
                   >
                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium" dir="auto">{f.name}</span>
                     <span

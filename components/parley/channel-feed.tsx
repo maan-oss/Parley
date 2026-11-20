@@ -540,7 +540,7 @@ export function ChannelFeed({ id }: { id: string }) {
                   const r = e.currentTarget.getBoundingClientRect();
                   setAttach({ x: r.left, y: r.top - 8 });
                 }}
-                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform active:scale-90"
+                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform active:scale-[0.92]"
               >
                 <Plus size={21} strokeWidth={1.9} />
               </button>
@@ -567,7 +567,7 @@ export function ChannelFeed({ id }: { id: string }) {
                 type="submit"
                 disabled={busy || !ready}
                 aria-label={busy ? t("channels.composer.posting") : t("channels.composer.post")}
-                className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-[transform,opacity] duration-150 active:scale-90 disabled:opacity-40 disabled:active:scale-100"
+                className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-[transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40 disabled:active:scale-100"
               >
                 {busy ? <Spinner size={18} /> : <Send size={20} strokeWidth={2} className="rtl:-scale-x-100" />}
               </button>

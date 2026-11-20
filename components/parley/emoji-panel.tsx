@@ -7,16 +7,14 @@ import { flushSync } from "react-dom";
 import { Clock3, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
-import { spring } from "./ui";
+import { spring, useReduceMotion } from "./ui";
+import { useSlidingPill } from "./sliding-pill";
 import type { StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
 import { useFeatures } from "./features";
 import type { Key } from "@/lib/i18n";
 import type { GifSend } from "./gif-panel";
 import { spaced } from "@/lib/account-space";
-
-// The tab and mode highlights glide in a fraction of a second, so switching never feels slow.
-const quick = { type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] } as const;
 
 // The emoji, GIF and sticker panel (the composer, reactions, status). Kept apart from the other pickers, so a screen that
 // only needs a sheet or a contact list doesn't load the emoji, the sticker packs and GIF search. The GIF tab's own code
@@ -173,6 +171,10 @@ export function EmojiPanel({
     return () => window.clearTimeout(id);
   }, [hasStickers]);
   const index = Math.max(0, tabs.indexOf(tab));
+  // The highlights under the tabs and the categories slide on the compositor (sliding-pill.ts): the category one follows the
+  // grid as it scrolls, where a measured, script-run glide would stutter.
+  const still = useReduceMotion();
+  const { row: tabRowRef, pill: tabPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(tab, still);
   return (
     // Plain and solid (menu-surface), so nothing behind it shows through; no blur, which is what made it slow to open.
     <div
@@ -183,18 +185,19 @@ export function EmojiPanel({
       data-emoji-panel
     >
       {tabs.length > 1 && (
-        <div role="tablist" aria-label={t("thread.composer.emoji")} className="flex gap-1 border-b border-foreground/[0.07] p-1.5">
+        <div ref={tabRowRef} role="tablist" aria-label={t("thread.composer.emoji")} className="relative flex gap-1 border-b border-foreground/[0.07] p-1.5">
+          <span ref={tabPillRef} aria-hidden className="metal pointer-events-none absolute top-0 left-0 rounded-full opacity-0" />
           {tabs.map((k) => (
             <button
               key={k}
               type="button"
               role="tab"
               aria-selected={tab === k}
+              data-pill-on={tab === k ? "" : undefined}
               onMouseDown={keep}
               onClick={() => setTab(k)}
               className={cn("relative h-8 flex-1 rounded-full text-[13px] font-medium transition-colors", tab === k ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
             >
-              {tab === k && <motion.span layoutId="picker-tab" className="metal absolute inset-0 rounded-full" transition={quick} />}
               <span className="relative">{k === "emoji" ? t("thread.emoji.tab") : k === "gif" ? t("thread.emoji.gifs") : t("thread.emoji.stickers")}</span>
             </button>
           ))}
@@ -252,6 +255,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const [toneOpen, setToneOpen] = useState(false);
   const sections = useMemo<(EmojiCategory | "recent")[]>(() => [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES], [recent.length]);
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
+  const { row: catRowRef, pill: catPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(active, useReduceMotion());
   const listRef = useRef<HTMLDivElement>(null);
   const results = useMemo(() => (q.trim() ? searchEmoji(q) : null), [q]);
   // The panel opens with the sections it shows first: up to the one it was last on, and the one after. The rest are drawn
@@ -410,7 +414,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
                   aria-label={t(`thread.emoji.tone${n as 0 | 1 | 2 | 3 | 4 | 5}`)}
                   onMouseDown={keep}
                   onClick={() => setTone(n)}
-                  className={cn("emoji-text hit-area relative grid size-10 place-items-center rounded-full text-[22px] transition-[background-color,transform] active:scale-90", tone === n ? "bg-foreground/[0.1] ring-1 ring-foreground/20" : "hover:bg-foreground/[0.06]")}
+                  className={cn("emoji-text hit-area relative grid size-10 place-items-center rounded-full text-[22px] transition-[background-color,transform] active:scale-[0.92]", tone === n ? "bg-foreground/[0.1] ring-1 ring-foreground/20" : "hover:bg-foreground/[0.06]")}
                 >
                   {withTone({ char: "👋", words: "", tone: true }, n)}
                 </button>
@@ -420,7 +424,8 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
         )}
       </AnimatePresence>
       {!results && (
-        <div className="relative flex items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1" role="toolbar" aria-label={t("thread.composer.emoji")}>
+        <div ref={catRowRef} className="relative flex items-center justify-between gap-0.5 border-b border-foreground/[0.07] px-1.5 pt-1.5 pb-1" role="toolbar" aria-label={t("thread.composer.emoji")}>
+          <span ref={catPillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-full bg-foreground/[0.08] opacity-0" />
           {sections.map((c) => {
             const Icon = CATEGORY_ICONS[c];
             const on = active === c;
@@ -432,10 +437,10 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
                 onClick={() => jump(c)}
                 aria-label={t(CATEGORY_NAMES[c])}
                 aria-pressed={on}
+                data-pill-on={on ? "" : undefined}
                 title={t(CATEGORY_NAMES[c])}
                 className={cn("relative grid h-8 min-w-0 flex-1 place-items-center rounded-full transition-colors", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
               >
-                {on && <motion.span layoutId="emoji-category" className="absolute inset-0 rounded-full bg-foreground/[0.08]" transition={quick} />}
                 <Icon size={17} strokeWidth={1.9} className="relative" />
               </button>
             );

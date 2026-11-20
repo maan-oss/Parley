@@ -160,7 +160,7 @@ export function CallButton({ label, icon: Icon, on, pressed, expanded, disabled,
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "grid size-[52px] shrink-0 place-items-center rounded-full transition-[transform,background-color,color,opacity] duration-200 active:scale-90 focus-light disabled:opacity-35 md:size-14",
+        "grid size-[52px] shrink-0 place-items-center rounded-full transition-[transform,background-color,color,opacity] duration-200 active:scale-[0.92] focus-light disabled:opacity-35 md:size-14",
         on ? "bg-white text-(--call-stage)" : "bg-(--call-key) text-(--call-ink) hover:bg-(--call-key-hover)",
         badge && "relative",
       )}
@@ -188,7 +188,7 @@ export function EndButton({ label, onClick }: { label: string; onClick: () => vo
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="grid size-[52px] shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-[transform,background-color] duration-200 hover:bg-(--call-end-hover) active:scale-90 focus-light md:size-14"
+      className="grid size-[52px] shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-[transform,background-color] duration-200 hover:bg-(--call-end-hover) active:scale-[0.92] focus-light md:size-14"
     >
       <HangUp size={23} />
     </button>
@@ -262,7 +262,7 @@ function MoreContent({ close, onReact, hand, items, noise, quality, compact }: {
                 close();
                 onReact(emoji);
               }}
-              className={cn("grid place-items-center rounded-full leading-none transition-[transform,background-color] hover:bg-white/[0.08] active:scale-90 focus-visible:bg-white/[0.1] focus-visible:outline-none", compact ? "size-10 text-[25px]" : "size-12 text-[30px]")}
+              className={cn("grid place-items-center rounded-full leading-none transition-[transform,background-color] hover:bg-white/[0.08] active:scale-[0.92] focus-visible:bg-white/[0.1] focus-visible:outline-none", compact ? "size-10 text-[25px]" : "size-12 text-[30px]")}
             >
               {emoji}
             </button>
@@ -428,7 +428,7 @@ export function ReactKey({ onReact }: { onReact: (emoji: string) => void }) {
                 close();
                 onReact(emoji);
               }}
-              className="grid size-11 place-items-center rounded-full text-[26px] leading-none transition-[transform,background-color] hover:bg-white/[0.08] active:scale-90 focus-visible:bg-white/[0.1] focus-visible:outline-none"
+              className="grid size-11 place-items-center rounded-full text-[26px] leading-none transition-[transform,background-color] hover:bg-white/[0.08] active:scale-[0.92] focus-visible:bg-white/[0.1] focus-visible:outline-none"
             >
               {emoji}
             </button>
@@ -511,7 +511,7 @@ export function TopButton({ label, onClick, on = false, children }: { label: str
       aria-pressed={on || undefined}
       onClick={onClick}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full backdrop-blur-md transition-[transform,background-color] duration-200 active:scale-95 focus-light",
+        "grid size-11 shrink-0 place-items-center rounded-full backdrop-blur-md transition-[transform,background-color] duration-200 active:scale-[0.96] focus-light",
         on ? "bg-white text-(--call-stage)" : "bg-white/[0.12] text-white hover:bg-white/[0.2]",
       )}
     >
@@ -802,7 +802,7 @@ export function LabelledKey({ label, tone, onClick, className, children }: { lab
         onClick={onClick}
         aria-label={label}
         className={cn(
-          "grid size-[68px] place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-90 focus-light",
+          "grid size-[68px] place-items-center rounded-full transition-[transform,background-color] duration-200 active:scale-[0.92] focus-light",
           tone === "end" && "bg-(--call-end) text-white hover:bg-(--call-end-hover)",
           tone === "accept" && "bg-(--call-accept) text-white hover:bg-(--call-accept-hover)",
           tone === "key" && "bg-(--call-key) text-(--call-ink) hover:bg-(--call-key-hover)",
@@ -875,7 +875,7 @@ export function AnswerButtons({ video, onDecline, onAccept, onMessage, declineLa
         <button
           type="button"
           onClick={onDecline}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-end) text-[15px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.97] focus-light"
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-end) text-[15px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.96] focus-light"
         >
           <HangUp size={17} />
           {decline}
@@ -883,7 +883,7 @@ export function AnswerButtons({ video, onDecline, onAccept, onMessage, declineLa
         <button
           type="button"
           onClick={onAccept}
-          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-accept) text-[15px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.97] focus-light"
+          className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-accept) text-[15px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.96] focus-light"
         >
           <Accept size={17} fill="currentColor" strokeWidth={1.4} aria-hidden />
           {accept}
@@ -917,7 +917,7 @@ export function VideoOffPill({ off, onToggle, className }: { off: boolean; onTog
       aria-pressed={off}
       onClick={onToggle}
       className={cn(
-        "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-[transform,background-color,color] active:scale-[0.97] focus-light",
+        "inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-[transform,background-color,color] active:scale-[0.96] focus-light",
         off ? "bg-white text-(--call-stage)" : "bg-white/[0.12] text-(--call-ink) hover:bg-white/[0.18]",
         className,
       )}
@@ -1472,7 +1472,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           <div className="relative z-20 mx-auto mb-1 w-[calc(100%-24px)] max-w-[400px] rounded-[22px] bg-(--call-island) p-3.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.9)] ring-1 ring-white/[0.06]">
             <p className="px-1 text-[14.5px] text-(--call-ink)">{t("calls.switch.prompt", { name: firstName })}</p>
             <div className="mt-3 flex gap-2.5">
-              <button type="button" onClick={() => setSwitchAsk({ on: true, dismissed: true })} className="h-11 flex-1 rounded-full bg-white text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+              <button type="button" onClick={() => setSwitchAsk({ on: true, dismissed: true })} className="h-11 flex-1 rounded-full bg-white text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
                 {t("calls.switch.decline")}
               </button>
               <button
@@ -1481,7 +1481,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
                   setSwitchAsk({ on: true, dismissed: true });
                   controller.toggleCamera();
                 }}
-                className="h-11 flex-1 rounded-full bg-(--call-accept) text-[15px] font-semibold text-white transition-transform active:scale-[0.97] focus-light"
+                className="h-11 flex-1 rounded-full bg-(--call-accept) text-[15px] font-semibold text-white transition-transform active:scale-[0.96] focus-light"
               >
                 {t("calls.switch.yes")}
               </button>

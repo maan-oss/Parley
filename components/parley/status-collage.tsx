@@ -347,7 +347,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
                 <LayoutGrid size={28} strokeWidth={1.6} />
               </span>
               <p className="text-[15px] leading-snug text-white/80">{t("status.collage.needTwo", { min: COLLAGE_MIN, max: COLLAGE_MAX })}</p>
-              <button type="button" onClick={() => onAddMore((more) => void add(more))} className="metal-bright inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.97]">
+              <button type="button" onClick={() => onAddMore((more) => void add(more))} className="metal-bright inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96]">
                 <ImagePlus size={17} strokeWidth={2} /> {t("status.collage.add")}
               </button>
             </div>
@@ -421,7 +421,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
                 title={t(`status.collage.layout.${l.id}`)}
                 data-layout={l.id}
                 onClick={() => setLayoutId(l.id)}
-                className={cn("relative h-[52px] w-[30px] shrink-0 rounded-[7px] bg-white/10 transition-[transform,background-color] duration-150 active:scale-95", on ? "bg-white/25 ring-2 ring-white" : "hover:bg-white/18")}
+                className={cn("relative h-[52px] w-[30px] shrink-0 rounded-[7px] bg-white/10 transition-[transform,background-color] duration-150 active:scale-[0.96]", on ? "bg-white/25 ring-2 ring-white" : "hover:bg-white/18")}
               >
                 {l.cells.map((c, i) => {
                   const b = cellRect(c, 30, 52, 2.5);

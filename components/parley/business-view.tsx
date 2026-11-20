@@ -205,7 +205,7 @@ export function CatalogueGrid({ items, seller, limit, onOpen }: { items: Catalog
             data-catalogue-item={item.name}
             aria-label={t("info.business.item.open", { name: item.name })}
             onClick={() => onOpen(shownFromItem(item, seller))}
-            className="group flex w-full flex-col gap-1.5 text-start transition-transform duration-150 active:scale-[0.97]"
+            className="group flex w-full flex-col gap-1.5 text-start transition-transform duration-150 active:scale-[0.96]"
           >
             <ItemPicture src={item.photos[0]} className="aspect-square w-full rounded-[16px] shadow-[inset_0_0_0_1px_var(--glass-line)]" />
             <span className="px-0.5">
@@ -281,7 +281,7 @@ function ItemBody({ item, onAsk }: { item: ShownItem; onAsk?: () => void }) {
       {(item.link || onAsk) && (
         <div className={cn("grid gap-2.5", item.link && onAsk ? "grid-cols-2" : "grid-cols-1")}>
           {item.link && (
-            <a href={item.link} target="_blank" rel="noopener noreferrer" className="glass hit-area relative inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-[transform,background-color] duration-base hover:bg-foreground/[0.05] active:scale-[0.97]">
+            <a href={item.link} target="_blank" rel="noopener noreferrer" className="glass hit-area relative inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-[transform,background-color] duration-base hover:bg-foreground/[0.05] active:scale-[0.96]">
               <ExternalLink size={16} aria-hidden className="shrink-0" /> <span className="truncate">{t("info.business.item.openLink")}</span>
             </a>
           )}
@@ -550,7 +550,7 @@ export function AwayBar({ chat }: { chat: Chat }) {
                 hiddenAway.set(chat.id, sign);
                 setHidden((n) => n + 1);
               }}
-              className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+              className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
             >
               <X size={16} />
             </button>

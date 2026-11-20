@@ -980,7 +980,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
             role="checkbox"
             aria-checked={parts[o.k]}
             onClick={() => toggle(o.k)}
-            className="glass focus-inset flex min-h-[48px] w-full items-center gap-3 rounded-[16px] px-4 text-start text-[14.5px] font-medium transition-transform duration-base active:scale-[0.985]"
+            className="glass focus-inset flex min-h-[48px] w-full items-center gap-3 rounded-[16px] px-4 text-start text-[14.5px] font-medium transition-transform duration-base active:scale-[0.98]"
           >
             <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors duration-200", parts[o.k] ? "metal border-transparent" : "border-foreground/25")}>
               <Tick on={parts[o.k]} size={14} strokeWidth={2.4} />

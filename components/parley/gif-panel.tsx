@@ -347,7 +347,7 @@ export function GifPanel({ giphy, onPick, onMake }: { giphy: boolean; onPick: (g
             });
             setRetry((n) => n + 1);
           }}
-          className="glass inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-transform active:scale-95"
+          className="glass inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-medium transition-transform active:scale-[0.96]"
         >
           <RotateCw size={15} strokeWidth={1.9} />
           {t("thread.gif.tryAgain")}
@@ -633,7 +633,7 @@ function YourGifs({ shelf, still, onMake, tile }: { shelf: GifShelf; still: bool
             data-gif-make
             aria-label={t("thread.gif.makeLabel")}
             title={t("thread.gif.makeLabel")}
-            className="group/make flex aspect-square min-w-0 flex-col items-center justify-center gap-1.5 rounded-[12px] bg-foreground/[0.05] text-foreground/75 transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.08] hover:text-foreground active:scale-[0.94]"
+            className="group/make flex aspect-square min-w-0 flex-col items-center justify-center gap-1.5 rounded-[12px] bg-foreground/[0.05] text-foreground/75 transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.08] hover:text-foreground active:scale-[0.92]"
           >
             <Clapperboard size={24} strokeWidth={1.6} className="transition-transform duration-200 group-hover/make:scale-[1.06]" />
             <span className="px-1 text-center text-[11.5px] leading-tight font-medium">{t("thread.gif.make")}</span>

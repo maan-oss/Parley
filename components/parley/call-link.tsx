@@ -73,9 +73,9 @@ export function NewCallLinkRow({ onClick }: { onClick: () => void }) {
       <button
         type="button"
         onClick={onClick}
-        className="group glass-strong scroll-rise focus-inset flex w-full items-center gap-3.5 rounded-[24px] p-4 text-start transition-[transform,background-color] duration-200 hover:bg-foreground/[0.03] active:scale-[0.985]"
+        className="group glass-strong scroll-rise focus-inset flex w-full items-center gap-3.5 rounded-[24px] p-4 text-start transition-[transform,background-color] duration-200 hover:bg-foreground/[0.03] active:scale-[0.98]"
       >
-        <span className="grid size-12 shrink-0 place-items-center transition-transform duration-200 group-active:scale-95">
+        <span className="grid size-12 shrink-0 place-items-center transition-transform duration-200 group-active:scale-[0.96]">
           <span className="metal-sheen grid size-12 place-items-center rounded-full">
             <Link2 size={21} strokeWidth={1.9} />
           </span>
@@ -160,7 +160,7 @@ export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link
           type="button"
           onClick={() => router.push(`/call-room/${call.link.id}`)}
           aria-label={inThis ? t("calls.link.returnLabel") : elsewhere ? t("calls.start.joinHereLabel") : t("calls.link.joinLabel")}
-          className={cn("h-9 shrink-0 rounded-full px-4 text-[14px] font-semibold transition-transform active:scale-95", elsewhere ? "bg-(--call-accept) text-white" : "metal")}
+          className={cn("h-9 shrink-0 rounded-full px-4 text-[14px] font-semibold transition-transform active:scale-[0.96]", elsewhere ? "bg-(--call-accept) text-white" : "metal")}
         >
           {inThis ? t("calls.link.return") : elsewhere ? t("calls.start.joinHere") : t("calls.link.join")}
         </button>

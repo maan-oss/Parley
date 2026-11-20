@@ -739,7 +739,7 @@ function PlayOverlay({ show, label, onPlay }: { show: boolean; label: string; on
           // A moment's wait, so it doesn't flash up while a video that plays by itself is starting.
           animate={{ opacity: 1, scale: 1, transition: { ...fade, delay: 0.3 } }}
           exit={{ opacity: 0, scale: 0.85, transition: fade }}
-          className="pointer-events-auto absolute top-1/2 left-1/2 z-10 -mt-8 -ml-8 grid size-16 place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform hover:scale-105 active:scale-95 focus-light"
+          className="pointer-events-auto absolute top-1/2 left-1/2 z-10 -mt-8 -ml-8 grid size-16 place-items-center rounded-full bg-black/45 text-white shadow-[0_8px_24px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/25 backdrop-blur-md transition-transform hover:scale-105 active:scale-[0.96] focus-light"
         >
           <Play size={26} strokeWidth={1.8} fill="currentColor" className="translate-x-[2px]" />
         </motion.button>

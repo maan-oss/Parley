@@ -185,7 +185,7 @@ export function AudienceChip({ light = false }: { light?: boolean }) {
   const scoped = (choice.circle === "group" || choice.circle === "channel") && choice.scope !== null;
   const who = close ? t("status.close.title") : scoped && choice.label ? choice.label : audienceText(state.settings, t);
   const chip = cn(
-    "inline-flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.97] hit-area relative",
+    "inline-flex h-10 max-w-full min-w-0 items-center gap-1.5 rounded-full text-[13px] font-medium transition-[background-color,transform] duration-150 active:scale-[0.96] hit-area relative",
     light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50",
   );
   return (
@@ -989,7 +989,7 @@ function Sharing({ sentKey, onClose }: { sentKey: Id; onClose: () => void }) {
           <button type="button" onClick={onClose} className="glass-dark h-11 rounded-full text-[14px] font-semibold transition-colors hover:bg-black/55 focus-light">
             {t("common.close")}
           </button>
-          <button type="button" onClick={() => retryStatus(item.key)} className="metal-bright h-11 rounded-full text-[14px] font-semibold transition-transform active:scale-[0.97] focus-light">
+          <button type="button" onClick={() => retryStatus(item.key)} className="metal-bright h-11 rounded-full text-[14px] font-semibold transition-transform active:scale-[0.96] focus-light">
             {t("common.tryAgain")}
           </button>
         </div>
@@ -1089,7 +1089,7 @@ export function PhotoComposer({ file, onClose, onPosted, reshare, caption: start
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.9 }}
                   transition={spring}
-                  className="glass-dark inline-flex h-9 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-black/50 active:scale-[0.97]"
+                  className="glass-dark inline-flex h-9 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13px] font-medium text-white transition-[background-color,transform] duration-150 hover:bg-black/50 active:scale-[0.96]"
                 >
                   <Music size={14} strokeWidth={2} /> {t("status.music.add")}
                 </motion.button>
@@ -1235,7 +1235,7 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
               <p className="text-[16px] font-semibold">{t("status.compose.tooLongTitle", { length })}</p>
               <p className="mt-1 text-[13.5px] leading-snug text-white/75">{t("status.compose.tooLongText", { max: STATUS_VIDEO_MAX_SECONDS })}</p>
             </div>
-            <button type="button" onClick={onPickAnother} className="metal-bright inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-transform active:scale-[0.97]">
+            <button type="button" onClick={onPickAnother} className="metal-bright inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-transform active:scale-[0.96]">
               <Video size={16} strokeWidth={2} /> {t("status.compose.chooseAnother")}
             </button>
           </motion.div>

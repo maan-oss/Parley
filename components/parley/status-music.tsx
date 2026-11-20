@@ -212,7 +212,7 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                 type="button"
                 onClick={() => setPlaying((p) => !p)}
                 aria-label={playing ? t("status.music.stop") : t("status.music.listen")}
-                className="metal grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-95"
+                className="metal grid size-11 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.96]"
               >
                 {playing ? <Pause size={18} strokeWidth={2.2} /> : <Play size={18} strokeWidth={2.2} className="ms-0.5" />}
               </button>

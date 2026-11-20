@@ -671,7 +671,7 @@ function ArchiveRow() {
       onClick={() => router.push("/updates/archive")}
       aria-label={t("status.archive.open", { count: kept.length })}
       data-archive-row
-      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_3%)] active:scale-[0.99]"
+      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_3%)] active:scale-[0.98]"
     >
       {/* The archive's own mark, as a settings row has one; what is in it is said under its name. */}
       <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-foreground/80">

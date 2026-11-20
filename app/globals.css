@@ -1792,3 +1792,18 @@ button[data-ready="false"]:not([aria-busy="true"]) {
 html[data-reduce-motion="true"] [role="alert"] {
   transition: none;
 }
+
+/* A control that gives under a finger or a click (active:scale) springs back on its own curve rather than in one frame.
+   Tailwind's press uses the `scale` property, which the controls' own transition lists (`transform`, colours) leave out, so
+   the property list is completed here, keeping each control's own duration and curve. */
+[class*="active:scale-"] {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter;
+}
+/* One with no transition of its own still eases back (a control's own duration, where it has one, wins: utilities come after
+   this layer). */
+@layer base {
+  [class*="active:scale-"] {
+    transition-duration: 160ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

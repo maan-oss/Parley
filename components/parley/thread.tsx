@@ -1537,7 +1537,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.6, y: 12 }}
               transition={spring}
-              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-95 md:end-6"
+              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-[0.96] md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
               {/* The count pops in and rolls up as more arrive, as the chat list's badges do. */}
@@ -2102,7 +2102,7 @@ function FocusLayer({
                     }}
                     data-react={e}
                     className={cn(
-                      "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-90",
+                      "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-[0.92]",
                       mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",
                       hovered === e && "-translate-y-1.5 scale-125 bg-foreground/[0.06]",
                     )}
@@ -2119,7 +2119,7 @@ function FocusLayer({
                   transition={{ ...spring, delay: 0.17 }}
                   onClick={onMore}
                   aria-label={t("thread.react.more")}
-                  className="hit-area relative grid size-10 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-90"
+                  className="hit-area relative grid size-10 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-[0.92]"
                 >
                   <Plus size={20} strokeWidth={1.9} />
                 </motion.button>
@@ -2452,7 +2452,7 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                 title={t("common.close")}
                 aria-expanded
                 onClick={() => setOpen(false)}
-                className="hit-area relative grid size-9 shrink-0 place-items-center text-foreground/55 transition-[color,scale] duration-150 hover:text-foreground active:scale-90"
+                className="hit-area relative grid size-9 shrink-0 place-items-center text-foreground/55 transition-[color,scale] duration-150 hover:text-foreground active:scale-[0.92]"
               >
                 <ChevronRight size={20} strokeWidth={1.9} className="rtl:-scale-x-100" />
               </button>

@@ -382,14 +382,14 @@ export function LockedBar({ elapsed, levels, onDelete, onStop }: { elapsed: numb
   const { t, format } = useI18n();
   return (
     <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-1 pe-1">
-      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-90">
+      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
       <RedDot />
       <span className="w-11 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
       <LiveWave levels={levels} className="text-foreground/70" />
       <span className="sr-only" role="status">{t("thread.voice.locked")}</span>
-      <button type="button" aria-label={t("thread.voice.stop")} title={t("thread.voice.stop")} onClick={onStop} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-(--call-end) transition-[background-color,transform] hover:bg-(--call-end)/10 active:scale-90">
+      <button type="button" aria-label={t("thread.voice.stop")} title={t("thread.voice.stop")} onClick={onStop} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-(--call-end) transition-[background-color,transform] hover:bg-(--call-end)/10 active:scale-[0.92]">
         <span className="grid size-[22px] place-items-center rounded-full ring-2 ring-current">
           <Square size={9} fill="currentColor" strokeWidth={0} />
         </span>
@@ -445,10 +445,10 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
   const shown = playing || progress > 0 ? Math.round(progress * duration) : duration;
   return (
     <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-1 pe-1" data-voice-review>
-      <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-90">
+      <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.08] transition-[background-color,transform] hover:bg-foreground/[0.12] active:scale-90">
+      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.08] transition-[background-color,transform] hover:bg-foreground/[0.12] active:scale-[0.92]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={playing ? "pause" : "play"} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={spring} className="grid place-items-center">
             {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ms-0.5" />}
@@ -498,7 +498,7 @@ export function SendVoiceButton({ onClick, ref, label, autoFocus }: { onClick: (
       animate={{ scale: 1, opacity: 1, rotate: 0 }}
       exit={{ scale: 0.6, opacity: 0, transition: fadeFast }}
       transition={spring}
-      className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-90"
+      className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-[0.92]"
     >
       <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />
     </motion.button>

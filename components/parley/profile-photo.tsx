@@ -222,7 +222,7 @@ export function EditablePhoto({
         disabled={!photo && !canEdit}
         aria-label={photo ? t(words.view) : canEdit ? `${initials(name)}, ${t(words.add)}` : name}
         data-photo={viewKey}
-        className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.97]")}
+        className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.96]")}
       >
         <motion.span
           initial={!reduce && size >= 96 ? { scale: 0.88, opacity: 0 } : false}
@@ -241,7 +241,7 @@ export function EditablePhoto({
             onClick={openMenu}
             aria-label={t(words.change)}
             title={t(words.change)}
-            className="metal hit-area absolute end-0 bottom-0 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast metal-hover active:scale-90"
+            className="metal hit-area absolute end-0 bottom-0 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast metal-hover active:scale-[0.92]"
           >
             <Camera size={16} strokeWidth={2} />
           </button>

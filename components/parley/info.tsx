@@ -615,7 +615,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                     role="listitem"
                     onClick={() => setViewer({ items: photos, start: photos.findIndex((x) => x.key === p.key) })}
                     data-photo={gallery ? undefined : p.key}
-                    className="aspect-square overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.97]"
+                    className="aspect-square overflow-hidden rounded-[14px] bg-foreground/[0.06] transition-[filter,transform] duration-150 hover:brightness-95 active:scale-[0.96]"
                     aria-label={t("media.openPhoto")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1030,7 +1030,7 @@ function ShareTile({ icon: Icon, label, onClick, disabled, mirror }: { icon: Luc
       onClick={onClick}
       disabled={disabled}
       // The same tile as the info's own actions (Audio, Video, Search): the mark and its name, one size for all.
-      className="glass flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[13px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.04] active:scale-[0.97] disabled:opacity-40"
+      className="glass flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[13px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.04] active:scale-[0.96] disabled:opacity-40"
     >
       <Icon size={20} strokeWidth={1.8} className={mirror ? "rtl:-scale-x-100" : undefined} />
       <span className="line-clamp-2 max-w-full text-center leading-tight">{label}</span>
@@ -1296,7 +1296,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
                       key={item.key}
                       data-photo={item.key}
                       onClick={() => onOpenPhoto(index)}
-                      className="aspect-square overflow-hidden rounded-[10px] bg-foreground/[0.06] transition-[transform,filter] duration-150 hover:brightness-95 active:scale-[0.97]"
+                      className="aspect-square overflow-hidden rounded-[10px] bg-foreground/[0.06] transition-[transform,filter] duration-150 hover:brightness-95 active:scale-[0.96]"
                       aria-label={t("media.openPhoto")}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}

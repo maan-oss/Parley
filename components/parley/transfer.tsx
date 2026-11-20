@@ -64,7 +64,7 @@ export function TransferRing({
       onPointerDown={(e) => e.stopPropagation()}
       aria-label={label}
       {...marks}
-      className={cn("relative grid shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90", className)}
+      className={cn("relative grid shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.92]", className)}
       style={{ width: size, height: size }}
     >
       <svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden className={cn("absolute inset-0 -rotate-90", spinning && "animate-spin")}>

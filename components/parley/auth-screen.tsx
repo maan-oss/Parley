@@ -684,7 +684,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       bar={
         stepping ? (
           <>
-            <button type="button" onClick={stepBack} aria-label={t("common.back")} className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-95 rtl:-scale-x-100">
+            <button type="button" onClick={stepBack} aria-label={t("common.back")} className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] rtl:-scale-x-100">
               <ChevronLeft size={24} strokeWidth={2} />
             </button>
             {/* Progress: a hairline under the bar, a part for each screen, filled up to this one. */}
@@ -813,7 +813,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               aria-label={showPassword ? t("auth.field.hidePassword") : t("auth.field.showPassword")}
               aria-pressed={showPassword}
               className={cn(
-                "hit-area relative grid shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-150 ease-out hover:text-foreground focus:outline-none focus-visible:text-foreground active:scale-90",
+                "hit-area relative grid shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-150 ease-out hover:text-foreground focus:outline-none focus-visible:text-foreground active:scale-[0.92]",
                 stepping ? "size-11" : "me-2 size-9",
               )}
             >
@@ -1203,7 +1203,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
           aria-haspopup="dialog"
           aria-expanded={picking}
           onClick={() => setPicking(true)}
-          className={cn("hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-150 hover:text-foreground active:scale-90", picking ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground")}
+          className={cn("hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-150 hover:text-foreground active:scale-[0.92]", picking ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground")}
         >
           <CalendarDays size={23} strokeWidth={1.8} />
         </button>

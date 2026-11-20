@@ -147,7 +147,7 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
               <StageButton label={t("status.voice.again")} onClick={again} light={light} className="size-12">
                 <RotateCcw size={20} strokeWidth={1.9} />
               </StageButton>
-              <button type="button" onClick={toggle} aria-label={playing ? t("status.voice.pause") : t("status.voice.play")} className={cn("grid size-[84px] place-items-center rounded-full transition-transform active:scale-95", light ? "metal-ink" : "metal-bright")}>
+              <button type="button" onClick={toggle} aria-label={playing ? t("status.voice.pause") : t("status.voice.play")} className={cn("grid size-[84px] place-items-center rounded-full transition-transform active:scale-[0.96]", light ? "metal-ink" : "metal-bright")}>
                 {playing ? <Pause size={30} fill="currentColor" /> : <Play size={30} fill="currentColor" className="ms-1 rtl:-scale-x-100" />}
               </button>
               <span className="size-12" aria-hidden />

@@ -201,7 +201,7 @@ export function CallsScreen() {
                 onClick={() => void dial(u.id, "voice")}
                 className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5"
               >
-                <span className="relative rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-95">
+                <span className="relative rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-[0.96]">
                   <Avatar name={u.name} hue={u.hue} photo={u.photo} size={60} online={u.online} />
                 </span>
                 <span className="w-full truncate text-center text-[12.5px] font-medium">{u.name.split(" ")[0]}</span>
@@ -230,7 +230,7 @@ export function CallsScreen() {
                     type="button"
                     onClick={() => router.push(groupCallHref(chat.id, live.media, live))}
                     aria-label={live.members?.includes(state.me.id) ? t("calls.start.joinHereLabel") : t("calls.ongoing.joinName", { name: chat.name })}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.97]"
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.96]"
                   >
                     {live.media === "video" ? <Video size={15} aria-hidden /> : <Phone size={15} fill="currentColor" strokeWidth={1.4} aria-hidden />}
                     {live.members?.includes(state.me.id) ? t("calls.start.joinHere") : t("calls.ongoing.join")}
@@ -399,7 +399,7 @@ export function CallsScreen() {
 function Shortcut({ icon: Icon, label, onClick }: { icon: typeof Phone; label: string; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick} className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5">
-      <span className="glass-strong grid size-[60px] place-items-center rounded-full text-foreground transition-[box-shadow,background-color] duration-200 group-hover:bg-foreground/[0.05] group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-95">
+      <span className="glass-strong grid size-[60px] place-items-center rounded-full text-foreground transition-[box-shadow,background-color] duration-200 group-hover:bg-foreground/[0.05] group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-[0.96]">
         <Icon size={23} strokeWidth={1.9} aria-hidden />
       </span>
       <FitText min={0.72} className="w-full text-center text-[12.5px] font-medium">{label}</FitText>
@@ -495,7 +495,7 @@ function KeypadPad({ listen, onDial }: { listen: boolean; onDial: (id: string) =
                 className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"
                 aria-label={t("calls.callName", { name: u.name })}
               >
-                <span className="rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-95">
+                <span className="rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-[0.96]">
                   <Avatar name={u.name} hue={u.hue} photo={u.photo} size={50} online={u.online} />
                 </span>
                 <span className="w-full truncate text-center text-[12px] font-medium">{u.name.split(" ")[0]}</span>
@@ -508,7 +508,7 @@ function KeypadPad({ listen, onDial }: { listen: boolean; onDial: (id: string) =
         {/* A phone keypad, and the number typed on it, read from the left in every language. */}
         <div className="grid grid-cols-3 gap-3" dir="ltr">
           {KEYS.map(([k, letters]) => (
-            <button key={k} onClick={() => press(k)} className="glass grid size-[78px] place-items-center rounded-full transition-transform duration-100 active:scale-90 hover:bg-foreground/[0.05]" aria-label={t("calls.keypad.digit", { digit: k })}>
+            <button key={k} onClick={() => press(k)} className="glass grid size-[78px] place-items-center rounded-full transition-transform duration-100 active:scale-[0.92] hover:bg-foreground/[0.05]" aria-label={t("calls.keypad.digit", { digit: k })}>
               <span className="flex flex-col items-center leading-none">
                 <span className={cn("font-light", k === "*" ? "h-[36px] text-[38px] leading-[48px]" : "text-[30px]")}>{k}</span>
                 <span className="mt-1 h-2.5 text-[9.5px] tracking-[0.2em] text-muted-foreground">{letters}</span>
@@ -518,7 +518,7 @@ function KeypadPad({ listen, onDial }: { listen: boolean; onDial: (id: string) =
         </div>
         <div className="flex w-full items-center justify-center gap-6" dir="ltr">
           <button onClick={() => setNumber("")} disabled={!number} aria-label={t("calls.keypad.clearNumber")} className="glass grid h-12 min-w-12 place-items-center rounded-full px-2 text-[13px] font-medium disabled:opacity-35">{t("calls.keypad.clear")}</button>
-          <button onClick={call} aria-label={t("calls.keypad.call")} className="metal grid size-[72px] place-items-center rounded-full shadow-[0_18px_36px_-14px_rgb(0_0_0/0.6)] active:scale-95">
+          <button onClick={call} aria-label={t("calls.keypad.call")} className="metal grid size-[72px] place-items-center rounded-full shadow-[0_18px_36px_-14px_rgb(0_0_0/0.6)] active:scale-[0.96]">
             <Phone size={28} fill="currentColor" />
           </button>
           <IconButton label={t("calls.keypad.deleteDigit")} icon={Delete} tone="ghost" size="lg" onClick={() => setNumber((n) => n.slice(0, -1))} />
@@ -809,7 +809,7 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
                   aria-label={label}
                   onClick={() => choose(d)}
                   className={cn(
-                    "flex h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[16px] text-[14.5px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-95 disabled:pointer-events-none",
+                    "flex h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[16px] text-[14.5px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.96] disabled:pointer-events-none",
                     on ? "metal font-semibold" : off ? "text-muted-foreground/40" : "hover:bg-foreground/[0.06]",
                     d === today && !on && "font-semibold ring-1 ring-foreground/25 ring-inset",
                   )}
@@ -954,7 +954,7 @@ function CallInfoBody({ ids, onClose, onCall }: { ids: string[]; onClose: () => 
               { key: "voice", label: t("calls.voice"), icon: Phone, run: () => { onClose(); onCall(first, "voice"); } },
               { key: "video", label: t("calls.video"), icon: Video, run: () => { onClose(); onCall(first, "video"); } },
             ].map((b) => (
-              <button key={b.key} type="button" onClick={b.run} className="glass flex w-[92px] flex-col items-center gap-1.5 rounded-[18px] py-3 text-[13px] font-medium transition-transform active:scale-[0.97]">
+              <button key={b.key} type="button" onClick={b.run} className="glass flex w-[92px] flex-col items-center gap-1.5 rounded-[18px] py-3 text-[13px] font-medium transition-transform active:scale-[0.96]">
                 <b.icon size={20} strokeWidth={1.9} className="text-(--fresh-ink)" aria-hidden />
                 {b.label}
               </button>

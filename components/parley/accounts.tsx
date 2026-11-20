@@ -159,7 +159,7 @@ export function AccountsHost() {
 
 // ----- The sheet -----
 
-const ROW = "focus-inset flex w-full items-center gap-3.5 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:scale-[0.99] active:bg-foreground/[0.07]";
+const ROW = "focus-inset flex w-full items-center gap-3.5 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:scale-[0.98] active:bg-foreground/[0.07]";
 const COUNT = "grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full bg-(--badge) px-1.5 text-[11.5px] font-bold text-(--badge-text) tabular-nums";
 
 function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: () => void }) {
@@ -268,7 +268,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
           >
             <p className="text-[14.5px] leading-relaxed text-muted-foreground">{confirm.body}</p>
             <div className="mt-6 grid grid-cols-2 gap-2.5">
-              <button type="button" onClick={() => setConfirm(null)} className="glass h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.97]">
+              <button type="button" onClick={() => setConfirm(null)} className="glass h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.96]">
                 {t("common.cancel")}
               </button>
               <button
@@ -280,7 +280,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                   setConfirm(null);
                   run();
                 }}
-                className={cn("h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.97] disabled:opacity-50", confirm.danger ? "bg-(--danger) text-white" : "metal")}
+                className={cn("h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.96] disabled:opacity-50", confirm.danger ? "bg-(--danger) text-white" : "metal")}
               >
                 {confirm.label}
               </button>
@@ -360,7 +360,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                               <button
                                 type="button"
                                 onClick={() => pick(a, rowOf(a))}
-                                className="glass-strong flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-transform duration-fast active:scale-[0.97]"
+                                className="glass-strong flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-transform duration-fast active:scale-[0.96]"
                               >
                                 <ArrowRightLeft size={16} aria-hidden className="shrink-0" />
                                 <span className="truncate">{t("settings.accounts.switchTo")}</span>
@@ -369,7 +369,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                             <button
                               type="button"
                               onClick={() => askRemove(a)}
-                              className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-(--danger)/12 px-3 text-[14px] font-semibold text-(--danger) transition-transform duration-fast active:scale-[0.97]"
+                              className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-(--danger)/12 px-3 text-[14px] font-semibold text-(--danger) transition-transform duration-fast active:scale-[0.96]"
                             >
                               <UserMinus size={16} aria-hidden className="shrink-0" />
                               <span className="truncate">{t("settings.accounts.remove")}</span>

@@ -77,7 +77,7 @@ function LabelForm({ label, onClose, onDelete }: { label: ChatLabel | null; onCl
                 aria-checked={on}
                 aria-label={t("settings.business.labels.colorName", { n: i + 1 })}
                 onClick={() => setColor(i)}
-                className={cn("hit-area relative grid size-9 place-items-center rounded-full text-white transition-transform duration-150 active:scale-90", on && "ring-2 ring-foreground/70 ring-offset-2 ring-offset-background")}
+                className={cn("hit-area relative grid size-9 place-items-center rounded-full text-white transition-transform duration-150 active:scale-[0.92]", on && "ring-2 ring-foreground/70 ring-offset-2 ring-offset-background")}
                 style={{ background: hex }}
               >
                 <Tick on={on} size={15} strokeWidth={2.8} />
@@ -157,7 +157,7 @@ function LabelChatForm({ chatId, onClose }: { chatId: Id; onClose: () => void })
                     aria-checked={on}
                     disabled={full}
                     onClick={() => toggle(l.id)}
-                    className="glass flex min-h-11 w-full items-center gap-3 rounded-[18px] px-4 py-3 text-start transition-transform duration-base active:scale-[0.985] disabled:opacity-45"
+                    className="glass flex min-h-11 w-full items-center gap-3 rounded-[18px] px-4 py-3 text-start transition-transform duration-base active:scale-[0.98] disabled:opacity-45"
                   >
                     <LabelDot color={l.color} size={12} />
                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium" dir="auto">{l.name}</span>

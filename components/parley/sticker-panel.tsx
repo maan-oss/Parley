@@ -191,7 +191,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
         onPointerCancel={onPointerEnd}
         onPointerLeave={onPointerEnd}
         className={cn(
-          "group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[8%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.06] active:scale-[0.9]",
+          "group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[8%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.06] active:scale-[0.92]",
           menu?.cell.ref === cell.ref && "bg-foreground/[0.07]",
           className,
         )}

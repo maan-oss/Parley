@@ -174,7 +174,7 @@ export function ColourPopover({
                 title={label}
                 aria-pressed={on}
                 onClick={() => onPick(c)}
-                className={cn("aspect-square w-full rounded-full ring-1 ring-black/10 transition-transform duration-150 hover:scale-105 active:scale-95", on && "scale-110 shadow-[0_0_0_2.5px_rgb(243_243_245),0_0_0_4.5px_rgb(28_28_30)]")}
+                className={cn("aspect-square w-full rounded-full ring-1 ring-black/10 transition-transform duration-150 hover:scale-105 active:scale-[0.96]", on && "scale-110 shadow-[0_0_0_2.5px_rgb(243_243_245),0_0_0_4.5px_rgb(28_28_30)]")}
                 style={{ background: c }}
               />
             );

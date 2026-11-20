@@ -433,7 +433,7 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
                   aria-label={t(COLOUR_NAME[id])}
                   onClick={() => pick({ plusTheme: id })}
                   disabled={locked}
-                  className="relative grid size-12 place-items-center rounded-full transition-transform duration-150 active:scale-95"
+                  className="relative grid size-12 place-items-center rounded-full transition-transform duration-150 active:scale-[0.96]"
                 >
                   {on && <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
                   <span data-plus-theme={id} aria-hidden className="metal relative grid size-9 place-items-center rounded-full">
@@ -462,7 +462,7 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
                   aria-label={name}
                   onClick={() => (premium ? act({ type: "settings", patch: { appIcon: id } }) : undefined)}
                   disabled={locked}
-                  className="relative grid size-12 place-items-center rounded-[14px] transition-transform duration-150 active:scale-95"
+                  className="relative grid size-12 place-items-center rounded-[14px] transition-transform duration-150 active:scale-[0.96]"
                 >
                   {on && <span aria-hidden className="absolute inset-0 rounded-[14px] ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
                   {/* A static 40 px tile of a tiny SVG: next/image would add nothing here. */}

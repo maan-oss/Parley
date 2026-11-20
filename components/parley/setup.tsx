@@ -210,7 +210,7 @@ export function Setup({ next }: { next: string | null }) {
               onClick={() => go(step - 1)}
               disabled={leaving || importBusy}
               aria-label={t("common.back")}
-              className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-95 disabled:opacity-40 rtl:-scale-x-100 [animation:enter-rise_320ms_var(--ease-out)_both]"
+              className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] disabled:opacity-40 rtl:-scale-x-100 [animation:enter-rise_320ms_var(--ease-out)_both]"
             >
               <ChevronLeft size={24} strokeWidth={2} />
             </button>

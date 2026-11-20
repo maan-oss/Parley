@@ -66,7 +66,7 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
             if (live.voiceChat) return here ? undefined : void groupController.join(chat.id, chat.name, chat.hue);
             router.push(groupCallHref(chat.id, live.media, live));
           }}
-          className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.94]"
+          className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]"
         >
           {live.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <Video size={26} />}
         </button>

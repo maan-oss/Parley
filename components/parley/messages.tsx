@@ -559,7 +559,7 @@ function ReactionChip({ reactions, meId, onOpen, disabled, atEnd }: { reactions:
       exit={{ opacity: 0, scale: 0.5 }}
       transition={spring}
       className={cn(
-        "absolute -bottom-[30px] z-[1] flex h-[26px] origin-top items-center gap-px rounded-full bg-background ring-1 ring-foreground/10 ps-1.5 pe-1.5 text-[14px] leading-none shadow-[0_4px_12px_-6px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-95",
+        "absolute -bottom-[30px] z-[1] flex h-[26px] origin-top items-center gap-px rounded-full bg-background ring-1 ring-foreground/10 ps-1.5 pe-1.5 text-[14px] leading-none shadow-[0_4px_12px_-6px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-[0.96]",
         atEnd ? "end-2.5" : "start-2.5",
         mineToo && "ring-1 ring-foreground/15",
       )}
@@ -668,7 +668,7 @@ function RetryDisc({ size = 48, tone = "dark", onRetry, label }: { size?: number
       aria-label={t("thread.send.retry")}
       data-retry
       className={cn(
-        "flex shrink-0 items-center justify-center gap-1.5 rounded-full font-semibold transition-transform duration-150 active:scale-95",
+        "flex shrink-0 items-center justify-center gap-1.5 rounded-full font-semibold transition-transform duration-150 active:scale-[0.96]",
         tone === "dark" ? "bg-black/50 text-white ring-1 ring-white/25 backdrop-blur-md" : "bg-current/15",
         label ? "h-10 px-4 text-[13.5px]" : "",
       )}
@@ -751,7 +751,7 @@ function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
             <button
               type="button"
               onClick={out.onRetry}
-              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] px-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.11] active:scale-95"
+              className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] px-2.5 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.11] active:scale-[0.96]"
             >
               <Play size={12} strokeWidth={2.4} aria-hidden />
               {t("thread.send.resume")}
@@ -761,7 +761,7 @@ function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
             type="button"
             onClick={out.onDiscard}
             aria-label={t("common.delete")}
-            className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full transition-colors hover:bg-foreground/[0.07] active:scale-95"
+            className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full transition-colors hover:bg-foreground/[0.07] active:scale-[0.96]"
           >
             <Trash2 size={14} strokeWidth={2} aria-hidden />
           </button>
@@ -794,7 +794,7 @@ function FailedLine({ mine }: { mine: boolean }) {
         <button
           type="button"
           onClick={out.onRetry}
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-(--danger)/10 px-2.5 text-[12.5px] font-semibold transition-colors hover:bg-(--danger)/15 active:scale-95"
+          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-(--danger)/10 px-2.5 text-[12.5px] font-semibold transition-colors hover:bg-(--danger)/15 active:scale-[0.96]"
         >
           <RotateCw size={13} strokeWidth={2.2} aria-hidden />
           {t("thread.send.retry")}
@@ -804,7 +804,7 @@ function FailedLine({ mine }: { mine: boolean }) {
         type="button"
         onClick={out.onDiscard}
         aria-label={t("common.delete")}
-        className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full transition-colors hover:bg-(--danger)/10 active:scale-95"
+        className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full transition-colors hover:bg-(--danger)/10 active:scale-[0.96]"
       >
         <Trash2 size={14} strokeWidth={2} aria-hidden />
       </button>
@@ -1418,7 +1418,7 @@ function StickerPackMessage({ m, mine, tail, header }: { m: Message; mine: boole
             disabled={adding || added}
             data-sticker-pack-add
             className={cn(
-              "hit-area relative mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium transition-[transform,opacity] active:scale-[0.97] disabled:active:scale-100",
+              "hit-area relative mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-full text-[14px] font-medium transition-[transform,opacity] active:scale-[0.96] disabled:active:scale-100",
               added ? "bg-foreground/[0.06] text-muted-foreground" : "metal",
             )}
           >
@@ -2933,7 +2933,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
                 }
                 startDownload();
               }}
-              className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-90", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
+              className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 active:scale-[0.92]", mine ? "bg-(--bubble-out-wash)/15 hover:bg-(--bubble-out-wash)/25" : "bg-foreground/[0.07] hover:bg-foreground/[0.12]")}
             >
               <SaveGlyph state={saveDocState} icon={<Download size={16} />} iconSize={16} size={36} className={mine ? "bg-(--bubble-out-wash)/15 text-current" : "bg-foreground/[0.07] text-foreground"} />
             </a>
@@ -2953,7 +2953,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
               }}
               aria-label={out ? t("thread.send.cancelLabel", { name }) : t("thread.transfer.cancelDownload")}
               data-transfer-cancel
-              className="hit-area relative -my-1 inline-flex h-6 shrink-0 items-center rounded-full px-2 text-[11.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-current/10 active:scale-95"
+              className="hit-area relative -my-1 inline-flex h-6 shrink-0 items-center rounded-full px-2 text-[11.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-current/10 active:scale-[0.96]"
             >
               {t("thread.send.cancelSend")}
             </button>
@@ -3162,7 +3162,7 @@ export function VoiceNote({ m, mine, state, stamp, showWho = true }: { m: Messag
           type="button"
           onClick={toggle}
           aria-label={playing ? t("thread.voice.pause") : t("thread.voice.play")}
-          className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-90", mine ? "bg-(--bubble-out-wash)/18 hover:bg-(--bubble-out-wash)/25" : "metal")}
+          className={cn("hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform duration-150 active:scale-[0.92]", mine ? "bg-(--bubble-out-wash)/18 hover:bg-(--bubble-out-wash)/25" : "metal")}
         >
           <AnimatePresence initial={false} mode="popLayout">
             <motion.span key={playing ? "pause" : "play"} initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.5, opacity: 0 }} transition={spring} className="grid place-items-center">
@@ -3481,7 +3481,7 @@ function CodeBlock({ code, lang, mine }: { code: string; lang: string; mine: boo
             copy();
           }}
           onPointerDown={(e) => e.stopPropagation()}
-          className="flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-medium opacity-75 transition-[opacity,background-color,transform] duration-150 hover:bg-current/[0.08] hover:opacity-100 active:scale-95"
+          className="flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] font-medium opacity-75 transition-[opacity,background-color,transform] duration-150 hover:bg-current/[0.08] hover:opacity-100 active:scale-[0.96]"
         >
           {copied ? <Check size={12} strokeWidth={2.2} aria-hidden /> : <Copy size={12} strokeWidth={1.9} aria-hidden />}
           {copied ? t("common.copied") : t("common.copy")}

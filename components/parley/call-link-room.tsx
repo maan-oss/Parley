@@ -89,7 +89,7 @@ export function CallLinkRoom({ info, cameraOff = false, guest = false, onLeave }
           <h1 className="text-[22px] font-semibold tracking-[-0.01em]">{t("calls.room.cantJoin")}</h1>
           <p role="alert" className="mt-2 text-[15px] leading-relaxed text-(--call-dim)">{errorText(info)}</p>
         </div>
-        <button onClick={leave} className="relative h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+        <button onClick={leave} className="relative h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
           {t("calls.backToCalls")}
         </button>
       </div>

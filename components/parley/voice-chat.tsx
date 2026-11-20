@@ -386,7 +386,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
                   type="button"
                   onClick={() => controller.react(emoji)}
                   aria-label={t("group-call.voiceChat.reactWith", { emoji })}
-                  className="emoji-text grid size-11 place-items-center rounded-full text-[19px] transition-transform hover:bg-foreground/[0.06] active:scale-90 sm:size-9"
+                  className="emoji-text grid size-11 place-items-center rounded-full text-[19px] transition-transform hover:bg-foreground/[0.06] active:scale-[0.92] sm:size-9"
                 >
                   {emoji}
                 </button>
@@ -398,7 +398,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
                 onClick={() => controller.toggleMute()}
                 aria-pressed={group.muted}
                 className={cn(
-                  "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[14.5px] font-semibold transition-[transform,background-color] active:scale-[0.97] sm:h-10",
+                  "inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full text-[14.5px] font-semibold transition-[transform,background-color] active:scale-[0.96] sm:h-10",
                   group.muted ? "bg-foreground text-background" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]",
                 )}
               >
@@ -412,7 +412,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
                 aria-label={group.hand ? t("group-call.voiceChat.lowerHand") : t("group-call.voiceChat.raiseHand")}
                 title={group.hand ? t("group-call.voiceChat.lowerHand") : t("group-call.voiceChat.raiseHand")}
                 className={cn(
-                  "grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color] active:scale-[0.94] sm:size-10",
+                  "grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color] active:scale-[0.92] sm:size-10",
                   group.hand ? "bg-[#f5b400] text-[#1f1d1a]" : "bg-foreground/[0.08] hover:bg-foreground/[0.12]",
                 )}
               >
@@ -421,7 +421,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
               <button
                 type="button"
                 onClick={() => void leave()}
-                className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-end) text-[14.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.97] sm:h-10"
+                className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-(--call-end) text-[14.5px] font-semibold text-white transition-[transform,background-color] hover:bg-(--call-end-hover) active:scale-[0.96] sm:h-10"
               >
                 <PhoneOff size={17} aria-hidden />
                 {t("group-call.voiceChat.leave")}

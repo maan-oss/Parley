@@ -374,7 +374,7 @@ export function VideoNoteBubble({ m, mine, header, stamp, veil }: { m: Message; 
                 onClick={cycleRate}
                 aria-label={t("thread.voice.speed", { speed: `${format.number(rate)}×` })}
                 data-note-speed
-                className="pointer-events-auto grid h-6 min-w-[42px] place-items-center rounded-full bg-black/45 px-2 text-[12px] leading-none font-semibold text-white tabular-nums shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/20 backdrop-blur-md transition-colors duration-150 hover:bg-black/60 active:scale-95"
+                className="pointer-events-auto grid h-6 min-w-[42px] place-items-center rounded-full bg-black/45 px-2 text-[12px] leading-none font-semibold text-white tabular-nums shadow-[0_6px_16px_-8px_rgb(0_0_0/0.6)] ring-1 ring-white/20 backdrop-blur-md transition-colors duration-150 hover:bg-black/60 active:scale-[0.96]"
               >
                 <bdi dir="ltr">{format.number(rate)}×</bdi>
               </button>

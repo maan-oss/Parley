@@ -20,7 +20,6 @@ import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, 
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
-import { popSpring } from "./motion";
 import { springCss } from "./spring-css";
 import { setListHidden, useListWidth } from "./list-layout";
 import type { Chat, Id, State } from "@/lib/types";
@@ -490,10 +489,10 @@ function UpdateBar() {
         <motion.div key="update" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="shrink-0 overflow-hidden">
           <div role="status" className="flex items-center justify-center gap-3 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+5px)] pb-1 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl md:pt-1">
             <span className="min-w-0 truncate">{t("chats.update.ready")}</span>
-            <button type="button" onClick={applyUpdate} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.07] active:scale-[0.97]">
+            <button type="button" onClick={applyUpdate} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.07] active:scale-[0.96]">
               {t("chats.update.restart")}
             </button>
-            <button type="button" onClick={() => setLater(true)} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] transition-colors hover:bg-foreground/[0.07] active:scale-[0.97]">
+            <button type="button" onClick={() => setLater(true)} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] transition-colors hover:bg-foreground/[0.07] active:scale-[0.96]">
               {t("chats.update.later")}
             </button>
           </div>
@@ -597,11 +596,12 @@ export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "
 // tabs; at the foot, Report a bug and search. Every item is the same size, an icon
 // over its name, so the column reads as one. It scrolls on a window too short for all of it, so nothing is cut off.
 const RAIL_ITEM =
-  "group relative flex h-[54px] w-[64px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.95]";
+  "group relative flex h-[54px] w-[64px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]";
 // A name may run past its item's edges into the rail's own margin ("Communities"), and is cut short only at the rail's width.
 const RAIL_LABEL = "relative max-w-[72px] shrink-0 text-[10.5px] leading-[1.25] font-medium tracking-[-0.01em]";
 
 const PILL = springCss(0.3, 0.1);
+const TAB_POP = springCss(0.32, 0.3);
 const LENS = springCss(0.32, 0.12);
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
@@ -827,6 +827,15 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (!el || Math.abs(from - to) < 0.5) return;
     lensRun.current = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: LENS.duration, easing: LENS.easing });
   };
+  // The opened tab's icon gives a small pop as the lens arrives (the compositor runs it, on the bouncy spring); not as the bar
+  // first shows, and not under calm motion.
+  const poppedAt = useRef(index);
+  useEffect(() => {
+    if (poppedAt.current === index) return;
+    poppedAt.current = index;
+    if (still) return;
+    bar.current?.querySelector<HTMLElement>('[data-tab-icon="on"]')?.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
+  }, [index, still]);
   // The lens goes to the open tab. Its first placement is a jump, so nothing slides in on load; calm motion jumps too.
   useEffect(() => {
     if (!cell || gesture.current?.on) return;
@@ -945,14 +954,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
                 e.preventDefault();
                 backToTop(still);
               }}
-              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast [-webkit-touch-callout:none] active:scale-[0.94]"
+              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast [-webkit-touch-callout:none] active:scale-[0.92]"
             >
-              <motion.span key={active ? "on" : "off"} initial={active ? { scale: 0.72 } : false} animate={{ scale: 1 }} transition={popSpring} className={cn("relative grid place-items-center", active && "text-foreground")}>
+              <span data-tab-icon={active ? "on" : undefined} className={cn("relative grid place-items-center", active && "text-foreground")}>
                 {settings && several ? <AccountGlyph me={me} active={active} /> : <TabIcon tab={tab} active={active} />}
                 <PopBadge show={badge > 0} value={badge} quiet className="absolute! -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
                   {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
                 </PopBadge>
-              </motion.span>
+              </span>
               <FitText className={cn("relative text-[11px] leading-[1.25] font-medium", active && "text-foreground")}>{t(tab.label)}</FitText>
             </Link>
           );

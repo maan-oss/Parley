@@ -95,7 +95,7 @@ export function CallMini() {
               type="button"
               onClick={joinHere}
               aria-label={t("calls.start.joinHereLabel")}
-              className="hit-area relative me-1 h-10 shrink-0 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-transform active:scale-95"
+              className="hit-area relative me-1 h-10 shrink-0 rounded-full bg-(--call-accept) px-4 text-[14px] font-semibold text-white transition-transform active:scale-[0.96]"
             >
               {t("calls.start.joinHere")}
             </button>
@@ -158,7 +158,7 @@ export function CallMini() {
               type="button"
               onClick={() => void controller.hangUp()}
               aria-label={t("calls.control.end")}
-              className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-transform active:scale-90"
+              className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-transform active:scale-[0.92]"
             >
               <HangUp size={19} />
             </button>
@@ -249,7 +249,7 @@ export function GroupCallMini() {
                 type="button"
                 onClick={() => void controller.leave()}
                 aria-label={t("calls.control.leave")}
-                className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-transform active:scale-90"
+                className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full bg-(--call-end) text-white transition-transform active:scale-[0.92]"
               >
                 <HangUp size={19} />
               </button>

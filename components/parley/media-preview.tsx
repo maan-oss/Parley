@@ -80,7 +80,7 @@ export function DownloadRing({ value, size = 44, onCancel, className }: { value:
       onPointerDown={(e) => e.stopPropagation()}
       aria-label={`${t("media.stopDownload")}. ${t("media.downloading", { percent })}`}
       data-download-ring
-      className={cn(base, "transition-transform duration-150 active:scale-90")}
+      className={cn(base, "transition-transform duration-150 active:scale-[0.92]")}
       style={{ width: size, height: size }}
     >
       {ring}

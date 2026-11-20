@@ -533,7 +533,7 @@ export function CloseX({ label, onClick, className, icon: Icon = X }: { label: s
       title={label}
       onClick={onClick}
       className={cn(
-        "hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-90",
+        "hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]",
         className,
       )}
     >
@@ -560,7 +560,7 @@ export function Button({
       // another kind with its own data-haptic.
       data-haptic={variant === "danger" || variant === "destructive" ? "warning" : undefined}
       className={cn(
-        "hit-area relative inline-flex items-center justify-center gap-2 rounded-full font-medium select-none transition-[transform,filter,background-color,opacity] duration-base active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40",
+        "hit-area relative inline-flex items-center justify-center gap-2 rounded-full font-medium select-none transition-[transform,filter,background-color,opacity] duration-base active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40",
         size === "md" ? "h-11 px-5 text-[15px]" : "h-9 px-4 text-sm",
         variant === "metal" && "metal-sheen metal-hover",
         variant === "glass" && "glass hover:bg-foreground/[0.05]",
@@ -980,7 +980,7 @@ export function LockChip({ label, title, text, inline = false }: { label: string
         aria-label={label}
         title={label}
         onClick={() => setOpen(true)}
-        className={cn("glass-strong grid size-9 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.94]", !inline && "absolute end-3 top-3 z-10")}
+        className={cn("glass-strong grid size-9 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.92]", !inline && "absolute end-3 top-3 z-10")}
       >
         <Lock size={15} strokeWidth={2.1} aria-hidden />
       </button>
@@ -1658,7 +1658,7 @@ export function Row({
   const base = cn(
     "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5",
     // A row that flips a switch does not shrink when pressed: only the switch changes, as on iOS.
-    !trailing && "active:scale-[0.99]",
+    !trailing && "active:scale-[0.98]",
     active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]",
     className,
   );

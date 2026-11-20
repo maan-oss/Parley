@@ -560,7 +560,7 @@ export function VideoNoteStage({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.7 }}
               transition={spring}
-              className="glass-dark focus-light hit-area relative grid size-11 place-items-center rounded-full transition-transform active:scale-90"
+              className="glass-dark focus-light hit-area relative grid size-11 place-items-center rounded-full transition-transform active:scale-[0.92]"
             >
               <SwitchCamera size={20} strokeWidth={1.8} />
             </motion.button>
@@ -606,7 +606,7 @@ export function VideoLockedBar({
   const { t, format } = useI18n();
   return (
     <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-1 pe-1" data-note-locked>
-      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-90">
+      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
       <RedDot />
@@ -629,7 +629,7 @@ export function VideoLockedBar({
           data-note-once
           // On, it is outlined in ink rather than filled, so it never reads as a second Send beside the real one.
           className={cn(
-            "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,box-shadow,transform] duration-150 active:scale-90",
+            "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.92]",
             viewOnce ? "bg-foreground/[0.08] text-foreground shadow-[inset_0_0_0_1.5px_var(--foreground)]" : "text-muted-foreground hover:bg-foreground/[0.07] hover:text-foreground",
           )}
         >

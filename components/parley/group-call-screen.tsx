@@ -806,7 +806,7 @@ export function GroupStage({
                       type="button"
                       onClick={() => void answer(id, false)}
                       aria-label={t("calls.request.denyName", { name })}
-                      className="grid size-9 shrink-0 place-items-center rounded-full bg-white/[0.1] text-white transition-[transform,background-color] hover:bg-(--call-end) active:scale-[0.94] focus-light"
+                      className="grid size-9 shrink-0 place-items-center rounded-full bg-white/[0.1] text-white transition-[transform,background-color] hover:bg-(--call-end) active:scale-[0.92] focus-light"
                     >
                       <X size={17} strokeWidth={2.4} aria-hidden />
                     </button>
@@ -814,7 +814,7 @@ export function GroupStage({
                       type="button"
                       onClick={() => void answer(id, true)}
                       aria-label={t("calls.request.approveName", { name })}
-                      className="grid size-9 shrink-0 place-items-center rounded-full bg-(--call-accept) text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.94] focus-light"
+                      className="grid size-9 shrink-0 place-items-center rounded-full bg-(--call-accept) text-white transition-[transform,background-color] hover:bg-(--call-accept-hover) active:scale-[0.92] focus-light"
                     >
                       <Check size={17} strokeWidth={2.6} aria-hidden />
                     </button>
@@ -887,7 +887,7 @@ export function GroupStage({
                         type="button"
                         onClick={() => void ring([id])}
                         aria-label={t("calls.participants.ringName", { name })}
-                        className="inline-flex h-9 items-center rounded-full bg-white/[0.12] px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.18] active:scale-[0.97] focus-light"
+                        className="inline-flex h-9 items-center rounded-full bg-white/[0.12] px-4 text-[14px] font-semibold text-white transition-[transform,background-color] hover:bg-white/[0.18] active:scale-[0.96] focus-light"
                       >
                         {t("calls.participants.ring")}
                       </button>
@@ -1392,7 +1392,7 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
         {ended && <EndedActions onDone={done} again={deviceStop ? { label: t("calls.end.tryAgain"), onClick: retry } : undefined} />}
         {(elsewhere || nothingHere) && !ended && (
           <div className="flex justify-center pb-[max(28px,env(safe-area-inset-bottom))]">
-            <button onClick={back} className="h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+            <button onClick={back} className="h-12 rounded-full bg-white px-8 text-[15px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
               {t("info.backToChat")}
             </button>
           </div>

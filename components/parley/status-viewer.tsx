@@ -358,7 +358,7 @@ function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "e
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "glass-dark pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full transition-[opacity,transform,background-color] duration-200 hover:scale-105 hover:bg-black/60 active:scale-95 focus-light disabled:pointer-events-none disabled:opacity-0",
+        "glass-dark pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full transition-[opacity,transform,background-color] duration-200 hover:scale-105 hover:bg-black/60 active:scale-[0.96] focus-light disabled:pointer-events-none disabled:opacity-0",
         side === "start" ? "start-[max(24px,calc(50%-330px))]" : "end-[max(24px,calc(50%-330px))]",
       )}
     >
@@ -819,7 +819,7 @@ function Story({
             }}
             className="absolute top-1/2 left-1/2 z-[8] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5 text-white"
           >
-            <span className="glass-dark grid size-[68px] place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95">
+            <span className="glass-dark grid size-[68px] place-items-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-[0.96]">
               <Play size={28} fill="currentColor" className="ms-1 rtl:-scale-x-100" />
             </span>
             {current.meta?.duration ? (
@@ -975,7 +975,7 @@ function Story({
                         ? t("status.story.viewsAndReactions", { views: t("status.story.views", { count: viewers.length }), reactions: t("status.story.reactions", { count: reactions.length }) })
                         : t("status.story.views", { count: viewers.length })
                   }
-                  className="glass-dark flex h-12 items-center gap-3 rounded-full ps-2 pe-4 text-[14px] font-medium whitespace-nowrap transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.97]"
+                  className="glass-dark flex h-12 items-center gap-3 rounded-full ps-2 pe-4 text-[14px] font-medium whitespace-nowrap transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.96]"
                 >
                   {seenBy.length > 0 && (
                     <span aria-hidden className="flex -space-x-2">
@@ -1000,7 +1000,7 @@ function Story({
                         e.stopPropagation();
                         onReshare(current);
                       }}
-                      className="glass-dark inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.97]"
+                      className="glass-dark inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold text-white transition-[transform,background-color] duration-150 hover:bg-black/55 active:scale-[0.96]"
                     >
                       <Repeat2 size={17} strokeWidth={2} aria-hidden /> {t("status.reshare.button")}
                     </button>
@@ -1034,7 +1034,7 @@ function Story({
                           transition={{ ...spring, delay: 0.02 * i }}
                           onClick={() => react(emoji)}
                           className={cn(
-                            "grid size-11 place-items-center rounded-full text-[25px] leading-none transition-[transform,background-color] duration-150 hover:scale-110 hover:bg-white/12 active:scale-90",
+                            "grid size-11 place-items-center rounded-full text-[25px] leading-none transition-[transform,background-color] duration-150 hover:scale-110 hover:bg-white/12 active:scale-[0.92]",
                             current.myReaction === emoji && "bg-white/20",
                           )}
                         >

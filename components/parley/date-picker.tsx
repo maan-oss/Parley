@@ -220,7 +220,7 @@ export function Calendar({
                             aria-current={isToday ? "date" : undefined}
                             onClick={() => onPick(iso)}
                             className={cn(
-                              "focus-light relative grid size-10 place-items-center rounded-full text-[15px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-90 disabled:pointer-events-none",
+                              "focus-light relative grid size-10 place-items-center rounded-full text-[15px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.92] disabled:pointer-events-none",
                               on ? "font-semibold text-(--metal-text)" : off ? "text-muted-foreground/35" : "hover:bg-foreground/[0.07]",
                               isToday && !on && "font-semibold text-(--fresh)",
                             )}
@@ -265,7 +265,7 @@ export function Calendar({
                       setView("days");
                     }}
                     className={cn(
-                      "focus-light h-14 rounded-2xl text-[15px] font-medium capitalize transition-[background-color,transform] duration-150 active:scale-95 disabled:pointer-events-none disabled:opacity-35",
+                      "focus-light h-14 rounded-2xl text-[15px] font-medium capitalize transition-[background-color,transform] duration-150 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-35",
                       on ? "metal font-semibold" : "bg-foreground/[0.045] hover:bg-foreground/[0.08]",
                     )}
                   >
@@ -302,7 +302,7 @@ function Years({ from, to, current, show, onPick }: { from: number; to: number; 
             data-year={y}
             onClick={() => onPick(y)}
             className={cn(
-              "focus-light h-11 rounded-full text-[15px] tabular-nums transition-[background-color,transform] duration-150 active:scale-95",
+              "focus-light h-11 rounded-full text-[15px] tabular-nums transition-[background-color,transform] duration-150 active:scale-[0.96]",
               y === current ? "metal font-semibold" : "hover:bg-foreground/[0.07]",
             )}
           >

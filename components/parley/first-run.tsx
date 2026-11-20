@@ -291,7 +291,7 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
 
   // The two ways in. The first is the one thing filled on the screen: paper on the dark, as the mark is. The second is words
   // only, as a phone's own setup puts its quieter choice. Both are the same height, so a finger finds either.
-  const way = "inline-flex h-14 cursor-pointer items-center justify-center rounded-full text-[17px] tracking-[-0.01em] outline-offset-[3px] outline-[#f2ede3] transition-[scale,background-color,color] duration-150 ease-out select-none active:scale-[0.97] focus-visible:outline-2";
+  const way = "inline-flex h-14 cursor-pointer items-center justify-center rounded-full text-[17px] tracking-[-0.01em] outline-offset-[3px] outline-[#f2ede3] transition-[scale,background-color,color] duration-150 ease-out select-none active:scale-[0.96] focus-visible:outline-2";
   return (
     <>
       {/* The app's launch screen left the whole mark here; it goes as the lights go down. */}

@@ -135,7 +135,7 @@ function AttachIcon({ item, large }: { item: AttachItem; large: boolean }) {
   return (
     <span
       aria-hidden
-      className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-90", large ? "size-[54px]" : "size-8")}
+      className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-[0.92]", large ? "size-[54px]" : "size-8")}
       style={{ background: `color-mix(in oklab, ${tone} 13%, transparent)`, color: `color-mix(in oklab, ${tone} 92%, var(--foreground))` }}
     >
       <item.icon size={large ? 23 : 16} strokeWidth={large ? 1.85 : 2} />
@@ -1669,7 +1669,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                     type="button"
                     aria-label={t("common.cancel")}
                     onClick={() => (editing ? onCancelEdit() : onCancelReply())}
-                    className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+                    className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
                   >
                     <X size={16} />
                   </button>
@@ -1708,7 +1708,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 type="button"
                 aria-label={t("common.cancel")}
                 onClick={() => setAsk(chat.id, null)}
-                className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+                className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
               >
                 <X size={16} />
               </button>
@@ -1837,7 +1837,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       data-morph-item
                       onClick={() => runAttach(item)}
                       data-attach={item.key}
-                      className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.94]"
+                      className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.92]"
                     >
                       <AttachIcon item={item} large />
                       <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
@@ -1911,7 +1911,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
                 transition={spring}
-                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-90"
+                className="hit-area relative grid size-12 shrink-0 place-items-center rounded-full bg-surface text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)] transition-transform duration-150 active:scale-[0.92]"
               >
                 {/* The + turns into a × as the panel opens, on a spring. */}
                 <motion.span className="grid" initial={false} animate={{ rotate: panel === "attach" ? 135 : 0 }} transition={TURN}>
@@ -1962,7 +1962,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   onMouseDown={(e) => desktop && e.preventDefault()}
                   onClick={toggleEmoji}
                   className={cn(
-                    "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-90",
+                    "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]",
                     emojiOpen ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground",
                   )}
                 >
@@ -2077,7 +2077,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.6 }}
                       transition={spring}
-                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-90"
+                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
                     >
                       <RecordFace mode={recordMode === "voice" ? "video" : "voice"} />
                     </motion.button>
@@ -2099,7 +2099,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.6 }}
                       transition={spring}
-                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 active:scale-90 active:bg-foreground/[0.07]"
+                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 active:scale-[0.92] active:bg-foreground/[0.07]"
                     >
                       <Camera size={22} strokeWidth={1.8} />
                     </motion.button>
@@ -2122,7 +2122,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.6 }}
                   transition={spring}
-                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-90 active:bg-foreground/[0.07]"
+                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-[0.92] active:bg-foreground/[0.07]"
                 >
                   <Languages size={20} strokeWidth={1.8} />
                 </motion.button>
@@ -2146,7 +2146,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   animate={{ scale: 1, opacity: 1, rotate: 0 }}
                   exit={{ scale: 0.5, opacity: 0, rotate: 30 }}
                   transition={spring}
-                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-90"
+                  className="metal hit-area relative grid size-10 shrink-0 place-items-center rounded-full active:scale-[0.92]"
                 >
                   {editing ? <Check size={18} strokeWidth={2.2} /> : <Send size={18} strokeWidth={2} className="rtl:-scale-x-100" />}
                 </motion.button>
@@ -2406,7 +2406,7 @@ function PhotoTray({
       >
         <header className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 pt-2.5 pb-2 md:px-5">
           <span className="flex justify-start">
-            <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+            <button type="button" onClick={onClose} aria-label={t("common.close")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92]">
               <X size={20} strokeWidth={1.8} />
             </button>
           </span>
@@ -2422,7 +2422,7 @@ function PhotoTray({
                 setHd((v) => !v);
               }}
             />
-            <button type="button" onClick={remove} aria-label={t("thread.tray.remove")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+            <button type="button" onClick={remove} aria-label={t("thread.tray.remove")} className="glass-dark hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92]">
               <Trash2 size={18} strokeWidth={1.8} />
             </button>
           </span>
@@ -2515,7 +2515,7 @@ function PhotoTray({
                 data-tray-add
                 onClick={onAdd}
                 aria-label={t("thread.tray.add")}
-                className="grid size-14 shrink-0 place-items-center rounded-[12px] border border-dashed border-white/35 text-white/85 transition-colors hover:bg-white/10 active:scale-95"
+                className="grid size-14 shrink-0 place-items-center rounded-[12px] border border-dashed border-white/35 text-white/85 transition-colors hover:bg-white/10 active:scale-[0.96]"
               >
                 <Plus size={22} strokeWidth={1.8} />
               </button>
@@ -2539,7 +2539,7 @@ function PhotoTray({
                 className="min-w-0 flex-1 bg-transparent py-3 text-start text-[15px] text-white outline-none placeholder:text-white/55"
               />
             </label>
-            <button type="button" onClick={send} aria-label={t("thread.composer.send")} className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform active:scale-90">
+            <button type="button" onClick={send} aria-label={t("thread.composer.send")} className="metal-bright hit-area relative grid size-12 shrink-0 place-items-center rounded-full transition-transform active:scale-[0.92]">
               <Send size={20} strokeWidth={2} className="rtl:-scale-x-100" />
             </button>
           </div>

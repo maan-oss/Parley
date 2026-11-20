@@ -164,7 +164,7 @@ export function BusinessSettings() {
             exit={{ opacity: 0, y: -6 }}
             transition={spring}
             onClick={() => setSheet("preview")}
-            className="glass mb-6 flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-transform duration-150 active:scale-[0.99] md:p-5"
+            className="glass mb-6 flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-transform duration-150 active:scale-[0.98] md:p-5"
           >
             <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={60} />
             <span className="flex min-w-0 flex-1 flex-col items-start">
@@ -939,7 +939,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
                 type="button"
                 aria-label={t("settings.business.items.removePhoto")}
                 onClick={() => setPhotos((list) => list.filter((x) => x !== src))}
-                className="hit-area absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-90"
+                className="hit-area absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-[0.92]"
               >
                 <X size={13} strokeWidth={2.4} />
               </button>
@@ -955,7 +955,7 @@ function ItemForm({ item, onClose, onDelete, onSaved }: { item: CatalogueItem | 
             <button
               type="button"
               onClick={picker.open}
-              className="glass grid size-[88px] shrink-0 place-items-center rounded-[16px] text-muted-foreground transition-[transform,color] duration-150 hover:text-foreground active:scale-95"
+              className="glass grid size-[88px] shrink-0 place-items-center rounded-[16px] text-muted-foreground transition-[transform,color] duration-150 hover:text-foreground active:scale-[0.96]"
               aria-label={t("settings.business.items.addPhoto")}
             >
               <span className="flex flex-col items-center gap-1">

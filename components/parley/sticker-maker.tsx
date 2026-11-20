@@ -870,7 +870,7 @@ function TextTools({ text, page, inputRef, onChange, onRemove }: { text: Sticker
               title={t(`media.editor.color.${s.key}`)}
               onClick={() => onChange({ ...text, color: s.value })}
               data-sticker-colour={s.key}
-              className={cn("hit-area relative grid size-8 place-items-center rounded-full transition-transform duration-150", on ? "scale-110" : "hover:scale-105 active:scale-95")}
+              className={cn("hit-area relative grid size-8 place-items-center rounded-full transition-transform duration-150", on ? "scale-110" : "hover:scale-105 active:scale-[0.96]")}
             >
               <span
                 className="block size-[24px] rounded-full"

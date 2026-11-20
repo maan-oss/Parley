@@ -62,7 +62,7 @@ export function StatusScreen({
 }
 
 const base =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium select-none transition-[transform,filter,background-color] duration-base active:scale-[0.97]";
+  "inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium select-none transition-[transform,filter,background-color] duration-base active:scale-[0.96]";
 
 // The buttons on it: the way on in metal, the others on glass. A link when it goes somewhere; `reload` makes it
 // a full page load (from the root error page, where the app's own navigation may be what broke).

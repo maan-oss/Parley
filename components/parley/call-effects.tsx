@@ -88,7 +88,7 @@ function Choice({ label, thumb, on, onPick, children }: { label: string; thumb: 
   return (
     <div className="relative w-[74px] shrink-0 snap-center">
       <button type="button" role="radio" aria-checked={on} onClick={onPick} className="flex w-full flex-col items-center gap-1.5 focus-visible:outline-none">
-        <span className={cn(RING, "bg-white/[0.1] active:scale-95", on ? "ring-[2.5px] ring-white" : "ring-0")}>
+        <span className={cn(RING, "bg-white/[0.1] active:scale-[0.96]", on ? "ring-[2.5px] ring-white" : "ring-0")}>
           {thumb ? (
             // The thumbnails are tiny local files (or the person's own, from this device); the image component would add nothing.
             // eslint-disable-next-line @next/next/no-img-element
@@ -141,7 +141,7 @@ function Toggle({ icon: Icon, label, on, onToggle }: { icon: LucideIcon; label: 
       aria-label={label}
       onClick={onToggle}
       className={cn(
-        "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1.5 py-2 transition-[background-color,color,transform] duration-200 active:scale-[0.97] focus-light",
+        "flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-[18px] px-1.5 py-2 transition-[background-color,color,transform] duration-200 active:scale-[0.96] focus-light",
         on ? "bg-white text-(--call-stage)" : "bg-white/[0.07] text-white hover:bg-white/[0.11]",
       )}
     >
@@ -307,7 +307,7 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                     ))}
                     <div className="w-[74px] shrink-0 snap-center">
                       <button type="button" disabled={adding} onClick={() => picker.current?.click()} className="flex w-full flex-col items-center gap-1.5 focus-visible:outline-none disabled:opacity-60">
-                        <span className={cn(RING, "border-[1.5px] border-dashed border-white/45 text-white active:scale-95", adding && "animate-pulse")}>
+                        <span className={cn(RING, "border-[1.5px] border-dashed border-white/45 text-white active:scale-[0.96]", adding && "animate-pulse")}>
                           <ImagePlus size={22} strokeWidth={1.9} aria-hidden />
                         </span>
                         <span className="max-w-full truncate text-[11.5px] text-(--call-dim)">{t("calls.effects.bg.addPhoto")}</span>
@@ -336,7 +336,7 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                               aria-label={t("calls.effects.bg.removePhoto")}
                               title={t("calls.effects.bg.removePhoto")}
                               onClick={() => removePhoto(p.id)}
-                              className="absolute end-0.5 -top-0.5 grid size-6 place-items-center rounded-full bg-white text-(--call-stage) shadow-[0_2px_8px_rgb(0_0_0/0.5)] transition-transform active:scale-90"
+                              className="absolute end-0.5 -top-0.5 grid size-6 place-items-center rounded-full bg-white text-(--call-stage) shadow-[0_2px_8px_rgb(0_0_0/0.5)] transition-transform active:scale-[0.92]"
                             >
                               <X size={14} strokeWidth={2.6} aria-hidden />
                             </button>
@@ -359,7 +359,7 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
           )}
         </div>
         <div className="mt-2 flex justify-center px-3">
-          <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-6 text-[14.5px] font-semibold text-(--call-stage) transition-transform active:scale-[0.97] focus-light">
+          <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-6 text-[14.5px] font-semibold text-(--call-stage) transition-transform active:scale-[0.96] focus-light">
             <Check size={17} strokeWidth={2.6} aria-hidden />
             {t("common.done")}
           </button>

@@ -152,7 +152,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
                   onClick={() => start(s)}
                   aria-label={t("calls.schedule.startNow", { name: u.name })}
                   className={cn(
-                    "grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-200 active:scale-90 hover:scale-105",
+                    "grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-200 active:scale-[0.92] hover:scale-105",
                     soon ? "metal shadow-[0_12px_22px_-12px_rgb(0_0_0/0.7)]" : "glass",
                   )}
                 >
@@ -304,7 +304,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
             const on = p.id === userId;
             return (
               <button key={p.id} onClick={() => setUserId(p.id)} className="flex w-[64px] shrink-0 flex-col items-center gap-1.5" aria-pressed={on}>
-                <span className="relative rounded-full p-[3px] transition-transform duration-200 active:scale-95">
+                <span className="relative rounded-full p-[3px] transition-transform duration-200 active:scale-[0.96]">
                   {on && <motion.span layoutId="sched-who" className="absolute inset-0 rounded-full ring-2 ring-foreground/80" transition={spring} />}
                   <Avatar name={p.name} hue={p.hue} photo={p.photo} size={52} />
                 </span>
@@ -742,7 +742,7 @@ function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { va
                 aria-label={longDay.format(d)}
                 onClick={() => onPick(d)}
                 className={cn(
-                  "relative grid size-10 place-items-center rounded-full text-[14.5px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-90 disabled:pointer-events-none",
+                  "relative grid size-10 place-items-center rounded-full text-[14.5px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.92] disabled:pointer-events-none",
                   on ? "metal font-semibold" : off ? "text-muted-foreground/40" : "hover:bg-foreground/[0.06]",
                   isToday && !on && "font-semibold ring-1 ring-foreground/25 ring-inset",
                 )}

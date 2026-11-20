@@ -490,7 +490,7 @@ function OptionCard({ icon: Icon, title, sub, badge, picked, disabled, onPick }:
       aria-disabled={disabled || undefined}
       onClick={() => !disabled && onPick()}
       className={cn(
-        "flex w-full items-start gap-3.5 rounded-[20px] border px-4 py-4 text-start transition-[background-color,border-color,transform] duration-base active:scale-[0.99]",
+        "flex w-full items-start gap-3.5 rounded-[20px] border px-4 py-4 text-start transition-[background-color,border-color,transform] duration-base active:scale-[0.98]",
         picked ? "border-foreground/70 bg-foreground/[0.05]" : "border-foreground/[0.1] hover:bg-foreground/[0.03]",
         disabled && "cursor-not-allowed opacity-50 active:scale-100",
       )}

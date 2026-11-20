@@ -2103,7 +2103,7 @@ export function PhotoEditor({
                     aria-expanded={colourShown}
                     disabled={brush === "eraser"}
                     onClick={() => setColourOpen((o) => !o)}
-                    className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full p-[4px] transition-transform hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
+                    className="focus-light grid size-[38px] shrink-0 place-items-center self-center rounded-full p-[4px] transition-transform hover:scale-105 active:scale-[0.96] disabled:opacity-40 disabled:hover:scale-100 md:size-[42px]"
                     style={{ background: "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" }}
                   >
                     <span aria-hidden className="block size-full rounded-full ring-[2.5px] ring-white" style={{ background: pen.color }} />
@@ -2525,7 +2525,7 @@ function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: 
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(s.value)}
             data-swatch={s.key}
-            className={cn("hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 focus-light md:size-9", on ? "scale-110" : "hover:scale-105 active:scale-95")}
+            className={cn("hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 focus-light md:size-9", on ? "scale-110" : "hover:scale-105 active:scale-[0.96]")}
           >
             <span
               className="block size-[24px] rounded-full md:size-[26px]"

@@ -31,7 +31,7 @@ function ReactionButton({ reaction, onPress }: { reaction: Reaction; onPress: ()
       aria-pressed={reaction.mine}
       onClick={onPress}
       className={cn(
-        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[14px] transition-[background-color,transform] duration-fast active:scale-[0.94]",
+        "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-[14px] transition-[background-color,transform] duration-fast active:scale-[0.92]",
         reaction.mine ? "bg-foreground/[0.13] ring-1 ring-foreground/25" : "bg-foreground/[0.05] hover:bg-foreground/[0.09]",
         !counted && "opacity-70",
       )}

@@ -10,6 +10,7 @@ import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "mot
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
+import { motionReduced } from "./spring-css";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, EllipsisVertical, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, ArrowLeft, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -830,7 +831,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                       aria-label={s.ariaLabel}
                       data-shortcut={s.key}
                       className={cn(
-                        "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.97]",
+                        "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.96]",
                         tileSpan(shortcuts.length, i) === 2
                           ? "col-span-2 flex h-[76px] flex-col items-center justify-center gap-1.5 px-1.5 text-center"
                           : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
@@ -912,7 +913,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
               aria-label={t("chats.folders.new")}
               title={t("chats.folders.new")}
               onClick={() => setFolderSheet({ open: true, folder: null })}
-              className="glass hit-area grid size-[30px] shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-base hover:text-foreground active:scale-[0.94]"
+              className="glass hit-area grid size-[30px] shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-base hover:text-foreground active:scale-[0.92]"
             >
               <Plus className="size-4" strokeWidth={2.2} aria-hidden />
             </button>
@@ -937,7 +938,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
                 className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"
                 aria-label={t("chats.shortcut.open", { name: c.name })}
               >
-                <span className="rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-95">
+                <span className="rounded-full transition-transform duration-200 group-hover:-translate-y-0.5 group-active:scale-[0.96]">
                   <Avatar name={c.name} hue={c.hue} photo={c.photo} size={54} />
                 </span>
                 <span className="w-full truncate text-center text-[12px] font-medium">{c.name.split(" ")[0]}</span>
@@ -951,7 +952,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
         ) : (
-          <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
+          <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} swap={liveFilter} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
         )}
         {view === "chats" && activeFilter === "favorites" && !searching && chats.length > 0 && (
           <div className="flex justify-center px-4 pt-4">
@@ -1086,7 +1087,7 @@ type RowProps = Parameters<typeof ChatRowView>[0];
 
 // The rows of one view. A new message moves its row to the top with a short spring; a row that is archived,
 // deleted or filtered out slides away and the rows below close the gap. On first show the rows rise in turn.
-function ChatRows({ chats, rowProps, sign, listKey, label }: { chats: Chat[]; rowProps: (chat: Chat) => RowProps; sign: number; listKey: string; label: string }) {
+function ChatRows({ chats, rowProps, sign, listKey, swap, label }: { chats: Chat[]; rowProps: (chat: Chat) => RowProps; sign: number; listKey: string; swap: string; label: string }) {
   // The rise plays the first time each list shows in a visit; coming back to Chats later, it is simply there.
   // A chat that arrives afterwards still rises in on its own.
   const firstShow = useFirstShow(`chat-rows-${listKey}`);
@@ -1108,9 +1109,23 @@ function ChatRows({ chats, rowProps, sign, listKey, label }: { chats: Chat[]; ro
     };
   }, [allRows]);
   const shown = allRows ? chats : chats.slice(0, firstRows);
+  // A filter chosen (Unread, a folder) is a different list, not this one rearranged: it changes in one quick crossfade on
+  // the compositor, as Mail's do, rather than every row leaving, arriving and sliding at once. A chat that arrives or moves
+  // within a list still rises in and slides on its own.
+  const [swapped, setSwapped] = useState<string | null>(null);
+  const [seenSwap, setSeenSwap] = useState(swap);
+  if (seenSwap !== swap) {
+    setSeenSwap(swap);
+    setSwapped(swap);
+  }
+  const list = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    if (swapped === null || motionReduced()) return;
+    list.current?.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }, [swapped]);
   return (
-    <ul role="list" aria-label={label} className="relative flex flex-col">
-      <AnimatePresence mode="popLayout" initial={firstShow}>
+    <ul ref={list} key={swap} role="list" aria-label={label} className="relative flex flex-col">
+      <AnimatePresence mode="popLayout" initial={firstShow && swapped === null}>
         {shown.map((chat, i) => (
           <motion.li
             key={chat.id}

@@ -81,7 +81,7 @@ function PackBody({ onSend }: { onSend: (stickers: Blob[], name: string) => void
               onClick={() => toggle(id)}
               data-pack-pick={id}
               className={cn(
-                "relative aspect-square rounded-[18px] p-[8%] transition-[background-color,transform,opacity] duration-150 active:scale-[0.94] disabled:opacity-40",
+                "relative aspect-square rounded-[18px] p-[8%] transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40",
                 on ? "bg-foreground/[0.07]" : "bg-transparent opacity-55",
               )}
             >

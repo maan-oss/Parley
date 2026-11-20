@@ -312,7 +312,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
             </motion.div>
           ) : (
             <motion.div key="view" {...headerSwap} className="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-              <button type="button" onClick={onClose} aria-label={t("common.close")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-90">
+              <button type="button" onClick={onClose} aria-label={t("common.close")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]">
                 <X size={21} strokeWidth={1.8} />
               </button>
               <div className="flex min-w-0 justify-center">
@@ -322,7 +322,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
                     type="button"
                     onClick={openPages}
                     aria-haspopup="dialog"
-                    className="hit-area relative flex max-w-full min-w-0 flex-col items-center rounded-[12px] px-2 py-0.5 transition-[background-color,transform] duration-150 hover:bg-foreground/[0.05] active:scale-[0.97] active:bg-foreground/[0.07]"
+                    className="hit-area relative flex max-w-full min-w-0 flex-col items-center rounded-[12px] px-2 py-0.5 transition-[background-color,transform] duration-150 hover:bg-foreground/[0.05] active:scale-[0.96] active:bg-foreground/[0.07]"
                   >
                     <span dir="auto" className="max-w-full truncate text-[15px] leading-tight font-semibold">{name}</span>
                     <span className="flex h-4 max-w-full items-center gap-0.5 text-[12px] leading-4 text-muted-foreground tabular-nums">
@@ -361,11 +361,11 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
                 )}
                 {searchable && desktop && <IconButton label={t("thread.pdf.pages.show")} icon={LayoutGrid} tone="ghost" iconSize={19} disabled={!pdfReady} aria-haspopup="dialog" onClick={openPages} />}
                 {canShare && show !== "card" && (
-                  <button type="button" onClick={() => void share()} disabled={!file} aria-label={t("thread.pdf.share")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform,opacity] duration-150 hover:bg-foreground/[0.07] active:scale-90 disabled:opacity-40">
+                  <button type="button" onClick={() => void share()} disabled={!file} aria-label={t("thread.pdf.share")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform,opacity] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92] disabled:opacity-40">
                     <Share size={19} strokeWidth={1.8} />
                   </button>
                 )}
-                <a href={src} download={name} aria-label={t("thread.doc.download")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-90">
+                <a href={src} download={name} aria-label={t("thread.doc.download")} className="hit-area relative grid size-10 place-items-center rounded-full text-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.07] active:scale-[0.92]">
                   <Download size={19} strokeWidth={1.8} />
                 </a>
               </div>
@@ -648,10 +648,10 @@ function CardBody({ src, name, ext, color, details }: { src: string; name: strin
         <p className="mt-1 text-[13px] text-muted-foreground">{details}</p>
         <p dir={dir} className="mt-4 text-[14px] leading-snug text-muted-foreground">{t("thread.doc.noPreview")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-          <a href={src} target="_blank" rel="noreferrer" className="metal inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-95">
+          <a href={src} target="_blank" rel="noreferrer" className="metal inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96]">
             <ExternalLink size={17} strokeWidth={1.9} /> {t("thread.doc.openElsewhere")}
           </a>
-          <a href={src} download={name} className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-95">
+          <a href={src} download={name} className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold transition-transform active:scale-[0.96]">
             <Download size={17} strokeWidth={1.9} /> {t("thread.doc.download")}
           </a>
         </div>
@@ -1375,10 +1375,10 @@ function PdfBody({
 
       {/* Zoom on a computer, where there are no fingers to pinch with. */}
       <div className="pointer-events-none absolute end-4 bottom-[calc(env(safe-area-inset-bottom)+16px)] hidden flex-col gap-2 md:flex">
-        <button type="button" onClick={() => zoomTo(zoom * 1.25)} aria-label={t("thread.pdf.zoomIn")} disabled={zoom >= MAX_ZOOM} className="glass-strong pointer-events-auto grid size-10 place-items-center rounded-full transition-[transform,opacity] active:scale-90 disabled:opacity-40">
+        <button type="button" onClick={() => zoomTo(zoom * 1.25)} aria-label={t("thread.pdf.zoomIn")} disabled={zoom >= MAX_ZOOM} className="glass-strong pointer-events-auto grid size-10 place-items-center rounded-full transition-[transform,opacity] active:scale-[0.92] disabled:opacity-40">
           <Plus size={18} />
         </button>
-        <button type="button" onClick={() => zoomTo(zoom / 1.25)} aria-label={t("thread.pdf.zoomOut")} disabled={zoom <= MIN_ZOOM} className="glass-strong pointer-events-auto grid size-10 place-items-center rounded-full transition-[transform,opacity] active:scale-90 disabled:opacity-40">
+        <button type="button" onClick={() => zoomTo(zoom / 1.25)} aria-label={t("thread.pdf.zoomOut")} disabled={zoom <= MIN_ZOOM} className="glass-strong pointer-events-auto grid size-10 place-items-center rounded-full transition-[transform,opacity] active:scale-[0.92] disabled:opacity-40">
           <Minus size={18} />
         </button>
       </div>

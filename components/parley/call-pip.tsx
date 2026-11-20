@@ -303,7 +303,7 @@ function PipKey({ label, on, end = false, onClick, children }: { label: string; 
       aria-pressed={end ? undefined : on}
       onClick={onClick}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-200 active:scale-90 focus-light motion-reduce:transition-none",
+        "grid size-11 shrink-0 place-items-center rounded-full transition-[transform,background-color,color] duration-200 active:scale-[0.92] focus-light motion-reduce:transition-none",
         end ? "bg-(--call-end) text-white hover:bg-(--call-end-hover)" : on ? "bg-white text-(--call-stage)" : "bg-(--call-key) text-(--call-ink) hover:bg-(--call-key-hover)",
       )}
     >

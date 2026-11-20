@@ -686,7 +686,7 @@ function Tile({ item, on, onToggle, choice = "checkbox", label }: { item: Item; 
       onClick={onToggle}
       data-storage-item={item.key}
       className={cn(
-        "group/tile focus-inset relative block aspect-square w-full overflow-hidden rounded-[14px] text-start transition-[transform,box-shadow,opacity,filter] duration-150 active:scale-[0.97]",
+        "group/tile focus-inset relative block aspect-square w-full overflow-hidden rounded-[14px] text-start transition-[transform,box-shadow,opacity,filter] duration-150 active:scale-[0.96]",
         dark ? "bg-black" : "bg-foreground/[0.06]",
         on && "ring-[2.5px] ring-foreground ring-offset-2 ring-offset-(--background)",
         radio && !on && "opacity-60 saturate-[0.6]",

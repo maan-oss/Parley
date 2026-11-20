@@ -573,7 +573,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
             onClick={send}
             disabled={!pickedChats.length}
             aria-label={t("thread.forward.send")}
-            className="metal-sheen hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[transform,filter,opacity] duration-base active:scale-[0.94] disabled:opacity-40"
+            className="metal-sheen hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[transform,filter,opacity] duration-base active:scale-[0.92] disabled:opacity-40"
           >
             <Send size={18} className="rtl:-scale-x-100" />
           </button>
@@ -606,7 +606,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                   <button type="button" onClick={() => toggle(c)} aria-label={t("thread.forward.unpick", { name: c.name })} className="group flex w-full flex-col items-center gap-1">
                     <span className="relative">
                       <Avatar name={c.name} hue={c.hue} photo={c.photo} size={46} />
-                      <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full bg-foreground text-background ring-2 ring-background transition-transform group-active:scale-90">
+                      <span className="absolute -end-0.5 -bottom-0.5 grid size-5 place-items-center rounded-full bg-foreground text-background ring-2 ring-background transition-transform group-active:scale-[0.92]">
                         <X size={11} strokeWidth={3} />
                       </span>
                     </span>
@@ -682,7 +682,7 @@ function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: stri
     >
       <span
         style={bubbleColourStyle(`${DEFAULT_BUBBLE}@${hex}`)}
-        className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) bg-(--bubble-out) text-(--bubble-out-text) transition-transform duration-base group-active:scale-[0.94] dark:shadow-[inset_0_0_0_1px_rgb(255_248_235/0.1)]"
+        className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) bg-(--bubble-out) text-(--bubble-out-text) transition-transform duration-base group-active:scale-[0.92] dark:shadow-[inset_0_0_0_1px_rgb(255_248_235/0.1)]"
       >
         {on && (
           <>
@@ -763,7 +763,7 @@ function CustomColourTile({ hex, on, name, onPick }: { hex: string; on: boolean;
         onClick={toggle}
         className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
       >
-        <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.94]">
+        <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.92]">
           {on && (
             <>
               <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
@@ -1269,7 +1269,7 @@ function ThemeTile({
       )}
       <span
         className={cn(
-          "relative block w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.94]",
+          "relative block w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.92]",
           bubble ? "aspect-square" : "aspect-[3/4]",
           dashed ? "border-dashed border-foreground/25 bg-foreground/[0.025]" : "border-foreground/10",
         )}
@@ -1398,7 +1398,7 @@ export function StatusPicker({ value, onChange, light = false }: { value: string
             aria-label={t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) })}
             data-status-bg={key}
             onClick={() => onChange(key)}
-            className="hit-area relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.32),0_4px_10px_-4px_rgb(0_0_0/0.45)] transition-transform duration-200 hover:scale-105 active:scale-90 [--focus-offset:4px] focus-light"
+            className="hit-area relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.32),0_4px_10px_-4px_rgb(0_0_0/0.45)] transition-transform duration-200 hover:scale-105 active:scale-[0.92] [--focus-offset:4px] focus-light"
             style={{ background: STATUS_BACKGROUNDS[key] }}
           >
             {on && <motion.span layoutId="status-bg-ring" aria-hidden className={cn("absolute -inset-[5px] rounded-full border-2", light ? "border-[#1d1b18]" : "border-white")} transition={spring} />}
