@@ -3,10 +3,10 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
-import { AnimatePresence, LayoutGroup } from "motion/react";
+import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode } from "react";
-import { Music, Archive, Bell, BellOff, CircleDashed, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, X } from "lucide-react";
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref } from "react";
+import { Music, Archive, Bell, BellOff, CircleDashed, ChevronDown, ChevronRight, Images, LayoutGrid, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
 import { PickerSheet } from "./pickers";
 import { StatusPrivacy } from "./status-privacy";
 import { cn } from "@/lib/cn";
@@ -16,7 +16,7 @@ import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type 
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
-import { Avatar, Button, Empty, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
+import { Avatar, Button, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useNow, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
 import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
@@ -30,9 +30,11 @@ import { useI18n } from "./i18n";
 import { haptic } from "@/lib/haptics";
 import { swallowNextClick } from "@/lib/swallow-click";
 
-// The Updates screen, as a stories feed: your own status first, then the people with updates you haven't seen, the ones you
-// have, and the people you've muted, folded away at the foot. Each person is a card the shape of a phone, with their newest
-// update on it and a mark for each of their updates along the top; tap one to watch them. Under your status are the updates
+// The Updates screen, as a stories feed: your own status first, with the ways to start one (words, photos, a layout); then the
+// people with updates you haven't seen, as a row of cards the shape of a phone that runs off the edge on a phone (and lays
+// out in rows on a computer), each with their newest update on it, a mark for each of their updates along the top and their
+// name under it; then the people you have seen, as a quiet list; and the people you've muted, folded away at the foot. Tap
+// a card or a row to watch them. Under your status are the updates
 // you have booked for later (status-schedule.tsx) and the way into your archive on this device (status-archive.tsx). A close
 // friends update carries the green mark wherever it shows. The strip in the chat list opens this screen with ?story= (a person,
 // or "mine") or ?compose=text.
@@ -124,6 +126,8 @@ export function UpdatesScreen() {
   const [menu, setMenu] = useState<{ person: Person; anchor: { x: number; y: number } | null } | null>(null);
   const [showMuted, setShowMuted] = useState(false);
   const meId = state.me.id;
+  const railRef = useRef<HTMLDivElement>(null);
+  const seenRef = useRef<HTMLUListElement>(null);
 
   // Updates last a day. The server drops them; the screen stops showing them on the minute too.
   const live = useMemo(() => (now === null ? state.statuses : state.statuses.filter((s) => isLive(s, now))), [state.statuses, now]);
@@ -333,15 +337,18 @@ export function UpdatesScreen() {
   }, [showUpdates, router]);
   if (!showUpdates) return null;
 
-  // Two to a row on a phone, so a screen shows several people rather than one card the height of the screen; a computer lays
-  // them out in rows across the window.
-  const cards = (key: "recent" | "seen", section: Person[]) => (
-    <div className="grid grid-cols-2 gap-3 split:grid-cols-[repeat(auto-fill,minmax(196px,1fr))] split:gap-4">
-      <AnimatePresence initial={false}>
-        {section.map((p) => (
-          <StoryCard key={p.user.id} section={key} person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
-        ))}
-      </AnimatePresence>
+  // What's new runs as a row of cards off the edge of a phone's screen, two and a bit in view, each coming to rest at the
+  // start; a computer lays them out in rows across the window.
+  const rail = (section: Person[]) => (
+    // A card that leaves (seen, or muted) is taken out of the row at once and fades where it was, while the rest glide over.
+    <div ref={railRef} className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pt-1 pb-2 md:mx-0 md:px-0 split:grid split:grid-cols-[repeat(auto-fill,minmax(172px,1fr))] split:gap-x-4 split:gap-y-5 split:overflow-visible split:p-0">
+      <FlipList box={railRef} order={section.map((p) => p.user.id).join(",")}>
+        <AnimatePresence initial={false} mode="popLayout">
+          {section.map((p) => (
+            <StoryCard key={p.user.id} section="recent" person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
+          ))}
+        </AnimatePresence>
+      </FlipList>
     </div>
   );
 
@@ -379,27 +386,38 @@ export function UpdatesScreen() {
             onView={openMine}
             onAdd={addFirst}
             onText={() => setCompose({ mode: "text" })}
+            onMedia={() => media.open()}
+            onLayout={() => layoutPicker.open()}
           />
           <ScheduledUpdates mine={mine} />
           <ArchiveRow />
           </div>
 
-          <LayoutGroup>
+          <>
             {recent.length > 0 && (
               <section aria-labelledby="updates-recent" className="flex flex-col gap-3">
-                <SectionHeading id="updates-recent">{t("status.recent")}</SectionHeading>
-                {cards("recent", recent)}
+                <SectionHeading id="updates-recent" count={recent.length}>{t("status.recent")}</SectionHeading>
+                {rail(recent)}
               </section>
             )}
             {seen.length > 0 && (
               <section aria-labelledby="updates-viewed" className="flex flex-col gap-3">
                 <SectionHeading id="updates-viewed">{t("status.viewed")}</SectionHeading>
-                {cards("seen", seen)}
+                {/* Seen, they step back: one quiet list in a card, the newest update small at the end of each row. */}
+                <ul ref={seenRef} role="list" className="inset-rows relative overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+                  <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
+                    <AnimatePresence initial={false} mode="popLayout">
+                      {seen.map((p) => (
+                        <PersonRow key={p.user.id} section="seen" person={p} now={now} onOpen={open} onMenu={openMenu} />
+                      ))}
+                    </AnimatePresence>
+                  </FlipList>
+                </ul>
               </section>
             )}
 
             {quiet.length > 0 && (
-              <motion.section layout="position" transition={spring} className="flex flex-col gap-1">
+              <section className="flex flex-col gap-1">
                 <button
                   type="button"
                   aria-expanded={showMuted}
@@ -415,15 +433,15 @@ export function UpdatesScreen() {
                     <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="flex flex-col overflow-hidden">
                       <AnimatePresence initial={false}>
                         {quiet.map((p) => (
-                          <MutedRow key={p.user.id} person={p} now={now} onOpen={open} onMenu={openMenu} />
+                          <PersonRow key={p.user.id} section="quiet" person={p} now={now} onOpen={open} onMenu={openMenu} />
                         ))}
                       </AnimatePresence>
                     </motion.ul>
                   )}
                 </AnimatePresence>
-              </motion.section>
+              </section>
             )}
-          </LayoutGroup>
+          </>
 
           {/* The action is the My status row above, so the empty picture carries no button of its own. */}
           {people.length === 0 && <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="pt-6" />}
@@ -522,11 +540,14 @@ function originOf(e: ReactMouseEvent<HTMLElement>) {
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 }
 
-// A heading in the list. It draws again only when its words change.
-const SectionHeading = memo(function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
+// A heading in the list, as a shelf's title on an iPhone: bold, in the ink, with how many beside it. It draws again only when
+// its words change.
+const SectionHeading = memo(function SectionHeading({ id, count, children }: { id: string; count?: number; children: ReactNode }) {
+  const { format } = useI18n();
   return (
-    <h3 id={id} className="px-1 text-[12.5px] font-semibold text-muted-foreground">
+    <h3 id={id} className="flex items-baseline gap-2 px-1 text-[20px] leading-tight font-bold tracking-[-0.018em]">
       {children}
+      {count !== undefined && <span className="text-[15px] font-semibold text-muted-foreground tabular-nums">{format.number(count)}</span>}
     </h3>
   );
 });
@@ -542,6 +563,8 @@ function MyStatusCard({
   onView,
   onAdd,
   onText,
+  onMedia,
+  onLayout,
 }: {
   mine: Status[];
   pending: PendingStatus[];
@@ -549,6 +572,8 @@ function MyStatusCard({
   onView: (e: ReactMouseEvent<HTMLElement>) => void;
   onAdd: (e: ReactMouseEvent<HTMLElement>) => void;
   onText: () => void;
+  onMedia: () => void;
+  onLayout: () => void;
 }) {
   const { state } = useApp();
   const { t, locale, errorText } = useI18n();
@@ -609,9 +634,17 @@ function MyStatusCard({
     </span>
   );
 
+  // The three ways to start one, under the card's own row: a few words, photos or a clip, and photos in a layout.
+  const starts: { key: string; icon: LucideIcon; label: string; run: () => void }[] = [
+    { key: "text", icon: Type, label: t("media.editor.textField"), run: onText },
+    { key: "media", icon: Images, label: t("media.attach.gallery"), run: onMedia },
+    { key: "layout", icon: LayoutGrid, label: t("status.collage.layouts"), run: onLayout },
+  ];
+
   return (
-    // The whole card is the button: its hover and press fill it edge to edge.
-    <div className="relative flex items-center rounded-[24px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+    <div className="rounded-[24px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+    {/* The row is the button: its hover and press fill it edge to edge. */}
+    <div className="relative flex items-center rounded-[24px]">
       <button
         type="button"
         onClick={(e) => {
@@ -647,6 +680,21 @@ function MyStatusCard({
         <Plus size={13} strokeWidth={2.6} />
       </motion.button>
       {failed.length > 0 && <IconButton label={t("status.mine.discard")} icon={X} tone="ghost" size="md" className="me-2" onClick={() => failed.forEach((p) => discardStatus(p.key))} />}
+    </div>
+    <div className="grid grid-cols-3 gap-2 px-3 pb-3">
+      {starts.map(({ key, icon: Icon, label: name, run }) => (
+        <button
+          key={key}
+          type="button"
+          data-update-start={key}
+          onClick={run}
+          className="flex h-11 min-w-0 items-center justify-center gap-2 rounded-[14px] bg-foreground/[0.05] px-2 text-[14px] font-semibold tracking-[-0.01em] transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.08] hover:duration-100 active:scale-[0.96] active:bg-foreground/[0.1]"
+        >
+          <Icon size={17} strokeWidth={2} aria-hidden className="shrink-0" />
+          <span className="truncate">{name}</span>
+        </button>
+      ))}
+    </div>
     </div>
   );
 }
@@ -688,11 +736,13 @@ function ArchiveRow() {
 
 // ----- Someone else -----
 
-// One person's card: their newest update filling the frame, a mark along the top for each of their updates (white while to
-// see, dim once seen), who and when, and a menu. Tapping it opens their updates. It draws again only when what it shows
-// changes (their updates, how each is seen, the minute), so a long list stays quick.
+// One person's card: their newest update filling a frame the shape of a phone, a mark along the top for each of their updates
+// (white while to see, dim once seen), what they wrote on it at the foot, and under the frame who it is and when. Tapping it
+// opens their updates; holding it (or a right-click, or its … button) gives its menu. It draws again only when what it shows
+// changes (their updates, how each is seen, the minute), so a long row stays quick.
 const StoryCard = memo(
   function StoryCard({
+    ref,
     section,
     person,
     now,
@@ -700,6 +750,8 @@ const StoryCard = memo(
     onOpen,
     onMenu,
   }: {
+    // From AnimatePresence, so a card that leaves can be taken out of the row while it fades (popLayout).
+    ref?: Ref<HTMLDivElement>;
     section: "recent" | "seen";
     person: Person;
     now: number | null;
@@ -729,6 +781,7 @@ const StoryCard = memo(
     };
     return (
       <motion.div
+        ref={ref}
         onPointerDown={(e) => {
           held.current = false;
           if (e.pointerType === "mouse") return;
@@ -754,13 +807,12 @@ const StoryCard = memo(
         onPointerUp={endHold}
         onPointerCancel={endHold}
         onPointerLeave={endHold}
-        layout="position"
-        layoutId={`status-person-${user.id}`}
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0, scale: pressing ? 0.97 : 1 }}
-        exit={{ opacity: 0 }}
+        initial={{ opacity: 0, transform: "scale(0.94)" }}
+        animate={{ opacity: 1, transform: pressing ? "scale(0.97)" : "scale(1)" }}
+        exit={{ opacity: 0, transform: "scale(0.94)" }}
         transition={spring}
-        className="relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[#12110f] shadow-[0_18px_40px_-22px_rgb(31_29_26/0.55)]"
+        data-flip={user.id}
+        className="group/card relative flex w-[38%] min-w-[138px] max-w-[176px] shrink-0 snap-start flex-col gap-2.5 split:w-auto split:max-w-none split:min-w-0"
         onContextMenu={(e) => {
           e.preventDefault();
           if (held.current) return;
@@ -779,60 +831,69 @@ const StoryCard = memo(
           }}
           aria-label={label}
           data-status-thumb={user.id}
-          className={cn("group absolute inset-0 block size-full overflow-hidden text-start outline-none focus-light", ink)}
+          className={cn(
+            "relative block aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[#12110f] text-start shadow-[0_1px_2px_rgb(0_0_0/0.08),0_18px_36px_-20px_rgb(31_29_26/0.6)] outline-none focus-light",
+            // Under a pointer the card rises a little, its picture drifting larger inside the frame; a press sets it down.
+            "transition-[translate,box-shadow] duration-300 ease-out pointer-fine:group-hover/card:-translate-y-0.5 pointer-fine:group-hover/card:shadow-[0_2px_4px_rgb(0_0_0/0.08),0_26px_44px_-20px_rgb(31_29_26/0.65)]",
+            ink,
+          )}
         >
-          <span className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.02]">
+          <span className="absolute inset-0 transition-transform duration-700 ease-out pointer-fine:group-hover/card:scale-[1.04]">
             <UpdateThumb status={s} size={340} />
           </span>
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/55 to-transparent" />
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/70 to-transparent" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/45 to-transparent" />
+          {caption && s.kind !== "text" && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/70 to-transparent" />}
 
-          <span className="absolute inset-x-0 top-0 flex flex-col gap-2.5 px-3 pt-3">
+          <span className="absolute inset-x-0 top-0 flex flex-col gap-2 px-2.5 pt-2.5">
             <span aria-hidden className="flex gap-1">
               {items.map((it, i) => (
                 // A close friends update's mark is green, dimmer once seen.
-                <span key={it.id} className={cn("h-[3px] flex-1 rounded-full", it.audience === "close" ? (seenKey[i] === "1" ? "bg-(--close-ring-a)/45" : "bg-(--close-ring-a)") : seenKey[i] === "1" ? "bg-white/35" : "bg-white")} />
+                <span key={it.id} className={cn("h-[3px] flex-1 rounded-full", it.audience === "close" ? (seenKey[i] === "1" ? "bg-(--close-ring-a)/45" : "bg-(--close-ring-a)") : seenKey[i] === "1" ? "bg-white/40" : "bg-white")} />
               ))}
             </span>
-            <span className="flex items-center gap-2 text-white">
-              {/* The newest update is for close friends: a green ring round the picture, and the mark on it. */}
-              <span className={cn("relative shrink-0 rounded-full", s.audience === "close" && "p-[2px] [background:linear-gradient(135deg,var(--close-ring-a),var(--close-ring-b))]")} data-close-friends={s.audience === "close" ? "" : undefined}>
-                <Avatar name={user.name} hue={user.hue} photo={user.photo} size={s.audience === "close" ? 28 : 32} />
-                {s.audience === "close" && <CloseMark size={15} className="absolute -end-1 -bottom-1 shadow-[0_0_0_2px_rgb(0_0_0/0.35)]" />}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[14px] leading-tight font-semibold drop-shadow-[0_1px_6px_rgb(0_0_0/0.45)]">{user.name}</span>
-                <span suppressHydrationWarning className="block truncate text-[12px] leading-tight opacity-85">
-                  {when(s.createdAt, now, true)}
-                </span>
-              </span>
-              {/* What is new shows in the bars across the top (bright for unseen, dim for seen), so the name keeps the room. */}
+            {/* Their picture on the card's corner, in a white ring. The newest update is for close friends: a green ring
+                instead, and the mark on it. */}
+            <span className={cn("relative w-fit rounded-full p-[2px]", s.audience === "close" ? "[background:linear-gradient(135deg,var(--close-ring-a),var(--close-ring-b))]" : "bg-white/90")} data-close-friends={s.audience === "close" ? "" : undefined}>
+              <Avatar name={user.name} hue={user.hue} photo={user.photo} size={30} />
+              {s.audience === "close" && <CloseMark size={14} className="absolute -end-1 -bottom-1 shadow-[0_0_0_2px_rgb(0_0_0/0.35)]" />}
             </span>
           </span>
 
           {caption && s.kind !== "text" && (
-            <span dir="auto" className="absolute inset-x-0 bottom-0 line-clamp-3 px-3 pt-6 pb-14 text-[14px] leading-snug text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.6)]">
+            <span dir="auto" className="absolute inset-x-0 bottom-0 line-clamp-3 px-3 pb-3 text-[13.5px] leading-snug font-medium text-white drop-shadow-[0_1px_8px_rgb(0_0_0/0.6)]">
               {caption}
             </span>
           )}
         </button>
-        <button
-          type="button"
-          aria-label={t("status.tile.more", { name: user.name })}
-          title={t("status.tile.more", { name: user.name })}
-          aria-haspopup="menu"
-          onClick={(e) => {
-            const r = e.currentTarget.getBoundingClientRect();
-            onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-          }}
-          className="hit-area absolute bottom-2.5 end-2.5 z-10 grid size-9 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-[background-color,transform] duration-150 hover:bg-black/55 active:scale-[0.92] focus-light"
-        >
-          <MoreHorizontal size={19} />
-        </button>
+
+        {/* Who and when, under the frame, as a shelf of cards names them on an iPhone, and the card's menu beside them (a
+            finger can also hold the card for it). */}
+        <span className="flex min-w-0 items-start gap-1 px-1">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[14px] leading-tight font-semibold tracking-[-0.01em]">{user.name}</span>
+            <span suppressHydrationWarning className="block truncate text-[12.5px] leading-tight text-muted-foreground">
+              {when(s.createdAt, now, true)}
+            </span>
+          </span>
+          <button
+            type="button"
+            aria-label={t("status.tile.more", { name: user.name })}
+            title={t("status.tile.more", { name: user.name })}
+            aria-haspopup="menu"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+            }}
+            className="hit-area relative -me-1.5 -mt-0.5 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-fast hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92] focus-light"
+          >
+            <MoreHorizontal size={18} />
+          </button>
+        </span>
       </motion.div>
     );
   },
   (a, b) =>
+    a.ref === b.ref &&
     a.section === b.section &&
     a.now === b.now &&
     a.seenKey === b.seenKey &&
@@ -847,31 +908,54 @@ const StoryCard = memo(
     a.person.items.every((s, i) => s === b.person.items[i]),
 );
 
-// A muted person, in a plain row: quieter than a card, still openable and with the same menu.
-const MutedRow = memo(
-  function MutedRow({ person, now, onOpen, onMenu }: { person: Person; now: number | null; onOpen: (section: "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
+// A person in a plain row: the ones seen already (in their card, the newest update small at the end), and the ones muted
+// (quieter still, folded away). Still openable, with the same menu.
+const PersonRow = memo(
+  function PersonRow({ ref, section, person, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "seen" | "quiet"; person: Person; now: number | null; onOpen: (section: "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
     const { t, dir } = useI18n();
     const when = useStatusTime();
     const { user, latest: s, items } = person;
     const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what: describeStatus(s, t), count: items.length }) : t("status.tile.label", { name: user.name, what: describeStatus(s, t) });
+    const muted = section === "quiet";
     return (
-      <li className="group flex items-center gap-1 select-none [-webkit-touch-callout:none]">
+      <motion.li
+        ref={ref}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={spring}
+        data-flip={user.id}
+        className={cn("group flex items-center gap-1 select-none [-webkit-touch-callout:none]", !muted && "pe-2")}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          onMenu(user.id, { x: e.clientX, y: e.clientY });
+        }}
+      >
         <button
           type="button"
-          onClick={(e) => onOpen("quiet", user.id, e)}
+          onClick={(e) => onOpen(section, user.id, e)}
           aria-label={label}
           data-status-thumb={user.id}
-          className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+          className={cn(
+            "flex min-w-0 flex-1 items-center gap-3 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0",
+            muted ? "rounded-2xl px-2 py-2" : "min-h-[64px] px-3.5 py-2.5",
+          )}
         >
-          <span className="opacity-60">
-            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={46} />
+          <span data-row-avatar="" className={muted ? "opacity-60" : "rounded-full p-[2px] ring-[1.5px] ring-foreground/15"}>
+            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={muted ? 46 : 42} />
           </span>
-          <span className="min-w-0 flex-1 opacity-70">
-            <span className="block truncate text-[15px] font-semibold">{user.name}</span>
-            <span suppressHydrationWarning className="block truncate text-[13px] text-muted-foreground">
+          <span className={cn("min-w-0 flex-1", muted && "opacity-70")}>
+            <span className="block truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em]">{user.name}</span>
+            <span suppressHydrationWarning className="mt-0.5 block truncate text-[13px] text-muted-foreground">
               {when(s.createdAt, now)}
             </span>
           </span>
+          {!muted && (
+            // Their newest update, small: enough to know which one it was.
+            <span aria-hidden className="relative h-[52px] w-[34px] shrink-0 overflow-hidden rounded-[9px] bg-[#12110f] shadow-[0_1px_2px_rgb(0_0_0/0.12)]">
+              <UpdateThumb status={s} size={52} />
+            </span>
+          )}
         </button>
         <button
           type="button"
@@ -886,8 +970,8 @@ const MutedRow = memo(
         >
           <MoreHorizontal size={19} />
         </button>
-      </li>
+      </motion.li>
     );
   },
-  (a, b) => a.now === b.now && a.person.user.id === b.person.user.id && a.person.latest === b.person.latest && a.person.items.length === b.person.items.length && a.person.items.every((s, i) => s === b.person.items[i]),
+  (a, b) => a.ref === b.ref && a.section === b.section && a.now === b.now && a.person.user.id === b.person.user.id && a.person.latest === b.person.latest && a.person.items.length === b.person.items.length && a.person.items.every((s, i) => s === b.person.items[i]),
 );
