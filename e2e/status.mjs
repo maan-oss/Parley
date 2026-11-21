@@ -240,7 +240,7 @@ try {
   await A.screenshot({ path: path.join(OUT, "9-ada-privacy.png") });
   await check(adaTile(C).waitFor({ state: "detached", timeout: T }), "Cy's open Updates list loses Ada's card live");
   await C.reload();
-  await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
+  await C.getByRole("button", { name: /^My updates/ }).first().waitFor({ timeout: T });
   log((await adaTile(C).count()) === 0, "after a reload Cy still has no card for Ada");
   let html = await pageHtml(C);
   const leaks = [TEXT, CAPTION, videoSrc, posterSrc].filter((x) => x && html.includes(x));
@@ -258,7 +258,7 @@ try {
   await B.reload();
   await check(adaTile(B).waitFor({ timeout: T }), "Ben, on the list, still sees Ada's updates");
   await C.reload();
-  await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
+  await C.getByRole("button", { name: /^My updates/ }).first().waitFor({ timeout: T });
   html = await pageHtml(C);
   log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "Cy, not on the list, gets none of them");
 
@@ -308,7 +308,7 @@ try {
 
   // 11. Back to My contacts: Cy, on the Updates screen, gets Ada's update again without reloading.
   await C.goto(`${BASE}/updates`);
-  await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
+  await C.getByRole("button", { name: /^My updates/ }).first().waitFor({ timeout: T });
   await A.goto(`${BASE}/settings/privacy#status`);
   await A.getByRole("dialog").first().getByRole("radio", { name: "My contacts", exact: true }).click();
   await check(adaTile(C).waitFor({ timeout: T }), "switching back to My contacts gives Cy the update live");
@@ -373,14 +373,14 @@ try {
       await db.run("UPDATE statuses SET created_at = created_at - 25 * 3600000 WHERE user_id = (SELECT id FROM users WHERE handle = ?)", ADA.handle);
     });
     await B.goto(`${BASE}/updates`);
-    await B.getByText("My updates", { exact: true }).waitFor({ timeout: T });
+    await B.getByRole("button", { name: /^My updates/ }).first().waitFor({ timeout: T });
     // The list draws from this browser's copy first; the server's answer, which drops the old update, comes with the next sync.
     for (let i = 0; i < 30 && (await adaTile(B).count()) > 0; i++) await B.waitForTimeout(1000);
     log((await adaTile(B).count()) === 0, "updates more than a day old are gone from Ben's list");
     log((await fetchStatus(B, photoSrc)) === 404, "and the media route stops serving their files");
     // Cy has no reply quoting it, so nothing of it may be left in the page the server sends him.
     await C.goto(`${BASE}/updates`);
-    await C.getByText("My updates", { exact: true }).waitFor({ timeout: T });
+    await C.getByRole("button", { name: /^My updates/ }).first().waitFor({ timeout: T });
     for (let i = 0; i < 30 && (await adaTile(C).count()) > 0; i++) await C.waitForTimeout(1000);
     html = await pageHtml(C);
     log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "and from Cy's list and what the server sends him");
