@@ -290,7 +290,10 @@ try {
     await check("the item's photo uploads", form.locator("[data-item-form] img").first().waitFor({ timeout: T }));
     await form.getByRole("textbox", { name: "Name", exact: true }).fill(ITEM);
     await form.getByRole("textbox", { name: "Price", exact: true }).fill("40");
-    await form.getByRole("combobox", { name: "Currency" }).selectOption("INR");
+    // Parley's own select: a button naming the choice, which opens the list in a sheet (select-field.tsx).
+    await form.getByRole("button", { name: /^Currency:/ }).click();
+    await S.getByRole("dialog", { name: "Currency" }).getByRole("option", { name: /^INR/ }).click();
+    await S.getByRole("dialog", { name: "Currency" }).waitFor({ state: "detached", timeout: T });
     await form.getByRole("textbox", { name: "Description", exact: true }).fill("Strong, with ginger and cardamom");
     await form.getByRole("button", { name: "Save", exact: true }).click();
     await form.waitFor({ state: "detached", timeout: T });
