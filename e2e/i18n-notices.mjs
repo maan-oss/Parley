@@ -63,10 +63,20 @@ async function signUp(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
+// Settings → Appearance → Language opens the list in a sheet (language-picker.tsx, LanguageSetting). Its row is found by
+// its globe, since its name is in whatever language the page is in.
+async function openLanguages(page, native) {
+  const radio = page.getByRole("radio", { name: new RegExp(native) }).first();
+  if (await radio.isVisible().catch(() => false)) return;
+  await page.locator("button:has(svg.lucide-globe)").first().click();
+  await radio.waitFor({ timeout: 30_000 });
+}
+
 // Settings → Appearance → Language. A click that lands before the page has hydrated does nothing, so it tries again.
 async function chooseLanguage(page, native, lang) {
   await page.goto(`${BASE}/settings/appearance`);
   for (let i = 0; ; i++) {
+    await openLanguages(page, native);
     await page.getByRole("radio", { name: new RegExp(native) }).click();
     const done = await page.waitForFunction((l) => document.documentElement.lang === l, lang, { timeout: i < 3 ? 4000 : T }).then(() => true, () => false);
     if (done) return;
