@@ -262,8 +262,9 @@ try {
   html = await pageHtml(C);
   log((await adaTile(C).count()) === 0 && !html.includes(TEXT), "Cy, not on the list, gets none of them");
 
-  // 9. Ben mutes Ada's updates: her card leaves the list for Muted updates, and Unmute brings it back.
-  await B.getByRole("button", { name: `More for ${ADA.name}` }).click();
+  // 9. Ben mutes Ada's updates: her card leaves the row for Muted updates, and Unmute brings it back. On a phone the cards
+  // have no … button (as WhatsApp's): holding one, or a right-click, gives its menu.
+  await adaTile(B).click({ button: "right" });
   await B.getByRole("menuitem", { name: "Mute updates" }).click();
   const mutedRow = B.getByRole("button", { name: "Muted updates" });
   await check(mutedRow.waitFor({ timeout: T }).then(() => adaTile(B).waitFor({ state: "detached", timeout: T })), "muting Ada takes her card out of Ben's list");
@@ -275,13 +276,14 @@ try {
   await B.getByRole("button", { name: "Muted updates" }).waitFor({ timeout: T });
   log((await adaTile(B).count()) === 0, "the mute holds after a reload");
   await B.getByRole("button", { name: "Muted updates" }).click();
-  await B.getByRole("button", { name: `More for ${ADA.name}` }).click();
+  await adaTile(B).click({ button: "right" });
   await B.getByRole("menuitem", { name: "Unmute updates" }).click();
   await check(
     B.getByRole("button", { name: "Muted updates" }).waitFor({ state: "detached", timeout: T }).then(() => adaTile(B).waitFor({ timeout: T })),
     "Unmute brings Ada's card back",
   );
-  await B.getByRole("heading", { name: "Viewed updates" }).waitFor({ timeout: T });
+  // Seen, she comes back after the people with something new, her ring faint.
+  await B.locator(`[data-status-thumb] [data-seen]`).first().waitFor({ timeout: T });
 
   // 10. Ada deletes the video update. It leaves Ben's open list at once, and its file is gone.
   await B.getByRole("button", { name: `${ADA.name}: video update, 2 updates`, exact: true }).waitFor({ timeout: T });
