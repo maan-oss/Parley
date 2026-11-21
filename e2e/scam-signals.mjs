@@ -18,6 +18,16 @@ const scams = [
   ["fake lottery with secrecy", ["Lucky draw winner! Don't tell anyone, reply with your details to claim"]],
   ["asks to install an app", ["Download this app to get your reward: https://example.test/reward.apk"]],
   ["Hindi: lottery reward and money request", ["आपने लॉटरी जीती है, इनाम पाने के लिए पैसे भेजो"]],
+  ["Gujarati: lottery and money request", ["તમે લોટરી જીતી છે, પૈસા મોકલો"]],
+  ["task job paying daily", ["Hi! Part time job available, earn ₹3000 daily by liking YouTube videos. Contact on telegram"]],
+  ["investment with guaranteed returns", ["Invest in crypto with guaranteed returns, double your money in 7 days"]],
+  ["a code spelled out", ["Sir please tell the O T P you received"]],
+  ["a code with a zero", ["Kindly forward the 0TP for verification of your account"]],
+  ["screen sharing for a 'bank'", ["This is from the bank, share your screen on AnyDesk so we can fix your account"]],
+  ["'enter your PIN to receive'", ["You have received ₹2,000. Enter your UPI PIN to receive the amount"]],
+  ["asks for card details", ["Send me your card number and I will process the refund"]],
+  ["a look-alike address", ["Your account is on hold, verify at https://sbi-kyc-update.xyz/login"]],
+  ["a link that's only a number", ["Your parcel is waiting, confirm delivery at http://185.22.14.9/track urgently"]],
 ];
 
 // Messages that should not warn: friends, ordinary links and everyday words.
@@ -28,6 +38,10 @@ const ordinary = [
   ["urgent in a friend's message, no other signs", ["Urgent: can you call me when you get a minute?"]],
   ["bank as a noun in conversation", ["I was at the bank and the queue was huge"]],
   ["a link plus an everyday prize mention", ["Did you see the prize list for the school quiz? https://example.com/quiz"]],
+  ["a friend's new part-time job", ["I got a part time job at the cafe! Starting Monday"]],
+  ["sharing a screen in a meeting, no other signs", ["Can you share your screen when we start?"]],
+  ["'top' and 'stop' aren't codes", ["Stop by the top floor, we're at the end of the hall"]],
+  ["sales talk with a percentage", ["Our sales grew 10% weekly over the summer"]],
 ];
 
 for (const [label, texts] of scams) {
@@ -65,6 +79,40 @@ check(
 check(
   !strangerWarning({ ...base, messages: [{ senderId: "them", kind: "text", body: scamText, deleted: true }] }),
   "deleted messages don't count",
+);
+// A scam that opens with a harmless "Hi", waits for an answer, then asks for the code.
+check(
+  strangerWarning({
+    ...base,
+    messages: [
+      { senderId: "them", kind: "text", body: "Hi, is this Priya?", deleted: false },
+      { senderId: "me", kind: "text", body: "Yes, who's this?", deleted: false },
+      { senderId: "them", kind: "text", body: "Sorry, I sent a code to your number by mistake, please send me the OTP", deleted: false },
+    ],
+  }),
+  "after a reply, a code request still warns",
+);
+check(
+  strangerWarning({
+    ...base,
+    messages: [
+      { senderId: "them", kind: "text", body: "Hi mum", deleted: false },
+      { senderId: "me", kind: "text", body: "Who is this?", deleted: false },
+      { senderId: "them", kind: "text", body: "It's me, this is my new number, I lost my phone", deleted: false },
+    ],
+  }),
+  "after a reply, a 'new number' claim still warns",
+);
+check(
+  !strangerWarning({
+    ...base,
+    messages: [
+      { senderId: "them", kind: "text", body: "Hi, we met at the conference, it's Sam", deleted: false },
+      { senderId: "me", kind: "text", body: "Oh hi Sam!", deleted: false },
+      { senderId: "them", kind: "text", body: "Urgent question, are you free right now? https://example.com/agenda", deleted: false },
+    ],
+  }),
+  "after a reply, everyday urgency and a link don't warn",
 );
 check(
   !strangerWarning({ ...base, messages: [{ senderId: "them", kind: "image", body: scamText, deleted: false }] }),
