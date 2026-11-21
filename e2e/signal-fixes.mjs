@@ -12,6 +12,11 @@ const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "signal-fixes");
 fs.mkdirSync(OUT, { recursive: true });
 const R = Date.now().toString(36).slice(-5);
+// Numbers of this run's own: a number stays on the account that kept it (from India it can't be removed), so a fixed one
+// would be taken by an earlier run's account.
+const TAIL = String(Date.now()).slice(-7);
+const PHONE_1 = `+61 4${TAIL.slice(0, 2)} ${TAIL.slice(2, 5)} ${TAIL.slice(5)}1`;
+const PHONE_2 = `+61 4${TAIL.slice(0, 2)} ${TAIL.slice(2, 5)} ${TAIL.slice(5)}2`;
 const ADA = { name: "Ada Signal", handle: `ada${R}`, pw: "signal-pass-1" };
 const BEN = { name: "Ben Signal", handle: `ben${R}`, pw: "signal-pass-2" };
 const DAN = { name: "Dan Signal", handle: `dan${R}`, pw: "signal-pass-3" };
@@ -334,7 +339,7 @@ try {
     const field = D.getByLabel("Phone number", { exact: true });
     await field.waitFor({ timeout: T });
     if ((await field.inputValue()) !== "") throw new Error("the phone field is not empty after a sign-up without one");
-    await field.fill("+61 400 000 111");
+    await field.fill(PHONE_1);
     await D.getByRole("button", { name: "Save number", exact: true }).click();
     await D.getByText("Phone number saved", { exact: true }).waitFor({ timeout: T });
     await field.fill("");
@@ -351,7 +356,7 @@ try {
     await D.goto(`${BASE}/settings/account`);
     const field = D.getByLabel("Phone number", { exact: true });
     await field.waitFor({ timeout: T });
-    await field.fill("+61 400 000 112");
+    await field.fill(PHONE_2);
     await D.getByRole("button", { name: "Save number", exact: true }).click();
     await D.getByText("Phone number saved", { exact: true }).waitFor({ timeout: T });
     await field.fill("");
@@ -359,7 +364,7 @@ try {
     await D.getByText("Add your phone number. Accounts made in India need one.", { exact: true }).waitFor({ timeout: T });
     await D.reload();
     await field.waitFor({ timeout: T });
-    if (!(await field.inputValue()).replace(/\D/g, "").endsWith("400000112")) throw new Error(`the number went anyway: "${await field.inputValue()}"`);
+    if (!(await field.inputValue()).replace(/\D/g, "").endsWith(PHONE_2.replace(/\D/g, "").slice(2))) throw new Error(`the number went anyway: "${await field.inputValue()}"`);
   })());
   // ===== 7. A group call to someone whose Parley is closed rings for them when they open it =====
   // Ada's 1:1 call ends first (she is busy until it does). Dan's Parley is then closed, and the group call rings for him.
