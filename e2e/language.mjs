@@ -58,6 +58,14 @@ async function skipSetup(page) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
+// Settings → Appearance → Language opens the list in a sheet; `name` is "Language" in the page's language.
+async function openLanguages(page, name) {
+  const list = page.getByRole("radiogroup", { name });
+  if (await list.isVisible().catch(() => false)) return;
+  await page.getByRole("button", { name: new RegExp(`^${name}`) }).first().click();
+  await list.waitFor({ timeout: T });
+}
+
 // The sign-in screen has one language button; it opens the full list in a sheet, where each row is named by its own
 // language (and by its English name too, when that differs).
 async function pickWelcomeLanguage(page, native) {
@@ -122,7 +130,10 @@ try {
   log(true, "signed up, the app is still Hindi (lang hi, dir ltr)");
 
   await A.goto(`${BASE}/settings/appearance`);
-  await check("Settings → Appearance preferences is in Hindi", A.getByRole("heading", { name: "दिखावट", exact: true }).waitFor({ timeout: T }));  const hiRow = A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio", { name: /हिन्दी/ });
+  await check("Settings → Appearance preferences is in Hindi", A.getByRole("heading", { name: "दिखावट", exact: true }).waitFor({ timeout: T }));
+  // The list opens in a sheet from the Language row (language-picker.tsx, LanguageSetting), named in the page's language.
+  await openLanguages(A, "भाषा");
+  const hiRow = A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio", { name: /हिन्दी/ });
   log((await hiRow.getAttribute("aria-checked")) === "true", "the new account's language is Hindi, checked in the list");
   log((await A.getByRole("radiogroup", { name: "भाषा" }).getByRole("radio").count()) === 68, "the list has the 68 shipped languages");
   const attrsA = await htmlAttrs(A);
@@ -191,6 +202,7 @@ try {
   const back = await box(B.getByRole("button", { name: "العودة إلى الإعدادات" }));
   const title = await box(B.getByRole("heading", { name: "المظهر", exact: true }));
   log(back.x > title.x, "the back button sits on the right, before the title, as Arabic reads", `back x=${Math.round(back.x)}, title x=${Math.round(title.x)}`);
+  await openLanguages(B, "اللغة");
   const arRow = B.getByRole("radiogroup", { name: "اللغة" }).getByRole("radio", { name: /العربية/ });
   log((await arRow.getAttribute("aria-checked")) === "true", "Arabic is the checked language");
   const tick = await box(arRow.locator("span").first());
@@ -213,6 +225,7 @@ try {
   await check("and shows Arabic after it loads", B.getByRole("heading", { name: "المظهر", exact: true }).waitFor({ timeout: T }));
 
   // Back to English.
+  await openLanguages(B, "اللغة");
   await B.getByRole("radiogroup", { name: "اللغة" }).getByRole("radio", { name: /English/ }).click();
   await check("choosing English turns the screen back at once", B.getByRole("heading", { name: "Appearance", exact: true }).waitFor({ timeout: T }));
   await expectHtml(B, "en-AU", "ltr");

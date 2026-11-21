@@ -108,7 +108,7 @@ const ENGLISH = ["Call", "Calls", "call", "Recent", "Incoming", "Outgoing", "Mis
 async function englishWords(scope) {
   const tree = await scope.ariaSnapshot({ timeout: T });
   const found = new Set();
-  for (const line of tree.split("\n").filter((l) => !/^\s*- \/url:/.test(l))) for (const w of line.match(/[A-Za-z]+/g) ?? []) if (ENGLISH.includes(w)) found.add(w);
+  for (const line of tree.split("\n").filter((l) => !/^\s*- \/url:/.test(l))) for (const w of line.replace(/^\s*- [a-z]+\b/, "").match(/[A-Za-z]+/g) ?? []) if (ENGLISH.includes(w)) found.add(w);
   return [...found];
 }
 
