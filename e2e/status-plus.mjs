@@ -216,7 +216,10 @@ async function openTextComposer(page) {
 // My updates count n updates. The page stays where it is: a reload while an update is still being sealed would drop it.
 // Waits for My status to count n updates, failing straight away (with the reason) if the one being shared doesn't send.
 async function countUpdates(page, n, timeout = 120_000) {
-  const counted = page.getByText(n === 1 ? "1 update ·" : `${n} updates ·`, { exact: false });
+  // A computer's card writes the count out ("2 updates · 10:41 pm"); the phone's small card carries it in its name.
+  const counted = page
+    .getByText(n === 1 ? "1 update ·" : `${n} updates ·`, { exact: false })
+    .or(page.getByRole("button", { name: n === 1 ? "My updates, 1 update" : `My updates, ${n} updates`, exact: true }));
   const failed = page.locator("[data-status-error]");
   await counted.or(failed).first().waitFor({ timeout });
   if (await failed.count()) throw new Error(`the update didn't send: ${await failed.first().getAttribute("data-status-error")}, “${await failed.first().textContent()}”`);
