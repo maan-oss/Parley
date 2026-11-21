@@ -99,7 +99,7 @@ async function chooseLanguage(page, native, lang, dir) {
 
 // Hindi and Arabic: any Latin word of three or more letters in the accessibility tree that isn't a name, a
 // role, a product or a brand name.
-const ROLE_WORDS = /^(textbox|button|link|heading|img|list|listitem|menu|menuitem|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|generic|figure|timer|note|document|application|slider|progressbar|false|true|mixed|placeholder|url)$/;
+const ROLE_WORDS = /^(textbox|button|link|heading|img|list|listitem|menu|menuitem|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|generic|figure|timer|note|document|application|slider|progressbar|tooltip|false|true|mixed|placeholder|url)$/;
 const PRODUCT_WORDS = ["parley", "chrome", "edge", "safari", "firefox", "linux", "pin", "enter", "shift", "zip", "json", "iphone", "ipad", "wifi", "google", "microsoft"];
 async function latinLeft(scope, names) {
   const ok = new Set([...PRODUCT_WORDS, ...names.flatMap((s) => s.split(/[^A-Za-z]+/)).map((w) => w.toLowerCase())]);
@@ -171,7 +171,9 @@ const names = [FLEUR.name, RAVI.name, FLEUR.handle, RAVI.handle, "Bonjour de Par
 
 // The left-over-words check for a page: Latin words in Hindi, English words in French.
 async function noEnglish(page, lang, where) {
-  const left = lang === "hi" ? await latinLeft(page.locator("body"), names) : await englishWords(page.locator("body"));
+  // Channels other people made (Updates lists some to follow) are named in their own words, not Parley's.
+  const theirs = await page.locator('section[aria-labelledby="updates-channels"] .inset-rows').allInnerTexts().catch(() => []);
+  const left = lang === "hi" ? await latinLeft(page.locator("body"), [...names, ...theirs]) : await englishWords(page.locator("body"));
   log(left.length === 0, `${lang}: no English on ${where}`, left.join(", "));
 }
 
@@ -323,7 +325,8 @@ async function postStatus(page, lang, prefix) {
   await page.getByRole("button", { name: u.add, exact: true }).click();
   await page.getByRole("textbox", { name: u.text, exact: true }).fill(u.status);
   await page.getByRole("button", { name: u.share, exact: true }).click();
-  await check(`${lang}: the new status is counted (“${u.one}”)`, page.getByText(u.one, { exact: false }).waitFor({ timeout: T }));
+  // A computer's card writes the count out; the phone's small card carries it in its name.
+  await check(`${lang}: the new status is counted (“${u.one}”)`, page.getByText(u.one, { exact: false }).or(page.getByRole("button", { name: u.mine, exact: true })).first().waitFor({ timeout: T }));
   await noEnglish(page, lang, "Updates");
   // Sharing opens the new update's viewer by itself (redesign), and that viewer covers the card, so the card is not clicked.
   const viewer = page.getByRole("dialog", { name: u.viewer });
@@ -443,13 +446,18 @@ try {
   log((await latinLeft(B.locator("body"), names)).length === 0, "ar: no English on Privacy", (await latinLeft(B.locator("body"), names)).join(", "));
   await shot(B, "ar-privacy.png");
   await B.goto(`${BASE}/updates`);
-  await check("ar: the updates list counts the status in Arabic", B.getByText("تحديث واحد ·", { exact: false }).waitFor({ timeout: T }));
-  // The menu button sits at the card's end (its left in Arabic) and clears the words of the update.
+  // A computer's card writes the count out; the phone's small card carries it in its name.
+  await check("ar: the updates list counts the status in Arabic", B.getByText("تحديث واحد ·", { exact: false }).or(B.getByRole("button", { name: "حالتي، تحديث واحد", exact: true })).first().waitFor({ timeout: T }));
   const card = B.getByRole("button", { name: new RegExp(`^${FLEUR.name}: `) });
-  const more = await box(B.getByRole("button", { name: `المزيد لـ${FLEUR.name}` }));
-  const words = await box(card.getByText(L.fr.updates.status, { exact: true }));
-  const covers = more.x < words.x + words.width && words.x < more.x + more.width && more.y < words.y + words.height && words.y < more.y + more.height;
-  log(!covers, "ar: a status card's menu button doesn't cover its words", `button ${Math.round(more.x)}–${Math.round(more.x + more.width)} × ${Math.round(more.y)}–${Math.round(more.y + more.height)}, words ${Math.round(words.x)}–${Math.round(words.x + words.width)} × ${Math.round(words.y)}–${Math.round(words.y + words.height)}`);
+  // A computer's card has a menu button at its end (its left in Arabic), which clears the words of the update. A phone's
+  // small card has none: its menu comes from holding it.
+  const moreButton = B.getByRole("button", { name: `المزيد لـ${FLEUR.name}` });
+  if (await moreButton.count()) {
+    const more = await box(moreButton);
+    const words = await box(card.getByText(L.fr.updates.status, { exact: true }));
+    const covers = more.x < words.x + words.width && words.x < more.x + more.width && more.y < words.y + words.height && words.y < more.y + more.height;
+    log(!covers, "ar: a status card's menu button doesn't cover its words", `button ${Math.round(more.x)}–${Math.round(more.x + more.width)} × ${Math.round(more.y)}–${Math.round(more.y + more.height)}, words ${Math.round(words.x)}–${Math.round(words.x + words.width)} × ${Math.round(words.y)}–${Math.round(words.y + words.height)}`);
+  }
   await shot(B, "ar-updates.png");
   await card.click();
   const story = B.getByRole("dialog", { name: `تحديث ${FLEUR.name}` });

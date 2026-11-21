@@ -271,6 +271,7 @@ try {
   log(attrsB.lang === "fr" && attrsB.dir === "ltr", "with the document's lang following", JSON.stringify(attrsB));
 
   // ----- 5. English from Settings -----
+  await openLanguages(A, "Langue");
   await A.getByRole("radiogroup", { name: "Langue" }).getByRole("radio", { name: /English/ }).click();
   await check("choosing English in Settings changes the app at once", A.getByRole("heading", { name: "Appearance", exact: true }).waitFor({ timeout: T }));
   await check("on both of her devices", B.getByRole("heading", { name: "Appearance", exact: true }).waitFor({ timeout: T }));

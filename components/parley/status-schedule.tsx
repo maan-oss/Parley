@@ -155,19 +155,44 @@ function ScheduleStatusForm({ onDone }: { onDone: () => void }) {
 // or changes one, around the time the next one goes, and when the person's own updates change while something is waiting (one
 // going out arrives as one of them). Each is opened on this device from its sealed copy (its key is sealed to the owner's own
 // devices too), so it shows as it will be shared; one this device can't open shows as booked on another device.
+// What the list holds, carried over when it is drawn again in the other layout (a window widened or narrowed past the
+// split, a tablet turned): its rows and an open sheet stay as they were, instead of the sheet closing under the person's
+// hand. Let go a moment after the list leaves the page for good.
+const carry: { rows: ScheduledStatus[]; editing: { id: string; open: boolean } | null; cancelling: string | null; drop: number } = {
+  rows: [],
+  editing: null,
+  cancelling: null,
+  drop: 0,
+};
+
 export function ScheduledUpdates({ mine }: { mine: Status[] }) {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const when = useScheduleWhen();
   const now = useNow(30_000);
   const firstShow = useFirstShow("scheduled-updates");
-  const [rows, setRows] = useState<ScheduledStatus[]>([]);
+  const [rows, setRows] = useState<ScheduledStatus[]>(() => carry.rows);
   const [opened, setOpened] = useState<Record<string, Status>>({});
   // The update being moved, kept after its sheet closes so the sheet still shows it on its way out.
-  const [editing, setEditingState] = useState<{ id: string; open: boolean } | null>(null);
+  const [editing, setEditingState] = useState<{ id: string; open: boolean } | null>(() => carry.editing);
   const setEditing = (id: string | null) => setEditingState((e) => (id ? { id, open: true } : e && { ...e, open: false }));
-  const [cancelling, setCancelling] = useState<string | null>(null);
+  const [cancelling, setCancelling] = useState<string | null>(() => carry.cancelling);
   const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    carry.rows = rows;
+    carry.editing = editing;
+    carry.cancelling = cancelling;
+  }, [rows, editing, cancelling]);
+  useEffect(() => {
+    window.clearTimeout(carry.drop);
+    return () => {
+      carry.drop = window.setTimeout(() => {
+        carry.rows = [];
+        carry.editing = null;
+        carry.cancelling = null;
+      }, 1000);
+    };
+  }, []);
 
   const load = useCallback(
     () =>
