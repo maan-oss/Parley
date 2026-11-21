@@ -11,7 +11,8 @@ import { cn } from "@/lib/cn";
 import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, SUB_HEADER, SUB_TITLE } from "./ui";
+import * as motion from "motion/react-m";
+import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -247,33 +248,46 @@ export function ChannelsShelf() {
   const discover = (overview?.discover ?? []).slice(0, 4);
   return (
     <section aria-labelledby="updates-channels" className="flex flex-col">
-      <div className="flex items-center gap-2 ps-4 pe-2 pb-1">
+      <div className="flex items-center gap-2 ps-5 pe-2.5 pb-1.5">
         <h2 id="updates-channels" className="flex-1 text-[19px] font-bold tracking-[-0.015em]">
           {t("channels.title")}
         </h2>
         <IconButton label={t("channels.create")} icon={Plus} tone="ghost" onClick={openCreate} />
       </div>
-      <div className="flex flex-col gap-0.5 px-1">
-        {following.map((c) => (
-          <FollowingRow key={c.id} channel={c} selected={false} />
-        ))}
-      </div>
-      {overview && following.length === 0 && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.followingEmpty")}</p>}
-      {/* The way to more channels is always there once the list has come in, with a few to follow under it when there are. */}
+      {/* Read in after the page is up, so it settles in softly rather than appearing all at once. */}
       {overview && (
-        <>
-          <Link href="/channels" className="mt-4 flex items-center gap-1 px-4 pb-1 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
-            <span className="flex-1">{t("channels.discover")}</span>
-            <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
-          </Link>
-          {discover.length > 0 && (
-            <div className="flex flex-col gap-0.5 px-1">
-              {discover.map((c) => (
-                <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={false} />
-              ))}
-            </div>
-          )}
-        </>
+        <motion.div
+          initial={{ opacity: 0, transform: "translateY(8px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+          transition={spring}
+          className="flex flex-col gap-2.5 px-4"
+        >
+          <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+            {following.length > 0 ? (
+              following.map((c) => <FollowingRow key={c.id} channel={c} selected={false} />)
+            ) : (
+              <div className="flex items-center gap-3 px-3 py-3">
+                <span className="metal grid size-[46px] shrink-0 place-items-center rounded-full">
+                  <Megaphone size={20} strokeWidth={1.8} aria-hidden />
+                </span>
+                <p className="min-w-0 flex-1 text-[14px] leading-snug text-muted-foreground">{t("channels.followingEmpty")}</p>
+              </div>
+            )}
+          </div>
+          <div className="flex flex-col">
+            <Link href="/channels" className="flex items-center gap-1 px-1 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
+              <span className="flex-1">{t("channels.discover")}</span>
+              <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
+            </Link>
+            {discover.length > 0 && (
+              <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+                {discover.map((c) => (
+                  <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={false} />
+                ))}
+              </div>
+            )}
+          </div>
+        </motion.div>
       )}
     </section>
   );

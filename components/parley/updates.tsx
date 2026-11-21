@@ -6,7 +6,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref } from "react";
-import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Images, Lock, MessageCircle, Mic, MoreHorizontal, Pencil, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
+import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Images, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
 import { PickerSheet } from "./pickers";
 import { StatusPrivacy } from "./status-privacy";
 import { cn } from "@/lib/cn";
@@ -134,6 +134,33 @@ export function UpdatesScreen() {
   const strip = useRef<HTMLDivElement>(null);
   // A phone (or any window too narrow to split) shows updates as WhatsApp does; a computer, as large cards (below).
   const split = useIsSplit();
+  // Which ends of the phone's row have more cards past them; each such edge fades softly into the page.
+  const [edges, setEdges] = useState({ start: false, end: false });
+  useEffect(() => {
+    const el = strip.current;
+    if (split || !el) return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const at = Math.abs(el.scrollLeft);
+      const start = at > 4;
+      const end = at + el.clientWidth < el.scrollWidth - 4;
+      setEdges((e) => (e.start === start && e.end === end ? e : { start, end }));
+    };
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    const ro = new ResizeObserver(soon);
+    ro.observe(el);
+    for (const child of el.children) ro.observe(child);
+    el.addEventListener("scroll", soon, { passive: true });
+    soon();
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+      el.removeEventListener("scroll", soon);
+    };
+  }, [split]);
 
   // Updates last a day. The server drops them; the screen stops showing them on the minute too.
   const live = useMemo(() => (now === null ? state.statuses : state.statuses.filter((s) => isLive(s, now))), [state.statuses, now]);
@@ -406,7 +433,9 @@ export function UpdatesScreen() {
   );
   const phonePage = (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 pb-6">
-      <section aria-label={t("status.recent")}>
+      <section aria-label={t("status.recent")} className="relative">
+        <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 start-0 z-10 w-6 bg-gradient-to-r from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-l", edges.start ? "opacity-100" : "opacity-0")} />
+        <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 end-0 z-10 w-10 bg-gradient-to-l from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-r", edges.end ? "opacity-100" : "opacity-0")} />
         <div ref={strip} className="no-scrollbar relative flex snap-x gap-2.5 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 py-1 md:px-0">
           <FlipList box={strip} order={["me", ...recent.map((p) => p.user.id), ...seen.map((p) => p.user.id)].join(",")}>
             <MyStatusCard tile mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} onMedia={() => media.open()} />
@@ -442,7 +471,6 @@ export function UpdatesScreen() {
         <ArchiveRow />
       </div>
 
-      <div aria-hidden className="mx-4 h-px bg-border/70" />
       <ChannelsShelf />
 
     </div>
@@ -534,14 +562,6 @@ export function UpdatesScreen() {
         )}
       </ScrollPage>
 
-      {!split && (
-        // As WhatsApp: a small pencil for a text update over a larger camera for a photo or video, low at the far side. They
-        // ride over the page just above the tab bar, and follow it down when the keyboard takes its place (data-rides-tab-bar).
-        <div data-rides-tab-bar className="pointer-events-none absolute end-4 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex flex-col items-center gap-3.5">
-          <IconButton label={t("media.editor.textField")} icon={Pencil} tone="glass" iconSize={18} className="pointer-events-auto size-11 rounded-[14px] shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]" onClick={() => setCompose({ mode: "text" })} />
-          <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="metal" size="lg" iconSize={24} className="pointer-events-auto size-14 rounded-[18px] shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)]" onClick={() => media.open()} />
-        </div>
-      )}
 
       <ActionMenu
         open={!!menu}
@@ -1083,6 +1103,7 @@ const StatusTile = memo(
     ref,
     section,
     person,
+    now,
     seenKey,
     onOpen,
     onMenu,
@@ -1097,6 +1118,7 @@ const StatusTile = memo(
     onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void;
   }) {
     const { t } = useI18n();
+    const when = useStatusTime();
     const { user, latest: s, items } = person;
     const what = describeStatus(s, t);
     const plain = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
@@ -1166,19 +1188,30 @@ const StatusTile = memo(
           className="relative block size-full overflow-hidden rounded-[16px] bg-[#12110f] text-start text-white outline-none focus-light"
         >
           <UpdateThumb status={s} size={106} />
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-black/35 to-transparent" />
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />
-          <span
-            className="absolute start-2 top-2 rounded-full p-[2px]"
-            style={{ background: close ? "linear-gradient(135deg, var(--close-ring-a), var(--close-ring-b))" : seen ? "rgb(255 255 255 / 0.4)" : "#fff" }}
-            data-close-friends={close ? "" : undefined}
-            data-seen={seen ? "" : undefined}
-          >
-            <span className="block rounded-full bg-black/45 p-[1.5px]">
-              <Avatar name={user.name} hue={user.hue} photo={user.photo} size={30} />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black/40 to-transparent" />
+          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+          <span aria-hidden data-close-friends={close ? "" : undefined} data-seen={seen ? "" : undefined} className="absolute inset-x-2 top-2 flex gap-[3px]">
+            {items.slice(-12).map((item, i, all) => {
+              const fresh = seenKey[seenKey.length - all.length + i] === "0";
+              return (
+                <span
+                  key={item.id}
+                  className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-[background-color,opacity] duration-500", fresh ? "opacity-100" : "opacity-40")}
+                  style={{ background: close && fresh ? "linear-gradient(90deg, var(--close-ring-a), var(--close-ring-b))" : "#fff" }}
+                />
+              );
+            })}
+          </span>
+          {/* Who, small under the bars, clear of a text update's words in the middle of the card. */}
+          <span className="absolute start-2 top-[15px] rounded-full p-[1.5px]" style={{ background: close ? "linear-gradient(135deg, var(--close-ring-a), var(--close-ring-b))" : "rgb(255 255 255 / 0.85)" }}>
+            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={26} />
+          </span>
+          <span className="absolute inset-x-2.5 bottom-2.5 flex flex-col">
+            <span className="flex w-full min-w-0 flex-col [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">
+              <span className="line-clamp-2 text-[13px] leading-tight font-semibold">{user.name}</span>
+              {now !== null && <span className="mt-0.5 truncate text-[11.5px] leading-tight text-white/75 tabular-nums">{when(s.createdAt, now, true)}</span>}
             </span>
           </span>
-          <span className="absolute inset-x-2.5 bottom-2.5 line-clamp-2 text-[13px] leading-tight font-semibold [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">{user.name}</span>
         </button>
       </motion.div>
     );
