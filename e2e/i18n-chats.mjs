@@ -60,11 +60,20 @@ async function signUp(page, who) {
   await page.waitForURL("**/chats", { timeout: T });
 }
 
+// Settings → Appearance → Language opens the list in a sheet (language-picker.tsx, LanguageSetting).
+async function openLanguages(page) {
+  const list = page.getByRole("radiogroup", { name: "Language" });
+  if (await list.isVisible().catch(() => false)) return;
+  await page.getByRole("button", { name: /^Language\b/ }).first().click();
+  await list.waitFor({ timeout: 30_000 });
+}
+
 // Settings → Appearance → Language. The rows are named in their own language, so these never change.
 // A click that lands before the page has hydrated does nothing, so it tries again.
 async function chooseLanguage(page, native, lang, dir) {
   await page.goto(`${BASE}/settings/appearance`);
   for (let i = 0; ; i++) {
+    await openLanguages(page);
     await page.getByRole("radiogroup", { name: "Language" }).getByRole("radio", { name: new RegExp(native) }).click();
     const done = await page
       .waitForFunction(([l, d]) => document.documentElement.lang === l && document.documentElement.dir === d, [lang, dir], { timeout: i < 3 ? 4000 : T })

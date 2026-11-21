@@ -872,6 +872,22 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     if (opened.length) dispatch({ type: "opened", messages: opened });
   }, []);
 
+  // Earlier messages just stored from another device are opened in what this browser holds at that moment. A message can
+  // reach the state a moment later than that (the chats loading as the app opens, a sync landing alongside), already tried
+  // and still sealed; so for a while after a store, each change to the messages is tried against the kept text again.
+  const keptAt = useRef(0);
+  const afterKept = useCallback(
+    (stored: number) => {
+      if (!stored) return;
+      keptAt.current = Date.now();
+      void reopenWaiting(false);
+    },
+    [reopenWaiting],
+  );
+  useEffect(() => {
+    if (keptAt.current && Date.now() - keptAt.current < 60_000) void reopenWaiting(false);
+  }, [state.messages, reopenWaiting]);
+
   // `inSlot` is set when called from inside the send queue: the queue can't be waited for from there (it is this very
   // job), so a copy that predates changes still queued is left out, and the next resync after the queue drains puts it back.
   // `drop`: the device's copy can't be brought up to date (lib/sync.ts reset), so older messages loaded before are let go too
@@ -1244,9 +1260,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           () => 0,
         );
         return earlierOnStart(stateRef.current.me.id).then(
-          (stored) => {
-            if (stored) void reopenWaiting(false);
-          },
+          afterKept,
           (err) => {
             // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
             // connection, after which the batch waits on the server for the stream's next connect (takeEarlier).
@@ -1274,7 +1288,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
       setCopyReady(true);
     });
-  }, [queueInbound, reopenWaiting, resync]);
+  }, [queueInbound, reopenWaiting, resync, afterKept]);
 
   // The copy on the device follows the state: written a moment after it changes (all changes of a burst at once), and at
   // once when the app goes out of sight, since a phone may close it then.
@@ -1428,9 +1442,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           void queue.current.then(syncDelta, syncDelta);
           // Batches of earlier messages sent while the stream was down are still waiting on the server.
           void takeEarlier(stateRef.current.me.id).then(
-            (stored) => {
-              if (stored) void reopenWaiting(false);
-            },
+            afterKept,
             (err) => {
               // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
               // connection, after which the batch waits on the server for the stream's next connect.
@@ -1554,9 +1566,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           if (e.kind === "batch") {
             // A sealed batch for this device (only the device it is for takes it).
             void takeEarlierFor(e.to, stateRef.current.me.id).then(
-              (stored) => {
-                if (stored) void reopenWaiting(false);
-              },
+              afterKept,
               (err) => {
                 // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
                 // connection, after which the batch waits on the server for the stream's next connect (takeEarlier).
@@ -1620,7 +1630,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       document.removeEventListener("visibilitychange", checkIn);
       for (const t of timers.values()) clearTimeout(t);
     };
-  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, router, showAlert, setLinkUp, syncDelta, resync, toast]);
+  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, afterKept, router, showAlert, setLinkUp, syncDelta, resync, toast]);
 
   // Uploads that stopped for want of a network carry on, from the next part the server doesn't have, once the server can
   // be reached. One paused in the meantime stays paused.

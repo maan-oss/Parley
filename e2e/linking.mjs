@@ -113,12 +113,11 @@ try {
   if (hasFfmpeg) {
     const png = path.join(OUT, "qr.png");
     const y4m = path.join(OUT, "qr.y4m");
-    // Drawn larger for the picture, as a phone held up to a webcam would fill more of the frame.
+    // The plate as it is drawn, made larger for the picture (as a phone held up to a webcam would fill more of the frame).
+    // Widening the plate on the page instead let the sheet, which keeps its height, cut off the top of the code.
     const plate = first.sheet.locator("[data-link-qr]");
-    await plate.evaluate((el) => (el.style.width = "420px"));
     await plate.screenshot({ path: png });
-    await plate.evaluate((el) => (el.style.width = ""));
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-loop", "1", "-i", png, "-vf", "pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0xbbbbbb,format=yuv420p", "-frames:v", "10", "-r", "10", y4m]);
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-loop", "1", "-i", png, "-vf", "scale=420:-2:flags=neighbor,pad=640:480:(ow-iw)/2:(oh-ih)/2:color=0xbbbbbb,format=yuv420p", "-frames:v", "10", "-r", "10", y4m]);
     const camera = await chromium.launch({ executablePath: CHROME, args: [...ARGS, `--use-file-for-fake-video-capture=${y4m}`] });
     browsers.push(camera);
     D = await (await camera.newContext({ viewport: { width: 1280, height: 820 } })).newPage();

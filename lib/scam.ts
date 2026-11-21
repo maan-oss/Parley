@@ -120,13 +120,13 @@ const RULES: ReadonlyArray<{ signal: ScamSignal; weight: number; patterns: reado
     patterns: [/\b(?:don'?t|do not) tell (?:anyone|anybody)\b/i, /\bkeep (?:this|it) (?:a )?secret\b/i],
   },
   // The "task job": easy money for liking videos, rating hotels or a few minutes a day, which ends in paying to "unlock"
-  // your earnings.
+  // your earnings. A stranger who opens with a job offer is almost always this, so it warns by itself.
   {
     signal: "job",
-    weight: 3,
+    weight: 4,
     patterns: [
       /\b(?:part[- ]time|work[- ]from[- ]home|home[- ]based|online) (?:job|work|opportunity|income)\b/i,
-      /\b(?:earn|make|income of|salary of)\s+(?:₹|rs\.?\s?|inr\s?|\$|usd\s?)?\d[\d,]*k?\+?\s*(?:-\s*\d[\d,]*k?\s*)?(?:daily|per day|a day|\/day|per hour|an hour|every day|per task)\b/i,
+      /\b(?:earn|make|income of|salary of)\s+(?:₹|rs\.?\s?|inr\s?|\$|usd\s?)?\d[\d,]*k?\+?\s*(?:-\s*\d[\d,]*k?\s*)?(?:daily|per day|a day|\/day|per hour|an hour|every day|per task|from home)\b/i,
       /\b(?:like|subscribe to|follow|rate|review) (?:youtube |instagram |google )?(?:videos?|channels?|posts?|hotels?|products?|restaurants?) (?:and|to) (?:earn|get paid|make money)\b/i,
       /\b(?:prepaid|merchant|daily) tasks?\b/i,
       /\btelegram (?:group|channel) (?:for|to) (?:earn|tasks?|work)\b/i,

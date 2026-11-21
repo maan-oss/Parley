@@ -53,7 +53,11 @@ const cdp = await ctx.newCDPSession(page);
 await cdp.send("Network.enable");
 const slow = () => cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 1500, downloadThroughput: -1, uploadThroughput: -1 });
 const fast = () => cdp.send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
-await slow();await page.getByRole("radiogroup", { name: "Language", exact: true }).getByRole("radio", { name: /हिन्दी/ }).click();
+// The list opens in a sheet from the Language row.
+await page.getByRole("button", { name: /^Language\b/ }).first().click();
+await page.getByRole("radiogroup", { name: "Language", exact: true }).waitFor({ timeout: T });
+await slow();
+await page.getByRole("radiogroup", { name: "Language", exact: true }).getByRole("radio", { name: /हिन्दी/ }).click();
 await page.reload({ waitUntil: "load" });
 await fast();
 
