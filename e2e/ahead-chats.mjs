@@ -229,11 +229,12 @@ try {
   await check("Automatic can follow a schedule of your own, with its hours", (async () => {
     await A.getByRole("tab", { name: "Automatic", exact: true }).click();
     await A.getByRole("switch", { name: "On a schedule", exact: true }).click();
-    await A.getByText("Dark between", { exact: true }).waitFor({ timeout: T });
+    // The schedule's row names its hours ("Dark from 10:00 pm to 7:00 am"), and its From and To rows join the card.
+    await A.getByText(/^Dark from /).first().waitFor({ timeout: T });
     const cookie = (await ctxA.cookies()).find((c) => c.name === "parley-theme")?.value;
     if (cookie !== "schedule") throw new Error(`the theme cookie is ${cookie}`);
     await A.reload();
-    await A.getByText("Dark between", { exact: true }).waitFor({ timeout: T });
+    await A.getByText(/^Dark from /).first().waitFor({ timeout: T });
   })());
 
   log(errors.length === 0, "no uncaught errors on either page", errors.slice(0, 3).join(" | "));

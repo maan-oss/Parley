@@ -363,7 +363,12 @@ try {
     legacyId = await newestFrom(ada, gid);
   })());
   await check("the old way: each person's copy holds an envelope for their own devices only, and there is no sealed-once copy", (async () => {
-    const rows = await copies(legacyId);
+    // Each person's copy is written as the message reaches them, so the three are waited for (the sender's lands first).
+    let rows = await copies(legacyId);
+    for (let i = 0; i < 75 && rows.length < 3; i++) {
+      await new Promise((r) => setTimeout(r, 200));
+      rows = await copies(legacyId);
+    }
     if (rows.length !== 3) throw new Error(`${rows.length} copies`);
     for (const r of rows) {
       const env = JSON.parse(JSON.parse(r.json).cipher);
