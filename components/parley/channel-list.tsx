@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BellOff, Megaphone, Plus } from "lucide-react";
+import { BellOff, ChevronRight, Megaphone, Plus } from "lucide-react";
 import { FamilyOff, firstName, useSupervision } from "./family-parts";
 import { channelOverview, followChannelAction } from "@/app/channel-actions";
 import { answered } from "@/lib/i18n/errors";
@@ -206,5 +206,75 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
         </>
       )}
     </div>
+  );
+}
+
+// Channels under the updates on a phone's Updates tab, as WhatsApp has them: a "Channels" heading with + to make one, the
+// channels I follow, then a few I could follow with a Follow button and a way to the whole list. Read when it shows and
+// again while it is in view; nothing at all while channels are off for this account.
+export function ChannelsShelf() {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const openCreate = useOpenCreate();
+  const [overview, setOverview] = useState<ChannelOverview | null>(null);
+  const sup = useSupervision();
+  const off = !!sup && !sup.rules.channels;
+  const load = useCallback(async () => {
+    const res = await answered(() => channelOverview());
+    if (!res.ok) return;
+    rememberChannels([...res.overview.following, ...res.overview.discover]);
+    setOverview(res.overview);
+  }, []);
+  useEffect(() => {
+    if (off) return;
+    const first = window.setTimeout(() => void load(), 0);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") void load();
+    }, LIST_POLL_MS);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(timer);
+    };
+  }, [load, off]);
+  if (off) return null;
+  const follow = async (channel: ChannelInfo) => {
+    const res = await answered(() => followChannelAction(channel.id, true));
+    if (!res.ok) return toast(errorText(res));
+    toast(t("channels.feed.followed", { name: channel.name }));
+    void load();
+  };
+  const following = overview?.following ?? [];
+  const discover = (overview?.discover ?? []).slice(0, 4);
+  return (
+    <section aria-labelledby="updates-channels" className="flex flex-col">
+      <div className="flex items-center gap-2 ps-4 pe-2 pb-1">
+        <h2 id="updates-channels" className="flex-1 text-[19px] font-bold tracking-[-0.015em]">
+          {t("channels.title")}
+        </h2>
+        <IconButton label={t("channels.create")} icon={Plus} tone="ghost" onClick={openCreate} />
+      </div>
+      <div className="flex flex-col gap-0.5 px-1">
+        {following.map((c) => (
+          <FollowingRow key={c.id} channel={c} selected={false} />
+        ))}
+      </div>
+      {overview && following.length === 0 && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.followingEmpty")}</p>}
+      {/* The way to more channels is always there once the list has come in, with a few to follow under it when there are. */}
+      {overview && (
+        <>
+          <Link href="/channels" className="mt-4 flex items-center gap-1 px-4 pb-1 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
+            <span className="flex-1">{t("channels.discover")}</span>
+            <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
+          </Link>
+          {discover.length > 0 && (
+            <div className="flex flex-col gap-0.5 px-1">
+              {discover.map((c) => (
+                <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={false} />
+              ))}
+            </div>
+          )}
+        </>
+      )}
+    </section>
   );
 }

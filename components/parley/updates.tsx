@@ -6,7 +6,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref } from "react";
-import { Music, Archive, Bell, BellOff, CircleDashed, ChevronDown, ChevronRight, Images, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
+import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Images, Lock, MessageCircle, Mic, MoreHorizontal, Pencil, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
 import { PickerSheet } from "./pickers";
 import { StatusPrivacy } from "./status-privacy";
 import { cn } from "@/lib/cn";
@@ -18,6 +18,8 @@ import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
 import { Avatar, Button, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, useReduceMotion } from "./ui";
 import { ScrollPage } from "./shell";
+import { ChannelsShelf } from "./channel-list";
+import { useOpenCreate } from "./channel-context";
 import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
 import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } from "./status-pending";
@@ -335,6 +337,9 @@ export function UpdatesScreen() {
 
   // Off in Settings → Chats: this screen goes back to the chat list, and shows nothing meanwhile.
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  // The phone's … at the top of the page: the updates' privacy, and making a channel.
+  const [pageMenu, setPageMenu] = useState<{ x: number; y: number } | null>(null);
+  const openCreate = useOpenCreate();
   const showUpdates = state.settings.showUpdates;
   useEffect(() => {
     if (!showUpdates) router.replace("/chats");
@@ -367,10 +372,27 @@ export function UpdatesScreen() {
         // Labelled, not just an icon: a phone has no hover to show what the lock is for. It opens the choice here, over the
         // page, and nothing moves behind it.
         trailing={
-          <Button variant="glass" size="sm" onClick={() => setPrivacyOpen(true)}>
-            <Lock size={15} strokeWidth={1.8} aria-hidden />
-            {t("status.privacyButton")}
-          </Button>
+          split ? (
+            <Button variant="glass" size="sm" onClick={() => setPrivacyOpen(true)}>
+              <Lock size={15} strokeWidth={1.8} aria-hidden />
+              {t("status.privacyButton")}
+            </Button>
+          ) : (
+            // As WhatsApp's bar: a camera for a photo or video update, and … for the rest.
+            <div className="flex items-center gap-1">
+              <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="ghost" onClick={() => media.open()} />
+              <IconButton
+                label={t("common.more")}
+                icon={MoreHorizontal}
+                tone="ghost"
+                aria-haspopup="menu"
+                onClick={(e) => {
+                  const r = e.currentTarget.getBoundingClientRect();
+                  setPageMenu({ x: r.right - 264, y: r.bottom + 6 });
+                }}
+              />
+            </div>
+          )
         }
       />
     </div>
@@ -420,8 +442,9 @@ export function UpdatesScreen() {
         <ArchiveRow />
       </div>
 
-      {/* The action is your own card at the start of the row, so the empty picture carries no button of its own. */}
-      {people.length === 0 && <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="pt-2" />}
+      <div aria-hidden className="mx-4 h-px bg-border/70" />
+      <ChannelsShelf />
+
     </div>
   );
 
@@ -511,6 +534,15 @@ export function UpdatesScreen() {
         )}
       </ScrollPage>
 
+      {!split && (
+        // As WhatsApp: a small pencil for a text update over a larger camera for a photo or video, low at the far side. They
+        // ride over the page just above the tab bar, and follow it down when the keyboard takes its place (data-rides-tab-bar).
+        <div data-rides-tab-bar className="pointer-events-none absolute end-4 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex flex-col items-center gap-3.5">
+          <IconButton label={t("media.editor.textField")} icon={Pencil} tone="glass" iconSize={18} className="pointer-events-auto size-11 rounded-[14px] shadow-[0_8px_20px_-10px_rgb(0_0_0/0.5)]" onClick={() => setCompose({ mode: "text" })} />
+          <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="metal" size="lg" iconSize={24} className="pointer-events-auto size-14 rounded-[18px] shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)]" onClick={() => media.open()} />
+        </div>
+      )}
+
       <ActionMenu
         open={!!menu}
         onClose={() => setMenu(null)}
@@ -539,6 +571,17 @@ export function UpdatesScreen() {
               ]
             : []
         }
+      />
+
+      {/* The phone's … at the top: who sees your updates, and a new channel. */}
+      <ActionMenu
+        open={!!pageMenu}
+        onClose={() => setPageMenu(null)}
+        anchor={pageMenu}
+        items={[
+          { key: "privacy", label: t("status.privacyButton"), icon: Lock, onSelect: () => setPrivacyOpen(true) },
+          { key: "channel", label: t("channels.create.title"), icon: Plus, onSelect: () => openCreate() },
+        ]}
       />
 
       <PickerSheet open={privacyOpen} onClose={() => setPrivacyOpen(false)} title={t("status.privacyButton")}>
