@@ -141,22 +141,20 @@ async function setPhoto(page, subject, file) {
   await dialog.waitFor({ state: "detached", timeout: T });
 }
 
-// Whether the avatar inside a container shows a loaded photo.
-const FIND = `(sel) => {
-  if (!sel.startsWith("text:")) return document.querySelector(sel + " [data-avatar]");
-  const needle = sel.slice(5);
-  return [...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(needle)) ?? null;
-}`;
+// Whether the avatar inside a container shows a loaded photo. Written out in the page function, since the app's content
+// policy doesn't let a page evaluate a string as code.
 function waitAvatar(page, selector, kind) {
   return page.waitForFunction(
-    ({ sel, kind, FIND }) => {
-      const el = eval(FIND)(sel);
+    ({ sel, kind }) => {
+      const el = !sel.startsWith("text:")
+        ? document.querySelector(sel + " [data-avatar]")
+        : ([...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(sel.slice(5))) ?? null);
       if (!el || el.getAttribute("data-avatar") !== kind) return false;
       if (kind === "initials") return true;
       const img = el.querySelector("img");
       return !!img && img.complete && img.naturalWidth > 0;
     },
-    { sel: selector, kind, FIND },
+    { sel: selector, kind },
     { timeout: T },
   );
 }

@@ -78,33 +78,31 @@ async function makePhoto(page, w, h, tint) {
   return Buffer.from(dataUrl.split(",")[1], "base64");
 }
 
-// Avatars are found by a CSS selector for their container, or by "text:..." for the row whose text holds it.
-const FIND = `(sel) => {
-  if (!sel.startsWith("text:")) return document.querySelector(sel + " [data-avatar]");
-  const needle = sel.slice(5);
-  return [...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(needle)) ?? null;
-}`;
-
-// The avatar inside a container: whether it shows a loaded photo, and the photo's size.
+// Avatars are found by a CSS selector for their container, or by "text:..." for the row whose text holds it. Written out in
+// each page function, since the app's content policy doesn't let a page evaluate a string as code.
 function avatarState(page, selector) {
-  return page.evaluate(({ sel, FIND }) => {
-    const el = eval(FIND)(sel);
+  return page.evaluate((sel) => {
+    const el = !sel.startsWith("text:")
+      ? document.querySelector(sel + " [data-avatar]")
+      : ([...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(sel.slice(5))) ?? null);
     if (!el) return { kind: "missing" };
     const img = el.querySelector("img");
     return { kind: el.getAttribute("data-avatar"), loaded: !!img && img.complete && img.naturalWidth > 0, w: img?.naturalWidth ?? 0, h: img?.naturalHeight ?? 0, src: img?.getAttribute("src") ?? "" };
-  }, { sel: selector, FIND });
+  }, selector);
 }
 
 function waitAvatar(page, selector, kind) {
   return page.waitForFunction(
-    ({ sel, kind, FIND }) => {
-      const el = eval(FIND)(sel);
+    ({ sel, kind }) => {
+      const el = !sel.startsWith("text:")
+        ? document.querySelector(sel + " [data-avatar]")
+        : ([...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(sel.slice(5))) ?? null);
       if (!el || el.getAttribute("data-avatar") !== kind) return false;
       if (kind === "initials") return true;
       const img = el.querySelector("img");
       return !!img && img.complete && img.naturalWidth > 0;
     },
-    { sel: selector, kind, FIND },
+    { sel: selector, kind },
     { timeout: T },
   );
 }

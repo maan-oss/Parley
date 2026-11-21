@@ -24,6 +24,13 @@ export interface TipProps {
   "aria-describedby"?: string;
 }
 
+// Whether a control is still on the page and drawn: in the document, with a box, not hidden.
+function stillThere(el: HTMLElement): boolean {
+  if (!el.isConnected || el.getClientRects().length === 0) return false;
+  const style = getComputedStyle(el);
+  return style.visibility !== "hidden" && Number(style.opacity) > 0.05 && !el.closest("[inert]");
+}
+
 const noopStore = () => () => {};
 const onClient = () => true;
 const onServer = () => false;
@@ -35,6 +42,7 @@ export function useTooltip(text: string | undefined, side: TipSide = "end", keys
   const mounted = useSyncExternalStore(noopStore, onClient, onServer);
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   const timer = useRef<number | null>(null);
+  const trigger = useRef<HTMLElement | null>(null);
 
   const cancel = () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -47,6 +55,7 @@ export function useTooltip(text: string | undefined, side: TipSide = "end", keys
   const show = (el: HTMLElement) => {
     if (!text) return;
     cancel();
+    trigger.current = el;
     timer.current = window.setTimeout(() => {
       timer.current = null;
       const r = el.getBoundingClientRect();
@@ -68,6 +77,17 @@ export function useTooltip(text: string | undefined, side: TipSide = "end", keys
     };
   }, [at]);
   useEffect(() => cancel, []);
+  // A control that goes away, or is hidden, under a pointer that hasn't moved sends no "leave", so the label would stay
+  // behind (a call's minimise chip, gone as the call ends). While it shows, the control is checked: still there, still
+  // drawn, and still under the pointer or holding the focus.
+  useEffect(() => {
+    if (!at) return;
+    const check = window.setInterval(() => {
+      const el = trigger.current;
+      if (!el || !stillThere(el) || (!el.matches(":hover") && document.activeElement !== el)) onMoved();
+    }, 200);
+    return () => window.clearInterval(check);
+  }, [at]);
 
   const props: Partial<TipProps> = text
     ? {
@@ -169,6 +189,7 @@ export function TitleTips() {
   const mounted = useSyncExternalStore(noopStore, onClient, onServer);
   useEffect(() => {
     let timer = 0;
+    let watch = 0;
     let current: HTMLElement | null = null;
     let n = 0;
     const take = (el: HTMLElement) => {
@@ -182,6 +203,7 @@ export function TitleTips() {
     };
     const hide = () => {
       window.clearTimeout(timer);
+      window.clearInterval(watch);
       current = null;
       setTip(null);
     };
@@ -190,6 +212,7 @@ export function TitleTips() {
       const el = target?.closest<HTMLElement>("[title], [data-tip]") ?? null;
       if (el === current) return;
       window.clearTimeout(timer);
+      window.clearInterval(watch);
       setTip(null);
       current = el;
       if (!el || el instanceof SVGElement || el.closest("iframe, [data-native-title]")) return;
@@ -200,6 +223,10 @@ export function TitleTips() {
         const r = el.getBoundingClientRect();
         const below = r.bottom + 44 < window.innerHeight;
         setTip({ text, at: { x: r.left + r.width / 2, y: below ? r.bottom + GAP : r.top - GAP }, side: below ? "bottom" : "top", n: ++n });
+        // An element that goes away or is hidden under a still pointer sends nothing, so it is checked while its label shows.
+        watch = window.setInterval(() => {
+          if (current !== el || !stillThere(el) || !el.matches(":hover")) hide();
+        }, 200);
       }, DELAY_MS);
     };
     document.addEventListener("pointerover", over, true);
@@ -210,6 +237,7 @@ export function TitleTips() {
     window.addEventListener("blur", hide);
     return () => {
       window.clearTimeout(timer);
+      window.clearInterval(watch);
       document.removeEventListener("pointerover", over, true);
       document.removeEventListener("pointerdown", hide, true);
       document.removeEventListener("keydown", hide, true);
