@@ -70,19 +70,30 @@ function pump() {
     let waited = 0;
     const attempt = () => {
       // Busy: try again shortly. After a long wait it goes anyway, at the next idle moment, so nothing is put off for good.
-      const busy = performance.now() - lastInput < 900 || moving() || document.visibilityState !== "visible";
-      if (busy && waited < 20_000) {
+      const later = () => {
         waited += 300;
         window.setTimeout(attempt, 300);
-        return;
-      }
+      };
+      const busy = performance.now() - lastInput < 900 || document.visibilityState !== "visible";
+      if (busy && waited < 20_000) return later();
       const go = () => {
         if (job.cancelled) return next();
         // The next one waits for this one's code to arrive, but not for long work that goes on after (keeping media).
         const done = Promise.resolve().then(job.load).catch(() => {});
         void Promise.race([done, new Promise((r) => window.setTimeout(r, 1500))]).then(() => window.setTimeout(next, 120));
       };
-      if (w.requestIdleCallback) w.requestIdleCallback((d) => (d.timeRemaining() > 8 || d.didTimeout ? go() : window.setTimeout(attempt, 100)), { timeout: 3000 });
+      // What is moving is asked only inside an idle moment, when the page's styles are already worked out: asked from a
+      // timer in the middle of a slide, the question itself made the browser work out every style on the page again.
+      if (w.requestIdleCallback)
+        w.requestIdleCallback(
+          (d) => {
+            if (waited < 20_000 && moving()) return later();
+            if (d.timeRemaining() > 8 || d.didTimeout) go();
+            else window.setTimeout(attempt, 100);
+          },
+          { timeout: 3000 },
+        );
+      else if (waited < 20_000 && moving()) later();
       else go();
     };
     attempt();

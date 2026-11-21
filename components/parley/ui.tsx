@@ -2145,7 +2145,13 @@ export function Toasts() {
   // when the window changes size.
   const count = toasts.length;
   const pathname = usePathname();
+  const showing = useRef(false);
   useLayoutEffect(() => {
+    // With no notice up there is nothing to place, so nothing is measured or watched: reading where the bars are on every
+    // change of screen made the browser lay the new screen out an extra time in the middle of drawing it.
+    const fresh = !showing.current;
+    showing.current = count > 0;
+    if (count === 0) return;
     const measure = () => {
       const vh = window.innerHeight;
       let top = vh;
@@ -2162,7 +2168,11 @@ export function Toasts() {
       }
       document.documentElement.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
     };
+    // The first notice is placed where it belongs at once; the place only glides when it moves while one is showing.
+    const el = box.current;
+    if (fresh && el) el.style.transition = "none";
     measure();
+    const glide = fresh && el ? requestAnimationFrame(() => requestAnimationFrame(() => (el.style.transition = ""))) : 0;
     // A screen change slides its bars in over a moment, so the lift is read again once they have settled.
     const settled = window.setTimeout(measure, 450);
     // A bar that gains or loses something while the screen stays put (a message request's panel arriving on an open chat)
@@ -2185,6 +2195,8 @@ export function Toasts() {
     window.addEventListener("focusin", later);
     window.addEventListener("focusout", later);
     return () => {
+      cancelAnimationFrame(glide);
+      if (el) el.style.transition = "";
       window.clearTimeout(settled);
       watch.disconnect();
       window.removeEventListener("resize", measure);

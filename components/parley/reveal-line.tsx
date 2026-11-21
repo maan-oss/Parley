@@ -18,8 +18,18 @@ export function RevealLine({ text, still, className }: { text: string; still: bo
     const el = box.current;
     const inner = line.current;
     if (!el || !inner) return;
-    const measure = () => setOver(Math.max(0, Math.ceil(inner.scrollWidth - el.clientWidth)));
-    measure();
+    // Measured where the page has just been laid out anyway (a ResizeObserver's first call comes after layout, before the
+    // paint), never straight away here, which made the browser lay the whole chat out an extra time as it opened. The fade
+    // at the end is set on the element there and then, so a line that runs over never shows a frame cut off without it.
+    const measure = () => {
+      const o = Math.max(0, Math.ceil(inner.scrollWidth - el.clientWidth));
+      const mask = o > 0 ? REVEAL_MASK : "";
+      if (el.style.maskImage !== mask) {
+        el.style.setProperty("mask-image", mask);
+        el.style.setProperty("-webkit-mask-image", mask);
+      }
+      setOver(o);
+    };
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
@@ -65,8 +75,7 @@ export function RevealLine({ text, still, className }: { text: string; still: bo
     <span
       ref={box}
       className={cn("block min-w-0 overflow-hidden whitespace-nowrap [--reveal-end:right] rtl:[--reveal-end:left]", className)}
-      // The end fades instead of an ellipsis, so the line can slide without one moving along with it.
-      style={over > 0 ? { maskImage: REVEAL_MASK, WebkitMaskImage: REVEAL_MASK } : undefined}
+      // The end fades instead of an ellipsis (set as it's measured, above), so the line can slide without one moving along with it.
     >
       <span ref={line} suppressHydrationWarning className="inline-block">
         {text}

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
@@ -753,6 +754,9 @@ const RailView = memo(function RailView({
 // bar. It follows your finger (stretching a little past either end), lifts while held, then settles on the nearest tab and
 // that tab opens. A press that does not move sideways is a plain tap.
 const BAR_PAD = 6; // the glass bar's own padding (p-1.5)
+// The bar's last measured cell and direction, so a bar coming back (from a chat, on a phone) is drawn right at once.
+let lastCell = 0;
+let lastSign = 1;
 const BAR_DRAG = 8; // how far a finger moves sideways before it is a drag rather than a tap
 
 function TabBar({ pathname }: { pathname: string }) {
@@ -790,8 +794,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
 
   const bar = useRef<HTMLDivElement>(null);
   // The lens is kept in pixels from the bar's start. `cell` is one tab's width; `sign` is -1 when the page runs right to left.
-  const [cell, setCell] = useState(0);
-  const sign = useRef(1);
+  const [cell, setCell] = useState(lastCell);
+  const sign = useRef(lastSign);
   const lens = useMotionValue(0);
   const placed = useRef(false);
   const [lifted, setLifted] = useState(false);
@@ -809,11 +813,15 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   useLayoutEffect(() => {
     const el = bar.current;
     if (!el) return;
+    // Measured where the page has just been laid out anyway (a ResizeObserver's first call, after layout and before the
+    // paint), and applied before that paint. Measured straight away here, it made the browser lay out the whole screen the
+    // bar was coming back to an extra time, in the middle of drawing it.
     const measure = () => {
-      sign.current = getComputedStyle(el).direction === "rtl" ? -1 : 1;
-      setCell((el.clientWidth - 2 * BAR_PAD) / tabs.length);
+      sign.current = lastSign = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+      const next = (el.clientWidth - 2 * BAR_PAD) / tabs.length;
+      lastCell = next;
+      flushSync(() => setCell(next));
     };
-    measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();

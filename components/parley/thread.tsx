@@ -580,10 +580,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   useEffect(() => {
     const el = scrollRef.current;
     if (!shown || !el) return;
-    let h = el.clientHeight;
-    const ro = new ResizeObserver(() => {
-      if (el.clientHeight !== h && atBottom.current) el.scrollTop = el.scrollHeight;
-      h = el.clientHeight;
+    // The height comes with the observer's report, so nothing is measured in the middle of drawing (the first report, as
+    // the chat opens, only notes it).
+    let h = -1;
+    const ro = new ResizeObserver(([entry]) => {
+      const now = entry.contentRect.height;
+      if (h >= 0 && Math.abs(now - h) > 0.5 && atBottom.current) el.scrollTop = el.scrollHeight;
+      h = now;
     });
     ro.observe(el);
     return () => ro.disconnect();

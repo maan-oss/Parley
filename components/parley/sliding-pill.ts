@@ -20,26 +20,35 @@ export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(cho
     const shape = pill.current;
     if (!box || !shape) return;
     const item = box.querySelector<HTMLElement>("[data-pill-on]");
+    if (!item) {
+      shape.style.opacity = "0";
+      return;
+    }
     const place = (glide: boolean) => {
-      if (!item) {
-        shape.style.opacity = "0";
-        return;
-      }
+      // Every read before any write, so setting the shape's style never makes the browser lay the row out again to answer
+      // the next read.
+      const w = item.offsetWidth;
+      const h = item.offsetHeight;
+      const x = item.offsetLeft;
+      const y = item.offsetTop;
       const t = `${GLIDE.duration}ms ${GLIDE.easing}`;
       shape.style.transition = glide && !still ? `transform ${t}, width ${t}, height ${t}, opacity 120ms ease-out` : "none";
-      shape.style.width = `${item.offsetWidth}px`;
-      shape.style.height = `${item.offsetHeight}px`;
-      shape.style.transform = `translate(${item.offsetLeft}px, ${item.offsetTop}px)`;
+      shape.style.width = `${w}px`;
+      shape.style.height = `${h}px`;
+      shape.style.transform = `translate(${x}px, ${y}px)`;
       shape.style.opacity = "1";
     };
-    place(shape.dataset.placed === "1");
+    // Placed where the page has just been laid out anyway: a ResizeObserver's first call comes after layout and before the
+    // paint, so reading where the chosen one sits costs nothing. Read straight away here, it made the browser lay the whole
+    // list out an extra time, in the middle of drawing it (on every return to the chats).
+    const glideIn = shape.dataset.placed === "1";
     shape.dataset.placed = "1";
     let first = true;
     const ro = new ResizeObserver(() => {
-      if (first) return void (first = false);
-      place(false);
+      place(first && glideIn);
+      first = false;
     });
-    if (item) ro.observe(item);
+    ro.observe(item);
     return () => ro.disconnect();
   }, [chosen, still]);
   return { row, pill };
