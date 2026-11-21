@@ -2,6 +2,7 @@
 
 import type { Key } from "@/lib/i18n";
 import type { ToneName } from "@/lib/types";
+import { whenIdle } from "./lazy";
 
 // Message tones, made with the Web Audio API: no sound files. Each is under half a second.
 // The names and hints are keys in the settings namespace (Settings → Notifications shows them).
@@ -25,7 +26,7 @@ function context(): AudioContext | null {
 // wakes the audio, so a message arriving later can play its tone. Returns a cleanup function.
 // Making the audio costs the page a moment (on some computers a long one: it opens the sound device), so where the browser
 // remembers that the page was tapped (Chrome, Edge, Firefox), it is made once the first tap has been answered, at the next
-// quiet moment, rather than inside it. Safari, and every browser on an iPhone, wants it during the tap itself.
+// quiet moment (nothing moving, no finger down), rather than inside it. Safari, and every browser on an iPhone, wants it during the tap itself.
 const LATER = typeof navigator !== "undefined" && !(/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
 
 export function primeAudio(): () => void {
@@ -34,13 +35,11 @@ export function primeAudio(): () => void {
     if (!ctx && LATER) {
       if (waiting) return;
       waiting = true;
-      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
-      const make = () => {
+      // In the line of quiet-moment jobs, so it never lands while a tap is being answered or a screen is sliding in.
+      whenIdle(async () => {
         waiting = false;
         context();
-      };
-      if (w.requestIdleCallback) w.requestIdleCallback(make, { timeout: 3000 });
-      else window.setTimeout(make, 800);
+      }, 300);
       return;
     }
     const c = context();

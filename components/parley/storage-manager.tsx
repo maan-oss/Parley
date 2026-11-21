@@ -32,7 +32,7 @@ import {
 import { findDuplicates, type DupeProgress } from "@/lib/media-dupes";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Empty, Group, Row, Segmented, Spinner, Tick, fadeFast, spring, useReduceMotion } from "./ui";
+import { Avatar, Button, Empty, Group, Row, Segmented, Spinner, Tick, fadeFast, spring, useReduceMotion, revealWhenLoaded } from "./ui";
 import { ScrollPage } from "./shell";
 import { SubHeader } from "./settings";
 import { ConfirmSheet } from "./ui";
@@ -646,7 +646,7 @@ function Face({ item, compact = false }: { item: Item; compact?: boolean }) {
   const Icon = item.kind === "voice" ? Mic : item.kind === "video" ? Video : FileText;
   if (picture) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={picture} alt="" loading="lazy" draggable={false} className={cn("absolute inset-0 size-full object-cover", item.round && "rounded-full")} />;
+    return <img ref={revealWhenLoaded} src={picture} alt="" loading="lazy" draggable={false} className={cn("absolute inset-0 size-full object-cover", item.round && "rounded-full")} />;
   }
   if (item.thumb) return <BlurThumb src={item.thumb} />;
   if (compact) {

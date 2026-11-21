@@ -35,7 +35,7 @@ import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion } from "./ui";
+import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
 import { TypingDots } from "./activity";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
@@ -1929,7 +1929,7 @@ function StatusQuoteThumb({ quote, className }: { quote: StatusQuote; className?
       ) : quote.thumb ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={quote.thumb} alt="" className="absolute inset-0 size-full object-cover" />
+          <img ref={revealWhenLoaded} src={quote.thumb} alt="" className="absolute inset-0 size-full object-cover" />
           {quote.kind === "video" && <Play size={14} fill="currentColor" className="relative drop-shadow-[0_1px_3px_rgb(0_0_0/0.6)]" />}
         </>
       ) : (
@@ -2056,7 +2056,7 @@ function ReplyQuote({ quoted, part, mine, state, onJump }: { quoted: Message; pa
         </span>
         {thumb && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb} alt="" className={cn("size-9 shrink-0 object-cover", note ? "rounded-full" : "rounded-[10px]")} />
+          <img ref={revealWhenLoaded} src={thumb} alt="" className={cn("size-9 shrink-0 object-cover", note ? "rounded-full" : "rounded-[10px]")} />
         )}
       </button>
       {/* The thread line: out of the quote's outer side at its middle, a curve, then down into the reply. Drawn as the
@@ -3598,7 +3598,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
     >
       {wide && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={preview.image} alt="" loading="lazy" decoding="async" className="aspect-[1.91/1] w-full bg-foreground/[0.06] object-cover" />
+        <img ref={revealWhenLoaded} src={preview.image} alt="" loading="lazy" decoding="async" className="aspect-[1.91/1] w-full bg-foreground/[0.06] object-cover" />
       )}
       <span className="flex items-start gap-3 px-3 pt-2 pb-2.5">
         <span className="min-w-0 flex-1">
@@ -3608,7 +3608,7 @@ function LinkCard({ preview, mine, className }: { preview: LinkPreview; mine: bo
         </span>
         {!wide && preview.image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={preview.image} alt="" loading="lazy" decoding="async" className="mt-0.5 size-[58px] shrink-0 rounded-[9px] bg-foreground/[0.06] object-cover" />
+          <img ref={revealWhenLoaded} src={preview.image} alt="" loading="lazy" decoding="async" className="mt-0.5 size-[58px] shrink-0 rounded-[9px] bg-foreground/[0.06] object-cover" />
         )}
       </span>
     </a>

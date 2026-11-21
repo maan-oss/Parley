@@ -6,7 +6,7 @@ import { Check, CheckCheck, Clock, Eye, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Chat, Message, State } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
-import { Sheet, spring } from "./ui";
+import { Sheet, spring, revealWhenLoaded } from "./ui";
 import { captionOf, previewBody, quoteThumb } from "./messages";
 import { Tail } from "./bubble-tail";
 import { useI18n } from "./i18n";
@@ -65,7 +65,7 @@ function InfoBody({ message: m, state, chat, scope }: { message: Message; state:
           <Tail mine />
           {thumb && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={thumb} alt="" className="max-h-[180px] w-full min-w-[160px] rounded-[15px] rounded-se-[3px] object-cover" />
+            <img ref={revealWhenLoaded} src={thumb} alt="" className="max-h-[180px] w-full min-w-[160px] rounded-[15px] rounded-se-[3px] object-cover" />
           )}
           <p className="px-2.5 pt-1 pb-1.5 text-[14.5px] leading-snug">
             <span dir="auto" className="line-clamp-4 [overflow-wrap:anywhere]">{m.deleted ? previewBody(m, t) : words}</span>

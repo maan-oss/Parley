@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BellOff, ChevronRight, Megaphone, Plus } from "lucide-react";
@@ -12,6 +12,7 @@ import type { ChannelInfo, ChannelOverview, FollowedChannel } from "@/lib/channe
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
+import { AnimatePresence } from "motion/react";
 import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
@@ -213,6 +214,15 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 // Channels under the updates on a phone's Updates tab, as WhatsApp has them: a "Channels" heading with + to make one, the
 // channels I follow, then a few I could follow with a Follow button and a way to the whole list. Read when it shows and
 // again while it is in view; nothing at all while channels are off for this account.
+// A row of the shelf: it opens to its height as it comes and closes as it goes, the rows under it gliding with it.
+function ShelfRow({ children }: { children: ReactNode }) {
+  return (
+    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+      {children}
+    </motion.div>
+  );
+}
+
 export function ChannelsShelf() {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
@@ -263,29 +273,48 @@ export function ChannelsShelf() {
           className="flex flex-col gap-2.5 px-4"
         >
           <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
-            {following.length > 0 ? (
-              following.map((c) => <FollowingRow key={c.id} channel={c} selected={false} />)
-            ) : (
-              <div className="flex items-center gap-3 px-3 py-3">
-                <span className="metal grid size-[46px] shrink-0 place-items-center rounded-full">
-                  <Megaphone size={20} strokeWidth={1.8} aria-hidden />
-                </span>
-                <p className="min-w-0 flex-1 text-[14px] leading-snug text-muted-foreground">{t("channels.followingEmpty")}</p>
-              </div>
-            )}
+            {/* A channel followed from the list below opens into this card, and the line saying there are none closes up,
+                rather than either jumping. */}
+            <AnimatePresence initial={false}>
+              {following.length > 0 ? (
+                following.map((c) => (
+                  <ShelfRow key={c.id}>
+                    <FollowingRow channel={c} selected={false} />
+                  </ShelfRow>
+                ))
+              ) : (
+                <ShelfRow key="none">
+                  <div className="flex items-center gap-3 px-3 py-3">
+                    <span className="metal grid size-[46px] shrink-0 place-items-center rounded-full">
+                      <Megaphone size={20} strokeWidth={1.8} aria-hidden />
+                    </span>
+                    <p className="min-w-0 flex-1 text-[14px] leading-snug text-muted-foreground">{t("channels.followingEmpty")}</p>
+                  </div>
+                </ShelfRow>
+              )}
+            </AnimatePresence>
           </div>
           <div className="flex flex-col">
             <Link href="/channels" className="flex items-center gap-1 px-1 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
               <span className="flex-1">{t("channels.discover")}</span>
               <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
             </Link>
-            {discover.length > 0 && (
-              <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
-                {discover.map((c) => (
-                  <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={false} />
-                ))}
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {discover.length > 0 && (
+                // The last thing on the page, so it only fades in and out: nothing under it to push, and its shadow isn't clipped.
+                <motion.div key="discover" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0 }} transition={spring}>
+                  <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+                    <AnimatePresence initial={false}>
+                      {discover.map((c) => (
+                        <ShelfRow key={c.id}>
+                          <DiscoverRow channel={c} onFollow={follow} selected={false} />
+                        </ShelfRow>
+                      ))}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </motion.div>
       )}

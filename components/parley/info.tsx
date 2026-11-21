@@ -29,7 +29,7 @@ import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet } from "./ui";
+import { BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { openChatWithFlight } from "./chat-morph";
 import { StarredList } from "./starred";
 import { SafetyNumberSheet } from "./safety-number";
@@ -484,7 +484,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             {banner && (
               <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={banner} alt="" className="size-full object-cover" draggable={false} />
+                <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} />
               </button>
             )}
             <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
@@ -617,7 +617,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                     aria-label={t("media.openPhoto")}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.src} alt="" className="size-full object-cover" loading="lazy" decoding="async" draggable={false} onError={retrySealedImage} />
+                    <img ref={revealWhenLoaded} src={p.src} alt="" className="size-full object-cover" loading="lazy" decoding="async" draggable={false} onError={retrySealedImage} />
                   </button>
                 ))}
               </div>
@@ -1065,7 +1065,7 @@ function ShareContactBody({ user }: { user: User }) {
         <div className="relative h-[84px] w-full" style={user.banner ? undefined : { background: bannerTone(user.hue) }}>
           {user.banner && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={user.banner} alt="" className="size-full object-cover" draggable={false} />
+            <img ref={revealWhenLoaded} src={user.banner} alt="" className="size-full object-cover" draggable={false} />
           )}
         </div>
         <div className="-mt-10 flex flex-col items-center px-5 text-center">
@@ -1298,7 +1298,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
                       aria-label={t("media.openPhoto")}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.src} alt="" className="size-full object-cover" loading="lazy" draggable={false} />
+                      <img ref={revealWhenLoaded} src={item.src} alt="" className="size-full object-cover" loading="lazy" draggable={false} />
                     </button>
                   ))}
                 </div>

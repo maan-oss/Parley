@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { failure } from "@/lib/i18n/errors";
 import { CHANNEL_POST_MAX, CHANNEL_SCHEDULE_AHEAD_MS, CHANNEL_SCHEDULE_LEAD_MS, type ChannelRole, type ScheduledChannelPost } from "@/lib/channel";
 import { useI18n } from "./i18n";
-import { ActionMenu, Button, CharCount, ConfirmSheet, Sheet, fade, spring, useNow, type MenuItem } from "./ui";
+import { ActionMenu, Button, CharCount, ConfirmSheet, Sheet, fade, spring, useNow, type MenuItem, revealWhenLoaded } from "./ui";
 import { DateTimeCard, quickAt } from "./schedule";
 
 const MIN = 60_000;
@@ -91,7 +91,7 @@ export function ScheduledStrip({
                     // The picture is served to the owner and admins only until the post goes out (by the media route, so not
                     // through next/image).
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`/media/${encodeURIComponent(item.media)}`} alt="" loading="lazy" decoding="async" className="size-10 shrink-0 rounded-[10px] bg-foreground/[0.05] object-cover" />
+                    <img ref={revealWhenLoaded} src={`/media/${encodeURIComponent(item.media)}`} alt="" loading="lazy" decoding="async" className="size-10 shrink-0 rounded-[10px] bg-foreground/[0.05] object-cover" />
                   ) : item.poll ? (
                     <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-foreground/[0.06]">
                       <BarChart3 size={18} strokeWidth={1.8} />
@@ -235,7 +235,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
               {preview.picture && (
                 // A browser address for the picture not yet sent, or the media route's for one already booked.
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={preview.picture} alt="" className="size-14 shrink-0 rounded-[12px] object-cover" />
+                <img ref={revealWhenLoaded} src={preview.picture} alt="" className="size-14 shrink-0 rounded-[12px] object-cover" />
               )}
               <div className="min-w-0 flex-1">
                 {preview.body && (

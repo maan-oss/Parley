@@ -10,7 +10,7 @@ import type { User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { EditableBanner, EditablePhoto, bannerTone } from "./profile-photo";
-import { Avatar } from "./ui";
+import { Avatar, revealWhenLoaded } from "./ui";
 
 // What a card shows of a person: yours, or someone else's as their privacy choices allow (lib/server/accounts.ts).
 export type CardPerson = Pick<User, "name" | "handle" | "hue" | "photo" | "banner" | "about">;
@@ -44,7 +44,7 @@ export function ProfileCard({ person, editable = false, compact = false }: { per
         <div className="relative aspect-[3/1] w-full overflow-hidden rounded-[22px]" style={{ background: person.banner ? undefined : bannerTone(person.hue) }}>
           {person.banner && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={person.banner} alt="" className="size-full object-cover" />
+            <img ref={revealWhenLoaded} src={person.banner} alt="" className="size-full object-cover" />
           )}
         </div>
       )}

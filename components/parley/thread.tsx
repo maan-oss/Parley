@@ -38,7 +38,7 @@ import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
-import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge } from "./ui";
+import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -2436,7 +2436,7 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                 </span>
                 {thumb && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={thumb} alt="" className="size-8 shrink-0 rounded-[8px] object-cover" />
+                  <img ref={revealWhenLoaded} src={thumb} alt="" className="size-8 shrink-0 rounded-[8px] object-cover" />
                 )}
               </button>
               {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
@@ -2504,7 +2504,7 @@ function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { 
                 </span>
                 {thumb && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={thumb} alt="" className="size-10 shrink-0 rounded-[10px] object-cover" />
+                  <img ref={revealWhenLoaded} src={thumb} alt="" className="size-10 shrink-0 rounded-[10px] object-cover" />
                 )}
               </button>
               {canUnpin && <IconButton label={t("thread.msg.unpin")} icon={PinOff} tone="ghost" size="sm" className="text-muted-foreground" onClick={() => onUnpin(p.id)} />}

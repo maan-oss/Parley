@@ -21,7 +21,7 @@ import type { GifCategory, GifItem, GifPage, GifQuery } from "@/lib/gifs";
 import { gifsSnapshot, isGifFavourite, removeOwnGif, serverGifs, setGifFavourite, subscribeGifs, type GifShelf, type KeptGif } from "@/lib/gif-store";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion } from "./provider";
-import { spring, useIsDesktop, useReduceMotion } from "./ui";
+import { spring, useIsDesktop, useReduceMotion, revealWhenLoaded } from "./ui";
 
 // What the composer is given when a GIF is picked (composer.tsx, sendGif).
 export interface GifSend {
@@ -589,7 +589,7 @@ function CategoryTile({ category, still, onOpen }: { category: GifCategory; stil
     <button ref={ref} type="button" onClick={onOpen} aria-label={t("thread.gif.categoryLabel", { name: category.name })} className={cn(tileClass, "aspect-[16/10]")} data-gif-category={category.name}>
       {src && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={src} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full object-cover" />
+        <img ref={revealWhenLoaded} src={src} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full object-cover" />
       )}
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
       <span className="absolute inset-x-2 bottom-1.5 truncate text-start text-[13px] font-semibold text-white capitalize" dir="auto">
@@ -676,13 +676,13 @@ function KeptTile({ gif, still, handlers, className }: { gif: KeptGif; still: bo
     >
       {gif.thumb && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={gif.thumb} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover blur-md" />
+        <img ref={revealWhenLoaded} src={gif.thumb} alt="" aria-hidden className="absolute inset-0 size-full scale-110 object-cover blur-md" />
       )}
       {isClip ? (
         <video ref={videoRef} src={gif.url} muted loop playsInline preload="metadata" disablePictureInPicture className="absolute inset-0 size-full object-cover" />
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={gif.url} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full object-cover" />
+        <img ref={revealWhenLoaded} src={gif.url} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full object-cover" />
       )}
     </button>
   );

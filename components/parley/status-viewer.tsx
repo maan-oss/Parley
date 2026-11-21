@@ -15,7 +15,7 @@ import { openDirect } from "@/app/actions";
 import { plainFor } from "@/lib/e2e/client";
 import { sealOwnVote, sealPollVote } from "@/lib/e2e/status-poll";
 import { useApp } from "./provider";
-import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion } from "./ui";
+import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion, revealWhenLoaded } from "./ui";
 import { EmojiPanel } from "./emoji-panel";
 import { MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PlacedSticker, PollResults, PollSticker, QuestionSticker, wordsBeside } from "./status-stickers";
@@ -284,7 +284,7 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
         <div className="absolute inset-0 hidden scale-110 opacity-60 md:block" style={{ background: coloured ? statusBackground(current.bg) : undefined }}>
           {backPhoto && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={backPhoto} alt="" className="size-full scale-125 object-cover blur-3xl" />
+            <img ref={revealWhenLoaded} src={backPhoto} alt="" className="size-full scale-125 object-cover blur-3xl" />
           )}
         </div>
         <div className="absolute inset-0 hidden bg-black/55 md:block" />
@@ -757,7 +757,7 @@ function Story({
         )}
         {!waiting && current.kind === "photo" && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <img ref={revealWhenLoaded}
             key={current.id}
             src={current.body}
             alt={current.meta?.caption || (collage ? t("status.story.collageFrom", { name, count: collage.n }) : t("status.story.photoFrom", { name }))}
@@ -795,7 +795,7 @@ function Story({
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={current.id} src={current.meta?.poster} alt="" draggable={false} className={cn("absolute inset-0 size-full", fit)} />
+            <img ref={revealWhenLoaded} key={current.id} src={current.meta?.poster} alt="" draggable={false} className={cn("absolute inset-0 size-full", fit)} />
           ))}
 
         {current.kind !== "text" && !isVoice && <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-[6] h-40 bg-gradient-to-b from-black/65 to-transparent" />}

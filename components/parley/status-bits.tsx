@@ -6,6 +6,7 @@ import { fitStatusText, isLightStatus, statusBackground, statusTextStyle } from 
 import type { Status } from "@/lib/types";
 import { MentionWords } from "./status-mentions";
 import { useI18n } from "./i18n";
+import { revealWhenLoaded } from "./ui";
 
 // The small parts the Updates list draws from the viewer and the voice composer: when an update was shared, a text update's
 // words, a voice update's waveform, an update as a picture, and the close friends mark. Kept apart so the list loads without
@@ -75,7 +76,7 @@ export function UpdateThumb({ status, size, image, play = false }: { status: Pic
     <span className="absolute inset-0 overflow-hidden bg-[#12110f]">
       {status.meta?.thumb && <span aria-hidden className="absolute inset-0 scale-110 bg-cover bg-center blur-[2px]" style={{ backgroundImage: `url(${status.meta.thumb})` }} />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      {src && <img src={src} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
+      {src && <img ref={revealWhenLoaded} src={src} alt="" draggable={false} loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
       {play && status.kind === "video" && (
         <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-6 place-items-center rounded-full bg-black/45 text-white backdrop-blur-sm">
           <Play size={11} fill="currentColor" className="ms-px rtl:-scale-x-100" />

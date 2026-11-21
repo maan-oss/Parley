@@ -16,7 +16,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -36,7 +36,7 @@ function Cover({ hue, name, count, photo }: { hue: number; name: string; count?:
     <div data-community-cover className="relative h-[108px] overflow-hidden rounded-[24px]" style={photo ? undefined : { background: hueGradient(hue) }}>
       {photo && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
+        <img ref={revealWhenLoaded} src={photo} alt="" className="absolute inset-0 size-full object-cover" />
       )}
       <div className={cn("absolute inset-0 bg-gradient-to-t to-transparent", photo ? "from-black/65 via-black/15" : "from-black/35")} />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-white">
@@ -333,7 +333,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
                   <span aria-hidden className="relative size-12 shrink-0 overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]" style={photo ? undefined : { background: hueGradient(announcement?.bannerHue ?? c.hue) }}>
                     {photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={photo} alt="" className="absolute inset-0 size-full object-cover" />
+                      <img ref={revealWhenLoaded} src={photo} alt="" className="absolute inset-0 size-full object-cover" />
                     ) : (
                       <span className="absolute inset-0 grid place-items-center text-[18px] font-bold text-white/95 drop-shadow-sm">{Array.from(c.name.trim())[0]?.toUpperCase()}</span>
                     )}
@@ -562,7 +562,7 @@ function CommunityDetail({ id }: { id: string }) {
           <div className="relative h-[200px] overflow-hidden rounded-[30px]" style={coverPhoto ? undefined : { background: hueGradient(coverHue) }}>
             {coverPhoto && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={coverPhoto} alt="" className="absolute inset-0 size-full object-cover" />
+              <img ref={revealWhenLoaded} src={coverPhoto} alt="" className="absolute inset-0 size-full object-cover" />
             )}
             {coverWords}
           </div>

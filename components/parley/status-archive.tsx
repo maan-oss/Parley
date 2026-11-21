@@ -10,7 +10,7 @@ import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
 import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER, revealWhenLoaded } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { describeStatus } from "./status-strip";
@@ -370,7 +370,7 @@ function ArchivedBody({ update: u }: { update: ArchivedUpdate }) {
   }
   if (u.kind === "photo") {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={fileUrl(u.file)} alt={u.meta.caption || t("status.tile.photo")} className="absolute inset-0 size-full object-contain" />;
+    return <img ref={revealWhenLoaded} src={fileUrl(u.file)} alt={u.meta.caption || t("status.tile.photo")} className="absolute inset-0 size-full object-contain" />;
   }
   if (u.kind === "video") {
     return <video src={fileUrl(u.file)} poster={fileUrl(u.poster)} controls playsInline autoPlay muted loop aria-label={u.meta.caption || t("status.tile.video")} className="absolute inset-0 size-full object-contain" data-archive-video />;

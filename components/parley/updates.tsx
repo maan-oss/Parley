@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref } from "react";
+import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref, startTransition } from "react";
 import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Images, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
 import { PickerSheet } from "./pickers";
 import { StatusPrivacy } from "./status-privacy";
@@ -16,8 +16,11 @@ import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type 
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
-import { Avatar, Button, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, useReduceMotion } from "./ui";
+import { Avatar, Button, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
 import { ScrollPage } from "./shell";
+// The updates booked for later, under My status. Part of the page itself rather than loaded after it, so opening Updates is
+// one drawing, not a second one a moment later when this arrives.
+import { ScheduledUpdates } from "./status-schedule";
 import { ChannelsShelf } from "./channel-list";
 import { useOpenCreate } from "./channel-context";
 import { useFileInput } from "./file-input";
@@ -59,8 +62,6 @@ const PhotoComposer = dynamic(() => loadComposer().then((m) => m.PhotoComposer),
 const VideoComposer = dynamic(() => loadComposer().then((m) => m.VideoComposer), { ssr: false });
 const VoiceComposer = dynamic(() => import("./status-voice").then((m) => m.VoiceComposer), { ssr: false });
 const CollageComposer = dynamic(() => import("./status-collage").then((m) => m.CollageComposer), { ssr: false });
-// The updates booked for later, under My status: their list reads the server and opens each on this device, so it loads apart.
-const ScheduledUpdates = dynamic(() => import("./status-schedule").then((m) => m.ScheduledUpdates), { ssr: false });
 const readVideo = async (file: File) => (await loadComposer()).readVideo(file);
 
 type Reshare = StatusMeta["reshare"];
@@ -243,7 +244,8 @@ export function UpdatesScreen() {
   };
 
   const setMutedFor = (person: Person, value: boolean) => {
-    act({ type: "muteUpdates", userId: person.user.id, value });
+    // The menu starts closing at once; the cards rearranging is drawn just after, in pieces, so the close never stutters.
+    startTransition(() => act({ type: "muteUpdates", userId: person.user.id, value }));
     toast(t(value ? "status.mutedToast" : "status.unmutedToast", { name: person.user.name.split(" ")[0] }));
   };
   const message = async (person: Person) => {
@@ -735,7 +737,7 @@ function MyStatusCard({
     <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" || shown.kind === "text" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
       {shown.preview ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={shown.preview} alt="" className="size-full object-cover" />
+        <img ref={revealWhenLoaded} src={shown.preview} alt="" className="size-full object-cover" />
       ) : (
         shown.kind === "text" ? (
           <Music size={20} strokeWidth={2} className={isLightStatus(shown.bg) ? "text-[#1d1b18]" : "text-white"} />
@@ -775,12 +777,12 @@ function MyStatusCard({
     // Behind it: what you're sending, else your newest update, else your own picture; with none of them, a quiet card.
     const back = shown?.preview ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={shown.preview} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+      <img ref={revealWhenLoaded} src={shown.preview} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
     ) : latest ? (
       <UpdateThumb status={latest} size={104} />
     ) : me.photo ? (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={me.photo} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+      <img ref={revealWhenLoaded} src={me.photo} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
     ) : null;
     return (
       <div data-flip="me" className="relative h-[178px] w-[106px] shrink-0 snap-start">

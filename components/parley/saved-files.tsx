@@ -20,7 +20,7 @@ import { useFileInput } from "./pickers";
 import { DOC_KINDS } from "./messages";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { useI18n } from "./i18n";
-import { ActionMenu, Button, Empty, IconButton, Sheet, type MenuItem } from "./ui";
+import { ActionMenu, Button, Empty, IconButton, Sheet, type MenuItem, revealWhenLoaded } from "./ui";
 import { MAX_UPLOAD_BYTES, mediaIdFor, uploadBlob } from "./upload";
 
 // The kinds a file can be: a photo, an album, a video, a voice message or a document.
@@ -84,7 +84,7 @@ function Thumb({ m }: { m: Message }) {
   const src = m.kind === "video" ? m.meta.poster : m.kind === "image" || m.kind === "album" ? hrefOf(m) : undefined;
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" className={cn("size-11 shrink-0 object-cover", isVideoNote(m) ? "rounded-full" : "rounded-[11px]")} loading="lazy" draggable={false} />;
+    return <img ref={revealWhenLoaded} src={src} alt="" className={cn("size-11 shrink-0 object-cover", isVideoNote(m) ? "rounded-full" : "rounded-[11px]")} loading="lazy" draggable={false} />;
   }
   if (m.kind === "document") {
     // A document's tile takes its type's colour and extension, as its bubble in the chat does (DOC_KINDS in messages.tsx).

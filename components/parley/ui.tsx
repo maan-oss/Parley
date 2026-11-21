@@ -280,7 +280,7 @@ function MotionPhoto({ src, onError }: { src: string; onError: () => void }) {
 
 // A photo still on its way fades in when it arrives, rather than popping in; one the browser already has (a list drawn
 // again, a reopen) is simply there, with nothing to wait for. For a ref callback; returns the cleanup.
-function revealWhenLoaded(el: HTMLImageElement | HTMLVideoElement | null): (() => void) | undefined {
+export function revealWhenLoaded(el: HTMLImageElement | HTMLVideoElement | null): (() => void) | undefined {
   if (!el) return;
   const ready = el instanceof HTMLImageElement ? el.complete && el.naturalWidth > 0 : el.readyState >= 2;
   if (ready) return;
