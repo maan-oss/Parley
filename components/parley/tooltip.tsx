@@ -31,6 +31,30 @@ function stillThere(el: HTMLElement): boolean {
   return style.visibility !== "hidden" && Number(style.opacity) > 0.05 && !el.closest("[inert]");
 }
 
+// A control that comes up under a pointer that hasn't moved since a press (the microphone, where Send was a moment ago)
+// is sent a "pointer over" though nobody pointed at it. Its label waits until the pointer moves. Set up by TitleTips,
+// which is on every page (app/layout.tsx).
+let resting = false;
+let restAt = { x: 0, y: 0 };
+const onWake = new Set<() => void>();
+function watchPointer(): () => void {
+  const down = (e: globalThis.PointerEvent) => {
+    resting = true;
+    restAt = { x: e.clientX, y: e.clientY };
+  };
+  const move = (e: globalThis.PointerEvent) => {
+    if (!resting || Math.hypot(e.clientX - restAt.x, e.clientY - restAt.y) < 4) return;
+    resting = false;
+    for (const wake of [...onWake]) wake();
+  };
+  document.addEventListener("pointerdown", down, true);
+  document.addEventListener("pointermove", move, true);
+  return () => {
+    document.removeEventListener("pointerdown", down, true);
+    document.removeEventListener("pointermove", move, true);
+  };
+}
+
 const noopStore = () => () => {};
 const onClient = () => true;
 const onServer = () => false;
@@ -43,10 +67,13 @@ export function useTooltip(text: string | undefined, side: TipSide = "end", keys
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   const timer = useRef<number | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
+  const waiting = useRef<(() => void) | null>(null);
 
   const cancel = () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
     timer.current = null;
+    if (waiting.current) onWake.delete(waiting.current);
+    waiting.current = null;
   };
   const hide = () => {
     cancel();
@@ -94,7 +121,17 @@ export function useTooltip(text: string | undefined, side: TipSide = "end", keys
         ...(at ? { "aria-describedby": id } : {}),
         // A finger's tap is not a hover: a touch screen shows no label.
         onPointerEnter: (e) => {
-          if (e.pointerType !== "touch") show(e.currentTarget);
+          if (e.pointerType === "touch") return;
+          const el = e.currentTarget;
+          if (!resting) return show(el);
+          cancel();
+          const wake = () => {
+            onWake.delete(wake);
+            waiting.current = null;
+            if (el.isConnected && el.matches(":hover")) show(el);
+          };
+          waiting.current = wake;
+          onWake.add(wake);
         },
         onPointerLeave: hide,
         onPointerDown: hide,
@@ -201,12 +238,20 @@ export function TitleTips() {
       }
       return el.dataset.tip ?? "";
     };
+    const unwatch = watchPointer();
     const hide = () => {
       window.clearTimeout(timer);
       window.clearInterval(watch);
       current = null;
       setTip(null);
     };
+    // Shown after a pointer has rested on it, or, for one that came up under a still pointer, once the pointer moves.
+    const wake = () => {
+      const el = current;
+      current = null;
+      if (el?.isConnected && el.matches(":hover")) over({ target: el, pointerType: "mouse" } as unknown as globalThis.PointerEvent);
+    };
+    onWake.add(wake);
     const over = (e: globalThis.PointerEvent) => {
       const target = e.target instanceof Element ? e.target : null;
       const el = target?.closest<HTMLElement>("[title], [data-tip]") ?? null;
@@ -217,7 +262,7 @@ export function TitleTips() {
       current = el;
       if (!el || el instanceof SVGElement || el.closest("iframe, [data-native-title]")) return;
       const text = take(el);
-      if (!text || e.pointerType === "touch") return;
+      if (!text || e.pointerType === "touch" || resting) return;
       timer = window.setTimeout(() => {
         if (current !== el || !el.isConnected) return;
         const r = el.getBoundingClientRect();
@@ -236,6 +281,8 @@ export function TitleTips() {
     window.addEventListener("resize", hide);
     window.addEventListener("blur", hide);
     return () => {
+      unwatch();
+      onWake.delete(wake);
       window.clearTimeout(timer);
       window.clearInterval(watch);
       document.removeEventListener("pointerover", over, true);

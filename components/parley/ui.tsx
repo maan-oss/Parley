@@ -42,6 +42,7 @@ import { motionReduced, springCss } from "./spring-css";
 import { playAppSound } from "./tones";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
+import { useWorkerServes } from "@/lib/sw-client";
 import { drawingFromDevice } from "./first-draw";
 
 // Lists rise in row by row the first time they show in a visit, not every time a screen is opened again: the
@@ -314,22 +315,27 @@ export function Avatar({
   // The picture that leads a row in a card of rows: the rule between two such rows starts where their names start (globals.css).
   lead?: boolean;
 }) {
+  // A photo that fails before the service worker serves the page (the first visit, while it installs; it opens sealed
+  // photos) is tried again once it does, and until then holds its quiet circle rather than show the initials.
+  const served = useWorkerServes();
+  const attempt = photo ? (served ? `${photo}#served` : photo) : null;
   const [failed, setFailed] = useState<string | null>(null);
-  const shown = !glyph && !!photo && failed !== photo ? photo : null;
+  const shown = !glyph && !!photo && failed !== attempt ? photo : null;
+  const waiting = !glyph && !!photo && !shown && !served;
   return (
-    <div className={cn("relative shrink-0", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : "initials"} data-row-avatar={lead ? "" : undefined}>
+    <div className={cn("relative shrink-0", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : waiting ? "waiting" : "initials"} data-row-avatar={lead ? "" : undefined}>
       <div
         className="relative isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full font-semibold text-white select-none"
         // With a photo, a quiet circle holds its place until it arrives (it fades in over it), not the initials on a colour
         // that the photo would then replace. Only a photo that can't be shown falls back to them.
-        style={{ background: shown ? "var(--avatar-wait)" : hueGradient(hue), fontSize: Math.round(size * 0.36) }}
+        style={{ background: shown || waiting ? "var(--avatar-wait)" : hueGradient(hue), fontSize: Math.round(size * 0.36) }}
       >
         {/* The initials are a picture of the name, which the control around it already says. */}
-        {!shown && <span aria-hidden className="relative z-10 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]">{glyph ?? initials(name)}</span>}
-        {shown && isMotionPath(shown) && <MotionPhoto src={shown} onError={() => setFailed(shown)} />}
+        {!shown && !waiting && <span aria-hidden className="relative z-10 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]">{glyph ?? initials(name)}</span>}
+        {shown && isMotionPath(shown) && <MotionPhoto src={shown} onError={() => setFailed(attempt)} />}
         {shown && !isMotionPath(shown) && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={revealWhenLoaded} src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(shown)} className="absolute inset-0 z-20 size-full object-cover" />
+          <img ref={revealWhenLoaded} src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(attempt)} className="absolute inset-0 z-20 size-full object-cover" />
         )}
         <span
           aria-hidden

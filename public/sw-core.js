@@ -478,6 +478,10 @@ self.addEventListener("message", (event) => {
     event.waitUntil(BUILD ? caches.open(APP_CACHE).then((cache) => keepAll(cache, FILES, 2, false)).catch(() => undefined) : Promise.resolve());
   } else if (d?.type === "skip-waiting") {
     event.waitUntil(self.skipWaiting());
+  } else if (d?.type === "claim") {
+    // A page loaded past the worker (a hard reload) asks to be served, so its sealed pictures open. Only a page of this
+    // worker's own build is taken over.
+    if (!BUILD || d.build === BUILD) event.waitUntil(self.clients.claim());
   } else if (d?.type === "version") {
     event.ports?.[0]?.postMessage(BUILD);
   }

@@ -92,12 +92,15 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
             <Icon size={19} strokeWidth={2} aria-hidden />
             {!missed && <Arrow size={12} strokeWidth={2.6} className={cn("absolute -end-0.5 -bottom-0.5 rounded-full p-[1px]", mine ? "bg-(--bubble-out)" : "bg-(--bubble-in)", call.result === "answered" ? "text-(--fresh-ink)" : "text-(--danger)")} aria-hidden />}
           </span>
+          {/* The title has the whole width; the time sits beside the second line only, so "Missed voice call" is never cut short. */}
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[15px] leading-tight font-semibold">{title}</span>
-            <span className={cn("block truncate text-[13px] leading-tight", mine ? "opacity-75" : "text-muted-foreground")}>{sub}</span>
-          </span>
-          <span suppressHydrationWarning className={cn("self-end text-[11.5px] tabular-nums", mine ? "opacity-70" : "text-muted-foreground")}>
-            {format.clock(call.at)}
+            <span className="flex items-baseline gap-2.5">
+              <span className={cn("min-w-0 flex-1 truncate text-[13px] leading-tight", mine ? "opacity-75" : "text-muted-foreground")}>{sub}</span>
+              <span suppressHydrationWarning className={cn("shrink-0 text-[11.5px] tabular-nums", mine ? "opacity-70" : "text-muted-foreground")}>
+                {format.clock(call.at)}
+              </span>
+            </span>
           </span>
         </button>
         {unanswered && call.result !== "declined" && (

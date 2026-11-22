@@ -664,6 +664,11 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
 html[data-input="pointer"] :focus-visible {
   outline: none;
 }
+/* What takes focus only so a screen reader starts there (a step's heading, a dialog, the page's main part) isn't something
+   to act on, so it never shows the ring, even right after typing on the step before. */
+:is(h1, h2, h3, h4, [role="heading"], main, section, article, [role="dialog"], [role="alertdialog"], [role="region"], [role="document"])[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 @utility focus-inset {
   --focus-offset: -2px;
 }

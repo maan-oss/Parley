@@ -52,10 +52,31 @@ function watch(reg: ServiceWorkerRegistration) {
   });
 }
 
+// Whether the worker serves this page. Pictures under /media/ are opened by it (a sealed photo is decrypted there), so one
+// that failed before it took over (the first visit, while it installs) is tried again once it has (Avatar in ui.tsx).
+// A browser without workers has nothing to wait for.
+const served = () => typeof navigator === "undefined" || !("serviceWorker" in navigator) || !!navigator.serviceWorker.controller;
+function onServed(cb: () => void) {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return () => {};
+  navigator.serviceWorker.addEventListener("controllerchange", cb);
+  return () => navigator.serviceWorker.removeEventListener("controllerchange", cb);
+}
+export function useWorkerServes(): boolean {
+  return useSyncExternalStore(onServed, served, () => true);
+}
+
 // Puts the worker in place (or checks it is the newest), once per page.
 export function registerWorker(): void {
   if (ready || typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
   ready = true;
+  // A page loaded past the worker (a hard reload) isn't served by it until the next load, so its sealed pictures wouldn't
+  // open. The worker is asked to take it over now, when it is of this page's build.
+  if (!navigator.serviceWorker.controller) {
+    void navigator.serviceWorker
+      .getRegistration()
+      .then((reg) => reg?.active?.postMessage({ type: "claim", build: pageBuild() }))
+      .catch(() => undefined);
+  }
   // A worker that takes over while this page runs: the first one this browser has, or another tab restarted into an update.
   // A newer build's worker keeps this page's own files too, so the page goes on working, and offers the restart.
   navigator.serviceWorker.addEventListener("controllerchange", () => {
