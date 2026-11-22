@@ -42,7 +42,7 @@ import { MapArt, PinMark, mapSeed } from "./map-art";
 import { Tail } from "./bubble-tail";
 import { mapsEnabled } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
-import { guardLink } from "./link-sheet";
+import { guardLink } from "./link-open";
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";

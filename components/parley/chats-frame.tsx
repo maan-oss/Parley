@@ -51,8 +51,8 @@ function useViewportWidth() {
 // screen. Wider windows show the list beside the open chat. The divider between them is a line that can be dragged
 // (or moved with the arrow keys) to make the list wider or narrower, and it carries one round button, low down on
 // the line, that folds the list away. Folded, the button sits on the rail's edge and points back out. Going from
-// one layout to the other slides like any screen change (AppShell). A link opened on the iPhone or iPad comes up in
-// a browser pane (browser-pane.tsx): beside the chat, the chat slides left over the list and takes the left half while the
+// one layout to the other slides like any screen change (AppShell). A link opened in a chat comes up in the Parley
+// browser (link-browser.tsx): beside the chat, the chat slides left over the list and takes the left half while the
 // page slides in on the right; on a phone the page covers the chat.
 // Back inside the chats area: a step back through the tab's history, or, opened straight from a link, a move in place to the parent.
 const chatsRouter = { back: () => window.history.back(), replace: (href: string) => void moveInChats(href, true) };
@@ -63,8 +63,9 @@ const chatsRouter = { back: () => window.history.back(), replace: (href: string)
 const DRAWER_PATH = /^\/(?:new\/[^/]+|starred|imports)(?:\/|$)/;
 const IMPORT_PATH = /^\/imports\/([^/]+)/;
 const ImportsList = dynamic(() => import("./imports").then((m) => m.ImportsScreen));
-// The browser pane for a link, fetched when a link first opens in it (its bookkeeping, usePagePane, is in page-pane.ts).
-const BrowserPage = dynamic(() => import("./browser-pane").then((m) => m.BrowserPage), { ssr: false });
+// The Parley browser for a link (link-browser.tsx), fetched when a link first opens in it (its bookkeeping, usePagePane, is in
+// page-pane.ts).
+const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBrowser), { ssr: false });
 
 export function ChatsFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -351,22 +352,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         {/* With the info open, its own edge pulls it back to the chat (ChatPane). */}
         {!onInfo && <PullEdge push={push} />}
       </div>
-      {pane.page && (
-        <BrowserPage
-          key={pane.page.key}
-          url={pane.page.url}
-          closing={pane.page.closing}
-          split={split}
-          frame={frameRef}
-          onClose={pane.close}
-          onGone={pane.gone}
-          onFail={(failed) => {
-            pane.gone();
-            // Loaded here, not up front: the chat list's first load doesn't need the native browser code.
-            void import("@/lib/native/browser").then((m) => m.followLink(failed));
-          }}
-        />
-      )}
+      {pane.page && <LinkBrowser key={pane.page.key} url={pane.page.url} closing={pane.page.closing} mode={split ? "split" : "cover"} onClose={pane.close} onGone={pane.gone} />}
     </div>
   );
 }

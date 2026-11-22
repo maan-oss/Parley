@@ -1,0 +1,858 @@
+"use client";
+
+// The Parley browser: where a link opens when it's tapped in Parley. The page shows in Parley's safe view: the server reads it the
+// way a reader mode does and sends back only its words, headings, lists, tables and pictures (lib/server/link-view.ts), which
+// are drawn here by React. Nothing from the page runs, no form on it can be filled in, and the website sees Parley's server,
+// not the person. Links in the page open here too, with a way back.
+//
+// The link is checked as it opens, and the result sits in the address capsule: a lock when nothing was found, an amber shield
+// to be careful, a red one when it looks dangerous (the page is then held back behind a warning). Tapping the capsule shows
+// the check. The ⋯ menu copies the link, opens it in the phone's or computer's own browser, or reports it as a scam; opening it
+// outside runs the check in front of the person first, step by step, and asks again if anything was found.
+//
+// It slides in from the end side: beside the chat on a wide screen (ChatsFrame), over the screen on a phone, or as a panel
+// over any other screen on a computer (LinkBrowserHost).
+import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { Check, Copy, ExternalLink, Flag, Globe, Lock, LockOpen, MoreHorizontal, RotateCw, ShieldAlert, ShieldCheck, ShieldQuestion, ShieldX, X, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { addressSignals, verdictOf, type LinkLevel, type Signal } from "@/lib/link-check";
+import type { LinkView, ReaderNode } from "@/lib/link-view-types";
+import { followLink, inPhoneBrowser, openInBrowserSheet } from "@/lib/native/browser";
+import { useI18n } from "./i18n";
+import { EASE_CSS, popSpring, spring } from "./motion";
+import { PanelGlyph } from "./panel-glyph";
+import { copyText } from "./call-link-store";
+import { useApp } from "./provider";
+import { useTooltip } from "./tooltip";
+import { ActionMenu, BackChevron, Button, IconButton, revealWhenLoaded, Sheet, SheetActions, usePrefersReducedMotion, type MenuItem } from "./ui";
+
+type T = ReturnType<typeof useI18n>["t"];
+
+// ----- Loading a page -----
+
+type Loaded = { status: "ready"; view: LinkView } | { status: "failed" };
+const views = new Map<string, Promise<Loaded>>();
+
+function loadView(url: string, lang: string, fresh = false): Promise<Loaded> {
+  const key = `${lang}|${url}`;
+  const kept = views.get(key);
+  if (kept && !fresh) return kept;
+  const pending: Promise<Loaded> = fetch("/api/link/view", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url, lang }) })
+    .then(async (r) => (r.ok ? { status: "ready" as const, view: (await r.json()) as LinkView } : { status: "failed" as const }))
+    .catch(() => ({ status: "failed" as const }));
+  views.set(key, pending);
+  void pending.then((l) => {
+    if (l.status === "failed") views.delete(key);
+  });
+  if (views.size > 40) views.delete(views.keys().next().value as string);
+  return pending;
+}
+
+function useView(url: string, lang: string, attempt: number): Loaded | null {
+  const [got, setGot] = useState<{ key: string; loaded: Loaded } | null>(null);
+  const key = `${lang}|${url}|${attempt}`;
+  useEffect(() => {
+    let live = true;
+    void loadView(url, lang, attempt > 0).then((loaded) => {
+      if (live) setGot({ key, loaded });
+    });
+    return () => {
+      live = false;
+    };
+  }, [url, lang, attempt, key]);
+  return got?.key === key ? got.loaded : null;
+}
+
+// Opens a link outside Parley: the phone's browser sheet in the Android app, a new tab or the browser elsewhere.
+function openOutside(href: string) {
+  if (inPhoneBrowser()) {
+    void openInBrowserSheet(href).then((ok) => {
+      if (!ok) followLink(href);
+    });
+    return;
+  }
+  followLink(href);
+}
+
+// ----- The words for a finding -----
+
+function reasonText(s: Signal, t: T): string {
+  switch (s.code) {
+    case "lookalike":
+      return t("thread.linkCheck.lookalike", { brand: s.brand ?? "", host: s.host ?? "" });
+    case "userinfo":
+    case "leadsTo":
+      return t(`thread.linkCheck.${s.code}`, { host: s.host ?? "" });
+    case "fakeLogin":
+      return t("thread.linkCheck.fakeLogin", { brand: s.brand ?? "" });
+    case "young":
+    case "reported":
+      return t(`thread.linkCheck.${s.code}`, { count: s.count ?? 1 });
+    default:
+      return t(`thread.linkCheck.${s.code}`);
+  }
+}
+
+const LEVEL_TONE: Record<LinkLevel, { icon: LucideIcon; well: string; ink: string }> = {
+  safe: { icon: ShieldCheck, well: "bg-[color-mix(in_oklab,#16a34a_14%,transparent)]", ink: "text-[color-mix(in_oklab,#15803d_88%,var(--foreground))] dark:text-emerald-300" },
+  caution: { icon: ShieldAlert, well: "bg-[color-mix(in_oklab,#d97706_15%,transparent)]", ink: "text-[color-mix(in_oklab,#b45309_88%,var(--foreground))] dark:text-amber-300" },
+  danger: { icon: ShieldX, well: "bg-(--danger)/14", ink: "text-(--danger)" },
+  unknown: { icon: ShieldQuestion, well: "bg-foreground/[0.07]", ink: "text-muted-foreground" },
+};
+
+const levelTitle = (level: LinkLevel, t: T) => t(`thread.linkCheck.${level}`);
+
+// What the person reads about a link: everything that counted, and where it leads when that's somewhere else.
+function shownReasons(signals: readonly Signal[]): Signal[] {
+  return signals.filter((s) => s.weight > 0 || s.code === "leadsTo");
+}
+
+function Reasons({ signals, className }: { signals: readonly Signal[]; className?: string }) {
+  const { t } = useI18n();
+  const list = shownReasons(signals);
+  if (!list.length) return null;
+  return (
+    <ul className={cn("flex flex-col gap-2.5 text-start", className)}>
+      {list.map((s, i) => (
+        <motion.li
+          key={`${s.code}-${i}`}
+          initial={{ opacity: 0, transform: "translateY(6px)" }}
+          animate={{ opacity: 1, transform: "translateY(0px)" }}
+          transition={{ ...spring, delay: 0.04 * i }}
+          className="flex items-start gap-2.5 text-[14.5px] leading-snug"
+        >
+          <span aria-hidden className={cn("mt-[7px] size-1.5 shrink-0 rounded-full", s.weight >= 4 ? "bg-(--danger)" : s.weight >= 2 ? "bg-amber-500" : "bg-foreground/30")} />
+          <span className="min-w-0 [overflow-wrap:anywhere]">{reasonText(s, t)}</span>
+        </motion.li>
+      ))}
+    </ul>
+  );
+}
+
+// ----- The safe view -----
+
+function SiteIcon({ host, size = 18 }: { host: string; size?: number }) {
+  const [gone, setGone] = useState(false);
+  if (!host || gone) return <Globe size={size - 2} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/site-icon?host=${encodeURIComponent(host)}`} alt="" width={size} height={size} onError={() => setGone(true)} className="shrink-0 rounded-[5px] object-contain" style={{ width: size, height: size }} />
+  );
+}
+
+function hasImage(nodes: ReaderNode[] | null, depth = 0): boolean {
+  if (!nodes || depth > 3) return false;
+  return nodes.slice(0, 4).some((n) => typeof n !== "string" && (n.t === "img" || hasImage(n.c ?? null, depth + 1)));
+}
+
+function YouTube({ id, title }: { id: string; title: string }) {
+  return (
+    <div className="my-5 overflow-hidden rounded-[16px] bg-black shadow-[0_10px_30px_-18px_rgb(0_0_0/0.5)]">
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0`}
+        title={title || "YouTube"}
+        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+        referrerPolicy="strict-origin-when-cross-origin"
+        className="aspect-video w-full"
+      />
+    </div>
+  );
+}
+
+function Blocks({ nodes, onLink, inPre = false }: { nodes: ReaderNode[]; onLink: (href: string) => void; inPre?: boolean }): ReactNode {
+  return nodes.map((n, i) => {
+    if (typeof n === "string") return n;
+    const kids = n.c ? <Blocks nodes={n.c} onLink={onLink} inPre={inPre || n.t === "pre"} /> : null;
+    switch (n.t) {
+      case "p":
+        return <p key={i} className="my-[1.05em] text-[17px] leading-[1.68]">{kids}</p>;
+      case "h2":
+        return <h2 key={i} className="mt-9 mb-3 text-[22px] leading-tight font-semibold tracking-[-0.015em] text-balance">{kids}</h2>;
+      case "h3":
+        return <h3 key={i} className="mt-7 mb-2.5 text-[19px] leading-snug font-semibold tracking-[-0.01em]">{kids}</h3>;
+      case "h4":
+        return <h4 key={i} className="mt-6 mb-2 text-[17px] font-semibold">{kids}</h4>;
+      case "ul":
+        return <ul key={i} className="my-4 list-disc space-y-1.5 ps-6 text-[17px] leading-[1.6] marker:text-foreground/40">{kids}</ul>;
+      case "ol":
+        return <ol key={i} className="my-4 list-decimal space-y-1.5 ps-6 text-[17px] leading-[1.6] marker:text-foreground/50">{kids}</ol>;
+      case "li":
+        return <li key={i} className="ps-1">{kids}</li>;
+      case "blockquote":
+        return <blockquote key={i} className="my-6 border-s-[3px] border-foreground/15 ps-4 text-[17px] leading-[1.65] text-foreground/80">{kids}</blockquote>;
+      case "pre":
+        return <pre key={i} dir="ltr" className="my-5 overflow-x-auto rounded-[14px] bg-foreground/[0.05] p-4 font-mono text-[13.5px] leading-relaxed whitespace-pre">{kids}</pre>;
+      case "code":
+        return inPre ? <code key={i}>{kids}</code> : <code key={i} className="rounded-[5px] bg-foreground/[0.07] px-1 py-px font-mono text-[0.88em]">{kids}</code>;
+      case "strong":
+        return <strong key={i} className="font-semibold">{kids}</strong>;
+      case "em":
+        return <em key={i}>{kids}</em>;
+      case "s":
+        return <s key={i}>{kids}</s>;
+      case "sub":
+        return <sub key={i}>{kids}</sub>;
+      case "sup":
+        return <sup key={i}>{kids}</sup>;
+      case "mark":
+        return <mark key={i} className="rounded-[3px] bg-amber-200/70 px-0.5 text-inherit dark:bg-amber-400/30">{kids}</mark>;
+      case "a":
+        return (
+          <a
+            key={i}
+            href={n.href}
+            data-link-browser
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+              e.preventDefault();
+              if (n.href) onLink(n.href);
+            }}
+            className="underline decoration-current/35 underline-offset-[3px] transition-colors hover:decoration-current"
+          >
+            {kids}
+          </a>
+        );
+      case "br":
+        return <br key={i} />;
+      case "hr":
+        return <hr key={i} className="my-9 border-foreground/10" />;
+      case "img":
+        return (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            ref={revealWhenLoaded}
+            src={n.src}
+            alt={n.alt ?? ""}
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+            className="my-6 h-auto max-w-full rounded-[16px] bg-foreground/[0.04]"
+            style={n.w && n.h ? { aspectRatio: `${n.w} / ${n.h}`, width: n.w < 560 ? n.w : "100%" } : { width: "100%" }}
+          />
+        );
+      case "figure":
+        return <figure key={i} className="my-6 [&>img]:my-0">{kids}</figure>;
+      case "figcaption":
+        return <figcaption key={i} className="mt-2 text-center text-[13.5px] leading-snug text-muted-foreground">{kids}</figcaption>;
+      case "table":
+        return (
+          <div key={i} className="my-6 overflow-x-auto rounded-[12px] ring-1 ring-foreground/10">
+            <table className="w-full border-collapse text-[14.5px]">
+              <tbody>{kids}</tbody>
+            </table>
+          </div>
+        );
+      case "tr":
+        return <tr key={i} className="border-b border-foreground/[0.07] last:border-0">{kids}</tr>;
+      case "th":
+        return <th key={i} className="bg-foreground/[0.04] px-3 py-2 text-start align-top font-semibold">{kids}</th>;
+      case "td":
+        return <td key={i} className="px-3 py-2 align-top">{kids}</td>;
+      case "yt":
+        return n.id ? <YouTube key={i} id={n.id} title="" /> : null;
+      default:
+        return null;
+    }
+  });
+}
+
+function SafeNote() {
+  const { t } = useI18n();
+  return (
+    <p className="mt-10 flex items-start gap-2.5 rounded-[16px] bg-foreground/[0.04] px-4 py-3 text-[13px] leading-snug text-muted-foreground">
+      <ShieldCheck size={16} strokeWidth={1.9} aria-hidden className="mt-px shrink-0" />
+      <span>{t("thread.browser.safeNote")}</span>
+    </p>
+  );
+}
+
+function SiteLine({ view, extra }: { view: LinkView; extra?: ReactNode }) {
+  return (
+    <div className="flex min-w-0 items-center gap-2 text-[13.5px] text-muted-foreground">
+      <SiteIcon host={view.host} />
+      <span className="truncate font-medium text-foreground/75">{view.site || view.host}</span>
+      {extra}
+    </div>
+  );
+}
+
+function Article({ view, onLink }: { view: LinkView; onLink: (href: string) => void }) {
+  const { t, lang } = useI18n();
+  const published = view.published ? Date.parse(view.published) : NaN;
+  const when = Number.isFinite(published) ? new Intl.DateTimeFormat(lang, { dateStyle: "medium" }).format(published) : "";
+  return (
+    <article dir={view.dir ?? "auto"} lang={view.lang ?? undefined} className="mx-auto w-full max-w-[680px] px-5 pt-6 pb-12 md:px-8 md:pt-9">
+      <SiteLine view={view} extra={view.minutes ? <span className="shrink-0">· {t("thread.browser.readTime", { count: view.minutes })}</span> : null} />
+      {view.title && <h1 className="mt-3 text-[27px] leading-[1.17] font-semibold tracking-[-0.022em] text-balance md:text-[31px]">{view.title}</h1>}
+      {(view.byline || when) && (
+        <p suppressHydrationWarning className="mt-2.5 text-[14px] text-muted-foreground">
+          {[view.byline, when].filter(Boolean).join(" · ")}
+        </p>
+      )}
+      {view.image && !hasImage(view.blocks) && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img ref={revealWhenLoaded} src={view.image} alt="" className="mt-6 aspect-[1.91/1] w-full rounded-[18px] bg-foreground/[0.04] object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
+      )}
+      <div className="mt-2">{view.blocks && <Blocks nodes={view.blocks} onLink={onLink} />}</div>
+      <SafeNote />
+    </article>
+  );
+}
+
+function PageCard({ view, onOpen }: { view: LinkView; onOpen: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="mx-auto w-full max-w-[520px] px-5 pt-7 pb-12">
+      {(view.title || view.image) && (
+        <div className="overflow-hidden rounded-[22px] bg-card shadow-[0_14px_36px_-24px_rgb(0_0_0/0.45)] ring-1 ring-foreground/[0.06]">
+          {view.image && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img ref={revealWhenLoaded} src={view.image} alt="" className="aspect-[1.91/1] w-full bg-foreground/[0.04] object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
+          )}
+          <div className="p-4">
+            <SiteLine view={view} />
+            {view.title && <p className="mt-1.5 text-[17px] leading-snug font-semibold">{view.title}</p>}
+            {view.excerpt && <p className="mt-1 line-clamp-3 text-[14px] leading-snug text-muted-foreground">{view.excerpt}</p>}
+          </div>
+        </div>
+      )}
+      <div className="mt-8 flex flex-col items-center text-center">
+        <span className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
+          <Globe size={26} strokeWidth={1.7} aria-hidden />
+        </span>
+        <p className="mt-4 text-[17px] font-semibold">{t("thread.browser.cantShow.title")}</p>
+        <p className="mt-1.5 max-w-[340px] text-[14.5px] leading-snug text-muted-foreground">{t("thread.browser.cantShow.body")}</p>
+        <Button className="mt-6" onClick={onOpen}>
+          <ExternalLink size={17} strokeWidth={1.9} aria-hidden /> {t("thread.browser.openOutside")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function Failed({ onRetry, onOpen }: { onRetry: () => void; onOpen: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="flex flex-col items-center px-6 pt-20 pb-12 text-center">
+      <span className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
+        <Globe size={26} strokeWidth={1.7} aria-hidden />
+      </span>
+      <p className="mt-4 text-[17px] font-semibold">{t("thread.browser.failed")}</p>
+      <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+        <Button variant="glass" onClick={onRetry}>
+          <RotateCw size={16} strokeWidth={1.9} aria-hidden /> {t("common.tryAgain")}
+        </Button>
+        <Button onClick={onOpen}>
+          <ExternalLink size={17} strokeWidth={1.9} aria-hidden /> {t("thread.browser.openOutside")}
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+function Skeleton() {
+  const bar = "rounded-full bg-foreground/[0.07] animate-pulse";
+  return (
+    <div aria-hidden className="mx-auto w-full max-w-[680px] px-5 pt-7 md:px-8 md:pt-9">
+      <div className="flex items-center gap-2">
+        <span className="size-[18px] animate-pulse rounded-[5px] bg-foreground/[0.07]" />
+        <span className={cn(bar, "h-3 w-28")} />
+      </div>
+      <div className={cn(bar, "mt-4 h-6 w-[88%]")} />
+      <div className={cn(bar, "mt-2.5 h-6 w-[62%]")} />
+      <div className="mt-7 aspect-[1.91/1] w-full animate-pulse rounded-[18px] bg-foreground/[0.06]" />
+      {[96, 100, 91, 97, 70].map((w, i) => (
+        <div key={i} className={cn(bar, "mt-4 h-3.5")} style={{ width: `${w}%` }} />
+      ))}
+    </div>
+  );
+}
+
+function DangerCard({ view, onBack, onShow }: { view: LinkView; onBack: () => void; onShow: () => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="mx-auto flex w-full max-w-[460px] flex-col items-center px-6 pt-12 pb-12 text-center" data-link-danger>
+      <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={popSpring} className="grid size-20 place-items-center rounded-full bg-(--danger)/14 text-(--danger)">
+        <ShieldX size={38} strokeWidth={1.8} aria-hidden />
+      </motion.span>
+      <h2 className="mt-5 text-[22px] leading-tight font-semibold">{t("thread.linkCheck.danger")}</h2>
+      <p dir="ltr" className="mt-1.5 text-[14px] font-medium [overflow-wrap:anywhere] text-muted-foreground">{view.host}</p>
+      <Reasons signals={view.check.signals} className="mt-6 w-full" />
+      <Button className="mt-8 w-full" onClick={onBack}>
+        {t("thread.linkCheck.goBack")}
+      </Button>
+      <button type="button" onClick={onShow} className="mt-3 rounded-full px-3 py-2 text-[14px] text-muted-foreground transition-colors hover:text-foreground">
+        {t("thread.browser.showAnyway")}
+      </button>
+    </div>
+  );
+}
+
+function CautionBanner({ view, onDetails }: { view: LinkView; onDetails: () => void }) {
+  const { t } = useI18n();
+  const level = view.check.level === "danger" ? "danger" : "caution";
+  const tone = LEVEL_TONE[level];
+  const Icon = tone.icon;
+  const first = shownReasons(view.check.signals).find((s) => s.weight > 0);
+  return (
+    <div className="mx-auto w-full max-w-[680px] px-4 pt-4 md:px-7">
+      <button type="button" onClick={onDetails} className={cn("flex w-full items-start gap-3 rounded-[18px] px-4 py-3 text-start transition-[transform,filter] active:scale-[0.99]", tone.well)}>
+        <Icon size={20} strokeWidth={1.9} aria-hidden className={cn("mt-px shrink-0", tone.ink)} />
+        <span className="min-w-0">
+          <span className={cn("block text-[15px] font-semibold", tone.ink)}>{levelTitle(level, t)}</span>
+          {first && <span className="mt-0.5 block text-[13.5px] leading-snug text-foreground/80">{reasonText(first, t)}</span>}
+        </span>
+      </button>
+    </div>
+  );
+}
+
+// ----- The check, in front of the person -----
+
+const STEPS = ["address", "route", "page", "reports"] as const;
+const STEP_CODES: Record<(typeof STEPS)[number], readonly string[]> = {
+  address: ["lookalike", "letters", "number", "app", "userinfo", "address"],
+  route: ["short", "leadsTo", "insecure"],
+  page: ["fakeLogin", "secrets", "sendsAway", "pageSigns"],
+  reports: ["listed", "reported", "young"],
+};
+
+function StepMark({ state }: { state: "busy" | "ok" | "warn" | "skip" }) {
+  return (
+    <span className="relative grid size-6 shrink-0 place-items-center">
+      <AnimatePresence initial={false} mode="popLayout">
+        {state === "busy" ? (
+          <motion.span key="busy" exit={{ opacity: 0, scale: 0.6 }} className="size-[18px] animate-spin rounded-full border-2 border-foreground/15 border-t-foreground/60" />
+        ) : (
+          <motion.span
+            key={state}
+            initial={{ opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={popSpring}
+            className={cn(
+              "grid size-6 place-items-center rounded-full",
+              state === "ok" && "bg-[color-mix(in_oklab,#16a34a_16%,transparent)] text-[color-mix(in_oklab,#15803d_90%,var(--foreground))] dark:text-emerald-300",
+              state === "warn" && "bg-(--danger)/14 text-(--danger)",
+              state === "skip" && "bg-foreground/[0.06] text-muted-foreground",
+            )}
+          >
+            {state === "ok" ? <Check size={14} strokeWidth={2.6} aria-hidden /> : state === "warn" ? <ShieldAlert size={13} strokeWidth={2.4} aria-hidden /> : <span className="h-[2px] w-2.5 rounded-full bg-current" />}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
+
+function ScanSheet({
+  open,
+  mode,
+  href,
+  loaded,
+  onClose,
+}: {
+  open: boolean;
+  mode: "open" | "details";
+  href: string;
+  loaded: Loaded | null;
+  onClose: () => void;
+}) {
+  const { t } = useI18n();
+  const reduce = usePrefersReducedMotion();
+  const view = loaded?.status === "ready" ? loaded.view : null;
+  const local = useMemo(() => addressSignals(href), [href]);
+  const signals = view ? view.check.signals : local;
+  const done = view ? view.check.done : (["address"] as const);
+  // The steps tick off one after another as their results are in, never all at once: the check is seen being done.
+  const ready = view ? STEPS.length : loaded ? STEPS.length : 1;
+  const [shown, setShown] = useState(0);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (wasOpen !== open) {
+    setWasOpen(open);
+    if (open) setShown(0);
+  }
+  useEffect(() => {
+    if (!open || shown >= ready) return;
+    const id = window.setTimeout(() => setShown((n) => n + 1), reduce ? 0 : shown === 0 ? 240 : 300);
+    return () => window.clearTimeout(id);
+  }, [open, shown, ready, reduce]);
+  const finished = shown >= STEPS.length && !!loaded;
+  const level: LinkLevel = view ? view.check.level : loaded ? verdictOf(local, false) : "unknown";
+  const tone = LEVEL_TONE[level];
+  const Icon = finished ? tone.icon : ShieldCheck;
+
+  const go = () => {
+    onClose();
+    openOutside(href);
+  };
+  // A link with nothing found opens straight away, while the tap that asked for it still counts as the person's own (a browser
+  // only opens a new tab from a tap); a moment after the check is shown, so the tick is seen.
+  const auto = useEffectEvent(() => {
+    const active = (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation?.isActive;
+    if (active) go();
+  });
+  useEffect(() => {
+    if (!open || mode !== "open" || !finished || level !== "safe") return;
+    const id = window.setTimeout(() => auto(), reduce ? 150 : 650);
+    return () => window.clearTimeout(id);
+  }, [open, mode, finished, level, reduce]);
+
+  const stepState = (i: number): "busy" | "ok" | "warn" | "skip" => {
+    if (i >= shown) return "busy";
+    const step = STEPS[i];
+    if (!(done as readonly string[]).includes(step)) return loaded ? "skip" : "busy";
+    return signals.some((s) => STEP_CODES[step].includes(s.code) && s.weight >= 2) ? "warn" : "ok";
+  };
+
+  return (
+    <Sheet open={open} onClose={onClose} title={finished ? levelTitle(level, t) : t("thread.linkCheck.checking")} bare layer="z-[75]" className="md:max-w-[420px]">
+      <div className="flex flex-col items-center px-6 pt-3 pb-6 text-center" data-link-scan data-level={finished ? level : "checking"}>
+        <div className="relative grid size-[76px] place-items-center">
+          {!finished && (
+            <span aria-hidden className="absolute inset-0 animate-spin rounded-full [animation-duration:1.1s]" style={{ background: "conic-gradient(from 0deg, transparent 0turn, color-mix(in oklab, var(--foreground) 35%, transparent) 0.25turn, transparent 0.26turn)", mask: "radial-gradient(circle, transparent 33px, #000 34px)", WebkitMask: "radial-gradient(circle, transparent 33px, #000 34px)" }} />
+          )}
+          <motion.span
+            key={finished ? level : "checking"}
+            initial={finished ? { scale: 0.55, opacity: 0 } : false}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={popSpring}
+            className={cn("grid size-[62px] place-items-center rounded-full transition-colors duration-300", finished ? tone.well : "bg-foreground/[0.06]", finished ? tone.ink : "text-foreground/70")}
+          >
+            <Icon size={30} strokeWidth={1.8} aria-hidden />
+          </motion.span>
+        </div>
+        <p className="mt-4 text-[19px] leading-snug font-semibold" aria-live="polite">
+          {finished ? levelTitle(level, t) : t("thread.linkCheck.checking")}
+        </p>
+        <p dir="ltr" className="mt-1 max-w-full truncate text-[13.5px] text-muted-foreground">
+          {view?.host ?? safeHost(href)}
+        </p>
+        <ol className="mt-5 w-full overflow-hidden rounded-[18px] bg-foreground/[0.035] text-start">
+          {STEPS.map((step, i) => (
+            <li key={step} className="flex items-center gap-3 border-b border-foreground/[0.06] px-4 py-2.5 last:border-0">
+              <StepMark state={stepState(i)} />
+              <span className={cn("text-[14.5px] transition-colors duration-200", i < shown ? "text-foreground" : "text-muted-foreground")}>{t(`thread.linkCheck.step.${step}`)}</span>
+            </li>
+          ))}
+        </ol>
+        <AnimatePresence initial={false}>
+          {finished && shownReasons(signals).length > 0 && (
+            <motion.div key="why" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} transition={spring} className="w-full overflow-hidden">
+              <Reasons signals={signals} className="pt-5" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <p className="mt-5 flex items-start gap-2 text-start text-[12.5px] leading-snug text-muted-foreground">
+          <Lock size={13} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0" />
+          <span>{t("thread.linkCheck.private")}</span>
+        </p>
+        <div className="mt-5 w-full">
+          {level === "danger" && finished ? (
+            <div className="flex flex-col items-center">
+              <Button className="w-full" onClick={onClose}>
+                {t("thread.linkCheck.goBack")}
+              </Button>
+              <button type="button" onClick={go} className="mt-2.5 rounded-full px-3 py-2 text-[14px] text-(--danger) transition-opacity hover:opacity-80">
+                {t("thread.linkCheck.open")}
+              </button>
+            </div>
+          ) : level === "caution" && finished ? (
+            <SheetActions className="w-full">
+              <Button onClick={onClose}>{t("thread.linkCheck.goBack")}</Button>
+              <Button variant="glass" onClick={go}>
+                {t("thread.linkCheck.open")}
+              </Button>
+            </SheetActions>
+          ) : (
+            <SheetActions className="w-full">
+              <Button variant="glass" onClick={onClose}>
+                {mode === "details" ? t("common.close") : t("common.cancel")}
+              </Button>
+              <Button onClick={go} disabled={!finished}>
+                {mode === "details" ? t("thread.browser.openOutside") : t("thread.linkSheet.open")}
+              </Button>
+            </SheetActions>
+          )}
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+function safeHost(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, "");
+  } catch {
+    return href;
+  }
+}
+
+// ----- The browser -----
+
+function StatusIcon({ level, https }: { level: LinkLevel | "checking"; https: boolean }) {
+  const mark =
+    level === "checking" ? (
+      <span className="block size-[13px] animate-spin rounded-full border-[1.8px] border-foreground/15 border-t-foreground/60" />
+    ) : level === "safe" ? (
+      https ? (
+        <Lock size={13} strokeWidth={2.3} className="text-muted-foreground" />
+      ) : (
+        <LockOpen size={13} strokeWidth={2.3} className="text-muted-foreground" />
+      )
+    ) : level === "caution" ? (
+      <ShieldAlert size={15} strokeWidth={2.1} className={LEVEL_TONE.caution.ink} />
+    ) : level === "danger" ? (
+      <ShieldX size={15} strokeWidth={2.1} className="text-(--danger)" />
+    ) : (
+      <ShieldQuestion size={15} strokeWidth={2} className="text-muted-foreground" />
+    );
+  return (
+    <span aria-hidden className="relative grid size-4 shrink-0 place-items-center">
+      <AnimatePresence initial={false} mode="popLayout">
+        <motion.span key={level} initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} transition={popSpring} className="grid place-items-center">
+          {mark}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
+
+// "split": beside the chat on a wide screen; "cover": over the chat on a phone (both held by ChatsFrame); "full": over any
+// screen on a phone, and "panel": a panel over any screen on a computer (both held by LinkBrowserHost).
+export type BrowserMode = "split" | "cover" | "full" | "panel";
+
+export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: string; closing: boolean; mode: BrowserMode; onClose: () => void; onGone: () => void }) {
+  const { t, dir, lang } = useI18n();
+  const { toast } = useApp();
+  const rtl = dir === "rtl";
+  const reduce = usePrefersReducedMotion();
+  const pane = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const entered = useRef(false);
+  const closeTip = useTooltip(mode === "split" ? t("common.close") : undefined, "end", ["Esc"]);
+
+  // The pages opened in this browser, the newest last. A new link from the chat starts again from it.
+  const [stack, setStack] = useState([url]);
+  const [lastUrl, setLastUrl] = useState(url);
+  const [attempt, setAttempt] = useState(0);
+  const [revealed, setRevealed] = useState<string | null>(null);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [scan, setScan] = useState<"open" | "details" | null>(null);
+  if (url !== lastUrl) {
+    setLastUrl(url);
+    setStack([url]);
+    setAttempt(0);
+  }
+  const current = stack[stack.length - 1];
+  const loaded = useView(current, lang, attempt);
+  const view = loaded?.status === "ready" ? loaded.view : null;
+  const local = useMemo(() => addressSignals(current), [current]);
+  const localLevel = verdictOf(local);
+  const level: LinkLevel | "checking" = view ? view.check.level : loaded ? verdictOf(local, false) : localLevel === "danger" ? "danger" : "checking";
+  const https = (view?.url ?? current).startsWith("https:");
+  const host = view?.host ?? safeHost(current);
+
+  // Each page starts at its top.
+  useLayoutEffect(() => {
+    scroller.current?.scrollTo({ top: 0 });
+  }, [current]);
+
+  // The browser slides in from its side when it comes in, and back to it when it goes, on the same curve as the chat beside it.
+  useLayoutEffect(() => {
+    const node = pane.current;
+    if (!node) return;
+    const away = `translateX(${rtl ? "-100%" : "100%"})`;
+    if (!entered.current) {
+      entered.current = true;
+      node.style.transform = away;
+      node.getBoundingClientRect();
+    }
+    node.style.transform = closing ? away : "translateX(0%)";
+  }, [closing, rtl]);
+  useEffect(() => {
+    if (!closing) return;
+    const id = window.setTimeout(onGone, reduce ? 0 : 480);
+    return () => window.clearTimeout(id);
+  }, [closing, onGone, reduce]);
+  // Focus moves into the browser as it opens, so the keyboard and a screen reader are where the page is.
+  useEffect(() => {
+    pane.current?.focus({ preventScroll: true });
+  }, []);
+
+  const back = () => {
+    if (stack.length > 1) setStack((s) => s.slice(0, -1));
+    else onClose();
+  };
+  const push = (href: string) => {
+    setStack((s) => [...s, href]);
+    setAttempt(0);
+  };
+
+  // Escape closes the browser, unless a menu or a sheet over it takes the key.
+  const escape = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key !== "Escape" || e.defaultPrevented || menu || scan || document.querySelector('[role="dialog"], [role="menu"]')) return;
+    onClose();
+  });
+  useEffect(() => {
+    if (closing) return;
+    const key = (e: KeyboardEvent) => escape(e);
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [closing]);
+
+  // Copied through the clipboard, or through a selected field where the clipboard isn't offered (a page on a plain http address).
+  const copy = () => {
+    void copyText(current).then((ok) => toast(ok ? t("channels.feed.linkCopied") : t("common.copyFailed")));
+  };
+  const report = () => {
+    void fetch("/api/link/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: view?.url ?? current }) })
+      .then((r) => {
+        if (!r.ok) return;
+        toast(t("thread.browser.reported"));
+        setAttempt((n) => n + 1);
+      })
+      .catch(() => undefined);
+  };
+  const items: MenuItem[] = [
+    { key: "copy", label: t("channels.feed.copyLink"), icon: Copy, onSelect: copy },
+    { key: "open", label: t("thread.browser.openOutside"), icon: ExternalLink, onSelect: () => setScan("open") },
+    { key: "report", label: t("thread.browser.report"), icon: Flag, onSelect: report, danger: true, divider: true },
+  ];
+
+  const held = view?.check.level === "danger" && revealed !== current;
+  let body: ReactNode;
+  if (!loaded) body = <Skeleton />;
+  else if (!view) body = <Failed onRetry={() => setAttempt((n) => n + 1)} onOpen={() => setScan("open")} />;
+  else if (held) body = <DangerCard view={view} onBack={back} onShow={() => setRevealed(current)} />;
+  else {
+    const page =
+      view.kind === "article" ? (
+        <Article view={view} onLink={push} />
+      ) : view.kind === "video" && view.video ? (
+        <div className="mx-auto w-full max-w-[760px] px-4 pt-5 pb-12 md:px-7">
+          <YouTube id={view.video} title={view.title} />
+          <SiteLine view={view} />
+          {view.title && <h1 className="mt-2 text-[21px] leading-snug font-semibold tracking-[-0.01em]">{view.title}</h1>}
+        </div>
+      ) : view.kind === "image" && view.image ? (
+        <div className="grid min-h-full place-items-center p-5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={revealWhenLoaded} src={view.image} alt="" className="max-h-[78vh] max-w-full rounded-[16px] object-contain shadow-[0_18px_40px_-24px_rgb(0_0_0/0.5)]" />
+        </div>
+      ) : view.kind === "error" ? (
+        <Failed onRetry={() => setAttempt((n) => n + 1)} onOpen={() => setScan("open")} />
+      ) : (
+        <PageCard view={view} onOpen={() => setScan("open")} />
+      );
+    body = (
+      <>
+        {(view.check.level === "caution" || view.check.level === "danger") && <CautionBanner view={view} onDetails={() => setScan("details")} />}
+        {page}
+      </>
+    );
+  }
+
+  const frame =
+    mode === "split"
+      ? "absolute inset-y-0 end-0 z-40 w-1/2 border-s border-foreground/[0.07]"
+      : mode === "panel"
+        ? "fixed inset-y-0 end-0 z-[70] w-[min(720px,62vw)] border-s border-foreground/[0.07] shadow-[0_0_60px_-20px_rgb(0_0_0/0.35)]"
+        : mode === "cover"
+          ? "absolute inset-0 z-40"
+          : "fixed inset-0 z-[70]";
+
+  return (
+    <>
+      {mode === "panel" && (
+        <div
+          aria-hidden
+          onClick={onClose}
+          className={cn("fixed inset-0 z-[69] bg-black/20 transition-opacity duration-300 dark:bg-black/40", closing ? "opacity-0" : "opacity-100")}
+        />
+      )}
+      <div
+        ref={pane}
+        tabIndex={-1}
+        role="region"
+        aria-label={t("thread.browser.check")}
+        data-link-browser-pane
+        data-level={level}
+        style={{ transition: reduce ? "none" : `transform 400ms ${EASE_CSS}` }}
+        onTransitionEnd={(e) => {
+          if (closing && e.target === e.currentTarget) onGone();
+        }}
+        className={cn("flex min-h-0 flex-col bg-surface outline-none", frame)}
+      >
+        <div className="relative flex items-center gap-1 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-3 md:pt-2.5">
+          {mode === "split" ? (
+            <>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t("common.close")}
+                {...closeTip.props}
+                className="group focus-inset grid size-10 shrink-0 place-items-center rounded-[10px] text-foreground transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
+              >
+                <PanelGlyph size={24} open={!closing} side="end" chevron="hover" className="rtl:-scale-x-100" />
+              </button>
+              {closeTip.node}
+            </>
+          ) : (
+            <IconButton tone="ghost" icon={X} label={t("common.close")} onClick={onClose} />
+          )}
+          <AnimatePresence initial={false}>
+            {stack.length > 1 && (
+              <motion.span key="back" initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: 40 }} exit={{ opacity: 0, width: 0 }} transition={spring} className="overflow-hidden">
+                <IconButton tone="ghost" icon={BackChevron} mirror label={t("common.back")} onClick={back} />
+              </motion.span>
+            )}
+          </AnimatePresence>
+          <div className="flex min-w-0 flex-1 justify-center px-1">
+            <button
+              type="button"
+              onClick={() => setScan("details")}
+              aria-label={`${t("thread.browser.check")}: ${host}`}
+              data-link-capsule
+              className={cn(
+                "inline-flex h-9 max-w-full min-w-0 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[14px] leading-none font-semibold transition-[background-color,transform] duration-200 active:scale-[0.97]",
+                level === "danger" ? "bg-(--danger)/12 text-(--danger)" : level === "caution" ? cn(LEVEL_TONE.caution.well) : "bg-foreground/[0.06] hover:bg-foreground/[0.09]",
+              )}
+            >
+              <StatusIcon level={level} https={https} />
+              <span dir="ltr" className="truncate">
+                {host}
+              </span>
+            </button>
+          </div>
+          <IconButton
+            tone="ghost"
+            icon={MoreHorizontal}
+            label={t("common.more")}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setMenu({ x: rtl ? r.left : r.right - 264, y: r.bottom + 6 });
+            }}
+          />
+          {/* A thin bar runs along the bottom edge while the page is on its way. */}
+          <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-[2px] overflow-hidden transition-opacity duration-300", loaded ? "opacity-0" : "opacity-100")}>
+            <span className="link-loading-bar absolute inset-y-0 w-1/3 rounded-full bg-foreground/45" />
+          </span>
+        </div>
+        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <motion.div key={`${current}|${loaded ? (view ? (held ? "held" : "ready") : "failed") : "loading"}`} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="min-h-full">
+            {body}
+          </motion.div>
+        </div>
+      </div>
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} layer="z-[75]" />
+      <ScanSheet open={!!scan} mode={scan ?? "details"} href={current} loaded={loaded} onClose={() => setScan(null)} />
+    </>
+  );
+}

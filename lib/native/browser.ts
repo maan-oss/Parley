@@ -1,7 +1,7 @@
 // Links on the phone. In the Android app a web link opens in a browser sheet inside Parley (ParleyBrowserPlugin.java: Chrome's
 // Custom Tabs, over the chat). In the iPhone and iPad app it opens in a browser pane beside the chat (ParleyBrowserPlugin.swift,
-// drawn by components/parley/browser-pane.tsx). A link is first offered to the link sheet (components/parley/link-sheet.tsx),
-// which asks what to do with it; this file only knows how the phone shows a page. Anywhere else a link is followed as the browser
+// drawn by components/parley/browser-pane.tsx). A link first opens in the Parley browser (components/parley/link-browser.tsx),
+// whose "Open in browser" comes here; this file only knows how the phone shows a page. Anywhere else a link is followed as the browser
 // follows it. One click handler on the page catches any web link that leads away from Parley, wherever it is drawn (a message's
 // words, a calendar link). A link preview is left to its own click. On Android, pressing a link warms its page up before the
 // finger lifts.

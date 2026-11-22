@@ -131,7 +131,7 @@ function addressAllowed(address: string, allowLoopback = false): boolean {
 
 // Checks a link before any connection: scheme, credentials, port and, for a numeric host, the address.
 // Returns whether loopback may be connected to (the test override), or null to refuse.
-function vetUrl(url: URL): { allowLoopback: boolean } | null {
+export function vetUrl(url: URL): { allowLoopback: boolean } | null {
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
   if (url.username || url.password) return null;
   const host = url.hostname.replace(/^\[|\]$/g, "").toLowerCase();
@@ -170,7 +170,7 @@ interface Fetched {
   truncated: boolean;
 }
 
-function requestOnce(url: URL, allowLoopback: boolean, accept: string, signal: AbortSignal): Promise<http.IncomingMessage> {
+export function requestOnce(url: URL, allowLoopback: boolean, accept: string, signal: AbortSignal, extra: Record<string, string> = {}): Promise<http.IncomingMessage> {
   return new Promise((resolve, reject) => {
     const mod = url.protocol === "https:" ? https : http;
     const req = mod.request(
@@ -186,6 +186,7 @@ function requestOnce(url: URL, allowLoopback: boolean, accept: string, signal: A
           Accept: accept,
           "Accept-Encoding": "gzip, deflate, br",
           "Accept-Language": "en",
+          ...extra,
         },
       },
       resolve,
@@ -197,7 +198,7 @@ function requestOnce(url: URL, allowLoopback: boolean, accept: string, signal: A
 }
 
 // Reads a response body up to `max` bytes (after decompression), then stops.
-function readCapped(res: http.IncomingMessage, max: number, signal: AbortSignal): Promise<{ body: Buffer; truncated: boolean }> {
+export function readCapped(res: http.IncomingMessage, max: number, signal: AbortSignal): Promise<{ body: Buffer; truncated: boolean }> {
   const encoding = String(res.headers["content-encoding"] ?? "").toLowerCase().trim();
   let stream: Readable = res;
   if (encoding === "gzip" || encoding === "x-gzip") stream = res.pipe(zlib.createGunzip());
@@ -234,7 +235,7 @@ function readCapped(res: http.IncomingMessage, max: number, signal: AbortSignal)
 }
 
 // GETs a link, following redirects (each hop checked again), and reads the body if its type is accepted.
-async function guardedGet(start: string, accept: string, acceptType: (type: string) => boolean, max: number, signal: AbortSignal): Promise<Fetched | null> {
+export async function guardedGet(start: string, accept: string, acceptType: (type: string) => boolean, max: number, signal: AbortSignal): Promise<Fetched | null> {
   let url: URL;
   try {
     url = new URL(start);
@@ -303,7 +304,7 @@ function attributes(tag: string): Record<string, string> {
   return out;
 }
 
-function decodeHtml(body: Buffer, charset: string | null): string {
+export function decodeHtml(body: Buffer, charset: string | null): string {
   // The charset from the header, or one declared near the top of the page.
   const sniff = body.subarray(0, 2048).toString("latin1");
   const declared = charset ?? /<meta[^>]+charset=["']?([\w.:-]+)/i.exec(sniff)?.[1] ?? "utf-8";
@@ -350,7 +351,7 @@ function readPage(html: string, pageUrl: URL): PageInfo | null {
 // ----- The picture -----
 
 // The type and size of a JPEG, PNG, GIF or WebP from its first bytes. Anything else (SVG among them) is refused.
-function imageInfo(buf: Buffer): { mime: string; w: number; h: number } | null {
+export function imageInfo(buf: Buffer): { mime: string; w: number; h: number } | null {
   if (buf.length < 30) return null;
   if (buf.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
     return { mime: "image/png", w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };

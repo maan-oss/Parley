@@ -289,6 +289,15 @@ export const SCHEMA = `
     at BIGINT NOT NULL
   );
 
+  -- Websites people reported as scams from the Parley browser (lib/server/link-view.ts). One row a person a website; three
+  -- people within 90 days and everyone opening a link to it is warned.
+  CREATE TABLE IF NOT EXISTS link_reports (
+    site TEXT NOT NULL,
+    reporter_id TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (site, reporter_id)
+  );
+
   CREATE TABLE IF NOT EXISTS config (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL

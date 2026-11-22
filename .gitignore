@@ -35,3 +35,4 @@ npm-debug.log*
 # Local test keys for the native-push e2e: kept on disk, never committed.
 e2e/fixtures/native-push/apns-test.p8
 e2e/fixtures/native-push/service-account.json
+/.parley-cache/

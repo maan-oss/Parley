@@ -1,8 +1,8 @@
 import { currentUserId } from "@/lib/server/accounts";
 import { siteIconFor } from "@/lib/server/link-preview";
 
-// A site's own icon, for the link sheet (components/parley/link-sheet.tsx): /site-icon?host=example.com. Signed-in people only.
-// A site with no icon, or a host that can't be fetched safely, answers 404 and the sheet shows a globe. The server checks the
+// A site's own icon, for the Parley browser (components/parley/link-browser.tsx): /site-icon?host=example.com. Signed-in people only.
+// A site with no icon, or a host that can't be fetched safely, answers 404 and a globe shows instead. The server checks the
 // picture's bytes before it is served (lib/server/link-preview.ts): the type sent is the one the bytes show, not the one the site claims.
 export async function GET(request: Request) {
   const viewer = await currentUserId();

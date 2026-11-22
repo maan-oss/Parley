@@ -1883,3 +1883,21 @@ html[data-reduce-motion="true"] [role="alert"] {
     margin-inline-start: auto;
   }
 }
+
+/* The Parley browser's loading bar (components/parley/link-browser.tsx): a short stroke running along the header's foot. */
+@keyframes link-loading {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(330%);
+  }
+}
+.link-loading-bar {
+  animation: link-loading 1.15s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-loading-bar {
+    animation-duration: 2.4s;
+  }
+}

@@ -49,6 +49,12 @@ function disposition(mime: string): Record<string, string> {
   return /^(image|video|audio)\//.test(mime) ? {} : { "Content-Disposition": "attachment" };
 }
 
+// A file opened on its own (its address typed or followed) is a sandboxed document that can run nothing, whatever is in it,
+// as the service worker serves it too (public/sw-core.js). A PDF is left out: the browser's PDF viewer doesn't run sandboxed.
+function sandbox(mime: string): Record<string, string> {
+  return mime === "application/pdf" ? {} : { "Content-Security-Policy": "sandbox; default-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'unsafe-inline'" };
+}
+
 function common(mime: string) {
   return {
     "Content-Type": mime,
@@ -56,6 +62,7 @@ function common(mime: string) {
     "X-Content-Type-Options": "nosniff",
     "Accept-Ranges": "bytes",
     ...disposition(mime),
+    ...sandbox(mime),
   };
 }
 
@@ -120,7 +127,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const whole = await readBlob(blobKey(id));
     if (!whole) return new Response("Not found", { status: 404 });
     return new Response(new Uint8Array(whole), {
-      headers: { "Content-Type": row.mime, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Length": String(whole.byteLength), ...disposition(row.mime) },
+      headers: { "Content-Type": row.mime, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Content-Length": String(whole.byteLength), ...disposition(row.mime), ...sandbox(row.mime) },
     });
   }
 

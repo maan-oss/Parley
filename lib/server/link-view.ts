@@ -1,0 +1,619 @@
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { domainToUnicode } from "node:url";
+import { parseHTML } from "linkedom";
+import { Readability } from "@mozilla/readability";
+import { addressSignals, BRANDS, brandOwns, sharedHost, siteOf, verdictOf, type Signal } from "../link-check";
+import { scamScore, scamSignals } from "../scam";
+import type { LinkCheck, LinkView, ReaderNode, ReaderTag, ViewKind } from "../link-view-types";
+import { decodeHtml, imageInfo, readCapped, requestOnce, vetUrl } from "./link-preview";
+import { onPhishList, warmPhishList } from "./phish-list";
+import { all, run } from "./pg";
+
+// The Parley browser's server side. A link someone taps in Parley opens in Parley's safe view (components/parley/link-browser.tsx):
+// the server fetches the page, follows it through every redirect, reads it the way a reader mode does, and sends back only
+// words, headings, lists, quotes, tables and pictures, which the app draws itself. Nothing on the page can run, ask for a
+// password or send anything anywhere, and the site sees Parley's server, not the person.
+//
+// On the way it checks the link (the link check): the address of every hop (lib/link-check.ts), where it leads, the page itself
+// (a copy of a bank's sign-in on someone else's site, fields for card numbers or one-time codes, a form that sends what's typed
+// to a Telegram bot, hidden code, scam wording, an app download), how new the website is (RDAP, the registries' public record),
+// the public list of active phishing sites (phish-list.ts), Google Safe Browsing when a key is set (PARLEY_SAFE_BROWSING_KEY),
+// and scam reports from people on Parley. Every fetch goes through the link preview's guard against server-side request
+// forgery (lib/server/link-preview.ts: public addresses only, checked on every hop).
+
+const PAGE_MAX = 2 * 1024 * 1024;
+const MAX_HOPS = 8;
+const TIMEOUT_MS = 9000;
+const CACHE_MS = 10 * 60_000;
+const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+const MAX_NODES = 6000;
+const MAX_IMAGES = 80;
+
+type Globals = typeof globalThis & { __parleyLinkKey?: Buffer; __parleyLinkCache?: Map<string, { at: number; view: Omit<LinkView, "check"> & { check: LinkCheck } }> };
+const g = globalThis as Globals;
+const KEY = (g.__parleyLinkKey ??= randomBytes(32));
+const cache = (g.__parleyLinkCache ??= new Map());
+
+// ----- Pictures, through Parley -----
+
+// A page's pictures are fetched through Parley (app/api/link/img), so the site never sees who is reading. Only the addresses the
+// safe view wrote are served: each carries a signature from this server.
+function sign(src: string): string {
+  return createHmac("sha256", KEY).update(src).digest("base64url").slice(0, 32);
+}
+export function imageAddress(src: string): string {
+  return `/api/link/img?u=${Buffer.from(src).toString("base64url")}&s=${sign(src)}`;
+}
+export function imageFromAddress(u: string | null, s: string | null): string | null {
+  if (!u || !s) return null;
+  let src: string;
+  try {
+    src = Buffer.from(u, "base64url").toString("utf8");
+  } catch {
+    return null;
+  }
+  const want = Buffer.from(sign(src));
+  const got = Buffer.from(s);
+  return want.length === got.length && timingSafeEqual(want, got) ? src : null;
+}
+
+const IMAGE_TYPES = /^image\/(jpeg|jpg|pjpeg|png|gif|webp|avif)$/;
+export async function fetchImageThrough(src: string): Promise<{ mime: string; bytes: Buffer } | null> {
+  let url: URL;
+  try {
+    url = new URL(src);
+  } catch {
+    return null;
+  }
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  for (let hop = 0; hop <= 4; hop++) {
+    const vetted = vetUrl(url);
+    if (!vetted) return null;
+    const res = await requestOnce(url, vetted.allowLoopback, "image/avif,image/webp,image/png,image/jpeg,image/gif;q=0.8", signal, { "User-Agent": BROWSER_UA, Referer: `${url.origin}/` }).catch(() => null);
+    if (!res) return null;
+    const status = res.statusCode ?? 0;
+    if (status >= 300 && status < 400 && res.headers.location) {
+      res.destroy();
+      try {
+        url = new URL(res.headers.location, url);
+      } catch {
+        return null;
+      }
+      continue;
+    }
+    const type = String(res.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase();
+    if (status !== 200 || !IMAGE_TYPES.test(type)) {
+      res.destroy();
+      return null;
+    }
+    const { body, truncated } = await readCapped(res, 8 * 1024 * 1024, signal);
+    if (truncated) return null;
+    // The type served is the one the bytes show, never the one the site claims (an SVG or a page passed off as a picture is refused).
+    const info = imageInfo(body);
+    if (info) return { mime: info.mime, bytes: body };
+    if (body.subarray(4, 12).toString("latin1") === "ftypavif") return { mime: "image/avif", bytes: body };
+    return null;
+  }
+  return null;
+}
+
+// ----- Following the link -----
+
+type Landed = { final: URL; hops: string[]; status: number; type: string; html: string | null; download: boolean; failed: boolean };
+
+const APP_TYPES = /^application\/(?:vnd\.android\.package-archive|x-msdownload|x-msdos-program|x-dosexec|x-msi|x-ms-installer|java-archive|x-java-archive|x-apple-diskimage|x-sh|x-bat|hta)$/;
+
+// The page a soft redirect sends on to: <meta http-equiv="refresh" content="0;url=…">, or a near-empty page whose script only sets
+// location. Scam links often bounce through one of these so a quick look sees a harmless first page.
+function softRedirect(html: string, base: URL): URL | null {
+  const meta = /<meta[^>]{0,300}http-equiv\s*=\s*["']?refresh["']?[^>]{0,300}>/i.exec(html.slice(0, 20000))?.[0];
+  const fromMeta = meta ? /content\s*=\s*["'][^"']*?url\s*=\s*['"]?([^"'>\s]+)/i.exec(meta)?.[1] : undefined;
+  let target = fromMeta;
+  if (!target && html.length < 6000) {
+    target = /(?:window\.|document\.|top\.|self\.)?location(?:\.href)?\s*=\s*["'`]([^"'`]{4,2000})["'`]|location\.(?:replace|assign)\(\s*["'`]([^"'`]{4,2000})["'`]\s*\)/i.exec(html)?.slice(1).find(Boolean);
+  }
+  if (!target) return null;
+  try {
+    const next = new URL(target.replace(/&amp;/g, "&"), base);
+    return next.protocol === "http:" || next.protocol === "https:" ? next : null;
+  } catch {
+    return null;
+  }
+}
+
+async function land(start: URL, lang: string): Promise<Landed> {
+  const hops: string[] = [start.href];
+  let url = start;
+  const signal = AbortSignal.timeout(TIMEOUT_MS);
+  let soft = 0;
+  for (let hop = 0; hop < MAX_HOPS; hop++) {
+    const vetted = vetUrl(url);
+    if (!vetted) return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
+    url.hash = "";
+    let res;
+    try {
+      res = await requestOnce(url, vetted.allowLoopback, "text/html,application/xhtml+xml,*/*;q=0.8", signal, { "User-Agent": BROWSER_UA, "Accept-Language": `${lang},en;q=0.7`, "Upgrade-Insecure-Requests": "1" });
+    } catch {
+      return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
+    }
+    const status = res.statusCode ?? 0;
+    if (status >= 300 && status < 400 && res.headers.location) {
+      res.destroy();
+      try {
+        url = new URL(res.headers.location, url);
+      } catch {
+        return { final: url, hops, status, type: "", html: null, download: false, failed: true };
+      }
+      hops.push(url.href);
+      continue;
+    }
+    const type = String(res.headers["content-type"] ?? "").split(";")[0].trim().toLowerCase();
+    const disposition = String(res.headers["content-disposition"] ?? "");
+    const named = /filename\*?=(?:UTF-8'')?["']?([^"';]+)/i.exec(disposition)?.[1] ?? "";
+    const download = APP_TYPES.test(type) || /\.(?:apk|apks|xapk|exe|scr|msi|bat|cmd|jar|vbs|ps1|hta|dmg|pkg)$/i.test(named) || (/attachment/i.test(disposition) && !type.includes("html"));
+    if (download || !(type.includes("html") || type === "" || type === "text/plain")) {
+      res.destroy();
+      return { final: url, hops, status, type, html: null, download, failed: status >= 400 };
+    }
+    const charset = /charset=["']?([\w.:-]+)/i.exec(String(res.headers["content-type"] ?? ""))?.[1] ?? null;
+    const { body } = await readCapped(res, PAGE_MAX, signal).catch(() => ({ body: Buffer.alloc(0), truncated: true }));
+    const html = decodeHtml(body, charset);
+    const next = soft < 2 && status < 400 ? softRedirect(html, url) : null;
+    if (next && next.href !== url.href) {
+      soft++;
+      url = next;
+      hops.push(url.href);
+      continue;
+    }
+    return { final: url, hops, status, type: type || "text/html", html, download: false, failed: status >= 400 };
+  }
+  return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
+}
+
+// ----- Looking at the page -----
+
+const SECRET_FIELD = /card.?num|cc-?(?:num|csc|exp)|\bcvv|\bcvc|security code|expir|\botp\b|one.?time|verification code|\bpin\b|mpin|upi|aadhaa?r|\bpan\b|\bssn\b|social security|tax file|\btfn\b|bank.?account|account.?number|\bifsc\b|\bbsb\b|routing|seed|mnemonic|recovery phrase|secret phrase|private key|wallet phrase/i;
+
+function pageSignals(doc: Document, html: string, url: URL): Signal[] {
+  const out: Signal[] = [];
+  const host = url.hostname.toLowerCase();
+  const site = siteOf(host);
+  const inputs = [...doc.querySelectorAll("input, textarea, select")];
+  const password = inputs.some((i) => (i.getAttribute("type") ?? "").toLowerCase() === "password");
+  const secrets = inputs.some((i) => {
+    const words = ["name", "id", "placeholder", "aria-label", "autocomplete", "title"].map((a) => i.getAttribute(a) ?? "").join(" ");
+    return SECRET_FIELD.test(words) || /cc-number|cc-csc|one-time-code/.test(i.getAttribute("autocomplete") ?? "");
+  });
+  // Whose name the page puts on itself: its title, its site name, its first heading, its logo's words.
+  const heading = [doc.title, doc.querySelector('meta[property="og:site_name"]')?.getAttribute("content"), doc.querySelector("h1")?.textContent, doc.querySelector("img[alt*='logo' i]")?.getAttribute("alt"), ...[...doc.querySelectorAll("img[alt]")].slice(0, 6).map((i) => i.getAttribute("alt"))]
+    .filter(Boolean)
+    .join(" · ")
+    .slice(0, 1500);
+  const posing = BRANDS.find((b) => b.title?.test(heading) && !brandOwns(host, b.name));
+  if (posing && (password || secrets)) out.push({ code: "fakeLogin", weight: 8, brand: posing.name, host: site });
+  else if (password || secrets) out.push({ code: "secrets", weight: url.protocol === "http:" ? 3 : 1, host: site });
+  if (url.protocol === "http:" && (password || secrets)) out.push({ code: "insecure", weight: 4, host });
+  // Where what's typed goes: a form that sends to another website, or a script that hands it to a Telegram bot or a Discord
+  // webhook (how most phishing kits collect what they catch).
+  const bot = /api\.telegram\.org\/bot|discord(?:app)?\.com\/api\/webhooks|hooks\.slack\.com\/services/i.test(html);
+  const away = [...doc.querySelectorAll("form[action]")].some((f) => {
+    try {
+      const to = new URL(f.getAttribute("action") ?? "", url);
+      return (to.protocol === "http:" || to.protocol === "https:") && siteOf(to.hostname) !== site && f.querySelector("input[type=password], input[name*=pass i], input[name*=card i], input[name*=otp i]");
+    } catch {
+      return false;
+    }
+  });
+  if (bot) out.push({ code: "sendsAway", weight: password || secrets ? 7 : 4, host: site });
+  else if (away) out.push({ code: "sendsAway", weight: 4, host: site });
+  // Tricks: hidden code, a page that fights being looked at, a countdown to "your account is blocked", a crypto drainer.
+  let tricks = 0;
+  if (/eval\s*\(\s*(?:atob|unescape|decodeURIComponent|String\.fromCharCode)\s*\(/i.test(html) || /document\.write\s*\(\s*(?:unescape|atob)\s*\(/i.test(html)) tricks += 1.5;
+  if ((html.match(/\\x[0-9a-f]{2}/gi)?.length ?? 0) > 400) tricks += 1;
+  if (/oncontextmenu\s*=\s*["']\s*return false/i.test(html) || /(?:keyCode|which)\s*===?\s*123\b/.test(html) || /setInterval\([^)]{0,80}debugger/.test(html)) tricks += 1;
+  const text = (doc.body?.textContent ?? "").replace(/\s+/g, " ").slice(0, 20000);
+  if (/connect (?:your )?wallet/i.test(text) && /\b(?:claim|airdrop|reward|mint)\b/i.test(text)) tricks += 2;
+  if (/\b(?:expires?|blocked|suspended|deactivated|closed)\b[^.]{0,40}\b(?:in|within)\s+\d+\s*(?:min|minutes|hours|hrs)\b/i.test(text)) tricks += 1;
+  const words = scamScore(scamSignals([doc.title ?? "", text.slice(0, 4000)]));
+  if (words >= 4) tricks += 1.5;
+  if (tricks >= 1.5) out.push({ code: "pageSigns", weight: Math.min(4, Math.round(tricks)), host: site });
+  return out;
+}
+
+// ----- The safe view -----
+
+const BLOCK: Record<string, ReaderTag> = { p: "p", h1: "h2", h2: "h2", h3: "h3", h4: "h4", h5: "h4", h6: "h4", ul: "ul", ol: "ol", li: "li", blockquote: "blockquote", pre: "pre", figure: "figure", figcaption: "figcaption", table: "table", tr: "tr", th: "th", td: "td", hr: "hr", br: "br" };
+const INLINE: Record<string, ReaderTag> = { code: "code", kbd: "code", samp: "code", strong: "strong", b: "strong", em: "em", i: "em", cite: "em", dfn: "em", s: "s", del: "s", strike: "s", sub: "sub", sup: "sup", mark: "mark" };
+const DROP = new Set(["script", "style", "noscript", "object", "embed", "form", "input", "button", "select", "textarea", "svg", "canvas", "video", "audio", "template", "link", "meta", "head", "title", "map", "area", "dialog", "math"]);
+
+function youtubeId(url: URL): string | null {
+  const host = url.hostname.replace(/^(?:www|m|music)\./, "");
+  let id: string | null = null;
+  if (host === "youtu.be") id = url.pathname.slice(1).split("/")[0];
+  else if (host === "youtube.com" || host === "youtube-nocookie.com") {
+    if (url.pathname === "/watch") id = url.searchParams.get("v");
+    else id = /^\/(?:shorts|embed|live|v)\/([^/?#]+)/.exec(url.pathname)?.[1] ?? null;
+  }
+  return id && /^[\w-]{6,20}$/.test(id) ? id : null;
+}
+
+function imageSource(el: Element, base: URL): { src: string; w?: number; h?: number } | null {
+  const attr = (n: string) => el.getAttribute(n) ?? "";
+  // The largest picture a srcset offers up to 1600 wide, else the lazy-loading attributes, else src.
+  let pick = "";
+  const set = attr("srcset") || attr("data-srcset");
+  if (set) {
+    const options = set.split(/,\s+/).map((part) => {
+      const [u, size] = part.trim().split(/\s+/);
+      return { u, n: size ? parseFloat(size) : 1 };
+    });
+    options.sort((a, b) => a.n - b.n);
+    pick = (options.filter((o) => o.n <= 1600).pop() ?? options[0])?.u ?? "";
+  }
+  pick ||= attr("data-src") || attr("data-original") || attr("data-lazy-src") || attr("src");
+  if (!pick || pick.startsWith("data:")) return null;
+  let url: URL;
+  try {
+    url = new URL(pick, base);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return null;
+  const w = parseInt(attr("width"), 10);
+  const h = parseInt(attr("height"), 10);
+  // Spacers and tracking pixels.
+  if ((w && w < 24) || (h && h < 24)) return null;
+  return { src: url.href, w: w || undefined, h: h || undefined };
+}
+
+function toNodes(root: Element, base: URL): ReaderNode[] {
+  let count = 0;
+  let images = 0;
+  const walk = (node: Node, pre: boolean): ReaderNode[] => {
+    if (count > MAX_NODES) return [];
+    if (node.nodeType === 3) {
+      const text = node.textContent ?? "";
+      if (pre) return text ? [text] : [];
+      const flat = text.replace(/\s+/g, " ");
+      return flat ? [flat] : [];
+    }
+    if (node.nodeType !== 1) return [];
+    const el = node as Element;
+    const tag = el.tagName.toLowerCase();
+    if (DROP.has(tag)) return [];
+    const kids = () => [...el.childNodes].flatMap((c) => walk(c, pre || tag === "pre"));
+    count++;
+    if (tag === "iframe") {
+      try {
+        const id = youtubeId(new URL(el.getAttribute("src") ?? "", base));
+        return id ? [{ t: "yt", id }] : [];
+      } catch {
+        return [];
+      }
+    }
+    if (tag === "img") {
+      const img = images < MAX_IMAGES ? imageSource(el, base) : null;
+      if (!img) return [];
+      images++;
+      return [{ t: "img", src: imageAddress(img.src), alt: (el.getAttribute("alt") ?? "").slice(0, 300), w: img.w, h: img.h }];
+    }
+    if (tag === "picture") {
+      const img = el.querySelector("img");
+      return img ? walk(img, pre) : [];
+    }
+    if (tag === "a") {
+      const inner = kids();
+      try {
+        const to = new URL(el.getAttribute("href") ?? "", base);
+        if ((to.protocol === "https:" || to.protocol === "http:") && inner.length) return [{ t: "a", href: to.href, c: inner }];
+      } catch {
+        // Not a link to follow: its words stay.
+      }
+      return inner;
+    }
+    if (tag === "dt") return [{ t: "p", c: [{ t: "strong", c: kids() }] }];
+    if (tag === "dd") return [{ t: "p", c: kids() }];
+    const block = BLOCK[tag];
+    if (block) {
+      if (block === "br" || block === "hr") return [{ t: block }];
+      const c = kids();
+      if (!c.length && block !== "td" && block !== "th") return [];
+      if ((block === "p" || block === "li") && c.every((n) => typeof n === "string" && !n.trim())) return [];
+      return [{ t: block, c }];
+    }
+    const inline = INLINE[tag];
+    if (inline) {
+      const c = kids();
+      return c.length ? [{ t: inline, c }] : [];
+    }
+    // Everything else (div, section, span, thead…) gives up its children and goes.
+    return kids();
+  };
+  return [...root.childNodes].flatMap((c) => walk(c, false));
+}
+
+function meta(doc: Document, ...names: string[]): string {
+  for (const n of names) {
+    const v = doc.querySelector(`meta[property="${n}"], meta[name="${n}"]`)?.getAttribute("content");
+    if (v && v.trim()) return v.trim();
+  }
+  return "";
+}
+
+function textOf(nodes: ReaderNode[]): string {
+  return nodes.map((n) => (typeof n === "string" ? n : n.c ? textOf(n.c) : "")).join(" ");
+}
+
+type Read = Omit<LinkView, "check" | "url" | "host"> & { signals: Signal[] };
+
+function readPage(html: string, url: URL): Read {
+  const { document } = parseHTML(html);
+  const doc = document as unknown as Document;
+  const signals = pageSignals(doc, html, url);
+  const title = (meta(doc, "og:title", "twitter:title") || doc.title || "").replace(/\s+/g, " ").trim().slice(0, 300);
+  const site = (meta(doc, "og:site_name", "application-name") || "").slice(0, 120);
+  const excerpt = meta(doc, "og:description", "description", "twitter:description").replace(/\s+/g, " ").slice(0, 400);
+  let image: string | null = null;
+  const og = meta(doc, "og:image", "og:image:url", "twitter:image");
+  if (og) {
+    try {
+      const u = new URL(og, url);
+      if (u.protocol === "https:" || u.protocol === "http:") image = imageAddress(u.href);
+    } catch {
+      // No picture.
+    }
+  }
+  const lang = (doc.documentElement?.getAttribute("lang") ?? "").slice(0, 16) || null;
+  const published = meta(doc, "article:published_time", "og:published_time", "date", "pubdate") || null;
+  const base: Read = { kind: "page", title, site, byline: "", published, excerpt, image, lang, dir: null, minutes: 0, blocks: null, video: null, signals };
+  let article: ReturnType<Readability<string>["parse"]> = null;
+  try {
+    article = new Readability(doc, { charThreshold: 400, maxElemsToParse: 30000, keepClasses: false }).parse();
+  } catch {
+    article = null;
+  }
+  if (!article?.content || (article.length ?? 0) < 400) return base;
+  const { document: body } = parseHTML(`<!doctype html><html><body>${article.content}</body></html>`);
+  const blocks = toNodes(body.body as unknown as Element, url);
+  const words = textOf(blocks).trim();
+  const count = words.split(/\s+/).length + Math.round((words.match(/[぀-ヿ㐀-鿿가-힯]/g)?.length ?? 0) / 2);
+  if (!blocks.length || count < 60) return base;
+  return {
+    ...base,
+    kind: "article",
+    title: title || (article.title ?? "").slice(0, 300),
+    site: site || (article.siteName ?? "").slice(0, 120),
+    byline: (article.byline ?? "").replace(/\s+/g, " ").trim().slice(0, 160),
+    published: base.published ?? article.publishedTime ?? null,
+    dir: article.dir === "rtl" ? "rtl" : article.dir === "ltr" ? "ltr" : null,
+    lang: base.lang ?? article.lang ?? null,
+    minutes: Math.max(1, Math.round(count / 230)),
+    blocks,
+  };
+}
+
+// ----- Reports, lists and the site's age -----
+
+const ageCache = new Map<string, { at: number; created: number | null }>();
+
+// When the website was registered, from RDAP (the registries' public record). Null when the registry doesn't say.
+async function registered(site: string): Promise<number | null> {
+  const kept = ageCache.get(site);
+  if (kept && Date.now() - kept.at < 24 * 3_600_000) return kept.created;
+  let created: number | null = null;
+  try {
+    let url = new URL(`https://rdap.org/domain/${encodeURIComponent(site)}`);
+    const signal = AbortSignal.timeout(3500);
+    for (let hop = 0; hop < 4; hop++) {
+      const vetted = vetUrl(url);
+      if (!vetted) break;
+      const res = await requestOnce(url, vetted.allowLoopback, "application/rdap+json, application/json", signal);
+      const status = res.statusCode ?? 0;
+      if (status >= 300 && status < 400 && res.headers.location) {
+        res.destroy();
+        url = new URL(res.headers.location, url);
+        continue;
+      }
+      if (status !== 200) {
+        res.destroy();
+        break;
+      }
+      const { body } = await readCapped(res, 256 * 1024, signal);
+      const data = JSON.parse(body.toString("utf8")) as { events?: { eventAction?: string; eventDate?: string }[] };
+      const at = data.events?.find((e) => e.eventAction === "registration")?.eventDate;
+      created = at ? Date.parse(at) || null : null;
+      break;
+    }
+  } catch {
+    created = null;
+  }
+  ageCache.set(site, { at: Date.now(), created });
+  if (ageCache.size > 5000) ageCache.delete(ageCache.keys().next().value as string);
+  return created;
+}
+
+async function safeBrowsing(urls: string[]): Promise<boolean> {
+  const key = process.env.PARLEY_SAFE_BROWSING_KEY;
+  if (!key) return false;
+  try {
+    const res = await fetch(`https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(3000),
+      body: JSON.stringify({
+        client: { clientId: "parley", clientVersion: "1.0" },
+        threatInfo: {
+          threatTypes: ["MALWARE", "SOCIAL_ENGINEERING", "UNWANTED_SOFTWARE", "POTENTIALLY_HARMFUL_APPLICATION"],
+          platformTypes: ["ANY_PLATFORM"],
+          threatEntryTypes: ["URL"],
+          threatEntries: urls.slice(0, 10).map((url) => ({ url })),
+        },
+      }),
+    });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { matches?: unknown[] };
+    return !!data.matches?.length;
+  } catch {
+    return false;
+  }
+}
+
+// Big, well-known sites a public list or a few reports must never mark as scams.
+function wellKnown(host: string): boolean {
+  if (BRANDS.some((b) => b.domains.some((d) => host === d || host.endsWith(`.${d}`)))) return true;
+  return /(?:^|\.)(?:google\.[a-z.]+|youtube\.com|wikipedia\.org|github\.com|x\.com|twitter\.com|linkedin\.com|reddit\.com|spotify\.com|zoom\.us|yahoo\.com|bing\.com|bbc\.co\.uk|bbc\.com|nytimes\.com|theguardian\.com|abc\.net\.au|ndtv\.com|thehindu\.com|timesofindia\.indiatimes\.com|stackoverflow\.com|medium\.com|gov\.au|gov\.in|nic\.in)$/.test(host);
+}
+
+const REPORTS_TO_WARN = 3;
+
+async function reportCount(site: string, viewer: string): Promise<{ count: number; mine: boolean }> {
+  try {
+    const rows = await all<{ reporter_id: string }>("SELECT reporter_id FROM link_reports WHERE site = ? AND at > ?", [site, Date.now() - 90 * 86_400_000]);
+    return { count: rows.length, mine: rows.some((r) => r.reporter_id === viewer) };
+  } catch {
+    return { count: 0, mine: false };
+  }
+}
+
+export async function reportLink(viewer: string, raw: string): Promise<boolean> {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+  const site = siteOf(url.hostname.toLowerCase());
+  await run("INSERT INTO link_reports (site, reporter_id, at) VALUES (?, ?, ?) ON CONFLICT (site, reporter_id) DO UPDATE SET at = EXCLUDED.at", [site, viewer, Date.now()]);
+  cache.clear();
+  return true;
+}
+
+// ----- The whole look -----
+
+function hostSignals(hops: string[]): Signal[] {
+  // Every address on the way is looked at; a finding about the same thing is counted once, at its strongest.
+  const best = new Map<string, Signal>();
+  for (const hop of hops) {
+    for (const s of addressSignals(hop)) {
+      const key = `${s.code}:${s.brand ?? ""}`;
+      const had = best.get(key);
+      if (!had || had.weight < s.weight) best.set(key, s);
+    }
+  }
+  return [...best.values()];
+}
+
+async function build(start: URL, lang: string): Promise<Omit<LinkView, "check"> & { check: LinkCheck }> {
+  void warmPhishList();
+  const landed = await land(start, lang);
+  const final = landed.final;
+  const host = final.hostname.toLowerCase();
+  const signals = hostSignals(landed.hops);
+  // A short link that turns out to lead somewhere ordinary is no longer a worry: where it leads is shown instead.
+  const startSite = siteOf(start.hostname.toLowerCase());
+  const finalSite = siteOf(host);
+  const shortIdx = signals.findIndex((s) => s.code === "short");
+  if (shortIdx >= 0 && !landed.failed && finalSite !== startSite) signals.splice(shortIdx, 1);
+  if (finalSite !== startSite) signals.push({ code: "leadsTo", weight: landed.hops.length > 4 ? 1 : 0, host: domainToUnicode(host).replace(/^www\./, "") || host });
+  if (start.protocol === "https:" && final.protocol === "http:") signals.push({ code: "insecure", weight: 2, host });
+  let kind: ViewKind = "error";
+  let read: Read | null = null;
+  const video = youtubeId(final) ?? youtubeId(start);
+  if (landed.download) {
+    kind = "file";
+    if (!signals.some((s) => s.code === "app")) signals.push({ code: "app", weight: 6, host: finalSite });
+  } else if (landed.html !== null && !landed.failed) {
+    read = readPage(landed.html, final);
+    signals.push(...read.signals);
+    kind = video ? "video" : read.kind;
+  } else if (!landed.failed && /^image\//.test(landed.type)) {
+    kind = "image";
+  } else if (!landed.failed && landed.status === 200) {
+    kind = "file";
+  }
+  const done: LinkCheck["done"] = ["address", "route"];
+  if (read) done.push("page");
+  // One finding of each kind, at its strongest (an insecure page found again on the page itself, with a password field).
+  const strongest = new Map<string, Signal>();
+  for (const s of signals) {
+    const key = `${s.code}:${s.brand ?? ""}`;
+    const had = strongest.get(key);
+    if (!had || had.weight < s.weight) strongest.set(key, s);
+  }
+  const check: LinkCheck = { level: "unknown", signals: [...strongest.values()], done, final: final.href, hops: landed.hops.map((h) => new URL(h).hostname) };
+  return {
+    url: final.href,
+    host: domainToUnicode(host).replace(/^www\./, "") || host,
+    kind,
+    title: read?.title ?? "",
+    site: read?.site ?? "",
+    byline: read?.byline ?? "",
+    published: read?.published ?? null,
+    excerpt: read?.excerpt ?? "",
+    image: kind === "image" ? imageAddress(final.href) : (read?.image ?? null),
+    lang: read?.lang ?? null,
+    dir: read?.dir ?? null,
+    minutes: read?.minutes ?? 0,
+    blocks: read?.blocks ?? null,
+    video,
+    check,
+  };
+}
+
+// The lists, the reports and the site's age, added to a look (each time: reports change, and the list may have loaded since).
+async function finish(view: Omit<LinkView, "check"> & { check: LinkCheck }, viewer: string): Promise<LinkView> {
+  const final = new URL(view.check.final);
+  const host = final.hostname.toLowerCase();
+  const site = siteOf(host);
+  const signals = view.check.signals.filter((s) => s.code !== "listed" && s.code !== "reported" && s.code !== "young");
+  const known = wellKnown(host);
+  const [created, listed, reports] = await Promise.all([
+    known || sharedHost(host) || /^\d/.test(host) ? Promise.resolve(null) : registered(site),
+    known ? Promise.resolve(false) : safeBrowsing([...new Set([view.check.final, ...view.check.hops.map((h) => `https://${h}/`)])]),
+    known ? Promise.resolve({ count: 0, mine: false }) : reportCount(site, viewer),
+  ]);
+  const onList = known ? false : view.check.hops.some((h) => onPhishList(h.toLowerCase(), siteOf(h.toLowerCase())) === true);
+  if (listed || onList) signals.push({ code: "listed", weight: 10, host: site });
+  if (reports.count >= REPORTS_TO_WARN || reports.mine) signals.push({ code: "reported", weight: reports.count >= REPORTS_TO_WARN ? 6 : 3, count: reports.count, host: site });
+  if (created) {
+    const days = Math.floor((Date.now() - created) / 86_400_000);
+    if (days >= 0 && days < 30) signals.push({ code: "young", weight: days < 7 ? 4 : 3, count: Math.max(1, days), host: site });
+  }
+  const done = [...view.check.done, "reports" as const];
+  signals.sort((a, b) => b.weight - a.weight);
+  const reached = done.includes("page") || view.kind === "image" || view.kind === "file";
+  return { ...view, check: { ...view.check, signals, done, level: verdictOf(signals, reached) } };
+}
+
+const inFlight = new Map<string, Promise<Omit<LinkView, "check"> & { check: LinkCheck }>>();
+
+// The safe view of a link and its check, for the person `viewer`. Null when the link isn't a web address Parley will fetch.
+export async function viewLink(viewer: string, raw: string, lang: string): Promise<LinkView | null> {
+  let start: URL;
+  try {
+    start = new URL(raw.trim());
+  } catch {
+    return null;
+  }
+  if (start.protocol !== "http:" && start.protocol !== "https:") return null;
+  const key = `${lang}|${start.href}`;
+  const kept = cache.get(key);
+  let base = kept && Date.now() - kept.at < CACHE_MS ? kept.view : null;
+  if (!base) {
+    // The address alone is always known; a link the guard won't fetch (a private address, an odd port) is shown with that.
+    if (!vetUrl(new URL(start.href))) {
+      const signals = addressSignals(start.href);
+      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
+    }
+    let pending = inFlight.get(key);
+    if (!pending) {
+      pending = build(start, lang).finally(() => inFlight.delete(key));
+      inFlight.set(key, pending);
+    }
+    base = await pending;
+    cache.set(key, { at: Date.now(), view: base });
+    if (cache.size > 300) cache.delete(cache.keys().next().value as string);
+  }
+  return finish(base, viewer);
+}

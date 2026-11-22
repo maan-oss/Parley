@@ -33,6 +33,7 @@ import { useServerHint } from "./viewport";
 import { useSelectBarUp } from "./select-bars";
 import { pushedOnPhone } from "./screen-push";
 import { AccountGlyph, OthersDot, useAccountsPress, useOtherAccounts } from "./accounts-store";
+import { LinkBrowserHost } from "./link-browser-host";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
@@ -228,6 +229,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {/* The bar is simply there when Parley opens (it rises in only when coming back from a chat or a selection). */}
         <AnimatePresence initial={false}>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
         {paletteSeen && <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />}
+        <LinkBrowserHost />
         <Toasts />
         <Bump />
         <CallAnnouncer pathname={pathname} />
