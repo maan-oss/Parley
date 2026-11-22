@@ -18,6 +18,7 @@ import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { newKey } from "@/lib/e2e/secret";
+import { warmLinkCard } from "@/lib/e2e/flow";
 import type { AlbumItem, Chat, Id, LiveDest, MediaQuality, Message, Meta, User } from "@/lib/types";
 import type { TypingKind } from "@/lib/protocol";
 import { quoteOf } from "@/lib/private-reply";
@@ -339,6 +340,13 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     taken.current = chat.draft;
     setText((current) => (current === previous ? chat.draft : current));
   }, [chat.draft]);
+  // A link typed or pasted has its card fetched while the rest is written, so Send doesn't wait on it (when previews are on,
+  // which the server checks).
+  useEffect(() => {
+    if (!text.includes("http")) return;
+    const id = window.setTimeout(() => warmLinkCard(text), 600);
+    return () => window.clearTimeout(id);
+  }, [text]);
   // One popover at a time over the box: emoji (with GIFs and stickers), or the attach menu.
   const [panel, setPanel] = useState<null | "emoji" | "attach">(null);
   // The attach menu opening is the moment to start finding where you are, so Location opens on a spot (location-sheet.tsx).
@@ -2209,7 +2217,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         />
       )}
       {guard.sheet}
-      <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
+      <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
       <DraftTranslateSheet
         open={sheet === "translate"}
         words={text.trim()}

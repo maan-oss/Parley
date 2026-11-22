@@ -78,6 +78,8 @@ export async function closeNativePage(dx: number): Promise<void> {
 // Follows a link the way a plain link does: in a new tab, or the phone's browser. Called from a tap, so the browser allows it.
 export function followLink(href: string): void {
   const a = document.createElement("a");
+  // Marked so Parley's own link catchers (link-open.ts, installLinkSheet) let it go where it says.
+  a.setAttribute("data-direct-link", "");
   a.href = href;
   a.target = "_blank";
   a.rel = "noopener noreferrer";
@@ -88,7 +90,7 @@ export function followLink(href: string): void {
 
 function webLinkOf(target: EventTarget | null): string | null {
   const a = target instanceof Element ? target.closest<HTMLAnchorElement>("a[href]") : null;
-  if (!a || a.hasAttribute("download")) return null;
+  if (!a || a.hasAttribute("download") || a.hasAttribute("data-direct-link")) return null;
   // A link preview is handled by its own click, which asks the sheet itself.
   if (a.closest("[data-link-preview]")) return null;
   let url: URL;

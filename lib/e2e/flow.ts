@@ -74,18 +74,45 @@ function mediaKeysFor(meta: Meta): Promise<Payload["media"]> {
 
 // The card for the first link in a text message, so the people it is sent to see it too. The server fetches the page for
 // the link alone. A card that takes longer than a few seconds is left out, so the message isn't held up by it.
-const PREVIEW_WAIT_MS = 4000;
+// The card is asked for as soon as a link is typed or pasted (warmLinkCard), so it is usually ready by the time Send is pressed.
+const PREVIEW_WAIT_MS = 5000;
+const cards = new Map<string, { at: number; card: Promise<LinkPreview | null> }>();
+
+function cardFor(url: string): Promise<LinkPreview | null> {
+  const kept = cards.get(url);
+  if (kept && Date.now() - kept.at < 10 * 60_000) return kept.card;
+  const card = linkPreviewFor(url).catch(() => null);
+  cards.set(url, { at: Date.now(), card });
+  // A link that had no card can be asked again next time.
+  void card.then((c) => {
+    if (!c) cards.delete(url);
+  });
+  if (cards.size > 50) cards.delete(cards.keys().next().value as string);
+  return card;
+}
+
+// An invite link carries its key after # (lib/e2e/group.ts). The server must not fetch that address, so no card is made for it.
+const cardLink = (body: string) => {
+  const url = firstLink(body);
+  return url && !/\/join\/[^#\s]+#/.test(url) ? url : null;
+};
+
+// Starts on the card for the first link in words being written, so the message doesn't wait for it when it's sent.
+export function warmLinkCard(body: string): void {
+  const url = cardLink(body);
+  if (url) void cardFor(url);
+}
+
 async function previewCard(kind: string, body: string): Promise<LinkPreview | null> {
   if (kind !== "text") return null;
-  const url = firstLink(body);
-  // An invite link carries its key after # (lib/e2e/group.ts). The server must not fetch that address, so no card is made for it.
-  if (!url || /\/join\/[^#\s]+#/.test(url)) return null;
+  const url = cardLink(body);
+  if (!url) return null;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<null>((resolve) => {
     timer = setTimeout(() => resolve(null), PREVIEW_WAIT_MS);
   });
   try {
-    return await Promise.race([linkPreviewFor(url).catch(() => null), late]);
+    return await Promise.race([cardFor(url), late]);
   } finally {
     clearTimeout(timer);
   }

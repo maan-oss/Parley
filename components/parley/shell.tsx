@@ -1044,10 +1044,10 @@ export function Column({ children }: { children: ReactNode }) {
 }
 
 // A page that lays itself out across a computer's window (grids of cards rather than one phone-wide column): a phone's column
-// below `split`, and up to a wide desk above it.
+// below `split`, and up to a wide desk above it, in the middle of the window, so a page that is one column (Connect, with
+// nothing in it yet) doesn't hug the window's start edge and leave the rest of it empty.
 export function Wide({ children }: { children: ReactNode }) {
-  // From `split` up it sits at the start of the window, as every tab's list does, so a tab's title is where the others' are.
-  return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:mx-0 split:max-w-[992px]">{children}</div>;
+  return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:max-w-[992px]">{children}</div>;
 }
 
 // Where a page sits, on a computer: the place it was opened from, as a link, before its own title ("Updates › Archive"). A phone

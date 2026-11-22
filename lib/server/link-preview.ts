@@ -21,6 +21,8 @@ import type { LinkPreview } from "../types";
 // a day per address, so a popular link is fetched once.
 
 const TIMEOUT_MS = 5000;
+const PREVIEW_UA = "Mozilla/5.0 (compatible; ParleyLinkPreview/1.0; like facebookexternalhit/1.1 and Twitterbot/1.0)";
+const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 const PAGE_MAX_BYTES = 512 * 1024;
 const IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 const MAX_REDIRECTS = 4;
@@ -182,7 +184,9 @@ export function requestOnce(url: URL, allowLoopback: boolean, accept: string, si
         signal,
         timeout: TIMEOUT_MS,
         headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; ParleyLinkPreview/1.0)",
+          // Named like the link-preview fetchers sites already know, so they send the page with its card (title, words,
+          // picture) rather than a check for bots.
+          "User-Agent": PREVIEW_UA,
           Accept: accept,
           "Accept-Encoding": "gzip, deflate, br",
           "Accept-Language": "en",
@@ -235,7 +239,7 @@ export function readCapped(res: http.IncomingMessage, max: number, signal: Abort
 }
 
 // GETs a link, following redirects (each hop checked again), and reads the body if its type is accepted.
-export async function guardedGet(start: string, accept: string, acceptType: (type: string) => boolean, max: number, signal: AbortSignal): Promise<Fetched | null> {
+export async function guardedGet(start: string, accept: string, acceptType: (type: string) => boolean, max: number, signal: AbortSignal, extra: Record<string, string> = {}): Promise<Fetched | null> {
   let url: URL;
   try {
     url = new URL(start);
@@ -246,7 +250,7 @@ export async function guardedGet(start: string, accept: string, acceptType: (typ
     const vetted = vetUrl(url);
     if (!vetted) return null;
     url.hash = "";
-    const res = await requestOnce(url, vetted.allowLoopback, accept, signal);
+    const res = await requestOnce(url, vetted.allowLoopback, accept, signal, extra);
     const status = res.statusCode ?? 0;
     if (status >= 300 && status < 400 && res.headers.location) {
       res.destroy();
@@ -406,10 +410,17 @@ async function fetchImage(url: string, signal: AbortSignal): Promise<{ src: stri
 async function buildPreview(url: string): Promise<LinkPreview | null> {
   const signal = AbortSignal.timeout(TIMEOUT_MS * 2);
   try {
-    const page = await guardedGet(url, "text/html,application/xhtml+xml;q=0.9", (t) => t === "text/html" || t === "application/xhtml+xml", PAGE_MAX_BYTES, signal);
-    if (!page) return null;
-    const info = readPage(decodeHtml(page.body, page.charset), page.url);
-    if (!info) return null;
+    const html = (t: string) => t === "text/html" || t === "application/xhtml+xml";
+    let page = await guardedGet(url, "text/html,application/xhtml+xml;q=0.9", html, PAGE_MAX_BYTES, signal).catch(() => null);
+    // A bot check's page ("Just a moment…") is not the site's: it makes no card.
+    const walled = (i: PageInfo | null) => (i && /^(?:just a moment|attention required|access denied|security check|are you a robot|verify(?:ing)? you are|please verify|one more step|pardon our interruption|request blocked|captcha)/i.test(i.title) ? null : i);
+    let info = page ? walled(readPage(decodeHtml(page.body, page.charset), page.url)) : null;
+    // A site that turned the preview fetcher away, or sent it nothing to show, is asked again as a browser asks.
+    if (!info) {
+      page = await guardedGet(url, "text/html,application/xhtml+xml,*/*;q=0.8", html, PAGE_MAX_BYTES, signal, { "User-Agent": BROWSER_UA, "Upgrade-Insecure-Requests": "1" }).catch(() => null);
+      info = page ? walled(readPage(decodeHtml(page.body, page.charset), page.url)) : null;
+    }
+    if (!page || !info) return null;
     const preview: LinkPreview = { url, title: info.title, site: info.site };
     if (info.description) preview.description = info.description;
     if (info.image) {
@@ -429,7 +440,8 @@ const inflight: Map<string, Promise<LinkPreview | null>> = ((globalThis as Infli
 
 async function previewFor(url: string): Promise<LinkPreview | null> {
   const cached = await one<{ data: string; fetched_at: number }>("SELECT data, fetched_at FROM link_previews WHERE url = ?", [url]);
-  if (cached && Date.now() - cached.fetched_at < CACHE_MS) {
+  // A card is kept a day; a link that had none is tried again after a while (the site may have been down).
+  if (cached && Date.now() - cached.fetched_at < (cached.data === "null" ? 20 * 60_000 : CACHE_MS)) {
     try {
       const value = JSON.parse(cached.data) as LinkPreview | null;
       // The same card for another message: the link as written in this one.

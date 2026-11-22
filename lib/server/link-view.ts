@@ -99,7 +99,30 @@ export async function fetchImageThrough(src: string): Promise<{ mime: string; by
 
 // ----- Following the link -----
 
-type Landed = { final: URL; hops: string[]; status: number; type: string; html: string | null; download: boolean; failed: boolean };
+type Landed = { final: URL; hops: string[]; status: number; type: string; html: string | null; download: boolean; failed: boolean; framable: boolean; walled: boolean };
+
+// Whether the site lets its page be shown inside another one (Parley's), by its X-Frame-Options and Content-Security-Policy
+// frame-ancestors. A policy names the pages that may hold it; only one open to any page lets Parley's in. A site that says
+// nothing can be held, as a browser would.
+function framable(xfo: string | string[] | undefined, csp: string | string[] | undefined): boolean {
+  const policies = (Array.isArray(csp) ? csp : csp ? [csp] : []).flatMap((v) => v.split(","));
+  const ancestors = policies.map((p) => /(?:^|;)\s*frame-ancestors\s+([^;]*)/i.exec(p)?.[1]?.trim().toLowerCase()).filter((v): v is string => v !== undefined);
+  // frame-ancestors, when given, is what the browser goes by; X-Frame-Options is then ignored.
+  if (ancestors.length) return ancestors.every((list) => list.split(/\s+/).some((src) => src === "*" || src === "https:" || src === "http:"));
+  const x = (Array.isArray(xfo) ? xfo.join(",") : (xfo ?? "")).trim().toLowerCase();
+  return !x || x === "allowall";
+}
+
+// A page that isn't the website's but a check of who is asking (a bot check, a captcha, "access denied"): shown as the page,
+// it would be the wrong page. The site is then opened in the browser, where the person passes the check as usual.
+function walledPage(status: number, headers: Record<string, string | string[] | undefined>, html: string): boolean {
+  if (headers["cf-mitigated"]) return true;
+  const head = html.slice(0, 60000);
+  const title = /<title[^>]*>([^<]{0,200})/i.exec(head)?.[1]?.trim().toLowerCase() ?? "";
+  if (/^(?:just a moment|attention required|access denied|security check|are you a robot|verify(?:ing)? you are (?:a )?human|please verify|one more step|pardon our interruption|request blocked|captcha)/.test(title)) return true;
+  if (/challenge-platform|cf-browser-verification|captcha-delivery\.com|_incapsula_resource|px-captcha|perimeterx|geo\.captcha-delivery|hcaptcha\.com\/1\/api|recaptcha\/api\.js\?render/.test(head.toLowerCase()) && (status === 403 || status === 429 || status === 503 || head.length < 20000)) return true;
+  return false;
+}
 
 const APP_TYPES = /^application\/(?:vnd\.android\.package-archive|x-msdownload|x-msdos-program|x-dosexec|x-msi|x-ms-installer|java-archive|x-java-archive|x-apple-diskimage|x-sh|x-bat|hta)$/;
 
@@ -128,13 +151,13 @@ async function land(start: URL, lang: string, ua: string): Promise<Landed> {
   let soft = 0;
   for (let hop = 0; hop < MAX_HOPS; hop++) {
     const vetted = vetUrl(url);
-    if (!vetted) return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
+    if (!vetted) return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true, framable: false, walled: false };
     url.hash = "";
     let res;
     try {
       res = await requestOnce(url, vetted.allowLoopback, "text/html,application/xhtml+xml,*/*;q=0.8", signal, { "User-Agent": ua, "Accept-Language": `${lang},en;q=0.7`, "Upgrade-Insecure-Requests": "1" });
     } catch {
-      return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
+      return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true, framable: false, walled: false };
     }
     const status = res.statusCode ?? 0;
     if (status >= 300 && status < 400 && res.headers.location) {
@@ -142,7 +165,7 @@ async function land(start: URL, lang: string, ua: string): Promise<Landed> {
       try {
         url = new URL(res.headers.location, url);
       } catch {
-        return { final: url, hops, status, type: "", html: null, download: false, failed: true };
+        return { final: url, hops, status, type: "", html: null, download: false, failed: true, framable: false, walled: false };
       }
       hops.push(url.href);
       continue;
@@ -153,7 +176,7 @@ async function land(start: URL, lang: string, ua: string): Promise<Landed> {
     const download = APP_TYPES.test(type) || /\.(?:apk|apks|xapk|exe|scr|msi|bat|cmd|jar|vbs|ps1|hta|dmg|pkg)$/i.test(named) || (/attachment/i.test(disposition) && !type.includes("html"));
     if (download || !(type.includes("html") || type === "" || type === "text/plain")) {
       res.destroy();
-      return { final: url, hops, status, type, html: null, download, failed: status >= 400 };
+      return { final: url, hops, status, type, html: null, download, failed: status >= 400, framable: false, walled: false };
     }
     const charset = /charset=["']?([\w.:-]+)/i.exec(String(res.headers["content-type"] ?? ""))?.[1] ?? null;
     const { body } = await readCapped(res, PAGE_MAX, signal).catch(() => ({ body: Buffer.alloc(0), truncated: true }));
@@ -165,9 +188,10 @@ async function land(start: URL, lang: string, ua: string): Promise<Landed> {
       hops.push(url.href);
       continue;
     }
-    return { final: url, hops, status, type: type || "text/html", html, download: false, failed: status >= 400 };
+    const walled = walledPage(status, res.headers, html);
+    return { final: url, hops, status, type: type || "text/html", html, download: false, failed: status >= 400 && !walled, framable: !walled && framable(res.headers["x-frame-options"], res.headers["content-security-policy"]), walled };
   }
-  return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
+  return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true, framable: false, walled: false };
 }
 
 // ----- Looking at the page -----
@@ -346,7 +370,9 @@ function textOf(nodes: ReaderNode[]): string {
 
 type Read = Omit<LinkView, "check" | "url" | "host" | "frame"> & { signals: Signal[] };
 
-function readPage(html: string, url: URL): Read {
+// What the page says about itself, and the findings on it. With `reader`, also its words for Parley's reading view (only
+// needed when the page can't be shown as the website draws it).
+function readPage(html: string, url: URL, reader: boolean): Read {
   const { document } = parseHTML(html);
   const doc = document as unknown as Document;
   const signals = pageSignals(doc, html, url);
@@ -365,7 +391,8 @@ function readPage(html: string, url: URL): Read {
   }
   const lang = (doc.documentElement?.getAttribute("lang") ?? "").slice(0, 16) || null;
   const published = meta(doc, "article:published_time", "og:published_time", "date", "pubdate") || null;
-  const base: Read = { kind: "page", title, site, byline: "", published, excerpt, image, lang, dir: null, minutes: 0, blocks: null, video: null, signals };
+  const base: Read = { kind: "page", title, site, byline: "", published, excerpt, image, lang, dir: null, minutes: 0, blocks: null, video: null, live: false, signals };
+  if (!reader) return base;
   let article: ReturnType<Readability<string>["parse"]> = null;
   try {
     article = new Readability(doc, { charThreshold: 400, maxElemsToParse: 30000, keepClasses: false }).parse();
@@ -502,6 +529,17 @@ const FRAME_SCRIPT = `(() => {
     if (button && button.closest("form")) { e.preventDefault(); post({ parley: "form" }); }
   }, true);
   addEventListener("submit", (e) => { e.preventDefault(); post({ parley: "form" }); }, true);
+  // A link the pointer rests on, or presses, is fetched ahead by the Parley browser, so it opens at once.
+  let rest = 0;
+  const warm = (e, wait) => {
+    clearTimeout(rest);
+    const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+    const href = a && typeof a.href === "string" ? a.href : "";
+    if (!/^https?:/i.test(href) || href.split("#")[0] === page) return;
+    rest = setTimeout(() => post({ parley: "warm", href }), wait);
+  };
+  addEventListener("pointerover", (e) => warm(e, 140), { passive: true });
+  addEventListener("pointerdown", (e) => warm(e, 0), { passive: true, capture: true });
 })();`;
 
 const STRIP_TAGS = "script, iframe, frame, frameset, object, embed, applet, portal, base, meta[http-equiv], link[rel~=preload], link[rel~=modulepreload], link[rel~=prefetch], link[rel~=prerender], link[rel~=manifest], link[rel~=serviceworker], link[rel~=import]";
@@ -676,13 +714,20 @@ async function build(start: URL, lang: string, ua: string): Promise<Omit<LinkVie
   let kind: ViewKind = "error";
   let read: Read | null = null;
   let frame: string | null = null;
+  let live = false;
   const video = youtubeId(final) ?? youtubeId(start);
   if (landed.download) {
     kind = "file";
     if (!signals.some((s) => s.code === "app")) signals.push({ code: "app", weight: 6, host: finalSite });
+  } else if (landed.walled) {
+    // The site asked who is there instead of sending its page: nothing of that check page is shown or judged.
+    kind = "page";
   } else if (landed.html !== null && !landed.failed) {
-    frame = snapshot(landed.html, final);
-    read = readPage(landed.html, final);
+    // A site that lets itself be held is shown live, as itself, in the Parley browser; one that doesn't, as Parley's copy of
+    // it, or in Parley's reading view when the page is only a shell its code would fill.
+    live = landed.framable && !video;
+    if (!live) frame = snapshot(landed.html, final);
+    read = readPage(landed.html, final, !live && !frame);
     signals.push(...read.signals);
     kind = video ? "video" : read.kind;
   } else if (!landed.failed && /^image\//.test(landed.type)) {
@@ -716,6 +761,7 @@ async function build(start: URL, lang: string, ua: string): Promise<Omit<LinkVie
     blocks: read?.blocks ?? null,
     video,
     frame,
+    live,
     check,
   };
 }
@@ -766,7 +812,7 @@ export async function viewLink(viewer: string, raw: string, lang: string, agent:
     // The address alone is always known; a link the guard won't fetch (a private address, an odd port) is shown with that.
     if (!vetUrl(new URL(start.href))) {
       const signals = addressSignals(start.href);
-      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, frame: null, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
+      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, frame: null, live: false, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
     }
     let pending = inFlight.get(key);
     if (!pending) {

@@ -1,14 +1,13 @@
-import { ImportedChatScreen } from "@/components/parley/imports";
+import { ImportedChatFromAddress } from "@/components/parley/imports";
 import { Column } from "@/components/parley/shell";
 
-export const instant = false;
-
-// One imported chat, read as it was in its export.
-export default async function ImportedChatPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params;
+// One imported chat, read as it was in its export. It is drawn from the address on this device (the chat is kept here, not on
+// the server), so it opens in place without waiting on a page from the server; on a computer the chats layout draws it beside
+// the list (ChatsFrame).
+export default function ImportedChatPage() {
   return (
     <Column>
-      <ImportedChatScreen id={decodeURIComponent(id)} />
+      <ImportedChatFromAddress />
     </Column>
   );
 }

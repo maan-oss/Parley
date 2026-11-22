@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { FileText, FileUp, FileX, ImageOff, Lock, Trash2 } from "lucide-react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import * as motion from "motion/react-m";
+import { FileText, FileUp, FileX, ImageOff, Lock, MoreHorizontal, Trash2 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
+import { hueFor } from "@/lib/hues";
 import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type ImportSource, type StoredMessage } from "@/lib/import/store";
 import { clearImportedMedia, removeImportedChat } from "@/lib/import/vault";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
-import { BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SUB_HEADER, SUB_TITLE } from "./ui";
+import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, SUB_HEADER, SUB_TITLE, usePrefersReducedMotion } from "./ui";
+import { Tail } from "./bubble-tail";
+import { useChatLook } from "./chat-look";
 import { ScrollPage } from "./shell";
 import { ImportPanel, useChatImport } from "./import-chats";
 import { ContactsFilePanel } from "./contacts-file";
@@ -20,8 +24,43 @@ import { goBack } from "./app-nav";
 
 const SOURCE: Record<ImportSource, string> = { whatsapp: "WhatsApp", telegram: "Telegram", messenger: "Messenger", instagram: "Instagram", imessage: "iMessage" };
 
-function back(router: ReturnType<typeof useRouter>, parent = "/imports") {
+function back(router: ReturnType<typeof useRouter>, parent: string | string[] = "/imports") {
   goBack(router, parent);
+}
+
+// An imported chat as last read: its details and messages, kept while the app is open so it opens again at once, and read
+// ahead when its row is pointed at or touched.
+type Opened = { chat: ChatDetails | null; messages: StoredMessage[] };
+const opened = new Map<string, Opened>();
+const reading = new Map<string, Promise<Opened>>();
+
+function readChat(id: string): Promise<Opened> {
+  const running = reading.get(id);
+  if (running) return running;
+  const job = Promise.all([chatDetails(id), loadMessages(id)])
+    .then(([chat, messages]) => {
+      const got = { chat: chat ?? null, messages };
+      opened.set(id, got);
+      // A few chats are kept, the last opened.
+      while (opened.size > 4) opened.delete(opened.keys().next().value as string);
+      return got;
+    })
+    .finally(() => reading.delete(id));
+  reading.set(id, job);
+  return job;
+}
+
+// The last thing said in a chat, for its row: a person's own words, or the name of a file.
+type Last = { from: string; text: string; media: boolean };
+const lastLines = new Map<string, Last | null>();
+function lastOf(messages: StoredMessage[]): Last | null {
+  for (let i = messages.length - 1; i >= 0; i--) {
+    const m = messages[i];
+    if (m.kind === "system") continue;
+    const text = (m.text ?? "").replace(/\s+/g, " ").trim();
+    if (text || m.kind === "media") return { from: m.from, text: text || m.media || "", media: m.kind === "media" && !text };
+  }
+  return null;
 }
 
 export function ImportsScreen() {
@@ -72,9 +111,23 @@ export function ImportsScreen() {
     if (flow.phase === "done") dropShared();
   }, [flow.phase]);
 
+  // The last line of each chat, read after the list is drawn, a chat at a time.
+  const [lasts, setLasts] = useState<Record<string, Last | null>>(() => Object.fromEntries(lastLines));
   const refresh = () =>
     listChats()
-      .then((all) => setChats([...all].sort((a, b) => b.importedAt - a.importedAt)))
+      .then((all) => {
+        const sorted = [...all].sort((a, b) => b.lastAt - a.lastAt);
+        setChats(sorted);
+        void (async () => {
+          for (const c of sorted.slice(0, 40)) {
+            const kept = opened.get(c.id);
+            const msgs = kept ? kept.messages : await loadMessages(c.id).catch(() => []);
+            const last = lastOf(msgs);
+            lastLines.set(c.id, last);
+            setLasts((was) => (was[c.id] === last ? was : { ...was, [c.id]: last }));
+          }
+        })();
+      })
       .catch(() => setChats([]));
 
   useEffect(() => {
@@ -89,7 +142,8 @@ export function ImportsScreen() {
   return (
     <>
       <header className={SUB_HEADER}>
-        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => back(router, "/settings/storage")} />
+        {/* Opened from Settings' storage or from the chats' menu: back goes to whichever it was, and to the chats otherwise. */}
+        <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => back(router, ["/settings/storage", "/settings", "/chats"])} />
         <div className="min-w-0 flex-1">
           <h1 className={SUB_TITLE}>{t("settings.import.title")}</h1>
         </div>
@@ -107,16 +161,9 @@ export function ImportsScreen() {
                 {t("settings.import.syncing")}
               </p>
             )}
-          <Group>
+          <Group className="px-4 md:px-6">
             {chats.map((c) => (
-              <Row
-                key={c.id}
-                icon={FileText}
-                title={c.title}
-                subtitle={[t("settings.import.count", { count: c.messageCount }), SOURCE[c.source]].join(" · ")}
-                href={`/imports/${encodeURIComponent(c.id)}`}
-                active={!!openId && decodeURIComponent(openId) === c.id}
-              />
+              <ImportedRow key={c.id} chat={c} last={lasts[c.id]} active={!!openId && decodeURIComponent(openId) === c.id} />
             ))}
           </Group>
           </>
@@ -141,39 +188,122 @@ export function ImportsScreen() {
   );
 }
 
+// A chat in the list, as a chat row: its picture (the initials of its name), its name, its last line and when that was.
+function ImportedRow({ chat, last, active }: { chat: ChatDetails; last: Last | null | undefined; active: boolean }) {
+  const t = useT();
+  const { format: f } = useI18n();
+  const who = last && chat.senders.length > 1 && last.from ? (chat.me !== "" && last.from === chat.me ? t("common.you") : last.from.split(/\s+/)[0]) : "";
+  const line = last ? (who ? `${who}: ${last.text}` : last.text) : "";
+  const warm = () => void readChat(chat.id).catch(() => undefined);
+  return (
+    <div onPointerEnter={warm} onTouchStart={warm} onFocus={warm}>
+      <Row
+        leading={<Avatar name={chat.title} hue={hueFor(chat.title)} size={48} lead />}
+        title={<span dir="auto">{chat.title}</span>}
+        subtitle={
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="shrink-0 rounded-full bg-foreground/[0.06] px-1.5 py-px text-[11px] font-semibold text-foreground/60">{SOURCE[chat.source]}</span>
+            <span dir="auto" className="min-w-0 truncate">
+              {line || t("settings.import.count", { count: chat.messageCount })}
+            </span>
+          </span>
+        }
+        subtitleLines={2}
+        value={<span className="text-[12.5px]">{f.listTime(chat.lastAt)}</span>}
+        href={`/imports/${encodeURIComponent(chat.id)}`}
+        active={active}
+        chevron={false}
+      />
+    </div>
+  );
+}
+
+// The imported chat the address names (/imports/<id>), drawn from the address alone, so it opens in place.
+export function ImportedChatFromAddress() {
+  const id = /^\/imports\/([^/]+)/.exec(usePathname())?.[1];
+  return id ? <ImportedChatScreen key={id} id={decodeURIComponent(id)} /> : null;
+}
+
+// A long chat is drawn from its end, a few hundred messages at a time: more come in above as it is scrolled up.
+const STEP = 300;
+
 export function ImportedChatScreen({ id }: { id: string }) {
   const router = useRouter();
   const t = useT();
+  const reduce = usePrefersReducedMotion();
+  const kept = opened.get(id);
   // undefined while loading, null when there is no such chat on this device.
-  const [chat, setChat] = useState<ChatDetails | null | undefined>(undefined);
-  const [messages, setMessages] = useState<StoredMessage[]>([]);
+  const [chat, setChat] = useState<ChatDetails | null | undefined>(kept ? kept.chat : undefined);
+  const [messages, setMessages] = useState<StoredMessage[]>(kept?.messages ?? []);
   const [asking, setAsking] = useState(false);
   const [removing, setRemoving] = useState(false);
   const [askingClear, setAskingClear] = useState(false);
   const [clearing, setClearing] = useState(false);
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  const [count, setCount] = useState(STEP);
+  // The spinner shows only for a chat that takes a moment to read, so a quick one doesn't flash it.
+  const [slow, setSlow] = useState(false);
+  const look = useChatLook(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const top = useRef<HTMLLIElement>(null);
+  const placed = useRef(false);
+  const grown = useRef<number | null>(null);
 
   // Reads the chat and its messages again: when they change here, and when the vault brings a change from another device.
   useEffect(() => {
     let alive = true;
     const read = () =>
-      Promise.all([chatDetails(id), loadMessages(id)])
-        .then(([details, msgs]) => {
+      readChat(id)
+        .then((got) => {
           if (!alive) return;
-          setChat(details ?? null);
-          setMessages(msgs);
+          setChat(got.chat);
+          setMessages(got.messages);
         })
         .catch(() => {
           if (alive) setChat(null);
         });
     void read();
     const off = subscribeImports(() => {
+      opened.delete(id);
       void read();
     });
+    const wait = window.setTimeout(() => alive && setSlow(true), 300);
     return () => {
       alive = false;
+      window.clearTimeout(wait);
       off();
     };
   }, [id]);
+
+  // A chat opens at its end, where its last messages are, as a chat does.
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el || !chat || placed.current) return;
+    placed.current = true;
+    el.scrollTop = el.scrollHeight;
+  }, [chat, messages]);
+  // Earlier messages drawn in above keep the ones on screen where they were.
+  useLayoutEffect(() => {
+    const el = scroller.current;
+    if (!el || grown.current === null) return;
+    el.scrollTop += el.scrollHeight - grown.current;
+    grown.current = null;
+  }, [count]);
+  useEffect(() => {
+    const el = top.current;
+    const root = scroller.current;
+    if (!el || !root || count >= messages.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        grown.current = root.scrollHeight;
+        setCount((n) => n + STEP);
+      },
+      { root, rootMargin: "600px 0px 0px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [count, messages.length, chat]);
 
   // Removes the chat's files from this device and from the account's other devices, and keeps its messages.
   const clearMedia = async () => {
@@ -189,6 +319,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
     setRemoving(true);
     try {
       await removeImportedChat(id);
+      opened.delete(id);
       router.replace("/imports");
     } catch {
       setRemoving(false);
@@ -196,128 +327,184 @@ export function ImportedChatScreen({ id }: { id: string }) {
     }
   };
 
+  const hasMedia = messages.some((m) => m.mediaKey || m.vault);
+  const shown = messages.length > count ? messages.slice(messages.length - count) : messages;
+  const offset = messages.length - shown.length;
+  // The messages a day at a time, so each day's date stays at the top while its messages pass under it.
+  const days: { at: number; from: number; to: number }[] = [];
+  shown.forEach((m, i) => {
+    const day = days[days.length - 1];
+    if (!day || new Date(shown[day.from].at).toDateString() !== new Date(m.at).toDateString()) days.push({ at: m.at, from: i, to: i + 1 });
+    else day.to = i + 1;
+  });
+
   return (
-    <>
+    <motion.div
+      className="flex min-h-0 min-w-0 flex-1 flex-col"
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+    >
       <header className={SUB_HEADER}>
         {/* Beside its list on a computer, the list is the way back. */}
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="split:hidden" onClick={() => back(router)} />
-        <div className="min-w-0 flex-1">
-          <h1 dir="auto" className={SUB_TITLE}>
+        {chat && <Avatar name={chat.title} hue={hueFor(chat.title)} size={38} className="ms-0.5 split:ms-1" />}
+        <div className="min-w-0 flex-1 ps-1">
+          <h1 dir="auto" className={cn(SUB_TITLE, "text-[17px]")}>
             {chat ? chat.title : t("settings.import.title")}
           </h1>
           {chat && (
-            <p className="truncate text-[13px] text-muted-foreground tabular-nums">
-              {[t("settings.import.count", { count: chat.messageCount }), SOURCE[chat.source]].join(" · ")}
+            <p className="truncate text-[12.5px] text-muted-foreground tabular-nums">
+              {[SOURCE[chat.source], t("settings.import.count", { count: chat.messageCount })].join(" · ")}
             </p>
           )}
         </div>
-      </header>
-      <ScrollPage>
-        {chat === undefined && <Loading className="py-12" />}
-        {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} />}
         {chat && (
-          <>
-            <p className="mx-5 mb-4 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground md:mx-4">
-              <Lock size={14} className="mt-0.5 shrink-0" aria-hidden />
-              {t("settings.import.viewer.note")}
-            </p>
-            <ul role="list" className="flex flex-col px-4 md:px-6">
-              {messages.map((m, i) => (
-                <ImportedLine key={`${i}`} m={m} chat={chat} prev={messages[i - 1]} />
-              ))}
-            </ul>
-            <div className="px-4 pt-10 md:px-6">
-              <Group>
-                {messages.some((m) => m.mediaKey || m.vault) && (
-                  <Row icon={ImageOff} title={t("settings.import.media.clear")} chevron={false} onClick={() => setAskingClear(true)} />
-                )}
-                <Row icon={Trash2} title={t("settings.import.remove")} danger chevron={false} onClick={() => setAsking(true)} />
-              </Group>
-            </div>
-            <Sheet open={askingClear} onClose={() => setAskingClear(false)} title={t("settings.import.media.clearTitle")}>
-              <div className="flex flex-col gap-4 px-5 pb-6">
-                <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.media.clearText")}</p>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Button variant="glass" onClick={() => setAskingClear(false)}>
-                    {t("common.cancel")}
-                  </Button>
-                  <Button variant="destructive" onClick={() => void clearMedia()} disabled={clearing}>
-                    {t("settings.import.media.clearConfirm")}
-                  </Button>
-                </div>
-              </div>
-            </Sheet>
-            <Sheet open={asking} onClose={() => setAsking(false)} title={t("settings.import.remove.title")}>
-              <div className="flex flex-col gap-4 px-5 pb-6">
-                <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.remove.text")}</p>
-                <div className="grid grid-cols-2 gap-2.5">
-                  <Button variant="glass" onClick={() => setAsking(false)}>
-                    {t("common.cancel")}
-                  </Button>
-                  <Button variant="destructive" onClick={() => void remove()} disabled={removing}>
-                    {t("settings.import.remove.confirm")}
-                  </Button>
-                </div>
-              </div>
-            </Sheet>
-          </>
+          <IconButton
+            tone="ghost"
+            icon={MoreHorizontal}
+            label={t("common.more")}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setMenu({ x: document.documentElement.dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+            }}
+          />
         )}
-      </ScrollPage>
-    </>
+      </header>
+      <div {...look.scope} className="relative flex min-h-0 flex-1 flex-col">
+        <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: look.wallpaper }} />
+        <div ref={scroller} data-scroll-page className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          {chat === undefined && slow && <Loading className="py-12" />}
+          {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} />}
+          {chat && (
+            <ol role="list" className="mx-auto flex w-full max-w-[860px] flex-col px-3 pt-3 pb-8 md:px-6">
+              <li ref={top} className="flex justify-center pb-3">
+                <p className="glass flex max-w-[min(92%,420px)] items-start gap-2 rounded-[14px] px-3 py-2 text-[12.5px] leading-snug text-muted-foreground">
+                  <Lock size={13} className="mt-[2px] shrink-0" aria-hidden />
+                  {t("settings.import.viewer.note")}
+                </p>
+              </li>
+              {days.map((day) => (
+                <li key={`${day.at}-${offset + day.from}`}>
+                  <section>
+                    <div className="sticky top-2 z-10 flex justify-center py-2">
+                      <DayPill at={day.at} />
+                    </div>
+                    <ol role="list">
+                      {shown.slice(day.from, day.to).map((m, i) => {
+                        const at = day.from + i;
+                        return <ImportedLine key={offset + at} m={m} chat={chat} prev={at > day.from ? shown[at - 1] : undefined} next={at + 1 < day.to ? shown[at + 1] : undefined} />;
+                      })}
+                    </ol>
+                  </section>
+                </li>
+              ))}
+            </ol>
+          )}
+        </div>
+      </div>
+      <ActionMenu
+        open={!!menu}
+        onClose={() => setMenu(null)}
+        anchor={menu}
+        items={[
+          ...(hasMedia ? [{ key: "media", label: t("settings.import.media.clear"), icon: ImageOff, onSelect: () => setAskingClear(true) }] : []),
+          { key: "remove", label: t("settings.import.remove"), icon: Trash2, danger: true, onSelect: () => setAsking(true) },
+        ]}
+      />
+      <Sheet open={askingClear} onClose={() => setAskingClear(false)} title={t("settings.import.media.clearTitle")}>
+        <div className="flex flex-col gap-4 px-5 pb-6">
+          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.media.clearText")}</p>
+          <SheetActions>
+            <Button variant="glass" onClick={() => setAskingClear(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button variant="destructive" onClick={() => void clearMedia()} disabled={clearing}>
+              {t("settings.import.media.clearConfirm")}
+            </Button>
+          </SheetActions>
+        </div>
+      </Sheet>
+      <Sheet open={asking} onClose={() => setAsking(false)} title={t("settings.import.remove.title")}>
+        <div className="flex flex-col gap-4 px-5 pb-6">
+          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("settings.import.remove.text")}</p>
+          <SheetActions>
+            <Button variant="glass" onClick={() => setAsking(false)}>
+              {t("common.cancel")}
+            </Button>
+            <Button variant="destructive" onClick={() => void remove()} disabled={removing}>
+              {t("settings.import.remove.confirm")}
+            </Button>
+          </SheetActions>
+        </div>
+      </Sheet>
+    </motion.div>
   );
 }
 
-// One line of the chat: a day divider when the day changes, a note from WhatsApp or Telegram, or a message
-// bubble. A message from the person who imported it sits on the right, as in Parley's own chats.
-function ImportedLine({ m, chat, prev }: { m: StoredMessage; chat: ChatDetails; prev: StoredMessage | undefined }) {
+function DayPill({ at }: { at: number }) {
   const { format: f } = useI18n();
-  const dayBreak = !prev || new Date(prev.at).toDateString() !== new Date(m.at).toDateString();
-  const divider = dayBreak ? (
-    <li className="flex justify-center pt-4 pb-2">
-      <span className="glass rounded-full px-3 py-1 text-[12px] font-medium text-muted-foreground">{f.dayLabel(m.at)}</span>
-    </li>
-  ) : null;
+  return <span className="glass rounded-full px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_2px_8px_-4px_rgb(0_0_0/0.25)]">{f.dayLabel(at)}</span>;
+}
 
+// Messages from one person a few minutes apart sit together, as in Parley's own chats: the first of the run has the tail.
+const RUN_MS = 6 * 60_000;
+const sameRun = (a: StoredMessage | undefined, b: StoredMessage) => !!a && a.kind !== "system" && b.kind !== "system" && a.from === b.from && Math.abs(b.at - a.at) < RUN_MS;
+
+// One line of the chat: a note from WhatsApp or Telegram, or a message bubble. A message from the person who imported it
+// sits on the end side, in the colour of Parley's own sent messages.
+function ImportedLine({ m, chat, prev, next }: { m: StoredMessage; chat: ChatDetails; prev: StoredMessage | undefined; next: StoredMessage | undefined }) {
+  const { format: f } = useI18n();
   if (m.kind === "system") {
     return (
-      <>
-        {divider}
-        <li className="flex justify-center py-1.5">
-          <p dir="auto" className="max-w-[80%] text-center text-[12.5px] leading-snug text-muted-foreground">
-            {m.text}
-          </p>
-        </li>
-      </>
+      <li className="flex justify-center py-1.5">
+        <p dir="auto" className="glass max-w-[85%] rounded-[12px] px-3 py-1.5 text-center text-[12.5px] leading-snug text-muted-foreground">
+          {m.text}
+        </p>
+      </li>
     );
   }
-
   const mine = chat.me !== "" && m.from === chat.me;
-  const showName = !mine && m.from !== "" && (dayBreak || prev?.from !== m.from || prev?.kind === "system") && chat.senders.length > 1;
+  const first = !sameRun(prev, m);
+  const lastInRun = !next || !sameRun(m, next);
+  const showName = first && !mine && m.from !== "" && chat.senders.length > 2;
+  const hue = hueFor(m.from || chat.title);
+  const media = m.kind === "media";
+  const time = <time className="text-[11px] leading-none tabular-nums opacity-60">{f.clock(m.at)}</time>;
   return (
-    <>
-      {divider}
-      <li className={cn("flex flex-col py-[3px]", mine ? "items-end" : "items-start")}>
-        {showName && (
-          <span dir="auto" className="px-2.5 pb-0.5 text-[12px] font-semibold text-muted-foreground">
-            {m.from}
-          </span>
+    <li className={cn("flex", mine ? "justify-end ps-10" : "justify-start pe-10", first ? "pt-2" : "pt-[3px]", lastInRun && "pb-0.5")}>
+      <div
+        className={cn(
+          "relative flow-root max-w-[min(100%,520px)] min-w-[64px] rounded-(--bubble-radius) [backdrop-filter:var(--bubble-backdrop)]",
+          mine ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] rounded-se-(--tail-corner)" : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)] rounded-ss-(--tail-corner)",
+          media && "p-1",
         )}
-        <div
-          className={cn(
-            "max-w-[84%] overflow-hidden rounded-[18px] px-3 py-2 text-[15px] leading-snug md:max-w-[min(64%,480px)]",
-            mine ? "rounded-ee-[5px] bg-(--bubble-out) text-(--bubble-out-text)" : "rounded-es-[5px] bg-(--bubble-in) text-foreground shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05)]",
-          )}
-        >
-          {m.kind === "media" && <ImportedMedia m={m} />}
-          {m.text && (
-            <p dir="auto" className={cn("whitespace-pre-wrap break-words", m.kind === "media" && "mt-1.5")}>
+        style={{ "--tail-corner": first ? "var(--bubble-corner)" : "var(--bubble-radius)" } as CSSProperties}
+      >
+        {first && <Tail mine={mine} />}
+        {showName && (
+          <p dir="auto" style={{ "--name-hue": hue } as CSSProperties} className={cn("truncate text-[12.5px] font-semibold text-[hsl(var(--name-hue)_52%_40%)] dark:text-[hsl(var(--name-hue)_70%_72%)]", media ? "px-2 pt-1 pb-1" : "px-3 pt-1.5")}>
+            {m.from}
+          </p>
+        )}
+        {media && <ImportedMedia m={m} />}
+        {m.text ? (
+          <p className={cn("relative px-3 pb-1.5 text-[15.5px] leading-[1.38]", showName ? "pt-0.5" : "pt-1.5", media && "px-2 pt-1.5")}>
+            <span dir="auto" className="break-words whitespace-pre-wrap">
               {m.text}
-            </p>
-          )}
-        </div>
-        <span className="px-1.5 pt-0.5 text-[11px] text-muted-foreground tabular-nums">{f.clock(m.at)}</span>
-      </li>
-    </>
+            </span>
+            {/* Room at the end of the last line for the time, which sits in the bubble's corner: an unseen copy of it, so a
+                longer time (or another language's) never runs into the words. */}
+            <span aria-hidden className="invisible ms-2 inline-block text-[11px] leading-none tabular-nums">
+              {f.clock(m.at)}
+            </span>
+            <span className="absolute end-2.5 bottom-[7px]">{time}</span>
+          </p>
+        ) : (
+          <div className="flex justify-end px-2 pt-1 pb-0.5">{time}</div>
+        )}
+      </div>
+    </li>
   );
 }
 

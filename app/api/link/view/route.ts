@@ -13,8 +13,9 @@ export async function POST(request: Request) {
   if (!fromOwnPage(request)) return new Response(null, { status: 403 });
   const session = await currentSession();
   if (!session || isGuestId(session.userId)) return new Response(null, { status: 401, headers: NO_STORE });
-  // Each look fetches a page, so one account can't turn the server into its crawler.
-  if (!takeTurn(`linkview:${session.userId}`, 40, 60_000)) return new Response(null, { status: 429, headers: { "Retry-After": "20" } });
+  // Each look fetches a page, so one account can't turn the server into its crawler. Room for the pages a browser fetches
+  // ahead (a link the pointer rests on).
+  if (!takeTurn(`linkview:${session.userId}`, 90, 60_000)) return new Response(null, { status: 429, headers: { "Retry-After": "20" } });
   const body = (await jsonBody(request, 6000)) as { url?: unknown; lang?: unknown } | null;
   if (!body || typeof body.url !== "string" || body.url.length > 4000) return new Response(null, { status: 400, headers: NO_STORE });
   const lang = typeof body.lang === "string" && /^[a-zA-Z]{2,3}(?:-[a-zA-Z]{2,4})?$/.test(body.lang) ? body.lang : "en";

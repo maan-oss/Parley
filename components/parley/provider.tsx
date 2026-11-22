@@ -626,8 +626,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     };
   }, [mediaCleanup]);
   // Every web link that leads out of Parley opens in the Parley browser first (link-open.ts, link-browser.tsx).
+  // And rows that scroll sideways scroll with a mouse's wheel and a drag too (side-scroll.ts).
   useEffect(() => {
     void import("./link-open").then((m) => m.installLinkCatcher());
+    void import("./side-scroll").then((m) => m.installSideScroll());
   }, []);
   // "Allow camera effects": off takes any effects off the camera in a call going on, and keeps them off. The switch lives
   // with the camera effects, whose code loads with a call, so it is only sent there once it is off or has changed.

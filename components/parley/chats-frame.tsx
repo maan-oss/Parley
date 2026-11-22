@@ -63,6 +63,7 @@ const chatsRouter = { back: () => window.history.back(), replace: (href: string)
 const DRAWER_PATH = /^\/(?:new\/[^/]+|starred|imports)(?:\/|$)/;
 const IMPORT_PATH = /^\/imports\/([^/]+)/;
 const ImportsList = dynamic(() => import("./imports").then((m) => m.ImportsScreen));
+const ImportedChat = dynamic(() => import("./imports").then((m) => m.ImportedChatFromAddress));
 // The Parley browser for a link (link-browser.tsx), fetched when a link first opens in it (its bookkeeping, usePagePane, is in
 // page-pane.ts).
 const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBrowser), { ssr: false });
@@ -346,6 +347,8 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} covered={showingPage} />
         ) : drawer && !importOpen ? (
           <DesktopEmpty />
+        ) : importOpen ? (
+          <ImportedChat />
         ) : (
           children
         )}

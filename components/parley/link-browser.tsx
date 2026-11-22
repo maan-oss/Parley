@@ -25,6 +25,7 @@ import { EASE_CSS, popSpring, spring } from "./motion";
 import { PanelGlyph } from "./panel-glyph";
 import { copyText } from "./call-link-store";
 import { useApp } from "./provider";
+import { trackFrame, type FrameHistory } from "./frame-history";
 import { useTooltip } from "./tooltip";
 import { ActionMenu, BackChevron, Button, IconButton, revealWhenLoaded, Sheet, SheetActions, usePrefersReducedMotion, type MenuItem } from "./ui";
 
@@ -48,6 +49,15 @@ function loadView(url: string, lang: string, fresh = false): Promise<Loaded> {
   });
   if (views.size > 40) views.delete(views.keys().next().value as string);
   return pending;
+}
+
+// A link the pointer rests on, or presses, in a page: its page is fetched ahead, so it opens at once when tapped. A few at
+// a time, and only links that look like pages.
+let warming = 0;
+function warmView(url: string, lang: string) {
+  if (warming >= 2 || views.has(`${lang}|${url}`) || !/^https?:\/\//i.test(url) || /\.(?:pdf|zip|apk|exe|dmg|mp4|mp3|jpe?g|png|gif|webp)(?:$|[?#])/i.test(url)) return;
+  warming++;
+  void loadView(url, lang).finally(() => warming--);
 }
 
 function useView(url: string, lang: string, attempt: number): Loaded | null {
@@ -266,7 +276,7 @@ function Blocks({ nodes, onLink, inPre = false }: { nodes: ReaderNode[]; onLink:
 // The website as it looks (lib/server/link-view.ts, snapshot): the page's own HTML and styles in a sandboxed frame with no
 // origin of its own, where none of the site's code runs and no form sends. A link tapped in it comes back here to open in the
 // Parley browser; a form asks to open the page in the browser, where it works.
-function Website({ src, title, onLink, onForm }: { src: string; title: string; onLink: (href: string) => void; onForm: () => void }) {
+function Website({ src, title, onLink, onForm, onWarm }: { src: string; title: string; onLink: (href: string) => void; onForm: () => void; onWarm: (href: string) => void }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const [ready, setReady] = useState(false);
   const message = useEffectEvent((e: MessageEvent) => {
@@ -275,6 +285,7 @@ function Website({ src, title, onLink, onForm }: { src: string; title: string; o
     if (!d || typeof d !== "object") return;
     if (d.parley === "ready") setReady(true);
     else if (d.parley === "link" && typeof d.href === "string" && /^https?:\/\//i.test(d.href)) onLink(d.href);
+    else if (d.parley === "warm" && typeof d.href === "string" && d.href.length < 4000) onWarm(d.href);
     else if (d.parley === "form") onForm();
   });
   useEffect(() => {
@@ -297,6 +308,49 @@ function Website({ src, title, onLink, onForm }: { src: string; title: string; o
         referrerPolicy="no-referrer"
         onLoad={() => setReady(true)}
         className={cn("absolute inset-0 size-full border-0 bg-white transition-opacity duration-300", ready ? "opacity-100" : "opacity-0")}
+      />
+    </div>
+  );
+}
+
+// The website itself, live, for a site that lets itself be shown inside another page (lib/server/link-view.ts, framable): it
+// runs as in any browser, in a frame of its own origin that can't reach Parley or move Parley's page. Links in it open in it,
+// and the Parley browser's back goes back through them (frame-history.ts). Forms work, except on a page the check was unsure
+// of. Nothing is sent to the site about where the link came from.
+function LiveSite({ src, title, forms, closing, onNav, onLoading }: { src: string; title: string; forms: boolean; closing: boolean; onNav: (nav: FrameHistory | null, depth: number) => void; onLoading: (loading: boolean) => void }) {
+  const nav = useRef<FrameHistory | null>(null);
+  const report = useEffectEvent((n: FrameHistory | null) => onNav(n, n?.depth() ?? 0));
+  const starting = useEffectEvent(() => onLoading(true));
+  useEffect(() => {
+    const n = trackFrame();
+    nav.current = n;
+    report(n);
+    starting();
+    return () => {
+      n.release();
+      nav.current = null;
+      report(null);
+    };
+  }, [src]);
+  // Closing steps back over the site's pages while the frame is still there to take the steps.
+  useEffect(() => {
+    if (closing) nav.current?.release();
+  }, [closing]);
+  return (
+    <div className="relative min-h-0 flex-1 overflow-hidden bg-white" data-link-live>
+      <iframe
+        src={src}
+        title={title}
+        sandbox={`allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-presentation${forms ? " allow-forms" : ""}`}
+        allow="fullscreen; picture-in-picture; encrypted-media; autoplay; clipboard-write"
+        allowFullScreen
+        referrerPolicy="no-referrer"
+        onLoad={() => {
+          nav.current?.load();
+          onNav(nav.current, nav.current?.depth() ?? 0);
+          onLoading(false);
+        }}
+        className="absolute inset-0 size-full border-0 bg-white"
       />
     </div>
   );
@@ -490,15 +544,20 @@ function ScanSheet({
   const ready = view ? STEPS.length : loaded ? STEPS.length : 1;
   const [shown, setShown] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
+  // A link already checked ticks off quickly: the check is seen, without waiting on it again.
+  const [quick, setQuick] = useState(false);
   if (wasOpen !== open) {
     setWasOpen(open);
-    if (open) setShown(0);
+    if (open) {
+      setShown(0);
+      setQuick(!!loaded);
+    }
   }
   useEffect(() => {
     if (!open || shown >= ready) return;
-    const id = window.setTimeout(() => setShown((n) => n + 1), reduce ? 0 : shown === 0 ? 240 : 300);
+    const id = window.setTimeout(() => setShown((n) => n + 1), reduce ? 0 : quick ? 110 : shown === 0 ? 240 : 300);
     return () => window.clearTimeout(id);
-  }, [open, shown, ready, reduce]);
+  }, [open, shown, ready, reduce, quick]);
   const finished = shown >= STEPS.length && !!loaded;
   const level: LinkLevel = view ? view.check.level : loaded ? verdictOf(local, false) : "unknown";
   const tone = LEVEL_TONE[level];
@@ -516,9 +575,9 @@ function ScanSheet({
   });
   useEffect(() => {
     if (!open || mode !== "open" || !finished || level !== "safe") return;
-    const id = window.setTimeout(() => auto(), reduce ? 150 : 650);
+    const id = window.setTimeout(() => auto(), reduce ? 150 : quick ? 420 : 650);
     return () => window.clearTimeout(id);
-  }, [open, mode, finished, level, reduce]);
+  }, [open, mode, finished, level, reduce, quick]);
 
   const stepState = (i: number): "busy" | "ok" | "warn" | "skip" => {
     if (i >= shown) return "busy";
@@ -670,11 +729,20 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
   const level: LinkLevel | "checking" = view ? view.check.level : loaded ? verdictOf(local, false) : localLevel === "danger" ? "danger" : "checking";
   const https = (view?.url ?? current).startsWith("https:");
   const host = view?.host ?? safeHost(current);
+  // While the next page is on its way, the page before stays on screen, as a browser keeps it, with the bar running above.
+  const [kept, setKept] = useState<{ url: string; loaded: Loaded } | null>(null);
+  if (loaded && (kept?.url !== current || kept.loaded !== loaded)) setKept({ url: current, loaded });
+  const shown = loaded ? { url: current, loaded } : kept;
+  const shownView = shown?.loaded.status === "ready" ? shown.loaded.view : null;
+  // The live site's own steps back (frame-history.ts), and whether its first page is still loading.
+  const nav = useRef<FrameHistory | null>(null);
+  const [navDepth, setNavDepth] = useState(0);
+  const [liveLoading, setLiveLoading] = useState(false);
 
   // Each page starts at its top.
   useLayoutEffect(() => {
     scroller.current?.scrollTo({ top: 0 });
-  }, [current]);
+  }, [shown?.url]);
 
   // The browser slides in from its side when it comes in, and back to it when it goes, on the same curve as the chat beside it.
   useLayoutEffect(() => {
@@ -699,6 +767,10 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
   }, []);
 
   const back = () => {
+    if (nav.current?.back()) {
+      setNavDepth(nav.current.depth());
+      return;
+    }
     if (stack.length > 1) setStack((s) => s.slice(0, -1));
     else onClose();
   };
@@ -738,41 +810,53 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
     { key: "report", label: t("thread.browser.report"), icon: Flag, onSelect: report, danger: true, divider: true },
   ];
 
-  const held = view?.check.level === "danger" && revealed !== current;
-  // A page shows as the website draws it; the safe reading view and the card are for a page that is only an app's shell.
-  const website = view && !held && view.frame && (view.kind === "article" || view.kind === "page") ? view.frame : null;
-  const warned = !!view && (view.check.level === "caution" || view.check.level === "danger");
+  // What is on screen: the page shown (the one before, while the next loads).
+  const sv = shownView;
+  const shownUrl = shown?.url ?? current;
+  const held = sv?.check.level === "danger" && revealed !== shownUrl;
+  const warned = !!sv && (sv.check.level === "caution" || sv.check.level === "danger");
+  // A site that lets itself be held is shown live. One that doesn't shows as Parley's copy of it, as the website draws it;
+  // the reading view and the card are for a page that is only an app's shell.
+  const holdable = (u: string) => u.startsWith("https:") || (typeof location !== "undefined" && location.protocol === "http:");
+  const liveSrc = sv && !held && sv.live && (sv.kind === "article" || sv.kind === "page") && holdable(sv.url) ? sv.url : null;
+  const website = sv && !held && !liveSrc && sv.frame && (sv.kind === "article" || sv.kind === "page") ? sv.frame : null;
+  const onNav = (n: FrameHistory | null, depth: number) => {
+    nav.current = n;
+    setNavDepth(depth);
+  };
+  if (!liveSrc && liveLoading) setLiveLoading(false);
   let body: ReactNode;
-  if (!loaded) body = <Skeleton />;
-  else if (!view) body = <Failed onRetry={() => setAttempt((n) => n + 1)} onOpen={() => setScan("open")} />;
-  else if (held) body = <DangerCard view={view} onBack={back} onShow={() => setRevealed(current)} />;
+  if (!shown) body = <Skeleton />;
+  else if (!sv) body = <Failed onRetry={() => setAttempt((n) => n + 1)} onOpen={() => setScan("open")} />;
+  else if (held) body = <DangerCard view={sv} onBack={back} onShow={() => setRevealed(shownUrl)} />;
   else {
     const page =
-      view.kind === "article" ? (
-        <Article view={view} onLink={push} />
-      ) : view.kind === "video" && view.video ? (
+      sv.kind === "article" ? (
+        <Article view={sv} onLink={push} />
+      ) : sv.kind === "video" && sv.video ? (
         <div className="mx-auto w-full max-w-[760px] px-4 pt-5 pb-12 md:px-7">
-          <YouTube id={view.video} title={view.title} />
-          <SiteLine view={view} />
-          {view.title && <h1 className="mt-2 text-[21px] leading-snug font-semibold tracking-[-0.01em]">{view.title}</h1>}
+          <YouTube id={sv.video} title={sv.title} />
+          <SiteLine view={sv} />
+          {sv.title && <h1 className="mt-2 text-[21px] leading-snug font-semibold tracking-[-0.01em]">{sv.title}</h1>}
         </div>
-      ) : view.kind === "image" && view.image ? (
+      ) : sv.kind === "image" && sv.image ? (
         <div className="grid min-h-full place-items-center p-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={revealWhenLoaded} src={view.image} alt="" className="max-h-[78vh] max-w-full rounded-[16px] object-contain shadow-[0_18px_40px_-24px_rgb(0_0_0/0.5)]" />
+          <img ref={revealWhenLoaded} src={sv.image} alt="" className="max-h-[78vh] max-w-full rounded-[16px] object-contain shadow-[0_18px_40px_-24px_rgb(0_0_0/0.5)]" />
         </div>
-      ) : view.kind === "error" ? (
+      ) : sv.kind === "error" ? (
         <Failed onRetry={() => setAttempt((n) => n + 1)} onOpen={() => setScan("open")} />
       ) : (
-        <PageCard view={view} onOpen={() => setScan("open")} />
+        <PageCard view={sv} onOpen={() => setScan("open")} />
       );
     body = (
       <>
-        {warned && <CautionBanner view={view} onDetails={() => setScan("details")} />}
+        {warned && <CautionBanner view={sv} onDetails={() => setScan("details")} />}
         {page}
       </>
     );
   }
+  const busy = !loaded || (!!liveSrc && liveLoading);
 
   const frame =
     mode === "split"
@@ -823,7 +907,7 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
             <IconButton tone="ghost" icon={X} label={t("common.close")} onClick={onClose} />
           )}
           <AnimatePresence initial={false}>
-            {stack.length > 1 && (
+            {(stack.length > 1 || navDepth > 0) && (
               <motion.span key="back" initial={{ opacity: 0, width: 0 }} animate={{ opacity: 1, width: 40 }} exit={{ opacity: 0, width: 0 }} transition={spring} className="overflow-hidden">
                 <IconButton tone="ghost" icon={BackChevron} mirror label={t("common.back")} onClick={back} />
               </motion.span>
@@ -856,18 +940,31 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
             }}
           />
           {/* A thin bar runs along the bottom edge while the page is on its way. */}
-          <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-[2px] overflow-hidden transition-opacity duration-300", loaded ? "opacity-0" : "opacity-100")}>
+          <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-[2px] overflow-hidden transition-opacity duration-300", busy ? "opacity-100" : "opacity-0")}>
             <span className="link-loading-bar absolute inset-y-0 w-1/3 rounded-full bg-foreground/45" />
           </span>
         </div>
-        {website && view ? (
+        {liveSrc && sv ? (
           <div className="flex min-h-0 flex-1 flex-col">
-            {warned && <CautionBanner view={view} onDetails={() => setScan("details")} />}
-            <Website key={website} src={website} title={view.title || view.host} onLink={push} onForm={() => setScan("ask")} />
+            {warned && <CautionBanner view={sv} onDetails={() => setScan("details")} />}
+            <LiveSite
+              key={`${liveSrc}|${attempt}`}
+              src={liveSrc}
+              title={sv.title || sv.host}
+              forms={sv.check.level === "safe"}
+              closing={closing}
+              onNav={onNav}
+              onLoading={setLiveLoading}
+            />
+          </div>
+        ) : website && sv ? (
+          <div className="flex min-h-0 flex-1 flex-col">
+            {warned && <CautionBanner view={sv} onDetails={() => setScan("details")} />}
+            <Website key={website} src={website} title={sv.title || sv.host} onLink={push} onForm={() => setScan("ask")} onWarm={(href) => warmView(href, lang)} />
           </div>
         ) : (
           <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-            <motion.div key={`${current}|${loaded ? (view ? (held ? "held" : "ready") : "failed") : "loading"}`} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="min-h-full">
+            <motion.div key={`${shownUrl}|${shown ? (sv ? (held ? "held" : "ready") : "failed") : "loading"}`} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }} className="min-h-full">
               {body}
             </motion.div>
           </div>

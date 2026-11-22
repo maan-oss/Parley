@@ -169,9 +169,24 @@ const statusStacks = {
   "--font-status-mono-stack": statusStack(statusMono, []),
 };
 
-// The description is the welcome screen's line, in the language the page is drawn in.
+// The description is the welcome screen's line, in the language the page is drawn in. The same words and the icon make the
+// card a link to Parley shows in other apps (Open Graph and Twitter's card), from the server's public address when it has one.
 export async function generateMetadata(): Promise<Metadata> {
-  return { ...metadata, description: t(await requestLanguage(), "auth.welcome.tagline") };
+  const description = t(await requestLanguage(), "auth.welcome.tagline");
+  const base = process.env.PARLEY_PUBLIC_URL?.trim().replace(/\/+$/, "");
+  let metadataBase: URL | undefined;
+  try {
+    metadataBase = base ? new URL(base) : undefined;
+  } catch {
+    metadataBase = undefined;
+  }
+  return {
+    ...metadata,
+    ...(metadataBase ? { metadataBase } : {}),
+    description,
+    openGraph: { type: "website", siteName: "Parley", title: "Parley", description, images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Parley" }] },
+    twitter: { card: "summary", title: "Parley", description, images: ["/icon-512.png"] },
+  };
 }
 
 const metadata: Metadata = {

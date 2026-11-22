@@ -469,7 +469,7 @@ function KeypadPad({ listen, onDial }: { listen: boolean; onDial: (id: string) =
   });
 
   return (
-      <div className="flex w-full max-w-[400px] flex-col items-center gap-4 px-5 pb-8">
+      <div className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-4 px-5 pb-8">
         <div className="flex h-12 w-full items-center justify-center text-[30px] font-light tracking-[0.02em] tabular-nums">
           {number ? (
             <span className="min-w-0 truncate" dir="ltr">

@@ -1861,6 +1861,24 @@ html[data-reduce-motion="true"] [role="alert"] {
   }
 }
 
+/* A row that scrolls sideways fades out at its two ends, so a chip running past the edge reads as more to come, not as cut. */
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+}
+
+/* A glass control answers the pointer: a light wash of the text colour over its glass, on every glass button, chip, key and
+   tile alike, so none sits still under the mouse. A chosen one (metal) has its own. Only with a mouse or a trackpad. */
+@media (hover: hover) and (pointer: fine) {
+  :is(a[href], button, [role="button"], [role="tab"], [role="option"], label):is(.glass, .glass-strong):not(:disabled, [aria-disabled="true"], .metal):hover {
+    background-image: linear-gradient(color-mix(in oklab, var(--foreground) 6%, transparent), color-mix(in oklab, var(--foreground) 6%, transparent));
+  }
+}
+
+/* What sits in a sheet or a dialog at a width of its own (a keypad, a card) sits in its middle, not at its start edge. */
+:where([data-sheet-body] > [class*="max-w-"][class*="w-full"]) {
+  margin-inline: auto;
+}
+
 /* A step-in screen's bar on a phone, as an iPhone's navigation bar: the back chevron at the start, the title (and the line
    under it, when there is one) in the middle of the bar whatever sits at either end, and the bar's buttons at the end. The
    title block is taken out of the row and centred across the whole bar; it keeps its place in the vertical middle of the

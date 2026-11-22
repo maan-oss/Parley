@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Trash2, Wifi } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -16,6 +16,8 @@ import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { Tail } from "./bubble-tail";
+import { useChatLook } from "./chat-look";
 
 const MIN = 60_000;
 const DAY = 86_400_000;
@@ -135,10 +137,8 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
                 </button>
               </div>
 
-              {/* perforation between the two halves of the ticket */}
+              {/* A dashed line between the two halves of the card. */}
               <div aria-hidden className="relative h-0">
-                <span className="absolute -start-2.5 -top-2.5 size-5 rounded-full bg-background" />
-                <span className="absolute -end-2.5 -top-2.5 size-5 rounded-full bg-background" />
                 <span className="absolute inset-x-4 top-[-1px] border-t border-dashed border-foreground/20" />
               </div>
 
@@ -299,7 +299,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
       <section>
         <Label>{t("calls.schedule.with")}</Label>
         {people.length === 0 && <p className="mt-2 text-[14px] text-muted-foreground">{t("calls.schedule.noContacts")}</p>}
-        <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pt-1.5 pb-1 md:-mx-6 md:px-6">
+        <div className="no-scrollbar fade-x -mx-5 flex gap-4 overflow-x-auto px-5 pt-1.5 pb-1 md:-mx-6 md:px-6">
           {people.map((p) => {
             const on = p.id === userId;
             return (
@@ -331,7 +331,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
 
       <section>
         <Label>{t("calls.schedule.day")}</Label>
-        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pt-1 pb-1 md:-mx-6 md:px-6">
+        <div className="no-scrollbar fade-x -mx-5 flex gap-2 overflow-x-auto px-5 pt-1 pb-1 md:-mx-6 md:px-6">
           {days.map((d, i) => {
             const on = i === dayIndex;
             return (
@@ -490,12 +490,57 @@ function clockStyle(locale: string) {
 
 /** Books the composer's words to go later. Quick picks first, then the date and the time, each in a picker of the
  *  app's own: a month calendar, and wheels for the hour and minute. The words show at the top, as they will go. */
-export function ScheduleMessageSheet({ open, words, online = false, onClose, onSchedule }: { open: boolean; words: string; online?: boolean; onClose: () => void; onSchedule: (sendAt: number, repeat?: Repeat) => Promise<boolean> }) {
+// `chat`: the chat it goes to, so the words show in its own bubbles, as they will be sent.
+export function ScheduleMessageSheet({
+  open,
+  words,
+  online = false,
+  chat,
+  onClose,
+  onSchedule,
+}: {
+  open: boolean;
+  words: string;
+  online?: boolean;
+  chat?: { bubble?: string; wallpaper?: string } | null;
+  onClose: () => void;
+  onSchedule: (sendAt: number, repeat?: Repeat) => Promise<boolean>;
+}) {
   const t = useI18n().t;
   return (
     <Sheet open={open} onClose={onClose} title={t("thread.schedule.title")}>
-      <ScheduleMessageForm words={words} online={online} onDone={onClose} onSchedule={onSchedule} />
+      <ScheduleMessageForm words={words} online={online} chat={chat} onDone={onClose} onSchedule={onSchedule} />
     </Sheet>
+  );
+}
+
+// The words being scheduled, as the message will look in the chat: its bubble, in the chat's own colour and shape. A long
+// message shows its first lines, and opens in full with Show more (and folds again with Show less).
+function WordsPreview({ words, chat }: { words: string; chat?: { bubble?: string; wallpaper?: string } | null }) {
+  const { t } = useI18n();
+  const look = useChatLook(chat);
+  const text = useRef<HTMLParagraphElement>(null);
+  const [open, setOpen] = useState(false);
+  const [long, setLong] = useState(false);
+  useLayoutEffect(() => {
+    const el = text.current;
+    if (el && !open) setLong(el.scrollHeight > el.clientHeight + 2);
+  }, [words, open]);
+  return (
+    <div {...look.scope} className="flex justify-end pe-2.5">
+      <div className="relative max-w-[86%] min-w-0 rounded-(--bubble-radius) rounded-se-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]">
+        <Tail mine />
+        <p ref={text} dir="auto" className={cn("px-3.5 pt-2 text-start text-[15px] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere]", open ? "pb-2" : "line-clamp-4 pb-2", long && "pb-0")}>
+          {words}
+        </p>
+        {long && (
+          <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex items-center gap-1 px-3.5 pt-0.5 pb-2 text-[13.5px] font-semibold opacity-80 transition-opacity hover:opacity-100">
+            {open ? t("thread.text.less") : t("thread.text.more")}
+            <ChevronDown size={15} strokeWidth={2.2} aria-hidden className={cn("transition-transform duration-200", open && "rotate-180")} />
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -503,7 +548,19 @@ export function ScheduleMessageSheet({ open, words, online = false, onClose, onS
 // The words for each repeat (lib/repeat.ts), "Never" first.
 export const REPEAT_KEY = { daily: "thread.schedule.repeatDaily", weekly: "thread.schedule.repeatWeekly", monthly: "thread.schedule.repeatMonthly", yearly: "thread.schedule.repeatYearly" } as const;
 
-function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: string; online: boolean; onDone: () => void; onSchedule: (sendAt: number, repeat?: Repeat) => Promise<boolean> }) {
+function ScheduleMessageForm({
+  words,
+  online,
+  chat,
+  onDone,
+  onSchedule,
+}: {
+  words: string;
+  online: boolean;
+  chat?: { bubble?: string; wallpaper?: string } | null;
+  onDone: () => void;
+  onSchedule: (sendAt: number, repeat?: Repeat) => Promise<boolean>;
+}) {
   const { t, locale, format } = useI18n();
   const liveNow = useNow(15_000);
   const [opened] = useState(() => Date.now());
@@ -553,15 +610,9 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-4 px-5 pb-4 md:px-6">
         {/* The words, as they will go. */}
-        {words && (
-          <div className="flex justify-end">
-            <p dir="auto" className="line-clamp-3 max-w-[86%] rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2 text-start text-[14.5px] leading-snug whitespace-pre-wrap text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)] [overflow-wrap:anywhere]">
-              {words}
-            </p>
-          </div>
-        )}
+        {words && <WordsPreview words={words} chat={chat} />}
 
-        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
+        <div className="no-scrollbar fade-x -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
           {quick.map((q) => {
             const on = q.key === "online" ? waiting : Math.abs(quickAt(q.key, now) - at) < MIN;
             return (
@@ -578,28 +629,40 @@ function ScheduleMessageForm({ words, online, onDone, onSchedule }: { words: str
           })}
         </div>
 
-        {!waiting && <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />}
-
-        {!waiting && (
-          <div role="group" aria-labelledby="schedule-repeat" className="flex flex-col gap-2">
-            <p id="schedule-repeat" className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("thread.schedule.repeat")}</p>
-            <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
-              {([null, ...REPEATS] as (Repeat | null)[]).map((r) => (
-                <button
-                  key={r ?? "never"}
-                  type="button"
-                  aria-pressed={repeat === r}
-                  onClick={() => setRepeat(r)}
-                  data-repeat={r ?? "never"}
-                  className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", repeat === r ? "metal" : "glass hover:bg-foreground/[0.05]")}
-                >
-                  {r ? t(REPEAT_KEY[r]) : t("thread.schedule.repeatNever")}
-                </button>
-              ))}
-            </div>
-            {repeat && <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.repeatNote")}</p>}
-          </div>
-        )}
+        {/* "When online" has no time and no repeat: they fold away, and open again for a time. */}
+        <AnimatePresence initial={false}>
+          {!waiting && (
+            <Reveal key="when">
+              <div className="flex flex-col gap-4">
+                <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />
+                <div role="group" aria-labelledby="schedule-repeat" className="flex flex-col gap-2">
+                  <p id="schedule-repeat" className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("thread.schedule.repeat")}</p>
+                  <div className="no-scrollbar fade-x -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
+                    {([null, ...REPEATS] as (Repeat | null)[]).map((r) => (
+                      <button
+                        key={r ?? "never"}
+                        type="button"
+                        aria-pressed={repeat === r}
+                        onClick={() => setRepeat(r)}
+                        data-repeat={r ?? "never"}
+                        className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", repeat === r ? "metal" : "glass hover:bg-foreground/[0.05]")}
+                      >
+                        {r ? t(REPEAT_KEY[r]) : t("thread.schedule.repeatNever")}
+                      </button>
+                    ))}
+                  </div>
+                  <AnimatePresence initial={false}>
+                    {repeat && (
+                      <Reveal key="note">
+                        <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("thread.schedule.repeatNote")}</p>
+                      </Reveal>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </div>
+            </Reveal>
+          )}
+        </AnimatePresence>
 
       </div>
 

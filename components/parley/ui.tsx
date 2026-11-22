@@ -955,7 +955,8 @@ export function Segmented<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              "hit-area relative flex-1 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-base",
+              // Every option is the same width (the thumb is a share of the track), however long its words: a long one is cut.
+              "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-base",
               lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -1231,17 +1232,39 @@ function SheetPanel({
     let target = 0;
     let run = 0;
     let moving = false;
+    let lastChange = 0;
+    // The height is set here, in the same frame the content changed, as well as through the motion value (which writes it a
+    // frame later): a body a frame behind its content would show a scroll bar for that frame, and a scroll bar that comes and
+    // goes each frame narrows the content and makes it shake.
+    const follow = (h: number) => {
+      bodyH.jump(h);
+      if (body.current) body.current.style.height = `${h}px`;
+    };
     const measure = () => {
       const h = el.offsetHeight;
       if (first || still) {
         first = false;
         target = h;
-        bodyH.jump(h);
+        follow(h);
         setSized(true);
         return;
       }
       if (Math.abs(h - target) < 0.5) return;
       target = h;
+      // Changes frame after frame are something inside easing its own height (a row opening, a picker unfolding): the sheet
+      // follows it exactly, stopping any glide of its own, so the two never pull against each other.
+      const now = performance.now();
+      const easing = now - lastChange < 60;
+      lastChange = now;
+      if (easing) {
+        if (moving) {
+          run++;
+          moving = false;
+          setGliding(false);
+        }
+        follow(h);
+        return;
+      }
       if (moving || Math.abs(h - bodyH.get()) > 24) {
         const id = ++run;
         moving = true;
@@ -1251,7 +1274,7 @@ function SheetPanel({
           moving = false;
           setGliding(false);
         });
-      } else bodyH.jump(h);
+      } else follow(h);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -1271,10 +1294,16 @@ function SheetPanel({
     if (!desktop || !el) return;
     let home = 0;
     const place = () => {
-      home = Math.max(24, Math.round((window.innerHeight - el.offsetHeight) / 2));
+      // A little above the middle, as a dialog sits on a Mac: it reads as centred, and leaves more room below to grow into.
+      home = Math.max(24, Math.round((window.innerHeight - el.offsetHeight) * 0.42));
       top.jump(home);
     };
-    const keepClear = () => top.jump(Math.max(24, Math.min(home, window.innerHeight - 24 - el.offsetHeight)));
+    // Set at once as well, in the frame the dialog grew, so its foot never dips past the window's for a frame.
+    const keepClear = () => {
+      const v = Math.max(24, Math.min(home, window.innerHeight - 24 - el.offsetHeight));
+      top.jump(v);
+      el.style.marginTop = `${v}px`;
+    };
     place();
     setPlaced(true);
     const ro = new ResizeObserver(keepClear);
@@ -1468,12 +1497,12 @@ function SheetPanel({
               className={cn("min-h-0 shrink overscroll-contain", gliding ? "overflow-hidden" : "overflow-y-auto")}
               style={sized ? { height: bodyH } : undefined}
             >
-              <div ref={inner} className={bodyClassName}>
+              <div ref={inner} data-sheet-body className={bodyClassName}>
                 {children}
               </div>
             </motion.div>
           ) : (
-            <div ref={body} className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
+            <div ref={body} data-sheet-body className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
               {children}
             </div>
           )}
@@ -1923,7 +1952,8 @@ export function useDragScroll<T extends HTMLElement>() {
     const el = ref.current;
     if (!el) return;
     const wheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
+      // The page-wide handler (side-scroll.ts) may have turned it already.
+      if (e.defaultPrevented || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
       e.preventDefault();
       el.scrollLeft += e.deltaY;
     };

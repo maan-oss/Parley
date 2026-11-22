@@ -48,7 +48,8 @@ export function installLinkCatcher(): void {
   document.addEventListener(
     "click",
     (e) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      // Only a person's own click: a link Parley follows itself (followLink, after "Open in browser") goes where it says.
+      if (!e.isTrusted || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const href = linkOf(e.target);
       if (!href || !openLink(href)) return;
       e.preventDefault();
