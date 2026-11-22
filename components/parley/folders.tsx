@@ -75,7 +75,7 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
         {chats.length === 0 ? (
           <p className="px-1 text-[14px] text-muted-foreground">{t("chats.folders.noChats")}</p>
         ) : (
-          <ul role="list" className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
+          <ul role="list" className="scroll-edge flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
             {chats.map((c) => {
               const on = picked.includes(c.id);
               return (
@@ -187,7 +187,7 @@ function AddToFolderForm({ chatId, onClose }: { chatId: Id; onClose: () => void 
         </div>
       ) : (
         <>
-          <ul role="list" className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
+          <ul role="list" className="scroll-edge flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
             {state.folders.map((f) => {
               const on = picked.includes(f.id);
               // A folder that is full (MAX_FOLDER_CHATS) can't take this chat; one it is already in can still let it go.

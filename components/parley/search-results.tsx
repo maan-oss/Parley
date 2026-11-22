@@ -70,17 +70,18 @@ export function snippet(text: string, query: string, lead = 28): string {
   return `…${flat.slice(from > 0 ? from + 1 : at - lead / 2)}`;
 }
 
-// The text with each match of the query in bold ink.
+// As Messages marks it: the match in the ink's own weight, with no box behind it. A single letter isn't marked: every "a"
+// in a line in bold reads as noise, not as a match.
 export function Highlight({ text, query }: { text: string; query: string }) {
   const q = query.trim().toLowerCase();
-  if (!q) return <>{text}</>;
+  if (q.length < 2) return <>{text}</>;
   const lower = text.toLowerCase();
   const parts: ReactNode[] = [];
   let from = 0;
   for (let at = lower.indexOf(q); at >= 0 && lower.length === text.length; at = lower.indexOf(q, from)) {
     if (at > from) parts.push(text.slice(from, at));
     parts.push(
-      <mark key={at} className="rounded-[4px] bg-foreground/[0.09] font-semibold text-foreground [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+      <mark key={at} className="bg-transparent font-semibold text-foreground">
         {text.slice(at, at + q.length)}
       </mark>,
     );

@@ -392,7 +392,7 @@ function SettingsSection({ section }: { section: string }) {
         trailing={seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
       />
       <ScrollPage>
-        {title ? <SectionBody section={section} /> : <Pad><p className="py-10 text-center text-muted-foreground">{t("settings.section.missing")}</p></Pad>}
+        {title ? <SectionBody section={section} /> : <BackToSettings />}
       </ScrollPage>
     </>
   );
@@ -417,14 +417,22 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
   );
 }
 
-// Plus where it is offered; where it isn't (no billing on this server, or the phone app), its address says so rather than
-// showing an empty page under the title.
+// An address with no settings page behind it (an old link, or Plus where it isn't offered) goes back to Settings in its place,
+// rather than showing a page that only says it isn't there.
+function BackToSettings() {
+  const router = useRouter();
+  useEffect(() => {
+    router.replace("/settings");
+  }, [router]);
+  return null;
+}
+
+// Plus where it is offered (not on this server without billing, nor in the phone app).
 function PlusOrMissing() {
-  const t = useT();
   const offered = usePlusOffered();
   const mounted = useMounted();
   if (!mounted) return null;
-  if (!offered) return <Pad><p className="py-10 text-center text-muted-foreground">{t("settings.section.missing")}</p></Pad>;
+  if (!offered) return <BackToSettings />;
   return <PlusPanel />;
 }
 

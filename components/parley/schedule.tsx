@@ -612,7 +612,7 @@ function ScheduleMessageForm({
         {/* The words, as they will go. */}
         {words && <WordsPreview words={words} chat={chat} />}
 
-        <div className="no-scrollbar fade-x -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
+        <div className="flex flex-wrap gap-2">
           {quick.map((q) => {
             const on = q.key === "online" ? waiting : Math.abs(quickAt(q.key, now) - at) < MIN;
             return (
@@ -637,7 +637,7 @@ function ScheduleMessageForm({
                 <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />
                 <div role="group" aria-labelledby="schedule-repeat" className="flex flex-col gap-2">
                   <p id="schedule-repeat" className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("thread.schedule.repeat")}</p>
-                  <div className="no-scrollbar fade-x -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
+                  <div className="flex flex-wrap gap-2">
                     {([null, ...REPEATS] as (Repeat | null)[]).map((r) => (
                       <button
                         key={r ?? "never"}

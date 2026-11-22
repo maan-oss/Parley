@@ -256,7 +256,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
           )
         )}
 
-        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5">
+        <div className="flex flex-wrap gap-2">
           {quick.map((q) => {
             const on = Math.abs(quickAt(q.key, now) - at) < MIN;
             return (

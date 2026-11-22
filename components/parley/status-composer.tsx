@@ -995,7 +995,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           )}
         </AnimatePresence>
         {/* What can go with the words, each named: a question or poll, music, a mention. */}
-        <div className="no-scrollbar -mx-3 flex justify-center gap-2 overflow-x-auto px-3">
+        <div className="flex flex-wrap justify-center gap-2">
           <AddOn light={light} pressed={!!sticker} label={t("status.sticker.kind")} title={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} onClick={() => setStickerOpen(true)}>
             <Sticker size={16} strokeWidth={1.9} />
           </AddOn>

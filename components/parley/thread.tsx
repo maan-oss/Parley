@@ -1272,7 +1272,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     />
                   </div>
                   {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
-                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar -mx-3 mt-1.5 flex gap-1.5 overflow-x-auto px-3">
+                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="mt-1.5 flex flex-wrap gap-1.5">
                     {SEARCH_KINDS.map((k) => {
                       const on = searchKind === k.kind;
                       return (

@@ -145,7 +145,7 @@ function LabelChatForm({ chatId, onClose }: { chatId: Id; onClose: () => void })
         <p className="px-1 text-[14px] leading-relaxed text-muted-foreground">{t("chats.labels.none")}</p>
       ) : (
         <>
-          <ul role="list" className="flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
+          <ul role="list" className="scroll-edge flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
             {labels.map((l) => {
               const on = picked.includes(l.id);
               const full = !on && l.chatIds.length >= MAX_LABEL_CHATS;

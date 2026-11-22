@@ -63,7 +63,8 @@ function useCandidates(keep: Id[]): { people: User[] | null } {
     if (!loaded) return null;
     const ids = new Set(loaded.map((u) => u.id));
     const extra = keep.filter((id) => !ids.has(id)).map((id) => state.users[id]).filter((u): u is User => !!u);
-    return [...loaded, ...extra].sort((a, b) => a.name.localeCompare(b.name));
+    // The server's list carries no pictures (a profile photo is sealed): each person is drawn as this device knows them.
+    return [...loaded.map((u) => (state.users[u.id] ? { ...u, ...state.users[u.id] } : u)), ...extra].sort((a, b) => a.name.localeCompare(b.name));
   }, [loaded, keep, state.users]);
   return { people };
 }

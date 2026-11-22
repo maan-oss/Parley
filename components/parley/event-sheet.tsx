@@ -151,7 +151,7 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             <Repeat2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("thread.event.repeat.label")}
           </p>
-          <div role="radiogroup" aria-labelledby="event-repeat" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+          <div role="radiogroup" aria-labelledby="event-repeat" className="mt-2.5 flex flex-wrap gap-2">
             {repeats.map((c) => (
               <button key={String(c.value)} type="button" role="radio" aria-checked={repeat === c.value} onClick={() => setRepeat(c.value)} className={chip(repeat === c.value)}>
                 {c.label}
@@ -165,7 +165,7 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("thread.event.remind.form")}
           </p>
-          <div role="radiogroup" aria-labelledby="event-remind" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+          <div role="radiogroup" aria-labelledby="event-remind" className="mt-2.5 flex flex-wrap gap-2">
             {choices.map((c) => (
               <button key={String(c.value)} type="button" role="radio" aria-checked={remind === c.value} onClick={() => setRemind(c.value)} className={chip(remind === c.value)}>
                 {c.label}
@@ -192,7 +192,7 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
           </div>
         </div>
       </div>
-      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
+      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_97%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
         {(past || failed) && (
           <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
             {failed ? t("thread.event.callLinkFailed") : t("thread.event.past")}

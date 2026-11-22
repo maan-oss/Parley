@@ -203,15 +203,14 @@ function ImportedRow({ chat, last, active }: { chat: ChatDetails; last: Last | n
     <div onPointerEnter={warm} onTouchStart={warm} onFocus={warm}>
       <Row
         leading={<Avatar name={chat.title} hue={hueFor(chat.title)} size={48} lead />}
-        title={<span dir="auto">{chat.title}</span>}
-        subtitle={
-          <span className="flex min-w-0 items-center gap-1.5">
+        // Where it came from sits by the name, so the last line has the row's whole width (two lines of it).
+        title={
+          <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            <span dir="auto">{chat.title}</span>
             <span className="shrink-0 rounded-full bg-foreground/[0.06] px-1.5 py-px text-[11px] font-semibold text-foreground/60">{SOURCE[chat.source]}</span>
-            <span dir="auto" className="min-w-0 truncate">
-              {line || t("settings.import.count", { count: chat.messageCount })}
-            </span>
           </span>
         }
+        subtitle={<span dir="auto">{line || t("settings.import.count", { count: chat.messageCount })}</span>}
         subtitleLines={2}
         value={<span className="text-[12.5px]">{f.listTime(chat.lastAt)}</span>}
         href={`/imports/${encodeURIComponent(chat.id)}`}

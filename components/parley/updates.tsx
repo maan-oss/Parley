@@ -394,7 +394,8 @@ export function UpdatesScreen() {
   const twoUp = recent.length > 0;
 
   const title = (
-    <div className="mx-auto w-full max-w-[400px] split:mx-0 split:max-w-none">
+    // As wide as the page under it, so the privacy button ends where the cards end, not out at the window's edge.
+    <div className={cn("mx-auto w-full max-w-[400px] split:mx-0", twoUp ? "split:max-w-[1200px]" : "split:max-w-[560px]")}>
       <PageTitle
         className="md:px-0 split:px-6"
         title={t("chats.nav.updates")}

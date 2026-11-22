@@ -490,7 +490,7 @@ export function FitText({ children, className, min = 0.78, dir }: { children: Re
     };
   }, [children, min]);
   return (
-    <span ref={ref} dir={dir} className={cn("block max-w-full overflow-hidden text-ellipsis whitespace-nowrap", className)}>
+    <span ref={ref} dir={dir} className={cn("truncate block max-w-full", className)}>
       {children}
     </span>
   );
@@ -1871,7 +1871,8 @@ export function Row({
           </span>
         ))}
       <span className="min-w-0 flex-1">
-        <span className={cn("line-clamp-2 text-[15.5px] leading-snug font-medium [overflow-wrap:anywhere]", danger && "text-(--danger)")}>{title}</span>
+        {/* A row's name is never cut short: it wraps for as many lines as it needs. */}
+        <span className={cn("block text-[15.5px] leading-snug font-medium [overflow-wrap:anywhere]", danger && "text-(--danger)")}>{title}</span>
         {subtitle && <span className={cn("mt-0.5 text-[13px] leading-snug text-muted-foreground", subtitleLines === 3 ? "line-clamp-3" : "line-clamp-2")}>{subtitle}</span>}
       </span>
       {value !== undefined && value !== null && <span className="shrink-0 text-[14px] text-muted-foreground tabular-nums">{value}</span>}
@@ -2202,6 +2203,17 @@ export function Toasts() {
         const barTop = tabBar ? vh - bar.offsetHeight : r.top;
         if (r.height > 0 && (tabBar || r.bottom >= vh - 40) && barTop < top) top = barTop;
       }
+      // A sheet's own buttons at its foot (Clear chat, Cancel): a notice rises above them, never over them. On a computer
+      // only those under the corner the notices sit in count.
+      const wide = window.matchMedia("(width >= 48rem)").matches;
+      for (const dialog of document.querySelectorAll<HTMLElement>('[role="dialog"]')) {
+        for (const control of dialog.querySelectorAll<HTMLElement>("button, a[href], input, textarea, [role=button]")) {
+          const r = control.getBoundingClientRect();
+          if (r.height === 0 || r.bottom > vh + 1 || r.bottom < vh - 160) continue;
+          if (wide && r.right < window.innerWidth - 470) continue;
+          if (r.top - 6 < top) top = r.top - 6;
+        }
+      }
       document.documentElement.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
     };
     // The first notice is placed where it belongs at once; the place only glides when it moves while one is showing.
@@ -2215,7 +2227,9 @@ export function Toasts() {
     // moves the lift too. Read once per frame at most, however many changes arrive together.
     let queued = false;
     // A bar arriving or going (a call's ring with its keys) moves it as well.
-    const isBar = (n: Node) => n instanceof Element && (n.matches(LIFTED_BARS) || !!n.querySelector(LIFTED_BARS));
+    const WATCHED = `${LIFTED_BARS}, [role="dialog"]`;
+    const isBar = (n: Node) => n instanceof Element && (n.matches(WATCHED) || !!n.querySelector(WATCHED));
+    let after = 0;
     const watch = new MutationObserver((records) => {
       if (queued || !records.some((r) => (r.target instanceof Element && r.target.closest(LIFTED_BARS)) || [...r.addedNodes].some(isBar) || [...r.removedNodes].some(isBar))) return;
       queued = true;
@@ -2223,6 +2237,9 @@ export function Toasts() {
         queued = false;
         measure();
       });
+      // A sheet rises over a moment: its buttons are read again once it is up.
+      window.clearTimeout(after);
+      after = window.setTimeout(measure, 380);
     });
     watch.observe(document.body, { childList: true, subtree: true });
     // The keyboard coming or going moves the tab bar; a notice follows it on the same curve (the bottom's transition).
@@ -2234,6 +2251,7 @@ export function Toasts() {
       cancelAnimationFrame(glide);
       if (el) el.style.transition = "";
       window.clearTimeout(settled);
+      window.clearTimeout(after);
       watch.disconnect();
       window.removeEventListener("resize", measure);
       window.removeEventListener("focusin", later);

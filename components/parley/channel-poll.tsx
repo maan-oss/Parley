@@ -208,7 +208,7 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
           <span id="channel-poll-ends" className="text-[15px]">
             {t("thread.poll.ends")}
           </span>
-          <div role="radiogroup" aria-labelledby="channel-poll-ends" className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1">
+          <div role="radiogroup" aria-labelledby="channel-poll-ends" className="flex flex-wrap gap-1.5">
             {POLL_END_CHOICES.map((choice) => (
               <button
                 key={choice}

@@ -558,7 +558,8 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
             value={text}
             maxLength={FEEDBACK_MAX}
             dir="auto"
-            aria-label={t("chats.feedback.intro")}
+            aria-label={t("chats.feedback.label")}
+            placeholder={t("chats.feedback.placeholder")}
             aria-invalid={problem === "chats.feedback.tooShort" || undefined}
             data-invalid={problem === "chats.feedback.tooShort" || undefined}
             onChange={(e) => {
@@ -573,7 +574,8 @@ function FeedbackForm({ onClose }: { onClose: () => void }) {
             }}
             className="field min-h-[152px] w-full resize-none rounded-[20px] px-4 py-3 text-[15.5px] leading-relaxed outline-none"
           />
-          <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.feedback.intro")}</p>
+          {/* What goes with the report, under the box; what to write is the box's own placeholder. */}
+          <p className="-mt-1 px-1 text-[13px] leading-relaxed text-muted-foreground">{t("chats.feedback.note")}</p>
           {problem && (
             <p role="alert" className="-mt-2 px-1 text-[13px] leading-snug text-(--danger)">
               {t(problem)}

@@ -61,7 +61,7 @@ function WhenPicker({ value, now, onChange }: { value: number; now: number; onCh
   ] as const;
   return (
     <>
-      <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 md:-mx-6 md:px-6">
+      <div className="flex flex-wrap gap-2">
         {quick.map((q) => {
           const on = Math.abs(quickAt(q.key, now) - value) < MIN;
           return (

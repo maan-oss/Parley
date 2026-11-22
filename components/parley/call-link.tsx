@@ -268,7 +268,7 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
             <Clock3 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("calls.link.lasts")}
           </p>
-          <div role="radiogroup" aria-labelledby="call-link-lasts" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+          <div role="radiogroup" aria-labelledby="call-link-lasts" className="mt-2.5 flex flex-wrap gap-2">
             {lastsChoices.map((c) => (
               <button key={c.value} type="button" role="radio" aria-checked={lasts === c.value} onClick={() => setLasts(c.value)} className={chip(lasts === c.value)}>
                 {c.label}
@@ -307,7 +307,7 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
                     <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
                     {t("calls.link.remindLabel")}
                   </p>
-                  <div role="radiogroup" aria-labelledby="call-link-remind" className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+                  <div role="radiogroup" aria-labelledby="call-link-remind" className="mt-2.5 flex flex-wrap gap-2">
                     {reminders.map((c) => (
                       <button key={String(c.value)} type="button" role="radio" aria-checked={before === c.value} onClick={() => setBefore(c.value)} className={chip(before === c.value)}>
                         {c.label}
@@ -557,7 +557,7 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
               <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
               {t("calls.link.remindLabel")}
             </p>
-            <div role="radiogroup" aria-labelledby={`remind-${info.id}`} className="no-scrollbar -mx-4 mt-2.5 flex gap-2 overflow-x-auto px-4">
+            <div role="radiogroup" aria-labelledby={`remind-${info.id}`} className="mt-2.5 flex flex-wrap gap-2">
               {choices.map((c) => {
                 const past = c.value !== null && info.startsAt - c.value * 60_000 < now + 30_000;
                 return (

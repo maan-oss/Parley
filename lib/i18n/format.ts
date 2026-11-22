@@ -82,7 +82,8 @@ function build(lang: Lang, timeZone?: string): Formatters {
       if (days <= 0) return time.format(ts);
       if (days === 1) return yesterday;
       if (days < 7) return shortWeekday.format(ts);
-      return fullDate.format(ts);
+      // This year's dates leave the year off ("9 Nov"), so a list's time column stays short.
+      return new Date(ts).getFullYear() === new Date().getFullYear() ? dayMonth.format(ts) : fullDate.format(ts);
     },
     dayLabel(ts) {
       const days = daysAgo(ts);

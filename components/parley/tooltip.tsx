@@ -34,8 +34,10 @@ function stillThere(el: HTMLElement): boolean {
 // A control that comes up under a pointer that hasn't moved since a press (the microphone, where Send was a moment ago)
 // is sent a "pointer over" though nobody pointed at it. Its label waits until the pointer moves. Set up by TitleTips,
 // which is on every page (app/layout.tsx).
-let resting = false;
-let restAt = { x: 0, y: 0 };
+// A page that has just opened is the same: the pointer is wherever it was left, over whatever the page drew there, so
+// nothing is labelled until it moves (its first report only says where it is).
+let resting = true;
+let restAt: { x: number; y: number } | null = null;
 const onWake = new Set<() => void>();
 function watchPointer(): () => void {
   const down = (e: globalThis.PointerEvent) => {
@@ -43,7 +45,12 @@ function watchPointer(): () => void {
     restAt = { x: e.clientX, y: e.clientY };
   };
   const move = (e: globalThis.PointerEvent) => {
-    if (!resting || Math.hypot(e.clientX - restAt.x, e.clientY - restAt.y) < 4) return;
+    if (!resting) return;
+    if (!restAt) {
+      restAt = { x: e.clientX, y: e.clientY };
+      return;
+    }
+    if (Math.hypot(e.clientX - restAt.x, e.clientY - restAt.y) < 4) return;
     resting = false;
     for (const wake of [...onWake]) wake();
   };

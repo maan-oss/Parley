@@ -287,14 +287,11 @@ export function CallsScreen() {
                         {who.name}
                         {ids.length > 1 && <span className="font-normal"> {t("calls.log.repeat", { count: format.number(ids.length) })}</span>}
                       </span>
-                      <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-muted-foreground">
-                        <Arrow size={14} strokeWidth={2} className={cn("shrink-0", !missedIn && "rtl:-scale-x-100", missedIn && "text-(--danger)")} aria-hidden />
-                        <span className="flex min-w-0">
-                          <span className="truncate">{facts.join(" · ")}</span>
-                          <span suppressHydrationWarning className="shrink-0 whitespace-pre">
-                            {" · "}
-                            {format.listTime(c.at)}
-                          </span>
+                      {/* The facts wrap onto a second line in a narrow column rather than lose one to "…". */}
+                      <span className="mt-0.5 flex items-start gap-1.5 text-[13px] leading-[18px] text-muted-foreground">
+                        <Arrow size={14} strokeWidth={2} className={cn("mt-[2px] shrink-0", !missedIn && "rtl:-scale-x-100", missedIn && "text-(--danger)")} aria-hidden />
+                        <span suppressHydrationWarning className="min-w-0">
+                          {[...facts, format.listTime(c.at)].join(" · ")}
                         </span>
                       </span>
                       {/* A reminder to call back, set on this call. */}
@@ -350,10 +347,7 @@ export function CallsScreen() {
                     </div>
                   </>
                 ) : (
-                  <>
-                    <PageTitle title={t("calls.pick.title")} />
-                    <CallPad onDial={(id, media) => void dial(id, media)} />
-                  </>
+                  <CallPad onDial={(id, media) => void dial(id, media)} />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -435,7 +429,9 @@ function CallPad({ onDial }: { onDial: (id: string, media: CallMedia) => void })
     );
   return (
     <div className="scroll-edge min-h-0 flex-1 overflow-y-auto">
+      {/* The title over the same column as the search and the people, not at the pane's edge. */}
       <div className="mx-auto w-full max-w-[520px] px-4 pt-3 pb-10">
+        <h1 className="pt-3 pb-4 text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{t("calls.pick.title")}</h1>
         <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
         {group(t("calls.shortcuts.favorites"), favs)}
         {group(t("thread.contactSheet.contacts"), known)}

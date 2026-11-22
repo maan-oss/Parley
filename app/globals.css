@@ -100,7 +100,10 @@
   margin-inline: -1.25rem;
   margin-bottom: -1.5rem;
   padding: 0.875rem 1.25rem 1.5rem;
-  background: linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
+  /* Twice over, so what scrolls under the buttons doesn't show through them. */
+  background:
+    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem),
+    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
 }
 /* A row that scrolls sideways (the chat filters) softens at its edges, so a chip running off the side reads as more to
    scroll to rather than as cut off. The row's end padding is wider than the fade, so the last chip, scrolled in, is clear. */
@@ -1266,13 +1269,32 @@ body {
   inherits: false;
   initial-value: 0px;
 }
+/* The same at the foot: while there is more below, the last rows fade into whatever sits under the list (a sheet's buttons,
+   the window's edge) instead of being cut by it; scrolled to the end, the fade is gone. */
+@property --scroll-more {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 @supports (animation-timeline: scroll()) {
-  :is(.edge-top, .scroll-edge):not(:has(.sticky)) {
+  /* A sheet whose Cancel and Save stay pinned at its foot (sheet-foot) fades at the top only: they are never faded. */
+  :is(.edge-top, .scroll-edge):has(.sheet-foot):not(:has(.sticky)) {
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
     mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
     animation: scroll-edge-in linear both;
     animation-timeline: scroll(self block);
     animation-range: 0 28px;
+  }
+  :is(.edge-top, .scroll-edge):not(:has(.sticky, .sheet-foot)) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge), #000 calc(100% - var(--scroll-more)), transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge), #000 calc(100% - var(--scroll-more)), transparent);
+    animation:
+      scroll-edge-in linear both,
+      scroll-more-out linear both;
+    animation-timeline: scroll(self block), scroll(self block);
+    animation-range:
+      0 28px,
+      calc(100% - 28px) 100%;
   }
   :is(.edge-top, .scroll-edge):has(.sticky) {
     isolation: isolate;
@@ -1299,6 +1321,14 @@ body {
   }
   to {
     --scroll-edge: 30px;
+  }
+}
+@keyframes scroll-more-out {
+  from {
+    --scroll-more: 26px;
+  }
+  to {
+    --scroll-more: 0px;
   }
 }
 @keyframes edge-in {
@@ -1944,5 +1974,16 @@ html[data-reduce-motion="true"] [role="alert"] {
 @media (prefers-reduced-motion: reduce) {
   .link-loading-bar {
     animation-duration: 2.4s;
+  }
+}
+
+/* Words cut short with "…" (truncate) are clipped to their box, and a tight line (a title's leading-none) left no room in it
+   for the parts of letters that reach past the line: the tail of a g or a y, an accent, a Devanagari vowel sign. The box
+   gets that room above and below, given back by its margins so nothing around it moves. In the components layer, so an
+   element's own padding (py-1) still wins. */
+@layer components {
+  .truncate {
+    padding-block: 0.16em;
+    margin-block: -0.16em;
   }
 }
