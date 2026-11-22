@@ -1966,9 +1966,10 @@ function FocusLayer({
     },
   };
   // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
-  // Under a held sheet the message stays where the menu put it, and only goes higher if the sheet is taller.
+  // Under a held sheet (Delete message?) the message glides down to sit just above it, or back to its own place if that is
+  // clear of the sheet, rather than float mid-chat over other messages where the taller menu had put it.
   const listH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
-  const menuH = focus?.held && heldH ? Math.max(heldH, listH) : listH;
+  const menuH = focus?.held && heldH ? heldH : listH;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
 
@@ -2028,6 +2029,22 @@ function FocusLayer({
 
   return (
     <>
+      {/* On a phone the chat behind a held message blurs, as an iPhone's does, so the lifted message reads on its own and
+          not as one more bubble lying over its neighbours. Under a sheet it was held for (Delete message?) the sheet's dim
+          does the darkening. */}
+      <AnimatePresence>
+        {lifted && (
+          <motion.div
+            key="veil"
+            aria-hidden
+            className={cn("pointer-events-none fixed inset-0 z-[49] backdrop-blur-[18px] transition-colors duration-300", focus?.held ? "bg-transparent" : "bg-black/20 dark:bg-black/40")}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.22, ease: "easeOut" } }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
+          />
+        )}
+      </AnimatePresence>
       <AnimatePresence
         custom={gone}
         onExitComplete={() => {
