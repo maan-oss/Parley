@@ -102,6 +102,7 @@ export const ro: Translation<typeof en> = {
   "intro.channel": "Doar administratorii postează în acest canal.",
   "intro.encryptedGroup": "Mesajele și apelurile sunt criptate cap-coadă. Doar persoanele din acest grup le pot citi, asculta sau distribui.",
   "intro.sealed": "Mesajele și apelurile sunt criptate cap-coadă.",
+  "intro.imported": "Mesaje anterioare din {source}",
   "intro.sealedGroup": "Mesajele și apelurile din acest grup sunt criptate cap-coadă.",
   "intro.self": "Doar dumneavoastră puteți citi ce scrieți aici.",
   "intro.disappearing": "Dispar după {length}",

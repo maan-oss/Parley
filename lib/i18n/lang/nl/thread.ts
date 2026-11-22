@@ -94,6 +94,7 @@ export const nl: Translation<typeof en> = {
   "intro.channel": "Alleen beheerders posten in dit kanaal.",
   "intro.encryptedGroup": "Berichten en oproepen zijn eind-tot-eind versleuteld. Alleen mensen in deze groep kunnen ze lezen, beluisteren of delen.",
   "intro.sealed": "Berichten en oproepen zijn eind-tot-eind versleuteld.",
+  "intro.imported": "Eerdere berichten uit {source}",
   "intro.sealedGroup": "Berichten en oproepen in deze groep zijn eind-tot-eind versleuteld.",
   "intro.self": "Alleen u kunt lezen wat u hier schrijft.",
   "intro.disappearing": "Verdwijnt na {length}",

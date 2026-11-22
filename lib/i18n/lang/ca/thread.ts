@@ -94,6 +94,7 @@ export const ca: Translation<typeof en> = {
   "intro.channel": "Només els administradors publiquen en aquest canal.",
   "intro.encryptedGroup": "Els missatges i les trucades estan xifrats d’extrem a extrem. Només les persones d’aquest grup els poden llegir, escoltar o compartir.",
   "intro.sealed": "Els missatges i les trucades estan xifrats d’extrem a extrem.",
+  "intro.imported": "Missatges anteriors de {source}",
   "intro.sealedGroup": "Els missatges i les trucades d’aquest grup estan xifrats d’extrem a extrem.",
   "intro.self": "Només vostè pot llegir el que escriu aquí.",
   "intro.disappearing": "Desapareix després de {length}",

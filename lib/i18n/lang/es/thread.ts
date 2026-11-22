@@ -94,6 +94,7 @@ export const es: Translation<typeof en> = {
   "intro.channel": "En este canal solo publican los administradores.",
   "intro.encryptedGroup": "Los mensajes y las llamadas están cifrados de extremo a extremo. Solo las personas de este grupo pueden leerlos, escucharlos o compartirlos.",
   "intro.sealed": "Los mensajes y las llamadas están cifrados de extremo a extremo.",
+  "intro.imported": "Mensajes anteriores de {source}",
   "intro.sealedGroup": "Los mensajes y las llamadas de este grupo están cifrados de extremo a extremo.",
   "intro.self": "Solo tú puedes leer lo que escribes aquí.",
   "intro.disappearing": "Desaparecen después de {length}",

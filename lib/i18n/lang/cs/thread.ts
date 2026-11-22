@@ -102,6 +102,7 @@ export const cs: Translation<typeof en> = {
   "intro.channel": "Do tohoto kanálu píší jen správci.",
   "intro.encryptedGroup": "Zprávy a hovory jsou šifrované end-to-end. Číst, poslouchat nebo sdílet je mohou jen lidé v této skupině.",
   "intro.sealed": "Zprávy a hovory jsou šifrované end-to-end.",
+  "intro.imported": "Starší zprávy z {source}",
   "intro.sealedGroup": "Zprávy a hovory v této skupině jsou šifrované end-to-end.",
   "intro.self": "Co sem napíšete, může číst jen vy.",
   "intro.disappearing": "Zmizí po {length}",

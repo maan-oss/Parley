@@ -30,10 +30,10 @@ function inChatsArea(path: string): boolean {
 
 // ----- Back -----
 //
-// Every back arrow in Parley goes up to the screen it sits under (goBack, below). It never pushes that screen as a new
-// entry: that left the screen just left ahead in history, so the next back (the arrow, or the phone's) went forward into it
-// again. The tab keeps its own list of the addresses visited in it (every pushState, replaceState and popstate, Next's
-// router's and moveInChats's alike), so an arrow can step back to the parent when it is behind in history.
+// Every back arrow in Parley goes back to where you came from (goBack, below), as the phone's back does. It never pushes a
+// screen as a new entry: that left the screen just left ahead in history, so the next back went forward into it again. The
+// tab keeps its own list of the addresses visited in it (every pushState, replaceState and popstate, Next's router's and
+// moveInChats's alike), so an arrow knows whether there is anywhere to go back to.
 const STACK_KEY = "parley.backStack";
 let stack: string[] = [];
 let tracking = false;
@@ -85,28 +85,17 @@ trackBack();
 // When Parley's own back arrow last stepped back (screen-push.tsx reads it: that move is Parley's to play, not the browser's).
 export let appBackAt = -Infinity;
 
-// Back to the screen this one sits under (`parent`), never just to whatever was open before it: a chat reached from a
-// link in Settings goes back to Chats, not to Settings. When that screen is behind in this tab's history, the arrow steps
-// back to it (through any screens opened on the way, so the phone's back doesn't walk them again); when it isn't (a link
-// opened straight here, or a jump across the app), the address is replaced with it.
-function isParent(entry: string, parent: string) {
-  if (entry === parent) return true;
-  const q = parent.indexOf("?");
-  return q < 0 && entry.split("?")[0] === parent;
-}
-// A screen with more than one home (a community's group sits under its community and under Chats) names them all, the
-// one to fall back on last.
+// Back to where you came from, as on an iPhone: the screen before this one in this tab. Only when there is none (a link
+// opened straight here, a fresh tab, a reload of a deep page) does the arrow go up to the screen this one sits under
+// (`parents`, the last one named), replacing this one, so the phone's back doesn't walk into it again.
+// A screen with more than one home (a community's group sits under its community and under Chats) names them all.
 export function goBack(router: { back: () => void; replace: (href: string) => void }, parents: string | string[]) {
   trackBack();
   const list = typeof parents === "string" ? [parents] : parents;
   const parent = list[list.length - 1];
-  const tos = list.map((p) => pathOf(p) ?? p);
-  for (let i = stack.length - 2; i >= 0; i--) {
-    if (!tos.some((to) => isParent(stack[i], to))) continue;
+  if (stack.length >= 2 && stack[stack.length - 2] !== here()) {
     appBackAt = performance.now();
-    const steps = stack.length - 1 - i;
-    if (steps === 1) router.back();
-    else window.history.go(-steps);
+    router.back();
     return;
   }
   router.replace(parent);

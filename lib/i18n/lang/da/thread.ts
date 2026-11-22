@@ -94,6 +94,7 @@ export const da: Translation<typeof en> = {
   "intro.channel": "Kun administratorer skriver i denne kanal.",
   "intro.encryptedGroup": "Beskeder og opkald er end-to-end-krypterede. Kun personer i denne gruppe kan læse, lytte til eller dele dem.",
   "intro.sealed": "Beskeder og opkald er end-to-end-krypterede.",
+  "intro.imported": "Tidligere beskeder fra {source}",
   "intro.sealedGroup": "Beskeder og opkald i denne gruppe er end-to-end-krypterede.",
   "intro.self": "Kun du kan læse det, du skriver her.",
   "intro.disappearing": "Forsvinder efter {length}",

@@ -417,3 +417,15 @@ export async function clearImportedMedia(chatId: string): Promise<void> {
   if (details) await putDetails({ ...details, pending: true });
   void syncVault();
 }
+
+// Says who on Parley an imported chat was with (or, with null, that it was with no one here), here and on the account's
+// other devices.
+export async function linkImportedChat(chatId: string, peer: string | null): Promise<void> {
+  const details = await chatDetails(chatId);
+  if (!details) return;
+  const next: ChatDetails = { ...details, pending: true };
+  if (peer) next.peer = peer;
+  else delete next.peer;
+  await putDetails(next);
+  void syncVault();
+}

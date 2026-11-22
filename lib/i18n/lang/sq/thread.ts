@@ -94,6 +94,7 @@ export const sq: Translation<typeof en> = {
   "intro.channel": "Vetëm administratorët postojnë në këtë kanal.",
   "intro.encryptedGroup": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj. Vetëm personat në këtë grup mund t’i lexojnë, t’i dëgjojnë ose t’i ndajnë.",
   "intro.sealed": "Mesazhet dhe telefonatat janë të enkriptuara nga skaji në skaj.",
+  "intro.imported": "Mesazhe të mëparshme nga {source}",
   "intro.sealedGroup": "Mesazhet dhe telefonatat në këtë grup janë të enkriptuara nga skaji në skaj.",
   "intro.self": "Vetëm ju mund të lexoni çfarë shkruani këtu.",
   "intro.disappearing": "Zhduket pas {length}",

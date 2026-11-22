@@ -106,6 +106,7 @@ export const hr: Translation<typeof en> = {
   "intro.channel": "Na ovom kanalu objavljuju samo administratori.",
   "intro.encryptedGroup": "Poruke i pozivi šifrirani su s kraja na kraj. Samo ih osobe u ovoj grupi mogu čitati, slušati ili dijeliti.",
   "intro.sealed": "Poruke i pozivi šifrirani su od kraja do kraja.",
+  "intro.imported": "Ranije poruke iz {source}",
   "intro.sealedGroup": "Poruke i pozivi u ovoj grupi šifrirani su od kraja do kraja.",
   "intro.self": "Samo vi možete čitati što ovdje napišete.",
   "intro.disappearing": "Nestaje nakon {length}",

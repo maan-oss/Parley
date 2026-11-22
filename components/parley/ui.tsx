@@ -610,7 +610,7 @@ export function Button({
   children,
   ...rest
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
-  // "danger" is red words on the surface; "destructive" is the filled red button that confirms a deletion.
+  // "danger" is red words on the surface; "destructive" is the red-on-tint button that confirms a deletion (flat, as Apple draws it).
   variant?: "metal" | "glass" | "ghost" | "danger" | "destructive";
   size?: "sm" | "md";
 }) {
@@ -627,7 +627,7 @@ export function Button({
         variant === "glass" && "glass hover:bg-foreground/[0.05]",
         variant === "ghost" && "text-foreground hover:bg-foreground/[0.06]",
         variant === "danger" && "text-(--danger) hover:bg-(--danger)/10",
-        variant === "destructive" && "danger-metal hover:brightness-110",
+        variant === "destructive" && "danger-metal",
         className,
       )}
       {...rest}
@@ -1513,7 +1513,7 @@ function SheetPanel({
 }
 
 // The buttons at the foot of a sheet: the way out first, the action at the end. A destructive action is the
-// filled red button.
+// red-on-tint button.
 export function SheetActions({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("grid grid-cols-2 gap-2.5 pt-1", className)}>{children}</div>;
 }

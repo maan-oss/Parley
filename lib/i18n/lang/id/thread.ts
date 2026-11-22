@@ -94,6 +94,7 @@ export const id: Translation<typeof en> = {
   "intro.channel": "Hanya admin yang memposting di saluran ini.",
   "intro.encryptedGroup": "Pesan dan panggilan dienkripsi secara end-to-end. Hanya orang di grup ini yang bisa membaca, mendengarkan, atau membagikannya.",
   "intro.sealed": "Pesan dan panggilan dienkripsi secara end-to-end.",
+  "intro.imported": "Pesan sebelumnya dari {source}",
   "intro.sealedGroup": "Pesan dan panggilan di grup ini dienkripsi secara end-to-end.",
   "intro.self": "Hanya Anda yang bisa membaca yang Anda tulis di sini.",
   "intro.disappearing": "Hilang setelah {length}",

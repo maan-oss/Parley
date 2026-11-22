@@ -175,7 +175,8 @@ export function NewBroadcast() {
     const now = Date.now();
     const id = `bl_${uid()}`;
     act({ type: "broadcastList", list: { id, name: clean, recipients: picked, createdAt: now, lastAt: now } });
-    router.push(`/chats/${id}`);
+    // In place of the form, so back from the new list goes to where the form was opened from, not into the form again.
+    router.replace(`/chats/${id}`);
   };
 
   if (step === 1) {
@@ -302,7 +303,7 @@ function useListActions(list: BroadcastList | undefined) {
       run: () => {
         act({ type: "removeBroadcast", id: list.id });
         toast(t("groups.broadcast.deleted"));
-        router.push("/chats");
+        router.replace("/chats");
       },
     });
   };
@@ -657,8 +658,8 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
         )}
       >
         {/* As a chat's info: an arrow where it stands in for the list's thread, a close mark where it sits beside it. */}
-        <IconButton label={t("groups.broadcast.backToList")} icon={BackChevron} mirror tone="ghost" className="trio:hidden" onClick={() => router.push(`/chats/${list.id}`)} />
-        <CloseX label={t("groups.broadcast.backToList")} className="hidden size-10 trio:inline-flex" onClick={() => router.push(`/chats/${list.id}`)} />
+        <IconButton label={t("groups.broadcast.backToList")} icon={BackChevron} mirror tone="ghost" className="trio:hidden" onClick={() => goBack(router, `/chats/${list.id}`)} />
+        <CloseX label={t("groups.broadcast.backToList")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${list.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-tight">{t("groups.broadcast.info")}</h1>
       </header>
 

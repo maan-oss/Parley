@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { AnimatePresence, useIsPresent } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarClock, Camera, ChevronDown, Clock3, LayoutGrid, Link2, Lock, Mic, Music, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { AtSign, CalendarClock, ChevronDown, Clock3, Link2, Lock, Music, Palette, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -34,7 +34,7 @@ import { dataUrlToBlob, uploadBlob } from "./upload";
 
 // The photo editor loads when a status photo is first being edited, so the status composer doesn't carry it.
 const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
-import { MentionButton, mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
+import { mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
 import { PlacedSticker, PollSticker, QuestionSticker, StickerSheet, wordsBeside, type StickerDraft } from "./status-stickers";
 import { useI18n } from "./i18n";
 import { MusicChip, MusicSheet, uploadMusic, type MusicPick } from "./status-music";
@@ -383,6 +383,9 @@ export const stageShowing = () => stagesShown > 0;
 function useCountAsStage() {
   useLayoutEffect(() => {
     takeOver();
+    // A stage drawn before the one it replaces (the text composer comes ahead of the voice one on the page) has its layout
+    // run before that one is marked as going, so it looks again once this commit is done, still before anything is painted.
+    queueMicrotask(takeOver);
     stagesShown += 1;
     return () => {
       stagesShown -= 1;
@@ -404,7 +407,17 @@ function useLeaving(ref: React.RefObject<HTMLElement | null>) {
   const present = useIsPresent();
   useLayoutEffect(() => {
     const el = ref.current;
-    if (present || !el) return;
+    if (!el) return;
+    if (present) {
+      // Called back before it had gone (Voice, then Text again at once): it shows again, and takes over from the one that
+      // was taking its place, as a stage opening does.
+      if (el.style.visibility === "hidden") {
+        el.style.visibility = "";
+        takeOver();
+        queueMicrotask(takeOver);
+      }
+      return;
+    }
     leaving.add(el);
     return () => {
       leaving.delete(el);
@@ -421,6 +434,9 @@ export function Stage({ label, background, onClose, children, stageRef }: { labe
   useLeaving(ref);
   useLayoutEffect(() => {
     takeOver();
+    // A stage drawn before the one it replaces (the text composer comes ahead of the voice one on the page) has its layout
+    // run before that one is marked as going, so it looks again once this commit is done, still before anything is painted.
+    queueMicrotask(takeOver);
     stagesShown += 1;
     return () => {
       stagesShown -= 1;
@@ -511,6 +527,79 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
         </motion.span>
       </AnimatePresence>
     </motion.button>
+  );
+}
+
+// Something that goes with an update's words (a sticker, music, a mention): a small named pill on the stage.
+function AddOn({ label, title, onClick, light, pressed, disabled, keepFocus, children }: { label: string; title: string; onClick: () => void; light: boolean; pressed?: boolean; disabled?: boolean; keepFocus?: boolean; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      title={title}
+      aria-label={title}
+      aria-pressed={pressed}
+      disabled={disabled}
+      // A mention goes where the cursor is in the words, so pressing it doesn't take the focus from them.
+      onPointerDown={(e) => {
+        e.stopPropagation();
+        if (keepFocus) e.preventDefault();
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className={cn(
+        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13.5px] font-semibold transition-[background-color,transform,opacity] duration-150 active:scale-[0.96] disabled:opacity-40",
+        light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50 focus-light",
+        pressed && (light ? "bg-[#1d1b18]/[0.18]" : "bg-white/25"),
+      )}
+    >
+      {children}
+      {label}
+    </button>
+  );
+}
+
+// The kinds of update, as an iPhone's camera names its modes: words under the share bar, the one you're in lit. Text and voice
+// are made here; a photo, a video or a collage starts by picking from your files.
+export function ModeBar({ mode, light, onText, onPhoto, onVoice, onCollage }: { mode: "text" | "voice"; light: boolean; onText?: () => void; onPhoto: () => void; onVoice?: () => void; onCollage: () => void }) {
+  const { t } = useI18n();
+  const items: { key: string; label: string; run?: () => void }[] = [
+    { key: "text", label: t("status.compose.mode.text"), run: onText },
+    { key: "photo", label: t("status.compose.mode.photo"), run: onPhoto },
+    { key: "voice", label: t("status.compose.mode.voice"), run: onVoice },
+    { key: "collage", label: t("status.compose.mode.collage"), run: onCollage },
+  ];
+  return (
+    <div role="group" aria-label={t("status.compose.modes")} className="flex justify-center gap-0.5">
+      {items.map(({ key, label, run }) => {
+        const on = key === mode;
+        return (
+          <button
+            key={key}
+            type="button"
+            aria-current={on ? "true" : undefined}
+            disabled={!on && !run}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (!on) run?.();
+            }}
+            className={cn(
+              "h-8 rounded-full px-3.5 text-[13px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
+              on
+                ? light
+                  ? "bg-[#1d1b18] text-white"
+                  : "bg-white text-[#1d1b18]"
+                : light
+                  ? "text-[#1d1b18]/60 hover:text-[#1d1b18]"
+                  : "text-white/70 hover:text-white",
+            )}
+          >
+            {label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -758,19 +847,14 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const glow = !light && "drop-shadow-[0_2px_14px_rgb(0_0_0/0.22)]";
   return (
     <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
-      <div className={cn("relative z-10 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink)}>
+      {/* The bar: close at the start; at the end the three things that change how the words look — the face, the colour and an
+          emoji — side by side, as WhatsApp and iMessage keep them, rather than a column of unnamed circles down the side. */}
+      <div className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink)}>
         <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
           <X size={20} />
         </StageButton>
-      </div>
-      {start?.reshare && (
-        <div className="relative z-10 flex justify-center px-3">
-          <ReshareLine name={start.reshare.name} light={light} />
-        </div>
-      )}
-
-      {/* The tools, down the end side: the font, the colour, a sticker, a mention, an emoji. */}
-        <div role="toolbar" aria-orientation="vertical" aria-label={t("status.compose.tools")} className={cn("absolute end-2 top-[calc(max(12px,env(safe-area-inset-top))+64px)] z-10 flex flex-col items-center gap-2.5", ink)}>
+        <span className="min-w-0 flex-1" />
+        <div role="toolbar" aria-label={t("status.compose.tools")} className="flex items-center gap-2">
           <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
             <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
               Aa
@@ -779,14 +863,14 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           <span className="relative">
             <span data-colour-toggle className="contents">
               <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
-                <span aria-hidden className="size-[20px] rounded-full ring-2 ring-white/80" style={{ background: "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" }} />
+                <Palette size={19} strokeWidth={1.8} />
               </StageButton>
             </span>
             <AnimatePresence>
               {colourOpen && (
                 <motion.div
                   key="colours"
-                  className="absolute end-full top-0 z-30 me-3 origin-top-right rtl:origin-top-left"
+                  className="absolute end-0 top-full z-30 mt-2 origin-top-right rtl:origin-top-left"
                   initial={{ opacity: 0, transform: "scale(0.9)" }}
                   animate={{ opacity: 1, transform: "scale(1)" }}
                   exit={{ opacity: 0, transform: "scale(0.94)", transition: fadeFast }}
@@ -807,17 +891,16 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
               )}
             </AnimatePresence>
           </span>
-          <StageButton label={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} pressed={!!sticker} onClick={() => setStickerOpen(true)} light={light}>
-            <Sticker size={19} strokeWidth={1.8} />
-          </StageButton>
-          <StageButton label={music ? t("status.music.change", { title: music.title }) : t("status.music.add")} pressed={!!music} onClick={() => setMusicOpen(true)} light={light}>
-            <Music size={19} strokeWidth={1.8} />
-          </StageButton>
-          <MentionButton light={light} onClick={picker.startMention} disabled={picker.full || people.length === 0} />
           <StageButton label={t("status.compose.emoji")} pressed={emoji} onClick={() => setEmoji((v) => !v)} light={light}>
             <Smile size={20} strokeWidth={1.8} />
           </StageButton>
         </div>
+      </div>
+      {start?.reshare && (
+        <div className="relative z-10 flex justify-center px-3">
+          <ReshareLine name={start.reshare.name} light={light} />
+        </div>
+      )}
 
       <div
         ref={wordsRef}
@@ -905,7 +988,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
 
-      <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]", ink)}>
+      <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink)}>
         <AnimatePresence initial={false}>
           {music && (
             <div className="flex justify-center">
@@ -913,22 +996,25 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
             </div>
           )}
         </AnimatePresence>
+        {/* What can go with the words, each named: a question or poll, music, a mention. */}
+        <div className="no-scrollbar -mx-3 flex justify-center gap-2 overflow-x-auto px-3">
+          <AddOn light={light} pressed={!!sticker} label={t("status.sticker.kind")} title={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} onClick={() => setStickerOpen(true)}>
+            <Sticker size={16} strokeWidth={1.9} />
+          </AddOn>
+          {!music && (
+            <AddOn light={light} label={t("status.music.title")} title={t("status.music.add")} onClick={() => setMusicOpen(true)}>
+              <Music size={16} strokeWidth={1.9} />
+            </AddOn>
+          )}
+          <AddOn light={light} label={t("status.compose.addon.mention")} title={t("status.mention.add")} onClick={picker.startMention} disabled={picker.full || people.length === 0} keepFocus>
+            <AtSign size={16} strokeWidth={1.9} />
+          </AddOn>
+        </div>
         <div className="flex items-center gap-2">
           <AudienceChip light={light} />
-          <StageButton label={t("status.collage.open")} onClick={onLayout} light={light}>
-            <LayoutGrid size={19} strokeWidth={1.8} />
-          </StageButton>
-          <StageButton label={t("status.compose.photoOrVideo")} onClick={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} light={light}>
-            <Camera size={20} strokeWidth={1.8} />
-          </StageButton>
-          {/* One round button that stays put: the microphone while there's nothing to share, the send arrow once there is,
-              which shares it straight away. */}
-          {ready ? (
-            <ShareButton label={t("status.compose.share")} onClick={send} light={light} />
-          ) : (
-            <ShareButton label={t("status.voice.record")} onClick={() => onVoice(bg)} light={light} icon={<Mic size={22} strokeWidth={2} />} />
-          )}
+          <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
         </div>
+        <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
       </div>
 
       <StickerSheet

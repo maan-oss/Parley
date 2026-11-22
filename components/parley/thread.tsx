@@ -44,6 +44,7 @@ import { Composer } from "./composer";
 import { VideoGlyph } from "./call-glyphs";
 import { DisappearingSheet, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
+import { ImportedEarlier } from "./imported-earlier";
 import { encryptsKind } from "@/lib/e2e/envelope";
 import { forwardedManyTimes, nextForwards, searchableText, webSearchUrl } from "@/lib/forwarding";
 import { isRequest, onSafetyCard, requestChats } from "@/lib/requests";
@@ -218,12 +219,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [cryptoOpen, setCryptoOpen] = useState(false);
   const [disOpen, setDisOpen] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
-  const decisions = useChatDecisions({ onGone: () => router.push("/chats") });
+  const decisions = useChatDecisions({ onGone: () => router.replace("/chats") });
   // A message request's Accept, Block, Report and Delete (requests.tsx). Once it is deleted or blocked, the screen goes back to
   // the requests that are left, or to Chats.
   const requestActions = useRequestActions((gone) => {
     setListView(requestChats(state).some((c) => c.id !== gone.id) ? "requests" : "chats");
-    router.push("/chats");
+    router.replace("/chats");
   });
   const [flashId, setFlashId] = useState<Id | null>(null);
   // Scrolled up from the newest message: the newest one at that moment (or START), so what arrives after it
@@ -1395,6 +1396,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 );
               })()}
             </div>
+            {/* The history with this person brought in from another app, once it has been linked to them (imports.tsx). */}
+            {chat.kind === "direct" && partner && !selfChat && search === null && <ImportedEarlier userId={partner.id} />}
             {/* A business's greeting, at the top of a chat it hasn't written in yet. The customer's own app draws it from the
                 business's public profile (business-view.tsx), so nothing is added to the sealed chat. */}
             {partnerBusiness && partner && !blocked && search === null && !messages.some((m) => m.senderId === partner.id && m.kind !== "system" && !m.meta.callLog) && <GreetingCard user={partner} />}

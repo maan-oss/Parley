@@ -94,6 +94,7 @@ export const ha: Translation<typeof en> = {
   "intro.channel": "Admins ne kawai ke aika saƙo a wannan tasha.",
   "intro.encryptedGroup": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe. Mutanen da ke cikin wannan rukuni ne kawai za su iya karanta su, sauraron su ko raba su.",
   "intro.sealed": "An ɓoye saƙonni da kira daga ƙarshe zuwa ƙarshe.",
+  "intro.imported": "Saƙonnin baya daga {source}",
   "intro.sealedGroup": "An ɓoye saƙonni da kira a cikin wannan rukuni daga ƙarshe zuwa ƙarshe.",
   "intro.self": "Ku kaɗai za ku iya karanta abin da kuka rubuta a nan.",
   "intro.disappearing": "Yana ɓacewa bayan {length}",

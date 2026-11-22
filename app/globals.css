@@ -988,28 +988,35 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   border-color: var(--foreground);
 }
 
-/* Destructive actions: delete, sign out, block, exit. One warm red for the words and the icon tiles, and a
-   filled metal button of the same red for the confirmation that does it. */
+/* Destructive actions: delete, sign out, block, exit. Apple's way: the system red, as words. A confirmation that does it is
+   the same red words on a soft red tint, flat — no gradient, no shadow, no glow — so it reads as serious without shouting
+   or being the most inviting button on the sheet. (Light uses Apple's higher-contrast red so the words pass AA on cream.) */
 :root {
-  --danger: #c2410c;
-  --danger-top: #dd5a24;
-  --danger-bottom: #9c330b;
+  --danger: #d70015;
+  --danger-fill: #ff3b30;
   --danger-text: #ffffff;
 }
 :root.dark {
-  --danger: #ff8a6b;
-  --danger-top: #ffa68d;
-  --danger-bottom: #e8694a;
-  --danger-text: #1d1b19;
+  --danger: #ff453a;
+  --danger-fill: #ff453a;
+  --danger-text: #ffffff;
 }
+html[data-contrast="high"] { --danger: #c00012; }
+html[data-contrast="high"].dark { --danger: #ff6961; }
 
 @utility danger-metal {
-  background-image: linear-gradient(180deg, var(--danger-top) 0%, var(--danger) 55%, var(--danger-bottom) 100%);
+  background-color: color-mix(in oklab, var(--danger) 11%, var(--card));
+  color: var(--danger);
+  font-weight: 600;
+  @media (hover: hover) {
+    &:hover:not(:disabled) { background-color: color-mix(in oklab, var(--danger) 16%, var(--card)); }
+  }
+  &:active:not(:disabled) { background-color: color-mix(in oklab, var(--danger) 20%, var(--card)); }
+}
+/* A small solid red mark (a "not shared with" tick): flat red, white sign. */
+@utility danger-solid {
+  background-color: var(--danger-fill);
   color: var(--danger-text);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.28),
-    inset 0 -1px 0 rgb(0 0 0 / 0.25),
-    0 10px 22px -12px color-mix(in oklab, var(--danger) 70%, black);
 }
 
 /* On a dark stage (a status update, a photo, a video) the primary control is the bright metal in either
@@ -1065,9 +1072,8 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
 
 /* The tile behind a destructive row's icon: the red, softly, on the glass. */
 @utility danger-tile {
-  background-color: color-mix(in oklab, var(--danger) 13%, transparent);
+  background-color: color-mix(in oklab, var(--danger) 11%, transparent);
   color: var(--danger);
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--danger) 18%, transparent);
 }
 
 /* Unread counts, the online dot and other "something new" marks. The accent is the ink itself, so the app stays black
@@ -1125,8 +1131,8 @@ html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   --call-island: rgb(16 15 13 / 0.94);
   --call-ink: #f2ede3;
   --call-dim: #a59e91;
-  --call-end: #e5484d;
-  --call-end-hover: #d63f44;
+  --call-end: #ff3b30;
+  --call-end-hover: #e6352b;
   --call-accept: #2e9e66;
   --call-accept-hover: #288a59;
 }

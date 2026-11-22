@@ -6,7 +6,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref, startTransition } from "react";
-import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Images, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, Type, X, type LucideIcon } from "lucide-react";
+import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, X } from "lucide-react";
 import { PickerSheet } from "./pickers";
 import { StatusPrivacy } from "./status-privacy";
 import { cn } from "@/lib/cn";
@@ -440,7 +440,7 @@ export function UpdatesScreen() {
         <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 end-0 z-10 w-10 bg-gradient-to-l from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-r", edges.end ? "opacity-100" : "opacity-0")} />
         <div ref={strip} className="no-scrollbar relative flex snap-x gap-2.5 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 py-1 md:px-0">
           <FlipList box={strip} order={["me", ...recent.map((p) => p.user.id), ...seen.map((p) => p.user.id)].join(",")}>
-            <MyStatusCard tile mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} onMedia={() => media.open()} />
+            <MyStatusCard tile mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
             <AnimatePresence initial={false} mode="popLayout">
               {recent.map((p) => tile(p, "recent"))}
               {seen.map((p) => tile(p, "seen"))}
@@ -504,7 +504,7 @@ export function UpdatesScreen() {
             <FlipList box={pageRef} order={[recent.map((p) => p.user.id).join(","), seen.map((p) => p.user.id).join(","), quiet.map((p) => p.user.id).join(","), showMuted ? "open" : ""].join("|")}>
               {/* Your own status, then what's scheduled and the archive under it. */}
               <div data-flip="me" className="flex flex-col gap-3 split:col-start-1 split:row-start-1">
-                <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} onMedia={() => media.open()} />
+                <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
                 <ScheduledUpdates mine={mine} />
                 <ArchiveRow />
               </div>
@@ -631,7 +631,16 @@ export function UpdatesScreen() {
             />
           )}
           {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPickAnother={() => media.open()} onPosted={posted} />}
-          {compose?.mode === "voice" && <VoiceComposer key="voice" initialBg={compose.bg} take={compose.take} reshare={compose.reshare} onClose={() => setCompose(null)} />}
+          {compose?.mode === "voice" && (
+            <VoiceComposer
+              key="voice"
+              initialBg={compose.bg}
+              take={compose.take}
+              reshare={compose.reshare}
+              onClose={() => setCompose(null)}
+              modes={compose.reshare ? undefined : { onText: () => setCompose({ mode: "text" }), onPhoto: () => media.open(), onCollage: () => layoutPicker.open() }}
+            />
+          )}
           {compose?.mode === "collage" && (
             <CollageComposer
               key="collage"
@@ -690,7 +699,6 @@ function MyStatusCard({
   onView,
   onAdd,
   onText,
-  onMedia,
 }: {
   // The phone's form: a card at the start of the row of updates, as WhatsApp's own card.
   tile?: boolean;
@@ -700,7 +708,6 @@ function MyStatusCard({
   onView: (e: ReactMouseEvent<HTMLElement>) => void;
   onAdd: (e: ReactMouseEvent<HTMLElement>) => void;
   onText: () => void;
-  onMedia: () => void;
 }) {
   const { state } = useApp();
   const { t, locale, errorText } = useI18n();
@@ -762,10 +769,6 @@ function MyStatusCard({
   );
 
   // Two ways to start one at the end of the card: photos or a clip, and a few words.
-  const starts: { key: string; icon: LucideIcon; label: string; run: () => void }[] = [
-    { key: "media", icon: Images, label: t("media.attach.gallery"), run: onMedia },
-    { key: "text", icon: Type, label: t("media.editor.textField"), run: onText },
-  ];
 
   const press = (e: ReactMouseEvent<HTMLElement>) => {
     if (failed.length) return failed.forEach((p) => retryStatus(p.key));
@@ -848,33 +851,15 @@ function MyStatusCard({
           )}
         </span>
       </button>
-      {/* The + adds another update: it sits beside the card's button, so both are real buttons. */}
-      <motion.button
-        type="button"
-        aria-label={t("status.mine.addMore")}
-        title={t("status.mine.addMore")}
-        onClick={onText}
-        whileTap={{ scale: 0.86 }}
-        className="metal hit-area absolute start-[52px] bottom-[9px] grid size-[22px] place-items-center rounded-full ring-[2.5px] ring-card md:start-[48px]"
-      >
-        <Plus size={13} strokeWidth={2.6} />
-      </motion.button>
+      {/* No + on the picture here: New update, at the end of the card, is the one way to add. */}
       {failed.length > 0 && <IconButton label={t("status.mine.discard")} icon={X} tone="ghost" size="md" className="me-2" onClick={() => failed.forEach((p) => discardStatus(p.key))} />}
       {failed.length === 0 && (
-        <div className="flex shrink-0 items-center gap-1.5 pe-3">
-          {starts.map(({ key, icon: Icon, label: name, run }) => (
-            <button
-              key={key}
-              type="button"
-              aria-label={name}
-              title={name}
-              data-update-start={key}
-              onClick={run}
-              className="hit-area relative grid size-10 place-items-center rounded-full bg-foreground/[0.06] text-foreground transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.1] hover:duration-100 active:scale-[0.92] active:bg-foreground/[0.12]"
-            >
-              <Icon size={18} strokeWidth={1.9} aria-hidden />
-            </button>
-          ))}
+        // One clear way to start: New update, which opens on words and offers a photo, voice or a collage from there.
+        <div className="flex shrink-0 items-center pe-3">
+          <Button size="sm" variant="glass" data-update-start="text" onClick={onText} className="h-9 gap-1.5 ps-3 pe-3.5">
+            <Plus size={16} strokeWidth={2.2} aria-hidden />
+            {t("status.newUpdate")}
+          </Button>
         </div>
       )}
     </div>

@@ -94,6 +94,7 @@ export const fil: Translation<typeof en> = {
   "intro.channel": "Mga admin lang ang nagpo-post sa channel na ito.",
   "intro.encryptedGroup": "Naka-end-to-end encrypt ang mga mensahe at tawag. Ang mga tao lang sa grupong ito ang makakabasa, makakapakinig o makakapag-share ng mga ito.",
   "intro.sealed": "End-to-end encrypted ang mga mensahe at tawag.",
+  "intro.imported": "Mga naunang mensahe mula sa {source}",
   "intro.sealedGroup": "End-to-end encrypted ang mga mensahe at tawag sa grupong ito.",
   "intro.self": "Kayo lang ang makakabasa ng isinusulat ninyo rito.",
   "intro.disappearing": "Mawawala pagkatapos ng {length}",

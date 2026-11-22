@@ -73,7 +73,11 @@ const HANDLE_RULE = /^[a-z0-9_.]{3,24}$/;
 const FIELD_ORDER: FieldName[] = ["name", "handle", "recovery", "password", "birthDate", "code", "phone"];
 // Creating an account asks one thing a screen, in this order. The phone number is last because it is the only one that can
 // be left empty, so its screen is the one that makes the account.
-const STEPS = ["name", "handle", "password", "birthDate", "phone"] as const satisfies readonly FieldName[];
+// The phone number is asked for only where an account needs one (India, problemOf); Parley is found by name and username,
+// so everywhere else sign-up doesn't ask for a number at all (it can still be added later in Settings).
+const ALL_STEPS = ["name", "handle", "password", "birthDate", "phone"] as const satisfies readonly FieldName[];
+type Step = (typeof ALL_STEPS)[number];
+const NO_PHONE_STEPS: readonly Step[] = ALL_STEPS.filter((s) => s !== "phone");
 const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", password: "auth.step.password", birthDate: "auth.step.birthDate", phone: "auth.step.phone" } as const;
 
 const submit =
@@ -157,8 +161,12 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [busy, setBusy] = useState(false);
   // Which of the create-account screens is showing (STEPS).
   const [step, setStep] = useState(0);
+  // Whether this browser's language points at India, so the phone number is asked for (problemOf). Off on the server and
+  // the first paint, so the label never disagrees with the page it hydrates into.
+  const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
+  const STEPS: readonly Step[] = inBrowser ? ALL_STEPS : NO_PHONE_STEPS;
   const stepping = mode === "up";
-  const asked: FieldName | null = stepping ? STEPS[step] : null;
+  const asked: FieldName | null = stepping ? (STEPS[step] ?? null) : null;
   // A browser that has never opened Parley is shown the opening film first (HelloFilm, components/parley/first-run.tsx), which
   // ends on a choice of Create account or Sign in. The launch itself (the mark alone, then settled) is the frame's own state
   // (Shell), so settling doesn't draw the form again. Someone whose session ran out has been here before, whatever the browser
@@ -236,9 +244,6 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const [needsCode, setNeedsCode] = useState(false);
   // Whether this browser can sign in with a passkey. The server has no such check, so it starts as not offered.
   const canPasskey = useSyncExternalStore(noSubscribe, passkeysInBrowser, () => false);
-  // Whether this browser's language points at India, so the phone number is asked for (problemOf). Off on the server and
-  // the first paint, so the label never disagrees with the page it hydrates into.
-  const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
   // Adding an account: once its recovery code shows, the page stays on it until it is saved (lib/account-space.ts), and the
   // layer over the app can't be closed past it.
@@ -484,7 +489,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     bump(bad);
     if (bad[0]) {
       // Creating an account: the screen that asks for it comes back (its field takes the cursor when it does).
-      const at = stepping ? STEPS.indexOf(bad[0] as (typeof STEPS)[number]) : -1;
+      const at = stepping ? STEPS.indexOf(bad[0] as Step) : -1;
       if (at >= 0 && at !== step) setStep(at);
       else formRef.current?.querySelector<HTMLInputElement>(`#auth-${bad[0]}`)?.focus();
     }
@@ -497,7 +502,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     setProblems({ [field ?? "form"]: { failure } });
     if (field) {
       bump([field]);
-      const at = stepping ? STEPS.indexOf(field as (typeof STEPS)[number]) : -1;
+      const at = stepping ? STEPS.indexOf(field as Step) : -1;
       if (at >= 0 && at !== step) setStep(at);
       else formRef.current?.querySelector<HTMLInputElement>(`#auth-${field}`)?.focus();
     }

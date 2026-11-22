@@ -94,6 +94,7 @@ export const th: Translation<typeof en> = {
   "intro.channel": "เฉพาะผู้ดูแลเท่านั้นที่โพสต์ในช่องนี้ได้",
   "intro.encryptedGroup": "ข้อความและการโทรถูกเข้ารหัสแบบ end-to-end มีเพียงคนในกลุ่มนี้เท่านั้นที่อ่าน ฟัง หรือแชร์ได้",
   "intro.sealed": "ข้อความและการโทรเข้ารหัสแบบ end-to-end",
+  "intro.imported": "ข้อความก่อนหน้าจาก {source}",
   "intro.sealedGroup": "ข้อความและการโทรในกลุ่มนี้เข้ารหัสแบบ end-to-end",
   "intro.self": "มีเพียงคุณเท่านั้นที่อ่านสิ่งที่คุณเขียนไว้ที่นี่ได้",
   "intro.disappearing": "จะหายไปหลังจาก {length}",

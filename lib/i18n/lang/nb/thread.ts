@@ -94,6 +94,7 @@ export const nb: Translation<typeof en> = {
   "intro.channel": "Bare administratorer legger ut innlegg i denne kanalen.",
   "intro.encryptedGroup": "Meldinger og samtaler er ende-til-ende-kryptert. Bare personene i denne gruppen kan lese, lytte til eller dele dem.",
   "intro.sealed": "Meldinger og samtaler er ende-til-ende-kryptert.",
+  "intro.imported": "Tidligere meldinger fra {source}",
   "intro.sealedGroup": "Meldinger og samtaler i denne gruppen er ende-til-ende-kryptert.",
   "intro.self": "Bare du kan lese det du skriver her.",
   "intro.disappearing": "Forsvinner etter {length}",

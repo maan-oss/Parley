@@ -2,15 +2,19 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import * as motion from "motion/react-m";
-import { FileText, FileUp, FileX, ImageOff, Lock, MoreHorizontal, Trash2 } from "lucide-react";
+import { FileText, FileUp, FileX, ImageOff, Lock, MessageCircle, MoreHorizontal, Trash2 } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { hueFor } from "@/lib/hues";
 import { chatDetails, listChats, loadMessages, mediaUrl, subscribeImports, type ChatDetails, type ImportSource, type StoredMessage } from "@/lib/import/store";
-import { clearImportedMedia, removeImportedChat } from "@/lib/import/vault";
+import { clearImportedMedia, linkImportedChat, removeImportedChat } from "@/lib/import/vault";
+import { openDirect } from "@/app/actions";
+import { answered } from "@/lib/i18n/errors";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
-import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, SUB_HEADER, SUB_TITLE, usePrefersReducedMotion } from "./ui";
+import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, usePrefersReducedMotion } from "./ui";
+import { useApp } from "./provider";
+import { ContactSheet } from "./pickers";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 import { ScrollPage } from "./shell";
@@ -402,6 +406,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
             </ol>
           )}
         </div>
+        {chat && <ContinueBar chat={chat} />}
       </div>
       <ActionMenu
         open={!!menu}
@@ -439,6 +444,57 @@ export function ImportedChatScreen({ id }: { id: string }) {
         </div>
       </Sheet>
     </motion.div>
+  );
+}
+
+// Under an imported chat with one person: the way to carry on with them here. The first time, the importer says who they are
+// on Parley; after that it opens their chat, where this history also shows at the top (imported-earlier.tsx). A chat with
+// several people in it was a group, which no one person stands for, so it has none.
+function ContinueBar({ chat }: { chat: ChatDetails }) {
+  const { state, sync, toast } = useApp();
+  const { t, errorText } = useI18n();
+  const router = useRouter();
+  const [picking, setPicking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const others = chat.senders.filter((s) => s !== "" && s !== chat.me);
+  if (chat.me === "" || others.length !== 1) return null;
+  const peer = chat.peer ? state.users[chat.peer] : undefined;
+  const open = async (userId: string) => {
+    setBusy(true);
+    const res = await answered(() => openDirect(userId));
+    if (!res.ok) {
+      setBusy(false);
+      return toast(errorText(res));
+    }
+    await sync();
+    router.push(`/chats/${res.chatId}`);
+  };
+  return (
+    <div className="relative border-t border-foreground/[0.07] bg-surface/80 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[560px] items-center gap-2">
+        {peer ? (
+          <Button className="min-w-0 flex-1" disabled={busy} onClick={() => void open(peer.id)}>
+            {busy ? <Spinner size={16} /> : <Avatar name={peer.name} hue={peer.hue} photo={peer.photo} size={24} />}
+            <span className="truncate">{t("settings.import.link.message", { name: peer.name.split(" ")[0] })}</span>
+          </Button>
+        ) : (
+          <Button variant="glass" className="min-w-0 flex-1" disabled={busy} onClick={() => setPicking(true)}>
+            {busy ? <Spinner size={16} /> : <MessageCircle size={17} strokeWidth={2} aria-hidden />}
+            <span className="truncate">{t("settings.import.link.continue")}</span>
+          </Button>
+        )}
+      </div>
+      <ContactSheet
+        open={picking}
+        onClose={() => setPicking(false)}
+        title={t("settings.import.link.pick", { name: others[0] })}
+        onPick={(id) => {
+          setPicking(false);
+          void linkImportedChat(chat.id, id);
+          void open(id);
+        }}
+      />
+    </div>
   );
 }
 

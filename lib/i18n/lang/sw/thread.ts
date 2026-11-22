@@ -94,6 +94,7 @@ export const sw: Translation<typeof en> = {
   "intro.channel": "Wasimamizi pekee wanachapisha kwenye chaneli hii.",
   "intro.encryptedGroup": "Ujumbe na simu zimesimbwa fiche kutoka mwisho hadi mwisho. Watu walio kwenye kikundi hiki pekee ndio wanaoweza kuzisoma, kuzisikiliza au kuzishiriki.",
   "intro.sealed": "Ujumbe na simu zimesimbwa fiche kutoka mwanzo hadi mwisho.",
+  "intro.imported": "Ujumbe wa awali kutoka {source}",
   "intro.sealedGroup": "Ujumbe na simu kwenye kikundi hiki zimesimbwa fiche kutoka mwanzo hadi mwisho.",
   "intro.self": "Wewe peke yako ndiye unayeweza kusoma unachoandika hapa.",
   "intro.disappearing": "Unatoweka baada ya {length}",

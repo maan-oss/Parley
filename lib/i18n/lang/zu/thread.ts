@@ -94,6 +94,7 @@ export const zu: Translation<typeof en> = {
   "intro.channel": "Abaphathi kuphela abangathumela kule chaneli.",
   "intro.encryptedGroup": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni. Abantu abakuleli qembu kuphela abangakufunda, bakulalele noma babelane ngakho.",
   "intro.sealed": "Imilayezo namakholi kubethelwe ukusukela esandleni kuya esandleni.",
+  "intro.imported": "Imilayezo yangaphambili evela ku-{source}",
   "intro.sealedGroup": "Imilayezo namakholi kuleli qembu kubethelwe ukusukela esandleni kuya esandleni.",
   "intro.self": "Wena wedwa ongafunda lokho obhala khona lapha.",
   "intro.disappearing": "Inyamalala ngemva kwe-{length}",

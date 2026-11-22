@@ -94,6 +94,7 @@ export const ur: Translation<typeof en> = {
   "intro.channel": "اس چینل میں صرف ایڈمنز پوسٹ کرتے ہیں۔",
   "intro.encryptedGroup": "پیغامات اور کالز اینڈ ٹو اینڈ انکرپٹڈ ہیں۔ صرف اس گروپ کے لوگ انہیں پڑھ، سن یا شیئر کر سکتے ہیں۔",
   "intro.sealed": "پیغامات اور کالز اینڈ ٹو اینڈ انکرپٹڈ ہیں۔",
+  "intro.imported": "{source} سے پچھلے پیغامات",
   "intro.sealedGroup": "اس گروپ میں پیغامات اور کالز اینڈ ٹو اینڈ انکرپٹڈ ہیں۔",
   "intro.self": "آپ یہاں جو لکھتے ہیں وہ صرف آپ پڑھ سکتے ہیں۔",
   "intro.disappearing": "{length} کے بعد غائب ہو جائیں گے",

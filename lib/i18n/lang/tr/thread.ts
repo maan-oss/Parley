@@ -94,6 +94,7 @@ export const tr: Translation<typeof en> = {
   "intro.channel": "Bu kanalda yalnızca yöneticiler paylaşım yapar.",
   "intro.encryptedGroup": "Mesajlar ve aramalar uçtan uca şifrelidir. Bunları yalnızca bu gruptaki kişiler okuyabilir, dinleyebilir veya paylaşabilir.",
   "intro.sealed": "Mesajlar ve aramalar uçtan uca şifrelidir.",
+  "intro.imported": "{source} uygulamasından önceki mesajlar",
   "intro.sealedGroup": "Bu gruptaki mesajlar ve aramalar uçtan uca şifrelidir.",
   "intro.self": "Burada yazdıklarınızı yalnızca siz okuyabilirsiniz.",
   "intro.disappearing": "{length} sonra kaybolur",

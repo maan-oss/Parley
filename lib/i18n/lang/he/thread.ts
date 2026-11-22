@@ -94,6 +94,7 @@ export const he: Translation<typeof en> = {
   "intro.channel": "רק מנהלים מפרסמים בערוץ הזה.",
   "intro.encryptedGroup": "ההודעות והשיחות מוצפנות מקצה לקצה. רק האנשים בקבוצה הזו יכולים לקרוא אותן, להאזין להן או לשתף אותן.",
   "intro.sealed": "הודעות ושיחות מוצפנות מקצה לקצה.",
+  "intro.imported": "הודעות קודמות מ-{source}",
   "intro.sealedGroup": "הודעות ושיחות בקבוצה הזו מוצפנות מקצה לקצה.",
   "intro.self": "רק אתה יכול לקרוא את מה שאתה כותב כאן.",
   "intro.disappearing": "נעלמות אחרי {length}",

@@ -12,7 +12,7 @@ import { spring } from "./ui";
 import { StatusPicker } from "./pickers";
 import { useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { uploadBlob } from "./upload";
-import { AudienceChip, ReshareLine, ShareButton, Stage, StageButton, shareInBackground, useShareStatus } from "./status-composer";
+import { AudienceChip, ModeBar, ReshareLine, ShareButton, Stage, StageButton, shareInBackground, useShareStatus } from "./status-composer";
 import { WaveBars } from "./status-bits";
 import { useI18n } from "./i18n";
 
@@ -29,7 +29,7 @@ export interface VoiceTake {
   wave: number[];
 }
 
-export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: { onClose: () => void; initialBg?: string; take?: VoiceTake; reshare?: StatusMeta["reshare"] }) {
+export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, modes }: { onClose: () => void; initialBg?: string; take?: VoiceTake; reshare?: StatusMeta["reshare"]; modes?: { onText: () => void; onPhoto: () => void; onCollage: () => void } }) {
   const { state, uid, toast } = useApp();
   const share = useShareStatus();
   const { t, errorText, format: f } = useI18n();
@@ -138,7 +138,7 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
         </div>
 
         <p className="text-[15px] font-semibold tabular-nums opacity-90" dir="ltr" aria-live="polite">
-          {take ? f.callDuration(Math.round(take.duration - (playing ? at : 0)) || take.duration) : `${f.callDuration(elapsed)} / ${f.callDuration(STATUS_VOICE_MAX_SECONDS)}`}
+          {take ? f.callDuration(Math.round(take.duration - (playing ? at : 0)) || take.duration) : `${f.callDuration(elapsed) || `${f.number(0)}:${f.number(0)}${f.number(0)}`} / ${f.callDuration(STATUS_VOICE_MAX_SECONDS)}`}
         </p>
 
         <div className="relative flex items-center gap-6">
@@ -194,13 +194,15 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: 
         {take && <audio ref={audioRef} src={take.url} preload="auto" onEnded={() => (setPlaying(false), setAt(0))} onPause={() => setPlaying(false)} className="hidden" />}
       </div>
 
-      <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]", ink)}>
+      <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink)}>
         <StatusPicker value={bg} onChange={setBg} light={light} />
         <div className="flex items-center gap-2">
           <AudienceChip light={light} />
           <span className="flex-1" />
           <ShareButton label={t("status.voice.share")} disabled={!take} onClick={send} light={light} />
         </div>
+        {/* The other kinds of update, until something has been recorded (switching then would throw the take away). */}
+        {modes && !take && !recording && <ModeBar mode="voice" light={light} onText={modes.onText} onPhoto={modes.onPhoto} onCollage={modes.onCollage} />}
       </div>
     </Stage>
   );

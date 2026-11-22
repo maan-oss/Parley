@@ -114,6 +114,7 @@ export const sl: Translation<typeof en> = {
   "intro.channel": "V tem kanalu objavljajo le skrbniki.",
   "intro.encryptedGroup": "Sporočila in klici so šifrirani od konca do konca. Brati, poslušati ali deliti jih lahko samo osebe v tej skupini.",
   "intro.sealed": "Sporočila in klici so šifrirani od konca do konca.",
+  "intro.imported": "Prejšnja sporočila iz {source}",
   "intro.sealedGroup": "Sporočila in klici v tej skupini so šifrirani od konca do konca.",
   "intro.self": "Samo vi lahko berete, kar tukaj napišete.",
   "intro.disappearing": "Izginejo po {length}",

@@ -94,6 +94,7 @@ export const af: Translation<typeof en> = {
   "intro.channel": "Net admins plaas in hierdie kanaal.",
   "intro.encryptedGroup": "Boodskappe en oproepe is end-tot-end geënkripteer. Net mense in hierdie groep kan dit lees, daarna luister of dit deel.",
   "intro.sealed": "Boodskappe en oproepe is end-tot-end geënkripteer.",
+  "intro.imported": "Vroeër boodskappe van {source}",
   "intro.sealedGroup": "Boodskappe en oproepe in hierdie groep is end-tot-end geënkripteer.",
   "intro.self": "Net u kan wat u hier skryf, lees.",
   "intro.disappearing": "Verdwyn na {length}",

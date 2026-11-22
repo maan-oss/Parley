@@ -94,6 +94,7 @@ export const rw: Translation<typeof en> = {
   "intro.channel": "Abayobozi gusa ni bo boherereza muri uyu muyoboro.",
   "intro.encryptedGroup": "Ubutumwa n’amahamagarwa biri mu ibanga kuva ku wohereje kugeza ku wakiriye. Abari muri iri tsinda gusa ni bo bashobora kubisoma, kubyumva cyangwa kubisangiza.",
   "intro.sealed": "Ubutumwa n’amahamagarwa birinzwe kuva ku ruhande rumwe kugeza ku rundi.",
+  "intro.imported": "Ubutumwa bwa mbere buvuye kuri {source}",
   "intro.sealedGroup": "Ubutumwa n’amahamagarwa byo muri iri tsinda birinzwe kuva ku ruhande rumwe kugeza ku rundi.",
   "intro.self": "Ni wowe wenyine ushobora gusoma ibyo wandikamo hano.",
   "intro.disappearing": "Bishira nyuma ya {length}",

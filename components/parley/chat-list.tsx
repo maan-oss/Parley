@@ -265,7 +265,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const mute = useMuteToggle();
   const openLocked = useOpenLocked();
   // Deleting a chat asks what the person wants first (delete, block, report, archive), as its info screen does.
-  const decisions = useChatDecisions({ onGone: (chat) => selectedId === chat.id && router.push("/chats") });
+  const decisions = useChatDecisions({ onGone: (chat) => selectedId === chat.id && router.replace("/chats") });
 
   // Locked chats only show once opened with the PIN; until then the list falls back to Chats.
   const view = listView === "locked" && !lockedOpen ? "chats" : listView;
@@ -1160,7 +1160,7 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
   const { t } = useI18n();
   const [menu, setMenu] = useState<{ chat: Chat; x: number; y: number } | null>(null);
   const actions = useRequestActions((chat) => {
-    if (selectedId === chat.id) router.push("/chats");
+    if (selectedId === chat.id) router.replace("/chats");
   });
   const firstShow = useFirstShow("request-rows");
   const list = useRef<HTMLUListElement>(null);

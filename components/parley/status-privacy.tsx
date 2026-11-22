@@ -378,7 +378,7 @@ function StatusPeopleSheet({
                     "grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200",
                     on
                       ? shown === "except"
-                        ? "danger-metal border-transparent"
+                        ? "danger-solid border-transparent"
                         : shown === "close"
                           ? "border-transparent bg-(--close) text-(--close-ink)"
                           : "metal border-transparent"

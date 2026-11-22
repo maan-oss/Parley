@@ -94,6 +94,7 @@ export const pt: Translation<typeof en> = {
   "intro.channel": "Só os admins publicam neste canal.",
   "intro.encryptedGroup": "As mensagens e ligações são criptografadas de ponta a ponta. Só as pessoas deste grupo podem ler, ouvir ou compartilhar esse conteúdo.",
   "intro.sealed": "As mensagens e ligações são criptografadas de ponta a ponta.",
+  "intro.imported": "Mensagens anteriores do {source}",
   "intro.sealedGroup": "As mensagens e ligações deste grupo são criptografadas de ponta a ponta.",
   "intro.self": "Só você pode ler o que escreve aqui.",
   "intro.disappearing": "Somem depois de {length}",

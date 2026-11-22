@@ -94,6 +94,7 @@ export const sv: Translation<typeof en> = {
   "intro.channel": "Bara admins skriver i den här kanalen.",
   "intro.encryptedGroup": "Meddelanden och samtal är krypterade från början till slut. Bara personer i den här gruppen kan läsa, lyssna på eller dela dem.",
   "intro.sealed": "Meddelanden och samtal är krypterade från början till slut.",
+  "intro.imported": "Tidigare meddelanden från {source}",
   "intro.sealedGroup": "Meddelanden och samtal i den här gruppen är krypterade från början till slut.",
   "intro.self": "Bara ni kan läsa det ni skriver här.",
   "intro.disappearing": "Försvinner efter {length}",

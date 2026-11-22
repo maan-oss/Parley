@@ -94,6 +94,7 @@ export const hu: Translation<typeof en> = {
   "intro.channel": "Ebbe a csatornába csak adminisztrátorok írhatnak.",
   "intro.encryptedGroup": "Az üzenetek és hívások végpontok közötti titkosításúak. Csak a csoport tagjai olvashatják, hallgathatják meg vagy oszthatják meg őket.",
   "intro.sealed": "Az üzenetek és hívások végpontok közötti titkosításúak.",
+  "intro.imported": "Korábbi üzenetek innen: {source}",
   "intro.sealedGroup": "A csoport üzenetei és hívásai végpontok közötti titkosításúak.",
   "intro.self": "Csak Ön olvashatja, amit itt ír.",
   "intro.disappearing": "{length} után eltűnik",

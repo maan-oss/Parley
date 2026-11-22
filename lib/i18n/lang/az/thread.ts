@@ -94,6 +94,7 @@ export const az: Translation<typeof en> = {
   "intro.channel": "Bu kanala yalnız adminlər yazır.",
   "intro.encryptedGroup": "Mesajlar və zənglər başdan-sona şifrələnib. Onları yalnız bu qrupdakı şəxslər oxuya, dinləyə və ya paylaşa bilər.",
   "intro.sealed": "Mesajlar və zənglər başdan-sona şifrələnib.",
+  "intro.imported": "{source} tətbiqindən əvvəlki mesajlar",
   "intro.sealedGroup": "Bu qrupdakı mesajlar və zənglər başdan-sona şifrələnib.",
   "intro.self": "Burada yazdıqlarınızı yalnız siz oxuya bilərsiniz.",
   "intro.disappearing": "{length} sonra yox olur",

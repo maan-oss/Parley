@@ -94,6 +94,7 @@ export const zhTW: Translation<typeof en> = {
   "intro.channel": "只有管理員可以在此頻道發文。",
   "intro.encryptedGroup": "訊息和通話採用端對端加密。只有此群組中的成員可以閱讀、收聽或分享這些內容。",
   "intro.sealed": "訊息和通話採用端對端加密。",
+  "intro.imported": "來自 {source} 的先前訊息",
   "intro.sealedGroup": "此群組中的訊息和通話採用端對端加密。",
   "intro.self": "只有你可以閱讀你在此寫的內容。",
   "intro.disappearing": "{length}後消失",

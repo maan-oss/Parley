@@ -94,6 +94,7 @@ export const vi: Translation<typeof en> = {
   "intro.channel": "Chỉ quản trị viên mới đăng được trong kênh này.",
   "intro.encryptedGroup": "Tin nhắn và cuộc gọi được mã hóa đầu cuối. Chỉ những người trong nhóm này mới có thể đọc, nghe hoặc chia sẻ.",
   "intro.sealed": "Tin nhắn và cuộc gọi được mã hóa đầu cuối.",
+  "intro.imported": "Tin nhắn trước đó từ {source}",
   "intro.sealedGroup": "Tin nhắn và cuộc gọi trong nhóm này được mã hóa đầu cuối.",
   "intro.self": "Chỉ mình bạn có thể đọc những gì bạn viết ở đây.",
   "intro.disappearing": "Tự biến mất sau {length}",

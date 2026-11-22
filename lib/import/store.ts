@@ -25,6 +25,9 @@ export type ChatDetails = {
   rev?: number;
   // True while this device's copy has not been stored in the vault yet (the device is offline, or no key has reached it).
   pending?: boolean;
+  // The person on Parley this chat was with, once the importer says who that is: their chat on Parley then opens from here,
+  // and this history shows at the top of that chat.
+  peer?: string;
 };
 
 // A file in the vault: its id there, the key that opens it (base64), and what it is.

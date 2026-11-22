@@ -101,6 +101,7 @@ export const lv: Translation<typeof en> = {
   "intro.channel": "Šajā kanālā publicē tikai administratori.",
   "intro.encryptedGroup": "Ziņas un zvani ir pilnībā šifrēti. Tos var lasīt, klausīties vai kopīgot tikai šīs grupas dalībnieki.",
   "intro.sealed": "Ziņas un zvani ir šifrēti no gala līdz galam.",
+  "intro.imported": "Agrākas ziņas no {source}",
   "intro.sealedGroup": "Ziņas un zvani šajā grupā ir šifrēti no gala līdz galam.",
   "intro.self": "Tikai jūs varat lasīt to, ko šeit rakstāt.",
   "intro.disappearing": "Pazūd pēc {length}",

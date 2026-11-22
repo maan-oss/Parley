@@ -94,6 +94,7 @@ export const ko: Translation<typeof en> = {
   "intro.channel": "이 채널에는 관리자만 글을 올릴 수 있어요.",
   "intro.encryptedGroup": "메시지와 통화는 종단간 암호화돼요. 이 그룹에 있는 사람만 읽거나 듣거나 공유할 수 있어요.",
   "intro.sealed": "메시지와 통화는 종단간 암호화돼요.",
+  "intro.imported": "{source}의 이전 메시지",
   "intro.sealedGroup": "이 그룹의 메시지와 통화는 종단간 암호화돼요.",
   "intro.self": "여기에 쓴 내용은 나만 읽을 수 있어요.",
   "intro.disappearing": "{length} 후 사라짐",

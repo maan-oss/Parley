@@ -106,6 +106,7 @@ export const ga: Translation<typeof en> = {
   "intro.channel": "Ní féidir ach le riarthóirí postáil sa chainéal seo.",
   "intro.encryptedGroup": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann. Ní féidir ach leis na daoine sa ghrúpa seo iad a léamh, éisteacht leo nó iad a roinnt.",
   "intro.sealed": "Tá teachtaireachtaí agus glaonna criptithe ó cheann go ceann.",
+  "intro.imported": "Teachtaireachtaí níos luaithe ó {source}",
   "intro.sealedGroup": "Tá teachtaireachtaí agus glaonna sa ghrúpa seo criptithe ó cheann go ceann.",
   "intro.self": "Ní féidir ach leatsa an méid a scríobhann tú anseo a léamh.",
   "intro.disappearing": "Imíonn sé i ndiaidh {length}",

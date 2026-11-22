@@ -94,6 +94,7 @@ export const de: Translation<typeof en> = {
   "intro.channel": "Nur Administratoren posten in diesem Kanal.",
   "intro.encryptedGroup": "Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt. Nur Personen in dieser Gruppe können sie lesen, anhören oder teilen.",
   "intro.sealed": "Nachrichten und Anrufe sind Ende-zu-Ende-verschlüsselt.",
+  "intro.imported": "Frühere Nachrichten aus {source}",
   "intro.sealedGroup": "Nachrichten und Anrufe in dieser Gruppe sind Ende-zu-Ende-verschlüsselt.",
   "intro.self": "Nur Sie können lesen, was Sie hier schreiben.",
   "intro.disappearing": "Verschwindet nach {length}",

@@ -94,6 +94,7 @@ export const ja: Translation<typeof en> = {
   "intro.channel": "このチャンネルに投稿できるのは管理者だけです。",
   "intro.encryptedGroup": "メッセージと通話はエンドツーエンドで暗号化されています。内容を読んだり、聞いたり、共有したりできるのは、このグループのメンバーだけです。",
   "intro.sealed": "メッセージと通話はエンドツーエンド暗号化されています。",
+  "intro.imported": "{source}の以前のメッセージ",
   "intro.sealedGroup": "このグループのメッセージと通話はエンドツーエンド暗号化されています。",
   "intro.self": "ここに書いたものは、あなただけが読めます。",
   "intro.disappearing": "{length} 後に消えます",

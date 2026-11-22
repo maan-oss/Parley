@@ -153,7 +153,7 @@ export function GroupSafetyCard({ chat }: { chat: Chat }) {
     act({ type: "exit", chatId: chat.id, userId: state.me.id, message: null });
     act({ type: "remove", chatId: chat.id });
     toast(t("groups.safety.left"));
-    router.push("/chats");
+    router.replace("/chats");
   };
 
   const rows: { icon: typeof Users; title: string; text?: string; tone?: "warn" }[] = [

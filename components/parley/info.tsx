@@ -74,7 +74,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const chat = state.chats.find((c) => c.id === chatId);
   const now = useNow(30_000);
   const mute = useMuteToggle();
-  const decisions = useChatDecisions({ onGone: () => router.push("/chats") });
+  const decisions = useChatDecisions({ onGone: () => router.replace("/chats") });
   const [pinAsk, setPinAsk] = useState<null | "create" | "unlock">(null);
   const [dis, setDis] = useState(false);
   const [scheduling, setScheduling] = useState(false);
@@ -148,7 +148,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const afterLock = () => {
     toast(t("info.lock.done"));
     setListView("chats");
-    router.push("/chats");
+    router.replace("/chats");
   };
   // The first lock sets the PIN. After that, locking needs no PIN; unlocking always does.
   const toggleLock = async () => {
@@ -410,7 +410,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       icon: Search,
       run: () => {
         requestChatSearch(chat.id);
-        router.push(`/chats/${chat.id}`);
+        // Back to the chat (not a new copy of it on top of its info), where the search opens.
+        goBack(router, `/chats/${chat.id}`);
       },
     },
   ];

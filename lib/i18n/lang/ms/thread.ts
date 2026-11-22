@@ -94,6 +94,7 @@ export const ms: Translation<typeof en> = {
   "intro.channel": "Hanya admin menghantar dalam saluran ini.",
   "intro.encryptedGroup": "Mesej dan panggilan disulitkan dari hujung ke hujung. Hanya orang dalam kumpulan ini boleh membaca, mendengar atau berkongsinya.",
   "intro.sealed": "Mesej dan panggilan disulitkan hujung ke hujung.",
+  "intro.imported": "Mesej terdahulu daripada {source}",
   "intro.sealedGroup": "Mesej dan panggilan dalam kumpulan ini disulitkan hujung ke hujung.",
   "intro.self": "Hanya anda boleh membaca apa yang anda tulis di sini.",
   "intro.disappearing": "Hilang selepas {length}",

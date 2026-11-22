@@ -94,6 +94,7 @@ export const fi: Translation<typeof en> = {
   "intro.channel": "Vain ylläpitäjät julkaisevat tähän kanavaan.",
   "intro.encryptedGroup": "Viestit ja puhelut on salattu päästä päähän. Vain tämän ryhmän jäsenet voivat lukea, kuunnella tai jakaa niitä.",
   "intro.sealed": "Viestit ja puhelut on salattu päästä päähän.",
+  "intro.imported": "Aiemmat viestit: {source}",
   "intro.sealedGroup": "Tämän ryhmän viestit ja puhelut on salattu päästä päähän.",
   "intro.self": "Vain te voitte lukea tänne kirjoittamanne.",
   "intro.disappearing": "Katoaa {length} jälkeen",

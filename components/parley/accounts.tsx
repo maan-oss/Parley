@@ -280,7 +280,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                   setConfirm(null);
                   run();
                 }}
-                className={cn("h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.96] disabled:opacity-50", confirm.danger ? "bg-(--danger) text-white" : "metal")}
+                className={cn("h-12 rounded-full text-[15.5px] font-semibold transition-transform duration-fast active:scale-[0.96] disabled:opacity-50", confirm.danger ? "danger-metal" : "metal")}
               >
                 {confirm.label}
               </button>

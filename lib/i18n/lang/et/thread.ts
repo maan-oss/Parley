@@ -94,6 +94,7 @@ export const et: Translation<typeof en> = {
   "intro.channel": "Sellesse kanalisse postitavad ainult adminid.",
   "intro.encryptedGroup": "Sõnumid ja kõned on otsast-lõpuni krüptitud. Ainult selle grupi inimesed saavad neid lugeda, kuulata või jagada.",
   "intro.sealed": "Sõnumid ja kõned on otsast-lõpuni krüptitud.",
+  "intro.imported": "Varasemad sõnumid rakendusest {source}",
   "intro.sealedGroup": "Sõnumid ja kõned selles grupis on otsast-lõpuni krüptitud.",
   "intro.self": "Ainult teie saate siin kirjutatut lugeda.",
   "intro.disappearing": "Kaob pärast {length}",

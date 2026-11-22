@@ -98,6 +98,7 @@ export const lt: Translation<typeof en> = {
   "intro.channel": "Šiame kanale skelbti gali tik administratoriai.",
   "intro.encryptedGroup": "Žinutės ir skambučiai šifruojami nuo galo iki galo. Juos skaityti, klausytis ar bendrinti gali tik šios grupės nariai.",
   "intro.sealed": "Žinutės ir skambučiai šifruojami nuo galo iki galo.",
+  "intro.imported": "Ankstesnės žinutės iš {source}",
   "intro.sealedGroup": "Žinutės ir skambučiai šioje grupėje šifruojami nuo galo iki galo.",
   "intro.self": "Tik jūs galite skaityti tai, ką čia rašote.",
   "intro.disappearing": "Išnyks po {length}",

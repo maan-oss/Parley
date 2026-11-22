@@ -94,6 +94,7 @@ export const uz: Translation<typeof en> = {
   "intro.channel": "Bu kanalga faqat administratorlar yozadi.",
   "intro.encryptedGroup": "Xabarlar va qo‘ng‘iroqlar uchdan uchgacha shifrlangan. Ularni faqat shu guruhdagi odamlar o‘qiy, tinglay yoki ulasha oladi.",
   "intro.sealed": "Xabarlar va qo‘ng‘iroqlar uchidan uchigacha shifrlangan.",
+  "intro.imported": "{source}dan oldingi xabarlar",
   "intro.sealedGroup": "Bu guruhdagi xabarlar va qo‘ng‘iroqlar uchidan uchigacha shifrlangan.",
   "intro.self": "Bu yerda yozganingizni faqat siz o‘qiy olasiz.",
   "intro.disappearing": "{length} dan keyin yo‘qoladi",

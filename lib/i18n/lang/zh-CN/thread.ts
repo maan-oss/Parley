@@ -94,6 +94,7 @@ export const zhCN: Translation<typeof en> = {
   "intro.channel": "只有管理员可以在此频道发布内容。",
   "intro.encryptedGroup": "消息和通话已端到端加密。只有此群组中的成员可以阅读、收听或分享它们。",
   "intro.sealed": "消息和通话已端到端加密。",
+  "intro.imported": "来自 {source} 的早前消息",
   "intro.sealedGroup": "此群组中的消息和通话已端到端加密。",
   "intro.self": "只有你能看到你在这里写的内容。",
   "intro.disappearing": "{length} 后消失",

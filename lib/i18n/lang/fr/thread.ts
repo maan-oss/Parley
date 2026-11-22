@@ -94,6 +94,7 @@ export const fr: Translation<typeof en> = {
   "intro.channel": "Seuls les admins publient dans cette chaîne.",
   "intro.encryptedGroup": "Les messages et les appels sont chiffrés de bout en bout. Seules les personnes de ce groupe peuvent les lire, les écouter ou les partager.",
   "intro.sealed": "Les messages et les appels sont chiffrés de bout en bout.",
+  "intro.imported": "Messages précédents de {source}",
   "intro.sealedGroup": "Les messages et les appels de ce groupe sont chiffrés de bout en bout.",
   "intro.self": "Vous seul pouvez lire ce que vous écrivez ici.",
   "intro.disappearing": "Disparaissent au bout de {length}",

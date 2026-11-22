@@ -110,6 +110,7 @@ export const pl: Translation<typeof en> = {
   "intro.channel": "Tylko administratorzy publikują na tym kanale.",
   "intro.encryptedGroup": "Wiadomości i połączenia są szyfrowane od końca do końca. Tylko osoby w tej grupie mogą je czytać, słuchać ich lub je udostępniać.",
   "intro.sealed": "Wiadomości i połączenia są szyfrowane end-to-end.",
+  "intro.imported": "Wcześniejsze wiadomości z {source}",
   "intro.sealedGroup": "Wiadomości i połączenia w tej grupie są szyfrowane end-to-end.",
   "intro.self": "Tylko Ty możesz czytać to, co tu piszesz.",
   "intro.disappearing": "Znikną po {length}",

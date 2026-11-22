@@ -94,6 +94,7 @@ export const ptPT: Translation<typeof en> = {
   "intro.channel": "Só os administradores publicam neste canal.",
   "intro.encryptedGroup": "As mensagens e as chamadas são encriptadas de ponta a ponta. Só as pessoas neste grupo as podem ler, ouvir ou partilhar.",
   "intro.sealed": "As mensagens e as chamadas estão encriptadas de ponta a ponta.",
+  "intro.imported": "Mensagens anteriores do {source}",
   "intro.sealedGroup": "As mensagens e as chamadas neste grupo estão encriptadas de ponta a ponta.",
   "intro.self": "Só você pode ler o que escreve aqui.",
   "intro.disappearing": "Desaparecem após {length}",

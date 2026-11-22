@@ -1,9 +1,9 @@
 "use client";
 
 import * as motion from "motion/react-m";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, Copy, Delete, Ellipsis, Grid3x3, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -15,7 +15,7 @@ import { useApp, useGroupView } from "./provider";
 import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
-import { ContactSheet, useDirectory } from "./pickers";
+import { ContactSheet, SearchField, useDirectory } from "./pickers";
 import { UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
 import { groupCallHref } from "./call-href";
@@ -23,12 +23,6 @@ import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call
 import { copyText, readKnownLink } from "./call-link-store";
 import { RemindSheet, reminderWhen } from "./call-reminders";
 
-const KEYS = [
-  ["1", ""], ["2", "ABC"], ["3", "DEF"],
-  ["4", "GHI"], ["5", "JKL"], ["6", "MNO"],
-  ["7", "PQRS"], ["8", "TUV"], ["9", "WXYZ"],
-  ["*", ""], ["0", "+"], ["#", ""],
-];
 
 export function CallsScreen() {
   // The rows rise in the first time Calls opens in a visit; after that it shows at once, as WhatsApp does.
@@ -38,7 +32,6 @@ export function CallsScreen() {
   const { t, format, dir, errorText } = useI18n();
   const router = useRouter();
   const [tab, setTab] = useState<"all" | "missed">("all");
-  const [keypad, setKeypad] = useState(false);
   const [favPick, setFavPick] = useState(false);
   const [menu, setMenu] = useState<{ call: CallLog; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
@@ -51,7 +44,7 @@ export function CallsScreen() {
   // Call info: the calls an entry stands for, as WhatsApp's info page for a call lists them.
   const [info, setInfo] = useState<string[] | null>(null);
   const [reminding, setReminding] = useState<CallLog | null>(null);
-  // On a computer Calls is two panes: the log, and beside it the keypad, or the call picked in the log (its info).
+  // On a computer Calls is two panes: the log, and beside it a way to call someone, or the call picked in the log (its info).
   const split = useIsSplit();
 
   // Missed means calls that came in and weren't answered, as in WhatsApp: not my own calls that went unanswered.
@@ -142,8 +135,7 @@ export function CallsScreen() {
 
   const headerItems: MenuItem[] = [
     { key: "schedule", label: t("calls.header.schedule"), icon: CalendarClock, onSelect: () => setScheduling({ open: true, call: null }) },
-    { key: "keypad", label: t("calls.header.keypad"), icon: Grid3x3, onSelect: () => setKeypad(true), divider: true },
-    { key: "fav", label: t("calls.menu.manageFavorites"), icon: Star, onSelect: () => setFavPick(true) },
+    { key: "fav", label: t("calls.menu.manageFavorites"), icon: Star, onSelect: () => setFavPick(true), divider: true },
     ...(state.calls.length
       ? [
           {
@@ -185,13 +177,12 @@ export function CallsScreen() {
           <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
         </div>
 
-        {/* WhatsApp's row of shortcuts: call someone, schedule a call, the keypad, then the favourites, then a way to pick them. */}
+        {/* The row of shortcuts: call someone, schedule a call, then the favourites, then a way to pick them. Parley has no
+            phone numbers, so there is no keypad: people are called by who they are. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
         <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex justify-between gap-2 overflow-x-auto px-4 pt-3 pb-4 md:justify-start md:gap-4 md:px-6">
           <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={() => setNewCall(true)} />
           <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
-          {/* On a computer the keypad is always beside the log. */}
-          {!split && <Shortcut icon={Grid3x3} label={t("calls.keypad.title")} onClick={() => setKeypad(true)} />}
           {favorites.map((u, i) => (
               <motion.button
                 key={u.id}
@@ -333,8 +324,6 @@ export function CallsScreen() {
     </>
   );
   const onInfoCall = (c: CallLog, media: CallMedia) => (c.chatId ? router.push(groupCallHref(c.chatId, media, group.live[c.chatId])) : void dial(c.userId, media));
-  // Any sheet or menu over the screen takes the keys from the keypad beside the log.
-  const covered = !!(menu || headerMenu || newCall || favPick || scheduling.open || linkSheet.open || confirm || reminding);
 
   return (
     <>
@@ -344,7 +333,7 @@ export function CallsScreen() {
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
-                key={info ? `info-${info[0]}` : "keypad"}
+                key={info ? `info-${info[0]}` : "pad"}
                 initial={{ opacity: 0, transform: "translateY(8px)" }}
                 animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                 exit={{ opacity: 0, transform: "translateY(-6px)" }}
@@ -362,10 +351,8 @@ export function CallsScreen() {
                   </>
                 ) : (
                   <>
-                    <PageTitle title={t("calls.keypad.title")} />
-                    <div className="grid min-h-0 flex-1 place-items-center overflow-y-auto pb-10">
-                      <KeypadPad listen={!covered} onDial={(id) => void dial(id, "voice")} />
-                    </div>
+                    <PageTitle title={t("calls.pick.title")} />
+                    <CallPad onDial={(id, media) => void dial(id, media)} />
                   </>
                 )}
               </motion.div>
@@ -376,7 +363,6 @@ export function CallsScreen() {
         <Column>{log}</Column>
       )}
 
-      <Keypad open={keypad} onClose={() => setKeypad(false)} onDial={(id) => void dial(id, "voice")} />
       <ContactSheet
         open={newCall}
         onClose={() => setNewCall(false)}
@@ -411,123 +397,53 @@ function Shortcut({ icon: Icon, label, onClick }: { icon: typeof Phone; label: s
   );
 }
 
-function Keypad({ open, onClose, onDial }: { open: boolean; onClose: () => void; onDial: (id: string) => void }) {
+// Beside the log on a computer: who to call. A search by name or username, then your favourites and the people you know,
+// each with a voice and a video key, so a call is one press from here.
+function CallPad({ onDial }: { onDial: (id: string, media: CallMedia) => void }) {
+  const { state } = useApp();
   const t = useI18n().t;
-  return (
-    <Sheet open={open} onClose={onClose} title={t("calls.keypad.title")} bodyClassName="flex flex-col">
-      <KeypadPad
-        listen={open}
-        onDial={(id) => {
-          onClose();
-          onDial(id);
-        }}
-      />
-    </Sheet>
-  );
-}
-
-// The keypad itself: the number, who it finds on Parley (or your favourites before a number is typed), the keys and Call. On a
-// computer the number can be typed while it `listen`s: digits, * and #, Backspace to take one back, Enter to call. Keys typed into
-// a field elsewhere on the page stay there.
-function KeypadPad({ listen, onDial }: { listen: boolean; onDial: (id: string) => void }) {
-  const { state, toast } = useApp();
-  const t = useI18n().t;
-  const [number, setNumber] = useState("");
-  const digits = number.replace(/\D/g, "");
-  const { results, searching } = useDirectory(digits.length >= 4 ? digits : "");
-  const press = (k: string) => setNumber((n) => (n + k).slice(0, 18));
-  const matches: User[] = digits.length >= 4 ? results.filter((u) => !u.isMe) : [];
-  const favoriteUsers = state.favorites.map((id) => state.users[id]).filter((u): u is User => !!u && !u.isMe);
-  const shown = digits ? matches : favoriteUsers;
-
-  const dial = (id: string) => {
-    setNumber("");
-    onDial(id);
-  };
-  const call = () => {
-    if (matches.length === 1) return dial(matches[0].id);
-    if (matches.length > 1) return toast(t("calls.keypad.pickBelow"));
-    if (digits.length >= 4 && searching) return toast(t("calls.keypad.stillSearching"));
-    toast(digits ? t("calls.keypad.noMatch") : t("calls.keypad.typeOrPick"));
-  };
-
-  useEffect(() => {
-    if (!listen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const target = e.target as HTMLElement | null;
-      if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
-      if (/^[0-9*#+]$/.test(e.key)) {
-        e.preventDefault();
-        setNumber((n) => (n + e.key).slice(0, 18));
-      } else if (e.key === "Backspace") {
-        e.preventDefault();
-        setNumber((n) => n.slice(0, -1));
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        call();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
-  return (
-      <div className="mx-auto flex w-full max-w-[400px] flex-col items-center gap-4 px-5 pb-8">
-        <div className="flex h-12 w-full items-center justify-center text-[30px] font-light tracking-[0.02em] tabular-nums">
-          {number ? (
-            <span className="min-w-0 truncate" dir="ltr">
-              {number}
-            </span>
-          ) : (
-            <span className="min-w-0 truncate text-[16px] text-muted-foreground">{t("calls.keypad.enter")}</span>
-          )}
-        </div>
-
-        <div className="flex min-h-[92px] w-full flex-col gap-2">
-          {/* Named only when there's someone under it: an empty "Favourites" over nothing reads as something missing. The room
-              stays, so the keys don't move as people turn up. */}
-          <p className={cn("text-center text-[11.5px] font-semibold text-muted-foreground transition-opacity", !shown.length && "opacity-0")} aria-hidden={!shown.length || undefined}>{digits ? t("calls.keypad.onParley") : t("calls.keypad.favorites")}</p>
-          <div className="no-scrollbar -mx-5 flex justify-center gap-4 overflow-x-auto px-5 pb-1">
-            {shown.map((u, i) => (
-              <motion.button
-                key={u.id}
-                initial={{ opacity: 0, transform: "translateY(6px)" }}
-                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                transition={{ ...spring, delay: i * 0.03 }}
-                onClick={() => dial(u.id)}
-                className="group flex w-[64px] shrink-0 flex-col items-center gap-1.5"
-                aria-label={t("calls.callName", { name: u.name })}
-              >
-                <span className="rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-[0.96]">
-                  <Avatar name={u.name} hue={u.hue} photo={u.photo} size={50} online={u.online} />
-                </span>
-                <span className="w-full truncate text-center text-[12px] font-medium">{u.name.split(" ")[0]}</span>
-              </motion.button>
-            ))}
-            {digits.length >= 4 && matches.length === 0 && <p className="max-w-[30ch] self-center text-center text-[13.5px] text-muted-foreground">{searching ? t("common.searching") : t("calls.keypad.noMatchText")}</p>}
-          </div>
-        </div>
-
-        {/* A phone keypad, and the number typed on it, read from the left in every language. */}
-        <div className="grid grid-cols-3 gap-3" dir="ltr">
-          {KEYS.map(([k, letters]) => (
-            <button key={k} onClick={() => press(k)} className="glass grid size-[78px] place-items-center rounded-full transition-transform duration-100 active:scale-[0.92] hover:bg-foreground/[0.05]" aria-label={t("calls.keypad.digit", { digit: k })}>
-              <span className="flex flex-col items-center leading-none">
-                <span className={cn("font-light", k === "*" ? "h-[36px] text-[38px] leading-[48px]" : "text-[30px]")}>{k}</span>
-                <span className="mt-1 h-2.5 text-[9.5px] tracking-[0.2em] text-muted-foreground">{letters}</span>
+  const [q, setQ] = useState("");
+  const { results, searching } = useDirectory(q);
+  const needle = q.trim().toLowerCase();
+  const fits = (u: User) => !u.isMe && (!needle || u.name.toLowerCase().includes(needle) || u.handle.includes(needle));
+  const favs = state.favorites.map((id) => state.users[id]).filter((u): u is User => !!u && fits(u));
+  const favIds = new Set(favs.map((u) => u.id));
+  const known = Object.values(state.users)
+    .filter((u) => fits(u) && !favIds.has(u.id))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  const knownIds = new Set(Object.keys(state.users));
+  const others = needle ? results.filter((u) => !u.isMe && !knownIds.has(u.id)) : [];
+  const nothing = !favs.length && !known.length && !others.length;
+  const group = (title: string, people: User[]) =>
+    people.length > 0 && (
+      <section className="mt-5 first:mt-3">
+        <h4 className="mb-1 px-2 text-[12.5px] font-semibold text-muted-foreground">{title}</h4>
+        <ul role="list" className="flex flex-col">
+          {people.map((u) => (
+            <li key={u.id} className="group flex items-center gap-3.5 rounded-2xl px-2 py-2 transition-colors hover:bg-foreground/[0.04]">
+              <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} online={u.online} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
+                <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{u.handle}</bdi></span>
               </span>
-            </button>
+              <IconButton label={t("calls.log.callVoice", { name: u.name })} icon={Phone} tone="ghost" size="md" onClick={() => onDial(u.id, "voice")} />
+              <IconButton label={t("calls.log.callVideo", { name: u.name })} icon={Video} tone="ghost" size="md" onClick={() => onDial(u.id, "video")} />
+            </li>
           ))}
-        </div>
-        <div className="flex w-full items-center justify-center gap-6" dir="ltr">
-          <button onClick={() => setNumber("")} disabled={!number} aria-label={t("calls.keypad.clearNumber")} className="glass grid h-12 min-w-12 place-items-center rounded-full px-2 text-[13px] font-medium disabled:opacity-35">{t("calls.keypad.clear")}</button>
-          <button onClick={call} aria-label={t("calls.keypad.call")} className="metal grid size-[72px] place-items-center rounded-full shadow-[0_18px_36px_-14px_rgb(0_0_0/0.6)] active:scale-[0.96]">
-            <Phone size={28} fill="currentColor" />
-          </button>
-          <IconButton label={t("calls.keypad.deleteDigit")} icon={Delete} tone="ghost" size="lg" onClick={() => setNumber((n) => n.slice(0, -1))} />
-        </div>
+        </ul>
+      </section>
+    );
+  return (
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="mx-auto w-full max-w-[520px] px-4 pt-3 pb-10">
+        <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
+        {group(t("calls.shortcuts.favorites"), favs)}
+        {group(t("thread.contactSheet.contacts"), known)}
+        {group(t("chats.new.onParley"), others)}
+        {searching && <p className="px-2 pt-4 text-[13px] text-muted-foreground">{t("common.searching")}</p>}
+        {!searching && nothing && <p className="px-2 pt-8 text-center text-[14px] text-muted-foreground">{needle ? t("calls.pick.noMatch") : t("thread.contactSheet.empty")}</p>}
       </div>
+    </div>
   );
 }
 
