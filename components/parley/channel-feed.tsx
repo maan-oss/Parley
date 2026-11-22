@@ -444,7 +444,7 @@ export function ChannelFeed({ id }: { id: string }) {
         />
       </header>
 
-      <div ref={feedRef} onScroll={onFeedScroll} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+      <div ref={feedRef} onScroll={onFeedScroll} className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain">
         {/* Oldest at the top and newest at the foot, by the box you post from, as a chat reads; a short feed sits at the foot. */}
         <div className="mx-auto flex min-h-full w-full max-w-[640px] flex-col justify-end gap-3 px-4 pt-1 pb-4 md:px-6">
           {channel.description && (

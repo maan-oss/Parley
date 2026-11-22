@@ -343,7 +343,7 @@ export function CallsScreen() {
                 {info ? (
                   <>
                     <PageTitle title={t("calls.info.title")} trailing={<IconButton label={t("common.close")} icon={X} tone="ghost" onClick={() => setInfo(null)} />} />
-                    <div className="min-h-0 flex-1 overflow-y-auto">
+                    <div className="scroll-edge min-h-0 flex-1 overflow-y-auto">
                       <div className="mx-auto w-full max-w-[460px] pt-4">
                         <CallInfoBody ids={info} onClose={() => setInfo(null)} onCall={onInfoCall} />
                       </div>
@@ -434,7 +434,7 @@ function CallPad({ onDial }: { onDial: (id: string, media: CallMedia) => void })
       </section>
     );
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="scroll-edge min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[520px] px-4 pt-3 pb-10">
         <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
         {group(t("calls.shortcuts.favorites"), favs)}

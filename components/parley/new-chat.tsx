@@ -354,7 +354,7 @@ function NewGroup() {
         <div className="px-4 pb-3 md:px-6">
           <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
         </div>
-        <ul role="list" className="min-h-0 flex-1 overflow-y-auto pb-4">
+        <ul role="list" className="scroll-edge min-h-0 flex-1 overflow-y-auto pb-4">
           {pickedList.length > 0 && (
             <li className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.group.selected")}</li>
           )}

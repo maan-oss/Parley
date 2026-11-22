@@ -1279,7 +1279,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
           ]}
         />
       </div>
-      <div className="min-h-[50dvh] flex-1 overflow-y-auto overscroll-contain px-5 pb-6 md:min-h-0">
+      <div className="scroll-edge min-h-[50dvh] flex-1 overflow-y-auto overscroll-contain px-5 pb-6 md:min-h-0">
         {tab === "media" &&
           (months.length === 0 ? (
             <Empty compact icon={ImageIcon} art="photos" title={t("info.media.emptyMedia")} />

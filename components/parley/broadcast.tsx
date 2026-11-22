@@ -133,7 +133,7 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
         )}
       </AnimatePresence>
       <SearchField value={q} onChange={setQ} placeholder={t("groups.broadcast.search")} />
-      <ul role="list" className="mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2">
+      <ul role="list" className="scroll-edge mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2">
         {people === null && (
           <li>
             <Loading label={t("groups.broadcast.loading")} />

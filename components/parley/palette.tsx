@@ -155,7 +155,7 @@ export function Palette({ open, onClose }: { open: boolean; onClose: () => void 
               />
               <Kbd>{t("chats.keys.esc")}</Kbd>
             </div>
-            <div ref={listRef} id="palette-results" role="listbox" className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
+            <div ref={listRef} id="palette-results" role="listbox" className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain p-2">
               {noChats && (
                 <Empty
                   compact

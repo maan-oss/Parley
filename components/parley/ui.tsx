@@ -1494,7 +1494,7 @@ function SheetPanel({
           {fits ? (
             <motion.div
               ref={body}
-              className={cn("min-h-0 shrink overscroll-contain", gliding ? "overflow-hidden" : "overflow-y-auto")}
+              className={cn("min-h-0 shrink overscroll-contain", gliding ? "overflow-hidden" : "scroll-edge overflow-y-auto")}
               style={sized ? { height: bodyH } : undefined}
             >
               <div ref={inner} data-sheet-body className={bodyClassName}>
@@ -1502,7 +1502,7 @@ function SheetPanel({
               </div>
             </motion.div>
           ) : (
-            <div ref={body} data-sheet-body className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
+            <div ref={body} data-sheet-body className={cn("scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
               {children}
             </div>
           )}

@@ -817,7 +817,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
             others into place. */}
         <AnimatePresence initial={false}>
           {shelfOpen && shortcuts.length > 0 && (
-            <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+            <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-clip [overflow-clip-margin:28px]">
+              {/* Clipped while it folds open or shut, but not so tight that the tiles' shadows are cut flat under them. */}
               {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
                   to a row when there are two or four, and five as three and two. */}
               <div ref={shelfRef} data-shortcuts className="grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6">
@@ -861,7 +862,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           <div
             ref={filterRow}
             data-chat-filters
-            className="no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-5 md:cursor-grab md:px-6 md:pe-8"
+            className="no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-7 -mb-2 md:cursor-grab md:px-6 md:pe-8"
             role="tablist"
             aria-label={t("chats.filter.label")}
             // One stop in the tab order; the arrow keys move between the filters, as in any tab list.

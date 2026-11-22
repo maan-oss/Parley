@@ -22,7 +22,6 @@ import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { DUR, EASE, fadeFast, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { ColourPopover } from "./colour-popover";
-import { STATUS_BACKGROUND_NAMES } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
@@ -879,7 +878,6 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
                   <ColourPopover
                     value={statusColourHex(bg)}
                     placement="end-0 top-0"
-                    presets={STATUS_BACKGROUND_IDS.map((id) => ({ colour: statusColourHex(id), label: t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[id]) }) }))}
                     labels={{ dialog: t("media.editor.colour"), shade: t("media.editor.shade"), hue: t("media.editor.hue") }}
                     onPick={(hex) => {
                       const ready = STATUS_BACKGROUND_IDS.find((id) => statusColourHex(id).toLowerCase() === hex.toLowerCase());

@@ -1256,14 +1256,28 @@ body {
   inset-inline-start: calc(1rem + 42px + 0.875rem);
 }
 
-/* The edge under a screen's header. At the top of a page there is none; once the page scrolls under the header a
-   hairline fades in over the first few pixels, as a phone's title bar does, so it reads that the content carries on
-   beneath it. The scrolling area draws it itself, as a pinned line that takes no space, and no script runs. */
+/* The edge under a screen's header (and a sheet's title). At the top of a page there is none; once the page scrolls, what
+   passes under the header fades into it over its last few pixels, as iOS draws a scroll edge, instead of being sliced off
+   at a hard line half way through a row or a chip. The scrolling area masks itself, so it works on any background, and no
+   script runs: the fade grows with the first pixels of scroll (a scroll-driven animation of --scroll-edge). A scroller with
+   a sticky heading of its own inside keeps a hairline instead, so that heading isn't faded. */
+@property --scroll-edge {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 @supports (animation-timeline: scroll()) {
-  .edge-top {
+  :is(.edge-top, .scroll-edge):not(:has(.sticky)) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
+    animation: scroll-edge-in linear both;
+    animation-timeline: scroll(self block);
+    animation-range: 0 28px;
+  }
+  :is(.edge-top, .scroll-edge):has(.sticky) {
     isolation: isolate;
   }
-  .edge-top::before {
+  :is(.edge-top, .scroll-edge):has(.sticky)::before {
     content: "";
     position: sticky;
     top: 0;
@@ -1272,12 +1286,19 @@ body {
     height: 1px;
     margin-bottom: -1px;
     background: color-mix(in oklab, var(--foreground) 9%, transparent);
-    box-shadow: 0 5px 10px -6px rgb(0 0 0 / 0.1);
     opacity: 0;
     pointer-events: none;
     animation: edge-in linear both;
     animation-timeline: scroll(nearest block);
     animation-range: 0 20px;
+  }
+}
+@keyframes scroll-edge-in {
+  from {
+    --scroll-edge: 0px;
+  }
+  to {
+    --scroll-edge: 30px;
   }
 }
 @keyframes edge-in {

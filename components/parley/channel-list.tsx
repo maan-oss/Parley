@@ -191,7 +191,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
           <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-6">
             <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
           </div>
-          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
+          <div ref={listRef} className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
             {/* Nothing followed and nothing to find: on a phone that is an empty screen like every other one, the drawing and
                 the one way forward, rather than two lines of small print. A computer shows the drawing beside the list. */}
             {followingEmpty && discoverEmpty && (

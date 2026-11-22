@@ -76,7 +76,6 @@ export function ColourPopover({
   onPick,
   onClose,
   placement = "bottom-full left-1/2 mb-3 -translate-x-1/2",
-  presets,
 }: {
   value: string;
   labels: ColourPopoverLabels;
@@ -84,8 +83,6 @@ export function ColourPopover({
   onClose: (viaKey: boolean) => void;
   // Where it opens from its parent: above it by default (the photo editor's pen).
   placement?: string;
-  // A row of ready colours over the square, the one in use ringed (a text update's own colours), each with its name.
-  presets?: { colour: string; label: string }[];
 }) {
   const current = toHsv(value);
   // A grey or a black has no hue of its own, so the hue last chosen is kept until a colour that has one is picked. The
@@ -162,25 +159,6 @@ export function ColourPopover({
       aria-label={labels.dialog}
       className={cn("absolute z-30 w-[min(20rem,calc(100vw-2rem))] rounded-[24px] bg-[rgb(243_243_245)] p-4 text-[rgb(28_28_30)] shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 select-none", placement)}
     >
-      {presets && (
-        <div className="mb-3.5 grid grid-cols-7 gap-2">
-          {presets.map(({ colour: c, label }) => {
-            const on = c.toLowerCase() === value.toLowerCase();
-            return (
-              <button
-                key={c}
-                type="button"
-                aria-label={label}
-                title={label}
-                aria-pressed={on}
-                onClick={() => onPick(c)}
-                className={cn("aspect-square w-full rounded-full ring-1 ring-black/10 transition-transform duration-150 hover:scale-105 active:scale-[0.96]", on && "scale-110 shadow-[0_0_0_2.5px_rgb(243_243_245),0_0_0_4.5px_rgb(28_28_30)]")}
-                style={{ background: c }}
-              />
-            );
-          })}
-        </div>
-      )}
       <div
         ref={shade}
         tabIndex={0}
