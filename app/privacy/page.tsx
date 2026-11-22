@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Check, Minus, ShieldCheck } from "lucide-react";
-import { PageShell } from "@/components/marketing/page-shell";
-import { Tilt } from "@/components/marketing/motion-kit";
+import { LegalShell } from "@/components/parley/legal-shell";
 import { PRIVACY_CONTROLS, PRIVACY_ENCRYPTED, PRIVACY_NOT_YET, PRIVACY_SERVER_KNOWS } from "@/components/marketing/content";
 
 export const metadata: Metadata = {
@@ -19,20 +17,20 @@ const sections = [
   { id: "data", label: "Your data" },
 ];
 
-const heading = "text-[clamp(2rem,3.8vw,2.9rem)] leading-[1.05] font-bold tracking-[-0.04em] text-balance";
+const heading = "text-[22px] leading-[1.2] font-bold tracking-[-0.015em] text-balance";
 
 export default function PrivacyRoute() {
   return (
-    <PageShell>
-      <section className="px-5 pt-20 pb-24 md:pt-36">
-        <div className="mx-auto grid max-w-[1180px] grid-cols-1 gap-10 lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-14">
-          <nav aria-label="On this page" className="-mx-5 lg:mx-0 lg:sticky lg:top-28 lg:self-start">
-            <ul className="flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0">
+    <LegalShell>
+      <section className="px-5 pt-2 pb-16 md:pt-6">
+        <div className="mx-auto grid max-w-[1000px] grid-cols-1 gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:gap-12">
+          <nav aria-label="On this page" className="-mx-5 lg:mx-0 lg:sticky lg:top-20 lg:self-start">
+            <ul className="flex flex-wrap gap-1.5 px-5 lg:flex-col lg:gap-1 lg:px-0">
               {sections.map((s) => (
                 <li key={s.id} className="shrink-0">
                   <a
                     href={`#${s.id}`}
-                    className="inline-flex h-10 items-center rounded-full px-4 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-[var(--muted)] hover:text-foreground"
+                    className="inline-flex h-9 items-center rounded-full bg-foreground/[0.05] px-3.5 text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.09] hover:text-foreground lg:bg-transparent"
                   >
                     {s.label}
                   </a>
@@ -42,21 +40,21 @@ export default function PrivacyRoute() {
           </nav>
 
           <div className="min-w-0">
-            <h1 className="max-w-[20ch] text-[clamp(2.6rem,5.4vw,4.4rem)] leading-[1.0] font-bold tracking-[-0.05em] text-balance">
+            <h1 className="max-w-[20ch] text-[32px] leading-[1.08] font-bold tracking-[-0.025em] md:text-[38px] text-balance">
               What stays private, and what doesn&apos;t yet.
             </h1>
-            <p className="mt-6 max-w-[36rem] text-[17px] leading-relaxed text-muted-foreground">
-              Each claim on the home page, with its limit written next to it.
+            <p className="mt-6 max-w-[36rem] text-[15.5px] leading-relaxed text-muted-foreground">
+              What Parley seals, what its server can see, and the controls you have, each with its limits written next to it.
             </p>
 
-            <section id="encryption" className="mt-20 scroll-mt-28">
+            <section id="encryption" className="mt-12 scroll-mt-20">
               <h2 className={heading}>Encryption</h2>
-              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Each message is sealed separately for every device in the chat, your own devices included. Here is what that covers, and what it doesn&apos;t yet.
               </p>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
-                <Tilt max={3} className="h-full">
-                  <div className="glass h-full rounded-[28px] p-7 md:p-9">
+                <div className="h-full">
+                  <div className="glass h-full rounded-[22px] p-5 md:p-6">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
                       <ShieldCheck className="size-5" aria-hidden /> Encrypted end to end
                     </p>
@@ -69,8 +67,8 @@ export default function PrivacyRoute() {
                       ))}
                     </ul>
                   </div>
-                </Tilt>
-                <Tilt max={3} className="h-full">
+                </div>
+                <div className="h-full">
                   <div className="h-full rounded-[28px] border border-[var(--glass-line)] bg-[var(--muted)] p-7 md:p-9">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
                       <Minus className="size-5" aria-hidden /> Not encrypted yet
@@ -84,18 +82,18 @@ export default function PrivacyRoute() {
                       ))}
                     </ul>
                   </div>
-                </Tilt>
+                </div>
               </div>
             </section>
 
-            <section id="server" className="mt-20 scroll-mt-28">
+            <section id="server" className="mt-12 scroll-mt-20">
               <h2 className={heading}>What the server sees</h2>
-              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">{PRIVACY_SERVER_KNOWS}</p>
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">{PRIVACY_SERVER_KNOWS}</p>
             </section>
 
-            <section id="controls" className="mt-20 scroll-mt-28">
+            <section id="controls" className="mt-12 scroll-mt-20">
               <h2 className={heading}>Your controls</h2>
-              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Settings, then Privacy, holds these. The server enforces each choice, not only the app.
               </p>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
@@ -108,22 +106,22 @@ export default function PrivacyRoute() {
               </div>
             </section>
 
-            <section id="sim" className="mt-20 scroll-mt-28">
+            <section id="sim" className="mt-12 scroll-mt-20">
               <h2 className={heading}>Phone numbers and SIM</h2>
-              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 An account with an Indian mobile number is tied to the SIM card in the phone it was set up on. In the Parley app
                 on Android, the app covers itself when that SIM has been missing from the phone for an hour, and uncovers when it is
                 back. A browser cannot read the SIM, so an account with an Indian number signs in to a browser only through a link
                 from the Parley app on its phone, and a browser session ends after six hours.
               </p>
-              <p className="mt-4 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 On iPhone, Parley cannot read which SIM card is in the phone, so the SIM check does not run there.
               </p>
             </section>
 
-            <section id="cookies" className="mt-20 scroll-mt-28">
+            <section id="cookies" className="mt-12 scroll-mt-20">
               <h2 className={heading}>Cookies and storage</h2>
-              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Parley sets these cookies and no others. None of them is for advertising or analytics.
               </p>
               <dl className="mt-8 divide-y divide-[var(--glass-line)] border-y border-[var(--glass-line)]">
@@ -167,21 +165,16 @@ export default function PrivacyRoute() {
               </p>
             </section>
 
-            <section id="data" className="mt-20 scroll-mt-28">
+            <section id="data" className="mt-12 scroll-mt-20">
               <h2 className={heading}>Your data</h2>
-              <p className="mt-5 max-w-[40rem] text-[16.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Settings, then Account, then Download my data gives you a ZIP of your profile, chats, media and settings. Encrypted text comes without its words,
                 since the server can&apos;t read it. Your own copy of those words is on your device.
-              </p>
-              <p className="mt-8">
-                <Link href="/faq" className="glass inline-flex h-11 items-center rounded-full px-5 text-[15px] font-semibold">
-                  Read the questions
-                </Link>
               </p>
             </section>
           </div>
         </div>
       </section>
-    </PageShell>
+    </LegalShell>
   );
 }

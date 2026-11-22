@@ -59,7 +59,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, FloatField } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -835,9 +835,9 @@ function PasswordForm() {
   };
   return (
     <form onSubmit={save} className="flex flex-col gap-3 p-4">
-      <input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={FIELD} />
-      <input type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={FIELD} />
-      <input type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.againPlaceholder")} aria-label={t("settings.password.confirm")} className={FIELD} />
+      <FloatField id="password-current" type="password" autoComplete="current-password" value={current} onChange={setCurrent} label={t("settings.password.current")} />
+      <FloatField id="password-new" type="password" autoComplete="new-password" value={next} onChange={setNext} label={t("settings.password.new")} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} />
+      <FloatField id="password-again" type="password" autoComplete="new-password" value={confirm} onChange={setConfirm} label={t("settings.password.confirm")} invalid={error === "mismatch"} />
       {/* The line keeps its place when it appears, so the fields below do not jump while typing. */}
       <div className="min-h-5">
         <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : error && errorText(error)} />

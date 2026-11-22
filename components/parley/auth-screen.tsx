@@ -13,7 +13,7 @@ import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { ActionButton, Button, CharCount, CopyButton, fadeFast, HoldButton, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
 import { InsecureBar } from "./insecure-bar";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
@@ -321,7 +321,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   };
   const chosen = picked ? lang : undefined;
 
+  // Which way the last move went (Create account and Next forward, Back and Sign in back), so the screen that comes in
+  // comes from that side; null until the first move, so the first screen only rises in with the rest.
+  const [moved, setMoved] = useState<1 | -1 | null>(null);
   const switchMode = (next: Mode) => {
+    setMoved(next === "in" ? -1 : 1);
     setMode(next);
     setStep(0);
     setProblems({});
@@ -331,8 +335,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Back, on a create-account screen: the one before it, or sign in from the first.
   const stepBack = () => {
     setProblems({});
-    if (step > 0) setStep(step - 1);
-    else switchMode("in");
+    if (step > 0) {
+      setMoved(-1);
+      setStep(step - 1);
+    } else switchMode("in");
   };
   // The film's title was answered: the form opens on that tab, and on a computer its first field takes the cursor once the
   // form can (the frame frees it as the lights come up).
@@ -490,7 +496,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     if (bad[0]) {
       // Creating an account: the screen that asks for it comes back (its field takes the cursor when it does).
       const at = stepping ? STEPS.indexOf(bad[0] as Step) : -1;
-      if (at >= 0 && at !== step) setStep(at);
+      if (at >= 0 && at !== step) {
+        setMoved(at > step ? 1 : -1);
+        setStep(at);
+      }
       else formRef.current?.querySelector<HTMLInputElement>(`#auth-${bad[0]}`)?.focus();
     }
     return bad.length === 0;
@@ -521,6 +530,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return;
       }
       setProblems({});
+      setMoved(1);
       setStep(step + 1);
       return;
     }
@@ -679,7 +689,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       foot={
         <>
           {mode === "in" && !needsCode && (
-            <button type="button" data-to="up" onClick={() => switchMode("up")} className="flex h-12 w-full items-center justify-center rounded-full border border-foreground/15 text-[15.5px] font-semibold transition-[background-color,border-color,scale] duration-150 hover:border-foreground/30 active:scale-[0.98]">
+            <button type="button" data-to="up" onClick={() => switchMode("up")} className={cn("flex h-12 w-full items-center justify-center rounded-full border border-foreground/15 text-[15.5px] font-semibold transition-[background-color,border-color,scale] duration-150 hover:border-foreground/30 active:scale-[0.98]", moved === -1 && "[animation:enter-rise_420ms_var(--ease-out)_120ms_both]")}>
               {t("auth.mode.signUp")}
             </button>
           )}
@@ -692,12 +702,24 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             <button type="button" onClick={stepBack} aria-label={t("common.back")} className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] rtl:-scale-x-100">
               <ChevronLeft size={24} strokeWidth={2} />
             </button>
-            {/* Progress: a hairline under the bar, a part for each screen, filled up to this one. */}
-            <div role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-valuetext={t("setup.progress", { step: step + 1, total: STEPS.length })} className="absolute inset-x-0 -bottom-4 flex gap-1.5 md:-bottom-6">
+            {/* Progress, as a phone's own pages: a dot for each screen, the one you're on drawn out into a short bar that
+                leads the way along them. Done ones are ink, ones to come are faint. */}
+            <div
+              role="progressbar"
+              aria-valuemin={1}
+              aria-valuemax={STEPS.length}
+              aria-valuenow={step + 1}
+              aria-valuetext={t("setup.progress", { step: step + 1, total: STEPS.length })}
+              className="pointer-events-none absolute inset-x-0 -bottom-5 flex items-center justify-center gap-[7px] md:-bottom-7"
+            >
               {STEPS.map((f, i) => (
-                <span key={f} className="h-[3px] flex-1 overflow-hidden rounded-full bg-foreground/10">
-                  <span className={cn("block h-full origin-left rounded-full bg-foreground transition-transform duration-500 ease-out rtl:origin-right", i <= step ? "scale-x-100" : "scale-x-0")} />
-                </span>
+                <span
+                  key={f}
+                  className={cn(
+                    "h-[7px] rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+                    i === step ? "w-[26px] bg-foreground" : i < step ? "w-[7px] bg-foreground/55" : "w-[7px] bg-foreground/15",
+                  )}
+                />
               ))}
             </div>
           </>
@@ -729,7 +751,20 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       )}
 
       {/* Creating an account, the form is one screen a question: keyed by the screen, so each rises in whole. */}
-      <form ref={formRef} key={asked ? `step-${asked}` : "form"} onSubmit={onSubmit} noValidate className={cn("flex flex-col", asked ? "flex-1 [animation:enter-rise_460ms_var(--ease-out)_both]" : "-mb-2")}>
+      <form
+        ref={formRef}
+        key={asked ? `step-${asked}` : `form-${mode}`}
+        onSubmit={onSubmit}
+        noValidate
+        data-step-in={moved ? "" : undefined}
+        className={cn(
+          "flex flex-col",
+          asked ? "flex-1" : "-mb-2",
+          moved === 1 && "[animation:step-in-end_420ms_var(--ease-out)_both]",
+          moved === -1 && "[animation:step-in-start_420ms_var(--ease-out)_both]",
+          !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]",
+        )}
+      >
         {asked && (
           <div className="mb-7 text-start md:mb-9">
             <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[44px]">{t(STEP_TITLE[asked])}</h1>
@@ -810,7 +845,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           // Hidden, the password is dots: they're spaced out and a touch larger so each one reads as its own mark.
           // The field stays a real password input, so password managers and autofill still work with it.
           // On its own screen the placeholder carries the rule, which is longer than a name: it is set smaller so it fits a phone.
-          inputClassName={stepping ? cn("placeholder:text-[19px] placeholder:tracking-normal md:placeholder:text-[26px]", !showPassword && "tracking-[0.12em]") : showPassword ? undefined : "tracking-[0.2em] text-[18px]"}
+          inputClassName={cn("placeholder:tracking-normal", !showPassword && password && "tracking-[0.2em]")}
           trailing={
             <button
               type="button"
@@ -819,10 +854,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               aria-pressed={showPassword}
               className={cn(
                 "hit-area relative grid shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-150 ease-out hover:text-foreground focus:outline-none focus-visible:text-foreground active:scale-[0.92]",
-                stepping ? "size-11" : "me-2 size-9",
+                "me-2 size-10",
               )}
             >
-              <EyeMark open={showPassword} size={stepping ? 24 : 19} />
+              <EyeMark open={showPassword} size={20} />
             </button>
           }
         />
@@ -1159,15 +1194,18 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
         onBlur={(e) => {
           if (!picking && !e.currentTarget.contains(e.relatedTarget as Node | null)) onBlur?.();
         }}
-        className={cn("flex h-[60px] items-center gap-1 border-b-2 transition-colors duration-200 md:h-[72px] md:gap-2", error ? "border-destructive" : "border-foreground/15 focus-within:border-foreground")}
+        className="notched flex h-16 items-center gap-1 ps-4 pe-1.5"
+        data-size="lg"
+        data-filled={value || Object.values(parts).some(Boolean) ? "true" : undefined}
+        data-invalid={error ? "true" : undefined}
       >
         {/* The parts sit in the language's order, read left to right even in a right-to-left language, as dates are typed;
             the row itself starts on the language's side. */}
-        <span dir="ltr" className="flex h-full items-center gap-1 md:gap-2">
+        <span dir="ltr" data-date-parts className="flex h-full items-center gap-1">
           {order.map((part, i) => (
             <Fragment key={part}>
               {i > 0 && (
-                <span aria-hidden className="text-[27px] font-medium text-foreground/25 md:text-[36px]">
+                <span aria-hidden className="text-[20px] font-medium text-foreground/25">
                   {sep}
                 </span>
               )}
@@ -1190,7 +1228,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
                 onFocus={(e) => e.currentTarget.select()}
                 style={sized ? undefined : { width: `${PART_LENGTH[part] * 0.68 + 0.2}em` }}
                 className={cn(
-                  "h-full min-w-0 bg-transparent p-0 text-start text-[27px] font-semibold tracking-[-0.01em] tabular-nums outline-none placeholder:font-medium placeholder:text-foreground/25 md:text-[36px]",
+                  "h-full min-w-0 bg-transparent p-0 text-start text-[20px] font-medium tracking-[-0.01em] tabular-nums outline-none placeholder:font-medium placeholder:text-foreground/25",
                   sized && "[field-sizing:content] min-w-[1.2em]",
                 )}
               />
@@ -1210,8 +1248,14 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
           onClick={() => setPicking(true)}
           className={cn("hit-area relative grid size-11 shrink-0 place-items-center rounded-full transition-[color,transform,background-color] duration-150 hover:text-foreground active:scale-[0.92]", picking ? "bg-foreground/[0.07] text-foreground" : "text-muted-foreground")}
         >
-          <CalendarDays size={23} strokeWidth={1.8} />
+          <CalendarDays size={22} strokeWidth={1.8} />
         </button>
+        <fieldset aria-hidden>
+          <legend>
+            <span>{label}</span>
+          </legend>
+        </fieldset>
+        <label htmlFor={id}>{label}</label>
       </div>
       <DatePicker
         open={picking}
@@ -1280,52 +1324,26 @@ function TextField({
   const shaker = useShake<HTMLDivElement>(shake);
   const value = String(input.value ?? "");
   const counted = limit !== undefined && nearLimit(value.length, limit);
-  // Whether the label has to stay lifted: it's set from the value here, not from CSS peer selectors (which didn't
-  // reliably match a filled field), so a filled field keeps its name above its text.
-  const filled = value.length > 0 || !!lifted;
   const note = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   const showRow = !!error || !!hint || counted;
   return (
     <div className="pb-3">
-      {/* The field clips what is painted inside it, so a browser's own fill (autofill) keeps the rounded corners. */}
-      <div
-        ref={shaker}
-        className={cn(
-          "relative flex items-center",
-          big ? cn("h-[60px] border-b-2 transition-colors duration-200 md:h-[72px]", error ? "border-destructive" : "border-foreground/15 focus-within:border-foreground") : "field h-14 overflow-hidden rounded-2xl",
-          disabled && "opacity-60",
-        )}
-        data-invalid={error ? "true" : undefined}
-      >
-        <input
-          id={id}
-          aria-label={label}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={note}
-          onChange={(e) => onChange(e.target.value)}
-          disabled={disabled}
+      {/* An outline with the field's name inside, which glides up onto the line when the field is used (FloatField). */}
+      <div ref={shaker}>
+        <FloatField
           {...input}
-          // The label does the placeholder's job; the placeholder (kept for screen readers' hints) stays unseen,
-          // and is what tells the label whether the field is empty.
-          placeholder={big ? input.placeholder || label : input.placeholder || " "}
-          className={cn(
-            "peer h-full min-w-0 flex-1 rounded-none bg-transparent text-start outline-none disabled:cursor-not-allowed",
-            big ? "p-0 text-[27px] font-semibold tracking-[-0.02em] placeholder:font-medium placeholder:tracking-[-0.02em] placeholder:text-foreground/25 md:text-[36px]" : "ps-4 pe-4 pt-[19px] pb-[5px] text-[16px] placeholder:text-transparent",
-            inputClassName,
-          )}
+          id={id}
+          label={label}
+          onChange={onChange}
+          size={big ? "lg" : "md"}
+          invalid={!!error}
+          lifted={lifted}
+          disabled={disabled}
+          trailing={trailing}
+          aria-describedby={note}
+          inputClassName={inputClassName}
+          value={value}
         />
-        <label
-          htmlFor={id}
-          className={cn(
-            big && "sr-only",
-            "pointer-events-none absolute start-4 top-1/2 max-w-[calc(100%-2rem)] origin-[0_50%] -translate-y-1/2 truncate text-[16px] text-muted-foreground transition-[top,scale,color] duration-150 ease-out rtl:origin-[100%_50%]",
-            filled ? "top-[17px] scale-[0.74]" : "peer-focus:top-[17px] peer-focus:scale-[0.74]",
-            error && "peer-focus:text-destructive",
-          )}
-        >
-          {label}
-        </label>
-        {trailing}
       </div>
       {showRow && (
         <div className="flex items-start justify-between gap-3 px-1 pt-1.5">

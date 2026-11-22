@@ -1,5 +1,6 @@
 "use client";
 
+import { InvitePanel } from "./invite";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
 import { enablePush, parseAlertChoice, pushState, pushSupported, readAlertChoiceRaw, subscribeAlertChoice, writeAlertChoice, type AlertKind, type PushProblem } from "./push";
-import { Button, CharCount, fade, fadeFast, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
+import { Button, CharCount, fade, fadeFast, FloatField, IconButton, nearLimit, spring, usePrefersReducedMotion, useShake } from "./ui";
 import { EditableBanner, EditablePhoto } from "./profile-photo";
 import { useI18n, useT } from "./i18n";
 import { ImportPanel, useChatImport, type ChatImport } from "./import-chats";
@@ -21,9 +22,10 @@ import { EASE_CSS } from "./motion";
 // The first-run setup: one question a screen. Next saves what changed on that screen, Skip leaves it as it was, and
 // Back keeps the edits on screen without saving them. The photo and alerts act at once, as their buttons say.
 
-// Three screens, as a messenger's first run should be: who you are, the chats you already have, and alerts.
-// Everything else (about line, privacy, Meet people, looks) has sensible defaults and lives in Settings.
-const STEPS = ["name", "chats", "alerts"] as const;
+// Four screens, as a messenger's first run should be: who you are, bringing your people over (Parley has no phone numbers,
+// so friends come by your link), the chats you already have, and alerts. Everything else (about line, privacy, Meet people,
+// looks) has sensible defaults and lives in Settings.
+const STEPS = ["name", "people", "chats", "alerts"] as const;
 type StepKey = (typeof STEPS)[number];
 
 const NAME_MAX = 40;
@@ -157,6 +159,7 @@ export function Setup({ next }: { next: string | null }) {
 
   const body: Record<StepKey, ReactNode> = {
     name: <NameStep focus={moved} greet={greet} name={name} nameMissing={nameMissing} tries={nameTries} onName={setNameEdit} onEnter={onNext} />,
+    people: <PeopleStep focus={moved} />,
     chats: <ChatsStep focus={moved} flow={imports} />,
     alerts: <AlertsStep focus={moved} alerts={alerts} />,
   };
@@ -225,7 +228,7 @@ export function Setup({ next }: { next: string | null }) {
               <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving} className={quiet}>
                 {t("setup.skipSetup")}
               </Button>
-            ) : step === 1 ? (
+            ) : key === "people" || key === "chats" ? (
               <Button variant="ghost" size="sm" onClick={onSkip} disabled={leaving || importBusy} className={quiet}>
                 {t("common.skip")}
               </Button>
@@ -390,27 +393,23 @@ function FieldNote({ id, error, value, max }: { id?: string; error?: string | nu
   );
 }
 
-// A one-line text field with its label inside, as on the name and about screens.
+// A one-line text field with its name inside it, which glides up onto the outline once it's used (FloatField).
 function TextField({ id, label, value, onChange, onEnter, max, invalid, describedBy, placeholder, autoComplete }: { id: string; label: string; value: string; onChange: (v: string) => void; onEnter: () => void; max: number; invalid?: boolean; describedBy?: string; placeholder?: string; autoComplete?: string }) {
   return (
-    <div className="field flex flex-col gap-1 rounded-[20px] px-4 pt-3 pb-2.5" data-invalid={invalid ? "true" : undefined}>
-      <label htmlFor={id} className={cn("text-[12px] font-medium", invalid ? "text-destructive" : "text-muted-foreground")}>
-        {label}
-      </label>
-      <input
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        onKeyDown={(e) => enterKey(e, onEnter)}
-        maxLength={max}
-        placeholder={placeholder}
-        autoComplete={autoComplete}
-        dir="auto"
-        aria-invalid={invalid || undefined}
-        aria-describedby={describedBy}
-        className="bg-transparent text-[16px] leading-6 outline-none placeholder:text-muted-foreground"
-      />
-    </div>
+    <FloatField
+      id={id}
+      label={label}
+      value={value}
+      onChange={onChange}
+      onKeyDown={(e) => enterKey(e, onEnter)}
+      maxLength={max}
+      placeholder={placeholder}
+      autoComplete={autoComplete}
+      dir="auto"
+      size="lg"
+      invalid={invalid}
+      aria-describedby={describedBy}
+    />
   );
 }
 
@@ -481,6 +480,22 @@ function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: {
 
 // The heading follows the import's own step; the source tiles, the progress and the result are in ImportPanel. Skipping
 // the screen keeps nothing from it.
+// ----- 2. Your people -----
+
+// Parley finds no one through a phone's contacts. The people you talk to come by your own link, sent through the app you
+// already talk to them on: opening it starts a chat with you (and lets them make an account first).
+function PeopleStep({ focus }: { focus: boolean }) {
+  const t = useT();
+  return (
+    <>
+      <StepHead title={t("settings.invite.title")} reason={t("settings.invite.reason")} focus={focus} />
+      <InvitePanel />
+    </>
+  );
+}
+
+// ----- 3. Chats from other apps -----
+
 function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   const t = useT();
   const title = flow.phase === "done" ? "settings.import.done.title" : flow.phase === "saving" ? "setup.chats.saving" : "setup.chats.title";
@@ -492,7 +507,7 @@ function ChatsStep({ focus, flow }: { focus: boolean; flow: ChatImport }) {
   );
 }
 
-// ----- 3. Alerts -----
+// ----- 4. Alerts -----
 
 type AlertStatus =
   | { kind: "checking" }

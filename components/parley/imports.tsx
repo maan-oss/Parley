@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import * as motion from "motion/react-m";
-import { FileText, FileUp, FileX, ImageOff, Lock, MessageCircle, MoreHorizontal, Trash2 } from "lucide-react";
+import { FileText, FileUp, FileX, ImageOff, Lock, MessageCircle, MoreHorizontal, Trash2, UserPlus } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { hueFor } from "@/lib/hues";
@@ -15,6 +15,7 @@ import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/nati
 import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, usePrefersReducedMotion } from "./ui";
 import { useApp } from "./provider";
 import { ContactSheet } from "./pickers";
+import { InviteSheet } from "./invite";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 import { ScrollPage } from "./shell";
@@ -454,6 +455,7 @@ function ContinueBar({ chat }: { chat: ChatDetails }) {
   const { t, errorText } = useI18n();
   const router = useRouter();
   const [picking, setPicking] = useState(false);
+  const [inviting, setInviting] = useState(false);
   const [busy, setBusy] = useState(false);
   const others = chat.senders.filter((s) => s !== "" && s !== chat.me);
   if (chat.me === "" || others.length !== 1) return null;
@@ -477,12 +479,25 @@ function ContinueBar({ chat }: { chat: ChatDetails }) {
             <span className="truncate">{t("settings.import.link.message", { name: peer.name.split(" ")[0] })}</span>
           </Button>
         ) : (
-          <Button variant="glass" className="min-w-0 flex-1" disabled={busy} onClick={() => setPicking(true)}>
-            {busy ? <Spinner size={16} /> : <MessageCircle size={17} strokeWidth={2} aria-hidden />}
-            <span className="truncate">{t("settings.import.link.continue")}</span>
-          </Button>
+          <>
+            <Button className="min-w-0 flex-1" disabled={busy} onClick={() => setPicking(true)}>
+              {busy ? <Spinner size={16} /> : <MessageCircle size={17} strokeWidth={2} aria-hidden />}
+              <span className="truncate">{t("settings.import.link.continue")}</span>
+            </Button>
+            {/* Not on Parley yet: send them your link through the app this chat came from. */}
+            <Button variant="glass" className="min-w-0 shrink-0" onClick={() => setInviting(true)}>
+              <UserPlus size={17} strokeWidth={2} aria-hidden />
+              <span className="truncate">{t("settings.invite.short")}</span>
+            </Button>
+          </>
         )}
       </div>
+      <InviteSheet
+        open={inviting}
+        onClose={() => setInviting(false)}
+        title={t("settings.import.link.invite", { name: others[0] })}
+        text={(url) => t("settings.invite.forName", { name: others[0].split(/\s+/)[0], url })}
+      />
       <ContactSheet
         open={picking}
         onClose={() => setPicking(false)}

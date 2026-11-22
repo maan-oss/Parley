@@ -16,7 +16,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -144,8 +144,8 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
   return (
     <Sheet open={open} onClose={onClose} title={t("groups.community.new")}>
       <form onSubmit={submit} className="flex flex-col gap-3 px-5 pt-1 pb-6">
-        <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder={t("groups.community.name")} aria-label={t("groups.community.name")} dir="auto" className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
-        <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={300} rows={3} placeholder={t("groups.community.about")} aria-label={t("groups.community.description")} dir="auto" className="field resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
+        <FloatField id="community-name" required value={name} onChange={setName} maxLength={60} label={t("groups.community.name")} dir="auto" />
+        <FloatField id="community-about" multiline rows={3} value={description} onChange={setDescription} maxLength={300} label={t("groups.community.description")} placeholder={t("groups.community.about")} dir="auto" />
         {/* Private and sealed, or listed in Discover: one switch, with what each means said under it. */}
         <div className="glass flex min-h-[64px] items-center gap-3 rounded-2xl ps-3.5 pe-3.5 py-3">
           <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-foreground/[0.06] text-foreground">
@@ -694,8 +694,8 @@ function EditCommunity({ open, onClose, community }: { open: boolean; onClose: (
   return (
     <Sheet open={open} onClose={onClose} title={t("groups.community.edit")}>
       <form onSubmit={submit} className="flex flex-col gap-3 px-5 pt-1 pb-6">
-        <input required value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder={t("groups.community.name")} aria-label={t("groups.community.name")} dir="auto" className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground" />
-        <textarea value={description} onChange={(e) => setDescription(e.target.value)} maxLength={300} rows={3} placeholder={t("groups.community.about")} aria-label={t("groups.community.description")} dir="auto" className="field resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground" />
+        <FloatField id="community-name" required value={name} onChange={setName} maxLength={60} label={t("groups.community.name")} dir="auto" />
+        <FloatField id="community-about" multiline rows={3} value={description} onChange={setDescription} maxLength={300} label={t("groups.community.description")} placeholder={t("groups.community.about")} dir="auto" />
         {error && <p role="alert" className="px-1 text-[13.5px] text-(--danger)">{errorText(error)}</p>}
         <Button type="submit" className="mt-1 w-full" disabled={!name.trim() || busy}>
           {busy ? t("groups.community.saving") : t("common.save")}

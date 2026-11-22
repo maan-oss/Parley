@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { Component, forwardRef, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type RefObject } from "react";
+import { Component, forwardRef, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
 import { Check, CheckCheck, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -423,12 +423,58 @@ export function VideoNoteIcon({ size = 20, className, strokeWidth = 1.8 }: { siz
   );
 }
 
-// A text field drawn as an outline, its name inside it until it is used, then up on the outline itself, which opens round the
-// name (globals.css, .notched). Nothing takes the cursor until the field is pressed.
-export function NotchedField({ id, label, value, onChange, className, inputClassName, ...rest }: { id: string; label: string; value: string; onChange: (value: string) => void; className?: string; inputClassName?: string } & Omit<ComponentProps<"input">, "id" | "value" | "onChange" | "className">) {
+// A text field drawn as an outline, its name inside it until it is used, then up on the outline itself, which opens round
+// the name (globals.css, .notched); emptied and left, the name glides back in. Every labelled field in Parley is one of
+// these. `size="lg"` is the create-account questions. `multiline` makes it a box of several lines. `trailing` sits at the
+// end inside the outline (a password's eye). Nothing takes the cursor until the field is pressed.
+type FloatFieldProps = {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  className?: string;
+  inputClassName?: string;
+  size?: "md" | "lg";
+  invalid?: boolean;
+  trailing?: ReactNode;
+  // Keeps the name up even while it's empty (a field that shows something of its own, a date's blank parts).
+  lifted?: boolean;
+  multiline?: boolean;
+  rows?: number;
+  inputRef?: Ref<HTMLInputElement & HTMLTextAreaElement>;
+} & Omit<ComponentProps<"input">, "id" | "value" | "onChange" | "className" | "size" | "ref">;
+
+export function FloatField({ id, label, value, onChange, className, inputClassName, size = "md", invalid, trailing, lifted, multiline, rows = 3, inputRef, disabled, ...rest }: FloatFieldProps) {
+  const field = cn(
+    "w-full min-w-0 bg-transparent text-foreground outline-none disabled:cursor-not-allowed",
+    size === "lg" ? "px-4 text-[20px] font-medium tracking-[-0.01em]" : "px-4 text-[16px]",
+    inputClassName,
+  );
   return (
-    <div className={cn("notched h-14", className)} data-filled={value ? "true" : undefined}>
-      <input id={id} value={value} onChange={(e) => onChange(e.target.value)} className={cn("h-full w-full min-w-0 rounded-2xl px-4 text-[16px] outline-none", inputClassName)} {...rest} />
+    <div
+      className={cn("notched flex items-center", multiline ? "items-stretch" : size === "lg" ? "h-16" : "h-14", className)}
+      data-size={size === "lg" ? "lg" : undefined}
+      data-filled={value || lifted ? "true" : undefined}
+      data-invalid={invalid ? "true" : undefined}
+      data-disabled={disabled ? "" : undefined}
+      data-multiline={multiline ? "" : undefined}
+    >
+      {multiline ? (
+        <textarea
+          id={id}
+          ref={inputRef}
+          value={value}
+          rows={rows}
+          disabled={disabled}
+          aria-invalid={invalid || undefined}
+          onChange={(e) => onChange(e.target.value)}
+          className={cn(field, "resize-none py-3.5 leading-relaxed")}
+          {...(rest as ComponentProps<"textarea">)}
+        />
+      ) : (
+        <input id={id} ref={inputRef} value={value} disabled={disabled} aria-invalid={invalid || undefined} onChange={(e) => onChange(e.target.value)} className={cn(field, "h-full")} {...rest} />
+      )}
+      {trailing}
       <fieldset aria-hidden>
         <legend>
           <span>{label}</span>
@@ -437,6 +483,11 @@ export function NotchedField({ id, label, value, onChange, className, inputClass
       <label htmlFor={id}>{label}</label>
     </div>
   );
+}
+
+// The older name for the same field.
+export function NotchedField(props: FloatFieldProps) {
+  return <FloatField {...props} />;
 }
 
 // A short label in a fixed slot (a tab, a rail item, a round action's name) that shrinks to fit rather than losing its end,

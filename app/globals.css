@@ -168,7 +168,7 @@
   --logo: #000000;
   /* The lit underside of the mark's ribbon as it is laid down (components/parley/ribbon-mark.tsx). */
   --ribbon-turn: #8f887b;
-  --surface: #ffffff;
+  --surface: #fbf8f2;
 }
 
 /* Dark: the same app at night. A warm near-black page, surfaces a step lighter each, warm ivory words. The accent is still
@@ -930,12 +930,22 @@ html[data-contrast="high"].dark {
     box-shadow: inset 0 1px 0 var(--glass-edge);
   }
 }
-/* An outlined field whose name rises onto its own border line, which opens round it (NotchedField, ui.tsx): the line is a
-   fieldset, and its legend (the name's width, hidden) cuts the gap, so whatever is behind shows through it. No fill. */
-.notched { position: relative; }
+/* An outlined field whose name sits inside it until it's used, then glides up onto its own border line, which opens round
+   it (FloatField and NotchedField, ui.tsx): the line is a fieldset, and its legend (the name's width at its small size,
+   hidden) cuts the gap, so whatever is behind shows through it. Emptied and left, the name glides back down as the gap
+   closes. The name and the gap move together on one curve, so it reads as the name carving its place in the line.
+   --nf is the name's size at rest; data-size="lg" is the create-account questions. */
+.notched {
+  position: relative;
+  --nf: 16px;
+  --notch-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --notch-dur: 280ms;
+  interpolate-size: allow-keywords;
+}
+.notched[data-size="lg"] { --nf: 20px; }
 .notched > fieldset {
   position: absolute;
-  inset: -6px 0 0;
+  inset: calc(var(--nf) * -0.375) 0 0;
   margin: 0;
   padding: 0 11px;
   border: 1px solid color-mix(in oklab, var(--foreground) 22%, transparent);
@@ -943,20 +953,24 @@ html[data-contrast="high"].dark {
   pointer-events: none;
   min-width: 0;
   text-align: start;
-  transition: border-color var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color var(--notch-dur) var(--notch-ease);
+}
+.notched[data-size="lg"] > fieldset { border-radius: 18px; }
+@media (hover: hover) {
+  .notched:hover:not(:focus-within) > fieldset { border-color: color-mix(in oklab, var(--foreground) 36%, transparent); }
 }
 .notched > fieldset > legend {
   float: unset;
-  width: auto;
   display: block;
   padding: 0;
-  height: 12px;
-  font-size: 12px;
+  height: calc(var(--nf) * 0.75);
+  font-size: calc(var(--nf) * 0.75);
+  line-height: 1;
   visibility: hidden;
-  max-width: 0.01px;
+  width: 0;
   white-space: nowrap;
   overflow: hidden;
-  transition: max-width 60ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width var(--notch-dur) var(--notch-ease);
 }
 .notched > fieldset > legend > span { display: inline-block; padding: 0 5px; }
 .notched > label {
@@ -966,26 +980,45 @@ html[data-contrast="high"].dark {
   max-width: calc(100% - 32px);
   transform: translateY(-50%);
   transform-origin: 0 50%;
-  font-size: 16px;
+  font-size: var(--nf);
   line-height: 1.25;
   color: var(--muted-foreground);
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* Room for the parts of letters past the line (a g's tail) within the box that cuts long names short. */
+  padding-block: 0.1em;
   transition:
-    top 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 180ms ease;
+    top var(--notch-dur) var(--notch-ease),
+    transform var(--notch-dur) var(--notch-ease),
+    color var(--notch-dur) ease,
+    max-width var(--notch-dur) var(--notch-ease);
 }
+/* A box of several lines (a note) keeps its name on the first line rather than the middle. */
+.notched[data-multiline] > label { top: calc(14px + var(--nf) * 0.625); }
 [dir="rtl"] .notched > label { transform-origin: 100% 50%; }
 .notched:focus-within > fieldset { border-color: color-mix(in oklab, var(--foreground) 70%, transparent); }
 .notched:focus-within > fieldset > legend,
-.notched[data-filled="true"] > fieldset > legend { max-width: 100%; transition-duration: 120ms; transition-delay: 40ms; }
+.notched[data-filled="true"] > fieldset > legend { width: auto; max-width: calc(100% - 8px); }
 .notched:focus-within > label,
-.notched[data-filled="true"] > label { top: 0; transform: translateY(-50%) scale(0.75); }
+.notched[data-filled="true"] > label { top: 0; transform: translateY(-50%) scale(0.75); max-width: calc((100% - 32px) / 0.75); }
 .notched:focus-within > label { color: var(--foreground); }
-.notched > input { background: transparent; }
+.notched > :is(input, textarea) { background: transparent; }
+/* A date's parts (DD / MM / YYYY) wait under the name until it's up. */
+.notched > [data-date-parts] { opacity: 0; transition: opacity 160ms ease; }
+.notched:is(:focus-within, [data-filled="true"]) > [data-date-parts] { opacity: 1; transition-delay: 100ms; }
+/* A placeholder (an example, a rule) shows only once the name is up out of its way. */
+.notched > :is(input, textarea)::placeholder { color: var(--muted-foreground); opacity: 0; transition: opacity 160ms ease; }
+.notched:focus-within > :is(input, textarea)::placeholder { opacity: 0.7; transition-delay: 120ms; }
+.notched[data-invalid="true"] > fieldset { border-color: color-mix(in oklab, var(--destructive) 75%, transparent); }
+.notched[data-invalid="true"]:focus-within > label,
+.notched[data-invalid="true"][data-filled="true"] > label { color: var(--destructive); }
+.notched[data-disabled] { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) {
+  .notched { --notch-dur: 1ms; }
+}
+html[data-reduce-motion="true"] .notched { --notch-dur: 1ms; }
 /* With Increase contrast on, the focused field's edge takes the ink colour at full strength. */
 html[data-contrast="high"] .field:focus-within:not([data-invalid="true"]) {
   border-color: var(--foreground);
@@ -1986,4 +2019,20 @@ html[data-reduce-motion="true"] [role="alert"] {
     padding-block: 0.16em;
     margin-block: -0.16em;
   }
+}
+
+/* Moving through sign-in and the create-account questions: forward (Create account, Next) the new screen comes in from the
+   end side, back (Back, Sign in) from the start side, so the two ways read as opposite directions. Right to left turns it. */
+:root { --flow: 1; }
+[dir="rtl"] { --flow: -1; }
+@keyframes step-in-end {
+  from { opacity: 0; translate: calc(36px * var(--flow)) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes step-in-start {
+  from { opacity: 0; translate: calc(-36px * var(--flow)) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-step-in] { animation: none !important; }
 }

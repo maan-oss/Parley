@@ -1,11 +1,10 @@
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { currentSession } from "@/lib/server/accounts";
-import { Landing } from "@/components/marketing/landing";
 
-// Signed-in people go straight to their chats. Everyone else sees the page about Parley, with its way in.
+// Parley opens on the app itself: signed in, the chats; otherwise sign in and create account. There is no separate website
+// in front of it.
 export default async function Home() {
   await connection();
-  if (await currentSession()) redirect("/chats");
-  return <Landing />;
+  redirect((await currentSession()) ? "/chats" : "/welcome");
 }

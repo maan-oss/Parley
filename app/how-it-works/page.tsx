@@ -1,16 +1,6 @@
-import type { Metadata } from "next";
-import { HowItWorks } from "@/components/marketing/how-it-works";
-import { PageShell } from "@/components/marketing/page-shell";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "How a message travels · Parley",
-  description: "Follow one message from your phone to theirs: what is sealed on the device, what the server carries, and what isn't covered yet.",
-};
-
-export default function HowItWorksRoute() {
-  return (
-    <PageShell>
-      <HowItWorks />
-    </PageShell>
-  );
+// The pages that described Parley from outside are gone: an old link to one opens Parley itself (sign in, or the chats).
+export default function Gone() {
+  redirect("/");
 }

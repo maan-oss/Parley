@@ -21,6 +21,7 @@ import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
 import { PhoneContactsSheet } from "./phone-contacts";
 import { QrCodeSheet } from "./qr-code";
+import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { goBack } from "./app-nav";
@@ -127,6 +128,7 @@ function NewChat() {
   const [phoneList, setPhoneList] = useState<PhoneContact[] | null>(null);
   // Scan QR code: the QR code sheet, open on its camera (Settings → QR code).
   const [scanning, setScanning] = useState(false);
+  const [inviting, setInviting] = useState(false);
   useEffect(() => {
     void isNativeShell().then(setNative);
   }, []);
@@ -199,6 +201,8 @@ function NewChat() {
           <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
           <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
           <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
+          {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
+          <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
           {canImport && (
             <Action
               icon={ContactRound}
@@ -219,6 +223,7 @@ function NewChat() {
           </>
         )}
         <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
+        <InviteSheet open={inviting} onClose={() => setInviting(false)} />
         {phoneList && (
           <PhoneContactsSheet
             contacts={phoneList}

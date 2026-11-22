@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
-// Parley's own pages about itself, for search engines, at the server's public address (none without one).
-const PAGES = ["", "/features", "/how-it-works", "/faq", "/privacy", "/get", "/languages", "/contact"];
+// The pages anyone can open (sign in and the legal pages), for search engines, at the server's public address (none without one).
+const PAGES = ["/welcome", "/privacy", "/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.PARLEY_PUBLIC_URL?.trim().replace(/\/+$/, "");

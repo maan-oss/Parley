@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageShell } from "@/components/marketing/page-shell";
+import { LegalShell } from "@/components/parley/legal-shell";
 import { LEGAL } from "@/lib/legal";
 
 export const metadata: Metadata = {
@@ -7,22 +7,22 @@ export const metadata: Metadata = {
   description: "Who answers complaints about Parley, how to report content or a privacy problem, and what happens next.",
 };
 
-const heading = "text-[clamp(1.6rem,3vw,2.2rem)] leading-[1.1] font-bold tracking-[-0.03em] text-balance";
-const body = "mt-4 max-w-[42rem] text-[16.5px] leading-relaxed text-muted-foreground";
-const list = "mt-4 flex max-w-[42rem] list-disc flex-col gap-2.5 ps-5 text-[16.5px] leading-relaxed text-muted-foreground";
+const heading = "text-[21px] leading-[1.2] font-bold tracking-[-0.015em] text-balance";
+const body = "mt-4 max-w-[42rem] text-[15.5px] leading-relaxed text-muted-foreground";
+const list = "mt-4 flex max-w-[42rem] list-disc flex-col gap-2.5 ps-5 text-[15.5px] leading-relaxed text-muted-foreground";
 
 export default function GrievanceRoute() {
   return (
-    <PageShell>
-      <section className="px-5 pt-20 pb-24 md:pt-36">
+    <LegalShell>
+      <section className="px-5 pt-2 pb-16 md:pt-6">
         <div className="mx-auto max-w-[760px]">
-          <h1 className="text-[clamp(2.4rem,5vw,4rem)] leading-[1.02] font-bold tracking-[-0.05em] text-balance">Grievances</h1>
+          <h1 className="text-[32px] leading-[1.08] font-bold tracking-[-0.025em] md:text-[38px] text-balance">Grievances</h1>
           <p className={body}>
             If something on Parley is wrong, or you want us to act on it, tell our grievance officer. This page says who that is, how to write, and what
             happens next.
           </p>
 
-          <section className="mt-16">
+          <section className="mt-10">
             <h2 className={heading}>Grievance officer</h2>
             <p className={body}>{LEGAL.grievanceOfficer} is Parley’s grievance officer.</p>
             {LEGAL.grievanceEmail ? (
@@ -37,7 +37,7 @@ export default function GrievanceRoute() {
             )}
           </section>
 
-          <section className="mt-14">
+          <section className="mt-9">
             <h2 className={heading}>How to report</h2>
             <ul className={list}>
               <li>In the app, use Report where it is offered, on a message, a channel, a community or a comment.</li>
@@ -46,7 +46,7 @@ export default function GrievanceRoute() {
             <p className={body}>Include what you can: who or what you are reporting, where it is, why it is a problem, and what you want us to do.</p>
           </section>
 
-          <section className="mt-14">
+          <section className="mt-9">
             <h2 className={heading}>What happens next</h2>
             <ul className={list}>
               <li>We acknowledge every grievance within 24 hours.</li>
@@ -55,7 +55,7 @@ export default function GrievanceRoute() {
             </ul>
           </section>
 
-          <section className="mt-14">
+          <section className="mt-9">
             <h2 className={heading}>What we handle</h2>
             <ul className={list}>
               <li>Content you think is unlawful or breaks our terms, including a takedown request.</li>
@@ -65,7 +65,7 @@ export default function GrievanceRoute() {
             </ul>
           </section>
 
-          <section className="mt-14">
+          <section className="mt-9">
             <h2 className={heading}>Other places to report</h2>
             <ul className={list}>
               <li>
@@ -79,6 +79,6 @@ export default function GrievanceRoute() {
           </section>
         </div>
       </section>
-    </PageShell>
+    </LegalShell>
   );
 }

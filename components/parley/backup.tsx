@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { CircleAlert, Download, FileUp, Upload, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
-import { Button, Sheet } from "./ui";
+import { Button, Sheet, FloatField } from "./ui";
 import { useI18n } from "./i18n";
 import { BackupError, MIN_PASSPHRASE, passphraseProblem } from "@/lib/e2e/backup";
 import { makeBackup, restoreBackup } from "@/lib/e2e/backup-flow";
@@ -70,24 +70,8 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
       <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
         <form onSubmit={save} className="glass flex flex-col gap-3 rounded-[22px] p-4">
           <BackupHead icon={Download} title={t("settings.backup.saveTitle")} />
-          <input
-            type="password"
-            autoComplete="new-password"
-            value={pass}
-            onChange={(e) => setPass(e.target.value)}
-            placeholder={t("settings.backup.passphrase")}
-            aria-label={t("settings.backup.passphrase")}
-            className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
-          />
-          <input
-            type="password"
-            autoComplete="new-password"
-            value={again}
-            onChange={(e) => setAgain(e.target.value)}
-            placeholder={t("settings.backup.again")}
-            aria-label={t("settings.backup.again")}
-            className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
-          />
+          <FloatField id="backup-pass" type="password" autoComplete="new-password" value={pass} onChange={setPass} label={t("settings.backup.passphrase")} />
+          <FloatField id="backup-again" type="password" autoComplete="new-password" value={again} onChange={setAgain} label={t("settings.backup.again")} />
           <Button type="submit" disabled={!pass || !again || busy !== null} className="w-full">
             <Download size={16} aria-hidden /> {busy === "save" ? t("settings.backup.saving") : t("settings.backup.save")}
           </Button>
@@ -99,15 +83,7 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
             <span className={cn("min-w-0 flex-1 truncate", !file && "text-muted-foreground")}>{file ? file.name : t("settings.backup.file")}</span>
             <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           </label>
-          <input
-            type="password"
-            autoComplete="off"
-            value={restorePass}
-            onChange={(e) => setRestorePass(e.target.value)}
-            placeholder={t("settings.backup.passphrase")}
-            aria-label={t("settings.backup.passphrase")}
-            className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
-          />
+          <FloatField id="backup-restore-pass" type="password" autoComplete="off" value={restorePass} onChange={setRestorePass} label={t("settings.backup.passphrase")} />
           <Button type="submit" variant="glass" disabled={!file || !restorePass || busy !== null} className="w-full">
             {busy === "restore" ? t("settings.backup.restoring") : t("settings.backup.restore")}
           </Button>

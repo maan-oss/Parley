@@ -9,7 +9,7 @@ import { one } from "@/lib/server/pg";
 // So the two checks that need a real status happen here:
 // - the operators' review screen answers as a missing page for everyone who isn't an operator;
 // - the signed-in pages send someone without a valid session to the welcome screen;
-// - the landing page at "/" sends someone who is signed in to their chats;
+// - "/" sends someone signed in to their chats, and anyone else to sign in;
 // - a guest (someone in a call through a link, without an account) is sent back to that call from every other page.
 // The pages still check for themselves too.
 
@@ -55,6 +55,8 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL(linkId ? `/guest/${linkId}` : "/welcome", request.url));
   }
   if (pathname === "/" && document && session) return NextResponse.redirect(new URL("/chats", request.url));
+  // Parley opens on the app itself: someone signed out goes from "/" straight to sign in and create account.
+  if (pathname === "/" && document && !session) return NextResponse.redirect(new URL("/welcome", request.url));
   // The app's sign-in lasts from its latest use (lib/session-policy.ts), so its cookie is renewed for the same span as it is
   // opened. A browser's keeps the time it was given.
   if (document && session && session.kind === "app") {

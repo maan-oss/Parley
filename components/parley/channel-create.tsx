@@ -8,7 +8,7 @@ import { CHANNEL_DESCRIPTION_MAX, CHANNEL_NAME_MAX, type ChannelVisibility } fro
 import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Button, CharCount, Sheet } from "./ui";
+import { Button, CharCount, Sheet, FloatField } from "./ui";
 
 // The sheet to make a channel. It goes to the new channel's page once it is made.
 export function CreateChannel({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -47,26 +47,8 @@ export function CreateChannel({ open, onClose }: { open: boolean; onClose: () =>
   return (
     <Sheet open={open} onClose={onClose} title={t("channels.create.title")}>
       <form onSubmit={submit} className="flex flex-col gap-3 px-5 pt-1 pb-6">
-        <input
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={CHANNEL_NAME_MAX}
-          placeholder={t("channels.create.name")}
-          aria-label={t("channels.create.name")}
-          dir="auto"
-          className="field h-14 rounded-2xl px-4 text-[16px] outline-none placeholder:text-muted-foreground"
-        />
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          maxLength={CHANNEL_DESCRIPTION_MAX}
-          rows={3}
-          placeholder={t("channels.create.description")}
-          aria-label={t("channels.create.description")}
-          dir="auto"
-          className="field resize-none rounded-2xl px-4 py-3 text-[15px] outline-none placeholder:text-muted-foreground"
-        />
+        <FloatField id="channel-name" required value={name} onChange={setName} maxLength={CHANNEL_NAME_MAX} label={t("channels.create.name")} dir="auto" />
+        <FloatField id="channel-description" multiline rows={3} value={description} onChange={setDescription} maxLength={CHANNEL_DESCRIPTION_MAX} label={t("channels.create.description")} dir="auto" />
         <div className="flex justify-end">
           <CharCount value={description} max={CHANNEL_DESCRIPTION_MAX} />
         </div>
