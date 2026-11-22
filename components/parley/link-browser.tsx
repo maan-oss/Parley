@@ -15,7 +15,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Check, Copy, ExternalLink, Flag, Globe, Lock, LockOpen, MoreHorizontal, RotateCw, ShieldAlert, ShieldCheck, ShieldQuestion, ShieldX, X, type LucideIcon } from "lucide-react";
+import { Check, ChevronRight, Copy, ExternalLink, Flag, Globe, Lock, LockOpen, MoreHorizontal, RotateCw, ShieldAlert, ShieldCheck, ShieldQuestion, ShieldX, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { addressSignals, verdictOf, type LinkLevel, type Signal } from "@/lib/link-check";
 import type { LinkView, ReaderNode } from "@/lib/link-view-types";
@@ -104,9 +104,9 @@ const LEVEL_TONE: Record<LinkLevel, { icon: LucideIcon; well: string; ink: strin
 
 const levelTitle = (level: LinkLevel, t: T) => t(`thread.linkCheck.${level}`);
 
-// What the person reads about a link: everything that counted, and where it leads when that's somewhere else.
+// What the person reads about a link: the findings that weigh, and where it leads when that's somewhere else.
 function shownReasons(signals: readonly Signal[]): Signal[] {
-  return signals.filter((s) => s.weight > 0 || s.code === "leadsTo");
+  return signals.filter((s) => s.weight >= 2 || s.code === "leadsTo");
 }
 
 function Reasons({ signals, className }: { signals: readonly Signal[]; className?: string }) {
@@ -302,16 +302,6 @@ function Website({ src, title, onLink, onForm }: { src: string; title: string; o
   );
 }
 
-function SafeNote() {
-  const { t } = useI18n();
-  return (
-    <p className="mt-10 flex items-start gap-2.5 rounded-[16px] bg-foreground/[0.04] px-4 py-3 text-[13px] leading-snug text-muted-foreground">
-      <ShieldCheck size={16} strokeWidth={1.9} aria-hidden className="mt-px shrink-0" />
-      <span>{t("thread.browser.safeNote")}</span>
-    </p>
-  );
-}
-
 function SiteLine({ view, extra }: { view: LinkView; extra?: ReactNode }) {
   return (
     <div className="flex min-w-0 items-center gap-2 text-[13.5px] text-muted-foreground">
@@ -340,7 +330,6 @@ function Article({ view, onLink }: { view: LinkView; onLink: (href: string) => v
         <img ref={revealWhenLoaded} src={view.image} alt="" className="mt-6 aspect-[1.91/1] w-full rounded-[18px] bg-foreground/[0.04] object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
       )}
       <div className="mt-2">{view.blocks && <Blocks nodes={view.blocks} onLink={onLink} />}</div>
-      <SafeNote />
     </article>
   );
 }
@@ -348,30 +337,21 @@ function Article({ view, onLink }: { view: LinkView; onLink: (href: string) => v
 function PageCard({ view, onOpen }: { view: LinkView; onOpen: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="mx-auto w-full max-w-[520px] px-5 pt-7 pb-12">
-      {(view.title || view.image) && (
-        <div className="overflow-hidden rounded-[22px] bg-card shadow-[0_14px_36px_-24px_rgb(0_0_0/0.45)] ring-1 ring-foreground/[0.06]">
-          {view.image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img ref={revealWhenLoaded} src={view.image} alt="" className="aspect-[1.91/1] w-full bg-foreground/[0.04] object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
-          )}
-          <div className="p-4">
-            <SiteLine view={view} />
-            {view.title && <p className="mt-1.5 text-[17px] leading-snug font-semibold">{view.title}</p>}
-            {view.excerpt && <p className="mt-1 line-clamp-3 text-[14px] leading-snug text-muted-foreground">{view.excerpt}</p>}
-          </div>
+    <div className="mx-auto flex w-full max-w-[480px] flex-col px-5 pt-8 pb-12">
+      <div className="overflow-hidden rounded-[22px] bg-card shadow-[0_18px_40px_-26px_rgb(0_0_0/0.5)] ring-1 ring-foreground/[0.06]">
+        {view.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img ref={revealWhenLoaded} src={view.image} alt="" className="aspect-[1.91/1] w-full bg-foreground/[0.04] object-cover" onError={(e) => (e.currentTarget.style.display = "none")} />
+        )}
+        <div className="px-4 pt-3.5 pb-4">
+          <SiteLine view={view} />
+          <p className="mt-1.5 text-[17px] leading-snug font-semibold">{view.title || view.host}</p>
+          {view.excerpt && <p className="mt-1 line-clamp-3 text-[14px] leading-snug text-muted-foreground">{view.excerpt}</p>}
         </div>
-      )}
-      <div className="mt-8 flex flex-col items-center text-center">
-        <span className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
-          <Globe size={26} strokeWidth={1.7} aria-hidden />
-        </span>
-        <p className="mt-4 text-[17px] font-semibold">{t("thread.browser.cantShow.title")}</p>
-        <p className="mt-1.5 max-w-[340px] text-[14.5px] leading-snug text-muted-foreground">{t("thread.browser.cantShow.body")}</p>
-        <Button className="mt-6" onClick={onOpen}>
-          <ExternalLink size={17} strokeWidth={1.9} aria-hidden /> {t("thread.browser.openOutside")}
-        </Button>
       </div>
+      <Button className="mt-5 w-full" onClick={onOpen}>
+        <ExternalLink size={17} strokeWidth={1.9} aria-hidden /> {t("thread.browser.openOutside")}
+      </Button>
     </div>
   );
 }
@@ -379,17 +359,17 @@ function PageCard({ view, onOpen }: { view: LinkView; onOpen: () => void }) {
 function Failed({ onRetry, onOpen }: { onRetry: () => void; onOpen: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="flex flex-col items-center px-6 pt-20 pb-12 text-center">
-      <span className="grid size-14 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
-        <Globe size={26} strokeWidth={1.7} aria-hidden />
+    <div className="mx-auto flex w-full max-w-[400px] flex-col items-center px-6 pt-24 pb-12 text-center">
+      <span className="grid size-16 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground">
+        <Globe size={28} strokeWidth={1.6} aria-hidden />
       </span>
-      <p className="mt-4 text-[17px] font-semibold">{t("thread.browser.failed")}</p>
-      <div className="mt-6 flex flex-wrap justify-center gap-2.5">
-        <Button variant="glass" onClick={onRetry}>
-          <RotateCw size={16} strokeWidth={1.9} aria-hidden /> {t("common.tryAgain")}
-        </Button>
-        <Button onClick={onOpen}>
+      <p className="mt-5 text-[18px] font-semibold">{t("thread.browser.failed")}</p>
+      <div className="mt-7 flex w-full flex-col gap-2.5">
+        <Button className="w-full" onClick={onOpen}>
           <ExternalLink size={17} strokeWidth={1.9} aria-hidden /> {t("thread.browser.openOutside")}
+        </Button>
+        <Button variant="glass" className="w-full" onClick={onRetry}>
+          <RotateCw size={16} strokeWidth={1.9} aria-hidden /> {t("common.tryAgain")}
         </Button>
       </div>
     </div>
@@ -417,17 +397,17 @@ function Skeleton() {
 function DangerCard({ view, onBack, onShow }: { view: LinkView; onBack: () => void; onShow: () => void }) {
   const { t } = useI18n();
   return (
-    <div className="mx-auto flex w-full max-w-[460px] flex-col items-center px-6 pt-12 pb-12 text-center" data-link-danger>
-      <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={popSpring} className="grid size-20 place-items-center rounded-full bg-(--danger)/14 text-(--danger)">
-        <ShieldX size={38} strokeWidth={1.8} aria-hidden />
+    <div className="mx-auto flex w-full max-w-[420px] flex-col items-center px-6 pt-16 pb-12 text-center" data-link-danger>
+      <motion.span initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={popSpring} className="grid size-[76px] place-items-center rounded-full bg-(--danger)/12 text-(--danger)">
+        <ShieldX size={36} strokeWidth={1.7} aria-hidden />
       </motion.span>
-      <h2 className="mt-5 text-[22px] leading-tight font-semibold">{t("thread.linkCheck.danger")}</h2>
-      <p dir="ltr" className="mt-1.5 text-[14px] font-medium [overflow-wrap:anywhere] text-muted-foreground">{view.host}</p>
-      <Reasons signals={view.check.signals} className="mt-6 w-full" />
-      <Button className="mt-8 w-full" onClick={onBack}>
+      <h2 className="mt-5 text-[22px] leading-tight font-semibold tracking-[-0.01em]">{t("thread.linkCheck.danger")}</h2>
+      <p dir="ltr" className="mt-1 text-[14px] [overflow-wrap:anywhere] text-muted-foreground">{view.host}</p>
+      <Reasons signals={view.check.signals} className="mt-7 w-full rounded-[18px] bg-foreground/[0.035] px-4 py-3.5" />
+      <Button className="mt-7 w-full" onClick={onBack}>
         {t("thread.linkCheck.goBack")}
       </Button>
-      <button type="button" onClick={onShow} className="mt-3 rounded-full px-3 py-2 text-[14px] text-muted-foreground transition-colors hover:text-foreground">
+      <button type="button" onClick={onShow} className="mt-1.5 h-11 rounded-full px-4 text-[14.5px] text-muted-foreground transition-colors hover:text-foreground">
         {t("thread.browser.showAnyway")}
       </button>
     </div>
@@ -439,17 +419,12 @@ function CautionBanner({ view, onDetails }: { view: LinkView; onDetails: () => v
   const level = view.check.level === "danger" ? "danger" : "caution";
   const tone = LEVEL_TONE[level];
   const Icon = tone.icon;
-  const first = shownReasons(view.check.signals).find((s) => s.weight > 0);
   return (
-    <div className="mx-auto w-full max-w-[680px] px-4 pt-4 md:px-7">
-      <button type="button" onClick={onDetails} className={cn("flex w-full items-start gap-3 rounded-[18px] px-4 py-3 text-start transition-[transform,filter] active:scale-[0.99]", tone.well)}>
-        <Icon size={20} strokeWidth={1.9} aria-hidden className={cn("mt-px shrink-0", tone.ink)} />
-        <span className="min-w-0">
-          <span className={cn("block text-[15px] font-semibold", tone.ink)}>{levelTitle(level, t)}</span>
-          {first && <span className="mt-0.5 block text-[13.5px] leading-snug text-foreground/80">{reasonText(first, t)}</span>}
-        </span>
-      </button>
-    </div>
+    <button type="button" onClick={onDetails} className={cn("flex w-full shrink-0 items-center gap-2.5 px-4 py-2.5 text-start transition-[filter] active:brightness-95", tone.well)}>
+      <Icon size={17} strokeWidth={2} aria-hidden className={cn("shrink-0", tone.ink)} />
+      <span className={cn("min-w-0 flex-1 truncate text-[14px] font-semibold", tone.ink)}>{levelTitle(level, t)}</span>
+      <ChevronRight size={17} strokeWidth={2} aria-hidden className={cn("shrink-0 opacity-60 rtl:-scale-x-100", tone.ink)} />
+    </button>
   );
 }
 
@@ -554,7 +529,7 @@ function ScanSheet({
 
   return (
     <Sheet open={open} onClose={onClose} title={finished ? levelTitle(level, t) : t("thread.linkCheck.checking")} bare layer="z-[75]" className="md:max-w-[420px]">
-      <div className="flex flex-col items-center px-6 pt-3 pb-6 text-center" data-link-scan data-level={finished ? level : "checking"}>
+      <div className="flex flex-col items-center px-5 pt-2 pb-5 text-center md:px-6 md:pt-5" data-link-scan data-level={finished ? level : "checking"}>
         <div className="relative grid size-[76px] place-items-center">
           {!finished && (
             <span aria-hidden className="absolute inset-0 animate-spin rounded-full [animation-duration:1.1s]" style={{ background: "conic-gradient(from 0deg, transparent 0turn, color-mix(in oklab, var(--foreground) 35%, transparent) 0.25turn, transparent 0.26turn)", mask: "radial-gradient(circle, transparent 33px, #000 34px)", WebkitMask: "radial-gradient(circle, transparent 33px, #000 34px)" }} />
@@ -569,47 +544,43 @@ function ScanSheet({
             <Icon size={30} strokeWidth={1.8} aria-hidden />
           </motion.span>
         </div>
-        <p className="mt-4 text-[19px] leading-snug font-semibold" aria-live="polite">
+        <p className="mt-3.5 text-[19px] leading-snug font-semibold tracking-[-0.01em]" aria-live="polite">
           {finished ? levelTitle(level, t) : t("thread.linkCheck.checking")}
         </p>
-        <p dir="ltr" className="mt-1 max-w-full truncate text-[13.5px] text-muted-foreground">
+        <p dir="ltr" className="mt-0.5 max-w-full truncate text-[13.5px] text-muted-foreground">
           {view?.host ?? safeHost(href)}
         </p>
-        <ol className="mt-5 w-full overflow-hidden rounded-[18px] bg-foreground/[0.035] text-start">
+        <ol className="mt-5 w-full overflow-hidden rounded-[18px] bg-foreground/[0.04] py-1 text-start">
           {STEPS.map((step, i) => (
-            <li key={step} className="flex items-center gap-3 border-b border-foreground/[0.06] px-4 py-2.5 last:border-0">
+            <li key={step} className="flex items-center gap-3 px-4 py-[9px]">
               <StepMark state={stepState(i)} />
               <span className={cn("text-[14.5px] transition-colors duration-200", i < shown ? "text-foreground" : "text-muted-foreground")}>{t(`thread.linkCheck.step.${step}`)}</span>
             </li>
           ))}
         </ol>
         <AnimatePresence initial={false}>
-          {finished && shownReasons(signals).length > 0 && (
+          {finished && (level === "caution" || level === "danger") && shownReasons(signals).length > 0 && (
             <motion.div key="why" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} transition={spring} className="w-full overflow-hidden">
-              <Reasons signals={signals} className="pt-5" />
+              <Reasons signals={signals} className="pt-4" />
             </motion.div>
           )}
         </AnimatePresence>
-        <p className="mt-5 flex items-start gap-2 text-start text-[12.5px] leading-snug text-muted-foreground">
-          <Lock size={13} strokeWidth={2} aria-hidden className="mt-0.5 shrink-0" />
-          <span>{t("thread.linkCheck.private")}</span>
-        </p>
-        <div className="mt-5 w-full">
+        <div className="mt-6 w-full">
           {level === "danger" && finished ? (
             <div className="flex flex-col items-center">
               <Button className="w-full" onClick={onClose}>
                 {t("thread.linkCheck.goBack")}
               </Button>
-              <button type="button" onClick={go} className="mt-2.5 rounded-full px-3 py-2 text-[14px] text-(--danger) transition-opacity hover:opacity-80">
+              <button type="button" onClick={go} className="mt-1.5 h-11 rounded-full px-4 text-[14.5px] text-(--danger) transition-opacity hover:opacity-80">
                 {t("thread.linkCheck.open")}
               </button>
             </div>
           ) : level === "caution" && finished ? (
             <SheetActions className="w-full">
-              <Button onClick={onClose}>{t("thread.linkCheck.goBack")}</Button>
               <Button variant="glass" onClick={go}>
                 {t("thread.linkCheck.open")}
               </Button>
+              <Button onClick={onClose}>{t("thread.linkCheck.goBack")}</Button>
             </SheetActions>
           ) : (
             <SheetActions className="w-full">
@@ -617,7 +588,7 @@ function ScanSheet({
                 {mode === "details" ? t("common.close") : t("common.cancel")}
               </Button>
               <Button onClick={go} disabled={!finished}>
-                {mode === "open" ? t("thread.linkSheet.open") : t("thread.browser.openOutside")}
+                {t("thread.linkSheet.open")}
               </Button>
             </SheetActions>
           )}
@@ -891,11 +862,7 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
         </div>
         {website && view ? (
           <div className="flex min-h-0 flex-1 flex-col">
-            {warned && (
-              <div className="pb-3">
-                <CautionBanner view={view} onDetails={() => setScan("details")} />
-              </div>
-            )}
+            {warned && <CautionBanner view={view} onDetails={() => setScan("details")} />}
             <Website key={website} src={website} title={view.title || view.host} onLink={push} onForm={() => setScan("ask")} />
           </div>
         ) : (
