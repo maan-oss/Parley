@@ -1,4 +1,5 @@
 import { cookies, headers } from "next/headers";
+import { ipBind, markOf, openAtRest, phoneOf, sealAtRest } from "./at-rest";
 import { all, one, run } from "./pg";
 import { photoPath } from "@/lib/photo-path";
 import { PRIVACY_DEFAULTS, docPrivacies, docPrivacy } from "./docs";
@@ -28,6 +29,8 @@ interface UserRow {
   id: string;
   handle: string;
   phone: string | null;
+  // The number sealed (lib/server/at-rest.ts); `phone` holds its mark. Null for none, or from before sealing.
+  phone_cipher?: string | null;
   name: string;
   about: string;
   hue: number;
@@ -106,7 +109,7 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     name: row.name,
     handle: row.handle,
     // The number is for its owner alone; anyone else sees only that a person exists (search matches it on the server).
-    phone: self ? row.phone ?? "" : "",
+    phone: self ? phoneOf(row) ?? "" : "",
     hue: row.hue,
     about: !sealed && aboutOk ? row.about : "",
     photo: !sealed && row.photo && photoOk ? photoPath(row.photo, row.photo_motion) : "",
@@ -130,7 +133,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
   if (ids.length === 0) return [];
   const others = ids.filter((id) => id !== viewerId);
   const [rows, privacy, blockedBy, listing, businesses, keys] = await Promise.all([
-    all<UserRow>("SELECT id, handle, phone, name, about, hue, photo, photo_motion, banner, last_seen, created_at, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
+    all<UserRow>("SELECT id, handle, phone, phone_cipher, name, about, hue, photo, photo_motion, banner, last_seen, created_at, profile_epoch, profile_vault, about_cipher, photo_cipher, banner_cipher FROM users WHERE id = ANY(?::text[])", [ids]),
     docPrivacies([...others, viewerId]),
     others.length ? all<{ user_id: string }>("SELECT user_id FROM blocks WHERE blocked_id = ? AND user_id = ANY(?::text[])", [viewerId, others]) : [],
     // The people who have the viewer on their contact list (contacts.ts isContact, asked of every owner at once).
@@ -161,7 +164,7 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
       id: row.id,
       name: row.name,
       handle: row.handle,
-      phone: self ? row.phone ?? "" : "",
+      phone: self ? phoneOf(row) ?? "" : "",
       hue: row.hue,
       about: !sealed && aboutOk ? row.about : "",
       photo: !sealed && row.photo && photoOk ? photoPath(row.photo, row.photo_motion) : "",
@@ -208,7 +211,19 @@ export async function createSession(userId: string, device: string, kind: Sessio
   if (ran.length) await run(`DELETE FROM sessions WHERE id IN (${ran.map(() => "?").join(", ")})`, ran);
   // "direct" is clientAddress's answer when no proxy sent an address, so there is nothing to keep.
   const address = ip && ip !== "direct" ? ip : null;
-  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim, ip) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", [sha256(token), id, userId, device, now, now, kind, sim, address]);
+  // The address is kept sealed, with a mark to compare it by (lib/server/at-rest.ts).
+  await run("INSERT INTO sessions (token_hash, id, user_id, device, created_at, last_seen, kind, sim, ip, ip_mark) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", [
+    sha256(token),
+    id,
+    userId,
+    device,
+    now,
+    now,
+    kind,
+    sim,
+    address ? sealAtRest(address, ipBind(id)) : null,
+    address ? markOf(address, "ip") : null,
+  ]);
   // The person's other devices hear about it (Security notifications), once the sign-in has gone through.
   void import("./sign-in-alert").then((m) => m.alertNewSignIn(userId, id, device, address));
   return token;
@@ -303,7 +318,7 @@ interface DeviceRow {
 export async function listDevices(userId: string): Promise<DeviceRow[]> {
   const rows = await all<DeviceRow & { kind: SessionKind }>("SELECT id, device, created_at, last_seen, kind, ip FROM sessions WHERE user_id = ? ORDER BY last_seen DESC", [userId]);
   // A session that has run out is not a device signed in, even while its row waits for its browser (lookupSession).
-  return rows.filter((r) => !sessionEnded(r.kind, r.created_at, Date.now(), r.last_seen)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen, ip: r.ip ?? null }));
+  return rows.filter((r) => !sessionEnded(r.kind, r.created_at, Date.now(), r.last_seen)).map((r) => ({ id: r.id, device: r.device, created_at: r.created_at, last_seen: r.last_seen, ip: openAtRest(r.ip, ipBind(r.id)) }));
 }
 
 // A signed-out device stops at once: its live stream is closed here, not at its next heartbeat.
@@ -327,11 +342,11 @@ async function sessionAlive(sessionId: string): Promise<boolean> {
 // The session's kind, the SIM it is tied to (the Android app only) and the account's number, for the SIM check
 // (app/actions.ts simBinding). Undefined when the session is gone.
 export async function simOfSession(sessionId: string): Promise<{ kind: SessionKind; sim: string | null; phone: string | null } | undefined> {
-  const row = await one<{ kind: SessionKind; sim: string | null; phone: string | null }>(
-    "SELECT s.kind, s.sim, u.phone FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?",
+  const row = await one<{ kind: SessionKind; sim: string | null; id: string; phone: string | null; phone_cipher: string | null }>(
+    "SELECT s.kind, s.sim, u.id, u.phone, u.phone_cipher FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.id = ?",
     [sessionId],
   );
-  return row ?? undefined;
+  return row ? { kind: row.kind, sim: row.sim, phone: phoneOf(row) } : undefined;
 }
 
 // Ties an app session to a SIM, once: a session already tied to one keeps it (a different SIM means signing in again).
@@ -344,13 +359,16 @@ export async function bindSimToSession(sessionId: string, sim: string): Promise<
 // userFor shows it to the viewer, so the number itself never does.
 export async function usersByPhones(viewerId: string, phones: string[]): Promise<User[]> {
   if (phones.length === 0) return [];
-  const marks = phones.map(() => "?").join(", ");
+  // The database holds each number as its mark (lib/server/at-rest.ts); a row written in the clear (before sealing, until the
+  // start-up pass seals it) still matches its digits.
+  const forms = [...phones.map((p) => markOf(p, "phone")), ...phones];
+  const marks = forms.map(() => "?").join(", ");
   const rows = await all<{ id: string }>(
     `SELECT id FROM users
        WHERE id != ? AND phone IN (${marks})
          AND id NOT IN (SELECT blocked_id FROM blocks WHERE user_id = ?)
          AND id NOT IN (SELECT user_id FROM blocks WHERE blocked_id = ?)`,
-    [viewerId, ...phones, viewerId, viewerId],
+    [viewerId, ...forms, viewerId, viewerId],
   );
   return usersFor(
     viewerId,
@@ -372,9 +390,9 @@ export async function searchDirectory(viewerId: string, query: string): Promise<
   const phone = digits.length >= 6 && digits.length <= 15 ? digits : "";
   const rows = await all<{ id: string }>(
       `SELECT id FROM users
-       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone = ?))
+       WHERE id != ? AND id NOT LIKE 'gu\\_%' ESCAPE '\\' AND (lower(name) LIKE ? ESCAPE '\\' OR handle ILIKE ? ESCAPE '\\' OR (? != '' AND phone IN (?, ?)))
        ORDER BY name LIMIT 30`,
-    [viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone],
+    [viewerId, `%${likeText(q)}%`, `${likeText(q)}%`, phone, phone ? markOf(phone, "phone") : "", phone],
   );
   const users = await Promise.all(rows.map((r) => userFor(viewerId, r.id)));
   return users.filter((u): u is User => !!u);

@@ -484,6 +484,7 @@ export const ga: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Níorbh fhéidir na tapfhreagraí sin a shábháil. Teastaíonn aicearra uathúil agus roinnt focal ó gach ceann acu.",
   "profile.keyChanged": "Athraíodh do phróifíl ar ghléas eile díreach anois. Bain triail eile as.",
   "profile.locked": "Ní féidir leis an ngléas seo do phróifíl a oscailt go fóill. Oscail Parley ar cheann de do ghléasanna eile, ansin bain triail eile as.",
+  "own.locked": "Níl d’eochracha ar an ngléas seo fós. Oscail Parley ar cheann eile de do ghléasanna, ansin bain triail eile as.",
   "e2e.keyHeld": "Ag fanacht: d’athraigh a n-uimhir shábháilteachta. Seiceáil í, nó roghnaigh Seol ar aon nós.",
   "auth.birthDateNeeded": "Cuir isteach do dháta breithe chun cuntas a chruthú.",
   "auth.tooYoung": "Caithfidh tú a bheith 13 bliana d’aois nó níos sine chun Parley a úsáid.",

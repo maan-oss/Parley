@@ -3,11 +3,12 @@ import http from "node:http";
 import https from "node:https";
 import net from "node:net";
 import zlib from "node:zlib";
-import { randomUUID } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
 import { one, run } from "./pg";
 import { readDoc } from "./docs";
 import { blobKey, createBlob } from "./blobs";
+import { markOf } from "./at-rest";
 import type { LinkPreview } from "../types";
 
 // Link previews. When someone sends a text message with a web link, and their "Link previews" setting is
@@ -438,8 +439,33 @@ async function buildPreview(url: string): Promise<LinkPreview | null> {
 type Inflight = typeof globalThis & { __parleyPreviewInflight?: Map<string, Promise<LinkPreview | null>> };
 const inflight: Map<string, Promise<LinkPreview | null>> = ((globalThis as Inflight).__parleyPreviewInflight ??= new Map());
 
+// The cache doesn't keep the addresses people send. A card is filed under the address's mark (an HMAC under the server's key,
+// lib/server/at-rest.ts) and sealed with a key made from the address itself, so the table reads as nothing, and even with the
+// server's key a card opens only for someone who already has its link.
+const cardKey = (url: string) => createHash("sha256").update(`parley link card\n${url}`).digest();
+function sealCard(url: string, value: LinkPreview | null): string {
+  const nonce = randomBytes(12);
+  const c = createCipheriv("aes-256-gcm", cardKey(url), nonce);
+  const body = Buffer.concat([c.update(JSON.stringify(value), "utf8"), c.final()]);
+  return `c1.${Buffer.concat([nonce, body, c.getAuthTag()]).toString("base64url")}`;
+}
+function openCard(url: string, data: string): string | null {
+  if (!data.startsWith("c1.")) return null;
+  try {
+    const buf = Buffer.from(data.slice(3), "base64url");
+    const d = createDecipheriv("aes-256-gcm", cardKey(url), buf.subarray(0, 12));
+    d.setAuthTag(buf.subarray(buf.length - 16));
+    return Buffer.concat([d.update(buf.subarray(12, buf.length - 16)), d.final()]).toString("utf8");
+  } catch {
+    return null;
+  }
+}
+
 async function previewFor(url: string): Promise<LinkPreview | null> {
-  const cached = await one<{ data: string; fetched_at: number }>("SELECT data, fetched_at FROM link_previews WHERE url = ?", [url]);
+  const mark = markOf(url, "url");
+  const row = await one<{ data: string; fetched_at: number }>("SELECT data, fetched_at FROM link_previews WHERE url = ?", [mark]);
+  const opened = row ? openCard(url, row.data) : null;
+  const cached = row && opened !== null ? { data: opened, fetched_at: row.fetched_at } : undefined;
   // A card is kept a day; a link that had none is tried again after a while (the site may have been down).
   if (cached && Date.now() - cached.fetched_at < (cached.data === "null" ? 20 * 60_000 : CACHE_MS)) {
     try {
@@ -454,7 +480,7 @@ async function previewFor(url: string): Promise<LinkPreview | null> {
   if (running) return running;
   const job = buildPreview(url)
     .then(async (preview) => {
-      await run("INSERT INTO link_previews (url, data, fetched_at) VALUES (?, ?, ?) ON CONFLICT(url) DO UPDATE SET data = excluded.data, fetched_at = excluded.fetched_at", [url, JSON.stringify(preview), Date.now()]);
+      await run("INSERT INTO link_previews (url, data, fetched_at) VALUES (?, ?, ?) ON CONFLICT(url) DO UPDATE SET data = excluded.data, fetched_at = excluded.fetched_at", [mark, sealCard(url, preview), Date.now()]);
       return preview;
     })
     .finally(() => inflight.delete(url));

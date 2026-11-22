@@ -469,6 +469,7 @@ export const sw: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Majibu hayo ya haraka hayakuweza kuhifadhiwa. Kila moja linahitaji njia ya mkato yake na maneno fulani.",
   "profile.keyChanged": "Wasifu wako umebadilika sasa hivi kwenye kifaa kingine. Jaribu tena.",
   "profile.locked": "Kifaa hiki hakiwezi kufungua wasifu wako bado. Fungua Parley kwenye kimojawapo cha vifaa vyako vingine, kisha ujaribu tena.",
+  "own.locked": "Kifaa hiki bado hakina funguo zako. Fungua Parley kwenye kifaa chako kingine, kisha ujaribu tena.",
   "e2e.keyHeld": "Inasubiri: nambari yao ya usalama imebadilika. Iangalie, au chagua Tuma hata hivyo.",
   "auth.birthDateNeeded": "Weka tarehe yako ya kuzaliwa ili kuunda akaunti.",
   "auth.tooYoung": "Lazima uwe na umri wa miaka 13 au zaidi ili kutumia Parley.",

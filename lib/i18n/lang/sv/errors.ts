@@ -469,6 +469,7 @@ export const sv: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Snabbsvaren kunde inte sparas. Varje snabbsvar behöver en egen genväg och lite text.",
   "profile.keyChanged": "Er profil ändrades just på en annan enhet. Försök igen.",
   "profile.locked": "Den här enheten kan inte öppna er profil än. Öppna Parley på en av era andra enheter och försök sedan igen.",
+  "own.locked": "Den här enheten har inte dina nycklar ännu. Öppna Parley på någon av dina andra enheter och försök igen.",
   "e2e.keyHeld": "Väntar: deras säkerhetsnummer har ändrats. Kontrollera det eller välj ”Skicka ändå”.",
   "auth.birthDateNeeded": "Ange ditt födelsedatum för att skapa ett konto.",
   "auth.tooYoung": "Du måste vara minst 13 år för att använda Parley.",

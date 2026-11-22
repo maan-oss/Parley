@@ -993,6 +993,22 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(staticFile(request));
     return;
   }
+  // The face unlock's code and models (public/face/<version>/, lib/face/engine.ts): kept once fetched and never fetched again,
+  // since a version's files never change, so the lock screen knows a face with no network.
+  if (url.pathname.startsWith("/face/")) {
+    event.respondWith(faceFile(request));
+    return;
+  }
   // A language's words (public/i18n, named by their contents): kept once fetched, so switching language works offline after.
   if (url.pathname.startsWith("/stickers/") || url.pathname.startsWith("/i18n/")) event.respondWith(publicFile(request));
 });
+
+const FACE_CACHE = "parley-face-v1";
+async function faceFile(request) {
+  const cache = await caches.open(FACE_CACHE);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res.ok) await cache.put(request.url, res.clone()).catch(() => undefined);
+  return res;
+}

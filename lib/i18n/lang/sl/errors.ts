@@ -483,6 +483,7 @@ export const sl: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Teh hitrih odgovorov ni bilo mogoče shraniti. Vsak potrebuje svojo bližnjico in nekaj besed.",
   "profile.keyChanged": "Vaš profil se je pravkar spremenil v drugi napravi. Poskusite znova.",
   "profile.locked": "Ta naprava še ne more odpreti vašega profila. Odprite Parley v eni od svojih drugih naprav in poskusite znova.",
+  "own.locked": "Ta naprava še nima vaših ključev. Odprite Parley v drugi svoji napravi in poskusite znova.",
   "e2e.keyHeld": "Čaka: njihova varnostna številka se je spremenila. Preverite jo ali izberite „Vseeno pošlji“.",
   "auth.birthDateNeeded": "Za ustvarjanje računa vnesite datum rojstva.",
   "auth.tooYoung": "Za uporabo Parleyja morate biti stari vsaj 13 let.",

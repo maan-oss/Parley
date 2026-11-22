@@ -478,6 +478,7 @@ export const sr: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Ti brzi odgovori nisu mogli da se sačuvaju. Svaki treba da ima sopstvenu brzu komandu i malo teksta.",
   "profile.keyChanged": "Vaš profil je upravo izmenjen na drugom uređaju. Pokušajte ponovo.",
   "profile.locked": "Ovaj uređaj još ne može da otvori vaš profil. Otvorite Parley na nekom od svojih drugih uređaja, pa pokušajte ponovo.",
+  "own.locked": "Овај уређај још нема ваше кључеве. Отворите Parley на другом свом уређају, па покушајте поново.",
   "e2e.keyHeld": "Na čekanju: njihov bezbednosni broj se promenio. Proverite ga ili izaberite „Ipak pošalji“.",
   "auth.birthDateNeeded": "Unesite datum rođenja da biste napravili nalog.",
   "auth.tooYoung": "Morate imati najmanje 13 godina da biste koristili Parley.",

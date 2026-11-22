@@ -1,5 +1,6 @@
 import { all, one } from "./pg";
 import { userRow } from "./accounts";
+import { phoneOf } from "./at-rest";
 import { readDoc } from "./docs";
 import { archivedAll } from "./archive";
 import { chatRow, isMember } from "./engine";
@@ -237,7 +238,7 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
       id: row.id,
       name: row.name,
       username: row.handle,
-      phone: row.phone,
+      phone: phoneOf(row),
       // A sealed about line (lib/e2e/profile.ts) is kept only sealed, so the export can't read it.
       about: row.about_cipher ? "(encrypted)" : row.about,
       photoFile: row.photo ? files.get(row.photo)?.path ?? null : null,
@@ -265,7 +266,7 @@ export async function buildExport(userId: Id): Promise<BuiltExport | null> {
     })),
     broadcastLists: await many(doc.broadcasts, async (b) => ({
       id: b.id,
-      name: b.name,
+      name: b.nameCipher ? "(encrypted)" : b.name,
       recipients: await many(b.recipients, personOf),
       createdAt: iso(b.createdAt),
       messages: await many(doc.messages[b.id] ?? [], message),

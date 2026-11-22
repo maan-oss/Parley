@@ -478,6 +478,7 @@ export const ro: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Răspunsurile rapide nu au putut fi salvate. Fiecare are nevoie de o comandă rapidă proprie și de ceva text.",
   "profile.keyChanged": "Profilul dumneavoastră s-a schimbat chiar acum pe alt dispozitiv. Încercați din nou.",
   "profile.locked": "Acest dispozitiv nu vă poate deschide încă profilul. Deschideți Parley pe unul dintre celelalte dispozitive, apoi încercați din nou.",
+  "own.locked": "Acest dispozitiv nu are încă cheile tale. Deschide Parley pe alt dispozitiv al tău, apoi încearcă din nou.",
   "e2e.keyHeld": "În așteptare: numărul de siguranță al persoanei s-a schimbat. Verificați-l sau alegeți Trimiteți oricum.",
   "auth.birthDateNeeded": "Introduceți data nașterii pentru a crea un cont.",
   "auth.tooYoung": "Trebuie să ai cel puțin 13 ani ca să folosești Parley.",

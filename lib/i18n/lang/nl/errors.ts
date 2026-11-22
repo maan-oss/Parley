@@ -469,6 +469,7 @@ export const nl: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Die snelle antwoorden konden niet worden opgeslagen. Elk heeft een eigen snelkoppeling en wat tekst nodig.",
   "profile.keyChanged": "Uw profiel is zojuist op een ander apparaat gewijzigd. Probeer het opnieuw.",
   "profile.locked": "Dit apparaat kan uw profiel nog niet openen. Open Parley op een van uw andere apparaten en probeer het dan opnieuw.",
+  "own.locked": "Dit apparaat heeft je sleutels nog niet. Open Parley op een van je andere apparaten en probeer het opnieuw.",
   "e2e.keyHeld": "Wacht: hun veiligheidsnummer is gewijzigd. Controleer het of kies “Toch verzenden”.",
   "auth.birthDateNeeded": "Vul je geboortedatum in om een account aan te maken.",
   "auth.tooYoung": "Je moet 13 jaar of ouder zijn om Parley te gebruiken.",

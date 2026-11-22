@@ -1,9 +1,12 @@
-// App lock: a PIN that opens Parley on this device. It is separate from the chat-lock PIN (which lives on the server and
-// guards locked chats) and from the phone's own lock, which Parley doesn't read. The PIN is kept on this device only, as a
-// salted PBKDF2 hash in localStorage. It locks the screen; it doesn't encrypt anything. Wrong tries wait, as the chat lock's do.
-// Each account on this browser has its own lock (lib/account-space.ts): switching to a locked account asks for its PIN.
+// App lock: what opens Parley on this device. Either the face (lib/face: the camera, checked on this device), with the
+// device's own lock as the way in when the face can't be seen (lib/face/device-lock.ts) or a PIN where the device has none; or
+// a PIN alone. It is separate from the chat-lock PIN (which lives on the server and guards locked chats). The PIN is kept on
+// this device only, as a salted PBKDF2 hash in localStorage; the face as sealed numbers (lib/face/template.ts). It locks the
+// screen; it doesn't encrypt anything. Wrong tries wait, as the chat lock's do. Each account on this browser has its own lock
+// (lib/account-space.ts): switching to a locked account asks for it.
 import { failure, type Failure } from "./i18n/errors";
 import { spaced } from "./account-space";
+import type { PasskeyLock } from "./face/device-lock";
 
 const APP_LOCK_KEY = "parley.appLock";
 // How long Parley can be away before it asks for the PIN: right away, a minute, or five minutes.
@@ -17,8 +20,17 @@ const FIRST_WAIT = 30_000;
 const LONGEST_WAIT = 5 * 60_000;
 
 export interface AppLock {
+  // The PIN's salt and hash: "" for a face lock whose way in is the device's own lock.
   salt: string;
   hash: string;
+  // What opens it: the face, or the PIN. Locks from before the face are the PIN's.
+  method: "pin" | "face";
+  // A face lock's way in when the face can't be seen: the device's own lock, or the PIN.
+  backup: "device" | "pin";
+  // The passkey that stands for the device's lock in a browser (none in the apps, which ask the phone directly).
+  passkey?: PasskeyLock;
+  // Faces not recognized in a row. After FACE_TRIES the face is not tried again until the way in is used.
+  faceFails: number;
   lockAfter: LockAfter;
   fails: number;
   retryAt: number | null;
@@ -53,9 +65,26 @@ export function readAppLock(): AppLock | null {
     const raw = window.localStorage.getItem(spaced(APP_LOCK_KEY));
     if (!raw) return null;
     const v = JSON.parse(raw) as Partial<AppLock>;
-    if (typeof v.salt !== "string" || typeof v.hash !== "string") return null;
+    const method = v.method === "face" ? "face" : "pin";
+    const backup = v.backup === "device" ? "device" : "pin";
+    const salt = typeof v.salt === "string" ? v.salt : "";
+    const hash = typeof v.hash === "string" ? v.hash : "";
+    const hasPin = salt !== "" && hash !== "";
+    if ((method === "pin" || backup === "pin") && !hasPin) return null;
+    const passkey = v.passkey && typeof v.passkey.id === "string" && typeof v.passkey.key === "string" && (v.passkey.alg === -7 || v.passkey.alg === -257) ? v.passkey : undefined;
     const after = (LOCK_AFTER as readonly number[]).includes(v.lockAfter as number) ? (v.lockAfter as LockAfter) : 60_000;
-    return { salt: v.salt, hash: v.hash, lockAfter: after, fails: Number(v.fails) || 0, retryAt: typeof v.retryAt === "number" ? v.retryAt : null, biometric: v.biometric === true };
+    return {
+      salt,
+      hash,
+      method,
+      backup,
+      passkey,
+      faceFails: Number(v.faceFails) || 0,
+      lockAfter: after,
+      fails: Number(v.fails) || 0,
+      retryAt: typeof v.retryAt === "number" ? v.retryAt : null,
+      biometric: v.biometric === true,
+    };
   } catch {
     return null;
   }
@@ -78,11 +107,12 @@ const secs = (ms: number) => Math.max(1, Math.ceil(ms / 1000));
 export async function checkAppPin(pin: string): Promise<AppLockResult> {
   const lock = readAppLock();
   if (!lock) return { ok: true };
+  if (!lock.hash) return failure("pin.wrong", { count: 0 });
   const now = Date.now();
   if (lock.retryAt && lock.retryAt > now) return { ...failure("pin.wait", { count: secs(lock.retryAt - now) }), retryAt: lock.retryAt };
   if (!PIN.test(pin)) return failure("pin.digitsPin");
   if ((await derive(pin, fromBase64(lock.salt))) === lock.hash) {
-    writeAppLock({ ...lock, fails: 0, retryAt: null });
+    writeAppLock({ ...lock, fails: 0, retryAt: null, faceFails: 0 });
     return { ok: true };
   }
   const fails = lock.fails + 1;
@@ -98,16 +128,65 @@ export async function setAppPin(pin: string, lockAfter: LockAfter): Promise<AppL
   if (!PIN.test(pin)) return failure("pin.digitsPin");
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(pin, salt);
-  // A new PIN keeps the choice of face or fingerprint that was already made.
-  if (!writeAppLock({ salt: toBase64(salt), hash, lockAfter, fails: 0, retryAt: null, biometric: readAppLock()?.biometric ?? false })) return failure("appLock.storage");
+  // A new PIN keeps the choice of fingerprint that was already made. It makes the lock the PIN's.
+  if (!writeAppLock({ salt: toBase64(salt), hash, method: "pin", backup: "pin", faceFails: 0, lockAfter, fails: 0, retryAt: null, biometric: readAppLock()?.biometric ?? false })) return failure("appLock.storage");
   return { ok: true };
 }
 
-// Changes the PIN after the current one is checked.
+// Turns the lock on (or over) to the face. Its way in is the device's own lock (with the passkey that stands for it in a
+// browser) or a PIN, made here from `pin`.
+export async function setFaceLock(way: { kind: "device"; passkey?: PasskeyLock } | { kind: "pin"; pin: string }): Promise<AppLockResult> {
+  const before = readAppLock();
+  const lockAfter = before?.lockAfter ?? 60_000;
+  let salt = "";
+  let hash = "";
+  if (way.kind === "pin") {
+    if (!PIN.test(way.pin)) return failure("pin.digitsPin");
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    salt = toBase64(bytes);
+    hash = await derive(way.pin, bytes);
+  }
+  const lock: AppLock = { salt, hash, method: "face", backup: way.kind, passkey: way.kind === "device" ? way.passkey : undefined, faceFails: 0, lockAfter, fails: 0, retryAt: null, biometric: false };
+  if (!writeAppLock(lock)) return failure("appLock.storage");
+  return { ok: true };
+}
+
+// The most faces not recognized in a row before only the way in opens Parley, as on an iPhone.
+export const FACE_TRIES = 5;
+
+export function noteFace(recognized: boolean): number {
+  const lock = readAppLock();
+  if (!lock) return 0;
+  const faceFails = recognized ? 0 : lock.faceFails + 1;
+  writeAppLock({ ...lock, faceFails, ...(recognized ? { fails: 0, retryAt: null } : {}) });
+  return faceFails;
+}
+
+// The way in was used (the device's lock said yes): the face may be tried again next time.
+export function clearFaceFails(): void {
+  const lock = readAppLock();
+  if (lock) writeAppLock({ ...lock, faceFails: 0, fails: 0, retryAt: null });
+}
+
+// A face lock with a PIN becomes the PIN's alone (the face is forgotten by the caller, lib/face/template.ts). False when the
+// lock has no PIN to fall back to: a new one is set instead (setAppPin).
+export function dropFace(): boolean {
+  const lock = readAppLock();
+  if (!lock || !lock.hash) return false;
+  return writeAppLock({ ...lock, method: "pin", backup: "pin", passkey: undefined, faceFails: 0 });
+}
+
+// Turns the lock off once the person has been checked another way (their face or the device's lock).
+export function turnOffAppLockChecked(): void {
+  writeAppLock(null);
+}
+
+// Changes the PIN after the current one is checked. A face lock's PIN stays the face's way in.
 export async function changeAppPin(current: string, next: string): Promise<AppLockResult> {
   const checked = await checkAppPin(current);
   if (!checked.ok) return checked;
   const lock = readAppLock();
+  if (lock?.method === "face") return setFaceLock({ kind: "pin", pin: next });
   return setAppPin(next, lock?.lockAfter ?? 60_000);
 }
 

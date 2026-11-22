@@ -469,6 +469,7 @@ export const et: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Neid kiirvastuseid ei õnnestunud salvestada. Igaühel peab olema oma otsetee ja mõned sõnad.",
   "profile.keyChanged": "Teie profiili muudeti äsja teises seadmes. Proovige uuesti.",
   "profile.locked": "See seade ei saa teie profiili veel avada. Avage Parley mõnes oma teises seadmes ja proovige siis uuesti.",
+  "own.locked": "Selles seadmes pole veel sinu võtmeid. Ava Parley mõnes oma teises seadmes ja proovi siis uuesti.",
   "e2e.keyHeld": "Ootel: nende turvanumber muutus. Kontrollige seda või valige Saada ikkagi.",
   "auth.birthDateNeeded": "Konto loomiseks sisestage oma sünnikuupäev.",
   "auth.tooYoung": "Parley kasutamiseks pead olema vähemalt 13-aastane.",

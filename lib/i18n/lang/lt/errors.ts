@@ -476,6 +476,7 @@ export const lt: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Šių greitų atsakymų nepavyko išsaugoti. Kiekvienas turi turėti savo trumpinį ir šiek tiek teksto.",
   "profile.keyChanged": "Jūsų profilis ką tik pasikeitė kitame įrenginyje. Bandykite dar kartą.",
   "profile.locked": "Šis įrenginys dar negali atidaryti jūsų profilio. Atidarykite Parley viename iš kitų savo įrenginių ir bandykite dar kartą.",
+  "own.locked": "Šiame įrenginyje dar nėra jūsų raktų. Atidarykite Parley kitame savo įrenginyje ir bandykite dar kartą.",
   "e2e.keyHeld": "Laukiama: jų saugos numeris pasikeitė. Patikrinkite jį arba pasirinkite Siųsti vis tiek.",
   "auth.birthDateNeeded": "Įveskite gimimo datą, kad sukurtumėte paskyrą.",
   "auth.tooYoung": "Kad galėtumėte naudotis Parley, jums turi būti bent 13 metų.",

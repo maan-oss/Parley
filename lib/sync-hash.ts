@@ -3,7 +3,7 @@
 // opens (decrypts) into something else, which are compared through their sealed form instead (`comparable`). An item that
 // doesn't match costs a resend, never a wrong copy. Loaded by the browser only when it syncs (lib/sync-client.ts).
 import type { SingleKey } from "./sync";
-import type { CallLog, Chat, Community, ScheduledCall, Status, User } from "./types";
+import type { CallLog, Chat, Community, ScheduledCall, Settings, Status, User } from "./types";
 
 // A stable text for any JSON value: object keys sorted, undefined left out (as JSON does), so the same content gives the
 // same text whichever order its keys were set in.
@@ -125,5 +125,14 @@ export function singleHash(key: SingleKey, value: unknown): string {
   if (key === "communities" && Array.isArray(value)) return hashOf({ k: key, v: (value as Community[]).map(comparableCommunity) });
   // A scheduled call's sealed note is compared as it is sealed, without the words opened here.
   if (key === "scheduled" && Array.isArray(value)) return hashOf({ k: key, v: (value as ScheduledCall[]).map((c) => (c.noteCipher ? { ...c, note: "" } : c)) });
+  // A sealed name, and sealed quick replies, are compared as they are sealed, without the words opened here (lib/e2e/own.ts).
+  if ((key === "folders" || key === "labels" || key === "broadcasts") && Array.isArray(value)) {
+    return hashOf({ k: key, v: (value as { name: string; nameCipher?: string }[]).map((x) => (x.nameCipher ? { ...x, name: "" } : x)) });
+  }
+  if (key === "settings" && value && (value as Settings).quickRepliesCipher) {
+    const rest: Partial<Settings> = { ...(value as Settings) };
+    delete rest.quickReplies;
+    return hashOf({ k: key, v: rest });
+  }
   return hashOf({ k: key, v: value ?? null });
 }

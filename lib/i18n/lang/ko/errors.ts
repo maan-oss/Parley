@@ -469,6 +469,7 @@ export const ko: Translation<typeof en> = {
   "business.quickRepliesInvalid": "빠른 답장을 저장하지 못했어요. 각 답장에는 다른 것과 겹치지 않는 단축키와 내용이 필요해요.",
   "profile.keyChanged": "방금 다른 기기에서 프로필이 바뀌었어요. 다시 시도하세요.",
   "profile.locked": "이 기기에서는 아직 프로필을 열 수 없어요. 다른 기기 중 하나에서 Parley를 연 다음 다시 시도하세요.",
+  "own.locked": "이 기기에는 아직 키가 없습니다. 다른 기기에서 Parley를 연 다음 다시 시도하세요.",
   "e2e.keyHeld": "대기 중: 상대의 보안 번호가 바뀌었어요. 확인하거나 “그래도 보내기”를 선택하세요.",
   "auth.birthDateNeeded": "계정을 만들려면 생년월일을 입력하세요.",
   "auth.tooYoung": "Parley는 만 13세 이상만 사용할 수 있습니다.",

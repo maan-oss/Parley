@@ -469,6 +469,7 @@ export const af: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Daardie kitsantwoorde kon nie gestoor word nie. Elkeen het sy eie kortpad en ’n paar woorde nodig.",
   "profile.keyChanged": "U profiel het sopas op ’n ander toestel verander. Probeer weer.",
   "profile.locked": "Hierdie toestel kan nog nie u profiel oopmaak nie. Maak Parley op een van u ander toestelle oop, en probeer dan weer.",
+  "own.locked": "Hierdie toestel het nog nie jou sleutels nie. Maak Parley op een van jou ander toestelle oop en probeer dan weer.",
   "e2e.keyHeld": "Wag: hul veiligheidsnommer het verander. Kontroleer dit, of kies Stuur in elk geval.",
   "auth.birthDateNeeded": "Voer jou geboortedatum in om ’n rekening te skep.",
   "auth.tooYoung": "Jy moet 13 of ouer wees om Parley te gebruik.",

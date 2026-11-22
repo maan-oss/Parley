@@ -469,6 +469,7 @@ export const rw: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Ibyo bisubizo byihuse ntibyabashije kubikwa. Buri kimwe gikeneye inzira y’ihuse yacyo n’amagambo amwe.",
   "profile.keyChanged": "Umwirondoro wawe uhindutse ubu kuri ikindi gikoresho. Ongera ugerageze.",
   "profile.locked": "Iki gikoresho ntikiremera gufungura umwirondoro wawe. Fungura Parley ku kimwe mu bindi bikoresho byawe, hanyuma ongera ugerageze.",
+  "own.locked": "Iki gikoresho ntikirabona imfunguzo zawe. Fungura Parley ku kindi gikoresho cyawe, hanyuma wongere ugerageze.",
   "e2e.keyHeld": "Biratereje: umubare wabo w’umutekano wahindutse. Wugenzure, cyangwa uhitemo Ohereza uko byagenda kose.",
   "auth.birthDateNeeded": "Andika itariki y'amavuko yawe kugira ngo ukore konti.",
   "auth.tooYoung": "Ugomba kuba ufite imyaka 13 cyangwa irenga kugira ngo ukoreshe Parley.",

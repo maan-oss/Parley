@@ -478,6 +478,7 @@ export const cs: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Tyto rychlé odpovědi se nepodařilo uložit. Každá potřebuje vlastní zkratku a nějaký text.",
   "profile.keyChanged": "Váš profil se právě změnil v jiném zařízení. Zkuste to znovu.",
   "profile.locked": "Toto zařízení zatím nemůže otevřít váš profil. Otevřete Parley v jednom z ostatních zařízení a zkuste to znovu.",
+  "own.locked": "Toto zařízení zatím nemá vaše klíče. Otevřete Parley na jiném svém zařízení a zkuste to znovu.",
   "e2e.keyHeld": "Čeká: jejich bezpečnostní číslo se změnilo. Zkontrolujte ho, nebo vyberte „Přesto odeslat“.",
   "auth.birthDateNeeded": "Pro vytvoření účtu zadejte datum narození.",
   "auth.tooYoung": "Pro používání Parley vám musí být alespoň 13 let.",

@@ -6,7 +6,9 @@ import type { Id } from "./types";
 // A label on chats: a name, one of LABEL_COLORS, and the chats it is on.
 export interface ChatLabel {
   id: Id;
+  // The label's name as this device shows it. The server keeps "" here and the sealed name in nameCipher (lib/e2e/own.ts).
   name: string;
+  nameCipher?: string;
   color: number;
   chatIds: Id[];
 }

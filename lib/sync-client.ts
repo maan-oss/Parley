@@ -9,7 +9,9 @@ import { openCallNote, openEdited, openStatus } from "./e2e/flow";
 import { communityWaiting, openChatText, openCommunity } from "./e2e/group";
 import { openUser, openUsers } from "./e2e/profile";
 import { openDraft } from "./e2e/client";
-import type { Chat, Community, ScheduledCall, State, Status, User } from "./types";
+import type { BroadcastList, Chat, ChatFolder, Community, ScheduledCall, Settings, State, Status, User } from "./types";
+import type { ChatLabel } from "./labels";
+import { openBroadcasts, openFolders, openLabels, openSettings } from "./e2e/own";
 
 // What this device holds, as the server compares it. An encrypted group whose name this browser couldn't open yet, and a
 // status update it couldn't open, are asked for again.
@@ -108,6 +110,23 @@ export async function openDelta(delta: SyncDelta, me: string, lang: State["setti
     const opened: ScheduledCall[] = [];
     for (const c of scheduled) opened.push(await openCallNote(c));
     one.scheduled = opened;
+    changed = true;
+  }
+  // The person's own sealed names and quick replies (lib/e2e/own.ts).
+  if (Array.isArray(one.folders) && (one.folders as ChatFolder[]).some((f) => f.nameCipher)) {
+    one.folders = await openFolders(one.folders as ChatFolder[]);
+    changed = true;
+  }
+  if (Array.isArray(one.labels) && (one.labels as ChatLabel[]).some((l) => l.nameCipher)) {
+    one.labels = await openLabels(one.labels as ChatLabel[]);
+    changed = true;
+  }
+  if (Array.isArray(one.broadcasts) && (one.broadcasts as BroadcastList[]).some((b) => b.nameCipher)) {
+    one.broadcasts = await openBroadcasts(one.broadcasts as BroadcastList[]);
+    changed = true;
+  }
+  if (one.settings && (one.settings as Settings).quickRepliesCipher) {
+    one.settings = await openSettings(one.settings as Settings);
     changed = true;
   }
   if (changed) out.delta = { ...out.delta, one };

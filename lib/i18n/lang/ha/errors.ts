@@ -469,6 +469,7 @@ export const ha: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Ba a iya adana waɗannan amsoshin gaggawa ba. Kowanne yana buƙatar gajeriyar hanya tasa da wasu kalmomi.",
   "profile.keyChanged": "Bayanin martabarku ya canja yanzu a wata na'ura. Ku sake gwadawa.",
   "profile.locked": "Wannan na'urar ba za ta iya buɗe bayanin martabarku ba tukuna. Ku buɗe Parley a ɗaya daga cikin sauran na'urorinku, sannan ku sake gwadawa.",
+  "own.locked": "Wannan na'urar ba ta da makullanka tukuna. Buɗe Parley a ɗaya daga cikin sauran na'urorinka, sannan ka sake gwadawa.",
   "e2e.keyHeld": "Ana jira: lambar tsaronsu ta canja. Ku duba ta, ko ku zaɓi Aika ko da haka.",
   "auth.birthDateNeeded": "Shigar da ranar haihuwarka don ƙirƙirar asusu.",
   "auth.tooYoung": "Dole ne shekarunka su kai 13 ko fiye don amfani da Parley.",

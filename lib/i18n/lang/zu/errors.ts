@@ -469,6 +469,7 @@ export const zu: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Lezo zimpendulo ezisheshayo azikwazanga ukugcinwa. Ngayinye idinga isinqamuleli sayo namagama athile.",
   "profile.keyChanged": "Iphrofayili yakho isanda kushintsha kwenye idivayisi. Zama futhi.",
   "profile.locked": "Le divayisi ayikwazi ukuvula iphrofayili yakho okwamanje. Vula i-Parley kwenye yamadivayisi akho, bese uyazama futhi.",
+  "own.locked": "Le divayisi ayikabi nazo izikhiye zakho. Vula i-Parley kwenye yamadivayisi akho, bese uzama futhi.",
   "e2e.keyHeld": "Kuyalinda: inombolo yabo yokuphepha ishintshile. Iyihlole, noma ukhethe Thumela noma kunjalo.",
   "auth.birthDateNeeded": "Faka usuku lokuzalwa lwakho ukuze udale i-akhawunti.",
   "auth.tooYoung": "Kufanele ube neminyaka engu-13 noma ngaphezulu ukuze usebenzise i-Parley.",

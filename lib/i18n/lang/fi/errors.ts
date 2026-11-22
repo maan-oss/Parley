@@ -469,6 +469,7 @@ export const fi: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Pikavastauksia ei voitu tallentaa. Jokaisella on oltava oma pikakomento ja jotain tekstiä.",
   "profile.keyChanged": "Profiilinne muuttui juuri toisella laitteella. Yritä uudelleen.",
   "profile.locked": "Tämä laite ei voi vielä avata profiiliannne. Avaa Parley jollakin toisella laitteellanne ja yritä sitten uudelleen.",
+  "own.locked": "Tällä laitteella ei ole vielä avaimiasi. Avaa Parley jollakin muulla laitteellasi ja yritä sitten uudelleen.",
   "e2e.keyHeld": "Odottaa: heidän turvanumeronsa muuttui. Tarkista se tai valitse Lähetä silti.",
   "auth.birthDateNeeded": "Anna syntymäaikasi luodaksesi tilin.",
   "auth.tooYoung": "Parleyn käyttö edellyttää, että olet vähintään 13-vuotias.",

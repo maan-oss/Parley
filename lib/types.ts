@@ -502,7 +502,9 @@ export interface GroupPermissions {
 // Only its owner has it; recipients never see the list or each other.
 export interface BroadcastList {
   id: Id;
+  // The list's name as this device shows it. The server keeps "" here and the sealed name in nameCipher (lib/e2e/own.ts).
   name: string;
+  nameCipher?: string;
   recipients: Id[];
   createdAt: number;
   lastAt: number;
@@ -810,6 +812,8 @@ export interface Settings {
   // Settings → Business tools → Quick replies: the business's saved replies, picked by typing "/" in the message box
   // (lib/business.ts, quickMatches). Missing or empty for anyone without any.
   quickReplies?: QuickReply[];
+  // The quick replies sealed for the person's own devices (lib/e2e/own.ts): the server keeps this and no quickReplies.
+  quickRepliesCipher?: string;
 }
 
 export type PowerSaving = "off" | "on" | "auto";
@@ -817,7 +821,9 @@ export type PowerSaving = "off" | "on" | "auto";
 // A chat folder: a name and the chats in it. Only the person who made it sees it.
 export interface ChatFolder {
   id: Id;
+  // The folder's name as this device shows it. The server keeps "" here and the sealed name in nameCipher (lib/e2e/own.ts).
   name: string;
+  nameCipher?: string;
   chatIds: Id[];
   // Chats a folder takes in by itself, and leaves out, besides the ones picked for it (lib/folders.ts, inFolder).
   rules?: FolderRules;

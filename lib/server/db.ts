@@ -1,5 +1,6 @@
-import { execLocked } from "./pg";
+import { all, execLocked, run } from "./pg";
 import { moveLegacyMedia } from "./blobs";
+import { ipBind, isMark, isSealedAtRest, markOf, phoneColumns, sealAtRest, totpBind } from "./at-rest";
 
 // The key of the advisory lock that serializes schema changes across server processes ("parl" in ASCII).
 const SCHEMA_LOCK = 0x7061726c;
@@ -1288,6 +1289,11 @@ export const SCHEMA = `
     at BIGINT NOT NULL
   );
 
+  -- Secrets kept sealed under the server's data key (lib/server/at-rest.ts): a phone number's sealed copy (users.phone holds its
+  -- mark, which is what lookups compare), and the mark of each session's address (sessions.ip holds the sealed address).
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS phone_cipher TEXT;
+  ALTER TABLE sessions ADD COLUMN IF NOT EXISTS ip_mark TEXT;
+
 `;
 
 let migrated: Promise<void> | undefined;
@@ -1298,6 +1304,7 @@ let migrated: Promise<void> | undefined;
 export function migrate(): Promise<void> {
   migrated ??= execLocked(SCHEMA_LOCK, SCHEMA)
     .then(() => moveLegacyMedia())
+    .then(() => sealOldSecrets())
     .then(() => undefined)
     .catch((err) => {
       migrated = undefined;
@@ -1313,4 +1320,26 @@ export function callAtOf(doc: { settings?: { notifications?: { calls?: boolean }
   let latest: number | null = null;
   for (const c of [...calls, ...(doc.reminders ?? [])]) if (Number.isFinite(c.at) && (latest === null || c.at > latest)) latest = c.at;
   return latest;
+}
+
+// Phone numbers, two-step secrets and sign-in addresses kept in the clear by an older server are sealed, once (each row only
+// while it is still plain, so a second run, or a second process, finds nothing to do).
+async function sealOldSecrets(): Promise<void> {
+  const phones = await all<{ id: string; phone: string }>("SELECT id, phone FROM users WHERE phone IS NOT NULL AND phone NOT LIKE 'm1.%'");
+  for (const r of phones) {
+    if (isMark(r.phone)) continue;
+    const c = phoneColumns(r.id, r.phone);
+    await run("UPDATE users SET phone = ?, phone_cipher = ? WHERE id = ? AND phone = ?", [c.phone, c.phone_cipher, r.id, r.phone]);
+  }
+  const secrets = await all<{ id: string; totp_secret: string }>("SELECT id, totp_secret FROM users WHERE totp_secret IS NOT NULL AND totp_secret NOT LIKE 's1.%'");
+  for (const r of secrets) {
+    if (isSealedAtRest(r.totp_secret)) continue;
+    await run("UPDATE users SET totp_secret = ? WHERE id = ? AND totp_secret = ?", [sealAtRest(r.totp_secret, totpBind(r.id)), r.id, r.totp_secret]);
+  }
+  // Link cards cached under their plain address by an older server: only a cache, so they go.
+  await run("DELETE FROM link_previews WHERE url NOT LIKE 'm1.%'");
+  const addresses = await all<{ id: string; ip: string }>("SELECT id, ip FROM sessions WHERE ip IS NOT NULL AND ip NOT LIKE 's1.%'");
+  for (const r of addresses) {
+    await run("UPDATE sessions SET ip = ?, ip_mark = ? WHERE id = ? AND ip = ?", [sealAtRest(r.ip, ipBind(r.id)), markOf(r.ip, "ip"), r.id, r.ip]);
+  }
 }

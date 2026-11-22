@@ -469,6 +469,7 @@ export const vi: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Không thể lưu các tin nhắn trả lời nhanh đó. Mỗi tin cần có lối tắt riêng và một vài từ.",
   "profile.keyChanged": "Hồ sơ của bạn vừa thay đổi trên một thiết bị khác. Hãy thử lại.",
   "profile.locked": "Thiết bị này chưa mở được hồ sơ của bạn. Hãy mở Parley trên một thiết bị khác của bạn, rồi thử lại.",
+  "own.locked": "Thiết bị này chưa có khóa của bạn. Hãy mở Parley trên một thiết bị khác của bạn rồi thử lại.",
   "e2e.keyHeld": "Đang chờ: mã an toàn của họ đã thay đổi. Hãy kiểm tra mã, hoặc chọn Vẫn gửi.",
   "auth.birthDateNeeded": "Nhập ngày sinh để tạo tài khoản.",
   "auth.tooYoung": "Bạn phải từ 13 tuổi trở lên để dùng Parley.",

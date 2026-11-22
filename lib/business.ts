@@ -350,11 +350,13 @@ export function awayNow(card: Pick<BusinessCard, "away" | "awayNow" | "hours">, 
 export function cleanLabel(raw: unknown): ChatLabel | null {
   if (!raw || typeof raw !== "object") return null;
   const l = raw as Partial<ChatLabel>;
-  const name = typeof l.name === "string" ? l.name.replace(/\s+/g, " ").trim() : "";
-  if (typeof l.id !== "string" || !BUSINESS_ID.test(l.id) || !name || name.length > LABEL_NAME_MAX) return null;
+  // A sealed name (lib/e2e/own.ts) is kept sealed, with "" in its place: "nonce.ciphertext" in base64url.
+  const nameCipher = typeof l.nameCipher === "string" && l.nameCipher.length <= 4096 && /^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}$/.test(l.nameCipher) ? l.nameCipher : undefined;
+  const name = nameCipher ? "" : typeof l.name === "string" ? l.name.replace(/\s+/g, " ").trim() : "";
+  if (typeof l.id !== "string" || !BUSINESS_ID.test(l.id) || (!nameCipher && (!name || name.length > LABEL_NAME_MAX))) return null;
   if (!Number.isInteger(l.color) || (l.color as number) < 0 || (l.color as number) >= LABEL_COLORS.length) return null;
   if (!Array.isArray(l.chatIds) || l.chatIds.length > MAX_LABEL_CHATS || l.chatIds.some((c) => typeof c !== "string" || c.length > 100)) return null;
-  return { id: l.id, name, color: l.color as number, chatIds: [...new Set(l.chatIds as string[])] };
+  return { id: l.id, name, ...(nameCipher ? { nameCipher } : {}), color: l.color as number, chatIds: [...new Set(l.chatIds as string[])] };
 }
 
 // The quick replies as they arrive in a settings change: at most MAX_QUICK_REPLIES, each with an id, a shortcut that no other

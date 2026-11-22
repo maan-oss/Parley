@@ -50,6 +50,9 @@ group's member list. It isn't trusted with any message text or key. A server tha
 | Chat backup | A 60-digit recovery key (or a passkey's PRF output) gives a master key by HKDF; each backup has its own data key; parts are AES-256-GCM with their position, account and backup in the associated data. | `lib/e2e/cloud-backup-crypto.ts`, `lib/e2e/cloud-backup.ts` |
 | File backup | PBKDF2-SHA-256 (600,000 rounds) from a passphrase of 8 or more characters, AES-256-GCM. | `lib/e2e/backup.ts` |
 | Phone alerts | The words of an alert are sealed with a key each app install makes, so Google and Apple carry them unread. | `lib/server/native-push.ts`, `android/.../PushSeal.java` |
+| The person's own lists | The names of their chat folders, a business's labels and broadcast lists, and its quick replies are sealed under the account's vault key (AES-256-GCM), which only the account's own devices hold. The server keeps "" and the sealed copy. Lists an older version kept in the clear are sealed on the next load. | `lib/e2e/own.ts`, `lib/import/vault.ts` |
+| Secrets the server reads | Phone numbers, two-step (TOTP) secrets and the addresses devices sign in from are sealed at rest with AES-256-GCM under the server's data key (`PARLEY_DATA_KEY`, or a key file beside the data, never in the database), each bound to its column and row. Lookups compare HMAC marks under a second key from the same root. Cached link cards are filed under an HMAC of their address and sealed with a key made from the address itself. Rows from before are sealed at start-up. | `lib/server/at-rest.ts`, `lib/server/db.ts` (`sealOldSecrets`), `lib/server/link-preview.ts` |
+| App lock | A screen lock, not encryption. Face unlock runs on the device: face detection, a 1024-number face description, and anti-spoof and liveness models (Human 3.3.6, MIT, served from `public/face/`). Two frames in a row must match a kept look and the real-face and live scores must pass; five misses in a row leave only the way in. The looks are kept in IndexedDB, sealed with AES-256-GCM under a non-extractable Web Crypto key. The way in is the device's own lock (a platform passkey made for this, its signature, challenge, origin and user-verified flag checked on the device; or the phone's lock in the apps), or a PIN (PBKDF2-SHA-256, 210,000 rounds) where the device has none. | `lib/face/`, `lib/app-lock.ts`, `components/parley/app-lock.tsx`, `components/parley/face-setup.tsx` |
 | Accounts | Passwords with scrypt; session tokens stored as SHA-256; cookies httpOnly and SameSite=Lax; sign-in tries limited per account name, and sign-ups per address. | `lib/server/security.ts`, `lib/server/accounts.ts` |
 
 ## What we'd like checked first
@@ -71,7 +74,14 @@ group's member list. It isn't trusted with any message text or key. A server tha
   on the device for opening offline. The script policy still limits where scripts come from (`next.config.ts`). Google Maps,
   when a Maps key is built in, needs `unsafe-eval`.
 - scrypt runs at Node's default cost (N=16384, r=8, p=1).
-- A device's keys sit in the browser's own storage; anything that can run script as Parley on that device can read them.
+- A device's keys sit in the browser's own storage; anything that can run script as Parley on that device can read them. The text
+  of messages a device has opened is kept there too, in the clear, relying on the device's own disk encryption (always on for
+  Android and iPhone; BitLocker or Device Encryption on Windows). Sealing it again with a key kept beside it would add nothing.
+- Face unlock uses an ordinary camera. A good enough photo or video of the owner may get past its liveness and anti-spoof
+  checks, which a depth camera such as Face ID's would stop. It guards against someone picking up an unlocked device, not a
+  determined attacker; the device's lock or the PIN is always the way in.
+- The server's data key is a single point: whoever holds it and a copy of the database can read phone numbers and two-step
+  secrets. Keep it apart from the database backups.
 - Metadata (who, when, how big, which chat) is visible to the server.
 
 ## Running the checks

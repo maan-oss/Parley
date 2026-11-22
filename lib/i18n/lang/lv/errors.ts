@@ -477,6 +477,7 @@ export const lv: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Šīs ātrās atbildes neizdevās saglabāt. Katrai vajadzīga sava saīsne un teksts.",
   "profile.keyChanged": "Jūsu profils tikko mainījās citā ierīcē. Mēģiniet vēlreiz.",
   "profile.locked": "Šī ierīce vēl nevar atvērt jūsu profilu. Atveriet Parley kādā citā savā ierīcē un mēģiniet vēlreiz.",
+  "own.locked": "Šajā ierīcē vēl nav jūsu atslēgu. Atveriet Parley kādā citā savā ierīcē un mēģiniet vēlreiz.",
   "e2e.keyHeld": "Gaida: viņu drošības numurs mainījās. Pārbaudiet to vai izvēlieties Tomēr sūtīt.",
   "auth.birthDateNeeded": "Ievadiet dzimšanas datumu, lai izveidotu kontu.",
   "auth.tooYoung": "Parley var lietot tikai no 13 gadu vecuma.",

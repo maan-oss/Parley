@@ -2397,6 +2397,26 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     });
   }, [confirmed, queueInbound, restoreKept]);
 
+  // Folder, label and broadcast list names and quick replies an older Parley kept in the clear are sealed once, here, for the
+  // person's own devices (lib/e2e/own.ts). Only with the account's vault key on this device, so nothing fails on load.
+  const resealed = useRef(false);
+  useEffect(() => {
+    if (!confirmed || resealed.current) return;
+    resealed.current = true;
+    void (async () => {
+      const own = await import("@/lib/e2e/own");
+      const plain = own.plainOwn(stateRef.current);
+      if (!plain.folders && !plain.labels && !plain.broadcasts.length && !plain.quick) return;
+      const key = await (await import("@/lib/import/vault")).accountKey(true).catch(() => null);
+      if (!key) return;
+      const s = stateRef.current;
+      if (plain.folders) actRef.current({ type: "folders", folders: s.folders });
+      if (plain.labels) actRef.current({ type: "labels", labels: s.labels ?? [] });
+      for (const b of plain.broadcasts) actRef.current({ type: "broadcastList", list: b });
+      if (plain.quick) actRef.current({ type: "settings", patch: { quickReplies: s.settings.quickReplies ?? [] } });
+    })();
+  }, [confirmed]);
+
   // The account's language is the app's language; choosing one saves it like any other setting.
   const setLanguage = useCallback((language: Lang) => act({ type: "settings", patch: { language } }), [act]);
 

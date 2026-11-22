@@ -34,6 +34,7 @@ import { accountLanguage, rememberLanguage } from "@/lib/server/language";
 import { checkBot, turnstileSiteKey } from "@/lib/server/turnstile";
 import { HISTORY_PAGE, projectState } from "@/lib/server/projection";
 import { attemptAllowed, clearAttempts, clientAddress, hashPassword, newRecoveryCode, newTotpSecret, normaliseCode, recordAttempt, sha256, takeTurn, totpStep, totpUri, verifyPassword, takeAttempt, networkOf, limitFromEnv } from "@/lib/server/security";
+import { markOf, openAtRest, phoneColumns, phoneOf, sealAtRest, totpBind } from "@/lib/server/at-rest";
 import {
   commitOp,
   createCommunity,
@@ -310,7 +311,8 @@ export async function signUp(input: { name: string; handle: string; password: st
   // An account made from India needs its number: it is tied to a SIM (lib/session-policy.ts), and that is checked by the number.
   if (phone === null && input.region === "IN") return failure("auth.phoneRequired");
   if (await userRowByHandle(handle)) return failure("auth.handleTaken");
-  if (phone && (await one("SELECT 1 FROM users WHERE phone = ?", [phone]))) return failure("auth.phoneTaken");
+  // Numbers are kept as their marks and sealed copies (lib/server/at-rest.ts): a number is taken when its mark is.
+  if (phone && (await one("SELECT 1 FROM users WHERE phone IN (?, ?)", [markOf(phone, "phone"), phone]))) return failure("auth.phoneTaken");
   // Made beside the accounts already signed in here: refused past the limit, or when family rules keep this device to one.
   const refused = await mayJoin(null);
   if (refused) return refused;
@@ -322,11 +324,12 @@ export async function signUp(input: { name: string; handle: string; password: st
   // The handle and the phone number are looked at again inside the write, so two sign-ups at once can't both take them.
   const made = await tx<Failure | true>(async () => {
     if (await userRowByHandle(handle)) return failure("auth.handleTaken");
-    if (phone && (await one("SELECT 1 FROM users WHERE phone = ?", [phone]))) return failure("auth.phoneTaken");
+    if (phone && (await one("SELECT 1 FROM users WHERE phone IN (?, ?)", [markOf(phone, "phone"), phone]))) return failure("auth.phoneTaken");
+    const kept = phoneColumns(id, phone);
     await run(
-      `INSERT INTO users (id, handle, phone, name, about, hue, password_hash, recovery_hash, totp_enabled, created_at)
-         VALUES (?, ?, ?, ?, '', ?, ?, ?, 0, ?)`,
-      [id, handle, phone, name, hue, passwordHash, sha256(normaliseCode(recoveryCode)), Date.now()],
+      `INSERT INTO users (id, handle, phone, phone_cipher, name, about, hue, password_hash, recovery_hash, totp_enabled, created_at)
+         VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, 0, ?)`,
+      [id, handle, kept.phone, kept.phone_cipher, name, hue, passwordHash, sha256(normaliseCode(recoveryCode)), Date.now()],
     );
     const me: User = { id, name, handle, phone: phone ?? "", hue, about: "", photo: "", banner: "", online: true, lastSeen: null, isMe: true };
     await writeDoc(id, emptyState(me, { ...defaultSettings(), language }));
@@ -348,12 +351,12 @@ export async function signIn(input: { handle: string; password: string; code?: s
   if (blocked) return blocked;
   const row = await userRowByHandle(handle);
   if (!row || !(await verifyPassword(input.password, row.password_hash))) return failure("auth.mismatch");
-  if (await browserSignInRefused(row.phone)) return failure("auth.linkFromApp");
+  if (await browserSignInRefused(phoneOf(row))) return failure("auth.linkFromApp");
   const refused = await mayJoin(row.id);
   if (refused) return refused;
   if (row.totp_enabled) {
     if (!input.code) return { ok: true, needsCode: true };
-    if (!(await spendTotp(row.id, row.totp_secret, input.code))) return failure("auth.codeWrong");
+    if (!(await spendTotp(row.id, openAtRest(row.totp_secret, totpBind(row.id)), input.code))) return failure("auth.codeWrong");
   }
   await clearAttempts(key);
   await startSession(row.id, validSimId(input.sim) ? input.sim : null);
@@ -369,7 +372,7 @@ export async function recoverAccount(input: { handle: string; recoveryCode: stri
   if (blocked) return blocked;
   const row = await userRowByHandle(handle);
   if (!row || row.recovery_hash !== sha256(normaliseCode(input.recoveryCode))) return failure("auth.recoveryMismatch");
-  if (await browserSignInRefused(row.phone)) return failure("auth.linkFromApp");
+  if (await browserSignInRefused(phoneOf(row))) return failure("auth.linkFromApp");
   if (input.password.length < 8) return failure("auth.passwordShort", { min: 8 });
   const refused = await mayJoin(row.id);
   if (refused) return refused;
@@ -484,7 +487,8 @@ export async function setupTwoStep(): Promise<Result<{ secret: string; uri: stri
   if (!row) return failure("session.signInAgain");
   if (row.totp_enabled) return failure("settings.twoStepAlreadyOn");
   const secret = newTotpSecret();
-  await run("UPDATE users SET totp_secret = ?, totp_enabled = 0, totp_last_step = NULL WHERE id = ?", [secret, row.id]);
+  // Kept sealed under the server's data key (lib/server/at-rest.ts).
+  await run("UPDATE users SET totp_secret = ?, totp_enabled = 0, totp_last_step = NULL WHERE id = ?", [sealAtRest(secret, totpBind(row.id)), row.id]);
   return { ok: true, secret, uri: totpUri(row.handle, secret) };
 }
 
@@ -493,7 +497,7 @@ export async function confirmTwoStep(code: string): Promise<Result> {
   if (userId && !checkAgainAllowed(userId)) return failure("auth.tooManyAttempts", { count: ATTEMPT_WINDOW_MINUTES });
   const row = userId ? await userRow(userId) : undefined;
   if (!row || !row.totp_secret) return failure("settings.twoStepRestart");
-  if (!(await spendTotp(row.id, row.totp_secret, code))) return failure("auth.codeWrong");
+  if (!(await spendTotp(row.id, openAtRest(row.totp_secret, totpBind(row.id)), code))) return failure("auth.codeWrong");
   await run("UPDATE users SET totp_enabled = 1 WHERE id = ?", [row.id]);
   return { ok: true };
 }
@@ -510,7 +514,8 @@ export async function disableTwoStep(password: string): Promise<Result> {
 export async function setPhone(raw: string, region?: string): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  const current = (await one<{ phone: string | null }>("SELECT phone FROM users WHERE id = ?", [userId]))?.phone ?? null;
+  const currentRow = await one<{ id: string; phone: string | null; phone_cipher: string | null }>("SELECT id, phone, phone_cipher FROM users WHERE id = ?", [userId]);
+  const current = currentRow ? phoneOf(currentRow) : null;
   const phone = storedFromTyped(raw, readingCountries(current, region));
   if (phone === "invalid") return failure("auth.phoneInvalid");
   // As at sign-up: from India an account keeps a number, so removing it in Settings can't step around the SIM rule. A new
@@ -519,8 +524,9 @@ export async function setPhone(raw: string, region?: string): Promise<Result> {
   if (phone === null && region === "IN") return failure("auth.phoneRequired");
   // Checking that the number is free and saving it are one write, so two people can't take the same number at once.
   return tx<Result>(async () => {
-    if (phone && (await one("SELECT 1 FROM users WHERE phone = ? AND id != ?", [phone, userId]))) return failure("auth.phoneTaken");
-    await run("UPDATE users SET phone = ? WHERE id = ?", [phone, userId]);
+    if (phone && (await one("SELECT 1 FROM users WHERE phone IN (?, ?) AND id != ?", [markOf(phone, "phone"), phone, userId]))) return failure("auth.phoneTaken");
+    const kept = phoneColumns(userId, phone);
+    await run("UPDATE users SET phone = ?, phone_cipher = ? WHERE id = ?", [kept.phone, kept.phone_cipher, userId]);
     return { ok: true };
   });
 }
@@ -652,7 +658,7 @@ export async function passkeySignIn(response: AuthenticationResponseJSON, langua
   const userId = await finishSignIn(response);
   if (!userId) return failure("passkey.signInFailed");
   const who = await userRow(userId);
-  if (await browserSignInRefused(who?.phone)) return failure("auth.linkFromApp");
+  if (await browserSignInRefused(who ? phoneOf(who) : null)) return failure("auth.linkFromApp");
   const refused = await mayJoin(userId);
   if (refused) return refused;
   await startSession(userId);
@@ -873,7 +879,8 @@ export async function findByNumbers(numbers: string[], region?: string): Promise
   // Each number is read in the person's own country (from their number) and then in the browser's region, so "0412 345 678",
   // "412345678" and "+61 412 345 678" find the same person (lib/server/phone.ts). The digits as typed are tried too, since
   // older numbers were stored that way.
-  const own = (await one<{ phone: string | null }>("SELECT phone FROM users WHERE id = ?", [userId]))?.phone ?? "";
+  const ownRow = await one<{ id: string; phone: string | null; phone_cipher: string | null }>("SELECT id, phone, phone_cipher FROM users WHERE id = ?", [userId]);
+  const own = (ownRow ? phoneOf(ownRow) : null) ?? "";
   const countries = readingCountries(own, region);
   const phones = new Set<string>();
   for (const raw of numbers) {

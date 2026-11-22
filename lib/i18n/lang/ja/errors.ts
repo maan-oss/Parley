@@ -469,6 +469,7 @@ export const ja: Translation<typeof en> = {
   "business.quickRepliesInvalid": "クイック返信を保存できませんでした。それぞれに、ほかと重複しないショートカットと本文が必要です。",
   "profile.keyChanged": "たった今、別の端末でプロフィールが変更されました。もう一度お試しください。",
   "profile.locked": "この端末ではまだプロフィールを開けません。ほかの端末のどれかで Parley を開いてから、もう一度お試しください。",
+  "own.locked": "このデバイスにはまだ鍵がありません。ほかのデバイスで Parley を開いてから、もう一度お試しください。",
   "e2e.keyHeld": "待機中：相手の安全番号が変わりました。確認するか、「そのまま送信」を選んでください。",
   "auth.birthDateNeeded": "アカウントを作成するには生年月日を入力してください。",
   "auth.tooYoung": "Parley を利用するには13歳以上である必要があります。",

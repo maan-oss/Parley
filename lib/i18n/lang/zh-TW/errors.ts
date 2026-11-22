@@ -469,6 +469,7 @@ export const zhTW: Translation<typeof en> = {
   "business.quickRepliesInvalid": "快速回覆無法儲存。每則都需要一個不重複的捷徑，以及一些內容。",
   "profile.keyChanged": "你的個人資料剛剛在另一台裝置上變更了。請再試一次。",
   "profile.locked": "此裝置暫時無法開啟你的個人資料。請在你的其他裝置上開啟 Parley，然後再試一次。",
+  "own.locked": "這台裝置還沒有你的金鑰。請在你的其他裝置上開啟 Parley，然後再試一次。",
   "e2e.keyHeld": "等待中：對方的安全號碼已變更。請核對，或選擇「仍要傳送」。",
   "auth.birthDateNeeded": "請輸入出生日期以建立帳號。",
   "auth.tooYoung": "你必須年滿 13 歲才能使用 Parley。",

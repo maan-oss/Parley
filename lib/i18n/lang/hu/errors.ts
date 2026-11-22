@@ -469,6 +469,7 @@ export const hu: Translation<typeof en> = {
   "business.quickRepliesInvalid": "A gyors válaszok mentése nem sikerült. Mindegyiknek külön rövidítés és némi szöveg kell.",
   "profile.keyChanged": "A profilja épp most változott egy másik eszközön. Próbálja újra.",
   "profile.locked": "Ez az eszköz még nem tudja megnyitni a profilját. Nyissa meg a Parleyt valamelyik másik eszközén, majd próbálja újra.",
+  "own.locked": "Ezen az eszközön még nincsenek meg a kulcsaid. Nyisd meg a Parley-t egy másik eszközödön, majd próbáld újra.",
   "e2e.keyHeld": "Várakozik: megváltozott a biztonsági számuk. Ellenőrizze, vagy válassza a Küldés mindenképp lehetőséget.",
   "auth.birthDateNeeded": "Add meg a születési dátumodat a fiók létrehozásához.",
   "auth.tooYoung": "A Parley használatához legalább 13 évesnek kell lenni.",

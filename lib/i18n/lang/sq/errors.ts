@@ -469,6 +469,7 @@ export const sq: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Ato përgjigje të shpejta nuk u ruajtën. Secila ka nevojë për një shkurtore të vetën dhe disa fjalë.",
   "profile.keyChanged": "Profili juaj ndryshoi pikërisht tani në një pajisje tjetër. Provoni përsëri.",
   "profile.locked": "Kjo pajisje nuk mund ta hapë ende profilin tuaj. Hapni Parley në një nga pajisjet tuaja të tjera, pastaj provoni përsëri.",
+  "own.locked": "Kjo pajisje nuk i ka ende çelësat e tu. Hap Parley në një nga pajisjet e tua të tjera, pastaj provo sërish.",
   "e2e.keyHeld": "Në pritje: numri i tyre i sigurisë ndryshoi. Kontrollojeni, ose zgjidhni Dërgo gjithsesi.",
   "auth.birthDateNeeded": "Shkruani datën e lindjes për të krijuar një llogari.",
   "auth.tooYoung": "Duhet të jeni 13 vjeç ose më shumë për të përdorur Parley.",

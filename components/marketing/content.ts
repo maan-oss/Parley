@@ -152,16 +152,18 @@ export const PRIVACY_ENCRYPTED = [
   "The words of every text and caption, sealed separately for every device in the chat, your own included",
   "The bytes of photos, videos, voice notes and documents, and the key that opens them",
   "Calls: a one-to-one call goes straight between the two devices, and each frame of a group call is encrypted before it leaves",
-  "Group names and descriptions, polls, live location and status updates",
+  "Group names, descriptions, photos and member tags, community names, polls, events, reactions, live location and status updates",
+  "Your about line and profile photos, drafts, reminders, notes on scheduled calls, quick replies, and the names of your folders, labels and broadcast lists",
 ];
 
+// What the server keeps readable, each for a reason it needs.
 export const PRIVACY_NOT_YET = [
-  "Group photos, profile fields, and community names",
-  "Events, reactions, pins and stars",
-  "Call history and notes on scheduled calls",
+  "Your name and username, so people can find you by them",
+  "Who is in each chat, which messages are pinned or starred, and your call history, so they can be delivered and kept in step across your devices",
+  "Channels and business profiles, which are public",
 ];
 
-export const PRIVACY_SERVER_KNOWS = "The server delivers your messages, so it knows who is in each chat, when messages are sent and how large each file is. It never receives the words of a text, or a photo’s bytes.";
+export const PRIVACY_SERVER_KNOWS = "The server delivers your messages, so it knows who is in each chat, when messages are sent and how large each file is. It never receives the words of a text, or a photo’s bytes. Your phone number, your two-step verification secret and the addresses your devices sign in from are kept sealed under the server’s own key, so a copy of its database doesn’t show them.";
 
 export const PRIVACY_CONTROLS = [
   { label: "Last seen and online", detail: "Everyone, My contacts or Nobody." },
@@ -169,6 +171,7 @@ export const PRIVACY_CONTROLS = [
   { label: "Who can add you to groups", detail: "Everyone, My contacts or Nobody. Anyone the server refuses is named, and everyone else is added." },
   { label: "Who sees your statuses", detail: "My contacts, My contacts except people you pick, or only the people you pick." },
   { label: "Calls from unknown people", detail: "Let them ring, ask them to say who they are and why they're calling first, or silence them." },
+  { label: "App lock", detail: "Your face or a PIN opens Parley. Face unlock checks your face on your device; no picture of it is kept, and nothing of it is sent." },
   { label: "Advanced chat privacy", detail: "Turns off forwarding, export and saving media in one chat. It's a guard for people who use Parley as it ships." },
 ];
 

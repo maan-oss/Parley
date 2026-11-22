@@ -469,6 +469,7 @@ export const nb: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Hurtigsvarene kunne ikke lagres. Hvert av dem trenger sin egen snarvei og noen ord.",
   "profile.keyChanged": "Profilen din ble nettopp endret på en annen enhet. Prøv igjen.",
   "profile.locked": "Denne enheten kan ikke åpne profilen din ennå. Åpne Parley på en av de andre enhetene dine, og prøv igjen.",
+  "own.locked": "Denne enheten har ikke nøklene dine ennå. Åpne Parley på en av de andre enhetene dine, og prøv igjen.",
   "e2e.keyHeld": "Venter: sikkerhetsnummeret deres er endret. Sjekk det, eller velg «Send likevel».",
   "auth.birthDateNeeded": "Skriv inn fødselsdatoen din for å opprette en konto.",
   "auth.tooYoung": "Du må være minst 13 år for å bruke Parley.",

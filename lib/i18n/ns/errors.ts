@@ -483,6 +483,7 @@ export const en = {
   // Sealed profiles (lib/e2e/profile.ts) and the hold on a new safety number (lib/e2e/key-notices.ts).
   "profile.keyChanged": "Your profile changed on another device just now. Try again.",
   "profile.locked": "This device can’t open your profile yet. Open Parley on one of your other devices, then try again.",
+  "own.locked": "This device doesn’t have your keys yet. Open Parley on one of your other devices, then try again.",
   "e2e.keyHeld": "Waiting: their safety number changed. Check it, or choose Send anyway.",
   "auth.birthDateNeeded": "Enter your date of birth to create an account.",
   "auth.tooYoung": "You must be 13 or over to use Parley.",

@@ -469,6 +469,7 @@ export const da: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Disse hurtige svar kunne ikke gemmes. Hvert svar skal have sin egen genvej og lidt tekst.",
   "profile.keyChanged": "Din profil blev lige ændret på en anden enhed. Prøv igen.",
   "profile.locked": "Denne enhed kan ikke åbne din profil endnu. Åbn Parley på en af dine andre enheder, og prøv igen.",
+  "own.locked": "Denne enhed har ikke dine nøgler endnu. Åbn Parley på en af dine andre enheder, og prøv igen.",
   "e2e.keyHeld": "Venter: deres sikkerhedsnummer er ændret. Tjek det, eller vælg „Send alligevel“.",
   "auth.birthDateNeeded": "Indtast din fødselsdato for at oprette en konto.",
   "auth.tooYoung": "Du skal være mindst 13 år for at bruge Parley.",

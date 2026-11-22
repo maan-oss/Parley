@@ -469,6 +469,7 @@ export const tr: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Bu hızlı yanıtlar kaydedilemedi. Her birinin kendine ait bir kısayolu ve birkaç sözcüğü olmalı.",
   "profile.keyChanged": "Profiliniz az önce başka bir cihazda değişti. Yeniden deneyin.",
   "profile.locked": "Bu cihaz profilinizi henüz açamıyor. Diğer cihazlarınızdan birinde Parley’i açın, sonra yeniden deneyin.",
+  "own.locked": "Bu cihazda henüz anahtarların yok. Parley’yi diğer cihazlarından birinde aç, sonra tekrar dene.",
   "e2e.keyHeld": "Bekliyor: güvenlik numaraları değişti. Kontrol edin ya da “Yine de gönder” seçeneğini seçin.",
   "auth.birthDateNeeded": "Hesap oluşturmak için doğum tarihinizi girin.",
   "auth.tooYoung": "Parley’i kullanmak için en az 13 yaşında olmalısınız.",

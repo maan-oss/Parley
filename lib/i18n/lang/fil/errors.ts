@@ -469,6 +469,7 @@ export const fil: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Hindi na-save ang mga quick reply na iyon. Kailangan ng bawat isa ng sariling shortcut at ilang salita.",
   "profile.keyChanged": "Nagbago ang profile mo sa ibang device ngayon lang. Subukan ulit.",
   "profile.locked": "Hindi pa mabuksan ng device na ito ang profile mo. Buksan ang Parley sa isa sa iba mong device, saka subukan ulit.",
+  "own.locked": "Wala pa sa device na ito ang mga key mo. Buksan ang Parley sa isa sa iba mong device, saka subukan ulit.",
   "e2e.keyHeld": "Naghihintay: nagbago ang safety number nila. Suriin ito, o piliin ang Ipadala pa rin.",
   "auth.birthDateNeeded": "Ilagay ang petsa ng kapanganakan mo para makagawa ng account.",
   "auth.tooYoung": "Dapat 13 taong gulang ka pataas para magamit ang Parley.",

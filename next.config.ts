@@ -12,6 +12,9 @@ const DEV = process.env.NODE_ENV !== "production" ? " 'unsafe-eval'" : "";
 const SCRIPT_POLICY = `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com${MAPS}${DEV}; worker-src 'self' blob:`;
 
 const nextConfig: NextConfig = {
+  // Set for a build made to test face unlock with a still photo as the camera (components/parley/face-setup.tsx); "0" in every
+  // other build, so the test's hook is left out of the code entirely.
+  env: { NEXT_PUBLIC_PARLEY_FACE_TEST: process.env.NEXT_PUBLIC_PARLEY_FACE_TEST === "1" ? "1" : "0" },
   cacheComponents: true,
   // The React Compiler memoizes the components marked "use memo": the few that are drawn again on every key or message
   // (the composer, the chat, a message row, the emoji grid, a chat's info), so a change redraws only what reads it. Only those, because compiling every component made the first download about a tenth larger for

@@ -23,6 +23,7 @@ Nothing here has been done for you. Creating accounts, entering payment details 
 - [ ] **GitHub.** Put the repository on GitHub. Keep production secrets in a GitHub Environment, and the runtime secrets in each VM's environment file.
 - [ ] **Optional.** GIPHY key (`PARLEY_GIPHY_KEY`, for GIF search). A Google Maps key (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`, set before the build). A translation service (`PARLEY_TRANSLATE_URL`). A place lookup (`PARLEY_GEOCODER_URL`; the default is OpenStreetMap's Nominatim, which asks for light use).
 - [ ] **Generated keys.** Make the key-directory signing key (`PARLEY_KT_SIGNING_KEY`, command in the README) and the web push pair (`PARLEY_VAPID_PUBLIC`, `PARLEY_VAPID_PRIVATE`, and `PARLEY_VAPID_SUBJECT`). Store them in your password manager. The key-directory key must never change once browsers have seen it.
+- [ ] **The data key.** Make one (`openssl rand -hex 32`) and set `PARLEY_DATA_KEY` to it on every server. Phone numbers, two-step secrets and sign-in addresses are sealed with it (`lib/server/at-rest.ts`). Keep it in your password manager, apart from the database backups. Without it set, each server makes its own in `data/data.key`, which only works for one server.
 - [ ] **Operators.** Set `PARLEY_OPERATORS` to the usernames who review reported chats.
 
 ### Legal and policy (before public launch)

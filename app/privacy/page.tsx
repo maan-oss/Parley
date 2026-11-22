@@ -41,7 +41,7 @@ export default function PrivacyRoute() {
 
           <div className="min-w-0">
             <h1 className="max-w-[20ch] text-[32px] leading-[1.08] font-bold tracking-[-0.025em] md:text-[38px] text-balance">
-              What stays private, and what doesn&apos;t yet.
+              What stays private, and what the server keeps readable.
             </h1>
             <p className="mt-6 max-w-[36rem] text-[15.5px] leading-relaxed text-muted-foreground">
               What Parley seals, what its server can see, and the controls you have, each with its limits written next to it.
@@ -50,7 +50,7 @@ export default function PrivacyRoute() {
             <section id="encryption" className="mt-12 scroll-mt-20">
               <h2 className={heading}>Encryption</h2>
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
-                Each message is sealed separately for every device in the chat, your own devices included. Here is what that covers, and what it doesn&apos;t yet.
+                Each message is sealed separately for every device in the chat, your own devices included. Here is what that covers, and what stays readable, and why.
               </p>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
                 <div className="h-full">
@@ -69,9 +69,9 @@ export default function PrivacyRoute() {
                   </div>
                 </div>
                 <div className="h-full">
-                  <div className="h-full rounded-[28px] border border-[var(--glass-line)] bg-[var(--muted)] p-7 md:p-9">
+                  <div className="h-full rounded-[22px] border border-[var(--glass-line)] bg-[var(--muted)] p-5 md:p-6">
                     <p className="flex items-center gap-2.5 text-[18px] font-semibold">
-                      <Minus className="size-5" aria-hidden /> Not encrypted yet
+                      <Minus className="size-5" aria-hidden /> Kept readable, and why
                     </p>
                     <ul className="mt-6 flex flex-col gap-4">
                       {PRIVACY_NOT_YET.map((item) => (

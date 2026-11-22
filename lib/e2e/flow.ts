@@ -1,7 +1,7 @@
 // Where encryption meets the operations: what the browser encrypts before it sends an operation, and what it opens
 // when one arrives. The rest of the app keeps working with plain text; only the wire format changes.
 import type { Op } from "../ops";
-import type { Chat, Community, LinkPreview, Message, Meta, ScheduledCall, State, Status, StatusMeta, User } from "../types";
+import type { Chat, Community, LinkPreview, Message, Meta, ScheduledCall, Settings, State, Status, StatusMeta, User } from "../types";
 import { firstLink } from "../message-meta";
 import { trustedPictures } from "../picture-trust";
 import { linkPreviewFor } from "@/app/actions";
@@ -14,6 +14,7 @@ import { newKey, openWith, sealWith } from "./secret";
 import { newReactionKey, openReaction, reactionKeyOf, sealReaction, withReactions } from "./reactions";
 import { E2EError, forgetPlain, keepDraft, keptDraft, openDraft, openEnvelope, plainFor, rememberPlain, sealDraft, sealFor, sealForAudience, sealForDirect, thisDeviceId } from "./client";
 import { noteOpened } from "./opened";
+import { OwnSealError, openBroadcast, openBroadcasts, openFolders, openLabels, openSettings, sealBroadcast, sealFolders, sealLabels, sealQuickReplies } from "./own";
 import { groupKeyOf, isEncryptedGroup, keptGroupKey, openChatText, openCommunity, openGroupBanner, openGroupInfo, openGroupPhoto, sealGroupBanner, sealGroupPhoto, type GroupInfoPatch } from "./group";
 import { openMyAbout, openMyPhoto, openUser, openUserMap, openUsers, sealMyAbout, sealMyPhoto } from "./profile";
 import type { Lang } from "../i18n/languages";
@@ -331,6 +332,14 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
       if (sealed === null) return { ok: false, code: "profile.locked" };
       return { type: op.type, src: sealed.src, cipher: sealed.cipher };
     }
+    // Folder, label and broadcast list names and quick replies go sealed for this person's own devices (lib/e2e/own.ts).
+    if (op.type === "folders") return { ...op, folders: await sealFolders(op.folders) };
+    if (op.type === "labels") return { ...op, labels: await sealLabels(op.labels) };
+    if (op.type === "broadcastList") return { ...op, list: await sealBroadcast(op.list) };
+    if (op.type === "settings" && op.patch.quickReplies !== undefined) {
+      const { quickReplies, ...rest } = op.patch;
+      return { ...op, patch: { ...rest, quickRepliesCipher: await sealQuickReplies(quickReplies ?? []) } };
+    }
     if (op.type === "chat" && op.patch.draft !== undefined) {
       // A draft leaves the browser only as its envelope, sealed to this person's devices. The words stay here.
       const { draft, ...rest } = op.patch;
@@ -343,6 +352,7 @@ export async function sealOp(op: Op, state: State, options: SealOptions = {}): P
     return op;
   } catch (err) {
     if (err instanceof E2EError) return { ok: false, code: err.code };
+    if (err instanceof OwnSealError) return { ok: false, code: "own.locked" };
     // Anything else is a fault in this browser (no Web Crypto at an insecure address, say): said in the console, so it can be told.
     console.warn("[parley] a message couldn't be sealed:", err);
     return { ok: false, code: "e2e.badEnvelope" };
@@ -573,6 +583,15 @@ export async function openOps(ops: Op[], ctx: OpsContext): Promise<Op[]> {
     } else if (op.type === "upsertCommunity" && op.community.nameCipher !== undefined) {
       const channel = arrived.get(op.community.announcementChatId) ?? ctx.chatOf(op.community.announcementChatId);
       out.push({ ...op, community: await openCommunity(op.community, channel, ctx.lang) });
+    } else if (op.type === "folders" && op.folders.some((f) => f.nameCipher)) {
+      out.push({ ...op, folders: await openFolders(op.folders) });
+    } else if (op.type === "labels" && op.labels.some((l) => l.nameCipher)) {
+      out.push({ ...op, labels: await openLabels(op.labels) });
+    } else if (op.type === "broadcastList" && op.list.nameCipher) {
+      out.push({ ...op, list: await openBroadcast(op.list) });
+    } else if (op.type === "settings" && op.patch.quickRepliesCipher !== undefined) {
+      const quick = await openSettings({ quickRepliesCipher: op.patch.quickRepliesCipher } as Settings);
+      out.push({ ...op, patch: { ...op.patch, quickReplies: quick.quickReplies ?? [] } });
     } else if (op.type === "chat" && op.patch.draftCipher !== undefined) {
       // The sealed draft stays beside the opened one, so the chat compares equal to the server's at the next sync (lib/sync.ts).
       out.push({ ...op, patch: { ...op.patch, draft: await openDraft(op.chatId, op.patch.draftCipher, ctx.userId) } });
@@ -649,7 +668,12 @@ export async function openState(state: State): Promise<State> {
   for (const c of state.communities) communities.push(await openCommunity(c, state.chats.find((x) => x.id === c.announcementChatId), state.settings.language));
   const scheduled: ScheduledCall[] = [];
   for (const call of state.scheduled) scheduled.push(await openCallNote(call));
-  return { ...state, me, users, chats, messages, statuses, communities, scheduled };
+  // The person's own sealed names and quick replies (lib/e2e/own.ts).
+  const folders = await openFolders(state.folders);
+  const labels = state.labels ? await openLabels(state.labels) : state.labels;
+  const broadcasts = await openBroadcasts(state.broadcasts ?? []);
+  const settings = await openSettings(state.settings);
+  return { ...state, me, users, chats, messages, statuses, communities, scheduled, folders, labels, broadcasts, settings };
 }
 
 // A one-to-one chat with someone whose profile is sealed shows their photo as this browser opened it.

@@ -1326,6 +1326,11 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
     if (!replies) return "business.quickRepliesInvalid";
     patch.quickReplies = replies;
   }
+  // Sealed quick replies (lib/e2e/own.ts): the server keeps the sealed copy only, and drops any it held in the clear. "" is none.
+  if (patch.quickRepliesCipher !== undefined) {
+    if (patch.quickRepliesCipher !== "" && !sealedTextOk(patch.quickRepliesCipher)) return "business.quickRepliesInvalid";
+    patch.quickReplies = [];
+  }
   return null;
 }
 // The browser crops a photo to a square JPEG of at most 512 pixels, which comes to well under this.
@@ -1615,8 +1620,10 @@ async function ownList(actor: string, id: string): Promise<BroadcastList | undef
 async function commitBroadcastList(actor: string, op: Extract<Op, { type: "broadcastList" }>): Promise<Result> {
   const input = op.list;
   if (!input || typeof input.id !== "string" || !BROADCAST_ID.test(input.id)) return failure("broadcast.cantSave");
-  const name = typeof input.name === "string" ? input.name.replace(/\s+/g, " ").trim().slice(0, BROADCAST_NAME_MAX) : "";
-  if (!name) return failure("broadcast.nameMissing");
+  // A sealed name (lib/e2e/own.ts) is kept sealed, with "" in its place.
+  const nameCipher = sealedTextOk(input.nameCipher) ? input.nameCipher : undefined;
+  const name = nameCipher ? "" : typeof input.name === "string" ? input.name.replace(/\s+/g, " ").trim().slice(0, BROADCAST_NAME_MAX) : "";
+  if (!name && !nameCipher) return failure("broadcast.nameMissing");
   const recipients = Array.isArray(input.recipients) ? Array.from(new Set(input.recipients.filter((id): id is string => typeof id === "string" && id !== actor))) : [];
   if (recipients.length === 0) return failure("broadcast.pickSomeone");
   if (recipients.length > BROADCAST_MAX) return failure("broadcast.tooMany", { count: BROADCAST_MAX });
@@ -1633,7 +1640,7 @@ async function commitBroadcastList(actor: string, op: Extract<Op, { type: "broad
   }
   if (!ok) return failure("broadcast.contactsOnly");
   const now = Date.now();
-  const list: BroadcastList = { id: input.id, name, recipients, createdAt: existing?.createdAt ?? now, lastAt: existing?.lastAt ?? now };
+  const list: BroadcastList = { id: input.id, name, ...(nameCipher ? { nameCipher } : {}), recipients, createdAt: existing?.createdAt ?? now, lastAt: existing?.lastAt ?? now };
   await send(actor, [...(await usersOp(actor, recipients)), { type: "broadcastList", list }]);
   return { ok: true };
 }
@@ -2227,15 +2234,18 @@ async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<Cha
   const ids = new Set<string>();
   const kept: ChatFolder[] = [];
   for (const f of folders) {
-    const name = typeof f?.name === "string" ? f.name.trim() : "";
+    // A sealed name (lib/e2e/own.ts) is kept sealed, with "" in its place; a plain one is still taken from an older browser.
+    const nameCipher = sealedTextOk(f?.nameCipher) ? f.nameCipher : undefined;
+    const name = nameCipher ? "" : typeof f?.name === "string" ? f.name.trim() : "";
     if (typeof f?.id !== "string" || !FOLDER_ID.test(f.id) || ids.has(f.id)) return "folders.nameUnavailable";
-    if (!name || name.length > FOLDER_NAME_MAX) return "folders.nameUnavailable";
+    if (!nameCipher && (!name || name.length > FOLDER_NAME_MAX)) return "folders.nameUnavailable";
     if (!Array.isArray(f.chatIds) || f.chatIds.length > MAX_FOLDER_CHATS) return "folders.nameUnavailable";
     ids.add(f.id);
     const chatIds: string[] = [];
     for (const c of new Set(f.chatIds)) if (typeof c === "string" && (await isMember(c, actor))) chatIds.push(c);
     const rules = cleanRules(f.rules);
-    kept.push(rules ? { id: f.id, name, chatIds, rules } : { id: f.id, name, chatIds });
+    const folder: ChatFolder = nameCipher ? { id: f.id, name, nameCipher, chatIds } : { id: f.id, name, chatIds };
+    kept.push(rules ? { ...folder, rules } : folder);
   }
   return kept;
 }

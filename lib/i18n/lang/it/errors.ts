@@ -469,6 +469,7 @@ export const it: Translation<typeof en> = {
   "business.quickRepliesInvalid": "Non è stato possibile salvare quelle risposte rapide. Ognuna richiede una propria scorciatoia e qualche parola.",
   "profile.keyChanged": "Il Suo profilo è appena cambiato su un altro dispositivo. Riprovi.",
   "profile.locked": "Questo dispositivo non può ancora aprire il Suo profilo. Apra Parley su uno degli altri Suoi dispositivi, poi riprovi.",
+  "own.locked": "Questo dispositivo non ha ancora le tue chiavi. Apri Parley su un altro dei tuoi dispositivi, poi riprova.",
   "e2e.keyHeld": "In attesa: il suo codice di sicurezza è cambiato. Lo verifichi oppure scelga Invia comunque.",
   "auth.birthDateNeeded": "Inserisci la tua data di nascita per creare un account.",
   "auth.tooYoung": "Devi avere almeno 13 anni per usare Parley.",

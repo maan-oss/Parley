@@ -2036,3 +2036,184 @@ html[data-reduce-motion="true"] [role="alert"] {
 @media (prefers-reduced-motion: reduce) {
   [data-step-in] { animation: none !important; }
 }
+
+/* ----- Face unlock (components/parley/face-glyph.tsx, face-setup.tsx, app-lock.tsx) ----- */
+:root {
+  --face-ok: #2c9f55;
+}
+:root.dark {
+  --face-ok: #46c774;
+}
+.face-glyph {
+  color: var(--foreground);
+  overflow: visible;
+  transition: color 240ms var(--ease-out);
+}
+.face-glyph-corners {
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transition:
+    transform 520ms var(--ease-out),
+    opacity 300ms var(--ease-out);
+}
+.face-glyph-face {
+  transition: opacity 260ms var(--ease-out);
+}
+.face-glyph-tick {
+  stroke: var(--face-ok);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.face-glyph[data-state="scan"] .face-glyph-corners {
+  animation: face-look 1.5s var(--ease-in-out) infinite;
+}
+.face-glyph[data-state="scan"] .face-glyph-face {
+  animation: face-dim 1.5s var(--ease-in-out) infinite;
+}
+.face-glyph[data-state="ok"] {
+  color: var(--face-ok);
+}
+.face-glyph[data-state="ok"] .face-glyph-corners {
+  transform: scale(1.2);
+  opacity: 0;
+}
+.face-glyph[data-state="ok"] .face-glyph-face {
+  opacity: 0;
+}
+.face-glyph[data-state="ok"] .face-glyph-tick {
+  opacity: 1;
+  animation: face-tick 440ms 110ms var(--ease-out) forwards;
+}
+.face-glyph[data-state="fail"] {
+  animation: face-shake 460ms var(--ease-out);
+}
+/* The setup's first screen: the mark breathes once, slowly, to say it is waiting for a face. */
+.face-glyph-intro .face-glyph-corners {
+  animation: face-breathe 2.8s var(--ease-in-out) infinite;
+}
+@keyframes face-look {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  30% {
+    transform: scale(0.86) rotate(0deg);
+  }
+  72% {
+    transform: scale(0.86) rotate(90deg);
+  }
+  100% {
+    transform: scale(1) rotate(90deg);
+  }
+}
+@keyframes face-dim {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.32;
+  }
+}
+@keyframes face-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.93);
+  }
+}
+@keyframes face-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes face-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  15% {
+    transform: translateX(-10px);
+  }
+  32% {
+    transform: translateX(9px);
+  }
+  48% {
+    transform: translateX(-6px);
+  }
+  64% {
+    transform: translateX(4px);
+  }
+  80% {
+    transform: translateX(-2px);
+  }
+}
+/* The ring round the camera: grey marks that grow and turn green as the head turns their way. */
+.face-ring line {
+  stroke: color-mix(in oklab, var(--foreground) 24%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    stroke 220ms var(--ease-out),
+    transform 320ms var(--ease-out);
+}
+.face-ring line[data-on] {
+  stroke: var(--face-ok);
+  transform: scaleY(1.7);
+}
+.face-ring-done line {
+  transform: scaleY(1.45);
+}
+.face-shimmer {
+  background: linear-gradient(110deg, transparent 30%, color-mix(in oklab, var(--foreground) 7%, transparent) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: face-shimmer 1.6s linear infinite;
+}
+@keyframes face-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+.face-step-in {
+  animation: face-step-in 420ms var(--ease-out) both;
+}
+@keyframes face-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Opening: the lock fades and grows a little as it goes, so the app seems to come forward from under it. */
+.app-lock-cover {
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 340ms var(--ease-out),
+    filter 320ms var(--ease-out);
+}
+.app-lock-leaving {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .face-glyph[data-state="scan"] .face-glyph-corners,
+  .face-glyph[data-state="scan"] .face-glyph-face,
+  .face-glyph[data-state="fail"],
+  .face-glyph-intro .face-glyph-corners,
+  .face-shimmer,
+  .face-step-in {
+    animation: none;
+  }
+  .app-lock-leaving {
+    transform: none;
+    filter: none;
+  }
+}
