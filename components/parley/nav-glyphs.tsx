@@ -50,15 +50,21 @@ export function UpdatesGlyphSolid({ size = 22 }: { size?: number | string }) {
   return <UpdatesGlyph size={size} strokeWidth={2.3} />;
 }
 
-// Connect is two people side by side, their shoulders meeting: the people you can talk with, not a ring or a picture of one.
-// It sits on the same grid and round ends as the other tabs, and the solid form is the same drawing with a heavier stroke.
-function ConnectArt({ size, stroke }: { size: number | string; stroke: number }) {
+// Connect is a hand waving hello: meeting someone new starts with "Say hi", and it can't be mistaken for Communities' people.
+// The hand is tipped a little, with one stroke of movement off the fingertips. Opening the tab, the solid hand waves once
+// (globals.css, .connect-hand). The hand's outline is Lucide's (ISC), on the same grid and round ends as the other tabs.
+function ConnectArt({ size, stroke, waves }: { size: number | string; stroke: number; waves?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={stroke} {...SHARED}>
-      <circle cx="8.6" cy="8.4" r="3.1" />
-      <path d="M3.4 19.6c0-3.2 2.2-5.2 5.2-5.2 2.1 0 3.6.9 4.4 2.5" />
-      <circle cx="15.4" cy="8.4" r="3.1" />
-      <path d="M20.6 19.6c0-3.2-2.2-5.2-5.2-5.2-2.1 0-3.6.9-4.4 2.5" />
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={stroke} overflow="visible" {...SHARED}>
+      <g className={waves ? "connect-hand" : undefined}>
+        <g transform="translate(-0.6 0.9) rotate(-12 12 12) scale(0.95) translate(0.6 0.6)">
+          <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+          <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+          <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+        </g>
+      </g>
+      <path d="M20.3 1.5c1 .5 1.8 1.3 2.2 2.4" />
     </svg>
   );
 }
@@ -68,12 +74,11 @@ export function ConnectGlyph({ size = 22 }: GlyphProps) {
 }
 
 export function ConnectGlyphSolid({ size = 22 }: { size?: number | string }) {
-  return <ConnectArt size={size} stroke={2.3} />;
+  return <ConnectArt size={size} stroke={2.3} waves />;
 }
 
 // Communities is a group of groups: one person in front, and two more a step behind on either side, their shoulders going
-// in behind the first one's. No frame round them, so it sits with the other tabs' open drawings; Connect is two people side
-// by side, this is three in depth.
+// in behind the first one's. No frame round them, so it sits with the other tabs' open drawings.
 function CommunitiesArt({ size, stroke }: { size: number | string; stroke: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={stroke} {...SHARED}>

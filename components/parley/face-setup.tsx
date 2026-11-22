@@ -134,7 +134,10 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
         if (alive) setStep("camera");
         return;
       }
-      if (alive) setReady(true);
+      if (alive) {
+        setReady(true);
+        setHint("settings.appLock.faceCenter");
+      }
       while (alive) {
         const video = videoRef.current;
         if (!video || video.readyState < 2 || !streamRef.current) {

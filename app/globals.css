@@ -2217,3 +2217,35 @@ html[data-reduce-motion="true"] [role="alert"] {
     filter: none;
   }
 }
+
+/* The Connect tab's hand waves once as the tab opens (components/parley/nav-glyphs.tsx). */
+.connect-hand {
+  transform-box: fill-box;
+  transform-origin: 45% 95%;
+}
+[data-tab-on] .connect-hand {
+  animation: connect-wave 760ms 90ms var(--ease-in-out) both;
+}
+@keyframes connect-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(14deg);
+  }
+  48% {
+    transform: rotate(-8deg);
+  }
+  72% {
+    transform: rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tab-on] .connect-hand {
+    animation: none;
+  }
+}
+html[data-reduce-motion="true"] [data-tab-on] .connect-hand {
+  animation: none;
+}

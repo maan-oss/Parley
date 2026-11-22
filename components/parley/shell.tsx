@@ -82,7 +82,7 @@ function TabIcon({ tab, active, size = NAV_ICON }: { tab: RootTab; active: boole
       <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-150 ease-out", active ? "scale-95 opacity-0" : "scale-100 opacity-100")}>
         <tab.icon size={size} strokeWidth={1.7} />
       </span>
-      <span className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]", active ? "scale-100 opacity-100" : "scale-90 opacity-0")}>
+      <span data-tab-on={active || undefined} className={cn("col-start-1 row-start-1 grid transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]", active ? "scale-100 opacity-100" : "scale-90 opacity-0")}>
         {solid}
       </span>
     </span>
