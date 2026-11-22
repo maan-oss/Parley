@@ -121,7 +121,7 @@ function softRedirect(html: string, base: URL): URL | null {
   }
 }
 
-async function land(start: URL, lang: string): Promise<Landed> {
+async function land(start: URL, lang: string, ua: string): Promise<Landed> {
   const hops: string[] = [start.href];
   let url = start;
   const signal = AbortSignal.timeout(TIMEOUT_MS);
@@ -132,7 +132,7 @@ async function land(start: URL, lang: string): Promise<Landed> {
     url.hash = "";
     let res;
     try {
-      res = await requestOnce(url, vetted.allowLoopback, "text/html,application/xhtml+xml,*/*;q=0.8", signal, { "User-Agent": BROWSER_UA, "Accept-Language": `${lang},en;q=0.7`, "Upgrade-Insecure-Requests": "1" });
+      res = await requestOnce(url, vetted.allowLoopback, "text/html,application/xhtml+xml,*/*;q=0.8", signal, { "User-Agent": ua, "Accept-Language": `${lang},en;q=0.7`, "Upgrade-Insecure-Requests": "1" });
     } catch {
       return { final: url, hops, status: 0, type: "", html: null, download: false, failed: true };
     }
@@ -344,7 +344,7 @@ function textOf(nodes: ReaderNode[]): string {
   return nodes.map((n) => (typeof n === "string" ? n : n.c ? textOf(n.c) : "")).join(" ");
 }
 
-type Read = Omit<LinkView, "check" | "url" | "host"> & { signals: Signal[] };
+type Read = Omit<LinkView, "check" | "url" | "host" | "frame"> & { signals: Signal[] };
 
 function readPage(html: string, url: URL): Read {
   const { document } = parseHTML(html);
@@ -390,6 +390,162 @@ function readPage(html: string, url: URL): Read {
     minutes: Math.max(1, Math.round(count / 230)),
     blocks,
   };
+}
+
+// ----- The website as it looks -----
+
+// The page as the website draws it: its own HTML and styles, its pictures and fonts loaded from the site as a browser would,
+// with every script, frame, plug-in and form action taken out. It is served from app/api/link/frame into a sandboxed frame
+// with no origin of its own, under a policy that runs only Parley's small script below (by its nonce). So the page looks
+// like the website, but nothing of the site's runs, nothing typed into it can be sent, and it can't reach Parley.
+//
+// Parley's script (FRAME_SCRIPT) does what the site's own code would have done to show the page: it fills pictures that
+// wait for a script to load them, shows parts that wait for a script to fade them in, puts away cookie banners that only a
+// script could close, and lets the page scroll. A link tapped in it, and a form, are handed to the Parley browser.
+
+type Snapshot = { html: string; nonce: string; at: number };
+const g2 = globalThis as typeof globalThis & { __parleyFrames?: Map<string, Snapshot> };
+const frames = (g2.__parleyFrames ??= new Map());
+const FRAME_MS = 20 * 60_000;
+
+export function frameSnapshot(id: string): Snapshot | null {
+  const kept = frames.get(id);
+  if (!kept || Date.now() - kept.at > FRAME_MS) return null;
+  return kept;
+}
+
+function keepFrame(html: string, nonce: string): string {
+  const id = randomBytes(18).toString("base64url");
+  frames.set(id, { html, nonce, at: Date.now() });
+  // At most 40 pages, about 40 MB at worst, the oldest let go first.
+  while (frames.size > 40) frames.delete(frames.keys().next().value as string);
+  for (const [k, v] of frames) if (Date.now() - v.at > FRAME_MS) frames.delete(k);
+  return `/api/link/frame?id=${id}`;
+}
+
+const FRAME_SCRIPT = `(() => {
+  const post = (data) => parent.postMessage(Object.assign({ parley: "" }, data), "*");
+  const page = document.baseURI.split("#")[0];
+  const fix = () => {
+    // Pictures that wait for a script: data-src and the like become src.
+    for (const img of document.querySelectorAll("img, source")) {
+      for (const [from, to] of [["data-src", "src"], ["data-lazy-src", "src"], ["data-original", "src"], ["data-srcset", "srcset"], ["data-lazy-srcset", "srcset"]]) {
+        const v = img.getAttribute(from);
+        if (v && (!img.getAttribute(to) || /^data:|placeholder|blank|spacer|lazy/i.test(img.getAttribute(to)))) img.setAttribute(to, v);
+      }
+      if (img.loading === "lazy") img.loading = "eager";
+    }
+    for (const el of document.querySelectorAll("[data-bg], [data-background-image], [data-bg-src]")) {
+      const v = el.getAttribute("data-bg") || el.getAttribute("data-background-image") || el.getAttribute("data-bg-src");
+      if (v && !el.style.backgroundImage) el.style.backgroundImage = "url(" + JSON.stringify(v) + ")";
+    }
+    // A picture kept in <noscript> for browsers without scripts, beside an empty placeholder.
+    for (const ns of document.querySelectorAll("noscript")) {
+      const t = document.createElement("template");
+      t.innerHTML = ns.textContent || "";
+      const img = t.content.querySelector("img");
+      const prev = ns.previousElementSibling;
+      if (img && prev && prev.tagName === "IMG" && (!prev.getAttribute("src") || /^data:/.test(prev.getAttribute("src")))) prev.replaceWith(img);
+    }
+    // Parts a script would have faded in.
+    for (const el of document.querySelectorAll("[data-aos], [data-sal], [data-w-id], [data-framer-appear-id], [data-scroll], [data-animate], [data-animation], [data-sr-id], .wow, [style*=opacity]")) {
+      const cs = getComputedStyle(el);
+      if (parseFloat(cs.opacity) < 0.05 && cs.visibility !== "hidden") { el.style.setProperty("opacity", "1", "important"); el.style.setProperty("transform", "none", "important"); }
+      if (cs.visibility === "hidden" && el.classList.contains("wow")) el.style.setProperty("visibility", "visible", "important");
+    }
+    // Cookie banners and loading covers that only a script could close.
+    const w = innerWidth, h = innerHeight;
+    for (const el of document.querySelectorAll("body *")) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== "fixed" && cs.position !== "sticky") continue;
+      const name = (el.id + " " + el.className).toString().toLowerCase();
+      const r = el.getBoundingClientRect();
+      const banner = /cookie|consent|gdpr|onetrust|cmp-|cc-window|privacy-banner|truste/.test(name);
+      const cover = r.width >= w * 0.9 && r.height >= h * 0.9 && /load|preload|spinner|splash|overlay|modal|popup|newsletter/.test(name);
+      if (banner || cover) el.style.setProperty("display", "none", "important");
+    }
+    for (const el of [document.documentElement, document.body]) {
+      if (el && getComputedStyle(el).overflowY === "hidden") el.style.setProperty("overflow-y", "auto", "important");
+    }
+  };
+  // The Parley browser shows the page once its styles are in (or after three seconds), as a browser paints it.
+  let told = false;
+  const ready = () => { if (!told) { told = true; post({ parley: "ready" }); } };
+  const start = () => {
+    fix();
+    const sheets = [...document.querySelectorAll("link[rel~=stylesheet]")].filter((l) => !l.sheet);
+    let left = sheets.length;
+    if (!left) return ready();
+    for (const l of sheets) { const done = () => { if (--left <= 0) ready(); }; l.addEventListener("load", done); l.addEventListener("error", done); }
+    setTimeout(ready, 3000);
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  addEventListener("load", () => { fix(); ready(); });
+  // A link goes to the Parley browser, which checks it and opens it there. A link within the page scrolls to its place.
+  addEventListener("click", (e) => {
+    const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
+    if (a) {
+      e.preventDefault();
+      const href = a.href;
+      if (!/^https?:/i.test(href)) return;
+      const [base, hash] = href.split("#");
+      if (base === page && hash !== undefined) {
+        const to = document.getElementById(decodeURIComponent(hash)) || document.getElementsByName(decodeURIComponent(hash))[0];
+        if (to) to.scrollIntoView({ behavior: "smooth" });
+        else if (!hash) scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      post({ parley: "link", href });
+      return;
+    }
+    const button = e.target instanceof Element ? e.target.closest("button, input[type=submit], input[type=image]") : null;
+    if (button && button.closest("form")) { e.preventDefault(); post({ parley: "form" }); }
+  }, true);
+  addEventListener("submit", (e) => { e.preventDefault(); post({ parley: "form" }); }, true);
+})();`;
+
+const STRIP_TAGS = "script, iframe, frame, frameset, object, embed, applet, portal, base, meta[http-equiv], link[rel~=preload], link[rel~=modulepreload], link[rel~=prefetch], link[rel~=prerender], link[rel~=manifest], link[rel~=serviceworker], link[rel~=import]";
+
+// The page, made safe to draw, or null when it is only a shell its code would fill.
+function snapshot(html: string, url: URL): string | null {
+  let doc: Document;
+  try {
+    doc = parseHTML(html).document as unknown as Document;
+  } catch {
+    return null;
+  }
+  if (!doc.documentElement || !doc.body) return null;
+  for (const el of [...doc.querySelectorAll(STRIP_TAGS)]) el.remove();
+  for (const el of [...doc.querySelectorAll("*")]) {
+    for (const attr of [...el.attributes]) {
+      const name = attr.name.toLowerCase();
+      const value = attr.value.trim().toLowerCase().replace(/[\s\u0000-\u001f]+/g, "");
+      if (name.startsWith("on") || name === "integrity" || name === "crossorigin" || name === "nonce" || name === "srcdoc" || name === "formaction" || name === "ping" || name === "http-equiv") el.removeAttribute(attr.name);
+      else if ((name === "href" || name === "src" || name === "action" || name === "xlink:href" || name === "data" || name === "poster") && (value.startsWith("javascript:") || value.startsWith("vbscript:") || value.startsWith("data:text/html"))) el.removeAttribute(attr.name);
+    }
+  }
+  // An empty shell: its code would draw it ("Loading…", or a note asking for JavaScript). Words, or a few words beside a
+  // picture or a field, say there is a page to show (a small sign-in page is one, and is shown, with its form switched off).
+  const hidden = [...doc.body.querySelectorAll("noscript, template, style")].reduce((n, el) => n + (el.textContent ?? "").replace(/\s+/g, " ").trim().length, 0);
+  const text = (doc.body.textContent ?? "").replace(/\s+/g, " ").trim().length - hidden;
+  const pictures = doc.body.querySelectorAll("img[src], img[data-src], picture").length;
+  const fields = doc.body.querySelectorAll("input:not([type=hidden]), textarea, button").length;
+  if (text < 80 && !(text >= 15 && (pictures > 0 || fields > 0))) return null;
+  const nonce = randomBytes(16).toString("base64");
+  const head = doc.head ?? doc.documentElement.insertBefore(doc.createElement("head"), doc.body);
+  for (const m of [...head.querySelectorAll("meta[charset]")]) m.remove();
+  const charset = doc.createElement("meta");
+  charset.setAttribute("charset", "utf-8");
+  const base = doc.createElement("base");
+  base.setAttribute("href", url.href);
+  const script = doc.createElement("script");
+  script.setAttribute("nonce", nonce);
+  script.textContent = FRAME_SCRIPT;
+  head.insertBefore(script, head.firstChild);
+  head.insertBefore(base, head.firstChild);
+  head.insertBefore(charset, head.firstChild);
+  const out = "<!doctype html>\n" + doc.documentElement.outerHTML;
+  return keepFrame(out, nonce);
 }
 
 // ----- Reports, lists and the site's age -----
@@ -504,9 +660,9 @@ function hostSignals(hops: string[]): Signal[] {
   return [...best.values()];
 }
 
-async function build(start: URL, lang: string): Promise<Omit<LinkView, "check"> & { check: LinkCheck }> {
+async function build(start: URL, lang: string, ua: string): Promise<Omit<LinkView, "check"> & { check: LinkCheck }> {
   void warmPhishList();
-  const landed = await land(start, lang);
+  const landed = await land(start, lang, ua);
   const final = landed.final;
   const host = final.hostname.toLowerCase();
   const signals = hostSignals(landed.hops);
@@ -519,11 +675,13 @@ async function build(start: URL, lang: string): Promise<Omit<LinkView, "check"> 
   if (start.protocol === "https:" && final.protocol === "http:") signals.push({ code: "insecure", weight: 2, host });
   let kind: ViewKind = "error";
   let read: Read | null = null;
+  let frame: string | null = null;
   const video = youtubeId(final) ?? youtubeId(start);
   if (landed.download) {
     kind = "file";
     if (!signals.some((s) => s.code === "app")) signals.push({ code: "app", weight: 6, host: finalSite });
   } else if (landed.html !== null && !landed.failed) {
+    frame = snapshot(landed.html, final);
     read = readPage(landed.html, final);
     signals.push(...read.signals);
     kind = video ? "video" : read.kind;
@@ -557,6 +715,7 @@ async function build(start: URL, lang: string): Promise<Omit<LinkView, "check"> 
     minutes: read?.minutes ?? 0,
     blocks: read?.blocks ?? null,
     video,
+    frame,
     check,
   };
 }
@@ -589,7 +748,10 @@ async function finish(view: Omit<LinkView, "check"> & { check: LinkCheck }, view
 const inFlight = new Map<string, Promise<Omit<LinkView, "check"> & { check: LinkCheck }>>();
 
 // The safe view of a link and its check, for the person `viewer`. Null when the link isn't a web address Parley will fetch.
-export async function viewLink(viewer: string, raw: string, lang: string): Promise<LinkView | null> {
+// `ua` is the person's own browser, so the website sends the page it would send them (a phone's or a computer's).
+export async function viewLink(viewer: string, raw: string, lang: string, agent: string | null): Promise<LinkView | null> {
+  const ua = agent && /^Mozilla\/5\.0 /.test(agent) && agent.length < 400 ? agent : BROWSER_UA;
+  const phone = /Mobi|Android|iPhone|iPad/i.test(ua);
   let start: URL;
   try {
     start = new URL(raw.trim());
@@ -597,18 +759,18 @@ export async function viewLink(viewer: string, raw: string, lang: string): Promi
     return null;
   }
   if (start.protocol !== "http:" && start.protocol !== "https:") return null;
-  const key = `${lang}|${start.href}`;
+  const key = `${lang}|${phone ? "phone" : "computer"}|${start.href}`;
   const kept = cache.get(key);
   let base = kept && Date.now() - kept.at < CACHE_MS ? kept.view : null;
   if (!base) {
     // The address alone is always known; a link the guard won't fetch (a private address, an odd port) is shown with that.
     if (!vetUrl(new URL(start.href))) {
       const signals = addressSignals(start.href);
-      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
+      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, frame: null, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
     }
     let pending = inFlight.get(key);
     if (!pending) {
-      pending = build(start, lang).finally(() => inFlight.delete(key));
+      pending = build(start, lang, ua).finally(() => inFlight.delete(key));
       inFlight.set(key, pending);
     }
     base = await pending;

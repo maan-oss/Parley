@@ -37,5 +37,8 @@ export type LinkView = {
   minutes: number;
   blocks: ReaderNode[] | null;
   video: string | null;
+  // The page as the website draws it, with its own code switched off (app/api/link/frame): the address of that copy, or
+  // null when the page is only an empty shell its code would fill (an app), so the safe view or a card shows instead.
+  frame: string | null;
   check: LinkCheck;
 };

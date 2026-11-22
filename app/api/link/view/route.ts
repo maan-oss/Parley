@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   if (!body || typeof body.url !== "string" || body.url.length > 4000) return new Response(null, { status: 400, headers: NO_STORE });
   const lang = typeof body.lang === "string" && /^[a-zA-Z]{2,3}(?:-[a-zA-Z]{2,4})?$/.test(body.lang) ? body.lang : "en";
   try {
-    const view = await viewLink(session.userId, body.url, lang);
+    const view = await viewLink(session.userId, body.url, lang, request.headers.get("user-agent"));
     if (!view) return new Response(null, { status: 422, headers: NO_STORE });
     return Response.json(view, { headers: NO_STORE });
   } catch {

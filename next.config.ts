@@ -31,7 +31,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:path*",
+        // Every page but the Parley browser's copy of a website (app/api/link/frame), which is shown inside Parley's own
+        // pages and sets its own, stricter policy.
+        source: "/:path((?!api/link/frame).*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

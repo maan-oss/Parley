@@ -1,9 +1,9 @@
 "use client";
 
-// The Parley browser: where a link opens when it's tapped in Parley. The page shows in Parley's safe view: the server reads it the
-// way a reader mode does and sends back only its words, headings, lists, tables and pictures (lib/server/link-view.ts), which
-// are drawn here by React. Nothing from the page runs, no form on it can be filled in, and the website sees Parley's server,
-// not the person. Links in the page open here too, with a way back.
+// The Parley browser: where a link opens when it's tapped in Parley. The page shows as the website draws it, from a copy the
+// server fetched with the site's own code taken out (lib/server/link-view.ts, snapshot), in a sandboxed frame: nothing of the
+// site's runs and no form on it sends. A page that is only an app's shell shows in Parley's reading view (its words, headings,
+// lists, tables and pictures, drawn here by React) or as a card. Links in the page open here too, with a way back.
 //
 // The link is checked as it opens, and the result sits in the address capsule: a lock when nothing was found, an amber shield
 // to be careful, a red one when it looks dangerous (the page is then held back behind a warning). Tapping the capsule shows
@@ -263,6 +263,45 @@ function Blocks({ nodes, onLink, inPre = false }: { nodes: ReaderNode[]; onLink:
   });
 }
 
+// The website as it looks (lib/server/link-view.ts, snapshot): the page's own HTML and styles in a sandboxed frame with no
+// origin of its own, where none of the site's code runs and no form sends. A link tapped in it comes back here to open in the
+// Parley browser; a form asks to open the page in the browser, where it works.
+function Website({ src, title, onLink, onForm }: { src: string; title: string; onLink: (href: string) => void; onForm: () => void }) {
+  const frame = useRef<HTMLIFrameElement>(null);
+  const [ready, setReady] = useState(false);
+  const message = useEffectEvent((e: MessageEvent) => {
+    if (!frame.current || e.source !== frame.current.contentWindow) return;
+    const d = e.data as { parley?: unknown; href?: unknown } | null;
+    if (!d || typeof d !== "object") return;
+    if (d.parley === "ready") setReady(true);
+    else if (d.parley === "link" && typeof d.href === "string" && /^https?:\/\//i.test(d.href)) onLink(d.href);
+    else if (d.parley === "form") onForm();
+  });
+  useEffect(() => {
+    const on = (e: MessageEvent) => message(e);
+    window.addEventListener("message", on);
+    return () => window.removeEventListener("message", on);
+  }, []);
+  return (
+    <div className="relative min-h-0 flex-1 overflow-hidden" data-link-website>
+      {!ready && (
+        <div className="absolute inset-0 overflow-hidden">
+          <Skeleton />
+        </div>
+      )}
+      <iframe
+        ref={frame}
+        src={src}
+        title={title}
+        sandbox="allow-scripts"
+        referrerPolicy="no-referrer"
+        onLoad={() => setReady(true)}
+        className={cn("absolute inset-0 size-full border-0 bg-white transition-opacity duration-300", ready ? "opacity-100" : "opacity-0")}
+      />
+    </div>
+  );
+}
+
 function SafeNote() {
   const { t } = useI18n();
   return (
@@ -459,7 +498,9 @@ function ScanSheet({
   onClose,
 }: {
   open: boolean;
-  mode: "open" | "details";
+  // "open": Open in browser was chosen, and a link with nothing found opens at once. "ask": a form on the page was used, which
+  // works only in the browser; it asks first. "details": the check, from the address capsule.
+  mode: "open" | "ask" | "details";
   href: string;
   loaded: Loaded | null;
   onClose: () => void;
@@ -576,7 +617,7 @@ function ScanSheet({
                 {mode === "details" ? t("common.close") : t("common.cancel")}
               </Button>
               <Button onClick={go} disabled={!finished}>
-                {mode === "details" ? t("thread.browser.openOutside") : t("thread.linkSheet.open")}
+                {mode === "open" ? t("thread.linkSheet.open") : t("thread.browser.openOutside")}
               </Button>
             </SheetActions>
           )}
@@ -644,7 +685,7 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
   const [attempt, setAttempt] = useState(0);
   const [revealed, setRevealed] = useState<string | null>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
-  const [scan, setScan] = useState<"open" | "details" | null>(null);
+  const [scan, setScan] = useState<"open" | "ask" | "details" | null>(null);
   if (url !== lastUrl) {
     setLastUrl(url);
     setStack([url]);
@@ -727,6 +768,9 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
   ];
 
   const held = view?.check.level === "danger" && revealed !== current;
+  // A page shows as the website draws it; the safe reading view and the card are for a page that is only an app's shell.
+  const website = view && !held && view.frame && (view.kind === "article" || view.kind === "page") ? view.frame : null;
+  const warned = !!view && (view.check.level === "caution" || view.check.level === "danger");
   let body: ReactNode;
   if (!loaded) body = <Skeleton />;
   else if (!view) body = <Failed onRetry={() => setAttempt((n) => n + 1)} onOpen={() => setScan("open")} />;
@@ -753,7 +797,7 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
       );
     body = (
       <>
-        {(view.check.level === "caution" || view.check.level === "danger") && <CautionBanner view={view} onDetails={() => setScan("details")} />}
+        {warned && <CautionBanner view={view} onDetails={() => setScan("details")} />}
         {page}
       </>
     );
@@ -845,11 +889,22 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
             <span className="link-loading-bar absolute inset-y-0 w-1/3 rounded-full bg-foreground/45" />
           </span>
         </div>
-        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          <motion.div key={`${current}|${loaded ? (view ? (held ? "held" : "ready") : "failed") : "loading"}`} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="min-h-full">
-            {body}
-          </motion.div>
-        </div>
+        {website && view ? (
+          <div className="flex min-h-0 flex-1 flex-col">
+            {warned && (
+              <div className="pb-3">
+                <CautionBanner view={view} onDetails={() => setScan("details")} />
+              </div>
+            )}
+            <Website key={website} src={website} title={view.title || view.host} onLink={push} onForm={() => setScan("ask")} />
+          </div>
+        ) : (
+          <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <motion.div key={`${current}|${loaded ? (view ? (held ? "held" : "ready") : "failed") : "loading"}`} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="min-h-full">
+              {body}
+            </motion.div>
+          </div>
+        )}
       </div>
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} layer="z-[75]" />
       <ScanSheet open={!!scan} mode={scan ?? "details"} href={current} loaded={loaded} onClose={() => setScan(null)} />
