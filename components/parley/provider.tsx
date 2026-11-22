@@ -605,6 +605,11 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const controller = calls.one.controller;
   const groupController = calls.group.controller;
   useEffect(() => whenIdle(() => Promise.all([calls.one.preload(), calls.group.preload()]), 8000), [calls]);
+  // The updates kept in this device's archive are read once the app has settled, so the Updates page has them from its first
+  // frame rather than its rows moving down as they arrive (status-archive.ts keeps them for the visit).
+  useEffect(() => (meId ? whenIdle(() => import("@/lib/status-archive").then((m) => void m.subscribeArchive(meId, () => {})), 3000) : undefined), [meId]);
+  // The channels list too, for the same reason (channel-list.tsx); the server leaves it out for an account with channels off.
+  useEffect(() => (meId ? whenIdle(() => import("./channel-list").then((m) => m.warmChannels()).catch(() => undefined), 4000) : undefined), [meId]);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
   const lessDataCalls = state.settings.lessDataCalls;
   const protectCallIp = state.settings.protectCallIp === true;

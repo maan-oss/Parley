@@ -311,10 +311,12 @@ export function ChatList({ className, selectedId }: { className?: string; select
   }
   const selecting = selection !== null && selection.key === selectKey;
   const picked = selecting ? selection.picked : NONE;
-  const showLockedRow = lockedChats.length > 0 && state.settings.lockedChatsInList && view === "chats" && !searching && activeFilter === "all";
-  const showRequestsRow = requests.length > 0 && view === "chats" && !searching && activeFilter === "all";
+  const showLockedRow = lockedChats.length > 0 && state.settings.lockedChatsInList && view === "chats" && !searching;
+  const showRequestsRow = requests.length > 0 && view === "chats" && !searching;
   // The shortcuts over the list (rendered as tiles further down): what's waiting for you first, then the places to go.
-  const shelfOpen = view === "chats" && !searching && activeFilter === "all";
+  // The shortcuts stay while a filter is picked, so the filter pressed doesn't slide away from under the pointer; a search
+  // folds them away, as it takes the list over.
+  const shelfOpen = view === "chats" && !searching;
   const shelfRef = useRef<HTMLDivElement>(null);
   const count = (n: number, loud = false) => (
     <span className={cn("grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums", loud ? "bg-(--badge) text-(--badge-text)" : "bg-foreground/[0.07] text-muted-foreground")}>
@@ -810,8 +812,9 @@ export function ChatList({ className, selectedId }: { className?: string; select
       >
         {/* Shortcuts: message requests, locked chats, imported chats, Communities, Channels (on a phone; a computer has them in
             the rail) and Archived, as tiles two to a row under the search rather than a stack of rows, so however many there
-            are the chats still start near the top. The ones that need you come first. They fold away while a search or a
-            filter is on, and a tile that comes or goes slides the others into place. */}
+            are the chats still start near the top. The ones that need you come first. They fold away while a search is on
+            (a filter leaves them, so the filters don't move under the pointer), and a tile that comes or goes slides the
+            others into place. */}
         <AnimatePresence initial={false}>
           {shelfOpen && shortcuts.length > 0 && (
             <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">

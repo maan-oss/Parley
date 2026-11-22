@@ -890,12 +890,14 @@ function ArchiveRow() {
   const me = state.me.id;
   const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
   const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items;
+  // It rises in only when it arrives while the page is open; coming back to Updates, it is simply there.
+  const [there] = useState(() => archiveSnapshot().loaded);
   const newest = kept[0];
   if (!newest) return null;
   return (
     <motion.button
       type="button"
-      initial={{ opacity: 0, transform: "translateY(6px)" }}
+      initial={there ? false : { opacity: 0, transform: "translateY(6px)" }}
       animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
       transition={spring}
       onClick={() => router.push("/updates/archive")}

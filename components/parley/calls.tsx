@@ -246,11 +246,14 @@ export function CallsScreen() {
         {/* No heading over nothing: with no calls the empty picture says it. */}
         {rows.length > 0 && <h3 className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>}
         <ul role="list" aria-label={t("calls.recent")} className="mx-0 md:mx-2">
+          {/* Switching between All and Missed, the calls that stay glide to their new places and the others fade out, rather
+              than the list jumping. */}
+          <AnimatePresence initial={false} mode="popLayout">
           {rows.map(({ call: c, ids }, i) => {
             const link = c.link;
             if (link) {
               return (
-                <motion.li key={c.id} initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : false} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i) }}>
+                <motion.li key={c.id} layout="position" initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : { opacity: 0 }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                   <CallLinkEntry call={{ ...c, link }} onOpen={() => setLinkSheet({ open: true, id: link.id })} onMenu={(x, y) => setMenu({ call: c, x, y })} />
                 </motion.li>
               );
@@ -271,7 +274,7 @@ export function CallsScreen() {
             ];
             const callBack = () => (grp ? router.push(groupCallHref(grp.id, c.media, group.live[grp.id])) : void dial(c.userId, c.media));
             return (
-              <motion.li key={c.id} initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : false} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i) }}>
+              <motion.li key={c.id} layout="position" initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : { opacity: 0 }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
                   className={cn("group flex items-center gap-1 px-3 transition-colors select-none hover:bg-foreground/[0.04] [-webkit-touch-callout:none] md:rounded-2xl md:px-1", split && info?.[0] === c.id && "bg-foreground/[0.06] hover:bg-foreground/[0.06]")}
                   onContextMenu={(e) => {
@@ -323,6 +326,7 @@ export function CallsScreen() {
               </motion.li>
             );
           })}
+          </AnimatePresence>
         </ul>
         {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />}
       </ScrollPage>

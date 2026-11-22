@@ -2453,27 +2453,40 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
 // The ballots of an encrypted poll, opened with its key (lib/e2e/poll.ts). Null until they have opened, which keeps the last
 // tally on screen meanwhile. A poll with no votes has nothing to open.
 // A poll that closes counts only the ballots the server took by its end (meta.voteAt); later ones are left out.
+// Ballots already opened, by poll and the votes they were opened from, so a poll drawn again (the chat opened again, scrolled
+// back to) shows its counts from its first frame instead of filling them in and growing under the messages around it.
+const openedBallots = new Map<string, { sig: string; ballots: Record<Id, Ballot> }>();
+
 function usePollBallots(m: Message): Record<Id, Ballot> | null {
   const votes = m.meta.votes;
   const key = m.meta.key;
   const endsAt = m.meta.endsAt;
   const voteAt = m.meta.voteAt;
-  const [opened, setOpened] = useState<Record<Id, Ballot> | null>(null);
+  const sig = votes ? `${JSON.stringify(votes)}|${endsAt ?? ""}` : "";
+  const kept = openedBallots.get(m.id);
+  const [opened, setOpened] = useState<{ sig: string; ballots: Record<Id, Ballot> } | null>(kept && kept.sig === sig ? kept : null);
   useEffect(() => {
     if (!votes || key === undefined) return;
+    const was = openedBallots.get(m.id);
+    if (was && was.sig === sig) return;
     let alive = true;
     void openBallots(key, votes).then((ballots) => {
-      if (!alive) return;
       if (typeof endsAt === "number" && voteAt) {
         for (const id of Object.keys(ballots)) if ((voteAt[id] ?? 0) > endsAt) delete ballots[id];
       }
-      setOpened(ballots);
+      const got = { sig, ballots };
+      openedBallots.set(m.id, got);
+      if (openedBallots.size > 400) openedBallots.delete(openedBallots.keys().next().value as string);
+      if (alive) setOpened(got);
     });
     return () => {
       alive = false;
     };
-  }, [votes, key, endsAt, voteAt]);
-  return votes ? opened : {};
+  }, [votes, key, endsAt, voteAt, sig, m.id]);
+  if (!votes) return {};
+  const now = openedBallots.get(m.id);
+  if (now && now.sig === sig) return now.ballots;
+  return opened && opened.sig === sig ? opened.ballots : null;
 }
 
 // Whether a poll has closed, kept true from the moment it does (the screen changes then, without waiting for anything else).
@@ -2726,7 +2739,8 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
         <span className="text-[12px] opacity-70">{quiz && !showCounts ? t("thread.poll.answerToSee") : t("thread.poll.votes", { count: total })}</span>
         {stamp}
       </div>
-      {total > 0 && showCounts && (
+      {/* Held while the ballots are opened when there are some, so the row is there from the first frame. */}
+      {(total > 0 || (ballots === null && !!m.meta.votes && Object.keys(m.meta.votes).length > 0)) && showCounts && (
         <>
           <span className="-mx-3 mt-1.5 h-px bg-current opacity-[0.12]" />
           <button

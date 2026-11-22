@@ -313,8 +313,11 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     const depth = (p: string) => p.split("/").filter(Boolean).length;
     const tabs = ROOT_PATHS.has(prev) && ROOT_PATHS.has(pathname);
     if (split) {
-      // The list stays beside the chat (and the settings list beside a section), so only a change of area fades.
+      // The list stays beside the chat (and the settings list beside a section), so only a change of area fades. A page of
+      // one column (Updates, Connect) has no list beside it, so a page opened from it (the archive) slides in as on a phone,
+      // and going back slides the first one back in.
       if (area(prev) !== area(pathname)) screenEnter(mainRef.current, "fade", dir === "rtl", reduce);
+      else if ((area(pathname) === "updates" || area(pathname) === "people") && depth(pathname) !== depth(prev)) screenEnter(mainRef.current, depth(pathname) > depth(prev) ? "forward" : "back", dir === "rtl", reduce);
       return;
     }
     // On a phone the chats area and Settings push their own screens (screen-push.tsx): a chat over the list, its info over

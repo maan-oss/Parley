@@ -79,12 +79,12 @@ export function MorphPanel({ from, radius, card, open = true, className, ref, ch
       }
       // Bigger panels start a little bigger, so each travels about the same distance on screen.
       const from0 = Math.min(0.86, Math.max(0.6, 1 - 120 / Math.max(r.width, r.height)));
-      const grow = springCss(0.36, 0.2);
+      const grow = springCss(0.32, 0.12);
       run(el, [{ transform: `scale(${from0})` }, { transform: "none" }], { duration: grow.duration, easing: grow.easing });
       run(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: EASE_OUT });
       const items = [...el.querySelectorAll<HTMLElement>("[data-morph-item]")];
       if (items.length) {
-        const rise = springCss(0.34, 0.22);
+        const rise = springCss(0.3, 0.12);
         const near = items.map((item) => {
           const t = item.getBoundingClientRect();
           const dx = ox - (t.left - r.left + t.width / 2);
@@ -93,11 +93,12 @@ export function MorphPanel({ from, radius, card, open = true, className, ref, ch
         });
         const far = Math.max(1, ...near.map((n) => n.d));
         for (const { item, dx, dy, d } of near) {
-          // A short way from the button's side, not all the way from it: enough to read as coming out of it.
-          const k = 18 / Math.max(1, d);
-          const delay = 40 + (d / far) * 90;
-          run(item, [{ transform: `translate(${dx * k}px, ${dy * k + 6}px) scale(0.72)` }, { transform: "none" }], { duration: rise.duration, easing: rise.easing, delay, fill: "backwards" });
-          run(item, [{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: EASE_OUT, delay, fill: "backwards" });
+          // A short way from the button's side, not all the way from it: enough to read as coming out of it. They start with
+          // the card, the farthest only a beat later, so the card is never seen empty.
+          const k = 12 / Math.max(1, d);
+          const delay = (d / far) * 45;
+          run(item, [{ transform: `translate(${dx * k}px, ${dy * k + 4}px) scale(0.86)` }, { transform: "none" }], { duration: rise.duration, easing: rise.easing, delay, fill: "backwards" });
+          run(item, [{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: EASE_OUT, delay, fill: "backwards" });
         }
       }
       return;

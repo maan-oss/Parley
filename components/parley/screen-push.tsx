@@ -114,8 +114,18 @@ export function usePush(
 
   // The push itself. A move cut short by the next one (back tapped mid-slide) hands over from where it had got to.
   const from = useRef<number | null>(null);
+  // A screen that has slid off keeps its place off screen until it is taken off the page. Let go at once, it stood back in
+  // its own place for the frame or two before that, over the screen beneath: a flash of the screen just closed. It is let go
+  // when the next move starts, or when the screens change otherwise.
+  const parked = useRef<Animation[]>([]);
+  useLayoutEffect(() => {
+    for (const a of parked.current) a.cancel();
+    parked.current = [];
+  }, [top, enabled, still]);
   useLayoutEffect(() => {
     if (!move) return;
+    for (const a of parked.current) a.cancel();
+    parked.current = [];
     const layers = { over: over.current, under: under.current, shade: shade.current };
     const start = from.current ?? (move === "in" ? 1 : 0);
     from.current = null;
@@ -124,14 +134,21 @@ export function usePush(
     const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
     const anims = run(layers, sign, start, end, ms, EASE);
     let live = true;
+    let done = false;
     Promise.all(anims.map((a) => a.finished)).then(
-      () => live && setMove(null),
+      () => {
+        done = true;
+        if (live) setMove(null);
+      },
       () => {},
     );
     return () => {
       live = false;
-      from.current = offsetOf(layers.over, sign);
-      anims.forEach((a) => a.cancel());
+      from.current = done ? null : offsetOf(layers.over, sign);
+      for (const a of anims) {
+        if (done && move === "out" && a.effect instanceof KeyframeEffect && a.effect.target === layers.over) parked.current.push(a);
+        else a.cancel();
+      }
     };
   }, [move, sign, over, under, shade]);
   // Between moves the next one starts from its own end, not from where an earlier one stopped.

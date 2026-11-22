@@ -94,13 +94,25 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
 
 // The left column on a computer and the whole page on a phone: a button to make a channel, a name filter, then the channels I
 // follow and the ones I could. Up and down move between the rows.
+let lastOverview: ChannelOverview | null = null;
+
+// Reads the channels list once the app has settled, so Channels (and the channels under a phone's Updates) open with it.
+export async function warmChannels(): Promise<void> {
+  if (lastOverview) return;
+  const res = await answered(() => channelOverview());
+  if (!res.ok || lastOverview) return;
+  rememberChannels([...res.overview.following, ...res.overview.discover]);
+  lastOverview = res.overview;
+}
+
 export function ChannelList({ selectedId }: { selectedId?: string }) {
   const pathname = usePathname();
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const openCreate = useOpenCreate();
   const router = useAppRouter();
-  const [overview, setOverview] = useState<ChannelOverview | null>(null);
+  // The last list read is shown at once when the page opens again, then brought up to date; nothing moves unless it changed.
+  const [overview, setOverview] = useState<ChannelOverview | null>(() => lastOverview);
   const [query, setQuery] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   // Channels off for a supervised teen (lib/family.ts): the server refuses them, so nothing is asked for, and the page says
@@ -112,6 +124,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
     const res = await answered(() => channelOverview());
     if (!res.ok) return;
     rememberChannels([...res.overview.following, ...res.overview.discover]);
+    lastOverview = res.overview;
     setOverview(res.overview);
   }, []);
 
@@ -186,7 +199,8 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
                 <Empty icon={Megaphone} art="channels" title={t("channels.title")} text={t("channels.followingEmpty")} action={!off ? <Button onClick={openCreate}><Plus size={15} /> {t("channels.create")}</Button> : undefined} />
               </div>
             )}
-            <div className={cn(followingEmpty && discoverEmpty && "max-md:hidden")}>
+            {/* Out of sight until the list is in, so the sections don't settle into place on screen as it arrives. */}
+            <div className={cn(followingEmpty && discoverEmpty && "max-md:hidden", !loaded && "invisible")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
             <div className="flex flex-col gap-0.5">
               {following.map((c) => (
@@ -227,13 +241,15 @@ export function ChannelsShelf() {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const openCreate = useOpenCreate();
-  const [overview, setOverview] = useState<ChannelOverview | null>(null);
+  // As the full list: the last one read, at once, so the shelf is its size from the first frame.
+  const [overview, setOverview] = useState<ChannelOverview | null>(() => lastOverview);
   const sup = useSupervision();
   const off = !!sup && !sup.rules.channels;
   const load = useCallback(async () => {
     const res = await answered(() => channelOverview());
     if (!res.ok) return;
     rememberChannels([...res.overview.following, ...res.overview.discover]);
+    lastOverview = res.overview;
     setOverview(res.overview);
   }, []);
   useEffect(() => {

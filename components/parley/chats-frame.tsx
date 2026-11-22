@@ -429,6 +429,10 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
             key="info"
             ref={infoRef}
             className={cn("relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:overflow-hidden trio:border-s trio:border-foreground/[0.07]", push.both && PUSHED)}
+            // As a third pane it opens as it closes: it widens from nothing while the conversation narrows to make room, so
+            // the messages ease over rather than jumping across in one frame.
+            initial={trio && !still ? { width: 0 } : false}
+            animate={trio ? { width: 400, transition: still ? { duration: 0 } : { duration: 0.3, ease: [0.32, 0.72, 0, 1] } } : { width: "100%", transition: { duration: 0 } }}
             exit={trio && !still ? { width: 0, opacity: 0, transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] } } : { opacity: 1, transition: { duration: 0 } }}
           >
             <PanelIn className="min-h-0 flex-1 trio:w-[400px] trio:shrink-0">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
