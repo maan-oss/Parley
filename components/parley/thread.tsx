@@ -1212,12 +1212,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 </button>
                 <div className="flex shrink-0 items-center gap-2">
                   {canCall && partner && (
-                    <>
-                      {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
-                          the camera, so the two weigh the same. */}
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="bar" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="bar" size="md" iconSize={19} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
-                    </>
+                    // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
+                    // The handset is drawn a little smaller than the camera, so the two weigh the same.
+                    <div className="flex h-10 shrink-0 items-center rounded-full bg-foreground/[0.065]">
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={19} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                    </div>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
                   {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" size="md" iconSize={20} onClick={() => setFilesOpen(true)} />}

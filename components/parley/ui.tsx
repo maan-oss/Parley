@@ -2397,7 +2397,7 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
   return (
     <header className={cn("flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
       <h1 className="min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
-      <div className="flex h-10 shrink-0 items-center gap-3 md:gap-2">{trailing}</div>
+      <div className="flex h-10 shrink-0 items-center gap-2">{trailing}</div>
     </header>
   );
 }

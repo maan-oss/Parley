@@ -409,7 +409,7 @@ export function UpdatesScreen() {
             </Button>
           ) : (
             // As WhatsApp's bar: a camera for a photo or video update, and … for the rest.
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
               <IconButton
                 label={t("common.more")}

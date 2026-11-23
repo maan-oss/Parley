@@ -15,7 +15,6 @@ import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { Avatar, Sheet, useLayer, useReduceMotion, type MenuItem } from "./ui";
-import { popSpring } from "./motion";
 
 // A group chat's call key: a phone that grows into Voice and Video (CallMorph). While a call is going on in the group, it
 // joins that call. The rest of a group's call choices (a voice chat, picking who to ring, a call link, a call for later)
@@ -174,26 +173,30 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
 // The idle call key of a group: a phone in its round button. A tap grows the button sideways into a pill of Voice, Video
 // and a close key, the keys popping in one after another; the pill's ends are the keys' own circles, so each key's press
 // fills its end exactly. A tap outside, or the close key, folds it back into the phone.
+// The pill's grow and fold: a smooth spring with only a breath of overshoot, so it glides open rather than bouncing.
+const GROW = { type: "spring", visualDuration: 0.32, bounce: 0.08 } as const;
+
 function CallMorph({ onVoice, onVideo }: { onVoice: () => void; onVideo: () => void }) {
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useLayer(open, () => setOpen(false), ref);
-  const key = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.9]";
+  // The same keys as a one-to-one chat's pill: a press fills the key's own circle, at the pill's ends exactly.
+  const key = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
   const pop = (i: number) =>
     reduce
       ? {}
       : {
-          initial: { opacity: 0, transform: "scale(0.5)" },
+          initial: { opacity: 0, transform: "scale(0.82)" },
           animate: { opacity: 1, transform: "scale(1)" },
-          transition: { ...popSpring, delay: 0.04 + i * 0.035 },
+          transition: { ...GROW, delay: 0.03 + i * 0.025 },
         };
   return (
     <motion.div
       ref={ref}
       layout
-      transition={reduce ? { duration: 0 } : popSpring}
+      transition={reduce ? { duration: 0 } : GROW}
       // The radius is given to motion so the corners stay round while the pill stretches.
       style={{ borderRadius: 20 }}
       className="relative flex h-10 shrink-0 items-center overflow-hidden bg-foreground/[0.065]"
@@ -220,11 +223,11 @@ function CallMorph({ onVoice, onVideo }: { onVoice: () => void; onVideo: () => v
             aria-expanded={false}
             title={t("calls.start.call")}
             onClick={() => setOpen(true)}
-            className={cn(key, "hover:bg-foreground/[0.04]")}
-            initial={reduce ? false : { opacity: 0, transform: "scale(0.7)" }}
+            className={key}
+            initial={reduce ? false : { opacity: 0, transform: "scale(0.82)" }}
             animate={{ opacity: 1, transform: "scale(1)" }}
             exit={{ opacity: 0, transition: { duration: 0.08 } }}
-            transition={reduce ? { duration: 0 } : popSpring}
+            transition={reduce ? { duration: 0 } : GROW}
           >
             <Phone size={19} strokeWidth={1.8} aria-hidden />
           </motion.button>
