@@ -46,7 +46,7 @@ const ACTION_ROW = "group flex w-full items-center gap-3.5 px-4 py-2.5 text-star
 function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIcon; title: string; subtitle?: string; href?: string; onClick?: () => void }) {
   const body = (
     <>
-      <span aria-hidden className="glass-strong grid size-[46px] shrink-0 place-items-center rounded-full text-foreground transition-[background-color,box-shadow] duration-200 group-hover:bg-foreground/[0.05]">
+      <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full bg-foreground/[0.065] text-foreground transition-[background-color] duration-200 group-hover:bg-foreground/[0.1]">
         <Icon size={20} strokeWidth={1.9} />
       </span>
       <span className="min-w-0 flex-1">

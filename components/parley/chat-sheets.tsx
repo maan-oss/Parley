@@ -34,7 +34,7 @@ import { sendFeedback, sendReportReason, type ReportReason } from "./feedback";
 import { clearChatWithDissolve } from "./clear-chat";
 import { useApp } from "./provider";
 import { partnerIn, type Choice, type ReportThen } from "./chat-controls";
-import { Avatar, Button, CharCount, Kbd, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, Tick } from "./ui";
+import { Avatar, Button, CharCount, Kbd, RadioMark, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, Tick } from "./ui";
 import { useI18n } from "./i18n";
 import type { Key, Lang, Translate, Vars } from "@/lib/i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
@@ -96,14 +96,8 @@ export function MuteSheet({ chat, onClose }: { chat: Chat | null; onClose: () =>
                     <span className="block text-[15.5px] font-medium">{o.label}</span>
                     {o.hint && <span suppressHydrationWarning className="block text-[13px] text-muted-foreground">{o.hint}</span>}
                   </span>
-                  {/* One tick, which travels to the choice picked. */}
-                  <span className="relative grid size-6 shrink-0 place-items-center">
-                    {on && (
-                      <motion.span layoutId={`mute-tick-${chat?.id ?? ""}`} transition={spring} className="metal absolute inset-0 grid place-items-center rounded-full">
-                        <Check size={14} strokeWidth={2.6} />
-                      </motion.span>
-                    )}
-                  </span>
+                  {/* One tick, which travels to the choice picked, over a ring on every choice. */}
+                  <RadioMark on={on} group={`mute-${chat?.id ?? ""}`} />
                 </button>
               </li>
             );

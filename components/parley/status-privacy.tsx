@@ -107,12 +107,12 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
               onClick={() => choose(o.value)}
               className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
             >
-              <RadioMark on={on} group={idBase} />
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{o.label}</span>
                 {o.sub && <span id={`${idBase}-${o.value}`} className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
               </span>
               {o.picks && <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />}
+              <RadioMark on={on} group={idBase} />
             </button>
           );
         })}

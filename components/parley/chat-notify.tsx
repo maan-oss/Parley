@@ -1,7 +1,7 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { BellOff, Play, VibrateOff } from "lucide-react";
+import { useId, useSyncExternalStore } from "react";
+import { VibrateOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { VIBRATION_PATTERNS, chatTone } from "@/lib/chat-sound";
 import { vibrate } from "@/lib/haptics";
@@ -10,7 +10,7 @@ import type { Chat, Settings, ToneName, VibrateChoice } from "@/lib/types";
 import { TONES, previewTone } from "./tones";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Sheet } from "./ui";
+import { RadioMark, Sheet } from "./ui";
 
 // A chat's own notifications (Chat info → Notifications): the tone its messages play, Silent, and a vibration of its own. Kept with
 // the person's copy of the chat, so it follows them to their other devices. While Parley is open the tone plays here
@@ -54,13 +54,21 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
   const { t } = useI18n();
   const canVibrate = useCanVibrate();
   const set = (patch: { tone?: NonNullable<Chat["tone"]>; vibrate?: VibrateChoice }) => act({ type: "chat", chatId: chat.id, patch });
-  // The tone choices: the app's default (Settings → Notifications), each tone, and Silent.
+  // The tone choices: the app's default (Settings → Notifications), each tone, and Silent. While the app's tone is the one
+  // itself called Default, the first row is that tone ("Default", with its own line under it) and it isn't listed twice,
+  // rather than reading "Default (Default)".
+  const appTone = state.settings.tone;
+  const plainDefault = appTone === "glass";
+  const appHint = TONES.find((x) => x.id === appTone)?.hint;
   const choices: { value: NonNullable<Chat["tone"]>; label: string; hint?: string; tone?: ToneName }[] = [
-    { value: "default", label: t("info.notify.default", { name: toneName(state.settings.tone, t) }), tone: state.settings.tone },
+    plainDefault
+      ? { value: "default", label: toneName(appTone, t), hint: appHint ? t(appHint) : undefined, tone: appTone }
+      : { value: "default", label: t("info.notify.default", { name: toneName(appTone, t) }), tone: appTone },
     // Silent is listed once, below, with the chat's own wording (TONES has a Silent entry for the app's sound list too).
-    ...TONES.filter((x) => x.id !== "silent").map((x) => ({ value: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
+    ...TONES.filter((x) => x.id !== "silent" && !(plainDefault && x.id === "glass")).map((x) => ({ value: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
     { value: "silent", label: t("info.notify.silent") },
   ];
+  const marks = useId();
   const current = chatTone(chat);
   const row = "focus-inset flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
   return (
@@ -84,23 +92,12 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
                     }}
                     className={row}
                   >
-                    <Dot on={on} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15.5px] font-medium">{c.label}</span>
                       {c.hint && <span className="block truncate text-[12.5px] text-muted-foreground">{c.hint}</span>}
                     </span>
-                    {c.value === "silent" && <BellOff size={17} aria-hidden className="shrink-0 text-muted-foreground" />}
+                    <RadioMark on={on} group={marks} />
                   </button>
-                  {c.tone && (
-                    <button
-                      type="button"
-                      onClick={() => void previewTone(c.tone!)}
-                      aria-label={t("info.notify.play", { name: c.label })}
-                      className="hit-area relative me-2.5 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground"
-                    >
-                      <Play size={15} className="fill-current" aria-hidden />
-                    </button>
-                  )}
                 </li>
               );
             })}
@@ -141,10 +138,3 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
   );
 }
 
-function Dot({ on }: { on: boolean }) {
-  return (
-    <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", on ? "border-foreground bg-foreground" : "border-foreground/30")}>
-      {on && <span className="size-2 rounded-full bg-background" />}
-    </span>
-  );
-}

@@ -51,7 +51,7 @@ export type EmptyArtVariant =
   | "offline";
 
 // The set the pictures belong to: a new set gets a new number, so no browser or cache keeps showing an old picture.
-const ART_SET = 3;
+const ART_SET = 4;
 
 const PICTURES: Record<EmptyArtVariant, string> = {
   chats: `/empty/chats.webp?v=${ART_SET}`,

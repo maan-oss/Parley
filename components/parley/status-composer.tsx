@@ -313,12 +313,12 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
                     onClick={() => pick(o)}
                     className="focus-inset flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start active:bg-foreground/[0.07]"
                   >
-                    <RadioMark on={on} group={radios} fill={o.value === "close" ? "bg-(--close) text-(--close-ink)" : "metal"} />
                     {o.value === "close" ? <CloseMark size={26} /> : <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Lock size={13} strokeWidth={2} /></span>}
                     <span className="min-w-0 flex-1">
                       <span className="block text-[15.5px] font-medium">{o.label}</span>
                       {o.sub && <span className="mt-0.5 block truncate text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
                     </span>
+                    <RadioMark on={on} group={radios} fill={o.value === "close" ? "bg-(--close) text-(--close-ink)" : "metal"} className={o.onEdit && o.edit ? "" : "me-4"} />
                   </button>
                   {o.onEdit && o.edit ? (
                     <button type="button" onClick={o.onEdit} className="hit-area relative me-2 h-9 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07]">

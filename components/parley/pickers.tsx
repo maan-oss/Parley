@@ -14,7 +14,7 @@ import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { findPeople } from "@/app/actions";
 import { useApp } from "./provider";
-import { Avatar, Button, ForwardedManyIcon, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
+import { Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
 
 import { nameList } from "./activity";
 import { useFileInput } from "./file-input";
@@ -1336,13 +1336,7 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
                 className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04]"
               >
                 <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium">{o.label}</span>
-                <span aria-hidden className="relative grid size-6 shrink-0 place-items-center">
-                  {on && (
-                    <motion.span layoutId={`disappearing-tick-${chat.id}`} transition={spring} className="metal absolute inset-0 grid place-items-center rounded-full">
-                      <Check size={14} strokeWidth={2.6} />
-                    </motion.span>
-                  )}
-                </span>
+                <RadioMark on={on} group={`disappearing-${chat.id}`} />
               </button>
             );
           })}

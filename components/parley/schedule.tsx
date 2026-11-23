@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Moon, PenLine, Phone, Sunrise, Trash2, Users, Wifi, type LucideIcon } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -15,7 +15,7 @@ import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet, Tick } from "./ui";
+import { Avatar, Button, IconButton, RadioMark, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet, Tick } from "./ui";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 
@@ -226,6 +226,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
   const people = useMemo(() => orderedPeople(state), [state]);
   const [userId, setUserId] = useState<Id>(initial?.userId ?? presetUserId ?? people[0]?.id ?? "");
   const [choosing, setChoosing] = useState(false);
+  const whenMarks = useId();
   const [media, setMedia] = useState<CallMedia>(initial?.media ?? "voice");
   const [note, setNote] = useState(initial?.note ?? "");
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
@@ -364,14 +365,14 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
               <span className="shrink-0 text-[13.5px] text-muted-foreground tabular-nums" suppressHydrationWarning>
                 {q.key === "tomorrow" ? format.clock(q.at) : scheduleTime(t, locale, format.clock, q.at, opened)}
               </span>
-              <Mark on={on} />
+              <RadioMark on={on} group={whenMarks} />
             </button>
           );
         })}
         <button type="button" role="radio" aria-checked={custom} onClick={() => setCustom(true)} className={row}>
           <CalendarClock size={17} strokeWidth={1.8} aria-hidden className={icon} />
           <span className="min-w-0 flex-1 truncate">{t("calls.callback.custom")}</span>
-          <Mark on={custom} />
+          <RadioMark on={custom} group={whenMarks} />
         </button>
         <AnimatePresence initial={false}>
           {custom && (
@@ -421,14 +422,6 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
   );
 }
 
-// A choice's mark: a round metal tick when picked, an empty ring when not, as every pick in Parley is marked.
-function Mark({ on }: { on: boolean }) {
-  return (
-    <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
-      <Tick on={on} size={13} strokeWidth={2.6} />
-    </span>
-  );
-}
 
 // The time a quick choice lands on: the clock alone today, "Tomorrow, 9:00 am" after.
 function scheduleTime(t: Translate, locale: string, clock: (at: number) => string, at: number, now: number) {
