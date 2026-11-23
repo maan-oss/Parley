@@ -563,13 +563,14 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const chatItems = (chat: Chat): MenuItem[] => {
     const a = actionsFor(chat);
     const fav = isFavorite(state, chat);
+    // Pin, Mute and read-or-not, the three used most, as small tiles across the top; the rest in a short list under them.
     return [
-      { key: "shortcut", label: state.shortcuts.includes(chat.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: MENU.shortcut, onSelect: () => toggleShortcut(chat.id) },
+      { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? MENU.unpin : MENU.pin, strip: true, onSelect: a.pin },
+      { key: "mute", label: isMuted(chat) ? t("chats.select.unmute") : t("chats.select.mute"), icon: isMuted(chat) ? MENU.unmute : MENU.mute, strip: true, onSelect: a.mute },
+      { key: "read", label: chat.unread ? t("chats.swipe.read") : t("chats.swipe.unread"), icon: chat.unread ? MENU.read : MENU.unread, strip: true, onSelect: a.read },
       ...(canFavorite(state, chat) ? [{ key: "favorite", label: fav ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: fav ? MENU.unfavorite : MENU.favorite, onSelect: () => toggleFavorite(chat) }] : []),
-      { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? MENU.unpin : MENU.pin, onSelect: a.pin },
-      { key: "mute", label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"), icon: isMuted(chat) ? MENU.unmute : MENU.mute, onSelect: a.mute },
-      { key: "read", label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"), icon: chat.unread ? MENU.read : MENU.unread, onSelect: a.read },
       ...(chat.locked || chat.exited ? [] : [{ key: "folder", label: t("chats.folders.addTo"), icon: MENU.folder, onSelect: () => setFolderFor(chat.id) }]),
+      { key: "shortcut", label: state.shortcuts.includes(chat.id) ? t("chats.shortcut.remove") : t("chats.shortcut.add"), icon: MENU.shortcut, onSelect: () => toggleShortcut(chat.id) },
       ...(business && !chat.locked && !chat.exited ? [{ key: "labels", label: t("chats.labels.menu"), icon: MENU.labels, onSelect: () => setLabelFor(chat.id) }] : []),
       ...(chat.locked ? [] : [{ key: "archive", label: chat.archived ? t("chats.row.unarchive") : t("chats.row.archive"), icon: chat.archived ? MENU.unarchive : MENU.archive, divider: true, onSelect: a.archive }]),
       { key: "delete", label: t("chats.row.delete"), icon: MENU.delete, danger: true, onSelect: a.remove },

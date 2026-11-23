@@ -1173,7 +1173,8 @@ export function LockChip({ label, title, text, inline = false }: { label: string
         aria-label={label}
         title={label}
         onClick={() => setOpen(true)}
-        className={cn("glass-strong grid size-9 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.92]", !inline && "absolute end-3 top-3 z-10")}
+        // In a title bar it is one of the bar's round buttons; over a card or a photo it keeps its glass, to stand off it.
+        className={cn("grid shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-150 active:scale-[0.92]", inline ? "bar-button size-10" : "glass-strong absolute end-3 top-3 z-10 size-9")}
       >
         <Lock size={15} strokeWidth={2.1} aria-hidden />
       </button>

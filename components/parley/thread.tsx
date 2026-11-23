@@ -1058,7 +1058,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
     if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
-    return items;
+    // Laid out short, as the chat's … menu is: Reply, Copy, Forward and Star as small tiles across the top; what this
+    // message alone offers (reply privately, react, translate, edit) under them; the rest folded into More; Delete last.
+    const STRIP = ["reply", "copy", "forward", "star"];
+    const FOLD = new Set(["searchWeb", "saveFiles", "remind", "favouriteSticker", "favouriteGif", "pin", "select", "minfo"]);
+    const tiles = items.filter((i) => STRIP.includes(i.key)).map((i) => ({ ...i, strip: true, divider: false }));
+    const folded = items.filter((i) => FOLD.has(i.key)).map((i) => ({ ...i, divider: false }));
+    const fold = folded.length > 1;
+    const main = items.filter((i) => !STRIP.includes(i.key) && i.key !== "delete" && (!fold || !FOLD.has(i.key))).map((i) => ({ ...i, divider: false }));
+    const del = items.filter((i) => i.key === "delete").map((i) => ({ ...i, divider: true }));
+    return [...tiles, ...main, ...(fold ? [{ key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: main.length > 0, children: folded }] : []), ...del];
   };
 
   // A tap on an emoji: the same one again takes your reaction back, another replaces it. It goes as your whole reaction after the

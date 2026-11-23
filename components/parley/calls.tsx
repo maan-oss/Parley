@@ -258,7 +258,8 @@ export function CallsScreen() {
             const outcome = c.result === "declined" ? t("calls.log.declined") : c.result === "missed" ? (c.direction === "in" ? t("calls.log.missed") : t("calls.log.noAnswer")) : null;
             const reminder = !grp && now ? state.callbacks.find((r) => r.callId === c.id && r.at > now) : undefined;
             const facts = [
-              ...(c.voiceChat ? [t("group-call.voiceChat.title")] : grp ? [t("calls.log.groupCall")] : []),
+              // A group's picture and name already say it was the group's call; a voice chat is named, as it rang no one.
+              ...(c.voiceChat ? [t("group-call.voiceChat.title")] : []),
               c.direction === "in" ? t("calls.log.incoming") : t("calls.log.outgoing"),
               ...(outcome ? [outcome] : []),
               ...(c.duration ? [format.callDuration(c.duration)] : []),
@@ -287,11 +288,12 @@ export function CallsScreen() {
                         {who.name}
                         {ids.length > 1 && <span className="font-normal"> {t("calls.log.repeat", { count: format.number(ids.length) })}</span>}
                       </span>
-                      {/* The facts wrap onto a second line in a narrow column rather than lose one to "…". */}
-                      <span className="mt-0.5 flex items-start gap-1.5 text-[13px] leading-[18px] text-muted-foreground">
-                        <Arrow size={14} strokeWidth={2} className={cn("mt-[2px] shrink-0", !missedIn && "rtl:-scale-x-100", missedIn && "text-(--danger)")} aria-hidden />
-                        <span suppressHydrationWarning className="min-w-0">
-                          {[...facts, format.listTime(c.at)].join(" · ")}
+                      {/* One line, so every row is the same height: the facts give way first, the time always shows. */}
+                      <span className="mt-0.5 flex items-center gap-1.5 text-[13px] leading-[18px] text-muted-foreground">
+                        <Arrow size={14} strokeWidth={2} className={cn("shrink-0", !missedIn && "rtl:-scale-x-100", missedIn && "text-(--danger)")} aria-hidden />
+                        <span className="min-w-0 truncate">{facts.join(" · ")}</span>
+                        <span suppressHydrationWarning className="shrink-0">
+                          · {format.listTime(c.at)}
                         </span>
                       </span>
                       {/* A reminder to call back, set on this call. */}

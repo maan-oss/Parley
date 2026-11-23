@@ -278,7 +278,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     {
       key: "read",
       strip: true,
-      label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"),
+      label: chat.unread ? t("chats.swipe.read") : t("chats.swipe.unread"),
       icon: chat.unread ? Eye : EyeOff,
       onSelect: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),
     },
