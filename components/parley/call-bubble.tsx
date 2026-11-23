@@ -124,43 +124,62 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
   );
 }
 
-// A call in a group chat: a line in the middle, as WhatsApp's group call notices are, with the kind of call and how long
-// it lasted (or that this person missed it). Tapping it calls the group again.
+// A call in a group chat: a card in the middle, the width of a one-to-one chat's call bubble, so a run of calls stacks as
+// one even column rather than a ragged pile of pills (and doesn't read as a date). The kind of call over how long it went
+// on (or that this person missed it), the time at the end of the second line, as a one-to-one call bubble has them.
+// Tapping it calls the group again.
+const GROUP_CARD = "flex w-[236px] max-w-[85%] items-center gap-2.5 rounded-[18px] bg-(--bubble-in) px-2.5 py-2 text-start shadow-[inset_0_0_0_1px_rgb(31_29_26/0.05),0_1px_2px_rgb(31_29_26/0.07)]";
+
+function GroupCardBody({ icon: Icon, title, sub, at, danger }: { icon: typeof Phone; title: string; sub: string; at: number; danger?: boolean }) {
+  const { format } = useI18n();
+  return (
+    <>
+      <span className={cn("grid size-9 shrink-0 place-items-center rounded-full", danger ? "bg-(--danger)/12 text-(--danger)" : "bg-foreground/[0.06] text-muted-foreground")}>
+        <Icon size={18} strokeWidth={2} aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[14.5px] leading-tight font-semibold text-foreground">{title}</span>
+        <span className="flex items-baseline gap-2.5">
+          <span className="min-w-0 flex-1 truncate text-[12.5px] leading-tight text-muted-foreground">{sub}</span>
+          <span suppressHydrationWarning className="shrink-0 text-[11.5px] text-muted-foreground tabular-nums">
+            {format.clock(at)}
+          </span>
+        </span>
+      </span>
+    </>
+  );
+}
+
 export function GroupCallLine({ message, chatId }: { message: Message; chatId: Id }) {
-  const { t, format } = useI18n();
+  const { t } = useI18n();
   const router = useRouter();
   const group = useGroupView();
+  const desktop = useIsDesktop();
   const call = message.meta.callLog;
   if (!call) return null;
   // A voice chat that has ended: how long it went on, and how many joined. It rang no one, so nobody missed it.
   if (call.voiceChat) {
     return (
-      <div data-call-row className="my-2 flex justify-center px-3">
-        <p className="inline-flex max-w-full items-center gap-2 rounded-full bg-foreground/[0.05] px-3 py-1.5 text-[12.5px] text-muted-foreground">
-          <AudioLines size={14} strokeWidth={2.2} className="shrink-0" aria-hidden />
-          <span className="truncate font-medium text-foreground">{t("group-call.voiceChat.ended")}</span>
-          <span className="shrink-0">· {lengthOf(call.duration, t)}</span>
-          <span className="shrink-0">· {t("group-call.voiceChat.joined", { count: call.voiceChat.joined })}</span>
-          <span suppressHydrationWarning className="shrink-0 tabular-nums">· {format.clock(call.at)}</span>
-        </p>
+      <div data-call-row className="my-1.5 flex justify-center px-3">
+        <div className={GROUP_CARD}>
+          <GroupCardBody icon={AudioLines} title={t("group-call.voiceChat.ended")} sub={`${lengthOf(call.duration, t)} · ${t("group-call.voiceChat.joined", { count: call.voiceChat.joined })}`} at={call.at} />
+        </div>
       </div>
     );
   }
   const video = call.media === "video";
   const missed = call.direction === "in" && call.result !== "answered";
   const title = missed ? (video ? t("calls.bubble.groupMissedVideo") : t("calls.bubble.groupMissedVoice")) : video ? t("calls.bubble.groupVideo") : t("calls.bubble.groupVoice");
-  const Icon = video ? Video : missed ? PhoneMissed : Phone;
+  const sub = call.duration > 0 ? lengthOf(call.duration, t) : desktop ? t("calls.bubble.clickToCallBack") : t("calls.bubble.tapToCallBack");
   return (
-    <div data-call-row className="my-2 flex justify-center px-3">
+    <div data-call-row className="my-1.5 flex justify-center px-3">
       <button
         type="button"
         onClick={() => router.push(groupCallHref(chatId, call.media, group.live[chatId]))}
-        className="inline-flex max-w-full items-center gap-2 rounded-full bg-foreground/[0.05] px-3 py-1.5 text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08]"
+        aria-label={`${title}. ${sub}`}
+        className={cn(GROUP_CARD, "transition-[transform,background-color] duration-150 active:scale-[0.98]")}
       >
-        <Icon size={14} strokeWidth={2.2} className={cn("shrink-0", missed && "text-(--danger)")} aria-hidden />
-        <span className={cn("truncate font-medium", missed ? "text-(--danger)" : "text-foreground")}>{title}</span>
-        {call.duration > 0 && <span className="shrink-0">· {lengthOf(call.duration, t)}</span>}
-        <span suppressHydrationWarning className="shrink-0 tabular-nums">· {format.clock(call.at)}</span>
+        <GroupCardBody icon={missed ? (video ? VideoOff : PhoneMissed) : video ? Video : Phone} title={title} sub={sub} at={call.at} danger={missed} />
       </button>
     </div>
   );

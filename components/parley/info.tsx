@@ -462,7 +462,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
         <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
-        <IconButton label={t("common.more")} icon={Ellipsis} tone="glass" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+        <IconButton label={t("common.more")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
 
       {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
@@ -528,7 +528,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           {/* A spacer as wide as the edit button keeps the name in the middle. */}
           {canEditText && <span aria-hidden className="size-8 shrink-0" />}
           <h2 className="min-w-0 truncate text-[24px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{chat.name}</h2>
-          {canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="glass" size="sm" iconSize={14} className="text-muted-foreground" onClick={() => setEditText("name")} />}
+          {canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="bar" size="sm" iconSize={14} className="text-muted-foreground" onClick={() => setEditText("name")} />}
         </div>
         <p className="text-[14.5px] text-muted-foreground">
           {isGroup

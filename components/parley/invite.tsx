@@ -39,7 +39,7 @@ export function useMyLink(): string | null {
 // The apps a link is most often sent through, as their own marks (drawn here, small and flat, in their colours).
 function WhatsAppMark() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
       <path fill="#fff" d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" />
       <path fill="#25D366" d="M12 4.6a7.4 7.4 0 0 0-6.3 11.3l.2.3-.7 2.6 2.7-.7.3.2A7.4 7.4 0 1 0 12 4.6Zm4.3 10.4c-.2.5-1 1-1.5 1-.4.1-.9.1-1.4-.1a12 12 0 0 1-5.4-4.4c-.5-.7-.9-1.6-.9-2.4 0-.9.5-1.3.7-1.5.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .4.3l.6 1.4c.1.1.1.3 0 .4l-.2.4-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.4.7c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z" />
     </svg>
@@ -47,7 +47,7 @@ function WhatsAppMark() {
 }
 function InstagramMark() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill="none" stroke="#fff" strokeWidth="1.9">
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden fill="none" stroke="#fff" strokeWidth="1.9">
       <rect x="4" y="4" width="16" height="16" rx="5" />
       <circle cx="12" cy="12" r="3.6" />
       <circle cx="16.9" cy="7.1" r="0.6" fill="#fff" stroke="none" />
@@ -56,46 +56,46 @@ function InstagramMark() {
 }
 function TelegramMark() {
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden>
       <path fill="#fff" d="m5.2 11.6 11.6-4.5c.5-.2 1 .1.8 1l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.7-.6.1-.9Z" />
     </svg>
   );
 }
 
-type Target = { key: string; label: string; tile: string; mark: React.ReactNode; run: (text: string, url: string) => void };
+export type ShareTarget = { key: string; label: string; tile: string; mark: React.ReactNode; run: (text: string, url: string) => void };
 
-// The link itself, and a row of ways to send it. `text` is the message that goes with it.
-export function InvitePanel({ className, text: textOf }: { className?: string; text?: (url: string) => string }) {
+// The link, with Copy beside it, and six ways to send it, two rows of three on a phone (one row of six on a wider
+// screen): WhatsApp, Instagram, Telegram, Messages, Email, and the device's own share sheet where it has one (Copy the
+// whole message where it hasn't). `lead` puts one of Parley's own first (Send in a chat, for a call link), in place of
+// Instagram, so there are always six. `message` is what goes with the link.
+export function ShareLinkPanel({ url, message, lead, className }: { url: string | null; message: (url: string) => string; lead?: ShareTarget; className?: string }) {
   const { toast } = useApp();
   const { t } = useI18n();
-  const url = useMyLink();
   const [canShare] = useState(() => typeof navigator !== "undefined" && typeof navigator.share === "function");
-  const text = (u: string) => (textOf ? textOf(u) : t("settings.invite.text", { url: u }));
   const open = (href: string) => window.open(href, "_blank", "noopener,noreferrer");
   const copyThen = async (u: string, note: string) => {
     const ok = await copyToClipboard(u);
     toast(ok ? note : t("common.copyFailed"));
     return ok;
   };
-  const targets: Target[] = [
-    { key: "whatsapp", label: "WhatsApp", tile: "bg-[#25D366]", mark: <WhatsAppMark />, run: (m) => open(`https://wa.me/?text=${encodeURIComponent(m)}`) },
-    {
-      key: "instagram",
-      label: "Instagram",
-      tile: "bg-[linear-gradient(45deg,#f9a825,#e91e63_55%,#7b1fa2)]",
-      mark: <InstagramMark />,
-      // Instagram takes no message from a link: the message is copied, and its inbox opens to paste it in.
-      run: (m) => void copyThen(m, t("settings.invite.pasteHint")).then((ok) => ok && open("https://www.instagram.com/direct/inbox/")),
-    },
-    { key: "telegram", label: "Telegram", tile: "bg-[#2AABEE]", mark: <TelegramMark />, run: (m, u) => open(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(m.replace(u, "").trim())}`) },
-    { key: "sms", label: t("settings.invite.sms"), tile: "bg-[#34C759]", mark: <MessageSquareText size={21} strokeWidth={2} className="text-white" />, run: (m) => window.location.assign(`sms:?&body=${encodeURIComponent(m)}`) },
-    { key: "email", label: t("settings.invite.email"), tile: "bg-foreground", mark: <Mail size={21} strokeWidth={2} className="text-background" />, run: (m) => window.location.assign(`mailto:?body=${encodeURIComponent(m)}`) },
-    ...(canShare
-      ? [{ key: "more", label: t("common.more"), tile: "bg-foreground/[0.08]", mark: <Share2 size={20} strokeWidth={2} className="text-foreground" />, run: (m: string, u: string) => void navigator.share({ text: m.replace(u, "").trim(), url: u }).catch(() => {}) }]
-      : []),
-  ];
+  const whatsapp: ShareTarget = { key: "whatsapp", label: "WhatsApp", tile: "bg-[#25D366]", mark: <WhatsAppMark />, run: (m) => open(`https://wa.me/?text=${encodeURIComponent(m)}`) };
+  const instagram: ShareTarget = {
+    key: "instagram",
+    label: "Instagram",
+    tile: "bg-[linear-gradient(45deg,#f9a825,#e91e63_55%,#7b1fa2)]",
+    mark: <InstagramMark />,
+    // Instagram takes no message from a link: the message is copied, and its inbox opens to paste it in.
+    run: (m) => void copyThen(m, t("settings.invite.pasteHint")).then((ok) => ok && open("https://www.instagram.com/direct/inbox/")),
+  };
+  const telegram: ShareTarget = { key: "telegram", label: "Telegram", tile: "bg-[#2AABEE]", mark: <TelegramMark />, run: (m, u) => open(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(m.replace(u, "").trim())}`) };
+  const sms: ShareTarget = { key: "sms", label: t("settings.invite.sms"), tile: "bg-[#34C759]", mark: <MessageSquareText size={27} strokeWidth={2} className="text-white" />, run: (m) => window.location.assign(`sms:?&body=${encodeURIComponent(m)}`) };
+  const email: ShareTarget = { key: "email", label: t("settings.invite.email"), tile: "bg-foreground", mark: <Mail size={27} strokeWidth={2} className="text-background" />, run: (m) => window.location.assign(`mailto:?body=${encodeURIComponent(m)}`) };
+  const last: ShareTarget = canShare
+    ? { key: "more", label: t("common.more"), tile: "bg-foreground/[0.08]", mark: <Share2 size={25} strokeWidth={2} className="text-foreground" />, run: (m, u) => void navigator.share({ text: m.replace(u, "").trim(), url: u }).catch(() => {}) }
+    : { key: "copy", label: t("common.copy"), tile: "bg-foreground/[0.08]", mark: <Copy size={25} strokeWidth={2} className="text-foreground" />, run: (m) => void copyThen(m, t("settings.qr.copied")) };
+  const targets = lead ? [lead, whatsapp, telegram, sms, email, last] : [whatsapp, instagram, telegram, sms, email, last];
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div className={cn("flex flex-col gap-5", className)}>
       {/* The link, with Copy beside it. */}
       <div className="flex items-center gap-2 rounded-[18px] border border-foreground/[0.12] py-1.5 ps-4 pe-1.5">
         <span dir="ltr" className={cn("min-w-0 flex-1 truncate text-[15px] tabular-nums", url ? "text-foreground" : "text-muted-foreground")}>
@@ -111,23 +111,38 @@ export function InvitePanel({ className, text: textOf }: { className?: string; t
           {t("settings.qr.copyLink")}
         </button>
       </div>
-      {/* Where to send it: each opens that app with the message ready (or copies it, for Instagram). */}
+      {/* Where to send it: each opens that app with the message ready (or copies it, for Instagram). Under a pointer the
+          tile lifts a little; pressed, it sinks. */}
       <div className="grid grid-cols-3 gap-x-2 gap-y-4 sm:grid-cols-6">
         {targets.map((x) => (
           <button
             key={x.key}
             type="button"
             disabled={!url}
-            onClick={() => url && x.run(text(url), url)}
-            className="group flex min-w-0 flex-col items-center gap-1.5 disabled:opacity-40"
+            onClick={() => url && x.run(message(url), url)}
+            className="group flex min-w-0 flex-col items-center gap-2 outline-none disabled:opacity-40"
           >
-            <span className={cn("grid size-[52px] place-items-center rounded-[16px] transition-transform duration-150 group-hover:scale-[1.04] group-active:scale-[0.94]", x.tile)}>{x.mark}</span>
-            <span className="w-full truncate text-center text-[12.5px] font-medium">{x.label}</span>
+            <span
+              className={cn(
+                "grid size-[62px] place-items-center rounded-[19px] shadow-[0_1px_2px_rgb(0_0_0/0.08)] transition-[transform,box-shadow] duration-200 ease-out group-focus-visible:ring-2 group-focus-visible:ring-foreground/30 group-active:scale-[0.92] [@media(hover:hover)]:group-hover:-translate-y-0.5 [@media(hover:hover)]:group-hover:shadow-[0_10px_18px_-10px_rgb(0_0_0/0.45)]",
+                x.tile,
+              )}
+            >
+              {x.mark}
+            </span>
+            <span className="w-full truncate text-center text-[13px] font-medium">{x.label}</span>
           </button>
         ))}
       </div>
     </div>
   );
+}
+
+// Your own link (/add/<token>), and the ways to send it. `text` is the message that goes with it.
+export function InvitePanel({ className, text: textOf }: { className?: string; text?: (url: string) => string }) {
+  const { t } = useI18n();
+  const url = useMyLink();
+  return <ShareLinkPanel url={url} className={className} message={(u) => (textOf ? textOf(u) : t("settings.invite.text", { url: u }))} />;
 }
 
 // The same, as a sheet: from the new chat screen, and for someone in an imported chat who isn't on Parley yet.

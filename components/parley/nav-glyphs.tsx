@@ -99,3 +99,15 @@ export function CommunitiesGlyph({ size = 22 }: GlyphProps) {
 export function CommunitiesGlyphSolid({ size = 22 }: { size?: number | string }) {
   return <CommunitiesArt size={size} stroke={2.2} />;
 }
+
+// Message requests: a note in a speech bubble come down into an in-tray, waiting to be let in. The same weight and round
+// ends as Communities and Channels beside it on the Chats shelf.
+export function RequestsGlyph({ size = 22, strokeWidth = 1.6 }: GlyphProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={strokeWidth} {...SHARED}>
+      <path d="M2.8 14h4.3l1.5 2.4h6.8l1.5-2.4h4.3" />
+      <path d="M2.8 14v4.2a2 2 0 0 0 2 2h14.4a2 2 0 0 0 2-2V14" />
+      <path d="M9 3.2h6a2.2 2.2 0 0 1 2.2 2.2v2.7a2.2 2.2 0 0 1-2.2 2.2h-2.4l-2.4 1.9v-1.9H9a2.2 2.2 0 0 1-2.2-2.2V5.4A2.2 2.2 0 0 1 9 3.2z" />
+    </svg>
+  );
+}

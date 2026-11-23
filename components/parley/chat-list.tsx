@@ -14,7 +14,7 @@ import { motionReduced } from "./spring-css";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
-import { ChannelsGlyph, CommunitiesGlyph, type Glyph } from "./nav-glyphs";
+import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
 import type { strangerWarning } from "@/lib/scam";
 import type { copiedName } from "@/lib/identity-guard";
@@ -325,7 +325,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   );
   const shortcuts: { key: string; icon: Glyph | LucideIcon; label: string; short?: string; ariaLabel?: string; onClick: () => void; badge?: ReactNode; urgent?: boolean }[] = [
     ...(showRequestsRow
-      ? [{ key: "requests", icon: MessageCircleQuestion, label: t("chats.requests.title"), short: t("meet.people.requests"), ariaLabel: t("chats.requests.row", { count: requests.length }), onClick: () => setListView("requests"), urgent: true, badge: <span data-requests-count className="contents">{count(requests.length, true)}</span> }]
+      ? [{ key: "requests", icon: RequestsGlyph, label: t("chats.requests.title"), short: t("meet.people.requests"), ariaLabel: t("chats.requests.row", { count: requests.length }), onClick: () => setListView("requests"), urgent: true, badge: <span data-requests-count className="contents">{count(requests.length, true)}</span> }]
       : []),
     ...(showLockedRow
       ? [{ key: "locked", icon: Lock, label: t("chats.locked"), ariaLabel: lockedUnread ? t("chats.lockedNew") : t("chats.locked"), onClick: () => (lockedOpen ? setListView("locked") : openLocked.ask()), urgent: lockedUnread, badge: lockedUnread ? <span className="size-2.5 shrink-0 rounded-full bg-(--fresh)" aria-hidden /> : undefined }]
@@ -606,7 +606,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     <IconButton
       label={t("common.more")}
       icon={Ellipsis}
-      tone="glass"
+      tone="bar"
       tip="bottom"
       aria-haspopup="menu"
       onClick={(e) => {
@@ -714,7 +714,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
           trailing={
             <>
               {moreButton}
-              <IconButton label={t("chats.newChat")} icon={SquarePen} size="md" tone="glass" tip="bottom" onClick={() => router.push("/new/chat")} />
+              <IconButton label={t("chats.newChat")} icon={SquarePen} size="md" tone="bar" tip="bottom" onClick={() => router.push("/new/chat")} />
             </>
           }
         />
@@ -727,7 +727,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
             <IconButton
               label={t("chats.lockAgain")}
               icon={Lock}
-              tone="glass"
+              tone="bar"
               onClick={() => {
                 setLockedOpen(false);
                 setListView("chats");
@@ -842,7 +842,8 @@ export function ChatList({ className, selectedId }: { className?: string; select
                             : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
                         )}
                       >
-                        <span className={cn("grid size-8 shrink-0 place-items-center rounded-[11px]", s.urgent ? "metal" : "bg-foreground/[0.06] text-foreground/75")}>
+                        {/* Every tile's icon sits on the same soft square; what needs you is told by its count, not a black chip. */}
+                        <span className="grid size-8 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.06] text-foreground/75">
                           <s.icon size={18} strokeWidth={1.8} />
                         </span>
                         {/* A long name takes a second line rather than losing its end; a word is only broken where it could never fit. */}

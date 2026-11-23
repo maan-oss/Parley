@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AlarmClock, CalendarClock, CalendarDays, Clock3, Copy, Download, ExternalLink, Link2, Link2Off, Phone, Share2, ShieldCheck } from "lucide-react";
+import { AlarmClock, CalendarClock, CalendarDays, Clock3, Download, ExternalLink, Link2, Link2Off, Phone, ShieldCheck } from "lucide-react";
 import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -16,11 +16,12 @@ import { newCallLink, revokeCallLink, setLinkApproval } from "@/app/actions";
 import { Tilt } from "@/components/marketing/motion-kit";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Button, Group, Reveal, Row, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
+import { Button, Reveal, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
 import { ForwardSheet } from "./pickers";
+import { ShareLinkPanel } from "./invite";
 import { DateTimeCard } from "./schedule";
 import { reminderWhen, useLinkReminder, useReminderFor } from "./reminders";
-import { copyText, linkUrl, rememberLink, shareLink, useCanShare, useKnownLink } from "./call-link-store";
+import { linkUrl, rememberLink, useKnownLink } from "./call-link-store";
 
 // How many people a call holds: PARLEY_CALL_MAX on the server, which the state carries (lib/server/sfu.ts).
 export const maxIn = (state: { callMax?: number }) => state.callMax ?? 16;
@@ -247,11 +248,8 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
 
   return (
     <div className="flex min-h-full flex-col">
-      <div className="flex flex-col gap-4 px-5 pt-2 pb-4">
-        <div className="flex items-center gap-4">
-          <LinkMark media={media} size={56} />
-          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("calls.link.explainChoose", { count: maxIn(state) })}</p>
-        </div>
+      {/* No paragraph over it: the title says what it makes, and each card says what it sets. */}
+      <div className="flex flex-col gap-3 px-5 pt-1 pb-4">
         <Segmented
           id="call-link-media"
           label={t("calls.callType")}
@@ -345,10 +343,9 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
 function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }) {
   const { state, toast, send } = useApp();
   const group = useGroupView();
-  const { t, format, lang, errorText } = useI18n();
+  const { t, format, errorText } = useI18n();
   const router = useRouter();
   const url = useKnownLink(info.id);
-  const canShare = useCanShare();
   const tick = useNow(15_000);
   const now = tick ?? info.expiresAt - 1;
   const status = linkStatus(info, now);
@@ -368,10 +365,6 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
     }
   };
 
-  const copy = async () => {
-    if (!url) return;
-    toast((await copyText(url)) ? t("calls.link.copied") : t("calls.link.copyFailedSelect"));
-  };
   const revoke = () =>
     setConfirm({
       title: t("calls.link.revokeTitle"),
@@ -405,34 +398,31 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
 
       {status === "open" && info.startsAt && <ScheduledCard info={info as LinkFacts & { startsAt: number }} url={url} />}
 
-      {status === "open" &&
-        (url ? (
-          <div className="glass rounded-[18px] px-4 py-3">
-            <p className="text-[12px] font-medium text-muted-foreground">{t("calls.link.field")}</p>
-            <p data-call-link={url} dir="ltr" className="mt-0.5 text-[14.5px] leading-snug break-all select-all">
-              {url}
-            </p>
-          </div>
-        ) : (
-          <p className="glass rounded-[18px] px-4 py-3 text-[13.5px] leading-relaxed text-muted-foreground">
-            {mine ? t("calls.link.madeElsewhere") : t("calls.link.askAgain")}
-          </p>
-        ))}
+      {status === "open" && !url && (
+        <p className="glass rounded-[18px] px-4 py-3 text-[13.5px] leading-relaxed text-muted-foreground">
+          {mine ? t("calls.link.madeElsewhere") : t("calls.link.askAgain")}
+        </p>
+      )}
 
+      {/* The link and the six ways to send it, as Invite has them, with sending it in a Parley chat first. */}
       {status === "open" && url && (
         <Reveal>
-          <Group className="mb-0">
-            <Row icon={Send} title={t("calls.link.sendInChat")} chevron={false} onClick={() => setPicking(true)} />
-            <Row icon={Copy} title={t("calls.link.copy")} chevron={false} onClick={() => void copy()} />
-            {canShare && <Row icon={Share2} title={t("calls.link.share")} chevron={false} onClick={() => void shareLink(url, info.media, lang)} />}
-          </Group>
+          <ShareLinkPanel
+            url={url}
+            message={(u) => t(info.media === "video" ? "calls.link.messageVideo" : "calls.link.messageVoice", { url: u })}
+            lead={{ key: "chat", label: t("calls.link.sendInChat"), tile: "metal", mark: <Send size={26} />, run: () => setPicking(true) }}
+          />
         </Reveal>
       )}
 
       {status === "open" && mine && (
-        <Group className="mb-0">
-          <Row icon={ShieldCheck} title={t("calls.approval.title")} chevron={false} trailing={<Switch checked={approvalOn} onChange={(v) => void changeApproval(v)} label={t("calls.approval.title")} />} />
-        </Group>
+        <div className="glass flex items-center justify-between gap-3 rounded-[22px] px-4 py-3">
+          <span className="flex min-w-0 items-center gap-2 text-[15px]">
+            <ShieldCheck size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="truncate">{t("calls.approval.title")}</span>
+          </span>
+          <Switch checked={approvalOn} onChange={(v) => void changeApproval(v)} label={t("calls.approval.title")} />
+        </div>
       )}
 
       {status === "open" && !inThis && (

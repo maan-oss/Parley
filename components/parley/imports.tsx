@@ -365,7 +365,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
         </div>
         {chat && (
           <IconButton
-            tone="glass"
+            tone="bar"
             icon={MoreHorizontal}
             label={t("common.more")}
             onClick={(e) => {

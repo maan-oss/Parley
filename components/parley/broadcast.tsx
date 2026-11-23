@@ -493,7 +493,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
         <IconButton
           label={t("thread.moreOptions")}
           icon={Ellipsis}
-          tone="glass"
+          tone="bar"
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
             setMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });

@@ -2277,3 +2277,50 @@ html[data-reduce-motion="true"] [data-tab-on] .connect-hand {
   display: block;
   height: env(safe-area-inset-bottom);
 }
+
+/* The splash's loading bar (components/parley/boot-shell.tsx): a slim track with a short ink stroke running across it,
+   easing in and out at each end, as a native app's launch bar does. It comes in after a beat, so a quick open never
+   shows it. */
+.boot-bar {
+  position: relative;
+  display: block;
+  width: 104px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+  animation: enter-rise 420ms var(--ease-out) 600ms both;
+}
+.boot-bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 38%;
+  border-radius: inherit;
+  background: color-mix(in oklab, var(--foreground) 62%, transparent);
+  animation: boot-run 1.25s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes boot-run {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(270%);
+  }
+}
+
+/* The round button of a title bar (IconButton tone="bar"): a soft filled circle, no outline and no shadow, so a row of
+   them reads as one set on every page. It darkens a touch under a pointer and while pressed. */
+@utility bar-button {
+  background-color: color-mix(in oklab, var(--foreground) 6.5%, transparent);
+  color: var(--foreground);
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    }
+  }
+  &:active {
+    background-color: color-mix(in oklab, var(--foreground) 13%, transparent);
+  }
+}

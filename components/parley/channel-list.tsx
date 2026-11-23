@@ -183,10 +183,10 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
       <header className={cn(SUB_HEADER, "md:hidden")}>
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className={SUB_TITLE}>{t("channels.title")}</h1>
-        {!off && !bare && <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />}
+        {!off && !bare && <IconButton label={t("channels.create")} icon={Plus} tone="bar" onClick={openCreate} />}
       </header>
       {/* A computer's title row has the + as Communities' does, rather than a wide button over the list. */}
-      <PageTitle title={t("channels.title")} className="hidden md:flex" trailing={!off ? <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} /> : undefined} />
+      <PageTitle title={t("channels.title")} className="hidden md:flex" trailing={!off ? <IconButton label={t("channels.create")} icon={Plus} tone="bar" onClick={openCreate} /> : undefined} />
       {off ? (
         <FamilyOff icon={Megaphone} title={t("settings.family.channelsOff.title")} text={t("settings.family.channelsOff.text", { name: firstName(sup.parent.name) })} />
       ) : (
@@ -281,7 +281,7 @@ export function ChannelsShelf() {
         <h2 id="updates-channels" className="flex-1 text-[19px] font-bold tracking-[-0.015em]">
           {t("channels.title")}
         </h2>
-        <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />
+        <IconButton label={t("channels.create")} icon={Plus} tone="bar" onClick={openCreate} />
       </div>
       {/* Read in after the page is up, so it settles in softly rather than appearing all at once. */}
       {overview && (

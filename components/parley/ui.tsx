@@ -591,7 +591,8 @@ export function Ticks({ ticks, className }: { ticks: Ticks; className?: string }
 type IconButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   label: string;
   icon: LucideIcon;
-  tone?: "glass" | "ghost" | "metal";
+  // bar: the round button of a title bar (…, +, a call key): a soft filled circle with no outline, the same on every page.
+  tone?: "glass" | "ghost" | "metal" | "bar";
   size?: "sm" | "md" | "lg";
   iconSize?: number;
   // Flip the icon in right-to-left languages: back arrows, chevrons, send. Not for icons that mean the same
@@ -624,6 +625,7 @@ export function IconButton({ label, icon: Icon, tone = "glass", size = "md", ico
         tone === "glass" && "glass text-foreground hover:bg-foreground/[0.06]",
         tone === "ghost" && "text-foreground hover:bg-foreground/[0.07]",
         tone === "metal" && "metal metal-hover",
+        tone === "bar" && "bar-button",
         className,
       )}
       {...withTip(rest, bubble.props)}

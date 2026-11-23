@@ -2,9 +2,9 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BellRing, CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Phone, Trash2, Wifi } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Moon, PenLine, Phone, Sunrise, Trash2, Users, Wifi, type LucideIcon } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -12,24 +12,16 @@ import { isWhenOnline, WHEN_ONLINE } from "@/lib/when-online";
 import { REPEATS, type Repeat } from "@/lib/repeat";
 import { playAppSound } from "./tones";
 import type { Translate } from "@/lib/i18n";
-import type { CallMedia, Id, ScheduledCall, State, User } from "@/lib/types";
+import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet } from "./ui";
+import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet, Tick } from "./ui";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 
 const MIN = 60_000;
 const DAY = 86_400_000;
 const SLOT = 30 * MIN;
-const DAYS_AHEAD = 14;
-const FIRST_SLOT = 7 * 60; // 07:00
-const LAST_SLOT = 23 * 60 + 30; // 23:30
-// Every half hour from the first time to the last, in minutes after midnight.
-const SLOTS: number[] = [];
-for (let m = FIRST_SLOT; m <= LAST_SLOT; m += 30) SLOTS.push(m);
-// The reminder comes this many minutes before (the check in provider.tsx and lib/server/scheduler.ts).
-const REMIND_MINUTES = 5;
 
 // The date pieces the tickets and the day picker show, in the person's locale: "Thu 16 Oct", "Thu", "16".
 const dateFormats = new Map<string, { dayTime: Intl.DateTimeFormat; weekday: Intl.DateTimeFormat; dayOfMonth: Intl.DateTimeFormat }>();
@@ -167,27 +159,41 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
   );
 }
 
-/** Bottom sheet to book a call, or edit or cancel an existing one. */
-// A new call opens on the first free time at least an hour away: today if one is left, otherwise from nine
-// tomorrow, and never on a time that already has a call booked near it.
-function openingSlot(initial: ScheduledCall | null | undefined, days: Date[], scheduled: State["scheduled"], now0: number): { day: number; minutes: number } {
-  if (initial) {
-    const day = Math.max(0, Math.round((startOfDay(initial.at).getTime() - days[0].getTime()) / DAY));
-    return { day: Math.min(day, DAYS_AHEAD - 1), minutes: new Date(initial.at).getHours() * 60 + new Date(initial.at).getMinutes() };
-  }
-  const taken = (stamp: number) => scheduled.some((x) => Math.abs(x.at - stamp) < SLOT);
-  const from = defaultSlot(now0);
-  for (let day = 0; day < DAYS_AHEAD; day++) {
-    const first = day === 0 ? from : 9 * 60;
-    const free = [...SLOTS.filter((m) => m >= first), ...SLOTS.filter((m) => m < first)].find((m) => {
-      const stamp = slotStamp(days[day], m);
-      return stamp > now0 + 30 * MIN && !taken(stamp);
-    });
-    if (free !== undefined) return { day, minutes: free };
-  }
-  return { day: 1, minutes: 9 * 60 };
+// The quick times a call can be booked for, as the reminder on a missed call offers them: in two hours, this evening
+// (while it is still ahead), tomorrow morning. Each falls on the hour or half hour.
+type QuickKey = "in2h" | "evening" | "tomorrow";
+const QUICK_ICON: Record<QuickKey, LucideIcon> = { in2h: Clock3, evening: Moon, tomorrow: Sunrise };
+function quickCallTimes(now: number): { key: QuickKey; at: number }[] {
+  const soon = Math.ceil((now + 2 * 60 * MIN) / SLOT) * SLOT;
+  const evening = new Date(now);
+  evening.setHours(19, 0, 0, 0);
+  const morning = new Date(now);
+  morning.setDate(morning.getDate() + 1);
+  morning.setHours(9, 0, 0, 0);
+  return [
+    { key: "in2h", at: soon },
+    ...(evening.getTime() > soon + 30 * MIN ? [{ key: "evening" as const, at: evening.getTime() }] : []),
+    { key: "tomorrow", at: morning.getTime() },
+  ];
 }
 
+// The first half hour at least an hour away that no other call sits near, from seven in the morning to half past eleven
+// at night, over the next fortnight.
+function firstFreeSlot(now: number, taken: (at: number) => boolean): number {
+  const from = now + 60 * MIN;
+  for (let day = 0; day < 14; day++) {
+    const d = startOfDay(now);
+    d.setDate(d.getDate() + day);
+    for (let mins = 7 * 60; mins <= 23 * 60 + 30; mins += 30) {
+      const at = new Date(d);
+      at.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+      if (at.getTime() > from && !taken(at.getTime())) return at.getTime();
+    }
+  }
+  return Math.ceil((now + DAY) / SLOT) * SLOT;
+}
+
+/** Book a call, or change or cancel one. The same sheet from Calls, a person's info and a chat. */
 export function ScheduleSheet({
   open,
   onClose,
@@ -207,56 +213,33 @@ export function ScheduleSheet({
   );
 }
 
-function defaultSlot(now: number) {
-  // Next half hour at least an hour away, clamped to the day's slot range.
-  const target = Math.ceil((now + 60 * MIN) / SLOT) * SLOT;
-  const d = new Date(target);
-  const minutes = d.getHours() * 60 + d.getMinutes();
-  return Math.min(Math.max(minutes, FIRST_SLOT), LAST_SLOT);
-}
-
-// The timestamp of a slot, given as minutes after midnight on a day.
-function slotStamp(day: Date, mins: number) {
-  const d = new Date(day);
-  d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
-  return d.getTime();
-}
-
+// Laid out as the new call link sheet is: rounded cards of rows, each with its small grey icon, Voice or Video between
+// them, and the button pinned at the foot. Who: one row that opens the list in place. When: the quick times as the
+// missed-call reminder lists them, with any day and time under the last row. A note, and the button.
 function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCall | null; presetUserId?: Id; onDone: () => void }) {
   const { state, act, toast, uid } = useApp();
   const { t, locale, format } = useI18n();
+  const [opened] = useState(() => Date.now());
   const liveNow = useNow(60_000);
-  const [now0] = useState(() => Date.now());
-  const now = liveNow ?? now0;
+  const now = liveNow ?? opened;
 
   const people = useMemo(() => orderedPeople(state), [state]);
   const [userId, setUserId] = useState<Id>(initial?.userId ?? presetUserId ?? people[0]?.id ?? "");
+  const [choosing, setChoosing] = useState(false);
   const [media, setMedia] = useState<CallMedia>(initial?.media ?? "voice");
   const [note, setNote] = useState(initial?.note ?? "");
-
-  const days = useMemo(() => {
-    const today = startOfDay(now0);
-    return Array.from({ length: DAYS_AHEAD }, (_, i) => {
-      const d = new Date(today);
-      d.setDate(today.getDate() + i);
-      return d;
-    });
-  }, [now0]);
-
-  // The first free time an hour or more away (or the call's own time, editing it); then any day and time, from the card.
-  const [at, setAt] = useState(() => {
-    if (initial) return initial.at;
-    const opening = openingSlot(initial, days, state.scheduled, now0);
-    return slotStamp(days[opening.day], opening.minutes);
-  });
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
 
-  // A time is taken if another call sits within 30 minutes of it.
+  // A time is taken if another call sits within half an hour of it.
   const busy = (candidate: number) => state.scheduled.some((s) => s.id !== initial?.id && Math.abs(s.at - candidate) < SLOT);
-  const valid = !!userId && at > now - 5 * MIN && !busy(at);
+  const quick = useMemo(() => quickCallTimes(opened), [opened]);
+  // A new call opens on the first quick time that's free; a call being changed opens on its own time.
+  const [at, setAt] = useState(() => initial?.at ?? quick.find((q) => !busy(q.at))?.at ?? firstFreeSlot(opened, busy));
+  const [custom, setCustom] = useState(() => !quick.some((q) => q.at === at && !busy(q.at)));
+
   const person = state.users[userId];
   const first = person?.name.split(" ")[0] ?? "";
-
+  const valid = !!person && at > now - 5 * MIN && !busy(at);
   const summary = t("calls.schedule.when", { day: scheduleDay(t, locale, at, now), time: format.clock(at) });
 
   const submit = () => {
@@ -286,13 +269,66 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
     });
   };
 
+  const icon = "shrink-0 text-muted-foreground";
+  const row = "focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-2.5 text-start text-[15px] transition-colors duration-150 hover:bg-foreground/[0.035] active:bg-foreground/[0.06] disabled:pointer-events-none disabled:opacity-40";
+
   return (
-    <div className="flex flex-col gap-6 px-5 pb-6 md:px-6">
-      <section>
-        <Label>{t("calls.schedule.with")}</Label>
-        {people.length === 0 && <p className="mt-2 text-[14px] text-muted-foreground">{t("calls.schedule.noContacts")}</p>}
-        <PeoplePicker people={people} value={userId} onChange={setUserId} />
-      </section>
+    <div className="flex flex-col gap-4 px-5 pt-1 pb-6 md:px-6">
+      {/* Who: the picked person in a pill, as the day and time are shown; the list opens under it. */}
+      <div className="glass overflow-hidden rounded-[22px]">
+        {people.length === 0 ? (
+          <p className="flex items-center gap-3 px-4 py-3.5 text-[14px] leading-snug text-muted-foreground">
+            <Users size={17} strokeWidth={1.8} aria-hidden className={icon} />
+            {t("calls.schedule.noContacts")}
+          </p>
+        ) : (
+          <>
+            <button type="button" aria-expanded={choosing} onClick={() => setChoosing((c) => !c)} className={row}>
+              <Users size={17} strokeWidth={1.8} aria-hidden className={icon} />
+              <span className="flex-1">{t("calls.schedule.with")}</span>
+              {person && (
+                <span className={cn("flex min-w-0 items-center gap-2 rounded-full py-1 ps-1 pe-3 transition-colors", choosing ? "metal" : "bg-foreground/[0.06]")}>
+                  <Avatar name={person.name} hue={person.hue} photo={person.photo} size={26} />
+                  <span className="max-w-[150px] truncate text-[14.5px] font-semibold" dir="auto">{person.name}</span>
+                </span>
+              )}
+              <ChevronDown size={17} strokeWidth={2} aria-hidden className={cn("shrink-0 text-muted-foreground transition-transform duration-200", choosing && "rotate-180")} />
+            </button>
+            <AnimatePresence initial={false}>
+              {choosing && (
+                <Reveal key="people">
+                  <ul role="listbox" aria-label={t("calls.schedule.with")} className="max-h-[min(300px,38dvh)] overflow-y-auto overscroll-contain border-t border-foreground/[0.07] py-1">
+                    {people.map((p) => {
+                      const on = p.id === userId;
+                      return (
+                        <li key={p.id} role="option" aria-selected={on}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setUserId(p.id);
+                              setChoosing(false);
+                            }}
+                            className="focus-inset flex w-full items-center gap-3 px-4 py-2 text-start transition-colors duration-150 hover:bg-foreground/[0.035] active:bg-foreground/[0.06]"
+                          >
+                            <Avatar name={p.name} hue={p.hue} photo={p.photo} size={38} />
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-[15px] font-medium" dir="auto">{p.name}</span>
+                              <span className="block truncate text-[12.5px] text-muted-foreground"><bdi dir="ltr">@{p.handle}</bdi></span>
+                            </span>
+                            <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+                              <Tick on={on} size={13} strokeWidth={2.6} />
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </Reveal>
+              )}
+            </AnimatePresence>
+          </>
+        )}
+      </div>
 
       <Segmented
         id="sched-media"
@@ -305,40 +341,73 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
         onChange={setMedia}
       />
 
-      <DateTimeCard value={at} min={now} max={now + 366 * DAY} onChange={setAt} />
+      {/* When: the quick times, each with the time it lands on, the picked one ticked; then any day and time. */}
+      <div role="radiogroup" aria-label={t("calls.schedule.time")} className="glass overflow-hidden rounded-[22px]">
+        {quick.map((q) => {
+          const Icon = QUICK_ICON[q.key];
+          const on = !custom && at === q.at;
+          return (
+            <button
+              key={q.key}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              disabled={busy(q.at)}
+              onClick={() => {
+                setAt(q.at);
+                setCustom(false);
+              }}
+              className={cn(row, "border-b border-foreground/[0.07]")}
+            >
+              <Icon size={17} strokeWidth={1.8} aria-hidden className={icon} />
+              <span className="min-w-0 flex-1 truncate">{t(`calls.callback.${q.key}`)}</span>
+              <span className="shrink-0 text-[13.5px] text-muted-foreground tabular-nums" suppressHydrationWarning>
+                {q.key === "tomorrow" ? format.clock(q.at) : scheduleTime(t, locale, format.clock, q.at, opened)}
+              </span>
+              <Mark on={on} />
+            </button>
+          );
+        })}
+        <button type="button" role="radio" aria-checked={custom} onClick={() => setCustom(true)} className={row}>
+          <CalendarClock size={17} strokeWidth={1.8} aria-hidden className={icon} />
+          <span className="min-w-0 flex-1 truncate">{t("calls.callback.custom")}</span>
+          <Mark on={custom} />
+        </button>
+        <AnimatePresence initial={false}>
+          {custom && (
+            <Reveal key="custom">
+              <div className="px-2 pb-2">
+                <DateTimeCard value={at} min={now} max={now + 366 * DAY} onChange={setAt} />
+              </div>
+            </Reveal>
+          )}
+        </AnimatePresence>
+      </div>
 
-      <section>
-        <Label>{t("calls.schedule.note")}</Label>
+      <label className="glass flex items-center gap-3 rounded-[22px] px-4 transition-shadow focus-within:ring-2 focus-within:ring-foreground/15">
+        <PenLine size={17} strokeWidth={1.8} aria-hidden className={icon} />
         <input
           value={note}
           onChange={(e) => setNote(e.target.value.slice(0, 80))}
+          aria-label={t("calls.schedule.note")}
           placeholder={t("calls.schedule.notePlaceholder")}
-          className="glass mt-2 w-full rounded-[18px] px-4 py-3.5 text-[15px] outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-foreground/20"
+          className="h-[52px] min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
         />
-      </section>
+      </label>
 
-      <div className="glass flex flex-col gap-2.5 rounded-[20px] px-4 py-3.5">
-        <div className="flex items-center gap-3">
-          <CalendarClock size={20} className="shrink-0 text-muted-foreground" />
-          <p className="min-w-0 flex-1 text-[14px]">
-            <span className="font-semibold">{summary}</span>
-            <span className="text-muted-foreground">
-              {" · "}
-              {first ? t("calls.schedule.summaryWith", { call: callLabel(t, media), name: first }) : t("calls.schedule.summaryNobody", { call: callLabel(t, media) })}
-            </span>
-          </p>
-        </div>
-        {first && (
-          <p className="flex items-center gap-3 text-[13px] text-muted-foreground">
-            <BellRing size={18} className="shrink-0" />
-            <span className="min-w-0 flex-1">{t("calls.schedule.reminder", { name: first, minutes: REMIND_MINUTES })}</span>
+      {/* Pinned to the foot of the sheet, so the action stays in reach: what it books, in one line, over the button. */}
+      <div className="sheet-foot flex flex-col gap-2">
+        {person && (
+          <p className="truncate text-center text-[13px] text-muted-foreground" suppressHydrationWarning>
+            <span className="font-semibold text-foreground">{summary}</span>
+            {" · "}
+            {t("calls.schedule.summaryWith", { call: callLabel(t, media), name: first })}
           </p>
         )}
-      </div>
-
-      {/* Pinned to the foot of the sheet, so the action stays in reach. */}
-      <div className="sheet-foot flex flex-col gap-2">
+        {at <= now - 5 * MIN && <p role="alert" className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.past")}</p>}
+        {busy(at) && <p role="alert" className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.overlap")}</p>}
         <Button className="w-full" onClick={submit} disabled={!valid}>
+          {media === "video" ? <Video size={17} /> : <Phone size={16} />}
           {initial ? t("calls.schedule.save") : t("calls.schedule.submit")}
         </Button>
         {initial && (
@@ -346,43 +415,24 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
             <Trash2 size={16} /> {t("calls.schedule.delete")}
           </Button>
         )}
-        {!valid && at <= now - 5 * MIN && <p className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.past")}</p>}
-        {!valid && busy(at) && <p className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.overlap")}</p>}
       </div>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
   );
 }
 
-// Who the call is with: faces in a row that scrolls sideways, the chosen one ringed. The ring glides from face to face.
-export function PeoplePicker({ people, value, onChange }: { people: User[]; value: Id; onChange: (id: Id) => void }) {
-  // Whoever it opened on (the person whose info it was opened from, or the call being changed) leads the row, so the
-  // one picked is in sight rather than somewhere off to the side; the row keeps that order while it is open.
-  const [lead] = useState(value);
-  const row = useMemo(() => {
-    const first = people.find((p) => p.id === lead);
-    return first ? [first, ...people.filter((p) => p.id !== lead)] : people;
-  }, [people, lead]);
+// A choice's mark: a round metal tick when picked, an empty ring when not, as every pick in Parley is marked.
+function Mark({ on }: { on: boolean }) {
   return (
-    <div className="no-scrollbar fade-x -mx-5 flex gap-3 overflow-x-auto px-5 pt-2 pb-1 md:-mx-6 md:px-6">
-      {row.map((p) => {
-        const on = p.id === value;
-        return (
-          <button key={p.id} type="button" onClick={() => onChange(p.id)} aria-pressed={on} className="group flex w-[62px] shrink-0 flex-col items-center gap-1.5">
-            <span className="relative rounded-full p-[3px] transition-transform duration-150 group-active:scale-[0.95]">
-              {on && <motion.span layoutId="sched-who" className="absolute inset-0 rounded-full ring-2 ring-foreground" transition={spring} />}
-              <Avatar name={p.name} hue={p.hue} photo={p.photo} size={50} />
-            </span>
-            <span className={cn("w-full truncate text-center text-[12px] transition-colors", on ? "font-semibold text-foreground" : "text-muted-foreground")}>{p.name.split(" ")[0]}</span>
-          </button>
-        );
-      })}
-    </div>
+    <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
+      <Tick on={on} size={13} strokeWidth={2.6} />
+    </span>
   );
 }
 
-function Label({ children }: { children: ReactNode }) {
-  return <h4 className="text-[12px] font-semibold text-muted-foreground">{children}</h4>;
+// The time a quick choice lands on: the clock alone today, "Tomorrow, 9:00 am" after.
+function scheduleTime(t: Translate, locale: string, clock: (at: number) => string, at: number, now: number) {
+  return startOfDay(at).getTime() === startOfDay(now).getTime() ? clock(at) : t("calls.callback.dayAt", { day: scheduleDay(t, locale, at, now), time: clock(at) });
 }
 
 function orderedPeople(state: State) {

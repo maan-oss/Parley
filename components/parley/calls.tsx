@@ -1,22 +1,22 @@
 "use client";
 
 import * as motion from "motion/react-m";
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import type { CallLog, CallMedia, Id, ScheduledCall, State, User } from "@/lib/types";
+import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
+import { ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
-import { DateTimeCard, PeoplePicker, UpcomingCalls } from "./schedule";
+import { ScheduleSheet, UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
 import { groupCallHref } from "./call-href";
 import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
@@ -167,8 +167,8 @@ export function CallsScreen() {
         title={t("calls.title")}
         trailing={
           <>
-            <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="glass" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
-            <IconButton label={t("calls.header.newCall")} icon={Plus} tone="glass" onClick={() => setNewCall(true)} />
+            <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+            <IconButton label={t("calls.header.newCall")} icon={Plus} tone="bar" onClick={() => setNewCall(true)} />
           </>
         }
       />
@@ -368,7 +368,7 @@ export function CallsScreen() {
         }}
       />
       <FavoritesPicker open={favPick} onClose={() => setFavPick(false)} />
-      <CallScheduleSheet open={scheduling.open} onClose={() => setScheduling((s) => ({ ...s, open: false }))} initial={scheduling.call} />
+      <ScheduleSheet open={scheduling.open} onClose={() => setScheduling((s) => ({ ...s, open: false }))} initial={scheduling.call} />
       <CallLinkSheet open={linkSheet.open} onClose={() => setLinkSheet((s) => ({ ...s, open: false }))} linkId={linkSheet.id} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
       <RemindSheet call={reminding} open={!!reminding} onClose={() => setReminding(null)} />
@@ -478,197 +478,6 @@ function QuietEmpty({ icon, title, text, art }: { icon: LucideIcon; title: strin
   return <Empty icon={icon} title={title} text={text} art={art} />;
 }
 
-// ----- Schedule a call -----
-
-// A month calendar: a day with calls booked shows the people in them, the calls on the day picked are listed under it, and the
-// times follow (a time another call sits within half an hour of is struck through). It books the calls ScheduleSheet does.
-const MIN = 60_000;
-const DAY = 86_400_000;
-const SLOT = 30 * MIN;
-// Seven in the morning to half past eleven at night, every half hour.
-const SLOTS = Array.from({ length: 34 }, (_, i) => 7 * 60 + i * 30);
-
-// The midnight that starts a day.
-const dayOf = (ts: number) => {
-  const d = new Date(ts);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
-};
-// A time of day (minutes after midnight) on a day, as a timestamp.
-const slotAt = (day: number, mins: number) => {
-  const d = new Date(day);
-  d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
-  return d.getTime();
-};
-
-// The people you can book with: favourites first, then by name, not yourself or anyone blocked.
-function schedulePeople(state: State): User[] {
-  const rank = (id: Id) => {
-    const i = state.favorites.indexOf(id);
-    return i === -1 ? Number.MAX_SAFE_INTEGER : i;
-  };
-  return Object.values(state.users)
-    .filter((u) => !u.isMe && !state.blocked.includes(u.id))
-    .sort((a, b) => rank(a.id) - rank(b.id) || a.name.localeCompare(b.name));
-}
-
-function CallScheduleSheet({ open, onClose, initial }: { open: boolean; onClose: () => void; initial: ScheduledCall | null }) {
-  const t = useI18n().t;
-  return (
-    <Sheet open={open} onClose={onClose} title={initial ? t("calls.schedule.editTitle") : t("calls.schedule.title")}>
-      <CallScheduleForm initial={initial} onDone={onClose} />
-    </Sheet>
-  );
-}
-
-function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; onDone: () => void }) {
-  const { state, act, toast, uid } = useApp();
-  const { t, locale, format } = useI18n();
-  const [opened] = useState(() => Date.now());
-  const liveNow = useNow(30_000);
-  const now = liveNow ?? opened;
-
-  const people = useMemo(() => schedulePeople(state), [state]);
-  const [userId, setUserId] = useState<Id>(initial?.userId ?? people[0]?.id ?? "");
-  const [media, setMedia] = useState<CallMedia>(initial?.media ?? "voice");
-  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
-
-  // Another call (other than the one being edited) within half an hour of a time takes it.
-  const busy = (stamp: number) => state.scheduled.some((s) => s.id !== initial?.id && Math.abs(s.at - stamp) < SLOT);
-
-  // A new call opens on the first free time an hour or more away; an edited call opens on its own time.
-  const [at, setAt] = useState<number>(() => {
-    if (initial) return initial.at;
-    const from = opened + 60 * MIN;
-    for (let i = 0; i < 60; i++) {
-      const d = new Date(dayOf(opened));
-      d.setDate(d.getDate() + i);
-      for (const mins of SLOTS) {
-        const stamp = slotAt(d.getTime(), mins);
-        if (stamp > from && !busy(stamp)) return stamp;
-      }
-    }
-    return slotAt(dayOf(opened + DAY), 9 * 60);
-  });
-
-  const person = state.users[userId];
-  const first = person?.name.split(" ")[0] ?? "";
-  const valid = !!userId && !!person && at > now - 5 * MIN && !busy(at);
-
-  // The calls already booked on the chosen day (not counting the one being edited), so a clash is seen before it is made.
-  const dayCalls = useMemo(
-    () =>
-      state.scheduled
-        .filter((s) => s.id !== initial?.id && state.users[s.userId] && dayOf(s.at) === dayOf(at))
-        .sort((a, b) => a.at - b.at),
-    [state.scheduled, state.users, initial?.id, at],
-  );
-
-  const today = dayOf(now);
-  // Today, tomorrow, or the day and month, as the sheet names a day.
-  const dayWord = (ts: number) => {
-    const days = Math.round((dayOf(ts) - today) / DAY);
-    if (days === 0) return t("calls.schedule.today");
-    if (days === 1) return t("calls.schedule.tomorrow");
-    return new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).format(ts);
-  };
-  const summary = t("calls.schedule.when", { day: dayWord(at), time: format.clock(at) });
-
-  const submit = () => {
-    if (!valid || !person) return;
-    if (initial) {
-      act({ type: "reschedule", call: { ...initial, userId, media, at } });
-      toast(t("calls.schedule.updated", { when: summary, name: first }));
-    } else {
-      act({ type: "schedule", call: { id: uid(), userId, media, at, note: "" } });
-      toast(t("calls.schedule.scheduled", { when: summary, name: first }));
-    }
-    onDone();
-  };
-
-  const cancel = () => {
-    if (!initial) return;
-    setConfirm({
-      title: t("calls.schedule.deleteTitle"),
-      body: t("calls.schedule.deleteBody", { name: state.users[initial.userId]?.name.split(" ")[0] ?? t("common.someone") }),
-      label: t("calls.schedule.delete"),
-      danger: true,
-      run: () => {
-        act({ type: "unschedule", id: initial.id });
-        toast(t("calls.schedule.cancelled"));
-        onDone();
-      },
-    });
-  };
-
-  // Who, voice or video, and when: the day and time as one compact card whose rows open a calendar or wheels in place (the
-  // same card as scheduling a message), so the whole sheet fits a phone's screen without scrolling.
-  return (
-    <div className="flex flex-col gap-5 px-5 pb-6 md:px-6">
-      <section>
-        <Label>{t("calls.schedule.with")}</Label>
-        {people.length === 0 && <p className="mt-2 text-[14px] text-muted-foreground">{t("calls.schedule.noContacts")}</p>}
-        <PeoplePicker people={people} value={userId} onChange={setUserId} />
-      </section>
-
-      <Segmented
-        id="call-sched-media"
-        label={t("calls.callType")}
-        options={[
-          { value: "voice", label: t("calls.voice") },
-          { value: "video", label: t("calls.video") },
-        ]}
-        value={media}
-        onChange={setMedia}
-      />
-
-      <DateTimeCard value={at} min={now} max={now + 366 * DAY} onChange={setAt} />
-
-      {dayCalls.length > 0 && (
-        <section>
-          <Label>{dayWord(at)}</Label>
-          <ul className="mt-2 flex flex-col gap-1.5">
-            {dayCalls.map((s) => {
-              const u = state.users[s.userId];
-              return (
-                <li key={s.id} className="glass flex items-center gap-3 rounded-[18px] px-3.5 py-2.5">
-                  <Avatar name={u.name} hue={u.hue} photo={u.photo} size={36} />
-                  <span className="min-w-0 flex-1 truncate text-[14.5px] font-semibold">{u.name}</span>
-                  <span className="flex shrink-0 items-center gap-1.5 text-[13.5px] text-muted-foreground tabular-nums" suppressHydrationWarning>
-                    {s.media === "video" ? <Video size={15} aria-hidden /> : <Phone size={15} aria-hidden />}
-                    {format.clock(s.at)}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
-      {/* Pinned to the foot of the sheet, so the action stays in reach. */}
-      <div className="sheet-foot flex flex-col gap-2">
-        <p className="text-center text-[13.5px] text-muted-foreground" suppressHydrationWarning>
-          <span className="font-semibold text-foreground">{summary}</span>
-        </p>
-        <Button className="w-full" onClick={submit} disabled={!valid}>
-          {initial ? t("calls.schedule.save") : t("calls.schedule.submit")}
-        </Button>
-        {initial && (
-          <Button variant="danger" className="w-full" onClick={cancel}>
-            <Trash2 size={16} /> {t("calls.schedule.delete")}
-          </Button>
-        )}
-        {!valid && at <= now - 5 * MIN && <p className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.past")}</p>}
-        {!valid && busy(at) && <p className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.overlap")}</p>}
-      </div>
-      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
-    </div>
-  );
-}
-
-function Label({ children }: { children: ReactNode }) {
-  return <h4 className="text-[12px] font-semibold text-muted-foreground">{children}</h4>;
-}
 
 
 // Call info, as WhatsApp's: who (or which group), Message, Voice and Video, and each call the entry stands for with its day,

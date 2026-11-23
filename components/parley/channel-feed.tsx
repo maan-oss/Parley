@@ -429,12 +429,12 @@ export function ChannelFeed({ id }: { id: string }) {
             </Button>
           ))}
         {!channel.owner && channel.following && (
-          <IconButton label={channel.muted ? t("channels.feed.unmute") : t("channels.feed.mute")} icon={channel.muted ? BellOff : Bell} tone="glass" className="ms-1" onClick={() => void toggleMute()} />
+          <IconButton label={channel.muted ? t("channels.feed.unmute") : t("channels.feed.mute")} icon={channel.muted ? BellOff : Bell} tone="bar" className="ms-1" onClick={() => void toggleMute()} />
         )}
         <IconButton
           label={t("channels.feed.more")}
           icon={Ellipsis}
-          tone="glass"
+          tone="bar"
           className="ms-1"
           aria-haspopup="menu"
           aria-expanded={!!menu}

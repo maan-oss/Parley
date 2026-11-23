@@ -1878,7 +1878,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             from="[data-emoji-button]"
             radius={22}
             card={PANEL_CARD}
-            className="absolute start-14 end-0 bottom-full z-[15] mb-2 md:end-auto md:w-[420px]"
+            // On a phone it spans the whole dock, as the + menu does, rather than hanging off to one side of it.
+            className="absolute inset-x-0 bottom-full z-[15] mb-2 md:start-14 md:end-auto md:w-[420px]"
           >
             <div data-morph-body className="relative">
               <EmojiPanel
@@ -2091,28 +2092,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                     </motion.button>
                   )}
                 </AnimatePresence>
-                {/* The camera, one tap away in an empty box on a phone, as in WhatsApp and Messages. It steps aside
-                    while there are words, for the send button's sake. */}
-                {/* Leaving or coming back, the camera takes no room while it fades, so nothing beside it slides (popLayout). */}
-                <AnimatePresence initial={false} mode="popLayout">
-                  {!desktop && !hasWords && (
-                    <motion.button
-                      key="camera"
-                      type="button"
-                      aria-label={t("media.attach.camera")}
-                      data-composer-camera
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => camera.open()}
-                      initial={{ opacity: 0, transform: "scale(0.6)" }}
-                      animate={{ opacity: 1, transform: "scale(1)" }}
-                      exit={{ opacity: 0, transform: "scale(0.6)" }}
-                      transition={spring}
-                      className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 active:scale-[0.92] active:bg-foreground/[0.07]"
-                    >
-                      <Camera size={22} strokeWidth={1.8} />
-                    </motion.button>
-                  )}
-                </AnimatePresence>
+                {/* No camera key in the box: the camera is in + with the rest of what can be sent, so the box keeps its room. */}
               </>
             )}
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>

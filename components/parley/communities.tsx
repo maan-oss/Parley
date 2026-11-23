@@ -307,9 +307,9 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
       <header className={cn(SUB_HEADER, "md:hidden")}>
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className={SUB_TITLE}>{t("groups.community.title")}</h1>
-        {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" onClick={() => setCreating(true)} />}
+        {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="bar" onClick={() => setCreating(true)} />}
       </header>
-      <PageTitle title={t("groups.community.title")} className="hidden md:flex" trailing={!empty ? <IconButton label={t("groups.community.new")} icon={Plus} tone="glass" onClick={() => setCreating(true)} /> : undefined} />
+      <PageTitle title={t("groups.community.title")} className="hidden md:flex" trailing={!empty ? <IconButton label={t("groups.community.new")} icon={Plus} tone="bar" onClick={() => setCreating(true)} /> : undefined} />
       <ScrollPage>
         {joined.length > 0 && <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6 md:pt-1">{t("groups.community.yours")}</h3>}
         <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-2 px-4", compact && "gap-0.5 px-2.5")}>
@@ -536,7 +536,7 @@ function CommunityDetail({ id }: { id: string }) {
         {/* On a computer the list is beside it, so there is nothing to go back to. */}
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" className="md:hidden" onClick={() => goBack(router, "/communities")} />
         <h1 className={SUB_TITLE}>{t("groups.community.heading")}</h1>
-        {admin && <IconButton label={t("groups.community.edit")} icon={Pencil} tone="glass" size="sm" onClick={() => setEditing(true)} />}
+        {admin && <IconButton label={t("groups.community.edit")} icon={Pencil} tone="bar" size="sm" onClick={() => setEditing(true)} />}
       </header>
       <div ref={coverBox} className="px-4 md:px-6">
         {/* The cover's picture and colour are its announcements' banner (chatBanner and chatTone on that channel), so a private

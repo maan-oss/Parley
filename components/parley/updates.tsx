@@ -410,11 +410,11 @@ export function UpdatesScreen() {
           ) : (
             // As WhatsApp's bar: a camera for a photo or video update, and … for the rest.
             <div className="flex items-center gap-3">
-              <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="glass" onClick={() => media.open()} />
+              <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
               <IconButton
                 label={t("common.more")}
                 icon={MoreHorizontal}
-                tone="glass"
+                tone="bar"
                 aria-haspopup="menu"
                 onClick={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
@@ -803,9 +803,10 @@ function MyStatusCard({
             {back}
           </span>
           {back && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />}
-          <span className="absolute start-2 top-2">
+          {/* Your picture up in the corner, big enough to know at a glance, with the + tucked on its edge. */}
+          <span className="absolute start-1.5 top-1.5">
             <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still} close={latest?.audience === "close"}>
-              <Avatar name={me.name} hue={me.hue} photo={me.photo} size={32} />
+              <Avatar name={me.name} hue={me.hue} photo={me.photo} size={40} />
             </StoryRing>
           </span>
           <span className="absolute inset-x-2.5 bottom-2.5 flex flex-col gap-0.5">
@@ -822,9 +823,9 @@ function MyStatusCard({
           title={t("status.mine.addMore")}
           onClick={onText}
           whileTap={{ scale: 0.86 }}
-          className="metal hit-area absolute start-[34px] top-[34px] grid size-[20px] place-items-center rounded-full ring-2 ring-background"
+          className="metal hit-area absolute start-[41px] top-[41px] grid size-[17px] place-items-center rounded-full ring-[2px] ring-background"
         >
-          <Plus size={12} strokeWidth={2.8} />
+          <Plus size={11} strokeWidth={2.9} />
         </motion.button>
       </div>
     );

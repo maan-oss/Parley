@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState } from "react";
+import { Lock } from "lucide-react";
 import { Logo, Spinner } from "./ui";
 import { useI18n } from "./i18n";
 
@@ -34,19 +35,28 @@ export function BootShell({ waiting }: { waiting: boolean }) {
   }, [waiting]);
   return (
     // The mark is where the native splash put it (the same size and place as android/app/src/main/res/drawable/splash.xml), so it doesn't move on the
-    // hand-over. Only the status line comes in, after a beat, when there is something to wait for.
-    <div className="app-canvas grid h-dvh w-full place-items-center" aria-busy="true" data-boot="">
-      <div className="flex flex-col items-center gap-6">
+    // hand-over: it sits at the very middle, and what comes under it hangs below it rather than pushing it up. After a beat
+    // (most opens never see it) a slim bar runs under the mark; the line about what it waits for comes only when there is
+    // something to wait for; and at the foot, as a phone's messenger says it while it opens, that it is end-to-end encrypted.
+    <div className="app-canvas relative grid h-dvh w-full place-items-center" aria-busy="true" data-boot="">
+      <div className="relative">
         <Logo size={96} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
-        <p role="status" aria-live="polite" className="flex h-5 items-center gap-2 text-[13px] font-medium text-muted-foreground [animation:enter-rise_520ms_var(--ease-out)_700ms_both]">
-          {waiting && (
-            <>
-              <Spinner size={13} className="shrink-0" />
-              <span>{offline ? t("chats.connection.waiting") : t("chats.connection.connecting")}</span>
-            </>
-          )}
-        </p>
+        <div className="absolute start-1/2 top-full mt-9 flex w-56 -translate-x-1/2 flex-col items-center gap-4 rtl:translate-x-1/2">
+          <span aria-hidden className="boot-bar" />
+          <p role="status" aria-live="polite" className="flex h-5 items-center gap-2 text-[13px] font-medium text-muted-foreground [animation:enter-rise_520ms_var(--ease-out)_700ms_both]">
+            {waiting && (
+              <>
+                <Spinner size={13} className="shrink-0" />
+                <span>{offline ? t("chats.connection.waiting") : t("chats.connection.connecting")}</span>
+              </>
+            )}
+          </p>
+        </div>
       </div>
+      <p className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+30px)] flex items-center justify-center gap-1.5 text-[12.5px] font-medium text-muted-foreground [animation:enter-rise_520ms_var(--ease-out)_250ms_both]">
+        <Lock size={12} strokeWidth={2.2} aria-hidden />
+        {t("calls.screen.encrypted")}
+      </p>
     </div>
   );
 }

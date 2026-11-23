@@ -160,7 +160,7 @@ function MyCode() {
           <IconButton
             label={t("common.more")}
             icon={Ellipsis}
-            tone="glass"
+            tone="bar"
             aria-haspopup="menu"
             disabled={!url || busy}
             onClick={(e) => {

@@ -58,7 +58,7 @@ import { localTranscript, useLocalTranscripts } from "./voice-words";
 import { MessageInfoSheet } from "./message-info";
 import { GroupCallBanner } from "./group-call-screen";
 import { VoiceChatDock, useVoiceChat } from "./voice-chat";
-import { GroupCallMenu } from "./group-call-start";
+import { GroupCallMenu, useGroupCallExtras } from "./group-call-start";
 import { CallBubble, callRows, GroupCallLine } from "./call-bubble";
 import { Band } from "./banner";
 import { LiveNowBand, LiveNowSheet, useLiveSharesIn } from "./live-now";
@@ -719,6 +719,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
   // The chat's theme. A photo theme's bubbles match the photo's own colour (photo-accent.ts).
   const photoWall = usePhotoAccent(chat ? findWallpaper(chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper) : undefined);
+  // A group's other call choices (voice chat, select people, call link, schedule) are in the header's … menu (canGroupCall).
+  const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
   if (!chat) {
     return (
       <StatusScreen
@@ -875,14 +877,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         setSearchKind("all");
       },
     },
+    ...groupCallExtras.items,
     ...(canFavorite(state, chat)
-      ? [{ key: "favorite", label: favorite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favorite ? HeartOff : Heart, onSelect: () => toggleFavorite(chat) }]
+      ? [{ key: "favorite", label: favorite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favorite ? HeartOff : Heart, onSelect: () => toggleFavorite(chat), divider: groupCallExtras.items.length > 0 }]
       : []),
     {
       key: "mute",
       label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"),
       icon: isMuted(chat) ? Bell : BellOff,
       onSelect: () => mute.toggle(chat),
+      divider: groupCallExtras.items.length > 0 && !canFavorite(state, chat),
     },
     {
       key: "dis",
@@ -1211,19 +1215,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <>
                       {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
                           the camera, so the two weigh the same. */}
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="glass" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="glass" size="md" iconSize={19} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="bar" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="bar" size="md" iconSize={19} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="glass" size="md" iconSize={20} onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" size="md" iconSize={20} onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
                   {!safety && (
                     <IconButton
                       label={t("thread.moreOptions")}
                       icon={Ellipsis}
-                      tone="glass"
+                      tone="bar"
                       size="md"
                       iconSize={20}
                       tip="bottom"
@@ -1613,6 +1617,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         items={focus ? messageItems(focus) : []}
       />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
+      {groupCallExtras.sheets}
       <ForwardMessagesSheet
         open={!!forwardMsgs}
         onClose={() => setForwardMsgs(null)}
