@@ -912,7 +912,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       key: "dis",
       label: t("thread.disappearing.title"),
       icon: Timer,
-      hint: chat.disappearing === "off" ? t("thread.disappearing.off") : disappearingLength(chat.disappearing, locale, "narrow"),
+      detail: chat.disappearing === "off" ? t("thread.disappearing.off") : disappearingLength(chat.disappearing, locale, "long"),
       onSelect: () => setDisOpen(true),
       divider: true,
     },

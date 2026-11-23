@@ -1578,6 +1578,9 @@ export interface MenuItem {
   onSelect: () => void;
   danger?: boolean;
   hint?: string;
+  // A short state under the label on a phone's card ("7 days"), so a long label keeps its one line; at the far end on a
+  // computer's menu, as a hint is.
+  detail?: string;
   divider?: boolean;
   // One of the quick actions in the row of small tiles across the top of the menu (Search, Mute, Favourite).
   strip?: boolean;
@@ -1820,7 +1823,15 @@ function ActionMenuView({
                     className={cn(rowClass, item.danger ? "text-(--danger)" : "text-foreground")}
                   >
                     {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
-                    <span className="flex-1">{item.label}</span>
+                    {item.detail && card ? (
+                      <span className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate">{item.label}</span>
+                        <span className="truncate text-[13.5px] leading-tight tracking-normal text-muted-foreground">{item.detail}</span>
+                      </span>
+                    ) : (
+                      <span className="flex-1">{item.label}</span>
+                    )}
+                    {item.detail && !card && <span className="text-[12px] text-muted-foreground">{item.detail}</span>}
                     {item.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{item.hint}</span>}
                     {item.icon && card && <item.icon size={20} strokeWidth={1.8} className="shrink-0" />}
                   </button>
