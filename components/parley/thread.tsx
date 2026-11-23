@@ -866,28 +866,48 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   };
 
   const favorite = isFavorite(state, chat);
+  // The chat's … menu, kept short: Search, Mute and Favourite as small tiles across the top; the chat's info; a group's
+  // call choices folded into one row that opens in place; disappearing messages and the theme; and the rest (export,
+  // clear, block, report, exit, delete) folded into More, as WhatsApp keeps them under More.
+  const rest: MenuItem[] = [
+    ...(chat.advancedPrivacy ? [] : [{ key: "export", label: t("info.export"), icon: Download, onSelect: exportChat }]),
+    { key: "clear", label: t("info.clear.action"), icon: Eraser, danger: true, onSelect: () => decisions.clear(chat) },
+  ];
+  if (chat.kind === "direct" && partner) {
+    rest.push({
+      key: "block",
+      label: blocked ? t("info.block.unblockName", { name: partner.name.split(" ")[0] }) : t("info.block.blockName", { name: partner.name.split(" ")[0] }),
+      icon: blocked ? UserCheck : UserX,
+      danger: !blocked,
+      onSelect: () =>
+        blocked
+          ? act({ type: "block", userId: partner.id, value: false })
+          : setConfirm({ title: t("info.block.title", { name: partner.name }), body: t("info.block.body"), label: t("info.block.action"), danger: true, run: () => act({ type: "block", userId: partner.id, value: true }) }),
+    });
+  }
+  rest.push({ key: "report", label: isGroup ? t("info.report.group") : t("info.report.contact"), icon: Flag, danger: true, onSelect: () => decisions.report(chat) });
+  if (isGroup && !chat.exited) rest.push({ key: "exit", label: t("info.exit.action"), icon: LogOut, danger: true, onSelect: () => decisions.exit(chat) });
+  rest.push({ key: "delete", label: t("chats.row.delete"), icon: Trash2, danger: true, onSelect: () => decisions.remove(chat) });
+
   const headerItems: MenuItem[] = [
-    { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
     {
       key: "search",
       label: t("common.search"),
       icon: Search,
+      strip: true,
       onSelect: () => {
         setSearch("");
         setSearchKind("all");
       },
     },
-    ...groupCallExtras.items,
+    { key: "mute", label: isMuted(chat) ? t("chats.select.unmute") : t("chats.select.mute"), icon: isMuted(chat) ? Bell : BellOff, strip: true, onSelect: () => mute.toggle(chat) },
     ...(canFavorite(state, chat)
-      ? [{ key: "favorite", label: favorite ? t("chats.favorites.remove") : t("chats.favorites.add"), icon: favorite ? HeartOff : Heart, onSelect: () => toggleFavorite(chat), divider: groupCallExtras.items.length > 0 }]
+      ? [{ key: "favorite", label: favorite ? t("chats.select.unfavourite") : t("chats.select.favourite"), icon: favorite ? HeartOff : Heart, strip: true, onSelect: () => toggleFavorite(chat) }]
       : []),
-    {
-      key: "mute",
-      label: isMuted(chat) ? t("info.mute.unmuteTitle") : t("info.mute.title"),
-      icon: isMuted(chat) ? Bell : BellOff,
-      onSelect: () => mute.toggle(chat),
-      divider: groupCallExtras.items.length > 0 && !canFavorite(state, chat),
-    },
+    { key: "info", label: isGroup ? t("info.groupInfo") : t("info.contactInfo"), icon: Info, onSelect: () => router.push(`/chats/${chat.id}/info`) },
+    ...(groupCallExtras.items.length
+      ? [{ key: "calls", label: t("calls.log.options"), icon: Phone, onSelect: () => {}, children: groupCallExtras.items.map((x) => ({ ...x, divider: false })) }]
+      : []),
     {
       key: "dis",
       label: t("thread.disappearing.title"),
@@ -897,54 +917,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       divider: true,
     },
     { key: "wall", label: t("thread.wallpaper.title"), icon: Wallpaper, onSelect: () => setWallOpen(true) },
-    ...(chat.advancedPrivacy ? [] : [{ key: "export", label: t("info.export"), icon: Download, onSelect: exportChat }]),
-    {
-      key: "clear",
-      label: t("info.clear.action"),
-      icon: Eraser,
-      danger: true,
-      divider: true,
-      onSelect: () => decisions.clear(chat),
-    },
+    { key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: true, children: rest },
   ];
-  if (chat.kind === "direct" && partner) {
-    headerItems.push(
-      {
-        key: "block",
-        label: blocked ? t("info.block.unblockName", { name: partner.name.split(" ")[0] }) : t("info.block.blockName", { name: partner.name.split(" ")[0] }),
-        icon: blocked ? UserCheck : UserX,
-        danger: !blocked,
-        onSelect: () =>
-          blocked
-            ? act({ type: "block", userId: partner.id, value: false })
-            : setConfirm({ title: t("info.block.title", { name: partner.name }), body: t("info.block.body"), label: t("info.block.action"), danger: true, run: () => act({ type: "block", userId: partner.id, value: true }) }),
-      },
-    );
-  }
-  headerItems.push({
-    key: "report",
-    label: isGroup ? t("info.report.group") : t("info.report.contact"),
-    icon: Flag,
-    danger: true,
-    onSelect: () => decisions.report(chat),
-  });
-  if (isGroup && !chat.exited) {
-    headerItems.push({
-      key: "exit",
-      label: t("info.exit.action"),
-      icon: LogOut,
-      danger: true,
-      divider: true,
-      onSelect: () => decisions.exit(chat),
-    });
-  }
-  headerItems.push({
-    key: "delete",
-    label: t("chats.row.delete"),
-    icon: Trash2,
-    danger: true,
-    onSelect: () => decisions.remove(chat),
-  });
 
   const togglePick = (id: Id) =>
     setPick((p) => {

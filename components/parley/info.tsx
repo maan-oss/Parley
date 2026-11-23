@@ -273,9 +273,11 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
   const menu: MenuItem[] = [
     // The chat's own place in the list, as its row's menu has it: pinned, read or not, and a shortcut.
-    { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, onSelect: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }) },
+    // Pin and read-or-not as the two small tiles across the top of the menu.
+    { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, strip: true, onSelect: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }) },
     {
       key: "read",
+      strip: true,
       label: chat.unread ? t("chats.row.markRead") : t("chats.row.markUnread"),
       icon: chat.unread ? Eye : EyeOff,
       onSelect: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),

@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue,
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { Component, forwardRef, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
-import { Check, CheckCheck, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
+import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
@@ -1579,6 +1579,10 @@ export interface MenuItem {
   danger?: boolean;
   hint?: string;
   divider?: boolean;
+  // One of the quick actions in the row of small tiles across the top of the menu (Search, Mute, Favourite).
+  strip?: boolean;
+  // A row that opens in place to show these, for the choices used less often (More: export, clear, report, delete).
+  children?: MenuItem[];
 }
 
 // Like a sheet, a closed menu isn't drawn again while it stays closed.
@@ -1625,8 +1629,11 @@ function ActionMenuView({
   // Where a menu opened with no point goes, read once as it opens (focus moves into the menu after).
   const [wasOpen, setWasOpen] = useState(open);
   const [fallback, setFallback] = useState<{ x: number; y: number } | null>(() => (open && !anchor && typeof document !== "undefined" ? focusedPoint() : null));
+  // Which row that opens in place is open (one at a time); every menu opens with them shut.
+  const [expanded, setExpanded] = useState<string | null>(null);
   if (open !== wasOpen) {
     setWasOpen(open);
+    setExpanded(null);
     if (open && !anchor && typeof document !== "undefined") setFallback(focusedPoint());
   }
 
@@ -1674,8 +1681,10 @@ function ActionMenuView({
   const ax = at ? (mode === "pull" ? at.x + 264 - CARD_W : at.x) : 0;
   const x = at ? Math.max(8, Math.min(ax, window.innerWidth - width - 8)) : 0;
   // A long menu near the bottom of the window opens upwards from the point instead of running off the screen.
-  const row = mode === "pull" ? 46 : 36;
-  const tall = 12 + items.length * row + items.filter((i) => i.divider).length * (mode === "pull" ? 8 : 13);
+  const row = mode === "pull" ? 44 : 36;
+  const strip = items.filter((i) => i.strip);
+  const list = items.filter((i) => !i.strip);
+  const tall = 12 + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
   const up = !!at && at.y + tall > window.innerHeight - 12;
   const y = at ? Math.max(12, up ? Math.min(at.y, window.innerHeight - 12) - tall : at.y) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
@@ -1702,34 +1711,122 @@ function ActionMenuView({
             </div>
           )}
           {title && mode === "sheet" && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
-          <div ref={listRef} className="flex flex-col" onKeyDown={onMenuKey}>
-            {items.map((item, i) => (
-              <div key={item.key}>
-                {/* On an iPhone's menu card, a hairline between items and a wider band between groups. */}
-                {card ? (item.divider ? <div className="h-2 bg-foreground/[0.07]" /> : i > 0 && <div className="ms-4 h-px bg-foreground/[0.09]" />) : item.divider && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />}
-                <button
-                  role="menuitem"
-                  onClick={() => {
-                    onClose();
-                    item.onSelect();
-                  }}
-                  className={cn(
-                    "focus-inset flex w-full items-center text-start transition-colors duration-fast",
-                    mode === "desktop" && "gap-3 rounded-xl px-3 py-2 text-[14px]",
-                    mode === "sheet" && "gap-3 px-5 py-3.5 text-[15.5px] active:bg-foreground/[0.06]",
-                    // The label first and its symbol at the far end, in the 17 px of an iPhone's menus.
-                    card && "min-h-[46px] gap-4 px-4 py-2.5 text-[17px] leading-[1.25] tracking-[-0.012em] active:bg-foreground/[0.07]",
-                    item.danger ? "text-(--danger)" : "text-foreground",
-                    "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
-                  )}
-                >
-                  {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
-                  <span className="flex-1">{item.label}</span>
-                  {item.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{item.hint}</span>}
-                  {item.icon && card && <item.icon size={20} strokeWidth={1.8} className="shrink-0" />}
-                </button>
+          <div
+            ref={listRef}
+            className="flex flex-col overflow-y-auto overscroll-contain"
+            // Kept on the screen when a row opens in place under it: past the window's edge the card scrolls.
+            style={at && card ? { maxHeight: window.innerHeight - y - 12 } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
+            onKeyDown={onMenuKey}
+          >
+            {/* The quick actions: a row of small tiles, icon over a short name, as an iPhone menu's top row. */}
+            {strip.length > 0 && (
+              <div
+                className={cn("grid", card ? "" : mode === "sheet" ? "gap-1 px-3 pb-1" : "gap-1 pb-1")}
+                style={{ gridTemplateColumns: `repeat(${strip.length}, minmax(0, 1fr))` }}
+              >
+                {strip.map((item, i) => (
+                  <button
+                    key={item.key}
+                    role="menuitem"
+                    onClick={() => {
+                      onClose();
+                      item.onSelect();
+                    }}
+                    className={cn(
+                      "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-colors duration-fast hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.07]",
+                      card ? "min-h-[62px] px-1 py-2 text-[12.5px] font-medium" : mode === "sheet" ? "rounded-2xl py-3 text-[13px] font-medium" : "rounded-xl py-2 text-[12px] font-medium",
+                      card && i > 0 && "border-s border-foreground/[0.09]",
+                      item.danger ? "text-(--danger)" : "text-foreground",
+                    )}
+                  >
+                    {item.icon && <item.icon size={card ? 20 : 17} strokeWidth={1.8} aria-hidden />}
+                    <span className="w-full truncate px-0.5">{item.label}</span>
+                  </button>
+                ))}
               </div>
-            ))}
+            )}
+            {list.map((item, i) => {
+              const rowClass = cn(
+                "focus-inset flex w-full items-center text-start transition-colors duration-fast",
+                mode === "desktop" && "gap-3 rounded-xl px-3 py-2 text-[14px]",
+                mode === "sheet" && "gap-3 px-5 py-3.5 text-[15.5px] active:bg-foreground/[0.06]",
+                // The label first and its symbol at the far end, as an iPhone's menus have them.
+                card && "min-h-[44px] gap-4 px-4 py-2 text-[16.5px] leading-[1.25] tracking-[-0.012em] active:bg-foreground/[0.07]",
+                "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
+              );
+              const first = i === 0 && !strip.length;
+              // Between groups a slim band on a phone's card (a line on a computer's menu); between items a hairline.
+              const sep = card ? (item.divider || (i === 0 && strip.length > 0) ? <div className="h-1.5 bg-foreground/[0.06]" /> : !first && <div className="ms-4 h-px bg-foreground/[0.09]" />) : (item.divider || (i === 0 && strip.length > 0)) && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />;
+              if (item.children?.length) {
+                const isOpen = expanded === item.key;
+                return (
+                  <div key={item.key}>
+                    {sep}
+                    <button role="menuitem" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? null : item.key)} className={cn(rowClass, "text-foreground")}>
+                      {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
+                      <span className="flex-1">{item.label}</span>
+                      <ChevronDown size={card ? 19 : 15} strokeWidth={2} aria-hidden className={cn("shrink-0 opacity-70 transition-transform duration-200 ease-out", isOpen && "rotate-180")} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          key="open"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ type: "spring", visualDuration: 0.28, bounce: 0 }}
+                          onAnimationComplete={(def) => {
+                            // Opened near the foot of the card: brought into view.
+                            if (typeof def === "object" && def && "height" in def && def.height === "auto")
+                              listRef.current?.querySelector(`[data-menu-group="${item.key}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+                          }}
+                          className={cn("overflow-hidden", card ? "bg-foreground/[0.035]" : "")}
+                        >
+                          <div data-menu-group={item.key} className={cn(!card && mode === "desktop" && "ps-3")}>
+                            {item.children.map((child, j) => (
+                              <div key={child.key}>
+                                {card && <div className={cn("h-px bg-foreground/[0.09]", j === 0 ? "" : "ms-4")} />}
+                                <button
+                                  role="menuitem"
+                                  onClick={() => {
+                                    onClose();
+                                    child.onSelect();
+                                  }}
+                                  className={cn(rowClass, child.danger ? "text-(--danger)" : "text-foreground")}
+                                >
+                                  {child.icon && !card && <child.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
+                                  <span className="flex-1">{child.label}</span>
+                                  {child.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{child.hint}</span>}
+                                  {child.icon && card && <child.icon size={20} strokeWidth={1.8} className="shrink-0" />}
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+              return (
+                <div key={item.key}>
+                  {sep}
+                  <button
+                    role="menuitem"
+                    onClick={() => {
+                      onClose();
+                      item.onSelect();
+                    }}
+                    className={cn(rowClass, item.danger ? "text-(--danger)" : "text-foreground")}
+                  >
+                    {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
+                    <span className="flex-1">{item.label}</span>
+                    {item.hint && <span className={cn("text-muted-foreground", card ? "text-[15px]" : "text-[12px]")}>{item.hint}</span>}
+                    {item.icon && card && <item.icon size={20} strokeWidth={1.8} className="shrink-0" />}
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </MenuLayer>
       )}
