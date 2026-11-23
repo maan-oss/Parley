@@ -1206,26 +1206,26 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     </span>
                   </span>
                 </button>
-                <div className="flex shrink-0 items-center gap-0 md:gap-0.5">
+                <div className="flex shrink-0 items-center gap-2">
                   {canCall && partner && (
                     <>
                       {/* Full-size keys with large icons, as a phone's call keys are. The handset is drawn a little smaller than
                           the camera, so the two weigh the same. */}
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={28} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={22} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="glass" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="glass" size="md" iconSize={19} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
                     </>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="ghost" size="md" iconSize={22} onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="glass" size="md" iconSize={20} onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
                   {!safety && (
                     <IconButton
                       label={t("thread.moreOptions")}
                       icon={Ellipsis}
-                      tone="ghost"
+                      tone="glass"
                       size="md"
-                      iconSize={22}
+                      iconSize={20}
                       tip="bottom"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();

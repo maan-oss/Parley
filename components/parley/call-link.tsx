@@ -319,11 +319,16 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
             )}
           </AnimatePresence>
         </div>
-        <Group className="mb-0">
-          <Row icon={ShieldCheck} title={t("calls.approval.title")} chevron={false} trailing={<Switch checked={approval} onChange={setApproval} label={t("calls.approval.title")} />} />
-        </Group>
+        {/* The same size of row as the two above it. */}
+        <div className="glass flex items-center justify-between gap-3 rounded-[22px] px-4 py-3">
+          <span className="flex min-w-0 items-center gap-2 text-[15px]">
+            <ShieldCheck size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="truncate">{t("calls.approval.title")}</span>
+          </span>
+          <Switch checked={approval} onChange={setApproval} label={t("calls.approval.title")} />
+        </div>
       </div>
-      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
+      <div className="sheet-bar flex flex-col gap-2">
         {pastStart && (
           <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
             {t("calls.link.startPast")}

@@ -235,7 +235,7 @@ function Thread({ postId, channelId, onCount }: { postId: string; channelId: str
       </ol>
 
       {/* The box stays at the foot while the thread scrolls under it. */}
-      <form onSubmit={send} className="sticky bottom-0 mt-auto border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-4 pt-3 pb-4 backdrop-blur-xl md:px-5">
+      <form onSubmit={send} className="sheet-bar">
         {sendError && (
           <p role="alert" className="px-1 pb-2 text-[13px] text-(--danger)">
             {errorText(sendError)}

@@ -3,14 +3,14 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { Copy, Image as ImageIcon, RotateCw, ScanQrCode, Share2 } from "lucide-react";
+import { Copy, Ellipsis, Image as ImageIcon, RotateCw, ScanQrCode, Share2 } from "lucide-react";
 import { myContactLink } from "@/app/actions";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { cn } from "@/lib/cn";
-import { Avatar, Button, Loading, Segmented, Sheet, ConfirmSheet, usePrefersReducedMotion } from "./ui";
+import { ActionMenu, Avatar, Button, IconButton, Loading, Segmented, Sheet, ConfirmSheet, usePrefersReducedMotion, type MenuItem } from "./ui";
 import { QrPlate } from "./qr-plate";
 import { QrScanner, decodeQrImage } from "./link-with-code";
 
@@ -100,8 +100,9 @@ const known = new Map<string, string>();
 
 function MyCode() {
   const { state, toast } = useApp();
-  const { t, errorText } = useI18n();
+  const { t, dir, errorText } = useI18n();
   const me = state.me;
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [token, setToken] = useState<string | null>(() => known.get(me.id) ?? null);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [busy, setBusy] = useState(false);
@@ -137,6 +138,13 @@ function MyCode() {
     setToken(res.token);
     toast(t("settings.qr.resetDone"));
   };
+  // What you can do with your code is in its … at the top, as the rest of Parley's pages have it: the code itself is all
+  // the sheet shows.
+  const items: MenuItem[] = [
+    { key: "copy", label: t("settings.qr.copyLink"), icon: Copy, onSelect: copy },
+    ...(native ? [{ key: "share", label: t("common.share"), icon: Share2, onSelect: share }] : []),
+    { key: "reset", label: t("settings.qr.reset"), icon: RotateCw, danger: true, divider: true, onSelect: () => setConfirm(true) },
+  ];
 
   return (
     <div className="flex flex-col gap-4">
@@ -149,6 +157,17 @@ function MyCode() {
             </span>
             <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t("settings.qr.contact")}</span>
           </span>
+          <IconButton
+            label={t("common.more")}
+            icon={Ellipsis}
+            tone="glass"
+            aria-haspopup="menu"
+            disabled={!url || busy}
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+            }}
+          />
         </div>
         <div className="mt-4 aspect-square w-[min(264px,68vw)] rounded-[24px] p-2 shadow-[0_22px_44px_-24px_rgb(0_0_0/0.5)] ring-1 ring-foreground/10 md:w-[228px]" data-my-qr>
           {url ? (
@@ -162,21 +181,7 @@ function MyCode() {
           )}
         </div>
       </div>
-      <div className={native ? "grid grid-cols-2 gap-2.5" : "grid"}>
-        <Button variant={native ? "glass" : "metal"} disabled={!url} onClick={copy}>
-          <Copy size={16} aria-hidden /> {t("settings.qr.copyLink")}
-        </Button>
-        {native && (
-          <Button disabled={!url} onClick={share}>
-            <Share2 size={16} aria-hidden /> {t("common.share")}
-          </Button>
-        )}
-      </div>
-      <div className="flex justify-center">
-        <Button variant="danger" size="sm" disabled={busy || !url} onClick={() => setConfirm(true)}>
-          <RotateCw size={14} aria-hidden /> {t("settings.qr.reset")}
-        </Button>
-      </div>
+      <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} />
       <ConfirmSheet
         state={confirm ? { title: t("settings.qr.resetTitle"), body: t("settings.qr.resetBody"), label: t("settings.qr.resetAction"), danger: true, run: () => void reset() } : null}
         onClose={() => setConfirm(false)}

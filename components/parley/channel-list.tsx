@@ -159,6 +159,9 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
   const followingEmpty = loaded && !q && overview.following.length === 0;
   const discoverEmpty = loaded && !q && overview.discover.length === 0;
   const nothingMatches = loaded && !!q && following.length === 0 && discover.length === 0;
+  // Nothing followed and nothing to find: a phone shows the empty screen alone, as Communities does, with its one button,
+  // no + over it and no filter for a list that isn't there.
+  const bare = followingEmpty && discoverEmpty;
 
   // Up and down move focus between the rows (and the filter's arrow down reaches the first one).
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -180,7 +183,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
       <header className={cn(SUB_HEADER, "md:hidden")}>
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className={SUB_TITLE}>{t("channels.title")}</h1>
-        {!off && <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />}
+        {!off && !bare && <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />}
       </header>
       {/* A computer's title row has the + as Communities' does, rather than a wide button over the list. */}
       <PageTitle title={t("channels.title")} className="hidden md:flex" trailing={!off ? <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} /> : undefined} />
@@ -188,19 +191,19 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
         <FamilyOff icon={Megaphone} title={t("settings.family.channelsOff.title")} text={t("settings.family.channelsOff.text", { name: firstName(sup.parent.name) })} />
       ) : (
         <>
-          <div className="flex flex-col gap-2.5 px-4 pb-3 md:px-6">
+          <div className={cn("flex flex-col gap-2.5 px-4 pb-3 md:px-6", bare && "max-md:hidden")}>
             <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
           </div>
           <div ref={listRef} className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
             {/* Nothing followed and nothing to find: on a phone that is an empty screen like every other one, the drawing and
                 the one way forward, rather than two lines of small print. A computer shows the drawing beside the list. */}
-            {followingEmpty && discoverEmpty && (
+            {bare && (
               <div className="md:hidden">
                 <Empty icon={Megaphone} art="channels" title={t("channels.title")} text={t("channels.followingEmpty")} action={!off ? <Button onClick={openCreate}><Plus size={15} /> {t("channels.create")}</Button> : undefined} />
               </div>
             )}
             {/* Out of sight until the list is in, so the sections don't settle into place on screen as it arrives. */}
-            <div className={cn(followingEmpty && discoverEmpty && "max-md:hidden", !loaded && "invisible")}>
+            <div className={cn(bare && "max-md:hidden", !loaded && "invisible")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
             <div className="flex flex-col gap-0.5">
               {following.map((c) => (
@@ -278,7 +281,7 @@ export function ChannelsShelf() {
         <h2 id="updates-channels" className="flex-1 text-[19px] font-bold tracking-[-0.015em]">
           {t("channels.title")}
         </h2>
-        <IconButton label={t("channels.create")} icon={Plus} tone="ghost" onClick={openCreate} />
+        <IconButton label={t("channels.create")} icon={Plus} tone="glass" onClick={openCreate} />
       </div>
       {/* Read in after the page is up, so it settles in softly rather than appearing all at once. */}
       {overview && (

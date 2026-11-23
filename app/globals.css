@@ -99,11 +99,31 @@
   z-index: 2;
   margin-inline: -1.25rem;
   margin-bottom: -1.5rem;
-  padding: 0.875rem 1.25rem 1.5rem;
+  /* Down through the phone's own bar at the foot of the screen, in the sheet's colour, so the sheet meets the edge of the
+     screen with no band beneath its buttons. */
+  padding: 0.875rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
   /* Twice over, so what scrolls under the buttons doesn't show through them. */
   background:
     linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem),
     linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
+  @media (width >= 48rem) {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+/* The same, for a sheet whose content runs edge to edge (no side padding to undo): a bar of buttons, or a field to type in. */
+@utility sheet-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: auto;
+  padding: 0.875rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  background:
+    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem),
+    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
 }
 /* A row that scrolls sideways (the chat filters) softens at its edges, so a chip running off the side reads as more to
    scroll to rather than as cut off. The row's end padding is wider than the fade, so the last chip, scrolled in, is clear. */
@@ -2248,4 +2268,12 @@ html[data-reduce-motion="true"] [role="alert"] {
 }
 html[data-reduce-motion="true"] [data-tab-on] .connect-hand {
   animation: none;
+}
+
+/* A sheet on a phone reaches the foot of the screen. With no buttons pinned there (sheet-foot, sheet-bar), its content ends
+   above the phone's own bar instead (the space is the sheet's colour, scrolling with it). */
+[data-sheet-body]:not(:has(.sheet-foot, .sheet-bar))::after {
+  content: "";
+  display: block;
+  height: env(safe-area-inset-bottom);
 }

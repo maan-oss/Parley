@@ -12,7 +12,7 @@ import { isWhenOnline, WHEN_ONLINE } from "@/lib/when-online";
 import { REPEATS, type Repeat } from "@/lib/repeat";
 import { playAppSound } from "./tones";
 import type { Translate } from "@/lib/i18n";
-import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
+import type { CallMedia, Id, ScheduledCall, State, User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { Avatar, Button, IconButton, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet } from "./ui";
@@ -225,7 +225,6 @@ function slotStamp(day: Date, mins: number) {
 function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCall | null; presetUserId?: Id; onDone: () => void }) {
   const { state, act, toast, uid } = useApp();
   const { t, locale, format } = useI18n();
-  const dates = datesFor(locale);
   const liveNow = useNow(60_000);
   const [now0] = useState(() => Date.now());
   const now = liveNow ?? now0;
@@ -244,23 +243,16 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
     });
   }, [now0]);
 
-  const slots = SLOTS;
-
-  const [opening] = useState(() => openingSlot(initial, days, state.scheduled, now0));
-  const [dayIndex, setDayIndex] = useState(opening.day);
-  const [minutes, setMinutes] = useState(opening.minutes);
+  // The first free time an hour or more away (or the call's own time, editing it); then any day and time, from the card.
+  const [at, setAt] = useState(() => {
+    if (initial) return initial.at;
+    const opening = openingSlot(initial, days, state.scheduled, now0);
+    return slotStamp(days[opening.day], opening.minutes);
+  });
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
 
-  const atFor = (day: number, mins: number) => {
-    const d = new Date(days[day]);
-    d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
-    return d.getTime();
-  };
-  const at = atFor(dayIndex, minutes);
-
-  // A slot is taken if another call sits within 30 minutes of it.
+  // A time is taken if another call sits within 30 minutes of it.
   const busy = (candidate: number) => state.scheduled.some((s) => s.id !== initial?.id && Math.abs(s.at - candidate) < SLOT);
-  const isPast = (candidate: number) => candidate < now - 5 * MIN;
   const valid = !!userId && at > now - 5 * MIN && !busy(at);
   const person = state.users[userId];
   const first = person?.name.split(" ")[0] ?? "";
@@ -299,96 +291,21 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
       <section>
         <Label>{t("calls.schedule.with")}</Label>
         {people.length === 0 && <p className="mt-2 text-[14px] text-muted-foreground">{t("calls.schedule.noContacts")}</p>}
-        <div className="no-scrollbar fade-x -mx-5 flex gap-4 overflow-x-auto px-5 pt-1.5 pb-1 md:-mx-6 md:px-6">
-          {people.map((p) => {
-            const on = p.id === userId;
-            return (
-              <button key={p.id} onClick={() => setUserId(p.id)} className="flex w-[64px] shrink-0 flex-col items-center gap-1.5" aria-pressed={on}>
-                <span className="relative rounded-full p-[3px] transition-transform duration-200 active:scale-[0.96]">
-                  {on && <motion.span layoutId="sched-who" className="absolute inset-0 rounded-full ring-2 ring-foreground/80" transition={spring} />}
-                  <Avatar name={p.name} hue={p.hue} photo={p.photo} size={52} />
-                </span>
-                <span className={cn("w-full truncate text-center text-[12px]", on ? "font-semibold" : "text-muted-foreground")}>{p.name.split(" ")[0]}</span>
-              </button>
-            );
-          })}
-        </div>
+        <PeoplePicker people={people} value={userId} onChange={setUserId} />
       </section>
 
-      <section className="flex flex-col gap-3">
-        <Label>{t("calls.schedule.type")}</Label>
-        <Segmented
-          id="sched-media"
-          label={t("calls.callType")}
-          options={[
-            { value: "voice", label: t("calls.voice") },
-            { value: "video", label: t("calls.video") },
-          ]}
-          value={media}
-          onChange={setMedia}
-        />
-      </section>
+      <Segmented
+        id="sched-media"
+        label={t("calls.callType")}
+        options={[
+          { value: "voice", label: t("calls.voice") },
+          { value: "video", label: t("calls.video") },
+        ]}
+        value={media}
+        onChange={setMedia}
+      />
 
-      <section>
-        <Label>{t("calls.schedule.day")}</Label>
-        <div className="no-scrollbar fade-x -mx-5 flex gap-2 overflow-x-auto px-5 pt-1 pb-1 md:-mx-6 md:px-6">
-          {days.map((d, i) => {
-            const on = i === dayIndex;
-            return (
-              <button
-                key={d.toISOString()}
-                onClick={() => {
-                  setDayIndex(i);
-                  // Keep the chosen time if it still works on the new day; otherwise jump to the first free slot.
-                  if (isPast(atFor(i, minutes)) || busy(atFor(i, minutes))) {
-                    const free = slots.find((m) => !isPast(atFor(i, m)) && !busy(atFor(i, m)));
-                    if (free !== undefined) setMinutes(free);
-                  }
-                }}
-                aria-pressed={on}
-                className={cn("relative flex h-[76px] w-[58px] shrink-0 flex-col items-center justify-center rounded-[20px] transition-colors duration-200", !on && "glass hover:bg-foreground/[0.05]")}
-              >
-                {on && <motion.span layoutId="sched-day" className="metal absolute inset-0 rounded-[20px]" transition={spring} />}
-                <span className={cn("relative text-[11px] font-semibold", on ? "text-(--metal-text)" : "text-muted-foreground")}>
-                  {i === 0 ? t("calls.schedule.today") : dates.weekday.format(d)}
-                </span>
-                <span className={cn("relative mt-0.5 text-[22px] font-semibold tabular-nums", on && "text-(--metal-text)")}>{dates.dayOfMonth.format(d)}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      <section>
-        <Label>{t("calls.schedule.time")}</Label>
-        <div className="mt-2 grid grid-cols-4 gap-2">
-          {slots.filter((m) => !isPast(atFor(dayIndex, m))).map((m) => {
-            const candidate = atFor(dayIndex, m);
-            const on = m === minutes;
-            const taken = busy(candidate);
-            const disabled = taken;
-            const label = format.clock(candidate);
-            return (
-              <button
-                key={m}
-                onClick={() => setMinutes(m)}
-                disabled={disabled}
-                aria-pressed={on}
-                aria-label={taken ? t("calls.schedule.slotTaken", { time: label }) : label}
-                className={cn(
-                  "relative h-11 overflow-hidden rounded-2xl text-[13.5px] font-medium tabular-nums transition-colors duration-200",
-                  !on && !disabled && "glass hover:bg-foreground/[0.05]",
-                  disabled && "text-muted-foreground/60 line-through decoration-muted-foreground/40",
-                  taken && "border border-dashed border-foreground/20 bg-transparent no-underline",
-                )}
-              >
-                {on && <motion.span layoutId="sched-time" className="metal absolute inset-0 rounded-2xl" transition={spring} />}
-                <span className={cn("relative", on && "text-(--metal-text)")}>{label}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+      <DateTimeCard value={at} min={now} max={now + 366 * DAY} onChange={setAt} />
 
       <section>
         <Label>{t("calls.schedule.note")}</Label>
@@ -419,8 +336,8 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
         )}
       </div>
 
-      {/* Pinned to the bottom of the sheet so the action stays in view however long the form gets. */}
-      <div className="sticky bottom-0 -mx-5 -mb-6 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-background/85 px-5 pt-3 pb-4 backdrop-blur-xl md:-mx-6 md:px-6">
+      {/* Pinned to the foot of the sheet, so the action stays in reach. */}
+      <div className="sheet-foot flex flex-col gap-2">
         <Button className="w-full" onClick={submit} disabled={!valid}>
           {initial ? t("calls.schedule.save") : t("calls.schedule.submit")}
         </Button>
@@ -433,6 +350,33 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
         {!valid && busy(at) && <p className="text-center text-[12.5px] text-(--danger)">{t("calls.schedule.overlap")}</p>}
       </div>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+    </div>
+  );
+}
+
+// Who the call is with: faces in a row that scrolls sideways, the chosen one ringed. The ring glides from face to face.
+export function PeoplePicker({ people, value, onChange }: { people: User[]; value: Id; onChange: (id: Id) => void }) {
+  // Whoever it opened on (the person whose info it was opened from, or the call being changed) leads the row, so the
+  // one picked is in sight rather than somewhere off to the side; the row keeps that order while it is open.
+  const [lead] = useState(value);
+  const row = useMemo(() => {
+    const first = people.find((p) => p.id === lead);
+    return first ? [first, ...people.filter((p) => p.id !== lead)] : people;
+  }, [people, lead]);
+  return (
+    <div className="no-scrollbar fade-x -mx-5 flex gap-3 overflow-x-auto px-5 pt-2 pb-1 md:-mx-6 md:px-6">
+      {row.map((p) => {
+        const on = p.id === value;
+        return (
+          <button key={p.id} type="button" onClick={() => onChange(p.id)} aria-pressed={on} className="group flex w-[62px] shrink-0 flex-col items-center gap-1.5">
+            <span className="relative rounded-full p-[3px] transition-transform duration-150 group-active:scale-[0.95]">
+              {on && <motion.span layoutId="sched-who" className="absolute inset-0 rounded-full ring-2 ring-foreground" transition={spring} />}
+              <Avatar name={p.name} hue={p.hue} photo={p.photo} size={50} />
+            </span>
+            <span className={cn("w-full truncate text-center text-[12px] transition-colors", on ? "font-semibold text-foreground" : "text-muted-foreground")}>{p.name.split(" ")[0]}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

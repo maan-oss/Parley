@@ -3,7 +3,7 @@
 import * as motion from "motion/react-m";
 import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, ChevronLeft, ChevronRight, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -16,7 +16,7 @@ import { ActionMenu, Avatar, Button, ConfirmSheet, Empty, IconButton, PageTitle,
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
-import { UpcomingCalls } from "./schedule";
+import { DateTimeCard, PeoplePicker, UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
 import { groupCallHref } from "./call-href";
 import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
@@ -167,7 +167,7 @@ export function CallsScreen() {
         title={t("calls.title")}
         trailing={
           <>
-            <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+            <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="glass" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
             <IconButton label={t("calls.header.newCall")} icon={Plus} tone="glass" onClick={() => setNewCall(true)} />
           </>
         }
@@ -488,42 +488,18 @@ const SLOT = 30 * MIN;
 // Seven in the morning to half past eleven at night, every half hour.
 const SLOTS = Array.from({ length: 34 }, (_, i) => 7 * 60 + i * 30);
 
-// The midnight that starts a day, and the first day of a month.
+// The midnight that starts a day.
 const dayOf = (ts: number) => {
   const d = new Date(ts);
   d.setHours(0, 0, 0, 0);
   return d.getTime();
 };
-const monthOf = (ts: number) => {
-  const d = new Date(ts);
-  return new Date(d.getFullYear(), d.getMonth(), 1).getTime();
-};
-const addMonth = (month: number, n: number) => {
-  const d = new Date(month);
-  return new Date(d.getFullYear(), d.getMonth() + n, 1).getTime();
-};
-// A time of day (minutes after midnight) on a day, as a timestamp; and the minutes of a timestamp.
+// A time of day (minutes after midnight) on a day, as a timestamp.
 const slotAt = (day: number, mins: number) => {
   const d = new Date(day);
   d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
   return d.getTime();
 };
-const minutesOf = (ts: number) => {
-  const d = new Date(ts);
-  return d.getHours() * 60 + d.getMinutes();
-};
-
-// The day a week starts on in the person's locale, counted as Date.getDay counts it (0 is Sunday).
-function weekStart(locale: string): number {
-  try {
-    const loc = new Intl.Locale(locale) as Intl.Locale & { getWeekInfo?: () => { firstDay: number }; weekInfo?: { firstDay: number } };
-    const info = loc.getWeekInfo?.() ?? loc.weekInfo;
-    if (info?.firstDay) return info.firstDay % 7;
-  } catch {
-    // An older browser: the usual answer below.
-  }
-  return /^en(-US)?$/i.test(locale) || /-(US|CA|BR|IN|JP)$/i.test(locale) || locale === "pt" ? 0 : 1;
-}
 
 // The people you can book with: favourites first, then by name, not yourself or anyone blocked.
 function schedulePeople(state: State): User[] {
@@ -559,60 +535,36 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
 
   // Another call (other than the one being edited) within half an hour of a time takes it.
   const busy = (stamp: number) => state.scheduled.some((s) => s.id !== initial?.id && Math.abs(s.at - stamp) < SLOT);
-  const isPast = (stamp: number) => stamp < now - 5 * MIN;
 
   // A new call opens on the first free time an hour or more away; an edited call opens on its own time.
-  const [picked, setPicked] = useState<{ day: number; mins: number }>(() => {
-    if (initial) return { day: dayOf(initial.at), mins: minutesOf(initial.at) };
+  const [at, setAt] = useState<number>(() => {
+    if (initial) return initial.at;
     const from = opened + 60 * MIN;
     for (let i = 0; i < 60; i++) {
       const d = new Date(dayOf(opened));
       d.setDate(d.getDate() + i);
       for (const mins of SLOTS) {
         const stamp = slotAt(d.getTime(), mins);
-        if (stamp > from && !busy(stamp)) return { day: d.getTime(), mins };
+        if (stamp > from && !busy(stamp)) return stamp;
       }
     }
-    return { day: dayOf(opened + DAY), mins: 9 * 60 };
+    return slotAt(dayOf(opened + DAY), 9 * 60);
   });
-  const [month, setMonth] = useState(() => monthOf(picked.day));
 
-  const at = slotAt(picked.day, picked.mins);
   const person = state.users[userId];
   const first = person?.name.split(" ")[0] ?? "";
   const valid = !!userId && !!person && at > now - 5 * MIN && !busy(at);
 
-  // The calls booked, by the day they fall on (not counting the one being edited).
-  const booked = useMemo(() => {
-    const byDay = new Map<number, ScheduledCall[]>();
-    for (const s of state.scheduled) {
-      if (s.id === initial?.id || !state.users[s.userId]) continue;
-      const day = dayOf(s.at);
-      byDay.set(day, [...(byDay.get(day) ?? []), s]);
-    }
-    for (const list of byDay.values()) list.sort((a, b) => a.at - b.at);
-    return byDay;
-  }, [state.scheduled, state.users, initial?.id]);
-  const dayCalls = booked.get(picked.day) ?? [];
-  const daySlots = SLOTS.filter((m) => !isPast(slotAt(picked.day, m)));
+  // The calls already booked on the chosen day (not counting the one being edited), so a clash is seen before it is made.
+  const dayCalls = useMemo(
+    () =>
+      state.scheduled
+        .filter((s) => s.id !== initial?.id && state.users[s.userId] && dayOf(s.at) === dayOf(at))
+        .sort((a, b) => a.at - b.at),
+    [state.scheduled, state.users, initial?.id, at],
+  );
 
   const today = dayOf(now);
-  const last = dayOf(now + 366 * DAY);
-  const start = new Date(month);
-  const lead = (start.getDay() - weekStart(locale) + 7) % 7;
-  const daysIn = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
-  const cells: (number | null)[] = [
-    ...Array.from({ length: lead }, () => null),
-    ...Array.from({ length: daysIn }, (_, i) => new Date(start.getFullYear(), start.getMonth(), i + 1).getTime()),
-  ];
-  const narrow = new Intl.DateTimeFormat(locale, { weekday: "narrow" });
-  const longDay = new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long" });
-  const monthTitle = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month);
-  // Jan 4 2026 is a Sunday, so Jan 4 plus n is the weekday n (0 Sunday).
-  const heads = Array.from({ length: 7 }, (_, i) => narrow.format(new Date(2026, 0, 4 + ((weekStart(locale) + i) % 7))));
-  const canBack = month > monthOf(now);
-  const canOn = addMonth(month, 1) <= monthOf(last);
-
   // Today, tomorrow, or the day and month, as the sheet names a day.
   const dayWord = (ts: number) => {
     const days = Math.round((dayOf(ts) - today) / DAY);
@@ -621,18 +573,6 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
     return new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).format(ts);
   };
   const summary = t("calls.schedule.when", { day: dayWord(at), time: format.clock(at) });
-
-  // Picking a day keeps the time if it still works there; otherwise it moves to the first free time that day.
-  const choose = (day: number) =>
-    setPicked((p) => {
-      const keep = slotAt(day, p.mins);
-      if (!isPast(keep) && !busy(keep)) return { day, mins: p.mins };
-      const free = SLOTS.find((m) => {
-        const s = slotAt(day, m);
-        return !isPast(s) && !busy(s);
-      });
-      return { day, mins: free ?? p.mins };
-    });
 
   const submit = () => {
     if (!valid || !person) return;
@@ -661,24 +601,14 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
     });
   };
 
+  // Who, voice or video, and when: the day and time as one compact card whose rows open a calendar or wheels in place (the
+  // same card as scheduling a message), so the whole sheet fits a phone's screen without scrolling.
   return (
-    <div className="flex flex-col gap-6 px-5 pb-6 md:px-6">
+    <div className="flex flex-col gap-5 px-5 pb-6 md:px-6">
       <section>
         <Label>{t("calls.schedule.with")}</Label>
         {people.length === 0 && <p className="mt-2 text-[14px] text-muted-foreground">{t("calls.schedule.noContacts")}</p>}
-        <div className="no-scrollbar -mx-5 flex gap-4 overflow-x-auto px-5 pt-2 pb-1 md:-mx-6 md:px-6">
-          {people.map((p) => {
-            const on = p.id === userId;
-            return (
-              <button key={p.id} type="button" onClick={() => setUserId(p.id)} aria-pressed={on} className="flex w-[60px] shrink-0 flex-col items-center gap-1.5">
-                <span className={cn("rounded-full p-[3px] transition-shadow duration-200", on && "ring-2 ring-foreground/80")}>
-                  <Avatar name={p.name} hue={p.hue} photo={p.photo} size={48} />
-                </span>
-                <span className={cn("w-full truncate text-center text-[12px]", on ? "font-semibold" : "text-muted-foreground")}>{p.name.split(" ")[0]}</span>
-              </button>
-            );
-          })}
-        </div>
+        <PeoplePicker people={people} value={userId} onChange={setUserId} />
       </section>
 
       <Segmented
@@ -692,63 +622,11 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
         onChange={setMedia}
       />
 
-      <section>
-        <Label>{t("calls.schedule.day")}</Label>
-        <div className="glass mt-2 rounded-[22px] px-3 pt-1 pb-3">
-          <div className="flex items-center gap-1 px-1 pb-1">
-            <p className="min-w-0 flex-1 truncate ps-1 text-[14.5px] font-semibold" aria-live="polite">
-              {monthTitle}
-            </p>
-            <IconButton label={t("thread.schedule.prevMonth")} icon={ChevronLeft} mirror tone="ghost" size="sm" disabled={!canBack} onClick={() => setMonth((m) => addMonth(m, -1))} />
-            <IconButton label={t("thread.schedule.nextMonth")} icon={ChevronRight} mirror tone="ghost" size="sm" disabled={!canOn} onClick={() => setMonth((m) => addMonth(m, 1))} />
-          </div>
-          <div className="grid grid-cols-7 text-center" aria-hidden>
-            {heads.map((h, i) => (
-              <span key={i} className="py-1 text-[11.5px] font-semibold text-muted-foreground">
-                {h}
-              </span>
-            ))}
-          </div>
-          <div className="grid grid-cols-7 gap-y-1" role="group" aria-label={monthTitle}>
-            {cells.map((d, i) => {
-              if (d === null) return <span key={`b-${i}`} />;
-              const off = d < today || d > last;
-              const on = d === picked.day;
-              const calls = booked.get(d) ?? [];
-              const label = calls.length ? `${longDay.format(d)}, ${t("calls.schedule.count", { count: calls.length })}` : longDay.format(d);
-              return (
-                <button
-                  key={d}
-                  type="button"
-                  disabled={off}
-                  aria-pressed={on}
-                  aria-label={label}
-                  onClick={() => choose(d)}
-                  className={cn(
-                    "flex h-[52px] w-full flex-col items-center justify-center gap-0.5 rounded-[16px] text-[14.5px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.96] disabled:pointer-events-none",
-                    on ? "metal font-semibold" : off ? "text-muted-foreground/40" : "hover:bg-foreground/[0.06]",
-                    d === today && !on && "font-semibold ring-1 ring-foreground/25 ring-inset",
-                  )}
-                >
-                  <span>{format.number(new Date(d).getDate())}</span>
-                  {calls.length > 0 && (
-                    <span className="flex h-[18px] items-center -space-x-1.5" aria-hidden>
-                      {calls.slice(0, 2).map((s) => {
-                        const u = state.users[s.userId];
-                        return <Avatar key={s.id} name={u.name} hue={u.hue} photo={u.photo} size={18} className="ring-[1.5px] ring-background" />;
-                      })}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <DateTimeCard value={at} min={now} max={now + 366 * DAY} onChange={setAt} />
 
       {dayCalls.length > 0 && (
         <section>
-          <Label>{dayWord(picked.day)}</Label>
+          <Label>{dayWord(at)}</Label>
           <ul className="mt-2 flex flex-col gap-1.5">
             {dayCalls.map((s) => {
               const u = state.users[s.userId];
@@ -767,36 +645,8 @@ function CallScheduleForm({ initial, onDone }: { initial: ScheduledCall | null; 
         </section>
       )}
 
-      <section>
-        <Label>{t("calls.schedule.time")}</Label>
-        <div className="mt-2 grid grid-cols-4 gap-2">
-          {daySlots.map((m) => {
-            const candidate = slotAt(picked.day, m);
-            const on = m === picked.mins;
-            const taken = busy(candidate);
-            const label = format.clock(candidate);
-            return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => setPicked((p) => ({ ...p, mins: m }))}
-                disabled={taken}
-                aria-pressed={on}
-                aria-label={taken ? t("calls.schedule.slotTaken", { time: label }) : label}
-                className={cn(
-                  "h-11 rounded-2xl text-[13.5px] font-medium tabular-nums transition-colors duration-200",
-                  on ? "metal" : taken ? "border border-dashed border-foreground/20 text-muted-foreground/60 line-through decoration-muted-foreground/40" : "glass hover:bg-foreground/[0.05]",
-                )}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Pinned to the bottom of the sheet so the action stays in view however long the day list gets. */}
-      <div className="sticky bottom-0 -mx-5 -mb-6 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-background/85 px-5 pt-3 pb-4 backdrop-blur-xl md:-mx-6 md:px-6">
+      {/* Pinned to the foot of the sheet, so the action stays in reach. */}
+      <div className="sheet-foot flex flex-col gap-2">
         <p className="text-center text-[13.5px] text-muted-foreground" suppressHydrationWarning>
           <span className="font-semibold text-foreground">{summary}</span>
         </p>

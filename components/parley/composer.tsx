@@ -2678,7 +2678,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
           {!searching && nothing && <p className="px-4 pt-8 pb-4 text-center text-[14px] leading-relaxed text-muted-foreground">{needle ? t("thread.contactSheet.noMatch") : t("thread.contactSheet.empty")}</p>}
         </div>
 
-        <div className="sticky bottom-0 border-t border-foreground/[0.07] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
+        <div className="sheet-bar">
           <Button
             className="w-full"
             disabled={picked.length === 0}

@@ -415,7 +415,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             transition={spring}
             className={cn(
               "grid size-[22px] shrink-0 place-items-center self-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150",
-              picked ? "border-foreground bg-foreground text-background" : "border-foreground/35",
+              picked ? "metal border-transparent" : "border-foreground/35",
             )}
           >
             <AnimatePresence initial={false}>

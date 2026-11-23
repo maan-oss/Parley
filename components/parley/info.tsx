@@ -28,7 +28,8 @@ import { addGroupMembers, chatLockStatus, communityDetails, lockChat, openDirect
 import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from "@/lib/e2e/group";
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
-import { useApp } from "./provider";
+import { useApp, useGroupView } from "./provider";
+import { groupCallHref } from "./call-href";
 import { BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { openChatWithFlight } from "./chat-morph";
 import { StarredList } from "./starred";
@@ -73,6 +74,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const router = useAppRouter();
   const chat = state.chats.find((c) => c.id === chatId);
   const now = useNow(30_000);
+  const groupView = useGroupView();
   const mute = useMuteToggle();
   const decisions = useChatDecisions({ onGone: () => router.replace("/chats") });
   const [pinAsk, setPinAsk] = useState<null | "create" | "unlock">(null);
@@ -394,8 +396,17 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
     return items;
   };
 
-  // Calls and scheduling need one other person, so they only appear in one-to-one chats.
+  // A person's info: Audio, Video, Schedule and Search. A group's, as WhatsApp's: Audio and Video (the group's call, or
+  // joining the one it is in), Add and Search. Scheduling one person's call is a one-to-one thing.
+  const groupLive = groupView.live[chat.id];
+  const groupCalls = chat.kind === "group" && !chat.exited;
   const actions = [
+    ...(groupCalls
+      ? [
+          { key: "audio", label: t("info.action.audio"), icon: Phone, run: () => router.push(groupCallHref(chat.id, "voice", groupLive)) },
+          { key: "video", label: t("info.action.video"), icon: Video, run: () => router.push(groupCallHref(chat.id, "video", groupLive)) },
+        ]
+      : []),
     ...(partner && !blocked && !chat.exited
       ? [
           { key: "audio", label: t("info.action.audio"), icon: Phone, run: () => router.push(`/call/${partner.id}?media=voice&dir=out`) },
@@ -403,7 +414,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           { key: "schedule", label: t("info.action.schedule"), icon: CalendarClock, run: () => setScheduling(true) },
         ]
       : []),
-    ...(canAddPeople ? [{ key: "add", label: t("info.action.addPeople"), icon: Plus, run: () => setAddOpen(true) }] : []),
+    // "Add", as WhatsApp's tile has it: four tiles to a row leave no room for "Add people".
+    ...(canAddPeople ? [{ key: "add", label: t("groups.share.add"), icon: Plus, run: () => setAddOpen(true) }] : []),
     {
       key: "search",
       label: t("common.search"),
@@ -450,7 +462,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
         <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
-        <IconButton label={t("common.more")} icon={Ellipsis} tone="ghost" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+        <IconButton label={t("common.more")} icon={Ellipsis} tone="glass" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
 
       {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one

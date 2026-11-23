@@ -192,7 +192,7 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
           </div>
         </div>
       </div>
-      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_97%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl md:px-6">
+      <div className="sheet-bar flex flex-col gap-2">
         {(past || failed) && (
           <p role="alert" className="text-center text-[12.5px] leading-snug text-(--danger)">
             {failed ? t("thread.event.callLinkFailed") : t("thread.event.past")}

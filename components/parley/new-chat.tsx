@@ -120,6 +120,7 @@ function NewChat() {
   const [q, setQ] = useState(() => params.get("q")?.slice(0, 64) ?? "");
   const [opening, setOpening] = useState<string | null>(null);
   const { results, searching } = useDirectory(q);
+  const typing = q.trim().length > 0;
   // People found among the numbers picked from the phone's contacts. Kept only while this screen is open.
   const [imported, setImported] = useState<User[] | null>(null);
   const [importing, setImporting] = useState(false);
@@ -196,22 +197,39 @@ function NewChat() {
         <SearchField value={q} onChange={setQ} placeholder={t("chats.new.search")} />
       </div>
       <div className="edge-top min-h-0 flex-1 overflow-y-auto pb-28 md:pb-10">
-        <div className="mb-2">
-          <Action icon={NotebookPen} title={t("chats.messageYourself")} onClick={() => open(state.me.id)} />
-          <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
-          <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
-          <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
-          {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
-          <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
-          {canImport && (
-            <Action
-              icon={ContactRound}
-              title={t("chats.new.fromContacts")}
-              subtitle={importing ? t("chats.new.importing") : undefined}
-              onClick={importFromContacts}
-            />
-          )}
-        </div>
+        {/* While a name is being typed the ways to start something step aside, so who it finds is at the top. */}
+        {!typing && (
+          <div className="mb-2">
+            <Action icon={NotebookPen} title={t("chats.messageYourself")} onClick={() => open(state.me.id)} />
+            <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
+            <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
+            <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
+            {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
+            <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
+            {canImport && (
+              <Action
+                icon={ContactRound}
+                title={t("chats.new.fromContacts")}
+                subtitle={importing ? t("chats.new.importing") : undefined}
+                onClick={importFromContacts}
+              />
+            )}
+          </div>
+        )}
+        {imported && (
+          <>
+            <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.fromContacts")}</h3>
+            {imported.length === 0 ? (
+              <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
+            ) : (
+              <ul role="list">
+                {imported.map((u, i) => (
+                  <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
+                ))}
+              </ul>
+            )}
+          </>
+        )}
         {contacts.length > 0 && (
           <>
             <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</h3>
@@ -234,20 +252,6 @@ function NewChat() {
             }}
           />
         )}
-        {imported && (
-          <>
-            <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.fromContacts")}</h3>
-            {imported.length === 0 ? (
-              <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
-            ) : (
-              <ul role="list">
-                {imported.map((u, i) => (
-                  <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
-                ))}
-              </ul>
-            )}
-          </>
-        )}
         {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
           <>
             <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
@@ -261,7 +265,8 @@ function NewChat() {
             )}
           </>
         ) : (
-          contacts.length === 0 && (
+          contacts.length === 0 &&
+          !typing && (
             <div className="px-8 py-12">
               <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} />
             </div>

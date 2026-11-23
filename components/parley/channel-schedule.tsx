@@ -276,7 +276,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
         <DateTimeCard value={at} min={now} max={now + CHANNEL_SCHEDULE_AHEAD_MS} onChange={setAt} />
       </div>
 
-      <div className="sticky bottom-0 mt-auto flex flex-col gap-2 border-t border-foreground/[0.06] bg-[color-mix(in_oklab,var(--card)_86%,transparent)] px-5 pt-3 pb-4 backdrop-blur-xl">
+      <div className="sheet-bar flex flex-col gap-2">
         <AnimatePresence initial={false}>
           {bad && (
             <motion.p key="bad" role="alert" initial={{ opacity: 0, transform: "translateY(4px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fade} className="text-center text-[12.5px] leading-snug text-(--danger)">

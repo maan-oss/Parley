@@ -66,9 +66,9 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
             if (live.voiceChat) return here ? undefined : void groupController.join(chat.id, chat.name, chat.hue);
             router.push(groupCallHref(chat.id, live.media, live));
           }}
-          className="hit-area relative inline-flex h-10 shrink-0 items-center gap-0.5 rounded-full px-2 text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]"
+          className="glass hit-area relative inline-flex size-10 shrink-0 items-center justify-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.06] active:scale-[0.92]"
         >
-          {live.voiceChat ? <AudioLines size={23} strokeWidth={1.8} aria-hidden /> : <Video size={26} />}
+          {live.voiceChat ? <AudioLines size={20} strokeWidth={1.8} aria-hidden /> : <Video size={22} />}
         </button>
       ) : (
         <CallMorph
@@ -131,7 +131,7 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
                 >
                   <Avatar name={u?.name ?? t("common.someone")} hue={u?.hue ?? 200} photo={u?.photo} size={40} />
                   <span className="min-w-0 flex-1 truncate text-[15.5px]">{u?.name ?? t("common.someone")}</span>
-                  <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-colors", on ? "bg-(--call-accept) text-white" : "ring-2 ring-foreground/25 ring-inset")}>
+                  <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-colors", on ? "metal" : "ring-2 ring-foreground/25 ring-inset")}>
                     {on && <Check size={15} strokeWidth={3} />}
                   </span>
                 </button>
@@ -174,8 +174,8 @@ function CallMorph({ onVoice, onVideo, onMore }: { onVoice: () => void; onVideo:
   useLayer(open, () => setOpen(false), ref);
   const key = "hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]";
   return (
-    // Closed it is a plain call key, as a one-to-one chat's are; it takes its pill of glass only as it opens into voice and video.
-    <motion.div ref={ref} layout transition={reduce ? { duration: 0 } : popSpring} className={cn("relative flex h-10 shrink-0 items-center overflow-hidden rounded-full border border-transparent transition-[background-color,border-color,box-shadow] duration-base", open && "glass")}>
+    // Closed it is a call key in its circle of glass, as a one-to-one chat's are; the glass grows into a pill as it opens.
+    <motion.div ref={ref} layout transition={reduce ? { duration: 0 } : popSpring} className="glass relative flex h-10 shrink-0 items-center overflow-hidden rounded-full">
       <AnimatePresence initial={false}>
         {open ? (
           <motion.div
@@ -223,7 +223,7 @@ function CallMorph({ onVoice, onVideo, onMore }: { onVoice: () => void; onVideo:
             exit={{ opacity: 0 }}
             transition={reduce ? { duration: 0 } : { duration: 0.14 }}
           >
-            <Phone size={22} strokeWidth={1.8} aria-hidden />
+            <Phone size={19} strokeWidth={1.8} aria-hidden />
           </motion.button>
         )}
       </AnimatePresence>

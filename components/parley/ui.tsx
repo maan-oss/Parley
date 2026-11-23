@@ -1500,7 +1500,7 @@ function SheetPanel({
         aria-describedby={title && description && !bare ? `${titleId}-d` : undefined}
         tabIndex={-1}
         className={cn(
-          "glass-strong relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! pb-[env(safe-area-inset-bottom)] outline-none! md:max-h-[min(86vh,calc(100dvh-48px))] md:max-w-[520px] md:rounded-[28px] md:pb-0 md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
+          "glass-strong relative flex max-h-[calc(100dvh-max(10px,env(safe-area-inset-top)))] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! outline-none! md:max-h-[min(86vh,calc(100dvh-48px))] md:max-w-[520px] md:rounded-[28px] md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
         style={desktop && placed ? { y, marginTop: top } : { y }}

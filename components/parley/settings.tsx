@@ -2381,7 +2381,7 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] leading-snug font-medium">{name}</span>
               </span>
-              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-[7px] border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
                 <Tick on={on} size={13} strokeWidth={2.6} />
               </span>
             </button>

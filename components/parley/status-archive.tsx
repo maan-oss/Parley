@@ -74,7 +74,7 @@ export function StatusArchiveScreen() {
           </p>
         </div>
         {/* The archive's own switch opens over it, rather than taking the person off to Settings. */}
-        <IconButton label={t("status.archive.settings")} icon={Settings2} tone="ghost" onClick={() => setSettingsOpen(true)} />
+        <IconButton label={t("status.archive.settings")} icon={Settings2} tone="glass" onClick={() => setSettingsOpen(true)} />
       </header>
       <ScrollPage>
         <div className="mx-auto w-full max-w-[640px] px-3 md:px-6 split:max-w-none split:px-8">

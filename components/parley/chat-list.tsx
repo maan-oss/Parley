@@ -606,7 +606,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
     <IconButton
       label={t("common.more")}
       icon={Ellipsis}
-      tone="ghost"
+      tone="glass"
       tip="bottom"
       aria-haspopup="menu"
       onClick={(e) => {
@@ -727,8 +727,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
             <IconButton
               label={t("chats.lockAgain")}
               icon={Lock}
-              tone="ghost"
-              size="sm"
+              tone="glass"
               onClick={() => {
                 setLockedOpen(false);
                 setListView("chats");
