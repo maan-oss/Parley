@@ -796,7 +796,7 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
   const chips: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; sign: ReactNode; off?: boolean }[] = [
     { kind: "question", label: t("status.sticker.question"), sign: <QuestionSign /> },
     { kind: "poll", label: t("status.sticker.poll"), sign: <PollSign /> },
-    { kind: "music", label: t("status.music.title"), sign: <RecordMini size={24} /> },
+    { kind: "music", label: t("status.music.title"), sign: <MusicSign /> },
     {
       kind: "voice",
       label: t("status.compose.mode.voice"),
@@ -847,6 +847,23 @@ function QuestionSign() {
       <path d="M12 3.2c4.9 0 8.8 3.4 8.8 7.7s-3.9 7.7-8.8 7.7c-.9 0-1.8-.1-2.6-.3l-3.9 2.2c-.5.3-1.1-.2-.9-.7l1-2.9C3.9 15.5 3.2 13.3 3.2 10.9 3.2 6.6 7.1 3.2 12 3.2Z" fill="url(#q-sign)" />
       <path d="M9.8 9.1a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.3" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" />
       <circle cx="12" cy="15.3" r="1.1" fill="#fff" />
+    </svg>
+  );
+}
+function MusicSign() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+      <defs>
+        <linearGradient id="m-sign" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#30d158" />
+          <stop offset="1" stopColor="#0a84ff" />
+        </linearGradient>
+      </defs>
+      <circle cx="12" cy="12" r="10" fill="#1d1b18" />
+      <circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="0.8" />
+      <circle cx="12" cy="12" r="5.8" fill="none" stroke="#fff" strokeOpacity="0.1" strokeWidth="0.8" />
+      <circle cx="12" cy="12" r="4" fill="url(#m-sign)" />
+      <circle cx="12" cy="12" r="1" fill="#1d1b18" />
     </svg>
   );
 }
