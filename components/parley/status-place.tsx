@@ -12,7 +12,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Keyb
 import { Mic, Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
-import { statusBackground } from "@/lib/look";
+import { isLightStatus, statusBackground } from "@/lib/look";
 import { STATUS_DECOR_MAX } from "@/lib/status";
 import type { Id, StatusDecor, StatusPlace, User } from "@/lib/types";
 import { Avatar, spring, useLayer } from "./ui";
@@ -791,9 +791,9 @@ export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mentio
 // a name tag), each shown as it will look on this update's colour, and every emoji under them.
 export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { open: boolean; onClose: () => void; bg: string; me: Pick<User, "name" | "hue" | "photo">; onPick: (pick: TrayPick) => void; mentionOff?: boolean }) {
   const { t } = useI18n();
-  // Each kind of sticker is shown as a sticker: a white chip with its sign and its name, the way it will sit on the card, set
-  // out on a panel the colour of the update being made. They wrap to a second row on a phone and sit in one on a computer.
-  const chips: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; sign: ReactNode; off?: boolean }[] = [
+  // The kinds of sticker side by side in one even row, each a white tile with its own drawn sign and its name under it, set on
+  // a panel the colour of the update being made, so they read as things to put on it.
+  const kinds: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; sign: ReactNode; off?: boolean }[] = [
     { kind: "question", label: t("status.sticker.question"), sign: <QuestionSign /> },
     { kind: "poll", label: t("status.sticker.poll"), sign: <PollSign /> },
     { kind: "music", label: t("status.music.title"), sign: <MusicSign /> },
@@ -801,29 +801,32 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
       kind: "voice",
       label: t("status.compose.mode.voice"),
       sign: (
-        <span className="metal-ink grid size-6 place-items-center rounded-full">
-          <Mic size={13} strokeWidth={2.3} />
+        <span className="metal-ink grid size-[26px] place-items-center rounded-full">
+          <Mic size={14} strokeWidth={2.3} />
         </span>
       ),
     },
-    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={24} /> },
+    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={26} /> },
   ];
+  const onLight = isLightStatus(bg);
   return (
     <PickerSheet open={open} onClose={onClose} title={t("thread.emoji.stickers")} layer="z-[80]">
-      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-[22px] px-3 py-4 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" style={{ background: statusBackground(bg) }} data-sticker-tray>
-        {chips.map((chip) => (
+      <div className="grid grid-cols-5 gap-1 rounded-[22px] px-2 pt-3.5 pb-3 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" style={{ background: statusBackground(bg) }} data-sticker-tray>
+        {kinds.map((k) => (
           <button
-            key={chip.kind}
+            key={k.kind}
             type="button"
-            disabled={chip.off}
-            onClick={() => onPick({ kind: chip.kind })}
-            data-tray={chip.kind}
-            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white ps-2.5 pe-4 text-[14.5px] font-semibold tracking-[-0.01em] text-[#1d1b18] shadow-[0_10px_22px_-12px_rgb(0_0_0/0.55),0_0_0_0.5px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out hover:scale-[1.04] active:scale-[0.95] disabled:opacity-40 disabled:hover:scale-100"
+            disabled={k.off}
+            onClick={() => onPick({ kind: k.kind })}
+            data-tray={k.kind}
+            className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[16px] outline-none disabled:opacity-40"
           >
-            <span aria-hidden className="grid size-6 shrink-0 place-items-center">
-              {chip.sign}
+            <span className="grid size-[52px] place-items-center rounded-[16px] bg-white shadow-[0_10px_20px_-12px_rgb(0_0_0/0.6),0_0_0_0.5px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out group-hover:scale-[1.05] group-active:scale-[0.93] group-focus-visible:ring-2 group-focus-visible:ring-white group-disabled:scale-100">
+              <span aria-hidden className="grid size-7 place-items-center">
+                {k.sign}
+              </span>
             </span>
-            {chip.label}
+            <span className={cn("w-full truncate text-center text-[12px] font-semibold tracking-[-0.005em]", onLight ? "text-[#1d1b18]" : "text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.25)]")}>{k.label}</span>
           </button>
         ))}
       </div>
@@ -837,7 +840,7 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
 // The signs on the tray's chips, drawn for them: a speech bubble asking, and the bars of a poll.
 function QuestionSign() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
       <defs>
         <linearGradient id="q-sign" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ff9f0a" />
@@ -852,7 +855,7 @@ function QuestionSign() {
 }
 function MusicSign() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
       <defs>
         <linearGradient id="m-sign" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#30d158" />
@@ -869,7 +872,7 @@ function MusicSign() {
 }
 function PollSign() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
       <defs>
         <linearGradient id="p-sign" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#5e5ce6" />

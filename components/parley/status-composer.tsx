@@ -702,6 +702,8 @@ export function StatusLinkCard({ preview, light = false, onRemove, href = false 
 // foot slides down off it, whole, on one smooth curve, and back the same way. Nothing fades, shrinks or changes colour on the
 // way (a fade would change how their glass looks part way through).
 const SLIDE = { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const };
+// Far enough for a bar and the soft edge it carries to be wholly off the card, whatever the safe areas.
+const BAR_AWAY = 260;
 
 // ----- Text -----
 
@@ -1161,40 +1163,23 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
       {/* The bar: close at the start; at the end the three things that change how the update looks — the face, the colour,
           and stickers — side by side, as an iPhone keeps them. */}
-      {/* Where something put on the card goes under the bars, the card's own colour deepens softly behind them, so the bars
-          read clearly over it without hiding it; only the last strip at the foot, where the kinds of update are written with
-          nothing behind them, is frosted too. Words moved to the top stay sharp. On the bare card it shows nothing. It goes
-          with the bars while something is arranged. */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-[10] h-[92px]"
-        initial={false}
-        animate={{ opacity: arranging ? 0 : 1 }}
-        transition={SLIDE}
-        style={{ background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 50%, transparent), transparent)` }}
-        data-edge="top"
-      />
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-[168px]"
-        initial={false}
-        animate={{ opacity: footGone ? 0 : 1 }}
-        transition={SLIDE}
-        style={{ background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 62%, transparent) 0%, color-mix(in oklab, ${edges.bottom} 45%, transparent) 38%, transparent 100%)` }}
-        data-edge="bottom"
-      >
-        <span
-          className="absolute inset-x-0 bottom-0 h-[78px] backdrop-blur-[6px]"
-          style={{ maskImage: "linear-gradient(to top, #000 40%, transparent)", WebkitMaskImage: "linear-gradient(to top, #000 40%, transparent)" }}
-        />
-      </motion.div>
+      {/* Each bar carries its own soft edge, sliding with it: where something put on the card goes under a bar, the card's
+          own colour deepens softly behind the bar so it reads clearly without hiding what's there; only the last strip at the
+          foot, where the kinds of update are written with nothing behind them, is frosted too. On the bare card it shows
+          nothing. */}
       <motion.div
         initial={false}
-        animate={{ y: arranging ? "-130%" : "0%" }}
+        animate={{ y: arranging ? -BAR_AWAY : 0 }}
         transition={SLIDE}
         inert={arranging || undefined}
         className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, arranging && "pointer-events-none")}
       >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(max(12px,env(safe-area-inset-top))+80px)]"
+          style={{ background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 50%, transparent), transparent)` }}
+          data-edge="top"
+        />
         <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
           <X size={20} />
         </StageButton>
@@ -1275,11 +1260,22 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
       <motion.div
         initial={false}
-        animate={{ y: footGone ? "125%" : "0%" }}
+        animate={{ y: footGone ? BAR_AWAY : 0 }}
         transition={SLIDE}
         inert={footGone || undefined}
         className={cn("relative z-[11] flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, footGone && "pointer-events-none")}
       >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[calc(100%+48px)]"
+          style={{ background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 62%, transparent) 0%, color-mix(in oklab, ${edges.bottom} 45%, transparent) 38%, transparent 100%)` }}
+          data-edge="bottom"
+        >
+          <span
+            className="absolute inset-x-0 bottom-0 h-[78px] backdrop-blur-[6px]"
+            style={{ maskImage: "linear-gradient(to top, #000 40%, transparent)", WebkitMaskImage: "linear-gradient(to top, #000 40%, transparent)" }}
+          />
+        </span>
         <div className="flex items-center gap-2">
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
