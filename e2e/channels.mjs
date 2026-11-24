@@ -263,7 +263,7 @@ try {
     await A.getByPlaceholder("Write a post").fill(text);
     await A.getByRole("button", { name: "Schedule post", exact: true }).click();
     const sheet = A.getByRole("dialog", { name: "Schedule post" });
-    await sheet.getByRole("button", { name: "In one hour", exact: true }).click();
+    await sheet.locator("[data-quick=hour]").click();
     await sheet.getByRole("button", { name: /^Schedule for / }).click();
     await booked(text).waitFor({ timeout: T });
   };

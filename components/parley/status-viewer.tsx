@@ -709,6 +709,7 @@ function Story({
   const decor = !waiting && current.kind === "text" ? cleanDecor(current.meta?.decor) : [];
   const record = !waiting && current.kind === "text" && music?.at ? music : undefined;
   const preview = !waiting && current.kind === "text" ? current.meta?.preview : undefined;
+  const wordsAt = !waiting && current.kind === "text" && current.meta?.words && typeof current.meta.words === "object" ? current.meta.words : undefined;
   const collage = current.meta?.collage;
   return (
     <div
@@ -733,7 +734,27 @@ function Story({
             <p className="text-[15px] text-white/75">{t("thread.waiting")}</p>
           </div>
         )}
-        {!waiting && current.kind === "text" && (
+        {/* Words the poster moved, resized or turned: where they put them, as anything else put on the card is. */}
+        {!waiting && current.kind === "text" && wordsAt && (
+          <PlacedView key={`words-${current.id}`} place={wordsAt} cardW={card.w} cardH={card.h}>
+            <motion.div
+              className="flex flex-col items-center"
+              style={{ width: textBox(360).w }}
+              aria-live="polite"
+              initial={{ opacity: 0, filter: "blur(6px)" }}
+              animate={{ opacity: 1, filter: "blur(0px)" }}
+              transition={reduce ? { duration: 0 } : fadeSlow}
+            >
+              {current.body && <StatusWords status={current} box={textBox(360, ((card.h - 224) * 360) / (card.w || 360))} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
+              {preview && (
+                <div className={cn("pointer-events-auto w-full", current.body && "mt-5")}>
+                  <StatusLinkCard preview={preview} light={light} href />
+                </div>
+              )}
+            </motion.div>
+          </PlacedView>
+        )}
+        {!waiting && current.kind === "text" && !wordsAt && (
           <div
             className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden py-28"
             style={{ paddingInline: STATUS_TEXT_INSET * ((card.w || 360) / 360) }}

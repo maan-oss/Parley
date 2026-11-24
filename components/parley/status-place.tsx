@@ -9,7 +9,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { MessageCircleQuestion, Mic, Pencil, Search, Trash2, X } from "lucide-react";
+import { MessageCircleQuestion, Mic, Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { statusBackground } from "@/lib/look";
@@ -28,6 +28,7 @@ const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite
 
 // How far each kind can be made smaller or bigger than its own size.
 export const PLACE_SCALE = {
+  words: { min: 0.35, max: 3.5 },
   emoji: { min: 0.4, max: 3.6 },
   mention: { min: 0.6, max: 2.4 },
   music: { min: 0.6, max: 1.8 },
@@ -168,7 +169,18 @@ export interface PlacedItem {
   onEdit?: () => void;
   // Its own width, for things whose width isn't their content's (the question and poll cards).
   width?: number;
+  // The words while they are being typed: drawn upright and at their own size where `editPlace` is (the middle), gliding
+  // there from where they were put and back again after, and the fingers go to the typing, not to moving them.
+  editing?: boolean;
+  editPlace?: StatusPlace;
+  // Shown but not picked up (the words' placeholder): a tap goes through to the card.
+  passThrough?: boolean;
+  // Comes in with the rest of the card rather than popping in on its own.
+  still?: boolean;
 }
+
+// Where the words are typed: the middle of the card, upright, at their own size.
+export const EDIT_PLACE: StatusPlace = { x: 0.5, dy: 0 };
 
 type Point = { x: number; y: number };
 type Gesture = {
@@ -243,6 +255,8 @@ export function PlaceLayer({
   const [box, setBox] = useState({ w: PLACE_BASE, h: 640 });
   const [moving, setMoving] = useState<string | null>(null);
   const [over, setOver] = useState(false);
+  // One let go over the bin: it falls into it (to the bin's middle, on the layer) before it is taken off.
+  const [dropping, setDropping] = useState<{ key: string; x: number; y: number } | null>(null);
   const gesture = useRef<Gesture | null>(null);
   // Something picked out is the top layer: Escape lets it go, and only that.
   useLayer(picked !== null, () => onPick(null));
@@ -269,8 +283,23 @@ export function PlaceLayer({
     const finish = (g: Gesture, removed: boolean) => {
       gesture.current = null;
       holdStill(stage(), false);
-      if (removed) {
+      const lr = layer.current?.getBoundingClientRect();
+      const br = bin.current?.getBoundingClientRect();
+      if (removed && lr && br) {
+        // It drops into the bin, the lid shuts on it, and then it's gone; the bars come back after.
         haptic("light");
+        setDropping({ key: g.key, x: br.left + br.width / 2 - lr.left, y: br.top + br.height / 2 - lr.top });
+        setOver(false);
+        window.setTimeout(() => {
+          live.current.onRemove(g.key);
+          live.current.onPick(null);
+          setDropping(null);
+          setMoving(null);
+          live.current.onMoving?.(false);
+        }, DROP_MS);
+        return;
+      }
+      if (removed) {
         live.current.onRemove(g.key);
         live.current.onPick(null);
       } else if (!g.moved && g.wasPicked && g.mode === "drag") g.onEdit?.();
@@ -370,7 +399,7 @@ export function PlaceLayer({
     const wheel = (e: WheelEvent) => {
       const { items: list, picked: key } = wheelItems.current;
       const item = key ? list.find((i) => i.key === key) : undefined;
-      if (!item) return;
+      if (!item || item.editing) return;
       const over = e.target instanceof Element && e.target.closest(`[data-placed="${CSS.escape(item.key)}"]`);
       if (!e.ctrlKey && !over) return;
       e.preventDefault();
@@ -384,9 +413,15 @@ export function PlaceLayer({
 
   const begin = (e: ReactPointerEvent, item: PlacedItem, mode: Gesture["mode"]) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (item.editing || item.passThrough || dropping) return;
     const rect = layer.current?.getBoundingClientRect();
     if (!rect || gesture.current) return;
     e.stopPropagation();
+    // A drag with the mouse doesn't select text on its way, and picking something up ends any typing.
+    if (e.pointerType === "mouse") e.preventDefault();
+    getSelection()?.removeAllRanges();
+    const typing = document.activeElement;
+    if (typing instanceof HTMLTextAreaElement || typing instanceof HTMLInputElement) typing.blur();
     const place = cleanPlace(item.place);
     const fingers = new Map([[e.pointerId, { x: e.clientX, y: e.clientY }]]);
     gesture.current = { key: item.key, mode, fingers, start: { place, fingers: new Map(fingers) }, now: place, rect, scale: item.scale, moved: false, wasPicked: picked === item.key, over: false, onEdit: item.onEdit };
@@ -396,6 +431,8 @@ export function PlaceLayer({
   };
 
   const onKey = (e: ReactKeyboardEvent, item: PlacedItem) => {
+    // Keys typed into the words are the words'.
+    if (item.editing || e.target !== e.currentTarget) return;
     const p = cleanPlace(item.place);
     const next = { ...p };
     const step = e.shiftKey ? 0.05 : 0.01;
@@ -476,12 +513,13 @@ export function PlaceLayer({
             }}
             picked={picked === item.key}
             dragging={moving === item.key}
-            over={over && moving === item.key}
+            over={(over && moving === item.key) || dropping?.key === item.key}
+            drop={dropping?.key === item.key ? dropping : null}
             light={light}
             hint={hint}
             onDown={(e, mode) => begin(e, item, mode)}
             onKey={(e) => onKey(e, item)}
-            onFocus={() => picked !== item.key && onPick(item.key)}
+            onFocus={(e) => !item.editing && e.target === e.currentTarget && picked !== item.key && onPick(item.key)}
             onRemove={() => {
               onRemove(item.key);
               onPick(null);
@@ -495,20 +533,38 @@ export function PlaceLayer({
             key="bin"
             ref={bin}
             aria-hidden
-            initial={{ opacity: 0, transform: "translateY(18px) scale(0.8)" }}
-            animate={{ opacity: 1, transform: `translateY(0px) scale(${over ? 1.18 : 1})` }}
-            exit={{ opacity: 0, transform: "translateY(14px) scale(0.85)" }}
-            transition={spring}
+            initial={{ opacity: 0, y: 18, scale: 0.8 }}
+            // Over it, the bin grows and lifts its lid; let go, it takes the sticker in with a little gulp.
+            animate={dropping ? { opacity: 1, y: 0, scale: [1.18, 0.9, 1.04, 1] } : { opacity: 1, y: 0, scale: over ? 1.18 : 1 }}
+            exit={{ opacity: 0, y: 14, scale: 0.85, transition: { duration: 0.2 } }}
+            transition={dropping ? { duration: DROP_MS / 1000, times: [0, 0.45, 0.75, 1], ease: "easeOut" } : spring}
             className={cn(
               "absolute bottom-[max(30px,calc(env(safe-area-inset-bottom)+22px))] left-1/2 -ms-7 grid size-14 place-items-center rounded-full text-white transition-colors duration-150",
-              over ? "bg-[#ff3b30]" : "bg-black/45 ring-1 ring-white/25 ring-inset backdrop-blur-md",
+              over || dropping ? "bg-[#ff3b30]" : "bg-black/45 backdrop-blur-md",
             )}
           >
-            <Trash2 size={22} strokeWidth={1.9} />
+            <BinGlyph open={over} />
           </motion.div>
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+// How long something takes to fall into the bin.
+const DROP_MS = 340;
+
+// The bin, drawn with its lid apart so it can open: tipped up over the bin when something is over it, shut when let go.
+function BinGlyph({ open }: { open: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" className="overflow-visible">
+      <motion.g initial={false} animate={{ rotate: open ? -24 : 0, y: open ? -1.5 : 0 }} transition={spring} style={{ originX: 0, originY: 1 }}>
+        <path d="M3 6h18" />
+        <path d="M9 6V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6V6" />
+      </motion.g>
+      <path d="M5.4 6.8 6.3 19a2.2 2.2 0 0 0 2.2 2h7a2.2 2.2 0 0 0 2.2-2l.9-12.2" />
+      <path d="M10 10.5v6M14 10.5v6" />
+    </svg>
   );
 }
 
@@ -520,6 +576,7 @@ function Placed({
   picked,
   dragging,
   over,
+  drop,
   light,
   hint,
   onDown,
@@ -534,15 +591,17 @@ function Placed({
   picked: boolean;
   dragging: boolean;
   over: boolean;
+  drop: { x: number; y: number } | null;
   light: boolean;
   hint: string;
   onDown: (e: ReactPointerEvent, mode: Gesture["mode"]) => void;
   onKey: (e: ReactKeyboardEvent) => void;
-  onFocus: () => void;
+  onFocus: (e: React.FocusEvent) => void;
   onRemove: () => void;
 }) {
   const { t } = useI18n();
-  const p = cleanPlace(item.place);
+  const editing = !!item.editing;
+  const p = cleanPlace(editing ? (item.editPlace ?? EDIT_PLACE) : item.place);
   const scale = p.s * k;
   const content = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -563,16 +622,38 @@ function Placed({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  // Going into typing and out of it, the words glide between where they were put and the middle, turning and resizing as
+  // they go, rather than jumping. A move by hand follows the finger at once.
+  const [glide, setGlide] = useState(false);
+  const [wasEditing, setWasEditing] = useState(editing);
+  if (wasEditing !== editing) {
+    setWasEditing(editing);
+    setGlide(true);
+  }
+  useEffect(() => {
+    if (!glide) return;
+    const id = window.setTimeout(() => setGlide(false), GLIDE_MS + 40);
+    return () => clearTimeout(id);
+  }, [glide]);
+  const ease = `${GLIDE_MS}ms cubic-bezier(0.32, 0.72, 0, 1)`;
+  const moveTransition = drop ? `left ${DROP_MS}ms cubic-bezier(0.3, 0, 0.8, 0.15), top ${DROP_MS}ms cubic-bezier(0.3, 0, 0.8, 0.15)` : glide ? `left ${ease}, top ${ease}` : undefined;
   const pad = 9;
   const ring = light ? "ring-[#1d1b18]/75" : "ring-white/95";
   // On a phone each handle answers a finger over 44px (hit-area), though it is drawn small.
   const knob = cn("hit-area pointer-events-auto absolute grid size-7 place-items-center rounded-full shadow-[0_4px_12px_-4px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-110 active:scale-95", light ? "bg-[#1d1b18] text-white" : "bg-white text-[#1d1b18]");
+  const top = clamp(p.dy, -reach(box.w, box.h), reach(box.w, box.h)) * box.w;
+  const handle = !editing && !item.passThrough;
   return (
     <motion.div
       className="absolute size-0"
       // The one picked out, or being moved, sits over the others.
-      style={{ left: `${p.x * 100}%`, top: `calc(50% + ${clamp(p.dy, -reach(box.w, box.h), reach(box.w, box.h)) * box.w}px)`, zIndex: picked || dragging ? 2 : undefined }}
-      initial={{ opacity: 0, scale: 0.5 }}
+      style={{
+        left: drop ? drop.x : `${p.x * 100}%`,
+        top: drop ? drop.y : `calc(50% + ${top}px)`,
+        zIndex: picked || dragging || drop ? 2 : undefined,
+        transition: moveTransition,
+      }}
+      initial={item.still ? false : { opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.3, transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
       transition={spring}
@@ -580,22 +661,32 @@ function Placed({
     >
       <div
         ref={content}
-        role="button"
-        tabIndex={0}
-        aria-label={item.label}
-        aria-pressed={picked}
-        aria-describedby={hint}
+        role={handle ? "button" : undefined}
+        tabIndex={handle ? 0 : undefined}
+        aria-label={handle ? item.label : undefined}
+        aria-pressed={handle ? picked : undefined}
+        aria-describedby={handle ? hint : undefined}
         onPointerDown={(e) => onDown(e, "drag")}
         onKeyDown={onKey}
         onFocus={onFocus}
         onClick={(e) => e.stopPropagation()}
-        className={cn("pointer-events-auto absolute top-0 left-0 cursor-grab touch-none outline-none select-none active:cursor-grabbing", dragging && "cursor-grabbing")}
-        style={{ transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${scale})`, width: item.width }}
+        className={cn(
+          "absolute top-0 left-0 outline-none",
+          item.passThrough ? "pointer-events-none" : "pointer-events-auto",
+          handle && "cursor-grab touch-none select-none active:cursor-grabbing",
+          dragging && "cursor-grabbing",
+        )}
+        style={{
+          transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${drop ? scale * 0.08 : scale})`,
+          width: item.width,
+          opacity: drop ? 0 : undefined,
+          transition: drop ? `transform ${DROP_MS}ms cubic-bezier(0.3, 0, 0.8, 0.15), opacity ${DROP_MS}ms cubic-bezier(0.6, 0, 1, 1)` : glide ? `transform ${ease}` : undefined,
+        }}
       >
         <div className={cn("transition-[transform,opacity] duration-200 ease-out", over && "scale-[0.4] opacity-60")}>{item.children}</div>
       </div>
       <AnimatePresence>
-        {picked && !dragging && size.w > 0 && (
+        {picked && !dragging && !editing && !drop && size.w > 0 && (
           <motion.div
             key="ring"
             initial={{ opacity: 0 }}
@@ -648,6 +739,9 @@ function Placed({
     </motion.div>
   );
 }
+
+// How long the words take to glide to the middle for typing, and back.
+const GLIDE_MS = 420;
 
 // ----- In the viewer -----
 

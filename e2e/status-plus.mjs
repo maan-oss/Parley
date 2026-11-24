@@ -522,7 +522,9 @@ try {
   await shot(B, "16-ben-voice-recording-phone.png");
   await voice.getByRole("button", { name: "Stop recording" }).click();
   await check("the take is ready to listen to and share", voice.getByRole("button", { name: "Play" }).waitFor({ timeout: T }));
-  await voice.getByRole("button", { name: "Background Indigo", exact: true }).click();
+  await voice.getByRole("button", { name: "Backgrounds", exact: true }).click();
+  await voice.getByRole("radio", { name: "Background Indigo", exact: true }).click();
+  await voice.getByRole("dialog", { name: "Colour" }).getByRole("button", { name: "Done" }).click();
   await B.waitForTimeout(400);
   await shot(B, "17-ben-voice-review-phone.png");
   await voice.getByRole("button", { name: "Share voice update" }).click();

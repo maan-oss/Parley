@@ -208,7 +208,7 @@ try {
     await A.getByRole("button", { name: "Add to my updates" }).click();
     await A.getByLabel("Update text", { exact: true }).fill(TEXT);
     await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
-    await A.getByRole("button", { name: "Background Blue", exact: true }).click();
+    await A.getByRole("radio", { name: "Background Blue", exact: true }).click();
     await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });

@@ -161,7 +161,7 @@ async function inAnHour(page) {
   await page.locator("[data-schedule-button]").click();
   const sheet = page.getByRole("dialog", { name: "Schedule update" });
   await sheet.waitFor({ timeout: T });
-  await sheet.getByRole("button", { name: "In one hour", exact: true }).click();
+  await sheet.locator("[data-quick=hour]").click();
   await sheet.getByRole("button", { name: /^Schedule for / }).click();
   await sheet.waitFor({ state: "detached", timeout: T });
   await page.locator("[data-scheduled-at]").waitFor({ timeout: T });
@@ -415,7 +415,7 @@ try {
     await when.waitFor({ timeout: T });
     await A.waitForTimeout(350);
     await shot(A, "13-ada-schedule-sheet-desktop.png");
-    await when.getByRole("button", { name: "In one hour", exact: true }).click();
+    await when.locator("[data-quick=hour]").click();
     await when.getByRole("button", { name: /^Schedule for / }).click();
     await when.waitFor({ state: "detached", timeout: T });
     await check("the composer shows when it will go", A.locator("[data-scheduled-at]").waitFor({ timeout: T }));
@@ -445,7 +445,7 @@ try {
     await edit.waitFor({ timeout: T });
     await A.waitForTimeout(350);
     await shot(A, "16-ada-scheduled-edit-desktop.png");
-    await edit.getByRole("button", { name: "Tomorrow morning", exact: true }).click();
+    await edit.locator("[data-quick=morning]").click();
     await edit.getByRole("button", { name: /^Save for / }).click();
     await edit.waitFor({ state: "detached", timeout: T });
     const moved = await withDb((db) => db.one("SELECT send_at FROM scheduled_statuses WHERE id = ?", booked.id));

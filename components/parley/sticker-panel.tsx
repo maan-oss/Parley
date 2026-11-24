@@ -16,6 +16,7 @@ import type { Key } from "@/lib/i18n";
 import { ALL_PACK_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
 import { pictureIdOf, pictureRef, removeOwnSticker, removePack, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
 import { useI18n } from "./i18n";
+import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
 import { useApp } from "./provider";
 import { spring } from "./ui";
 import { OwnSticker, PackStickerImage, stickerName } from "./sticker-art";
@@ -68,6 +69,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
   const [menu, setMenu] = useState<{ cell: Cell; x: number; y: number; below: boolean; scrollTop: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const floating = useSectionHeading(listRef, 18);
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   // A tap outside an open menu only closes it: the sticker under that tap isn't sent.
   const dismissing = useRef(false);
@@ -206,9 +208,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
   };
 
   const grid = "grid grid-cols-4 gap-1 md:grid-cols-5";
-  const heading =
-    // Solid, the panel's own white, and the list's full width, so stickers scrolling under it don't show through.
-    "sticky top-0 z-[1] -mx-1.5 bg-surface px-3 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
+  // Each section's own title scrolls away under the one over the list (section-heading.tsx), which takes its name.
+  const heading = "px-1.5 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
   const sectionName = (s: Section): string =>
     s === "recent"
       ? t("thread.sticker.recent")
@@ -313,7 +314,9 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
         </div>
       )}
 
-      <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir}>
+      <div className="relative flex min-h-0 flex-1 flex-col">
+      <SectionHeading state={floating} className="px-3 pt-2.5 pb-1.5" />
+      <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={floating.on ? FADE_TOP : undefined}>
         {results ? (
           results.length ? (
             <div className={cn(grid, "pt-2")}>{results.map((s) => cellButton({ ref: s.id, pack: s, own: false }, `q-${s.id}`))}</div>
@@ -395,6 +398,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
             <p className="px-3 pt-4 pb-1 text-center text-[11px] leading-snug text-muted-foreground/80">{t("thread.sticker.credit")}</p>
           </>
         )}
+      </div>
       </div>
 
       <AnimatePresence>

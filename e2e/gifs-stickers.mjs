@@ -341,7 +341,7 @@ try {
   await A.locator("[data-sticker-add-text]").click();
   await A.locator("[data-sticker-text]").fill("Hi Ben");
   await A.locator("[data-sticker-font=impact]").click();
-  await A.locator("[data-sticker-colour=yellow]").click();
+  await A.locator('[data-swatch="#ffd43b"]').click();
   await A.waitForTimeout(400);
   const ink = await A.locator("[data-sticker-maker] canvas[data-flight-source]").evaluate((c) => {
     const { data } = c.getContext("2d").getImageData(0, 0, c.width, c.height);

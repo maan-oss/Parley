@@ -9,7 +9,7 @@ import { failure } from "@/lib/i18n/errors";
 import { CHANNEL_POST_MAX, CHANNEL_SCHEDULE_AHEAD_MS, CHANNEL_SCHEDULE_LEAD_MS, type ChannelRole, type ScheduledChannelPost } from "@/lib/channel";
 import { useI18n } from "./i18n";
 import { ActionMenu, Button, CharCount, ConfirmSheet, Sheet, fade, spring, useNow, type MenuItem, revealWhenLoaded } from "./ui";
-import { DateTimeCard, quickAt } from "./schedule";
+import { DateTimeCard, QuickTimes, quickAt } from "./schedule";
 
 const MIN = 60_000;
 // The strip shows this many posts until it is opened up.
@@ -195,12 +195,6 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
   const [busy, setBusy] = useState(false);
   const bad = at < now + CHANNEL_SCHEDULE_LEAD_MS || at > now + CHANNEL_SCHEDULE_AHEAD_MS;
   const empty = !!item && !body.trim() && !item.media && !item.poll;
-  const quick = [
-    { key: "hour", label: t("thread.schedule.quickHour") },
-    { key: "evening", label: t("thread.schedule.quickEvening") },
-    { key: "morning", label: t("thread.schedule.quickMorning") },
-  ] as const;
-
   const submit = async () => {
     if (bad || busy || empty) return;
     setBusy(true);
@@ -256,22 +250,7 @@ function WhenForm({ preview, item, onDone, onSave }: { preview: ComposerPreview;
           )
         )}
 
-        <div className="flex flex-wrap gap-2">
-          {quick.map((q) => {
-            const on = Math.abs(quickAt(q.key, now) - at) < MIN;
-            return (
-              <button
-                key={q.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setAt(quickAt(q.key, Date.now()))}
-                className={cn("h-10 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "glass hover:bg-foreground/[0.05]")}
-              >
-                {q.label}
-              </button>
-            );
-          })}
-        </div>
+        <QuickTimes value={at} now={now} onPick={(key) => key !== "online" && setAt(quickAt(key, Date.now()))} />
 
         <DateTimeCard value={at} min={now} max={now + CHANNEL_SCHEDULE_AHEAD_MS} onChange={setAt} />
       </div>

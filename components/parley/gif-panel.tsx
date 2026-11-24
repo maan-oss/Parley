@@ -20,6 +20,7 @@ import { tinyThumb } from "@/lib/media/image";
 import type { GifCategory, GifItem, GifPage, GifQuery } from "@/lib/gifs";
 import { gifsSnapshot, isGifFavourite, removeOwnGif, serverGifs, setGifFavourite, subscribeGifs, type GifShelf, type KeptGif } from "@/lib/gif-store";
 import { useI18n } from "./i18n";
+import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
 import { useApp, useCalmMotion } from "./provider";
 import { spring, useIsDesktop, useReduceMotion, revealWhenLoaded } from "./ui";
 
@@ -157,6 +158,7 @@ export function GifPanel({ giphy, onPick, onMake }: { giphy: boolean; onPick: (g
   const [retry, setRetry] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const floating = useSectionHeading(listRef, 18);
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   const dismissing = useRef(false);
 
@@ -427,8 +429,11 @@ export function GifPanel({ giphy, onPick, onMake }: { giphy: boolean; onPick: (g
           </div>
         </div>
       )}
-      <div ref={listRef} onScroll={onScroll} className={cn("relative min-h-0 flex-1 overflow-y-auto overscroll-contain", giphy && "border-t border-foreground/[0.07]")} data-gif-list>
-        {body}
+      <div className={cn("relative flex min-h-0 flex-1 flex-col", giphy && "border-t border-foreground/[0.07]")}>
+        <SectionHeading state={floating} className="px-3 pt-2.5 pb-1.5" />
+        <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain" style={floating.on ? FADE_TOP : undefined} data-gif-list>
+          {body}
+        </div>
       </div>
       {onGiphy && (
         // GIPHY's terms ask for its name wherever its GIFs are searched and shown.
@@ -608,7 +613,8 @@ function YourGifs({ shelf, still, onMake, tile }: { shelf: GifShelf; still: bool
   const favourites = pick(shelf.favourites);
   const own = pick(shelf.own);
   const grid = "grid grid-cols-3 gap-1.5 md:grid-cols-4";
-  const heading = "sticky top-0 z-[1] bg-surface px-1.5 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
+  // Each section's own title scrolls away under the one over the list (section-heading.tsx), which takes its name.
+  const heading = "px-1.5 pt-2.5 pb-1.5 text-[11.5px] font-semibold text-muted-foreground";
   return (
     <div className="px-1.5 pb-2" data-your-gifs>
       {recent.length > 0 && (

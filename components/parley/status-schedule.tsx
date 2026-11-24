@@ -11,10 +11,9 @@ import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import { STATUS_NOTE_GAP_MS, STATUS_SCHEDULE_MAX_MS, STATUS_SCHEDULE_MIN_MS } from "@/lib/status";
 import type { ScheduledStatus } from "@/lib/server/scheduled-statuses";
 import type { Status } from "@/lib/types";
-import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { Button, IconButton, Sheet, spring, stagger, useFirstShow, useNow } from "./ui";
-import { DateTimeCard, quickAt } from "./schedule";
+import { DateTimeCard, QuickTimes, quickAt } from "./schedule";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
 import { ClosePill, CloseMark, UpdateThumb } from "./status-bits";
 import { describeStatus } from "./status-strip";
@@ -53,30 +52,9 @@ export async function bookStatus(app: Pick<App, "state" | "chat" | "sync" | "sch
 
 // The quick picks (an hour on, this evening, tomorrow morning) and the date and time card, as a scheduled message has them.
 function WhenPicker({ value, now, onChange }: { value: number; now: number; onChange: (at: number) => void }) {
-  const { t } = useI18n();
-  const quick = [
-    { key: "hour", label: t("thread.schedule.quickHour") },
-    { key: "evening", label: t("thread.schedule.quickEvening") },
-    { key: "morning", label: t("thread.schedule.quickMorning") },
-  ] as const;
   return (
     <>
-      <div className="flex flex-wrap gap-2">
-        {quick.map((q) => {
-          const on = Math.abs(quickAt(q.key, now) - value) < MIN;
-          return (
-            <button
-              key={q.key}
-              type="button"
-              aria-pressed={on}
-              onClick={() => onChange(quickAt(q.key, Date.now()))}
-              className={cn("h-11 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "glass hover:bg-foreground/[0.05]")}
-            >
-              {q.label}
-            </button>
-          );
-        })}
-      </div>
+      <QuickTimes value={value} now={now} onPick={(key) => key !== "online" && onChange(quickAt(key, Date.now()))} />
       <DateTimeCard value={value} min={now} max={now + STATUS_SCHEDULE_MAX_MS} onChange={onChange} />
     </>
   );

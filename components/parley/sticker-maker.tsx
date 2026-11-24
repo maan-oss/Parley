@@ -18,6 +18,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { Type, X, ZoomIn, ZoomOut } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { Swatches } from "./colour-popover";
 import { ANIMATED_STICKER_FPS, ANIMATED_STICKER_SECONDS } from "@/lib/gifs";
 import { STICKER_SIDE } from "@/lib/stickers";
 import type { ClipSource } from "@/lib/media/clip-frames";
@@ -813,7 +814,7 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
 
 // The words' own controls: the words, the face, the colour and the size, and a button that takes them off.
 function TextTools({ text, page, inputRef, onChange, onRemove }: { text: StickerText; page: string; inputRef: RefObject<HTMLInputElement | null>; onChange: (t: StickerText) => void; onRemove: () => void }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   return (
     <div className="glass flex flex-col gap-3 rounded-2xl p-3" data-sticker-text-tools>
       <div className="flex items-center gap-2">
@@ -857,29 +858,15 @@ function TextTools({ text, page, inputRef, onChange, onRemove }: { text: Sticker
           );
         })}
       </div>
-      <div role="radiogroup" aria-label={t("media.editor.colour")} className="flex items-center justify-between gap-1">
-        {SWATCHES.map((s) => {
-          const on = s.value === text.color;
-          return (
-            <button
-              key={s.key}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              aria-label={t(`media.editor.color.${s.key}`)}
-              title={t(`media.editor.color.${s.key}`)}
-              onClick={() => onChange({ ...text, color: s.value })}
-              data-sticker-colour={s.key}
-              className={cn("hit-area relative grid size-8 place-items-center rounded-full transition-transform duration-150", on ? "scale-110" : "hover:scale-105 active:scale-[0.96]")}
-            >
-              <span
-                className="block size-[24px] rounded-full"
-                style={{ background: s.value, boxShadow: on ? "0 0 0 2.5px var(--background), 0 0 0 4.5px var(--foreground)" : "inset 0 0 0 1.5px color-mix(in oklab, var(--foreground) 22%, transparent)" }}
-              />
-            </button>
-          );
-        })}
-      </div>
+      <Swatches
+        swatches={SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" || s.key === "yellow" }))}
+        value={text.color}
+        onPick={(color) => onChange({ ...text, color })}
+        label={t("media.editor.colour")}
+        rtl={dir === "rtl"}
+        tone="theme"
+        className="flex-nowrap justify-between"
+      />
       <label className="flex items-center gap-3">
         <span className="text-[13px] text-muted-foreground">{t("thread.stickerMaker.textSize")}</span>
         <input

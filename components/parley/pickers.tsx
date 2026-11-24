@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
 import { createPortal } from "react-dom";
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
@@ -19,6 +19,7 @@ import { Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner
 import { nameList } from "./activity";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
+import { Swatches } from "./colour-popover";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
@@ -1350,55 +1351,14 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
 // The colours for a text update, as a row of swatches on the update itself. The chosen one is ringed in the update's
 // own ink: white, or near-black on the light colour. On a phone the row is wider than the screen: it scrolls, its edges
 // fade where there is more to see, and the chosen swatch is brought to the middle.
+// The colours a text or voice update can be on, as every colour choice is made (colour-popover.tsx): seven to a row, each a
+// full finger's width, with the ring gliding to the one picked. It sits in the composer's colour panel.
 export function StatusPicker({ value, onChange, light = false }: { value: string; onChange: (v: string) => void; light?: boolean }) {
   const { t, dir } = useI18n();
-  const ref = useRef<HTMLDivElement>(null);
-  const [more, setMore] = useState({ before: false, after: false });
-  const measure = (el: HTMLElement) => {
-    // scrollLeft runs negative in a right-to-left row, so its size is what counts.
-    const gone = Math.abs(el.scrollLeft);
-    const next = { before: gone > 2, after: gone < el.scrollWidth - el.clientWidth - 2 };
-    setMore((m) => (m.before === next.before && m.after === next.after ? m : next));
-  };
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => measure(el));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  useEffect(() => {
-    ref.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
-  }, [value]);
-  const side = dir === "rtl" ? "left" : "right";
-  const mask = `linear-gradient(to ${side}, ${more.before ? "transparent" : "#000"}, #000 28px, #000 calc(100% - 28px), ${more.after ? "transparent" : "#000"})`;
+  const swatches = STATUS_BACKGROUND_IDS.map((key) => ({ key, label: t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) }), fill: STATUS_BACKGROUNDS[key], light: key === "cream" }));
   return (
-    <div
-      ref={ref}
-      role="group"
-      aria-label={t("status.compose.backgrounds")}
-      data-status-swatches
-      onScroll={(e) => measure(e.currentTarget)}
-      className="no-scrollbar flex gap-3 overflow-x-auto px-1.5 py-1.5"
-      style={{ maskImage: mask, WebkitMaskImage: mask }}
-    >
-      {STATUS_BACKGROUND_IDS.map((key) => {
-        const on = value === key;
-        return (
-          <button
-            key={key}
-            type="button"
-            aria-pressed={on}
-            aria-label={t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) })}
-            data-status-bg={key}
-            onClick={() => onChange(key)}
-            className="hit-area relative size-8 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/0.32),0_4px_10px_-4px_rgb(0_0_0/0.45)] transition-transform duration-200 hover:scale-105 active:scale-[0.92] [--focus-offset:4px] focus-light"
-            style={{ background: STATUS_BACKGROUNDS[key] }}
-          >
-            {on && <motion.span layoutId="status-bg-ring" aria-hidden className={cn("absolute -inset-[5px] rounded-full border-2", light ? "border-[#1d1b18]" : "border-white")} transition={spring} />}
-          </button>
-        );
-      })}
+    <div data-status-swatches>
+      <Swatches swatches={swatches} value={value} onPick={onChange} label={t("status.compose.backgrounds")} rtl={dir === "rtl"} columns={7} size="lg" tone={light ? "light" : "dark"} className="gap-y-1.5" />
     </div>
   );
 }

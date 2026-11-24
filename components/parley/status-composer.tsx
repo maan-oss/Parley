@@ -20,9 +20,10 @@ import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
-import { DUR, EASE, fadeFast, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
+import { DUR, EASE, fade, RadioMark, Sheet, spring, useIsDesktop, useLayer } from "./ui";
+import { ColourButtonFace, ColourPanel } from "./colour-popover";
 import { StatusPicker } from "./pickers";
-import { EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, type PlacedItem, type TrayPick } from "./status-place";
+import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
@@ -676,8 +677,6 @@ type Decor = StatusDecor & { key: string };
 const withoutKey = ({ key, ...d }: Decor): StatusDecor => (void key, d);
 // The music's record starts near the top, over the words' space but clear of the bar.
 const MUSIC_PLACE: StatusPlace = { x: 0.5, dy: -0.6 };
-// The composer's top bar and foot (the audience, share and the kinds of update): what is put on the card stays clear of them.
-const COMPOSER_SAFE = { top: 62, bottom: 128 };
 
 export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
@@ -714,43 +713,53 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const taRef = useRef<HTMLTextAreaElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const stage = useSize(stageRef);
-  const wordsRef = useRef<HTMLDivElement>(null);
   const width = stage.w;
   const fontsTick = useFontsTick();
   const people = useMentionable(state.settings);
   const light = isLightStatus(bg);
   const shown = body || t("status.compose.placeholder");
   const look = statusTextStyle(shown, face);
-  // The words have the middle of the stage, between its top bar and its foot. What is put on the card sits over it where it's
-  // put, and never moves the words.
+  // The words are fitted on a card 360 wide (textBox) and drawn at that size, grown with the card as everything put on it is
+  // (status-place.tsx). They start in the middle, and can be moved, made bigger or smaller and turned like a sticker; while
+  // they are being typed they come back to the middle, upright, at their own size.
   const grow = width ? width / 360 : 1;
   const box = textBox(360, (stage.h - 224) / grow);
   // Measured against the fonts as they are now (useFontsTick runs this again once a face has loaded).
   void fontsTick;
-  const size = width ? fitStatusText(shown, face, box.w, box.h) * grow : look.fontSize;
+  const size = width ? fitStatusText(shown, face, box.w, box.h) : look.fontSize;
+  const [wordsAt, setWordsAt] = useState<StatusPlace>(EDIT_PLACE);
+  const [editing, setEditing] = useState(false);
+  // As wide as the longest line (a short line has a short ring round it when picked), up to the width the words break at.
+  const mirrorRef = useRef<HTMLSpanElement>(null);
+  const [lineW, setLineW] = useState(box.w);
   const picker = useMentionPicker({ value: body, people, inputRef: taRef, onPicked: (next) => setBody(next.slice(0, STATUS_TEXT_MAX)) });
-  // The colours open as a row of swatches under the top bar, over the card, so the words stay where they are.
+  // The colours open in a panel over the card (ColourPanel), so the words stay where they are and the card changes behind it.
   const [colourOpen, setColourOpen] = useState(false);
-  useLayer(colourOpen, () => setColourOpen(false));
+  const desktop = useIsDesktop();
 
-  // The words stay in the middle and the box grows with them, measured again once a face has loaded or the
-  // width changes.
+  // The box grows with the words, measured again once a face has loaded or the width changes.
   useLayoutEffect(() => {
     const el = taRef.current;
+    const m = mirrorRef.current;
     if (!el) return;
     const fit = () => {
+      if (m) {
+        const w = Math.min(box.w, Math.ceil(m.offsetWidth) + 6);
+        setLineW((v) => (v === w ? v : w));
+      }
       el.style.height = "0px";
       el.style.height = `${el.scrollHeight}px`;
     };
     fit();
     const ro = new ResizeObserver(fit);
-    ro.observe(el.parentElement ?? el);
+    ro.observe(el);
+    if (m) ro.observe(m);
     document.fonts?.addEventListener("loadingdone", fit);
     return () => {
       ro.disconnect();
       document.fonts?.removeEventListener("loadingdone", fit);
     };
-  }, [body, size, face]);
+  }, [body, size, face, box.w]);
   useEffect(() => {
     const id = requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
     // The photo editor's code, fetched now, so a photo picked from here opens in place at once, with no gap while it loads.
@@ -853,7 +862,6 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     decorKey.current += 1;
     const key = `d${decorKey.current}`;
     setDecor((list) => [...list, { ...d, key }]);
-    setPicked(key);
   };
   const fromTray = (pick: TrayPick) => {
     setTrayOpen(false);
@@ -869,12 +877,16 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   };
   const placeOne = (key: string, p: StatusPlace) => {
     const at = { x: p.x, dy: p.dy, s: p.s, r: p.r };
+    if (key === "words") return setWordsAt(at);
     if (key === "music") return setMusicAt(at);
     if (key === "sticker") return setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, ...at } } : d));
     setDecor((list) => list.map((d) => (d.key === key ? { ...d, ...at } : d)));
   };
   const removeOne = (key: string) => {
-    if (key === "music") {
+    if (key === "words") {
+      setBody("");
+      setWordsAt(EDIT_PLACE);
+    } else if (key === "music") {
       setMusic(null);
       setVoice(null);
       setMusicAt(MUSIC_PLACE);
@@ -890,16 +902,16 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       return i < 0 || i === list.length - 1 ? list : [...list.slice(0, i), ...list.slice(i + 1), list[i]];
     });
   };
-  const items: PlacedItem[] = [];
-  if (music) items.push({ key: "music", place: musicAt, label: t("status.place.music", { title: music.title }), scale: PLACE_SCALE.music, onEdit: () => setMusicOpen(true), children: <MusicRecord title={music.title} /> });
-  else if (voice) items.push({ key: "music", place: musicAt, label: t("status.compose.mode.voice"), scale: PLACE_SCALE.music, onEdit: () => setVoiceOpen(true), children: <VoiceNoteArt wave={voice.wave} duration={voice.duration} /> });
+  const placed: PlacedItem[] = [];
+  if (music) placed.push({ key: "music", place: musicAt, label: t("status.place.music", { title: music.title }), scale: PLACE_SCALE.music, onEdit: () => setMusicOpen(true), children: <MusicRecord title={music.title} /> });
+  else if (voice) placed.push({ key: "music", place: musicAt, label: t("status.compose.mode.voice"), scale: PLACE_SCALE.music, onEdit: () => setVoiceOpen(true), children: <VoiceNoteArt wave={voice.wave} duration={voice.duration} /> });
   for (const d of decor) {
-    if (d.kind === "emoji") items.push({ key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> });
-    else items.push({ key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> });
+    if (d.kind === "emoji") placed.push({ key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> });
+    else placed.push({ key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> });
   }
   if (sticker) {
     const s = sticker.sticker;
-    items.push({
+    placed.push({
       key: "sticker",
       place: s,
       label: s.kind === "question" ? t("status.place.question", { prompt: s.prompt }) : t("status.place.poll", { question: s.question }),
@@ -923,6 +935,9 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     for (const d of decor) if (d.kind === "mention" && !mentions.some((m) => m.id === d.id) && mentions.length < STATUS_MENTIONS_MAX) mentions.push({ id: d.id, name: d.name });
     if (mentions.length) meta.mentions = mentions;
     if (decor.length) meta.decor = decor.map(withoutKey);
+    // Where the words were put, when they were moved, resized or turned from the middle.
+    const wp = cleanPlace(wordsAt);
+    if (text && (Math.abs(wp.x - 0.5) > 0.002 || Math.abs(wp.dy) > 0.002 || Math.abs(wp.s - 1) > 0.005 || Math.abs(wp.r) >= 0.5)) meta.words = keepPlace(wp);
     if (sticker) {
       meta.sticker = sticker.sticker;
       if (sticker.pollKey) meta.pollKey = sticker.pollKey;
@@ -970,15 +985,97 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     void statusLinkCard(cardLink).then(finish, () => finish(null));
   };
 
-  const ink = light ? "text-[#1d1b18]" : "text-white";
+  // Typing: the words come to the middle with the caret at their end.
+  const startTyping = () => {
+    const el = taRef.current;
+    if (!el) return;
+    setPicked(null);
+    el.focus({ preventScroll: true });
+    el.setSelectionRange(el.value.length, el.value.length);
+  };
   const glow = !light && "drop-shadow-[0_2px_14px_rgb(0_0_0/0.22)]";
-  // While something is dragged, the bars step aside for it and for the bin.
-  const aside = { opacity: moving ? 0 : 1, transition: { duration: 0.18 } };
+  const words = (
+    <div className="flex flex-col items-center" style={{ width: preview ? Math.max(lineW, box.w) : undefined }}>
+      <textarea
+        ref={taRef}
+        value={body}
+        onChange={(e) => {
+          const value = e.target.value.slice(0, STATUS_TEXT_MAX);
+          setBody(value);
+          picker.detect(value, e.target.selectionStart);
+        }}
+        onFocus={() => {
+          setPicked(null);
+          setColourOpen(false);
+          setEditing(true);
+        }}
+        onBlur={() => setEditing(false)}
+        onSelect={(e) => picker.detect(e.currentTarget.value, e.currentTarget.selectionStart)}
+        onKeyDown={(e) => {
+          if (picker.onKeyDown(e)) return;
+          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            send();
+          }
+        }}
+        placeholder={t("status.compose.placeholder")}
+        maxLength={STATUS_TEXT_MAX}
+        dir="auto"
+        rows={1}
+        // Until it's being typed, the words are picked up and moved like anything else on the card: a tap or a key
+        // reaches the words through their handles (a second tap, Enter or the pencil).
+        tabIndex={editing || !body ? 0 : -1}
+        aria-label={t("status.compose.textLabel")}
+        {...picker.aria}
+        className={cn(
+          "block resize-none overflow-hidden bg-transparent text-center tracking-[-0.015em] outline-none [overflow-wrap:anywhere]",
+          !editing && "pointer-events-none",
+          light ? "text-[#1d1b18] caret-[#1d1b18] placeholder:text-[#1d1b18]/40" : "text-white caret-white placeholder:text-white/50",
+          glow,
+        )}
+        style={{ width: lineW, fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
+      />
+      <span
+        ref={mirrorRef}
+        aria-hidden
+        className="pointer-events-none invisible absolute top-0 left-0 w-max text-center tracking-[-0.015em] whitespace-pre-wrap [overflow-wrap:anywhere]"
+        style={{ maxWidth: box.w, fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
+      >
+        {shown}
+      </span>
+      <AnimatePresence>
+        {preview && (
+          <motion.div key={preview.url} className="mt-5 w-full" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={spring} onPointerDown={(e) => editing && e.stopPropagation()}>
+            <StatusLinkCard preview={preview} light={light} onRemove={() => setCard((c) => (c ? { ...c, off: true } : c))} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+  const wordsItem: PlacedItem = {
+    key: "words",
+    place: wordsAt,
+    label: t("status.compose.textLabel"),
+    scale: PLACE_SCALE.words,
+    editing,
+    editPlace: EDIT_PLACE,
+    passThrough: !body && !editing,
+    still: true,
+    onEdit: startTyping,
+    children: words,
+  };
+  const items: PlacedItem[] = [wordsItem, ...placed];
+
+  const ink = light ? "text-[#1d1b18]" : "text-white";
+  // While something is picked out or dragged, the bars step aside: the whole card is there to arrange it on, from the very
+  // top to the very foot, and the bin has the foot to itself. A tap on the card (or Escape) lets it go, and they come back.
+  const arranging = picked !== null || moving;
+  const aside = { opacity: arranging ? 0 : 1, transition: { duration: 0.2, ease: EASE } };
   return (
     <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
       {/* The bar: close at the start; at the end the three things that change how the update looks — the face, the colour,
           and stickers — side by side, as an iPhone keeps them. */}
-      <motion.div animate={aside} className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, moving && "pointer-events-none")}>
+      <motion.div animate={aside} inert={arranging || undefined} className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, arranging && "pointer-events-none")}>
         <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
           <X size={20} />
         </StageButton>
@@ -991,9 +1088,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           </StageButton>
           <span data-colour-toggle className="contents">
             <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
-              <span aria-hidden className="grid size-[22px] place-items-center rounded-full" style={{ background: `conic-gradient(${STATUS_COLOUR_HEXES.join(", ")}, ${STATUS_COLOUR_HEXES[0]})` }}>
-                <span className={cn("size-[13px] rounded-full ring-2", light ? "ring-[#f4eee2]" : "ring-white")} style={{ background: statusColourHex(bg) }} />
-              </span>
+              <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
             </StageButton>
           </span>
           <StageButton
@@ -1010,101 +1105,59 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           </StageButton>
         </div>
       </motion.div>
-      <AnimatePresence>
-        {colourOpen && (
-          <motion.div
-            key="colours"
-            className="absolute inset-x-0 top-[calc(max(12px,env(safe-area-inset-top))+52px)] z-30 px-2"
-            initial={{ opacity: 0, transform: "translateY(-8px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)" }}
-            exit={{ opacity: 0, transform: "translateY(-6px)", transition: fadeFast }}
-            transition={spring}
-          >
-            <StatusPicker value={bg} onChange={setBg} light={light} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ColourPanel open={colourOpen} onClose={() => setColourOpen(false)} title={t("media.editor.colour")} light={light}>
+        <StatusPicker value={bg} onChange={setBg} light={light} />
+      </ColourPanel>
       {start?.reshare && (
         <div className="relative z-10 flex justify-center px-3">
           <ReshareLine name={start.reshare.name} light={light} />
         </div>
       )}
 
+      {/* The card itself: a tap on it ends the typing, lets go of what is picked out, or starts the typing again. */}
       <div
-        ref={wordsRef}
-        // The words sit in the middle of the whole card, as the viewer shows them (status-viewer.tsx, the same inset), not
-        // in the middle of the space between the bars: what is put beside them is where it will be seen.
-        className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto py-28"
-        style={{ paddingInline: STATUS_TEXT_INSET * grow }}
+        aria-hidden
+        className="absolute inset-0"
+        onPointerDown={(e) => {
+          // Kept from taking the focus, so a tap while typing can end it (below) rather than the textarea losing it first.
+          if (editing) e.preventDefault();
+        }}
         onClick={() => {
           setColourOpen(false);
-          // With something picked out, a tap on the card only lets it go; it doesn't bring up the keyboard as well.
           if (picked) return setPicked(null);
-          taRef.current?.focus();
+          if (editing) return taRef.current?.blur();
+          startTyping();
         }}
-      >
-        <textarea
-          ref={taRef}
-          value={body}
-          onChange={(e) => {
-            const value = e.target.value.slice(0, STATUS_TEXT_MAX);
-            setBody(value);
-            picker.detect(value, e.target.selectionStart);
-          }}
-          onFocus={() => setPicked(null)}
-          onSelect={(e) => picker.detect(e.currentTarget.value, e.currentTarget.selectionStart)}
-          onKeyDown={(e) => {
-            if (picker.onKeyDown(e)) return;
-            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-              e.preventDefault();
-              send();
-            }
-          }}
-          placeholder={t("status.compose.placeholder")}
-          maxLength={STATUS_TEXT_MAX}
-          dir="auto"
-          rows={1}
-          aria-label={t("status.compose.textLabel")}
-          {...picker.aria}
-          className={cn(
-            "block w-full resize-none overflow-hidden bg-transparent text-center tracking-[-0.015em] outline-none [overflow-wrap:anywhere]",
-            light ? "text-[#1d1b18] caret-[#1d1b18] placeholder:text-[#1d1b18]/40" : "text-white caret-white placeholder:text-white/50",
-            glow,
-          )}
-          style={{ fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
-        />
-        <AnimatePresence>
-          {preview && (
-            <motion.div key={preview.url} className="mt-5 w-full max-w-[320px]" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(6px)" }} transition={spring} onClick={(e) => e.stopPropagation()}>
-              <StatusLinkCard preview={preview} light={light} onRemove={() => setCard((c) => (c ? { ...c, off: true } : c))} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <AnimatePresence>
-          {flash > 0 && (
-            <motion.span
-              key={flash}
-              aria-live="polite"
-              initial={{ opacity: 0, transform: "translateY(6px) scale(0.94)" }}
-              animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-              exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
-              transition={spring}
-              className={cn("pointer-events-none absolute top-[calc(max(12px,env(safe-area-inset-top))+60px)] left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[12.5px] font-semibold", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
-            >
-              {t(`status.font.${face}`)}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </div>
+      />
+      <AnimatePresence>
+        {flash > 0 && (
+          <motion.span
+            key={flash}
+            aria-live="polite"
+            initial={{ opacity: 0, transform: "translateY(6px) scale(0.94)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
+            transition={spring}
+            className={cn("pointer-events-none absolute top-[calc(max(12px,env(safe-area-inset-top))+60px)] left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-[12.5px] font-semibold", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
+          >
+            {t(`status.font.${face}`)}
+          </motion.span>
+        )}
+      </AnimatePresence>
+
 
       <span aria-hidden className="min-h-0 flex-1" />
 
-      <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} safe={COMPOSER_SAFE} />
+      <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
 
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
 
-      <motion.div animate={aside} className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, moving && "pointer-events-none")}>
+      <motion.div
+        animate={colourOpen && !desktop ? { opacity: 0, transition: { duration: 0.16 } } : aside}
+        inert={arranging || (colourOpen && !desktop) || undefined}
+        className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, (arranging || (colourOpen && !desktop)) && "pointer-events-none")}
+      >
         <div className="flex items-center gap-2">
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
@@ -1136,7 +1189,8 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           const at = sticker && !grew ? null : spot(280, stickerH(s), PLACE_SCALE.sticker.min, "sticker");
           setSticker(at ? { ...d, sticker: { ...s, ...at } } : d);
           setStickerOpen(false);
-          setPicked("sticker");
+          // Done with it: it is let go, and the bars come back.
+          setPicked(null);
         }}
         onRemove={() => {
           setSticker(null);
@@ -1152,7 +1206,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           setMusic(null);
           setVoice(note);
           setVoiceOpen(false);
-          setPicked("music");
+          setPicked(null);
         }}
       />
       <MusicSheet
@@ -1164,7 +1218,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           setVoice(null);
           setMusic(pick);
           setMusicOpen(false);
-          setPicked("music");
+          setPicked(null);
         }}
       />
     </Stage>

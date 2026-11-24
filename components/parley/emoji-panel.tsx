@@ -11,6 +11,7 @@ import { spring, useReduceMotion } from "./ui";
 import { useSlidingPill } from "./sliding-pill";
 import type { StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
+import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
 import { useFeatures } from "./features";
 import type { Key } from "@/lib/i18n";
 import type { GifSend } from "./gif-panel";
@@ -257,6 +258,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
   const { row: catRowRef, pill: catPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(active, useReduceMotion());
   const listRef = useRef<HTMLDivElement>(null);
+  const heading = useSectionHeading(listRef);
   const results = useMemo(() => (q.trim() ? searchEmoji(q) : null), [q]);
   // The panel opens with the sections it shows first: up to the one it was last on, and the one after. The rest are drawn
   // once the panel is open, in a transition that yields to taps and scrolling, so opening the panel doesn't wait for every emoji.
@@ -353,7 +355,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       ) : (
         // Only the sections on screen are laid out and painted (content-visibility), so opening the panel is quick.
         <section key={c} data-section={c} aria-label={t(CATEGORY_NAMES[c])} className="[content-visibility:auto] [contain-intrinsic-size:auto_240px]">
-          <h4 className="sticky top-0 z-[1] bg-surface px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground">
+          <h4 className="px-1.5 pt-2 pb-1 text-[11.5px] font-semibold text-muted-foreground">
             {t(CATEGORY_NAMES[c])}
           </h4>
           <div className="grid grid-cols-8 gap-0.5 md:grid-cols-9">
@@ -447,8 +449,11 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
           })}
         </div>
       )}
-      <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir}>
-        {grid}
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <SectionHeading state={heading} className="px-3 pt-2 pb-1" />
+        <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={heading.on ? FADE_TOP : undefined}>
+          {grid}
+        </div>
       </div>
     </div>
   );

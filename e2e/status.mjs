@@ -128,7 +128,7 @@ try {
   await A.getByLabel("Update text", { exact: true }).fill(TEXT);
   // The colour button opens the picker beside the tools, with the ready colours over its square.
   await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
-  await A.getByRole("button", { name: "Background Blue", exact: true }).click();
+  await A.getByRole("radio", { name: "Background Blue", exact: true }).click();
   await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
@@ -342,7 +342,7 @@ try {
       const names = await colours.locator("button[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
       const want = ["Teal", "Green", "Blue", "Indigo", "Violet", "Magenta", "Rose", "Coral", "Orange", "Amber", "Slate", "Midnight", "Cream"].map((n) => `Background ${n}`);
       if (names.join() !== want.join()) throw new Error(names.join());
-      const first = await colours.locator('[aria-pressed="true"]').getAttribute("aria-label");
+      const first = await colours.locator('[aria-checked="true"]').getAttribute("aria-label");
       if (first !== "Background Teal") throw new Error(`starts on ${first}`);
     })(),
     "a text update offers twelve bold colours and a light one, starting on Teal",
@@ -355,7 +355,7 @@ try {
     })(),
     "on a 390-pixel phone the colour picker stays inside the screen",
   );
-  await B.getByRole("button", { name: "Background Cream", exact: true }).click();
+  await B.getByRole("radio", { name: "Background Cream", exact: true }).click();
   await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await B.getByLabel("Update text", { exact: true }).fill("Chai at four?");
   await check(

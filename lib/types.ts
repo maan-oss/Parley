@@ -617,6 +617,8 @@ export interface StatusMeta {
   music?: { src: string; title: string; start: number; dur: number; at?: StatusPlace; voice?: boolean; wave?: number[] };
   // Emoji and name tags placed on a text update.
   decor?: StatusDecor[];
+  // Where a text update's words were put, when they were moved, resized or turned from the middle of the card.
+  words?: StatusPlace;
   // A poll sticker's private key, while the poster's browser shares the update. It goes only to the poster's own devices (in
   // their envelope of the update's key, lib/e2e/flow.ts), never in the update's content.
   pollKey?: string;

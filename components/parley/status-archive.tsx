@@ -99,8 +99,8 @@ export function StatusArchiveScreen() {
           ) : (
             months.map((m) => (
               <section key={m.key} aria-labelledby={`archive-${m.key}`} className="pb-5" data-archive-month>
-                {/* The month stays over its updates as they scroll. */}
-                <h2 id={`archive-${m.key}`} className="sticky top-0 z-[1] -mx-1 flex items-baseline gap-2 bg-background/85 px-2 pt-1 pb-2 backdrop-blur-xl">
+                {/* The month stays over its updates as they scroll, the updates going softly under it rather than at a line. */}
+                <h2 id={`archive-${m.key}`} className="sticky top-0 z-[1] -mx-1 flex items-baseline gap-2 bg-background/85 px-2 pt-1 pb-2 backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-gradient-to-b after:from-background/85 after:to-transparent">
                   <span className="min-w-0 flex-1 truncate text-[15px] font-semibold capitalize">{m.label}</span>
                   <span className="shrink-0 text-[12.5px] text-muted-foreground tabular-nums">{t("status.archive.count", { count: m.items.length })}</span>
                 </h2>

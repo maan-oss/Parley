@@ -164,7 +164,7 @@ async function postText(page, text, audience = null) {
   await page.getByRole("button", { name: "Add to my updates" }).click();
   await page.getByLabel("Update text", { exact: true }).fill(text);
   await page.getByRole("button", { name: "Backgrounds", exact: true }).click();
-  await page.getByRole("button", { name: "Background Blue", exact: true }).click();
+  await page.getByRole("radio", { name: "Background Blue", exact: true }).click();
   await page.getByRole("button", { name: "Backgrounds", exact: true }).click();
   if (audience) {
     await page.locator("[data-audience]").first().click();

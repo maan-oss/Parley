@@ -21,7 +21,7 @@ import {
 import { Crop, FileImage, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
-import { ColourPopover, StrokeIcon, SWATCHES } from "./colour-popover";
+import { ColourPopover, StrokeIcon, SWATCHES, Swatches as SwatchRow } from "./colour-popover";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -2491,42 +2491,14 @@ function StyleGlyph({ style }: { style: TextStyle }) {
   );
 }
 
-// The colours to pick from, one tap each. Arrow keys move along them, following the reading direction.
+// The colours to pick from, one tap each, as every colour choice is made (colour-popover.tsx). Arrow keys move along them,
+// following the reading direction.
 function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string) => void; ref?: Ref<HTMLDivElement> }) {
   const { t } = useI18n();
-  const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
-    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const at = SWATCHES.findIndex((s) => s.value === value);
-    const to = (at + (rtl && (e.key === "ArrowRight" || e.key === "ArrowLeft") ? -step : step) + SWATCHES.length) % SWATCHES.length;
-    onChange(SWATCHES[to].value);
-    e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[to]?.focus();
-  };
+  const swatches = SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" }));
   return (
-    <div ref={ref} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className="flex items-center justify-center gap-[clamp(2px,1.5vw,12px)]">
-      {SWATCHES.map((s) => {
-        const on = s.value === value;
-        return (
-          <button
-            key={s.key}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            aria-label={t(`media.editor.color.${s.key}`)}
-            title={t(`media.editor.color.${s.key}`)}
-            tabIndex={on ? 0 : -1}
-            onClick={() => onChange(s.value)}
-            data-swatch={s.key}
-            className={cn("hit-area relative grid size-8 shrink-0 place-items-center rounded-full transition-transform duration-150 focus-light md:size-9", on ? "scale-110" : "hover:scale-105 active:scale-[0.96]")}
-          >
-            <span
-              className="block size-[24px] rounded-full md:size-[26px]"
-              style={{ background: s.value, boxShadow: on ? "0 0 0 2.5px #0d0d0c, 0 0 0 4.5px #ffffff" : "inset 0 0 0 1.5px rgb(255 255 255 / 0.4)" }}
-            />
-          </button>
-        );
-      })}
+    <div ref={ref}>
+      <SwatchRow swatches={swatches} value={value} rtl={rtl} label={label} onPick={onChange} className="flex-nowrap gap-[clamp(0px,1vw,8px)]" />
     </div>
   );
 }

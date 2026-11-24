@@ -1,12 +1,171 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { useLayer } from "./ui";
+import { spring, useIsDesktop, useLayer } from "./ui";
 import { useI18n } from "./i18n";
 
+// Every colour choice in the app is made the same way: round swatches, each a 44px target on a phone, with a ring round the
+// one in hand that glides to the next one picked (Swatches). The draw dock's wheel opens them above its capsule
+// (ColourPopover); a text update's colour opens them in a panel (ColourPanel): from the foot on a phone, where a thumb is,
+// and under its button on a computer. Arrow keys move along them, following the reading direction, and up and down a grid.
+
+export type Swatch = { key: string; label: string; fill: string; light?: boolean };
+
+// A row or grid of swatches as a radio group. `tone` is what they sit on: rings and edges are drawn to show on it.
+export function Swatches({
+  swatches,
+  value,
+  onPick,
+  label,
+  rtl = false,
+  columns,
+  size = "md",
+  tone = "dark",
+  className,
+}: {
+  swatches: Swatch[];
+  value: string;
+  onPick: (key: string) => void;
+  label: string;
+  rtl?: boolean;
+  // How many to a row, for arrows up and down; none means one row.
+  columns?: number;
+  size?: "sm" | "md" | "lg";
+  // "theme": on the app's own surface, light or dark.
+  tone?: "dark" | "light" | "theme";
+  className?: string;
+}) {
+  const ring = useId();
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const across = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    const down = columns ? (e.key === "ArrowDown" ? columns : e.key === "ArrowUp" ? -columns : 0) : e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+    const step = (rtl ? -across : across) + down;
+    if (!step) return;
+    e.preventDefault();
+    const at = Math.max(0, swatches.findIndex((s) => s.key === value));
+    const to = Math.min(swatches.length - 1, Math.max(0, at + step));
+    onPick(swatches[to].key);
+    e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[to]?.focus();
+  };
+  const cell = size === "lg" ? "size-11" : size === "sm" ? "size-9" : "size-10";
+  const dot = size === "lg" ? "size-[34px]" : size === "sm" ? "size-[26px]" : "size-[30px]";
+  return (
+    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn("flex flex-wrap items-center justify-center", className)}>
+      {swatches.map((s) => {
+        const on = s.key === value;
+        return (
+          <button
+            key={s.key}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            aria-label={s.label}
+            title={s.label}
+            tabIndex={on ? 0 : -1}
+            onClick={() => onPick(s.key)}
+            data-swatch={s.key}
+            className={cn("hit-area relative grid shrink-0 place-items-center rounded-full outline-none focus-visible:[&>span:first-child]:outline-2 focus-visible:[&>span:first-child]:outline-offset-[6px]", tone === "dark" ? "focus-visible:[&>span:first-child]:outline-white" : tone === "light" ? "focus-visible:[&>span:first-child]:outline-[#1d1b18]" : "focus-visible:[&>span:first-child]:outline-foreground", cell)}
+          >
+            <span
+              aria-hidden
+              className={cn("block rounded-full transition-transform duration-200 ease-out", dot, on ? "scale-[0.8]" : "hover:scale-105 active:scale-[0.9]")}
+              style={{
+                background: s.fill,
+                boxShadow: s.light ? "inset 0 0 0 1px rgb(0 0 0 / 0.14)" : "inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 1px 1px rgb(255 255 255 / 0.22)",
+              }}
+            />
+            {on && (
+              <motion.span
+                layoutId={ring}
+                aria-hidden
+                className={cn("pointer-events-none absolute inset-0 rounded-full border-[2.5px]", tone === "dark" ? "border-white" : tone === "light" ? "border-[#1d1b18]" : "border-foreground")}
+                transition={spring}
+              />
+            )}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// The button that opens a colour choice: the colour in hand, ringed by every colour there is.
+export function ColourButtonFace({ colour, all, light = false }: { colour: string; all: string[]; light?: boolean }) {
+  return (
+    <span aria-hidden className="grid size-[24px] place-items-center rounded-full" style={{ background: `conic-gradient(${all.join(", ")}, ${all[0]})` }}>
+      <motion.span initial={false} animate={{ background: colour }} transition={{ duration: 0.25 }} className={cn("size-[14px] rounded-full ring-2", light ? "ring-[#f4eee2]" : "ring-white")} />
+    </span>
+  );
+}
+
+// A colour choice over a card: a panel of swatches that stays open while colours are tried, the card changing behind it. On a
+// phone it rises from the foot, over the composer's own controls, within a thumb's reach; on a computer it drops from its
+// button at the top. A tap outside it, Done or Escape puts it away.
+export function ColourPanel({ open, onClose, title, light, children }: { open: boolean; onClose: () => void; title: string; light: boolean; children: ReactNode }) {
+  const { t } = useI18n();
+  const desktop = useIsDesktop();
+  const root = useRef<HTMLDivElement>(null);
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
+  useLayer(open, onClose, root);
+  useEffect(() => {
+    if (!open) return;
+    const onPress = (e: globalThis.PointerEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (root.current?.contains(target) || target?.closest("[data-colour-toggle]")) return;
+      closeRef.current();
+    };
+    document.addEventListener("pointerdown", onPress);
+    return () => document.removeEventListener("pointerdown", onPress);
+  }, [open]);
+  useEffect(() => {
+    if (open) root.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
+  }, [open]);
+  const surface = light ? "bg-white/75 text-[#1d1b18] shadow-[0_24px_50px_-20px_rgb(0_0_0/0.45),inset_0_0_0_1px_rgb(0_0_0/0.06)]" : "bg-[#1b1a18]/55 text-white shadow-[0_24px_50px_-20px_rgb(0_0_0/0.7),inset_0_0_0_1px_rgb(255_255_255/0.1)]";
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          ref={root}
+          key="colour-panel"
+          role="dialog"
+          aria-label={title}
+          className={cn(
+            "absolute z-40 rounded-[28px] backdrop-blur-2xl backdrop-saturate-150",
+            surface,
+            desktop
+              ? "end-3 top-[calc(max(12px,env(safe-area-inset-top))+54px)] w-[min(332px,calc(100%-24px))] origin-top-right p-3 rtl:origin-top-left"
+              : "inset-x-2 bottom-[max(8px,env(safe-area-inset-bottom))] origin-bottom px-3 pt-2.5 pb-4",
+          )}
+          initial={desktop ? { opacity: 0, scale: 0.9, y: -6 } : { opacity: 0, y: 40 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={desktop ? { opacity: 0, scale: 0.94, y: -4, transition: { duration: 0.16 } } : { opacity: 0, y: 30, transition: { duration: 0.2 } }}
+          transition={spring}
+          data-colour-panel
+        >
+          <div className="flex h-10 items-center justify-between gap-2 ps-2">
+            <p className="text-[15px] font-semibold">{title}</p>
+            <button
+              type="button"
+              onClick={onClose}
+              className={cn("hit-area relative h-8 rounded-full px-3.5 text-[13.5px] font-semibold transition-colors active:scale-[0.96]", light ? "bg-[#1d1b18]/[0.08] hover:bg-[#1d1b18]/[0.13]" : "bg-white/15 hover:bg-white/25")}
+            >
+              {t("common.done")}
+            </button>
+          </div>
+          <div className="pt-1.5">{children}</div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
 // The colours the draw dock's wheel opens above its capsule: a set row of them, one tap each, the same ones the words take.
-// Arrow keys move along them, following the reading direction.
 
 export type ColourPopoverLabels = { dialog: string };
 
@@ -80,47 +239,27 @@ export function ColourPopover({
     document.addEventListener("pointerdown", onPress);
     return () => document.removeEventListener("pointerdown", onPress);
   }, []);
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const at = Math.max(0, SWATCHES.findIndex((s) => s.value === value));
-    const to = (at + (rtl && (e.key === "ArrowRight" || e.key === "ArrowLeft") ? -step : step) + SWATCHES.length) % SWATCHES.length;
-    onPick(SWATCHES[to].value);
-    e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=radio]")[to]?.focus();
-  };
+  const swatches = SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" }));
   return (
-    <div
+    <motion.div
       ref={root}
-      role="radiogroup"
-      aria-label={labels.dialog}
-      onKeyDown={onKeyDown}
-      className={cn("absolute z-30 flex items-center gap-1.5 rounded-full bg-[rgb(243_243_245)] p-2 shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 select-none", placement)}
+      initial={{ opacity: 0, scale: 0.9, y: 6 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={spring}
+      className={cn("absolute z-30 origin-bottom rounded-full bg-[#1b1a18]/70 p-1.5 shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_0_0_1px_rgb(255_255_255/0.12)] backdrop-blur-2xl select-none", placement)}
     >
-      {SWATCHES.map((s) => {
-        const on = s.value.toLowerCase() === value.toLowerCase();
-        return (
-          <button
-            key={s.key}
-            type="button"
-            role="radio"
-            aria-checked={on}
-            aria-label={t(`media.editor.color.${s.key}`)}
-            title={t(`media.editor.color.${s.key}`)}
-            tabIndex={on ? 0 : -1}
-            onClick={() => {
-              onPick(s.value);
-              onClose(false);
-            }}
-            className="grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-150 hover:scale-110 active:scale-95"
-          >
-            <span
-              className="block size-[26px] rounded-full transition-shadow duration-150"
-              style={{ background: s.value, boxShadow: on ? "0 0 0 2.5px rgb(243 243 245), 0 0 0 4.5px #1c1c1e" : "inset 0 0 0 1px rgb(0 0 0 / 0.14)" }}
-            />
-          </button>
-        );
-      })}
-    </div>
+      <Swatches
+        swatches={swatches}
+        value={swatches.find((s) => s.key.toLowerCase() === value.toLowerCase())?.key ?? ""}
+        label={labels.dialog}
+        rtl={rtl}
+        className="flex-nowrap gap-0.5"
+        onPick={(colour) => {
+          onPick(colour);
+          // The ring glides to it, and then the row goes.
+          window.setTimeout(() => closeRef.current(false), 220);
+        }}
+      />
+    </motion.div>
   );
 }

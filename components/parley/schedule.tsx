@@ -568,13 +568,6 @@ function ScheduleMessageForm({
     setProblem(false);
   };
 
-  const quick: { key: "hour" | "evening" | "morning" | "online"; label: string }[] = [
-    { key: "hour", label: t("thread.schedule.quickHour") },
-    { key: "evening", label: t("thread.schedule.quickEvening") },
-    { key: "morning", label: t("thread.schedule.quickMorning") },
-    ...(online ? [{ key: "online" as const, label: t("thread.schedule.online") }] : []),
-  ];
-
   const submit = async () => {
     if (bad || busy) {
       setProblem(true);
@@ -599,22 +592,7 @@ function ScheduleMessageForm({
         {/* The words, as they will go. */}
         {words && <WordsPreview words={words} chat={chat} />}
 
-        <div className="flex flex-wrap gap-2">
-          {quick.map((q) => {
-            const on = q.key === "online" ? waiting : Math.abs(quickAt(q.key, now) - at) < MIN;
-            return (
-              <button
-                key={q.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => choose(q.key === "online" ? WHEN_ONLINE : quickAt(q.key, Date.now()))}
-                className={cn("h-10 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "glass hover:bg-foreground/[0.05]")}
-              >
-                {q.label}
-              </button>
-            );
-          })}
-        </div>
+        <QuickTimes value={at} now={now} online={online ? { on: waiting } : undefined} onPick={(key) => choose(key === "online" ? WHEN_ONLINE : quickAt(key, Date.now()))} />
 
         {/* "When online" has no time and no repeat: they fold away, and open again for a time. */}
         <AnimatePresence initial={false}>
@@ -664,6 +642,54 @@ function ScheduleMessageForm({
           <span suppressHydrationWarning className="truncate">{waiting ? t("thread.schedule.actionOnline") : t("thread.schedule.actionAt", { when: `${day}, ${time}` })}</span>
         </Button>
       </div>
+    </div>
+  );
+}
+
+// The quick picks as a row of equal tiles, each with what it is and the time it comes to, so none of them wraps under the others
+// on a phone: an hour on, this evening (left out once it has passed: its time would be tomorrow's), tomorrow morning, and,
+// where it applies, when they're next online. The one in hand is lit, and the light glides to the next one picked.
+export type QuickTime = "hour" | "evening" | "morning" | "online";
+export function QuickTimes({ value, now, onPick, online }: { value: number; now: number; onPick: (key: QuickTime) => void; online?: { on: boolean } }) {
+  const { t, format } = useI18n();
+  const light = useId();
+  const today = new Date(now).toDateString();
+  const tiles: { key: QuickTime; icon: LucideIcon; title: string; at: number | null }[] = [
+    { key: "hour", icon: Clock3, title: t("chats.reminder.inHour"), at: quickAt("hour", now) },
+    ...(new Date(quickAt("evening", now)).toDateString() === today ? [{ key: "evening" as const, icon: Moon, title: t("chats.reminder.tonight"), at: quickAt("evening", now) }] : []),
+    { key: "morning", icon: Sunrise, title: t("calls.schedule.tomorrow"), at: quickAt("morning", now) },
+    ...(online ? [{ key: "online" as const, icon: Wifi, title: t("thread.schedule.online"), at: null }] : []),
+  ];
+  const cols = tiles.length === 4 ? "grid-cols-2 min-[440px]:grid-cols-4" : tiles.length === 3 ? "grid-cols-3" : "grid-cols-2";
+  return (
+    <div className={cn("grid gap-2", cols)} data-quick-times>
+      {tiles.map((q) => {
+        const on = q.key === "online" ? !!online?.on : !online?.on && q.at !== null && Math.abs(q.at - value) < MIN;
+        const Icon = q.icon;
+        return (
+          <button
+            key={q.key}
+            type="button"
+            aria-pressed={on}
+            aria-label={q.at === null ? q.title : `${q.title}, ${format.clock(q.at)}`}
+            onClick={() => onPick(q.key)}
+            data-quick={q.key}
+            className={cn(
+              "relative flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[18px] px-2 py-2 text-center transition-[color,transform] duration-200 active:scale-[0.97]",
+              on ? "text-(--metal-text)" : "glass hover:bg-foreground/[0.05]",
+            )}
+          >
+            {on && <motion.span layoutId={light} aria-hidden className="metal absolute inset-0 rounded-[18px]" transition={spring} />}
+            <Icon aria-hidden size={18} strokeWidth={1.9} className={cn("relative mb-0.5", on ? "opacity-90" : "text-muted-foreground")} />
+            <span className="relative w-full truncate text-[13.5px] leading-tight font-semibold">{q.title}</span>
+            {q.at !== null && (
+              <span suppressHydrationWarning className={cn("relative text-[12px] leading-tight tabular-nums", on ? "opacity-75" : "text-muted-foreground")}>
+                {format.clock(q.at)}
+              </span>
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }

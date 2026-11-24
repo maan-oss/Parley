@@ -372,7 +372,7 @@ interface StatusContent {
 // they are in the update's body and meta.poster, and go in the clear to the server (see sealStatus). Neither is a poll's private
 // key (meta.pollKey), which only the poster's own devices are sent.
 function contentMetaOf(meta: StatusMeta | undefined): StatusMeta {
-  const { caption, w, h, thumb, font, duration, poster, wave, collage, mentions, reshare, sticker, preview, music, decor } = meta ?? {};
+  const { caption, w, h, thumb, font, duration, poster, wave, collage, mentions, reshare, sticker, preview, music, decor, words } = meta ?? {};
   const out: StatusMeta = { caption, w, h, thumb, font, duration, poster };
   if (wave) out.wave = wave;
   if (collage) out.collage = collage;
@@ -382,6 +382,7 @@ function contentMetaOf(meta: StatusMeta | undefined): StatusMeta {
   if (preview) out.preview = preview;
   if (music) out.music = music;
   if (decor?.length) out.decor = decor;
+  if (words) out.words = words;
   return out;
 }
 
