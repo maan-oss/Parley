@@ -357,4 +357,7 @@ export const zhCN: Translation<typeof en> = {
   "editor.motionOffHint": "只发送照片。轻触可连同动态一起发送。",
   "editor.coverFrame": "动态中的一帧",
   "editor.coverCamera": "相机拍摄的照片",
+  "editor.darkness": "暗度",
+  "editor.transparency": "透明度",
+  "editor.color.pink": "粉色",
 };

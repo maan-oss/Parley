@@ -357,4 +357,7 @@ export const ml: Translation<typeof en> = {
   "editor.motionOffHint": "ഫോട്ടോ മാത്രം പോകും. അതിന്റെ ചലനവും അയയ്ക്കാൻ ടാപ്പ് ചെയ്യുക.",
   "editor.coverFrame": "ചലനത്തിൽ നിന്നുള്ള ഫോട്ടോ",
   "editor.coverCamera": "ക്യാമറ എടുത്ത ഫോട്ടോ",
+  "editor.darkness": "ഇരുളിമ",
+  "editor.transparency": "സുതാര്യത",
+  "editor.color.pink": "പിങ്ക്",
 };

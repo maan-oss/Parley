@@ -364,4 +364,7 @@ export const lt: Translation<typeof en> = {
   "editor.motionOffHint": "Siunčiama tik nuotrauka. Bakstelėkite, jei norite siųsti ir jos judesį.",
   "editor.coverFrame": "Nuotrauka iš judesio",
   "editor.coverCamera": "Kameros padaryta nuotrauka",
+  "editor.darkness": "Tamsumas",
+  "editor.transparency": "Skaidrumas",
+  "editor.color.pink": "Rožinė",
 };

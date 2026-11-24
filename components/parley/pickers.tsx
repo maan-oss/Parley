@@ -19,7 +19,7 @@ import { Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner
 import { nameList } from "./activity";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
-import { Swatches } from "./colour-popover";
+import type { Swatch } from "./colour-popover";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
@@ -1351,16 +1351,11 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
 // The colours for a text update, as a row of swatches on the update itself. The chosen one is ringed in the update's
 // own ink: white, or near-black on the light colour. On a phone the row is wider than the screen: it scrolls, its edges
 // fade where there is more to see, and the chosen swatch is brought to the middle.
-// The colours a text or voice update can be on, as every colour choice is made (colour-popover.tsx): seven to a row, each a
-// full finger's width, with the ring gliding to the one picked. It sits in the composer's colour panel.
-export function StatusPicker({ value, onChange, light = false }: { value: string; onChange: (v: string) => void; light?: boolean }) {
-  const { t, dir } = useI18n();
-  const swatches = STATUS_BACKGROUND_IDS.map((key) => ({ key, label: t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) }), fill: STATUS_BACKGROUNDS[key], light: key === "cream" }));
-  return (
-    <div data-status-swatches>
-      <Swatches swatches={swatches} value={value} onPick={onChange} label={t("status.compose.backgrounds")} rtl={dir === "rtl"} columns={7} size="lg" tone={light ? "light" : "dark"} className="gap-y-1.5" />
-    </div>
-  );
+// The ready colours a text or voice update can be on, as swatches for the colour picker (colour-popover.tsx): each is one of the
+// update colours by name, drawn as the wash it has on the card.
+export function useStatusSwatches(): Swatch[] {
+  const { t } = useI18n();
+  return STATUS_BACKGROUND_IDS.map((key) => ({ key, label: t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) }), fill: STATUS_BACKGROUNDS[key], light: key === "cream" }));
 }
 
 export { useFileInput };

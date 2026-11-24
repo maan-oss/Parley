@@ -357,4 +357,7 @@ export const rw: Translation<typeof en> = {
   "editor.motionOffHint": "Ifoto gusa ni yo igenda. Kanda kugira ngo wohereze n’imigendere yayo.",
   "editor.coverFrame": "Ifoto iva mu migendere",
   "editor.coverCamera": "Ifoto yafashwe na kamera",
+  "editor.darkness": "Ubwijima",
+  "editor.transparency": "Ububonerane",
+  "editor.color.pink": "Iroza",
 };

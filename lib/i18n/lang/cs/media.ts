@@ -365,4 +365,7 @@ export const cs: Translation<typeof en> = {
   "editor.motionOffHint": "Odejde jen fotka. Klepnutím odešlete i pohyb.",
   "editor.coverFrame": "Fotka z pohybu",
   "editor.coverCamera": "Fotka pořízená fotoaparátem",
+  "editor.darkness": "Tmavost",
+  "editor.transparency": "Průhlednost",
+  "editor.color.pink": "Růžová",
 };

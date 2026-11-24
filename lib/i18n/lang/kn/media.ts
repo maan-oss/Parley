@@ -357,4 +357,7 @@ export const kn: Translation<typeof en> = {
   "editor.motionOffHint": "ಫೋಟೋ ಮಾತ್ರ ಹೋಗುತ್ತದೆ. ಅದರ ಚಲನೆಯನ್ನೂ ಕಳುಹಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ.",
   "editor.coverFrame": "ಚಲನೆಯಿಂದ ತೆಗೆದ ಫೋಟೋ",
   "editor.coverCamera": "ಕ್ಯಾಮೆರಾ ತೆಗೆದ ಫೋಟೋ",
+  "editor.darkness": "ಗಾಢತೆ",
+  "editor.transparency": "ಪಾರದರ್ಶಕತೆ",
+  "editor.color.pink": "ಗುಲಾಬಿ",
 };

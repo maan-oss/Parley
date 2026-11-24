@@ -357,4 +357,7 @@ export const lo: Translation<typeof en> = {
   "editor.motionOffHint": "ສົ່ງສະເພາະຮູບຖ່າຍ. ແຕະເພື່ອສົ່ງພາບເຄື່ອນໄຫວຂອງມັນນຳ.",
   "editor.coverFrame": "ຮູບຖ່າຍຈາກພາບເຄື່ອນໄຫວ",
   "editor.coverCamera": "ຮູບທີ່ກ້ອງຖ່າຍໄວ້",
+  "editor.darkness": "ຄວາມມືດ",
+  "editor.transparency": "ຄວາມໂປ່ງໃສ",
+  "editor.color.pink": "ບົວ",
 };

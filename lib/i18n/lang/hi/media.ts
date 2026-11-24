@@ -357,4 +357,7 @@ export const hi: Translation<typeof en> = {
   "editor.motionOffHint": "सिर्फ़ फ़ोटो जाती है। उसका मोशन भी भेजने के लिए टैप करें।",
   "editor.coverFrame": "मोशन से ली गई फ़ोटो",
   "editor.coverCamera": "कैमरे की खींची हुई फ़ोटो",
+  "editor.darkness": "गहरापन",
+  "editor.transparency": "पारदर्शिता",
+  "editor.color.pink": "गुलाबी",
 };

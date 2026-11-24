@@ -357,4 +357,7 @@ export const el: Translation<typeof en> = {
   "editor.motionOffHint": "Στέλνεται μόνο η φωτογραφία. Πατήστε για αποστολή και της κίνησής της.",
   "editor.coverFrame": "Φωτογραφία από την κίνηση",
   "editor.coverCamera": "Η φωτογραφία που τράβηξε η κάμερα",
+  "editor.darkness": "Σκουρότητα",
+  "editor.transparency": "Διαφάνεια",
+  "editor.color.pink": "Ροζ",
 };

@@ -369,4 +369,7 @@ export const uk: Translation<typeof en> = {
   "editor.motionOffHint": "Піде лише фото. Торкніться, щоб надіслати й рух.",
   "editor.coverFrame": "Кадр із рухомого фото",
   "editor.coverCamera": "Фото, зроблене камерою",
+  "editor.darkness": "Темність",
+  "editor.transparency": "Прозорість",
+  "editor.color.pink": "Рожевий",
 };

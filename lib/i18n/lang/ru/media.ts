@@ -363,4 +363,7 @@ export const ru: Translation<typeof en> = {
   "editor.motionOffHint": "Отправится только фото. Нажмите, чтобы отправить и движение.",
   "editor.coverFrame": "Кадр из движущегося фото",
   "editor.coverCamera": "Фото, сделанное камерой",
+  "editor.darkness": "Темнота",
+  "editor.transparency": "Прозрачность",
+  "editor.color.pink": "Розовый",
 };

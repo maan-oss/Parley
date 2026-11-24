@@ -357,4 +357,7 @@ export const uz: Translation<typeof en> = {
   "editor.motionOffHint": "Faqat rasm ketadi. Harakatini ham yuborish uchun bosing.",
   "editor.coverFrame": "Harakatdagi rasm",
   "editor.coverCamera": "Kamera olgan rasm",
+  "editor.darkness": "Toʻqlik",
+  "editor.transparency": "Shaffoflik",
+  "editor.color.pink": "Pushti",
 };

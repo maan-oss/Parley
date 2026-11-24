@@ -2,7 +2,7 @@
 
 import { BarChart3, MessageCircleQuestion, Mic, Play, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { fitStatusText, isLightStatus, statusBackground, statusTextStyle } from "@/lib/look";
+import { fitStatusText, isLightStatus, isStatusInk, statusBackground, statusTextStyle } from "@/lib/look";
 import type { Status } from "@/lib/types";
 import { MentionWords } from "./status-mentions";
 import { useI18n } from "./i18n";
@@ -33,11 +33,12 @@ export function StatusWords({ status, scale = 1, box, grow = 1, className }: { s
   const look = statusTextStyle(status.body, status.meta?.font, scale);
   const light = isLightStatus(status.bg);
   const size = box && box.w > 0 ? fitStatusText(status.body, status.meta?.font, box.w, box.h) * grow : look.fontSize;
+  const ink = isStatusInk(status.meta?.ink) ? status.meta.ink : undefined;
   return (
     <span
       dir="auto"
       className={cn("block text-center tracking-[-0.015em] whitespace-pre-wrap [overflow-wrap:anywhere]", light ? "text-[#1d1b18]" : "text-white", className)}
-      style={{ fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
+      style={{ fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight, color: ink }}
     >
       {status.meta?.mentions?.length ? <MentionWords text={status.body} mentions={status.meta.mentions} light={light} /> : status.body}
     </span>

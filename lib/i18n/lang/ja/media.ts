@@ -357,4 +357,7 @@ export const ja: Translation<typeof en> = {
   "editor.motionOffHint": "写真だけが送られます。タップするとモーションも一緒に送ります。",
   "editor.coverFrame": "モーションの中の写真",
   "editor.coverCamera": "カメラが撮影した写真",
+  "editor.darkness": "暗さ",
+  "editor.transparency": "透明度",
+  "editor.color.pink": "ピンク",
 };

@@ -357,4 +357,7 @@ export const ha: Translation<typeof en> = {
   "editor.motionOffHint": "Hoton kaɗai ke tafiya. Danna don aika motsinsa shi ma.",
   "editor.coverFrame": "Hoto daga motsin",
   "editor.coverCamera": "Hoton da kyamara ta ɗauka",
+  "editor.darkness": "Duhu",
+  "editor.transparency": "Bayyanannen gani",
+  "editor.color.pink": "Ruwan hoda",
 };

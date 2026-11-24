@@ -357,4 +357,7 @@ export const az: Translation<typeof en> = {
   "editor.motionOffHint": "Yalnız fotoşəkil gedir. Hərəkəti də göndərmək üçün toxunun.",
   "editor.coverFrame": "Hərəkətdən fotoşəkil",
   "editor.coverCamera": "Kameranın çəkdiyi fotoşəkil",
+  "editor.darkness": "Tündlük",
+  "editor.transparency": "Şəffaflıq",
+  "editor.color.pink": "Çəhrayı",
 };

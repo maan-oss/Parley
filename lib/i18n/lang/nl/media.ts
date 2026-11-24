@@ -357,4 +357,7 @@ export const nl: Translation<typeof en> = {
   "editor.motionOffHint": "Alleen de foto wordt verzonden. Tik om de beweging ook mee te sturen.",
   "editor.coverFrame": "Foto uit de beweging",
   "editor.coverCamera": "De foto die de camera heeft gemaakt",
+  "editor.darkness": "Donkerte",
+  "editor.transparency": "Transparantie",
+  "editor.color.pink": "Roze",
 };

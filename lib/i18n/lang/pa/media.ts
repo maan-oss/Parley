@@ -357,4 +357,7 @@ export const pa: Translation<typeof en> = {
   "editor.motionOffHint": "ਸਿਰਫ਼ ਫ਼ੋਟੋ ਜਾਂਦੀ ਹੈ। ਇਸ ਦਾ ਮੋਸ਼ਨ ਵੀ ਭੇਜਣ ਲਈ ਦਬਾਓ।",
   "editor.coverFrame": "ਮੋਸ਼ਨ ਵਿੱਚੋਂ ਲਈ ਫ਼ੋਟੋ",
   "editor.coverCamera": "ਕੈਮਰੇ ਵੱਲੋਂ ਖਿੱਚੀ ਫ਼ੋਟੋ",
+  "editor.darkness": "ਗੂੜ੍ਹਾਪਨ",
+  "editor.transparency": "ਪਾਰਦਰਸ਼ਤਾ",
+  "editor.color.pink": "ਗੁਲਾਬੀ",
 };

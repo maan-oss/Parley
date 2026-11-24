@@ -357,4 +357,7 @@ export const nb: Translation<typeof en> = {
   "editor.motionOffHint": "Bare bildet sendes. Trykk for å sende bevegelsen også.",
   "editor.coverFrame": "Bilde fra bevegelsen",
   "editor.coverCamera": "Bildet kameraet tok",
+  "editor.darkness": "Mørkhet",
+  "editor.transparency": "Gjennomsiktighet",
+  "editor.color.pink": "Rosa",
 };

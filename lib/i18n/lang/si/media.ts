@@ -357,4 +357,7 @@ export const si: Translation<typeof en> = {
   "editor.motionOffHint": "ඡායාරූපය පමණක් යයි. එහි චලනයත් යැවීමට තට්ටු කරන්න.",
   "editor.coverFrame": "චලනයෙන් ගත් ඡායාරූපය",
   "editor.coverCamera": "කැමරාව ගත් ඡායාරූපය",
+  "editor.darkness": "අඳුරු බව",
+  "editor.transparency": "විනිවිදභාවය",
+  "editor.color.pink": "රෝස",
 };

@@ -357,4 +357,7 @@ export const ky: Translation<typeof en> = {
   "editor.motionOffHint": "Сүрөт гана кетет. Кыймылын да жөнөтүү үчүн басыңыз.",
   "editor.coverFrame": "Кыймылдагы сүрөт",
   "editor.coverCamera": "Камера тарткан сүрөт",
+  "editor.darkness": "Күңүрттүк",
+  "editor.transparency": "Тунуктук",
+  "editor.color.pink": "Кызгылт",
 };

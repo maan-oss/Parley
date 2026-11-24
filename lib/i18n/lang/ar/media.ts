@@ -369,4 +369,7 @@ export const ar: Translation<typeof en> = {
   "editor.motionOffHint": "تُرسل الصورة فقط. اضغط لإرسال حركتها أيضًا.",
   "editor.coverFrame": "صورة من الحركة",
   "editor.coverCamera": "الصورة التي التقطتها الكاميرا",
+  "editor.darkness": "الدُّكنة",
+  "editor.transparency": "الشفافية",
+  "editor.color.pink": "وردي",
 };

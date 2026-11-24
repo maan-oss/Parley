@@ -357,4 +357,7 @@ export const hu: Translation<typeof en> = {
   "editor.motionOffHint": "Csak a fénykép megy. Koppintson, ha a mozgását is küldené.",
   "editor.coverFrame": "Fénykép a mozgásból",
   "editor.coverCamera": "A kamera által készített fénykép",
+  "editor.darkness": "Sötétség",
+  "editor.transparency": "Átlátszóság",
+  "editor.color.pink": "Rózsaszín",
 };

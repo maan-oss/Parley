@@ -363,4 +363,7 @@ export const hr: Translation<typeof en> = {
   "editor.motionOffHint": "Ide samo fotografija. Dodirnite da pošaljete i pokret.",
   "editor.coverFrame": "Fotografija iz pokreta",
   "editor.coverCamera": "Fotografija koju je snimila kamera",
+  "editor.darkness": "Tamnoća",
+  "editor.transparency": "Prozirnost",
+  "editor.color.pink": "Ružičasta",
 };

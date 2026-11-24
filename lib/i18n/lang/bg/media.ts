@@ -357,4 +357,7 @@ export const bg: Translation<typeof en> = {
   "editor.motionOffHint": "Тръгва само снимката. Докоснете, за да изпратите и движението.",
   "editor.coverFrame": "Снимка от движението",
   "editor.coverCamera": "Снимката, направена от камерата",
+  "editor.darkness": "Тъмнина",
+  "editor.transparency": "Прозрачност",
+  "editor.color.pink": "Розово",
 };

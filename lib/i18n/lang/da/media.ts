@@ -357,4 +357,7 @@ export const da: Translation<typeof en> = {
   "editor.motionOffHint": "Kun billedet sendes. Tryk for også at sende bevægelsen.",
   "editor.coverFrame": "Billede fra bevægelsen",
   "editor.coverCamera": "Billedet, kameraet tog",
+  "editor.darkness": "Mørkhed",
+  "editor.transparency": "Gennemsigtighed",
+  "editor.color.pink": "Lyserød",
 };

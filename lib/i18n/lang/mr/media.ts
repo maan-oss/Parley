@@ -357,4 +357,7 @@ export const mr: Translation<typeof en> = {
   "editor.motionOffHint": "फक्त फोटो जातो. त्याचे मोशनही पाठवण्यासाठी टॅप करा.",
   "editor.coverFrame": "मोशनमधील फोटो",
   "editor.coverCamera": "कॅमेऱ्याने काढलेला फोटो",
+  "editor.darkness": "गडदपणा",
+  "editor.transparency": "पारदर्शकता",
+  "editor.color.pink": "गुलाबी",
 };

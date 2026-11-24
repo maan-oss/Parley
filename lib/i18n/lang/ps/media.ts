@@ -357,4 +357,7 @@ export const ps: Translation<typeof en> = {
   "editor.motionOffHint": "یوازې عکس ځي. ټک وکړئ ترڅو حرکت یې هم ولېږئ.",
   "editor.coverFrame": "له حرکت څخه عکس",
   "editor.coverCamera": "هغه عکس چې کامرې اخیستی",
+  "editor.darkness": "تیاره والی",
+  "editor.transparency": "روڼتیا",
+  "editor.color.pink": "ګلابي",
 };

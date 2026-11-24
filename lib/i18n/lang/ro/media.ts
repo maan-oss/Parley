@@ -363,4 +363,7 @@ export const ro: Translation<typeof en> = {
   "editor.motionOffHint": "Se trimite doar fotografia. Atingeți pentru a trimite și mișcarea ei.",
   "editor.coverFrame": "Fotografie din mișcare",
   "editor.coverCamera": "Fotografia făcută de cameră",
+  "editor.darkness": "Întunecime",
+  "editor.transparency": "Transparență",
+  "editor.color.pink": "Roz",
 };

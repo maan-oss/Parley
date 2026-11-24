@@ -357,4 +357,7 @@ export const fi: Translation<typeof en> = {
   "editor.motionOffHint": "Vain kuva lähtee. Napauta, jos haluatte lähettää myös sen liikkeen.",
   "editor.coverFrame": "Kuva liikkeestä",
   "editor.coverCamera": "Kameran ottama kuva",
+  "editor.darkness": "Tummuus",
+  "editor.transparency": "Läpinäkyvyys",
+  "editor.color.pink": "Vaaleanpunainen",
 };

@@ -21,7 +21,7 @@ import {
 import { Crop, FileImage, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
-import { ColourPopover, StrokeIcon, SWATCHES, Swatches as SwatchRow } from "./colour-popover";
+import { COLOUR_HEX, ColourPopover, MixSwatch, StrokeIcon, SWATCHES, Swatches as SwatchRow, colourLightness } from "./colour-popover";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -474,7 +474,8 @@ function layoutText(m: TextMark, family: string): TextLayout {
 }
 
 // A colour that shows on the given one: dark on a light colour, white on a dark one.
-const contrastOf = (c: string) => (LIGHT.has(c) ? INK : "#ffffff");
+// A colour of the person's own (any hex, see-through or not) is read for how light it is.
+const contrastOf = (c: string) => (LIGHT.has(c) || (!SWATCHES.some((s) => s.value === c) && COLOUR_HEX.test(c) && colourLightness(c) > 0.5) ? INK : "#ffffff");
 // The colour of the words: their own colour, or on a box, a colour that shows on the box.
 const inkOf = (m: Pick<TextMark, "style" | "color">) => (m.style === "box" ? contrastOf(m.color) : m.color);
 
@@ -2388,10 +2389,11 @@ export function PhotoEditor({
               label={t("media.editor.colour")}
               value={typing.color}
               rtl={rtl}
-              onChange={(color) => {
+              onChange={(color, keep) => {
                 setTyping((ty) => (ty ? { ...ty, color } : ty));
-                textRef.current?.focus({ preventScroll: true });
+                if (!keep) textRef.current?.focus({ preventScroll: true });
               }}
+              onDone={() => textRef.current?.focus({ preventScroll: true })}
             />
           </Dock>
           </motion.div>
@@ -2491,14 +2493,31 @@ function StyleGlyph({ style }: { style: TextStyle }) {
   );
 }
 
-// The colours to pick from, one tap each, as every colour choice is made (colour-popover.tsx). Arrow keys move along them,
-// following the reading direction.
-function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string) => void; ref?: Ref<HTMLDivElement> }) {
+// The colours to pick from, one tap each, as every colour choice is made (colour-popover.tsx), and at the end of the row the
+// whole picker, for any colour at all and how see-through it is. Arrow keys move along them, following the reading direction.
+// `onChange(colour, keep)`: keep is set while the picker is open, so the words don't take the focus back from its sliders.
+function Swatches({ label, value, rtl, onChange, onDone, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string, keep?: boolean) => void; onDone?: () => void; ref?: Ref<HTMLDivElement> }) {
   const { t } = useI18n();
+  const [open, setOpen] = useState(false);
   const swatches = SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" }));
+  const custom = !SWATCHES.some((s) => s.value.toLowerCase() === value.toLowerCase());
   return (
-    <div ref={ref}>
-      <SwatchRow swatches={swatches} value={value} rtl={rtl} label={label} onPick={onChange} className="flex-nowrap gap-[clamp(0px,1vw,8px)]" />
+    <div ref={ref} className="relative flex items-center justify-center gap-[clamp(0px,0.8vw,6px)]">
+      <SwatchRow swatches={swatches} value={value} rtl={rtl} label={label} onPick={(c) => onChange(c)} size="sm" className="flex-nowrap gap-[clamp(0px,0.8vw,6px)]" />
+      <MixSwatch value={value} custom={custom} open={open} onClick={() => setOpen((o) => !o)} label={t("thread.wallpaper.customColour")} />
+      {open && (
+        <ColourPopover
+          value={value}
+          labels={{ dialog: label }}
+          rtl={rtl}
+          placement="bottom-full end-0 mb-3"
+          onPick={(c) => onChange(c, true)}
+          onClose={() => {
+            setOpen(false);
+            onDone?.();
+          }}
+        />
+      )}
     </div>
   );
 }

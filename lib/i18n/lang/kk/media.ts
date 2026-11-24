@@ -357,4 +357,7 @@ export const kk: Translation<typeof en> = {
   "editor.motionOffHint": "Тек сурет барады. Қозғалысын да жіберу үшін түртіңіз.",
   "editor.coverFrame": "Қозғалыстағы сурет",
   "editor.coverCamera": "Камера түсірген сурет",
+  "editor.darkness": "Күңгірттік",
+  "editor.transparency": "Мөлдірлік",
+  "editor.color.pink": "Қызғылт",
 };

@@ -357,4 +357,7 @@ export const bn: Translation<typeof en> = {
   "editor.motionOffHint": "শুধু ছবি যায়। এর মোশনও পাঠাতে ট্যাপ করুন।",
   "editor.coverFrame": "মোশন থেকে নেওয়া ছবি",
   "editor.coverCamera": "ক্যামেরা যে ছবি তুলেছে",
+  "editor.darkness": "গাঢ়তা",
+  "editor.transparency": "স্বচ্ছতা",
+  "editor.color.pink": "গোলাপি",
 };

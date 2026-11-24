@@ -369,4 +369,7 @@ export const en = {
   "editor.motionOffHint": "Only the photo goes. Tap to send its motion too.",
   "editor.coverFrame": "Photo from the motion",
   "editor.coverCamera": "The photo the camera took",
+  "editor.darkness": "Darkness",
+  "editor.transparency": "Transparency",
+  "editor.color.pink": "Pink",
 } satisfies Messages;

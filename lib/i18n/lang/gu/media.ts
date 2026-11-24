@@ -357,4 +357,7 @@ export const gu: Translation<typeof en> = {
   "editor.motionOffHint": "ફક્ત ફોટો જાય છે. તેનું મોશન પણ મોકલવા ટૅપ કરો.",
   "editor.coverFrame": "મોશનમાંથી ફોટો",
   "editor.coverCamera": "કૅમેરાએ લીધેલો ફોટો",
+  "editor.darkness": "ઘેરાપણું",
+  "editor.transparency": "પારદર્શિતા",
+  "editor.color.pink": "ગુલાબી",
 };

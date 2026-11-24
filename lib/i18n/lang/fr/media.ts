@@ -358,4 +358,7 @@ export const fr: Translation<typeof en> = {
   "editor.motionOffHint": "Seule la photo est envoyée. Touchez pour envoyer aussi le mouvement.",
   "editor.coverFrame": "Photo tirée du mouvement",
   "editor.coverCamera": "La photo prise par l’appareil photo",
+  "editor.darkness": "Obscurité",
+  "editor.transparency": "Transparence",
+  "editor.color.pink": "Rose",
 };

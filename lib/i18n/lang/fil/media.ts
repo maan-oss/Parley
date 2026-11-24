@@ -357,4 +357,7 @@ export const fil: Translation<typeof en> = {
   "editor.motionOffHint": "Larawan lang ang ipapadala. I-tap para isama rin ang galaw nito.",
   "editor.coverFrame": "Larawan mula sa galaw",
   "editor.coverCamera": "Ang larawang kinuha ng camera",
+  "editor.darkness": "Dilim",
+  "editor.transparency": "Transparency",
+  "editor.color.pink": "Pink",
 };

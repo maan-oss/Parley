@@ -357,4 +357,7 @@ export const fa: Translation<typeof en> = {
   "editor.motionOffHint": "فقط عکس ارسال می‌شود. برای ارسال حرکت آن هم ضربه بزنید.",
   "editor.coverFrame": "عکسی از حرکت",
   "editor.coverCamera": "عکسی که دوربین گرفته است",
+  "editor.darkness": "تیرگی",
+  "editor.transparency": "شفافیت",
+  "editor.color.pink": "صورتی",
 };

@@ -8,7 +8,7 @@ import { CalendarClock, ChevronDown, Clock3, Link2, Lock, Music, Repeat2, Sticke
 import { Send } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
+import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusEdges, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure } from "@/lib/i18n/errors";
 import { postingChannels } from "@/app/channel-actions";
@@ -20,9 +20,9 @@ import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
-import { DUR, EASE, fade, RadioMark, Sheet, spring, useIsDesktop, useLayer } from "./ui";
-import { ColourButtonFace, ColourPanel } from "./colour-popover";
-import { StatusPicker } from "./pickers";
+import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
+import { ColourButtonFace, ColourPanel, ColourPicker, PEN_SWATCHES, PanelSwitch, type Swatch } from "./colour-popover";
+import { useStatusSwatches } from "./pickers";
 import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
@@ -366,6 +366,58 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
   );
 }
 
+// The colour panel of a text or voice update. On a text update it colours the background or the words (the switch at its head),
+// each with the ready colours and the sliders to make any other; the words can be made see-through too. Everything changes on
+// the card behind the panel as it is picked. `ink` null: the words' own colour, white or dark by the background.
+export function StatusColours({ open, onClose, bg, onBg, ink, onInk, light }: { open: boolean; onClose: () => void; bg: string; onBg: (v: string) => void; ink?: string | null; onInk?: (v: string | null) => void; light: boolean }) {
+  const { t } = useI18n();
+  const backgrounds = useStatusSwatches();
+  const [target, setTarget] = useState<"bg" | "ink">("bg");
+  const words = !!onInk && target === "ink";
+  const inks: Swatch[] = [
+    { key: "auto", label: t("settings.appearance.themeAuto"), fill: "linear-gradient(135deg, #ffffff 0 50%, #1d1b18 50% 100%)", light: true },
+    ...PEN_SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" || s.key === "yellow" })),
+  ];
+  const title = onInk ? (words ? t("status.compose.mode.text") : t("thread.wallpaper.tabBackground")) : t("thread.wallpaper.tabBackground");
+  return (
+    <ColourPanel
+      open={open}
+      onClose={onClose}
+      title={title}
+      light={light}
+      header={
+        onInk ? (
+          <PanelSwitch
+            label={t("media.editor.colour")}
+            light={light}
+            value={target}
+            onChange={setTarget}
+            options={[
+              { value: "bg", label: t("thread.wallpaper.tabBackground") },
+              { value: "ink", label: t("status.compose.mode.text") },
+            ]}
+          />
+        ) : undefined
+      }
+    >
+      {words ? (
+        <ColourPicker
+          value={ink ?? "auto"}
+          hex={ink ?? (light ? "#1d1b18" : "#ffffff")}
+          presets={inks}
+          onPreset={(k) => onInk?.(k === "auto" ? null : k)}
+          onMix={(hex) => onInk?.(hex)}
+          alpha
+          light={light}
+          label={title}
+        />
+      ) : (
+        <ColourPicker value={bg} hex={statusColourHex(bg)} presets={backgrounds} onPreset={onBg} onMix={onBg} light={light} label={title} />
+      )}
+    </ColourPanel>
+  );
+}
+
 // "Reshared from Ada": the line a reshared update carries, on the composer and in the viewer.
 export function ReshareLine({ name, light = false, className }: { name: string; light?: boolean; className?: string }) {
   const { t } = useI18n();
@@ -661,6 +713,21 @@ export function StatusLinkCard({ preview, light = false, onRemove, href = false 
   );
 }
 
+// The bars stepping aside while something is arranged on the card, and coming back: each control lifts away in turn and
+// settles back on a spring, the top bar's going up and the foot's going down, rather than the whole bar blinking out.
+const BARS = {
+  shown: { transition: { staggerChildren: 0.04, delayChildren: 0.03 } },
+  gone: { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
+};
+const TOP_ITEM = {
+  shown: { opacity: 1, y: 0, scale: 1, transition: spring },
+  gone: { opacity: 0, y: -14, scale: 0.86, transition: { duration: 0.18, ease: EASE } },
+};
+const FOOT_ITEM = {
+  shown: { opacity: 1, y: 0, scale: 1, transition: spring },
+  gone: { opacity: 0, y: 18, scale: 0.94, transition: { duration: 0.18, ease: EASE } },
+};
+
 // ----- Text -----
 
 // What a text composer starts with: the update being reshared, words and look kept.
@@ -728,6 +795,8 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   void fontsTick;
   const size = width ? fitStatusText(shown, face, box.w, box.h) : look.fontSize;
   const [wordsAt, setWordsAt] = useState<StatusPlace>(EDIT_PLACE);
+  // The words' own colour, when one is picked (StatusColours); null is white, or dark on a light background.
+  const [wordsInk, setWordsInk] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   // As wide as the longest line (a short line has a short ring round it when picked), up to the width the words break at.
   const mirrorRef = useRef<HTMLSpanElement>(null);
@@ -735,7 +804,46 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const picker = useMentionPicker({ value: body, people, inputRef: taRef, onPicked: (next) => setBody(next.slice(0, STATUS_TEXT_MAX)) });
   // The colours open in a panel over the card (ColourPanel), so the words stay where they are and the card changes behind it.
   const [colourOpen, setColourOpen] = useState(false);
-  const desktop = useIsDesktop();
+  // How far the card's contents rise while the colour panel covers its foot: enough to bring the words clear of the panel,
+  // never under the top bar. Measured from where the words are put, as the panel settles and changes height.
+  const [lift, setLift] = useState(0);
+  useLayoutEffect(() => {
+    const stageEl = stageRef.current;
+    if (!colourOpen || !stageEl) {
+      setLift(0);
+      return;
+    }
+    let frame = 0;
+    const measure = () => {
+      const panel = stageEl.querySelector<HTMLElement>("[data-colour-panel]");
+      const words = stageEl.querySelector<HTMLElement>('[data-placed="words"] > div');
+      if (!panel || !words) return;
+      const st = stageEl.getBoundingClientRect();
+      const w = words.getBoundingClientRect();
+      const shown = new DOMMatrixReadOnly(getComputedStyle(words.parentElement?.parentElement?.parentElement ?? words).transform).m42 || 0;
+      const top = st.bottom - 8 - panel.offsetHeight;
+      const need = w.bottom - shown + 20 - top;
+      const room = w.top - shown - st.top - 76;
+      setLift(Math.max(0, Math.min(need, room)));
+    };
+    frame = requestAnimationFrame(measure);
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    });
+    const panel = stageEl.querySelector<HTMLElement>("[data-colour-panel]");
+    if (panel) ro.observe(panel);
+    const id = window.setTimeout(() => {
+      const p = stageEl.querySelector<HTMLElement>("[data-colour-panel]");
+      if (p) ro.observe(p);
+      measure();
+    }, 60);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(id);
+      ro.disconnect();
+    };
+  }, [colourOpen]);
 
   // The box grows with the words, measured again once a face has loaded or the width changes.
   useLayoutEffect(() => {
@@ -938,6 +1046,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     // Where the words were put, when they were moved, resized or turned from the middle.
     const wp = cleanPlace(wordsAt);
     if (text && (Math.abs(wp.x - 0.5) > 0.002 || Math.abs(wp.dy) > 0.002 || Math.abs(wp.s - 1) > 0.005 || Math.abs(wp.r) >= 0.5)) meta.words = keepPlace(wp);
+    if (text && wordsInk) meta.ink = wordsInk;
     if (sticker) {
       meta.sticker = sticker.sticker;
       if (sticker.pollKey) meta.pollKey = sticker.pollKey;
@@ -1033,7 +1142,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           light ? "text-[#1d1b18] caret-[#1d1b18] placeholder:text-[#1d1b18]/40" : "text-white caret-white placeholder:text-white/50",
           glow,
         )}
-        style={{ width: lineW, fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
+        style={{ width: lineW, fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight, ...(wordsInk ? { color: wordsInk, caretColor: wordsInk } : {}) }}
       />
       <span
         ref={mirrorRef}
@@ -1070,44 +1179,85 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   // While something is picked out or dragged, the bars step aside: the whole card is there to arrange it on, from the very
   // top to the very foot, and the bin has the foot to itself. A tap on the card (or Escape) lets it go, and they come back.
   const arranging = picked !== null || moving;
-  const aside = { opacity: arranging ? 0 : 1, transition: { duration: 0.2, ease: EASE } };
+  // The colour panel rises over the foot, which steps aside for it the same way.
+  const footGone = arranging || colourOpen;
+  const edges = statusEdges(bg);
   return (
     <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
       {/* The bar: close at the start; at the end the three things that change how the update looks — the face, the colour,
           and stickers — side by side, as an iPhone keeps them. */}
-      <motion.div animate={aside} inert={arranging || undefined} className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, arranging && "pointer-events-none")}>
-        <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
-          <X size={20} />
-        </StageButton>
+      {/* Where something put on the card goes under the bars, it softens: blurred more the nearer the edge, and tinted with
+          the card's own colour, as anything passing under an iPhone's bars is. On the bare card it shows nothing. It goes with
+          the bars while something is arranged. */}
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-[10] h-[118px] backdrop-blur-[10px]"
+        initial={false}
+        animate={{ opacity: arranging ? 0 : 1 }}
+        transition={{ duration: 0.28, ease: EASE }}
+        style={{
+          background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 70%, transparent), transparent)`,
+          maskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)",
+        }}
+        data-edge="top"
+      />
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-[178px] backdrop-blur-[10px]"
+        initial={false}
+        animate={{ opacity: footGone ? 0 : 1 }}
+        transition={{ duration: 0.28, ease: EASE }}
+        style={{
+          background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 70%, transparent), transparent)`,
+          maskImage: "linear-gradient(to top, #000 0%, #000 45%, transparent 100%)",
+          WebkitMaskImage: "linear-gradient(to top, #000 0%, #000 45%, transparent 100%)",
+        }}
+        data-edge="bottom"
+      />
+      <motion.div
+        initial={false}
+        animate={arranging ? "gone" : "shown"}
+        variants={BARS}
+        inert={arranging || undefined}
+        className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, arranging && "pointer-events-none")}
+      >
+        <motion.span variants={TOP_ITEM} className="flex">
+          <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
+            <X size={20} />
+          </StageButton>
+        </motion.span>
         <span className="min-w-0 flex-1" />
         <div role="toolbar" aria-label={t("status.compose.tools")} className="flex items-center gap-2">
-          <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
-            <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
-              Aa
-            </span>
-          </StageButton>
-          <span data-colour-toggle className="contents">
+          <motion.span variants={TOP_ITEM} className="flex">
+            <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
+              <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
+                Aa
+              </span>
+            </StageButton>
+          </motion.span>
+          <motion.span variants={TOP_ITEM} className="flex" data-colour-toggle>
             <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
               <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
             </StageButton>
-          </span>
-          <StageButton
-            label={t("thread.emoji.stickers")}
-            pressed={trayOpen}
-            onClick={() => {
-              setPicked(null);
-              setColourOpen(false);
-              setTrayOpen(true);
-            }}
-            light={light}
-          >
-            <Sticker size={20} strokeWidth={1.8} />
-          </StageButton>
+          </motion.span>
+          <motion.span variants={TOP_ITEM} className="flex">
+            <StageButton
+              label={t("thread.emoji.stickers")}
+              pressed={trayOpen}
+              onClick={() => {
+                setPicked(null);
+                setColourOpen(false);
+                setTrayOpen(true);
+              }}
+              light={light}
+            >
+              <Sticker size={20} strokeWidth={1.8} />
+            </StageButton>
+          </motion.span>
         </div>
       </motion.div>
-      <ColourPanel open={colourOpen} onClose={() => setColourOpen(false)} title={t("media.editor.colour")} light={light}>
-        <StatusPicker value={bg} onChange={setBg} light={light} />
-      </ColourPanel>
+      <StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={light} />
       {start?.reshare && (
         <div className="relative z-10 flex justify-center px-3">
           <ReshareLine name={start.reshare.name} light={light} />
@@ -1148,21 +1298,28 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
       <span aria-hidden className="min-h-0 flex-1" />
 
-      <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
+      {/* With the colour panel up, what is on the card rises just enough to be seen above it. */}
+      <motion.div className="pointer-events-none absolute inset-0 z-[9] [&>*]:pointer-events-none" initial={false} animate={{ y: -lift }} transition={spring}>
+        <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
+      </motion.div>
 
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
 
       <motion.div
-        animate={colourOpen && !desktop ? { opacity: 0, transition: { duration: 0.16 } } : aside}
-        inert={arranging || (colourOpen && !desktop) || undefined}
-        className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, (arranging || (colourOpen && !desktop)) && "pointer-events-none")}
+        initial={false}
+        animate={footGone ? "gone" : "shown"}
+        variants={BARS}
+        inert={footGone || undefined}
+        className={cn("relative z-[11] flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, footGone && "pointer-events-none")}
       >
-        <div className="flex items-center gap-2">
+        <motion.div variants={FOOT_ITEM} className="flex items-center gap-2">
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
-        </div>
-        <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
+        </motion.div>
+        <motion.div variants={FOOT_ITEM}>
+          <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
+        </motion.div>
       </motion.div>
 
       <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />

@@ -357,4 +357,7 @@ export const th: Translation<typeof en> = {
   "editor.motionOffHint": "ส่งเฉพาะภาพถ่าย แตะเพื่อส่งภาพเคลื่อนไหวไปด้วย",
   "editor.coverFrame": "ภาพถ่ายจากภาพเคลื่อนไหว",
   "editor.coverCamera": "ภาพที่กล้องถ่ายไว้",
+  "editor.darkness": "ความเข้ม",
+  "editor.transparency": "ความโปร่งใส",
+  "editor.color.pink": "ชมพู",
 };

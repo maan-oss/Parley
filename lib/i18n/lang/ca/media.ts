@@ -359,4 +359,7 @@ export const ca: Translation<typeof en> = {
   "editor.motionOffHint": "Només s’envia la foto. Toqui per enviar-ne també el moviment.",
   "editor.coverFrame": "Foto del moviment",
   "editor.coverCamera": "La foto que ha fet la càmera",
+  "editor.darkness": "Foscor",
+  "editor.transparency": "Transparència",
+  "editor.color.pink": "Rosa",
 };

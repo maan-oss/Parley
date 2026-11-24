@@ -53,6 +53,9 @@ function isStatusBackground(value: unknown): value is StatusBackground {
 // A colour of the person's own, mixed in the composer's colour picker: its hex is the update's colour.
 const OWN_COLOUR = /^#[0-9a-f]{6}$/i;
 export const isOwnStatusColour = (id: string | undefined): id is string => !!id && OWN_COLOUR.test(id);
+// The words' own colour on a text update (meta.ink), when the poster picked one: a hex, see-through when it has a fourth pair.
+// Without one the words are white, or dark on a light background.
+export const isStatusInk = (v: unknown): v is string => typeof v === "string" && /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(v);
 // How light a colour reads (0 black, 1 white), for whether its words go dark.
 function lightness(hex: string): number {
   const n = parseInt(hex.slice(1), 16);
@@ -75,6 +78,13 @@ export function statusBackground(id: string | undefined): string {
   if (isStatusBackground(id)) return STATUS_BACKGROUNDS[id];
   if (isOwnStatusColour(id)) return statusWash(id, lightness(id) > 0.45 ? 6 : 14);
   return (id && Object.hasOwn(LEGACY_STATUS_BACKGROUNDS, id) ? LEGACY_STATUS_BACKGROUNDS[id] : undefined) ?? STATUS_BACKGROUNDS[DEFAULT_STATUS_BACKGROUND];
+}
+
+// The colours at the top and foot of an update's wash, for what sits over its edges (the composer's bars fade into them).
+export function statusEdges(id: string | undefined): { top: string; bottom: string } {
+  const c = statusColourHex(id);
+  const deepen = id === "cream" || (isOwnStatusColour(id) && lightness(id) > 0.45) ? 6 : 14;
+  return { top: `color-mix(in oklab, ${c} 96%, #fff)`, bottom: `color-mix(in oklab, ${c} ${100 - deepen}%, #000)` };
 }
 
 // Light status backgrounds need dark text; everything else takes white.

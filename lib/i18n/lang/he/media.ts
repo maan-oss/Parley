@@ -359,4 +359,7 @@ export const he: Translation<typeof en> = {
   "editor.motionOffHint": "נשלחת רק התמונה. הקש כדי לשלוח גם את התנועה שלה.",
   "editor.coverFrame": "תמונה מתוך התנועה",
   "editor.coverCamera": "התמונה שהמצלמה צילמה",
+  "editor.darkness": "כהות",
+  "editor.transparency": "שקיפות",
+  "editor.color.pink": "ורוד",
 };

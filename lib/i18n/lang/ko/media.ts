@@ -357,4 +357,7 @@ export const ko: Translation<typeof en> = {
   "editor.motionOffHint": "사진만 전송돼요. 탭하면 모션도 함께 보내요.",
   "editor.coverFrame": "모션 중 한 장면",
   "editor.coverCamera": "카메라로 찍은 사진",
+  "editor.darkness": "어둡기",
+  "editor.transparency": "투명도",
+  "editor.color.pink": "분홍",
 };

@@ -357,4 +357,7 @@ export const id: Translation<typeof en> = {
   "editor.motionOffHint": "Hanya foto yang terkirim. Ketuk untuk mengirim gerakannya juga.",
   "editor.coverFrame": "Foto dari gerakan",
   "editor.coverCamera": "Foto yang diambil kamera",
+  "editor.darkness": "Kegelapan",
+  "editor.transparency": "Transparansi",
+  "editor.color.pink": "Merah muda",
 };

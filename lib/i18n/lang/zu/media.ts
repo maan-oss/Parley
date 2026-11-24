@@ -357,4 +357,7 @@ export const zu: Translation<typeof en> = {
   "editor.motionOffHint": "Isithombe kuphela esihambayo. Thinta ukuze uthumele nokunyakaza kwaso.",
   "editor.coverFrame": "Isithombe esivela ekunyakazeni",
   "editor.coverCamera": "Isithombe esithathwe yikhamera",
+  "editor.darkness": "Ubumnyama",
+  "editor.transparency": "Ukubonakala",
+  "editor.color.pink": "Opinki",
 };

@@ -357,4 +357,7 @@ export const sq: Translation<typeof en> = {
   "editor.motionOffHint": "Shkon vetëm fotoja. Prekni për të dërguar edhe lëvizjen e saj.",
   "editor.coverFrame": "Foto nga lëvizja",
   "editor.coverCamera": "Fotoja që bëri kamera",
+  "editor.darkness": "Errësira",
+  "editor.transparency": "Tejdukshmëria",
+  "editor.color.pink": "Rozë",
 };

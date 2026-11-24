@@ -369,4 +369,7 @@ export const sl: Translation<typeof en> = {
   "editor.motionOffHint": "Gre samo fotografija. Dotaknite se, da pošljete tudi gibanje.",
   "editor.coverFrame": "Fotografija iz gibanja",
   "editor.coverCamera": "Fotografija, ki jo je posnela kamera",
+  "editor.darkness": "Temnost",
+  "editor.transparency": "Prosojnost",
+  "editor.color.pink": "Rožnata",
 };

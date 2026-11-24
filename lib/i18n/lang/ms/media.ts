@@ -357,4 +357,7 @@ export const ms: Translation<typeof en> = {
   "editor.motionOffHint": "Hanya foto yang dihantar. Ketik untuk menghantar gerakannya juga.",
   "editor.coverFrame": "Foto daripada gerakan",
   "editor.coverCamera": "Foto yang diambil oleh kamera",
+  "editor.darkness": "Kegelapan",
+  "editor.transparency": "Ketelusan",
+  "editor.color.pink": "Merah jambu",
 };

@@ -357,4 +357,7 @@ export const ur: Translation<typeof en> = {
   "editor.motionOffHint": "صرف تصویر جاتی ہے۔ اس کی حرکت بھی بھیجنے کے لیے ٹیپ کریں۔",
   "editor.coverFrame": "حرکت میں سے تصویر",
   "editor.coverCamera": "کیمرے کی لی ہوئی تصویر",
+  "editor.darkness": "گہرا پن",
+  "editor.transparency": "شفافیت",
+  "editor.color.pink": "گلابی",
 };

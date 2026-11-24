@@ -357,4 +357,7 @@ export const te: Translation<typeof en> = {
   "editor.motionOffHint": "ఫోటో మాత్రమే వెళ్తుంది. దాని మోషన్‌ను కూడా పంపడానికి నొక్కండి.",
   "editor.coverFrame": "మోషన్ నుండి తీసిన ఫోటో",
   "editor.coverCamera": "కెమెరా తీసిన ఫోటో",
+  "editor.darkness": "ముదురుతనం",
+  "editor.transparency": "పారదర్శకత",
+  "editor.color.pink": "గులాబీ",
 };

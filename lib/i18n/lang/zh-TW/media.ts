@@ -357,4 +357,7 @@ export const zhTW: Translation<typeof en> = {
   "editor.motionOffHint": "只傳送照片。點一下即可連同動態一起傳送。",
   "editor.coverFrame": "動態中的一格畫面",
   "editor.coverCamera": "相機拍攝的照片",
+  "editor.darkness": "暗度",
+  "editor.transparency": "透明度",
+  "editor.color.pink": "粉紅色",
 };

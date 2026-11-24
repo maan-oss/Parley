@@ -357,4 +357,7 @@ export const et: Translation<typeof en> = {
   "editor.motionOffHint": "Läheb ainult foto. Puudutage, et saata ka selle liikumine.",
   "editor.coverFrame": "Foto liikumisest",
   "editor.coverCamera": "Kaamera tehtud foto",
+  "editor.darkness": "Tumedus",
+  "editor.transparency": "Läbipaistvus",
+  "editor.color.pink": "Roosa",
 };

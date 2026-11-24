@@ -357,4 +357,7 @@ export const ka: Translation<typeof en> = {
   "editor.motionOffHint": "გაიგზავნება მხოლოდ ფოტო. შეეხეთ, რომ მისი მოძრაობაც გაიგზავნოს.",
   "editor.coverFrame": "ფოტო მოძრაობიდან",
   "editor.coverCamera": "კამერით გადაღებული ფოტო",
+  "editor.darkness": "სიმუქე",
+  "editor.transparency": "გამჭვირვალობა",
+  "editor.color.pink": "ვარდისფერი",
 };

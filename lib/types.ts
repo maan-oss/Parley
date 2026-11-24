@@ -619,6 +619,9 @@ export interface StatusMeta {
   decor?: StatusDecor[];
   // Where a text update's words were put, when they were moved, resized or turned from the middle of the card.
   words?: StatusPlace;
+  // The colour the poster gave a text update's words (lib/look.ts, isStatusInk). Without it they're white, or dark on a light
+  // background.
+  ink?: string;
   // A poll sticker's private key, while the poster's browser shares the update. It goes only to the poster's own devices (in
   // their envelope of the update's key, lib/e2e/flow.ts), never in the update's content.
   pollKey?: string;

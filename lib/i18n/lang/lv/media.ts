@@ -363,4 +363,7 @@ export const lv: Translation<typeof en> = {
   "editor.motionOffHint": "Tiek nosūtīts tikai fotoattēls. Pieskarieties, lai nosūtītu arī tā kustību.",
   "editor.coverFrame": "Fotoattēls no kustības",
   "editor.coverCamera": "Kameras uzņemtais fotoattēls",
+  "editor.darkness": "Tumšums",
+  "editor.transparency": "Caurspīdīgums",
+  "editor.color.pink": "Rozā",
 };

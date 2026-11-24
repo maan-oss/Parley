@@ -357,4 +357,7 @@ export const sw: Translation<typeof en> = {
   "editor.motionOffHint": "Picha pekee ndiyo inaenda. Gusa ili kutuma na mwendo wake pia.",
   "editor.coverFrame": "Picha kutoka kwenye mwendo",
   "editor.coverCamera": "Picha iliyopigwa na kamera",
+  "editor.darkness": "Weusi",
+  "editor.transparency": "Uangavu",
+  "editor.color.pink": "Waridi",
 };

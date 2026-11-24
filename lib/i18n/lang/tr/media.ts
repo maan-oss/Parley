@@ -357,4 +357,7 @@ export const tr: Translation<typeof en> = {
   "editor.motionOffHint": "Yalnızca fotoğraf gider. Hareketini de göndermek için dokunun.",
   "editor.coverFrame": "Hareketten fotoğraf",
   "editor.coverCamera": "Kameranın çektiği fotoğraf",
+  "editor.darkness": "Koyuluk",
+  "editor.transparency": "Saydamlık",
+  "editor.color.pink": "Pembe",
 };

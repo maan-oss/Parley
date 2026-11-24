@@ -357,4 +357,7 @@ export const vi: Translation<typeof en> = {
   "editor.motionOffHint": "Chỉ gửi ảnh. Chạm để gửi kèm cả chuyển động.",
   "editor.coverFrame": "Ảnh từ đoạn chuyển động",
   "editor.coverCamera": "Ảnh do máy ảnh chụp",
+  "editor.darkness": "Độ tối",
+  "editor.transparency": "Độ trong suốt",
+  "editor.color.pink": "Hồng",
 };

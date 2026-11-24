@@ -8,12 +8,11 @@ import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, isLightStatus, statusBa
 import { STATUS_VOICE_BARS, STATUS_VOICE_MAX_SECONDS } from "@/lib/status";
 import type { Status, StatusMeta } from "@/lib/types";
 import { useApp } from "./provider";
-import { spring, useIsDesktop } from "./ui";
-import { ColourButtonFace, ColourPanel } from "./colour-popover";
-import { StatusPicker } from "./pickers";
+import { spring } from "./ui";
+import { ColourButtonFace } from "./colour-popover";
 import { useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { uploadBlob } from "./upload";
-import { AudienceChip, ModeBar, ReshareLine, ShareButton, Stage, StageButton, shareInBackground, useShareStatus } from "./status-composer";
+import { AudienceChip, ModeBar, ReshareLine, ShareButton, Stage, StageButton, StatusColours, shareInBackground, useShareStatus } from "./status-composer";
 import { WaveBars } from "./status-bits";
 import { useI18n } from "./i18n";
 
@@ -36,7 +35,6 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, mo
   const { t, errorText, format: f } = useI18n();
   const [bg, setBg] = useState(initialBg ?? DEFAULT_STATUS_BACKGROUND);
   const [colourOpen, setColourOpen] = useState(false);
-  const desktop = useIsDesktop();
   const [take, setTake] = useState<(VoiceTake & { url: string }) | null>(() => (startTake ? { ...startTake, url: URL.createObjectURL(startTake.blob) } : null));
   const light = isLightStatus(bg);
   const ink = light ? "text-[#1d1b18]" : "text-white";
@@ -131,9 +129,7 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, mo
           </StageButton>
         </span>
       </div>
-      <ColourPanel open={colourOpen} onClose={() => setColourOpen(false)} title={t("media.editor.colour")} light={light}>
-        <StatusPicker value={bg} onChange={setBg} light={light} />
-      </ColourPanel>
+      <StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} light={light} />
 
       <div className={cn("relative flex min-h-0 flex-1 flex-col items-center justify-center gap-7 px-7", ink)}>
         <div className="flex h-[132px] w-full max-w-[340px] items-center justify-center">
@@ -206,9 +202,9 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, mo
       </div>
 
       <motion.div
-        animate={{ opacity: colourOpen && !desktop ? 0 : 1 }}
-        transition={{ duration: 0.18 }}
-        inert={(colourOpen && !desktop) || undefined}
+        animate={{ opacity: colourOpen ? 0 : 1, y: colourOpen ? 18 : 0 }}
+        transition={colourOpen ? { duration: 0.18 } : spring}
+        inert={colourOpen || undefined}
         className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink)}
       >
         <div className="flex items-center gap-2">

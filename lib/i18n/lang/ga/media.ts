@@ -375,4 +375,7 @@ export const ga: Translation<typeof en> = {
   "editor.motionOffHint": "Ní théann ach an grianghraf. Tapáil chun a ghluaiseacht a sheoladh freisin.",
   "editor.coverFrame": "Grianghraf ón ngluaiseacht",
   "editor.coverCamera": "An grianghraf a thóg an ceamara",
+  "editor.darkness": "Dorchacht",
+  "editor.transparency": "Trédhearcacht",
+  "editor.color.pink": "Bándearg",
 };

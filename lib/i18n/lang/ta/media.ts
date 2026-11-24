@@ -357,4 +357,7 @@ export const ta: Translation<typeof en> = {
   "editor.motionOffHint": "படம் மட்டும் செல்லும். அதன் இயக்கத்தையும் அனுப்ப தட்டவும்.",
   "editor.coverFrame": "இயக்கத்திலிருந்து எடுத்த படம்",
   "editor.coverCamera": "கேமரா எடுத்த படம்",
+  "editor.darkness": "அடர்த்தி",
+  "editor.transparency": "ஒளிபுகுதன்மை",
+  "editor.color.pink": "இளஞ்சிவப்பு",
 };

@@ -279,7 +279,7 @@ export function PlaceLayer({
   // The fingers are followed on the window, so one that leaves the sticker keeps it, and a second one anywhere on the card
   // joins in to pinch and turn the one picked up.
   useEffect(() => {
-    const stage = () => layer.current?.parentElement ?? null;
+    const stage = () => (layer.current?.closest<HTMLElement>("[data-status-stage]") ?? layer.current?.parentElement) ?? null;
     const finish = (g: Gesture, removed: boolean) => {
       gesture.current = null;
       holdStill(stage(), false);
@@ -394,7 +394,7 @@ export function PlaceLayer({
     wheelItems.current = { items, picked };
   });
   useEffect(() => {
-    const card = layer.current?.parentElement;
+    const card = layer.current?.closest<HTMLElement>("[data-status-stage]") ?? layer.current?.parentElement;
     if (!card) return;
     const wheel = (e: WheelEvent) => {
       const { items: list, picked: key } = wheelItems.current;
@@ -426,7 +426,7 @@ export function PlaceLayer({
     const fingers = new Map([[e.pointerId, { x: e.clientX, y: e.clientY }]]);
     gesture.current = { key: item.key, mode, fingers, start: { place, fingers: new Map(fingers) }, now: place, rect, scale: item.scale, moved: false, wasPicked: picked === item.key, over: false, onEdit: item.onEdit };
     // The card stops scrolling and zooming under the fingers while one is held, so a second finger pinches the sticker.
-    holdStill(layer.current?.parentElement, true);
+    holdStill(layer.current?.closest<HTMLElement>("[data-status-stage]") ?? layer.current?.parentElement, true);
     if (picked !== item.key) onPick(item.key);
   };
 
@@ -539,7 +539,7 @@ export function PlaceLayer({
             exit={{ opacity: 0, y: 14, scale: 0.85, transition: { duration: 0.2 } }}
             transition={dropping ? { duration: DROP_MS / 1000, times: [0, 0.45, 0.75, 1], ease: "easeOut" } : spring}
             className={cn(
-              "absolute bottom-[max(30px,calc(env(safe-area-inset-bottom)+22px))] left-1/2 -ms-7 grid size-14 place-items-center rounded-full text-white transition-colors duration-150",
+              "absolute bottom-[max(30px,calc(env(safe-area-inset-bottom)+22px))] left-1/2 z-[5] -ms-7 grid size-14 place-items-center rounded-full text-white transition-colors duration-150",
               over || dropping ? "bg-[#ff3b30]" : "bg-black/45 backdrop-blur-md",
             )}
           >
