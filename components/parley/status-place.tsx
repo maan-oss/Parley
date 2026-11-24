@@ -15,7 +15,7 @@ import { haptic } from "@/lib/haptics";
 import { statusBackground } from "@/lib/look";
 import { STATUS_DECOR_MAX } from "@/lib/status";
 import type { Id, StatusDecor, StatusPlace, User } from "@/lib/types";
-import { Avatar, spring } from "./ui";
+import { Avatar, spring, useLayer } from "./ui";
 import { PickerSheet } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
 import { useI18n } from "./i18n";
@@ -138,6 +138,24 @@ export function MusicRecord({ title, playing = true }: { title: string; playing?
   );
 }
 
+// The music's mark at a small size: the sleeve with the record peeking out, in the song's colours (or the warm ones before a
+// song is chosen). For the music sheet and the tray.
+export function RecordMini({ title, size = 48 }: { title?: string; size?: number }) {
+  const hue = title ? songHue(title) : 30;
+  const k = size / 48;
+  return (
+    <span aria-hidden className="relative block shrink-0" style={{ width: 64 * k, height: 48 * k }}>
+      <span
+        className="absolute rounded-full"
+        style={{ left: 22 * k, top: 4 * k, width: 40 * k, height: 40 * k, background: `radial-gradient(circle, #1d1b18 0 ${1.4 * k}px, hsl(${hue} 72% 58%) ${1.8 * k}px ${6.5 * k}px, #121110 ${7 * k}px ${8 * k}px, transparent ${8.4 * k}px), repeating-radial-gradient(circle, #1c1b1a 0 ${1.2 * k}px, #2c2a28 ${1.6 * k}px ${2.4 * k}px)` }}
+      />
+      <span className="absolute inset-y-0 left-0 overflow-hidden rounded-[11px] shadow-[2px_0_8px_-2px_rgb(0_0_0/0.35)]" style={{ width: 48 * k, background: `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}>
+        <span className="absolute -right-3 -bottom-3 size-9 rounded-full border-[5px] border-white/25" />
+      </span>
+    </span>
+  );
+}
+
 // ----- On the composer -----
 
 export interface PlacedItem {
@@ -168,6 +186,24 @@ type Gesture = {
 };
 
 const deg = (rad: number) => (rad * 180) / Math.PI;
+// Keeps a sticker, with the ring and handles round it when picked out, whole on the card: its middle comes in from an edge
+// as far as its turned size reaches. `size` is its own size (on a card 360 wide); a card of W by H.
+// `safe` is how much of the card's top and foot the composer's own bars cover: nothing is put away under them.
+type Safe = { top: number; bottom: number };
+function keepOn(p: Place, size: { w: number; h: number } | undefined, W: number, H: number, safe: Safe = { top: 0, bottom: 0 }): Place {
+  if (!W || !H) return p;
+  const k = (p.s * W) / PLACE_BASE;
+  const [w, h] = size ? [size.w * k, size.h * k] : [0, 0];
+  const a = (p.r * Math.PI) / 180;
+  const ex = (w * Math.abs(Math.cos(a)) + h * Math.abs(Math.sin(a))) / 2 + 26;
+  const ey = (w * Math.abs(Math.sin(a)) + h * Math.abs(Math.cos(a))) / 2 + 26;
+  const x = ex * 2 >= W ? 0.5 : clamp(p.x, ex / W, 1 - ex / W);
+  // The middle may go from just under the top bar to just over the foot, as far as the sticker reaches.
+  const lo = safe.top + ey - H / 2;
+  const hi = H / 2 - safe.bottom - ey;
+  const dy = lo > hi ? (lo + hi) / 2 / W : clamp(p.dy, lo / W, hi / W);
+  return { ...p, x, dy };
+}
 // While a sticker is held the card under it doesn't scroll or zoom, so a second finger anywhere pinches the sticker.
 function holdStill(el: HTMLElement | null | undefined, on: boolean) {
   if (el) el.style.touchAction = on ? "none" : "";
@@ -187,6 +223,7 @@ export function PlaceLayer({
   onRemove,
   onMoving,
   light,
+  safe = { top: 0, bottom: 0 },
 }: {
   items: PlacedItem[];
   picked: string | null;
@@ -196,6 +233,8 @@ export function PlaceLayer({
   // While one is dragged, so the composer can clear its bars out of the way for the bin.
   onMoving?: (moving: boolean) => void;
   light: boolean;
+  // How much of the card's top and foot the composer's bars cover (keepOn).
+  safe?: Safe;
 }) {
   const { t } = useI18n();
   const hint = useId();
@@ -205,9 +244,13 @@ export function PlaceLayer({
   const [moving, setMoving] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const gesture = useRef<Gesture | null>(null);
-  const live = useRef({ onPlace, onRemove, onPick, onMoving });
+  // Something picked out is the top layer: Escape lets it go, and only that.
+  useLayer(picked !== null, () => onPick(null));
+  // Each sticker's own size, as it last measured, so a move keeps it whole on the card (keepOn).
+  const sizes = useRef(new Map<string, { w: number; h: number }>());
+  const live = useRef({ onPlace, onRemove, onPick, onMoving, safe });
   useEffect(() => {
-    live.current = { onPlace, onRemove, onPick, onMoving };
+    live.current = { onPlace, onRemove, onPick, onMoving, safe };
   });
 
   useLayoutEffect(() => {
@@ -287,9 +330,9 @@ export function PlaceLayer({
       }
       next.s = clamp(next.s, g.scale.min, g.scale.max);
       next.r = settle(next.r);
-      next.x = clamp(next.x, 0.04, 0.96);
-      const lim = reach(g.rect.width, g.rect.height);
-      next.dy = clamp(next.dy, -lim, lim);
+      const kept = keepOn(next, sizes.current.get(g.key), g.rect.width, g.rect.height, live.current.safe);
+      next.x = kept.x;
+      next.dy = kept.dy;
       g.now = next;
       live.current.onPlace(g.key, keepPlace(next));
     };
@@ -333,7 +376,7 @@ export function PlaceLayer({
       e.preventDefault();
       const p = cleanPlace(item.place);
       const size = clamp(p.s * Math.exp(-e.deltaY / (e.ctrlKey ? 110 : 480)), item.scale.min, item.scale.max);
-      if (Math.abs(size - p.s) > 0.001) live.current.onPlace(item.key, keepPlace({ ...p, s: size }));
+      if (Math.abs(size - p.s) > 0.001) live.current.onPlace(item.key, keepPlace(keepOn({ ...p, s: size }, sizes.current.get(item.key), card.clientWidth, card.clientHeight, live.current.safe)));
     };
     card.addEventListener("wheel", wheel, { passive: false });
     return () => card.removeEventListener("wheel", wheel);
@@ -406,10 +449,7 @@ export function PlaceLayer({
     e.preventDefault();
     next.s = clamp(next.s, item.scale.min, item.scale.max);
     next.r = settle(next.r);
-    next.x = clamp(next.x, 0.04, 0.96);
-    const lim = reach(box.w, box.h);
-    next.dy = clamp(next.dy, -lim, lim);
-    onPlace(item.key, keepPlace(next));
+    onPlace(item.key, keepPlace(keepOn(next, sizes.current.get(item.key), box.w, box.h, safe)));
   };
 
   return (
@@ -424,6 +464,16 @@ export function PlaceLayer({
             item={item}
             k={k}
             box={box}
+            onSize={(size) => {
+              sizes.current.set(item.key, size);
+              // A sticker that grew (a question changed to a longer poll) is brought back whole onto the card, clear of
+              // the bars, from wherever it was.
+              const el = layer.current;
+              if (!el || gesture.current?.key === item.key) return;
+              const p = cleanPlace(item.place);
+              const kept = keepOn(p, size, el.clientWidth, el.clientHeight, safe);
+              if (Math.abs(kept.x - p.x) > 0.002 || Math.abs(kept.dy - p.dy) > 0.002) onPlace(item.key, keepPlace(kept));
+            }}
             picked={picked === item.key}
             dragging={moving === item.key}
             over={over && moving === item.key}
@@ -466,6 +516,7 @@ function Placed({
   item,
   k,
   box,
+  onSize,
   picked,
   dragging,
   over,
@@ -479,6 +530,7 @@ function Placed({
   item: PlacedItem;
   k: number;
   box: { w: number; h: number };
+  onSize: (size: { w: number; h: number }) => void;
   picked: boolean;
   dragging: boolean;
   over: boolean;
@@ -494,10 +546,18 @@ function Placed({
   const scale = p.s * k;
   const content = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
+  const sizeRef = useRef(onSize);
+  useEffect(() => {
+    sizeRef.current = onSize;
+  });
   useLayoutEffect(() => {
     const el = content.current;
     if (!el) return;
-    const read = () => setSize((s) => (s.w === el.offsetWidth && s.h === el.offsetHeight ? s : { w: el.offsetWidth, h: el.offsetHeight }));
+    const read = () => {
+      const next = { w: el.offsetWidth, h: el.offsetHeight };
+      sizeRef.current(next);
+      setSize((s) => (s.w === next.w && s.h === next.h ? s : next));
+    };
     read();
     const ro = new ResizeObserver(read);
     ro.observe(el);
@@ -510,7 +570,8 @@ function Placed({
   return (
     <motion.div
       className="absolute size-0"
-      style={{ left: `${p.x * 100}%`, top: `calc(50% + ${clamp(p.dy, -reach(box.w, box.h), reach(box.w, box.h)) * box.w}px)` }}
+      // The one picked out, or being moved, sits over the others.
+      style={{ left: `${p.x * 100}%`, top: `calc(50% + ${clamp(p.dy, -reach(box.w, box.h), reach(box.w, box.h)) * box.w}px)`, zIndex: picked || dragging ? 2 : undefined }}
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.3, transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
@@ -648,12 +709,7 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
     {
       kind: "music",
       label: t("status.music.title"),
-      art: (
-        <span className="relative block h-[34px] w-[48px]">
-          <span className="absolute top-[2px] left-[16px] size-[30px] rounded-full" style={{ background: "radial-gradient(circle, #1d1b18 0 1.2px, #f2a03d 1.5px 5px, #121110 5.4px 6px, transparent 6.4px), repeating-radial-gradient(circle, #1c1b1a 0 1px, #2c2a28 1.3px 2px)" }} />
-          <span className="absolute inset-y-0 left-0 w-[34px] rounded-[8px] bg-[linear-gradient(150deg,#f6b44e,#d9573b)] shadow-[2px_0_6px_-2px_rgb(0_0_0/0.4)]" />
-        </span>
-      ),
+      art: <RecordMini size={32} />,
     },
     {
       kind: "voice",

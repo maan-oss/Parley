@@ -304,28 +304,34 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
             {options.map((o) => {
               const on = choice.circle === o.value && choice.scope === o.scope;
               return (
-                <div key={o.key} className="flex items-center transition-colors hover:bg-foreground/[0.04]">
+                // The whole row is the choice, with its disc at the far end as every list of choices has it. Where the choice
+                // has its own settings (who your contacts are, who your close friends are), a small button for them sits
+                // under its line, inside the row, rather than crowding the disc.
+                <div key={o.key} className="relative flex min-h-[64px] items-center gap-3.5 ps-4 pe-4 py-3 transition-colors hover:bg-foreground/[0.04]">
                   <button
                     type="button"
                     role="radio"
                     aria-checked={on}
-                    aria-label={o.label}
+                    aria-label={o.sub ? `${o.label}, ${o.sub}` : o.label}
                     data-circle={o.value}
                     onClick={() => pick(o)}
-                    className="focus-inset flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start active:bg-foreground/[0.07]"
-                  >
-                    {o.value === "close" ? <CloseMark size={26} /> : <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-foreground/[0.07]"><Lock size={13} strokeWidth={2} /></span>}
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[15.5px] font-medium">{o.label}</span>
-                      {o.sub && <span className="mt-0.5 block truncate text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
-                    </span>
-                    <RadioMark on={on} group={radios} fill={o.value === "close" ? "bg-(--close) text-(--close-ink)" : "metal"} className={o.onEdit && o.edit ? "" : "me-4"} />
-                  </button>
-                  {o.onEdit && o.edit ? (
-                    <button type="button" onClick={o.onEdit} className="hit-area relative me-2 h-9 shrink-0 rounded-full px-3 text-[13px] font-medium text-foreground transition-colors hover:bg-foreground/[0.07]">
-                      {o.edit}
-                    </button>
-                  ) : null}
+                    className="focus-inset absolute inset-0 active:bg-foreground/[0.06]"
+                  />
+                  <span aria-hidden className="pointer-events-none shrink-0">
+                    {o.value === "close" ? <CloseMark size={26} /> : <span className="grid size-[26px] place-items-center rounded-full bg-foreground/[0.07]"><Lock size={13} strokeWidth={2} /></span>}
+                  </span>
+                  <span className="pointer-events-none min-w-0 flex-1">
+                    <span aria-hidden className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
+                    {o.sub && <span aria-hidden className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted-foreground">{o.sub}</span>}
+                    {o.onEdit && o.edit ? (
+                      <button type="button" onClick={o.onEdit} className="pointer-events-auto relative mt-2 inline-flex h-7 items-center rounded-full bg-foreground/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-foreground/[0.12] active:scale-[0.97]">
+                        {o.edit}
+                      </button>
+                    ) : null}
+                  </span>
+                  <span aria-hidden className="pointer-events-none shrink-0">
+                    <RadioMark on={on} group={radios} fill={o.value === "close" ? "bg-(--close) text-(--close-ink)" : "metal"} />
+                  </span>
                 </div>
               );
             })}
@@ -670,6 +676,8 @@ type Decor = StatusDecor & { key: string };
 const withoutKey = ({ key, ...d }: Decor): StatusDecor => (void key, d);
 // The music's record starts near the top, over the words' space but clear of the bar.
 const MUSIC_PLACE: StatusPlace = { x: 0.5, dy: -0.6 };
+// The composer's top bar and foot (the audience, share and the kinds of update): what is put on the card stays clear of them.
+const COMPOSER_SAFE = { top: 62, bottom: 128 };
 
 export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
@@ -785,12 +793,14 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   // what is on the card already. Close to the words is where it stays put on every screen (a computer's card is shorter
   // than a phone's). `w` and `h` are its size on a card 360 wide. When nothing that size fits beside the words, it goes in
   // the larger space, made as much smaller as it may be (`least`), and never under the composer's bars.
-  const sizes = (): { place: StatusPlace; w: number; h: number }[] => [
+  const stickerH = (s: StatusSticker) => (s.kind === "poll" ? 112 + 52 * s.options.length : 160);
+  const sizes = (skip?: string): { place: StatusPlace; w: number; h: number }[] => [
     ...decor.map((d) => ({ place: d as StatusPlace, w: d.kind === "emoji" ? 84 : 130, h: d.kind === "emoji" ? 84 : 42 })),
-    ...(music ? [{ place: musicAt, w: 236, h: 66 }] : voice ? [{ place: musicAt, w: 228, h: 56 }] : []),
-    ...(sticker ? [{ place: sticker.sticker as StatusPlace, w: 280, h: sticker.sticker.kind === "poll" ? 112 + 52 * sticker.sticker.options.length : 160 }] : []),
+    ...(skip === "music" ? [] : music ? [{ place: musicAt, w: 236, h: 66 }] : voice ? [{ place: musicAt, w: 228, h: 56 }] : []),
+    ...(sticker && skip !== "sticker" ? [{ place: sticker.sticker as StatusPlace, w: 280, h: stickerH(sticker.sticker) }] : []),
   ];
-  const spot = (w: number, h: number, least = 1): StatusPlace => {
+  // `skip`: the one being placed again, which doesn't count as in its own way.
+  const spot = (w: number, h: number, least = 1, skip?: string): StatusPlace => {
     const st = stageRef.current?.getBoundingClientRect();
     const words = taRef.current?.getBoundingClientRect();
     if (!st?.height || !words) return { x: 0.5, dy: 0.5 };
@@ -803,16 +813,16 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     const bottom = words.bottom - st.top;
     // Under the viewer's name row at the top (taller than the composer's bar), and over the composer's foot.
     const [ceil, floor] = [88, st.height - 132];
-    const boxes = sizes().map((q) => {
+    const boxes = sizes(skip).map((q) => {
       const p = cleanPlace(q.place);
       return { x: p.x * W, y: mid + p.dy * W, w: q.w * p.s * k, h: q.h * p.s * k };
     });
     const clear = (x: number, y: number) => boxes.every((b) => Math.abs(x - b.x) * 2 >= wide + b.w + 6 * k || Math.abs(y - b.y) * 2 >= tall + b.h + 6 * k);
-    const xs = wide > 0.5 * W ? [0.5] : [0.5, 0.25, 0.75];
+    const xs = wide > 0.5 * W ? [0.5] : [0.5, 0.25, 0.75, 0.16, 0.84];
     for (let r = 0; r < 5; r++) {
       for (const y of [top - gap - tall / 2 - r * (tall + 10 * k), bottom + gap + tall / 2 + r * (tall + 10 * k)]) {
         if (y - tall / 2 < ceil || y + tall / 2 > floor) continue;
-        for (const x of xs) if (x * W - wide / 2 >= 0 && x * W + wide / 2 <= W && clear(x * W, y)) return { x, dy: (y - mid) / W };
+        for (const x of xs) if (x * W - wide / 2 >= 8 && x * W + wide / 2 <= W - 8 && clear(x * W, y)) return { x, dy: (y - mid) / W };
       }
     }
     // Nothing clear: made as much smaller as it may be to fit above or below the words, at the place, in either space, that
@@ -831,6 +841,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       const ys = t <= b - a ? [a + t / 2, (a + b) / 2, b - t / 2] : [a === ceil ? ceil + t / 2 : floor - t / 2];
       for (const y of ys)
         for (const x of xs) {
+          if (x * W - ww / 2 < 8 || x * W + ww / 2 > W - 8) continue;
           const cost = overlap(x * W, y, ww, t) + Math.abs(y - (top + bottom) / 2) * 0.01;
           if (cost < best.cost) best = { cost, x, y, size };
         }
@@ -1088,7 +1099,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
       <span aria-hidden className="min-h-0 flex-1" />
 
-      <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
+      <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} safe={COMPOSER_SAFE} />
 
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
@@ -1118,9 +1129,11 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         draft={sticker}
         start={stickerStart}
         onDone={(d) => {
-          // A new sticker goes clear of the words; one changed stays where it was put.
+          // A new sticker goes clear of the words; one changed stays where it was put, unless it is now a different kind
+          // or much taller (a question made a poll of four), when it finds its place again.
           const s = d.sticker;
-          const at = sticker ? null : spot(280, s.kind === "poll" ? 112 + 52 * s.options.length : 160, PLACE_SCALE.sticker.min);
+          const grew = !!sticker && (sticker.sticker.kind !== s.kind || stickerH(s) > stickerH(sticker.sticker) * 1.2);
+          const at = sticker && !grew ? null : spot(280, stickerH(s), PLACE_SCALE.sticker.min, "sticker");
           setSticker(at ? { ...d, sticker: { ...s, ...at } } : d);
           setStickerOpen(false);
           setPicked("sticker");

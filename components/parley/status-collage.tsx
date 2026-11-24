@@ -374,6 +374,9 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
               onPlace={(_, p) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x: p.x, dy: p.dy, s: p.s, r: p.r } } : d))}
               onRemove={() => setSticker(null)}
               light={false}
+              // The top bar and the layouts, caption and audience float over the collage where it reaches them: what is put
+              // on it stays clear of them.
+              safe={{ top: Math.max(8, 64 - Math.max(0, (area.h - cardH) / 2)), bottom: Math.max(8, 178 - Math.max(0, (area.h - cardH) / 2)) }}
             />
           )}
           {/* Fewer than two photos: what a collage needs, and the way to add them. */}
@@ -537,8 +540,10 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
         onClose={() => setStickerOpen(false)}
         draft={sticker}
         onDone={(d) => {
-          setSticker(d);
+          // A new sticker starts a little above the middle of the collage, clear of the layouts and the caption at its foot.
+          setSticker(sticker ? d : { ...d, sticker: { ...d.sticker, x: 0.5, dy: -0.22 } });
           setStickerOpen(false);
+          setStickerPicked(true);
         }}
         onRemove={() => {
           setSticker(null);

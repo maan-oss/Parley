@@ -10,7 +10,7 @@ import { STATUS_MENTIONS_MAX } from "@/lib/status";
 import type { Id, Settings, Status, StatusMention, StatusQuote, User } from "@/lib/types";
 import { openDirect, statusContacts } from "@/app/actions";
 import type { useApp } from "./provider";
-import { Avatar, spring } from "./ui";
+import { Avatar, spring, useLayer } from "./ui";
 import { useShareChoice } from "./status-share";
 import { useI18n } from "./i18n";
 
@@ -91,6 +91,8 @@ export function useMentionPicker({
   }, [query, people, named]);
   const full = named.size >= STATUS_MENTIONS_MAX;
   const open = !!query && options.length > 0 && !full;
+  // Open, the list is the top layer: Escape closes it alone, not the composer under it.
+  useLayer(open, () => setQuery(null));
   const active = open ? options[Math.min(index, options.length - 1)] : null;
 
   // An "@" at the start of a word, with the caret just after what follows it, opens the list.

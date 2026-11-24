@@ -879,7 +879,8 @@ function Story({
                 <p suppressHydrationWarning className="mt-0.5 flex items-center gap-1.5 text-[12.5px] leading-tight opacity-85">
                   <span className={cn("truncate", music && "shrink-0")}>{when(current.createdAt, now)}</span>
                   {music && (
-                    <span data-status-music className="flex min-w-0 items-center gap-1">
+                    // It gives way first when the line is short (a phone, with Paused beside it): cut off cleanly, never under Paused.
+                    <span data-status-music className="flex min-w-0 items-center gap-1 overflow-hidden">
                       <span aria-hidden>·</span>
                       {music.voice ? <Mic size={12} strokeWidth={2.2} className="shrink-0" /> : <Music size={12} strokeWidth={2.2} className="shrink-0" />}
                       <span className="truncate">{music.voice ? t("status.compose.mode.voice") : music.title}</span>

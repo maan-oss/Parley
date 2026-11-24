@@ -1611,11 +1611,14 @@ function ActionMenuView({
   layer = "z-50",
   preview,
   onPreview,
+  note,
 }: {
   open: boolean;
   onClose: () => void;
   items: MenuItem[];
   title?: string;
+  // A line that says why the menu is there (why a message didn't go), at its top in every form of the menu.
+  note?: string;
   anchor?: { x: number; y: number } | null;
   // On a phone, what was held, lifted over the blurred screen above the menu (a chat's last messages, a person's
   // update). A tap on it runs `onPreview` (opening it); without one, the tap closes the menu.
@@ -1688,7 +1691,9 @@ function ActionMenuView({
   const row = mode === "pull" ? 44 : 36;
   const strip = items.filter((i) => i.strip);
   const list = items.filter((i) => !i.strip);
-  const tall = 12 + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
+  // The note at the top takes about as many lines as its words fill at that width.
+  const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
+  const tall = 12 + noteH + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
   const up = !!at && at.y + tall > window.innerHeight - 12;
   const y = at ? Math.max(12, up ? Math.min(at.y, window.innerHeight - 12) - tall : at.y) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
@@ -1715,6 +1720,9 @@ function ActionMenuView({
             </div>
           )}
           {title && mode === "sheet" && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
+          {note && (
+            <p className={cn("text-muted-foreground", mode === "sheet" ? "px-6 pt-1 pb-3 text-center text-[14px] leading-snug" : "border-b border-foreground/[0.09] px-4 pt-3 pb-2.5 text-[13px] leading-snug")}>{note}</p>
+          )}
           <div
             ref={listRef}
             className="flex flex-col overflow-y-auto overscroll-contain"

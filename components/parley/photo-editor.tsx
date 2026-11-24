@@ -2121,7 +2121,9 @@ export function PhotoEditor({
             </Dock>
             </motion.div>
           ) : (
-            <motion.div key="main" initial={dockIn} animate={barRest} exit={dockOut} transition={spring}>
+            // The caption and what goes with it keep to a phone's width under the picture on a computer, as the tool docks do,
+            // rather than running the width of the window.
+            <motion.div key="main" initial={dockIn} animate={barRest} exit={dockOut} transition={spring} className="mx-auto w-full max-w-[600px]">
               {original && edited && <p className="mb-2 text-center text-[12.5px] leading-snug text-white/65">{t("media.editor.originalNoEdits")}</p>}
               {/* A motion photo, as the camera made it: whether its clip goes, and which moment of it is the photo. Once it
                   is cropped, turned or drawn on, or made view once, it goes as a still. */}

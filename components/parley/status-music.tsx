@@ -8,13 +8,14 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Music, Pause, Play, X } from "lucide-react";
+import { ChevronRight, Music, Pause, Play, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { StatusMeta } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { AutoHeight, Button, Sheet, Spinner, spring } from "./ui";
 import { uploadBlob } from "./upload";
+import { RecordMini } from "./status-place";
 
 export const MUSIC_SECONDS = 15;
 const PICK_MAX_BYTES = 60 * 1024 * 1024;
@@ -189,19 +190,22 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
             transition={spring}
             type="button"
             onClick={() => input.current?.click()}
-            className="glass flex flex-col items-center gap-3 rounded-[22px] px-6 py-8 text-center transition-colors hover:bg-foreground/[0.04]"
+            className="glass flex w-full items-center gap-4 rounded-[22px] px-4 py-4 text-start transition-colors hover:bg-foreground/[0.04] active:scale-[0.99]"
           >
-            <span aria-hidden className="metal grid size-14 place-items-center rounded-full">
-              {loading ? <Spinner size={20} /> : <Music size={24} strokeWidth={1.8} />}
-            </span>
-            <span className="text-[16px] font-semibold">{t("status.music.choose")}</span>
+            {loading ? (
+              <span aria-hidden className="grid h-12 w-16 shrink-0 place-items-center">
+                <Spinner size={20} />
+              </span>
+            ) : (
+              <RecordMini />
+            )}
+            <span className="min-w-0 flex-1 text-[16px] font-semibold">{t("status.music.choose")}</span>
+            <ChevronRight size={18} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground rtl:-scale-x-100" />
           </motion.button>
         ) : (
           <motion.div key={`song-${pick.title}`} initial={{ opacity: 0, transform: "translateY(10px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-10px)" }} transition={spring} className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-foreground/[0.07]">
-                <Music size={20} strokeWidth={1.9} />
-              </span>
+              <RecordMini title={pick.title} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15.5px] font-semibold" data-music-title>{pick.title}</span>
                 <span className="block text-[13px] text-muted-foreground tabular-nums">
@@ -268,11 +272,13 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                 </AnimatePresence>
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <Button variant="glass" onClick={() => input.current?.click()}>
+            {/* Another song takes the room its words need; adding it takes the rest, so neither wraps on a small phone. */}
+            <div className="flex gap-2.5">
+              <Button variant="glass" className="shrink-0 whitespace-nowrap" onClick={() => input.current?.click()}>
                 {t("status.music.another")}
               </Button>
               <Button
+                className="min-w-0 flex-1 whitespace-nowrap"
                 onClick={() => {
                   setPlaying(false);
                   onDone(pick);

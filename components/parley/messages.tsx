@@ -35,7 +35,7 @@ import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
+import { ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
 import { TypingDots } from "./activity";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
@@ -771,44 +771,69 @@ function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
   );
 }
 
-// Under a bubble that didn't go: why, with Retry and Delete. The reason may take up to three lines; the icon sits on the
-// middle of its first line, and the buttons on the middle of the whole note.
+// A message that didn't go, as Messages on an iPhone marks one: a red mark beside the bubble and "Not sent" under it, with
+// Retry beside that when it can go again. The mark or the words open a menu with why (on a phone, over the choices), Retry
+// and Delete. The bubble itself stays as it was written. The reason is the words' tooltip on a computer.
 function FailedLine({ mine }: { mine: boolean }) {
   const out = useOutgoing();
   const { t, errorText } = useI18n();
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   if (!out?.error) return null;
+  const reason = out.error.code === "message.notSent" ? t("thread.send.notSent") : errorText(out.error);
+  const again = retryable(out.error);
+  const open = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setMenu({ x: mine ? r.right : r.left, y: r.bottom + 6 });
+  };
   return (
-    <motion.div
-      role="alert"
-      data-failed
-      initial={{ opacity: 0, transform: "translateY(-4px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-      transition={spring}
-      className={cn("mt-1.5 flex w-[300px] max-w-full items-center gap-2 text-(--danger)", mine ? "self-end" : "self-start")}
-    >
-      <p className="flex min-w-0 flex-1 items-start gap-1.5 text-[12.5px] leading-[18px]">
-        <AlertCircle size={14} strokeWidth={2} className="mt-[2px] shrink-0" aria-hidden />
-        <span className="line-clamp-3 min-w-0 text-start">{out.error.code === "message.notSent" ? t("thread.send.notSent") : errorText(out.error)}</span>
-      </p>
-      {retryable(out.error) && (
-        <button
-          type="button"
-          onClick={out.onRetry}
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-(--danger)/10 px-2.5 text-[12.5px] font-semibold transition-colors hover:bg-(--danger)/15 active:scale-[0.96]"
-        >
-          <RotateCw size={13} strokeWidth={2.2} aria-hidden />
-          {t("thread.send.retry")}
-        </button>
-      )}
-      <button
+    <>
+      <motion.button
         type="button"
-        onClick={out.onDiscard}
-        aria-label={t("common.delete")}
-        className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full transition-colors hover:bg-(--danger)/10 active:scale-[0.96]"
+        onClick={open}
+        aria-label={`${t("thread.send.notSent")}. ${reason}`}
+        title={reason}
+        data-failed-mark
+        initial={{ opacity: 0, transform: "scale(0.5)" }}
+        animate={{ opacity: 1, transform: "scale(1)" }}
+        transition={popSpring}
+        className={cn("absolute bottom-[26px] grid size-[22px] place-items-center rounded-full bg-(--danger) text-[13px] leading-none font-bold text-white transition-transform active:scale-90", mine ? "-start-8" : "-end-8")}
       >
-        <Trash2 size={14} strokeWidth={2} aria-hidden />
-      </button>
-    </motion.div>
+        !
+      </motion.button>
+      <motion.div
+        role="alert"
+        data-failed
+        initial={{ opacity: 0, transform: "translateY(-3px)" }}
+        animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+        transition={spring}
+        className={cn("mt-1 flex h-[18px] items-center gap-1.5 px-1 text-[12.5px] font-medium", mine ? "self-end" : "self-start")}
+      >
+        <button type="button" onClick={open} title={reason} className="text-(--danger) hover:underline">
+          {t("thread.send.notSent")}
+        </button>
+        {again && (
+          <>
+            <span aria-hidden className="text-muted-foreground">
+              ·
+            </span>
+            <button type="button" onClick={out.onRetry} className="font-semibold text-foreground/75 transition-colors hover:text-foreground">
+              {t("thread.send.retry")}
+            </button>
+          </>
+        )}
+      </motion.div>
+      <ActionMenu
+        open={!!menu}
+        onClose={() => setMenu(null)}
+        anchor={menu}
+        title={t("thread.send.notSent")}
+        note={reason}
+        items={[
+          ...(again ? [{ key: "retry", label: t("thread.send.retry"), icon: RotateCw, onSelect: out.onRetry }] : []),
+          { key: "delete", label: t("common.delete"), icon: Trash2, danger: true, onSelect: out.onDiscard },
+        ]}
+      />
+    </>
   );
 }
 
@@ -921,7 +946,8 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
         <time dir="ltr" dateTime={new Date(m.createdAt).toISOString()} suppressHydrationWarning className="tabular-nums">
           {format.clock(m.createdAt)}
         </time>
-        {mine && !m.deleted && (failed ? <AlertCircle aria-label={t("thread.send.notSent")} className="size-[14px] text-[#ff8a6b] dark:text-[#c2410c]" /> : <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />)}
+        {/* A message that didn't go shows no tick: the red mark beside it says so (FailedLine). */}
+        {mine && !m.deleted && !failed && <TickMark ticks={m.ticks} tone={dark ? "media" : onPage || soft ? "page" : "bubble"} />}
       </span>
     </span>
   );
