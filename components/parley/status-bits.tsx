@@ -27,10 +27,12 @@ export function useStatusTime() {
 
 // A text update's words, in its face, at its size: fitted to the card's text area when `box` is given (the viewer), otherwise
 // stepped by length and scaled (the small pictures in the list). Mentions are picked out.
-export function StatusWords({ status, scale = 1, box, className }: { status: Pick<Status, "body" | "bg" | "meta">; scale?: number; box?: { w: number; h: number }; className?: string }) {
+// `box` is the space the words are fitted to, on a card 360 wide (textBox), and `grow` how much bigger the card they are drawn
+// on is, so the words, and what is placed beside them (status-place.tsx), keep their sizes to each other on every screen.
+export function StatusWords({ status, scale = 1, box, grow = 1, className }: { status: Pick<Status, "body" | "bg" | "meta">; scale?: number; box?: { w: number; h: number }; grow?: number; className?: string }) {
   const look = statusTextStyle(status.body, status.meta?.font, scale);
   const light = isLightStatus(status.bg);
-  const size = box && box.w > 0 ? fitStatusText(status.body, status.meta?.font, box.w, box.h) : look.fontSize;
+  const size = box && box.w > 0 ? fitStatusText(status.body, status.meta?.font, box.w, box.h) * grow : look.fontSize;
   return (
     <span
       dir="auto"

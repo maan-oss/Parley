@@ -371,7 +371,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
                 setStickerPicked(key === "sticker");
                 if (key) setSelected(null);
               }}
-              onPlace={(_, p) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x: p.x, y: p.y, s: p.s, r: p.r } } : d))}
+              onPlace={(_, p) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x: p.x, dy: p.dy, s: p.s, r: p.r } } : d))}
               onRemove={() => setSticker(null)}
               light={false}
             />

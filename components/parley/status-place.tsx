@@ -34,18 +34,27 @@ export const PLACE_SCALE = {
   sticker: { min: 0.7, max: 1.35 },
 } as const;
 
-// A place as it is drawn: every part there and in range, whoever made it.
-export function cleanPlace(p: Partial<StatusPlace> | undefined, fallback: StatusPlace = { x: 0.5, y: 0.5 }): Required<StatusPlace> {
-  return { x: clamp(num(p?.x, fallback.x), 0, 1), y: clamp(num(p?.y, fallback.y), 0, 1), s: clamp(num(p?.s, 1), 0.3, 4), r: clamp(num(p?.r, 0), -180, 180) };
+// A place as it is drawn: every part there and in range, whoever made it. One kept from before (`y`, a fraction of the
+// card's height) is read as on a 9:16 card.
+export type Place = { x: number; dy: number; s: number; r: number };
+export function cleanPlace(p: Partial<StatusPlace> | undefined): Place {
+  const dy = typeof p?.dy === "number" ? p.dy : typeof p?.y === "number" ? (p.y - 0.5) * (16 / 9) : 0;
+  return { x: clamp(num(p?.x, 0.5), 0, 1), dy: clamp(num(dy, 0), -2, 2), s: clamp(num(p?.s, 1), 0.3, 4), r: clamp(num(p?.r, 0), -180, 180) };
 }
 
 // A place as it is kept: finer than a finger is never needed, and the size and turn only when they aren't the plain ones.
-export function keepPlace(p: Required<StatusPlace>): StatusPlace {
+export function keepPlace(p: Place): StatusPlace {
   const r3 = (v: number) => Math.round(v * 1000) / 1000;
-  const out: StatusPlace = { x: r3(p.x), y: r3(p.y) };
+  const out: StatusPlace = { x: r3(p.x), dy: r3(p.dy) };
   if (Math.abs(p.s - 1) > 0.005) out.s = r3(p.s);
   if (Math.abs(p.r) >= 0.5) out.r = Math.round(p.r);
   return out;
+}
+
+// How far up or down from the middle something may sit on a card this shape, in widths: its middle stays on the card, a
+// little in from the edge. A card shorter than the one it was put on brings what is near its edges in, never off it.
+export function reach(w: number, h: number) {
+  return w > 0 && h > 0 ? (h * 0.46) / w : 0.8;
 }
 
 // The emoji and name tags on someone's update, as far as they can be drawn: anything malformed is left out.
@@ -148,8 +157,8 @@ type Gesture = {
   key: string;
   mode: "drag" | "knob";
   fingers: Map<number, Point>;
-  start: { place: Required<StatusPlace>; fingers: Map<number, Point> };
-  now: Required<StatusPlace>;
+  start: { place: Place; fingers: Map<number, Point> };
+  now: Place;
   rect: DOMRect;
   scale: { min: number; max: number };
   moved: boolean;
@@ -192,7 +201,7 @@ export function PlaceLayer({
   const hint = useId();
   const layer = useRef<HTMLDivElement>(null);
   const bin = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(PLACE_BASE);
+  const [box, setBox] = useState({ w: PLACE_BASE, h: 640 });
   const [moving, setMoving] = useState<string | null>(null);
   const [over, setOver] = useState(false);
   const gesture = useRef<Gesture | null>(null);
@@ -204,11 +213,11 @@ export function PlaceLayer({
   useLayoutEffect(() => {
     const el = layer.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setWidth(el.clientWidth || PLACE_BASE));
+    const ro = new ResizeObserver(() => setBox((b) => (b.w === el.clientWidth && b.h === el.clientHeight ? b : { w: el.clientWidth || PLACE_BASE, h: el.clientHeight || 640 })));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const k = width / PLACE_BASE;
+  const k = box.w / PLACE_BASE;
 
   // The fingers are followed on the window, so one that leaves the sticker keeps it, and a second one anywhere on the card
   // joins in to pinch and turn the one picked up.
@@ -248,13 +257,13 @@ export function PlaceLayer({
       const p0 = g.start.place;
       const next = { ...p0 };
       if (g.mode === "knob") {
-        const c = { x: g.rect.left + p0.x * g.rect.width, y: g.rect.top + p0.y * g.rect.height };
+        const c = { x: g.rect.left + p0.x * g.rect.width, y: g.rect.top + g.rect.height / 2 + p0.dy * g.rect.width };
         next.s = p0.s * (Math.hypot(a.x - c.x, a.y - c.y) / Math.max(10, Math.hypot(a0.x - c.x, a0.y - c.y)));
         next.r = p0.r + deg(turn(c, a) - turn(c, a0));
         g.moved = true;
       } else if (a0 && b0 && a && b) {
         next.x += ((a.x + b.x) / 2 - (a0.x + b0.x) / 2) / g.rect.width;
-        next.y += ((a.y + b.y) / 2 - (a0.y + b0.y) / 2) / g.rect.height;
+        next.dy += ((a.y + b.y) / 2 - (a0.y + b0.y) / 2) / g.rect.width;
         next.s = p0.s * (Math.hypot(a.x - b.x, a.y - b.y) / Math.max(10, Math.hypot(a0.x - b0.x, a0.y - b0.y)));
         next.r = p0.r + deg(turn(a, b) - turn(a0, b0));
       } else if (a0 && a) {
@@ -267,7 +276,7 @@ export function PlaceLayer({
           live.current.onMoving?.(true);
         }
         next.x += dx / g.rect.width;
-        next.y += dy / g.rect.height;
+        next.dy += dy / g.rect.width;
         const box = bin.current?.getBoundingClientRect();
         const near = !!box && Math.hypot(a.x - (box.left + box.width / 2), a.y - (box.top + box.height / 2)) < 56;
         if (near !== g.over) {
@@ -279,7 +288,8 @@ export function PlaceLayer({
       next.s = clamp(next.s, g.scale.min, g.scale.max);
       next.r = settle(next.r);
       next.x = clamp(next.x, 0.04, 0.96);
-      next.y = clamp(next.y, 0.04, 0.96);
+      const lim = reach(g.rect.width, g.rect.height);
+      next.dy = clamp(next.dy, -lim, lim);
       g.now = next;
       live.current.onPlace(g.key, keepPlace(next));
     };
@@ -303,6 +313,30 @@ export function PlaceLayer({
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", up);
     };
+  }, []);
+
+  // On a computer: the wheel over the one picked out, or a pinch on the trackpad anywhere on the card (which comes as the
+  // wheel with Ctrl held), makes it bigger or smaller. The pinch is kept from zooming the whole page.
+  const wheelItems = useRef({ items, picked });
+  useEffect(() => {
+    wheelItems.current = { items, picked };
+  });
+  useEffect(() => {
+    const card = layer.current?.parentElement;
+    if (!card) return;
+    const wheel = (e: WheelEvent) => {
+      const { items: list, picked: key } = wheelItems.current;
+      const item = key ? list.find((i) => i.key === key) : undefined;
+      if (!item) return;
+      const over = e.target instanceof Element && e.target.closest(`[data-placed="${CSS.escape(item.key)}"]`);
+      if (!e.ctrlKey && !over) return;
+      e.preventDefault();
+      const p = cleanPlace(item.place);
+      const size = clamp(p.s * Math.exp(-e.deltaY / (e.ctrlKey ? 110 : 480)), item.scale.min, item.scale.max);
+      if (Math.abs(size - p.s) > 0.001) live.current.onPlace(item.key, keepPlace({ ...p, s: size }));
+    };
+    card.addEventListener("wheel", wheel, { passive: false });
+    return () => card.removeEventListener("wheel", wheel);
   }, []);
 
   const begin = (e: ReactPointerEvent, item: PlacedItem, mode: Gesture["mode"]) => {
@@ -330,10 +364,10 @@ export function PlaceLayer({
         next.x += step;
         break;
       case "ArrowUp":
-        next.y -= step;
+        next.dy -= step;
         break;
       case "ArrowDown":
-        next.y += step;
+        next.dy += step;
         break;
       case "+":
       case "=":
@@ -373,7 +407,8 @@ export function PlaceLayer({
     next.s = clamp(next.s, item.scale.min, item.scale.max);
     next.r = settle(next.r);
     next.x = clamp(next.x, 0.04, 0.96);
-    next.y = clamp(next.y, 0.04, 0.96);
+    const lim = reach(box.w, box.h);
+    next.dy = clamp(next.dy, -lim, lim);
     onPlace(item.key, keepPlace(next));
   };
 
@@ -388,6 +423,7 @@ export function PlaceLayer({
             key={item.key}
             item={item}
             k={k}
+            box={box}
             picked={picked === item.key}
             dragging={moving === item.key}
             over={over && moving === item.key}
@@ -400,7 +436,6 @@ export function PlaceLayer({
               onRemove(item.key);
               onPick(null);
             }}
-            onResize={(size) => onPlace(item.key, keepPlace({ ...cleanPlace(item.place), s: size }))}
           />
         ))}
       </AnimatePresence>
@@ -430,6 +465,7 @@ export function PlaceLayer({
 function Placed({
   item,
   k,
+  box,
   picked,
   dragging,
   over,
@@ -439,10 +475,10 @@ function Placed({
   onKey,
   onFocus,
   onRemove,
-  onResize,
 }: {
   item: PlacedItem;
   k: number;
+  box: { w: number; h: number };
   picked: boolean;
   dragging: boolean;
   over: boolean;
@@ -452,7 +488,6 @@ function Placed({
   onKey: (e: ReactKeyboardEvent) => void;
   onFocus: () => void;
   onRemove: () => void;
-  onResize: (s: number) => void;
 }) {
   const { t } = useI18n();
   const p = cleanPlace(item.place);
@@ -470,11 +505,12 @@ function Placed({
   }, []);
   const pad = 9;
   const ring = light ? "ring-[#1d1b18]/75" : "ring-white/95";
-  const knob = cn("pointer-events-auto absolute grid size-7 place-items-center rounded-full shadow-[0_4px_12px_-4px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-110 active:scale-95", light ? "bg-[#1d1b18] text-white" : "bg-white text-[#1d1b18]");
+  // On a phone each handle answers a finger over 44px (hit-area), though it is drawn small.
+  const knob = cn("hit-area pointer-events-auto absolute grid size-7 place-items-center rounded-full shadow-[0_4px_12px_-4px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-110 active:scale-95", light ? "bg-[#1d1b18] text-white" : "bg-white text-[#1d1b18]");
   return (
     <motion.div
       className="absolute size-0"
-      style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
+      style={{ left: `${p.x * 100}%`, top: `calc(50% + ${clamp(p.dy, -reach(box.w, box.h), reach(box.w, box.h)) * box.w}px)` }}
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.3, transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
@@ -492,12 +528,6 @@ function Placed({
         onKeyDown={onKey}
         onFocus={onFocus}
         onClick={(e) => e.stopPropagation()}
-        // On a computer the wheel makes the one picked out bigger or smaller.
-        onWheel={(e) => {
-          if (!picked) return;
-          const next = clamp(p.s * Math.exp(-e.deltaY / 480), item.scale.min, item.scale.max);
-          if (next !== p.s) onResize(next);
-        }}
         className={cn("pointer-events-auto absolute top-0 left-0 cursor-grab touch-none outline-none select-none active:cursor-grabbing", dragging && "cursor-grabbing")}
         style={{ transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${scale})`, width: item.width }}
       >
@@ -562,11 +592,13 @@ function Placed({
 
 // Something placed on an update, where the poster put it and at their size, grown with the card. Only the question and poll
 // take taps; the rest let a tap through to the card (back and forward).
-export function PlacedView({ place, cardW, children, interactive = false, width, className }: { place: StatusPlace | undefined; cardW: number; children: ReactNode; interactive?: boolean; width?: number; className?: string }) {
+export function PlacedView({ place, cardW, cardH, children, interactive = false, width, className }: { place: StatusPlace | undefined; cardW: number; cardH: number; children: ReactNode; interactive?: boolean; width?: number; className?: string }) {
   const p = cleanPlace(place);
-  const scale = (p.s * (cardW || PLACE_BASE)) / PLACE_BASE;
+  const w = cardW || PLACE_BASE;
+  const scale = (p.s * w) / PLACE_BASE;
+  const lim = reach(w, cardH);
   return (
-    <div className={cn("absolute size-0", interactive ? "z-[9]" : "pointer-events-none z-[8]", className)} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
+    <div className={cn("absolute size-0", interactive ? "z-[9]" : "pointer-events-none z-[8]", className)} style={{ left: `${p.x * 100}%`, top: `calc(50% + ${clamp(p.dy, -lim, lim) * w}px)` }}>
       <div
         data-no-hold={interactive || undefined}
         onPointerDown={interactive ? (e) => e.stopPropagation() : undefined}

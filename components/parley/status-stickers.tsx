@@ -22,7 +22,8 @@ export interface StickerDraft {
   pollKey?: string;
 }
 
-const PLACE = { x: 0.5, y: 0.66 };
+// A new sticker sits a little under the words (status-place.tsx measures up and down from the card's middle, in widths).
+const PLACE = { x: 0.5, dy: 0.5 };
 
 // The question and poll cards are drawn this wide on a card 360 wide (status-place.tsx grows them with the card).
 export const STICKER_WIDTH = 280;
@@ -88,7 +89,8 @@ export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: 
   const valid = kind === "question" ? true : !!question.trim() && filled.length >= POLL_OPTIONS_MIN;
   const done = async () => {
     if (!valid || busy) return;
-    const place = draft ? { x: draft.sticker.x, y: draft.sticker.y, ...(draft.sticker.s ? { s: draft.sticker.s } : {}), ...(draft.sticker.r ? { r: draft.sticker.r } : {}) } : PLACE;
+    // A sticker changed stays where it was put, at its size and turn.
+    const place = draft ? { x: draft.sticker.x, ...(draft.sticker.dy !== undefined ? { dy: draft.sticker.dy } : {}), ...(draft.sticker.y !== undefined ? { y: draft.sticker.y } : {}), ...(draft.sticker.s ? { s: draft.sticker.s } : {}), ...(draft.sticker.r ? { r: draft.sticker.r } : {}) } : PLACE;
     if (kind === "question") {
       onDone({ sticker: { kind: "question", prompt: prompt.trim() || t("status.sticker.questionDefault"), ...place } });
       return;

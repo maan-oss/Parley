@@ -736,7 +736,7 @@ function Story({
         {!waiting && current.kind === "text" && (
           <div
             className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden py-28"
-            style={{ paddingInline: STATUS_TEXT_INSET }}
+            style={{ paddingInline: STATUS_TEXT_INSET * ((card.w || 360) / 360) }}
             aria-live="polite"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -748,7 +748,7 @@ function Story({
                 exit={{ opacity: 0, transform: "translateY(-8px)", filter: "blur(6px)" }}
                 transition={reduce ? { duration: 0 } : fadeSlow}
               >
-                {current.body && <StatusWords status={current} box={textBox(card.w, card.h - 224)} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
+                {current.body && <StatusWords status={current} box={textBox(360, ((card.h - 224) * 360) / (card.w || 360))} grow={(card.w || 360) / 360} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
                 {preview && (
                   <div className={cn("w-full max-w-[320px]", current.body && "mt-5")}>
                     <StatusLinkCard preview={preview} light={light} href />
@@ -835,18 +835,18 @@ function Story({
 
         {/* The music's record, emoji and name tags, where the poster put them, under the sticker. A tap goes through them. */}
         {record?.at && (
-          <PlacedView key={`record-${current.id}`} place={record.at} cardW={card.w} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
+          <PlacedView key={`record-${current.id}`} place={record.at} cardW={card.w} cardH={card.h} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
             {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} />}
           </PlacedView>
         )}
         {decor.map((d, i) => (
-          <PlacedView key={`${current.id}-${i}`} place={d} cardW={card.w}>
+          <PlacedView key={`${current.id}-${i}`} place={d} cardW={card.w} cardH={card.h}>
             {d.kind === "emoji" ? <EmojiArt e={d.e} /> : <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />}
           </PlacedView>
         ))}
         {/* A question or poll sticker, where the poster put it. It takes its own taps. */}
         {sticker && (
-          <PlacedView key={current.id} place={sticker} cardW={card.w} width={STICKER_WIDTH} interactive className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
+          <PlacedView key={current.id} place={sticker} cardW={card.w} cardH={card.h} width={STICKER_WIDTH} interactive className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
             {sticker.kind === "question" ? (
               <QuestionSticker prompt={sticker.prompt} mode={own ? "own" : "other"} ownerName={first} onTyping={setAnswering} onAnswer={(text) => sendReply(text, sticker.prompt)} />
             ) : (

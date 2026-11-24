@@ -22,7 +22,7 @@ import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { DUR, EASE, fadeFast, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { StatusPicker } from "./pickers";
-import { EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, type PlacedItem, type TrayPick } from "./status-place";
+import { EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
@@ -575,7 +575,9 @@ export function ModeBar({ mode, light, onText, onPhoto, onVoice, onCollage }: { 
 
 // The card's text area, for fitting words to it (lib/look.ts, fitStatusText): the card's width less the side margins, and a
 // height in proportion, so the words break the same way in the composer, the viewer and on every phone of that width.
-// On a short screen the words also fit the height there is (`room`).
+// On a short screen the words also fit the height there is (`room`). The composer and the viewer fit the words on a card
+// 360 wide (textBox(360, …)) and draw them grown to the card they are on (`grow`), with the margins grown the same, so the
+// words break alike and keep their size to what is placed beside them on a phone and on a computer.
 export const STATUS_TEXT_INSET = 56;
 export function textBox(cardWidth: number, room = Infinity) {
   const w = Math.max(120, cardWidth - STATUS_TEXT_INSET * 2);
@@ -667,7 +669,7 @@ export interface TextStart {
 type Decor = StatusDecor & { key: string };
 const withoutKey = ({ key, ...d }: Decor): StatusDecor => (void key, d);
 // The music's record starts near the top, over the words' space but clear of the bar.
-const MUSIC_PLACE: StatusPlace = { x: 0.5, y: 0.22 };
+const MUSIC_PLACE: StatusPlace = { x: 0.5, dy: -0.6 };
 
 export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
@@ -713,10 +715,11 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const look = statusTextStyle(shown, face);
   // The words have the middle of the stage, between its top bar and its foot. What is put on the card sits over it where it's
   // put, and never moves the words.
-  const box = textBox(width, stage.h - 224);
+  const grow = width ? width / 360 : 1;
+  const box = textBox(360, (stage.h - 224) / grow);
   // Measured against the fonts as they are now (useFontsTick runs this again once a face has loaded).
   void fontsTick;
-  const size = width ? fitStatusText(shown, face, box.w, box.h) : look.fontSize;
+  const size = width ? fitStatusText(shown, face, box.w, box.h) * grow : look.fontSize;
   const picker = useMentionPicker({ value: body, people, inputRef: taRef, onPicked: (next) => setBody(next.slice(0, STATUS_TEXT_MAX)) });
   // The colours open as a row of swatches under the top bar, over the card, so the words stay where they are.
   const [colourOpen, setColourOpen] = useState(false);
@@ -778,28 +781,61 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const mentionOff = people.length === 0 || named.length + tagged.size >= STATUS_MENTIONS_MAX;
 
   // ----- What is put on the card -----
-  // Where something new goes: into the space the words leave, above them or below, at the spot furthest from what is on the
-  // card already, so nothing lands on the words or on another sticker. `h` is about how tall it is on a card 360 wide; a
-  // `wide` one only goes in the middle.
-  const spot = (h: number, wide = false) => {
+  // Where something new goes: right beside the words, above them or below, at the nearest spot clear of the words and of
+  // what is on the card already. Close to the words is where it stays put on every screen (a computer's card is shorter
+  // than a phone's). `w` and `h` are its size on a card 360 wide. When nothing that size fits beside the words, it goes in
+  // the larger space, made as much smaller as it may be (`least`), and never under the composer's bars.
+  const sizes = (): { place: StatusPlace; w: number; h: number }[] => [
+    ...decor.map((d) => ({ place: d as StatusPlace, w: d.kind === "emoji" ? 84 : 130, h: d.kind === "emoji" ? 84 : 42 })),
+    ...(music ? [{ place: musicAt, w: 236, h: 66 }] : voice ? [{ place: musicAt, w: 228, h: 56 }] : []),
+    ...(sticker ? [{ place: sticker.sticker as StatusPlace, w: 280, h: sticker.sticker.kind === "poll" ? 112 + 52 * sticker.sticker.options.length : 160 }] : []),
+  ];
+  const spot = (w: number, h: number, least = 1): StatusPlace => {
     const st = stageRef.current?.getBoundingClientRect();
     const words = taRef.current?.getBoundingClientRect();
-    if (!st?.height || !words) return { x: 0.5, y: 0.62 };
-    const tall = (h * st.width) / 360;
-    const regions = [
-      [64, words.top - st.top - 14],
-      [words.bottom - st.top + 14, st.height - 132],
-    ];
-    const spots: { x: number; y: number }[] = [];
-    for (const [a, b] of regions) {
-      if (b - a < tall * 0.7) continue;
-      const rows = Math.max(1, Math.floor((b - a) / (tall + 12)));
-      for (let r = 0; r < rows; r++) for (const x of wide ? [0.5] : [0.5, 0.26, 0.74]) spots.push({ x, y: (a + ((r + 0.5) * (b - a)) / rows) / st.height });
+    if (!st?.height || !words) return { x: 0.5, dy: 0.5 };
+    const W = st.width;
+    const k = W / 360;
+    const mid = st.height / 2;
+    const [wide, tall] = [w * k, h * k];
+    const gap = 22 * k;
+    const top = words.top - st.top;
+    const bottom = words.bottom - st.top;
+    // Under the viewer's name row at the top (taller than the composer's bar), and over the composer's foot.
+    const [ceil, floor] = [88, st.height - 132];
+    const boxes = sizes().map((q) => {
+      const p = cleanPlace(q.place);
+      return { x: p.x * W, y: mid + p.dy * W, w: q.w * p.s * k, h: q.h * p.s * k };
+    });
+    const clear = (x: number, y: number) => boxes.every((b) => Math.abs(x - b.x) * 2 >= wide + b.w + 6 * k || Math.abs(y - b.y) * 2 >= tall + b.h + 6 * k);
+    const xs = wide > 0.5 * W ? [0.5] : [0.5, 0.25, 0.75];
+    for (let r = 0; r < 5; r++) {
+      for (const y of [top - gap - tall / 2 - r * (tall + 10 * k), bottom + gap + tall / 2 + r * (tall + 10 * k)]) {
+        if (y - tall / 2 < ceil || y + tall / 2 > floor) continue;
+        for (const x of xs) if (x * W - wide / 2 >= 0 && x * W + wide / 2 <= W && clear(x * W, y)) return { x, dy: (y - mid) / W };
+      }
     }
-    if (!spots.length) return { x: 0.5, y: 0.62 };
-    const taken = [...decor, ...(music || voice ? [musicAt] : []), ...(sticker ? [sticker.sticker] : [])];
-    const room = (p: { x: number; y: number }) => Math.min(Infinity, ...taken.map((q) => Math.hypot((p.x - q.x) * st.width, (p.y - q.y) * st.height))) - (p.x === 0.5 ? 0 : 10);
-    return spots.reduce((best, p) => (room(p) > room(best) + 1 ? p : best), spots[0]);
+    // Nothing clear: made as much smaller as it may be to fit above or below the words, at the place, in either space, that
+    // covers the least of the words (which count double) and of what is there already.
+    const overlap = (x: number, y: number, ww: number, hh: number) => {
+      const cut = (b: { x: number; y: number; w: number; h: number }) => Math.max(0, Math.min(x + ww / 2, b.x + b.w / 2) - Math.max(x - ww / 2, b.x - b.w / 2)) * Math.max(0, Math.min(y + hh / 2, b.y + b.h / 2) - Math.max(y - hh / 2, b.y - b.h / 2));
+      return cut({ x: W / 2, y: (top + bottom) / 2, w: words.width, h: bottom - top }) * 2 + boxes.reduce((sum, b) => sum + cut(b), 0);
+    };
+    let best = { cost: Infinity, x: 0.5, y: bottom + gap + tall / 2, size: 1 };
+    for (const [a, b] of [
+      [ceil, top - gap],
+      [bottom + gap, floor],
+    ]) {
+      const size = Math.max(least, Math.min(1, (b - a) / tall));
+      const [ww, t] = [wide * size, tall * size];
+      const ys = t <= b - a ? [a + t / 2, (a + b) / 2, b - t / 2] : [a === ceil ? ceil + t / 2 : floor - t / 2];
+      for (const y of ys)
+        for (const x of xs) {
+          const cost = overlap(x * W, y, ww, t) + Math.abs(y - (top + bottom) / 2) * 0.01;
+          if (cost < best.cost) best = { cost, x, y, size };
+        }
+    }
+    return { x: best.x, dy: (best.y - mid) / W, ...(best.size < 1 ? { s: Math.round(best.size * 1000) / 1000 } : {}) };
   };
   const addDecor = (d: StatusDecor) => {
     if (decor.length >= STATUS_DECOR_MAX) return;
@@ -810,7 +846,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   };
   const fromTray = (pick: TrayPick) => {
     setTrayOpen(false);
-    if (pick.kind === "emoji") return addDecor({ kind: "emoji", e: pick.e, ...spot(84) });
+    if (pick.kind === "emoji") return addDecor({ kind: "emoji", e: pick.e, ...spot(84, 84, PLACE_SCALE.emoji.min) });
     if (pick.kind === "question" || pick.kind === "poll") {
       setStickerStart(pick.kind);
       setStickerOpen(true);
@@ -821,7 +857,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     setTagOpen(true);
   };
   const placeOne = (key: string, p: StatusPlace) => {
-    const at = { x: p.x, y: p.y, s: p.s, r: p.r };
+    const at = { x: p.x, dy: p.dy, s: p.s, r: p.r };
     if (key === "music") return setMusicAt(at);
     if (key === "sticker") return setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, ...at } } : d));
     setDecor((list) => list.map((d) => (d.key === key ? { ...d, ...at } : d)));
@@ -985,11 +1021,14 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
       <div
         ref={wordsRef}
-        className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto py-4"
-        style={{ paddingInline: STATUS_TEXT_INSET }}
+        // The words sit in the middle of the whole card, as the viewer shows them (status-viewer.tsx, the same inset), not
+        // in the middle of the space between the bars: what is put beside them is where it will be seen.
+        className="absolute inset-0 flex flex-col items-center justify-center overflow-y-auto py-28"
+        style={{ paddingInline: STATUS_TEXT_INSET * grow }}
         onClick={() => {
-          setPicked(null);
           setColourOpen(false);
+          // With something picked out, a tap on the card only lets it go; it doesn't bring up the keyboard as well.
+          if (picked) return setPicked(null);
           taRef.current?.focus();
         }}
       >
@@ -1039,13 +1078,15 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
               animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
               exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
               transition={spring}
-              className={cn("pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[12.5px] font-semibold", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
+              className={cn("pointer-events-none absolute top-[calc(max(12px,env(safe-area-inset-top))+60px)] left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-[12.5px] font-semibold", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
             >
               {t(`status.font.${face}`)}
             </motion.span>
           )}
         </AnimatePresence>
       </div>
+
+      <span aria-hidden className="min-h-0 flex-1" />
 
       <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
 
@@ -1068,7 +1109,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         taken={new Set([...tagged, ...named.map((m) => m.id)])}
         onPick={(u) => {
           setTagOpen(false);
-          addDecor({ kind: "mention", id: u.id, name: u.name, ...spot(42) });
+          addDecor({ kind: "mention", id: u.id, name: u.name, ...spot(130, 42, PLACE_SCALE.mention.min) });
         }}
       />
       <StickerSheet
@@ -1079,7 +1120,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         onDone={(d) => {
           // A new sticker goes clear of the words; one changed stays where it was put.
           const s = d.sticker;
-          const at = sticker ? null : spot(s.kind === "poll" ? 112 + 52 * s.options.length : 160, true);
+          const at = sticker ? null : spot(280, s.kind === "poll" ? 112 + 52 * s.options.length : 160, PLACE_SCALE.sticker.min);
           setSticker(at ? { ...d, sticker: { ...s, ...at } } : d);
           setStickerOpen(false);
           setPicked("sticker");
@@ -1094,7 +1135,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         onClose={() => setVoiceOpen(false)}
         initial={voice}
         onDone={(note) => {
-          if (!music && !voice) setMusicAt(spot(56, true));
+          if (!music && !voice) setMusicAt(spot(228, 56, PLACE_SCALE.music.min));
           setMusic(null);
           setVoice(note);
           setVoiceOpen(false);
@@ -1106,7 +1147,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         initial={music}
         onClose={() => setMusicOpen(false)}
         onDone={(pick) => {
-          if (!music && !voice) setMusicAt(spot(66, true));
+          if (!music && !voice) setMusicAt(spot(236, 66, PLACE_SCALE.music.min));
           setVoice(null);
           setMusic(pick);
           setMusicOpen(false);

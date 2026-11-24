@@ -562,12 +562,16 @@ export interface StatusMention {
   name: string;
 }
 
-// Where the poster put something on a text update: x and y are its middle, as fractions of the card; `s` is how much bigger
-// or smaller they made it than its own size (1 when missing), and `r` how far they turned it, in degrees (0 when missing).
-// Sizes are drawn for a card 360 wide and grow with the card, so it sits the same on a phone and on a computer.
+// Where the poster put something on an update. `x` is its middle across the card, as a fraction of the card's width; `dy` is
+// how far its middle sits below the card's middle (above it when negative), in card widths. Up and down are measured from
+// the middle in widths, as the words are centred and sized by the width: a phone's tall screen and a computer's 9:16 card
+// are different shapes, and this keeps everything in the same place beside the words on both. `s` is how much bigger or
+// smaller it was made than its own size (1 when missing; sizes are drawn for a card 360 wide and grow with the card), and
+// `r` how far it was turned, in degrees (0 when missing). `y`, from before: the middle as a fraction of the card's height.
 export interface StatusPlace {
   x: number;
-  y: number;
+  dy?: number;
+  y?: number;
   s?: number;
   r?: number;
 }
