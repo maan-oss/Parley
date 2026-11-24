@@ -341,4 +341,9 @@ export const lt: Translation<typeof en> = {
   "archive.clearBody_many": "Bus ištrinta {count} šiame įrenginyje saugomo atnaujinimo. Jūsų būsena nesikeičia.",
   "archive.clearConfirm": "Išvalyti",
   "archive.cleared": "Archyvas išvalytas",
+  "place.resize": "Keisti dydį",
+  "place.hint": "Vilkite, kad perkeltumėte, suimkite, kad pakeistumėte dydį",
+  "place.music": "Muzika: {title}",
+  "place.question": "Klausimas: {prompt}",
+  "place.poll": "Apklausa: {question}",
 };

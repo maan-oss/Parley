@@ -323,4 +323,9 @@ export const ptPT: Translation<typeof en> = {
   "archive.clearBody_many": "{count} atualizações guardadas neste dispositivo serão eliminadas. O seu estado não muda.",
   "archive.clearConfirm": "Limpar",
   "archive.cleared": "Arquivo limpo",
+  "place.resize": "Redimensionar",
+  "place.hint": "Arraste para mover e junte os dedos para redimensionar",
+  "place.music": "Música: {title}",
+  "place.question": "Pergunta: {prompt}",
+  "place.poll": "Sondagem: {question}",
 };

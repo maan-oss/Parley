@@ -14,6 +14,7 @@ import { ChannelList } from "./channel-list";
 import { CreateChannel } from "./channel-create";
 import { ChannelsContext, useOpenCreate } from "./channel-context";
 import { goBack } from "./app-nav";
+import { paneEnter } from "./shell";
 
 // The Channels pages. On a computer the list sits on the left, 360 px wide, and the open channel (or the empty state)
 // fills the rest. On a phone the list is the whole page, and a channel opens as a second screen with its back arrow.
@@ -52,19 +53,7 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
     paneShown.current = shown;
     const el = paneRef.current;
     if (!desktop || prev === shown || !el) return;
-    if (reduce) {
-      el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
-      return;
-    }
-    const s = dir === "rtl" ? -1 : 1;
-    const by = !shown ? 0 : prev ? 18 : 36;
-    el.animate(
-      [
-        { transform: `translate3d(${s * by}px,${by ? 0 : 6}px,0)`, opacity: prev && shown ? 0.35 : 0.15 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: prev && shown ? 280 : 360, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
-    );
+    paneEnter(el, !shown ? "close" : prev ? "swap" : "open", dir === "rtl", reduce);
   }, [shown, desktop, reduce, dir]);
   // The feed's code comes once the list has settled, so the first channel opened slides in drawn.
   useEffect(() => whenIdle(loadFeed, 1500), []);

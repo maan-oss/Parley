@@ -351,4 +351,9 @@ export const ru: Translation<typeof en> = {
   "archive.clearBody_many": "Будет удалено {count} обновлений, хранящихся на этом устройстве. Ваш статус не изменится.",
   "archive.clearConfirm": "Очистить",
   "archive.cleared": "Архив очищен",
+  "place.resize": "Изменить размер",
+  "place.hint": "Перетащите, чтобы переместить, сведите пальцы, чтобы изменить размер",
+  "place.music": "Музыка: {title}",
+  "place.question": "Вопрос: {prompt}",
+  "place.poll": "Опрос: {question}",
 };

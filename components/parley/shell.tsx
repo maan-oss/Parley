@@ -262,8 +262,33 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
     el.animate([{ opacity: move === "forward" ? 0.25 : 0.4 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS });
     return;
   }
-  const from = move === "swap" ? 0.4 : move === "tab-forward" || move === "tab-back" ? 0.55 : 0.5;
-  el.animate([{ opacity: from }, { opacity: 1 }], { duration: move === "swap" ? DUR.base * 1000 : move.startsWith("tab") ? 140 : 160, easing: EASE_CSS });
+  // A tab, or an area on a computer's rail: the new screen glides a short way in from the side of the tab it came from (a
+  // change of area rises a little instead) as it fades up, on the same spring, so every change of screen visibly moves.
+  if (move === "tab-forward" || move === "tab-back" || move === "fade") {
+    const slide = springCss(0.3, 0);
+    const from = move === "fade" ? "translate3d(0,8px,0)" : `translate3d(${(move === "tab-forward" ? 1 : -1) * s * 18}px,0,0)`;
+    el.animate([{ transform: from }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
+    el.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: EASE_CSS });
+    return;
+  }
+  paneEnter(el, "swap", rtl, reduce);
+}
+
+// The pane beside a list on a computer (a chat, a channel, a community, a settings section) changing: the same motion in every
+// area. Opened from the list's index it comes in from the list's side as it fades up; another one taking its place does the
+// same a shorter way (from the other side when it is earlier in the list: `back`); closed, the index rises back in.
+export type PaneChange = "open" | "swap" | "back" | "close";
+export function paneEnter(el: HTMLElement | null, change: PaneChange, rtl: boolean, reduce: boolean) {
+  if (!el) return;
+  if (reduce) {
+    el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    return;
+  }
+  const s = rtl ? -1 : 1;
+  const slide = springCss(change === "open" ? 0.34 : 0.28, 0);
+  const from = change === "close" ? "translate3d(0,6px,0)" : `translate3d(${s * (change === "open" ? 32 : change === "back" ? -16 : 16)}px,0,0)`;
+  el.animate([{ transform: from }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
+  el.animate([{ opacity: change === "swap" || change === "back" ? 0.35 : 0.15 }, { opacity: 1 }], { duration: 220, easing: EASE_CSS });
 }
 
 // A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
@@ -609,9 +634,10 @@ export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "
 // tabs; at the foot, Report a bug and search. Every item is the same size, an icon
 // over its name, so the column reads as one. It scrolls on a window too short for all of it, so nothing is cut off.
 const RAIL_ITEM =
-  "group relative flex h-[54px] w-[64px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]";
-// A name may run past its item's edges into the rail's own margin ("Communities"), and is cut short only at the rail's width.
-const RAIL_LABEL = "relative max-w-[72px] shrink-0 text-[10.5px] leading-[1.25] font-medium tracking-[-0.01em]";
+  "group relative flex h-[54px] w-[68px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]";
+// A name always sits inside its item, with a little room each side, so the hover and the picked item's pill hold it whole: a
+// long one ("Communities") is set a touch smaller to fit (FitText) rather than running out past the pill.
+const RAIL_LABEL = "relative max-w-[60px] shrink-0 text-[10.5px] leading-[1.25] font-medium tracking-[-0.01em]";
 
 const PILL = springCss(0.3, 0.1);
 const TAB_POP = springCss(0.32, 0.3);
@@ -689,6 +715,14 @@ const RailView = memo(function RailView({
     ro.observe(nav);
     return () => ro.disconnect();
   }, [activeTab, railStill]);
+  // The opened tab's icon gives the same small pop as on the phone's bar as the pill arrives; not as the rail first shows.
+  const poppedTab = useRef(activeTab);
+  useEffect(() => {
+    if (poppedTab.current === activeTab) return;
+    poppedTab.current = activeTab;
+    if (railStill || !activeTab) return;
+    railRef.current?.querySelector<HTMLElement>('[data-rail-tab="on"] [data-tab-icon]')?.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
+  }, [activeTab, railStill]);
   // The rail has no Settings item: your photo at its top is the way in, to your profile and the settings beside it.
   const tabs = railTabs(showUpdates).flatMap((tab) => (tab.href === "/settings" ? [] : tab.href === "/channels" ? [tab, RAIL_ONLY] : [tab]));
   // Pressing and holding (or right-clicking) your photo opens the Accounts sheet (accounts-store.tsx).
@@ -725,7 +759,7 @@ const RailView = memo(function RailView({
               if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(pathname, tab.href)) setTapped(tab.href);
             }}
           >
-            <span className={cn("relative grid place-items-center", active && "text-foreground")}>
+            <span data-tab-icon className={cn("relative grid place-items-center", active && "text-foreground")}>
               <TabIcon tab={tab} active={active} />
               <PopBadge show={badge > 0} value={badge} quiet className="absolute! -top-1.5 -end-2.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-none font-bold text-(--badge-text) tabular-nums ring-2 ring-sidebar">
                 {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}

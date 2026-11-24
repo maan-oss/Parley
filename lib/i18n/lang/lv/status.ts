@@ -334,4 +334,9 @@ export const lv: Translation<typeof en> = {
   "archive.clearBody_zero": "Tiks izdzēsti atjauninājumi: {count}. Jūsu statuss nemainās.",
   "archive.clearConfirm": "Notīrīt",
   "archive.cleared": "Arhīvs notīrīts",
+  "place.resize": "Mainīt izmēru",
+  "place.hint": "Velciet, lai pārvietotu, savelciet, lai mainītu izmēru",
+  "place.music": "Mūzika: {title}",
+  "place.question": "Jautājums: {prompt}",
+  "place.poll": "Aptauja: {question}",
 };

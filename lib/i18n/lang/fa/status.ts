@@ -315,4 +315,9 @@ export const fa: Translation<typeof en> = {
   "archive.clearBody_other": "{count} به‌روزرسانی نگه‌داشته‌شده در این دستگاه حذف می‌شود. وضعیت شما تغییر نمی‌کند.",
   "archive.clearConfirm": "پاک کردن",
   "archive.cleared": "بایگانی پاک شد",
+  "place.resize": "تغییر اندازه",
+  "place.hint": "برای جابه‌جایی بکشید و برای تغییر اندازه دو انگشتی بفشارید",
+  "place.music": "موسیقی: {title}",
+  "place.question": "پرسش: {prompt}",
+  "place.poll": "نظرسنجی: {question}",
 };

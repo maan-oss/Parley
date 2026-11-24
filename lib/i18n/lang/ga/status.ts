@@ -363,4 +363,9 @@ export const ga: Translation<typeof en> = {
   "archive.clearBody_many": "Scriosfar {count} nuashonrú atá coinnithe ar an ngléas seo. Ní athraíonn do stádas.",
   "archive.clearConfirm": "Glan",
   "archive.cleared": "Glanadh an chartlann",
+  "place.resize": "Athraigh an méid",
+  "place.hint": "Tarraing chun bogadh, liomóg chun an méid a athrú",
+  "place.music": "Ceol: {title}",
+  "place.question": "Ceist: {prompt}",
+  "place.poll": "Suirbhé: {question}",
 };

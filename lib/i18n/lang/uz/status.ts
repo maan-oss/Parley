@@ -315,4 +315,9 @@ export const uz: Translation<typeof en> = {
   "archive.clearBody_other": "Shu qurilmada saqlangan {count} ta yangilanish o‘chiriladi. Holatingiz o‘zgarmaydi.",
   "archive.clearConfirm": "Tozalash",
   "archive.cleared": "Arxiv tozalandi",
+  "place.resize": "Oʻlchamini oʻzgartirish",
+  "place.hint": "Koʻchirish uchun torting, oʻlchamini oʻzgartirish uchun chimchilang",
+  "place.music": "Musiqa: {title}",
+  "place.question": "Savol: {prompt}",
+  "place.poll": "So‘rovnoma: {question}",
 };

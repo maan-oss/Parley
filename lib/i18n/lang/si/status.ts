@@ -315,4 +315,9 @@ export const si: Translation<typeof en> = {
   "archive.clearBody_other": "මෙම උපාංගයේ තබා ඇති යාවත්කාලීන {count}ක් මැකේ. ඔබේ තත්ත්වය වෙනස් නොවේ.",
   "archive.clearConfirm": "හිස් කරන්න",
   "archive.cleared": "සංරක්ෂණය හිස් කළා",
+  "place.resize": "ප්‍රමාණය වෙනස් කරන්න",
+  "place.hint": "ගෙන යාමට අදින්න, ප්‍රමාණය වෙනස් කිරීමට පිංච් කරන්න",
+  "place.music": "සංගීතය: {title}",
+  "place.question": "ප්‍රශ්නය: {prompt}",
+  "place.poll": "ඡන්ද විමසීම: {question}",
 };

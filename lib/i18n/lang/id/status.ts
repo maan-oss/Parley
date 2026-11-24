@@ -315,4 +315,9 @@ export const id: Translation<typeof en> = {
   "archive.clearBody_other": "{count} pembaruan yang disimpan di perangkat ini akan dihapus. Status Anda tidak berubah.",
   "archive.clearConfirm": "Kosongkan",
   "archive.cleared": "Arsip dikosongkan",
+  "place.resize": "Ubah ukuran",
+  "place.hint": "Seret untuk memindahkan, cubit untuk mengubah ukuran",
+  "place.music": "Musik: {title}",
+  "place.question": "Pertanyaan: {prompt}",
+  "place.poll": "Jajak pendapat: {question}",
 };

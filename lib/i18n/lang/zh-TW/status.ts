@@ -315,4 +315,9 @@ export const zhTW: Translation<typeof en> = {
   "archive.clearBody_other": "這台裝置上保存的 {count} 則動態將被刪除。你的動態不受影響。",
   "archive.clearConfirm": "清除",
   "archive.cleared": "已清除封存",
+  "place.resize": "調整大小",
+  "place.hint": "拖曳以移動，雙指縮放以調整大小",
+  "place.music": "音樂：{title}",
+  "place.question": "問題：{prompt}",
+  "place.poll": "投票：{question}",
 };

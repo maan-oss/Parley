@@ -315,4 +315,9 @@ export const nl: Translation<typeof en> = {
   "archive.clearBody_other": "{count} updates die op dit apparaat zijn bewaard, worden verwijderd. Uw status verandert niet.",
   "archive.clearConfirm": "Wissen",
   "archive.cleared": "Archief gewist",
+  "place.resize": "Formaat wijzigen",
+  "place.hint": "Sleep om te verplaatsen, knijp om het formaat te wijzigen",
+  "place.music": "Muziek: {title}",
+  "place.question": "Vraag: {prompt}",
+  "place.poll": "Peiling: {question}",
 };

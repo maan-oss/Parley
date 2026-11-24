@@ -771,7 +771,7 @@ function HeldLine({ mine, inline }: { mine: boolean; inline?: boolean }) {
   );
 }
 
-// Under a bubble that didn't go: why, with Retry and Delete. The reason may take two lines; the icon sits on the
+// Under a bubble that didn't go: why, with Retry and Delete. The reason may take up to three lines; the icon sits on the
 // middle of its first line, and the buttons on the middle of the whole note.
 function FailedLine({ mine }: { mine: boolean }) {
   const out = useOutgoing();
@@ -788,7 +788,7 @@ function FailedLine({ mine }: { mine: boolean }) {
     >
       <p className="flex min-w-0 flex-1 items-start gap-1.5 text-[12.5px] leading-[18px]">
         <AlertCircle size={14} strokeWidth={2} className="mt-[2px] shrink-0" aria-hidden />
-        <span className="line-clamp-2 min-w-0 text-start">{out.error.code === "message.notSent" ? t("thread.send.notSent") : errorText(out.error)}</span>
+        <span className="line-clamp-3 min-w-0 text-start">{out.error.code === "message.notSent" ? t("thread.send.notSent") : errorText(out.error)}</span>
       </p>
       {retryable(out.error) && (
         <button

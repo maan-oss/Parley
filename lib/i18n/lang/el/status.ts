@@ -315,4 +315,9 @@ export const el: Translation<typeof en> = {
   "archive.clearBody_other": "Θα διαγραφούν {count} ενημερώσεις που φυλάσσονται σε αυτή τη συσκευή. Η κατάστασή σας δεν αλλάζει.",
   "archive.clearConfirm": "Εκκαθάριση",
   "archive.cleared": "Το αρχείο εκκαθαρίστηκε",
+  "place.resize": "Αλλαγή μεγέθους",
+  "place.hint": "Σύρετε για μετακίνηση, τσιμπήστε για αλλαγή μεγέθους",
+  "place.music": "Μουσική: {title}",
+  "place.question": "Ερώτηση: {prompt}",
+  "place.poll": "Δημοσκόπηση: {question}",
 };

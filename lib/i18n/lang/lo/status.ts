@@ -315,4 +315,9 @@ export const lo: Translation<typeof en> = {
   "archive.clearBody_other": "ອັບເດດ {count} ລາຍການທີ່ເກັບໄວ້ໃນອຸປະກອນນີ້ຈະຖືກລຶບ. ສະຖານະຂອງທ່ານບໍ່ປ່ຽນແປງ.",
   "archive.clearConfirm": "ລ້າງ",
   "archive.cleared": "ລ້າງຄັງເກັບແລ້ວ",
+  "place.resize": "ປ່ຽນຂະໜາດ",
+  "place.hint": "ລາກເພື່ອຍ້າຍ, ບີບເພື່ອປ່ຽນຂະໜາດ",
+  "place.music": "ເພງ: {title}",
+  "place.question": "ຄຳຖາມ: {prompt}",
+  "place.poll": "ແບບສຳຫຼວດ: {question}",
 };

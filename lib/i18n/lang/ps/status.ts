@@ -315,4 +315,9 @@ export const ps: Translation<typeof en> = {
   "archive.clearBody_other": "پدې وسیله کې ساتل شوي {count} حالتونه به حذف شي. ستاسو حالت نه بدلېږي.",
   "archive.clearConfirm": "پاک کړئ",
   "archive.cleared": "ارشیف پاک شو",
+  "place.resize": "اندازه بدل کړئ",
+  "place.hint": "د خوځولو لپاره یې کش کړئ، د اندازې بدلولو لپاره یې په دوو ګوتو ټینګ کړئ",
+  "place.music": "موسیقي: {title}",
+  "place.question": "پوښتنه: {prompt}",
+  "place.poll": "رایه ګیري: {question}",
 };

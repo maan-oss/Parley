@@ -334,4 +334,9 @@ export const ro: Translation<typeof en> = {
   "archive.clearBody_few": "{count} actualizări păstrate pe acest dispozitiv vor fi șterse. Starea dumneavoastră nu se schimbă.",
   "archive.clearConfirm": "Goliți",
   "archive.cleared": "Arhiva a fost golită",
+  "place.resize": "Redimensionează",
+  "place.hint": "Trage pentru a muta, ciupește pentru a redimensiona",
+  "place.music": "Muzică: {title}",
+  "place.question": "Întrebare: {prompt}",
+  "place.poll": "Sondaj: {question}",
 };

@@ -342,4 +342,9 @@ export const cs: Translation<typeof en> = {
   "archive.clearBody_many": "Aktualizace uložené v tomto zařízení budou smazány: {count}. Váš stav se nezmění.",
   "archive.clearConfirm": "Vymazat",
   "archive.cleared": "Archiv vymazán",
+  "place.resize": "Změnit velikost",
+  "place.hint": "Přetažením přesunete, roztažením prstů změníte velikost",
+  "place.music": "Hudba: {title}",
+  "place.question": "Otázka: {prompt}",
+  "place.poll": "Anketa: {question}",
 };

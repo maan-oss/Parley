@@ -5,7 +5,7 @@ import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence, animate, useDragControls, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
-import { Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, Ellipsis, Pause, Play, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
+import { Mic, Music, AtSign, Bell, BellOff, ChevronLeft, ChevronRight, ChevronUp, Eye, Heart, MessageCircle, Ellipsis, Pause, Play, Plus, Repeat2, Smile, Trash2, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
@@ -18,7 +18,9 @@ import { useApp } from "./provider";
 import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion, revealWhenLoaded } from "./ui";
 import { EmojiPanel } from "./emoji-panel";
 import { MentionWords, directChatWith, quoteOf } from "./status-mentions";
-import { PlacedSticker, PollResults, PollSticker, QuestionSticker, wordsBeside } from "./status-stickers";
+import { PollResults, PollSticker, QuestionSticker, STICKER_WIDTH } from "./status-stickers";
+import { EmojiArt, MusicRecord, NameTag, PlacedView, cleanDecor } from "./status-place";
+import { VoiceNoteArt } from "./status-voice-note";
 import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
 import { ClosePill, StatusWords, useStatusTime } from "./status-bits";
@@ -358,7 +360,8 @@ function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "e
       disabled={disabled}
       onClick={onClick}
       className={cn(
-        "glass-dark pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full transition-[opacity,transform,background-color] duration-200 hover:scale-105 hover:bg-black/60 active:scale-[0.96] focus-light disabled:pointer-events-none disabled:opacity-0",
+        // A soft frosted circle that only brightens a little under the pointer: the same colour at rest and on hover.
+        "pointer-events-auto absolute top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/[0.13] text-white backdrop-blur-xl transition-[opacity,transform,background-color] duration-200 ease-out hover:bg-white/[0.22] active:scale-[0.94] focus-light disabled:pointer-events-none disabled:opacity-0",
         side === "start" ? "start-[max(24px,calc(50%-330px))]" : "end-[max(24px,calc(50%-330px))]",
       )}
     >
@@ -469,7 +472,6 @@ function Story({
   // The words of a text update are fitted to the card's text area, measured again once a face has loaded.
   const cardRef = useRef<HTMLDivElement>(null);
   const [card, setCard] = useState({ w: 0, h: 0 });
-  const [stickerH, setStickerH] = useState(0);
   useLayoutEffect(() => {
     const el = cardRef.current;
     if (!el) return;
@@ -703,8 +705,9 @@ function Story({
 
   void fontsTick;
   const sticker = waiting ? undefined : current.meta?.sticker;
-  // With a sticker, a text update's words take the larger space it leaves between the top bar and the reply bar.
-  const room = current.kind === "text" ? wordsBeside(sticker, stickerH, card.h, 112, 128) : null;
+  // What the poster put on a text update, where they put it: the words stay in the middle, under it.
+  const decor = !waiting && current.kind === "text" ? cleanDecor(current.meta?.decor) : [];
+  const record = !waiting && current.kind === "text" && music?.at ? music : undefined;
   const preview = !waiting && current.kind === "text" ? current.meta?.preview : undefined;
   const collage = current.meta?.collage;
   return (
@@ -733,7 +736,7 @@ function Story({
         {!waiting && current.kind === "text" && (
           <div
             className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden py-28"
-            style={{ paddingInline: STATUS_TEXT_INSET, ...(room ? { paddingTop: room.top, paddingBottom: room.bottom } : {}) }}
+            style={{ paddingInline: STATUS_TEXT_INSET }}
             aria-live="polite"
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -745,7 +748,7 @@ function Story({
                 exit={{ opacity: 0, transform: "translateY(-8px)", filter: "blur(6px)" }}
                 transition={reduce ? { duration: 0 } : fadeSlow}
               >
-                {current.body && <StatusWords status={current} box={textBox(card.w, room ? room.h : card.h - 224)} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
+                {current.body && <StatusWords status={current} box={textBox(card.w, card.h - 224)} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
                 {preview && (
                   <div className={cn("w-full max-w-[320px]", current.body && "mt-5")}>
                     <StatusLinkCard preview={preview} light={light} href />
@@ -830,15 +833,26 @@ function Story({
           </button>
         )}
 
+        {/* The music's record, emoji and name tags, where the poster put them, under the sticker. A tap goes through them. */}
+        {record?.at && (
+          <PlacedView key={`record-${current.id}`} place={record.at} cardW={card.w} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
+            {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} />}
+          </PlacedView>
+        )}
+        {decor.map((d, i) => (
+          <PlacedView key={`${current.id}-${i}`} place={d} cardW={card.w}>
+            {d.kind === "emoji" ? <EmojiArt e={d.e} /> : <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />}
+          </PlacedView>
+        ))}
         {/* A question or poll sticker, where the poster put it. It takes its own taps. */}
         {sticker && (
-          <PlacedSticker key={current.id} sticker={sticker} onHeight={setStickerH} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
+          <PlacedView key={current.id} place={sticker} cardW={card.w} width={STICKER_WIDTH} interactive className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
             {sticker.kind === "question" ? (
               <QuestionSticker prompt={sticker.prompt} mode={own ? "own" : "other"} ownerName={first} onTyping={setAnswering} onAnswer={(text) => sendReply(text, sticker.prompt)} />
             ) : (
               <PollSticker sticker={sticker} mode={own ? "own" : "other"} ownerName={first} myChoice={current.myChoice} tally={current.tally} onVote={(i) => void vote(i)} onResults={() => setViewersOpen(true)} />
             )}
-          </PlacedSticker>
+          </PlacedView>
         )}
 
         {/* The top: a segment for each of the person's updates, then who and when, and the controls. */}
@@ -867,8 +881,8 @@ function Story({
                   {music && (
                     <span data-status-music className="flex min-w-0 items-center gap-1">
                       <span aria-hidden>·</span>
-                      <Music size={12} strokeWidth={2.2} className="shrink-0" />
-                      <span className="truncate">{music.title}</span>
+                      {music.voice ? <Mic size={12} strokeWidth={2.2} className="shrink-0" /> : <Music size={12} strokeWidth={2.2} className="shrink-0" />}
+                      <span className="truncate">{music.voice ? t("status.compose.mode.voice") : music.title}</span>
                     </span>
                   )}
                   <AnimatePresence>

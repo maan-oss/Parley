@@ -39,6 +39,9 @@ const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
 // and nobody finds them, and the tab says who turned it off rather than looking empty.
 // On a computer the cards sit in rows across the window, each as wide as a phone's.
 const GRID = "split:grid split:grid-cols-[repeat(auto-fill,minmax(340px,1fr))] split:items-start split:gap-4";
+// On a computer the page's own column (the tabs, a picture and its words, a loading line) is as wide as the tabs, so what sits
+// under the tabs lines up with them rather than centring across the whole window; only the cards spread wider.
+const COLUMN = "px-4 md:px-6 split:max-w-[560px]";
 
 export function PeopleScreen() {
   const sup = useSupervision();
@@ -217,7 +220,7 @@ function PeopleView() {
     <>
       <PageTitle title={t("meet.people.title")} />
       <ScrollPage>
-        <div className="px-4 md:px-6 split:max-w-[520px]">
+        <div className="px-4 md:px-6 split:max-w-[560px]">
           <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
         </div>
 
@@ -246,7 +249,7 @@ function PeopleView() {
               </div>
             )}
 
-            <div className="mt-4 px-4 md:px-6">
+            <div className={cn("mt-4", COLUMN)}>
               {!hasProfile && (
                 <Reveal>
                   <Empty
@@ -269,18 +272,28 @@ function PeopleView() {
               <AnimatePresence initial={false} mode="popLayout">
                 <motion.div key={listKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
                   {pickingInterest ? (
-                    <Empty icon={Heart} art="people" title={t("meet.people.interestPick")} />
+                    <div className={COLUMN}>
+                      <Empty icon={Heart} art="people" title={t("meet.people.interestPick")} />
+                    </div>
                   ) : suggestFailed ? (
-                    <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+                    <div className={COLUMN}>
+                      <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+                    </div>
                   ) : cards === null ? (
-                    <Loading label={t("meet.people.loading")} className="py-16" />
+                    <div className={COLUMN}>
+                      <Loading label={t("meet.people.loading")} className="py-16" />
+                    </div>
                   ) : cards.length === 0 ? (
-                    !hasProfile ? null : <Empty
-                      icon={UserRoundPlus}
-                      art="people"
-                      title={t("meet.people.emptyTitle")}
-                      action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
-                    />
+                    !hasProfile ? null : (
+                      <div className={COLUMN}>
+                        <Empty
+                          icon={UserRoundPlus}
+                          art="people"
+                          title={t("meet.people.emptyTitle")}
+                          action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
+                        />
+                      </div>
+                    )
                   ) : (
                     <ul className={cn("flex flex-col gap-3 px-4 md:px-6", GRID)}>
                       <AnimatePresence initial={false} mode="popLayout">
@@ -308,7 +321,8 @@ function PeopleView() {
             </div>
           </div>
         ) : (
-          <div className="mt-4 px-4 md:px-6">
+          // A note, a loading line or a picture sits in the tabs' column; the cards spread wider (GRID).
+          <div className={cn("mt-4 px-4 md:px-6", (listFailed || !listed || (listed.incoming.length === 0 && listed.outgoing.length === 0)) && "split:max-w-[560px]")}>
             {listFailed ? (
               <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
             ) : !listed ? (

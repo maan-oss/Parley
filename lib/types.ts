@@ -562,12 +562,26 @@ export interface StatusMention {
   name: string;
 }
 
-// A sticker on an update that people can answer, placed by the poster (x and y are its middle, as fractions of the card).
+// Where the poster put something on a text update: x and y are its middle, as fractions of the card; `s` is how much bigger
+// or smaller they made it than its own size (1 when missing), and `r` how far they turned it, in degrees (0 when missing).
+// Sizes are drawn for a card 360 wide and grow with the card, so it sits the same on a phone and on a computer.
+export interface StatusPlace {
+  x: number;
+  y: number;
+  s?: number;
+  r?: number;
+}
+
+// A sticker on an update that people can answer, placed by the poster.
 // A question's answers come to the poster as private replies in their chats; a poll's votes are sealed to the poster alone.
 export type StatusSticker =
-  | { kind: "question"; prompt: string; x: number; y: number }
+  | ({ kind: "question"; prompt: string } & StatusPlace)
   // `pub` is the poll's own public key (P-256, base64url): votes are sealed to it, and only the poster's devices have its pair.
-  | { kind: "poll"; question: string; options: string[]; pub: string; x: number; y: number };
+  | ({ kind: "poll"; question: string; options: string[]; pub: string } & StatusPlace);
+
+// What else the poster put on a text update, each where they put it: an emoji, or a person's name tag (a mention, which sends
+// them a note as a mention in the words does).
+export type StatusDecor = ({ kind: "emoji"; e: string } & StatusPlace) | ({ kind: "mention"; id: Id; name: string } & StatusPlace);
 
 export interface StatusMeta {
   w?: number;
@@ -594,7 +608,11 @@ export interface StatusMeta {
   preview?: LinkPreview;
   // Music from the poster's own files (components/parley/status-music.tsx): the /media/ path of the stretch that plays, where it
   // starts in that file, how long it plays, and the song's name. Sealed with the update.
-  music?: { src: string; title: string; start: number; dur: number };
+  // On a text update, `at` is where its record sits on the card (StatusPlace); without one only the top bar names the song.
+  // A voice note put on a text update as a sticker goes the same way, with `voice` set and its waveform in `wave`.
+  music?: { src: string; title: string; start: number; dur: number; at?: StatusPlace; voice?: boolean; wave?: number[] };
+  // Emoji and name tags placed on a text update.
+  decor?: StatusDecor[];
   // A poll sticker's private key, while the poster's browser shares the update. It goes only to the poster's own devices (in
   // their envelope of the update's key, lib/e2e/flow.ts), never in the update's content.
   pollKey?: string;

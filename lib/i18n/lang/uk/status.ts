@@ -353,4 +353,9 @@ export const uk: Translation<typeof en> = {
   "archive.clearBody_many": "Буде видалено {count} оновлень, що зберігаються на цьому пристрої. Ваш статус не зміниться.",
   "archive.clearConfirm": "Очистити",
   "archive.cleared": "Архів очищено",
+  "place.resize": "Змінити розмір",
+  "place.hint": "Перетягніть, щоб перемістити, зведіть пальці, щоб змінити розмір",
+  "place.music": "Музика: {title}",
+  "place.question": "Запитання: {prompt}",
+  "place.poll": "Опитування: {question}",
 };

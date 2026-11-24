@@ -334,4 +334,9 @@ export const sr: Translation<typeof en> = {
   "archive.clearBody_few": "{count} ažuriranja koja se čuvaju na ovom uređaju biće obrisana. Vaš status se ne menja.",
   "archive.clearConfirm": "Očisti",
   "archive.cleared": "Arhiva je očišćena",
+  "place.resize": "Промени величину",
+  "place.hint": "Превуците да померите, штипните да промените величину",
+  "place.music": "Muzika: {title}",
+  "place.question": "Pitanje: {prompt}",
+  "place.poll": "Anketa: {question}",
 };

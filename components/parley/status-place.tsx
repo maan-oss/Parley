@@ -1,0 +1,722 @@
+"use client";
+
+// Things the poster puts on a text update and arranges by hand, as on an iPhone: emoji, a person's name tag, the record for the
+// music, and the question or poll sticker. A finger drags one; two fingers pinch it bigger or smaller and turn it; on a computer
+// the corner handle does both, and the wheel resizes. A tap picks one out (a ring with its handles), a second tap on one that
+// can change opens it again, and one dragged onto the bin at the foot is taken off. Where each sits and how big it is go with
+// the update as fractions of the card (StatusPlace), drawn for a card 360 wide, so everyone sees it as it was put, on any screen.
+
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { MessageCircleQuestion, Mic, Pencil, Search, Trash2, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { haptic } from "@/lib/haptics";
+import { statusBackground } from "@/lib/look";
+import { STATUS_DECOR_MAX } from "@/lib/status";
+import type { Id, StatusDecor, StatusPlace, User } from "@/lib/types";
+import { Avatar, spring } from "./ui";
+import { PickerSheet } from "./pickers";
+import { EmojiPanel } from "./emoji-panel";
+import { useI18n } from "./i18n";
+
+// The card width the sizes are drawn for: on a wider card everything grows with it.
+export const PLACE_BASE = 360;
+
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : d);
+
+// How far each kind can be made smaller or bigger than its own size.
+export const PLACE_SCALE = {
+  emoji: { min: 0.4, max: 3.6 },
+  mention: { min: 0.6, max: 2.4 },
+  music: { min: 0.6, max: 1.8 },
+  sticker: { min: 0.7, max: 1.35 },
+} as const;
+
+// A place as it is drawn: every part there and in range, whoever made it.
+export function cleanPlace(p: Partial<StatusPlace> | undefined, fallback: StatusPlace = { x: 0.5, y: 0.5 }): Required<StatusPlace> {
+  return { x: clamp(num(p?.x, fallback.x), 0, 1), y: clamp(num(p?.y, fallback.y), 0, 1), s: clamp(num(p?.s, 1), 0.3, 4), r: clamp(num(p?.r, 0), -180, 180) };
+}
+
+// A place as it is kept: finer than a finger is never needed, and the size and turn only when they aren't the plain ones.
+export function keepPlace(p: Required<StatusPlace>): StatusPlace {
+  const r3 = (v: number) => Math.round(v * 1000) / 1000;
+  const out: StatusPlace = { x: r3(p.x), y: r3(p.y) };
+  if (Math.abs(p.s - 1) > 0.005) out.s = r3(p.s);
+  if (Math.abs(p.r) >= 0.5) out.r = Math.round(p.r);
+  return out;
+}
+
+// The emoji and name tags on someone's update, as far as they can be drawn: anything malformed is left out.
+export function cleanDecor(list: unknown): StatusDecor[] {
+  if (!Array.isArray(list)) return [];
+  const out: StatusDecor[] = [];
+  for (const d of list.slice(0, STATUS_DECOR_MAX) as (Record<string, unknown> | null)[]) {
+    if (!d || typeof d !== "object") continue;
+    const place = cleanPlace(d as Partial<StatusPlace>);
+    if (d.kind === "emoji" && typeof d.e === "string" && d.e.length > 0 && d.e.length <= 16) out.push({ kind: "emoji", e: d.e, ...place });
+    else if (d.kind === "mention" && typeof d.id === "string" && typeof d.name === "string" && d.name.trim()) out.push({ kind: "mention", id: d.id, name: d.name.slice(0, 80), ...place });
+  }
+  return out;
+}
+
+// A colour of its own for a song, from its name: the sleeve and the record's label are in it.
+function songHue(title: string) {
+  let h = 0;
+  for (const ch of title) h = (h * 31 + (ch.codePointAt(0) ?? 0)) % 360;
+  return h;
+}
+
+// ----- The stickers themselves -----
+
+// An emoji as a sticker: large, with a soft shadow under it so it sits on the card rather than being printed on it.
+export function EmojiArt({ e }: { e: string }) {
+  return (
+    <span aria-hidden className="emoji-text block px-1 text-[72px] leading-[1.12] [filter:drop-shadow(0_7px_10px_rgb(0_0_0/0.2))]">
+      {e}
+    </span>
+  );
+}
+
+// A person's name tag: their picture, and their first name after an @ in their own colour, on a white pill.
+export function NameTag({ name, hue, photo }: { name: string; hue?: number; photo?: string }) {
+  const first = name.trim().split(/\s+/)[0] || name;
+  return (
+    <span className="flex items-center gap-2 rounded-full bg-white py-[5px] ps-[5px] pe-4 text-[#1d1b18] shadow-[0_16px_30px_-16px_rgb(0_0_0/0.6),0_0_0_1px_rgb(0_0_0/0.04)]">
+      <Avatar name={name} hue={hue ?? 0} photo={photo} size={30} />
+      <span dir="auto" className="text-[17px] leading-none font-bold tracking-[-0.015em] whitespace-nowrap">
+        <span style={{ color: `oklch(0.56 0.15 ${(hue ?? 210) + 20})` }}>@</span>
+        {first}
+      </span>
+    </span>
+  );
+}
+
+// The music: a sleeve in colours drawn from the song's name with its record slid half out, and the name beside it over a few
+// bars that move while it plays. The record turns while it plays too.
+export function MusicRecord({ title, playing = true }: { title: string; playing?: boolean }) {
+  const hue = songHue(title);
+  return (
+    <span className="flex w-[236px] items-center gap-2.5 rounded-[22px] bg-white p-[7px] pe-4 text-[#1d1b18] shadow-[0_18px_34px_-18px_rgb(0_0_0/0.6),0_0_0_1px_rgb(0_0_0/0.04)]" data-music-record>
+      <span aria-hidden className="relative h-[52px] w-[72px] shrink-0">
+        <span
+          className={cn("music-spin absolute top-[3px] left-[23px] size-[46px] rounded-full", playing && "music-spin-on")}
+          style={{
+            background: `radial-gradient(circle, #1d1b18 0 1.6px, hsl(${hue} 72% 58%) 2px 7.5px, #121110 8px 9px, transparent 9.5px), repeating-radial-gradient(circle, #1c1b1a 0 1.3px, #2c2a28 1.7px 2.5px)`,
+          }}
+        />
+        <span className="absolute top-[3px] left-[23px] size-[46px] rounded-full bg-[conic-gradient(from_200deg,transparent_0_18%,rgb(255_255_255/0.16)_24%,transparent_31%_66%,rgb(255_255_255/0.1)_72%,transparent_79%)]" />
+        <span
+          className="absolute inset-y-0 left-0 w-[52px] overflow-hidden rounded-[12px] shadow-[2px_0_8px_-2px_rgb(0_0_0/0.35)]"
+          style={{ background: `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}
+        >
+          <span className="absolute -right-3 -bottom-3 size-10 rounded-full border-[5px] border-white/25" />
+          <span className="absolute -right-1 -bottom-1 size-4 rounded-full bg-white/30" />
+        </span>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span dir="auto" className="block truncate text-[15px] leading-tight font-bold tracking-[-0.01em]">
+          {title}
+        </span>
+        <span aria-hidden className={cn("music-eq mt-1.5 flex h-3 items-end gap-[3px]", playing && "music-eq-on")}>
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} className="w-[3px] rounded-full" style={{ background: `hsl(${hue} 60% 45%)`, animationDelay: `${-i * 0.23}s` }} />
+          ))}
+        </span>
+      </span>
+    </span>
+  );
+}
+
+// ----- On the composer -----
+
+export interface PlacedItem {
+  key: string;
+  place: StatusPlace;
+  label: string;
+  scale: { min: number; max: number };
+  children: ReactNode;
+  // A second tap on it, or its pencil, opens it to change (a poll's words, the song).
+  onEdit?: () => void;
+  // Its own width, for things whose width isn't their content's (the question and poll cards).
+  width?: number;
+}
+
+type Point = { x: number; y: number };
+type Gesture = {
+  key: string;
+  mode: "drag" | "knob";
+  fingers: Map<number, Point>;
+  start: { place: Required<StatusPlace>; fingers: Map<number, Point> };
+  now: Required<StatusPlace>;
+  rect: DOMRect;
+  scale: { min: number; max: number };
+  moved: boolean;
+  wasPicked: boolean;
+  over: boolean;
+  onEdit?: () => void;
+};
+
+const deg = (rad: number) => (rad * 180) / Math.PI;
+// While a sticker is held the card under it doesn't scroll or zoom, so a second finger anywhere pinches the sticker.
+function holdStill(el: HTMLElement | null | undefined, on: boolean) {
+  if (el) el.style.touchAction = on ? "none" : "";
+}
+const turn = (a: Point, b: Point) => Math.atan2(b.y - a.y, b.x - a.x);
+// Turns within a few degrees of upright settle upright, as an iPhone's do.
+const settle = (r: number) => {
+  const n = ((((r + 180) % 360) + 360) % 360) - 180;
+  return Math.abs(n) < 4 ? 0 : n;
+};
+
+export function PlaceLayer({
+  items,
+  picked,
+  onPick,
+  onPlace,
+  onRemove,
+  onMoving,
+  light,
+}: {
+  items: PlacedItem[];
+  picked: string | null;
+  onPick: (key: string | null) => void;
+  onPlace: (key: string, place: StatusPlace) => void;
+  onRemove: (key: string) => void;
+  // While one is dragged, so the composer can clear its bars out of the way for the bin.
+  onMoving?: (moving: boolean) => void;
+  light: boolean;
+}) {
+  const { t } = useI18n();
+  const hint = useId();
+  const layer = useRef<HTMLDivElement>(null);
+  const bin = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(PLACE_BASE);
+  const [moving, setMoving] = useState<string | null>(null);
+  const [over, setOver] = useState(false);
+  const gesture = useRef<Gesture | null>(null);
+  const live = useRef({ onPlace, onRemove, onPick, onMoving });
+  useEffect(() => {
+    live.current = { onPlace, onRemove, onPick, onMoving };
+  });
+
+  useLayoutEffect(() => {
+    const el = layer.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth || PLACE_BASE));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const k = width / PLACE_BASE;
+
+  // The fingers are followed on the window, so one that leaves the sticker keeps it, and a second one anywhere on the card
+  // joins in to pinch and turn the one picked up.
+  useEffect(() => {
+    const stage = () => layer.current?.parentElement ?? null;
+    const finish = (g: Gesture, removed: boolean) => {
+      gesture.current = null;
+      holdStill(stage(), false);
+      if (removed) {
+        haptic("light");
+        live.current.onRemove(g.key);
+        live.current.onPick(null);
+      } else if (!g.moved && g.wasPicked && g.mode === "drag") g.onEdit?.();
+      setMoving(null);
+      setOver(false);
+      live.current.onMoving?.(false);
+    };
+    const down = (e: PointerEvent) => {
+      const g = gesture.current;
+      if (!g || g.mode !== "drag" || g.fingers.has(e.pointerId) || g.fingers.size >= 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+      g.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      g.start = { place: g.now, fingers: new Map(g.fingers) };
+      g.moved = true;
+      if (g.over) {
+        g.over = false;
+        setOver(false);
+      }
+    };
+    const move = (e: PointerEvent) => {
+      const g = gesture.current;
+      if (!g || !g.fingers.has(e.pointerId)) return;
+      g.fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const [a0, b0] = [...g.start.fingers.values()];
+      const [a, b] = [...g.fingers.values()];
+      const p0 = g.start.place;
+      const next = { ...p0 };
+      if (g.mode === "knob") {
+        const c = { x: g.rect.left + p0.x * g.rect.width, y: g.rect.top + p0.y * g.rect.height };
+        next.s = p0.s * (Math.hypot(a.x - c.x, a.y - c.y) / Math.max(10, Math.hypot(a0.x - c.x, a0.y - c.y)));
+        next.r = p0.r + deg(turn(c, a) - turn(c, a0));
+        g.moved = true;
+      } else if (a0 && b0 && a && b) {
+        next.x += ((a.x + b.x) / 2 - (a0.x + b0.x) / 2) / g.rect.width;
+        next.y += ((a.y + b.y) / 2 - (a0.y + b0.y) / 2) / g.rect.height;
+        next.s = p0.s * (Math.hypot(a.x - b.x, a.y - b.y) / Math.max(10, Math.hypot(a0.x - b0.x, a0.y - b0.y)));
+        next.r = p0.r + deg(turn(a, b) - turn(a0, b0));
+      } else if (a0 && a) {
+        const dx = a.x - a0.x;
+        const dy = a.y - a0.y;
+        if (!g.moved && Math.hypot(dx, dy) < 5) return;
+        if (!g.moved) {
+          g.moved = true;
+          setMoving(g.key);
+          live.current.onMoving?.(true);
+        }
+        next.x += dx / g.rect.width;
+        next.y += dy / g.rect.height;
+        const box = bin.current?.getBoundingClientRect();
+        const near = !!box && Math.hypot(a.x - (box.left + box.width / 2), a.y - (box.top + box.height / 2)) < 56;
+        if (near !== g.over) {
+          g.over = near;
+          setOver(near);
+          if (near) haptic("selection");
+        }
+      }
+      next.s = clamp(next.s, g.scale.min, g.scale.max);
+      next.r = settle(next.r);
+      next.x = clamp(next.x, 0.04, 0.96);
+      next.y = clamp(next.y, 0.04, 0.96);
+      g.now = next;
+      live.current.onPlace(g.key, keepPlace(next));
+    };
+    const up = (e: PointerEvent) => {
+      const g = gesture.current;
+      if (!g || !g.fingers.has(e.pointerId)) return;
+      g.fingers.delete(e.pointerId);
+      if (g.fingers.size > 0) {
+        g.start = { place: g.now, fingers: new Map(g.fingers) };
+        return;
+      }
+      finish(g, g.over && e.type === "pointerup");
+    };
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, []);
+
+  const begin = (e: ReactPointerEvent, item: PlacedItem, mode: Gesture["mode"]) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const rect = layer.current?.getBoundingClientRect();
+    if (!rect || gesture.current) return;
+    e.stopPropagation();
+    const place = cleanPlace(item.place);
+    const fingers = new Map([[e.pointerId, { x: e.clientX, y: e.clientY }]]);
+    gesture.current = { key: item.key, mode, fingers, start: { place, fingers: new Map(fingers) }, now: place, rect, scale: item.scale, moved: false, wasPicked: picked === item.key, over: false, onEdit: item.onEdit };
+    // The card stops scrolling and zooming under the fingers while one is held, so a second finger pinches the sticker.
+    holdStill(layer.current?.parentElement, true);
+    if (picked !== item.key) onPick(item.key);
+  };
+
+  const onKey = (e: ReactKeyboardEvent, item: PlacedItem) => {
+    const p = cleanPlace(item.place);
+    const next = { ...p };
+    const step = e.shiftKey ? 0.05 : 0.01;
+    switch (e.key) {
+      case "ArrowLeft":
+        next.x -= step;
+        break;
+      case "ArrowRight":
+        next.x += step;
+        break;
+      case "ArrowUp":
+        next.y -= step;
+        break;
+      case "ArrowDown":
+        next.y += step;
+        break;
+      case "+":
+      case "=":
+        next.s *= 1.1;
+        break;
+      case "-":
+      case "_":
+        next.s /= 1.1;
+        break;
+      case "[":
+        next.r -= 15;
+        break;
+      case "]":
+        next.r += 15;
+        break;
+      case "Delete":
+      case "Backspace":
+        e.preventDefault();
+        onRemove(item.key);
+        onPick(null);
+        return;
+      case "Enter":
+      case " ":
+        e.preventDefault();
+        item.onEdit?.();
+        return;
+      case "Escape":
+        e.preventDefault();
+        e.stopPropagation();
+        onPick(null);
+        (e.currentTarget as HTMLElement).blur();
+        return;
+      default:
+        return;
+    }
+    e.preventDefault();
+    next.s = clamp(next.s, item.scale.min, item.scale.max);
+    next.r = settle(next.r);
+    next.x = clamp(next.x, 0.04, 0.96);
+    next.y = clamp(next.y, 0.04, 0.96);
+    onPlace(item.key, keepPlace(next));
+  };
+
+  return (
+    <div ref={layer} className="pointer-events-none absolute inset-0 z-[9]">
+      <span id={hint} hidden>
+        {t("status.place.hint")}
+      </span>
+      <AnimatePresence initial={false}>
+        {items.map((item) => (
+          <Placed
+            key={item.key}
+            item={item}
+            k={k}
+            picked={picked === item.key}
+            dragging={moving === item.key}
+            over={over && moving === item.key}
+            light={light}
+            hint={hint}
+            onDown={(e, mode) => begin(e, item, mode)}
+            onKey={(e) => onKey(e, item)}
+            onFocus={() => picked !== item.key && onPick(item.key)}
+            onRemove={() => {
+              onRemove(item.key);
+              onPick(null);
+            }}
+            onResize={(size) => onPlace(item.key, keepPlace({ ...cleanPlace(item.place), s: size }))}
+          />
+        ))}
+      </AnimatePresence>
+      <AnimatePresence>
+        {moving && (
+          <motion.div
+            key="bin"
+            ref={bin}
+            aria-hidden
+            initial={{ opacity: 0, transform: "translateY(18px) scale(0.8)" }}
+            animate={{ opacity: 1, transform: `translateY(0px) scale(${over ? 1.18 : 1})` }}
+            exit={{ opacity: 0, transform: "translateY(14px) scale(0.85)" }}
+            transition={spring}
+            className={cn(
+              "absolute bottom-[max(30px,calc(env(safe-area-inset-bottom)+22px))] left-1/2 -ms-7 grid size-14 place-items-center rounded-full text-white transition-colors duration-150",
+              over ? "bg-[#ff3b30]" : "bg-black/45 ring-1 ring-white/25 ring-inset backdrop-blur-md",
+            )}
+          >
+            <Trash2 size={22} strokeWidth={1.9} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function Placed({
+  item,
+  k,
+  picked,
+  dragging,
+  over,
+  light,
+  hint,
+  onDown,
+  onKey,
+  onFocus,
+  onRemove,
+  onResize,
+}: {
+  item: PlacedItem;
+  k: number;
+  picked: boolean;
+  dragging: boolean;
+  over: boolean;
+  light: boolean;
+  hint: string;
+  onDown: (e: ReactPointerEvent, mode: Gesture["mode"]) => void;
+  onKey: (e: ReactKeyboardEvent) => void;
+  onFocus: () => void;
+  onRemove: () => void;
+  onResize: (s: number) => void;
+}) {
+  const { t } = useI18n();
+  const p = cleanPlace(item.place);
+  const scale = p.s * k;
+  const content = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const el = content.current;
+    if (!el) return;
+    const read = () => setSize((s) => (s.w === el.offsetWidth && s.h === el.offsetHeight ? s : { w: el.offsetWidth, h: el.offsetHeight }));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const pad = 9;
+  const ring = light ? "ring-[#1d1b18]/75" : "ring-white/95";
+  const knob = cn("pointer-events-auto absolute grid size-7 place-items-center rounded-full shadow-[0_4px_12px_-4px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-110 active:scale-95", light ? "bg-[#1d1b18] text-white" : "bg-white text-[#1d1b18]");
+  return (
+    <motion.div
+      className="absolute size-0"
+      style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}
+      initial={{ opacity: 0, scale: 0.5 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.3, transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
+      transition={spring}
+      data-placed={item.key}
+    >
+      <div
+        ref={content}
+        role="button"
+        tabIndex={0}
+        aria-label={item.label}
+        aria-pressed={picked}
+        aria-describedby={hint}
+        onPointerDown={(e) => onDown(e, "drag")}
+        onKeyDown={onKey}
+        onFocus={onFocus}
+        onClick={(e) => e.stopPropagation()}
+        // On a computer the wheel makes the one picked out bigger or smaller.
+        onWheel={(e) => {
+          if (!picked) return;
+          const next = clamp(p.s * Math.exp(-e.deltaY / 480), item.scale.min, item.scale.max);
+          if (next !== p.s) onResize(next);
+        }}
+        className={cn("pointer-events-auto absolute top-0 left-0 cursor-grab touch-none outline-none select-none active:cursor-grabbing", dragging && "cursor-grabbing")}
+        style={{ transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${scale})`, width: item.width }}
+      >
+        <div className={cn("transition-[transform,opacity] duration-200 ease-out", over && "scale-[0.4] opacity-60")}>{item.children}</div>
+      </div>
+      <AnimatePresence>
+        {picked && !dragging && size.w > 0 && (
+          <motion.div
+            key="ring"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.12 } }}
+            transition={{ duration: 0.16 }}
+            className="pointer-events-none absolute top-0 left-0"
+            style={{ width: size.w * scale + pad * 2, height: size.h * scale + pad * 2, transform: `translate(-50%, -50%) rotate(${p.r}deg)` }}
+          >
+            <span aria-hidden className={cn("absolute inset-0 rounded-[18px] ring-[1.5px] shadow-[0_0_0_1px_rgb(0_0_0/0.08)]", ring)} />
+            <button
+              type="button"
+              aria-label={t("status.sticker.remove")}
+              title={t("status.sticker.remove")}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                onRemove();
+              }}
+              className={cn(knob, "-top-3.5 -left-3.5")}
+            >
+              <X size={14} strokeWidth={2.4} />
+            </button>
+            {item.onEdit && (
+              <button
+                type="button"
+                aria-label={t("status.sticker.editTitle")}
+                title={t("status.sticker.editTitle")}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  item.onEdit?.();
+                }}
+                className={cn(knob, "-top-3.5 -right-3.5")}
+              >
+                <Pencil size={13} strokeWidth={2.3} />
+              </button>
+            )}
+            <span
+              aria-hidden
+              title={t("status.place.resize")}
+              onPointerDown={(e) => onDown(e, "knob")}
+              className={cn(knob, "-right-3 -bottom-3 size-6 cursor-nwse-resize touch-none")}
+            >
+              <span className={cn("size-2 rounded-full", light ? "bg-white" : "bg-[#1d1b18]")} />
+            </span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+// ----- In the viewer -----
+
+// Something placed on an update, where the poster put it and at their size, grown with the card. Only the question and poll
+// take taps; the rest let a tap through to the card (back and forward).
+export function PlacedView({ place, cardW, children, interactive = false, width, className }: { place: StatusPlace | undefined; cardW: number; children: ReactNode; interactive?: boolean; width?: number; className?: string }) {
+  const p = cleanPlace(place);
+  const scale = (p.s * (cardW || PLACE_BASE)) / PLACE_BASE;
+  return (
+    <div className={cn("absolute size-0", interactive ? "z-[9]" : "pointer-events-none z-[8]", className)} style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%` }}>
+      <div
+        data-no-hold={interactive || undefined}
+        onPointerDown={interactive ? (e) => e.stopPropagation() : undefined}
+        onClick={interactive ? (e) => e.stopPropagation() : undefined}
+        className="absolute top-0 left-0"
+        style={{ transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${scale})`, width }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+// ----- The tray -----
+
+export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mention" } | { kind: "emoji"; e: string };
+
+// Everything that can go on a text update, in one sheet: the five that do something (a question, a poll, music, a voice note,
+// a name tag), each shown as it will look on this update's colour, and every emoji under them.
+export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { open: boolean; onClose: () => void; bg: string; me: Pick<User, "name" | "hue" | "photo">; onPick: (pick: TrayPick) => void; mentionOff?: boolean }) {
+  const { t } = useI18n();
+  const tiles: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; art: ReactNode; off?: boolean }[] = [
+    {
+      kind: "question",
+      label: t("status.sticker.question"),
+      art: (
+        <span className="flex w-[64px] flex-col items-center gap-1 rounded-[13px] bg-white px-1.5 pt-1.5 pb-2 text-[#1d1b18] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
+          <MessageCircleQuestion size={13} strokeWidth={2.2} className="text-[#1d1b18]/55" />
+          <span className="h-[5px] w-10 rounded-full bg-[#1d1b18]" />
+          <span className="h-[11px] w-full rounded-[5px] bg-[#1d1b18]/[0.08]" />
+        </span>
+      ),
+    },
+    {
+      kind: "poll",
+      label: t("status.sticker.poll"),
+      art: (
+        <span className="flex w-[64px] flex-col gap-1 rounded-[13px] bg-white p-1.5 pt-2 text-[#1d1b18] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
+          <span className="mx-auto mb-0.5 h-[5px] w-9 rounded-full bg-[#1d1b18]" />
+          <span className="relative h-[10px] overflow-hidden rounded-[5px] bg-[#1d1b18]/[0.08]">
+            <span className="metal-ink absolute inset-y-0 left-0 w-[64%]" />
+          </span>
+          <span className="h-[10px] rounded-[5px] bg-[#1d1b18]/[0.08]" />
+        </span>
+      ),
+    },
+    {
+      kind: "music",
+      label: t("status.music.title"),
+      art: (
+        <span className="relative block h-[34px] w-[48px]">
+          <span className="absolute top-[2px] left-[16px] size-[30px] rounded-full" style={{ background: "radial-gradient(circle, #1d1b18 0 1.2px, #f2a03d 1.5px 5px, #121110 5.4px 6px, transparent 6.4px), repeating-radial-gradient(circle, #1c1b1a 0 1px, #2c2a28 1.3px 2px)" }} />
+          <span className="absolute inset-y-0 left-0 w-[34px] rounded-[8px] bg-[linear-gradient(150deg,#f6b44e,#d9573b)] shadow-[2px_0_6px_-2px_rgb(0_0_0/0.4)]" />
+        </span>
+      ),
+    },
+    {
+      kind: "voice",
+      label: t("status.compose.mode.voice"),
+      art: (
+        <span className="flex items-center gap-1 rounded-full bg-white p-[3px] pe-2 shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
+          <span className="metal-ink grid size-[18px] place-items-center rounded-full">
+            <Mic size={10} strokeWidth={2.4} />
+          </span>
+          {[0.5, 0.9, 0.6, 1, 0.45].map((v, i) => (
+            <span key={i} className="w-[2.5px] rounded-full bg-[#1d1b18]" style={{ height: 12 * v }} />
+          ))}
+        </span>
+      ),
+    },
+    {
+      kind: "mention",
+      label: t("status.compose.addon.mention"),
+      off: mentionOff,
+      art: (
+        <span className="flex items-center gap-1 rounded-full bg-white p-[3px] pe-2.5 text-[12px] leading-none font-bold text-[#1d1b18] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
+          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={18} />
+          <span className="text-[#1d1b18]/45">@</span>
+        </span>
+      ),
+    },
+  ];
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("thread.emoji.stickers")} layer="z-[80]">
+      <div className="grid grid-cols-5 gap-2" data-sticker-tray>
+        {tiles.map((tile) => (
+          <button
+            key={tile.kind}
+            type="button"
+            disabled={tile.off}
+            onClick={() => onPick({ kind: tile.kind })}
+            data-tray={tile.kind}
+            className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px] disabled:opacity-40"
+          >
+            <span
+              className="relative grid h-[78px] w-full place-items-center overflow-hidden rounded-[16px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out group-hover:scale-[1.03] group-active:scale-[0.96] group-disabled:scale-100"
+              style={{ background: statusBackground(bg) }}
+            >
+              {tile.art}
+            </span>
+            <span className="w-full truncate text-center text-[12px] font-medium">{tile.label}</span>
+          </button>
+        ))}
+      </div>
+      <div className="-mx-5 mt-4 border-t border-foreground/[0.08] px-2 pt-1">
+        <EmojiPanel surface={false} onPick={(e) => onPick({ kind: "emoji", e })} />
+      </div>
+    </PickerSheet>
+  );
+}
+
+// Who to put a name tag on: the people who may see the update, found by name.
+export function MentionSheet({ open, onClose, people, taken, onPick }: { open: boolean; onClose: () => void; people: User[]; taken: ReadonlySet<Id>; onPick: (u: User) => void }) {
+  const { t } = useI18n();
+  const [q, setQ] = useState("");
+  const [seen, setSeen] = useState(false);
+  if (open !== seen) {
+    setSeen(open);
+    if (open) setQ("");
+  }
+  const list = useMemo(() => {
+    const words = q.trim().toLowerCase();
+    return people
+      .filter((u) => !taken.has(u.id))
+      .filter((u) => !words || u.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(words)) || u.name.toLowerCase().startsWith(words) || u.handle.toLowerCase().startsWith(words.replace(/^@/, "")))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, 60);
+  }, [people, taken, q]);
+  return (
+    <PickerSheet open={open} onClose={onClose} title={t("status.mention.add")} layer="z-[80]">
+      <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
+        <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+      </label>
+      <ul className="-mx-2 mt-3 max-h-[min(52dvh,420px)] overflow-y-auto overscroll-contain" aria-label={t("status.mention.list")}>
+        {list.map((u) => (
+          <li key={u.id}>
+            <button type="button" onClick={() => onPick(u)} className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.05]">
+              <Avatar name={u.name} hue={u.hue} photo={u.photo} size={40} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[15px] font-medium">{u.name}</span>
+                <span className="block truncate text-[13px] text-muted-foreground" dir="ltr">
+                  @{u.handle}
+                </span>
+              </span>
+            </button>
+          </li>
+        ))}
+        {list.length === 0 && <li className="px-2 py-6 text-center text-[14px] text-muted-foreground">{t("calls.pick.noMatch")}</li>}
+      </ul>
+    </PickerSheet>
+  );
+}

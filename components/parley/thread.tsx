@@ -22,7 +22,7 @@ import { DayCalendar } from "./schedule";
 import { favouriteSticker, isFavourite, stickerRefOf } from "@/lib/sticker-store";
 import { favouriteChatGif, gifIdOf, isGifFavourite } from "@/lib/gif-store";
 import { isGif } from "@/lib/gifs";
-import { isFlying } from "@/lib/send-flight";
+import { anyFlying, isFlying } from "@/lib/send-flight";
 import { mayInGroup } from "@/lib/groups";
 import { systemText } from "@/lib/notices";
 import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from "@/lib/private-reply";
@@ -261,7 +261,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       shown = h;
       stage.style.setProperty("--dock-h", `${h}px`);
       const scroller = scrollRef.current;
-      if (scroller && atBottom.current) scroller.scrollTop = scroller.scrollHeight;
+      // A message in the air carries the chat itself, foot first, so the box shrinking as it goes doesn't jolt it.
+      if (scroller && atBottom.current && !anyFlying()) scroller.scrollTop = scroller.scrollHeight;
     };
     const set = () => {
       // On a phone the emoji panel takes the keyboard's place (composer.tsx, data-keyboard-panel), so its room is left
@@ -585,7 +586,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     let h = -1;
     const ro = new ResizeObserver(([entry]) => {
       const now = entry.contentRect.height;
-      if (h >= 0 && Math.abs(now - h) > 0.5 && atBottom.current) el.scrollTop = el.scrollHeight;
+      if (h >= 0 && Math.abs(now - h) > 0.5 && atBottom.current && !anyFlying()) el.scrollTop = el.scrollHeight;
       h = now;
     });
     ro.observe(el);

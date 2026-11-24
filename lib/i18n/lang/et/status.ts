@@ -315,4 +315,9 @@ export const et: Translation<typeof en> = {
   "archive.clearBody_other": "{count} selles seadmes hoitud uuendust kustutatakse. Teie olek ei muutu.",
   "archive.clearConfirm": "Tühjenda",
   "archive.cleared": "Arhiiv tühjendatud",
+  "place.resize": "Muuda suurust",
+  "place.hint": "Lohista liigutamiseks, näpista suuruse muutmiseks",
+  "place.music": "Muusika: {title}",
+  "place.question": "Küsimus: {prompt}",
+  "place.poll": "Küsitlus: {question}",
 };

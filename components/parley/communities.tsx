@@ -18,7 +18,7 @@ import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
 import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
 import { openAt } from "./reminder-cards";
-import { Column, ScrollPage } from "./shell";
+import { Column, ScrollPage, paneEnter } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
@@ -193,19 +193,7 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
     paneShown.current = shown;
     const el = paneRef.current;
     if (!split || prev === shown || !el) return;
-    if (reduce) {
-      el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
-      return;
-    }
-    const s = dir === "rtl" ? -1 : 1;
-    const by = !shown ? 0 : prev ? 18 : 36;
-    el.animate(
-      [
-        { transform: `translate3d(${s * by}px,${by ? 0 : 6}px,0)`, opacity: prev && shown ? 0.35 : 0.15 },
-        { transform: "none", opacity: 1 },
-      ],
-      { duration: prev && shown ? 280 : 360, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
-    );
+    paneEnter(el, !shown ? "close" : prev ? "swap" : "open", dir === "rtl", reduce);
   }, [shown, split, reduce, dir]);
   return (
     <div className="relative flex min-h-0 min-w-0 flex-1">

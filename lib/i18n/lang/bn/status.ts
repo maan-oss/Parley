@@ -315,4 +315,9 @@ export const bn: Translation<typeof en> = {
   "archive.clearBody_other": "এই ডিভাইসে রাখা {count}টি আপডেট মুছে ফেলা হবে। আপনার স্ট্যাটাস বদলাবে না।",
   "archive.clearConfirm": "খালি করুন",
   "archive.cleared": "আর্কাইভ খালি হয়েছে",
+  "place.resize": "আকার বদলান",
+  "place.hint": "সরাতে টানুন, আকার বদলাতে দুই আঙুলে চাপুন",
+  "place.music": "গান: {title}",
+  "place.question": "প্রশ্ন: {prompt}",
+  "place.poll": "পোল: {question}",
 };

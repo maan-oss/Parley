@@ -2324,3 +2324,60 @@ html[data-reduce-motion="true"] [data-tab-on] .connect-hand {
     background-color: color-mix(in oklab, var(--foreground) 13%, transparent);
   }
 }
+
+/* The music sticker on a text update (status-place.tsx): its record turns and its bars move while the song plays. */
+@keyframes music-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes music-eq {
+  0% {
+    height: 28%;
+  }
+  50% {
+    height: 100%;
+  }
+  100% {
+    height: 46%;
+  }
+}
+.music-spin.music-spin-on {
+  animation: music-spin 3.6s linear infinite;
+}
+.music-eq > span {
+  height: 40%;
+}
+.music-eq > span:nth-child(2) {
+  height: 75%;
+}
+.music-eq > span:nth-child(4) {
+  height: 60%;
+}
+.music-eq.music-eq-on > span {
+  animation: music-eq 0.9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .music-spin.music-spin-on,
+  .music-eq.music-eq-on > span {
+    animation: none;
+  }
+}
+/* A voice note sticker's microphone breathes while the note plays. */
+@keyframes voice-note-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+.voice-note-pulse {
+  animation: voice-note-pulse 1.1s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice-note-pulse {
+    animation: none;
+  }
+}

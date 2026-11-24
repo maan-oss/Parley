@@ -315,4 +315,9 @@ export const kn: Translation<typeof en> = {
   "archive.clearBody_other": "ಈ ಸಾಧನದಲ್ಲಿ ಇರಿಸಿರುವ {count} ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗುತ್ತದೆ. ನಿಮ್ಮ ಸ್ಟೇಟಸ್ ಬದಲಾಗುವುದಿಲ್ಲ.",
   "archive.clearConfirm": "ತೆರವುಗೊಳಿಸಿ",
   "archive.cleared": "ಆರ್ಕೈವ್ ತೆರವುಗೊಳಿಸಲಾಗಿದೆ",
+  "place.resize": "ಗಾತ್ರ ಬದಲಿಸಿ",
+  "place.hint": "ಸರಿಸಲು ಎಳೆಯಿರಿ, ಗಾತ್ರ ಬದಲಿಸಲು ಪಿಂಚ್ ಮಾಡಿ",
+  "place.music": "ಸಂಗೀತ: {title}",
+  "place.question": "ಪ್ರಶ್ನೆ: {prompt}",
+  "place.poll": "ಪೋಲ್: {question}",
 };

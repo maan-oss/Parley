@@ -315,4 +315,9 @@ export const mr: Translation<typeof en> = {
   "archive.clearBody_other": "या डिव्हाइसवर ठेवलेले {count} अपडेट हटवले जातील. तुमचा स्टेटस बदलणार नाही.",
   "archive.clearConfirm": "साफ करा",
   "archive.cleared": "आर्काइव्ह साफ झाले",
+  "place.resize": "आकार बदला",
+  "place.hint": "हलवण्यासाठी ओढा, आकार बदलण्यासाठी पिंच करा",
+  "place.music": "संगीत: {title}",
+  "place.question": "प्रश्न: {prompt}",
+  "place.poll": "मतदान: {question}",
 };

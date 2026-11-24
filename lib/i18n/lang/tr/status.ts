@@ -315,4 +315,9 @@ export const tr: Translation<typeof en> = {
   "archive.clearBody_other": "Bu cihazda saklanan {count} güncelleme silinecek. Durumunuz değişmez.",
   "archive.clearConfirm": "Temizle",
   "archive.cleared": "Arşiv temizlendi",
+  "place.resize": "Yeniden boyutlandır",
+  "place.hint": "Taşımak için sürükleyin, boyutlandırmak için iki parmakla sıkıştırın",
+  "place.music": "Müzik: {title}",
+  "place.question": "Soru: {prompt}",
+  "place.poll": "Anket: {question}",
 };

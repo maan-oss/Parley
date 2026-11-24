@@ -315,4 +315,9 @@ export const sw: Translation<typeof en> = {
   "archive.clearBody_other": "Masasisho {count} yaliyohifadhiwa kwenye kifaa hiki yatafutwa. Hali yako haibadiliki.",
   "archive.clearConfirm": "Futa",
   "archive.cleared": "Kumbukumbu imefutwa",
+  "place.resize": "Badilisha ukubwa",
+  "place.hint": "Buruta ili kusogeza, bana ili kubadilisha ukubwa",
+  "place.music": "Muziki: {title}",
+  "place.question": "Swali: {prompt}",
+  "place.poll": "Kura: {question}",
 };

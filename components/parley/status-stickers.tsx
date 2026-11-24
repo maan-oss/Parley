@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { BarChart3, Check, MessageCircleQuestion, Minus, Plus, Trash2, Users } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
@@ -23,21 +23,12 @@ export interface StickerDraft {
 }
 
 const PLACE = { x: 0.5, y: 0.66 };
-const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-// Where a text update's words go when it has a sticker: in the larger space the sticker leaves on the card, above it or
-// below it, so the two don't sit on each other wherever it's put. In px of the card: `top` and `bottom` are what the bars
-// take, and the answer is how far the words keep from the card's top and bottom, and the height between.
-export function wordsBeside(sticker: StatusSticker | undefined | null, stickerH: number, cardH: number, top: number, bottom: number): { top: number; bottom: number; h: number } | null {
-  if (!sticker || !stickerH || !cardH) return null;
-  const gap = 18;
-  const above = sticker.y * cardH - stickerH / 2 - gap;
-  const below = sticker.y * cardH + stickerH / 2 + gap;
-  return above - top >= cardH - bottom - below ? { top, bottom: cardH - above, h: Math.max(0, above - top) } : { top: below, bottom, h: Math.max(0, cardH - bottom - below) };
-}
+// The question and poll cards are drawn this wide on a card 360 wide (status-place.tsx grows them with the card).
+export const STICKER_WIDTH = 280;
 
 // Making or changing the sticker. A poll gets its key pair when it's first made; changing its words keeps the pair.
-export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open: boolean; onClose: () => void; draft: StickerDraft | null; onDone: (d: StickerDraft) => void; onRemove: () => void }) {
+export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: { open: boolean; onClose: () => void; draft: StickerDraft | null; start?: StatusSticker["kind"]; onDone: (d: StickerDraft) => void; onRemove: () => void }) {
   const { t } = useI18n();
   const id = useId();
   const [kind, setKind] = useState<StatusSticker["kind"]>("question");
@@ -46,10 +37,22 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
   const [options, setOptions] = useState<string[]>(["", ""]);
   // Each option's own key, so one added opens in place and one taken out folds away, the rest sliding to close the gap.
   const [optionKeys, setOptionKeys] = useState<number[]>([0, 1]);
+  const focusNew = useRef(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  // Never past the most a poll takes, however fast the button is pressed while it goes.
   const addOption = () => {
-    setOptions((arr) => [...arr, ""]);
-    setOptionKeys((k) => [...k, Math.max(-1, ...k) + 1]);
+    if (options.length >= POLL_OPTIONS_MAX) return;
+    setOptions((arr) => (arr.length >= POLL_OPTIONS_MAX ? arr : [...arr, ""]));
+    setOptionKeys((k) => (k.length >= POLL_OPTIONS_MAX ? k : [...k, Math.max(-1, ...k) + 1]));
+    focusNew.current = true;
   };
+  // The option just added takes the keys, so the next one can be typed straight away.
+  useEffect(() => {
+    if (!focusNew.current) return;
+    focusNew.current = false;
+    const inputs = listRef.current?.querySelectorAll<HTMLInputElement>("input[data-option]");
+    inputs?.[inputs.length - 1]?.focus({ preventScroll: true });
+  }, [options.length]);
   const removeOption = (i: number) => {
     setOptions((arr) => arr.filter((_, j) => j !== i));
     setOptionKeys((k) => k.filter((_, j) => j !== i));
@@ -63,7 +66,7 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
     setSeen(open);
     if (open) {
       const s = draft?.sticker;
-      setKind(s?.kind ?? "question");
+      setKind(start ?? s?.kind ?? "question");
       setPrompt(s?.kind === "question" ? s.prompt : "");
       setQuestion(s?.kind === "poll" ? s.question : "");
       const opts = s?.kind === "poll" ? [...s.options] : ["", ""];
@@ -85,7 +88,7 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
   const valid = kind === "question" ? true : !!question.trim() && filled.length >= POLL_OPTIONS_MIN;
   const done = async () => {
     if (!valid || busy) return;
-    const place = draft ? { x: draft.sticker.x, y: draft.sticker.y } : PLACE;
+    const place = draft ? { x: draft.sticker.x, y: draft.sticker.y, ...(draft.sticker.s ? { s: draft.sticker.s } : {}), ...(draft.sticker.r ? { r: draft.sticker.r } : {}) } : PLACE;
     if (kind === "question") {
       onDone({ sticker: { kind: "question", prompt: prompt.trim() || t("status.sticker.questionDefault"), ...place } });
       return;
@@ -145,55 +148,63 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
             />
           </motion.div>
         ) : (
-          <motion.div key="poll" initial={{ opacity: 0, transform: "translateX(24px)" }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateX(24px)" }} transition={spring} className="flex flex-col gap-2.5">
-            <input ref={firstRef} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={STICKER_PROMPT_MAX} placeholder={t("status.sticker.pollQuestion")} aria-label={t("status.sticker.pollQuestion")} dir="auto" className={field} />
+          <motion.div key="poll" ref={listRef} initial={{ opacity: 0, transform: "translateX(24px)" }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateX(24px)" }} transition={spring} className="flex flex-col">
+            <input ref={firstRef} value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={STICKER_PROMPT_MAX} placeholder={t("status.sticker.pollQuestion")} aria-label={t("status.sticker.pollQuestion")} dir="auto" className={cn(field, "mb-2.5")} />
+            {/* Each option opens to its height under the last one, and one taken out folds away; the gap goes with the row, so
+                the rows below slide up or down together with no jump. */}
             <AnimatePresence initial={false}>
-            {options.map((o, i) => (
-              <motion.div
-                key={optionKeys[i] ?? i}
-                layout
-                initial={{ opacity: 0, height: 0, marginTop: -10 }}
-                animate={{ opacity: 1, height: 48, marginTop: 0 }}
-                exit={{ opacity: 0, height: 0, marginTop: -10 }}
-                transition={spring}
-                className="glass flex items-center gap-2 overflow-hidden rounded-2xl ps-4 pe-2"
-              >
-                <input
-                  value={o}
-                  onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
-                  maxLength={POLL_OPTION_MAX}
-                  placeholder={t("thread.poll.option", { n: i + 1 })}
-                  aria-label={t("thread.poll.option", { n: i + 1 })}
-                  dir="auto"
-                  className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
-                />
-                <AnimatePresence initial={false}>
-                  {options.length > POLL_OPTIONS_MIN && (
-                    <motion.button
-                      key="minus"
+              {options.map((o, i) => (
+                <motion.div
+                  key={optionKeys[i] ?? i}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 58 }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={spring}
+                  className="overflow-hidden"
+                >
+                  <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
+                    <input
+                      data-option
+                      value={o}
+                      onChange={(e) => setOptions((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" && i === options.length - 1 && o.trim() && options.length < POLL_OPTIONS_MAX) {
+                          e.preventDefault();
+                          addOption();
+                        }
+                      }}
+                      maxLength={POLL_OPTION_MAX}
+                      placeholder={t("thread.poll.option", { n: i + 1 })}
+                      aria-label={t("thread.poll.option", { n: i + 1 })}
+                      dir="auto"
+                      className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+                    />
+                    <button
                       type="button"
                       aria-label={t("thread.poll.removeOption")}
                       onClick={() => removeOption(i)}
-                      initial={{ opacity: 0, transform: "scale(0.5)" }}
-                      animate={{ opacity: 1, transform: "scale(1)" }}
-                      exit={{ opacity: 0, transform: "scale(0.5)" }}
-                      transition={spring}
-                      className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.07]"
+                      disabled={options.length <= POLL_OPTIONS_MIN}
+                      className="hit-area relative grid size-7 place-items-center rounded-full text-muted-foreground transition-[opacity,transform,background-color] duration-200 hover:bg-foreground/[0.07] disabled:pointer-events-none disabled:scale-50 disabled:opacity-0"
                     >
                       <Minus size={15} />
-                    </motion.button>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            ))}
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
             </AnimatePresence>
-            <AnimatePresence initial={false}>
-              {options.length < POLL_OPTIONS_MAX && (
-                <motion.button key="add" layout type="button" onClick={addOption} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={spring} className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
-                  <Plus size={16} /> {t("thread.poll.addOption")}
-                </motion.button>
-              )}
-            </AnimatePresence>
+            {/* Add option folds away once there are four, at the same pace as the row that came in, and can't be pressed on its
+                way out. */}
+            <motion.div initial={false} animate={{ height: options.length < POLL_OPTIONS_MAX ? 44 : 0, opacity: options.length < POLL_OPTIONS_MAX ? 1 : 0 }} transition={spring} className="overflow-hidden">
+              <button
+                type="button"
+                onClick={addOption}
+                disabled={options.length >= POLL_OPTIONS_MAX}
+                tabIndex={options.length >= POLL_OPTIONS_MAX ? -1 : undefined}
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground disabled:pointer-events-none"
+              >
+                <Plus size={16} /> {t("thread.poll.addOption")}
+              </button>
+            </motion.div>
           </motion.div>
         )}
         </AnimatePresence>
@@ -204,75 +215,6 @@ export function StickerSheet({ open, onClose, draft, onDone, onRemove }: { open:
 }
 
 // ----- On the card -----
-
-// Where the sticker sits on the card, and on the composer a finger moves it (a tap opens it to change).
-export function PlacedSticker({
-  sticker,
-  children,
-  onMove,
-  onTap,
-  onHeight,
-  className,
-}: {
-  sticker: StatusSticker;
-  children: React.ReactNode;
-  onMove?: (x: number, y: number) => void;
-  onTap?: () => void;
-  // Told the sticker's height as it changes, so the words can keep clear of it (wordsBeside).
-  onHeight?: (h: number) => void;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || !onHeight) return;
-    const report = () => onHeight(el.offsetHeight);
-    report();
-    const ro = new ResizeObserver(report);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [onHeight]);
-  const drag = useRef<{ id: number; sx: number; sy: number; x: number; y: number; moved: boolean; w: number; h: number } | null>(null);
-  const down = (e: ReactPointerEvent<HTMLDivElement>) => {
-    e.stopPropagation();
-    if (!onMove) return;
-    if ((e.target as HTMLElement).closest("input, button:not([data-sticker-face])")) return;
-    const card = ref.current?.offsetParent as HTMLElement | null;
-    if (!card) return;
-    drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: sticker.x, y: sticker.y, moved: false, w: card.clientWidth, h: card.clientHeight };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const move = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d || d.id !== e.pointerId || !onMove) return;
-    const dx = e.clientX - d.sx;
-    const dy = e.clientY - d.sy;
-    if (!d.moved && Math.hypot(dx, dy) < 6) return;
-    d.moved = true;
-    onMove(clamp(d.x + dx / d.w, 0.2, 0.8), clamp(d.y + dy / d.h, 0.14, 0.86));
-  };
-  const up = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    drag.current = null;
-    if (d && d.id === e.pointerId && !d.moved) onTap?.();
-  };
-  return (
-    <div
-      ref={ref}
-      data-no-hold
-      data-status-sticker={sticker.kind}
-      onPointerDown={down}
-      onPointerMove={move}
-      onPointerUp={up}
-      onPointerCancel={() => (drag.current = null)}
-      onClick={(e) => e.stopPropagation()}
-      className={cn("absolute z-[9] w-[min(78%,316px)] -translate-x-1/2 -translate-y-1/2", onMove && "cursor-grab touch-none active:cursor-grabbing", className)}
-      style={{ left: `${sticker.x * 100}%`, top: `${sticker.y * 100}%` }}
-    >
-      {children}
-    </div>
-  );
-}
 
 // The card itself: white on any background, as a sticker would be.
 function Card({ children, label, icon: Icon }: { children: React.ReactNode; label: string; icon: typeof BarChart3 }) {

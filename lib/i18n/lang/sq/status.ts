@@ -315,4 +315,9 @@ export const sq: Translation<typeof en> = {
   "archive.clearBody_other": "{count} përditësime të ruajtura në këtë pajisje do të fshihen. Statusi juaj nuk ndryshon.",
   "archive.clearConfirm": "Pastro",
   "archive.cleared": "Arkivi u pastrua",
+  "place.resize": "Ndrysho madhësinë",
+  "place.hint": "Tërhiqe për ta lëvizur, shtrëngoje për t’i ndryshuar madhësinë",
+  "place.music": "Muzika: {title}",
+  "place.question": "Pyetje: {prompt}",
+  "place.poll": "Anketë: {question}",
 };

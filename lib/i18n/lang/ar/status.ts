@@ -368,4 +368,9 @@ export const ar: Translation<typeof en> = {
   "archive.clearBody_many": "سيُحذف {count} تحديثًا محفوظًا على هذا الجهاز. لن تتغير حالتك.",
   "archive.clearConfirm": "مسح",
   "archive.cleared": "تم مسح الأرشيف",
+  "place.resize": "تغيير الحجم",
+  "place.hint": "اسحب للتحريك، واقرص لتغيير الحجم",
+  "place.music": "موسيقى: {title}",
+  "place.question": "سؤال: {prompt}",
+  "place.poll": "استطلاع: {question}",
 };

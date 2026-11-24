@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { cn } from "@/lib/cn";
 import { Lock } from "lucide-react";
 import { Logo, Spinner } from "./ui";
 import { useI18n } from "./i18n";
@@ -16,11 +17,25 @@ export function bootWasShown(): boolean {
   return shown;
 }
 
-export function BootShell({ waiting }: { waiting: boolean }) {
+// With `cover`, it is the splash kept over the first screen as that takes over: fixed on top, still (nothing rises in again),
+// fading out on the compositor, and gone (onGone) once it has.
+export function BootShell({ waiting, cover = false, onGone }: { waiting: boolean; cover?: boolean; onGone?: () => void }) {
   const { t } = useI18n();
+  const root = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    shown = true;
-  }, []);
+    if (!cover) shown = true;
+  }, [cover]);
+  const goneRef = useRef(onGone);
+  useEffect(() => {
+    goneRef.current = onGone;
+  });
+  useLayoutEffect(() => {
+    const el = root.current;
+    if (!cover || !el) return;
+    const fade = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 40, easing: "cubic-bezier(0.33, 0, 0.2, 1)", fill: "forwards" });
+    fade.onfinish = () => goneRef.current?.();
+    return () => fade.cancel();
+  }, [cover]);
   const [offline, setOffline] = useState(false);
   useEffect(() => {
     if (!waiting) return;
@@ -38,11 +53,11 @@ export function BootShell({ waiting }: { waiting: boolean }) {
     // hand-over: it sits at the very middle, and what comes under it hangs below it rather than pushing it up. After a beat
     // (most opens never see it) a slim bar runs under the mark; the line about what it waits for comes only when there is
     // something to wait for; and at the foot, as a phone's messenger says it while it opens, that it is end-to-end encrypted.
-    <div className="app-canvas relative grid h-dvh w-full place-items-center" aria-busy="true" data-boot="">
+    <div ref={root} className={cn("app-canvas grid h-dvh w-full place-items-center", cover ? "pointer-events-none fixed inset-0 z-[300] [&_*]:[animation:none]" : "relative")} aria-busy={cover ? undefined : true} aria-hidden={cover || undefined} data-boot="">
       <div className="relative">
         <Logo size={96} className="drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
         <div className="absolute start-1/2 top-full mt-9 flex w-56 -translate-x-1/2 flex-col items-center gap-4 rtl:translate-x-1/2">
-          <span aria-hidden className="boot-bar" />
+          <span aria-hidden className={cn("boot-bar", cover && "invisible")} />
           <p role="status" aria-live="polite" className="flex h-5 items-center gap-2 text-[13px] font-medium text-muted-foreground [animation:enter-rise_520ms_var(--ease-out)_700ms_both]">
             {waiting && (
               <>

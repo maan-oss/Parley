@@ -315,4 +315,9 @@ export const vi: Translation<typeof en> = {
   "archive.clearBody_other": "{count} cập nhật được lưu trên thiết bị này sẽ bị xóa. Trạng thái của bạn không thay đổi.",
   "archive.clearConfirm": "Xóa",
   "archive.cleared": "Đã xóa kho lưu trữ",
+  "place.resize": "Đổi kích thước",
+  "place.hint": "Kéo để di chuyển, chụm để đổi kích thước",
+  "place.music": "Nhạc: {title}",
+  "place.question": "Câu hỏi: {prompt}",
+  "place.poll": "Bình chọn: {question}",
 };

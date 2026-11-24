@@ -315,4 +315,9 @@ export const nb: Translation<typeof en> = {
   "archive.clearBody_other": "{count} oppdateringer som er lagret på denne enheten, slettes. Statusen din endres ikke.",
   "archive.clearConfirm": "Tøm",
   "archive.cleared": "Arkivet er tømt",
+  "place.resize": "Endre størrelse",
+  "place.hint": "Dra for å flytte, knip for å endre størrelse",
+  "place.music": "Musikk: {title}",
+  "place.question": "Spørsmål: {prompt}",
+  "place.poll": "Avstemning: {question}",
 };

@@ -315,4 +315,9 @@ export const th: Translation<typeof en> = {
   "archive.clearBody_other": "อัปเดต {count} รายการที่เก็บไว้บนอุปกรณ์นี้จะถูกลบ สถานะของคุณจะไม่เปลี่ยนแปลง",
   "archive.clearConfirm": "ล้าง",
   "archive.cleared": "ล้างที่เก็บถาวรแล้ว",
+  "place.resize": "ปรับขนาด",
+  "place.hint": "ลากเพื่อย้าย บีบนิ้วเพื่อปรับขนาด",
+  "place.music": "เพลง: {title}",
+  "place.question": "คำถาม: {prompt}",
+  "place.poll": "โพล: {question}",
 };

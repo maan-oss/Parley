@@ -323,4 +323,9 @@ export const ca: Translation<typeof en> = {
   "archive.clearBody_many": "S’eliminaran {count} d’actualitzacions desades en aquest dispositiu. El seu estat no canvia.",
   "archive.clearConfirm": "Buidar",
   "archive.cleared": "Arxiu buidat",
+  "place.resize": "Canvia la mida",
+  "place.hint": "Arrossega per moure, pessiga per canviar la mida",
+  "place.music": "Música: {title}",
+  "place.question": "Pregunta: {prompt}",
+  "place.poll": "Enquesta: {question}",
 };

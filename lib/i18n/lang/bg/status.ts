@@ -315,4 +315,9 @@ export const bg: Translation<typeof en> = {
   "archive.clearBody_other": "{count} актуализации, пазени на това устройство, ще бъдат изтрити. Статусът ви не се променя.",
   "archive.clearConfirm": "Изчисти",
   "archive.cleared": "Архивът е изчистен",
+  "place.resize": "Преоразмеряване",
+  "place.hint": "Плъзнете, за да преместите, свийте с пръсти, за да промените размера",
+  "place.music": "Музика: {title}",
+  "place.question": "Въпрос: {prompt}",
+  "place.poll": "Анкета: {question}",
 };

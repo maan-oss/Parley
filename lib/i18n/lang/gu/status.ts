@@ -315,4 +315,9 @@ export const gu: Translation<typeof en> = {
   "archive.clearBody_other": "આ ડિવાઇસ પર રાખેલા {count} અપડેટ ડિલીટ થશે. તમારું સ્ટેટસ બદલાશે નહીં.",
   "archive.clearConfirm": "સાફ કરો",
   "archive.cleared": "આર્કાઇવ સાફ થયું",
+  "place.resize": "કદ બદલો",
+  "place.hint": "ખસેડવા માટે ખેંચો, કદ બદલવા માટે પિંચ કરો",
+  "place.music": "મ્યુઝિક: {title}",
+  "place.question": "સવાલ: {prompt}",
+  "place.poll": "પોલ: {question}",
 };

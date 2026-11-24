@@ -315,4 +315,9 @@ export const mk: Translation<typeof en> = {
   "archive.clearBody_other": "{count} новости што се чуваат на овој уред ќе бидат избришани. Вашиот статус не се менува.",
   "archive.clearConfirm": "Исчисти",
   "archive.cleared": "Архивата е исчистена",
+  "place.resize": "Промени големина",
+  "place.hint": "Повлечете за да поместите, штипнете за да ја промените големината",
+  "place.music": "Музика: {title}",
+  "place.question": "Прашање: {prompt}",
+  "place.poll": "Анкета: {question}",
 };

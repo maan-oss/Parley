@@ -21,7 +21,7 @@ import {
 import { Crop, FileImage, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
-import { ColourPopover, StrokeIcon } from "./colour-popover";
+import { ColourPopover, StrokeIcon, SWATCHES } from "./colour-popover";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -181,16 +181,6 @@ const WRAP_EM = 11;
 const BOX_PAD = { x: 0.42, y: 0.2, radius: 0.36 };
 const PLAIN_PAD = { x: 0.12, y: 0.06 };
 
-// The colours to draw and write in. Light ones get dark words on their box.
-const SWATCHES = [
-  { key: "white", value: "#ffffff" },
-  { key: "black", value: "#161514" },
-  { key: "red", value: "#f03e3e" },
-  { key: "orange", value: "#ff8a1c" },
-  { key: "green", value: "#2fb36d" },
-  { key: "blue", value: "#2f74f0" },
-  { key: "purple", value: "#9452f0" },
-] as const;
 const LIGHT = new Set<string>(["#ffffff"]);
 const INK = "#161514";
 const RTL_TEXT = /^[^A-Za-zÀ-ɏͰ-ϿЀ-ӿऀ-෿]*[֐-ࣿיִ-﷿ﹰ-﻿]/;
@@ -2111,7 +2101,8 @@ export function PhotoEditor({
                 {colourShown && (
                   <ColourPopover
                     value={pen.color}
-                    labels={{ dialog: t("media.editor.colour"), shade: t("media.editor.shade"), hue: t("media.editor.hue") }}
+                    labels={{ dialog: t("media.editor.colour") }}
+                    rtl={rtl}
                     onPick={(color) => setPen((p) => ({ ...p, color }))}
                     onClose={closeColour}
                   />

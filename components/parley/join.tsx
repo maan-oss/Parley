@@ -11,6 +11,14 @@ import { Avatar, Button, Empty, spring } from "./ui";
 import { useI18n } from "./i18n";
 import type { Failure } from "@/lib/i18n/errors";
 
+// A signed-out visitor goes to sign in, with the link (and its key, in the fragment) to come back to.
+export function SignInFirst({ next }: { next: string }) {
+  useEffect(() => {
+    window.location.replace(`/welcome?next=${encodeURIComponent(next)}${window.location.hash}`);
+  }, [next]);
+  return <div className="app-canvas min-h-dvh" aria-busy="true" />;
+}
+
 // The page behind an invite link: what the group is, and a button to join it.
 export function JoinCard({ token, preview }: { token: string; preview: InvitePreview | null }) {
   const router = useRouter();

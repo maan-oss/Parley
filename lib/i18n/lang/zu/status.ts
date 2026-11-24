@@ -315,4 +315,9 @@ export const zu: Translation<typeof en> = {
   "archive.clearBody_other": "Izibuyekezo ezingu-{count} ezigcinwe kule divayisi zizosuswa. Isimo sakho asishintshi.",
   "archive.clearConfirm": "Sula",
   "archive.cleared": "Okugciniwe kusuliwe",
+  "place.resize": "Shintsha usayizi",
+  "place.hint": "Hudula ukuze uhambise, ncinza ukuze ushintshe usayizi",
+  "place.music": "Umculo: {title}",
+  "place.question": "Umbuzo: {prompt}",
+  "place.poll": "Inhlolovo: {question}",
 };

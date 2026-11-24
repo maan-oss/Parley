@@ -315,4 +315,9 @@ export const ta: Translation<typeof en> = {
   "archive.clearBody_other": "இந்தச் சாதனத்தில் வைக்கப்பட்டுள்ள {count} புதுப்பிப்புகள் நீக்கப்படும். உங்கள் நிலை மாறாது.",
   "archive.clearConfirm": "அழி",
   "archive.cleared": "காப்பகம் அழிக்கப்பட்டது",
+  "place.resize": "அளவை மாற்று",
+  "place.hint": "நகர்த்த இழுக்கவும், அளவை மாற்ற பிஞ்ச் செய்யவும்",
+  "place.music": "இசை: {title}",
+  "place.question": "கேள்வி: {prompt}",
+  "place.poll": "வாக்கெடுப்பு: {question}",
 };

@@ -134,6 +134,10 @@ function take(id: string, chatId: string): FlightOrigin | null {
 export function isFlying(id: string) {
   return flying.has(id);
 }
+// Whether any message is in the air: nothing else moves the chat while one is, so it is carried by the flight alone.
+export function anyFlying() {
+  return flying.size > 0;
+}
 
 // One spring, integrated in small steps so it is steady at any frame rate. Critically damped springs settle without a
 // bounce; these sit a little under that, so the bubble lands with the faintest give.
@@ -259,10 +263,16 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   const ss = spring(247, 31.4);
   // The chat is carried by how far it sits from its foot, not by where it was: closing the emoji panel or the keyboard
   // as the message goes changes the chat's height, and the bubble still arrives at the foot.
+  // It is measured on the flight's first frame, not here: the box shrinks as its words leave, between the bubble appearing
+  // and that frame, and measuring after it keeps the chat where it is on screen, so it only ever moves up.
   const scroller = scrollerOf(bubble);
-  let fromFoot = scroller ? scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop : 0;
-  // From far back, most of the way is skipped at once; the flight carries the last stretch.
-  if (scroller && fromFoot > scroller.clientHeight) fromFoot = 160;
+  let fromFoot = -1;
+  const footNow = () => {
+    if (!scroller) return 0;
+    const gap = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
+    // From far back, most of the way is skipped at once; the flight carries the last stretch.
+    return gap > scroller.clientHeight ? 160 : Math.max(0, gap);
+  };
   const t0 = performance.now();
   let last = t0;
   let raf = 0;
@@ -283,6 +293,7 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
     const py = sy.step(dt);
     const px = sx.step(dt);
     const ps = ss.step(dt);
+    if (fromFoot < 0) fromFoot = footNow();
     if (scroller) scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - fromFoot * (1 - clamp01(py));
     const d = bubble.getBoundingClientRect();
     const x = x0 + (d.left - x0) * px;

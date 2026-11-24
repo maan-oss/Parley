@@ -320,4 +320,9 @@ export const pt: Translation<typeof en> = {
   "archive.clearBody_many": "{count} atualizações guardadas neste dispositivo serão excluídas. Seu status não muda.",
   "archive.clearConfirm": "Limpar",
   "archive.cleared": "Arquivo limpo",
+  "place.resize": "Redimensionar",
+  "place.hint": "Arraste para mover e faça pinça para redimensionar",
+  "place.music": "Música: {title}",
+  "place.question": "Pergunta: {prompt}",
+  "place.poll": "Enquete: {question}",
 };

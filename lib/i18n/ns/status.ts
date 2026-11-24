@@ -326,4 +326,9 @@ export const en = {
   "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your updates don’t change.",
   "archive.clearConfirm": "Clear",
   "archive.cleared": "Archive cleared",
+  "place.resize": "Resize",
+  "place.hint": "Drag to move, pinch to resize",
+  "place.music": "Music: {title}",
+  "place.question": "Question: {prompt}",
+  "place.poll": "Poll: {question}",
 } satisfies Messages;

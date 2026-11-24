@@ -315,4 +315,9 @@ export const te: Translation<typeof en> = {
   "archive.clearBody_other": "ఈ పరికరంలో ఉంచిన {count} అప్‌డేట్‌లు తొలగించబడతాయి. మీ స్టేటస్ మారదు.",
   "archive.clearConfirm": "క్లియర్ చేయండి",
   "archive.cleared": "ఆర్కైవ్ క్లియర్ అయింది",
+  "place.resize": "పరిమాణం మార్చండి",
+  "place.hint": "కదిలించడానికి లాగండి, పరిమాణం మార్చడానికి పించ్ చేయండి",
+  "place.music": "మ్యూజిక్: {title}",
+  "place.question": "ప్రశ్న: {prompt}",
+  "place.poll": "పోల్: {question}",
 };

@@ -315,4 +315,9 @@ export const hu: Translation<typeof en> = {
   "archive.clearBody_other": "{count} ezen az eszközön megőrzött állapot törlődik. Az állapota nem változik.",
   "archive.clearConfirm": "Törlés",
   "archive.cleared": "Archívum törölve",
+  "place.resize": "Átméretezés",
+  "place.hint": "Húzd az áthelyezéshez, csippentsd az átméretezéshez",
+  "place.music": "Zene: {title}",
+  "place.question": "Kérdés: {prompt}",
+  "place.poll": "Szavazás: {question}",
 };

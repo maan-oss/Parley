@@ -315,4 +315,9 @@ export const zhCN: Translation<typeof en> = {
   "archive.clearBody_other": "此设备上保存的 {count} 条动态将被删除。你的动态不受影响。",
   "archive.clearConfirm": "清空",
   "archive.cleared": "归档已清空",
+  "place.resize": "调整大小",
+  "place.hint": "拖动以移动，双指缩放以调整大小",
+  "place.music": "音乐：{title}",
+  "place.question": "问题：{prompt}",
+  "place.poll": "投票：{question}",
 };

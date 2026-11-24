@@ -315,4 +315,9 @@ export const ms: Translation<typeof en> = {
   "archive.clearBody_other": "{count} kemas kini yang disimpan pada peranti ini akan dipadam. Status anda tidak berubah.",
   "archive.clearConfirm": "Kosongkan",
   "archive.cleared": "Arkib dikosongkan",
+  "place.resize": "Ubah saiz",
+  "place.hint": "Seret untuk mengalih, cubit untuk mengubah saiz",
+  "place.music": "Muzik: {title}",
+  "place.question": "Soalan: {prompt}",
+  "place.poll": "Undian: {question}",
 };

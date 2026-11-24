@@ -26,6 +26,8 @@ export const COLLAGE_MAX = 6;
 
 // The most people one update may mention, and the lengths of a sticker's words.
 export const STATUS_MENTIONS_MAX = 10;
+// Emoji and name tags placed on one text update.
+export const STATUS_DECOR_MAX = 24;
 export const STICKER_PROMPT_MAX = 80;
 export const POLL_OPTION_MAX = 40;
 export const POLL_OPTIONS_MIN = 2;

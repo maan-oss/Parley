@@ -31,6 +31,7 @@ import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp, useGroupView } from "./provider";
 import { groupCallHref } from "./call-href";
 import { BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
+import { ShareLinkPanel } from "./invite";
 import { openChatWithFlight } from "./chat-morph";
 import { StarredList } from "./starred";
 import { SafetyNumberSheet } from "./safety-number";
@@ -1149,8 +1150,6 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
   const { t, lang, errorText } = useI18n();
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState(false);
-  const native = canShareNatively();
-
   const reset = async () => {
     setBusy(true);
     const res = await answered(() => inviteLinkOf(chat, true));
@@ -1159,8 +1158,6 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
     onUrl(res.url);
     toast(t("groups.invite.resetDone"));
   };
-
-  const copy = () => void copyToClipboard(url).then((ok) => toast(t(ok ? "groups.invite.copied" : "common.copyFailed")));
 
   return (
     <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
@@ -1173,13 +1170,8 @@ function InviteBody({ chat, url, onUrl }: { chat: Chat; url: string; onUrl: (url
         </div>
       </div>
 
-      <LinkField url={url} onCopy={copy} />
-
-      <div className={cn("grid gap-2.5", native ? "grid-cols-3" : "grid-cols-2")}>
-        <ShareTile icon={Copy} label={t("groups.invite.copy")} onClick={copy} />
-        <ShareTile icon={Send} mirror label={t("info.share.send")} onClick={() => setPicking(true)} />
-        {native && <ShareTile icon={Share2} label={t("info.share.more")} onClick={() => void navigator.share({ title: chat.name, text: t("groups.invite.shareText", { name: chat.name }), url }).catch(() => {})} />}
-      </div>
+      {/* The link with Copy beside it, and the same six ways to send it as every link in Parley, Send in a chat first. */}
+      <ShareLinkPanel url={url} message={() => inviteText(chat, url, lang)} lead={{ key: "chat", label: t("info.share.send"), tile: "metal", mark: <Send size={26} className="rtl:-scale-x-100" />, run: () => setPicking(true) }} />
 
       <div className="flex flex-col items-center gap-1 pt-1">
         <Button variant="danger" size="sm" disabled={busy} onClick={() => void reset()}>

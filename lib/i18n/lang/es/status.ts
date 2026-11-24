@@ -320,4 +320,9 @@ export const es: Translation<typeof en> = {
   "archive.clearBody_many": "Se eliminarán {count} estados guardados en este dispositivo. Tu estado no cambia.",
   "archive.clearConfirm": "Vaciar",
   "archive.cleared": "Archivo vaciado",
+  "place.resize": "Cambiar tamaño",
+  "place.hint": "Arrastra para mover y pellizca para cambiar el tamaño",
+  "place.music": "Música: {title}",
+  "place.question": "Pregunta: {prompt}",
+  "place.poll": "Encuesta: {question}",
 };

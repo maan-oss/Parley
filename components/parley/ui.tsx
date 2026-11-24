@@ -1996,6 +1996,7 @@ export function Row({
   trailing,
   value,
   href,
+  replace,
   onClick,
   danger,
   active,
@@ -2014,6 +2015,9 @@ export function Row({
   // A short value at the end, before the chevron: a count, "None".
   value?: ReactNode;
   href?: string;
+  // The link takes this screen's place in the history instead of adding to it (a chat opened beside its list on a computer, so
+  // the list's back arrow leaves the list in one step).
+  replace?: boolean;
   onClick?: () => void;
   danger?: boolean;
   // The page this row opens is the one on screen (the settings list beside a section on a computer).
@@ -2057,7 +2061,7 @@ export function Row({
   );
   if (href) {
     return (
-      <Link href={href} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
+      <Link href={href} replace={replace} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
         {main}
         {side}
         {chevronEnd}
@@ -2187,6 +2191,22 @@ const ROWS = springCss(0.3, 0);
 // `order` changed, before and after that one change, and never on the list's other redraws: a motion `layout` on every row
 // measured the whole page twice on each of them.
 type FlipProps = { order: string; box: RefObject<HTMLElement | null>; children: ReactNode };
+// The colour a list is drawn on, made solid: the first background from it up that is mostly opaque (a sidebar's frosted
+// colour counts as its own colour).
+function groundOf(el: HTMLElement | null): string {
+  for (let at: HTMLElement | null = el; at; at = at.parentElement) {
+    const m = /^([a-z-]+)\((.*)\)$/.exec(getComputedStyle(at).backgroundColor);
+    if (!m) continue;
+    // rgb(r, g, b, a) or rgba(...) with commas, or the newer kinds with " / a" (oklch, color(...)).
+    const [main, slash] = m[2].split("/");
+    const commas = main.split(",");
+    const alpha = slash !== undefined ? parseFloat(slash) : commas.length === 4 ? parseFloat(commas[3]) : 1;
+    if (!(alpha > 0.5)) continue;
+    const fn = m[1] === "rgba" ? "rgb" : m[1];
+    return `${fn}(${(commas.length === 4 ? commas.slice(0, 3).join(",") : main).trim()})`;
+  }
+  return "";
+}
 const flips = new WeakMap<Element, Animation>();
 export class FlipList extends Component<FlipProps> {
   getSnapshotBeforeUpdate(prev: Readonly<FlipProps>): Map<string, DOMRect> | null {
@@ -2196,12 +2216,19 @@ export class FlipList extends Component<FlipProps> {
     for (const el of box.querySelectorAll<HTMLElement>(":scope > [data-flip]")) at.set(el.dataset.flip!, el.getBoundingClientRect());
     return at;
   }
+  // When the list first drew: a new order that comes in just after (the first sync as the app opens) isn't something the
+  // person did, so the rows that moved brighten in where they now are rather than sliding through each other.
+  private born = typeof performance === "undefined" ? 0 : performance.now();
   componentDidUpdate(_prev: Readonly<FlipProps>, _state: unknown, at: Map<string, DOMRect> | null) {
     const box = this.props.box.current;
     if (!at || !box) return;
     const items = [...box.querySelectorAll<HTMLElement>(":scope > [data-flip]")];
     // Any glide still going stops where it is first, so the new one starts from what is on screen.
     for (const el of items) flips.get(el)?.cancel();
+    const settling = performance.now() - this.born < 1500;
+    // A row gliding past others carries the list's own colour, and the one going furthest up passes over the rest, so
+    // the words of two rows never show through each other on the way.
+    const ground = settling ? "" : groundOf(box);
     for (const el of items) {
       const was = at.get(el.dataset.flip!);
       if (!was) continue;
@@ -2209,7 +2236,23 @@ export class FlipList extends Component<FlipProps> {
       const dx = was.left - now.left;
       const dy = was.top - now.top;
       if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
-      flips.set(el, el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: ROWS.duration, easing: ROWS.easing, composite: "add" }));
+      if (settling) {
+        flips.set(el, el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 260, easing: "ease-out" }));
+        continue;
+      }
+      const run = el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: ROWS.duration, easing: ROWS.easing, composite: "add" });
+      if (ground) {
+        const lift = el.style.cssText;
+        el.style.background = ground;
+        el.style.position = el.style.position || "relative";
+        el.style.zIndex = String(Math.max(1, Math.round(dy / 10) + 50));
+        const done = () => {
+          el.style.cssText = lift;
+        };
+        run.onfinish = done;
+        run.oncancel = done;
+      }
+      flips.set(el, run);
     }
   }
   render() {

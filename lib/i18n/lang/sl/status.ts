@@ -353,4 +353,9 @@ export const sl: Translation<typeof en> = {
   "archive.clearBody_few": "Posodobitve, shranjene v tej napravi, bodo izbrisane: {count}. Vaše stanje se ne spremeni.",
   "archive.clearConfirm": "Počisti",
   "archive.cleared": "Arhiv počiščen",
+  "place.resize": "Spremeni velikost",
+  "place.hint": "Povlecite za premik, stisnite s prsti za spremembo velikosti",
+  "place.music": "Glasba: {title}",
+  "place.question": "Vprašanje: {prompt}",
+  "place.poll": "Anketa: {question}",
 };

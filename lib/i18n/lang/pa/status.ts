@@ -315,4 +315,9 @@ export const pa: Translation<typeof en> = {
   "archive.clearBody_other": "ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਰੱਖੇ {count} ਅੱਪਡੇਟ ਮਿਟਾ ਦਿੱਤੇ ਜਾਣਗੇ। ਤੁਹਾਡਾ ਸਟੇਟਸ ਨਹੀਂ ਬਦਲੇਗਾ।",
   "archive.clearConfirm": "ਸਾਫ਼ ਕਰੋ",
   "archive.cleared": "ਆਰਕਾਈਵ ਸਾਫ਼ ਹੋ ਗਿਆ",
+  "place.resize": "ਆਕਾਰ ਬਦਲੋ",
+  "place.hint": "ਹਿਲਾਉਣ ਲਈ ਖਿੱਚੋ, ਆਕਾਰ ਬਦਲਣ ਲਈ ਪਿੰਚ ਕਰੋ",
+  "place.music": "ਸੰਗੀਤ: {title}",
+  "place.question": "ਸਵਾਲ: {prompt}",
+  "place.poll": "ਪੋਲ: {question}",
 };

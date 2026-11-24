@@ -4,12 +4,12 @@ import dynamic from "next/dynamic";
 import { AnimatePresence, useIsPresent } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { AtSign, CalendarClock, ChevronDown, Clock3, Link2, Lock, Music, Palette, Repeat2, Smile, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { CalendarClock, ChevronDown, Clock3, Link2, Lock, Music, Repeat2, Sticker, Volume2, VolumeX, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import { DEFAULT_STATUS_BACKGROUND, STATUS_BACKGROUND_IDS, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
-import { STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
+import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
+import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
 import { failure } from "@/lib/i18n/errors";
 import { postingChannels } from "@/app/channel-actions";
 import { firstLink } from "@/lib/message-meta";
@@ -17,12 +17,12 @@ import { planVideo } from "@/lib/media/video-plan";
 import { compressVideo } from "@/lib/media/video-compress";
 import { statusLinkCard } from "@/lib/e2e/flow";
 import type { Translate } from "@/lib/i18n";
-import type { Id, LinkPreview, Settings, Status, StatusMeta } from "@/lib/types";
+import type { Id, LinkPreview, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { DUR, EASE, fadeFast, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
-import { ColourPopover } from "./colour-popover";
-import { EmojiPanel } from "./emoji-panel";
+import { StatusPicker } from "./pickers";
+import { EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
@@ -34,9 +34,10 @@ import { dataUrlToBlob, uploadBlob } from "./upload";
 // The photo editor loads when a status photo is first being edited, so the status composer doesn't carry it.
 const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
 import { mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
-import { PlacedSticker, PollSticker, QuestionSticker, StickerSheet, wordsBeside, type StickerDraft } from "./status-stickers";
+import { PollSticker, QuestionSticker, STICKER_WIDTH, StickerSheet, type StickerDraft } from "./status-stickers";
 import { useI18n } from "./i18n";
 import { MusicChip, MusicSheet, uploadMusic, type MusicPick } from "./status-music";
+import { VOICE_NOTE_SECONDS, VoiceNoteArt, VoiceNoteSheet, type VoiceNotePick } from "./status-voice-note";
 
 // Writing a status update: a text update set on a background in one of five faces (with @mentions, a link's card, and a
 // question or poll sticker), a photo through the photo editor (crop and turn), or a video of up to a minute, made smaller in
@@ -529,36 +530,6 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
   );
 }
 
-// Something that goes with an update's words (a sticker, music, a mention): a small named pill on the stage.
-function AddOn({ label, title, onClick, light, pressed, disabled, keepFocus, children }: { label: string; title: string; onClick: () => void; light: boolean; pressed?: boolean; disabled?: boolean; keepFocus?: boolean; children: ReactNode }) {
-  return (
-    <button
-      type="button"
-      title={title}
-      aria-label={title}
-      aria-pressed={pressed}
-      disabled={disabled}
-      // A mention goes where the cursor is in the words, so pressing it doesn't take the focus from them.
-      onPointerDown={(e) => {
-        e.stopPropagation();
-        if (keepFocus) e.preventDefault();
-      }}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick();
-      }}
-      className={cn(
-        "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full ps-3 pe-3.5 text-[13.5px] font-semibold transition-[background-color,transform,opacity] duration-150 active:scale-[0.96] disabled:opacity-40",
-        light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.13]" : "glass-dark hover:bg-black/50 focus-light",
-        pressed && (light ? "bg-[#1d1b18]/[0.18]" : "bg-white/25"),
-      )}
-    >
-      {children}
-      {label}
-    </button>
-  );
-}
-
 // The kinds of update, as an iPhone's camera names its modes: words under the share bar, the one you're in lit. Text and voice
 // are made here; a photo, a video or a collage starts by picking from your files.
 export function ModeBar({ mode, light, onText, onPhoto, onVoice, onCollage }: { mode: "text" | "voice"; light: boolean; onText?: () => void; onPhoto: () => void; onVoice?: () => void; onCollage: () => void }) {
@@ -692,6 +663,12 @@ export interface TextStart {
   reshare?: StatusMeta["reshare"];
 }
 
+// Something put on the card, with the key the composer knows it by while it's being made.
+type Decor = StatusDecor & { key: string };
+const withoutKey = ({ key, ...d }: Decor): StatusDecor => (void key, d);
+// The music's record starts near the top, over the words' space but clear of the bar.
+const MUSIC_PLACE: StatusPlace = { x: 0.5, y: 0.22 };
+
 export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
@@ -704,35 +681,46 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const faces = statusFontsFor(body);
   const face: StatusFont = faces.includes(font) ? font : "sans";
   const [flash, setFlash] = useState(0);
-  const [emoji, setEmoji] = useState(false);
   const [sticker, setSticker] = useState<StickerDraft | null>(null);
   const [stickerOpen, setStickerOpen] = useState(false);
-  const [stickerH, setStickerH] = useState(0);
-  // Music from the person's files, and its sheet (status-music.tsx).
+  // Which of the two the sticker sheet opens on, when a tile in the tray opened it.
+  const [stickerStart, setStickerStart] = useState<StatusSticker["kind"] | undefined>();
+  // Music from the person's files and its sheet (status-music.tsx), and where its record sits on the card.
   const [music, setMusic] = useState<MusicPick | null>(null);
+  const [musicAt, setMusicAt] = useState<StatusPlace>(MUSIC_PLACE);
   const [musicOpen, setMusicOpen] = useState(false);
+  // Or a voice note in its place (status-voice-note.tsx): an update has one sound, and its record or capsule sits at musicAt.
+  const [voice, setVoice] = useState<VoiceNotePick | null>(null);
+  const [voiceOpen, setVoiceOpen] = useState(false);
+  // Emoji and name tags put on the card (status-place.tsx), the one picked out, and whether one is being dragged.
+  const [decor, setDecor] = useState<Decor[]>([]);
+  const decorKey = useRef(0);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [moving, setMoving] = useState(false);
+  const [trayOpen, setTrayOpen] = useState(false);
+  const [tagOpen, setTagOpen] = useState(false);
   // The link's card: looked up a moment after the link is typed. `off` once taken off, for that link.
   const [card, setCard] = useState<{ url: string; preview: LinkPreview | null; off: boolean } | null>(start?.preview ? { url: start.preview.url, preview: start.preview, off: false } : null);
   const taRef = useRef<HTMLTextAreaElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const stage = useSize(stageRef);
   const wordsRef = useRef<HTMLDivElement>(null);
-  const area = useSize(wordsRef);
   const width = stage.w;
   const fontsTick = useFontsTick();
   const people = useMentionable(state.settings);
   const light = isLightStatus(bg);
   const shown = body || t("status.compose.placeholder");
   const look = statusTextStyle(shown, face);
-  // The middle of the stage, between its top bar and its foot, is what the words have on a short screen; with a sticker,
-  // the larger part of it the sticker leaves (the paddings below are in the words' area, which starts under the top bar).
-  const room = sticker ? wordsBeside(sticker.sticker, stickerH, stage.h, area.top + 16, stage.h - area.top - area.h + 16) : null;
-  const box = textBox(width, room ? room.h : stage.h - 224);
+  // The words have the middle of the stage, between its top bar and its foot. What is put on the card sits over it where it's
+  // put, and never moves the words.
+  const box = textBox(width, stage.h - 224);
   // Measured against the fonts as they are now (useFontsTick runs this again once a face has loaded).
   void fontsTick;
   const size = width ? fitStatusText(shown, face, box.w, box.h) : look.fontSize;
   const picker = useMentionPicker({ value: body, people, inputRef: taRef, onPicked: (next) => setBody(next.slice(0, STATUS_TEXT_MAX)) });
-  useLayer(emoji, () => setEmoji(false));
+  // The colours open as a row of swatches under the top bar, over the card, so the words stay where they are.
+  const [colourOpen, setColourOpen] = useState(false);
+  useLayer(colourOpen, () => setColourOpen(false));
 
   // The words stay in the middle and the box grows with them, measured again once a face has loaded or the
   // width changes.
@@ -783,29 +771,111 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     setFont(faces[(faces.indexOf(face) + 1) % faces.length] ?? "sans");
     setFlash(Date.now());
   };
-  // The colour: one button at the top of the tools, which opens a picker beside it with the ready colours over a square for
-  // any shade, and the full rainbow under it.
-  const [colourOpen, setColourOpen] = useState(false);
 
-  const insert = (e: string) => {
-    const el = taRef.current;
-    const from = el?.selectionStart ?? body.length;
-    const to = el?.selectionEnd ?? body.length;
-    const next = (body.slice(0, from) + e + body.slice(to)).slice(0, STATUS_TEXT_MAX);
-    setBody(next);
-    requestAnimationFrame(() => {
-      el?.focus({ preventScroll: true });
-      el?.setSelectionRange(from + e.length, from + e.length);
+  const text = body.trim();
+  const named = mentionsIn(text, people);
+  const tagged = new Set(decor.flatMap((d) => (d.kind === "mention" ? [d.id] : [])));
+  const mentionOff = people.length === 0 || named.length + tagged.size >= STATUS_MENTIONS_MAX;
+
+  // ----- What is put on the card -----
+  // Where something new goes: into the space the words leave, above them or below, at the spot furthest from what is on the
+  // card already, so nothing lands on the words or on another sticker. `h` is about how tall it is on a card 360 wide; a
+  // `wide` one only goes in the middle.
+  const spot = (h: number, wide = false) => {
+    const st = stageRef.current?.getBoundingClientRect();
+    const words = taRef.current?.getBoundingClientRect();
+    if (!st?.height || !words) return { x: 0.5, y: 0.62 };
+    const tall = (h * st.width) / 360;
+    const regions = [
+      [64, words.top - st.top - 14],
+      [words.bottom - st.top + 14, st.height - 132],
+    ];
+    const spots: { x: number; y: number }[] = [];
+    for (const [a, b] of regions) {
+      if (b - a < tall * 0.7) continue;
+      const rows = Math.max(1, Math.floor((b - a) / (tall + 12)));
+      for (let r = 0; r < rows; r++) for (const x of wide ? [0.5] : [0.5, 0.26, 0.74]) spots.push({ x, y: (a + ((r + 0.5) * (b - a)) / rows) / st.height });
+    }
+    if (!spots.length) return { x: 0.5, y: 0.62 };
+    const taken = [...decor, ...(music || voice ? [musicAt] : []), ...(sticker ? [sticker.sticker] : [])];
+    const room = (p: { x: number; y: number }) => Math.min(Infinity, ...taken.map((q) => Math.hypot((p.x - q.x) * st.width, (p.y - q.y) * st.height))) - (p.x === 0.5 ? 0 : 10);
+    return spots.reduce((best, p) => (room(p) > room(best) + 1 ? p : best), spots[0]);
+  };
+  const addDecor = (d: StatusDecor) => {
+    if (decor.length >= STATUS_DECOR_MAX) return;
+    decorKey.current += 1;
+    const key = `d${decorKey.current}`;
+    setDecor((list) => [...list, { ...d, key }]);
+    setPicked(key);
+  };
+  const fromTray = (pick: TrayPick) => {
+    setTrayOpen(false);
+    if (pick.kind === "emoji") return addDecor({ kind: "emoji", e: pick.e, ...spot(84) });
+    if (pick.kind === "question" || pick.kind === "poll") {
+      setStickerStart(pick.kind);
+      setStickerOpen(true);
+      return;
+    }
+    if (pick.kind === "music") return setMusicOpen(true);
+    if (pick.kind === "voice") return setVoiceOpen(true);
+    setTagOpen(true);
+  };
+  const placeOne = (key: string, p: StatusPlace) => {
+    const at = { x: p.x, y: p.y, s: p.s, r: p.r };
+    if (key === "music") return setMusicAt(at);
+    if (key === "sticker") return setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, ...at } } : d));
+    setDecor((list) => list.map((d) => (d.key === key ? { ...d, ...at } : d)));
+  };
+  const removeOne = (key: string) => {
+    if (key === "music") {
+      setMusic(null);
+      setVoice(null);
+      setMusicAt(MUSIC_PLACE);
+    } else if (key === "sticker") setSticker(null);
+    else setDecor((list) => list.filter((d) => d.key !== key));
+  };
+  // The one picked out comes to the front of the others.
+  const pickOne = (key: string | null) => {
+    setPicked(key);
+    if (!key) return;
+    setDecor((list) => {
+      const i = list.findIndex((d) => d.key === key);
+      return i < 0 || i === list.length - 1 ? list : [...list.slice(0, i), ...list.slice(i + 1), list[i]];
     });
   };
-  const text = body.trim();
-  const ready = !!text || !!sticker;
+  const items: PlacedItem[] = [];
+  if (music) items.push({ key: "music", place: musicAt, label: t("status.place.music", { title: music.title }), scale: PLACE_SCALE.music, onEdit: () => setMusicOpen(true), children: <MusicRecord title={music.title} /> });
+  else if (voice) items.push({ key: "music", place: musicAt, label: t("status.compose.mode.voice"), scale: PLACE_SCALE.music, onEdit: () => setVoiceOpen(true), children: <VoiceNoteArt wave={voice.wave} duration={voice.duration} /> });
+  for (const d of decor) {
+    if (d.kind === "emoji") items.push({ key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> });
+    else items.push({ key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> });
+  }
+  if (sticker) {
+    const s = sticker.sticker;
+    items.push({
+      key: "sticker",
+      place: s,
+      label: s.kind === "question" ? t("status.place.question", { prompt: s.prompt }) : t("status.place.poll", { question: s.question }),
+      scale: PLACE_SCALE.sticker,
+      width: STICKER_WIDTH,
+      onEdit: () => {
+        setStickerStart(undefined);
+        setStickerOpen(true);
+      },
+      children: s.kind === "question" ? <QuestionSticker prompt={s.prompt} mode="compose" /> : <PollSticker sticker={s} mode="compose" />,
+    });
+  }
+
+  const ready = !!text || !!sticker || decor.length > 0 || !!music || !!voice;
   const send = () => {
     if (!ready) return;
     const meta: StatusMeta = {};
     if (face !== "sans") meta.font = face;
-    const mentions = mentionsIn(text, people);
+    // People with a name tag are mentioned as the ones named in the words are: each is sent a note.
+    const mentions = [...named];
+    for (const d of decor) if (d.kind === "mention" && !mentions.some((m) => m.id === d.id) && mentions.length < STATUS_MENTIONS_MAX) mentions.push({ id: d.id, name: d.name });
     if (mentions.length) meta.mentions = mentions;
+    if (decor.length) meta.decor = decor.map(withoutKey);
     if (sticker) {
       meta.sticker = sticker.sticker;
       if (sticker.pollKey) meta.pollKey = sticker.pollKey;
@@ -813,16 +883,27 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     if (start?.reshare) meta.reshare = start.reshare;
     const id = uid();
     const status: Status = { id, userId: state.me.id, kind: "text", body: text, bg, createdAt: Date.now(), viewed: true };
-    if (music) {
-      // The music goes up first (My status shows it on its way, with a Retry), then the update is shared with it.
+    if (music || voice) {
+      // The music or the voice note goes up first (My status shows it on its way, with a Retry), then the update is shared
+      // with it. A voice note is sealed before it goes up, as a voice update is.
       const pick = music;
+      const note = voice;
+      const at = musicAt;
       onClose();
       shareInBackground(
         { key: id, kind: "text", preview: "", bg },
         async (report) => {
+          if (note) {
+            const mid = uid();
+            const res = await uploadBlob(mid, note.blob, { onProgress: report, encrypt: true });
+            if (!res.ok) return res;
+            const sound = { src: `/media/${mid}`, title: "", start: 0, dur: Math.max(1, Math.min(VOICE_NOTE_SECONDS, note.duration)), at, voice: true, wave: note.wave };
+            return { ok: true, status: { ...status, meta: { ...meta, music: sound } } };
+          }
+          if (!pick) return failure("media.uploadFailed");
           const up = await uploadMusic(pick, report);
           if (!up.ok) return failure("media.uploadFailed");
-          return { ok: true, status: { ...status, meta: { ...meta, music: up.music } } };
+          return { ok: true, status: { ...status, meta: { ...meta, music: { ...up.music, at } } } };
         },
         (s) => {
           if (share(s) === "now") onPosted?.(s.id);
@@ -844,11 +925,13 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
   const ink = light ? "text-[#1d1b18]" : "text-white";
   const glow = !light && "drop-shadow-[0_2px_14px_rgb(0_0_0/0.22)]";
+  // While something is dragged, the bars step aside for it and for the bin.
+  const aside = { opacity: moving ? 0 : 1, transition: { duration: 0.18 } };
   return (
     <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
-      {/* The bar: close at the start; at the end the three things that change how the words look — the face, the colour and an
-          emoji — side by side, as WhatsApp and iMessage keep them, rather than a column of unnamed circles down the side. */}
-      <div className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink)}>
+      {/* The bar: close at the start; at the end the three things that change how the update looks — the face, the colour,
+          and stickers — side by side, as an iPhone keeps them. */}
+      <motion.div animate={aside} className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, moving && "pointer-events-none")}>
         <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
           <X size={20} />
         </StageButton>
@@ -859,41 +942,41 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
               Aa
             </span>
           </StageButton>
-          <span className="relative">
-            <span data-colour-toggle className="contents">
-              <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
-                <Palette size={19} strokeWidth={1.8} />
-              </StageButton>
-            </span>
-            <AnimatePresence>
-              {colourOpen && (
-                <motion.div
-                  key="colours"
-                  className="absolute end-0 top-full z-30 mt-2 origin-top-right rtl:origin-top-left"
-                  initial={{ opacity: 0, transform: "scale(0.9)" }}
-                  animate={{ opacity: 1, transform: "scale(1)" }}
-                  exit={{ opacity: 0, transform: "scale(0.94)", transition: fadeFast }}
-                  transition={spring}
-                >
-                  <ColourPopover
-                    value={statusColourHex(bg)}
-                    placement="end-0 top-0"
-                    labels={{ dialog: t("media.editor.colour"), shade: t("media.editor.shade"), hue: t("media.editor.hue") }}
-                    onPick={(hex) => {
-                      const ready = STATUS_BACKGROUND_IDS.find((id) => statusColourHex(id).toLowerCase() === hex.toLowerCase());
-                      setBg(ready ?? hex);
-                    }}
-                    onClose={() => setColourOpen(false)}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <span data-colour-toggle className="contents">
+            <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
+              <span aria-hidden className="grid size-[22px] place-items-center rounded-full" style={{ background: `conic-gradient(${STATUS_COLOUR_HEXES.join(", ")}, ${STATUS_COLOUR_HEXES[0]})` }}>
+                <span className={cn("size-[13px] rounded-full ring-2", light ? "ring-[#f4eee2]" : "ring-white")} style={{ background: statusColourHex(bg) }} />
+              </span>
+            </StageButton>
           </span>
-          <StageButton label={t("status.compose.emoji")} pressed={emoji} onClick={() => setEmoji((v) => !v)} light={light}>
-            <Smile size={20} strokeWidth={1.8} />
+          <StageButton
+            label={t("thread.emoji.stickers")}
+            pressed={trayOpen}
+            onClick={() => {
+              setPicked(null);
+              setColourOpen(false);
+              setTrayOpen(true);
+            }}
+            light={light}
+          >
+            <Sticker size={20} strokeWidth={1.8} />
           </StageButton>
         </div>
-      </div>
+      </motion.div>
+      <AnimatePresence>
+        {colourOpen && (
+          <motion.div
+            key="colours"
+            className="absolute inset-x-0 top-[calc(max(12px,env(safe-area-inset-top))+52px)] z-30 px-2"
+            initial={{ opacity: 0, transform: "translateY(-8px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)" }}
+            exit={{ opacity: 0, transform: "translateY(-6px)", transition: fadeFast }}
+            transition={spring}
+          >
+            <StatusPicker value={bg} onChange={setBg} light={light} />
+          </motion.div>
+        )}
+      </AnimatePresence>
       {start?.reshare && (
         <div className="relative z-10 flex justify-center px-3">
           <ReshareLine name={start.reshare.name} light={light} />
@@ -903,8 +986,12 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       <div
         ref={wordsRef}
         className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto py-4"
-        style={{ paddingInline: STATUS_TEXT_INSET, ...(room ? { paddingTop: Math.max(16, room.top - area.top), paddingBottom: Math.max(16, room.bottom - (stage.h - area.top - area.h)) } : {}) }}
-        onClick={() => taRef.current?.focus()}
+        style={{ paddingInline: STATUS_TEXT_INSET }}
+        onClick={() => {
+          setPicked(null);
+          setColourOpen(false);
+          taRef.current?.focus();
+        }}
       >
         <textarea
           ref={taRef}
@@ -914,6 +1001,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
             setBody(value);
             picker.detect(value, e.target.selectionStart);
           }}
+          onFocus={() => setPicked(null)}
           onSelect={(e) => picker.detect(e.currentTarget.value, e.currentTarget.selectionStart)}
           onKeyDown={(e) => {
             if (picker.onKeyDown(e)) return;
@@ -959,73 +1047,58 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         </AnimatePresence>
       </div>
 
-      {sticker && (
-        <PlacedSticker sticker={sticker.sticker} onMove={(x, y) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x, y } } : d))} onTap={() => setStickerOpen(true)} onHeight={setStickerH}>
-          {sticker.sticker.kind === "question" ? <QuestionSticker prompt={sticker.sticker.prompt} mode="compose" /> : <PollSticker sticker={sticker.sticker} mode="compose" />}
-        </PlacedSticker>
-      )}
-
-      <AnimatePresence initial={false}>
-        {emoji && (
-          // Opens to its height and folds away to nothing, quickly, so the bar under it moves with it instead of jumping after.
-          <motion.div
-            key="emoji"
-            className="relative z-10 overflow-hidden"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ type: "spring", visualDuration: 0.26, bounce: 0 }}
-          >
-            <div className="px-3 pb-2">
-              <EmojiPanel onPick={insert} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={light} />
 
       {/* The people to mention open under the top bar, which a phone's keyboard never covers. */}
       {picker.open && <div className="absolute inset-x-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20">{picker.list}</div>}
 
-      <div className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink)}>
-        <AnimatePresence initial={false}>
-          {music && (
-            <div className="flex justify-center">
-              <MusicChip pick={music} light={light} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
-            </div>
-          )}
-        </AnimatePresence>
-        {/* What can go with the words, each named: a question or poll, music, a mention. */}
-        <div className="flex flex-wrap justify-center gap-2">
-          <AddOn light={light} pressed={!!sticker} label={t("status.sticker.kind")} title={sticker ? t("status.sticker.editTitle") : t("status.sticker.add")} onClick={() => setStickerOpen(true)}>
-            <Sticker size={16} strokeWidth={1.9} />
-          </AddOn>
-          {!music && (
-            <AddOn light={light} label={t("status.music.title")} title={t("status.music.add")} onClick={() => setMusicOpen(true)}>
-              <Music size={16} strokeWidth={1.9} />
-            </AddOn>
-          )}
-          <AddOn light={light} label={t("status.compose.addon.mention")} title={t("status.mention.add")} onClick={picker.startMention} disabled={picker.full || people.length === 0} keepFocus>
-            <AtSign size={16} strokeWidth={1.9} />
-          </AddOn>
-        </div>
+      <motion.div animate={aside} className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, moving && "pointer-events-none")}>
         <div className="flex items-center gap-2">
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
         </div>
         <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
-      </div>
+      </motion.div>
 
+      <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />
+      <MentionSheet
+        open={tagOpen}
+        onClose={() => setTagOpen(false)}
+        people={people}
+        taken={new Set([...tagged, ...named.map((m) => m.id)])}
+        onPick={(u) => {
+          setTagOpen(false);
+          addDecor({ kind: "mention", id: u.id, name: u.name, ...spot(42) });
+        }}
+      />
       <StickerSheet
         open={stickerOpen}
         onClose={() => setStickerOpen(false)}
         draft={sticker}
+        start={stickerStart}
         onDone={(d) => {
-          setSticker(d);
+          // A new sticker goes clear of the words; one changed stays where it was put.
+          const s = d.sticker;
+          const at = sticker ? null : spot(s.kind === "poll" ? 112 + 52 * s.options.length : 160, true);
+          setSticker(at ? { ...d, sticker: { ...s, ...at } } : d);
           setStickerOpen(false);
+          setPicked("sticker");
         }}
         onRemove={() => {
           setSticker(null);
           setStickerOpen(false);
+        }}
+      />
+      <VoiceNoteSheet
+        open={voiceOpen}
+        onClose={() => setVoiceOpen(false)}
+        initial={voice}
+        onDone={(note) => {
+          if (!music && !voice) setMusicAt(spot(56, true));
+          setMusic(null);
+          setVoice(note);
+          setVoiceOpen(false);
+          setPicked("music");
         }}
       />
       <MusicSheet
@@ -1033,8 +1106,11 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         initial={music}
         onClose={() => setMusicOpen(false)}
         onDone={(pick) => {
+          if (!music && !voice) setMusicAt(spot(66, true));
+          setVoice(null);
           setMusic(pick);
           setMusicOpen(false);
+          setPicked("music");
         }}
       />
     </Stage>

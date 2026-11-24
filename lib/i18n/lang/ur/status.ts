@@ -315,4 +315,9 @@ export const ur: Translation<typeof en> = {
   "archive.clearBody_other": "اس ڈیوائس پر محفوظ {count} اپ ڈیٹس حذف ہو جائیں گی۔ آپ کا اسٹیٹس نہیں بدلتا۔",
   "archive.clearConfirm": "صاف کریں",
   "archive.cleared": "آرکائیو صاف ہو گیا",
+  "place.resize": "سائز تبدیل کریں",
+  "place.hint": "منتقل کرنے کے لیے گھسیٹیں، سائز بدلنے کے لیے پنچ کریں",
+  "place.music": "موسیقی: {title}",
+  "place.question": "سوال: {prompt}",
+  "place.poll": "پول: {question}",
 };

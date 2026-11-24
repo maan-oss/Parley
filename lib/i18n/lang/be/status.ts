@@ -355,4 +355,9 @@ export const be: Translation<typeof en> = {
   "archive.clearBody_many": "Будзе выдалена {count} абнаўленняў, якія захоўваюцца на гэтай прыладзе. Ваш статус не зменіцца.",
   "archive.clearConfirm": "Ачысціць",
   "archive.cleared": "Архіў ачышчаны",
+  "place.resize": "Змяніць памер",
+  "place.hint": "Перацягніце, каб перамясціць, звядзіце пальцы, каб змяніць памер",
+  "place.music": "Музыка: {title}",
+  "place.question": "Пытанне: {prompt}",
+  "place.poll": "Апытанне: {question}",
 };

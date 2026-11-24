@@ -315,4 +315,9 @@ export const ky: Translation<typeof en> = {
   "archive.clearBody_other": "Ушул түзмөктө сакталган {count} жаңылык өчүрүлөт. Статусуңуз өзгөрбөйт.",
   "archive.clearConfirm": "Тазалоо",
   "archive.cleared": "Архив тазаланды",
+  "place.resize": "Өлчөмүн өзгөртүү",
+  "place.hint": "Жылдыруу үчүн сүйрөңүз, өлчөмүн өзгөртүү үчүн кысыңыз",
+  "place.music": "Музыка: {title}",
+  "place.question": "Суроо: {prompt}",
+  "place.poll": "Сурамжылоо: {question}",
 };

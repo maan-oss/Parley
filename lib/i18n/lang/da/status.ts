@@ -315,4 +315,9 @@ export const da: Translation<typeof en> = {
   "archive.clearBody_other": "{count} opdateringer, der er gemt på denne enhed, slettes. Din status ændres ikke.",
   "archive.clearConfirm": "Ryd",
   "archive.cleared": "Arkivet er ryddet",
+  "place.resize": "Skift størrelse",
+  "place.hint": "Træk for at flytte, knib for at ændre størrelsen",
+  "place.music": "Musik: {title}",
+  "place.question": "Spørgsmål: {prompt}",
+  "place.poll": "Afstemning: {question}",
 };

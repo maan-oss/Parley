@@ -315,4 +315,9 @@ export const hi: Translation<typeof en> = {
   "archive.clearBody_other": "इस डिवाइस पर रखे {count} अपडेट हटा दिए जाएँगे। आपका स्टेटस नहीं बदलेगा।",
   "archive.clearConfirm": "खाली करें",
   "archive.cleared": "आर्काइव खाली हो गया",
+  "place.resize": "आकार बदलें",
+  "place.hint": "खिसकाने के लिए खींचें, आकार बदलने के लिए पिंच करें",
+  "place.music": "म्यूज़िक: {title}",
+  "place.question": "सवाल: {prompt}",
+  "place.poll": "पोल: {question}",
 };

@@ -315,4 +315,9 @@ export const rw: Translation<typeof en> = {
   "archive.clearBody_other": "Amakuru {count} abitswe kuri iki gikoresho azasibwa. Status yawe ntihinduka.",
   "archive.clearConfirm": "Siba",
   "archive.cleared": "Ububiko bwasibwe",
+  "place.resize": "Hindura ingano",
+  "place.hint": "Kurura kugira ngo wimure, fata n’intoki ebyiri kugira ngo uhindure ingano",
+  "place.music": "Umuziki: {title}",
+  "place.question": "Ikibazo: {prompt}",
+  "place.poll": "Ubushakashatsi: {question}",
 };

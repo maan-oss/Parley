@@ -488,11 +488,18 @@ function DeviceBoot({ expect, children }: { expect: string; children: ReactNode 
   const router = useRouter();
   const [boot, setBoot] = useState<{ state: State; from: Source } | null>(null);
   const [waiting, setWaiting] = useState(false);
+  // The splash, kept over the first screen for a moment while it fades, once it has been on screen: the chats are drawn whole
+  // under it and it gives way to them, as a phone's launch screen does, rather than going first and leaving a blank frame.
+  const [cover, setCover] = useState(false);
   useLayoutEffect(() => {
     let live = true;
+    const handOver = () => {
+      if (bootWasShown() && performance.getEntriesByName("first-contentful-paint").length && !motionReduced()) setCover(true);
+    };
     const take = (copy: DeviceCopy | null | undefined): boolean => {
       if (!copy || copy.owner !== expect) return false;
       setDrawingFromDevice(true);
+      handOver();
       setBoot({ state: { ...copy.state, cursor: copy.cursor }, from: "device" });
       return true;
     };
@@ -508,7 +515,9 @@ function DeviceBoot({ expect, children }: { expect: string; children: ReactNode 
         const fresh = await fetchState();
         // The page was drawn for one account and the browser has moved to another since (another tab switched it).
         if (fresh.me.id !== expect) return void followActiveAccount();
-        if (live) setBoot({ state: fresh, from: "server" });
+        if (!live) return;
+        handOver();
+        setBoot({ state: fresh, from: "server" });
       } catch {
         if (live && !signingOut()) router.replace("/welcome");
       }
@@ -519,9 +528,12 @@ function DeviceBoot({ expect, children }: { expect: string; children: ReactNode 
   }, [expect, router]);
   if (!boot) return <BootShell waiting={waiting} />;
   return (
-    <LiveApp initial={boot.state} from={boot.from} keep>
-      {children}
-    </LiveApp>
+    <>
+      <LiveApp initial={boot.state} from={boot.from} keep>
+        {children}
+      </LiveApp>
+      {cover && <BootShell waiting={false} cover onGone={() => setCover(false)} />}
+    </>
   );
 }
 
@@ -534,12 +546,6 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, [router]);
   // The first screen is in the page: what shows from now on rises in as usual (first-draw.ts).
   useLayoutEffect(() => setDrawingFromDevice(false), []);
-  // Taking over from the splash once it has been painted: the chats fade in over it (on the compositor), as an app's first
-  // screen comes in over its launch screen, instead of replacing it in one frame.
-  useLayoutEffect(() => {
-    if (!bootWasShown() || !performance.getEntriesByName("first-contentful-paint").length || motionReduced()) return;
-    document.body.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-  }, []);
   // The service worker learns which account is active as the app opens (its kept screens and files are that account's,
   // lib/account-space.ts). Another tab switching this browser to another account loads this page again: it belongs to the
   // account it was drawn for.

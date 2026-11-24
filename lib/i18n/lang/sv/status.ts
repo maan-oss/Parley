@@ -315,4 +315,9 @@ export const sv: Translation<typeof en> = {
   "archive.clearBody_other": "{count} uppdateringar som är sparade på den här enheten raderas. Er status ändras inte.",
   "archive.clearConfirm": "Rensa",
   "archive.cleared": "Arkivet har rensats",
+  "place.resize": "Ändra storlek",
+  "place.hint": "Dra för att flytta, nyp för att ändra storlek",
+  "place.music": "Musik: {title}",
+  "place.question": "Fråga: {prompt}",
+  "place.poll": "Omröstning: {question}",
 };

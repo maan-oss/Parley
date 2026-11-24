@@ -315,4 +315,9 @@ export const ka: Translation<typeof en> = {
   "archive.clearBody_other": "ამ მოწყობილობაზე შენახული {count} განახლება წაიშლება. თქვენი სტატუსი არ შეიცვლება.",
   "archive.clearConfirm": "გასუფთავება",
   "archive.cleared": "არქივი გასუფთავდა",
+  "place.resize": "ზომის შეცვლა",
+  "place.hint": "გადაათრიეთ გადასაადგილებლად, მოუჭირეთ ზომის შესაცვლელად",
+  "place.music": "მუსიკა: {title}",
+  "place.question": "კითხვა: {prompt}",
+  "place.poll": "გამოკითხვა: {question}",
 };

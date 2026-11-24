@@ -34,8 +34,11 @@ const NAME_MAX = 40;
 const DONE_MS = 1500;
 
 // Only a path inside Parley, never another site.
+// An invite link's key, in this page's fragment (auth-screen.tsx), goes on with it.
 function landing(next: string | null) {
-  return next && /^\/(?!\/)[A-Za-z0-9_\-/]*$/.test(next) && !next.startsWith("/setup") ? next : "/chats";
+  if (!next || !/^\/(?!\/)[A-Za-z0-9_\-/]*$/.test(next) || next.startsWith("/setup")) return "/chats";
+  const key = typeof window !== "undefined" && /^#[A-Za-z0-9_-]{8,200}$/.test(window.location.hash) ? window.location.hash : "";
+  return next + key;
 }
 
 // Enter on a one-line field goes on to the next screen, as it does in a sign-up form.

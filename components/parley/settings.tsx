@@ -59,8 +59,8 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, DUR, Empty, EASE_CSS, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, FloatField } from "./ui";
-import { Crumb, ScrollPage } from "./shell";
+import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, FloatField } from "./ui";
+import { Crumb, ScrollPage, paneEnter } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
@@ -342,11 +342,10 @@ function useSectionTransition(section: string | undefined, split: boolean) {
     last.current = section;
     const el = ref.current;
     if (prev === section || !split || !el) return;
+    // The same motion as every pane beside a list (paneEnter): a section earlier in the list comes from the other side.
     const order = Object.keys(SECTION_TITLES);
     const back = !!prev && !!section && order.indexOf(section) < order.indexOf(prev);
-    const x = (dir === "rtl" ? -1 : 1) * (back ? -20 : 28);
-    const from = reduce ? { transform: "none", opacity: 0 } : { transform: `translateX(${x}px)`, opacity: 0 };
-    el.animate([from, { transform: "none", opacity: 1 }], { duration: (reduce ? DUR.base : DUR.slow) * 1000, easing: EASE_CSS });
+    paneEnter(el, !section ? "close" : !prev ? "open" : back ? "back" : "swap", dir === "rtl", reduce);
   }, [section, split, reduce, dir]);
   return ref;
 }

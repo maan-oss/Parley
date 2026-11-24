@@ -315,4 +315,9 @@ export const de: Translation<typeof en> = {
   "archive.clearBody_other": "{count} auf diesem Gerät gespeicherte Updates werden gelöscht. Ihr Status ändert sich nicht.",
   "archive.clearConfirm": "Leeren",
   "archive.cleared": "Archiv geleert",
+  "place.resize": "Größe ändern",
+  "place.hint": "Zum Verschieben ziehen, zum Ändern der Größe mit zwei Fingern zoomen",
+  "place.music": "Musik: {title}",
+  "place.question": "Frage: {prompt}",
+  "place.poll": "Umfrage: {question}",
 };

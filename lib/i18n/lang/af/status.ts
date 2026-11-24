@@ -315,4 +315,9 @@ export const af: Translation<typeof en> = {
   "archive.clearBody_other": "{count} opdaterings wat op hierdie toestel bewaar word, sal uitgevee word. U status verander nie.",
   "archive.clearConfirm": "Maak leeg",
   "archive.cleared": "Argief leeggemaak",
+  "place.resize": "Verander grootte",
+  "place.hint": "Sleep om te skuif, knyp om die grootte te verander",
+  "place.music": "Musiek: {title}",
+  "place.question": "Vraag: {prompt}",
+  "place.poll": "Peiling: {question}",
 };

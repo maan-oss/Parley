@@ -315,4 +315,9 @@ export const ko: Translation<typeof en> = {
   "archive.clearBody_other": "이 기기에 저장된 업데이트 {count}개가 삭제돼요. 내 상태는 바뀌지 않아요.",
   "archive.clearConfirm": "비우기",
   "archive.cleared": "보관함을 비웠어요",
+  "place.resize": "크기 조절",
+  "place.hint": "드래그하여 이동하고 핀치하여 크기를 조절하세요",
+  "place.music": "음악: {title}",
+  "place.question": "질문: {prompt}",
+  "place.poll": "투표: {question}",
 };

@@ -109,15 +109,22 @@ function inviteNext() {
   return next && /^\/(join|call-link|add)\/[A-Za-z0-9_-]+$/.test(next) ? next : null;
 }
 
+// A group invite link's key rides in the address's fragment (#…), which the browser keeps through the redirect to sign in and
+// never sends to the server. It goes back on with the link, so the group's name and picture still open on the join page.
+function linkKey() {
+  return typeof window !== "undefined" && /^#[A-Za-z0-9_-]{8,200}$/.test(window.location.hash) ? window.location.hash : "";
+}
+
 // Where to go once signed in: back to that invite link, else their chats.
 function afterSignIn() {
-  return inviteNext() ?? "/chats";
+  const next = inviteNext();
+  return next ? next + linkKey() : "/chats";
 }
 
 // A new account goes to the first-run setup, then on to the invite link or its chats.
 function afterSignUp() {
   const next = inviteNext();
-  return next ? `/setup?next=${encodeURIComponent(next)}` : "/setup";
+  return next ? `/setup?next=${encodeURIComponent(next)}${linkKey()}` : "/setup";
 }
 
 // `linkToken` is set when the page was opened by scanning a link code's QR code with a phone's camera.

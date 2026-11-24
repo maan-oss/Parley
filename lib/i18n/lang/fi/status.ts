@@ -315,4 +315,9 @@ export const fi: Translation<typeof en> = {
   "archive.clearBody_other": "Tälle laitteelle tallennetut {count} päivitystä poistetaan. Tilaanne ei muuteta.",
   "archive.clearConfirm": "Tyhjennä",
   "archive.cleared": "Arkisto tyhjennetty",
+  "place.resize": "Muuta kokoa",
+  "place.hint": "Siirrä vetämällä, muuta kokoa nipistämällä",
+  "place.music": "Musiikki: {title}",
+  "place.question": "Kysymys: {prompt}",
+  "place.poll": "Kysely: {question}",
 };

@@ -315,4 +315,9 @@ export const ha: Translation<typeof en> = {
   "archive.clearBody_other": "Za a goge sabuntawa {count} da aka ajiye a wannan na'urar. Matsayinku ba ya canjawa.",
   "archive.clearConfirm": "Share",
   "archive.cleared": "An share ma'ajiya",
+  "place.resize": "Canja girma",
+  "place.hint": "Ja don motsawa, matse don canja girma",
+  "place.music": "Kiɗa: {title}",
+  "place.question": "Tambaya: {prompt}",
+  "place.poll": "Zaɓe: {question}",
 };

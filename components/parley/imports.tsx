@@ -12,7 +12,7 @@ import { openDirect } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
-import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, usePrefersReducedMotion } from "./ui";
+import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useApp } from "./provider";
 import { ContactSheet } from "./pickers";
 import { InviteSheet } from "./invite";
@@ -195,6 +195,7 @@ export function ImportsScreen() {
 
 // A chat in the list, as a chat row: its picture (the initials of its name), its name, its last line and when that was.
 function ImportedRow({ chat, last, active }: { chat: ChatDetails; last: Last | null | undefined; active: boolean }) {
+  const split = useIsSplit();
   const t = useT();
   const { format: f } = useI18n();
   const who = last && chat.senders.length > 1 && last.from ? (chat.me !== "" && last.from === chat.me ? t("common.you") : last.from.split(/\s+/)[0]) : "";
@@ -215,6 +216,9 @@ function ImportedRow({ chat, last, active }: { chat: ChatDetails; last: Last | n
         subtitleLines={2}
         value={<span className="text-[12.5px]">{f.listTime(chat.lastAt)}</span>}
         href={`/imports/${encodeURIComponent(chat.id)}`}
+        // Beside the list (a computer) a chat opens in the list's place in the history, as switching chats does, so the list's
+        // back arrow leaves the imported chats in one step rather than first closing the chat.
+        replace={split}
         active={active}
         chevron={false}
       />

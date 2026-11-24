@@ -315,4 +315,9 @@ export const kk: Translation<typeof en> = {
   "archive.clearBody_other": "Осы құрылғыда сақталған {count} жаңалық жойылады. Статусыңыз өзгермейді.",
   "archive.clearConfirm": "Тазалау",
   "archive.cleared": "Мұрағат тазаланды",
+  "place.resize": "Өлшемін өзгерту",
+  "place.hint": "Жылжыту үшін сүйреңіз, өлшемін өзгерту үшін қысыңыз",
+  "place.music": "Музыка: {title}",
+  "place.question": "Сұрақ: {prompt}",
+  "place.poll": "Сауалнама: {question}",
 };

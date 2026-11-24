@@ -322,4 +322,9 @@ export const fr: Translation<typeof en> = {
   "archive.clearBody_many": "{count} statuts conservés sur cet appareil seront supprimés. Votre statut ne change pas.",
   "archive.clearConfirm": "Vider",
   "archive.cleared": "Archive vidée",
+  "place.resize": "Redimensionner",
+  "place.hint": "Faites glisser pour déplacer, pincez pour redimensionner",
+  "place.music": "Musique : {title}",
+  "place.question": "Question : {prompt}",
+  "place.poll": "Sondage : {question}",
 };

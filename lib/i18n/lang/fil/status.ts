@@ -315,4 +315,9 @@ export const fil: Translation<typeof en> = {
   "archive.clearBody_other": "Buburahin ang {count} update na nakaimbak sa device na ito. Hindi magbabago ang status mo.",
   "archive.clearConfirm": "I-clear",
   "archive.cleared": "Na-clear ang archive",
+  "place.resize": "Baguhin ang laki",
+  "place.hint": "I-drag para ilipat, i-pinch para baguhin ang laki",
+  "place.music": "Musika: {title}",
+  "place.question": "Tanong: {prompt}",
+  "place.poll": "Poll: {question}",
 };

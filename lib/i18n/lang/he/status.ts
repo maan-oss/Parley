@@ -323,4 +323,9 @@ export const he: Translation<typeof en> = {
   "archive.clearBody_two": "{count} עדכונים השמורים במכשיר הזה יימחקו. הסטטוס שלך לא משתנה.",
   "archive.clearConfirm": "נקה",
   "archive.cleared": "הארכיון נוקה",
+  "place.resize": "שינוי גודל",
+  "place.hint": "גררו כדי להזיז, צבטו כדי לשנות גודל",
+  "place.music": "מוזיקה: {title}",
+  "place.question": "שאלה: {prompt}",
+  "place.poll": "סקר: {question}",
 };

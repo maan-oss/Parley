@@ -324,4 +324,9 @@ export const it: Translation<typeof en> = {
   "archive.clearBody_many": "{count} aggiornamenti conservati su questo dispositivo verranno eliminati. Il suo stato non cambia.",
   "archive.clearConfirm": "Svuota",
   "archive.cleared": "Archivio svuotato",
+  "place.resize": "Ridimensiona",
+  "place.hint": "Trascina per spostare, pizzica per ridimensionare",
+  "place.music": "Musica: {title}",
+  "place.question": "Domanda: {prompt}",
+  "place.poll": "Sondaggio: {question}",
 };

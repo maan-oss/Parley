@@ -315,4 +315,9 @@ export const ml: Translation<typeof en> = {
   "archive.clearBody_other": "ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ചിട്ടുള്ള {count} അപ്‌ഡേറ്റുകൾ ഡിലീറ്റ് ചെയ്യും. നിങ്ങളുടെ സ്റ്റാറ്റസ് മാറില്ല.",
   "archive.clearConfirm": "മായ്ക്കുക",
   "archive.cleared": "ആർക്കൈവ് മായ്ച്ചു",
+  "place.resize": "വലുപ്പം മാറ്റുക",
+  "place.hint": "നീക്കാൻ വലിക്കുക, വലുപ്പം മാറ്റാൻ പിഞ്ച് ചെയ്യുക",
+  "place.music": "സംഗീതം: {title}",
+  "place.question": "ചോദ്യം: {prompt}",
+  "place.poll": "പോൾ: {question}",
 };

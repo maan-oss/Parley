@@ -31,7 +31,8 @@ import { spring } from "./ui";
 import { uploadBlob } from "./upload";
 import { AudienceChip, ShareButton, Stage, StageButton, makeThumb, shareInBackground, useShareStatus } from "./status-composer";
 import { mentionsIn, useMentionPicker, useMentionable } from "./status-mentions";
-import { PlacedSticker, PollSticker, QuestionSticker, StickerSheet, type StickerDraft } from "./status-stickers";
+import { PollSticker, QuestionSticker, STICKER_WIDTH, StickerSheet, type StickerDraft } from "./status-stickers";
+import { PLACE_SCALE, PlaceLayer } from "./status-place";
 import { useI18n } from "./i18n";
 
 // A collage: two to six photos laid out on one picture the shape of the status card, made in the browser and shared as one photo
@@ -71,6 +72,14 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
   const [caption, setCaption] = useState("");
   const [sticker, setSticker] = useState<StickerDraft | null>(null);
   const [stickerOpen, setStickerOpen] = useState(false);
+  const [stickerPicked, setStickerPicked] = useState(false);
+  // The layout just picked, named for a moment over the card.
+  const [named, setNamed] = useState<{ id: CollageLayout["id"]; at: number } | null>(null);
+  useEffect(() => {
+    if (!named) return;
+    const id = window.setTimeout(() => setNamed(null), 1100);
+    return () => clearTimeout(id);
+  }, [named]);
   const captionRef = useRef<HTMLInputElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLDivElement>(null);
@@ -167,6 +176,7 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
   };
   const down = (i: number) => (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    setStickerPicked(false);
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const g = gesture.current;
@@ -291,7 +301,11 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
   return (
     <Stage label={t("status.collage.title")} background={COLLAGE_BACKGROUND} onClose={onClose}>
       {/* The card, the shape the collage is made at. */}
-      <div ref={areaRef} className="absolute inset-0 flex items-center justify-center" onPointerDown={(e) => e.target === e.currentTarget && setSelected(null)}>
+      <div ref={areaRef} className="absolute inset-0 flex items-center justify-center" onPointerDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          setSelected(null);
+          setStickerPicked(false);
+        }}>
         <div ref={cardRef} data-collage-card={layout?.id ?? ""} className="relative shrink-0 touch-none select-none" style={{ width: cardW, height: cardH }}>
           {cardW > 0 &&
             layout?.cells.map((cell, i) => {
@@ -335,10 +349,32 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
               </motion.div>
             );
           })}
-          {sticker && (
-            <PlacedSticker sticker={sticker.sticker} onMove={(x, y) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x, y } } : d))} onTap={() => setStickerOpen(true)}>
-              {sticker.sticker.kind === "question" ? <QuestionSticker prompt={sticker.sticker.prompt} mode="compose" /> : <PollSticker sticker={sticker.sticker} mode="compose" />}
-            </PlacedSticker>
+          {cardW > 0 && (
+            <PlaceLayer
+              items={
+                sticker
+                  ? [
+                      {
+                        key: "sticker",
+                        place: sticker.sticker,
+                        label: sticker.sticker.kind === "question" ? t("status.place.question", { prompt: sticker.sticker.prompt }) : t("status.place.poll", { question: sticker.sticker.question }),
+                        scale: PLACE_SCALE.sticker,
+                        width: STICKER_WIDTH,
+                        onEdit: () => setStickerOpen(true),
+                        children: sticker.sticker.kind === "question" ? <QuestionSticker prompt={sticker.sticker.prompt} mode="compose" /> : <PollSticker sticker={sticker.sticker} mode="compose" />,
+                      },
+                    ]
+                  : []
+              }
+              picked={stickerPicked ? "sticker" : null}
+              onPick={(key) => {
+                setStickerPicked(key === "sticker");
+                if (key) setSelected(null);
+              }}
+              onPlace={(_, p) => setSticker((d) => (d ? { ...d, sticker: { ...d.sticker, x: p.x, y: p.y, s: p.s, r: p.r } } : d))}
+              onRemove={() => setSticker(null)}
+              light={false}
+            />
           )}
           {/* Fewer than two photos: what a collage needs, and the way to add them. */}
           {!layout && (
@@ -369,6 +405,21 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photos[lifted.from].url} alt="" className="size-full object-cover" />
+          </motion.span>
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {named && (
+          <motion.span
+            key={named.at}
+            aria-live="polite"
+            initial={{ opacity: 0, transform: "translateY(6px) scale(0.94)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
+            transition={spring}
+            className="pointer-events-none absolute inset-x-0 top-[calc(max(12px,env(safe-area-inset-top))+60px)] z-20 flex justify-center"
+          >
+            <span className="glass-dark rounded-full px-3 py-1 text-[12.5px] font-semibold text-white">{t(`status.collage.layout.${named.id}`)}</span>
           </motion.span>
         )}
       </AnimatePresence>
@@ -407,40 +458,50 @@ export function CollageComposer({ files, onClose, onAddMore }: { files: File[]; 
 
       <div className="pointer-events-none relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))] text-white [&_button]:pointer-events-auto [&_input]:pointer-events-auto [&_ul]:pointer-events-auto">
         {picker.open && <div className="absolute inset-x-3 bottom-full mb-2">{picker.list}</div>}
-        {/* The layouts for this many photos, each drawn small. */}
-        <div role="radiogroup" aria-label={t("status.collage.layouts")} className="flex items-center justify-center gap-2.5" data-collage-layouts>
-          {layouts.map((l) => {
-            const on = layout?.id === l.id;
-            return (
+        {/* The layouts for this many photos, each drawn small in one dark capsule. The one in use sits on a white tile that
+            slides from layout to layout, its cells drawn in ink; the cells of the card above move to the new layout with it. */}
+        <div className="flex justify-center">
+          <div role="radiogroup" aria-label={t("status.collage.layouts")} className="flex items-center gap-1 rounded-[22px] bg-black/45 p-1.5 backdrop-blur-xl" data-collage-layouts>
+            {layouts.map((l) => {
+              const on = layout?.id === l.id;
+              return (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  aria-label={t(`status.collage.layout.${l.id}`)}
+                  title={t(`status.collage.layout.${l.id}`)}
+                  data-layout={l.id}
+                  onClick={() => {
+                    if (on) return;
+                    setLayoutId(l.id);
+                    setNamed({ id: l.id, at: Date.now() });
+                  }}
+                  className={cn("group relative grid h-[58px] w-[42px] shrink-0 place-items-center rounded-[15px] transition-[transform,background-color] duration-150 active:scale-[0.94]", !on && "hover:bg-white/10")}
+                >
+                  {on && <motion.span layoutId="collage-layout-tile" aria-hidden transition={spring} className="absolute inset-0 rounded-[15px] bg-white shadow-[0_6px_14px_-6px_rgb(0_0_0/0.6)]" />}
+                  <span aria-hidden className="relative block h-[40px] w-[24px]">
+                    {l.cells.map((c, i) => {
+                      const b = cellRect(c, 24, 40, 2);
+                      return <span key={i} className={cn("absolute rounded-[2.5px] transition-colors duration-200", on ? "bg-[#1d1b18]" : "bg-white/55 group-hover:bg-white/80")} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />;
+                    })}
+                  </span>
+                </button>
+              );
+            })}
+            {n < COLLAGE_MAX && (
               <button
-                key={l.id}
                 type="button"
-                role="radio"
-                aria-checked={on}
-                aria-label={t(`status.collage.layout.${l.id}`)}
-                title={t(`status.collage.layout.${l.id}`)}
-                data-layout={l.id}
-                onClick={() => setLayoutId(l.id)}
-                className={cn("relative h-[52px] w-[30px] shrink-0 rounded-[7px] bg-white/10 transition-[transform,background-color] duration-150 active:scale-[0.96]", on ? "bg-white/25 ring-2 ring-white" : "hover:bg-white/18")}
+                onClick={() => onAddMore((more) => void add(more))}
+                aria-label={t("status.collage.add")}
+                title={t("status.collage.add")}
+                className="ms-0.5 grid h-[58px] w-[42px] shrink-0 place-items-center rounded-[15px] text-white/85 transition-[transform,background-color,color] duration-150 hover:bg-white/10 hover:text-white active:scale-[0.94]"
               >
-                {l.cells.map((c, i) => {
-                  const b = cellRect(c, 30, 52, 2.5);
-                  return <span key={i} className={cn("absolute rounded-[2.5px]", on ? "bg-white" : "bg-white/60")} style={{ left: b.x, top: b.y, width: b.w, height: b.h }} />;
-                })}
+                <ImagePlus size={19} strokeWidth={1.8} />
               </button>
-            );
-          })}
-          {n < COLLAGE_MAX && (
-            <button
-              type="button"
-              onClick={() => onAddMore((more) => void add(more))}
-              aria-label={t("status.collage.add")}
-              title={t("status.collage.add")}
-              className="ms-1 grid h-[52px] w-[44px] shrink-0 place-items-center rounded-[10px] border border-dashed border-white/40 text-white/85 transition-colors hover:bg-white/10"
-            >
-              <ImagePlus size={19} strokeWidth={1.8} />
-            </button>
-          )}
+            )}
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <input

@@ -14,7 +14,7 @@ import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
 import { Logo, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
-import { PanelIn, screenEnter, useWide, type ScreenMove } from "./shell";
+import { PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
@@ -62,6 +62,9 @@ const chatsRouter = { back: () => window.history.back(), replace: (href: string)
 // A phone shows each as a screen of its own.
 const DRAWER_PATH = /^\/(?:new\/[^/]+|starred|imports)(?:\/|$)/;
 const IMPORT_PATH = /^\/imports\/([^/]+)/;
+// The imported chats' list, at /imports and with one of them open beside it (/imports/<id>): one list, kept on the page
+// across both, so opening a chat doesn't draw the list again (a flash of its loading spinner and an empty pane).
+const IMPORTS_AREA = /^\/imports(?:\/|$)/;
 const ImportsList = dynamic(() => import("./imports").then((m) => m.ImportsScreen));
 const ImportedChat = dynamic(() => import("./imports").then((m) => m.ImportedChatFromAddress));
 // The Parley browser for a link (link-browser.tsx), fetched when a link first opens in it (its bookkeeping, usePagePane, is in
@@ -128,12 +131,14 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     const to = chatOf(pathname);
     // Closing a side panel leaves the chat beside it as it was.
     if (!to || DRAWER_PATH.test(prev)) return;
-    let move: ScreenMove;
     if (from === to) {
       if (trio) return;
-      move = infoOf(pathname) ? "forward" : "back";
-    } else move = "swap";
-    screenEnter(paneRef.current, move, dir === "rtl", reduce);
+      const move: ScreenMove = infoOf(pathname) ? "forward" : "back";
+      screenEnter(paneRef.current, move, dir === "rtl", reduce);
+      return;
+    }
+    // Another chat, or the first one opened: the pane moves as every pane beside a list does (paneEnter).
+    paneEnter(paneRef.current, from ? "swap" : "open", dir === "rtl", reduce);
   }, [pathname, split, trio, reduce, dir]);
   // With no chat open the list is always out, so there is no tab to fold it with, and a folded list shows in full again.
   const collapsed = split && hidden && open;
@@ -263,7 +268,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
                 onAnimationComplete={() => setPanelSettled(true)}
                 className="absolute inset-0 z-20 flex min-h-0 flex-col bg-surface"
               >
-                {importOpen ? <ImportsList /> : children}
+                {IMPORTS_AREA.test(pathname) ? <ImportsList /> : children}
               </motion.div>
             )}
           </AnimatePresence>

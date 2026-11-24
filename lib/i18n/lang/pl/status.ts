@@ -353,4 +353,9 @@ export const pl: Translation<typeof en> = {
   "archive.clearBody_many": "Usunięte zostaną aktualizacje przechowywane na tym urządzeniu: {count}. Twój status się nie zmieni.",
   "archive.clearConfirm": "Wyczyść",
   "archive.cleared": "Wyczyszczono archiwum",
+  "place.resize": "Zmień rozmiar",
+  "place.hint": "Przeciągnij, aby przesunąć, uszczypnij, aby zmienić rozmiar",
+  "place.music": "Muzyka: {title}",
+  "place.question": "Pytanie: {prompt}",
+  "place.poll": "Ankieta: {question}",
 };

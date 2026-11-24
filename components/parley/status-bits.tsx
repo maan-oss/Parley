@@ -49,6 +49,9 @@ export function UpdateThumb({ status, size, image, play = false }: { status: Pic
   const light = isLightStatus(status.bg);
   const sticker = status.meta?.sticker;
   if (status.kind === "text") {
+    // An update of only emoji put on it shows its first.
+    const first = Array.isArray(status.meta?.decor) ? status.meta.decor.find((d) => d?.kind === "emoji") : undefined;
+    const emoji = first?.kind === "emoji" && typeof first.e === "string" ? first.e : "";
     return (
       <span className="absolute inset-0 grid place-items-center overflow-hidden" style={{ background: statusBackground(status.bg) }}>
         {status.body ? (
@@ -57,6 +60,10 @@ export function UpdateThumb({ status, size, image, play = false }: { status: Pic
           </span>
         ) : sticker ? (
           <span className={light ? "text-[#1d1b18]" : "text-white"}>{sticker.kind === "poll" ? <BarChart3 size={size * 0.4} strokeWidth={2} /> : <MessageCircleQuestion size={size * 0.4} strokeWidth={2} />}</span>
+        ) : emoji ? (
+          <span aria-hidden className="emoji-text leading-none" style={{ fontSize: size * 0.42 }}>
+            {emoji}
+          </span>
         ) : null}
       </span>
     );

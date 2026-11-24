@@ -315,4 +315,9 @@ export const ja: Translation<typeof en> = {
   "archive.clearBody_other": "この端末に保存されたアップデート {count} 件が削除されます。ステータスは変わりません。",
   "archive.clearConfirm": "消去",
   "archive.cleared": "アーカイブを消去しました",
+  "place.resize": "サイズを変更",
+  "place.hint": "ドラッグで移動、ピンチでサイズを変更",
+  "place.music": "音楽：{title}",
+  "place.question": "質問：{prompt}",
+  "place.poll": "投票：{question}",
 };
