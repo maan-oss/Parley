@@ -251,7 +251,7 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between px-1 text-[12.5px] font-semibold">
         <span className="opacity-85">{label}</span>
-        <span className="tabular-nums opacity-55">{valueText}</span>
+        {valueText && <span className="tabular-nums opacity-55">{valueText}</span>}
       </div>
       <div
         ref={ref}
@@ -261,7 +261,7 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(value * 100)}
-        aria-valuetext={valueText}
+        aria-valuetext={valueText || undefined}
         onPointerDown={down}
         onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && at(e.clientX)}
         onPointerUp={() => setHeld(false)}
@@ -332,29 +332,9 @@ export function PanelSwitch<T extends string>({ options, value, onChange, label,
   );
 }
 
-// Every colour choice: the ready colours in a row (a swatch's `key` is what is picked: a colour, or the name of a ready one),
-// and beside them the colour being made, which the sliders change. `hex` is the colour in hand as a hex, so the sliders start
-// from it; moving one makes a colour of its own (onMix). `alpha` adds the see-through slider. `auto`: a first swatch that
-// hands the choice back (the words' own colour, dark or light by the background).
-export function ColourPicker({
-  value,
-  hex,
-  presets,
-  onPreset,
-  onMix,
-  alpha = false,
-  light,
-  label,
-}: {
-  value: string;
-  hex: string;
-  presets: Swatch[];
-  onPreset: (key: string) => void;
-  onMix: (hex: string) => void;
-  alpha?: boolean;
-  light: boolean;
-  label: string;
-}) {
+// Every colour choice: three sliders, the colour itself, how dark it is, and (with `alpha`) how see-through, each drawn in what
+// it changes and starting from the colour in hand (`hex`). The colour shows where it's going — the card, the pen — as it is made.
+export function ColourPicker({ hex, onMix, alpha = false, light }: { hex: string; onMix: (hex: string) => void; alpha?: boolean; light: boolean }) {
   const { t, dir } = useI18n();
   const rtl = dir === "rtl";
   // The mix is kept here rather than worked out from the hex each time, so a colour made all dark keeps its colour, and the
@@ -369,39 +349,14 @@ export function ColourPicker({
     setMix(next);
     onMix(mixHex(next));
   };
-  const custom = !presets.some((p) => p.key === value);
   const pure = { h: mix.h, s: Math.max(mix.s, 0.001), l: 0.5 };
-  const scroller = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    scroller.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, []);
   const side = rtl ? "left" : "right";
   return (
     <div className="flex flex-col gap-3.5" data-colour-picker>
-      <div className="flex items-center gap-2">
-        {/* The colour being made: ringed in every colour when it is one of the person's own, on checks when see-through. */}
-        <span
-          aria-hidden
-          className={cn("relative grid size-11 shrink-0 place-items-center rounded-full transition-[padding] duration-200", custom ? "p-[3px]" : "p-0")}
-          style={{ background: custom ? "conic-gradient(#ff3b30, #ff9500, #ffcc00, #34c759, #5ac8fa, #007aff, #af52de, #ff2d55, #ff3b30)" : undefined }}
-          title={t("thread.wallpaper.customColour")}
-          data-colour-made
-        >
-          <span className={cn("block size-full rounded-full", custom && (light ? "ring-[3px] ring-white" : "ring-[3px] ring-[#2a2826]"))} style={{ background: `linear-gradient(${hex}, ${hex}), ${CHECKS}` }} />
-        </span>
-        <span aria-hidden className={cn("h-7 w-px shrink-0", light ? "bg-[#1d1b18]/12" : "bg-white/15")} />
-        <div
-          ref={scroller}
-          className="no-scrollbar -my-1 min-w-0 flex-1 overflow-x-auto py-1"
-          style={{ maskImage: `linear-gradient(to ${side}, #000 calc(100% - 22px), transparent)`, WebkitMaskImage: `linear-gradient(to ${side}, #000 calc(100% - 22px), transparent)` }}
-        >
-          <Swatches swatches={presets} value={value} onPick={onPreset} label={label} rtl={rtl} tone={light ? "light" : "dark"} className="w-max flex-nowrap justify-start gap-0.5 pe-4" />
-        </div>
-      </div>
       <ColourSlider
         label={t("media.editor.colour")}
         value={mix.h / 360}
-        valueText={`${Math.round(mix.h)}°`}
+        valueText=""
         // From a white, a black or a grey, moving the colour brings a colour in: fuller, and at middle darkness.
         onChange={(v) => change({ ...mix, h: v * 360, s: mix.s < 0.2 ? 0.8 : mix.s, l: mix.l > 0.88 || mix.l < 0.14 ? 0.5 : mix.l })}
         track={`linear-gradient(to ${side}, ${[0, 30, 60, 90, 120, 160, 200, 240, 280, 320, 360].map((h) => css({ h: h % 360, s: 0.85, l: 0.52 })).join(", ")})`}
@@ -454,14 +409,6 @@ export const SWATCHES = [
   { key: "purple", value: "#9452f0" },
 ] as const;
 
-// The ready colours to draw and write in on a photo: the set above, with the two a marker most often wants.
-export const PEN_SWATCHES = [
-  ...SWATCHES.slice(0, 4),
-  { key: "yellow", value: "#ffd43b" },
-  ...SWATCHES.slice(4),
-  { key: "pink", value: "#ff5ca8" },
-] as const;
-
 // The stroke at either end of the size slider: the same squiggle, thin at the start and thick at the end.
 export function StrokeIcon({ thick = false }: { thick?: boolean }) {
   return (
@@ -498,16 +445,15 @@ export function ColourPopover({
   // Where it opens from its parent: above it by default (the photo editor's pen).
   placement?: string;
 }) {
-  const { t } = useI18n();
   void rtl;
   const root = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   useEffect(() => {
     closeRef.current = onClose;
   });
-  // The colour in hand takes focus when it opens, so the arrows go straight along the row.
+  // The first slider takes focus when it opens, so the arrows go straight to work.
   useEffect(() => {
-    root.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
+    root.current?.querySelector<HTMLElement>("[data-colour-slider]")?.focus({ preventScroll: true });
   }, []);
   // As the newest layer over the editor, Escape closes this popover and nothing beneath it; focus goes back where it was.
   useLayer(true, () => onClose(true), root);
@@ -522,8 +468,6 @@ export function ColourPopover({
     document.addEventListener("pointerdown", onPress);
     return () => document.removeEventListener("pointerdown", onPress);
   }, []);
-  const presets = PEN_SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" || s.key === "yellow" }));
-  const match = presets.find((s) => s.key.toLowerCase() === value.toLowerCase())?.key ?? value;
   return (
     <motion.div
       ref={root}
@@ -535,7 +479,7 @@ export function ColourPopover({
       className={cn("absolute z-30 w-[min(340px,calc(100vw-24px))] origin-bottom rounded-[26px] bg-[#1b1a18]/92 px-3.5 pt-3 pb-4 text-white shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_0_0_1px_rgb(255_255_255/0.12)] backdrop-blur-2xl backdrop-saturate-150 select-none", placement)}
       data-pen-colours
     >
-      <ColourPicker value={match} hex={value} presets={presets} onPreset={onPick} onMix={onPick} alpha light={false} label={labels.dialog} />
+      <ColourPicker hex={value} onMix={onPick} alpha light={false} />
     </motion.div>
   );
 }

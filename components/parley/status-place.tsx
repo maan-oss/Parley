@@ -9,7 +9,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { MessageCircleQuestion, Mic, Pencil, Search, X } from "lucide-react";
+import { Mic, Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { statusBackground } from "@/lib/look";
@@ -640,7 +640,11 @@ function Placed({
   const pad = 9;
   const ring = light ? "ring-[#1d1b18]/75" : "ring-white/95";
   // On a phone each handle answers a finger over 44px (hit-area), though it is drawn small.
-  const knob = cn("hit-area pointer-events-auto absolute grid size-7 place-items-center rounded-full shadow-[0_4px_12px_-4px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-110 active:scale-95", light ? "bg-[#1d1b18] text-white" : "bg-white text-[#1d1b18]");
+  // The three handles are one family: round, 26px, drawn on the ring's corners in the ring's colour with a soft shadow under.
+  const knob = cn(
+    "hit-area pointer-events-auto absolute grid size-[26px] place-items-center rounded-full shadow-[0_3px_10px_-3px_rgb(0_0_0/0.45),0_0_0_0.5px_rgb(0_0_0/0.12)] transition-transform duration-150 hover:scale-110 active:scale-95",
+    light ? "bg-[#1d1b18] text-white" : "bg-white text-[#1d1b18]",
+  );
   const top = clamp(p.dy, -reach(box.w, box.h), reach(box.w, box.h)) * box.w;
   const handle = !editing && !item.passThrough;
   return (
@@ -706,9 +710,9 @@ function Placed({
                 e.stopPropagation();
                 onRemove();
               }}
-              className={cn(knob, "-top-3.5 -left-3.5")}
+              className={cn(knob, "-top-[13px] -left-[13px]")}
             >
-              <X size={14} strokeWidth={2.4} />
+              <X size={13} strokeWidth={2.6} />
             </button>
             {item.onEdit && (
               <button
@@ -720,23 +724,35 @@ function Placed({
                   e.stopPropagation();
                   item.onEdit?.();
                 }}
-                className={cn(knob, "-top-3.5 -right-3.5")}
+                className={cn(knob, "-top-[13px] -right-[13px]")}
               >
-                <Pencil size={13} strokeWidth={2.3} />
+                <Pencil size={12} strokeWidth={2.4} />
               </button>
             )}
             <span
               aria-hidden
               title={t("status.place.resize")}
               onPointerDown={(e) => onDown(e, "knob")}
-              className={cn(knob, "-right-3 -bottom-3 size-6 cursor-nwse-resize touch-none")}
+              className={cn(knob, "-right-[13px] -bottom-[13px] cursor-nwse-resize touch-none")}
+              data-resize
             >
-              <span className={cn("size-2 rounded-full", light ? "bg-white" : "bg-[#1d1b18]")} />
+              <ResizeGlyph />
             </span>
           </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
+  );
+}
+
+// The resize handle's sign: a corner pulled out, two arrowheads on a diagonal, drawn to sit with the × and the pencil.
+function ResizeGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M4 4 12 12" />
+      <path d="M12 7.5V12H7.5" />
+      <path d="M4 8.5V4h4.5" />
+    </svg>
   );
 }
 
@@ -775,81 +791,39 @@ export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mentio
 // a name tag), each shown as it will look on this update's colour, and every emoji under them.
 export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { open: boolean; onClose: () => void; bg: string; me: Pick<User, "name" | "hue" | "photo">; onPick: (pick: TrayPick) => void; mentionOff?: boolean }) {
   const { t } = useI18n();
-  const tiles: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; art: ReactNode; off?: boolean }[] = [
-    {
-      kind: "question",
-      label: t("status.sticker.question"),
-      art: (
-        <span className="flex w-[64px] flex-col items-center gap-1 rounded-[13px] bg-white px-1.5 pt-1.5 pb-2 text-[#1d1b18] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
-          <MessageCircleQuestion size={13} strokeWidth={2.2} className="text-[#1d1b18]/55" />
-          <span className="h-[5px] w-10 rounded-full bg-[#1d1b18]" />
-          <span className="h-[11px] w-full rounded-[5px] bg-[#1d1b18]/[0.08]" />
-        </span>
-      ),
-    },
-    {
-      kind: "poll",
-      label: t("status.sticker.poll"),
-      art: (
-        <span className="flex w-[64px] flex-col gap-1 rounded-[13px] bg-white p-1.5 pt-2 text-[#1d1b18] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
-          <span className="mx-auto mb-0.5 h-[5px] w-9 rounded-full bg-[#1d1b18]" />
-          <span className="relative h-[10px] overflow-hidden rounded-[5px] bg-[#1d1b18]/[0.08]">
-            <span className="metal-ink absolute inset-y-0 left-0 w-[64%]" />
-          </span>
-          <span className="h-[10px] rounded-[5px] bg-[#1d1b18]/[0.08]" />
-        </span>
-      ),
-    },
-    {
-      kind: "music",
-      label: t("status.music.title"),
-      art: <RecordMini size={32} />,
-    },
+  // Each kind of sticker is shown as a sticker: a white chip with its sign and its name, the way it will sit on the card, set
+  // out on a panel the colour of the update being made. They wrap to a second row on a phone and sit in one on a computer.
+  const chips: { kind: "question" | "poll" | "music" | "voice" | "mention"; label: string; sign: ReactNode; off?: boolean }[] = [
+    { kind: "question", label: t("status.sticker.question"), sign: <QuestionSign /> },
+    { kind: "poll", label: t("status.sticker.poll"), sign: <PollSign /> },
+    { kind: "music", label: t("status.music.title"), sign: <RecordMini size={24} /> },
     {
       kind: "voice",
       label: t("status.compose.mode.voice"),
-      art: (
-        <span className="flex items-center gap-1 rounded-full bg-white p-[3px] pe-2 shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
-          <span className="metal-ink grid size-[18px] place-items-center rounded-full">
-            <Mic size={10} strokeWidth={2.4} />
-          </span>
-          {[0.5, 0.9, 0.6, 1, 0.45].map((v, i) => (
-            <span key={i} className="w-[2.5px] rounded-full bg-[#1d1b18]" style={{ height: 12 * v }} />
-          ))}
+      sign: (
+        <span className="metal-ink grid size-6 place-items-center rounded-full">
+          <Mic size={13} strokeWidth={2.3} />
         </span>
       ),
     },
-    {
-      kind: "mention",
-      label: t("status.compose.addon.mention"),
-      off: mentionOff,
-      art: (
-        <span className="flex items-center gap-1 rounded-full bg-white p-[3px] pe-2.5 text-[12px] leading-none font-bold text-[#1d1b18] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.5)]">
-          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={18} />
-          <span className="text-[#1d1b18]/45">@</span>
-        </span>
-      ),
-    },
+    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={24} /> },
   ];
   return (
     <PickerSheet open={open} onClose={onClose} title={t("thread.emoji.stickers")} layer="z-[80]">
-      <div className="grid grid-cols-5 gap-2" data-sticker-tray>
-        {tiles.map((tile) => (
+      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-[22px] px-3 py-4 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" style={{ background: statusBackground(bg) }} data-sticker-tray>
+        {chips.map((chip) => (
           <button
-            key={tile.kind}
+            key={chip.kind}
             type="button"
-            disabled={tile.off}
-            onClick={() => onPick({ kind: tile.kind })}
-            data-tray={tile.kind}
-            className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[18px] disabled:opacity-40"
+            disabled={chip.off}
+            onClick={() => onPick({ kind: chip.kind })}
+            data-tray={chip.kind}
+            className="flex h-11 shrink-0 items-center gap-2 rounded-full bg-white ps-2.5 pe-4 text-[14.5px] font-semibold tracking-[-0.01em] text-[#1d1b18] shadow-[0_10px_22px_-12px_rgb(0_0_0/0.55),0_0_0_0.5px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out hover:scale-[1.04] active:scale-[0.95] disabled:opacity-40 disabled:hover:scale-100"
           >
-            <span
-              className="relative grid h-[78px] w-full place-items-center overflow-hidden rounded-[16px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out group-hover:scale-[1.03] group-active:scale-[0.96] group-disabled:scale-100"
-              style={{ background: statusBackground(bg) }}
-            >
-              {tile.art}
+            <span aria-hidden className="grid size-6 shrink-0 place-items-center">
+              {chip.sign}
             </span>
-            <span className="w-full truncate text-center text-[12px] font-medium">{tile.label}</span>
+            {chip.label}
           </button>
         ))}
       </div>
@@ -857,6 +831,38 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
         <EmojiPanel surface={false} onPick={(e) => onPick({ kind: "emoji", e })} />
       </div>
     </PickerSheet>
+  );
+}
+
+// The signs on the tray's chips, drawn for them: a speech bubble asking, and the bars of a poll.
+function QuestionSign() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+      <defs>
+        <linearGradient id="q-sign" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ff9f0a" />
+          <stop offset="1" stopColor="#ff375f" />
+        </linearGradient>
+      </defs>
+      <path d="M12 3.2c4.9 0 8.8 3.4 8.8 7.7s-3.9 7.7-8.8 7.7c-.9 0-1.8-.1-2.6-.3l-3.9 2.2c-.5.3-1.1-.2-.9-.7l1-2.9C3.9 15.5 3.2 13.3 3.2 10.9 3.2 6.6 7.1 3.2 12 3.2Z" fill="url(#q-sign)" />
+      <path d="M9.8 9.1a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.4v.3" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" />
+      <circle cx="12" cy="15.3" r="1.1" fill="#fff" />
+    </svg>
+  );
+}
+function PollSign() {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+      <defs>
+        <linearGradient id="p-sign" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#5e5ce6" />
+          <stop offset="1" stopColor="#0a84ff" />
+        </linearGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="url(#p-sign)" />
+      <rect x="6.5" y="7.2" width="11" height="3.2" rx="1.6" fill="#fff" />
+      <rect x="6.5" y="13.6" width="6.5" height="3.2" rx="1.6" fill="#fff" opacity="0.75" />
+    </svg>
   );
 }
 

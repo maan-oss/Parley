@@ -202,8 +202,8 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, mo
       </div>
 
       <motion.div
-        animate={{ opacity: colourOpen ? 0 : 1, y: colourOpen ? 18 : 0 }}
-        transition={colourOpen ? { duration: 0.18 } : spring}
+        animate={{ y: colourOpen ? "125%" : "0%" }}
+        transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
         inert={colourOpen || undefined}
         className={cn("relative z-10 flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink)}
       >

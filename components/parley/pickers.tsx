@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
-import { ARTWORK_WALLPAPERS, STATUS_BACKGROUNDS, STATUS_BACKGROUND_IDS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
+import { ARTWORK_WALLPAPERS, customParts, wallpaperTile, type StatusBackground, type Wallpaper } from "@/lib/look";
 import { DEFAULT_BUBBLE, DEFAULT_BUBBLE_COLOUR, bubbleColour, bubbleColourStyle, chatBubble, hexToHsv, hsvToHex } from "@/lib/bubbles";
 import { canAdd, forwardLimit } from "@/lib/forwarding";
 import { mayInGroup } from "@/lib/groups";
@@ -19,7 +19,6 @@ import { Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner
 import { nameList } from "./activity";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
-import type { Swatch } from "./colour-popover";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
@@ -1351,11 +1350,4 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
 // The colours for a text update, as a row of swatches on the update itself. The chosen one is ringed in the update's
 // own ink: white, or near-black on the light colour. On a phone the row is wider than the screen: it scrolls, its edges
 // fade where there is more to see, and the chosen swatch is brought to the middle.
-// The ready colours a text or voice update can be on, as swatches for the colour picker (colour-popover.tsx): each is one of the
-// update colours by name, drawn as the wash it has on the card.
-export function useStatusSwatches(): Swatch[] {
-  const { t } = useI18n();
-  return STATUS_BACKGROUND_IDS.map((key) => ({ key, label: t("thread.background.label", { name: t(STATUS_BACKGROUND_NAMES[key]) }), fill: STATUS_BACKGROUNDS[key], light: key === "cream" }));
-}
-
 export { useFileInput };

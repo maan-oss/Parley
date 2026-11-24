@@ -21,8 +21,7 @@ import type { Id, LinkPreview, Settings, Status, StatusDecor, StatusMeta, Status
 import { useApp } from "./provider";
 import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
 import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
-import { ColourButtonFace, ColourPanel, ColourPicker, PEN_SWATCHES, PanelSwitch, type Swatch } from "./colour-popover";
-import { useStatusSwatches } from "./pickers";
+import { ColourButtonFace, ColourPanel, ColourPicker, PanelSwitch } from "./colour-popover";
 import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
@@ -367,18 +366,13 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
 }
 
 // The colour panel of a text or voice update. On a text update it colours the background or the words (the switch at its head),
-// each with the ready colours and the sliders to make any other; the words can be made see-through too. Everything changes on
-// the card behind the panel as it is picked. `ink` null: the words' own colour, white or dark by the background.
+// on the sliders; the words can be made see-through too. Everything changes on the card behind the panel as it is made.
+// `ink` null: the words' own colour, white or dark by the background, until they're given one.
 export function StatusColours({ open, onClose, bg, onBg, ink, onInk, light }: { open: boolean; onClose: () => void; bg: string; onBg: (v: string) => void; ink?: string | null; onInk?: (v: string | null) => void; light: boolean }) {
   const { t } = useI18n();
-  const backgrounds = useStatusSwatches();
   const [target, setTarget] = useState<"bg" | "ink">("bg");
   const words = !!onInk && target === "ink";
-  const inks: Swatch[] = [
-    { key: "auto", label: t("settings.appearance.themeAuto"), fill: "linear-gradient(135deg, #ffffff 0 50%, #1d1b18 50% 100%)", light: true },
-    ...PEN_SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" || s.key === "yellow" })),
-  ];
-  const title = onInk ? (words ? t("status.compose.mode.text") : t("thread.wallpaper.tabBackground")) : t("thread.wallpaper.tabBackground");
+  const title = words ? t("status.compose.mode.text") : t("thread.wallpaper.tabBackground");
   return (
     <ColourPanel
       open={open}
@@ -401,18 +395,9 @@ export function StatusColours({ open, onClose, bg, onBg, ink, onInk, light }: { 
       }
     >
       {words ? (
-        <ColourPicker
-          value={ink ?? "auto"}
-          hex={ink ?? (light ? "#1d1b18" : "#ffffff")}
-          presets={inks}
-          onPreset={(k) => onInk?.(k === "auto" ? null : k)}
-          onMix={(hex) => onInk?.(hex)}
-          alpha
-          light={light}
-          label={title}
-        />
+        <ColourPicker hex={ink ?? (light ? "#1d1b18" : "#ffffff")} onMix={(hex) => onInk?.(hex)} alpha light={light} />
       ) : (
-        <ColourPicker value={bg} hex={statusColourHex(bg)} presets={backgrounds} onPreset={onBg} onMix={onBg} light={light} label={title} />
+        <ColourPicker hex={statusColourHex(bg)} onMix={onBg} light={light} />
       )}
     </ColourPanel>
   );
@@ -713,20 +698,10 @@ export function StatusLinkCard({ preview, light = false, onRemove, href = false 
   );
 }
 
-// The bars stepping aside while something is arranged on the card, and coming back: each control lifts away in turn and
-// settles back on a spring, the top bar's going up and the foot's going down, rather than the whole bar blinking out.
-const BARS = {
-  shown: { transition: { staggerChildren: 0.04, delayChildren: 0.03 } },
-  gone: { transition: { staggerChildren: 0.025, staggerDirection: -1 } },
-};
-const TOP_ITEM = {
-  shown: { opacity: 1, y: 0, scale: 1, transition: spring },
-  gone: { opacity: 0, y: -14, scale: 0.86, transition: { duration: 0.18, ease: EASE } },
-};
-const FOOT_ITEM = {
-  shown: { opacity: 1, y: 0, scale: 1, transition: spring },
-  gone: { opacity: 0, y: 18, scale: 0.94, transition: { duration: 0.18, ease: EASE } },
-};
+// The bars stepping aside while something is arranged on the card, and coming back: the top bar slides up off the card and the
+// foot slides down off it, whole, on one smooth curve, and back the same way. Nothing fades, shrinks or changes colour on the
+// way (a fade would change how their glass looks part way through).
+const SLIDE = { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const };
 
 // ----- Text -----
 
@@ -1195,7 +1170,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         className="pointer-events-none absolute inset-x-0 top-0 z-[10] h-[92px]"
         initial={false}
         animate={{ opacity: arranging ? 0 : 1 }}
-        transition={{ duration: 0.28, ease: EASE }}
+        transition={SLIDE}
         style={{ background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 50%, transparent), transparent)` }}
         data-edge="top"
       />
@@ -1204,7 +1179,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-[168px]"
         initial={false}
         animate={{ opacity: footGone ? 0 : 1 }}
-        transition={{ duration: 0.28, ease: EASE }}
+        transition={SLIDE}
         style={{ background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 62%, transparent) 0%, color-mix(in oklab, ${edges.bottom} 45%, transparent) 38%, transparent 100%)` }}
         data-edge="bottom"
       >
@@ -1215,44 +1190,38 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
       </motion.div>
       <motion.div
         initial={false}
-        animate={arranging ? "gone" : "shown"}
-        variants={BARS}
+        animate={{ y: arranging ? "-130%" : "0%" }}
+        transition={SLIDE}
         inert={arranging || undefined}
         className={cn("relative z-20 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2", ink, arranging && "pointer-events-none")}
       >
-        <motion.span variants={TOP_ITEM} className="flex">
-          <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
-            <X size={20} />
-          </StageButton>
-        </motion.span>
+        <StageButton label={t("status.compose.close")} onClick={onClose} light={light}>
+          <X size={20} />
+        </StageButton>
         <span className="min-w-0 flex-1" />
         <div role="toolbar" aria-label={t("status.compose.tools")} className="flex items-center gap-2">
-          <motion.span variants={TOP_ITEM} className="flex">
-            <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
-              <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
-                Aa
-              </span>
-            </StageButton>
-          </motion.span>
-          <motion.span variants={TOP_ITEM} className="flex" data-colour-toggle>
+          <StageButton label={t("status.compose.font", { name: t(`status.font.${face}`) })} onClick={nextFont} light={light}>
+            <span aria-hidden className="text-[17px] leading-none" style={{ fontFamily: statusTextStyle("Aa", face).fontFamily, fontWeight: statusTextStyle("Aa", face).fontWeight, fontStretch: statusTextStyle("Aa", face).fontStretch }}>
+              Aa
+            </span>
+          </StageButton>
+          <span className="contents" data-colour-toggle>
             <StageButton label={t("status.compose.backgrounds")} pressed={colourOpen} onClick={() => setColourOpen((v) => !v)} light={light}>
               <ColourButtonFace colour={statusColourHex(bg)} all={STATUS_COLOUR_HEXES} light={light} />
             </StageButton>
-          </motion.span>
-          <motion.span variants={TOP_ITEM} className="flex">
-            <StageButton
-              label={t("thread.emoji.stickers")}
-              pressed={trayOpen}
-              onClick={() => {
-                setPicked(null);
-                setColourOpen(false);
-                setTrayOpen(true);
-              }}
-              light={light}
-            >
-              <Sticker size={20} strokeWidth={1.8} />
-            </StageButton>
-          </motion.span>
+          </span>
+          <StageButton
+            label={t("thread.emoji.stickers")}
+            pressed={trayOpen}
+            onClick={() => {
+              setPicked(null);
+              setColourOpen(false);
+              setTrayOpen(true);
+            }}
+            light={light}
+          >
+            <Sticker size={20} strokeWidth={1.8} />
+          </StageButton>
         </div>
       </motion.div>
       <StatusColours open={colourOpen} onClose={() => setColourOpen(false)} bg={bg} onBg={setBg} ink={wordsInk} onInk={setWordsInk} light={light} />
@@ -1306,18 +1275,16 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
 
       <motion.div
         initial={false}
-        animate={footGone ? "gone" : "shown"}
-        variants={BARS}
+        animate={{ y: footGone ? "125%" : "0%" }}
+        transition={SLIDE}
         inert={footGone || undefined}
         className={cn("relative z-[11] flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, footGone && "pointer-events-none")}
       >
-        <motion.div variants={FOOT_ITEM} className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
-        </motion.div>
-        <motion.div variants={FOOT_ITEM}>
-          <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
-        </motion.div>
+        </div>
+        <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
       </motion.div>
 
       <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />

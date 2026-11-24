@@ -126,10 +126,13 @@ try {
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).click();
   await A.getByLabel("Update text", { exact: true }).fill(TEXT);
-  // The colour button opens the picker beside the tools, with the ready colours over its square.
+  // The colour button opens the colour panel; Ada turns the colour round to a red of her own.
   await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
-  await A.getByRole("radio", { name: "Background Blue", exact: true }).click();
+  await A.getByRole("slider", { name: "Colour", exact: true }).focus();
+  await A.keyboard.press("Home");
   await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
+  await A.waitForTimeout(400);
+  const adaColour = await A.locator("[data-colour-toggle] span > span").first().evaluate((el) => getComputedStyle(el).backgroundColor);
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Add to my updates" }).click();
@@ -153,10 +156,10 @@ try {
   // 3. Ben opens Ada's card: the text first, then the video, which plays with a tap and mutes.
   await adaTile(B).click();
   await check(viewer(B).getByText(TEXT, { exact: true }).waitFor({ timeout: T }), "the viewer opens on Ada's first unseen update, the text");
-  // Ada picked Blue (#1d68d6): the update is drawn on it, a flat bold colour with the gentlest wash.
+  // Ada made her own colour: the update is drawn on it, a flat bold colour with the gentlest wash.
   await check(
-    B.waitForFunction(() => [...document.querySelectorAll("[role=dialog] *")].some((el) => getComputedStyle(el).backgroundImage.includes("rgb(29, 104, 214)")), null, { timeout: T }),
-    "the text update shows on the Blue Ada picked",
+    B.waitForFunction((rgb) => [...document.querySelectorAll("[role=dialog] *")].some((el) => getComputedStyle(el).backgroundImage.includes(rgb)), adaColour, { timeout: T }),
+    "the text update shows on the colour Ada made",
   );
   await B.getByRole("button", { name: "Next update" }).click();
   await B.getByRole("button", { name: "Play video" }).waitFor({ timeout: T });
@@ -339,13 +342,12 @@ try {
     (async () => {
       await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
       await colours.waitFor({ timeout: T });
-      const names = await colours.locator("button[aria-label]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
-      const want = ["Teal", "Green", "Blue", "Indigo", "Violet", "Magenta", "Rose", "Coral", "Orange", "Amber", "Slate", "Midnight", "Cream"].map((n) => `Background ${n}`);
-      if (names.join() !== want.join()) throw new Error(names.join());
-      const first = await colours.locator('[aria-checked="true"]').getAttribute("aria-label");
-      if (first !== "Background Teal") throw new Error(`starts on ${first}`);
+      const sliders = await colours.getByRole("slider").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+      if (sliders.join() !== "Colour,Darkness") throw new Error(sliders.join());
+      const hue = Number(await colours.getByRole("slider", { name: "Colour" }).getAttribute("aria-valuenow"));
+      if (hue < 45 || hue > 52) throw new Error(`starts at ${hue}`);
     })(),
-    "a text update offers twelve bold colours and a light one, starting on Teal",
+    "a text update's colour is made on two sliders, Colour and Darkness, starting from Teal",
   );
   await check(
     (async () => {
@@ -355,12 +357,13 @@ try {
     })(),
     "on a 390-pixel phone the colour picker stays inside the screen",
   );
-  await B.getByRole("radio", { name: "Background Cream", exact: true }).click();
+  await colours.getByRole("slider", { name: "Darkness" }).focus();
+  await B.keyboard.press("Home");
   await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await B.getByLabel("Update text", { exact: true }).fill("Chai at four?");
   await check(
     B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Update text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
-    "Cream, the light colour, takes dark words",
+    "a colour made light takes dark words",
   );
   await B.waitForTimeout(500);
   await B.screenshot({ path: path.join(OUT, "12b-ben-cream-composer.png") });
