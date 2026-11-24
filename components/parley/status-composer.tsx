@@ -1186,35 +1186,33 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
     <Stage label={t("status.newUpdate")} background={statusBackground(bg)} onClose={onClose} stageRef={stageRef}>
       {/* The bar: close at the start; at the end the three things that change how the update looks — the face, the colour,
           and stickers — side by side, as an iPhone keeps them. */}
-      {/* Where something put on the card goes under the bars, it softens: blurred more the nearer the edge, and tinted with
-          the card's own colour, as anything passing under an iPhone's bars is. On the bare card it shows nothing. It goes with
-          the bars while something is arranged. */}
+      {/* Where something put on the card goes under the bars, the card's own colour deepens softly behind them, so the bars
+          read clearly over it without hiding it; only the last strip at the foot, where the kinds of update are written with
+          nothing behind them, is frosted too. Words moved to the top stay sharp. On the bare card it shows nothing. It goes
+          with the bars while something is arranged. */}
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-[10] h-[118px] backdrop-blur-[10px]"
+        className="pointer-events-none absolute inset-x-0 top-0 z-[10] h-[92px]"
         initial={false}
         animate={{ opacity: arranging ? 0 : 1 }}
         transition={{ duration: 0.28, ease: EASE }}
-        style={{
-          background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 70%, transparent), transparent)`,
-          maskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to bottom, #000 0%, #000 40%, transparent 100%)",
-        }}
+        style={{ background: `linear-gradient(to bottom, color-mix(in oklab, ${edges.top} 50%, transparent), transparent)` }}
         data-edge="top"
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-[178px] backdrop-blur-[10px]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[10] h-[168px]"
         initial={false}
         animate={{ opacity: footGone ? 0 : 1 }}
         transition={{ duration: 0.28, ease: EASE }}
-        style={{
-          background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 70%, transparent), transparent)`,
-          maskImage: "linear-gradient(to top, #000 0%, #000 45%, transparent 100%)",
-          WebkitMaskImage: "linear-gradient(to top, #000 0%, #000 45%, transparent 100%)",
-        }}
+        style={{ background: `linear-gradient(to top, color-mix(in oklab, ${edges.bottom} 62%, transparent) 0%, color-mix(in oklab, ${edges.bottom} 45%, transparent) 38%, transparent 100%)` }}
         data-edge="bottom"
-      />
+      >
+        <span
+          className="absolute inset-x-0 bottom-0 h-[78px] backdrop-blur-[6px]"
+          style={{ maskImage: "linear-gradient(to top, #000 40%, transparent)", WebkitMaskImage: "linear-gradient(to top, #000 40%, transparent)" }}
+        />
+      </motion.div>
       <motion.div
         initial={false}
         animate={arranging ? "gone" : "shown"}
