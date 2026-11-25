@@ -14,7 +14,7 @@ import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, 
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { STATUS_TEXT_INSET, textBox, useFontsTick, useSize } from "./status-composer";
-import { PlacedView } from "./status-place";
+import { EmojiArt, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
 import { describeStatus } from "./status-strip";
 import { ArchiveSetting } from "./status-privacy";
 import { useI18n } from "./i18n";
@@ -309,6 +309,7 @@ function ArchiveViewer({
             transition={spring}
           >
             <ArchivedBody update={u} />
+            <ArchivedDecor update={u} />
           </motion.div>
         </AnimatePresence>
         {u.kind !== "text" && u.kind !== "voice" && (
@@ -409,6 +410,38 @@ function ArchivedBody({ update: u }: { update: ArchivedUpdate }) {
     return <video src={fileUrl(u.file)} poster={fileUrl(u.poster)} controls playsInline autoPlay muted loop aria-label={u.meta.caption || t("status.tile.video")} className="absolute inset-0 size-full object-contain" data-archive-video />;
   }
   return <VoicePlayer update={u} />;
+}
+
+// The emoji, name tags and words put on it, where they were put: on a text update's card, or on a clip where the clip shows.
+function ArchivedDecor({ update: u }: { update: ArchivedUpdate }) {
+  const { state } = useApp();
+  const ref = useRef<HTMLDivElement>(null);
+  const card = useSize(ref);
+  const decor = u.kind === "text" || u.kind === "video" ? cleanDecor(u.meta?.decor) : [];
+  if (!decor.length) return null;
+  const w = u.meta?.w;
+  const h = u.meta?.h;
+  const k = u.kind === "video" && w && h && card.w && card.h ? Math.min(card.w / w, card.h / h) : 0;
+  const box = k ? { left: (card.w - w! * k) / 2, top: (card.h - h! * k) / 2, w: w! * k, h: h! * k } : { left: 0, top: 0, w: card.w, h: card.h };
+  return (
+    <div ref={ref} aria-hidden className="pointer-events-none absolute inset-0">
+      {card.w > 0 && (
+        <div className="absolute" style={{ left: box.left, top: box.top, width: box.w, height: box.h }}>
+          {decor.map((d, i) => (
+            <PlacedView key={i} place={d} cardW={box.w} cardH={box.h}>
+              {d.kind === "emoji" ? (
+                <EmojiArt e={d.e} />
+              ) : d.kind === "text" ? (
+                <TextArt text={d.text} color={d.color} look={d.look} font={d.font} size={d.size} wrap={d.wrap} />
+              ) : (
+                <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />
+              )}
+            </PlacedView>
+          ))}
+        </div>
+      )}
+    </div>
+  );
 }
 
 // A text update's words as it was seen: fitted and broken as on the card it was made on (status-composer.tsx, textBox), grown
