@@ -1146,4 +1146,5 @@ export const ga: Translation<typeof en> = {
   "recovery.about": "Má dhéanann tú dearmad ar do phasfhocal agus má chailleann tú do ghléasanna, ligfidh an cód seo isteach arís thú. Stopann cód nua an seancheann.",
   "security.on": "Ar siúl",
   "security.off": "As",
+  "import.drop": "Scaoil easpórtáil comhrá anseo",
 };

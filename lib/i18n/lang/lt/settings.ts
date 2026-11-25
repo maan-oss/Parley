@@ -1125,4 +1125,5 @@ export const lt: Translation<typeof en> = {
   "recovery.about": "Jei pamiršite slaptažodį ir prarasite įrenginius, šis kodas leis vėl prisijungti. Naujas kodas panaikina senąjį.",
   "security.on": "Įjungta",
   "security.off": "Išjungta",
+  "import.drop": "Numeskite pokalbio eksportą čia",
 };

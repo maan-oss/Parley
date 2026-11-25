@@ -1104,4 +1104,5 @@ export const lv: Translation<typeof en> = {
   "recovery.about": "Ja aizmirstat paroli un pazaudējat ierīces, šis kods ļauj atgriezties. Jauns kods padara veco nederīgu.",
   "security.on": "Ieslēgts",
   "security.off": "Izslēgts",
+  "import.drop": "Nometiet šeit tērzēšanas eksportu",
 };

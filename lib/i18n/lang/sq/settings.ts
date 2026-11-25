@@ -1083,4 +1083,5 @@ export const sq: Translation<typeof en> = {
   "recovery.about": "Nëse harron fjalëkalimin dhe humb pajisjet, ky kod të kthen brenda. Një kod i ri e shfuqizon të vjetrin.",
   "security.on": "Aktiv",
   "security.off": "Joaktiv",
+  "import.drop": "Lësho këtu një eksport bisede",
 };

@@ -1153,4 +1153,5 @@ export const ar: Translation<typeof en> = {
   "recovery.about": "إذا نسيت كلمة المرور وفقدت أجهزتك، يعيدك هذا الرمز إلى حسابك. الرمز الجديد يُبطل القديم.",
   "security.on": "تشغيل",
   "security.off": "إيقاف",
+  "import.drop": "أفلت ملف تصدير الدردشة هنا",
 };

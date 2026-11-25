@@ -67,6 +67,8 @@ const IMPORT_PATH = /^\/imports\/([^/]+)/;
 const IMPORTS_AREA = /^\/imports(?:\/|$)/;
 const ImportsList = dynamic(() => import("./imports").then((m) => m.ImportsScreen));
 const ImportedChat = dynamic(() => import("./imports").then((m) => m.ImportedChatFromAddress));
+// Beside the imported chats with none open: where to drop an export, and how to get one.
+const ImportGuide = dynamic(() => import("./imports").then((m) => m.ImportGuidePane));
 // The Parley browser for a link (link-browser.tsx), fetched when a link first opens in it (its bookkeeping, usePagePane, is in
 // page-pane.ts).
 const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBrowser), { ssr: false });
@@ -351,7 +353,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         {paneChat ? (
           <ChatPane chatId={decodeURIComponent(paneChat)} info={onInfo} split={split} still={reduce} covered={showingPage} />
         ) : drawer && !importOpen ? (
-          <DesktopEmpty />
+          IMPORTS_AREA.test(pathname) ? <ImportGuide /> : <DesktopEmpty />
         ) : importOpen ? (
           <ImportedChat />
         ) : (

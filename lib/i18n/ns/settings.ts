@@ -111,6 +111,7 @@ export const en = {
   "import.remove.text": "It's removed from this device and from your other devices. Your export file isn't changed.",
   "import.remove.confirm": "Remove",
   "import.how.title": "How to export",
+  "import.drop": "Drop a chat export here",
   "import.how.whatsapp": "In WhatsApp, open the chat and choose Export chat. Pick Include media to bring in photos and voice notes, then save the file.",
   "import.how.telegram": "In Telegram Desktop, choose Export chat history and pick JSON. Then choose that file here.",
   "privacy.messagesQuestion": "Who can message you",

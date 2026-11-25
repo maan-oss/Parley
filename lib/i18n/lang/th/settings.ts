@@ -1083,4 +1083,5 @@ export const th: Translation<typeof en> = {
   "recovery.about": "หากคุณลืมรหัสผ่านและอุปกรณ์หาย รหัสนี้จะพาคุณกลับเข้ามาได้ รหัสใหม่จะทำให้รหัสเก่าใช้ไม่ได้",
   "security.on": "เปิด",
   "security.off": "ปิด",
+  "import.drop": "วางไฟล์ส่งออกแชทที่นี่",
 };

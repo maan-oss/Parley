@@ -1083,4 +1083,5 @@ export const zu: Translation<typeof en> = {
   "recovery.about": "Uma ukhohlwa iphasiwedi futhi ulahlekelwa amadivayisi akho, le khodi ikubuyisela ngaphakathi. Ikhodi entsha imisa endala.",
   "security.on": "Kuvuliwe",
   "security.off": "Kuvaliwe",
+  "import.drop": "Yehlisa lapha ingxoxo ekhishwe",
 };

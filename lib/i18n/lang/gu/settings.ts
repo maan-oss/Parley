@@ -1084,4 +1084,5 @@ export const gu: Translation<typeof en> = {
   "recovery.about": "પાસવર્ડ ભૂલી જાઓ અને ડિવાઇસ ખોવાઈ જાય, તો આ કોડ તમને પાછા અંદર લાવે છે. નવો કોડ જૂનો કોડ બંધ કરી દે છે.",
   "security.on": "ચાલુ",
   "security.off": "બંધ",
+  "import.drop": "ચૅટ એક્સપોર્ટ અહીં મૂકો",
 };

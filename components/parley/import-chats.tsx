@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
-import { CircleAlert, Check } from "lucide-react";
+import { CircleAlert, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { planFile, saveImport, type ImportPlan, type SaveResult } from "@/lib/import/plan";
 import { syncVault } from "@/lib/import/vault";
@@ -19,7 +19,7 @@ import { useI18n, useT } from "./i18n";
 
 // Files a person can pick: a .zip from WhatsApp, Telegram, Messenger or Instagram (with its chats and media), a bare .txt or
 // .json, or an iMessage database (chat.db or sms.db, also in a .zip with its Attachments folder).
-const IMPORT_ACCEPT = ".zip,.txt,.json,.db,.sqlite,.sqlite3,application/zip,text/plain,application/json,application/x-sqlite3";
+export const IMPORT_ACCEPT = ".zip,.txt,.json,.db,.sqlite,.sqlite3,application/zip,text/plain,application/json,application/x-sqlite3";
 
 import type { ImportSource } from "@/lib/import/store";
 
@@ -107,7 +107,7 @@ export function useChatImport() {
 export type ChatImport = ReturnType<typeof useChatImport>;
 
 // Each source's tile: the app's own colour behind its logo (source-marks.tsx).
-const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
+export const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
   whatsapp: { name: "WhatsApp", tile: "bg-[linear-gradient(160deg,#2fd46f,#12824a)]" },
   telegram: { name: "Telegram", tile: "bg-[linear-gradient(160deg,#4fc3f2,#1b74b6)]" },
   messenger: { name: "Messenger", tile: "bg-[linear-gradient(160deg,#4fa8ff,#7a3cff)]" },
@@ -116,7 +116,7 @@ const SOURCES: Record<ImportSource, { name: string; tile: string }> = {
 };
 
 // A source's mark: its logo in its tile. It enters with a small turn and settles, and grows a touch when the tile is pressed.
-function SourceMark({ source, size = "md", pulse = false }: { source: ImportSource; size?: "md" | "lg"; pulse?: boolean }) {
+export function SourceMark({ source, size = "md", pulse = false }: { source: ImportSource; size?: "md" | "lg" | "sm"; pulse?: boolean }) {
   const reduce = useReduceMotion();
   const s = SOURCES[source];
   return (
@@ -133,7 +133,7 @@ function SourceMark({ source, size = "md", pulse = false }: { source: ImportSour
         initial={reduce ? false : { transform: "scale(0.5) rotate(-10deg)" }}
         animate={{ transform: "scale(1) rotate(0deg)" }}
         transition={reduce ? { duration: 0 } : popSpring}
-        className={cn("relative grid place-items-center rounded-[20px] text-white shadow-[0_14px_26px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]", s.tile, size === "lg" ? "size-20" : "size-14")}
+        className={cn("relative grid place-items-center text-white shadow-[0_14px_26px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_rgb(255_255_255/0.35)]", s.tile, size === "lg" ? "size-20 rounded-[20px]" : size === "sm" ? "size-9 rounded-[11px]" : "size-14 rounded-[20px]")}
       >
         <SourceGlyph source={source} className={size === "lg" ? "size-[46%]" : "size-[50%]"} />
       </motion.span>
@@ -203,7 +203,6 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                         initial={reduce ? false : { opacity: 0, y: 14, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         transition={reduce ? { duration: 0 } : { ...spring, delay: 0.08 + i * 0.07 }}
-                        whileHover={reduce ? undefined : { y: -3 }}
                         whileTap={reduce ? undefined : { scale: 0.97 }}
                         aria-label={`${SOURCES[which].name}. ${t(`settings.import.source.${which}`)}`}
                         className={cn("glass flex h-full w-full items-center gap-4 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]", !spans(i) && "@[24rem]/imp:flex-col @[24rem]/imp:items-start @[24rem]/imp:gap-3")}
@@ -217,16 +216,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                     </li>
                   ))}
                 </ul>
-                <details className="mt-4">
-                  <summary className="cursor-pointer list-none text-[13px] font-medium text-muted-foreground hover:text-foreground">{t("settings.import.how.title")}</summary>
-                  <ul role="list" className="glass mt-3 divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.whatsapp")}</li>
-                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.telegram")}</li>
-                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.messenger")}</li>
-                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.instagram")}</li>
-                    <li className="px-4 py-3 text-[13.5px] leading-relaxed">{t("settings.import.how.imessage")}</li>
-                  </ul>
-                </details>
+                <HowToExport />
                 {problem && <ProblemLine text={t(problem === "notExport" ? "settings.import.error.notExport" : "settings.import.error.read")} />}
               </>
             )}
@@ -304,5 +294,46 @@ function ProblemLine({ text }: { text: string }) {
       <CircleAlert size={14} className="mt-[2px] shrink-0" aria-hidden />
       {text}
     </p>
+  );
+}
+
+// How to get each app's export, under a line that opens it in place: each app's steps beside its mark.
+export function HowToExport({ open: always = false }: { open?: boolean }) {
+  const t = useT();
+  const [open, setOpen] = useState(always);
+  const reduce = useReduceMotion();
+  const steps: ImportSource[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
+  const list = (
+    <ul role="list" className="glass inset-rows overflow-hidden rounded-[22px]">
+      {steps.map((which) => (
+        <li key={which} className="flex gap-3.5 px-4 py-3.5">
+          <span data-row-avatar className="contents">
+            <SourceMark source={which} size="sm" />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[14.5px] font-semibold">{SOURCES[which].name}</span>
+            <span className="mt-0.5 block text-[13.5px] leading-relaxed text-muted-foreground">{t(`settings.import.how.${which}`)}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+  if (always) return list;
+  return (
+    <div className="mt-4">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="-mx-1 flex items-center gap-1 rounded-full px-1 py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+        {t("settings.import.how.title")}
+        <motion.span initial={false} animate={{ rotate: open ? 180 : 0 }} transition={reduce ? { duration: 0 } : spring} className="inline-flex">
+          <ChevronDown size={15} strokeWidth={2} aria-hidden />
+        </motion.span>
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div key="how" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={reduce ? { duration: 0 } : spring} className="overflow-hidden">
+            <div className="pt-3">{list}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

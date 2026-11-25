@@ -1083,4 +1083,5 @@ export const id: Translation<typeof en> = {
   "recovery.about": "Jika kamu lupa kata sandi dan kehilangan perangkat, kode ini membuatmu bisa masuk lagi. Kode baru membuat kode lama tidak berlaku.",
   "security.on": "Aktif",
   "security.off": "Mati",
+  "import.drop": "Lepas ekspor chat di sini",
 };

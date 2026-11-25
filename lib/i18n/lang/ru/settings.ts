@@ -1133,4 +1133,5 @@ export const ru: Translation<typeof en> = {
   "recovery.about": "Если вы забудете пароль и потеряете устройства, этот код вернёт вам доступ. Новый код отменяет старый.",
   "security.on": "Вкл.",
   "security.off": "Выкл.",
+  "import.drop": "Перетащите сюда экспорт чата",
 };

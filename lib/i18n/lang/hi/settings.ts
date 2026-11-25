@@ -1083,4 +1083,5 @@ export const hi: Translation<typeof en> = {
   "recovery.about": "अगर आप पासवर्ड भूल जाएँ और डिवाइस खो दें, तो यह कोड आपको वापस अंदर लाता है। नया कोड पुराने को बंद कर देता है।",
   "security.on": "चालू",
   "security.off": "बंद",
+  "import.drop": "चैट एक्सपोर्ट यहाँ छोड़ें",
 };

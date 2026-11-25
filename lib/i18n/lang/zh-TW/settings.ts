@@ -1083,4 +1083,5 @@ export const zhTW: Translation<typeof en> = {
   "recovery.about": "如果你忘記密碼又遺失了裝置，這組代碼可以讓你重新登入。產生新代碼後，舊代碼就會失效。",
   "security.on": "開啟",
   "security.off": "關閉",
+  "import.drop": "將聊天匯出檔案拖曳到這裡",
 };

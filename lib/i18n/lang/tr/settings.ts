@@ -1083,4 +1083,5 @@ export const tr: Translation<typeof en> = {
   "recovery.about": "Şifrenizi unutur ve cihazlarınızı kaybederseniz bu kod sizi tekrar içeri alır. Yeni kod eskisini geçersiz kılar.",
   "security.on": "Açık",
   "security.off": "Kapalı",
+  "import.drop": "Sohbet dışa aktarımını buraya bırakın",
 };

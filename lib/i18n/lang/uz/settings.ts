@@ -1083,4 +1083,5 @@ export const uz: Translation<typeof en> = {
   "recovery.about": "Parolni unutib, qurilmalaringizni yo‘qotsangiz, bu kod sizni qaytadan kiritadi. Yangi kod eskisini bekor qiladi.",
   "security.on": "Yoqilgan",
   "security.off": "O‘chiq",
+  "import.drop": "Chat eksportini shu yerga tashlang",
 };

@@ -1083,4 +1083,5 @@ export const da: Translation<typeof en> = {
   "recovery.about": "Hvis du glemmer din adgangskode og mister dine enheder, får denne kode dig ind igen. En ny kode får den gamle til at holde op med at virke.",
   "security.on": "Til",
   "security.off": "Fra",
+  "import.drop": "Slip en chateksport her",
 };

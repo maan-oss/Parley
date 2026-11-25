@@ -1083,4 +1083,5 @@ export const rw: Translation<typeof en> = {
   "recovery.about": "Niwibagirwa ijambobanga ugatakaza ibikoresho, iyi kode igusubiza muri konti. Kode nshya ihagarika iya kera.",
   "security.on": "Biri gukora",
   "security.off": "Byazimye",
+  "import.drop": "Shyira hano ikiganiro cyoherejwe",
 };

@@ -1083,4 +1083,5 @@ export const ps: Translation<typeof en> = {
   "recovery.about": "که پټنوم مو هېر شي او وسیلې مو ورکې شي، دا کوډ تاسو بېرته دننه کوي. نوی کوډ زوړ باطلوي.",
   "security.on": "پرانیستی",
   "security.off": "بند",
+  "import.drop": "د چټ صادر شوې فایل دلته پرېږدئ",
 };

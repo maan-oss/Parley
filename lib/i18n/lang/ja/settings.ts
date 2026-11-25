@@ -1083,4 +1083,5 @@ export const ja: Translation<typeof en> = {
   "recovery.about": "パスワードを忘れてデバイスもなくしたとき、このコードでアカウントに戻れます。新しいコードを作ると古いコードは使えなくなります。",
   "security.on": "オン",
   "security.off": "オフ",
+  "import.drop": "チャットのエクスポートをここにドロップ",
 };

@@ -1125,4 +1125,5 @@ export const sk: Translation<typeof en> = {
   "recovery.about": "Ak zabudnete heslo a prídete o zariadenia, tento kód vás vráti do účtu. Nový kód zruší starý.",
   "security.on": "Zapnuté",
   "security.off": "Vypnuté",
+  "import.drop": "Sem presuňte export chatu",
 };

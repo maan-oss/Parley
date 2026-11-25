@@ -1083,4 +1083,5 @@ export const vi: Translation<typeof en> = {
   "recovery.about": "Nếu bạn quên mật khẩu và mất thiết bị, mã này giúp bạn vào lại. Mã mới sẽ làm mã cũ hết hiệu lực.",
   "security.on": "Bật",
   "security.off": "Tắt",
+  "import.drop": "Thả tệp xuất cuộc trò chuyện vào đây",
 };

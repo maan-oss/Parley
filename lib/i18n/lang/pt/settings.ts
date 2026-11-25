@@ -1095,4 +1095,5 @@ export const pt: Translation<typeof en> = {
   "recovery.about": "Se você esquecer a senha e perder seus aparelhos, este código faz você voltar. Um código novo invalida o antigo.",
   "security.on": "Ativado",
   "security.off": "Desativado",
+  "import.drop": "Solte aqui uma exportação de conversa",
 };

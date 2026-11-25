@@ -1083,4 +1083,5 @@ export const mr: Translation<typeof en> = {
   "recovery.about": "पासवर्ड विसरलात आणि डिव्हाइस हरवली, तर हा कोड तुम्हाला पुन्हा आत आणतो. नवीन कोड जुना कोड बंद करतो.",
   "security.on": "चालू",
   "security.off": "बंद",
+  "import.drop": "चॅट एक्सपोर्ट इथे सोडा",
 };

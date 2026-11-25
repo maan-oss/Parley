@@ -1114,4 +1114,5 @@ export const hr: Translation<typeof en> = {
   "recovery.about": "Ako zaboravite lozinku i izgubite uređaje, ovaj vas kôd vraća unutra. Novi kôd poništava stari.",
   "security.on": "Uključeno",
   "security.off": "Isključeno",
+  "import.drop": "Ispustite ovdje izvoz razgovora",
 };

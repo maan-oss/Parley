@@ -1083,4 +1083,5 @@ export const et: Translation<typeof en> = {
   "recovery.about": "Kui unustad parooli ja kaotad seadmed, laseb see kood sul uuesti sisse. Uus kood muudab vana kehtetuks.",
   "security.on": "Sees",
   "security.off": "Väljas",
+  "import.drop": "Lohista vestluse eksport siia",
 };

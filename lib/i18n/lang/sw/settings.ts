@@ -1083,4 +1083,5 @@ export const sw: Translation<typeof en> = {
   "recovery.about": "Ukisahau nenosiri na kupoteza vifaa vyako, msimbo huu utakurudisha ndani. Msimbo mpya hufanya wa zamani usifanye kazi.",
   "security.on": "Imewashwa",
   "security.off": "Imezimwa",
+  "import.drop": "Dondosha hapa faili ya mazungumzo uliyohamisha",
 };

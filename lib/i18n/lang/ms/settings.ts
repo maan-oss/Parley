@@ -1083,4 +1083,5 @@ export const ms: Translation<typeof en> = {
   "recovery.about": "Jika anda terlupa kata laluan dan kehilangan peranti, kod ini membawa anda masuk semula. Kod baharu menjadikan kod lama tidak sah.",
   "security.on": "Hidup",
   "security.off": "Mati",
+  "import.drop": "Lepaskan eksport sembang di sini",
 };

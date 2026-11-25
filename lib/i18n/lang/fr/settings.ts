@@ -1096,4 +1096,5 @@ export const fr: Translation<typeof en> = {
   "recovery.about": "Si vous oubliez votre mot de passe et perdez vos appareils, ce code vous permet de revenir. Un nouveau code rend l’ancien inutilisable.",
   "security.on": "Activé",
   "security.off": "Désactivé",
+  "import.drop": "Déposez ici un export de discussion",
 };

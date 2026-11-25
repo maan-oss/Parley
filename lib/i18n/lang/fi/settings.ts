@@ -1083,4 +1083,5 @@ export const fi: Translation<typeof en> = {
   "recovery.about": "Jos unohdat salasanasi ja menetät laitteesi, tällä koodilla pääset takaisin. Uusi koodi lopettaa vanhan toiminnan.",
   "security.on": "Päällä",
   "security.off": "Pois",
+  "import.drop": "Pudota keskustelun vienti tähän",
 };

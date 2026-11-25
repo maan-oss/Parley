@@ -1083,4 +1083,5 @@ export const ko: Translation<typeof en> = {
   "recovery.about": "비밀번호를 잊고 기기도 잃어버렸을 때 이 코드로 다시 들어올 수 있습니다. 새 코드를 만들면 이전 코드는 쓸 수 없게 됩니다.",
   "security.on": "켜짐",
   "security.off": "꺼짐",
+  "import.drop": "채팅 내보내기 파일을 여기에 놓으세요",
 };

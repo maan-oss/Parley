@@ -1100,4 +1100,5 @@ export const ptPT: Translation<typeof en> = {
   "recovery.about": "Se esquecer a palavra-passe e perder os dispositivos, este código permite-lhe voltar a entrar. Um código novo anula o antigo.",
   "security.on": "Ativado",
   "security.off": "Desativado",
+  "import.drop": "Largue aqui uma exportação de conversa",
 };

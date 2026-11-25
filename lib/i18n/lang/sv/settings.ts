@@ -1083,4 +1083,5 @@ export const sv: Translation<typeof en> = {
   "recovery.about": "Om du glömmer lösenordet och förlorar dina enheter tar den här koden dig in igen. En ny kod gör att den gamla slutar fungera.",
   "security.on": "På",
   "security.off": "Av",
+  "import.drop": "Släpp en chattexport här",
 };

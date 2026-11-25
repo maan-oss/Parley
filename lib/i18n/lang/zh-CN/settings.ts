@@ -1083,4 +1083,5 @@ export const zhCN: Translation<typeof en> = {
   "recovery.about": "如果你忘记密码又丢失了设备，这个代码能让你重新登录。生成新代码后，旧代码将失效。",
   "security.on": "开启",
   "security.off": "关闭",
+  "import.drop": "将聊天导出文件拖到这里",
 };

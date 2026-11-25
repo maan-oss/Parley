@@ -1083,4 +1083,5 @@ export const de: Translation<typeof en> = {
   "recovery.about": "Wenn du dein Passwort vergisst und deine Geräte verlierst, bringt dich dieser Code wieder hinein. Ein neuer Code macht den alten ungültig.",
   "security.on": "An",
   "security.off": "Aus",
+  "import.drop": "Chat-Export hier ablegen",
 };

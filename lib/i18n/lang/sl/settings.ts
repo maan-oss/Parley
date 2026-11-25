@@ -1140,4 +1140,5 @@ export const sl: Translation<typeof en> = {
   "recovery.about": "Če pozabite geslo in izgubite naprave, vas ta koda spusti nazaj. Nova koda razveljavi staro.",
   "security.on": "Vklopljeno",
   "security.off": "Izklopljeno",
+  "import.drop": "Sem spustite izvoz klepeta",
 };

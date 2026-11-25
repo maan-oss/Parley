@@ -1083,4 +1083,5 @@ export const ha: Translation<typeof en> = {
   "recovery.about": "Idan ka manta kalmar sirri kuma ka rasa na'urorinka, wannan lambar za ta mayar da kai. Sabuwar lamba tana hana tsohuwar aiki.",
   "security.on": "A kunne",
   "security.off": "A kashe",
+  "import.drop": "Saki fitar hira a nan",
 };

@@ -1100,4 +1100,5 @@ export const he: Translation<typeof en> = {
   "recovery.about": "אם תשכחו את הסיסמה ותאבדו את המכשירים, הקוד הזה יחזיר אתכם פנימה. קוד חדש מבטל את הישן.",
   "security.on": "פועל",
   "security.off": "כבוי",
+  "import.drop": "שחררו כאן ייצוא של צ׳אט",
 };

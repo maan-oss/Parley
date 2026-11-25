@@ -12,14 +12,14 @@ import { openDirect } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
-import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, spring, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useApp } from "./provider";
 import { ContactSheet } from "./pickers";
 import { InviteSheet } from "./invite";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 import { ScrollPage } from "./shell";
-import { ImportPanel, useChatImport } from "./import-chats";
+import { HowToExport, IMPORT_ACCEPT, ImportPanel, SOURCES, SourceMark, useChatImport } from "./import-chats";
 import { ContactsFilePanel } from "./contacts-file";
 import { useI18n, useT } from "./i18n";
 import { goBack } from "./app-nav";
@@ -66,6 +66,89 @@ function lastOf(messages: StoredMessage[]): Last | null {
     if (text || m.kind === "media") return { from: m.from, text: text || m.media || "", media: m.kind === "media" && !text };
   }
   return null;
+}
+
+// A file dropped for import, from the pane beside the list to the list's import (ImportsScreen).
+const IMPORT_DROP = "parley:import-file";
+export function dropForImport(file: File) {
+  window.dispatchEvent(new CustomEvent(IMPORT_DROP, { detail: file }));
+}
+
+// Beside the imported chats on a computer, with none of them open: a place to drop an export (or choose one), and how to get
+// each app's, rather than an empty pane.
+export function ImportGuidePane() {
+  const t = useT();
+  const reduce = usePrefersReducedMotion();
+  const input = useRef<HTMLInputElement>(null);
+  const [over, setOver] = useState(false);
+  const depth = useRef(0);
+  const marks: ImportSource[] = ["whatsapp", "telegram", "messenger", "instagram", "imessage"];
+  return (
+    <div className="hidden min-h-0 flex-1 overflow-y-auto split:block">
+      <div className="mx-auto flex w-full max-w-[560px] flex-col gap-6 px-8 py-[8vh]">
+        <input
+          ref={input}
+          type="file"
+          accept={IMPORT_ACCEPT}
+          className="sr-only"
+          tabIndex={-1}
+          aria-hidden
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (file) dropForImport(file);
+          }}
+        />
+        <div
+          onDragEnter={(e) => {
+            if (!e.dataTransfer.types.includes("Files")) return;
+            depth.current += 1;
+            setOver(true);
+          }}
+          onDragOver={(e) => {
+            if (!e.dataTransfer.types.includes("Files")) return;
+            e.preventDefault();
+            e.dataTransfer.dropEffect = "copy";
+          }}
+          onDragLeave={() => {
+            depth.current = Math.max(0, depth.current - 1);
+            if (!depth.current) setOver(false);
+          }}
+          onDrop={(e) => {
+            e.preventDefault();
+            depth.current = 0;
+            setOver(false);
+            const file = e.dataTransfer.files?.[0];
+            if (file) dropForImport(file);
+          }}
+          className={cn(
+            "flex flex-col items-center rounded-[28px] px-8 py-10 text-center transition-[background-color,box-shadow,scale] duration-200 ease-out",
+            over ? "scale-[1.015] bg-foreground/[0.06] shadow-[inset_0_0_0_2px_color-mix(in_oklab,var(--foreground)_22%,transparent)]" : "bg-foreground/[0.03]",
+          )}
+        >
+          <div aria-hidden className="flex -space-x-3">
+            {marks.map((m, i) => (
+              <motion.span key={m} initial={reduce ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: over ? -6 : 0 }} transition={{ ...spring, delay: reduce ? 0 : i * 0.05 }} style={{ zIndex: marks.length - i }} className="rounded-[22px] ring-4 ring-background">
+                <SourceMark source={m} />
+              </motion.span>
+            ))}
+          </div>
+          <h2 className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">{t("settings.import.drop")}</h2>
+          <p className="mt-1.5 text-[14px] text-muted-foreground">{marks.map((m) => SOURCES[m].name).join(" · ")}</p>
+          <Button variant="glass" className="mt-5" onClick={() => input.current?.click()}>
+            <FileUp size={17} strokeWidth={1.9} aria-hidden />
+            {t("settings.import.choose")}
+          </Button>
+        </div>
+        <section aria-labelledby="import-how">
+          <h3 id="import-how" className="px-4 pb-2 text-[13px] font-semibold text-muted-foreground">
+            {t("settings.import.how.title")}
+          </h3>
+          <HowToExport open />
+        </section>
+      </div>
+    </div>
+  );
 }
 
 // The files a share brought (public/sw-core.js, takeShare), as files, taken out of the service worker's keeping.
@@ -134,9 +217,21 @@ export function ImportsScreen() {
   useEffect(() => {
     if (flow.phase === "done") dropShared();
   }, [flow.phase]);
+  // A contacts file shared or dropped here, for the contacts panel to read.
+  const [sharedBlob, setSharedBlob] = useState<Blob | null>(null);
+  // A file dropped on the pane beside the list (ImportGuidePane) or on the list itself comes in as one picked would.
+  useEffect(() => {
+    const take = (e: Event) => {
+      const file = (e as CustomEvent<File>).detail;
+      if (!(file instanceof File) || phaseRef.current === "saving") return;
+      if (/\.vcf$/i.test(file.name) || /vcard/i.test(file.type)) setSharedBlob(file);
+      else void pickRef.current(file);
+    };
+    window.addEventListener(IMPORT_DROP, take);
+    return () => window.removeEventListener(IMPORT_DROP, take);
+  }, []);
   // Files shared to Parley on a phone where it's on the Home Screen (the manifest's share_target, kept by the service worker
   // under /share-target): a chat comes straight in, a contacts file goes to the contacts panel. Taken once, then forgotten.
-  const [sharedBlob, setSharedBlob] = useState<Blob | null>(null);
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get("shared");
     if (!id || !/^[a-z0-9]{6,32}$/.test(id)) return;

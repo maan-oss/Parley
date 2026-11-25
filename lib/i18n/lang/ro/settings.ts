@@ -1108,4 +1108,5 @@ export const ro: Translation<typeof en> = {
   "recovery.about": "Dacă îți uiți parola și îți pierzi dispozitivele, acest cod te readuce în cont. Un cod nou îl anulează pe cel vechi.",
   "security.on": "Activat",
   "security.off": "Dezactivat",
+  "import.drop": "Plasează aici un export de chat",
 };

@@ -1083,4 +1083,5 @@ export const fil: Translation<typeof en> = {
   "recovery.about": "Kapag nakalimutan mo ang password at nawala ang mga device mo, ibabalik ka ng code na ito. Ang bagong code ay nagpapawalang-bisa sa luma.",
   "security.on": "Naka-on",
   "security.off": "Naka-off",
+  "import.drop": "I-drop dito ang na-export na chat",
 };

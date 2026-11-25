@@ -1083,4 +1083,5 @@ export const bn: Translation<typeof en> = {
   "recovery.about": "পাসওয়ার্ড ভুলে গেলে আর ডিভাইস হারালে এই কোড আপনাকে আবার ঢুকতে দেয়। নতুন কোড পুরোনোটিকে অকেজো করে।",
   "security.on": "চালু",
   "security.off": "বন্ধ",
+  "import.drop": "চ্যাট এক্সপোর্ট এখানে ছেড়ে দিন",
 };

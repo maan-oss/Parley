@@ -1083,4 +1083,5 @@ export const ur: Translation<typeof en> = {
   "recovery.about": "اگر آپ پاس ورڈ بھول جائیں اور آلات کھو دیں تو یہ کوڈ آپ کو واپس اندر لاتا ہے۔ نیا کوڈ پرانے کو ختم کر دیتا ہے۔",
   "security.on": "آن",
   "security.off": "بند",
+  "import.drop": "چیٹ ایکسپورٹ یہاں چھوڑیں",
 };

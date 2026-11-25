@@ -1133,4 +1133,5 @@ export const pl: Translation<typeof en> = {
   "recovery.about": "Jeśli zapomnisz hasła i stracisz urządzenia, ten kod pozwoli Ci wrócić. Nowy kod unieważnia stary.",
   "security.on": "Włączone",
   "security.off": "Wyłączone",
+  "import.drop": "Upuść tutaj eksport czatu",
 };

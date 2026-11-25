@@ -1083,4 +1083,5 @@ export const nl: Translation<typeof en> = {
   "recovery.about": "Als je je wachtwoord vergeet en je apparaten kwijt bent, kom je met deze code weer binnen. Een nieuwe code maakt de oude ongeldig.",
   "security.on": "Aan",
   "security.off": "Uit",
+  "import.drop": "Zet hier een chatexport neer",
 };

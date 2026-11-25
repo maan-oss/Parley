@@ -1095,4 +1095,5 @@ export const es: Translation<typeof en> = {
   "recovery.about": "Si olvidas tu contraseña y pierdes tus dispositivos, este código te permite volver a entrar. Un código nuevo anula el anterior.",
   "security.on": "Activado",
   "security.off": "Desactivado",
+  "import.drop": "Suelta aquí una exportación de chat",
 };

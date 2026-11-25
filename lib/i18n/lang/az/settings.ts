@@ -1083,4 +1083,5 @@ export const az: Translation<typeof en> = {
   "recovery.about": "Parolunuzu unudub cihazlarınızı itirsəniz, bu kod sizi geri qaytarır. Yeni kod köhnəsini etibarsız edir.",
   "security.on": "Aktiv",
   "security.off": "Söndürülüb",
+  "import.drop": "Söhbət ixracını bura atın",
 };

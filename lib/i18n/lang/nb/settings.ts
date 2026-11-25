@@ -1083,4 +1083,5 @@ export const nb: Translation<typeof en> = {
   "recovery.about": "Hvis du glemmer passordet og mister enhetene dine, slipper denne koden deg inn igjen. En ny kode gjør at den gamle slutter å virke.",
   "security.on": "På",
   "security.off": "Av",
+  "import.drop": "Slipp en chateksport her",
 };

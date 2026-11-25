@@ -1083,4 +1083,5 @@ export const hu: Translation<typeof en> = {
   "recovery.about": "Ha elfelejted a jelszavad és elveszíted az eszközeidet, ezzel a kóddal visszajutsz. Az új kód érvényteleníti a régit.",
   "security.on": "Be",
   "security.off": "Ki",
+  "import.drop": "Húzz ide egy csevegés-exportot",
 };

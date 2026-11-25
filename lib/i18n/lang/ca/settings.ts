@@ -1100,4 +1100,5 @@ export const ca: Translation<typeof en> = {
   "recovery.about": "Si oblides la contrasenya i perds els dispositius, aquest codi et torna a deixar entrar. Un codi nou deixa sense efecte l’antic.",
   "security.on": "Activat",
   "security.off": "Desactivat",
+  "import.drop": "Deixa aquí una exportació de xat",
 };

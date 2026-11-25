@@ -1083,4 +1083,5 @@ export const af: Translation<typeof en> = {
   "recovery.about": "As jy jou wagwoord vergeet en jou toestelle verloor, kry hierdie kode jou weer in. ’n Nuwe kode laat die ou een ophou werk.",
   "security.on": "Aan",
   "security.off": "Af",
+  "import.drop": "Los ’n geselsuitvoer hier",
 };

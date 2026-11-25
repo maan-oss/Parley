@@ -1108,4 +1108,5 @@ export const sr: Translation<typeof en> = {
   "recovery.about": "Ако заборавите лозинку и изгубите уређаје, овај кôд вас враћа унутра. Нови кôд поништава стари.",
   "security.on": "Uključeno",
   "security.off": "Isključeno",
+  "import.drop": "Превуците овде извоз ћаскања",
 };
