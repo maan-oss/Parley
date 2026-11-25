@@ -372,4 +372,9 @@ export const ta: Translation<typeof en> = {
   "permission.fixPhone": "முகவரிக்கு அருகிலுள்ள ஐகானைத் தட்டுங்கள், அல்லது உலாவி அமைப்புகளைத் திறந்து பிறகு தள அமைப்புகளுக்குச் சென்று, இந்தத் தளத்திற்கு அனுமதியுங்கள்.",
   "permission.mic": "மைக்ரோஃபோன்",
   "permission.camera": "கேமரா",
+  "editor.flip": "புரட்டு",
+  "editor.aspect.free": "இலவச வடிவம்",
+  "editor.aspect.square": "சதுரம்",
+  "editor.trimLong": "{max} வினாடிகள் வரை. பகிர வேண்டிய பகுதியைத் தேர்ந்தெடுக்க சட்டகத்தை நகர்த்துங்கள்.",
+  "editor.hdTooLong": "HD-யில் {seconds} வினாடிகள் வரை பொருந்தும்",
 };

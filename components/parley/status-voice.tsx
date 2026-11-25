@@ -12,7 +12,7 @@ import { spring } from "./ui";
 import { ColourButtonFace } from "./colour-popover";
 import { useVoiceRecorder, type VoiceNote } from "./voice-recorder";
 import { uploadBlob } from "./upload";
-import { AudienceChip, ModeBar, ReshareLine, ShareButton, Stage, StageButton, StatusColours, shareInBackground, useShareStatus } from "./status-composer";
+import { AudienceChip, ReshareLine, ShareButton, Stage, StageButton, StatusColours, shareInBackground, useShareStatus } from "./status-composer";
 import { WaveBars } from "./status-bits";
 import { useI18n } from "./i18n";
 
@@ -29,7 +29,7 @@ export interface VoiceTake {
   wave: number[];
 }
 
-export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, modes }: { onClose: () => void; initialBg?: string; take?: VoiceTake; reshare?: StatusMeta["reshare"]; modes?: { onText: () => void; onPhoto: () => void; onCollage: () => void } }) {
+export function VoiceComposer({ onClose, initialBg, take: startTake, reshare }: { onClose: () => void; initialBg?: string; take?: VoiceTake; reshare?: StatusMeta["reshare"] }) {
   const { state, uid, toast } = useApp();
   const share = useShareStatus();
   const { t, errorText, format: f } = useI18n();
@@ -212,8 +212,6 @@ export function VoiceComposer({ onClose, initialBg, take: startTake, reshare, mo
           <span className="flex-1" />
           <ShareButton label={t("status.voice.share")} disabled={!take} onClick={send} light={light} />
         </div>
-        {/* The other kinds of update, until something has been recorded (switching then would throw the take away). */}
-        {modes && !take && !recording && <ModeBar mode="voice" light={light} onText={modes.onText} onPhoto={modes.onPhoto} onCollage={modes.onCollage} />}
       </motion.div>
     </Stage>
   );

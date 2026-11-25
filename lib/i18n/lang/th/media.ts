@@ -372,4 +372,9 @@ export const th: Translation<typeof en> = {
   "permission.fixPhone": "แตะไอคอนข้างที่อยู่ หรือเปิดการตั้งค่าเบราว์เซอร์แล้วไปที่การตั้งค่าเว็บไซต์ และอนุญาตสำหรับเว็บไซต์นี้",
   "permission.mic": "ไมโครโฟน",
   "permission.camera": "กล้อง",
+  "editor.flip": "พลิก",
+  "editor.aspect.free": "อิสระ",
+  "editor.aspect.square": "สี่เหลี่ยมจัตุรัส",
+  "editor.trimLong": "สูงสุด {max} วินาที เลื่อนกรอบเพื่อเลือกช่วงที่จะแชร์",
+  "editor.hdTooLong": "HD ใส่ได้สูงสุด {seconds} วินาที",
 };

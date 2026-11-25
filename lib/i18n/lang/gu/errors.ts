@@ -476,4 +476,5 @@ export const gu: Translation<typeof en> = {
   "groups.slowMode": "ધીમો મોડ ચાલુ છે. બીજો સંદેશ મોકલતાં પહેલાં થોડી રાહ જુઓ.",
   "schedule.tooManyRepeats": "તમારી પાસે વધુમાં વધુ {count} પુનરાવર્તિત સંદેશા હોઈ શકે. પહેલાં એક બંધ કરો.",
   "calls.answeredElsewhere": "તમે આ કૉલનો જવાબ બીજા ડિવાઇસ પર આપ્યો.",
+  "status.videoEditFailed": "આ ઉપકરણ પર આ વિડિઓ ફેરફાર થઈ શક્યો નહીં. ફેરફાર વગર શેર કરો, અથવા બીજો પસંદ કરો.",
 };

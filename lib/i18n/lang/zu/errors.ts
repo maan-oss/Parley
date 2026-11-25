@@ -476,4 +476,5 @@ export const zu: Translation<typeof en> = {
   "groups.slowMode": "Imodi yokuhamba kancane iyavuleka. Linda kancane ngaphambi kokuthumela omunye umlayezo.",
   "schedule.tooManyRepeats": "Ungaba nemilayezo ephindwayo efika ku-{count}. Qala umise owodwa.",
   "calls.answeredElsewhere": "Uphendule le kholi kwenye idivayisi.",
+  "status.videoEditFailed": "Le vidiyo ayikwazanga ukuhlelwa kule divayisi. Yabelana ngayo ngaphandle kwezinguquko, noma ukhethe enye.",
 };

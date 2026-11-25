@@ -372,4 +372,9 @@ export const bg: Translation<typeof en> = {
   "permission.fixPhone": "Докоснете иконата до адреса или отворете настройките на браузъра, после Настройки на сайта, и разрешете за този сайт.",
   "permission.mic": "Микрофон",
   "permission.camera": "Камера",
+  "editor.flip": "Обърни",
+  "editor.aspect.free": "Свободно",
+  "editor.aspect.square": "Квадрат",
+  "editor.trimLong": "До {max} секунди. Плъзнете рамката, за да изберете частта за споделяне.",
+  "editor.hdTooLong": "HD побира до {seconds} секунди",
 };

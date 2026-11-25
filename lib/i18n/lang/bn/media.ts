@@ -372,4 +372,9 @@ export const bn: Translation<typeof en> = {
   "permission.fixPhone": "ঠিকানার পাশের আইকনে ট্যাপ করুন, অথবা ব্রাউজারের সেটিংস ও তারপর সাইট সেটিংস খুলে এই সাইটের জন্য অনুমতি দিন।",
   "permission.mic": "মাইক্রোফোন",
   "permission.camera": "ক্যামেরা",
+  "editor.flip": "উল্টান",
+  "editor.aspect.free": "মুক্ত",
+  "editor.aspect.square": "বর্গ",
+  "editor.trimLong": "সর্বোচ্চ {max} সেকেন্ড। কোন অংশ শেয়ার করবেন বেছে নিতে ফ্রেমটি সরান।",
+  "editor.hdTooLong": "HD-তে সর্বোচ্চ {seconds} সেকেন্ড ধরে",
 };

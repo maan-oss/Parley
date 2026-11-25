@@ -378,4 +378,9 @@ export const hr: Translation<typeof en> = {
   "permission.fixPhone": "Dodirnite ikonu pokraj adrese ili otvorite postavke preglednika, a zatim Postavke web-mjesta, i dopustite to za ovu stranicu.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Zrcali",
+  "editor.aspect.free": "Slobodno",
+  "editor.aspect.square": "Kvadrat",
+  "editor.trimLong": "Do {max} sekundi. Pomaknite okvir da odaberete dio za dijeljenje.",
+  "editor.hdTooLong": "HD stane do {seconds} sekundi",
 };

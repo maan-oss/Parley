@@ -483,4 +483,5 @@ export const lt: Translation<typeof en> = {
   "groups.slowMode": "Lėtasis režimas įjungtas. Palaukite šiek tiek prieš siųsdami kitą žinutę.",
   "schedule.tooManyRepeats": "Galite turėti iki {count} kartojamų žinučių. Pirmiausia sustabdykite vieną.",
   "calls.answeredElsewhere": "Į šį skambutį atsiliepėte kitame įrenginyje.",
+  "status.videoEditFailed": "Šiame įrenginyje nepavyko redaguoti šio vaizdo įrašo. Bendrinkite jį be pakeitimų arba pasirinkite kitą.",
 };

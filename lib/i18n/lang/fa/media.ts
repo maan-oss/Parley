@@ -372,4 +372,9 @@ export const fa: Translation<typeof en> = {
   "permission.fixPhone": "روی نماد کنار نشانی بزنید یا تنظیمات مرورگر و سپس تنظیمات سایت را باز کنید و آن را برای این سایت مجاز کنید.",
   "permission.mic": "میکروفون",
   "permission.camera": "دوربین",
+  "editor.flip": "قرینه",
+  "editor.aspect.free": "آزاد",
+  "editor.aspect.square": "مربع",
+  "editor.trimLong": "تا {max} ثانیه. قاب را بکشید تا بخشی را که می‌خواهید هم‌رسانی کنید انتخاب کنید.",
+  "editor.hdTooLong": "HD تا {seconds} ثانیه جا می‌شود",
 };

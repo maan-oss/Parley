@@ -384,4 +384,9 @@ export const ar: Translation<typeof en> = {
   "permission.fixPhone": "اضغط الرمز بجانب العنوان، أو افتح إعدادات المتصفح ثم إعدادات المواقع، واسمح به لهذا الموقع.",
   "permission.mic": "الميكروفون",
   "permission.camera": "الكاميرا",
+  "editor.flip": "قلب",
+  "editor.aspect.free": "حر",
+  "editor.aspect.square": "مربع",
+  "editor.trimLong": "حتى {max} ثانية. اسحب الإطار لاختيار الجزء الذي تريد مشاركته.",
+  "editor.hdTooLong": "تتسع جودة HD حتى {seconds} ثانية",
 };

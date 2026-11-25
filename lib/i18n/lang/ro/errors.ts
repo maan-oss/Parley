@@ -485,4 +485,5 @@ export const ro: Translation<typeof en> = {
   "groups.slowMode": "Modul lent este activat. Așteptați puțin înainte de a trimite un alt mesaj.",
   "schedule.tooManyRepeats": "Poți avea până la {count} mesaje repetate. Oprește mai întâi unul.",
   "calls.answeredElsewhere": "Ai răspuns la acest apel pe alt dispozitiv.",
+  "status.videoEditFailed": "Acest videoclip nu a putut fi editat pe acest dispozitiv. Distribuie-l fără modificări sau alege altul.",
 };

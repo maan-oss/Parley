@@ -372,4 +372,9 @@ export const kk: Translation<typeof en> = {
   "permission.fixPhone": "Мекенжайдың жанындағы белгішені түртіңіз немесе браузер параметрлерін, сосын Сайт параметрлерін ашып, осы сайтқа рұқсат беріңіз.",
   "permission.mic": "Микрофон",
   "permission.camera": "Камера",
+  "editor.flip": "Айналы бейнелеу",
+  "editor.aspect.free": "Еркін",
+  "editor.aspect.square": "Шаршы",
+  "editor.trimLong": "{max} секундқа дейін. Бөлісетін бөлікті таңдау үшін жақтауды жылжытыңыз.",
+  "editor.hdTooLong": "HD-ге {seconds} секундқа дейін сыяды",
 };

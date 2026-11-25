@@ -384,4 +384,9 @@ export const sl: Translation<typeof en> = {
   "permission.fixPhone": "Tapnite ikono ob naslovu ali odprite nastavitve brskalnika in nato Nastavitve spletnega mesta ter dovolite za to spletno mesto.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Zrcali",
+  "editor.aspect.free": "Prosto",
+  "editor.aspect.square": "Kvadrat",
+  "editor.trimLong": "Do {max} sekund. Povlecite okvir, da izberete del za deljenje.",
+  "editor.hdTooLong": "V HD gre do {seconds} sekund",
 };

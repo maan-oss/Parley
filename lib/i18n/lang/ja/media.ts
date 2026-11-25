@@ -372,4 +372,9 @@ export const ja: Translation<typeof en> = {
   "permission.fixPhone": "アドレスの横のアイコンをタップするか、ブラウザの設定を開いてサイトの設定を選び、このサイトに許可してください。",
   "permission.mic": "マイク",
   "permission.camera": "カメラ",
+  "editor.flip": "反転",
+  "editor.aspect.free": "自由",
+  "editor.aspect.square": "正方形",
+  "editor.trimLong": "最大{max}秒です。フレームをスライドして共有する部分を選んでください。",
+  "editor.hdTooLong": "HDは{seconds}秒まで",
 };

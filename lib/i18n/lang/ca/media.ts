@@ -374,4 +374,9 @@ export const ca: Translation<typeof en> = {
   "permission.fixPhone": "Toca la icona al costat de l’adreça, o obre la configuració del navegador i després Configuració del lloc, i permet-ho per a aquest lloc.",
   "permission.mic": "Micròfon",
   "permission.camera": "Càmera",
+  "editor.flip": "Gira horitzontalment",
+  "editor.aspect.free": "Lliure",
+  "editor.aspect.square": "Quadrat",
+  "editor.trimLong": "Fins a {max} segons. Llisca el marc per triar la part que vols compartir.",
+  "editor.hdTooLong": "En HD hi caben fins a {seconds} segons",
 };

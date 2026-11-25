@@ -372,4 +372,9 @@ export const fi: Translation<typeof en> = {
   "permission.fixPhone": "Napauta osoitteen vieressä olevaa kuvaketta tai avaa selaimen asetukset ja sitten Sivustoasetukset, ja salli se tälle sivustolle.",
   "permission.mic": "Mikrofoni",
   "permission.camera": "Kamera",
+  "editor.flip": "Peilaa",
+  "editor.aspect.free": "Vapaa",
+  "editor.aspect.square": "Neliö",
+  "editor.trimLong": "Enintään {max} sekuntia. Siirrä kehystä valitaksesi jaettavan osan.",
+  "editor.hdTooLong": "HD:hen mahtuu enintään {seconds} sekuntia",
 };

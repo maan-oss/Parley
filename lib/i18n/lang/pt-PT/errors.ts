@@ -476,4 +476,5 @@ export const ptPT: Translation<typeof en> = {
   "groups.slowMode": "O modo lento está ativado. Aguarde um pouco antes de enviar outra mensagem.",
   "schedule.tooManyRepeats": "Pode ter até {count} mensagens repetidas. Pare uma primeiro.",
   "calls.answeredElsewhere": "Atendeu esta chamada noutro dispositivo.",
+  "status.videoEditFailed": "Não foi possível editar este vídeo neste dispositivo. Partilhe-o sem alterações ou escolha outro.",
 };

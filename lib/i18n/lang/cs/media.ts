@@ -380,4 +380,9 @@ export const cs: Translation<typeof en> = {
   "permission.fixPhone": "Klepněte na ikonu vedle adresy, nebo otevřete nastavení prohlížeče a pak Nastavení webu, a povolte to pro tento web.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Převrátit",
+  "editor.aspect.free": "Volně",
+  "editor.aspect.square": "Čtverec",
+  "editor.trimLong": "Až {max} sekund. Posunutím rámečku vyberte část, kterou chcete sdílet.",
+  "editor.hdTooLong": "HD se vejde do {seconds} sekund",
 };

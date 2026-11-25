@@ -379,4 +379,9 @@ export const lt: Translation<typeof en> = {
   "permission.fixPhone": "Bakstelėkite piktogramą šalia adreso arba atidarykite naršyklės nustatymus, tada Svetainės nustatymus, ir leiskite šiai svetainei.",
   "permission.mic": "Mikrofonas",
   "permission.camera": "Kamera",
+  "editor.flip": "Apversti",
+  "editor.aspect.free": "Laisvas",
+  "editor.aspect.square": "Kvadratas",
+  "editor.trimLong": "Iki {max} sekundžių. Pastumkite rėmelį ir pasirinkite dalį, kuria norite pasidalyti.",
+  "editor.hdTooLong": "HD telpa iki {seconds} sekundžių",
 };

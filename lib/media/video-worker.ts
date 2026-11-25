@@ -1,7 +1,7 @@
 // The worker a clip is made smaller in (transcode.ts), so the page stays smooth while it works. The page sends
 // { type: "start", file, quality } and may send { type: "cancel" }; the worker answers with progress, then the result, or
 // "unsupported" when it has no WebCodecs (the page then does the work itself).
-import { transcode } from "./transcode";
+import { transcode, type VideoEdit } from "./transcode";
 import type { MediaQuality } from "@/lib/types";
 
 const scope = self as unknown as {
@@ -11,7 +11,7 @@ const scope = self as unknown as {
 let cancel: (() => void) | null = null;
 let cancelled = false;
 
-scope.onmessage = (e: MessageEvent<{ type: "start"; file: Blob; quality: MediaQuality } | { type: "cancel" }>) => {
+scope.onmessage = (e: MessageEvent<{ type: "start"; file: Blob; quality: MediaQuality; edit?: VideoEdit } | { type: "cancel" }>) => {
   const d = e.data;
   if (d.type === "cancel") {
     cancelled = true;
@@ -28,5 +28,5 @@ scope.onmessage = (e: MessageEvent<{ type: "start"; file: Blob; quality: MediaQu
       cancel = fn;
       if (cancelled) fn();
     },
-  }).then((result) => scope.postMessage({ type: "done", result }, result.ok ? [result.data] : []));
+  }, d.edit).then((result) => scope.postMessage({ type: "done", result }, result.ok ? [result.data] : []));
 };

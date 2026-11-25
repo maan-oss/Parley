@@ -372,4 +372,9 @@ export const uz: Translation<typeof en> = {
   "permission.fixPhone": "Manzil yonidagi belgiga teging yoki brauzer sozlamalarini, so‘ng Sayt sozlamalarini oching va bu sayt uchun ruxsat bering.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Akslantirish",
+  "editor.aspect.free": "Erkin",
+  "editor.aspect.square": "Kvadrat",
+  "editor.trimLong": "{max} soniyagacha. Ulashiladigan qismni tanlash uchun ramkani suring.",
+  "editor.hdTooLong": "HD {seconds} soniyagacha sig‘adi",
 };

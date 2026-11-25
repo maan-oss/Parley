@@ -476,4 +476,5 @@ export const ha: Translation<typeof en> = {
   "groups.slowMode": "Yanayin jinkiri yana kunne. Jira kaɗan kafin ka aika wani saƙo.",
   "schedule.tooManyRepeats": "Za ka iya samun saƙonni masu maimaituwa har {count}. Fara tsayar da ɗaya.",
   "calls.answeredElsewhere": "Ka amsa wannan kiran a wata na’ura.",
+  "status.videoEditFailed": "Ba a iya gyara wannan bidiyon a wannan na'urar ba. Raba shi ba tare da canje-canje ba, ko zaɓi wani.",
 };

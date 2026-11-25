@@ -500,4 +500,5 @@ export const ar: Translation<typeof en> = {
   "groups.slowMode": "الوضع البطيء مفعّل. انتظر لحظة قبل إرسال رسالة أخرى.",
   "schedule.tooManyRepeats": "يمكنك إضافة ما يصل إلى {count} من الرسائل المتكررة. أوقف واحدة أولًا.",
   "calls.answeredElsewhere": "لقد أجبت عن هذه المكالمة على جهاز آخر.",
+  "status.videoEditFailed": "تعذّر تعديل هذا الفيديو على هذا الجهاز. شاركه بدون تغييرات، أو اختر فيديو آخر.",
 };

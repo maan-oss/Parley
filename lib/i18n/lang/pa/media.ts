@@ -372,4 +372,9 @@ export const pa: Translation<typeof en> = {
   "permission.fixPhone": "ਪਤੇ ਦੇ ਕੋਲ ਵਾਲੇ ਆਈਕਨ ’ਤੇ ਟੈਪ ਕਰੋ, ਜਾਂ ਬ੍ਰਾਊਜ਼ਰ ਸੈਟਿੰਗਾਂ ਅਤੇ ਫਿਰ ਸਾਈਟ ਸੈਟਿੰਗਾਂ ਖੋਲ੍ਹੋ, ਅਤੇ ਇਸ ਸਾਈਟ ਲਈ ਇਜਾਜ਼ਤ ਦਿਓ।",
   "permission.mic": "ਮਾਈਕ੍ਰੋਫ਼ੋਨ",
   "permission.camera": "ਕੈਮਰਾ",
+  "editor.flip": "ਪਲਟੋ",
+  "editor.aspect.free": "ਖੁੱਲ੍ਹਾ",
+  "editor.aspect.square": "ਵਰਗ",
+  "editor.trimLong": "{max} ਸਕਿੰਟ ਤੱਕ। ਸਾਂਝਾ ਕਰਨ ਵਾਲਾ ਹਿੱਸਾ ਚੁਣਨ ਲਈ ਫ੍ਰੇਮ ਖਿਸਕਾਓ।",
+  "editor.hdTooLong": "HD ਵਿੱਚ {seconds} ਸਕਿੰਟ ਤੱਕ ਆਉਂਦਾ ਹੈ",
 };

@@ -378,4 +378,9 @@ export const lv: Translation<typeof en> = {
   "permission.fixPhone": "Pieskarieties ikonai blakus adresei vai atveriet pārlūka iestatījumus un pēc tam Vietnes iestatījumus, un atļaujiet to šai vietnei.",
   "permission.mic": "Mikrofons",
   "permission.camera": "Kamera",
+  "editor.flip": "Apgriezt spoguļattēlā",
+  "editor.aspect.free": "Brīvi",
+  "editor.aspect.square": "Kvadrāts",
+  "editor.trimLong": "Līdz {max} sekundēm. Pabīdiet rāmi, lai izvēlētos kopīgojamo daļu.",
+  "editor.hdTooLong": "HD ietilpst līdz {seconds} sekundēm",
 };

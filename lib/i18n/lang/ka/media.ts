@@ -372,4 +372,9 @@ export const ka: Translation<typeof en> = {
   "permission.fixPhone": "შეეხეთ მისამართის გვერდით ხატულას, ან გახსენით ბრაუზერის პარამეტრები და შემდეგ საიტის პარამეტრები, და დაუშვით ამ საიტისთვის.",
   "permission.mic": "მიკროფონი",
   "permission.camera": "კამერა",
+  "editor.flip": "ამოტრიალება",
+  "editor.aspect.free": "თავისუფალი",
+  "editor.aspect.square": "კვადრატი",
+  "editor.trimLong": "მაქსიმუმ {max} წამი. გადაწიეთ ჩარჩო, რომ აირჩიოთ გასაზიარებელი ნაწილი.",
+  "editor.hdTooLong": "HD-ში ეტევა {seconds} წამამდე",
 };

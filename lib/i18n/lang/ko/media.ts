@@ -372,4 +372,9 @@ export const ko: Translation<typeof en> = {
   "permission.fixPhone": "주소 옆의 아이콘을 탭하거나 브라우저 설정에서 사이트 설정을 열어 이 사이트에 허용하세요.",
   "permission.mic": "마이크",
   "permission.camera": "카메라",
+  "editor.flip": "좌우 반전",
+  "editor.aspect.free": "자유",
+  "editor.aspect.square": "정사각형",
+  "editor.trimLong": "최대 {max}초입니다. 프레임을 밀어 공유할 부분을 고르세요.",
+  "editor.hdTooLong": "HD는 {seconds}초까지 가능",
 };

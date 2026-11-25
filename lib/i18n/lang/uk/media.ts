@@ -384,4 +384,9 @@ export const uk: Translation<typeof en> = {
   "permission.fixPhone": "Торкніться значка біля адреси або відкрийте налаштування браузера, потім «Налаштування сайтів», і дозвольте для цього сайту.",
   "permission.mic": "Мікрофон",
   "permission.camera": "Камера",
+  "editor.flip": "Віддзеркалити",
+  "editor.aspect.free": "Довільно",
+  "editor.aspect.square": "Квадрат",
+  "editor.trimLong": "До {max} секунд. Посуньте рамку, щоб вибрати частину для поширення.",
+  "editor.hdTooLong": "У HD вміщується до {seconds} секунд",
 };

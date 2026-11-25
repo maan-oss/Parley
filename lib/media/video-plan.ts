@@ -46,6 +46,28 @@ export function planVideo(src: { bytes: number; seconds: number; width: number; 
   return made >= src.bytes * 0.9 || made > COMPRESS_MAX_BYTES ? { compress: false, bytes: src.bytes } : { compress: true, bytes: made };
 }
 
+// What the video editor asks for (components/parley/status-video-editor.tsx): the stretch to keep, a quarter turn clockwise,
+// mirrored after the turn, the part of the turned picture to keep, and the sound left out. The crop is in the turned (and
+// mirrored) picture's own pixels.
+export interface VideoEdit {
+  start?: number;
+  end?: number;
+  rotate?: 0 | 90 | 180 | 270;
+  flip?: boolean;
+  crop?: { left: number; top: number; width: number; height: number };
+  mute?: boolean;
+}
+
+export function isEdited(edit: VideoEdit | undefined): boolean {
+  return !!edit && (edit.start !== undefined || edit.end !== undefined || !!edit.rotate || !!edit.flip || !!edit.crop || !!edit.mute);
+}
+
+// About how big a clip made in the video editor goes (it is always made, at this size and length).
+export function editedBytes(width: number, height: number, seconds: number, quality: MediaQuality): number {
+  const size = targetSize(width, height, quality);
+  return Math.round((((videoBitrate(size.width, size.height, quality) + VIDEO_TARGETS[quality].opusBps) * seconds) / 8) * OVERHEAD);
+}
+
 // The picture size a clip is made at: its own when it fits, otherwise its longer side brought down to the target's. Even
 // numbers, as encoders need.
 export function targetSize(width: number, height: number, quality: MediaQuality): { width: number; height: number } {

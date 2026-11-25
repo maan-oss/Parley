@@ -107,7 +107,7 @@ export const sr: Translation<typeof en> = {
   "comments.options": "Opcije komentara",
   "comments.report": "Prijavi komentar",
   "comments.emptyTitle": "Još nema komentara",
-  "comments.emptyText": "Буди први који ће нешто рећи.",
+  "comments.emptyText": "Budi prvi koji će nešto reći.",
   "comments.deleteTitle": "Obrisati ovaj komentar?",
   "comments.deleteOwnText": "Uklanja se za sve koji prate ovaj kanal.",
   "comments.deleteText": "Komentar korisnika {name} uklanja se za sve koji prate ovaj kanal.",

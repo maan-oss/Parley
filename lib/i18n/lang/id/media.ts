@@ -372,4 +372,9 @@ export const id: Translation<typeof en> = {
   "permission.fixPhone": "Ketuk ikon di samping alamat, atau buka setelan browser lalu Setelan situs, dan izinkan untuk situs ini.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Balik",
+  "editor.aspect.free": "Bebas",
+  "editor.aspect.square": "Persegi",
+  "editor.trimLong": "Hingga {max} detik. Geser bingkai untuk memilih bagian yang akan dibagikan.",
+  "editor.hdTooLong": "HD muat hingga {seconds} detik",
 };

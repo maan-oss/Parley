@@ -476,4 +476,5 @@ export const sv: Translation<typeof en> = {
   "groups.slowMode": "Långsamt läge är på. Vänta en stund innan du skickar ett nytt meddelande.",
   "schedule.tooManyRepeats": "Du kan ha upp till {count} upprepade meddelanden. Stoppa ett först.",
   "calls.answeredElsewhere": "Du svarade på samtalet på en annan enhet.",
+  "status.videoEditFailed": "Videon kunde inte redigeras på den här enheten. Dela den utan ändringar eller välj en annan.",
 };

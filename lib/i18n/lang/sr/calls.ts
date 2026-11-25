@@ -145,7 +145,7 @@ export const sr: Translation<typeof en> = {
   "waiting.note": "Ako se javite, trenutni poziv će se završiti.",
   "waiting.noteJoin": "Ako se pridružite, trenutni poziv će se završiti.",
   "start.call": "Pozovi",
-  "start.more": "Још начина за позив",
+  "start.more": "Još načina za poziv",
   "start.join": "Pridruži se pozivu",
   "start.select": "Izaberi osobe",
   "start.sendLink": "Pošalji vezu za poziv",
@@ -616,6 +616,6 @@ export const sr: Translation<typeof en> = {
   "native.ongoingVoice": "Glasovni poziv je u toku",
   "native.ongoingVideo": "Video poziv je u toku",
   "native.channel": "Pozivi u toku",
-  "mini.elsewhere": "На другом уређају",
-  "mini.elsewhereLabel": "Позив са особом {name} на другом уређају",
+  "mini.elsewhere": "Na drugom uređaju",
+  "mini.elsewhereLabel": "Poziv sa osobom {name} na drugom uređaju",
 };

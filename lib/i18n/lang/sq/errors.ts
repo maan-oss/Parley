@@ -476,4 +476,5 @@ export const sq: Translation<typeof en> = {
   "groups.slowMode": "Modaliteti i ngadaltë është aktiv. Prisni pak përpara se të dërgoni një mesazh tjetër.",
   "schedule.tooManyRepeats": "Mund të kesh deri në {count} mesazhe që përsëriten. Ndalo një fillimisht.",
   "calls.answeredElsewhere": "Iu përgjigje kësaj thirrjeje në një pajisje tjetër.",
+  "status.videoEditFailed": "Kjo video nuk u redaktua dot në këtë pajisje. Ndaje pa ndryshime ose zgjidh një tjetër.",
 };

@@ -372,4 +372,9 @@ export const az: Translation<typeof en> = {
   "permission.fixPhone": "Ünvanın yanındakı işarəyə toxunun və ya brauzer ayarlarını, sonra Sayt ayarlarını açın və bu sayt üçün icazə verin.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Çevir",
+  "editor.aspect.free": "Sərbəst",
+  "editor.aspect.square": "Kvadrat",
+  "editor.trimLong": "{max} saniyəyədək. Paylaşılacaq hissəni seçmək üçün çərçivəni sürüşdürün.",
+  "editor.hdTooLong": "HD {seconds} saniyəyədək sığır",
 };

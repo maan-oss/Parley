@@ -490,4 +490,5 @@ export const en = {
   "groups.slowMode": "Slow mode is on. Wait a moment before sending another message.",
   "schedule.tooManyRepeats": "You can have up to {count} repeating messages. Stop one first.",
   "calls.answeredElsewhere": "You answered this call on another device.",
+  "status.videoEditFailed": "This video couldn’t be edited on this device. Share it without changes, or choose another.",
 } satisfies Messages;

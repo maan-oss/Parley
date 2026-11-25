@@ -384,4 +384,9 @@ export const pl: Translation<typeof en> = {
   "permission.fixPhone": "Kliknij ikonę obok adresu albo otwórz ustawienia przeglądarki, a potem Ustawienia witryn, i zezwól dla tej witryny.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Odbij",
+  "editor.aspect.free": "Dowolnie",
+  "editor.aspect.square": "Kwadrat",
+  "editor.trimLong": "Do {max} sekund. Przesuń ramkę, aby wybrać fragment do udostępnienia.",
+  "editor.hdTooLong": "W HD mieści się do {seconds} sekund",
 };

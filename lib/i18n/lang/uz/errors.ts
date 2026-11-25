@@ -476,4 +476,5 @@ export const uz: Translation<typeof en> = {
   "groups.slowMode": "Sekin rejim yoqilgan. Yana xabar yuborishdan oldin biroz kuting.",
   "schedule.tooManyRepeats": "Ko‘pi bilan {count} ta takrorlanuvchi xabar bo‘lishi mumkin. Avval bittasini to‘xtating.",
   "calls.answeredElsewhere": "Bu qo‘ng‘iroqqa boshqa qurilmada javob berdingiz.",
+  "status.videoEditFailed": "Bu videoni ushbu qurilmada tahrirlab bo‘lmadi. Uni o‘zgartirmasdan ulashing yoki boshqasini tanlang.",
 };

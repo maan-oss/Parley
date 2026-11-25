@@ -381,4 +381,9 @@ export const sk: Translation<typeof en> = {
   "permission.fixPhone": "Ťuknite na ikonu vedľa adresy alebo otvorte nastavenia prehliadača a potom Nastavenia webu, a povoľte to pre túto stránku.",
   "permission.mic": "Mikrofón",
   "permission.camera": "Kamera",
+  "editor.flip": "Prevrátiť",
+  "editor.aspect.free": "Voľne",
+  "editor.aspect.square": "Štvorec",
+  "editor.trimLong": "Až {max} sekúnd. Posunutím rámčeka vyberte časť, ktorú chcete zdieľať.",
+  "editor.hdTooLong": "HD sa zmestí do {seconds} sekúnd",
 };

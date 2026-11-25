@@ -374,4 +374,9 @@ export const ptPT: Translation<typeof en> = {
   "permission.fixPhone": "Toque no ícone ao lado do endereço, ou abra as definições do navegador e depois Definições do site, e permita para este site.",
   "permission.mic": "Microfone",
   "permission.camera": "Câmara",
+  "editor.flip": "Espelhar",
+  "editor.aspect.free": "Livre",
+  "editor.aspect.square": "Quadrado",
+  "editor.trimLong": "Até {max} segundos. Deslize a moldura para escolher a parte a partilhar.",
+  "editor.hdTooLong": "Em HD cabem até {seconds} segundos",
 };

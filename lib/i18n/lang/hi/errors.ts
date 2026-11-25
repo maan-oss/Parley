@@ -476,4 +476,5 @@ export const hi: Translation<typeof en> = {
   "groups.slowMode": "धीमा मोड चालू है। कोई और संदेश भेजने से पहले थोड़ा इंतज़ार करें।",
   "schedule.tooManyRepeats": "आपके अधिकतम {count} दोहराए जाने वाले मैसेज हो सकते हैं। पहले एक बंद करें।",
   "calls.answeredElsewhere": "आपने यह कॉल किसी दूसरे डिवाइस पर उठाया।",
+  "status.videoEditFailed": "इस डिवाइस पर यह वीडियो एडिट नहीं हो सका. इसे बिना बदलाव के शेयर करें, या कोई दूसरा चुनें.",
 };

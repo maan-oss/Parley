@@ -372,4 +372,9 @@ export const ps: Translation<typeof en> = {
   "permission.fixPhone": "د پتې تر څنګ نښه ټک کړئ، یا د براوزر امستنې او بیا د سایټ امستنې پرانیزئ، او دې سایټ ته اجازه ورکړئ.",
   "permission.mic": "مایکروفون",
   "permission.camera": "کامره",
+  "editor.flip": "اړول",
+  "editor.aspect.free": "آزاد",
+  "editor.aspect.square": "مربع",
+  "editor.trimLong": "تر {max} ثانیو پورې. چوکاټ وښوئ څو هغه برخه وټاکئ چې شریکول یې غواړئ.",
+  "editor.hdTooLong": "HD تر {seconds} ثانیو پورې ځایږي",
 };

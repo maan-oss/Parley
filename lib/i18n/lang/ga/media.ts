@@ -390,4 +390,9 @@ export const ga: Translation<typeof en> = {
   "permission.fixPhone": "Tapáil an deilbhín in aice leis an seoladh, nó oscail socruithe an bhrabhsálaí agus ansin Socruithe suímh, agus ceadaigh é don suíomh seo.",
   "permission.mic": "Micreafón",
   "permission.camera": "Ceamara",
+  "editor.flip": "Iompaigh",
+  "editor.aspect.free": "Saor",
+  "editor.aspect.square": "Cearnóg",
+  "editor.trimLong": "Suas le {max} soicind. Sleamhnaigh an fráma chun an chuid le comhroinnt a roghnú.",
+  "editor.hdTooLong": "Luíonn HD le suas le {seconds} soicind",
 };

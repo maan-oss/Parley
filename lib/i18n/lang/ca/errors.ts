@@ -476,4 +476,5 @@ export const ca: Translation<typeof en> = {
   "groups.slowMode": "El mode lent està activat. Espera una mica abans d’enviar un altre missatge.",
   "schedule.tooManyRepeats": "Pots tenir fins a {count} missatges que es repeteixen. Primer atura’n un.",
   "calls.answeredElsewhere": "Has respost aquesta trucada en un altre dispositiu.",
+  "status.videoEditFailed": "No s’ha pogut editar aquest vídeo en aquest dispositiu. Comparteix-lo sense canvis o tria’n un altre.",
 };

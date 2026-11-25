@@ -372,4 +372,9 @@ export const ms: Translation<typeof en> = {
   "permission.fixPhone": "Ketik ikon di sebelah alamat, atau buka tetapan penyemak imbas dan kemudian Tetapan tapak, dan benarkan untuk tapak ini.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Balikkan",
+  "editor.aspect.free": "Bebas",
+  "editor.aspect.square": "Segi empat sama",
+  "editor.trimLong": "Sehingga {max} saat. Leret bingkai untuk memilih bahagian yang hendak dikongsi.",
+  "editor.hdTooLong": "HD muat sehingga {seconds} saat",
 };

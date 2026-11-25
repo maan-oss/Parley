@@ -108,7 +108,7 @@ export const STATUS_FONTS = {
 export type StatusFont = keyof typeof STATUS_FONTS;
 export const STATUS_FONT_IDS = Object.keys(STATUS_FONTS) as StatusFont[];
 
-function isStatusFont(value: unknown): value is StatusFont {
+export function isStatusFont(value: unknown): value is StatusFont {
   return typeof value === "string" && Object.hasOwn(STATUS_FONTS, value);
 }
 

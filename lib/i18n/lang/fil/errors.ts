@@ -476,4 +476,5 @@ export const fil: Translation<typeof en> = {
   "groups.slowMode": "Naka-on ang mabagal na mode. Maghintay muna bago magpadala ng isa pang mensahe.",
   "schedule.tooManyRepeats": "Hanggang {count} umuulit na mensahe lang ang puwede. Itigil muna ang isa.",
   "calls.answeredElsewhere": "Sinagot mo ang tawag na ito sa ibang device.",
+  "status.videoEditFailed": "Hindi ma-edit ang video na ito sa device na ito. Ibahagi ito nang walang pagbabago, o pumili ng iba.",
 };

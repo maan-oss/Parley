@@ -266,11 +266,6 @@ export function UpdatesScreen() {
     else toast(t("status.compose.unreadable"));
   };
   const draft = useRef<TextStart | undefined>(undefined);
-  // The words being written when Voice was picked, for Text to come back to.
-  const textDraft = useRef<TextStart | undefined>(undefined);
-  useEffect(() => {
-    if (compose === null) textDraft.current = undefined;
-  }, [compose]);
   const choose = async (files: File[]) => {
     const from = draft.current?.body.trim() ? draft.current : undefined;
     draft.current = undefined;
@@ -284,6 +279,9 @@ export function UpdatesScreen() {
     videoProblem(res.reason);
   };
   const media = useFileInput(`image/*,${STATUS_VIDEO_TYPES.join(",")}`, true, (files) => void choose([...files]));
+  // The text composer's Photo and Video: photos (several make a collage), or one clip.
+  const photos = useFileInput("image/*", true, (files) => void choose([...files]));
+  const videos = useFileInput(STATUS_VIDEO_TYPES.join(","), false, (files) => void choose([...files]));
   // A photo or clip closed without sharing goes back to the words it was picked over, if any.
   const closeMedia = (from: TextStart | undefined, sent?: boolean) => setCompose(from && !sent ? { mode: "text", start: from } : null);
   // The photos for a collage: from the Layout button, or more for a collage already open.
@@ -492,6 +490,8 @@ export function UpdatesScreen() {
       {title}
       <ScrollPage>
         {media.input}
+        {photos.input}
+        {videos.input}
         {layoutPicker.input}
         {/* The top of the page is a resting place too (snap-start), so the page opens at the top with your status in view
             rather than snapping down to the middle of the first story. */}
@@ -633,19 +633,13 @@ export function UpdatesScreen() {
               start={compose.start}
               onClose={() => setCompose(null)}
               onPosted={posted}
-              onMedia={(d) => {
+              onMedia={(d, kind) => {
                 draft.current = d;
-                media.open();
-              }}
-              onLayout={() => layoutPicker.open()}
-              onVoice={(d) => {
-                // What was typed is kept, so coming back to Text from Voice finds it as it was.
-                textDraft.current = d;
-                setCompose({ mode: "voice", bg: d.bg });
+                (kind === "video" ? videos : photos).open();
               }}
             />
           )}
-          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPickAnother={() => media.open()} onPosted={posted} />}
+          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPosted={posted} />}
           {compose?.mode === "voice" && (
             <VoiceComposer
               key="voice"
@@ -653,7 +647,6 @@ export function UpdatesScreen() {
               take={compose.take}
               reshare={compose.reshare}
               onClose={() => setCompose(null)}
-              modes={compose.reshare ? undefined : { onText: () => setCompose({ mode: "text", start: textDraft.current }), onPhoto: () => media.open(), onCollage: () => layoutPicker.open() }}
             />
           )}
           {compose?.mode === "collage" && (

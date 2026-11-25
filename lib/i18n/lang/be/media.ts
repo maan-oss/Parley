@@ -387,4 +387,9 @@ export const be: Translation<typeof en> = {
   "permission.fixPhone": "Націсніце значок побач з адрасам або адкрыйце налады браўзера, потым Налады сайтаў, і дазвольце для гэтага сайта.",
   "permission.mic": "Мікрафон",
   "permission.camera": "Камера",
+  "editor.flip": "Адлюстраваць",
+  "editor.aspect.free": "Адвольна",
+  "editor.aspect.square": "Квадрат",
+  "editor.trimLong": "Да {max} секунд. Перасуньце рамку, каб выбраць частку, якой падзяліцца.",
+  "editor.hdTooLong": "HD змяшчаецца да {seconds} секунд",
 };

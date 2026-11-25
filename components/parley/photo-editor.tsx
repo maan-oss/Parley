@@ -7,21 +7,18 @@ import { createPortal } from "react-dom";
 import {
   useCallback,
   useEffect,
-  useId,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
-  type Ref,
 } from "react";
 import { Crop, FileImage, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
-import { COLOUR_HEX, ColourPopover, MixSwatch, StrokeIcon, SWATCHES, Swatches as SwatchRow, colourLightness } from "./colour-popover";
+import { ColourPopover, StrokeIcon } from "./colour-popover";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -31,6 +28,7 @@ import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import type { MediaQuality, User } from "@/lib/types";
 import { PHOTO_SIDE, encodePhoto, primeImageFormats, tinyThumb } from "@/lib/media/image";
 import { useMentionPicker } from "./status-mentions";
+import { BOX_PAD, Dock, LINE_EM, OUTLINE_EM, PLAIN_PAD, RANGE, SizeSlider, TEXT_MAX, TEXT_MIN, TEXT_START, TEXT_WEIGHT, TextWriter, WRAP_EM, contrastOf, fontFamilyOf, inkOf, INK, type TextFont, type TextStyle, type Typing } from "./text-look";
 import { motionPhotoOf, openClip, type ClipReader } from "@/lib/media/motion-photo";
 import { MotionStrip } from "./motion-strip";
 
@@ -108,11 +106,6 @@ interface Stroke {
   tool?: InkTool;
 }
 
-// Plain letters, letters on a box of colour, or letters outlined in a colour that shows on the photo.
-type TextStyle = "plain" | "box" | "outline";
-// The looks text is set in: the page's own font, a serif, a rounded one, a monospace one, a tall condensed one and a
-// handwritten one.
-type TextFont = "sans" | "serif" | "rounded" | "mono" | "impact" | "hand";
 
 // A piece of text on the photo. (x, y) is its middle and `size` its letters' size, both in the photo's pixels; `angle`
 // turns it (radians), and `wrap` is the widest a line gets, in units of its size, so it keeps its lines when resized.
@@ -144,18 +137,6 @@ interface Snapshot {
   kind: "transform" | "draw" | "text";
 }
 
-// Writing a piece of text: the words live in the field itself; this is how they look. `px` is the letters' size on
-// screen, and `id` the text being changed (null for new text).
-interface Typing {
-  id: string | null;
-  initial: string;
-  color: string;
-  style: TextStyle;
-  font: TextFont;
-  px: number;
-  startPx: number;
-  empty: boolean;
-}
 
 const FULL: Rect = { x: 0, y: 0, w: 1, h: 1 };
 const START: Frame = { crop: FULL, view: FULL };
@@ -170,19 +151,8 @@ const MAX_TEXT = 300;
 // The pen's widths and the text's sizes, in pixels on screen.
 const PEN_MIN = 3;
 const PEN_MAX = 36;
-const TEXT_MIN = 16;
-const TEXT_MAX = 96;
-const TEXT_START = 34;
 
-// How text is set: bold, lines 1.25 apart, at most 11 letters' sizes wide; a box has this much room around the words.
-const TEXT_WEIGHT = 700;
-const LINE_EM = 1.25;
-const WRAP_EM = 11;
-const BOX_PAD = { x: 0.42, y: 0.2, radius: 0.36 };
-const PLAIN_PAD = { x: 0.12, y: 0.06 };
 
-const LIGHT = new Set<string>(["#ffffff"]);
-const INK = "#161514";
 const RTL_TEXT = /^[^A-Za-zÀ-ɏͰ-ϿЀ-ӿऀ-෿]*[֐-ࣿיִ-﷿ﹰ-﻿]/;
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
@@ -387,20 +357,6 @@ const INK_WIDTH: Record<InkTool, number> = { pen: 1, marker: 2.2, highlighter: 3
 const HIGHLIGHT_ALPHA = 0.45;
 const DRAW_TOOLS: DrawTool[] = ["pen", "marker", "highlighter", "ruler", "eraser"];
 
-// The looks text is set in, each with its stack of faces. Sans is the page's own font.
-const TEXT_FONTS: { key: TextFont; stack: string }[] = [
-  { key: "sans", stack: "" },
-  { key: "serif", stack: 'Georgia, "Times New Roman", Times, serif' },
-  { key: "rounded", stack: 'ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", system-ui, sans-serif' },
-  { key: "mono", stack: 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace' },
-  { key: "impact", stack: 'Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif' },
-  { key: "hand", stack: '"Brush Script MT", "Segoe Script", "Comic Sans MS", cursive' },
-];
-const TEXT_STYLES: TextStyle[] = ["plain", "box", "outline"];
-// The outline's full width, in letters' sizes: half of it shows outside the letters, so the letters keep their size.
-const OUTLINE_EM = 0.16;
-// The look of a button in the tool rows: round, and a metal-white fill when it is the one in use.
-const CHOICE = "hit-area relative grid h-11 w-full place-items-center rounded-[14px] transition-[background-color,color] focus-light";
 // The bars' sets of buttons, and how a set comes and goes as the mode changes (the top drops in, the bottom rises in).
 const barSet = "flex min-w-0 flex-1 items-center gap-1";
 const barIn = { opacity: 0, y: -8 };
@@ -408,7 +364,6 @@ const barRest = { opacity: 1, y: 0 };
 const barOut = { opacity: 0, y: 6 };
 const dockIn = { opacity: 0, y: 14 };
 const dockOut = { opacity: 0, y: 10 };
-const fontFamilyOf = (font: TextFont | undefined, page: string) => TEXT_FONTS.find((f) => f.key === (font ?? "sans"))?.stack || page || "sans-serif";
 
 // Canvas text: no hinting, so its edges stay smooth at any size where the browser supports it, and the picture is
 // smoothed at the highest quality it offers.
@@ -473,11 +428,6 @@ function layoutText(m: TextMark, family: string): TextLayout {
   return { lines, lineH, w, h, outerW: w + pad.x * 2 * m.size, outerH: h + pad.y * 2 * m.size };
 }
 
-// A colour that shows on the given one: dark on a light colour, white on a dark one.
-// A colour of the person's own (any hex, see-through or not) is read for how light it is.
-const contrastOf = (c: string) => (LIGHT.has(c) || (!SWATCHES.some((s) => s.value === c) && COLOUR_HEX.test(c) && colourLightness(c) > 0.5) ? INK : "#ffffff");
-// The colour of the words: their own colour, or on a box, a colour that shows on the box.
-const inkOf = (m: Pick<TextMark, "style" | "color">) => (m.style === "box" ? contrastOf(m.color) : m.color);
 
 function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, faded: boolean) {
   const L = layoutText(m, family);
@@ -557,29 +507,6 @@ function fit(w: number, h: number, maxW: number, maxH: number) {
 const ORIGINAL_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const MAX_ORIGINAL_BYTES = 100 * 1024 * 1024;
 
-// The part of the window the keyboard leaves free, while writing on a phone: the text and its colours stay above it.
-function subscribeViewport(cb: () => void) {
-  const v = window.visualViewport;
-  v?.addEventListener("resize", cb);
-  v?.addEventListener("scroll", cb);
-  return () => {
-    v?.removeEventListener("resize", cb);
-    v?.removeEventListener("scroll", cb);
-  };
-}
-function useVisibleArea() {
-  const raw = useSyncExternalStore(
-    subscribeViewport,
-    () => {
-      const v = window.visualViewport;
-      return v ? `${v.offsetTop}:${v.height}` : "";
-    },
-    () => "",
-  );
-  if (!raw) return null;
-  const [top, height] = raw.split(":").map(Number);
-  return { top, height };
-}
 
 const NO_PEOPLE: User[] = [];
 
@@ -714,7 +641,6 @@ export function PhotoEditor({
   const nextId = useRef(0);
   const focusNext = useRef<string | null>(null);
   const { crop, view } = frame;
-  const visible = useVisibleArea();
 
   // Load the picture once for the file. The error callback is read through a ref, so a caller that makes a new one on
   // each render (the status composer) doesn't close the picture while it is still being drawn.
@@ -1363,20 +1289,6 @@ export function PhotoEditor({
     setTyping({ id: m?.id ?? null, initial: m?.text ?? "", color: m?.color ?? textLook.color, style: m?.style ?? textLook.style, font: m?.font ?? textLook.font, px, startPx: px, empty: !m?.text });
     setTypingKey((k) => k + 1);
   };
-
-  // The field takes its words and the focus when it opens, with the caret at the end.
-  useLayoutEffect(() => {
-    const el = textRef.current;
-    if (!el || !typingKey) return;
-    el.textContent = typing?.initial ?? "";
-    el.focus({ preventScroll: true });
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    range.collapse(false);
-    const sel = window.getSelection();
-    sel?.removeAllRanges();
-    sel?.addRange(range);
-  }, [typingKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // The widest a line of the field gets, on screen: 11 letters' sizes, or the width of the screen.
   const typingPad = typing ? (typing.style === "box" ? BOX_PAD : PLAIN_PAD) : PLAIN_PAD;
@@ -2260,264 +2172,19 @@ export function PhotoEditor({
       {/* Writing: the photo dims, the words are written large in the middle, and their colours sit above the keyboard. It
           fades in, and goes at once when done, so it never stands over the photo while the next tap lands. */}
       {typing && (
-        <motion.div
-          key="typing"
-          data-editor-typing
-          className="fixed inset-x-0 z-10 flex flex-col bg-black/60"
-          style={visible ? { top: visible.top, height: visible.height } : { top: 0, bottom: 0 }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={fade}
-          onPointerDown={(e) => {
-            // A tap beside the words finishes them.
-            if (e.target === e.currentTarget || (e.target as HTMLElement).dataset.typingSpace !== undefined) {
-              e.preventDefault();
-              finishText();
-            }
-          }}
-        >
-          <div style={barWidth} className="mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 px-2 pt-[max(10px,env(safe-area-inset-top))] pb-2">
-            <span className="min-w-0 flex-1" />
-            <button type="button" onClick={finishText} className={doneButton}>
-              {t("common.done")}
-            </button>
-          </div>
-          <div data-typing-space className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6">
-            <div
-              className="max-w-full font-bold"
-              style={{
-                fontSize: typing.px,
-                lineHeight: LINE_EM,
-                background: typing.style === "box" ? typing.color : undefined,
-                color: inkOf(typing),
-                padding: `${typingPad.y}em ${typingPad.x}em`,
-                borderRadius: `${BOX_PAD.radius}em`,
-                fontFamily: fontFamilyOf(typing.font, family),
-                textShadow: typing.style === "plain" && typing.color !== INK ? "0 0.03em 0.18em rgb(0 0 0 / 0.35)" : undefined,
-                ...(typing.style === "outline" ? { WebkitTextStroke: `${typing.px * OUTLINE_EM}px ${contrastOf(typing.color)}`, paintOrder: "stroke fill" } : {}),
-              }}
-            >
-              <div className="grid text-center">
-                {typing.empty && (
-                  <span aria-hidden className="pointer-events-none [grid-area:1/1] opacity-45" style={{ maxWidth: typingMax }}>
-                    {t("media.editor.textPlaceholder")}
-                  </span>
-                )}
-                <div
-                  ref={textRef}
-                  contentEditable="plaintext-only"
-                  role="textbox"
-                  aria-multiline="true"
-                  aria-label={t("media.editor.textField")}
-                  dir="auto"
-                  enterKeyHint="done"
-                  data-editor-text-field
-                  onInput={(e) => {
-                    const empty = !(e.currentTarget.textContent ?? "").trim();
-                    setTyping((ty) => (ty && ty.empty !== empty ? { ...ty, empty } : ty));
-                  }}
-                  onKeyDown={(e) => {
-                    // Enter finishes, as on WhatsApp; Shift and Enter starts a new line.
-                    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
-                      e.preventDefault();
-                      finishText();
-                    }
-                  }}
-                  className="min-w-[0.6em] whitespace-pre-wrap outline-none [grid-area:1/1] [overflow-wrap:anywhere]"
-                  style={{ maxWidth: typingMax, caretColor: inkOf(typing), outline: "none", fontFamily: fontFamilyOf(typing.font, family) }}
-                />
-              </div>
-            </div>
-          </div>
-          <motion.div
-            className="flex shrink-0 justify-center bg-linear-to-t from-black/85 to-transparent px-4 pt-8 pb-[max(10px,env(safe-area-inset-bottom))]"
-            initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...spring, delay: 0.04 }}
-          >
-          <Dock>
-            <SizeSlider
-              label={t("media.editor.textSize")}
-              value={typing.px}
-              min={TEXT_MIN}
-              max={TEXT_MAX}
-              rtl={rtl}
-              onChange={(px) => setTyping((ty) => (ty ? { ...ty, px } : ty))}
-              ends={[<span key="small" className="text-[12px] leading-none font-bold">A</span>, <span key="large" className="text-[21px] leading-none font-bold">A</span>]}
-            />
-            {/* The look and the font, in one panel: the plain, box or outline look on top, then the fonts, the chosen one of each highlighted. */}
-            <div role="group" aria-label={t("media.editor.look")} className="flex w-full flex-col gap-2">
-              <div className="grid grid-cols-3 gap-1.5">
-              {TEXT_STYLES.map((s) => {
-                const on = typing.style === s;
-                const label = t(s === "box" ? "media.editor.textBox" : s === "outline" ? "media.editor.textOutline" : "media.editor.textPlain");
-                return (
-                  <button
-                    key={s}
-                    type="button"
-                    aria-pressed={on}
-                    aria-label={label}
-                    title={label}
-                    onClick={() => setTyping((ty) => (ty ? { ...ty, style: s } : ty))}
-                    className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
-                  >
-                    <StyleGlyph style={s} />
-                  </button>
-                );
-              })}
-              </div>
-              <div className="grid grid-cols-6 gap-1.5">
-              {TEXT_FONTS.map((f) => {
-                const on = typing.font === f.key;
-                return (
-                  <button
-                    key={f.key}
-                    type="button"
-                    aria-pressed={on}
-                    aria-label={t(`media.editor.font.${f.key}`)}
-                    title={t(`media.editor.font.${f.key}`)}
-                    onClick={() => setTyping((ty) => (ty ? { ...ty, font: f.key } : ty))}
-                    className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
-                  >
-                    <FontGlyph stack={fontFamilyOf(f.key, family)} />
-                  </button>
-                );
-              })}
-              </div>
-            </div>
-            <Swatches
-              label={t("media.editor.colour")}
-              value={typing.color}
-              rtl={rtl}
-              onChange={(color, keep) => {
-                setTyping((ty) => (ty ? { ...ty, color } : ty));
-                if (!keep) textRef.current?.focus({ preventScroll: true });
-              }}
-              onDone={() => textRef.current?.focus({ preventScroll: true })}
-            />
-          </Dock>
-          </motion.div>
-        </motion.div>
+        <TextWriter
+          key={typingKey}
+          typing={typing}
+          onChange={(patch) => setTyping((ty) => (ty ? { ...ty, ...patch } : ty))}
+          onDone={finishText}
+          fieldRef={textRef}
+          maxWidth={typingMax}
+          family={family}
+          barWidth={barWidth}
+        />
       )}
     </motion.div>,
     document.body,
   );
 }
 
-// The slider the zoom, the pen and the text sizes share: white on the dark editor, with a metal thumb.
-const RANGE = cn(
-  "h-1.5 min-w-0 cursor-pointer appearance-none rounded-full [--focus-offset:4px] focus-light",
-  "[&::-webkit-slider-thumb]:size-[22px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)] [&::-webkit-slider-thumb]:shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_4px_10px_-3px_rgb(0_0_0/0.6)]",
-  "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)]",
-);
-
-// The panel the drawing and the text tools sit in, at the bottom: the same on a phone and on a wide screen.
-function Dock({ children }: { children: ReactNode }) {
-  return (
-    <div className="mx-auto flex w-full max-w-[480px] flex-col items-center gap-3.5 rounded-[26px] bg-[rgb(22_22_20/0.8)] px-4 pt-4 pb-3.5 shadow-[0_20px_44px_-22px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.08)] ring-1 ring-inset ring-white/[0.09] backdrop-blur-xl">
-      {children}
-    </div>
-  );
-}
-
-// A size, as a slide: the small and the large end drawn either side of the track, and the thumb where the size is.
-function SizeSlider({ label, value, min, max, rtl, onChange, ends }: { label: string; value: number; min: number; max: number; rtl: boolean; onChange: (v: number) => void; ends: [ReactNode, ReactNode] }) {
-  const pct = ((value - min) / (max - min)) * 100;
-  return (
-    <div className="flex w-full items-center gap-3 text-white">
-      <span aria-hidden className="grid size-7 shrink-0 place-items-center text-white/60">
-        {ends[0]}
-      </span>
-      <input
-        type="range"
-        min={min}
-        max={max}
-        step={1}
-        value={value}
-        aria-label={label}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className={cn(RANGE, "flex-1")}
-        style={{ background: `linear-gradient(${rtl ? "270deg" : "90deg"}, #ffffff ${pct}%, rgb(255 255 255 / 0.2) ${pct}%)` }}
-      />
-      <span aria-hidden className="grid size-8 shrink-0 place-items-center text-white/85">
-        {ends[1]}
-      </span>
-    </div>
-  );
-}
-
-// A font's own letters ("Aa"), as a vector picture: crisp at any size, in the colour of its button.
-function FontGlyph({ stack }: { stack: string }) {
-  return (
-    <svg viewBox="0 0 28 22" width={34} height={26} aria-hidden fill="currentColor">
-      <text x="14" y="16.5" textAnchor="middle" fontSize="17" fontWeight="700" style={{ fontFamily: stack }}>
-        Aa
-      </text>
-    </svg>
-  );
-}
-
-// A letter A as plain, on a box or outlined: the three looks text can have, as vector pictures.
-function StyleGlyph({ style }: { style: TextStyle }) {
-  // The box's knockout is a mask, which needs an id of its own; React's ids have characters an id reference can't use.
-  const mask = `box-${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
-  if (style === "box") {
-    return (
-      <svg viewBox="0 0 28 22" width={34} height={26} aria-hidden fill="currentColor">
-        <mask id={mask}>
-          <rect width="28" height="22" fill="#ffffff" />
-          <text x="14" y="16" textAnchor="middle" fontSize="16" fontWeight="700" fill="#000000">
-            A
-          </text>
-        </mask>
-        <rect x="2" y="2" width="24" height="18" rx="6" mask={`url(#${mask})`} />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 28 22" width={34} height={26} aria-hidden>
-      <text
-        x="14"
-        y="16.5"
-        textAnchor="middle"
-        fontSize="17"
-        fontWeight="700"
-        fill={style === "plain" ? "currentColor" : "none"}
-        stroke={style === "outline" ? "currentColor" : "none"}
-        strokeWidth={1.1}
-        strokeLinejoin="round"
-      >
-        A
-      </text>
-    </svg>
-  );
-}
-
-// The colours to pick from, one tap each, as every colour choice is made (colour-popover.tsx), and at the end of the row the
-// whole picker, for any colour at all and how see-through it is. Arrow keys move along them, following the reading direction.
-// `onChange(colour, keep)`: keep is set while the picker is open, so the words don't take the focus back from its sliders.
-function Swatches({ label, value, rtl, onChange, onDone, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string, keep?: boolean) => void; onDone?: () => void; ref?: Ref<HTMLDivElement> }) {
-  const { t } = useI18n();
-  const [open, setOpen] = useState(false);
-  const swatches = SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" }));
-  const custom = !SWATCHES.some((s) => s.value.toLowerCase() === value.toLowerCase());
-  return (
-    <div ref={ref} className="relative flex items-center justify-center gap-[clamp(0px,0.8vw,6px)]">
-      <SwatchRow swatches={swatches} value={value} rtl={rtl} label={label} onPick={(c) => onChange(c)} size="sm" className="flex-nowrap gap-[clamp(0px,0.8vw,6px)]" />
-      <MixSwatch value={value} custom={custom} open={open} onClick={() => setOpen((o) => !o)} label={t("thread.wallpaper.customColour")} />
-      {open && (
-        <ColourPopover
-          value={value}
-          labels={{ dialog: label }}
-          rtl={rtl}
-          placement="bottom-full end-0 mb-3"
-          onPick={(c) => onChange(c, true)}
-          onClose={() => {
-            setOpen(false);
-            onDone?.();
-          }}
-        />
-      )}
-    </div>
-  );
-}

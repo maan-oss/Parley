@@ -372,4 +372,9 @@ export const hu: Translation<typeof en> = {
   "permission.fixPhone": "Koppints a cím melletti ikonra, vagy nyisd meg a böngésző beállításait, majd a Webhelybeállításokat, és engedélyezd ehhez a webhelyhez.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Tükrözés",
+  "editor.aspect.free": "Szabad",
+  "editor.aspect.square": "Négyzet",
+  "editor.trimLong": "Legfeljebb {max} másodperc. Húzd a keretet a megosztani kívánt rész kiválasztásához.",
+  "editor.hdTooLong": "HD-ben legfeljebb {seconds} másodperc fér el",
 };

@@ -372,4 +372,9 @@ export const lo: Translation<typeof en> = {
   "permission.fixPhone": "ແຕະໄອຄອນຂ້າງທີ່ຢູ່, ຫຼື ເປີດການຕັ້ງຄ່າບຣາວເຊີ ແລ້ວການຕັ້ງຄ່າເວັບໄຊ, ແລະ ອະນຸຍາດໃຫ້ເວັບໄຊນີ້.",
   "permission.mic": "ໄມໂຄຣໂຟນ",
   "permission.camera": "ກ້ອງ",
+  "editor.flip": "ປີ້ນ",
+  "editor.aspect.free": "ອິດສະຫຼະ",
+  "editor.aspect.square": "ສີ່ຫຼ່ຽມຈະຕຸລັດ",
+  "editor.trimLong": "ສູງສຸດ {max} ວິນາທີ. ເລື່ອນກອບເພື່ອເລືອກສ່ວນທີ່ຈະແບ່ງປັນ.",
+  "editor.hdTooLong": "HD ໃສ່ໄດ້ເຖິງ {seconds} ວິນາທີ",
 };

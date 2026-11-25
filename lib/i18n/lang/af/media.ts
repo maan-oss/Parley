@@ -372,4 +372,9 @@ export const af: Translation<typeof en> = {
   "permission.fixPhone": "Tik die ikoon langs die adres, of maak jou blaaier se instellings oop en dan Werfinstellings, en laat dit vir hierdie werf toe.",
   "permission.mic": "Mikrofoon",
   "permission.camera": "Kamera",
+  "editor.flip": "Spieël",
+  "editor.aspect.free": "Vry",
+  "editor.aspect.square": "Vierkant",
+  "editor.trimLong": "Tot {max} sekondes. Skuif die raam om die deel te kies wat jy wil deel.",
+  "editor.hdTooLong": "HD pas tot {seconds} sekondes",
 };

@@ -372,4 +372,9 @@ export const fil: Translation<typeof en> = {
   "permission.fixPhone": "I-tap ang icon sa tabi ng address, o buksan ang settings ng browser at pagkatapos ang Site settings, at payagan ito para sa site na ito.",
   "permission.mic": "Mikropono",
   "permission.camera": "Camera",
+  "editor.flip": "I-flip",
+  "editor.aspect.free": "Malaya",
+  "editor.aspect.square": "Parisukat",
+  "editor.trimLong": "Hanggang {max} segundo. I-slide ang frame para piliin ang bahaging ibabahagi.",
+  "editor.hdTooLong": "Kasya sa HD ang hanggang {seconds} segundo",
 };

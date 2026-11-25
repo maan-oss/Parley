@@ -476,4 +476,5 @@ export const hu: Translation<typeof en> = {
   "groups.slowMode": "A lassú mód be van kapcsolva. Várj egy kicsit, mielőtt újabb üzenetet küldesz.",
   "schedule.tooManyRepeats": "Legfeljebb {count} ismétlődő üzeneted lehet. Előbb állíts le egyet.",
   "calls.answeredElsewhere": "Ezt a hívást egy másik eszközön fogadtad.",
+  "status.videoEditFailed": "Ezt a videót nem sikerült szerkeszteni ezen az eszközön. Oszd meg módosítás nélkül, vagy válassz másikat.",
 };

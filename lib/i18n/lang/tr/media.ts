@@ -372,4 +372,9 @@ export const tr: Translation<typeof en> = {
   "permission.fixPhone": "Adresin yanındaki simgeye dokunun ya da tarayıcı ayarlarını, ardından Site ayarlarını açın ve bu site için izin verin.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Çevir",
+  "editor.aspect.free": "Serbest",
+  "editor.aspect.square": "Kare",
+  "editor.trimLong": "En fazla {max} saniye. Paylaşılacak bölümü seçmek için çerçeveyi kaydırın.",
+  "editor.hdTooLong": "HD en fazla {seconds} saniyeye sığar",
 };

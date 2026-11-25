@@ -39,7 +39,6 @@ export const fil: Translation<typeof en> = {
   "compose.videoType": "Magbahagi ng MP4, WebM o QuickTime na video.",
   "compose.videoSize": "Maaaring hanggang {size} ang mga video update.",
   "compose.lengthUnknown": "Hindi mabasa ang haba ng video na iyon.",
-  "compose.tooLong": "Hanggang {max} segundo lang ang mga video update. Ang isang ito ay {length}.",
   "compose.unreadable": "Hindi mabasa ang file na iyon.",
   "compose.failed": "Hindi naibahagi ang update na iyon. Subukan ulit.",
   "compose.photoAlt": "Ang larawang ibabahagi",
@@ -141,9 +140,6 @@ export const fil: Translation<typeof en> = {
   "bg.midnight": "Hatinggabi",
   "bg.cream": "Krema",
   "compose.audience": "Sino ang makakakita nito: {audience}",
-  "compose.tooLongTitle": "Ang video na ito ay {length}",
-  "compose.tooLongText": "Hanggang {max} segundo lang ang mga video update. Pumili ng mas maikling clip.",
-  "compose.chooseAnother": "Pumili ng ibang video",
   "font.sans": "Malinis",
   "font.serif": "Serif", // en
   "font.hand": "Sulat-kamay",
@@ -156,7 +152,6 @@ export const fil: Translation<typeof en> = {
   "tile.voice": "voice update", // en
   "tile.collage": "collage update", // en
   "compose.removeLink": "Alisin ang preview ng link",
-  "compose.videoSmaller": "Humigit-kumulang {size} kapag pinaliit",
   "mention.list": "Mga taong babanggitin",
   "mention.add": "Magbanggit ng tao",
   "mention.you": "Binanggit ka",
@@ -233,7 +228,6 @@ export const fil: Translation<typeof en> = {
   "compose.mode.text": "Text",
   "compose.mode.photo": "Larawan",
   "compose.mode.voice": "Boses",
-  "compose.mode.collage": "Collage",
   "compose.modes": "Uri ng update",
   "compose.addon.mention": "Banggitin",
   "music.title": "Musika",

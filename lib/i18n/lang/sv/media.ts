@@ -372,4 +372,9 @@ export const sv: Translation<typeof en> = {
   "permission.fixPhone": "Tryck på ikonen bredvid adressen, eller öppna webbläsarens inställningar och sedan Webbplatsinställningar, och tillåt det för den här webbplatsen.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Spegelvänd",
+  "editor.aspect.free": "Fri",
+  "editor.aspect.square": "Kvadrat",
+  "editor.trimLong": "Upp till {max} sekunder. Dra ramen för att välja den del du vill dela.",
+  "editor.hdTooLong": "HD rymmer upp till {seconds} sekunder",
 };

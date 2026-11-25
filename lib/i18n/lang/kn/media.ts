@@ -372,4 +372,9 @@ export const kn: Translation<typeof en> = {
   "permission.fixPhone": "ವಿಳಾಸದ ಪಕ್ಕದ ಐಕಾನ್ ಟ್ಯಾಪ್ ಮಾಡಿ, ಅಥವಾ ಬ್ರೌಸರ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ನಂತರ ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆದು ಈ ಸೈಟ್‌ಗೆ ಅನುಮತಿಸಿ.",
   "permission.mic": "ಮೈಕ್ರೋಫೋನ್",
   "permission.camera": "ಕ್ಯಾಮೆರಾ",
+  "editor.flip": "ತಿರುಗಿಸಿ",
+  "editor.aspect.free": "ಮುಕ್ತ",
+  "editor.aspect.square": "ಚೌಕ",
+  "editor.trimLong": "{max} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ. ಹಂಚಿಕೊಳ್ಳುವ ಭಾಗವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಫ್ರೇಮ್ ಸರಿಸಿ.",
+  "editor.hdTooLong": "HD ಯಲ್ಲಿ {seconds} ಸೆಕೆಂಡ್‌ಗಳವರೆಗೆ ಹಿಡಿಯುತ್ತದೆ",
 };

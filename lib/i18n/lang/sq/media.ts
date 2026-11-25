@@ -372,4 +372,9 @@ export const sq: Translation<typeof en> = {
   "permission.fixPhone": "Prek ikonën pranë adresës, ose hap cilësimet e shfletuesit dhe pastaj Cilësimet e sajtit, dhe lejoje për këtë sajt.",
   "permission.mic": "Mikrofoni",
   "permission.camera": "Kamera",
+  "editor.flip": "Kthe pasqyrë",
+  "editor.aspect.free": "I lirë",
+  "editor.aspect.square": "Katror",
+  "editor.trimLong": "Deri në {max} sekonda. Rrëshqit kornizën për të zgjedhur pjesën që do të ndash.",
+  "editor.hdTooLong": "HD nxë deri në {seconds} sekonda",
 };

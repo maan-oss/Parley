@@ -372,4 +372,9 @@ export const nl: Translation<typeof en> = {
   "permission.fixPhone": "Tik op het pictogram naast het adres, of open de instellingen van je browser en daarna Site-instellingen, en sta het toe voor deze site.",
   "permission.mic": "Microfoon",
   "permission.camera": "Camera",
+  "editor.flip": "Spiegelen",
+  "editor.aspect.free": "Vrij",
+  "editor.aspect.square": "Vierkant",
+  "editor.trimLong": "Tot {max} seconden. Schuif het kader om het deel te kiezen dat je wilt delen.",
+  "editor.hdTooLong": "In HD past tot {seconds} seconden",
 };

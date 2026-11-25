@@ -4,6 +4,7 @@
 // meaningfully smaller, or it was stopped (check the signal).
 import type { MediaQuality } from "@/lib/types";
 import type { TranscodeResult } from "./transcode";
+import { isEdited, type VideoEdit } from "./video-plan";
 
 export interface CompressedVideo {
   blob: Blob;
@@ -19,7 +20,7 @@ function hasWebCodecs(): boolean {
   return typeof VideoEncoder !== "undefined" && typeof VideoDecoder !== "undefined";
 }
 
-function inWorker(file: Blob, quality: MediaQuality, signal: AbortSignal, onProgress: (f: number) => void): Promise<TranscodeResult | "unsupported"> {
+function inWorker(file: Blob, quality: MediaQuality, signal: AbortSignal, onProgress: (f: number) => void, edit?: VideoEdit): Promise<TranscodeResult | "unsupported"> {
   return new Promise((resolve) => {
     let worker: Worker;
     try {
@@ -44,11 +45,11 @@ function inWorker(file: Blob, quality: MediaQuality, signal: AbortSignal, onProg
       else if (e.data.type === "done" && e.data.result) finish(e.data.result);
     };
     worker.onerror = () => finish("unsupported");
-    worker.postMessage({ type: "start", file, quality });
+    worker.postMessage({ type: "start", file, quality, edit });
   });
 }
 
-async function onPage(file: Blob, quality: MediaQuality, signal: AbortSignal, onProgress: (f: number) => void): Promise<TranscodeResult> {
+async function onPage(file: Blob, quality: MediaQuality, signal: AbortSignal, onProgress: (f: number) => void, edit?: VideoEdit): Promise<TranscodeResult> {
   if (!hasWebCodecs()) return { ok: false, reason: "no WebCodecs" };
   const { transcode } = await import("./transcode");
   return transcode(file, quality, {
@@ -57,17 +58,20 @@ async function onPage(file: Blob, quality: MediaQuality, signal: AbortSignal, on
       if (signal.aborted) cancel();
       else signal.addEventListener("abort", cancel, { once: true });
     },
-  });
+  }, edit);
 }
 
-export async function compressVideo(file: Blob, quality: MediaQuality, opts: { signal: AbortSignal; onProgress: (fraction: number) => void }): Promise<CompressedVideo | null> {
+// `edit`: what the video editor changed (trimmed, turned, cropped, sound off). An edited clip is always the one made, however its
+// size compares: going as it was would undo the edit.
+export async function compressVideo(file: Blob, quality: MediaQuality, opts: { signal: AbortSignal; onProgress: (fraction: number) => void; edit?: VideoEdit }): Promise<CompressedVideo | null> {
   if (opts.signal.aborted) return null;
+  const edited = isEdited(opts.edit);
   try {
-    let out = typeof Worker !== "undefined" ? await inWorker(file, quality, opts.signal, opts.onProgress) : ("unsupported" as const);
-    if (out === "unsupported" && !opts.signal.aborted) out = await onPage(file, quality, opts.signal, opts.onProgress);
+    let out = typeof Worker !== "undefined" ? await inWorker(file, quality, opts.signal, opts.onProgress, opts.edit) : ("unsupported" as const);
+    if (out === "unsupported" && !opts.signal.aborted) out = await onPage(file, quality, opts.signal, opts.onProgress, opts.edit);
     if (out === "unsupported" || !out.ok || opts.signal.aborted) return null;
     const blob = new Blob([out.data], { type: out.mime });
-    if (blob.size >= file.size * MIN_SAVING) return null;
+    if (!edited && blob.size >= file.size * MIN_SAVING) return null;
     return { blob, width: out.width, height: out.height, duration: out.duration };
   } catch {
     return null;

@@ -372,4 +372,9 @@ export const da: Translation<typeof en> = {
   "permission.fixPhone": "Tryk på ikonet ved siden af adressen, eller åbn browserens indstillinger og derefter Webstedsindstillinger, og tillad det for dette websted.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Spejlvend",
+  "editor.aspect.free": "Fri",
+  "editor.aspect.square": "Kvadrat",
+  "editor.trimLong": "Op til {max} sekunder. Træk rammen for at vælge den del, du vil dele.",
+  "editor.hdTooLong": "HD rummer op til {seconds} sekunder",
 };

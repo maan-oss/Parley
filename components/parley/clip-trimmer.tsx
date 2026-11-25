@@ -27,6 +27,9 @@ export function ClipTrimmer({
   onChange,
   frames,
   playhead,
+  dark = false,
+  turn = 0,
+  flip = false,
 }: {
   duration: number;
   max: number;
@@ -36,6 +39,11 @@ export function ClipTrimmer({
   frames: (string | null)[];
   // Where playback is now, in seconds, read on every frame; null hides the line.
   playhead?: () => number | null;
+  // On a dark editor (the video editor): its words light on dark.
+  dark?: boolean;
+  // The filmstrip drawn turned and mirrored as the clip will be (the video editor's crop and turn).
+  turn?: number;
+  flip?: boolean;
 }) {
   const { t } = useI18n();
   const track = useRef<HTMLDivElement>(null);
@@ -117,20 +125,27 @@ export function ClipTrimmer({
   const length = Math.round((value.end - value.start) * 10) / 10;
   return (
     <div className="flex flex-col gap-2" dir="ltr" data-clip-trimmer>
-      <div className="flex items-center justify-between px-0.5 text-[12px] font-medium text-muted-foreground tabular-nums">
+      <div className={cn("flex items-center justify-between px-0.5 text-[12px] font-medium tabular-nums", dark ? "text-white/60" : "text-muted-foreground")}>
         <span>{t("thread.trim.seconds", { seconds: Math.round(value.start * 10) / 10 })}</span>
-        <span className="rounded-full bg-foreground/[0.07] px-2 py-0.5 text-[12px] font-semibold text-foreground" data-trim-length={length} aria-live="polite">
+        <span className={cn("rounded-full px-2 py-0.5 text-[12px] font-semibold", dark ? "bg-white/[0.12] text-white" : "bg-foreground/[0.07] text-foreground")} data-trim-length={length} aria-live="polite">
           {t("thread.trim.length", { seconds: length })}
         </span>
         <span>{t("thread.trim.seconds", { seconds: Math.round(duration * 10) / 10 })}</span>
       </div>
-      <div ref={track} onPointerDown={onTrackDown} className="relative h-14 touch-none overflow-hidden rounded-[14px] bg-foreground/[0.08] select-none">
+      <div ref={track} onPointerDown={onTrackDown} className={cn("relative h-14 touch-none overflow-hidden rounded-[14px] select-none", dark ? "bg-white/[0.08]" : "bg-foreground/[0.08]")}>
         <div className="absolute inset-0 flex">
           {frames.map((f, i) => (
-            <span key={i} className="relative h-full min-w-0 flex-1 overflow-hidden bg-foreground/[0.06]">
+            <span key={i} className={cn("relative h-full min-w-0 flex-1 overflow-hidden", dark ? "bg-white/[0.06]" : "bg-foreground/[0.06]")}>
               {f && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={f} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+                <img
+                  src={f}
+                  alt=""
+                  draggable={false}
+                  className="absolute inset-0 size-full object-cover transition-transform duration-300"
+                  // Turned a quarter, a cell's picture is grown to still cover it.
+                  style={turn || flip ? { transform: `${flip ? "scaleX(-1) " : ""}rotate(${turn}deg) scale(${turn % 180 ? 1.8 : 1})` } : undefined}
+                />
               )}
             </span>
           ))}

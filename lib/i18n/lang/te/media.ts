@@ -372,4 +372,9 @@ export const te: Translation<typeof en> = {
   "permission.fixPhone": "చిరునామా పక్కన ఉన్న ఐకాన్‌ను నొక్కండి, లేదా బ్రౌజర్ సెట్టింగ్‌లు ఆపై సైట్ సెట్టింగ్‌లు తెరిచి, ఈ సైట్‌కు అనుమతించండి.",
   "permission.mic": "మైక్రోఫోన్",
   "permission.camera": "కెమెరా",
+  "editor.flip": "తిప్పు",
+  "editor.aspect.free": "స్వేచ్ఛ",
+  "editor.aspect.square": "చతురస్రం",
+  "editor.trimLong": "{max} సెకన్ల వరకు. షేర్ చేసే భాగాన్ని ఎంచుకోవడానికి ఫ్రేమ్‌ను జరపండి.",
+  "editor.hdTooLong": "HDలో {seconds} సెకన్ల వరకు సరిపోతుంది",
 };

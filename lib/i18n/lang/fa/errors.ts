@@ -476,4 +476,5 @@ export const fa: Translation<typeof en> = {
   "groups.slowMode": "حالت آهسته روشن است. پیش از ارسال پیام بعدی کمی صبر کنید.",
   "schedule.tooManyRepeats": "حداکثر {count} پیام تکراری می‌توانید داشته باشید. اول یکی را متوقف کنید.",
   "calls.answeredElsewhere": "این تماس را در دستگاه دیگری پاسخ دادید.",
+  "status.videoEditFailed": "این ویدیو در این دستگاه ویرایش نشد. آن را بدون تغییر هم‌رسانی کنید یا ویدیوی دیگری انتخاب کنید.",
 };

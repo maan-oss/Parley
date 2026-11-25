@@ -378,4 +378,9 @@ export const ru: Translation<typeof en> = {
   "permission.fixPhone": "Нажмите значок рядом с адресом или откройте настройки браузера, затем «Настройки сайтов», и разрешите доступ для этого сайта.",
   "permission.mic": "Микрофон",
   "permission.camera": "Камера",
+  "editor.flip": "Отразить",
+  "editor.aspect.free": "Свободно",
+  "editor.aspect.square": "Квадрат",
+  "editor.trimLong": "До {max} секунд. Сдвиньте рамку, чтобы выбрать часть для публикации.",
+  "editor.hdTooLong": "В HD помещается до {seconds} секунд",
 };

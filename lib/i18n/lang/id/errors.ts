@@ -476,4 +476,5 @@ export const id: Translation<typeof en> = {
   "groups.slowMode": "Mode lambat aktif. Tunggu sebentar sebelum mengirim pesan lain.",
   "schedule.tooManyRepeats": "Anda bisa memiliki hingga {count} pesan berulang. Hentikan satu dulu.",
   "calls.answeredElsewhere": "Anda menjawab panggilan ini di perangkat lain.",
+  "status.videoEditFailed": "Video ini tidak dapat diedit di perangkat ini. Bagikan tanpa perubahan, atau pilih yang lain.",
 };

@@ -176,7 +176,7 @@ export const sr: Translation<typeof en> = {
   "broadcast.label": "Lista emitovanja „{name}“",
   "broadcast.sendingTo": "Šaljete poruku: {recipients}. Svaka osoba dobija vašu poruku u svom ćaskanju sa vama, a niko ne vidi ko je još na listi.",
   "broadcast.emptyTitle": "Još ništa nije poslato",
-  "broadcast.emptyText": "Сви на списку добијају оно што овде пошаљеш као поруку од тебе.",
+  "broadcast.emptyText": "Svi na spisku dobijaju ono što ovde pošalješ kao poruku od tebe.",
   "broadcast.readBy": "Pročitali su",
   "broadcast.deliveredTo": "Isporučeno",
   "broadcast.notDelivered": "Još nije isporučeno",

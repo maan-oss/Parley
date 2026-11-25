@@ -476,4 +476,5 @@ export const rw: Translation<typeof en> = {
   "groups.slowMode": "Uburyo bwihuta buke burakora. Tegereza akanya mbere yo kohereza ubundi butumwa.",
   "schedule.tooManyRepeats": "Ushobora kugira ubutumwa busubirwamo bugera kuri {count}. Banza uhagarike bumwe.",
   "calls.answeredElsewhere": "Witabye iyi hamagara ku kindi gikoresho.",
+  "status.videoEditFailed": "Iyi videwo ntiyashoboye guhindurwa kuri iki gikoresho. Yisangize nta mpinduka, cyangwa uhitemo indi.",
 };

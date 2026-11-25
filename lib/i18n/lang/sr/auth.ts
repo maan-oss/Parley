@@ -48,7 +48,7 @@ export const sr: Translation<typeof en> = {
   "recover.nameFirst": "Prvo unesite svoje korisničko ime. Kod za oporavak radi samo sa korisničkim imenom kojem pripada.",
   "recovery.downloaded": "Preuzeto",
   "field.birthDate": "Datum rođenja",
-  "field.birthDatePick": "Изабери у календару",
+  "field.birthDatePick": "Izaberi u kalendaru",
   "field.birthDateHint": "Parley je namenjen osobama od 13 godina i starijima. Proveravamo vaše godine i ne čuvamo datum rođenja.",
   "field.phoneHint": "Opciono. Indijski broj vezuje ovaj nalog za SIM.",
   "field.phoneIndia": "Broj telefona",

@@ -484,4 +484,5 @@ export const sk: Translation<typeof en> = {
   "groups.slowMode": "Pomalý režim je zapnutý. Pred odoslaním ďalšej správy chvíľu počkajte.",
   "schedule.tooManyRepeats": "Môžete mať najviac {count} opakovaných správ. Najprv jednu zastavte.",
   "calls.answeredElsewhere": "Tento hovor ste prijali na inom zariadení.",
+  "status.videoEditFailed": "Toto video sa na tomto zariadení nepodarilo upraviť. Zdieľajte ho bez zmien alebo vyberte iné.",
 };

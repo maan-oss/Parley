@@ -372,4 +372,9 @@ export const zhCN: Translation<typeof en> = {
   "permission.fixPhone": "点按地址旁的图标，或打开浏览器设置中的网站设置，为此网站允许该权限。",
   "permission.mic": "麦克风",
   "permission.camera": "摄像头",
+  "editor.flip": "翻转",
+  "editor.aspect.free": "自由",
+  "editor.aspect.square": "正方形",
+  "editor.trimLong": "最长 {max} 秒。拖动画框，选择要分享的部分。",
+  "editor.hdTooLong": "高清最长可容纳 {seconds} 秒",
 };

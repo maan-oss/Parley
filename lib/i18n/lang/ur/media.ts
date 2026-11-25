@@ -372,4 +372,9 @@ export const ur: Translation<typeof en> = {
   "permission.fixPhone": "پتے کے پاس والے آئیکن پر ٹیپ کریں، یا براؤزر کی ترتیبات اور پھر سائٹ کی ترتیبات کھولیں، اور اس سائٹ کے لیے اجازت دیں۔",
   "permission.mic": "مائیکروفون",
   "permission.camera": "کیمرا",
+  "editor.flip": "پلٹیں",
+  "editor.aspect.free": "آزاد",
+  "editor.aspect.square": "مربع",
+  "editor.trimLong": "{max} سیکنڈ تک۔ شیئر کرنے والا حصہ چننے کے لیے فریم سرکائیں۔",
+  "editor.hdTooLong": "HD میں {seconds} سیکنڈ تک آتا ہے",
 };

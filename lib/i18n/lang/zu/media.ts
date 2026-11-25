@@ -372,4 +372,9 @@ export const zu: Translation<typeof en> = {
   "permission.fixPhone": "Thepha isithonjana eduze kwekheli, noma uvule izilungiselelo zesiphequluli bese kuba Izilungiselelo zesayithi, usivumele kule sayithi.",
   "permission.mic": "Imakrofoni",
   "permission.camera": "Ikhamera",
+  "editor.flip": "Phendula",
+  "editor.aspect.free": "Okukhululekile",
+  "editor.aspect.square": "Isikwele",
+  "editor.trimLong": "Kufika kumasekhondi angu-{max}. Slayida ifreyimu ukhethe ingxenye ozoyabelana ngayo.",
+  "editor.hdTooLong": "I-HD ingena kufika kumasekhondi angu-{seconds}",
 };

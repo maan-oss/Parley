@@ -372,4 +372,9 @@ export const sw: Translation<typeof en> = {
   "permission.fixPhone": "Gusa aikoni iliyo kando ya anwani, au fungua mipangilio ya kivinjari kisha Mipangilio ya tovuti, na uiruhusu kwa tovuti hii.",
   "permission.mic": "Maikrofoni",
   "permission.camera": "Kamera",
+  "editor.flip": "Geuza",
+  "editor.aspect.free": "Huru",
+  "editor.aspect.square": "Mraba",
+  "editor.trimLong": "Hadi sekunde {max}. Telezesha fremu kuchagua sehemu ya kushiriki.",
+  "editor.hdTooLong": "HD inatosha hadi sekunde {seconds}",
 };

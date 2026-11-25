@@ -372,4 +372,9 @@ export const vi: Translation<typeof en> = {
   "permission.fixPhone": "Nhấn vào biểu tượng cạnh địa chỉ, hoặc mở cài đặt trình duyệt rồi Cài đặt trang web, và cho phép trang web này.",
   "permission.mic": "Micro",
   "permission.camera": "Camera",
+  "editor.flip": "Lật",
+  "editor.aspect.free": "Tự do",
+  "editor.aspect.square": "Vuông",
+  "editor.trimLong": "Tối đa {max} giây. Trượt khung để chọn đoạn muốn chia sẻ.",
+  "editor.hdTooLong": "HD chứa được tối đa {seconds} giây",
 };

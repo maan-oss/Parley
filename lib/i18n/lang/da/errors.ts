@@ -476,4 +476,5 @@ export const da: Translation<typeof en> = {
   "groups.slowMode": "Langsom tilstand er slået til. Vent et øjeblik, før du sender en ny besked.",
   "schedule.tooManyRepeats": "Du kan have op til {count} gentagne beskeder. Stop én først.",
   "calls.answeredElsewhere": "Du besvarede opkaldet på en anden enhed.",
+  "status.videoEditFailed": "Videoen kunne ikke redigeres på denne enhed. Del den uden ændringer, eller vælg en anden.",
 };

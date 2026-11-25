@@ -476,4 +476,5 @@ export const he: Translation<typeof en> = {
   "groups.slowMode": "מצב איטי פעיל. המתן רגע לפני ששולחים הודעה נוספת.",
   "schedule.tooManyRepeats": "אפשר להחזיק עד {count} הודעות חוזרות. יש להפסיק אחת קודם.",
   "calls.answeredElsewhere": "ענית לשיחה הזו במכשיר אחר.",
+  "status.videoEditFailed": "לא ניתן היה לערוך את הסרטון במכשיר הזה. שתפו אותו בלי שינויים, או בחרו סרטון אחר.",
 };

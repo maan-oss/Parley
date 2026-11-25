@@ -372,4 +372,9 @@ export const el: Translation<typeof en> = {
   "permission.fixPhone": "Πατήστε το εικονίδιο δίπλα στη διεύθυνση ή ανοίξτε τις ρυθμίσεις του προγράμματος περιήγησης και μετά τις Ρυθμίσεις ιστότοπου, και επιτρέψτε το για αυτόν τον ιστότοπο.",
   "permission.mic": "Μικρόφωνο",
   "permission.camera": "Κάμερα",
+  "editor.flip": "Αναστροφή",
+  "editor.aspect.free": "Ελεύθερο",
+  "editor.aspect.square": "Τετράγωνο",
+  "editor.trimLong": "Έως {max} δευτερόλεπτα. Σύρετε το πλαίσιο για να επιλέξετε το τμήμα που θα κοινοποιήσετε.",
+  "editor.hdTooLong": "Το HD χωράει έως {seconds} δευτερόλεπτα",
 };

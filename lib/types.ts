@@ -585,7 +585,13 @@ export type StatusSticker =
 
 // What else the poster put on a text update, each where they put it: an emoji, or a person's name tag (a mention, which sends
 // them a note as a mention in the words does).
-export type StatusDecor = ({ kind: "emoji"; e: string } & StatusPlace) | ({ kind: "mention"; id: Id; name: string } & StatusPlace);
+// Put on an update where the poster put it: an emoji, a name tag, or (on a video) words of their own, written as on a photo
+// (components/parley/text-look.tsx): their colour, look (plain, on a box, outlined) and face, their letters' size on a card
+// 360 wide, and the widest a line gets, in letters' sizes.
+export type StatusDecor =
+  | ({ kind: "emoji"; e: string } & StatusPlace)
+  | ({ kind: "mention"; id: Id; name: string } & StatusPlace)
+  | ({ kind: "text"; text: string; color: string; look?: "plain" | "box" | "outline"; font?: string; size: number; wrap: number } & StatusPlace);
 
 export interface StatusMeta {
   w?: number;

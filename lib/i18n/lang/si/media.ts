@@ -372,4 +372,9 @@ export const si: Translation<typeof en> = {
   "permission.fixPhone": "ලිපිනය අසල අයිකනය තට්ටු කරන්න, නැතහොත් බ්‍රව්සර සැකසීම් සහ පසුව අඩවි සැකසීම් විවෘත කර මෙම අඩවියට ඉඩ දෙන්න.",
   "permission.mic": "මයික්‍රොෆෝනය",
   "permission.camera": "කැමරාව",
+  "editor.flip": "පෙරළන්න",
+  "editor.aspect.free": "නිදහස්",
+  "editor.aspect.square": "සමචතුරස්‍රය",
+  "editor.trimLong": "තත්පර {max} දක්වා. බෙදාගන්නා කොටස තෝරා ගැනීමට රාමුව ලිස්සන්න.",
+  "editor.hdTooLong": "HD වලට තත්පර {seconds} දක්වා ගැළපේ",
 };

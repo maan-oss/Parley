@@ -373,4 +373,9 @@ export const fr: Translation<typeof en> = {
   "permission.fixPhone": "Touchez l’icône à côté de l’adresse, ou ouvrez les paramètres du navigateur puis Paramètres des sites, et autorisez-le pour ce site.",
   "permission.mic": "Micro",
   "permission.camera": "Caméra",
+  "editor.flip": "Retourner",
+  "editor.aspect.free": "Libre",
+  "editor.aspect.square": "Carré",
+  "editor.trimLong": "Jusqu’à {max} secondes. Faites glisser le cadre pour choisir la partie à partager.",
+  "editor.hdTooLong": "En HD, jusqu’à {seconds} secondes",
 };

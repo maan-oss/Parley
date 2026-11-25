@@ -476,4 +476,5 @@ export const zhTW: Translation<typeof en> = {
   "groups.slowMode": "慢速模式已開啟。請稍候再傳送下一則訊息。",
   "schedule.tooManyRepeats": "最多可以有 {count} 則重複訊息。請先停止一則。",
   "calls.answeredElsewhere": "你已在另一部裝置上接聽這通電話。",
+  "status.videoEditFailed": "無法在這部裝置上編輯這部影片。可以不做修改直接分享，或選擇其他影片。",
 };

@@ -18,6 +18,8 @@ import type { Id, StatusDecor, StatusPlace, User } from "@/lib/types";
 import { Avatar, spring, useLayer } from "./ui";
 import { PickerSheet } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
+import { COLOUR_HEX } from "./colour-popover";
+import { BOX_PAD, INK, LINE_EM, OUTLINE_EM, PLAIN_PAD, TEXT_START, TEXT_WEIGHT, WRAP_EM, contrastOf, fontFamilyOf, inkOf, isTextFont, isTextStyle, type TextStyle } from "./text-look";
 import { useI18n } from "./i18n";
 
 // The card width the sizes are drawn for: on a wider card everything grows with it.
@@ -67,6 +69,17 @@ export function cleanDecor(list: unknown): StatusDecor[] {
     const place = cleanPlace(d as Partial<StatusPlace>);
     if (d.kind === "emoji" && typeof d.e === "string" && d.e.length > 0 && d.e.length <= 16) out.push({ kind: "emoji", e: d.e, ...place });
     else if (d.kind === "mention" && typeof d.id === "string" && typeof d.name === "string" && d.name.trim()) out.push({ kind: "mention", id: d.id, name: d.name.slice(0, 80), ...place });
+    else if (d.kind === "text" && typeof d.text === "string" && d.text.trim() && typeof d.color === "string" && COLOUR_HEX.test(d.color))
+      out.push({
+        kind: "text",
+        text: d.text.slice(0, STATUS_TEXT_DECOR_MAX),
+        color: d.color,
+        ...(isTextStyle(d.look) && d.look !== "plain" ? { look: d.look } : {}),
+        ...(isTextFont(d.font) && d.font !== "sans" ? { font: d.font } : {}),
+        size: clamp(num(d.size, TEXT_START), 8, 120),
+        wrap: clamp(num(d.wrap, WRAP_EM), 2, 30),
+        ...place,
+      });
   }
   return out;
 }
@@ -79,6 +92,38 @@ function songHue(title: string) {
 }
 
 // ----- The stickers themselves -----
+
+// Words put on a video, as long as a short caption can be.
+export const STATUS_TEXT_DECOR_MAX = 300;
+
+// Words put on a video (status-video-editor.tsx), drawn as the photo editor draws them: their face and colour, on a box of
+// that colour or outlined in one that shows, at their size on a card 360 wide (the place's scale grows them with the card).
+export function TextArt({ text, color, look = "plain", font, size, wrap }: { text: string; color: string; look?: TextStyle; font?: string; size: number; wrap: number }) {
+  const pad = look === "box" ? BOX_PAD : PLAIN_PAD;
+  const ink = inkOf({ style: look, color });
+  return (
+    <span
+      dir="auto"
+      className="block text-center whitespace-pre-wrap [overflow-wrap:anywhere]"
+      style={{
+        width: "max-content",
+        maxWidth: `${wrap + pad.x * 2}em`,
+        fontSize: size,
+        fontWeight: TEXT_WEIGHT,
+        lineHeight: LINE_EM,
+        fontFamily: fontFamilyOf(isTextFont(font) ? font : "sans", "var(--font-sans)"),
+        color: ink,
+        background: look === "box" ? color : undefined,
+        padding: `${pad.y}em ${pad.x}em`,
+        borderRadius: `${BOX_PAD.radius}em`,
+        textShadow: look === "plain" && color !== INK ? "0 0.03em 0.18em rgb(0 0 0 / 0.35)" : undefined,
+        ...(look === "outline" ? { WebkitTextStroke: `${size * OUTLINE_EM}px ${contrastOf(color)}`, paintOrder: "stroke fill" } : {}),
+      }}
+    >
+      {text}
+    </span>
+  );
+}
 
 // An emoji as a sticker: large, with a soft shadow under it so it sits on the card rather than being printed on it.
 export function EmojiArt({ e }: { e: string }) {
@@ -835,7 +880,8 @@ export type TrayPick = { kind: "question" | "poll" | "music" | "voice" | "mentio
 
 // Everything that can go on a text update, in one sheet: the five that do something (a question, a poll, music, a voice note,
 // a name tag), each shown as it will look on this update's colour, and every emoji under them.
-export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { open: boolean; onClose: () => void; bg: string; me: Pick<User, "name" | "hue" | "photo">; onPick: (pick: TrayPick) => void; mentionOff?: boolean }) {
+// `only`: the kinds a video update can carry (a name tag): the rest aren't offered.
+export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }: { open: boolean; onClose: () => void; bg: string; me: Pick<User, "name" | "hue" | "photo">; onPick: (pick: TrayPick) => void; mentionOff?: boolean; only?: ("question" | "poll" | "music" | "voice" | "mention")[] }) {
   const { t } = useI18n();
   // The kinds of sticker side by side in one even row, each a white tile with its own drawn sign and its name under it, set on
   // a panel the colour of the update being made, so they read as things to put on it.
@@ -855,10 +901,31 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
     { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={26} /> },
   ];
   const onLight = isLightStatus(bg);
+  const shown = only ? kinds.filter((k) => only.includes(k.kind)) : kinds;
   return (
     <PickerSheet open={open} onClose={onClose} title={t("thread.emoji.stickers")} layer="z-[80]">
+      {only ? (
+        // Just a kind or two (a video update's name tag): a pill each over the emoji, rather than a panel of one tile.
+        <div className="flex flex-wrap gap-2" data-sticker-tray>
+          {shown.map((k) => (
+            <button
+              key={k.kind}
+              type="button"
+              disabled={k.off}
+              onClick={() => onPick({ kind: k.kind })}
+              data-tray={k.kind}
+              className="inline-flex h-11 items-center gap-2.5 rounded-full bg-foreground/[0.06] ps-1.5 pe-4 text-[14.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-foreground/[0.1] active:scale-[0.97] disabled:opacity-40 focus-light"
+            >
+              <span aria-hidden className="grid size-8 place-items-center">
+                {k.sign}
+              </span>
+              {k.label}
+            </button>
+          ))}
+        </div>
+      ) : (
       <div className="grid grid-cols-5 gap-1 rounded-[22px] px-2 pt-3.5 pb-3 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" style={{ background: statusBackground(bg) }} data-sticker-tray>
-        {kinds.map((k) => (
+        {shown.map((k) => (
           <button
             key={k.kind}
             type="button"
@@ -876,6 +943,7 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff }: { ope
           </button>
         ))}
       </div>
+      )}
       <div className="-mx-5 mt-4 border-t border-foreground/[0.08] px-2 pt-1">
         <EmojiPanel surface={false} onPick={(e) => onPick({ kind: "emoji", e })} />
       </div>

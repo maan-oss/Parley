@@ -372,4 +372,9 @@ export const ha: Translation<typeof en> = {
   "permission.fixPhone": "Taɓa alamar da ke kusa da adireshin, ko buɗe saitunan burauza sannan Saitunan shafi, ka ba da izini ga wannan shafin.",
   "permission.mic": "Makirifo",
   "permission.camera": "Kyamara",
+  "editor.flip": "Juya",
+  "editor.aspect.free": "Kyauta",
+  "editor.aspect.square": "Murabba'i",
+  "editor.trimLong": "Har zuwa daƙiƙa {max}. Zame firam ɗin don zaɓar ɓangaren da za a raba.",
+  "editor.hdTooLong": "HD yana ɗaukar har zuwa daƙiƙa {seconds}",
 };

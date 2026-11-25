@@ -372,4 +372,9 @@ export const de: Translation<typeof en> = {
   "permission.fixPhone": "Tippe auf das Symbol neben der Adresse oder öffne die Einstellungen deines Browsers und dann die Website-Einstellungen, und erlaube es für diese Website.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kamera",
+  "editor.flip": "Spiegeln",
+  "editor.aspect.free": "Frei",
+  "editor.aspect.square": "Quadrat",
+  "editor.trimLong": "Bis zu {max} Sekunden. Schieb den Rahmen, um den Teil zum Teilen zu wählen.",
+  "editor.hdTooLong": "HD passt für bis zu {seconds} Sekunden",
 };

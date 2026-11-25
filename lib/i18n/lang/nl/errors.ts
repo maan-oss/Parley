@@ -476,4 +476,5 @@ export const nl: Translation<typeof en> = {
   "groups.slowMode": "Langzame modus staat aan. Wacht even voordat je nog een bericht stuurt.",
   "schedule.tooManyRepeats": "Je kunt maximaal {count} herhalende berichten hebben. Stop er eerst een.",
   "calls.answeredElsewhere": "Je hebt deze oproep op een ander apparaat beantwoord.",
+  "status.videoEditFailed": "Deze video kon op dit apparaat niet worden bewerkt. Deel hem zonder wijzigingen of kies een andere.",
 };

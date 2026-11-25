@@ -374,4 +374,9 @@ export const he: Translation<typeof en> = {
   "permission.fixPhone": "הקישו על הסמל שליד הכתובת, או פתחו את הגדרות הדפדפן ואז את הגדרות האתר, ואפשרו זאת לאתר הזה.",
   "permission.mic": "מיקרופון",
   "permission.camera": "מצלמה",
+  "editor.flip": "היפוך",
+  "editor.aspect.free": "חופשי",
+  "editor.aspect.square": "ריבוע",
+  "editor.trimLong": "עד {max} שניות. גררו את המסגרת כדי לבחור את החלק לשיתוף.",
+  "editor.hdTooLong": "ב-HD נכנסות עד {seconds} שניות",
 };

@@ -19,7 +19,7 @@ import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop
 import { EmojiPanel } from "./emoji-panel";
 import { MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PollResults, PollSticker, QuestionSticker, STICKER_WIDTH } from "./status-stickers";
-import { EmojiArt, MusicRecord, NameTag, PlacedView, cleanDecor } from "./status-place";
+import { EmojiArt, MusicRecord, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
 import { VoiceNoteArt } from "./status-voice-note";
 import { VoiceStory } from "./status-voice";
 import { ReshareLine, STATUS_TEXT_INSET, StatusLinkCard, textBox, useFontsTick } from "./status-composer";
@@ -705,8 +705,10 @@ function Story({
 
   void fontsTick;
   const sticker = waiting ? undefined : current.meta?.sticker;
-  // What the poster put on a text update, where they put it: the words stay in the middle, under it.
-  const decor = !waiting && current.kind === "text" ? cleanDecor(current.meta?.decor) : [];
+  // What the poster put on a text update, where they put it: the words stay in the middle, under it. On a video it is put on
+  // the picture, wherever the picture shows on the card.
+  const decor = !waiting && (current.kind === "text" || current.kind === "video") ? cleanDecor(current.meta?.decor) : [];
+  const decorBox = current.kind === "video" ? shownAt(current.meta?.w, current.meta?.h, card, fit) : null;
   const record = !waiting && current.kind === "text" && music?.at ? music : undefined;
   const preview = !waiting && current.kind === "text" ? current.meta?.preview : undefined;
   const wordsAt = !waiting && current.kind === "text" && current.meta?.words && typeof current.meta.words === "object" ? current.meta.words : undefined;
@@ -860,11 +862,22 @@ function Story({
             {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} />}
           </PlacedView>
         )}
-        {decor.map((d, i) => (
-          <PlacedView key={`${current.id}-${i}`} place={d} cardW={card.w} cardH={card.h}>
-            {d.kind === "emoji" ? <EmojiArt e={d.e} /> : <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />}
-          </PlacedView>
-        ))}
+        {decor.length > 0 && (
+          // On a video, under its play button and the dimming while a reply is typed; on words, as it was put.
+          <div aria-hidden={current.kind === "video" || undefined} className={cn("pointer-events-none absolute", decorBox ? "z-[6]" : "z-[8]")} style={decorBox ? { left: decorBox.left, top: decorBox.top, width: decorBox.w, height: decorBox.h } : { inset: 0 }}>
+            {decor.map((d, i) => (
+              <PlacedView key={`${current.id}-${i}`} place={d} cardW={decorBox?.w ?? card.w} cardH={decorBox?.h ?? card.h}>
+                {d.kind === "emoji" ? (
+                  <EmojiArt e={d.e} />
+                ) : d.kind === "text" ? (
+                  <TextArt text={d.text} color={d.color} look={d.look} font={d.font} size={d.size} wrap={d.wrap} />
+                ) : (
+                  <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />
+                )}
+              </PlacedView>
+            ))}
+          </div>
+        )}
         {/* A question or poll sticker, where the poster put it. It takes its own taps. */}
         {sticker && (
           <PlacedView key={current.id} place={sticker} cardW={card.w} cardH={card.h} width={STICKER_WIDTH} interactive className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
@@ -1226,6 +1239,13 @@ function Story({
 }
 
 // object-cover when the picture is within about an eighth of the card's shape, else object-contain.
+// Where a picture of w by h shows on a card, drawn to fill it (cover) or whole (contain): what is put on a video is put there.
+function shownAt(w: number | undefined, h: number | undefined, card: { w: number; h: number }, fit: string) {
+  if (!w || !h || !card.w || !card.h) return { left: 0, top: 0, w: card.w, h: card.h };
+  const k = fit === "object-cover" ? Math.max(card.w / w, card.h / h) : Math.min(card.w / w, card.h / h);
+  return { left: (card.w - w * k) / 2, top: (card.h - h * k) / 2, w: w * k, h: h * k };
+}
+
 function useFit(w: number | undefined, h: number | undefined) {
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   useLayoutEffect(() => {

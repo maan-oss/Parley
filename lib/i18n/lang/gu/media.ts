@@ -372,4 +372,9 @@ export const gu: Translation<typeof en> = {
   "permission.fixPhone": "ઍડ્રેસની બાજુના આઇકન પર ટૅપ કરો, અથવા બ્રાઉઝરના સેટિંગ અને પછી સાઇટ સેટિંગ ખોલો, અને આ સાઇટ માટે મંજૂરી આપો.",
   "permission.mic": "માઇક્રોફોન",
   "permission.camera": "કૅમેરા",
+  "editor.flip": "ફ્લિપ કરો",
+  "editor.aspect.free": "મુક્ત",
+  "editor.aspect.square": "ચોરસ",
+  "editor.trimLong": "{max} સેકન્ડ સુધી. શેર કરવાનો ભાગ પસંદ કરવા ફ્રેમ ખસેડો.",
+  "editor.hdTooLong": "HD માં {seconds} સેકન્ડ સુધી સમાય",
 };

@@ -372,4 +372,9 @@ export const zhTW: Translation<typeof en> = {
   "permission.fixPhone": "輕觸網址旁的圖示，或開啟瀏覽器設定中的網站設定，為這個網站允許此權限。",
   "permission.mic": "麥克風",
   "permission.camera": "相機",
+  "editor.flip": "翻轉",
+  "editor.aspect.free": "自由",
+  "editor.aspect.square": "正方形",
+  "editor.trimLong": "最長 {max} 秒。拖動畫框，選擇要分享的部分。",
+  "editor.hdTooLong": "HD 最長可容納 {seconds} 秒",
 };

@@ -378,4 +378,9 @@ export const ro: Translation<typeof en> = {
   "permission.fixPhone": "Atinge pictograma de lângă adresă sau deschide setările browserului, apoi Setările site-ului, și permite pentru acest site.",
   "permission.mic": "Microfon",
   "permission.camera": "Cameră",
+  "editor.flip": "Oglindește",
+  "editor.aspect.free": "Liber",
+  "editor.aspect.square": "Pătrat",
+  "editor.trimLong": "Până la {max} secunde. Glisează cadrul ca să alegi partea de distribuit.",
+  "editor.hdTooLong": "În HD încap până la {seconds} secunde",
 };

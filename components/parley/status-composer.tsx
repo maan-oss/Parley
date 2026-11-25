@@ -4,9 +4,8 @@ import dynamic from "next/dynamic";
 import { AnimatePresence, useIsPresent } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { CalendarClock, ChevronDown, Clock3, Link2, Lock, Music, Repeat2, Sticker, Volume2, VolumeX, X } from "lucide-react";
+import { CalendarClock, ChevronDown, Link2, Lock, Music, Repeat2, Sticker, X } from "lucide-react";
 import { Send } from "./glyphs";
-import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusEdges, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
@@ -15,6 +14,7 @@ import { postingChannels } from "@/app/channel-actions";
 import { firstLink } from "@/lib/message-meta";
 import { planVideo } from "@/lib/media/video-plan";
 import { compressVideo } from "@/lib/media/video-compress";
+import { isEdited } from "@/lib/media/video-plan";
 import { statusLinkCard } from "@/lib/e2e/flow";
 import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
@@ -24,6 +24,7 @@ import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { ColourButtonFace, ColourPanel, ColourPicker, PanelSwitch } from "./colour-popover";
 import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
+import type { EditedVideo } from "./status-video-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
 import { ScheduleStatusSheet, bookStatus } from "./status-schedule";
@@ -31,8 +32,9 @@ import { CloseMark } from "./status-bits";
 import { videoPoster } from "./composer";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 
-// The photo editor loads when a status photo is first being edited, so the status composer doesn't carry it.
+// The photo and video editors load when a photo or a clip is first being edited, so the status composer doesn't carry them.
 const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
+const VideoEditor = dynamic(() => import("./status-video-editor").then((m) => m.VideoEditor), { ssr: false });
 import { mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
 import { PollSticker, QuestionSticker, STICKER_WIDTH, StickerSheet, type StickerDraft } from "./status-stickers";
 import { useI18n } from "./i18n";
@@ -574,26 +576,24 @@ export function ShareButton({ label, disabled, onClick, light = false, icon }: {
   );
 }
 
-// The kinds of update, as an iPhone's camera names its modes: words under the share bar, the one you're in lit. Text and voice
-// are made here; a photo, a video or a collage starts by picking from your files.
-export function ModeBar({ mode, light, onText, onPhoto, onVoice, onCollage }: { mode: "text" | "voice"; light: boolean; onText?: () => void; onPhoto: () => void; onVoice?: () => void; onCollage: () => void }) {
+// The kinds of update, as an iPhone's camera names its modes: words under the share bar, the one you're in lit. Text is made
+// here; a photo (or several, for a collage) and a video start by picking from your files.
+export function ModeBar({ light, onPhoto, onVideo }: { light: boolean; onPhoto: () => void; onVideo: () => void }) {
   const { t } = useI18n();
   const items: { key: string; label: string; run?: () => void }[] = [
-    { key: "text", label: t("status.compose.mode.text"), run: onText },
+    { key: "text", label: t("status.compose.mode.text") },
     { key: "photo", label: t("status.compose.mode.photo"), run: onPhoto },
-    { key: "voice", label: t("status.compose.mode.voice"), run: onVoice },
-    { key: "collage", label: t("status.compose.mode.collage"), run: onCollage },
+    { key: "video", label: t("media.viewer.video"), run: onVideo },
   ];
   return (
     <div role="group" aria-label={t("status.compose.modes")} className="flex justify-center gap-0.5">
       {items.map(({ key, label, run }) => {
-        const on = key === mode;
+        const on = key === "text";
         return (
           <button
             key={key}
             type="button"
             aria-current={on ? "true" : undefined}
-            disabled={!on && !run}
             onClick={(e) => {
               e.stopPropagation();
               if (!on) run?.();
@@ -603,9 +603,7 @@ export function ModeBar({ mode, light, onText, onPhoto, onVoice, onCollage }: { 
               on ? (light ? "text-white" : "text-[#1d1b18]") : light ? "text-[#1d1b18]/60 hover:text-[#1d1b18]" : "text-white/70 hover:text-white",
             )}
           >
-            {/* One light for the four, shared by every composer's bar, so going from Text to Voice it glides along the row
-                as the one composer gives way to the other. */}
-            {on && <motion.span layoutId="status-mode-light" aria-hidden className={cn("absolute inset-0 rounded-full", light ? "bg-[#1d1b18]" : "bg-white")} transition={spring} />}
+            {on && <span aria-hidden className={cn("absolute inset-0 rounded-full", light ? "bg-[#1d1b18]" : "bg-white")} />}
             <span className="relative">{label}</span>
           </button>
         );
@@ -719,7 +717,7 @@ const withoutKey = ({ key, ...d }: Decor): StatusDecor => (void key, d);
 // The music's record starts near the top, over the words' space but clear of the bar.
 const MUSIC_PLACE: StatusPlace = { x: 0.5, dy: -0.6 };
 
-export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (draft: TextStart) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
+export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart, kind: "photo" | "video") => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const later = useShareChoice().choice.at !== null;
@@ -846,7 +844,10 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   useEffect(() => {
     const id = requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
     // The photo editor's code, fetched now, so a photo picked from here opens in place at once, with no gap while it loads.
-    const warm = window.setTimeout(() => void import("./photo-editor"), 400);
+    const warm = window.setTimeout(() => {
+      void import("./photo-editor");
+      void import("./status-video-editor");
+    }, 400);
     return () => {
       cancelAnimationFrame(id);
       clearTimeout(warm);
@@ -990,7 +991,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   else if (voice) placed.push({ key: "music", place: musicAt, label: t("status.compose.mode.voice"), scale: PLACE_SCALE.music, onEdit: () => setVoiceOpen(true), children: <VoiceNoteArt wave={voice.wave} duration={voice.duration} /> });
   for (const d of decor) {
     if (d.kind === "emoji") placed.push({ key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> });
-    else placed.push({ key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> });
+    else if (d.kind === "mention") placed.push({ key: d.key, place: d, label: `@${d.name}`, scale: PLACE_SCALE.mention, children: <NameTag name={d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} /> });
   }
   if (sticker) {
     const s = sticker.sticker;
@@ -1278,7 +1279,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
         </div>
-        <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice({ body, bg, font: face, reshare: start?.reshare, preview: card && !card.off && card.preview ? card.preview : undefined })} onCollage={onLayout} />
+        <ModeBar light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "photo")} onVideo={() => onMedia({ body, bg, font: face, reshare: start?.reshare }, "video")} />
       </motion.div>
 
       <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />
@@ -1508,45 +1509,43 @@ export function PhotoComposer({ file, onClose, onPosted, reshare, caption: start
 
 // ----- Video -----
 
-// The clip plays as it will be shared, with a caption (and @mentions) under it. It is made smaller in the browser before it goes
-// up, at standard quality as a video message is (lib/media/video-compress.ts), so a minute comes to about 9 MB.
-export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare, caption: startCaption = "" }: { video: PickedVideo; onClose: (sent?: boolean) => void; onPickAnother: () => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
+// The video editor (status-video-editor.tsx): trim, sound, HD, crop and turn, words, emoji and name tags, and a caption. On Share
+// the clip is cut, turned and made smaller in the browser, then goes up in the background while the composer stays open with
+// its progress; once it is shared the composer closes and the viewer opens on it (onPosted). A clip nobody edited goes as the
+// standard video does: made smaller when that's worth it (lib/media/video-plan.ts), as it is otherwise.
+export function VideoComposer({ video, onClose, onPosted, reshare, caption: startCaption = "" }: { video: PickedVideo; onClose: (sent?: boolean) => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
-  const { t, format: f } = useI18n();
-  const [caption, setCaption] = useState(() => startCaption.slice(0, CAPTION_MAX));
-  const [sound, setSound] = useState(false);
+  const { t } = useI18n();
   const [sentKey, setSentKey] = useState<Id | null>(null);
   const alive = useAlive();
-  const inputRef = useRef<HTMLInputElement>(null);
   const people = useMentionable(state.settings);
-  const picker = useMentionPicker({ value: caption, people, inputRef, onPicked: (next) => setCaption(next.slice(0, CAPTION_MAX)) });
-  const tooLong = video.duration > STATUS_VIDEO_MAX_SECONDS + 0.5;
-  const length = f.callDuration(Math.max(1, Math.round(video.duration)));
 
-  // The clip goes up in the background while the composer stays open with its progress; once it is shared the composer closes
-  // and the viewer opens on it (onPosted). If it stops, the composer shows why, with a way to try again.
-  const send = () => {
-    if (tooLong || sentKey) return;
-    // The clip's address stays alive until the upload has finished: My status plays nothing from it, but a
-    // retry reads the same file.
-    const v = video;
-    const words = caption.trim();
-    const mentions = mentionsIn(words, people);
-    // Made smaller once; a Retry uploads what was made.
-    let made: { blob: Blob; w: number; h: number } | null | undefined = v.compress ? undefined : null;
+  const send = (v: EditedVideo) => {
+    if (sentKey) return;
+    const src = video;
+    const edited = isEdited(v.edit);
+    const mentions = mentionsIn(v.caption, people);
+    for (const tag of v.tags) if (!mentions.some((m) => m.id === tag.id) && mentions.length < STATUS_MENTIONS_MAX) mentions.push(tag);
+    // Made once; a Retry uploads what was made. An edited clip is always made; one as it was only when that's worth it.
+    let made: { blob: Blob; w: number; h: number } | null | undefined = edited || src.compress || v.quality === "hd" ? undefined : null;
     const key = uid();
     setSentKey(key);
     shareInBackground(
       { key, kind: "video", preview: v.poster },
       async (report) => {
-        // The first half of the ring while the clip is made smaller, the rest while it goes up.
+        // The first half of the ring while the clip is made, the rest while it goes up.
         const prep = made === undefined ? 0.5 : 0;
         if (made === undefined) {
-          const out = await compressVideo(v.file, "standard", { signal: new AbortController().signal, onProgress: (p) => report(p * prep) });
+          const out = await compressVideo(src.file, v.quality, { signal: new AbortController().signal, onProgress: (p) => report(p * prep), edit: edited ? v.edit : undefined });
           made = out ? { blob: out.blob, w: out.width, h: out.height } : null;
+          // Edits this device couldn't make aren't let go of quietly: it says so, and a Retry tries again.
+          if (edited && !made) {
+            made = undefined;
+            return failure("status.videoEditFailed");
+          }
         }
-        const file = made?.blob ?? v.file;
+        const file = made?.blob ?? src.file;
         if (file.size > STATUS_VIDEO_MAX_BYTES) return failure("status.videoTooBig", { mb: STATUS_VIDEO_MAX_BYTES / 1024 / 1024 });
         const posterId = uid();
         const posterRes = await uploadBlob(posterId, await dataUrlToBlob(v.poster), { encrypt: true });
@@ -1558,11 +1557,12 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
         const meta: StatusMeta = {
           w: made?.w ?? v.w,
           h: made?.h ?? v.h,
-          caption: words || undefined,
+          caption: v.caption || undefined,
           thumb: await makeThumb(v.poster),
           poster: `/media/${posterId}`,
-          duration: Math.round(v.duration * 10) / 10,
+          duration: edited ? v.duration : Math.round(src.duration * 10) / 10,
         };
+        if (v.decor.length) meta.decor = v.decor;
         if (mentions.length) meta.mentions = mentions;
         if (reshare) meta.reshare = reshare;
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "video", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
@@ -1578,89 +1578,24 @@ export function VideoComposer({ video, onClose, onPickAnother, onPosted, reshare
   };
 
   return (
-    <Stage label={t("status.newUpdate")} background="#0b0b0a" onClose={() => onClose()}>
-      <video
-        src={video.src}
-        poster={video.poster}
-        autoPlay
-        muted={!sound}
-        loop
-        playsInline
-        aria-label={t("status.compose.videoAlt")}
-        className={cn("absolute inset-0 size-full object-contain transition-[filter,opacity] duration-300", tooLong && "opacity-60 blur-[2px]")}
-      />
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/55 to-transparent" />
-      <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/75 to-transparent" />
-
-      <div className="relative z-10 flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2 text-white">
-        <StageButton label={t("status.compose.close")} onClick={() => onClose()}>
-          <X size={20} />
-        </StageButton>
-        <span className="flex-1" />
-        <span className={cn("glass-dark flex h-8 items-center gap-1.5 rounded-full px-3 text-[12.5px] font-semibold tabular-nums", tooLong && "bg-[#9c330b]/70")} data-video-length>
-          {tooLong ? <Clock3 size={14} strokeWidth={2} /> : <Video size={14} strokeWidth={2} />}
-          <span dir="ltr">{length}</span>
-        </span>
-        <StageButton label={sound ? t("status.story.mute") : t("status.story.unmute")} pressed={sound} onClick={() => setSound((v) => !v)}>
-          {sound ? <Volume2 size={19} /> : <VolumeX size={19} />}
-        </StageButton>
-      </div>
-
-      <div className="relative flex-1" />
-
-      <div className="relative z-10 flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))] text-white">
-        {picker.open && <div className="absolute inset-x-3 bottom-full mb-2">{picker.list}</div>}
-        {tooLong ? (
-          <motion.div initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} role="alert" className="glass-dark mx-1 flex flex-col items-center gap-3 rounded-[24px] px-5 py-5 text-center">
-            <span className="grid size-11 place-items-center rounded-full bg-white/12">
-              <Clock3 size={22} strokeWidth={1.8} />
-            </span>
-            <div>
-              <p className="text-[16px] font-semibold">{t("status.compose.tooLongTitle", { length })}</p>
-              <p className="mt-1 text-[13.5px] leading-snug text-white/75">{t("status.compose.tooLongText", { max: STATUS_VIDEO_MAX_SECONDS })}</p>
-            </div>
-            <button type="button" onClick={onPickAnother} className="metal-bright inline-flex h-10 items-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-transform active:scale-[0.96]">
-              <Video size={16} strokeWidth={2} /> {t("status.compose.chooseAnother")}
-            </button>
-          </motion.div>
-        ) : sentKey ? (
-          <Sharing sentKey={sentKey} onClose={() => onClose(true)} />
-        ) : (
-          <div className="flex items-center gap-2">
-            <input
-              ref={inputRef}
-              value={caption}
-              onChange={(e) => {
-                setCaption(e.target.value);
-                picker.detect(e.target.value, e.target.selectionStart);
-              }}
-              maxLength={CAPTION_MAX}
-              placeholder={t("status.compose.captionPlaceholder")}
-              aria-label={t("status.compose.caption")}
-              dir="auto"
-              {...picker.aria}
-              className="glass-dark h-12 min-w-0 flex-1 rounded-full px-5 text-[15px] text-white outline-none placeholder:text-white/55 focus:bg-black/50"
-              onKeyDown={(e) => {
-                if (picker.onKeyDown(e)) return;
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  send();
-                }
-              }}
-            />
-            <ShareButton label={t("status.compose.shareVideo")} onClick={send} />
-          </div>
-        )}
-        <div className="flex flex-wrap items-center gap-2">
+    <VideoEditor
+      video={video}
+      label={t("status.newUpdate")}
+      initialCaption={startCaption}
+      maxCaption={CAPTION_MAX}
+      maxSeconds={STATUS_VIDEO_MAX_SECONDS}
+      maxBytes={STATUS_VIDEO_MAX_BYTES}
+      people={people}
+      shareLabel={t("status.compose.shareVideo")}
+      sharing={sentKey ? <Sharing sentKey={sentKey} onClose={() => onClose(true)} /> : undefined}
+      footer={
+        <>
           <AudienceChip />
           {reshare && <ReshareLine name={reshare.name} />}
-          {!tooLong && video.compress && (
-            <span className="ms-auto text-[12px] text-white/60 tabular-nums" data-video-size>
-              {t("status.compose.videoSmaller", { size: f.bytes(video.bytes) })}
-            </span>
-          )}
-        </div>
-      </div>
-    </Stage>
+        </>
+      }
+      onClose={() => onClose()}
+      onShare={send}
+    />
   );
 }

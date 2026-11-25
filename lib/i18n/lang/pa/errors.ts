@@ -476,4 +476,5 @@ export const pa: Translation<typeof en> = {
   "groups.slowMode": "ਹੌਲੀ ਮੋਡ ਚਾਲੂ ਹੈ। ਅਗਲਾ ਸੁਨੇਹਾ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਥੋੜ੍ਹਾ ਇੰਤਜ਼ਾਰ ਕਰੋ।",
   "schedule.tooManyRepeats": "ਤੁਹਾਡੇ ਵੱਧ ਤੋਂ ਵੱਧ {count} ਦੁਹਰਾਏ ਜਾਣ ਵਾਲੇ ਸੁਨੇਹੇ ਹੋ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਇੱਕ ਰੋਕੋ।",
   "calls.answeredElsewhere": "ਤੁਸੀਂ ਇਹ ਕਾਲ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਚੁੱਕੀ।",
+  "status.videoEditFailed": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਇਹ ਵੀਡੀਓ ਸੰਪਾਦਿਤ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਬਿਨਾਂ ਬਦਲਾਅ ਦੇ ਸਾਂਝਾ ਕਰੋ, ਜਾਂ ਕੋਈ ਹੋਰ ਚੁਣੋ।",
 };

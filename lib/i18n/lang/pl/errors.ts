@@ -494,4 +494,5 @@ export const pl: Translation<typeof en> = {
   "groups.slowMode": "Tryb powolny jest włączony. Poczekaj chwilę przed wysłaniem kolejnej wiadomości.",
   "schedule.tooManyRepeats": "Możesz mieć do {count} powtarzanych wiadomości. Najpierw zatrzymaj jedną.",
   "calls.answeredElsewhere": "Odebrano to połączenie na innym urządzeniu.",
+  "status.videoEditFailed": "Nie udało się edytować tego filmu na tym urządzeniu. Udostępnij go bez zmian lub wybierz inny.",
 };

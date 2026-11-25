@@ -372,4 +372,9 @@ export const ml: Translation<typeof en> = {
   "permission.fixPhone": "വിലാസത്തിനരികിലെ ഐക്കൺ ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ബ്രൗസർ ക്രമീകരണങ്ങളും തുടർന്ന് സൈറ്റ് ക്രമീകരണങ്ങളും തുറന്ന് ഈ സൈറ്റിന് അനുവദിക്കുക.",
   "permission.mic": "മൈക്രോഫോൺ",
   "permission.camera": "ക്യാമറ",
+  "editor.flip": "ഫ്ലിപ്പ് ചെയ്യുക",
+  "editor.aspect.free": "സ്വതന്ത്രം",
+  "editor.aspect.square": "ചതുരം",
+  "editor.trimLong": "{max} സെക്കൻഡ് വരെ. പങ്കിടേണ്ട ഭാഗം തിരഞ്ഞെടുക്കാൻ ഫ്രെയിം നീക്കുക.",
+  "editor.hdTooLong": "HD-യിൽ {seconds} സെക്കൻഡ് വരെ ഉൾക്കൊള്ളും",
 };

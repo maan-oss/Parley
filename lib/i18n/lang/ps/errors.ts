@@ -476,4 +476,5 @@ export const ps: Translation<typeof en> = {
   "groups.slowMode": "ورو حالت فعال دی. مخکې له دې چې بل پیغام واستوئ، لږ انتظار وکړئ.",
   "schedule.tooManyRepeats": "تاسو تر {count} پورې تکراري پیغامونه لرلی شئ. لومړی یو ودروئ.",
   "calls.answeredElsewhere": "تاسو دې زنګ ته په بله وسیله ځواب ورکړ.",
+  "status.videoEditFailed": "دا ویډیو په دې وسیله کې سمه نه شوه. پرته له بدلون یې شریکه کړئ، یا بله وټاکئ.",
 };

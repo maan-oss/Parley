@@ -372,4 +372,9 @@ export const et: Translation<typeof en> = {
   "permission.fixPhone": "Puuduta aadressi kõrval olevat ikooni või ava brauseri seaded ja siis Saidi seaded ning luba see sellele saidile.",
   "permission.mic": "Mikrofon",
   "permission.camera": "Kaamera",
+  "editor.flip": "Peegelda",
+  "editor.aspect.free": "Vaba",
+  "editor.aspect.square": "Ruut",
+  "editor.trimLong": "Kuni {max} sekundit. Lohista raami, et valida jagatav osa.",
+  "editor.hdTooLong": "HD mahutab kuni {seconds} sekundit",
 };

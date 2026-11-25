@@ -476,4 +476,5 @@ export const az: Translation<typeof en> = {
   "groups.slowMode": "Yavaş rejim aktivdir. Başqa mesaj göndərməzdən əvvəl bir az gözləyin.",
   "schedule.tooManyRepeats": "Ən çoxu {count} təkrarlanan mesajınız ola bilər. Əvvəlcə birini dayandırın.",
   "calls.answeredElsewhere": "Bu zəngə başqa cihazda cavab verdiniz.",
+  "status.videoEditFailed": "Bu video bu cihazda redaktə edilə bilmədi. Onu dəyişiklik etmədən paylaşın və ya başqasını seçin.",
 };

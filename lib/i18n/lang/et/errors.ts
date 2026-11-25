@@ -476,4 +476,5 @@ export const et: Translation<typeof en> = {
   "groups.slowMode": "Aeglane režiim on sees. Oota natuke, enne kui saadad järgmise sõnumi.",
   "schedule.tooManyRepeats": "Sul võib olla kuni {count} korduvat sõnumit. Lõpeta enne üks.",
   "calls.answeredElsewhere": "Vastasid sellele kõnele teises seadmes.",
+  "status.videoEditFailed": "Seda videot ei saanud selles seadmes muuta. Jaga seda muutmata kujul või vali mõni muu.",
 };

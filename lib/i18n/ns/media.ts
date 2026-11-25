@@ -384,4 +384,9 @@ export const en = {
   "permission.fixPhone": "Tap the icon beside the address, or open your browser’s settings and then Site settings, and allow it for this site.",
   "permission.mic": "Microphone",
   "permission.camera": "Camera",
+  "editor.flip": "Flip",
+  "editor.aspect.free": "Free",
+  "editor.aspect.square": "Square",
+  "editor.trimLong": "Up to {max} seconds. Slide the frame to choose the part to share.",
+  "editor.hdTooLong": "HD fits up to {seconds} seconds",
 } satisfies Messages;

@@ -484,4 +484,5 @@ export const lv: Translation<typeof en> = {
   "groups.slowMode": "Lēnais režīms ir ieslēgts. Uzgaidiet mirkli, pirms sūtāt nākamo ziņojumu.",
   "schedule.tooManyRepeats": "Varat turēt līdz {count} atkārtotām ziņām. Vispirms apturiet vienu.",
   "calls.answeredElsewhere": "Uz šo zvanu atbildējāt citā ierīcē.",
+  "status.videoEditFailed": "Šo video nevarēja rediģēt šajā ierīcē. Kopīgojiet to bez izmaiņām vai izvēlieties citu.",
 };

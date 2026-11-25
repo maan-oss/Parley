@@ -372,4 +372,9 @@ export const rw: Translation<typeof en> = {
   "permission.fixPhone": "Kora ku kimenyetso kiri iruhande rwa aderesi, cyangwa ufungure igenamiterere rya mushakisha hanyuma Igenamiterere ry’urubuga, uyemerere uru rubuga.",
   "permission.mic": "Mikoro",
   "permission.camera": "Kamera",
+  "editor.flip": "Hindura uruhande",
+  "editor.aspect.free": "Ubuntu",
+  "editor.aspect.square": "Kare",
+  "editor.trimLong": "Kugeza ku masegonda {max}. Nyereza ikadiri uhitemo igice cyo gusangiza.",
+  "editor.hdTooLong": "HD ikwirwamo kugeza ku masegonda {seconds}",
 };

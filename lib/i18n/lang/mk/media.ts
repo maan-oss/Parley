@@ -372,4 +372,9 @@ export const mk: Translation<typeof en> = {
   "permission.fixPhone": "Допрете ја иконата до адресата или отворете ги поставките на прелистувачот, па Поставки за страницата, и дозволете за оваа страница.",
   "permission.mic": "Микрофон",
   "permission.camera": "Камера",
+  "editor.flip": "Преврти",
+  "editor.aspect.free": "Слободно",
+  "editor.aspect.square": "Квадрат",
+  "editor.trimLong": "До {max} секунди. Лизнете ја рамката за да го изберете делот за споделување.",
+  "editor.hdTooLong": "HD собира до {seconds} секунди",
 };
