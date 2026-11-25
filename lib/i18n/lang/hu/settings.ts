@@ -1076,4 +1076,11 @@ export const hu: Translation<typeof en> = {
   "import.how.messenger": "A Messengerben töltsd le az adataidat JSON formátumban, az üzenetekkel együtt. Ezután itt válaszd ki a .zip fájlt.",
   "import.how.instagram": "Az Instagramban töltsd le az adataidat JSON formátumban, az üzenetekkel együtt. Ezután itt válaszd ki a .zip fájlt.",
   "import.how.imessage": "Macen válaszd a chat.db fájlt az Üzenetek könyvtárából. iPhone biztonsági mentésből az sms.db fájlt. Ezután itt válaszd ki a fájlt.",
+  "twoStep.about": "Ha új eszközön jelentkezel be, a Parley egy hitelesítő alkalmazás kódját is kéri.",
+  "twoStep.scan": "Olvasd be ezt egy hitelesítő alkalmazással, majd írd be a hatjegyű kódot, amelyet mutat.",
+  "twoStep.openApp": "Megnyitás hitelesítő alkalmazásban",
+  "passkeys.about": "Jelentkezz be ujjlenyomattal, arccal vagy képernyőzárral a jelszó helyett. A jelkulcs az eszközödön marad.",
+  "recovery.about": "Ha elfelejted a jelszavad és elveszíted az eszközeidet, ezzel a kóddal visszajutsz. Az új kód érvényteleníti a régit.",
+  "security.on": "Be",
+  "security.off": "Ki",
 };

@@ -1097,4 +1097,11 @@ export const lv: Translation<typeof en> = {
   "import.how.messenger": "Messenger lejupielādējiet savu informāciju JSON formātā ar Messages. Pēc tam šeit izvēlieties .zip failu.",
   "import.how.instagram": "Instagram lejupielādējiet savu informāciju JSON formātā ar ziņojumiem. Pēc tam šeit izvēlieties .zip failu.",
   "import.how.imessage": "Mac datorā izvēlieties chat.db no Messages bibliotēkas. No iPhone dublējuma izvēlieties sms.db. Pēc tam šeit izvēlieties failu.",
+  "twoStep.about": "Kad piesakāties jaunā ierīcē, Parley prasa arī kodu no autentifikācijas lietotnes.",
+  "twoStep.scan": "Noskenējiet šo ar autentifikācijas lietotni, pēc tam ievadiet sešciparu kodu, ko tā parāda.",
+  "twoStep.openApp": "Atvērt autentifikācijas lietotnē",
+  "passkeys.about": "Piesakieties ar pirkstu nospiedumu, seju vai ekrāna bloķēšanu paroles vietā. Piekļuves atslēga paliek jūsu ierīcē.",
+  "recovery.about": "Ja aizmirstat paroli un pazaudējat ierīces, šis kods ļauj atgriezties. Jauns kods padara veco nederīgu.",
+  "security.on": "Ieslēgts",
+  "security.off": "Izslēgts",
 };

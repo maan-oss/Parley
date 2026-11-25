@@ -1076,4 +1076,11 @@ export const fil: Translation<typeof en> = {
   "import.how.messenger": "Sa Messenger, i-download ang iyong impormasyon bilang JSON kasama ang Messages. Pagkatapos, piliin dito ang .zip.",
   "import.how.instagram": "Sa Instagram, i-download ang iyong impormasyon bilang JSON kasama ang mga mensahe. Pagkatapos, piliin dito ang .zip.",
   "import.how.imessage": "Sa Mac, piliin ang chat.db mula sa Messages library. Mula sa iPhone backup, piliin ang sms.db. Pagkatapos, piliin dito ang file.",
+  "twoStep.about": "Kapag nag-sign in ka sa bagong device, hihingi rin ang Parley ng code mula sa authenticator app.",
+  "twoStep.scan": "I-scan ito gamit ang authenticator app, saka ilagay ang anim na digit na code na ipapakita nito.",
+  "twoStep.openApp": "Buksan sa authenticator app",
+  "passkeys.about": "Mag-sign in gamit ang fingerprint, mukha o screen lock sa halip na password. Nananatili sa device mo ang passkey.",
+  "recovery.about": "Kapag nakalimutan mo ang password at nawala ang mga device mo, ibabalik ka ng code na ito. Ang bagong code ay nagpapawalang-bisa sa luma.",
+  "security.on": "Naka-on",
+  "security.off": "Naka-off",
 };

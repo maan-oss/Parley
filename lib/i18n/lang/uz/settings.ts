@@ -1076,4 +1076,11 @@ export const uz: Translation<typeof en> = {
   "import.how.messenger": "Messenger'da ma’lumotlaringizni Xabarlar bilan birga JSON shaklida yuklab oling. So‘ng bu yerda .zip faylni tanlang.",
   "import.how.instagram": "Instagram'da ma’lumotlaringizni xabarlar bilan birga JSON shaklida yuklab oling. So‘ng bu yerda .zip faylni tanlang.",
   "import.how.imessage": "Mac'da Messages kutubxonasidan chat.db ni tanlang. iPhone zaxira nusxasidan sms.db ni tanlang. So‘ng faylni bu yerda tanlang.",
+  "twoStep.about": "Yangi qurilmada kirganingizda Parley autentifikator ilovasidan kod ham so‘raydi.",
+  "twoStep.scan": "Buni autentifikator ilovasi bilan skanerlang, so‘ng u ko‘rsatgan olti xonali kodni kiriting.",
+  "twoStep.openApp": "Autentifikator ilovasida ochish",
+  "passkeys.about": "Parol o‘rniga barmoq izi, yuz yoki ekran qulfi bilan kiring. Kirish kaliti qurilmangizda qoladi.",
+  "recovery.about": "Parolni unutib, qurilmalaringizni yo‘qotsangiz, bu kod sizni qaytadan kiritadi. Yangi kod eskisini bekor qiladi.",
+  "security.on": "Yoqilgan",
+  "security.off": "O‘chiq",
 };

@@ -1076,4 +1076,11 @@ export const ps: Translation<typeof en> = {
   "import.how.messenger": "په Messenger کې، خپل معلومات د Messages سره د JSON په توګه ډاونلوډ کړئ. بیا دلته .zip وټاکئ.",
   "import.how.instagram": "په Instagram کې، خپل معلومات د پیغامونو سره د JSON په توګه ډاونلوډ کړئ. بیا دلته .zip وټاکئ.",
   "import.how.imessage": "په Mac کې، د Messages کتابتون څخه chat.db وټاکئ. د iPhone بیک اپ څخه sms.db وټاکئ. بیا دلته دوتنه وټاکئ.",
+  "twoStep.about": "کله چې په نوې وسیله ننوځئ، Parley د تصدیق اپ څخه کوډ هم غواړي.",
+  "twoStep.scan": "دا د تصدیق اپ سره سکن کړئ، بیا هغه شپږ عددي کوډ ولیکئ چې ښيي یې.",
+  "twoStep.openApp": "د تصدیق په اپ کې پرانیستل",
+  "passkeys.about": "د پټنوم پر ځای د ګوتې نښې، مخ یا سکرین قفل سره ننوځئ. د ننوتلو کیلي ستاسو په وسیله کې پاتې کېږي.",
+  "recovery.about": "که پټنوم مو هېر شي او وسیلې مو ورکې شي، دا کوډ تاسو بېرته دننه کوي. نوی کوډ زوړ باطلوي.",
+  "security.on": "پرانیستی",
+  "security.off": "بند",
 };

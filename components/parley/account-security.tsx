@@ -1,0 +1,445 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { Check, Copy, ExternalLink, Fingerprint, KeyRound, LifeBuoy, LockKeyhole, type LucideIcon } from "lucide-react";
+import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
+import { confirmTwoStep, disableTwoStep, getDevices, passkeyRegisterFinish, passkeyRegisterOptions, passkeyRemove, passkeysList, regenerateRecoveryCode, securityStatus, setupTwoStep } from "@/app/actions";
+import type { PasskeyInfo } from "@/lib/server/passkeys";
+import { answered, failure, type Failure } from "@/lib/i18n/errors";
+import { copyToClipboard } from "@/lib/clipboard";
+import { rememberAccountRows } from "@/lib/viewport";
+import { cn } from "@/lib/cn";
+import { useApp } from "./provider";
+import { useI18n } from "./i18n";
+import { deviceName } from "./device-name";
+import { QrPlate } from "./qr-plate";
+import { Button, ConfirmSheet, FloatField, Sheet, Spinner, spring, useIsDesktop } from "./ui";
+
+// Two-step verification, passkeys and the recovery code. Each is a row on Settings → Account that opens its own sheet, where
+// it is set up or changed, and the security check-up on Settings → Safety opens the same sheets in place, so setting one up
+// never sends anyone to another page.
+
+const noopSubscribe = () => () => {};
+
+// Whether two-step is on and how many passkeys there are, asked of the server once a screen that shows them opens.
+// `refresh` asks again after a sheet changed one.
+export function useSecurityStatus() {
+  const [twoStep, setTwoStep] = useState<boolean | null>(null);
+  const [passkeys, setPasskeys] = useState<PasskeyInfo[] | null>(null);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    void securityStatus().then((r) => {
+      if (!alive) return;
+      setTwoStep(r.twoStep);
+      rememberAccountRows({ twoStep: r.twoStep });
+    });
+    void passkeysList().then((r) => {
+      if (!alive) return;
+      setPasskeys(r.passkeys);
+      rememberAccountRows({ passkeys: r.passkeys.length });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [tick]);
+  return { twoStep, setTwoStep, passkeys, setPasskeys, refresh: () => setTick((n) => n + 1) };
+}
+
+// A short action at a row's end ("Set up"), the size the check-up's are.
+export function RowPill({ children, onClick, label }: { children: ReactNode; onClick: () => void; label?: string }) {
+  return (
+    <Button variant="glass" size="sm" className="h-8 shrink-0 px-3.5 text-[13px]" aria-label={label} onClick={onClick}>
+      {children}
+    </Button>
+  );
+}
+
+// The head of each sheet: what it is for, under its mark.
+function SheetIntro({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
+  return (
+    <div className="flex flex-col items-center gap-3 px-3 pb-1 text-center">
+      <span className="metal grid size-14 place-items-center rounded-[18px]">
+        <Icon size={26} strokeWidth={1.7} aria-hidden />
+      </span>
+      <p className="max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground">{text}</p>
+    </div>
+  );
+}
+
+function ErrorLine({ text }: { text: string | null }) {
+  return (
+    <AnimatePresence initial={false}>
+      {text && (
+        <motion.p key="error" role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden px-1 text-[13.5px] text-(--danger)">
+          {text}
+        </motion.p>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// A copy button that ticks once the copy is done.
+function CopyButton({ text, idle, done, className }: { text: string; idle: string; done: string; className?: string }) {
+  const { t } = useI18n();
+  const { toast } = useApp();
+  const [ticked, setTicked] = useState(false);
+  useEffect(() => {
+    if (!ticked) return;
+    const id = window.setTimeout(() => setTicked(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [ticked]);
+  return (
+    <Button
+      variant="glass"
+      size="sm"
+      aria-live="polite"
+      className={cn("h-9 shrink-0 gap-1.5 px-3.5 text-[13.5px]", className)}
+      onClick={() =>
+        void copyToClipboard(text).then((ok) => {
+          if (ok) setTicked(true);
+          else toast(t("common.copyFailed"));
+        })
+      }
+    >
+      <motion.span key={ticked ? "done" : "idle"} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} className="inline-flex">
+        {ticked ? <Check size={15} strokeWidth={2.4} aria-hidden /> : <Copy size={15} strokeWidth={1.9} aria-hidden />}
+      </motion.span>
+      {ticked ? done : idle}
+    </Button>
+  );
+}
+
+// ----- Two-step verification -----
+
+// Off: opening it starts the setup at once, the code to scan (on a computer) or the authenticator app to open (on a phone),
+// the key to copy, and the six digits it then shows. On: turning it off asks for the password.
+export function TwoStepSheet({ open, onClose, on, onChanged }: { open: boolean; onClose: () => void; on: boolean | null; onChanged: (on: boolean) => void }) {
+  const { t } = useI18n();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.twoStep.title")}>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6">{on ? <TwoStepOff onClose={onClose} onChanged={onChanged} /> : <TwoStepSetup onClose={onClose} onChanged={onChanged} />}</div>
+    </Sheet>
+  );
+}
+
+function TwoStepSetup({ onClose, onChanged }: { onClose: () => void; onChanged: (on: boolean) => void }) {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const desktop = useIsDesktop();
+  const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+
+  // The key is made as the sheet opens, so it is there to scan straight away.
+  useEffect(() => {
+    let alive = true;
+    void answered(() => setupTwoStep()).then((res) => {
+      if (!alive) return;
+      if (!res.ok) return setError(res);
+      setSetup({ secret: res.secret, uri: res.uri });
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const digits = code.replace(/\s/g, "");
+  const confirm = async (e: FormEvent) => {
+    e.preventDefault();
+    if (digits.length < 6 || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => confirmTwoStep(digits));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    onChanged(true);
+    toast(t("settings.twoStep.turnedOn"));
+    onClose();
+  };
+
+  return (
+    <form onSubmit={confirm} className="flex flex-col gap-4">
+      <SheetIntro icon={LockKeyhole} text={t("settings.twoStep.about")} />
+      <div className="glass flex flex-col items-center gap-3.5 rounded-[22px] p-4">
+        {setup ? (
+          <>
+            {desktop ? (
+              <>
+                <div className="w-[176px] overflow-hidden rounded-[14px]">
+                  <QrPlate value={setup.uri} label={t("settings.twoStep.title")} />
+                </div>
+                <p className="max-w-[300px] text-center text-[13.5px] leading-snug text-muted-foreground">{t("settings.twoStep.scan")}</p>
+              </>
+            ) : (
+              <>
+                <p className="max-w-[300px] text-center text-[13.5px] leading-snug text-muted-foreground">{t("settings.twoStep.setupText")}</p>
+                <a href={setup.uri} className="metal-sheen metal-hover inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold">
+                  <ExternalLink size={16} strokeWidth={2} aria-hidden />
+                  {t("settings.twoStep.openApp")}
+                </a>
+              </>
+            )}
+            <div className="flex w-full items-center gap-2 rounded-2xl bg-foreground/[0.05] py-1.5 ps-3.5 pe-1.5">
+              <code dir="ltr" className="min-w-0 flex-1 truncate font-mono text-[13.5px] tracking-wider select-all">
+                {setup.secret}
+              </code>
+              <CopyButton text={setup.secret} idle={t("common.copy")} done={t("common.copied")} />
+            </div>
+          </>
+        ) : (
+          <div className="grid h-[120px] place-items-center">{!error && <Spinner size={22} />}</div>
+        )}
+      </div>
+      <input
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        dir="ltr"
+        value={code}
+        onChange={(e) => {
+          setCode(e.target.value.replace(/[^\d\s]/g, "").slice(0, 8));
+          setError(null);
+        }}
+        placeholder={t("settings.twoStep.codePlaceholder")}
+        aria-label={t("settings.twoStep.codeLabel")}
+        disabled={!setup}
+        className="field h-14 rounded-2xl px-4 text-center font-mono text-[22px] tracking-[0.35em] outline-none placeholder:font-sans placeholder:text-[15.5px] placeholder:tracking-normal placeholder:text-muted-foreground disabled:opacity-60"
+      />
+      <ErrorLine text={error && errorText(error)} />
+      <Button type="submit" disabled={!setup || digits.length < 6 || busy}>
+        {busy ? <Spinner size={16} /> : t("settings.twoStep.turnOn")}
+      </Button>
+    </form>
+  );
+}
+
+function TwoStepOff({ onClose, onChanged }: { onClose: () => void; onChanged: (on: boolean) => void }) {
+  const { toast, sync } = useApp();
+  const { t, errorText } = useI18n();
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const turnOff = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!password || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => disableTwoStep(password));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    onChanged(false);
+    toast(t("settings.twoStep.turnedOff"));
+    onClose();
+    await sync();
+  };
+  return (
+    <form onSubmit={turnOff} className="flex flex-col gap-4">
+      <SheetIntro icon={LockKeyhole} text={t("settings.twoStep.turnedOn")} />
+      <FloatField id="two-step-password" type="password" autoComplete="current-password" value={password} onChange={setPassword} label={t("settings.twoStep.yourPassword")} aria-label={t("settings.twoStep.passwordLabel")} invalid={!!error} />
+      <ErrorLine text={error && errorText(error)} />
+      <Button type="submit" variant="destructive" disabled={!password || busy}>
+        {busy ? <Spinner size={16} /> : t("settings.twoStep.turnOffButton")}
+      </Button>
+    </form>
+  );
+}
+
+// ----- Passkeys -----
+
+// Sign in with a fingerprint, face or screen lock: the server's options, the browser's prompt, then the server's check. Null
+// when the prompt was closed. PRF is asked for, so the passkey can also lock a chat backup later (lib/e2e/cloud-backup.ts).
+async function registerPasskey(name: string): Promise<Awaited<ReturnType<typeof passkeyRegisterFinish>> | Failure | null> {
+  try {
+    const started = await answered(() => passkeyRegisterOptions());
+    if (!started.ok) return started;
+    const optionsJSON = { ...started.options, extensions: { ...(started.options.extensions ?? {}), prf: {} } } as typeof started.options;
+    const response = await startRegistration({ optionsJSON });
+    return await answered(() => passkeyRegisterFinish(response, name));
+  } catch (err) {
+    if (err instanceof Error && err.name === "NotAllowedError") return null;
+    return failure("network");
+  }
+}
+
+// The passkeys this account has, each with when it was added and last used, and a new one added from this device, named
+// after it unless another name is given.
+export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; onClose: () => void; list: PasskeyInfo[] | null; onList: (list: PasskeyInfo[]) => void }) {
+  const { toast } = useApp();
+  const { t, errorText, format } = useI18n();
+  const supported = useSyncExternalStore(noopSubscribe, browserSupportsWebAuthn, () => true);
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [removing, setRemoving] = useState<PasskeyInfo | null>(null);
+
+  // The name it gets: this device's, as Linked devices shows it ("Chrome on Windows"), changed here if wanted.
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setError(null);
+      setName("");
+    }
+  }
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    void getDevices().then((r) => {
+      const here = r.devices.find((d) => d.current);
+      if (alive && here) setName((n) => n || deviceName(here.device, t));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [open, t]);
+
+  const add = async (e: FormEvent) => {
+    e.preventDefault();
+    if (busy || list === null) return;
+    setBusy(true);
+    setError(null);
+    const res = await registerPasskey(name.trim() || t("settings.passkeys.defaultName"));
+    setBusy(false);
+    // Closing the browser's prompt adds nothing, and isn't an error worth showing.
+    if (res === null) return;
+    if (!res.ok) return setError(res);
+    onList([...(list ?? []), res.passkey]);
+    toast(t("settings.passkeys.added"));
+  };
+  const remove = async (p: PasskeyInfo) => {
+    const res = await answered(() => passkeyRemove(p.id));
+    if (!res.ok) return setError(res);
+    onList((list ?? []).filter((x) => x.id !== p.id));
+    toast(t("settings.passkeys.removed"));
+  };
+
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.passkeys.title")}>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+        <SheetIntro icon={Fingerprint} text={t("settings.passkeys.about")} />
+        <AnimatePresence initial={false}>
+          {list && list.length > 0 && (
+            <motion.ul key="list" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="glass overflow-hidden rounded-[22px]">
+              <AnimatePresence initial={false}>
+                {list.map((p) => (
+                  <motion.li key={p.id} layout="position" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden border-t border-foreground/[0.07] first:border-t-0">
+                    <div className="flex items-center gap-3.5 px-4 py-3">
+                      <KeyRound size={20} strokeWidth={1.8} className="shrink-0 text-muted-foreground" aria-hidden />
+                      <div className="min-w-0 flex-1">
+                        <p dir="auto" className="truncate text-[15px] font-medium">
+                          {p.name}
+                        </p>
+                        <p suppressHydrationWarning className="text-[12.5px] leading-snug text-muted-foreground">
+                          {t("settings.passkeys.addedOn", { date: format.date(p.createdAt) })}
+                          {" · "}
+                          {p.lastUsedAt ? t("settings.passkeys.lastUsed", { date: format.date(p.lastUsedAt) }) : t("settings.passkeys.neverUsed")}
+                        </p>
+                      </div>
+                      <Button size="sm" variant="danger" className="h-8 shrink-0 bg-(--danger)/10 px-3 text-[13px] font-semibold hover:bg-(--danger)/16" onClick={() => setRemoving(p)}>
+                        {t("settings.passkeys.remove")}
+                      </Button>
+                    </div>
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </motion.ul>
+          )}
+        </AnimatePresence>
+        {!supported ? (
+          <p className="px-1 text-center text-[14px] text-muted-foreground">{t("settings.passkeys.unsupported")}</p>
+        ) : (
+          <form onSubmit={add} className="flex flex-col gap-3">
+            <input
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder={t("settings.passkeys.namePlaceholder")}
+              aria-label={t("settings.passkeys.namePlaceholder")}
+              maxLength={40}
+              dir="auto"
+              className="field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground"
+            />
+            <ErrorLine text={error && errorText(error)} />
+            <Button type="submit" disabled={busy || list === null}>
+              {busy ? <Spinner size={16} /> : t("settings.passkeys.add")}
+            </Button>
+          </form>
+        )}
+      </div>
+      <ConfirmSheet
+        state={removing ? { title: t("settings.passkeys.removeTitle"), body: t("settings.passkeys.removeText"), label: t("settings.passkeys.remove"), danger: true, run: () => void remove(removing) } : null}
+        onClose={() => setRemoving(null)}
+      />
+    </Sheet>
+  );
+}
+
+// ----- Recovery code -----
+
+// A new recovery code, for the password: it is shown once, in a sheet that closes only from "I've saved it".
+export function RecoverySheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { toast } = useApp();
+  const { t, errorText } = useI18n();
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [code, setCode] = useState<string | null>(null);
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPassword("");
+      setError(null);
+    }
+  }
+  const create = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!password || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => regenerateRecoveryCode(password));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    setPassword("");
+    onClose();
+    setCode(res.recoveryCode);
+    toast(t("settings.recovery.created"));
+  };
+  return (
+    <>
+      <Sheet open={open} onClose={onClose} title={t("settings.recovery.title")}>
+        <form onSubmit={create} className="flex flex-col gap-4 px-5 pt-1 pb-6">
+          <SheetIntro icon={LifeBuoy} text={t("settings.recovery.about")} />
+          <FloatField id="recovery-password" type="password" autoComplete="current-password" value={password} onChange={setPassword} label={t("settings.twoStep.yourPassword")} aria-label={t("settings.recovery.passwordLabel")} invalid={!!error} />
+          <ErrorLine text={error && errorText(error)} />
+          <Button type="submit" disabled={!password || busy}>
+            {busy ? <Spinner size={16} /> : t("settings.recovery.createCode")}
+          </Button>
+        </form>
+      </Sheet>
+      {/* The code is shown once. The sheet closes only from its "Saved" button, not from Escape, a drag or a tap outside,
+          so the code can't be dismissed before it is written down. */}
+      <Sheet open={!!code} onClose={() => undefined} title={t("settings.recovery.sheetTitle")}>
+        <div className="flex flex-col gap-4 px-5 pb-6">
+          <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.recovery.sheetText")}</p>
+          <p dir="ltr" className="glass rounded-2xl py-4 text-center font-mono text-[20px] tracking-[0.12em] select-all">
+            {code}
+          </p>
+          <div className="grid grid-cols-2 gap-2.5">
+            <CopyButton text={code ?? ""} idle={t("common.copy")} done={t("common.copied")} className="h-11 text-[15px]" />
+            <Button onClick={() => setCode(null)}>
+              <Check size={15} /> {t("settings.recovery.saved")}
+            </Button>
+          </div>
+        </div>
+      </Sheet>
+    </>
+  );
+}
+
+// The status a row shows at its end: "On", "Off", a count; nothing while it loads.
+export function statusValue(on: boolean | null, t: ReturnType<typeof useI18n>["t"]) {
+  return on === null ? undefined : on ? t("settings.security.on") : t("settings.security.off");
+}

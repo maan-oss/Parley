@@ -1089,4 +1089,11 @@ export const fr: Translation<typeof en> = {
   "import.how.messenger": "Dans Messenger, téléchargez vos informations en JSON avec les messages inclus. Choisissez ensuite le .zip ici.",
   "import.how.instagram": "Dans Instagram, téléchargez vos informations en JSON avec les messages inclus. Choisissez ensuite le .zip ici.",
   "import.how.imessage": "Sur Mac, choisissez chat.db dans la bibliothèque Messages. Depuis une sauvegarde d’iPhone, choisissez sms.db. Choisissez ensuite le fichier ici.",
+  "twoStep.about": "Quand vous vous connectez sur un nouvel appareil, Parley demande aussi un code d’une application d’authentification.",
+  "twoStep.scan": "Scannez ceci avec une application d’authentification, puis saisissez le code à six chiffres qu’elle affiche.",
+  "twoStep.openApp": "Ouvrir dans l’application d’authentification",
+  "passkeys.about": "Connectez-vous avec votre empreinte, votre visage ou le verrouillage de l’écran au lieu de votre mot de passe. La clé d’accès reste sur votre appareil.",
+  "recovery.about": "Si vous oubliez votre mot de passe et perdez vos appareils, ce code vous permet de revenir. Un nouveau code rend l’ancien inutilisable.",
+  "security.on": "Activé",
+  "security.off": "Désactivé",
 };

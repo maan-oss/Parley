@@ -1076,4 +1076,11 @@ export const ms: Translation<typeof en> = {
   "import.how.messenger": "Dalam Messenger, muat turun maklumat anda sebagai JSON dengan Mesej disertakan. Kemudian pilih fail .zip di sini.",
   "import.how.instagram": "Dalam Instagram, muat turun maklumat anda sebagai JSON dengan mesej disertakan. Kemudian pilih fail .zip di sini.",
   "import.how.imessage": "Pada Mac, pilih chat.db daripada pustaka Mesej. Daripada sandaran iPhone, pilih sms.db. Kemudian pilih fail di sini.",
+  "twoStep.about": "Apabila anda log masuk pada peranti baharu, Parley juga meminta kod daripada aplikasi pengesah.",
+  "twoStep.scan": "Imbas ini dengan aplikasi pengesah, kemudian masukkan kod enam digit yang ditunjukkannya.",
+  "twoStep.openApp": "Buka dalam aplikasi pengesah",
+  "passkeys.about": "Log masuk dengan cap jari, wajah atau kunci skrin dan bukan kata laluan. Kunci laluan kekal pada peranti anda.",
+  "recovery.about": "Jika anda terlupa kata laluan dan kehilangan peranti, kod ini membawa anda masuk semula. Kod baharu menjadikan kod lama tidak sah.",
+  "security.on": "Hidup",
+  "security.off": "Mati",
 };

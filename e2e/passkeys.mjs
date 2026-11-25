@@ -60,6 +60,8 @@ try {
 
   // Add a passkey in Settings.
   await A.goto(`${BASE}/settings/account`);
+  // The Passkeys row opens its sheet, where the new one is named and added.
+  await A.getByRole("button", { name: /^Passkeys/ }).first().click();
   await A.getByPlaceholder("Name this passkey").fill(KEY_NAME);
   await A.getByRole("button", { name: "Add a passkey", exact: true }).click();
   await A.getByText(KEY_NAME, { exact: true }).waitFor({ timeout: T }).then(

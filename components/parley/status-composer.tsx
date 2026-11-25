@@ -770,7 +770,8 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
   const box = textBox(360, (stage.h - 224) / grow);
   // Measured against the fonts as they are now (useFontsTick runs this again once a face has loaded).
   void fontsTick;
-  const size = width ? fitStatusText(shown, face, box.w, box.h) : look.fontSize;
+  // Nothing typed yet: the hint on one line, as big as one line allows.
+  const size = width ? fitStatusText(shown, face, box.w, box.h, !body) : look.fontSize;
   const [wordsAt, setWordsAt] = useState<StatusPlace>(EDIT_PLACE);
   // The words' own colour, when one is picked (StatusColours); null is white, or dark on a light background.
   const [wordsInk, setWordsInk] = useState<string | null>(null);

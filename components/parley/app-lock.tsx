@@ -431,3 +431,53 @@ export function AppLockSettings() {
     </Group>
   );
 }
+
+// Turning the app lock on from somewhere other than its own settings (the security check-up on Settings → Safety): the same
+// steps as there, the face first where there is a camera and a PIN otherwise, opened right where it was asked for.
+export function AppLockSetup({ open, onClose, onDone }: { open: boolean; onClose: () => void; onDone: () => void }) {
+  const t = useT();
+  const { toast } = useApp();
+  const [step, setStep] = useState<"face" | "pin" | null>(null);
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    setStep(open ? (typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function" ? "face" : "pin") : null);
+  }
+  const close = () => {
+    setStep(null);
+    onClose();
+  };
+  return (
+    <>
+      <FaceSetup
+        open={step === "face"}
+        onClose={close}
+        onUsePin={() => setStep("pin")}
+        onDone={() => {
+          close();
+          toast(t("settings.appLock.on"));
+          onDone();
+        }}
+      />
+      <PinSheet
+        open={step === "pin"}
+        onClose={close}
+        title={t("settings.appLock.setTitle")}
+        steps={[
+          { key: "pin", title: t("settings.appLock.newPin") },
+          { key: "again", title: t("settings.appLock.again"), confirms: "pin" },
+        ]}
+        submitLabel={t("settings.appLock.turnOn")}
+        onSubmit={async ({ pin }) => {
+          const done = await setAppPin(pin, readAppLock()?.lockAfter ?? 60_000);
+          if (done.ok) void import("@/lib/face/template").then((m) => m.forgetFace());
+          return done;
+        }}
+        onDone={() => {
+          toast(t("settings.appLock.on"));
+          onDone();
+        }}
+      />
+    </>
+  );
+}

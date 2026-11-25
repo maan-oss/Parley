@@ -255,8 +255,13 @@ export function PlaceLayer({
   const [box, setBox] = useState({ w: PLACE_BASE, h: 640 });
   const [moving, setMoving] = useState<string | null>(null);
   const [over, setOver] = useState(false);
+  // Where the bin's middle is on the layer, measured when something comes over it: the sticker shrinks and floats to just
+  // over the open lid there.
+  const [binAt, setBinAt] = useState<{ x: number; y: number } | null>(null);
   // One let go over the bin: it falls into it (to the bin's middle, on the layer) before it is taken off.
   const [dropping, setDropping] = useState<{ key: string; x: number; y: number } | null>(null);
+  // The lid stays up while it falls, and shuts on it as it goes in.
+  const [lidShut, setLidShut] = useState(false);
   const gesture = useRef<Gesture | null>(null);
   // Something picked out is the top layer: Escape lets it go, and only that.
   useLayer(picked !== null, () => onPick(null));
@@ -290,10 +295,13 @@ export function PlaceLayer({
         haptic("light");
         setDropping({ key: g.key, x: br.left + br.width / 2 - lr.left, y: br.top + br.height / 2 - lr.top });
         setOver(false);
+        setLidShut(false);
+        window.setTimeout(() => setLidShut(true), DROP_MS * 0.6);
         window.setTimeout(() => {
           live.current.onRemove(g.key);
           live.current.onPick(null);
           setDropping(null);
+          setBinAt(null);
           setMoving(null);
           live.current.onMoving?.(false);
         }, DROP_MS);
@@ -349,10 +357,15 @@ export function PlaceLayer({
         }
         next.x += dx / g.rect.width;
         next.dy += dy / g.rect.width;
+        // Over the bin: in a little way to take it, out a little further to let it go, so a finger resting on the edge
+        // doesn't flick it between the two.
         const box = bin.current?.getBoundingClientRect();
-        const near = !!box && Math.hypot(a.x - (box.left + box.width / 2), a.y - (box.top + box.height / 2)) < 56;
+        const away = box ? Math.hypot(a.x - (box.left + box.width / 2), a.y - (box.top + box.height / 2)) : Infinity;
+        const near = g.over ? away < 84 : away < 58;
         if (near !== g.over) {
           g.over = near;
+          const lr = layer.current?.getBoundingClientRect();
+          if (near && box && lr) setBinAt({ x: box.left + box.width / 2 - lr.left, y: box.top + box.height / 2 - lr.top });
           setOver(near);
           if (near) haptic("selection");
         }
@@ -513,7 +526,7 @@ export function PlaceLayer({
             }}
             picked={picked === item.key}
             dragging={moving === item.key}
-            over={(over && moving === item.key) || dropping?.key === item.key}
+            over={over && moving === item.key && !dropping ? binAt : null}
             drop={dropping?.key === item.key ? dropping : null}
             light={light}
             hint={hint}
@@ -543,7 +556,7 @@ export function PlaceLayer({
               over || dropping ? "bg-[#ff3b30]" : "bg-black/45 backdrop-blur-md",
             )}
           >
-            <BinGlyph open={over} />
+            <BinGlyph open={over || (!!dropping && !lidShut)} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -551,8 +564,13 @@ export function PlaceLayer({
   );
 }
 
-// How long something takes to fall into the bin.
-const DROP_MS = 340;
+// How long something takes to fall into the bin, and to shrink to it (and grow back to the finger, taken off it again).
+const DROP_MS = 380;
+const BIN_MS = 300;
+const BIN_EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
+// Over the bin, the sticker is no wider or taller than this, floating this far over the bin's middle.
+const BIN_SIZE = 64;
+const BIN_LIFT = 52;
 
 // The bin, drawn with its lid apart so it can open: tipped up over the bin when something is over it, shut when let go.
 function BinGlyph({ open }: { open: boolean }) {
@@ -590,7 +608,8 @@ function Placed({
   onSize: (size: { w: number; h: number }) => void;
   picked: boolean;
   dragging: boolean;
-  over: boolean;
+  // Held over the bin: where the bin is on the layer.
+  over: { x: number; y: number } | null;
   drop: { x: number; y: number } | null;
   light: boolean;
   hint: string;
@@ -636,7 +655,28 @@ function Placed({
     return () => clearTimeout(id);
   }, [glide]);
   const ease = `${GLIDE_MS}ms cubic-bezier(0.32, 0.72, 0, 1)`;
-  const moveTransition = drop ? `left ${DROP_MS}ms cubic-bezier(0.3, 0, 0.8, 0.15), top ${DROP_MS}ms cubic-bezier(0.3, 0, 0.8, 0.15)` : glide ? `left ${ease}, top ${ease}` : undefined;
+  // Over the bin it shrinks and floats to just over the open lid; taken off it, it grows back to the finger on the same
+  // curve, and follows the finger at once again after that.
+  const [wasOver, setWasOver] = useState(!!over);
+  const [leaving, setLeaving] = useState(false);
+  if (wasOver !== !!over) {
+    setWasOver(!!over);
+    setLeaving(!over);
+  }
+  useEffect(() => {
+    if (!leaving) return;
+    const id = window.setTimeout(() => setLeaving(false), BIN_MS);
+    return () => clearTimeout(id);
+  }, [leaving]);
+  const binEase = `${BIN_MS}ms ${BIN_EASE}`;
+  const binScale = size.w > 0 ? Math.min(0.45, BIN_SIZE / (Math.max(size.w, size.h) * scale)) : 0.4;
+  const moveTransition = drop
+    ? `left ${DROP_MS}ms cubic-bezier(0.45, 0, 0.75, 0.3), top ${DROP_MS}ms cubic-bezier(0.45, 0, 0.75, 0.3)`
+    : over || leaving
+      ? `left ${binEase}, top ${binEase}`
+      : glide
+        ? `left ${ease}, top ${ease}`
+        : undefined;
   const pad = 9;
   const ring = light ? "ring-[#1d1b18]/75" : "ring-white/95";
   // On a phone each handle answers a finger over 44px (hit-area), though it is drawn small.
@@ -652,8 +692,8 @@ function Placed({
       className="absolute size-0"
       // The one picked out, or being moved, sits over the others.
       style={{
-        left: drop ? drop.x : `${p.x * 100}%`,
-        top: drop ? drop.y : `calc(50% + ${top}px)`,
+        left: drop ? drop.x : over ? over.x : `${p.x * 100}%`,
+        top: drop ? drop.y : over ? over.y - BIN_LIFT : `calc(50% + ${top}px)`,
         zIndex: picked || dragging || drop ? 2 : undefined,
         transition: moveTransition,
       }}
@@ -681,13 +721,19 @@ function Placed({
           dragging && "cursor-grabbing",
         )}
         style={{
-          transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${drop ? scale * 0.08 : scale})`,
+          transform: `translate(-50%, -50%) rotate(${p.r}deg) scale(${drop ? scale * binScale * 0.15 : over ? scale * binScale : scale})`,
           width: item.width,
-          opacity: drop ? 0 : undefined,
-          transition: drop ? `transform ${DROP_MS}ms cubic-bezier(0.3, 0, 0.8, 0.15), opacity ${DROP_MS}ms cubic-bezier(0.6, 0, 1, 1)` : glide ? `transform ${ease}` : undefined,
+          opacity: drop ? 0 : over ? 0.92 : undefined,
+          transition: drop
+            ? `transform ${DROP_MS}ms cubic-bezier(0.45, 0, 0.75, 0.3), opacity ${DROP_MS * 0.5}ms ease-in ${DROP_MS * 0.5}ms`
+            : over || leaving
+              ? `transform ${binEase}, opacity ${binEase}`
+              : glide
+                ? `transform ${ease}`
+                : undefined,
         }}
       >
-        <div className={cn("transition-[transform,opacity] duration-200 ease-out", over && "scale-[0.4] opacity-60")}>{item.children}</div>
+        <div>{item.children}</div>
       </div>
       <AnimatePresence>
         {picked && !dragging && !editing && !drop && size.w > 0 && (
@@ -909,7 +955,7 @@ export function MentionSheet({ open, onClose, people, taken, onPick }: { open: b
         <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
       </label>
-      <ul className="-mx-2 mt-3 max-h-[min(52dvh,420px)] overflow-y-auto overscroll-contain" aria-label={t("status.mention.list")}>
+      <ul className="no-scrollbar -mx-2 mt-3 max-h-[min(52dvh,420px)] overflow-y-auto overscroll-contain" aria-label={t("status.mention.list")}>
         {list.map((u) => (
           <li key={u.id}>
             <button type="button" onClick={() => onPick(u)} className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.05]">

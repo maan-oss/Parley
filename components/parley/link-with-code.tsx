@@ -1,5 +1,6 @@
 "use client";
 
+import { blockedBy, ensureDevice } from "./permission-store";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -125,10 +126,17 @@ export function QrScanner({ onFound, onClose, hint }: { onFound: (text: string) 
     };
 
     void (async () => {
+      // The first time, what the camera is for, before the browser asks (permission-store.ts); not now closes the scanner.
+      if (!(await ensureDevice("camera"))) {
+        if (!stopped) close.current();
+        return;
+      }
+      if (stopped) return;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-      } catch {
-        if (!stopped) close.current(failure("device.cameraUnavailable"));
+      } catch (err) {
+        // Blocked: the sheet that says how to allow it; anything else, the line that says the camera isn't there.
+        if (!stopped) close.current(blockedBy(err, "camera") ? undefined : failure("device.cameraUnavailable"));
         return;
       }
       if (stopped) return stop();

@@ -12,7 +12,7 @@ import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { motionReduced } from "./spring-css";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, Phone, PhoneMissed, VideoOff } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -32,7 +32,8 @@ import { StatusHalo } from "./status-strip";
 import { useToggleFavorite } from "./favorite-toggle";
 import { plainMarks } from "@/lib/format-text";
 import { isMuted, muteLeftShort } from "@/lib/mute";
-import type { Chat, ChatFolder, Id, Message, State, User } from "@/lib/types";
+import type { CallLog, Chat, ChatFolder, Id, Message, State, User } from "@/lib/types";
+import { callMessage, lastCallIn, lastCalls, type LastCalls } from "@/lib/call-rows";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import { isGif, isStickerPack } from "@/lib/gifs";
 import type { TypingKind } from "@/lib/protocol";
@@ -54,6 +55,8 @@ import { SIDEBAR_ITEMS } from "./shell";
 import { useChipRow } from "./chip-row";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
+// `missed`: a call this person missed, its mark in red as WhatsApp has it.
+type Preview = { icon?: PreviewIcon; text: string; you?: string; missed?: boolean };
 
 // The icons of a chat's menu, each drawn at one size and weight, so a line reads the same whichever of a pair (Pin or Unpin,
 // Eye or EyeOff) it shows. The menu passes its own size; these keep to theirs.
@@ -82,7 +85,7 @@ const ENGLISH = translator("en");
 
 // The last message, as the chat list shows it. Your own name in a mention reads "@you".
 // `t` and `lang` are the reader's language; callers not yet converted get English.
-export function previewOf(m: Message | undefined, state: Pick<State, "me" | "users">, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): { icon?: PreviewIcon; text: string; you?: string } {
+export function previewOf(m: Message | undefined, state: Pick<State, "me" | "users">, now: number | null = null, t: Translate = ENGLISH, lang: Lang = "en"): Preview {
   if (!m) return { text: "" };
   if (m.deleted) return { text: t("thread.preview.deleted") };
   if (m.meta.viewOnce) {
@@ -124,6 +127,8 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
     case "sticker":
       return { icon: Sticker, text: isStickerPack(m) ? t("thread.preview.stickerPack") : t("thread.preview.sticker") };
     case "system":
+      // A call, when it's the chat's latest (lib/call-rows.ts): its kind, as the call shows in the chat.
+      if (m.meta.callLog) return callPreview(m.meta.callLog, t);
       // A group's own lines ("Ada added Ben") in the reader's language. Old ones keep their saved words.
       return { text: systemText(m, lang) };
     case "pin":
@@ -135,8 +140,18 @@ export function previewOf(m: Message | undefined, state: Pick<State, "me" | "use
   }
 }
 
+// A call as a chat's latest line: "Video call", "Missed voice call", "Group video call", "Voice chat ended".
+function callPreview(call: CallLog, t: Translate): Preview {
+  if (call.voiceChat) return { icon: AudioLines, text: t("group-call.voiceChat.ended") };
+  const video = call.media === "video";
+  const group = !!call.chatId;
+  const missed = call.direction === "in" && call.result !== "answered";
+  if (missed) return { icon: video ? VideoOff : PhoneMissed, missed: true, text: group ? t(video ? "calls.bubble.groupMissedVideo" : "calls.bubble.groupMissedVoice") : t(video ? "calls.bubble.missedVideo" : "calls.bubble.missedVoice") };
+  return { icon: video ? Video : Phone, text: group ? t(video ? "calls.bubble.groupVideo" : "calls.bubble.groupVoice") : t(video ? "calls.bubble.video" : "calls.bubble.voice") };
+}
+
 // A pin with no name of its own reads as the spot's name from Google, when there is one (google-map.tsx).
-function withPlaceName(preview: { icon?: PreviewIcon; text: string; you?: string }, m: Message | undefined, named: string | null | undefined) {
+function withPlaceName(preview: Preview, m: Message | undefined, named: string | null | undefined) {
   return named && m?.kind === "location" && isDefaultPlace(m.meta.place) ? { ...preview, text: named } : preview;
 }
 
@@ -379,12 +394,15 @@ export function ChatList({ className, selectedId }: { className?: string; select
         }),
     [state.chats, state.folders, state.favorites, state.me, state.messages, view, searching, activeFilter, requests, now, labels],
   );
+  // Each chat's newest call (lib/call-rows.ts): it reads as the chat's latest line when it came after the last message, and
+  // brings the chat up the list, as a call does in WhatsApp.
+  const callIndex = useMemo(() => lastCalls(state.calls), [state.calls]);
   // A chat with a message still going up (on this screen) sorts by that message, as it will once it's sent. Favourites keep
   // the person's own order (Edit favourites), as WhatsApp's Favourites list does.
   const chats = useMemo(() => {
     const sendingAt = new Map<string, number>();
     for (const o of Object.values(outbox)) sendingAt.set(o.message.chatId, Math.max(sendingAt.get(o.message.chatId) ?? 0, o.message.createdAt));
-    const at = (c: Chat) => Math.max(c.lastAt, sendingAt.get(c.id) ?? 0);
+    const at = (c: Chat) => Math.max(c.lastAt, sendingAt.get(c.id) ?? 0, lastCallIn(c, callIndex, state.me.id)?.at ?? 0);
     // A chat by its name; a one-to-one chat by the person's username or number too (lib/search-fold.ts).
     const matching = scoped.filter((c) => {
       if (!q) return true;
@@ -396,7 +414,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       return matching.sort((a, b) => rank(a) - rank(b));
     }
     return matching.sort((a, b) => Number(b.pinned) - Number(a.pinned) || at(b) - at(a));
-  }, [scoped, q, outbox, activeFilter, state.favorites, state.me, state.users]);
+  }, [scoped, q, outbox, activeFilter, state.favorites, state.me, state.users, callIndex]);
   const pickedChats = useMemo(() => chats.filter((c) => picked.has(c.id)), [chats, picked]);
   // Searching for a person also finds the groups you share with them ("Groups in common"), as WhatsApp's search does.
   const commonHits = useMemo(() => {
@@ -675,6 +693,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       chat,
       ring: (other ? rings.get(other) : undefined) ?? null,
       messages: state.messages[chat.id] ?? NO_MESSAGES,
+      call: lastCallIn(chat, callIndex, state.me.id),
       labels: byChat.get(chat.id) ?? NO_CHAT_LABELS,
       pending: pendingByChat.get(chat.id),
       me: state.me,
@@ -1429,6 +1448,7 @@ const ChatRow = memo(ChatRowView, (a, b) =>
   a.chat === b.chat &&
   a.ring === b.ring &&
   a.messages === b.messages &&
+  a.call === b.call &&
   a.labels === b.labels &&
   a.pending === b.pending &&
   a.me === b.me &&
@@ -1449,6 +1469,7 @@ function ChatRowView({
   chat,
   ring,
   messages,
+  call,
   labels,
   pending,
   me,
@@ -1471,6 +1492,8 @@ function ChatRowView({
   ring: "new" | "seen" | null;
   // This chat's messages, and the newest thing this screen is still sending in it (a photo going up, or one that failed).
   messages: Message[];
+  // The chat's newest call, if it has had one (it shows as the latest line when nothing was said after it).
+  call: CallLog | undefined;
   // A business's labels on this chat (labels.tsx), shown as dots by its name.
   labels: ChatLabel[];
   pending: Outgoing | undefined;
@@ -1530,10 +1553,13 @@ function ChatRowView({
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
   // chat's latest, with a clock or a red mark, until it's sent.
   const outgoing = pending;
-  const sentLast = lastShown(messages);
+  const said = lastShown(messages);
+  const meId = me.id;
+  const callLast = useMemo(() => (call && (!said || call.at > said.createdAt) ? callMessage(chat, call, meId) : undefined), [call, said, chat, meId]);
+  const sentLast = callLast ?? said;
   const pendingLast = outgoing && (!sentLast || outgoing.message.createdAt >= sentLast.createdAt) ? outgoing : undefined;
   const last = pendingLast?.message ?? sentLast;
-  const lastAt = pendingLast ? Math.max(chat.lastAt, pendingLast.message.createdAt) : chat.lastAt;
+  const lastAt = Math.max(chat.lastAt, pendingLast?.message.createdAt ?? 0, callLast?.createdAt ?? 0);
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
   // Someone mentioned you in a message you haven't read yet: an "@" sits by the count, as in WhatsApp.
   const unreadMention = chat.kind !== "direct" && chat.unread > 0 && messages.slice(-chat.unread).some((m) => !m.deleted && mentionsUser(m, state.me.id) !== null);
@@ -1792,7 +1818,7 @@ function ChatRowView({
                     )}
                     <span dir="auto" className="min-w-0 flex-1 truncate text-start text-[0.875rem] leading-snug text-muted-foreground">
                       {senderName && <span className="text-foreground/70">{senderName}: </span>}
-                      {preview.icon && <preview.icon size={14} className="me-1 -mt-0.5 inline align-middle" />}
+                      {preview.icon && <preview.icon size={14} className={cn("me-1 -mt-0.5 inline align-middle", preview.missed && "text-(--danger)")} />}
                       {!last ? (
                         // Nothing said here yet: a quiet line rather than an empty one.
                         <span className="text-muted-foreground/75">{selfChat ? t("chats.messageYourselfHint") : t("chats.palette.noMessages")}</span>

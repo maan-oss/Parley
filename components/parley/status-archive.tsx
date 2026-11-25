@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import { Archive, ChevronLeft, ChevronRight, Pause, Play, Repeat2, Settings2, Smartphone, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -22,6 +22,40 @@ import { goBack } from "./app-nav";
 // (lib/status-archive.ts). A grid of them by month, newest first, each with its day; tap one to see it, then Share again (a new
 // update, from the composer, with its words, picture, clip or sound) or Delete. Nothing here is on the server: the screen says
 // so, and works without a network.
+
+// A month's title stays over its updates as they scroll. The soft edge under it shows only while it is held there with updates
+// passing beneath; resting in its own place over the month's first row, it fades nothing.
+function useStuckHeads(box: RefObject<HTMLElement | null>, count: number) {
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let scroller: HTMLElement | null = el.parentElement;
+    while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      for (const h of el.querySelectorAll<HTMLElement>("[data-stuck-head]")) {
+        const section = h.parentElement;
+        // Held: the title has left its place at the top of its month and is riding down it.
+        const stuck = !!section && h.getBoundingClientRect().top - section.getBoundingClientRect().top > 0.5;
+        const next = stuck ? "true" : "false";
+        if (h.dataset.stuck !== next) h.dataset.stuck = next;
+      }
+    };
+    const soon = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
+    const target: HTMLElement | Window = scroller ?? window;
+    target.addEventListener("scroll", soon, { passive: true });
+    window.addEventListener("resize", soon);
+    return () => {
+      cancelAnimationFrame(frame);
+      target.removeEventListener("scroll", soon);
+      window.removeEventListener("resize", soon);
+    };
+  }, [box, count]);
+}
 
 function monthKey(ts: number) {
   const d = new Date(ts);
@@ -53,6 +87,9 @@ export function StatusArchiveScreen() {
     return out;
   }, [items, locale]);
 
+  const grid = useRef<HTMLDivElement>(null);
+  useStuckHeads(grid, months.length);
+
   // Back to where it was opened from; opened on its own, back to Updates.
   const back = () => {
     goBack(router, "/updates");
@@ -77,7 +114,7 @@ export function StatusArchiveScreen() {
         <IconButton label={t("status.archive.settings")} icon={Settings2} tone="bar" onClick={() => setSettingsOpen(true)} />
       </header>
       <ScrollPage>
-        <div className="mx-auto w-full max-w-[640px] px-3 md:px-6 split:max-w-none split:px-8">
+        <div ref={grid} className="mx-auto w-full max-w-[640px] px-3 md:px-6 split:max-w-none split:px-8">
           <AnimatePresence initial={false}>
           {!on && (
             <motion.div key="off" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden" role="note">
@@ -100,7 +137,7 @@ export function StatusArchiveScreen() {
             months.map((m) => (
               <section key={m.key} aria-labelledby={`archive-${m.key}`} className="pb-5" data-archive-month>
                 {/* The month stays over its updates as they scroll, the updates going softly under it rather than at a line. */}
-                <h2 id={`archive-${m.key}`} className="sticky top-0 z-[1] -mx-1 flex items-baseline gap-2 bg-background/85 px-2 pt-1 pb-2 backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-gradient-to-b after:from-background/85 after:to-transparent">
+                <h2 id={`archive-${m.key}`} data-stuck-head className="sticky top-0 z-[1] -mx-1 flex items-baseline gap-2 bg-background/85 px-2 pt-1 pb-2 backdrop-blur-xl after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-4 after:bg-gradient-to-b after:from-background/85 after:to-transparent after:opacity-0 after:transition-opacity after:duration-200 data-[stuck=true]:after:opacity-100">
                   <span className="min-w-0 flex-1 truncate text-[15px] font-semibold capitalize">{m.label}</span>
                   <span className="shrink-0 text-[12.5px] text-muted-foreground tabular-nums">{t("status.archive.count", { count: m.items.length })}</span>
                 </h2>

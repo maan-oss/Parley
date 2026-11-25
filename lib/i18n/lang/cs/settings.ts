@@ -1118,4 +1118,11 @@ export const cs: Translation<typeof en> = {
   "import.how.messenger": "V Messengeru si stáhněte své údaje ve formátu JSON se zprávami. Pak zde vyberte soubor .zip.",
   "import.how.instagram": "V Instagramu si stáhněte své údaje ve formátu JSON se zprávami. Pak zde vyberte soubor .zip.",
   "import.how.imessage": "Na Macu vyberte chat.db z knihovny Messages. Ze zálohy iPhonu vyberte sms.db. Pak zde vyberte soubor.",
+  "twoStep.about": "Když se přihlásíte na novém zařízení, Parley si vyžádá i kód z ověřovací aplikace.",
+  "twoStep.scan": "Naskenujte to ověřovací aplikací a pak zadejte šestimístný kód, který zobrazí.",
+  "twoStep.openApp": "Otevřít v ověřovací aplikaci",
+  "passkeys.about": "Přihlaste se otiskem prstu, obličejem nebo zámkem obrazovky místo hesla. Přístupový klíč zůstane ve vašem zařízení.",
+  "recovery.about": "Když zapomenete heslo a přijdete o zařízení, tento kód vás vrátí do účtu. Nový kód zruší ten starý.",
+  "security.on": "Zapnuto",
+  "security.off": "Vypnuto",
 };

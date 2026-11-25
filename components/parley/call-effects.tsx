@@ -12,7 +12,7 @@ import { useI18n } from "./i18n";
 import { StreamView, useFirstFrame } from "./call-screen";
 import { frameOf } from "./call-motion";
 import { useCalmMotion } from "./provider";
-import { usePrefersReducedMotion } from "./ui";
+import { spring, usePrefersReducedMotion } from "./ui";
 
 // The layer the effects tray sits in over a call: it rises in a little as it opens and fades as Done closes it, so the
 // call comes back under it rather than cutting in. Put it inside AnimatePresence. While it leaves it takes no taps.
@@ -244,9 +244,10 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                 role="tab"
                 aria-selected={tab === k}
                 onClick={() => setTab(k)}
-                className={cn("h-8 min-w-0 flex-auto truncate rounded-full px-2.5 text-[13.5px] font-semibold transition-colors", tab === k ? "bg-white text-(--call-stage)" : "text-(--call-dim) hover:text-white")}
+                className={cn("relative h-8 min-w-0 flex-auto rounded-full px-2.5 text-[13.5px] font-semibold transition-colors duration-200", tab === k ? "text-(--call-stage)" : "text-(--call-dim) hover:text-white")}
               >
-                {t(TAB_KEY[k])}
+                {tab === k && <motion.span layoutId="effects-tab-light" aria-hidden className="absolute inset-0 rounded-full bg-white" transition={spring} />}
+                <span className="relative block truncate">{t(TAB_KEY[k])}</span>
               </button>
             ))}
           </div>
@@ -276,9 +277,10 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                       role="radio"
                       aria-checked={s.touchUp === level}
                       onClick={() => onChange({ touchUp: level })}
-                      className={cn("h-7 rounded-full px-3 text-[13px] font-semibold transition-colors", s.touchUp === level ? "bg-white text-(--call-stage)" : "text-(--call-dim) hover:text-white")}
+                      className={cn("relative h-7 rounded-full px-3 text-[13px] font-semibold transition-colors duration-200", s.touchUp === level ? "text-(--call-stage)" : "text-(--call-dim) hover:text-white")}
                     >
-                      {t(TOUCH_UP_KEY[level])}
+                      {s.touchUp === level && <motion.span layoutId="effects-touchup-light" aria-hidden className="absolute inset-0 rounded-full bg-white" transition={spring} />}
+                      <span className="relative">{t(TOUCH_UP_KEY[level])}</span>
                     </button>
                   ))}
                 </div>

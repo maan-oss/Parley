@@ -1076,4 +1076,11 @@ export const zhCN: Translation<typeof en> = {
   "import.how.messenger": "在 Messenger 中，将你的信息以 JSON 格式下载，并包含消息。然后在这里选择 .zip 文件。",
   "import.how.instagram": "在 Instagram 中，将你的信息以 JSON 格式下载，并包含消息。然后在这里选择 .zip 文件。",
   "import.how.imessage": "在 Mac 上，从“信息”资料库中选择 chat.db。从 iPhone 备份中选择 sms.db。然后在这里选择文件。",
+  "twoStep.about": "在新设备上登录时，Parley 还会要求输入身份验证器应用中的验证码。",
+  "twoStep.scan": "用身份验证器应用扫描此码，然后输入它显示的六位数验证码。",
+  "twoStep.openApp": "在身份验证器应用中打开",
+  "passkeys.about": "用指纹、面容或屏幕锁登录，无需密码。通行密钥保存在你的设备上。",
+  "recovery.about": "如果你忘记密码又丢失了设备，这个代码能让你重新登录。生成新代码后，旧代码将失效。",
+  "security.on": "开启",
+  "security.off": "关闭",
 };

@@ -1076,4 +1076,11 @@ export const zu: Translation<typeof en> = {
   "import.how.messenger": "Ku-Messenger, landa ulwazi lwakho njenge-JSON nemiyalezo. Bese ukhetha i-.zip lapha.",
   "import.how.instagram": "Ku-Instagram, landa ulwazi lwakho njenge-JSON nemiyalezo. Bese ukhetha i-.zip lapha.",
   "import.how.imessage": "Ku-Mac, khetha i-chat.db kusuka kumtapo wolwazi weMessages. Kusuka ku-backup ye-iPhone, khetha i-sms.db. Bese ukhetha ifayela lapha.",
+  "twoStep.about": "Uma ungena kudivayisi entsha, i-Parley icela nekhodi ku-app yokuqinisekisa.",
+  "twoStep.scan": "Skena lokhu nge-app yokuqinisekisa, bese ufaka ikhodi yezinombolo eziyisithupha eyikhombisayo.",
+  "twoStep.openApp": "Vula ku-app yokuqinisekisa",
+  "passkeys.about": "Ngena ngesigxivizo somunwe, ubuso noma ukhiye wesikrini esikhundleni sephasiwedi. Ukhiye wokungena uhlala kudivayisi yakho.",
+  "recovery.about": "Uma ukhohlwa iphasiwedi futhi ulahlekelwa amadivayisi akho, le khodi ikubuyisela ngaphakathi. Ikhodi entsha imisa endala.",
+  "security.on": "Kuvuliwe",
+  "security.off": "Kuvaliwe",
 };

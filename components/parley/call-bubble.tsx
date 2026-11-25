@@ -7,6 +7,7 @@ import { AlarmClock, ArrowDownLeft, AudioLines, ArrowUpRight, Phone, PhoneMissed
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallLog, Chat, Id, Message } from "@/lib/types";
+import { callMessage, callsInChat } from "@/lib/call-rows";
 import { groupCallHref } from "./call-href";
 import { useI18n } from "./i18n";
 import { useGroupView } from "./provider";
@@ -18,24 +19,7 @@ import { RemindSheet, reminderWhen, useCallReminder } from "./call-reminders";
 // group) is a row in the chat, dated when it rang. They come from the call log, so they're never sent anywhere: these
 // rows are made in the browser, as messages of kind "system" carrying the call (meta.callLog).
 export function callRows(chat: Chat, calls: CallLog[], meId: Id): Message[] {
-  const partner = chat.kind === "direct" ? chat.memberIds.find((id) => id !== meId) : undefined;
-  const mine = calls.filter((c) => !c.link && (chat.kind === "group" ? c.chatId === chat.id : !c.chatId && !!partner && c.userId === partner));
-  return mine.map((c) => ({
-    id: `call-${c.id}`,
-    chatId: chat.id,
-    senderId: c.direction === "out" ? meId : (partner ?? c.userId),
-    kind: "system",
-    body: "",
-    meta: { callLog: c },
-    replyToId: null,
-    forwarded: false,
-    createdAt: c.at,
-    ticks: "sent",
-    starred: false,
-    deleted: false,
-    edited: false,
-    reactions: {},
-  }));
+  return callsInChat(chat, calls, meId).map((c) => callMessage(chat, c, meId));
 }
 
 // A call's length as WhatsApp writes it under a call: "16 sec", "47 min", "1 hr 5 min".

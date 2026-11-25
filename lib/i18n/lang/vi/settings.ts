@@ -1076,4 +1076,11 @@ export const vi: Translation<typeof en> = {
   "import.how.messenger": "Trong Messenger, tải thông tin của bạn dưới dạng JSON kèm Tin nhắn. Sau đó chọn tệp .zip tại đây.",
   "import.how.instagram": "Trong Instagram, tải thông tin của bạn dưới dạng JSON kèm tin nhắn. Sau đó chọn tệp .zip tại đây.",
   "import.how.imessage": "Trên Mac, chọn chat.db trong thư viện Tin nhắn. Từ bản sao lưu iPhone, chọn sms.db. Sau đó chọn tệp tại đây.",
+  "twoStep.about": "Khi bạn đăng nhập trên thiết bị mới, Parley cũng yêu cầu mã từ ứng dụng xác thực.",
+  "twoStep.scan": "Quét mã này bằng ứng dụng xác thực, rồi nhập mã sáu chữ số mà ứng dụng hiển thị.",
+  "twoStep.openApp": "Mở trong ứng dụng xác thực",
+  "passkeys.about": "Đăng nhập bằng vân tay, khuôn mặt hoặc khóa màn hình thay cho mật khẩu. Khóa truy cập nằm lại trên thiết bị của bạn.",
+  "recovery.about": "Nếu bạn quên mật khẩu và mất thiết bị, mã này giúp bạn vào lại. Mã mới sẽ làm mã cũ hết hiệu lực.",
+  "security.on": "Bật",
+  "security.off": "Tắt",
 };

@@ -1076,4 +1076,11 @@ export const sq: Translation<typeof en> = {
   "import.how.messenger": "Në Messenger, shkarkoni informacionin tuaj si JSON me Mesazhet të përfshira. Pastaj zgjidhni këtu .zip-in.",
   "import.how.instagram": "Në Instagram, shkarkoni informacionin tuaj si JSON me mesazhet të përfshira. Pastaj zgjidhni këtu .zip-in.",
   "import.how.imessage": "Në Mac, zgjidhni chat.db nga biblioteka e Mesazheve. Nga një kopje rezervë e iPhone, zgjidhni sms.db. Pastaj zgjidhni skedarin këtu.",
+  "twoStep.about": "Kur hyn në një pajisje të re, Parley kërkon edhe një kod nga një aplikacion vërtetimi.",
+  "twoStep.scan": "Skano këtë me një aplikacion vërtetimi, pastaj fut kodin gjashtëshifror që shfaq.",
+  "twoStep.openApp": "Hap në aplikacionin e vërtetimit",
+  "passkeys.about": "Hyr me gjurmën e gishtit, fytyrën ose kyçjen e ekranit në vend të fjalëkalimit. Çelësi i hyrjes mbetet në pajisjen tënde.",
+  "recovery.about": "Nëse harron fjalëkalimin dhe humb pajisjet, ky kod të kthen brenda. Një kod i ri e shfuqizon të vjetrin.",
+  "security.on": "Aktiv",
+  "security.off": "Joaktiv",
 };

@@ -1093,4 +1093,11 @@ export const ca: Translation<typeof en> = {
   "import.how.messenger": "A Messenger, descarrega la teva informació en JSON amb els Missatges inclosos. Després tria aquí el .zip.",
   "import.how.instagram": "A Instagram, descarrega la teva informació en JSON amb els missatges inclosos. Després tria aquí el .zip.",
   "import.how.imessage": "En un Mac, tria chat.db de la biblioteca de Missatges. De la còpia de seguretat de l’iPhone, tria sms.db. Després tria aquí el fitxer.",
+  "twoStep.about": "Quan inicies sessió en un dispositiu nou, Parley també et demana un codi d’una aplicació d’autenticació.",
+  "twoStep.scan": "Escaneja-ho amb una aplicació d’autenticació i introdueix el codi de sis xifres que mostri.",
+  "twoStep.openApp": "Obre a l’aplicació d’autenticació",
+  "passkeys.about": "Inicia sessió amb l’empremta, la cara o el bloqueig de pantalla en lloc de la contrasenya. La clau d’accés es queda al dispositiu.",
+  "recovery.about": "Si oblides la contrasenya i perds els dispositius, aquest codi et torna a deixar entrar. Un codi nou deixa sense efecte l’antic.",
+  "security.on": "Activat",
+  "security.off": "Desactivat",
 };

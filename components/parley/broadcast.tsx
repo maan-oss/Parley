@@ -230,7 +230,7 @@ export function NewBroadcast() {
         </div>
         <div>
           <p className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("groups.broadcast.recipientsHeading", { count: chosen.length })}</p>
-          <div className="glass flex max-h-[40dvh] flex-wrap gap-2 overflow-y-auto rounded-[22px] p-3">
+          <div className="glass no-scrollbar flex max-h-[40dvh] flex-wrap gap-2 overflow-y-auto rounded-[22px] p-3">
             {chosen.map((u) => (
               <span key={u.id} className="glass flex items-center gap-2 rounded-full py-1 ps-1 pe-3 text-[13px]">
                 <Avatar name={u.name} hue={u.hue} photo={u.photo} size={24} />

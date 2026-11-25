@@ -126,7 +126,7 @@ function FavoritesEditor() {
               <Search size={16} className="shrink-0 text-muted-foreground" aria-hidden />
               <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
             </label>
-            <ul role="list" className="glass max-h-[42vh] divide-y divide-foreground/[0.07] overflow-y-auto overscroll-contain rounded-[22px]">
+            <ul role="list" className="glass no-scrollbar max-h-[42vh] divide-y divide-foreground/[0.07] overflow-y-auto overscroll-contain rounded-[22px]">
               {candidates.map((c) => (
                 <li key={c.id}>
                   <button type="button" onClick={() => add(c)} className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">

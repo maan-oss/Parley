@@ -21,6 +21,8 @@ export interface Formatters {
   bytes(n: number): string;
   // "12 Oct 2026"
   date(ts: number): string;
+  // "12 Oct 2026, 3:05 pm": a moment to the minute (when a device was linked, or last used).
+  dateTime(ts: number): string;
   // A count with the language's digits and grouping: "1,234", "1 234", "1.234".
   number(n: number): string;
   // "in 5 minutes", "2 hours ago", "tomorrow".
@@ -53,6 +55,7 @@ function build(lang: Lang, timeZone?: string): Formatters {
   const shortWeekday = new Intl.DateTimeFormat(locale, { weekday: "short", ...zone });
   const fullDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", ...zone });
   const dayMonth = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", ...zone });
+  const fullDateTime = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit", ...zone });
   // Which day a moment falls on, in that zone: days since 1970.
   const ymd = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", ...zone });
   const dayIndex = (ts: number) => {
@@ -114,6 +117,7 @@ function build(lang: Lang, timeZone?: string): Formatters {
       return t(lang, "common.size.gigabytes", { n: tenths.format(n / 1024 / 1024 / 1024) });
     },
     date: (ts) => fullDate.format(ts),
+    dateTime: (ts) => fullDateTime.format(ts),
     number: (n) => count.format(n),
     relative: (value, unit) => relative.format(value, unit),
     distance(meters) {

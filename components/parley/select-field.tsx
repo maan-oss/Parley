@@ -95,7 +95,7 @@ function SelectList({ value, options, onPick }: { value: string; options: Select
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
         </label>
       )}
-      <div ref={list} role="listbox" className={cn("flex flex-col gap-0.5", searchable && "h-[min(52dvh,420px)] overflow-y-auto overscroll-contain")}>
+      <div ref={list} role="listbox" className={cn("flex flex-col gap-0.5", searchable && "no-scrollbar h-[min(52dvh,420px)] overflow-y-auto overscroll-contain")}>
         {shown.map((o) => {
           const on = o.value === value;
           return (

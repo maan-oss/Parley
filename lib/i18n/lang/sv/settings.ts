@@ -1076,4 +1076,11 @@ export const sv: Translation<typeof en> = {
   "import.how.messenger": "Ladda ner din information från Messenger som JSON med Meddelanden med. Välj sedan .zip-filen här.",
   "import.how.instagram": "Ladda ner din information från Instagram som JSON med meddelanden med. Välj sedan .zip-filen här.",
   "import.how.imessage": "På en Mac väljer du chat.db från biblioteket för Meddelanden. Från en iPhone-säkerhetskopia väljer du sms.db. Välj sedan filen här.",
+  "twoStep.about": "När du loggar in på en ny enhet ber Parley också om en kod från en autentiseringsapp.",
+  "twoStep.scan": "Skanna det här med en autentiseringsapp och skriv sedan in den sexsiffriga kod den visar.",
+  "twoStep.openApp": "Öppna i autentiseringsappen",
+  "passkeys.about": "Logga in med fingeravtryck, ansikte eller skärmlås i stället för lösenordet. Nyckeln stannar på din enhet.",
+  "recovery.about": "Om du glömmer lösenordet och förlorar dina enheter tar den här koden dig in igen. En ny kod gör att den gamla slutar fungera.",
+  "security.on": "På",
+  "security.off": "Av",
 };

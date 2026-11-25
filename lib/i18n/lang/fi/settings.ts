@@ -1076,4 +1076,11 @@ export const fi: Translation<typeof en> = {
   "import.how.messenger": "Lataa Messengerissä tietosi JSON-muodossa viesteineen. Valitse sitten tässä .zip-tiedosto.",
   "import.how.instagram": "Lataa Instagramissa tietosi JSON-muodossa viesteineen. Valitse sitten tässä .zip-tiedosto.",
   "import.how.imessage": "Macissa valitse chat.db Viestit-kirjastosta. iPhonen varmuuskopiosta valitse sms.db. Valitse sitten tiedosto tässä.",
+  "twoStep.about": "Kun kirjaudut uudella laitteella, Parley pyytää myös koodin todennussovelluksesta.",
+  "twoStep.scan": "Skannaa tämä todennussovelluksella ja anna sitten sen näyttämä kuusinumeroinen koodi.",
+  "twoStep.openApp": "Avaa todennussovelluksessa",
+  "passkeys.about": "Kirjaudu salasanan sijaan sormenjäljellä, kasvoilla tai näytön lukituksella. Pääsyavain pysyy laitteellasi.",
+  "recovery.about": "Jos unohdat salasanasi ja menetät laitteesi, tällä koodilla pääset takaisin. Uusi koodi lopettaa vanhan toiminnan.",
+  "security.on": "Päällä",
+  "security.off": "Pois",
 };

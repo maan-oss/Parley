@@ -31,7 +31,7 @@ export function PhoneContactsSheet({
   return (
     <Sheet open onClose={onClose} title={t("chats.new.chooseContacts")}>
       <div className="flex flex-col gap-4 px-4 pb-6">
-        <ul role="list" className="glass max-h-[60vh] divide-y divide-foreground/[0.07] overflow-y-auto rounded-[22px]">
+        <ul role="list" className="glass no-scrollbar max-h-[60vh] divide-y divide-foreground/[0.07] overflow-y-auto rounded-[22px]">
           {contacts.map((c) => {
             const on = picked.has(c.id);
             return (

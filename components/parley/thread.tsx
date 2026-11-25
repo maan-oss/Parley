@@ -2168,9 +2168,11 @@ function ReactionsSheet({ message, state, onRemove, onClose }: { message: Messag
               onClick={() => setTab({ id: message?.id ?? null, emoji: key })}
               className={cn(
                 "relative flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium transition-colors duration-base",
-                on ? "text-(--metal-text)" : "glass text-muted-foreground hover:text-foreground",
+                on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
               )}
             >
+              {/* Each tab keeps its glass under it; the dark face glides over them, so nothing under it comes or goes as it passes. */}
+              <span aria-hidden className="glass absolute inset-0 rounded-full" />
               {on && <motion.span layoutId={`react-tab-${message?.id ?? ""}`} className="metal absolute inset-0 rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_12px_-8px_rgb(0_0_0/0.55)]!" transition={spring} />}
               <span className="relative flex items-center gap-1.5">
                 {key === "all" ? t("thread.react.all", { count: n }) : (

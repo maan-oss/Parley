@@ -648,7 +648,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                             </div>
                             {mapsEnabled && <IconButton label={t("thread.location.destDropPin")} icon={MapPinPlus} size="lg" iconSize={19} className="size-11" onClick={() => setDestPin(true)} />}
                           </div>
-                          <div className="flex max-h-[172px] flex-col gap-1 overflow-y-auto overscroll-contain">
+                          <div className="no-scrollbar flex max-h-[172px] flex-col gap-1 overflow-y-auto overscroll-contain">
                             {destQuery.trim().length >= 2 && destFailed && <p className="px-1 py-1.5 text-[13px] text-muted-foreground" role="status">{t("thread.location.searchFailed")}</p>}
                             {destQuery.trim().length >= 2 && !destFailed && destFound?.length === 0 && (
                               <p className="px-1 py-1.5 text-[13px] text-muted-foreground" role="status">{t("thread.location.searchEmpty", { query: destQuery.trim() })}</p>
@@ -688,7 +688,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
           {step === "pick" && mode === "search" && (
             <div className="flex flex-col gap-2.5">
               <SearchField value={query} onChange={setQuery} placeholder={t("thread.location.searchPlaceholder")} />
-              <div className="flex max-h-[204px] flex-col gap-1 overflow-y-auto overscroll-contain">
+              <div className="no-scrollbar flex max-h-[204px] flex-col gap-1 overflow-y-auto overscroll-contain">
                 {query.trim().length >= 2 && searchFailed && <p className="px-1 py-2 text-[13px] text-muted-foreground" role="status">{t("thread.location.searchFailed")}</p>}
                 {query.trim().length >= 2 && !searchFailed && found?.length === 0 && (
                   <p className="px-1 py-2 text-[13px] text-muted-foreground" role="status">{t("thread.location.searchEmpty", { query: query.trim() })}</p>

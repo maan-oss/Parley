@@ -1107,4 +1107,11 @@ export const hr: Translation<typeof en> = {
   "import.how.messenger": "U Messengeru preuzmite svoje podatke kao JSON s porukama. Zatim ovdje odaberite .zip datoteku.",
   "import.how.instagram": "U Instagramu preuzmite svoje podatke kao JSON s porukama. Zatim ovdje odaberite .zip datoteku.",
   "import.how.imessage": "Na Macu odaberite chat.db iz knjižnice Messages. Iz sigurnosne kopije iPhonea odaberite sms.db. Zatim ovdje odaberite datoteku.",
+  "twoStep.about": "Kad se prijavite na novom uređaju, Parley traži i kôd iz aplikacije za autentifikaciju.",
+  "twoStep.scan": "Skenirajte ovo aplikacijom za autentifikaciju, zatim unesite šesteroznamenkasti kôd koji prikaže.",
+  "twoStep.openApp": "Otvori u aplikaciji za autentifikaciju",
+  "passkeys.about": "Prijavite se otiskom prsta, licem ili zaključavanjem zaslona umjesto lozinkom. Pristupni ključ ostaje na vašem uređaju.",
+  "recovery.about": "Ako zaboravite lozinku i izgubite uređaje, ovaj vas kôd vraća unutra. Novi kôd poništava stari.",
+  "security.on": "Uključeno",
+  "security.off": "Isključeno",
 };

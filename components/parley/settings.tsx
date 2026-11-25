@@ -8,10 +8,10 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Copy, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
+import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
   Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Phone, Users, Volume2, MousePointerClick, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon,
-  Settings2,
+  Settings2, LockKeyhole, Fingerprint, LifeBuoy,
 } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusPanel, usePlus, usePlusOffered } from "./plus";
@@ -35,22 +35,14 @@ import {
   changePassword,
   changeUsername,
   chatLockStatus,
-  confirmTwoStep,
   deleteAccount,
-  disableTwoStep,
   getDevices,
-  passkeyRegisterFinish,
-  passkeyRegisterOptions,
-  passkeyRemove,
-  passkeysList,
   turnOffChatLock,
   usernameStatus,
-  regenerateRecoveryCode,
   removeDevice,
   securityStatus,
   setPhone,
   sendTestAlert,
-  setupTwoStep,
   signOut,
   signOutOtherDevices,
   activeAccount,
@@ -59,12 +51,13 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, FloatField } from "./ui";
+import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
 import { Crumb, ScrollPage, paneEnter } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
-import { AppLockSettings } from "./app-lock";
+import { AppLockSettings, AppLockSetup } from "./app-lock";
+import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus } from "./account-security";
 import { readAppLock } from "@/lib/app-lock";
 import { TONES, previewTone } from "./tones";
 import { ProfileCard } from "./profile-card";
@@ -83,9 +76,7 @@ import { goBack } from "./app-nav";
 import { screeningMode, type CallScreening } from "@/lib/call-screening";
 import { languageInfo, type Key, type Translate } from "@/lib/i18n";
 import { SPEECH_LANG, speechHere } from "./transcript";
-import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
-import type { PasskeyInfo } from "@/lib/server/passkeys";
+import { answered } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
 import { getServerUsage, getUsage, resetUsage, subscribeUsage } from "@/lib/usage";
 import * as motion from "motion/react-m";
@@ -141,7 +132,8 @@ const isolate = (text: string) => `⁨${text}⁩`;
 export { Choices, SHEET_CARD };
 
 // Every text field in the account, privacy and security forms: one height, one radius, one size.
-const FIELD = "field h-12 rounded-2xl px-4 text-[15.5px] outline-none placeholder:text-muted-foreground";
+// A field that is a row of its card (Username, Phone number, Password): no box of its own, the card is its edge.
+const CARD_FIELD = "block h-[54px] bg-transparent px-4 text-[16px] outline-none placeholder:text-muted-foreground/80 disabled:opacity-60";
 
 function Pad({ children }: { children: ReactNode }) {
   // On a phone the tab bar floats over the foot of the page, so the last row scrolls clear of it. On a computer a section is one
@@ -477,7 +469,7 @@ function SecurityNotices() {
   const { s, set } = useSettings();
   const t = useT();
   return (
-    <Group title={t("settings.security.title")}>
+    <>
       <Row
         icon={ShieldCheck}
         title={t("settings.security.notify")}
@@ -492,7 +484,44 @@ function SecurityNotices() {
         chevron={false}
         trailing={<Switch checked={s.verifiedHold === true} disabled={s.strictMode === true} onChange={(v) => set({ verifiedHold: v })} label={t("settings.security.hold")} />}
       />
+    </>
+  );
+}
+
+// Settings → Account → Security: two-step verification, passkeys and the recovery code, each a row that opens its own sheet
+// (account-security.tsx), then the alerts. Strict mode's Set up opens this page at #two-step, and the sheet with it.
+function SecurityGroup() {
+  const t = useT();
+  const { format } = useI18n();
+  const sec = useSecurityStatus();
+  const [open, setOpen] = useState<"twoStep" | "passkeys" | "recovery" | null>(null);
+  const asked = useRef(false);
+  useEffect(() => {
+    if (asked.current || sec.twoStep !== false || window.location.hash !== "#two-step") return;
+    asked.current = true;
+    setOpen("twoStep");
+  }, [sec.twoStep]);
+  const count = sec.passkeys?.length;
+  return (
+    <>
+    <Group title={t("settings.security.title")}>
+      <div id="two-step" className="scroll-mt-4">
+        <Row
+          icon={LockKeyhole}
+          title={t("settings.twoStep.title")}
+          value={sec.twoStep ? t("settings.security.on") : undefined}
+          onClick={() => setOpen("twoStep")}
+          trailing={sec.twoStep === false ? <RowPill onClick={() => setOpen("twoStep")}>{t("settings.twoStep.setUp")}</RowPill> : undefined}
+        />
+      </div>
+      <Row icon={Fingerprint} title={t("settings.passkeys.title")} value={count === undefined ? undefined : count === 0 ? t("settings.security.off") : format.number(count)} onClick={() => setOpen("passkeys")} />
+      <Row icon={LifeBuoy} title={t("settings.recovery.title")} onClick={() => setOpen("recovery")} />
+      <SecurityNotices />
     </Group>
+    <TwoStepSheet open={open === "twoStep"} onClose={() => setOpen(null)} on={sec.twoStep} onChanged={sec.setTwoStep} />
+    <PasskeysSheet open={open === "passkeys"} onClose={() => setOpen(null)} list={sec.passkeys} onList={sec.setPasskeys} />
+    <RecoverySheet open={open === "recovery"} onClose={() => setOpen(null)} />
+    </>
   );
 }
 
@@ -552,27 +581,20 @@ function CheckRing({ done, total }: { done: number; total: number }) {
 function SafetySection() {
   const { s, set } = useSettings();
   const t = useT();
-  const router = useRouter();
-  const [twoStep, setTwoStep] = useState<boolean | null>(null);
-  const [passkeys, setPasskeys] = useState<number | null>(null);
+  const sec = useSecurityStatus();
+  // The lock lives on this device (localStorage): read after mount, and again once it has been set up here.
+  const [lockTick, setLockTick] = useState(0);
   const appLock = useSyncExternalStore(noopSubscribe, () => readAppLock() !== null, () => false);
-  useEffect(() => {
-    let alive = true;
-    void securityStatus().then((r) => alive && setTwoStep(r.twoStep));
-    void passkeysList().then((r) => alive && setPasskeys(r.passkeys.length));
-    return () => {
-      alive = false;
-    };
-  }, []);
-  const go = (href: string) => (
-    <Button variant="glass" size="sm" onClick={() => router.push(href)}>
-      {t("settings.twoStep.setUp")}
-    </Button>
-  );
+  void lockTick;
+  // Each step that needs setting up opens its own sheet right here, over the check-up, rather than taking the person off to
+  // another page; once it is done the step ticks.
+  const [open, setOpen] = useState<"twoStep" | "passkeys" | "appLock" | null>(null);
+  const setUp = (which: "twoStep" | "passkeys" | "appLock") => <RowPill onClick={() => setOpen(which)}>{t("settings.twoStep.setUp")}</RowPill>;
+  const passkeys = sec.passkeys?.length ?? null;
   const steps = [
-    { key: "two-step", done: twoStep, title: t("settings.twoStep.title"), action: twoStep ? null : go("/settings/account#two-step") },
-    { key: "passkeys", done: passkeys === null ? null : passkeys > 0, title: t("settings.passkeys.title"), action: passkeys ? null : go("/settings/account") },
-    { key: "app-lock", done: appLock, title: t("settings.appLock.title"), action: appLock ? null : go("/settings/privacy") },
+    { key: "two-step", done: sec.twoStep, title: t("settings.twoStep.title"), action: sec.twoStep === false ? setUp("twoStep") : null },
+    { key: "passkeys", done: passkeys === null ? null : passkeys > 0, title: t("settings.passkeys.title"), action: passkeys === 0 ? setUp("passkeys") : null },
+    { key: "app-lock", done: appLock, title: t("settings.appLock.title"), action: appLock ? null : setUp("appLock") },
     {
       key: "alerts",
       done: s.securityAlerts,
@@ -602,6 +624,9 @@ function SafetySection() {
           ))}
         </ul>
       </section>
+      <TwoStepSheet open={open === "twoStep"} onClose={() => setOpen(null)} on={sec.twoStep} onChanged={sec.setTwoStep} />
+      <PasskeysSheet open={open === "passkeys"} onClose={() => setOpen(null)} list={sec.passkeys} onList={sec.setPasskeys} />
+      <AppLockSetup open={open === "appLock"} onClose={() => setOpen(null)} onDone={() => setLockTick((n) => n + 1)} />
       <Group title={t("settings.safety.protection")}>
         <Row
           icon={ShieldCheck}
@@ -630,23 +655,20 @@ function AccountSection() {
   const t = useT();
   return (
     <Pad>
-      {/* The profile card: tap the banner, the photo, the name or the line to change it. The same card is shared by a bump. */}
-      <div className="scroll-recede mb-8 flex flex-col gap-6">
+      {/* The profile card: tap the banner, the photo, the name or the line to change it. The same card is shared by a bump,
+          whose button sits under it on a phone. */}
+      <div className="scroll-recede mb-8 flex flex-col gap-5">
         <ProfileCard person={state.me} editable />
+        <div className="md:hidden">
+          <BumpButton />
+        </div>
       </div>
       <UsernameForm />
       <PhoneForm phone={state.me.phone} />
-      <div className="mb-6 md:hidden"><BumpButton /></div>
       <Group title={t("settings.password.title")}>
         <PasswordForm />
       </Group>
-      {/* Strict mode's Set up opens this page here (settings.tsx, TwoStepLine). */}
-      <div id="two-step" className="scroll-mt-4">
-        <TwoStepPanel />
-      </div>
-      <PasskeysPanel />
-      <RecoveryPanel />
-      <SecurityNotices />
+      <SecurityGroup />
       <Group title={t("settings.section.storage")}>
         <DownloadDataRow />
         {/* Your chats' backup is your data too: the same page as Settings → Chats → Chat backup, where the backup file is. */}
@@ -707,10 +729,11 @@ function UsernameForm() {
   const problem = error ? errorText(error) : dirty && clean && !valid ? t("settings.username.invalid") : null;
   return (
     <Group title={t("settings.username.title")}>
-      <form onSubmit={save} className="flex flex-col gap-2 p-4">
-        {/* A username is written left to right in every language, so its field is too. */}
-        <label ref={field} dir="ltr" className={cn(FIELD, "flex cursor-text items-center gap-1")}>
-          <span className="text-[15.5px] text-muted-foreground" aria-hidden>@</span>
+      <form onSubmit={save}>
+        {/* A username is written left to right in every language, so its field is too. The field is a row of its card, as a
+            phone's settings have them: no box inside the box. */}
+        <label ref={field} dir="ltr" className={cn(CARD_FIELD, "flex cursor-text items-center gap-1")}>
+          <span className="text-[16px] text-muted-foreground" aria-hidden>@</span>
           <input
             value={value}
             onChange={(e) => {
@@ -728,21 +751,28 @@ function UsernameForm() {
             aria-label={t("settings.username.title")}
             aria-describedby={until || problem ? "username-rules" : undefined}
             aria-invalid={!!problem || undefined}
-            className="min-w-0 flex-1 bg-transparent text-[15.5px] outline-none disabled:opacity-60"
+            className="min-w-0 flex-1 bg-transparent text-[16px] outline-none disabled:opacity-60"
           />
         </label>
-        {(until || problem) && (
-          <p
-            id="username-rules"
-            suppressHydrationWarning
-            role={problem && !until ? "alert" : undefined}
-            className={cn("px-1 text-[13px] leading-relaxed", problem && !until ? "text-(--danger)" : "text-muted-foreground")}
-          >
-            {until ? t("settings.username.wait", { date: until }) : problem}
-          </p>
-        )}
+        <AnimatePresence initial={false}>
+          {(until || problem) && (
+            <motion.p
+              key="rules"
+              id="username-rules"
+              suppressHydrationWarning
+              role={problem && !until ? "alert" : undefined}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={spring}
+              className={cn("overflow-hidden px-4 text-[13px] leading-relaxed", problem && !until ? "text-(--danger)" : "text-muted-foreground")}
+            >
+              <span className="block pb-3">{until ? t("settings.username.wait", { date: until }) : problem}</span>
+            </motion.p>
+          )}
+        </AnimatePresence>
         <SaveReveal show={busy || (dirty && !wait)}>
-          <Button type="submit" variant="glass" className="w-full" disabled={busy || !dirty || !!wait}>
+          <Button type="submit" className="w-full" disabled={busy || !dirty || !!wait}>
             {busy ? t("settings.account.saving") : t("settings.username.change")}
           </Button>
         </SaveReveal>
@@ -769,7 +799,7 @@ function PhoneForm({ phone }: { phone: string }) {
   };
   return (
     <Group title={t("settings.phone.title")}>
-      <form onSubmit={save} className="flex flex-col gap-3 p-4">
+      <form onSubmit={save}>
         {/* A typed number keeps its left-to-right order and sits on the reading side in Arabic. Empty, the
             field follows the page, so its hint reads in the page's direction. */}
         <input
@@ -780,11 +810,15 @@ function PhoneForm({ phone }: { phone: string }) {
           placeholder={t("settings.phone.placeholder")}
           maxLength={24}
           aria-label={t("settings.phone.title")}
-          className={cn(FIELD, value && "rtl:text-end")}
+          className={cn(CARD_FIELD, "w-full", value && "rtl:text-end")}
         />
-        <ErrorLine text={error && errorText(error)} />
+        {error && (
+          <div className="px-3 pb-3">
+            <ErrorLine text={errorText(error)} />
+          </div>
+        )}
         <SaveReveal show={busy || value !== phone}>
-          <Button type="submit" variant="glass" className="w-full" disabled={busy || value === phone}>
+          <Button type="submit" className="w-full" disabled={busy || value === phone}>
             {busy ? t("settings.account.saving") : t("settings.phone.save")}
           </Button>
         </SaveReveal>
@@ -799,8 +833,8 @@ function SaveReveal({ show, children }: { show: boolean; children: ReactNode }) 
   return (
     <AnimatePresence initial={false}>
       {show && (
-        <motion.div key="save" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mt-2 overflow-hidden pt-2">
-          {children}
+        <motion.div key="save" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
+          <div className="px-3 pt-1 pb-3">{children}</div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -833,257 +867,25 @@ function PasswordForm() {
     toast(t("settings.password.changed"));
   };
   return (
-    <form onSubmit={save} className="flex flex-col gap-3 p-4">
-      <FloatField id="password-current" type="password" autoComplete="current-password" value={current} onChange={setCurrent} label={t("settings.password.current")} />
-      <FloatField id="password-new" type="password" autoComplete="new-password" value={next} onChange={setNext} label={t("settings.password.new")} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} />
-      <FloatField id="password-again" type="password" autoComplete="new-password" value={confirm} onChange={setConfirm} label={t("settings.password.confirm")} invalid={error === "mismatch"} />
-      {/* The line keeps its place when it appears, so the fields below do not jump while typing. */}
-      <div className="min-h-5">
-        <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : error && errorText(error)} />
+    <form onSubmit={save}>
+      {/* Three rows of the card, with a line between them, as a phone's settings have them. Change password comes in under
+          them once something is typed. */}
+      <div className="divide-y divide-foreground/[0.07]">
+        <input id="password-current" type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} placeholder={t("settings.password.current")} aria-label={t("settings.password.current")} className={cn(CARD_FIELD, "w-full")} />
+        <input id="password-new" type="password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={t("settings.password.newPlaceholder", { min: MIN_PASSWORD })} aria-label={t("settings.password.new")} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
+        <input id="password-again" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={t("settings.password.confirm")} aria-label={t("settings.password.confirm")} aria-invalid={error === "mismatch" || undefined} className={cn(CARD_FIELD, "ms-4 w-[calc(100%-1rem)] ps-0")} />
       </div>
-      <Button type="submit" variant="glass" disabled={!valid || busy}>
-        {busy ? t("settings.password.changing") : t("settings.password.change")}
-      </Button>
+      {error && (
+        <div className="px-3 pb-3">
+          <ErrorLine text={error === "mismatch" ? t("settings.password.mismatch") : errorText(error)} />
+        </div>
+      )}
+      <SaveReveal show={busy || !!(current || next || confirm)}>
+        <Button type="submit" className="w-full" disabled={!valid || busy}>
+          {busy ? t("settings.password.changing") : t("settings.password.change")}
+        </Button>
+      </SaveReveal>
     </form>
-  );
-}
-
-// Passkeys: sign in with a fingerprint, face or screen lock instead of the password. Each one is listed with when it was
-// added and last used. Removing one stops it signing anyone in; the device's own copy is left for the person to delete.
-// A new passkey: the server's options, the browser's prompt, then the server's check. Null when the prompt was closed.
-async function registerPasskey(nameOf: () => string): Promise<Awaited<ReturnType<typeof passkeyRegisterFinish>> | Failure | null> {
-  try {
-    const started = await answered(() => passkeyRegisterOptions());
-    if (!started.ok) return started;
-    // PRF is asked for, so the passkey can also lock a chat backup later (lib/e2e/cloud-backup.ts). Without an evaluation the
-    // browser only says whether it is on; no secret is made here.
-    const optionsJSON = { ...started.options, extensions: { ...(started.options.extensions ?? {}), prf: {} } } as typeof started.options;
-    const response = await startRegistration({ optionsJSON });
-    return await answered(() => passkeyRegisterFinish(response, nameOf()));
-  } catch (err) {
-    if (err instanceof Error && err.name === "NotAllowedError") return null;
-    return failure("network");
-  }
-}
-
-function PasskeysPanel() {
-  const { toast } = useApp();
-  const { t, errorText, format } = useI18n();
-  // Read from the browser once it runs. The server assumes a browser that has passkeys (every current one does), so the
-  // section is drawn as the person will see it, and a browser without them changes it once it runs.
-  const supported = useSyncExternalStore(noopSubscribe, browserSupportsWebAuthn, () => true);
-  const [list, setList] = useState<PasskeyInfo[] | null>(null);
-  const [name, setName] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
-  const [removing, setRemoving] = useState<PasskeyInfo | null>(null);
-  const { rows } = useServerHint();
-
-  useEffect(() => {
-    let alive = true;
-    void passkeysList().then((r) => {
-      if (!alive) return;
-      setList(r.passkeys);
-      rememberAccountRows({ passkeys: r.passkeys.length });
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const add = async () => {
-    setBusy(true);
-    setError(null);
-    const res = await registerPasskey(() => name.trim() || t("settings.passkeys.defaultName"));
-    setBusy(false);
-    // Closing the browser's prompt adds nothing, and isn't an error worth showing.
-    if (res === null) return;
-    if (!res.ok) return setError(res);
-    setList((l) => [...(l ?? []), res.passkey]);
-    setName("");
-    toast(t("settings.passkeys.added"));
-  };
-
-  const remove = async (p: PasskeyInfo) => {
-    const res = await answered(() => passkeyRemove(p.id));
-    if (!res.ok) return setError(res);
-    setList((l) => (l ?? []).filter((x) => x.id !== p.id));
-    toast(t("settings.passkeys.removed"));
-  };
-
-  const errorLine = <ErrorLine text={error && errorText(error)} />;
-
-  return (
-    <Group title={t("settings.passkeys.title")}>
-      <div className="flex flex-col gap-3 p-4">
-        {!supported ? (
-          <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.unsupported")}</p>
-        ) : (
-          <>
-            {list === null && (
-              // The rows it had last time, drawn but hidden, so the list keeps its height while it loads.
-              <div aria-hidden className="invisible flex flex-col gap-2">
-                {rows.passkeys === 0 ? (
-                  <p className="text-[14px] text-muted-foreground">&nbsp;</p>
-                ) : (
-                  Array.from({ length: rows.passkeys }, (_, i) => (
-                    <div key={i} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
-                      <KeyRound size={18} className="shrink-0" aria-hidden />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-[15px] font-medium">&nbsp;</p>
-                        <p className="text-[12.5px] text-muted-foreground">&nbsp;</p>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-            {list !== null && list.length === 0 && <p className="text-[14px] text-muted-foreground">{t("settings.passkeys.none")}</p>}
-            {list !== null && list.length > 0 && (
-              <ul role="list" className="flex flex-col gap-2">
-                {list.map((p) => (
-                  <li key={p.id} className="glass flex items-center gap-3 rounded-2xl px-4 py-3">
-                    <KeyRound size={18} className="shrink-0 text-muted-foreground" aria-hidden />
-                    <div className="min-w-0 flex-1">
-                      <p dir="auto" className="truncate text-[15px] font-medium">{p.name}</p>
-                      <p className="text-[12.5px] text-muted-foreground">
-                        {t("settings.passkeys.addedOn", { date: format.date(p.createdAt) })}
-                        {" · "}
-                        {p.lastUsedAt ? t("settings.passkeys.lastUsed", { date: format.date(p.lastUsedAt) }) : t("settings.passkeys.neverUsed")}
-                      </p>
-                    </div>
-                    <Button variant="glass" onClick={() => setRemoving(p)}>{t("settings.passkeys.remove")}</Button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                void add();
-              }}
-              className="flex flex-col gap-2"
-            >
-              <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t("settings.passkeys.namePlaceholder")} aria-label={t("settings.passkeys.namePlaceholder")} maxLength={40} className="field h-12 rounded-2xl px-4 text-[15px] outline-none" />
-              {errorLine}
-              <Button type="submit" disabled={busy || list === null}>{t("settings.passkeys.add")}</Button>
-            </form>
-          </>
-        )}
-      </div>
-      <ConfirmSheet
-        state={removing ? { title: t("settings.passkeys.removeTitle"), body: t("settings.passkeys.removeText"), label: t("settings.passkeys.remove"), danger: true, run: () => void remove(removing) } : null}
-        onClose={() => setRemoving(null)}
-      />
-    </Group>
-  );
-}
-
-function TwoStepPanel() {
-  const { toast, sync } = useApp();
-  const { t, errorText } = useI18n();
-  const { rows } = useServerHint();
-  const [on, setOn] = useState<boolean | null>(null);
-  const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
-  const [code, setCode] = useState("");
-  const [password, setPassword] = useState("");
-  const [askPassword, setAskPassword] = useState(false);
-  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    let alive = true;
-    void securityStatus().then((r) => {
-      if (!alive) return;
-      setOn(r.twoStep);
-      rememberAccountRows({ twoStep: r.twoStep });
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const start = async () => {
-    setBusy(true);
-    setError(null);
-    const res = await answered(() => setupTwoStep());
-    setBusy(false);
-    if (!res.ok) return setError(res);
-    setSetup({ secret: res.secret, uri: res.uri });
-  };
-
-  const confirm = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const res = await answered(() => confirmTwoStep(code.replace(/\s/g, "")));
-    setBusy(false);
-    if (!res.ok) return setError(res);
-    setSetup(null);
-    setCode("");
-    setOn(true);
-    toast(t("settings.twoStep.turnedOn"));
-  };
-
-  const turnOff = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const res = await answered(() => disableTwoStep(password));
-    setBusy(false);
-    if (!res.ok) return setError(res);
-    setPassword("");
-    setAskPassword(false);
-    setOn(false);
-    toast(t("settings.twoStep.turnedOff"));
-    await sync();
-  };
-
-  const errorLine = <ErrorLine text={error && errorText(error)} />;
-  return (
-    <Group title={t("settings.twoStep.title")}>
-      <div className="flex flex-col gap-3 p-4">
-        {on === null ? (
-          <>
-            <span className="sr-only">{t("settings.twoStep.checking")}</span>
-            <div aria-hidden className="invisible flex flex-col gap-3">
-              <Button variant="glass" disabled>{t(rows.twoStep ? "settings.twoStep.turnOffButton" : "settings.twoStep.setUp")}</Button>
-            </div>
-          </>
-        ) : on ? (
-          <>
-            {askPassword ? (
-              <form onSubmit={turnOff} className="flex flex-col gap-3">
-                <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.twoStep.passwordLabel")} className={FIELD} />
-                {errorLine}
-                <div className="grid grid-cols-2 gap-2">
-                  <Button variant="glass" onClick={() => setAskPassword(false)}>{t("common.cancel")}</Button>
-                  <Button type="submit" variant="destructive" disabled={!password || busy}>{t("settings.twoStep.turnOff")}</Button>
-                </div>
-              </form>
-            ) : (
-              <Button variant="glass" onClick={() => setAskPassword(true)}>{t("settings.twoStep.turnOffButton")}</Button>
-            )}
-          </>
-        ) : setup ? (
-          <form onSubmit={confirm} className="flex flex-col gap-3">
-            <p className="text-[13.5px] leading-relaxed text-muted-foreground">{t("settings.twoStep.setupText")}</p>
-            <code dir="ltr" className={cn(FIELD, "flex items-center truncate font-mono text-[14px] tracking-wider select-all")}>{setup.secret}</code>
-            <div className="flex justify-end">
-              <CopyKeyButton text={setup.secret} />
-            </div>
-            <input inputMode="numeric" autoComplete="one-time-code" dir="ltr" value={code} onChange={(e) => setCode(e.target.value.slice(0, 8))} placeholder={t("settings.twoStep.codePlaceholder")} aria-label={t("settings.twoStep.codeLabel")} className={cn(FIELD, "font-mono tracking-[0.2em] placeholder:tracking-normal")} />
-            {errorLine}
-            <Button type="submit" variant="glass" disabled={code.replace(/\s/g, "").length < 6 || busy}>{t("settings.twoStep.turnOn")}</Button>
-          </form>
-        ) : (
-          <>
-            {errorLine}
-            <Button variant="glass" onClick={() => void start()} disabled={busy}>{t("settings.twoStep.setUp")}</Button>
-          </>
-        )}
-      </div>
-    </Group>
   );
 }
 
@@ -1114,62 +916,6 @@ async function leaveForNext(next: string | null): Promise<boolean> {
   await announceSpace(who.id, true);
   window.location.replace("/chats");
   return true;
-}
-
-function RecoveryPanel() {
-  const { t, errorText } = useI18n();
-  const [password, setPassword] = useState("");
-  const [askPassword, setAskPassword] = useState(false);
-  const [code, setCode] = useState<string | null>(null);
-  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
-  const [busy, setBusy] = useState(false);
-  const { toast } = useApp();
-
-  const regenerate = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const res = await answered(() => regenerateRecoveryCode(password));
-    setBusy(false);
-    if (!res.ok) return setError(res);
-    setPassword("");
-    setAskPassword(false);
-    setCode(res.recoveryCode);
-    toast(t("settings.recovery.created"));
-  };
-
-  return (
-    <Group title={t("settings.recovery.title")}>
-      <div className="flex flex-col gap-3 p-4">
-        {askPassword ? (
-          <form onSubmit={regenerate} className="flex flex-col gap-3">
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t("settings.twoStep.yourPassword")} aria-label={t("settings.recovery.passwordLabel")} className="field h-12 rounded-2xl px-4 text-[15px] outline-none placeholder:text-muted-foreground" />
-            <ErrorLine text={error && errorText(error)} />
-            <div className="grid grid-cols-2 gap-2">
-              <Button variant="glass" onClick={() => setAskPassword(false)}>{t("common.cancel")}</Button>
-              <Button type="submit" disabled={!password || busy}>{t("settings.recovery.createCode")}</Button>
-            </div>
-          </form>
-        ) : (
-          <Button variant="glass" onClick={() => setAskPassword(true)}>
-            <KeyRound size={16} /> {t("settings.recovery.createNew")}
-          </Button>
-        )}
-      </div>
-      {/* The code is shown once. The sheet closes only from its "Saved" button, not from Escape, a drag or a tap outside,
-          so the code can't be dismissed before it is written down. */}
-      <Sheet open={!!code} onClose={() => undefined} title={t("settings.recovery.sheetTitle")}>
-        <div className="flex flex-col gap-4 px-5 pb-6">
-          <p className="text-[14px] leading-relaxed text-muted-foreground">{t("settings.recovery.sheetText")}</p>
-          <p dir="ltr" className="glass rounded-2xl py-4 text-center font-mono text-[20px] tracking-[0.12em] select-all">{code}</p>
-          <div className="grid grid-cols-2 gap-2.5">
-            <TickButton idle={t("common.copy")} done={t("common.copied")} icon={Copy} className="min-w-0" run={() => copyWithToast(code ?? "", toast, t)} />
-            <Button onClick={() => setCode(null)}><Check size={15} /> {t("settings.recovery.saved")}</Button>
-          </div>
-        </div>
-      </Sheet>
-    </Group>
-  );
 }
 
 // Sends the Parley address to someone: the device's share sheet where there is one, otherwise a copy of the text and link.
@@ -1652,9 +1398,10 @@ function DevicesSection() {
         )}
         {devices?.map((d) => {
           const name = deviceName(d.device, t);
-          // The day it was linked, as a date: it reads in the middle of the line ("since 31 Oct 2026"), where a list label
-          // ("Yesterday") would start with a capital.
-          const since = f.date(d.createdAt);
+          // When it was linked, to the minute: it reads in the middle of the line ("since 31 Oct 2026, 7:53 pm"), where a list
+          // label ("Yesterday") would start with a capital. When it was last used: the time, today; else the day and time.
+          const since = f.dateTime(d.createdAt);
+          const when = new Date(d.lastSeen).toDateString() === new Date().toDateString() ? f.clock(d.lastSeen) : f.dateTime(d.lastSeen);
           return (
             <Row
               key={d.id}
@@ -1663,7 +1410,7 @@ function DevicesSection() {
               // The address on a line of its own, so it is never the part cut off on a phone.
               subtitle={
                 <>
-                  <span suppressHydrationWarning>{d.current ? t("settings.devices.activeNow", { since }) : t("settings.devices.lastActive", { when: f.listTime(d.lastSeen), since })}</span>
+                  <span suppressHydrationWarning>{d.current ? t("settings.devices.activeNow", { since }) : t("settings.devices.lastActive", { when, since })}</span>
                   {d.ip && <span className="block tabular-nums">{d.ip}</span>}
                 </>
               }
@@ -2549,64 +2296,46 @@ function HelpSection() {
   );
 }
 
-// A button that shows a tick and its other label for a moment once `run` has done its work (it resolves true), so the
-// action is seen. The setup key's copy, the recovery code's copy and the data download all use it.
-// `busy`: words for while `run` is still working (the data download being prepared), with a spinner; without them the button
-// waits as it is.
-function TickButton({ idle, done, busy: busyLabel, icon: Icon, run, className, hold = 1600 }: { idle: string; done: string; busy?: string; icon: LucideIcon; run: () => Promise<boolean>; className?: string; hold?: number }) {
-  const [ticked, setTicked] = useState(false);
-  const [busy, setBusy] = useState(false);
-  useEffect(() => {
-    if (!ticked) return;
-    const id = window.setTimeout(() => setTicked(false), hold);
-    return () => window.clearTimeout(id);
-  }, [ticked, hold]);
-  const working = busy && !!busyLabel;
-  const look = ticked ? "done" : working ? "busy" : "idle";
-  return (
-    <Button
-      variant="glass"
-      size="sm"
-      aria-live="polite"
-      disabled={busy}
-      onClick={() => {
-        setBusy(true);
-        void run()
-          .then((ok) => ok && setTicked(true))
-          .finally(() => setBusy(false));
-      }}
-      className={cn("min-w-[10.5rem] justify-center gap-2", className)}
-    >
-      <motion.span key={look} initial={{ opacity: 0, transform: "scale(0.6)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} className="inline-flex">
-        {ticked ? <Check size={16} strokeWidth={2.2} aria-hidden /> : working ? <Spinner size={15} /> : <Icon size={16} strokeWidth={1.9} aria-hidden />}
-      </motion.span>
-      <span>{ticked ? done : working ? busyLabel : idle}</span>
-    </Button>
-  );
-}
-
-// Copies text. A refusal is said in a toast; a success shows on the button itself.
-async function copyWithToast(text: string, toast: (text: string) => void, t: Translate): Promise<boolean> {
-  const ok = await copyToClipboard(text);
-  if (!ok) toast(t("common.copyFailed"));
-  return ok;
-}
-
-function CopyKeyButton({ text }: { text: string }) {
-  const t = useT();
-  const { toast } = useApp();
-  return <TickButton idle={t("settings.twoStep.copyKey")} done={t("settings.twoStep.keyCopied")} icon={Copy} run={() => copyWithToast(text, toast, t)} />;
-}
-
-// Your data: the download starts at once (the server streams the ZIP), and the button ticks to say so.
 function DownloadDataRow() {
   const t = useT();
+  const [step, setStep] = useState<"idle" | "busy" | "done">("idle");
+  useEffect(() => {
+    if (step !== "done") return;
+    const id = window.setTimeout(() => setStep("idle"), 4000);
+    return () => window.clearTimeout(id);
+  }, [step]);
+  const start = () => {
+    if (step === "busy") return;
+    setStep("busy");
+    void downloadData().then((ok) => setStep(ok ? "done" : "idle"));
+  };
+  // The row says how it is going under its name; the button at its end keeps its size, its words giving way to a spinner
+  // and then a tick.
   return (
     <Row
       icon={Download}
       title={t("settings.data.download")}
+      subtitle={
+        <span aria-live="polite" suppressHydrationWarning>
+          {step === "busy" ? t("settings.data.preparing") : step === "done" ? t("settings.data.started") : null}
+        </span>
+      }
       chevron={false}
-      trailing={<TickButton idle={t("settings.data.downloadAction")} busy={t("settings.data.preparing")} done={t("settings.data.started")} icon={Download} run={downloadData} hold={4000} />}
+      onClick={start}
+      trailing={
+        <Button variant="glass" size="sm" className="relative h-8 shrink-0 px-3.5 text-[13px]" disabled={step === "busy"} onClick={start}>
+          <span className={cn("transition-opacity duration-150", step !== "idle" && "opacity-0")}>{t("settings.data.downloadAction")}</span>
+          <span aria-hidden className="absolute inset-0 grid place-items-center">
+            <AnimatePresence initial={false}>
+              {step !== "idle" && (
+                <motion.span key={step} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={spring} className="col-start-1 row-start-1 grid place-items-center">
+                  {step === "busy" ? <Spinner size={15} /> : <Check size={16} strokeWidth={2.4} />}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </span>
+        </Button>
+      }
     />
   );
 }

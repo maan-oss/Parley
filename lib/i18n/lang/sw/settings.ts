@@ -1076,4 +1076,11 @@ export const sw: Translation<typeof en> = {
   "import.how.messenger": "Katika Messenger, pakua taarifa zako kama JSON pamoja na Ujumbe. Kisha chagua faili ya .zip hapa.",
   "import.how.instagram": "Katika Instagram, pakua taarifa zako kama JSON pamoja na ujumbe. Kisha chagua faili ya .zip hapa.",
   "import.how.imessage": "Kwenye Mac, chagua chat.db kutoka maktaba ya Messages. Kutoka nakala ya iPhone, chagua sms.db. Kisha chagua faili hapa.",
+  "twoStep.about": "Unapoingia kwenye kifaa kipya, Parley huomba pia msimbo kutoka kwa programu ya uthibitishaji.",
+  "twoStep.scan": "Changanua hii kwa programu ya uthibitishaji, kisha uweke msimbo wa tarakimu sita inaoonyesha.",
+  "twoStep.openApp": "Fungua kwenye programu ya uthibitishaji",
+  "passkeys.about": "Ingia kwa alama ya kidole, uso au kufuli ya skrini badala ya nenosiri. Ufunguo wa siri unabaki kwenye kifaa chako.",
+  "recovery.about": "Ukisahau nenosiri na kupoteza vifaa vyako, msimbo huu utakurudisha ndani. Msimbo mpya hufanya wa zamani usifanye kazi.",
+  "security.on": "Imewashwa",
+  "security.off": "Imezimwa",
 };

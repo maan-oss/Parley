@@ -159,10 +159,11 @@ export function statusTextStyle(text: string, font: string | undefined, base = 1
 // on every key and the viewer on every frame it is drawn.
 const fitted = new Map<string, number>();
 let ruler: HTMLDivElement | null = null;
-export function fitStatusText(text: string, font: string | undefined, width: number, height: number): number {
+// `oneLine`: as big as fits without breaking (the composer's hint, which reads as one line, never "Type an / update").
+export function fitStatusText(text: string, font: string | undefined, width: number, height: number, oneLine = false): number {
   const look = statusTextStyle(text, font);
   if (typeof document === "undefined" || width <= 0 || height <= 0 || !text) return look.fontSize;
-  const id = `${font ?? ""}|${Math.round(width)}|${Math.round(height)}|${text}`;
+  const id = `${font ?? ""}|${Math.round(width)}|${Math.round(height)}|${oneLine ? 1 : 0}|${text}`;
   const known = fitted.get(id);
   if (known !== undefined) return known;
   if (!ruler) {
@@ -177,6 +178,7 @@ export function fitStatusText(text: string, font: string | undefined, width: num
   el.style.fontWeight = String(look.fontWeight);
   el.style.fontStretch = look.fontStretch ?? "";
   el.style.lineHeight = String(look.lineHeight);
+  el.style.whiteSpace = oneLine ? "pre" : "pre-wrap";
   // A trailing newline still takes a line, as it does in the textarea.
   el.textContent = text.endsWith("\n") ? `${text} ` : text;
   const f = STATUS_FONTS[isStatusFont(font) ? font : "sans"];

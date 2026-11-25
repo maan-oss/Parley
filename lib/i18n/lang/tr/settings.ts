@@ -1076,4 +1076,11 @@ export const tr: Translation<typeof en> = {
   "import.how.messenger": "Messenger'da bilgilerinizi Mesajlar dahil JSON olarak indirin. Sonra buradan .zip dosyasını seçin.",
   "import.how.instagram": "Instagram'da bilgilerinizi mesajlar dahil JSON olarak indirin. Sonra buradan .zip dosyasını seçin.",
   "import.how.imessage": "Mac'te Mesajlar kitaplığından chat.db dosyasını seçin. iPhone yedeğinden sms.db dosyasını seçin. Sonra dosyayı buradan seçin.",
+  "twoStep.about": "Yeni bir cihazda oturum açtığınızda Parley, bir kimlik doğrulama uygulamasından kod da ister.",
+  "twoStep.scan": "Bunu bir kimlik doğrulama uygulamasıyla tarayın, ardından gösterdiği altı haneli kodu girin.",
+  "twoStep.openApp": "Kimlik doğrulama uygulamasında aç",
+  "passkeys.about": "Şifreniz yerine parmak iziniz, yüzünüz veya ekran kilidinizle oturum açın. Geçiş anahtarı cihazınızda kalır.",
+  "recovery.about": "Şifrenizi unutur ve cihazlarınızı kaybederseniz bu kod sizi tekrar içeri alır. Yeni kod eskisini geçersiz kılar.",
+  "security.on": "Açık",
+  "security.off": "Kapalı",
 };

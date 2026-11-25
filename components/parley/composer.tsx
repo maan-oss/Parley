@@ -171,7 +171,7 @@ function QuickList({ id, options, active, onHover, onPick, onManage }: { id: str
             {t("thread.business.quick.manage")}
           </button>
         </div>
-        <ul id={id} role="listbox" aria-label={t("thread.business.quick.list")} className="max-h-[268px] overflow-y-auto overscroll-contain p-1.5 pt-1">
+        <ul id={id} role="listbox" aria-label={t("thread.business.quick.list")} className="no-scrollbar max-h-[268px] overflow-y-auto overscroll-contain p-1.5 pt-1">
           {options.map((r, i) => (
             <li
               key={r.id}
@@ -1743,7 +1743,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 id={`mentions-${chat.id}`}
                 role="listbox"
                 aria-label={t("thread.mention.list")}
-                className="menu-surface max-h-[268px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5"
+                className="menu-surface no-scrollbar max-h-[268px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5"
               >
                 {mentionOptions.map((o, i) => {
                   const active = activeMention?.id === o.id;

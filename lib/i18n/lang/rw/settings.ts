@@ -1076,4 +1076,11 @@ export const rw: Translation<typeof en> = {
   "import.how.messenger": "Kuri Messenger, kuramo amakuru yawe nka JSON hamwe n'Ubutumwa. Hanyuma uhitemo .zip hano.",
   "import.how.instagram": "Kuri Instagram, kuramo amakuru yawe nka JSON hamwe n'ubutumwa. Hanyuma uhitemo .zip hano.",
   "import.how.imessage": "Kuri Mac, hitamo chat.db iri mu isomero rya Messages. Mu gisubizo cya iPhone, hitamo sms.db. Hanyuma uhitemo dosiye hano.",
+  "twoStep.about": "Iyo winjiye ku gikoresho gishya, Parley ikubaza na kode iva muri porogaramu yo kwemeza.",
+  "twoStep.scan": "Suzuma ibi ukoresheje porogaramu yo kwemeza, hanyuma wandike kode y’imibare itandatu igaragaza.",
+  "twoStep.openApp": "Fungura muri porogaramu yo kwemeza",
+  "passkeys.about": "Injira ukoresheje igikumwe, isura cyangwa ifunga rya ekarani aho gukoresha ijambobanga. Urufunguzo rwo kwinjira rugumana n’igikoresho cyawe.",
+  "recovery.about": "Niwibagirwa ijambobanga ugatakaza ibikoresho, iyi kode igusubiza muri konti. Kode nshya ihagarika iya kera.",
+  "security.on": "Biri gukora",
+  "security.off": "Byazimye",
 };

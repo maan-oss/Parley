@@ -1076,4 +1076,11 @@ export const et: Translation<typeof en> = {
   "import.how.messenger": "Laadige Messengeris oma andmed alla JSON-vormingus, kaasa arvatud sõnumid. Seejärel valige siit .zip-fail.",
   "import.how.instagram": "Laadige Instagramis oma andmed alla JSON-vormingus, kaasa arvatud sõnumid. Seejärel valige siit .zip-fail.",
   "import.how.imessage": "Macis valige Sõnumite teegist chat.db. iPhone’i varukoopiast valige sms.db. Seejärel valige siit fail.",
+  "twoStep.about": "Kui logid sisse uues seadmes, küsib Parley ka koodi autentimisrakendusest.",
+  "twoStep.scan": "Skanni see autentimisrakendusega ja sisesta siis kuuekohaline kood, mida see näitab.",
+  "twoStep.openApp": "Ava autentimisrakenduses",
+  "passkeys.about": "Logi parooli asemel sisse sõrmejälje, näo või ekraanilukuga. Pääsuvõti jääb sinu seadmesse.",
+  "recovery.about": "Kui unustad parooli ja kaotad seadmed, laseb see kood sul uuesti sisse. Uus kood muudab vana kehtetuks.",
+  "security.on": "Sees",
+  "security.off": "Väljas",
 };

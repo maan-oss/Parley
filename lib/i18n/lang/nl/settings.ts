@@ -1076,4 +1076,11 @@ export const nl: Translation<typeof en> = {
   "import.how.messenger": "Download in Messenger je gegevens als JSON met Berichten erbij. Kies daarna hier het .zip-bestand.",
   "import.how.instagram": "Download in Instagram je gegevens als JSON met berichten erbij. Kies daarna hier het .zip-bestand.",
   "import.how.imessage": "Kies op een Mac chat.db uit je Berichten-bibliotheek. Kies uit een iPhone-back-up sms.db. Kies daarna hier het bestand.",
+  "twoStep.about": "Als je inlogt op een nieuw apparaat, vraagt Parley ook om een code uit een authenticator-app.",
+  "twoStep.scan": "Scan dit met een authenticator-app en voer daarna de zescijferige code in die hij toont.",
+  "twoStep.openApp": "Openen in authenticator-app",
+  "passkeys.about": "Log in met je vingerafdruk, gezicht of schermvergrendeling in plaats van je wachtwoord. De toegangssleutel blijft op je apparaat.",
+  "recovery.about": "Als je je wachtwoord vergeet en je apparaten kwijt bent, kom je met deze code weer binnen. Een nieuwe code maakt de oude ongeldig.",
+  "security.on": "Aan",
+  "security.off": "Uit",
 };

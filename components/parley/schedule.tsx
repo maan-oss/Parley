@@ -298,7 +298,7 @@ function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCal
             <AnimatePresence initial={false}>
               {choosing && (
                 <Reveal key="people">
-                  <ul role="listbox" aria-label={t("calls.schedule.with")} className="max-h-[min(300px,38dvh)] overflow-y-auto overscroll-contain border-t border-foreground/[0.07] py-1">
+                  <ul role="listbox" aria-label={t("calls.schedule.with")} className="no-scrollbar max-h-[min(300px,38dvh)] overflow-y-auto overscroll-contain border-t border-foreground/[0.07] py-1">
                     {people.map((p) => {
                       const on = p.id === userId;
                       return (
@@ -667,6 +667,9 @@ export function QuickTimes({ value, now, onPick, online }: { value: number; now:
         const on = q.key === "online" ? !!online?.on : !online?.on && q.at !== null && Math.abs(q.at - value) < MIN;
         const Icon = q.icon;
         return (
+          // Every tile keeps its own glass under it, picked or not, and the light glides over them from one to the next:
+          // nothing under the light appears or goes as it passes. A pointer over a tile washes it a little; it doesn't lift,
+          // since a tile is a choice, not a card that opens.
           <button
             key={q.key}
             type="button"
@@ -675,15 +678,17 @@ export function QuickTimes({ value, now, onPick, online }: { value: number; now:
             onClick={() => onPick(q.key)}
             data-quick={q.key}
             className={cn(
-              "relative flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[18px] px-2 py-2 text-center transition-[color,transform] duration-200 active:scale-[0.97]",
-              on ? "text-(--metal-text)" : "glass hover:bg-foreground/[0.05]",
+              "group relative flex min-h-[72px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[18px] px-2 py-2 text-center transition-[color,scale] duration-200 ease-out active:scale-[0.97]",
+              on && "text-(--metal-text)",
             )}
           >
+            <span aria-hidden className="glass absolute inset-0 rounded-[18px]" />
+            <span aria-hidden className={cn("absolute inset-0 rounded-[18px] bg-foreground/0 transition-colors duration-150", !on && "group-hover:bg-foreground/[0.045]")} />
             {on && <motion.span layoutId={light} aria-hidden className="metal absolute inset-0 rounded-[18px]" transition={spring} />}
-            <Icon aria-hidden size={18} strokeWidth={1.9} className={cn("relative mb-0.5", on ? "opacity-90" : "text-muted-foreground")} />
+            <Icon aria-hidden size={18} strokeWidth={1.9} className={cn("relative mb-0.5 transition-colors duration-200", on ? "text-(--metal-text)/90" : "text-muted-foreground")} />
             <span className="relative w-full truncate text-[13.5px] leading-tight font-semibold">{q.title}</span>
             {q.at !== null && (
-              <span suppressHydrationWarning className={cn("relative text-[12px] leading-tight tabular-nums", on ? "opacity-75" : "text-muted-foreground")}>
+              <span suppressHydrationWarning className={cn("relative text-[12px] leading-tight tabular-nums transition-colors duration-200", on ? "text-(--metal-text)/75" : "text-muted-foreground")}>
                 {format.clock(q.at)}
               </span>
             )}
@@ -698,7 +703,8 @@ export function QuickTimes({ value, now, onPick, online }: { value: number; now:
 // that has passed), and nine tomorrow morning. A channel's Schedule post and a status update booked for later offer the same
 // three (channel-schedule.tsx, status-schedule.tsx).
 export function quickAt(key: "hour" | "evening" | "morning", from: number): number {
-  if (key === "hour") return Math.ceil((from + 60 * MIN) / MIN) * MIN;
+  // An hour on, to the next five minutes (9:15, not 9:14), the time a new schedule starts at, so In 1 hour is lit from the start.
+  if (key === "hour") return Math.ceil((from + 60 * MIN) / (5 * MIN)) * 5 * MIN;
   const d = new Date(from);
   if (key === "evening") {
     d.setHours(20, 0, 0, 0);

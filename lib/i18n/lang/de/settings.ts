@@ -1076,4 +1076,11 @@ export const de: Translation<typeof en> = {
   "import.how.messenger": "Lade deine Daten in Messenger als JSON mit Nachrichten herunter. Wähle dann hier die .zip-Datei.",
   "import.how.instagram": "Lade deine Daten in Instagram als JSON mit Nachrichten herunter. Wähle dann hier die .zip-Datei.",
   "import.how.imessage": "Auf dem Mac wählst du chat.db aus deiner Nachrichten-Mediathek. Aus einem iPhone-Backup wählst du sms.db. Dann hier die Datei wählen.",
+  "twoStep.about": "Wenn du dich auf einem neuen Gerät anmeldest, fragt Parley zusätzlich nach einem Code aus einer Authenticator-App.",
+  "twoStep.scan": "Scanne das mit einer Authenticator-App und gib dann den sechsstelligen Code ein, den sie anzeigt.",
+  "twoStep.openApp": "In Authenticator-App öffnen",
+  "passkeys.about": "Melde dich mit Fingerabdruck, Gesicht oder Bildschirmsperre statt mit deinem Passwort an. Der Passkey bleibt auf deinem Gerät.",
+  "recovery.about": "Wenn du dein Passwort vergisst und deine Geräte verlierst, bringt dich dieser Code wieder hinein. Ein neuer Code macht den alten ungültig.",
+  "security.on": "An",
+  "security.off": "Aus",
 };

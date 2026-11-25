@@ -1,4 +1,5 @@
 import type { CallMedia } from "@/lib/types";
+import { ensureDevice } from "./permission-store";
 import type { Key } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import { frameCryptoSupported } from "@/lib/call-keys";
@@ -57,6 +58,8 @@ export async function captureForCall(media: CallMedia): Promise<{ stream: MediaS
   const devices = typeof navigator === "undefined" ? undefined : navigator.mediaDevices;
   // Browsers only offer the microphone on a secure page (HTTPS, or localhost).
   if (!devices?.getUserMedia) return { stream: null, problem: failure("calls.micDenied") };
+  // The first call: what the microphone (and camera) are for, before the browser asks (permission-store.ts).
+  if (!(await ensureDevice(media === "video" ? "camera" : "mic"))) return { stream: null, problem: failure(media === "video" ? "calls.cameraDenied" : "calls.micDenied") };
   try {
     return { stream: await devices.getUserMedia({ audio: micAudio(), video: media === "video" ? cameraVideo() : false }), problem: null };
   } catch (err) {

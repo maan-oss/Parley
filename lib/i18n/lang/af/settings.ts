@@ -1076,4 +1076,11 @@ export const af: Translation<typeof en> = {
   "import.how.messenger": "Laai in Messenger jou inligting af as JSON met Messages ingesluit. Kies dan die .zip hier.",
   "import.how.instagram": "Laai in Instagram jou inligting af as JSON met boodskappe ingesluit. Kies dan die .zip hier.",
   "import.how.imessage": "Op ’n Mac, kies chat.db uit jou Messages-biblioteek. Uit ’n iPhone-rugsteun, kies sms.db. Kies dan die lêer hier.",
+  "twoStep.about": "Wanneer jy op ’n nuwe toestel aanmeld, vra Parley ook vir ’n kode van ’n verifikasie-app.",
+  "twoStep.scan": "Skandeer dit met ’n verifikasie-app en voer dan die sessyferkode in wat dit wys.",
+  "twoStep.openApp": "Maak oop in verifikasie-app",
+  "passkeys.about": "Meld aan met jou vingerafdruk, gesig of skermslot in plaas van jou wagwoord. Die toegangsleutel bly op jou toestel.",
+  "recovery.about": "As jy jou wagwoord vergeet en jou toestelle verloor, kry hierdie kode jou weer in. ’n Nuwe kode laat die ou een ophou werk.",
+  "security.on": "Aan",
+  "security.off": "Af",
 };

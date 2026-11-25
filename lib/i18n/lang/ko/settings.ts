@@ -1076,4 +1076,11 @@ export const ko: Translation<typeof en> = {
   "import.how.messenger": "Messenger에서 메시지를 포함해 정보를 JSON으로 내려받으세요. 그런 다음 여기에서 .zip 파일을 선택하세요.",
   "import.how.instagram": "Instagram에서 메시지를 포함해 정보를 JSON으로 내려받으세요. 그런 다음 여기에서 .zip 파일을 선택하세요.",
   "import.how.imessage": "Mac에서는 메시지 보관함의 chat.db를 선택하세요. iPhone 백업에서는 sms.db를 선택하세요. 그런 다음 여기에서 파일을 선택하세요.",
+  "twoStep.about": "새 기기에서 로그인하면 Parley가 인증 앱의 코드도 요청합니다.",
+  "twoStep.scan": "인증 앱으로 이것을 스캔한 다음 표시되는 6자리 코드를 입력하세요.",
+  "twoStep.openApp": "인증 앱에서 열기",
+  "passkeys.about": "비밀번호 대신 지문, 얼굴 또는 화면 잠금으로 로그인하세요. 패스키는 기기에 남아 있습니다.",
+  "recovery.about": "비밀번호를 잊고 기기도 잃어버렸을 때 이 코드로 다시 들어올 수 있습니다. 새 코드를 만들면 이전 코드는 쓸 수 없게 됩니다.",
+  "security.on": "켜짐",
+  "security.off": "꺼짐",
 };

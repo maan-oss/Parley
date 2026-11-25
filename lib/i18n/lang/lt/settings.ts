@@ -1118,4 +1118,11 @@ export const lt: Translation<typeof en> = {
   "import.how.messenger": "Messenger atsisiųskite savo informaciją JSON formatu su Messages. Tada čia pasirinkite .zip failą.",
   "import.how.instagram": "Instagram atsisiųskite savo informaciją JSON formatu su žinutėmis. Tada čia pasirinkite .zip failą.",
   "import.how.imessage": "Mac kompiuteryje pasirinkite chat.db iš Messages bibliotekos. Iš iPhone atsarginės kopijos pasirinkite sms.db. Tada čia pasirinkite failą.",
+  "twoStep.about": "Prisijungiant naujame įrenginyje, Parley taip pat paprašo kodo iš autentifikavimo programėlės.",
+  "twoStep.scan": "Nuskaitykite tai autentifikavimo programėle, tada įveskite jos rodomą šešiaženklį kodą.",
+  "twoStep.openApp": "Atidaryti autentifikavimo programėlėje",
+  "passkeys.about": "Prisijunkite pirštų atspaudu, veidu ar ekrano užraktu vietoj slaptažodžio. Prieigos raktas lieka jūsų įrenginyje.",
+  "recovery.about": "Jei pamiršite slaptažodį ir prarasite įrenginius, šis kodas leis vėl prisijungti. Naujas kodas panaikina senąjį.",
+  "security.on": "Įjungta",
+  "security.off": "Išjungta",
 };

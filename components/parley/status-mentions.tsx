@@ -175,7 +175,7 @@ export function useMentionPicker({
           animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
           exit={{ opacity: 0, transform: "translateY(6px) scale(0.98)" }}
           transition={spring}
-          className="glass-dark max-h-[236px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5 text-white shadow-[0_18px_44px_-22px_rgb(0_0_0/0.7)]"
+          className="glass-dark no-scrollbar max-h-[236px] overflow-y-auto overscroll-contain rounded-[22px] p-1.5 text-white shadow-[0_18px_44px_-22px_rgb(0_0_0/0.7)]"
         >
           {options.map((u, i) => (
             <li

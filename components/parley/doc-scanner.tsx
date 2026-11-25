@@ -7,6 +7,7 @@
 // phone (lib/ocr.ts) and laid invisibly over them, so the PDF can be searched and its text copied; the person can skip that,
 // and a phone that can't read them sends the PDF without. All the picture work is in the browser (lib/scan.ts).
 
+import { blockedBy, ensureDevice } from "./permission-store";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence } from "motion/react";
@@ -93,9 +94,16 @@ export function DocScanner({ onClose, onSend }: { onClose: () => void; onSend: (
     let stopped = false;
     const scratch = document.createElement("canvas");
     void (async () => {
+      // The first time, what the camera is for, before the browser asks (permission-store.ts).
+      if (!(await ensureDevice("camera"))) {
+        if (!stopped) setNoCamera(true);
+        return;
+      }
+      if (stopped) return;
       try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
-      } catch {
+      } catch (err) {
+        blockedBy(err, "camera");
         if (!stopped) setNoCamera(true);
         return;
       }

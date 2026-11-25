@@ -1093,4 +1093,11 @@ export const he: Translation<typeof en> = {
   "import.how.messenger": "ב-Messenger, הורידו את המידע שלכם כ-JSON כולל ההודעות. אז בחרו כאן את קובץ ה-.zip.",
   "import.how.instagram": "ב-Instagram, הורידו את המידע שלכם כ-JSON כולל ההודעות. אז בחרו כאן את קובץ ה-.zip.",
   "import.how.imessage": "במק, בחרו את chat.db מהספרייה של Messages. מגיבוי של iPhone, בחרו את sms.db. אז בחרו כאן את הקובץ.",
+  "twoStep.about": "כשאתם נכנסים ממכשיר חדש, Parley מבקש גם קוד מאפליקציית אימות.",
+  "twoStep.scan": "סרקו את זה באפליקציית אימות, ואז הזינו את הקוד בן שש הספרות שהיא מציגה.",
+  "twoStep.openApp": "פתיחה באפליקציית האימות",
+  "passkeys.about": "התחברו עם טביעת אצבע, פנים או נעילת מסך במקום הסיסמה. מפתח הגישה נשאר במכשיר שלכם.",
+  "recovery.about": "אם תשכחו את הסיסמה ותאבדו את המכשירים, הקוד הזה יחזיר אתכם פנימה. קוד חדש מבטל את הישן.",
+  "security.on": "פועל",
+  "security.off": "כבוי",
 };

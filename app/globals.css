@@ -266,7 +266,7 @@
 }
 
 /* While the theme changes, every colour changes at once: nothing fades through the other theme's colours (lib/theme.ts). */
-html[data-theme-switch] *,
+html[data-theme-switch] *:not([data-keep-motion]),
 html[data-theme-switch] *::before,
 html[data-theme-switch] *::after {
   transition: none !important;
@@ -1885,6 +1885,15 @@ button[data-ready="false"]:not([aria-busy="true"]) {
   animation-duration: 180ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* A segmented control (Segmented, ui.tsx) stays live through it: its thumb is seen gliding to the theme picked, as it glides
+   for every other choice, instead of an old and a new picture of it crossfading. */
+::view-transition-group(*.seg-thumb),
+::view-transition-new(*.seg-thumb) {
+  animation: none;
+}
+::view-transition-old(*.seg-thumb) {
+  display: none;
+}
 
 /* A primary button that can't be pressed yet is a quiet tint of the ink (as the sign-up's Next is), never a faded metal. */
 :is(.metal-sheen, .danger-metal, button.metal):disabled {
@@ -1958,15 +1967,16 @@ html[data-reduce-motion="true"] [role="alert"] {
 /* A card that opens something rises to meet the pointer, as a card does under an iPad's pointer: a lift of a couple of
    pixels and a deeper shadow, and a press sets it back down as it gives (the press rule above runs both on the same
    curves). Only cards (the rounded glass tiles and panels that are themselves a button or a link; never a pill, a chip or
-   a round button, which only light up), and only with a mouse or a trackpad: a finger has nothing to hover. */
+   a round button, which only light up, and never a tile that is a choice among others, which only washes), and only with a
+   mouse or a trackpad: a finger has nothing to hover. */
 @media (hover: hover) and (pointer: fine) {
-  :is(a, button, [role="button"]):is(.glass, .glass-strong, .bg-card):is([class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], [class*="rounded-[24px]"], [class*="rounded-[26px]"])[class*="active:scale-"]:not(:disabled, [aria-disabled="true"]):hover {
+  :is(a, button, [role="button"]):is(.glass, .glass-strong, .bg-card):is([class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], [class*="rounded-[24px]"], [class*="rounded-[26px]"])[class*="active:scale-"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [aria-checked], [role="radio"], [role="tab"], [role="option"]):hover {
     translate: 0 -2px;
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.06),
       0 22px 44px -18px var(--glass-shadow);
   }
-  :is(a, button, [role="button"]):is(.glass, .glass-strong, .bg-card):is([class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], [class*="rounded-[24px]"], [class*="rounded-[26px]"])[class*="active:scale-"]:not(:disabled, [aria-disabled="true"]):hover:active {
+  :is(a, button, [role="button"]):is(.glass, .glass-strong, .bg-card):is([class*="rounded-[18px]"], [class*="rounded-[20px]"], [class*="rounded-[22px]"], [class*="rounded-[24px]"], [class*="rounded-[26px]"])[class*="active:scale-"]:not(:disabled, [aria-disabled="true"], [aria-pressed], [aria-checked], [role="radio"], [role="tab"], [role="option"]):hover:active {
     translate: 0 0;
   }
 }

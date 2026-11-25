@@ -1101,4 +1101,11 @@ export const ro: Translation<typeof en> = {
   "import.how.messenger": "În Messenger, descărcați informațiile în format JSON, cu Mesajele incluse. Apoi alegeți aici fișierul .zip.",
   "import.how.instagram": "În Instagram, descărcați informațiile în format JSON, cu mesajele incluse. Apoi alegeți aici fișierul .zip.",
   "import.how.imessage": "Pe Mac, alegeți chat.db din biblioteca Mesaje. Dintr-o copie de rezervă a iPhone-ului, alegeți sms.db. Apoi alegeți aici fișierul.",
+  "twoStep.about": "Când te conectezi pe un dispozitiv nou, Parley îți cere și un cod dintr-o aplicație de autentificare.",
+  "twoStep.scan": "Scanează asta cu o aplicație de autentificare, apoi introdu codul din șase cifre pe care îl arată.",
+  "twoStep.openApp": "Deschide în aplicația de autentificare",
+  "passkeys.about": "Conectează-te cu amprenta, fața sau blocarea ecranului în loc de parolă. Cheia de acces rămâne pe dispozitivul tău.",
+  "recovery.about": "Dacă îți uiți parola și îți pierzi dispozitivele, acest cod te readuce în cont. Un cod nou îl anulează pe cel vechi.",
+  "security.on": "Activat",
+  "security.off": "Dezactivat",
 };

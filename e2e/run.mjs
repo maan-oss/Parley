@@ -293,7 +293,7 @@ try {
   if (!secret) throw new Error("setup key not shown");
   await B.getByLabel("Code from your app", { exact: true }).fill(totp(secret));
   await B.getByRole("button", { name: "Turn on", exact: true }).click();
-  await see(B, "Turn off two-step");
+  await see(B, "Two-step verification is on");
   ok("two-step verification turned on with a real TOTP code");
 
   step = "two-step sign-in on a new device";

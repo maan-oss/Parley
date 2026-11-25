@@ -1076,4 +1076,11 @@ export const ha: Translation<typeof en> = {
   "import.how.messenger": "A Messenger, sauke bayananka a matsayin JSON tare da Saƙonni. Sannan zaɓi .zip ɗin a nan.",
   "import.how.instagram": "A Instagram, sauke bayananka a matsayin JSON tare da saƙonni. Sannan zaɓi .zip ɗin a nan.",
   "import.how.imessage": "A Mac, zaɓi chat.db daga ɗakin karatu na Messages. Daga ajiyar iPhone, zaɓi sms.db. Sannan zaɓi fayil ɗin a nan.",
+  "twoStep.about": "Idan ka shiga a sabuwar na'ura, Parley zai kuma nemi lamba daga manhajar tantancewa.",
+  "twoStep.scan": "Duba wannan da manhajar tantancewa, sannan ka shigar da lambar lambobi shida da ta nuna.",
+  "twoStep.openApp": "Buɗe a manhajar tantancewa",
+  "passkeys.about": "Shiga da zanen yatsanka, fuskarka ko makullin allo maimakon kalmar sirri. Maɓallin shiga yana zama a na'urarka.",
+  "recovery.about": "Idan ka manta kalmar sirri kuma ka rasa na'urorinka, wannan lambar za ta mayar da kai. Sabuwar lamba tana hana tsohuwar aiki.",
+  "security.on": "A kunne",
+  "security.off": "A kashe",
 };

@@ -16,6 +16,7 @@ import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { usePhase } from "./bump-store";
+import { usePermissionAsk } from "./permission-store";
 import { useLatch, whenIdle } from "./lazy";
 import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
@@ -44,6 +45,11 @@ const loadPalette = () => import("./palette");
 const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false });
 function Bump() {
   return useLatch(usePhase().kind !== "off") ? <BumpSheet /> : null;
+}
+// The sheet that asks for the microphone or the camera (permission-store.ts) loads the first time something asks.
+const PermissionSheet = dynamic(() => import("./permission-sheet").then((m) => m.PermissionSheet), { ssr: false });
+function PermissionAsk() {
+  return useLatch(usePermissionAsk() !== null) ? <PermissionSheet /> : null;
 }
 
 interface RootTab {
@@ -232,6 +238,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <LinkBrowserHost />
         <Toasts />
         <Bump />
+        <PermissionAsk />
         <CallAnnouncer pathname={pathname} />
         {!state.me.guest && <AccountsHost />}
       </div>

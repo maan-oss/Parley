@@ -1139,4 +1139,11 @@ export const ga: Translation<typeof en> = {
   "import.how.messenger": "I Messenger, íoslódáil d’fhaisnéis mar JSON le Teachtaireachtaí san áireamh. Ansin roghnaigh an .zip anseo.",
   "import.how.instagram": "I Instagram, íoslódáil d’fhaisnéis mar JSON le teachtaireachtaí san áireamh. Ansin roghnaigh an .zip anseo.",
   "import.how.imessage": "Ar Mac, roghnaigh chat.db ó do leabharlann Teachtaireachtaí. Ó chúltaca iPhone, roghnaigh sms.db. Ansin roghnaigh an comhad anseo.",
+  "twoStep.about": "Nuair a shíníonn tú isteach ar ghléas nua, iarrann Parley cód ó aip fíordheimhnithe freisin.",
+  "twoStep.scan": "Scan é seo le haip fíordheimhnithe, ansin cuir isteach an cód sé dhigit a thaispeánann sí.",
+  "twoStep.openApp": "Oscail san aip fíordheimhnithe",
+  "passkeys.about": "Sínigh isteach le do mhéarlorg, d’aghaidh nó glas an scáileáin in áit do phasfhocail. Fanann an eochair rochtana ar do ghléas.",
+  "recovery.about": "Má dhéanann tú dearmad ar do phasfhocal agus má chailleann tú do ghléasanna, ligfidh an cód seo isteach arís thú. Stopann cód nua an seancheann.",
+  "security.on": "Ar siúl",
+  "security.off": "As",
 };

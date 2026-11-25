@@ -122,7 +122,7 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
             <p className="text-[13px] text-muted-foreground">{t("calls.start.picked", { count: picked.length, max: Math.min(max, members.length) })}</p>
           </div>
         </div>
-        <ul className="-mx-1 max-h-[46dvh] overflow-y-auto">
+        <ul className="no-scrollbar -mx-1 max-h-[46dvh] overflow-y-auto">
           {members.map((id) => {
             const u = state.users[id];
             const on = picked.includes(id);

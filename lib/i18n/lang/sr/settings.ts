@@ -1101,4 +1101,11 @@ export const sr: Translation<typeof en> = {
   "import.how.messenger": "U Messengeru preuzmite svoje podatke kao JSON sa porukama. Zatim ovde izaberite .zip datoteku.",
   "import.how.instagram": "U Instagramu preuzmite svoje podatke kao JSON sa porukama. Zatim ovde izaberite .zip datoteku.",
   "import.how.imessage": "Na Mac-u izaberite chat.db iz biblioteke Poruka. Iz rezervne kopije iPhone-a izaberite sms.db. Zatim ovde izaberite datoteku.",
+  "twoStep.about": "Када се пријавите на новом уређају, Parley тражи и кôд из апликације за потврду идентитета.",
+  "twoStep.scan": "Скенирајте ово апликацијом за потврду идентитета, па унесите шестоцифрени кôд који прикаже.",
+  "twoStep.openApp": "Отвори у апликацији за потврду идентитета",
+  "passkeys.about": "Пријављујте се отиском прста, лицем или закључавањем екрана уместо лозинком. Приступни кључ остаје на вашем уређају.",
+  "recovery.about": "Ако заборавите лозинку и изгубите уређаје, овај кôд вас враћа унутра. Нови кôд поништава стари.",
+  "security.on": "Uključeno",
+  "security.off": "Isključeno",
 };

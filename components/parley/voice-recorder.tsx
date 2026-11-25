@@ -1,5 +1,6 @@
 "use client";
 
+import { blockedBy, ensureDevice } from "./permission-store";
 import { AnimatePresence, type MotionValue, useIsPresent, useTransform } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type Ref } from "react";
@@ -158,6 +159,12 @@ export function useVoiceRecorder({
       } catch {
         ctx = null;
       }
+      // The first time, what the microphone is for, before the browser asks (permission-store.ts). A hold has to be made
+      // again after that question, which took the hold away.
+      if (!(await ensureDevice("mic", { again: mode === "hold" }))) {
+        void ctx?.close().catch(() => {});
+        return;
+      }
       const r = { recorder: null, stream: null, ctx, raf: 0, timer: 0, chunks: [] as Blob[], bytes: 0, levels: [] as number[], startedAt: 0, then: "send" as const, transcript: null as Transcript | null, released: false };
       rec.current = r as NonNullable<typeof rec.current>;
       setState({ phase: "starting", mode });
@@ -169,7 +176,8 @@ export function useVoiceRecorder({
       } catch (err) {
         teardown();
         setState({ phase: "idle" });
-        callbacks.current.onProblem(micProblem(err));
+        // Blocked: the sheet that says how to allow it, rather than a line of red.
+        if (!blockedBy(err, "mic")) callbacks.current.onProblem(micProblem(err));
         return;
       }
       const current = rec.current;

@@ -1,5 +1,6 @@
 "use client";
 
+import { blockedBy, ensureDevice } from "./permission-store";
 import { AnimatePresence, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -152,6 +153,8 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
         callbacks.current.onProblem(cameraProblem({ name: "Unsupported" }));
         return;
       }
+      // The first time, what the camera is for, before the browser asks (permission-store.ts).
+      if (!(await ensureDevice("camera", { again: mode === "hold" }))) return;
       const video = document.createElement("video");
       video.muted = true;
       video.playsInline = true;
@@ -196,7 +199,7 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
         } catch (second) {
           if (rec.current === r) teardown();
           setState({ phase: "idle" });
-          callbacks.current.onProblem(cameraProblem(second));
+          if (!blockedBy(second, "camera")) callbacks.current.onProblem(cameraProblem(second));
           return;
         }
       }

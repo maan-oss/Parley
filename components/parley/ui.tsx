@@ -984,6 +984,10 @@ export function Segmented<T extends string>({
   const { dir } = useI18n();
   const at = Math.max(0, options.findIndex((o) => o.value === value));
   const { ref: slideRef, handlers: slideHandlers, thumbStyle, lit } = useThumbSlide({ count: options.length, at, onPick: (i) => onChange(options[i].value) });
+  // A pick that changes the theme (Light, Dark, Automatic) crossfades the page as a whole (lib/theme.ts). The control is
+  // lifted out of that crossfade, so its thumb is seen gliding to the new option as it does for every other choice, rather
+  // than the old and new pictures of it fading over each other.
+  const vt = `seg-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   // Arrow keys move between the options, as in any tab list, following the reading direction.
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
@@ -994,9 +998,9 @@ export function Segmented<T extends string>({
     e.currentTarget.querySelectorAll<HTMLButtonElement>("[role=tab]")[to]?.focus();
   };
   return (
-    <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex w-full touch-pan-y rounded-full p-1 select-none" onKeyDown={onKeyDown} {...slideHandlers}>
+    <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex w-full touch-pan-y rounded-full p-1 select-none" style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} onKeyDown={onKeyDown} {...slideHandlers}>
       {/* One thumb that slides between the options (useThumbSlide): held, it lifts and follows the finger. */}
-      <span aria-hidden className="metal absolute top-1 bottom-1 -z-10 rounded-full" style={thumbStyle} />
+      <span aria-hidden data-keep-motion className="metal absolute top-1 bottom-1 -z-10 rounded-full" style={thumbStyle} />
       {options.map((o, i) => {
         const active = o.value === value;
         return (
@@ -1725,7 +1729,7 @@ function ActionMenuView({
           )}
           <div
             ref={listRef}
-            className="flex flex-col overflow-y-auto overscroll-contain"
+            className="no-scrollbar flex flex-col overflow-y-auto overscroll-contain"
             // Kept on the screen when a row opens in place under it: past the window's edge the card scrolls.
             style={at && card ? { maxHeight: window.innerHeight - y - 12 } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
             onKeyDown={onMenuKey}

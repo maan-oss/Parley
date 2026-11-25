@@ -1076,4 +1076,11 @@ export const ja: Translation<typeof en> = {
   "import.how.messenger": "Messengerで、メッセージを含めて情報をJSON形式でダウンロードします。その後、ここで.zipを選択してください。",
   "import.how.instagram": "Instagramで、メッセージを含めて情報をJSON形式でダウンロードします。その後、ここで.zipを選択してください。",
   "import.how.imessage": "Macでは、メッセージのライブラリから chat.db を選択します。iPhoneのバックアップからは sms.db を選択します。その後、ここでファイルを選択してください。",
+  "twoStep.about": "新しいデバイスでログインすると、Parley は認証アプリのコードも求めます。",
+  "twoStep.scan": "認証アプリでこれをスキャンし、表示された6桁のコードを入力してください。",
+  "twoStep.openApp": "認証アプリで開く",
+  "passkeys.about": "パスワードの代わりに指紋、顔、画面ロックでログインできます。パスキーはこのデバイスに残ります。",
+  "recovery.about": "パスワードを忘れてデバイスもなくしたとき、このコードでアカウントに戻れます。新しいコードを作ると古いコードは使えなくなります。",
+  "security.on": "オン",
+  "security.off": "オフ",
 };

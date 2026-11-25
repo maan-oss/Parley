@@ -182,7 +182,7 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
           <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.search")} clearLabel={t("meet.speak.clear")} />
           <div className="pt-4">
             {rows.length > 0 ? (
-              <ul role="list" className="glass max-h-[320px] overflow-y-auto overscroll-contain rounded-[20px]">
+              <ul role="list" className="glass no-scrollbar max-h-[320px] overflow-y-auto overscroll-contain rounded-[20px]">
                 {rows.map((code) => (
                   <li key={code} className="border-t border-foreground/[0.07] first:border-t-0">
                     <button type="button" onClick={() => add(code)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">

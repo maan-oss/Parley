@@ -10,7 +10,8 @@ import type { Chat, Settings, ToneName, VibrateChoice } from "@/lib/types";
 import { TONES, previewTone } from "./tones";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { RadioMark, Sheet } from "./ui";
+import * as motion from "motion/react-m";
+import { RadioMark, Sheet, spring } from "./ui";
 
 // A chat's own notifications (Chat info → Notifications): the tone its messages play, Silent, and a vibration of its own. Kept with
 // the person's copy of the chat, so it follows them to their other devices. While Parley is open the tone plays here
@@ -120,9 +121,10 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
                     set({ vibrate: v.value });
                     if (v.value === "short" || v.value === "long") vibrate(VIBRATION_PATTERNS[v.value]);
                   }}
-                  className={cn("h-9 min-w-0 truncate rounded-full px-1 text-[13px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "text-muted-foreground hover:text-foreground")}
+                  className={cn("relative h-9 min-w-0 rounded-full px-1 text-[13px] font-medium transition-colors duration-200", on ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground")}
                 >
-                  {t(v.label)}
+                  {on && <motion.span layoutId="chat-vibrate-light" aria-hidden className="metal absolute inset-0 rounded-full" transition={spring} />}
+                  <span className="relative block truncate">{t(v.label)}</span>
                 </button>
               );
             })}
