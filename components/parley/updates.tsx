@@ -639,7 +639,7 @@ export function UpdatesScreen() {
               }}
             />
           )}
-          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPosted={posted} />}
+          {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} />}
           {compose?.mode === "voice" && (
             <VoiceComposer
               key="voice"
@@ -661,7 +661,7 @@ export function UpdatesScreen() {
             />
           )}
           {compose?.mode === "photo" && (
-            <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPosted={posted} />
+            <PhotoComposer key={`${compose.file.name}-${compose.file.lastModified}`} file={compose.file} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} />
           )}
         </AnimatePresence>
       </ShareChoiceProvider>

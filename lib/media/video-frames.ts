@@ -34,10 +34,15 @@ export async function openFrames(file: Blob): Promise<VideoFrames | null> {
       async strip(times, height, each, stop) {
         const small = new mb.CanvasSink(track, { width: Math.max(2, Math.round((height * dw) / dh)), height, fit: "fill", poolSize: 1 });
         let i = 0;
-        for await (const got of small.canvasesAtTimestamps(times)) {
-          if (stop()) break;
-          if (got) each(i, got.canvas, got.canvas.width, got.canvas.height);
-          i += 1;
+        // Closed while it reads (the input let go of under it): it stops there.
+        try {
+          for await (const got of small.canvasesAtTimestamps(times)) {
+            if (stop()) break;
+            if (got) each(i, got.canvas, got.canvas.width, got.canvas.height);
+            i += 1;
+          }
+        } catch {
+          // Stopped.
         }
       },
       dispose() {

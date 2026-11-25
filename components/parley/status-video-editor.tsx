@@ -105,8 +105,8 @@ export function VideoEditor({
   people,
   footer,
   shareLabel,
-  sharing,
   onClose,
+  onPrepare,
   onShare,
 }: {
   video: PickedVideo;
@@ -120,9 +120,9 @@ export function VideoEditor({
   people: User[];
   footer?: ReactNode;
   shareLabel: string;
-  // In place of the caption once it is going: its progress, or why it stopped.
-  sharing?: ReactNode;
   onClose: () => void;
+  // The edits as they rest a moment, for the clip to be made ahead of Share; called again whenever they change.
+  onPrepare?: (edit: VideoEdit, quality: MediaQuality) => void;
   onShare: (video: EditedVideo) => void;
 }) {
   const { state } = useApp();
@@ -266,7 +266,7 @@ export function VideoEditor({
         },
         () => gone,
       );
-    });
+    }).catch(() => {});
     return () => {
       gone = true;
       framesRef.current?.dispose();
@@ -542,23 +542,44 @@ export function VideoEditor({
     ctx.drawImage(img, -W / 2, -H / 2, W, H);
     return canvas.toDataURL("image/jpeg", 0.82);
   };
-  const share = async () => {
-    if (sending.current || sharing || writing || cropping) return;
-    sending.current = true;
-    const s = stretch;
+  // What is to be done to the clip, as things stand.
+  const editOf = (s: Stretch): VideoEdit => {
     const trimmed = s.start > 0.05 || s.end < video.duration - 0.05;
-    const edit: VideoEdit = {
+    return {
       ...(trimmed ? { start: s.start, end: s.end } : {}),
       ...(rotate ? { rotate } : {}),
       ...(flip ? { flip: true } : {}),
       ...(crop ? { crop } : {}),
       ...(mute ? { mute: true } : {}),
     };
+  };
+  // Once the edits have rested a moment (not while a tool is open or a handle moves), the clip starts being made for them.
+  const prepareRef = useRef(onPrepare);
+  useEffect(() => {
+    prepareRef.current = onPrepare;
+  });
+  const quality: MediaQuality = hdOn ? "hd" : "standard";
+  const restKey = JSON.stringify([stretch.start, stretch.end, rotate, flip, crop, mute, quality]);
+  const restingEdit = editOf(stretch);
+  const editRef = useRef(restingEdit);
+  useEffect(() => {
+    editRef.current = restingEdit;
+  });
+  useEffect(() => {
+    if (cropping || writing) return;
+    const id = window.setTimeout(() => prepareRef.current?.(editRef.current, quality), 900);
+    return () => window.clearTimeout(id);
+  }, [restKey, cropping, writing, quality]);
+  const share = async () => {
+    if (sending.current || writing || cropping) return;
+    sending.current = true;
+    const s = stretch;
+    const edit = editOf(s);
     try {
       const poster = await posterOf(s.start);
       onShare({
         edit,
-        quality: hdOn ? "hd" : "standard",
+        quality,
         caption: caption.trim(),
         decor: decor.map(withoutKey),
         tags: decor.flatMap((d) => (d.kind === "mention" ? [{ id: d.id, name: d.name }] : [])),
@@ -583,7 +604,6 @@ export function VideoEditor({
     transform: `${flip ? "scaleX(-1) " : ""}rotate(${turns * 90}deg)`,
     transition: glide("left, top, width, height, transform"),
   };
-  const busy = !!sharing;
 
   return (
     <Stage label={label} background="#0b0b0a" onClose={onClose} stageRef={stageRef}>
@@ -593,7 +613,7 @@ export function VideoEditor({
           className={cn("absolute", !cropping && "overflow-hidden", !k && "opacity-0")}
           style={{ left: box.left, top: box.top, width: box.w, height: box.h, transition: glide("left, top, width, height") }}
           onClick={() => {
-            if (cropping || busy) return;
+            if (cropping) return;
             if (picked) return setPicked(null);
             togglePlay();
           }}
@@ -649,7 +669,7 @@ export function VideoEditor({
         {/* What is put on it, on the part kept, where it is put. */}
         <div
           className={cn("pointer-events-none absolute z-[9] transition-opacity duration-200", cropping && "opacity-0")}
-          inert={!!cropping || busy || undefined}
+          inert={!!cropping || undefined}
           style={{ left: box.left, top: box.top, width: box.w, height: box.h, transition: `${glide("left, top, width, height")}, opacity 200ms` }}
         >
           <PlaceLayer items={items} picked={picked} onPick={pickOne} onPlace={placeOne} onRemove={removeOne} onMoving={setMoving} light={false} />
@@ -684,11 +704,11 @@ export function VideoEditor({
                 </StageButton>
                 <span className="min-w-0 flex-1" />
                 <div role="toolbar" aria-label={t("status.compose.tools")} className="flex items-center gap-1.5">
-                  <HdButton hd={hdOn} onToggle={toggleHd} disabled={busy} className={cn(!hdOn && "glass-dark hover:bg-black/55")} />
-                  <StageButton label={mute ? t("status.story.unmute") : t("status.story.mute")} pressed={mute} onClick={() => setMute((m) => !m)} disabled={busy}>
+                  <HdButton hd={hdOn} onToggle={toggleHd} className={cn(!hdOn && "glass-dark hover:bg-black/55")} />
+                  <StageButton label={mute ? t("status.story.unmute") : t("status.story.mute")} pressed={mute} onClick={() => setMute((m) => !m)}>
                     {mute ? <VolumeX size={19} /> : <Volume2 size={19} />}
                   </StageButton>
-                  <StageButton label={t("media.editor.cropZoom")} onClick={openCrop} disabled={busy}>
+                  <StageButton label={t("media.editor.cropZoom")} onClick={openCrop}>
                     <Crop size={19} />
                   </StageButton>
                   <StageButton
@@ -698,16 +718,16 @@ export function VideoEditor({
                       setPicked(null);
                       setTrayOpen(true);
                     }}
-                    disabled={busy || decor.length >= STATUS_DECOR_MAX}
+                    disabled={decor.length >= STATUS_DECOR_MAX}
                   >
                     <Sticker size={19} strokeWidth={1.8} />
                   </StageButton>
-                  <StageButton label={t("media.editor.addText")} onClick={() => openText(null)} disabled={busy || decor.length >= STATUS_DECOR_MAX}>
+                  <StageButton label={t("media.editor.addText")} onClick={() => openText(null)} disabled={decor.length >= STATUS_DECOR_MAX}>
                     <Type size={19} />
                   </StageButton>
                 </div>
               </div>
-              <div inert={busy || undefined} className={cn("transition-opacity duration-200", busy && "opacity-50")}>
+              <div>
                 <ClipTrimmer dark duration={video.duration} max={maxSeconds} value={stretch} onChange={changeStretch} frames={frames} turn={turns * 90} flip={flip} playhead={() => videoRef.current?.currentTime ?? null} />
               </div>
               {tooLong && <p className="px-1 text-center text-[12.5px] leading-snug text-white/70">{t("media.editor.trimLong", { max: maxSeconds })}</p>}
@@ -763,32 +783,30 @@ export function VideoEditor({
           ) : (
             <motion.div key="main" initial={{ opacity: 0, y: 14 }} animate={barRest} exit={{ opacity: 0, y: 10 }} transition={spring} className="flex flex-col gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
               {picker.open && <div className="absolute inset-x-3 bottom-full mb-2">{picker.list}</div>}
-              {sharing ?? (
-                <div className="flex items-center gap-2">
-                  <input
-                    ref={inputRef}
-                    value={caption}
-                    onChange={(e) => {
-                      setCaption(e.target.value);
-                      picker.detect(e.target.value, e.target.selectionStart);
-                    }}
-                    maxLength={maxCaption}
-                    placeholder={t("status.compose.captionPlaceholder")}
-                    aria-label={t("status.compose.caption")}
-                    dir="auto"
-                    {...picker.aria}
-                    className="glass-dark h-12 min-w-0 flex-1 rounded-full px-5 text-[15px] text-white outline-none placeholder:text-white/55 focus:bg-black/50"
-                    onKeyDown={(e) => {
-                      if (picker.onKeyDown(e)) return;
-                      if (e.key === "Enter") {
-                        e.preventDefault();
-                        void share();
-                      }
-                    }}
-                  />
-                  <ShareButton label={shareLabel} onClick={() => void share()} />
-                </div>
-              )}
+              <div className="flex items-center gap-2">
+                <input
+                  ref={inputRef}
+                  value={caption}
+                  onChange={(e) => {
+                    setCaption(e.target.value);
+                    picker.detect(e.target.value, e.target.selectionStart);
+                  }}
+                  maxLength={maxCaption}
+                  placeholder={t("status.compose.captionPlaceholder")}
+                  aria-label={t("status.compose.caption")}
+                  dir="auto"
+                  {...picker.aria}
+                  className="glass-dark h-12 min-w-0 flex-1 rounded-full px-5 text-[15px] text-white outline-none placeholder:text-white/55 focus:bg-black/50"
+                  onKeyDown={(e) => {
+                    if (picker.onKeyDown(e)) return;
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      void share();
+                    }
+                  }}
+                />
+                <ShareButton label={shareLabel} onClick={() => void share()} />
+              </div>
               {footer && <div className="flex flex-wrap items-center gap-2">{footer}</div>}
             </motion.div>
           )}

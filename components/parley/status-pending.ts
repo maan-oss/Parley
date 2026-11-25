@@ -4,8 +4,8 @@ import { useSyncExternalStore } from "react";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import type { Id, Status } from "@/lib/types";
 
-// The updates going up in the background (photos, videos, voice updates and collages). My status shows the upload, with a
-// Retry if it stops; a photo or video composer also shows the progress itself until the update is shared. Lives apart from
+// The updates going up in the background (photos, videos, voice updates and collages): their composers close at once on Share,
+// and My status shows the upload, with a Retry if it stops. Lives apart from
 // status-composer.tsx so the chat list can show the progress without loading the composers.
 
 // ----- Updates on their way up -----

@@ -14,12 +14,12 @@ import { postingChannels } from "@/app/channel-actions";
 import { firstLink } from "@/lib/message-meta";
 import { planVideo } from "@/lib/media/video-plan";
 import { compressVideo } from "@/lib/media/video-compress";
-import { isEdited } from "@/lib/media/video-plan";
+import { isEdited, type VideoEdit } from "@/lib/media/video-plan";
 import { statusLinkCard } from "@/lib/e2e/flow";
 import type { Translate } from "@/lib/i18n";
-import type { Id, LinkPreview, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
+import type { Id, LinkPreview, MediaQuality, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
 import { useApp } from "./provider";
-import { retryStatus, shareInBackground, usePendingStatuses, type PendingStatus } from "./status-pending";
+import { shareInBackground } from "./status-pending";
 import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { ColourButtonFace, ColourPanel, ColourPicker, PanelSwitch } from "./colour-popover";
 import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
@@ -42,11 +42,10 @@ import { MusicChip, MusicSheet, uploadMusic, type MusicPick } from "./status-mus
 import { VOICE_NOTE_SECONDS, VoiceNoteArt, VoiceNoteSheet, type VoiceNotePick } from "./status-voice-note";
 
 // Writing a status update: a text update set on a background in one of five faces (with @mentions, a link's card, and a
-// question or poll sticker), a photo through the photo editor (crop and turn), or a video of up to a minute, made smaller in
-// the browser first. Voice updates and collages have composers of their own (status-voice.tsx, status-collage.tsx). A photo or
-// video goes up in the background while its composer stays open with the progress; once it is shared the composer closes and
-// the viewer opens on the new update, and if it stops the composer says so with a way to try again. Voice updates and collages
-// close at once, and My status shows their upload (the pending store in status-pending.ts), with a Retry if it stops.
+// question or poll sticker), a photo through the photo editor (crop and turn), or a video of up to a minute through the video
+// editor (status-video-editor.tsx). Collages and shared-again voice updates have composers of their own (status-collage.tsx,
+// status-voice.tsx). A photo, video, voice update or collage closes its composer at once on Share, as WhatsApp does, and goes
+// up in the background: My status shows it going (the pending store in status-pending.ts), with a Retry if it stops.
 
 const STATUS_TEXT_MAX = 700;
 const CAPTION_MAX = 700;
@@ -1342,61 +1341,11 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   );
 }
 
-// ----- While it goes up -----
-
-// Whether the composer is still on screen, for an upload that finishes after it has been closed.
-function useAlive() {
-  const alive = useRef(false);
-  useEffect(() => {
-    alive.current = true;
-    return () => {
-      alive.current = false;
-    };
-  }, []);
-  return alive;
-}
-
-// A picture or clip going up, shown in the composer: its progress, or if it stopped, what went wrong with a way to try again. It
-// reads the pending store itself, so the progress doesn't redraw the composer around it. Nothing shows once the update is shared.
-function Sharing({ sentKey, onClose }: { sentKey: Id; onClose: () => void }) {
-  const pending = usePendingStatuses();
-  const { t, errorText } = useI18n();
-  const item: PendingStatus | undefined = pending.find((p) => p.key === sentKey);
-  if (!item) return null;
-  if (item.error) {
-    return (
-      <motion.div role="alert" initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="glass-dark flex flex-col gap-4 rounded-[24px] p-4 text-white">
-        <div>
-          <p className="text-[15px] font-semibold">{t("status.compose.failed")}</p>
-          <p className="mt-1 text-[13px] leading-snug text-white/75">{errorText(item.error)}</p>
-        </div>
-        <div className="grid grid-cols-2 gap-2.5">
-          <button type="button" onClick={onClose} className="glass-dark h-11 rounded-full text-[14px] font-semibold transition-colors hover:bg-black/55 focus-light">
-            {t("common.close")}
-          </button>
-          <button type="button" onClick={() => retryStatus(item.key)} className="metal-bright h-11 rounded-full text-[14px] font-semibold transition-transform active:scale-[0.96] focus-light">
-            {t("common.tryAgain")}
-          </button>
-        </div>
-      </motion.div>
-    );
-  }
-  return (
-    <motion.div role="status" aria-live="polite" initial={{ opacity: 0, transform: "translateY(12px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} className="glass-dark flex flex-col gap-3 rounded-[24px] px-5 py-4 text-white">
-      <p className="text-[14.5px] font-semibold">{t("status.compose.sharing")}</p>
-      <div role="progressbar" aria-label={t("status.compose.sharing")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(item.progress * 100)} className="h-1.5 overflow-hidden rounded-full bg-white/20">
-        <span className="block h-full origin-left rounded-full bg-white transition-transform duration-300 rtl:origin-right" style={{ transform: `scaleX(${item.progress})` }} />
-      </div>
-    </motion.div>
-  );
-}
-
 // ----- Photo -----
 
-// The chat's photo editor, for a status: crop and turn, a caption (with @mentions), and the audience under it. The picture goes
-// up in the background while the composer stays open over the editor; once it is shared the composer closes and the viewer opens
-// on it (onPosted). If it stops, the composer shows why, with a way to try again.
-export function PhotoComposer({ file, onClose, onPosted, reshare, caption: startCaption = "" }: { file: File; onClose: (sent?: boolean) => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
+// The chat's photo editor, for a status: crop and turn, a caption (with @mentions), and the audience under it. Share closes it
+// at once, as WhatsApp does: the picture goes up in the background, and My status shows it going, with a Retry if it stops.
+export function PhotoComposer({ file, onClose, reshare, caption: startCaption = "" }: { file: File; onClose: (sent?: boolean) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
   const { state, uid, toast } = useApp();
   // Opened from another composer (a photo picked in the text one): there at once, in its place.
   const [instant] = useState(stageShowing);
@@ -1404,24 +1353,23 @@ export function PhotoComposer({ file, onClose, onPosted, reshare, caption: start
   const share = useShareStatus();
   const { t, errorText } = useI18n();
   const people = useMentionable(state.settings);
-  const [sentKey, setSentKey] = useState<Id | null>(null);
+  const sent = useRef(false);
   const [music, setMusic] = useState<MusicPick | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
-  const alive = useAlive();
   const onError = (problem: PhotoEditorError) => {
     toast(errorText(problem));
     onClose();
   };
   const onSend = (photo: EditedPhoto) => {
-    if (sentKey) return;
+    if (sent.current) return;
+    sent.current = true;
     const pick = music;
     const preview = URL.createObjectURL(photo.blob);
     const caption = photo.caption.trim();
     const mentions = mentionsIn(caption, people);
-    const key = uid();
-    setSentKey(key);
+    onClose(true);
     shareInBackground(
-      { key, kind: "photo", preview },
+      { key: uid(), kind: "photo", preview },
       async (report) => {
         const id = uid();
         // Encrypted before it goes up (lib/e2e/media.ts): the key travels in the update's sealed content, to the people who may see it.
@@ -1438,13 +1386,7 @@ export function PhotoComposer({ file, onClose, onPosted, reshare, caption: start
         if (reshare) meta.reshare = reshare;
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "photo", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
       },
-      (status) => {
-        const went = share(status);
-        if (alive.current) {
-          onClose(true);
-          if (went === "now") onPosted?.(status.id);
-        }
-      },
+      (status) => void share(status),
       () => URL.revokeObjectURL(preview),
     );
   };
@@ -1496,49 +1438,96 @@ export function PhotoComposer({ file, onClose, onPosted, reshare, caption: start
           setMusicOpen(false);
         }}
       />
-      {sentKey && (
-        <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/45 p-3 pb-[max(14px,env(safe-area-inset-bottom))] md:items-center">
-          <div className="w-full max-w-sm">
-            <Sharing sentKey={sentKey} onClose={() => onClose(true)} />
-          </div>
-        </div>
-      )}
     </>
   );
 }
 
 // ----- Video -----
 
-// The video editor (status-video-editor.tsx): trim, sound, HD, crop and turn, words, emoji and name tags, and a caption. On Share
-// the clip is cut, turned and made smaller in the browser, then goes up in the background while the composer stays open with
-// its progress; once it is shared the composer closes and the viewer opens on it (onPosted). A clip nobody edited goes as the
-// standard video does: made smaller when that's worth it (lib/media/video-plan.ts), as it is otherwise.
-export function VideoComposer({ video, onClose, onPosted, reshare, caption: startCaption = "" }: { video: PickedVideo; onClose: (sent?: boolean) => void; onPosted?: (id: Id) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
+// A clip being made ahead of Share: what it was made for (the edits and quality), how far along it is, and the result.
+interface MadeAhead {
+  key: string;
+  controller: AbortController;
+  progress: number;
+  listeners: Set<(fraction: number) => void>;
+  result: Promise<{ blob: Blob; w: number; h: number } | null>;
+  // Taken by a Share: it goes on after the composer has closed.
+  taken: boolean;
+}
+
+// The video editor (status-video-editor.tsx): trim, sound, HD, crop and turn, words, emoji and name tags, and a caption. The clip
+// is made (cut, turned, made smaller, in a worker) ahead of Share, as soon as the edits rest for a moment, so by the time the
+// caption is written it is often ready; anything changed after starts it again. Share closes the editor at once, as WhatsApp
+// does: what is left of the making and the upload go on in the background, and My status shows them, with a Retry if it stops.
+// A clip nobody edited is made smaller only when that's worth it (lib/media/video-plan.ts), and goes as it is otherwise.
+export function VideoComposer({ video, onClose, reshare, caption: startCaption = "" }: { video: PickedVideo; onClose: (sent?: boolean) => void; reshare?: StatusMeta["reshare"]; caption?: string }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const { t } = useI18n();
-  const [sentKey, setSentKey] = useState<Id | null>(null);
-  const alive = useAlive();
+  const sent = useRef(false);
   const people = useMentionable(state.settings);
+  const ahead = useRef<MadeAhead | null>(null);
+  const worthMaking = (edit: VideoEdit, quality: MediaQuality) => isEdited(edit) || video.compress || quality === "hd";
+  const keyOf = (edit: VideoEdit, quality: MediaQuality) => JSON.stringify([edit, quality]);
+  const drop = () => {
+    const a = ahead.current;
+    if (a && !a.taken) a.controller.abort();
+    ahead.current = null;
+  };
+  const prepare = (edit: VideoEdit, quality: MediaQuality) => {
+    const key = keyOf(edit, quality);
+    if (ahead.current?.key === key) return;
+    drop();
+    if (!worthMaking(edit, quality)) return;
+    const controller = new AbortController();
+    const made: MadeAhead = { key, controller, progress: 0, listeners: new Set(), taken: false, result: Promise.resolve(null) };
+    made.result = compressVideo(video.file, quality, {
+      signal: controller.signal,
+      onProgress: (f) => {
+        made.progress = f;
+        made.listeners.forEach((l) => l(f));
+      },
+      edit: isEdited(edit) ? edit : undefined,
+    }).then((out) => (out ? { blob: out.blob, w: out.width, h: out.height } : null));
+    ahead.current = made;
+  };
+  // Closed without sharing: what was being made ahead is stopped.
+  useEffect(() => drop, []);
 
   const send = (v: EditedVideo) => {
-    if (sentKey) return;
+    if (sent.current) return;
+    sent.current = true;
     const src = video;
     const edited = isEdited(v.edit);
     const mentions = mentionsIn(v.caption, people);
     for (const tag of v.tags) if (!mentions.some((m) => m.id === tag.id) && mentions.length < STATUS_MENTIONS_MAX) mentions.push(tag);
+    // What was made ahead for exactly these edits is taken over; anything else is let go.
+    let early = ahead.current?.key === keyOf(v.edit, v.quality) ? ahead.current : null;
+    if (early) early.taken = true;
+    else drop();
     // Made once; a Retry uploads what was made. An edited clip is always made; one as it was only when that's worth it.
-    let made: { blob: Blob; w: number; h: number } | null | undefined = edited || src.compress || v.quality === "hd" ? undefined : null;
-    const key = uid();
-    setSentKey(key);
+    let made: { blob: Blob; w: number; h: number } | null | undefined = worthMaking(v.edit, v.quality) ? undefined : null;
+    onClose(true);
     shareInBackground(
-      { key, kind: "video", preview: v.poster },
+      { key: uid(), kind: "video", preview: v.poster },
       async (report) => {
         // The first half of the ring while the clip is made, the rest while it goes up.
         const prep = made === undefined ? 0.5 : 0;
         if (made === undefined) {
-          const out = await compressVideo(src.file, v.quality, { signal: new AbortController().signal, onProgress: (p) => report(p * prep), edit: edited ? v.edit : undefined });
-          made = out ? { blob: out.blob, w: out.width, h: out.height } : null;
+          let out: { blob: Blob; w: number; h: number } | null;
+          if (early) {
+            const e = early;
+            early = null;
+            report(e.progress * prep);
+            const follow = (f: number) => report(f * prep);
+            e.listeners.add(follow);
+            out = await e.result;
+            e.listeners.delete(follow);
+          } else {
+            const c = await compressVideo(src.file, v.quality, { signal: new AbortController().signal, onProgress: (p) => report(p * prep), edit: edited ? v.edit : undefined });
+            out = c ? { blob: c.blob, w: c.width, h: c.height } : null;
+          }
+          made = out;
           // Edits this device couldn't make aren't let go of quietly: it says so, and a Retry tries again.
           if (edited && !made) {
             made = undefined;
@@ -1567,13 +1556,7 @@ export function VideoComposer({ video, onClose, onPosted, reshare, caption: star
         if (reshare) meta.reshare = reshare;
         return { ok: true, status: { id: uid(), userId: state.me.id, kind: "video", body: `/media/${id}`, bg: "dusk", createdAt: Date.now(), viewed: true, meta } };
       },
-      (status) => {
-        const went = share(status);
-        if (alive.current) {
-          onClose(true);
-          if (went === "now") onPosted?.(status.id);
-        }
-      },
+      (status) => void share(status),
     );
   };
 
@@ -1587,7 +1570,6 @@ export function VideoComposer({ video, onClose, onPosted, reshare, caption: star
       maxBytes={STATUS_VIDEO_MAX_BYTES}
       people={people}
       shareLabel={t("status.compose.shareVideo")}
-      sharing={sentKey ? <Sharing sentKey={sentKey} onClose={() => onClose(true)} /> : undefined}
       footer={
         <>
           <AudienceChip />
@@ -1595,6 +1577,7 @@ export function VideoComposer({ video, onClose, onPosted, reshare, caption: star
         </>
       }
       onClose={() => onClose()}
+      onPrepare={prepare}
       onShare={send}
     />
   );

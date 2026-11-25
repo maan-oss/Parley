@@ -607,8 +607,8 @@ try {
   if (on("video")) {
   await A.goto(`${BASE}/updates`);
   await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(CLIP);
-  await check("a 50-second clip opens in the composer, within the minute an update may be", A.locator("[data-video-length]").getByText("0:50").waitFor({ timeout: T }));
-  log((await A.getByText(/^This video is /).count()) === 0, "no “too long” warning for 50 seconds");
+  await check("a 50-second clip opens in the video editor, all of it kept, within the minute an update may be", A.locator('[data-trim-length="50"]').waitFor({ timeout: T }));
+  log((await A.getByText(/^Up to 60 seconds/).count()) === 0, "no “up to 60 seconds” note for 50 seconds");
   await A.waitForTimeout(500);
   await shot(A, "22-ada-video-50s-desktop.png");
   await A.getByRole("button", { name: "Share video" }).click();
