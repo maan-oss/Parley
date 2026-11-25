@@ -13,6 +13,8 @@ import { useApp } from "./provider";
 import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER, revealWhenLoaded } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
+import { STATUS_TEXT_INSET, textBox, useFontsTick, useSize } from "./status-composer";
+import { PlacedView } from "./status-place";
 import { describeStatus } from "./status-strip";
 import { ArchiveSetting } from "./status-privacy";
 import { useI18n } from "./i18n";
@@ -398,13 +400,7 @@ function ArchiveViewer({
 // sound with its waveform.
 function ArchivedBody({ update: u }: { update: ArchivedUpdate }) {
   const { t } = useI18n();
-  if (u.kind === "text") {
-    return (
-      <div className="absolute inset-0 flex items-center justify-center px-7 py-24">
-        <StatusWords status={u} className="max-h-full overflow-hidden" />
-      </div>
-    );
-  }
+  if (u.kind === "text") return <ArchivedWords update={u} />;
   if (u.kind === "photo") {
     // eslint-disable-next-line @next/next/no-img-element
     return <img ref={revealWhenLoaded} src={fileUrl(u.file)} alt={u.meta.caption || t("status.tile.photo")} className="absolute inset-0 size-full object-contain" />;
@@ -413,6 +409,36 @@ function ArchivedBody({ update: u }: { update: ArchivedUpdate }) {
     return <video src={fileUrl(u.file)} poster={fileUrl(u.poster)} controls playsInline autoPlay muted loop aria-label={u.meta.caption || t("status.tile.video")} className="absolute inset-0 size-full object-contain" data-archive-video />;
   }
   return <VoicePlayer update={u} />;
+}
+
+// A text update's words as it was seen: fitted and broken as on the card it was made on (status-composer.tsx, textBox), grown
+// with this card, and where it was put when the words were moved, made bigger or turned.
+function ArchivedWords({ update: u }: { update: ArchivedUpdate }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const card = useSize(ref);
+  const fonts = useFontsTick();
+  void fonts;
+  const light = isLightStatus(u.bg);
+  const w = card.w || 360;
+  const box = textBox(360, ((card.h - 224) * 360) / w);
+  const at = u.meta?.words && typeof u.meta.words === "object" ? u.meta.words : undefined;
+  const shadow = !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]";
+  return (
+    <div ref={ref} className="absolute inset-0 overflow-hidden">
+      {card.w > 0 &&
+        (at ? (
+          <PlacedView place={at} cardW={card.w} cardH={card.h}>
+            <div style={{ width: textBox(360).w }}>
+              <StatusWords status={u} box={box} className={cn("w-full", shadow)} />
+            </div>
+          </PlacedView>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center py-24" style={{ paddingInline: STATUS_TEXT_INSET * (w / 360) }}>
+            <StatusWords status={u} box={box} grow={w / 360} className={cn("w-full", shadow)} />
+          </div>
+        ))}
+    </div>
+  );
 }
 
 // A voice update as kept: its waveform filling as it plays, the time left, and a play button.

@@ -11,11 +11,12 @@ import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Avatar, Button, EASE, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useNow } from "./ui";
+import { Avatar, Button, EASE, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useNow, useReduceMotion } from "./ui";
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
 import { FamilyOff, firstName as firstNameOf, useSupervision } from "./family-parts";
+import { MeetSetupSheet } from "./meet-setup";
 
 // Meet people: who might be good to talk with, and the requests between people. Every suggestion says why it is
 // here (the server works the reasons out, so the screen only words them), and nothing is shown that a person has
@@ -76,6 +77,8 @@ function PeopleView() {
   const [suggested, setSuggested] = useState<{ key: string; filterKey: string; cards: PersonCard[] } | { key: string; filterKey: string; failed: true } | null>(null);
   const [lists, setLists] = useState<{ key: number; incoming: PersonCard[]; outgoing: PersonCard[] } | { key: number; failed: true } | null>(null);
   const [sayHi, setSayHi] = useState<PersonCard | null>(null);
+  // Meet people set up right here, in a sheet over the tab (meet-setup.tsx), rather than in Settings.
+  const [setupOpen, setSetupOpen] = useState(false);
   const [blocking, setBlocking] = useState<PersonCard | null>(null);
   const sayHiCard = useHeldCard(sayHi);
   const blockingCard = useHeldCard(blocking);
@@ -219,6 +222,7 @@ function PeopleView() {
   return (
     <>
       <PageTitle title={t("meet.people.title")} />
+      <MeetSetupSheet open={setupOpen} onClose={() => setSetupOpen(false)} />
       <ScrollPage>
         <div className="px-4 md:px-6 split:max-w-[560px]">
           <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
@@ -252,18 +256,7 @@ function PeopleView() {
             <div className={cn("mt-4", COLUMN)}>
               {!hasProfile && (
                 <Reveal>
-                  <Empty
-                    icon={Users}
-                    art="people"
-                    title={t("meet.people.setupTitle")}
-                    text={t("meet.people.intro")}
-                    className="py-6"
-                    action={
-                      <Button variant="metal" onClick={() => router.push("/settings/meet")}>
-                        {t("meet.people.setupButton")}
-                      </Button>
-                    }
-                  />
+                  <MeetHero onSetUp={() => setSetupOpen(true)} />
                 </Reveal>
               )}
             </div>
@@ -290,7 +283,7 @@ function PeopleView() {
                           icon={UserRoundPlus}
                           art="people"
                           title={t("meet.people.emptyTitle")}
-                          action={<Button variant="glass" onClick={() => router.push("/settings/meet")}>{t("meet.people.emptyButton")}</Button>}
+                          action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>}
                         />
                       </div>
                     )
@@ -629,5 +622,55 @@ function BlockSheet({ open, card, onClose, onDone }: { open: boolean; card: Pers
         </SheetActions>
       </div>
     </Sheet>
+  );
+}
+
+// Before Meet people is set up: what it will look like, three cards of the kind it suggests, each with the one reason it
+// gives (nearby, a language, an interest), fanned out over the words that say what it is and the one way to start.
+function MeetHero({ onSetUp }: { onSetUp: () => void }) {
+  const { t, lang } = useI18n();
+  const reduce = useReduceMotion();
+  const other = lang === "en" ? "hi" : "en";
+  const cards: { icon: typeof MapPin; text: string; hue: number; tilt: number }[] = [
+    { icon: MapPin, text: t("meet.reason.nearbyUnder"), hue: 24, tilt: -3.5 },
+    { icon: Languages, text: t("meet.reason.language", { languages: joinNames([nativeName(lang), nativeName(other)], lang) }), hue: 205, tilt: 2.5 },
+    { icon: Heart, text: t("meet.reason.interest", { interests: `${interestEmoji("cricket")} ${interestLabel(t, "cricket")}` }), hue: 145, tilt: -1.5 },
+  ];
+  return (
+    <section className="flex flex-col items-center pt-2 pb-4 text-center">
+      <div aria-hidden className="relative h-[196px] w-full max-w-[330px]">
+        {cards.map((c, i) => (
+          <motion.div
+            key={i}
+            initial={reduce ? false : { opacity: 0, y: 28, scale: 0.92, rotate: 0 }}
+            animate={{ opacity: 1, y: 0, scale: 1, rotate: c.tilt }}
+            transition={reduce ? { duration: 0 } : { ...spring, delay: 0.06 + i * 0.09 }}
+            className="glass absolute inset-x-3 flex items-center gap-3 rounded-[20px] px-3 py-2.5 shadow-[0_16px_36px_-22px_rgb(31_29_26/0.55)]"
+            style={{ top: i * 60, zIndex: i }}
+          >
+            <span className="grid size-10 shrink-0 place-items-center rounded-full" style={{ background: `hsl(${c.hue} 55% 86%)`, color: `hsl(${c.hue} 45% 32%)` }}>
+              <Users size={18} strokeWidth={2} />
+            </span>
+            <span className="min-w-0 flex-1 text-start">
+              <span className="block h-2.5 w-[42%] rounded-full bg-foreground/[0.13]" />
+              <span className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] px-2 py-0.5 text-[12px] font-medium text-foreground/80">
+                <c.icon size={12} strokeWidth={2.2} className="shrink-0" />
+                <span dir="auto" className="truncate">
+                  {c.text}
+                </span>
+              </span>
+            </span>
+            <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
+              <Hand size={15} strokeWidth={2} />
+            </span>
+          </motion.div>
+        ))}
+      </div>
+      <h2 className="mt-5 text-[20px] leading-tight font-semibold tracking-[-0.01em]">{t("meet.people.setupTitle")}</h2>
+      <p className="mt-2 max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.people.intro")}</p>
+      <Button className="mt-5 min-w-[220px]" onClick={onSetUp}>
+        {t("meet.people.setupButton")}
+      </Button>
+    </section>
   );
 }

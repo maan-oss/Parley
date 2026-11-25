@@ -975,6 +975,12 @@ async function serveMedia(request, id, clientId) {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
+  // Files shared to Parley from another app (the manifest's share_target): kept here a moment, and Imported chats opens to
+  // take them in (components/parley/imports.tsx).
+  if (url.origin === self.location.origin && url.pathname === "/share-target" && request.method === "POST") {
+    event.respondWith(takeShare(request));
+    return;
+  }
   if (url.origin !== self.location.origin || request.method !== "GET") return;
   if (url.pathname.startsWith("/media/")) {
     const id = decodeURIComponent(url.pathname.slice("/media/".length));
@@ -1002,6 +1008,24 @@ self.addEventListener("fetch", (event) => {
   // A language's words (public/i18n, named by their contents): kept once fetched, so switching language works offline after.
   if (url.pathname.startsWith("/stickers/") || url.pathname.startsWith("/i18n/")) event.respondWith(publicFile(request));
 });
+
+const SHARE_CACHE = "parley-share";
+async function takeShare(request) {
+  try {
+    const form = await request.formData();
+    const files = form.getAll("files").filter((f) => f && typeof f === "object" && typeof f.name === "string");
+    if (!files.length) return Response.redirect("/imports", 303);
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const cache = await caches.open(SHARE_CACHE);
+    let n = 0;
+    for (const f of files) {
+      await cache.put(`/share-target/${id}/${n++}`, new Response(f, { headers: { "content-type": f.type || "application/octet-stream", "x-name": encodeURIComponent(f.name) } }));
+    }
+    return Response.redirect(`/imports?shared=${id}`, 303);
+  } catch {
+    return Response.redirect("/imports", 303);
+  }
+}
 
 const FACE_CACHE = "parley-face-v1";
 async function faceFile(request) {

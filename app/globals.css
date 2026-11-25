@@ -2248,35 +2248,68 @@ html[data-reduce-motion="true"] [role="alert"] {
   }
 }
 
-/* The Connect tab's hand waves once as the tab opens (components/parley/nav-glyphs.tsx). */
+/* The Connect tab's hand waves once as the tab opens (components/parley/nav-glyphs.tsx): from the wrist, as a hand waves,
+   each swing a little smaller than the last and eased at both ends, so it reads as a hello rather than a shake. The stroke of
+   movement by the fingertips comes on with each swing out and fades as the hand comes back. */
 .connect-hand {
   transform-box: fill-box;
-  transform-origin: 45% 95%;
+  transform-origin: 40% 100%;
 }
 [data-tab-on] .connect-hand {
-  animation: connect-wave 760ms 90ms var(--ease-in-out) both;
+  animation: connect-wave 1150ms 110ms both;
+}
+[data-tab-on] .connect-swish {
+  animation: connect-swish 1150ms 110ms both;
 }
 @keyframes connect-wave {
-  0%,
+  0% {
+    transform: rotate(0deg);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  20% {
+    transform: rotate(17deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  40% {
+    transform: rotate(-7deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  60% {
+    transform: rotate(12deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  79% {
+    transform: rotate(-3deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
   100% {
     transform: rotate(0deg);
   }
-  22% {
-    transform: rotate(14deg);
+}
+@keyframes connect-swish {
+  0% {
+    opacity: 0;
+    transform: translate(-1px, 1px);
   }
-  48% {
-    transform: rotate(-8deg);
+  20%,
+  60% {
+    opacity: 1;
+    transform: translate(0, 0);
   }
-  72% {
-    transform: rotate(6deg);
+  40% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-tab-on] .connect-hand {
+  [data-tab-on] :is(.connect-hand, .connect-swish) {
     animation: none;
   }
 }
-html[data-reduce-motion="true"] [data-tab-on] .connect-hand {
+html[data-reduce-motion="true"] [data-tab-on] :is(.connect-hand, .connect-swish) {
   animation: none;
 }
 

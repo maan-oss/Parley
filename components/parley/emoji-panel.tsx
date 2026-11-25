@@ -163,6 +163,13 @@ export function EmojiPanel({
     setShowing(new Set([tab, next]));
     setOpened((o) => (o.has(next) ? o : new Set(o).add(next)));
   };
+  // The GIF tab's code and its first list are fetched as the panel opens, so the first slide over to it finds them ready.
+  const hasGifs = !!onGif;
+  useEffect(() => {
+    if (!hasGifs) return;
+    const id = window.setTimeout(() => void import("./gif-panel").then((m) => m.prefetchGifs(!!giphy)).catch(() => {}), 250);
+    return () => window.clearTimeout(id);
+  }, [hasGifs, giphy]);
   // Stickers are built a moment after the panel opens, so the first slide over to them doesn't wait on building them.
   const hasStickers = !!onSticker;
   useEffect(() => {

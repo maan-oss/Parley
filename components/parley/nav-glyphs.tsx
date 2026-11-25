@@ -64,7 +64,7 @@ function ConnectArt({ size, stroke, waves }: { size: number | string; stroke: nu
           <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
         </g>
       </g>
-      <path d="M20.3 1.5c1 .5 1.8 1.3 2.2 2.4" />
+      <path className={waves ? "connect-swish" : undefined} d="M20.3 1.5c1 .5 1.8 1.3 2.2 2.4" />
     </svg>
   );
 }

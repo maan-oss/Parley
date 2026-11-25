@@ -68,6 +68,25 @@ function lastOf(messages: StoredMessage[]): Last | null {
   return null;
 }
 
+// The files a share brought (public/sw-core.js, takeShare), as files, taken out of the service worker's keeping.
+async function takeWebShare(id: string): Promise<File[]> {
+  try {
+    const cache = await caches.open("parley-share");
+    const out: File[] = [];
+    for (const req of await cache.keys()) {
+      if (!new URL(req.url).pathname.startsWith(`/share-target/${id}/`)) continue;
+      const res = await cache.match(req);
+      await cache.delete(req);
+      if (!res) continue;
+      const blob = await res.blob();
+      out.push(new File([blob], decodeURIComponent(res.headers.get("x-name") ?? "shared"), { type: blob.type }));
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 export function ImportsScreen() {
   const router = useRouter();
   // On a computer one imported chat opens beside this list (ChatsFrame), and its row stays lit.
@@ -115,6 +134,20 @@ export function ImportsScreen() {
   useEffect(() => {
     if (flow.phase === "done") dropShared();
   }, [flow.phase]);
+  // Files shared to Parley on a phone where it's on the Home Screen (the manifest's share_target, kept by the service worker
+  // under /share-target): a chat comes straight in, a contacts file goes to the contacts panel. Taken once, then forgotten.
+  const [sharedBlob, setSharedBlob] = useState<Blob | null>(null);
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("shared");
+    if (!id || !/^[a-z0-9]{6,32}$/.test(id)) return;
+    window.history.replaceState(window.history.state, "", "/imports");
+    void takeWebShare(id).then((files) => {
+      for (const file of files) {
+        if (/\.vcf$/i.test(file.name) || /vcard/i.test(file.type)) setSharedBlob(file);
+        else void pickRef.current(file);
+      }
+    });
+  }, []);
 
   // The last line of each chat, read after the list is drawn, a chat at a time.
   const [lasts, setLasts] = useState<Record<string, Last | null>>(() => Object.fromEntries(lastLines));
@@ -181,6 +214,8 @@ export function ImportsScreen() {
           <div className="glass rounded-[22px] p-4">
             <ContactsFilePanel
               incoming={sharedContacts}
+              incomingBlob={sharedBlob}
+              onReadBlob={() => setSharedBlob(null)}
               onRead={(id) => {
                 void discardSharedFile(id);
                 setSharedContacts(null);

@@ -21,7 +21,7 @@ import { useI18n, useT } from "./i18n";
 const VCARD_ACCEPT = ".vcf,text/vcard,text/x-vcard";
 
 // `incoming` is a contacts file shared to Parley: it is read as soon as it arrives, then `onRead` lets the screen discard it.
-export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileInfo | null; onRead?: (id: string) => void }) {
+export function ContactsFilePanel({ incoming, onRead, incomingBlob, onReadBlob }: { incoming?: SharedFileInfo | null; onRead?: (id: string) => void; incomingBlob?: Blob | null; onReadBlob?: () => void }) {
   const t = useT();
   const { errorText } = useI18n();
   const { sync, toast } = useApp();
@@ -59,6 +59,13 @@ export function ContactsFilePanel({ incoming, onRead }: { incoming?: SharedFileI
   useEffect(() => {
     if (incoming) readShared(incoming);
   }, [incoming]);
+  // The same for one shared to Parley in a browser (the share list, imports.tsx).
+  const readBlob = useEffectEvent((file: Blob) => {
+    void pick(file).finally(() => onReadBlob?.());
+  });
+  useEffect(() => {
+    if (incomingBlob) readBlob(incomingBlob);
+  }, [incomingBlob]);
 
   const check = async () => {
     const numbers = withNumbers.flatMap((c) => c.phones);

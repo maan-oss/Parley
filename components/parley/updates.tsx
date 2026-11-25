@@ -266,6 +266,11 @@ export function UpdatesScreen() {
     else toast(t("status.compose.unreadable"));
   };
   const draft = useRef<TextStart | undefined>(undefined);
+  // The words being written when Voice was picked, for Text to come back to.
+  const textDraft = useRef<TextStart | undefined>(undefined);
+  useEffect(() => {
+    if (compose === null) textDraft.current = undefined;
+  }, [compose]);
   const choose = async (files: File[]) => {
     const from = draft.current?.body.trim() ? draft.current : undefined;
     draft.current = undefined;
@@ -390,8 +395,9 @@ export function UpdatesScreen() {
     </div>
   );
   // On a computer, with new updates to show, the page is two columns: you and the people already seen down the side, the
-  // new ones taking the room beside them. Otherwise it is one column.
-  const twoUp = recent.length > 0;
+  // new ones taking the room beside them. With nobody's updates yet, the picture that says so takes that room instead of
+  // sitting under your own card with the rest of the window bare. Otherwise it is one column.
+  const twoUp = recent.length > 0 || people.length === 0;
 
   const title = (
     // As wide as the page under it, so the privacy button ends where the cards end, not out at the window's edge.
@@ -559,7 +565,11 @@ export function UpdatesScreen() {
               )}
 
               {/* The action is the My status row above, so the empty picture carries no button of its own. */}
-              {people.length === 0 && <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="pt-6" />}
+              {people.length === 0 && (
+                <div data-flip="empty" className="split:col-start-2 split:row-span-3 split:row-start-1 split:grid split:min-h-[min(70dvh,560px)] split:place-items-center split:rounded-[28px] split:bg-foreground/[0.025]">
+                  <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="pt-6 split:pt-0" />
+                </div>
+              )}
             </FlipList>
           </div>
         )}
@@ -628,7 +638,11 @@ export function UpdatesScreen() {
                 media.open();
               }}
               onLayout={() => layoutPicker.open()}
-              onVoice={(bg) => setCompose({ mode: "voice", bg })}
+              onVoice={(d) => {
+                // What was typed is kept, so coming back to Text from Voice finds it as it was.
+                textDraft.current = d;
+                setCompose({ mode: "voice", bg: d.bg });
+              }}
             />
           )}
           {compose?.mode === "video" && <VideoComposer key={compose.video.src} video={compose.video} reshare={compose.reshare} caption={compose.from?.body} onClose={(sent) => closeMedia(compose.from, sent)} onPickAnother={() => media.open()} onPosted={posted} />}
@@ -639,7 +653,7 @@ export function UpdatesScreen() {
               take={compose.take}
               reshare={compose.reshare}
               onClose={() => setCompose(null)}
-              modes={compose.reshare ? undefined : { onText: () => setCompose({ mode: "text" }), onPhoto: () => media.open(), onCollage: () => layoutPicker.open() }}
+              modes={compose.reshare ? undefined : { onText: () => setCompose({ mode: "text", start: textDraft.current }), onPhoto: () => media.open(), onCollage: () => layoutPicker.open() }}
             />
           )}
           {compose?.mode === "collage" && (

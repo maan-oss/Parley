@@ -599,17 +599,14 @@ export function ModeBar({ mode, light, onText, onPhoto, onVoice, onCollage }: { 
               if (!on) run?.();
             }}
             className={cn(
-              "h-8 rounded-full px-3.5 text-[13px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
-              on
-                ? light
-                  ? "bg-[#1d1b18] text-white"
-                  : "bg-white text-[#1d1b18]"
-                : light
-                  ? "text-[#1d1b18]/60 hover:text-[#1d1b18]"
-                  : "text-white/70 hover:text-white",
+              "relative h-8 rounded-full px-3.5 text-[13px] font-semibold transition-[color,scale] duration-200 active:scale-[0.96]",
+              on ? (light ? "text-white" : "text-[#1d1b18]") : light ? "text-[#1d1b18]/60 hover:text-[#1d1b18]" : "text-white/70 hover:text-white",
             )}
           >
-            {label}
+            {/* One light for the four, shared by every composer's bar, so going from Text to Voice it glides along the row
+                as the one composer gives way to the other. */}
+            {on && <motion.span layoutId="status-mode-light" aria-hidden className={cn("absolute inset-0 rounded-full", light ? "bg-[#1d1b18]" : "bg-white")} transition={spring} />}
+            <span className="relative">{label}</span>
           </button>
         );
       })}
@@ -722,7 +719,7 @@ const withoutKey = ({ key, ...d }: Decor): StatusDecor => (void key, d);
 // The music's record starts near the top, over the words' space but clear of the bar.
 const MUSIC_PLACE: StatusPlace = { x: 0.5, dy: -0.6 };
 
-export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (bg: string) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
+export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, start }: { onClose: () => void; onMedia: (draft: TextStart) => void; onLayout: () => void; onVoice: (draft: TextStart) => void; onPosted?: (id: Id) => void; start?: TextStart }) {
   const { state, uid } = useApp();
   const share = useShareStatus();
   const later = useShareChoice().choice.at !== null;
@@ -1281,7 +1278,7 @@ export function TextComposer({ onClose, onMedia, onLayout, onVoice, onPosted, st
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
         </div>
-        <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice(bg)} onCollage={onLayout} />
+        <ModeBar mode="text" light={light} onPhoto={() => onMedia({ body, bg, font: face, reshare: start?.reshare })} onVoice={() => onVoice({ body, bg, font: face, reshare: start?.reshare, preview: card && !card.off && card.preview ? card.preview : undefined })} onCollage={onLayout} />
       </motion.div>
 
       <StickerTray open={trayOpen} onClose={() => setTrayOpen(false)} bg={bg} me={state.me} onPick={fromTray} mentionOff={mentionOff} />

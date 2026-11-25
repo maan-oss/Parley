@@ -66,6 +66,32 @@ async function askGifs(query: GifQuery): Promise<Answer> {
   }
 }
 
+// Fetched ahead, as the emoji panel opens (emoji-panel.tsx): the list the GIF tab will open on, and the first tiles' pictures,
+// so the first visit to the tab finds them there rather than an empty area filling in.
+let prefetching = false;
+export function prefetchGifs(giphy: boolean) {
+  if (!giphy || prefetching) return;
+  const view = memory.q ? null : (memory.view ?? "trending");
+  if (view !== "trending" && view !== "categories") return;
+  if (fetched.has(view)) return;
+  prefetching = true;
+  void askGifs(view === "categories" ? { list: "categories" } : { list: "trending" })
+    .then((answer) => {
+      if (answer === "error" || fetched.has(view)) return;
+      const value = "categories" in answer ? answer : { pages: [answer] };
+      fetched.set(view, value);
+      const first = "categories" in answer ? answer.categories.flatMap((c) => (c.gif ? [c.gif] : [])) : answer.gifs;
+      for (const g of first.slice(0, 12)) {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = g.preview;
+      }
+    })
+    .finally(() => {
+      prefetching = false;
+    });
+}
+
 function useShelf(): GifShelf {
   return useSyncExternalStore(subscribeGifs, gifsSnapshot, serverGifs);
 }
