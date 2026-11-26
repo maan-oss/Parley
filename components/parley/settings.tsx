@@ -695,7 +695,7 @@ function UsernameForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
   const [shake, setShake] = useState(0);
-  const field = useShake<HTMLLabelElement>(shake, "small");
+  const field = useShake<HTMLLabelElement>(shake, "small", !!error);
 
   useEffect(() => {
     let alive = true;

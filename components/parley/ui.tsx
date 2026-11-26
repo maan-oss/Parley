@@ -1100,16 +1100,20 @@ function framesOf(kind: ShakeKind, dpr: number): Keyframe[] {
   return frames;
 }
 
-export function useShake<T extends HTMLElement>(trigger: number | undefined, kind: ShakeKind = "field") {
+// `wrong` is whether the field shows a problem now. A field that comes back on screen (a step gone back to, then forward
+// again) with nothing wrong doesn't replay its last refusal; one that comes back because it was refused shakes.
+export function useShake<T extends HTMLElement>(trigger: number | undefined, kind: ShakeKind = "field", wrong = true) {
   const ref = useRef<T>(null);
   const reduce = useReduceMotion();
+  const [shown] = useState(() => ({ trigger, wrong }));
   useEffect(() => {
     const el = ref.current;
     if (!trigger || reduce || !el) return;
+    if (trigger === shown.trigger && !shown.wrong) return;
     // The browser's own animation (on the compositor), so the first screen doesn't carry the animation engine for one shake.
     const run = el.animate(framesOf(kind, window.devicePixelRatio || 1), { duration: SHAKES[kind].ms, easing: "linear" });
     return () => run.cancel();
-  }, [trigger, reduce, kind]);
+  }, [trigger, reduce, kind, shown]);
   return ref;
 }
 

@@ -1142,7 +1142,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
   const { lang } = useI18n();
   const pickerButton = useRef<HTMLButtonElement>(null);
   const [picking, setPicking] = useState(false);
-  const shaker = useShake<HTMLDivElement>(shake);
+  const shaker = useShake<HTMLDivElement>(shake, "field", !!error);
   // The browser's own form of the language where it has one, so English in Australia or India is day first and in the US
   // month first.
   const locale = useMemo(() => (typeof navigator === "undefined" ? lang : (navigator.languages ?? []).find((l) => l.split("-")[0].toLowerCase() === lang.split("-")[0].toLowerCase()) ?? lang), [lang]);
@@ -1360,7 +1360,7 @@ function TextField({
   // Keeps the label lifted when the field shows something of its own (a date's blank segments), even while it's empty.
   lifted?: boolean;
 }) {
-  const shaker = useShake<HTMLDivElement>(shake);
+  const shaker = useShake<HTMLDivElement>(shake, "field", !!error);
   const value = String(input.value ?? "");
   const counted = limit !== undefined && nearLimit(value.length, limit);
   const note = error ? `${id}-error` : hint ? `${id}-hint` : undefined;

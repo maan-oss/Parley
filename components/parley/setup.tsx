@@ -427,8 +427,8 @@ function TextField({ id, label, value, onChange, onEnter, max, invalid, describe
 function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: { focus: boolean; greet: string | null; name: string; nameMissing: boolean; tries: number; onName: (v: string) => void; onEnter: () => void }) {
   const { state, act, toast } = useApp();
   const t = useT();
-  const field = useShake<HTMLDivElement>(tries);
   const showError = nameMissing && tries > 0;
+  const field = useShake<HTMLDivElement>(tries, "field", showError);
   return (
     <>
       {/* A first run has just been asked the name: this screen greets by it and asks for the photo. A replay asks the name. */}
