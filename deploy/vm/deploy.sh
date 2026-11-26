@@ -48,7 +48,7 @@ sudo rsync -a --exclude node_modules --exclude '.next*' /opt/parley-src/ /opt/pa
 sudo chown -R parley:parley /opt/parley-next
 # Settings marked Build in the README (NEXT_PUBLIC_*, the Google Maps key) are read from the server's settings file here,
 # since they are written into the build.
-sudo -u parley bash -c 'set -a; . <(grep -E "^NEXT_PUBLIC_[A-Z0-9_]+=" /etc/parley/parley.env || true); set +a; cd /opt/parley-next && PIP_BREAK_SYSTEM_PACKAGES=1 npm ci --include=dev && NODE_ENV=production npm run build && npm prune --omit=dev'
+sudo -u parley bash -c 'set -a; . <(grep -E "^NEXT_PUBLIC_[A-Z0-9_]+=" /etc/parley/parley.env || true); set +a; cd /opt/parley-next && PIP_BREAK_SYSTEM_PACKAGES=1 npm ci --include=dev && NODE_OPTIONS=--max-old-space-size=3072 NODE_ENV=production npm run build && npm prune --omit=dev'
 
 echo "== Keep the last builds' scripts, styles and language files for pages still open on them"
 # A tab open across the deploy still runs the last build and loads its files as it goes; without them it fails to draw
