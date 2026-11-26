@@ -29,7 +29,7 @@ ClientAliveCountMax 2
 LogLevel VERBOSE
 Banner /etc/issue.net
 C
-printf 'Authorised access only. Activity on this server is logged and monitored.\n' | tee /etc/issue /etc/issue.net >/dev/null
+printf 'Authorised access only. This is a private system: activity is logged and monitored, and misuse is reported to law enforcement.\n' | tee /etc/issue /etc/issue.net >/dev/null
 sshd -t && systemctl reload ssh
 
 echo "== Mail: this machine only, no software name, no address probing"
@@ -44,19 +44,15 @@ cat > /etc/security/limits.d/90-parley-nocore.conf <<'C'
 C
 install -d /etc/systemd/coredump.conf.d
 printf '[Coredump]\nStorage=none\nProcessSizeMax=0\n' > /etc/systemd/coredump.conf.d/parley.conf
-cat > /etc/modprobe.d/parley-hardening.conf <<'C'
-# Not used by Parley (WebRTC's SCTP runs inside the app, not the kernel's).
-install dccp /bin/false
-install sctp /bin/false
-install rds /bin/false
-install tipc /bin/false
-install usb-storage /bin/false
-install cramfs /bin/false
-install freevxfs /bin/false
-install hfs /bin/false
-install hfsplus /bin/false
-install udf /bin/false
-C
+# Not used by Parley (WebRTC's SCTP runs inside the app, not the kernel's). Each is both blacklisted and stopped from
+# loading at all.
+{
+  echo "# Not used by Parley. Written by deploy/ops/30-harden.sh."
+  for m in dccp sctp rds tipc usb-storage cramfs freevxfs hfs hfsplus udf; do
+    echo "blacklist $m"
+    echo "install $m /bin/false"
+  done
+} > /etc/modprobe.d/parley-hardening.conf
 cat > /etc/sysctl.d/99-parley-hardening-extra.conf <<'C'
 dev.tty.ldisc_autoload = 0
 net.ipv4.conf.default.log_martians = 1
@@ -93,7 +89,7 @@ systemctl enable --now auditd >/dev/null 2>&1 || true
 echo "== rkhunter: the known-good differences on this server"
 cat > /etc/rkhunter.conf.local <<'C'
 ALLOW_SSH_ROOT_USER=prohibit-password
-ALLOW_SSH_PROT_V1=0
+ALLOW_SSH_PROT_V1=2
 ALLOWDEVFILE=/dev/shm/PostgreSQL.*
 ALLOWHIDDENFILE=/etc/.resolv.conf.systemd-resolved.bak
 ALLOWHIDDENFILE=/etc/.updated
