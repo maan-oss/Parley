@@ -66,6 +66,8 @@ echo "== Swap in the new build and restart"
 sudo rm -rf /opt/parley-old
 if [ -d /opt/parley ]; then sudo mv /opt/parley /opt/parley-old; fi
 sudo mv /opt/parley-next /opt/parley
+# The sandbox (parley.service) lets Parley write only here and in its data and build cache.
+sudo install -d -o parley -g parley -m 0750 /opt/parley/.parley-cache
 sudo systemctl restart parley
 sudo rm -rf /opt/parley-old
 sudo systemctl reload caddy

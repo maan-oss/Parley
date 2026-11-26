@@ -20,6 +20,27 @@ LimitNOFILE=65536
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectHome=true
+# A sandbox: the system is read-only to Parley except its own data, its cache and the build cache; it can't gain
+# privileges, load kernel modules, change the clock or the kernel's settings, and it can only open network sockets.
+# (The call media workers were checked under these settings.)
+ProtectSystem=strict
+ReadWritePaths=/var/lib/parley /opt/parley/.next /opt/parley/.parley-cache
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0027
 
 [Install]
 WantedBy=multi-user.target

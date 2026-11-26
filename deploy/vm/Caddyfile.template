@@ -19,6 +19,12 @@
 	# Browsers that have been here once never go to Parley over plain http again, so nobody on the network can strip the
 	# https off a later visit. A year; not for other names under the domain, and not on the browsers' preload list.
 	header Strict-Transport-Security "max-age=31536000"
+	# Say nothing about the software behind the site, and stop browsers guessing a file's type.
+	header {
+		-Server
+		-X-Powered-By
+		X-Content-Type-Options "nosniff"
+	}
 
 	# The live event stream: each event goes out the moment it is written, so it is never buffered or compressed.
 	handle /api/events* {
