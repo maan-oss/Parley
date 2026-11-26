@@ -60,6 +60,12 @@ kernel.core_uses_pid = 1
 C
 sysctl --system >/dev/null
 
+echo "== DNS: only name servers this machine can reach"
+# The server has no IPv6 address, so the provider's IPv6 name servers in a fixed resolv.conf only time out.
+if [ -f /etc/resolv.conf ] && [ ! -L /etc/resolv.conf ] && ! ip -6 addr show scope global | grep -q inet6; then
+  sed -i '/^nameserver .*:/d' /etc/resolv.conf
+fi
+
 echo "== Logins: stricter defaults (passwords aren't used to sign in here, but if one ever is)"
 sed -i -E 's/^UMASK\s+.*/UMASK\t\t027/; s/^PASS_MAX_DAYS\s+.*/PASS_MAX_DAYS\t365/; s/^PASS_MIN_DAYS\s+.*/PASS_MIN_DAYS\t1/' /etc/login.defs
 grep -q '^SHA_CRYPT_MIN_ROUNDS' /etc/login.defs || printf 'SHA_CRYPT_MIN_ROUNDS 65536\nSHA_CRYPT_MAX_ROUNDS 131072\n' >> /etc/login.defs
