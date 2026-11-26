@@ -474,7 +474,24 @@ export function FloatField({ id, label, value, onChange, className, inputClassNa
           {...(rest as ComponentProps<"textarea">)}
         />
       ) : (
-        <input id={id} ref={inputRef} value={value} disabled={disabled} aria-invalid={invalid || undefined} onChange={(e) => onChange(e.target.value)} className={cn(field, "h-full")} {...rest} />
+        <input
+          id={id}
+          ref={inputRef}
+          value={value}
+          disabled={disabled}
+          aria-invalid={invalid || undefined}
+          onChange={(e) => onChange(e.target.value)}
+          className={cn(field, "h-full")}
+          {...rest}
+          onAnimationStart={(e) => {
+            // Filled in by the browser (a saved username, a name): what it put in is taken as if typed, so the form has it.
+            // A password filled as the page opens isn't shown to the page until the page is pressed; its name still goes up
+            // (globals.css), and sending reads the field itself.
+            const el = e.currentTarget;
+            if (e.animationName === "notched-autofill" && el.value && el.value !== value) onChange(el.value);
+            rest.onAnimationStart?.(e);
+          }}
+        />
       )}
       {trailing}
       <fieldset aria-hidden>

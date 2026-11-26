@@ -490,11 +490,32 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     }
   };
 
+  // What the browser filled in by itself (a saved username and password) is in the fields but may not have reached the form's
+  // own state: a password filled as the page opens isn't even shown to the page until it's pressed. Sending reads the fields
+  // on this screen themselves, so it goes with what they show.
+  const filled = (): Record<FieldName, string> => {
+    const now = { ...values };
+    const take: [FieldName, (v: string) => void, (v: string) => string][] = [
+      ["name", setName, (v) => v],
+      ["handle", setHandle, (v) => v.toLowerCase()],
+      ["password", setPassword, (v) => v],
+    ];
+    for (const [f, set, clean] of take) {
+      const el = formRef.current?.querySelector<HTMLInputElement>(`#auth-${f}`);
+      const v = el?.value ? clean(el.value) : "";
+      if (v && v !== now[f]) {
+        now[f] = v;
+        set(v);
+      }
+    }
+    return now;
+  };
+
   // Every check at once, when the form is sent. The first field with a problem takes focus, and each one shakes.
-  const check = (): boolean => {
+  const check = (vals: Record<FieldName, string>): boolean => {
     const found: Partial<Record<FieldName, Problem>> = {};
     for (const f of FIELD_ORDER) {
-      const p = problemOf(f, values[f]);
+      const p = problemOf(f, vals[f]);
       if (p) found[f] = p;
     }
     setProblems(found);
@@ -527,9 +548,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    const vals = filled();
     // Creating an account, before its last screen: this screen's answer is checked, and the next one asked.
     if (asked && step < STEPS.length - 1) {
-      const problem: Problem | undefined = problemOf(asked, values[asked]) ?? (asked === "handle" && handleTakenNow ? { failure: failure("auth.handleTaken") } : undefined);
+      const problem: Problem | undefined = problemOf(asked, vals[asked]) ?? (asked === "handle" && handleTakenNow ? { failure: failure("auth.handleTaken") } : undefined);
       if (problem) {
         setProblems({ [asked]: problem });
         bump([asked]);
@@ -541,7 +563,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       setStep(step + 1);
       return;
     }
-    if (!check()) return;
+    if (!check(vals)) return;
     setBusy(true);
     // Adding an account: the server makes the new one active the moment it answers, so this page holds from before it asks
     // (lib/account-space.ts, holdForAdding) and lets go only if nobody was signed in.
@@ -552,7 +574,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     };
     try {
       if (mode === "in") {
-        const inInput = { handle, password, code: needsCode ? code : undefined, language: chosen, botToken: botToken.current };
+        const inInput = { handle: vals.handle, password: vals.password, code: needsCode ? code : undefined, language: chosen, botToken: botToken.current };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signIn>>>("in", inInput) : await signIn(inInput);
         if (!res.ok) return turnedDown(res);
         if (res.needsCode) {
@@ -563,13 +585,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return done();
       }
       if (mode === "up") {
-        const upInput = { name, handle, password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current, sim: simPick ?? undefined };
+        const upInput = { name: vals.name, handle: vals.handle, password: vals.password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current, sim: simPick ?? undefined };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
         return setRecoveryCode(res.recoveryCode);
       }
-      const recoverInput = { handle, recoveryCode: recovery, password, language: chosen, botToken: botToken.current };
+      const recoverInput = { handle: vals.handle, recoveryCode: recovery, password: vals.password, language: chosen, botToken: botToken.current };
       const res = adding ? await askAdding<Awaited<ReturnType<typeof recoverAccount>>>("recover", recoverInput) : await recoverAccount(recoverInput);
       if (!res.ok) return turnedDown(res);
       return setRecoveryCode(res.recoveryCode);
@@ -763,6 +785,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         key={asked ? `step-${asked}` : `form-${mode}`}
         onSubmit={onSubmit}
         onMouseDown={keepFieldFocus}
+        // The first press or key on the page lets the page read a password the browser filled as it opened: the form takes it
+        // then, before anything is drawn again (a field drawn with the form's own empty value would clear what was filled).
+        onPointerDownCapture={() => window.setTimeout(filled, 0)}
+        onKeyDownCapture={() => window.setTimeout(filled, 0)}
         noValidate
         data-step-in={moved ? "" : undefined}
         className={cn(
@@ -836,6 +862,11 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
         </AnimatePresence>
+        {asked === "password" && (
+          // The username chosen on the screen before, for the browser's password manager: it saves the new password under the
+          // username (not under the name, the only other thing it was given). Out of sight, and out of the tab order.
+          <input type="text" name="username" autoComplete="username" value={handle} readOnly tabIndex={-1} aria-hidden className="sr-only" />
+        )}
         {(!asked || asked === "password") && (
         <TextField
           id="auth-password"

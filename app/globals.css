@@ -1036,6 +1036,30 @@ html[data-contrast="high"].dark {
 .notched[data-invalid="true"]:focus-within > label,
 .notched[data-invalid="true"][data-filled="true"] > label { color: var(--destructive); }
 .notched[data-disabled] { opacity: 0.6; }
+/* Filled in by the browser (a saved username and password, a name, a birthday): the name goes up on the line and the gap
+   opens, as if it had been typed, even before the page can read what was filled; and the browser's own tint (pale blue or
+   yellow, with its own dark text) doesn't paint over the field: its background change is put off for good, and the words
+   keep the field's colour. The empty animation is how the field hears that it was filled (FloatField, ui.tsx). Each
+   browser's form is its own rule, since one it doesn't know would drop the whole rule. */
+@keyframes notched-autofill { from { opacity: 1; } to { opacity: 1; } }
+.notched input:-webkit-autofill {
+  animation: notched-autofill 1ms;
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  /* No painted box: the field shows what's behind it (a card, the page), as it does when typed in. */
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  transition: background-color 600000s step-end, color 600000s step-end;
+}
+.notched input:autofill { filter: none; }
+.notched:has(input:-webkit-autofill) > label { top: 0; transform: translateY(-50%) scale(0.75); max-width: calc((100% - 32px) / 0.75); }
+.notched:has(input:-webkit-autofill) > fieldset > legend { width: auto; max-width: calc(100% - 8px); }
+.notched:has(input:autofill) > label { top: 0; transform: translateY(-50%) scale(0.75); max-width: calc((100% - 32px) / 0.75); }
+.notched:has(input:autofill) > fieldset > legend { width: auto; max-width: calc(100% - 8px); }
+.notched:has(input:-webkit-autofill) > [data-date-parts] { opacity: 1; }
+/* The browser's own eye in a password field (Edge) next to the field's own: only the field's own is kept. */
+.notched input::-ms-reveal,
+.notched input::-ms-clear { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .notched { --notch-dur: 1ms; }
 }
