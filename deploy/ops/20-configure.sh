@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 install -d -m 0750 /etc/parley-ops
-[ -s /etc/parley-ops/ntfy.topic ] || install -m 0640 ntfy.topic /etc/parley-ops/ntfy.topic
+# The phone alerts topic (ntfy): a long random name, the only thing needed to subscribe, so it is made here, never kept in git.
+[ -s /etc/parley-ops/ntfy.topic ] || echo "parley-$(openssl rand -hex 9)" > /etc/parley-ops/ntfy.topic
 chmod 0644 /etc/parley-ops/ntfy.topic; chmod 0755 /etc/parley-ops
 [ -s /etc/parley-ops/sync.token ] || { openssl rand -hex 32 > /etc/parley-ops/sync.token; chmod 0600 /etc/parley-ops/sync.token; }
 install -d -m 0755 /usr/local/lib/parley-ops
