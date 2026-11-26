@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Makes, on the server, the keys Parley keeps for good, once each: the archive key (it seals old messages), the
+# key-directory key (browsers remember it), and the web push pair. Each is written into /etc/parley/parley.env only if
+# it isn't there yet, and none is printed: copy /etc/parley/parley.env to your password manager. Run as root:
+#   sudo bash deploy/vm/keys.sh
+set -euo pipefail
+ENV=/etc/parley/parley.env
+[ -f "$ENV" ] || { echo "no $ENV yet: run deploy.sh first"; exit 1; }
+has() { grep -qE "^$1=.+" "$ENV"; }
+put() { sed -i "/^#\? *$1=/d" "$ENV"; printf '%s=%s\n' "$1" "$2" >> "$ENV"; }
+cd /opt/parley
+if ! has PARLEY_ARCHIVE_KEY; then put PARLEY_ARCHIVE_KEY "$(openssl rand -hex 32)"; echo "made the archive key"; fi
+if ! has PARLEY_KT_SIGNING_KEY; then
+  put PARLEY_KT_SIGNING_KEY "$(node -e "console.log(require('crypto').generateKeyPairSync('ed25519').privateKey.export({type:'pkcs8',format:'der'}).toString('base64'))")"
+  echo "made the key-directory key"
+fi
+if ! has PARLEY_VAPID_PRIVATE; then
+  pair="$(node -e "const w=require('web-push');const k=w.generateVAPIDKeys();console.log(k.publicKey+' '+k.privateKey)")"
+  put PARLEY_VAPID_PUBLIC "${pair%% *}"
+  put PARLEY_VAPID_PRIVATE "${pair##* }"
+  echo "made the web push pair"
+fi
+chown root:parley "$ENV"
+chmod 0640 "$ENV"
