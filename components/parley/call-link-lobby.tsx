@@ -2,7 +2,7 @@
 
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarClock, CalendarDays, Download, Link2Off, Lock, LockKeyhole, Phone } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -10,13 +10,13 @@ import { sameDay } from "@/lib/format";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import type { Translate } from "@/lib/i18n";
 import type { Failure } from "@/lib/i18n/errors";
-import { botCheckSiteKey, joinAsGuest, openCallLink, peekCallLink } from "@/app/actions";
+import { joinAsGuest, openCallLink, peekCallLink } from "@/app/actions";
 import type { CallLinkPreview, LinkPerson } from "@/lib/server/calls";
 import { callBackdrop } from "./call-screen";
 import { linkUrl, rememberLink } from "./call-link-store";
 import { useI18n } from "./i18n";
 import { Avatar, Button, Empty, spring, useNow } from "./ui";
-import { loadTurnstile, turnstileApi } from "./auth-screen";
+import { useBotCheck } from "./bot-check";
 
 
 const first = (name: string) => name.split(" ")[0];
@@ -74,50 +74,6 @@ function LobbySchedule({ startsAt, now, media, creator, mine, url }: { startsAt:
 // Where a guest's browser keeps the link they came in through, so "Rejoin" can bring them back to it after they leave.
 export const GUEST_LINK_KEY = "parley:guest-link";
 
-// The bot check (Cloudflare Turnstile) for joining as a guest, when the server has it on: the same as signing up.
-function useBotCheck(on: boolean) {
-  // The element the check is drawn into, set by its ref callback.
-  const [box, setBox] = useState<HTMLDivElement | null>(null);
-  const token = useRef<string | undefined>(undefined);
-  const widget = useRef<string | undefined>(undefined);
-  const [siteKey, setSiteKey] = useState<string | null>(null);
-  useEffect(() => {
-    if (!on) return;
-    let live = true;
-    botCheckSiteKey().then((key) => { if (live) setSiteKey(key); }).catch(() => {});
-    return () => { live = false; };
-  }, [on]);
-  useEffect(() => {
-    if (!siteKey || !box) return;
-    let cancelled = false;
-    const draw = () => {
-      const api = turnstileApi();
-      if (cancelled || !api || widget.current) return;
-      widget.current = api.render(box, {
-        sitekey: siteKey,
-        callback: (value: string) => { token.current = value; },
-        "expired-callback": () => { token.current = undefined; },
-        "error-callback": () => { token.current = undefined; },
-      });
-    };
-    if (turnstileApi()) draw();
-    else void loadTurnstile().then(draw);
-    return () => {
-      cancelled = true;
-      const api = turnstileApi();
-      if (api && widget.current) api.remove(widget.current);
-      widget.current = undefined;
-      token.current = undefined;
-    };
-  }, [siteKey, box]);
-  const reset = () => {
-    token.current = undefined;
-    const api = turnstileApi();
-    if (api && widget.current) api.reset(widget.current);
-  };
-  return { setBox, shown: !!siteKey, token: () => token.current, reset };
-}
-
 // The page behind a call link: whose call it is, who's in it now, and a button to join. Someone signed out joins as a
 // guest, as WhatsApp's guest calls let anyone: they type a name and ask to join, and the link's maker lets them in. They
 // can sign in instead (and come back here).
@@ -131,7 +87,8 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
   const now = useNow(30_000);
   const guest = view.state === "open" && view.guest === true;
   const [name, setName] = useState("");
-  const { setBox: setBotBox, shown: botShown, token: botToken, reset: botReset } = useBotCheck(guest);
+  // The bot check for joining as a guest, when the server has it on: the same as signing up (bot-check.ts).
+  const { on: botOn, asking: botAsking, setBox: setBotBox, token: botToken, reset: resetBot } = useBotCheck(guest);
 
   // Who's in the call is kept fresh while the page is open.
   useEffect(() => {
@@ -165,11 +122,11 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
     setBusy(true);
     setError(null);
     if (guest) {
-      const res = await joinAsGuest(token, name, botToken());
+      const res = await joinAsGuest(token, name, await botToken());
       if (!res.ok) {
         setBusy(false);
         setError(res);
-        botReset();
+        resetBot();
         return;
       }
       try {
@@ -280,7 +237,7 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
                 <Lock size={13} strokeWidth={2.4} className="mt-[3px] shrink-0" aria-hidden />
                 {t("calls.guest.note")}
               </p>
-              {botShown && <div ref={setBotBox} className="mt-3 flex justify-center" />}
+              {botOn && <div ref={setBotBox} className={botAsking ? "mt-3" : undefined} />}
             </form>
           )}
 

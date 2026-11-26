@@ -4,7 +4,7 @@ import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound } from "lucide-react";
-import { recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions, botCheckSiteKey } from "@/app/actions";
+import { recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
 import { DatePicker, isoOf } from "./date-picker";
@@ -15,6 +15,7 @@ import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
 import { InsecureBar } from "./insecure-bar";
+import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
 import { useI18n } from "./i18n";
@@ -28,31 +29,6 @@ import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/
 // number; the server settles the binding from the stored number.
 function isIndianTyped(typed: string): boolean {
   return /^(91|0)?[6-9]\d{9}$/.test(typed.replace(/\D/g, ""));
-}
-
-// The bot check (Cloudflare Turnstile) is shown only when the server has it set up (botCheckSiteKey). Each token works
-// once, so the check is reset after every refused try.
-const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-type TurnstileApi = {
-  render: (el: HTMLElement, options: Record<string, unknown>) => string;
-  reset: (widgetId: string) => void;
-  remove: (widgetId: string) => void;
-};
-export function turnstileApi(): TurnstileApi | undefined {
-  return (window as unknown as { turnstile?: TurnstileApi }).turnstile;
-}
-export function loadTurnstile(): Promise<void> {
-  return new Promise((resolve) => {
-    if (turnstileApi()) return resolve();
-    const existing = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
-    const script = existing ?? document.createElement("script");
-    if (!existing) {
-      script.src = TURNSTILE_SRC;
-      script.async = true;
-      document.head.appendChild(script);
-    }
-    script.addEventListener("load", () => resolve(), { once: true });
-  });
 }
 
 type Mode = "in" | "up" | "recover" | "link";
@@ -201,46 +177,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
     const id = window.setTimeout(() => document.getElementById(`auth-${asked}`)?.focus({ preventScroll: true }), 40);
     return () => window.clearTimeout(id);
   }, [asked]);
-  // The bot check's site key, once the server says it is on, and the token it gives for the next try.
-  const [botKey, setBotKey] = useState<string | null>(null);
-  const botBox = useRef<HTMLDivElement>(null);
-  const botToken = useRef<string | undefined>(undefined);
-  const botWidget = useRef<string | undefined>(undefined);
-  useEffect(() => {
-    let live = true;
-    botCheckSiteKey().then((key) => { if (live) setBotKey(key); }).catch(() => {});
-    return () => { live = false; };
-  }, []);
-  // Drawn into the form whenever the form is shown, and taken down when it goes, so it can be drawn again.
-  useEffect(() => {
-    if (!botKey || !botBox.current) return;
-    let cancelled = false;
-    const draw = () => {
-      const api = turnstileApi();
-      if (cancelled || !api || !botBox.current || botWidget.current) return;
-      botWidget.current = api.render(botBox.current, {
-        sitekey: botKey,
-        callback: (token: string) => { botToken.current = token; },
-        "expired-callback": () => { botToken.current = undefined; },
-        "error-callback": () => { botToken.current = undefined; },
-      });
-    };
-    if (turnstileApi()) draw();
-    else void loadTurnstile().then(draw);
-    return () => {
-      cancelled = true;
-      const api = turnstileApi();
-      if (api && botWidget.current) api.remove(botWidget.current);
-      botWidget.current = undefined;
-      botToken.current = undefined;
-    };
-  }, [botKey, mode]);
-  // A token works once: after a refused try, the check is cleared and drawn again for the next.
-  const resetBot = () => {
-    botToken.current = undefined;
-    const api = turnstileApi();
-    if (api && botWidget.current) api.reset(botWidget.current);
-  };
+  // The bot check, when the server has it on (bot-check.ts). Nobody sees it unless Cloudflare asks them to tick it.
+  const { on: botOn, asking: botAsking, setBox: setBotBox, token: botToken, reset: resetBot } = useBotCheck();
   // Problems by field; `form` is one that belongs to no single field (the network, too many attempts).
   const [problems, setProblems] = useState<Partial<Record<FieldName | "form", Problem>>>({});
   // Counts how often each field was refused on sending, so the field shakes each time, not only the first.
@@ -573,8 +511,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       refuse(res);
     };
     try {
+      // A check still running is waited for, behind the button's spinner.
+      const proof = await botToken();
       if (mode === "in") {
-        const inInput = { handle: vals.handle, password: vals.password, code: needsCode ? code : undefined, language: chosen, botToken: botToken.current };
+        const inInput = { handle: vals.handle, password: vals.password, code: needsCode ? code : undefined, language: chosen, botToken: proof };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signIn>>>("in", inInput) : await signIn(inInput);
         if (!res.ok) return turnedDown(res);
         if (res.needsCode) {
@@ -585,13 +525,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         return done();
       }
       if (mode === "up") {
-        const upInput = { name: vals.name, handle: vals.handle, password: vals.password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: botToken.current, sim: simPick ?? undefined };
+        const upInput = { name: vals.name, handle: vals.handle, password: vals.password, phone, birthDate, region: browserRegion() ?? undefined, language: lang, botToken: proof, sim: simPick ?? undefined };
         const res = adding ? await askAdding<Awaited<ReturnType<typeof signUp>>>("up", upInput) : await signUp(upInput);
         if (!res.ok) return turnedDown(res);
         setCreated(true);
         return setRecoveryCode(res.recoveryCode);
       }
-      const recoverInput = { handle: vals.handle, recoveryCode: recovery, password: vals.password, language: chosen, botToken: botToken.current };
+      const recoverInput = { handle: vals.handle, recoveryCode: recovery, password: vals.password, language: chosen, botToken: proof };
       const res = adding ? await askAdding<Awaited<ReturnType<typeof recoverAccount>>>("recover", recoverInput) : await recoverAccount(recoverInput);
       if (!res.ok) return turnedDown(res);
       return setRecoveryCode(res.recoveryCode);
@@ -979,7 +919,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
 
         {/* A create-account screen's button is at the foot of the screen, above the keyboard on a phone. */}
         {asked && <div className="min-h-8 flex-1" />}
-        {botKey && <div ref={botBox} className="mt-3 flex justify-center" />}
+        {botOn && <div ref={setBotBox} className={botAsking ? "mt-3" : undefined} />}
         <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, asked ? "h-14 text-[17px]" : "mt-1 mb-2")}>
           {busy && <Spinner size={17} />}
           {busy
