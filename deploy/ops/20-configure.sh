@@ -107,37 +107,73 @@ aud="$(cat /etc/parley-ops/access.aud 2>/dev/null || true)"
     echo "GF_AUTH_JWT_JWK_SET_URL=https://$team.cloudflareaccess.com/cdn-cgi/access/certs"
     echo "GF_AUTH_JWT_CACHE_TTL=60m"
     echo "GF_AUTH_JWT_AUTO_SIGN_UP=true"
-    echo "GF_AUTH_JWT_ROLE_ATTRIBUTE_PATH='Admin'"
+    # systemd takes one layer of quotes off each value in this file. The role is a JMESPath literal, so it keeps its
+    # single quotes inside double ones; the expected claims are JSON, so they sit inside single quotes whole.
+    echo "GF_AUTH_JWT_ROLE_ATTRIBUTE_PATH=\"'Admin'\""
     echo "GF_AUTH_JWT_ROLE_ATTRIBUTE_STRICT=true"
-    [ -n "$aud" ] && echo "GF_AUTH_JWT_EXPECT_CLAIMS={\"aud\":[\"$aud\"],\"iss\":\"https://$team.cloudflareaccess.com\"}"
+    [ -n "$aud" ] && echo "GF_AUTH_JWT_EXPECT_CLAIMS='{\"aud\":[\"$aud\"],\"iss\":\"https://$team.cloudflareaccess.com\"}'"
   fi
 } > /etc/default/grafana-server.parley
 chmod 0640 /etc/default/grafana-server.parley; chgrp grafana /etc/default/grafana-server.parley
 install -d /etc/systemd/system/grafana-server.service.d
 printf '[Service]\nEnvironmentFile=/etc/default/grafana-server.parley\n' > /etc/systemd/system/grafana-server.service.d/parley.conf
-# The PC's download point: https://parleymessenger.com/_ops-sync/... with the token in a header, files from /var/lib/parley-ops/out.
+# The tunnel to ops.parleymessenger.com. cloudflared lets a request through only with a Cloudflare Access token made for
+# the Parley Ops application: its team, and its audience tag (Zero Trust > Access > Applications > Parley Ops).
+if [ -n "$team" ] && [ -n "$aud" ] && [ -f /etc/cloudflared/config.yml ]; then
+  python3 - "$team" "$aud" <<'PY'
+import re, sys
+team, aud = sys.argv[1], sys.argv[2]
+p = '/etc/cloudflared/config.yml'
+keep = [l for l in open(p).read().splitlines() if re.match(r'^(tunnel|credentials-file):', l)]
+open(p, 'w').write('\n'.join(keep) + f"""
+no-autoupdate: true
+ingress:
+  - hostname: ops.parleymessenger.com
+    service: http://127.0.0.1:3001
+    originRequest:
+      access:
+        required: true
+        teamName: {team}
+        audTag:
+          - {aud}
+  - service: http_status:404
+""")
+PY
+  cloudflared tunnel ingress validate --config /etc/cloudflared/config.yml >/dev/null && systemctl restart cloudflared
+fi
+# The PC's download point: https://parleymessenger.com/_ops-sync/... with the token in a header, files from
+# /var/lib/parley-ops/out. It is its own file, which the site's Caddyfile imports, so a redeploy of Parley keeps it. Only
+# root and Caddy can read it, as it holds the token.
+install -d -m 0750 -o root -g caddy /etc/caddy/parley.d
 token="$(cat /etc/parley-ops/sync.token)"
-python3 - "$token" <<'PY'
-import sys
-p='/etc/caddy/Caddyfile'; s=open(p).read(); t=sys.argv[1]
-start=s.find('\t# Parley ops sync'); 
-if start!=-1:
-    end=s.find('\t# end Parley ops sync\n',start); s=s[:start]+s[end+len('\t# end Parley ops sync\n'):]
-block=f'''\t# Parley ops sync: the PC downloads reports and encrypted backups here, with its token.
-\t@opsync {{
-\t\tpath /_ops-sync/*
-\t\theader X-Ops-Token "{t}"
-\t}}
-\thandle @opsync {{
-\t\turi strip_prefix /_ops-sync
-\t\troot * /var/lib/parley-ops/out
-\t\tfile_server
-\t}}
-\t# end Parley ops sync
-'''
-i=s.find('\t# The live event stream')
-s=s[:i]+block+'\n'+s[i:]
-open(p,'w').write(s)
+(
+  umask 027
+  cat > /etc/caddy/parley.d/ops-sync.caddy <<EOF
+# Parley ops sync: the PC downloads reports and encrypted backups here, with its token.
+@opsync {
+	path /_ops-sync/*
+	header X-Ops-Token "$token"
+}
+handle @opsync {
+	uri strip_prefix /_ops-sync
+	root * /var/lib/parley-ops/out
+	file_server
+}
+EOF
+)
+chown root:caddy /etc/caddy/parley.d/ops-sync.caddy
+# A Caddyfile from before the import: the old inline block comes out, and the import goes in, once.
+python3 - <<'PY'
+p = '/etc/caddy/Caddyfile'
+s = open(p).read()
+a = s.find('\t# Parley ops sync')
+if a != -1:
+    b = s.find('\t# end Parley ops sync\n', a)
+    s = s[:a] + s[b + len('\t# end Parley ops sync\n'):].lstrip('\n')
+if 'import /etc/caddy/parley.d/' not in s:
+    i = s.find('\t# The live event stream')
+    s = s[:i] + '\timport /etc/caddy/parley.d/*.caddy\n\n' + s[i:]
+open(p, 'w').write(s)
 PY
 caddy validate --config /etc/caddy/Caddyfile >/dev/null 2>&1
 systemctl daemon-reload

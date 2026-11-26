@@ -26,6 +26,10 @@
 		X-Content-Type-Options "nosniff"
 	}
 
+	# Routes this server adds for itself, such as the ops download point (deploy/ops/20-configure.sh). They live in their
+	# own files, so a redeploy, which writes this file again, keeps them. No files there is fine.
+	import /etc/caddy/parley.d/*.caddy
+
 	# The live event stream: each event goes out the moment it is written, so it is never buffered or compressed.
 	handle /api/events* {
 		reverse_proxy 127.0.0.1:3000 {

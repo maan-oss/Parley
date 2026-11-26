@@ -117,6 +117,14 @@ if [ -s /etc/parley/origin.pem ] && [ -s /etc/parley/origin.key ]; then
   echo "Using the Cloudflare origin certificate in /etc/parley/origin.pem."
 fi
 sed -e "s|@DOMAIN@|$PARLEY_DOMAIN|g" -e "s|@TLS@|$tls_line|" "$HERE/Caddyfile.template" > /etc/caddy/Caddyfile
+install -d -m 0750 -o root -g caddy /etc/caddy/parley.d
+# www.<domain> only sends visitors on to the main address, path kept. It is added when the www name points at this same
+# server, so Caddy can get its certificate; without that, Caddy would keep trying and failing to get one.
+www_ip="$(getent ahostsv4 "www.$PARLEY_DOMAIN" | awk 'NR==1{print $1}')"
+if [ -n "$www_ip" ] && [ "$www_ip" = "$(getent ahostsv4 "$PARLEY_DOMAIN" | awk 'NR==1{print $1}')" ]; then
+  printf '\nwww.%s {\n\theader Strict-Transport-Security "max-age=31536000"\n\theader -Server\n\tredir https://%s{uri} permanent\n}\n' \
+    "$PARLEY_DOMAIN" "$PARLEY_DOMAIN" >> /etc/caddy/Caddyfile
+fi
 caddy validate --config /etc/caddy/Caddyfile
 systemctl enable --now caddy
 systemctl reload caddy
