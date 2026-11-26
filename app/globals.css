@@ -954,7 +954,8 @@ html[data-contrast="high"].dark {
    it (FloatField and NotchedField, ui.tsx): the line is a fieldset, and its legend (the name's width at its small size,
    hidden) cuts the gap, so whatever is behind shows through it. Emptied and left, the name glides back down as the gap
    closes. The name and the gap move together on one curve, so it reads as the name carving its place in the line.
-   --nf is the name's size at rest; data-size="lg" is the create-account questions. */
+   --nf is the name's size at rest; data-size="lg" is the create-account questions. The name and the gap move on the same
+   thread (both are laid out), so they stay together frame for frame even when the page is busy. */
 .notched {
   position: relative;
   --nf: 16px;

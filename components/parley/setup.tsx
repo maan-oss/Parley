@@ -179,7 +179,13 @@ export function Setup({ next }: { next: string | null }) {
       {alerts.status.kind === "busy" ? t("setup.alerts.turningOn") : t("setup.alerts.turnOn")}
     </Button>
   ) : (
-    <Button onClick={onNext} disabled={leaving || importBusy} className={main}>
+    <Button
+      onClick={onNext}
+      // Pressed with the name's field in use, the cursor stays in it (and a phone's keyboard stays up).
+      onMouseDown={(e) => document.activeElement?.matches("input, textarea") && e.preventDefault()}
+      disabled={leaving || importBusy}
+      className={main}
+    >
       {/* The label turns over when the last screen is reached: Next becomes Finish. */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

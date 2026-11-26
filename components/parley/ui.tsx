@@ -454,7 +454,9 @@ export function FloatField({ id, label, value, onChange, className, inputClassNa
     <div
       className={cn("notched flex items-center", multiline ? "items-stretch" : size === "lg" ? "h-16" : "h-14", className)}
       data-size={size === "lg" ? "lg" : undefined}
-      data-filled={value || lifted ? "true" : undefined}
+      // Up on the line while it's refused too, empty or not: a press elsewhere (Sign in) doesn't drop the name back into the
+      // field only for it to rise again as the field is given the cursor back.
+      data-filled={value || lifted || invalid ? "true" : undefined}
       data-invalid={invalid ? "true" : undefined}
       data-disabled={disabled ? "" : undefined}
       data-multiline={multiline ? "" : undefined}
@@ -1055,20 +1057,52 @@ export function CharCount({ value, max }: { value: string; max: number }) {
 
 // Shakes an element once each time `trigger` goes up: a field that was sent with a problem in it. Not under
 // reduced motion, where the message under it says the same thing.
-export function useShake<T extends HTMLElement>(trigger: number | undefined) {
+// How each kind of thing shakes when it's refused, as an iPhone's passcode does: a few swings that die away, never a buzz. A
+// field swings wide enough to read from across the room; a button or a row in a card, less. Each is a damped swing worked out
+// once, a keyframe a frame, its offsets kept to whole pixels on the screen, so the field's fine outline stays sharp as it moves.
+export type ShakeKind = "field" | "small";
+const SHAKES: Record<ShakeKind, { px: number; swings: number; ms: number }> = {
+  field: { px: 10, swings: 3, ms: 560 },
+  small: { px: 6, swings: 2.5, ms: 460 },
+};
+const shakeFrames = new Map<string, Keyframe[]>();
+function framesOf(kind: ShakeKind, dpr: number): Keyframe[] {
+  const id = `${kind}-${dpr}`;
+  const known = shakeFrames.get(id);
+  if (known) return known;
+  const { px, swings, ms } = SHAKES[kind];
+  const count = Math.round(ms / (1000 / 60));
+  const frames: Keyframe[] = [];
+  for (let i = 0; i <= count; i++) {
+    const t = i / count;
+    // A sine that dies away: it starts from rest and is back at rest at the end.
+    const x = px * Math.exp(-3.2 * t) * Math.sin(2 * Math.PI * swings * t) * (1 - t * t * t);
+    frames.push({ transform: `translateX(${Math.round(x * dpr) / dpr}px)` });
+  }
+  shakeFrames.set(id, frames);
+  return frames;
+}
+
+export function useShake<T extends HTMLElement>(trigger: number | undefined, kind: ShakeKind = "field") {
   const ref = useRef<T>(null);
   const reduce = useReduceMotion();
   useEffect(() => {
     const el = ref.current;
     if (!trigger || reduce || !el) return;
-    // The browser's own animation, so the first screen doesn't carry the animation engine for one shake.
-    const run = el.animate(
-      [0, -8, 8, -6, 6, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })),
-      { duration: 420, easing: "ease-out" },
-    );
+    // The browser's own animation (on the compositor), so the first screen doesn't carry the animation engine for one shake.
+    const run = el.animate(framesOf(kind, window.devicePixelRatio || 1), { duration: SHAKES[kind].ms, easing: "linear" });
     return () => run.cancel();
-  }, [trigger, reduce]);
+  }, [trigger, reduce, kind]);
   return ref;
+}
+
+// For a form's Send (Sign in, Next, Save): pressing it leaves the cursor in the field it was in, as a phone's keyboard does,
+// so a refused field doesn't lose the cursor, drop its name back into it, and take both back a moment later. The keyboard
+// still reaches the button, and the press still sends.
+export function keepFieldFocus(e: { target: EventTarget; currentTarget: Element; preventDefault: () => void }) {
+  const at = document.activeElement;
+  if (!(e.target instanceof Element) || !e.target.closest('button[type="submit"]')) return;
+  if (at instanceof HTMLElement && at.matches("input, textarea") && e.currentTarget.contains(at)) e.preventDefault();
 }
 
 // A button that does its job when it's held for about a second, so a step that can't be undone isn't passed by a

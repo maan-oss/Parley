@@ -13,7 +13,7 @@ import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
 import { InsecureBar } from "./insecure-bar";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
 const LinkWithCode = lazy(() => import("./link-with-code").then((m) => ({ default: m.LinkWithCode })));
@@ -762,6 +762,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         ref={formRef}
         key={asked ? `step-${asked}` : `form-${mode}`}
         onSubmit={onSubmit}
+        onMouseDown={keepFieldFocus}
         noValidate
         data-step-in={moved ? "" : undefined}
         className={cn(
@@ -1203,7 +1204,7 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
         }}
         className="notched flex h-16 items-center gap-1 ps-4 pe-1.5"
         data-size="lg"
-        data-filled={value || Object.values(parts).some(Boolean) ? "true" : undefined}
+        data-filled={value || error || Object.values(parts).some(Boolean) ? "true" : undefined}
         data-invalid={error ? "true" : undefined}
       >
         {/* The parts sit in the language's order, read left to right even in a right-to-left language, as dates are typed;
@@ -1333,6 +1334,12 @@ function TextField({
   const counted = limit !== undefined && nearLimit(value.length, limit);
   const note = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
   const showRow = !!error || !!hint || counted;
+  // What the line under the field last showed, kept while it closes.
+  const [last, setLast] = useState({ error, hint, counted });
+  if (showRow && (last.error !== error || last.hint !== hint || last.counted !== counted)) setLast({ error, hint, counted });
+  const shownError = showRow ? error : last.error;
+  const shownHint = showRow ? hint : last.hint;
+  const shownCount = last.counted;
   return (
     <div className="pb-3">
       {/* An outline with the field's name inside, which glides up onto the line when the field is used (FloatField). */}
@@ -1352,26 +1359,30 @@ function TextField({
           value={value}
         />
       </div>
-      {showRow && (
-        <div className="flex items-start justify-between gap-3 px-1 pt-1.5">
-          <div className="min-w-0 flex-1">
-            <AnimatePresence initial={false} mode="wait">
-              {error ? (
-                <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, transform: "translateY(-3px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
-                  <CircleAlert size={14} className="mt-[2px] shrink-0" />
-                  {error}
-                </motion.p>
-              ) : hint ? (
-                // Keyed by its words, so a hint that changes as you type fades to the new one.
-                <motion.p key={`hint-${hint}`} id={`${id}-hint`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast} className="text-[12.5px] text-muted-foreground">
-                  {hint}
-                </motion.p>
-              ) : null}
-            </AnimatePresence>
+      {/* The line under the field opens and closes with a glide, so what's under the field (Sign in) moves down rather than
+          jumping. Closing, it keeps the words it had until it's shut. */}
+      <div aria-hidden={!showRow || undefined} className={cn("grid transition-[grid-template-rows,opacity] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)]", showRow ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="flex items-start justify-between gap-3 px-1 pt-1.5">
+            <div className="min-w-0 flex-1">
+              <AnimatePresence initial={false} mode="wait">
+                {shownError ? (
+                  <motion.p key="error" id={`${id}-error`} role="alert" initial={{ opacity: 0, transform: "translateY(-3px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fadeFast} className="flex items-start gap-1.5 text-[13px] leading-snug text-destructive">
+                    <CircleAlert size={14} className="mt-[2px] shrink-0" />
+                    {shownError}
+                  </motion.p>
+                ) : shownHint ? (
+                  // Keyed by its words, so a hint that changes as you type fades to the new one.
+                  <motion.p key={`hint-${shownHint}`} id={`${id}-hint`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast} className="text-[12.5px] text-muted-foreground">
+                    {shownHint}
+                  </motion.p>
+                ) : null}
+              </AnimatePresence>
+            </div>
+            {limit !== undefined && (showRow ? counted : shownCount) && <CharCount value={value} max={limit} />}
           </div>
-          {limit !== undefined && <CharCount value={value} max={limit} />}
         </div>
-      )}
+      </div>
     </div>
   );
 }

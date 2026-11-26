@@ -22,7 +22,7 @@ function Body({ device, blocked }: { device: Device; blocked: boolean }) {
   const { t } = useI18n();
   const desktop = useIsDesktop();
   const [shake, setShake] = useState(0);
-  const again = useShake<HTMLDivElement>(shake);
+  const again = useShake<HTMLDivElement>(shake, "small");
   const mic = device === "mic";
   // Allowed from the browser's own settings while the sheet is up: it goes by itself.
   useEffect(() => {

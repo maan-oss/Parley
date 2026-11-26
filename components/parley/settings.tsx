@@ -51,7 +51,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus } from "./ui";
 import { Crumb, ScrollPage, paneEnter } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -695,7 +695,7 @@ function UsernameForm() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
   const [shake, setShake] = useState(0);
-  const field = useShake<HTMLLabelElement>(shake);
+  const field = useShake<HTMLLabelElement>(shake, "small");
 
   useEffect(() => {
     let alive = true;
@@ -729,7 +729,7 @@ function UsernameForm() {
   const problem = error ? errorText(error) : dirty && clean && !valid ? t("settings.username.invalid") : null;
   return (
     <Group title={t("settings.username.title")}>
-      <form onSubmit={save}>
+      <form onSubmit={save} onMouseDown={keepFieldFocus}>
         {/* A username is written left to right in every language, so its field is too. The field is a row of its card, as a
             phone's settings have them: no box inside the box. */}
         <label ref={field} dir="ltr" className={cn(CARD_FIELD, "flex cursor-text items-center gap-1")}>
@@ -799,7 +799,7 @@ function PhoneForm({ phone }: { phone: string }) {
   };
   return (
     <Group title={t("settings.phone.title")}>
-      <form onSubmit={save}>
+      <form onSubmit={save} onMouseDown={keepFieldFocus}>
         {/* A typed number keeps its left-to-right order and sits on the reading side in Arabic. Empty, the
             field follows the page, so its hint reads in the page's direction. */}
         <input
@@ -867,7 +867,7 @@ function PasswordForm() {
     toast(t("settings.password.changed"));
   };
   return (
-    <form onSubmit={save}>
+    <form onSubmit={save} onMouseDown={keepFieldFocus}>
       {/* Three rows of the card, with a line between them, as a phone's settings have them. Change password comes in under
           them once something is typed. */}
       <div className="divide-y divide-foreground/[0.07]">
