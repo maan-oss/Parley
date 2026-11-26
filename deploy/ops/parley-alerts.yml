@@ -1,0 +1,105 @@
+groups:
+  - name: parley
+    rules:
+      - alert: SiteDown
+        expr: probe_success{instance="https://parleymessenger.com/welcome"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "the site is down", description: "parleymessenger.com hasn't answered for 2 minutes." }
+      - alert: ApiDown
+        expr: probe_success{instance="https://parleymessenger.com/api/health"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "the app's server isn't healthy", description: "The health check has failed for 2 minutes." }
+      - alert: CertificateExpiring
+        expr: (min(probe_ssl_earliest_cert_expiry) - time()) / 86400 < 14
+        for: 1h
+        labels: { severity: warning }
+        annotations: { summary: "the HTTPS certificate runs out in under 14 days", description: "Caddy renews it by itself; if this stays, the renewal is failing." }
+      - alert: ServiceDown
+        expr: node_systemd_unit_state{state="active", name=~"parley.service|caddy.service|postgresql@17-main.service|coturn.service|fail2ban.service|cloudflared.service"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations: { summary: "{{ $labels.name }} stopped", description: "{{ $labels.name }} has not been running for 2 minutes." }
+      - alert: DatabaseDown
+        expr: pg_up == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "the database is down", description: "PostgreSQL isn't answering." }
+      - alert: CpuBusy
+        expr: 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m]))) > 90
+        for: 15m
+        labels: { severity: warning }
+        annotations: { summary: "the server's CPU is over 90%", description: "For 15 minutes. If it keeps happening, it's time for the next server size." }
+      - alert: MemoryLow
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.08
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "the server is low on memory", description: "Under 8% free for 10 minutes." }
+      - alert: DiskFilling
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15
+        for: 10m
+        labels: { severity: warning }
+        annotations: { summary: "the server's disk is over 85% full", description: "Free space is under 15%." }
+      - alert: BackupStale
+        expr: time() - parley_backup_last_any_timestamp > 30 * 3600
+        for: 10m
+        labels: { severity: critical }
+        annotations: { summary: "no database backup in 30 hours", description: "The nightly backup to R2 didn't finish." }
+      - alert: BackupProblem
+        expr: parley_backup_ok == 0
+        for: 30m
+        labels: { severity: critical }
+        annotations: { summary: "the backups report a problem", description: "pgBackRest says the backup set isn't OK." }
+      - alert: ArchiveFailing
+        expr: increase(parley_wal_archive_failed_total[30m]) > 0
+        labels: { severity: critical }
+        annotations: { summary: "minute-by-minute backups are failing", description: "Changes couldn't be copied to R2 in the last 30 minutes." }
+      - alert: AppErrors
+        expr: parley_app_errors_15m > 25
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Parley is logging errors", description: "{{ $value }} errors in the last 15 minutes." }
+      - alert: AppRestarting
+        expr: increase(parley_app_restarts_total[30m]) > 2
+        labels: { severity: warning }
+        annotations: { summary: "Parley keeps restarting", description: "It restarted {{ $value }} times in 30 minutes." }
+      - alert: SshAttack
+        expr: parley_ssh_failed_1h > 1000
+        labels: { severity: info }
+        annotations: { summary: "heavy login guessing on the server", description: "{{ $value }} refused logins in an hour. Only the deploy key works, and guessers get banned." }
+      - alert: UnexpectedPort
+        expr: parley_listening_unexpected > 0
+        for: 5m
+        labels: { severity: critical }
+        annotations: { summary: "an unexpected port is open on the server", description: "Something is listening to the internet that shouldn't be." }
+      - alert: SecurityUpdatesWaiting
+        expr: parley_security_updates_pending > 0
+        for: 48h
+        labels: { severity: warning }
+        annotations: { summary: "security updates are waiting", description: "{{ $value }} for 2 days; the automatic updates may be stuck." }
+      - alert: RebootPending
+        expr: parley_reboot_required == 1
+        for: 36h
+        labels: { severity: warning }
+        annotations: { summary: "the server needs a reboot", description: "An update needs one and the nightly reboot didn't happen." }
+      - alert: VulnerablePackages
+        expr: parley_npm_vulnerabilities{severity=~"critical|high"} > 0
+        labels: { severity: warning }
+        annotations: { summary: "the weekly scan found {{ $labels.severity }} vulnerabilities in Parley's packages", description: "{{ $value }} found. Ask Claude to update them." }
+      - alert: RootkitWarning
+        expr: parley_rkhunter_warnings > 0
+        labels: { severity: critical }
+        annotations: { summary: "the rootkit scan raised warnings", description: "{{ $value }} warnings. Check the weekly report." }
+      - alert: ScanMissed
+        expr: time() - parley_scan_last_timestamp > 8 * 86400
+        labels: { severity: warning }
+        annotations: { summary: "the weekly security scan hasn't run", description: "No scan in over 8 days." }
+      - alert: MonitoringStale
+        expr: time() - parley_collect_last_timestamp > 600
+        labels: { severity: warning }
+        annotations: { summary: "the monitoring counts stopped updating", description: "No new numbers for 10 minutes." }
+      - alert: StorageNearFreeLimit
+        expr: sum(parley_r2_bytes) > 9e9
+        labels: { severity: info }
+        annotations: { summary: "R2 storage is near the free 10 GB", description: "Past 10 GB it costs US$0.015 per GB a month." }

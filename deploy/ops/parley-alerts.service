@@ -1,0 +1,15 @@
+[Unit]
+Description=Parley ops: alerts to the phone (ntfy)
+After=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/lib/parley-ops/relay.py
+User=nobody
+Group=nogroup
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
