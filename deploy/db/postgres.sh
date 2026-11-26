@@ -7,6 +7,9 @@
 # The primary, once:
 #   sudo APP_IPS="203.0.113.10 203.0.113.11" BACKUP_ENDPOINT=ACCOUNT.r2.cloudflarestorage.com BACKUP_BUCKET=parley-db \
 #     BACKUP_KEY=... BACKUP_SECRET=... bash deploy/db/postgres.sh
+# With no bucket yet (one server, the database beside the app), BACKUP_LOCAL=1 keeps the same encrypted backups in
+# /var/lib/pgbackrest on this server instead; run it again later with the bucket's settings to move them off it:
+#   sudo APP_IPS=127.0.0.1 BACKUP_LOCAL=1 bash deploy/db/postgres.sh
 # A standby on a second server, which follows the primary and can take over:
 #   sudo ROLE=replica PRIMARY_IP=198.51.100.20 REPLICATION_PASSWORD=... bash deploy/db/postgres.sh
 #   (the primary needs the standby's address in REPLICA_IPS, given on its own run)
@@ -22,10 +25,12 @@ step() { printf '\n== %s\n' "$*"; }
 export DEBIAN_FRONTEND=noninteractive
 if [ "$ROLE" = primary ]; then
   : "${APP_IPS:?set APP_IPS to the public addresses of the Parley servers, separated by spaces}"
-  : "${BACKUP_ENDPOINT:?set BACKUP_ENDPOINT to the bucket host, e.g. ACCOUNT_ID.r2.cloudflarestorage.com}"
-  : "${BACKUP_BUCKET:?set BACKUP_BUCKET to an empty bucket kept only for database backups}"
-  : "${BACKUP_KEY:?set BACKUP_KEY to an access key with read and write on that bucket}"
-  : "${BACKUP_SECRET:?set BACKUP_SECRET to the secret for that key}"
+  if [ "${BACKUP_LOCAL:-0}" != 1 ]; then
+    : "${BACKUP_ENDPOINT:?set BACKUP_ENDPOINT to the bucket host, e.g. ACCOUNT_ID.r2.cloudflarestorage.com (or BACKUP_LOCAL=1)}"
+    : "${BACKUP_BUCKET:?set BACKUP_BUCKET to an empty bucket kept only for database backups}"
+    : "${BACKUP_KEY:?set BACKUP_KEY to an access key with read and write on that bucket}"
+    : "${BACKUP_SECRET:?set BACKUP_SECRET to the secret for that key}"
+  fi
 else
   : "${PRIMARY_IP:?set PRIMARY_IP to the IP address of the primary server}"
   : "${REPLICATION_PASSWORD:?set REPLICATION_PASSWORD to the standby password the primary printed}"
@@ -92,16 +97,23 @@ if [ "$ROLE" = primary ]; then
   fi
   # pgBackRest reads /etc/pgbackrest/pgbackrest.conf first, so the settings go there.
   install -d -m 0750 -o postgres -g postgres /etc/pgbackrest
-  cat > /etc/pgbackrest/pgbackrest.conf <<CONF
-[global]
-repo1-type=s3
+  if [ "${BACKUP_LOCAL:-0}" = 1 ]; then
+    install -d -m 0750 -o postgres -g postgres /var/lib/pgbackrest
+    repo="repo1-type=posix
+repo1-path=/var/lib/pgbackrest"
+  else
+    repo="repo1-type=s3
 repo1-s3-endpoint=$BACKUP_ENDPOINT
 repo1-s3-bucket=$BACKUP_BUCKET
 repo1-s3-region=auto
 repo1-s3-key=$BACKUP_KEY
 repo1-s3-key-secret=$BACKUP_SECRET
 repo1-s3-uri-style=path
-repo1-path=/pgbackrest
+repo1-path=/pgbackrest"
+  fi
+  cat > /etc/pgbackrest/pgbackrest.conf <<CONF
+[global]
+$repo
 repo1-retention-full=2
 repo1-cipher-type=aes-256-cbc
 repo1-cipher-pass=$(cat /etc/parley-db/backup.pass)
