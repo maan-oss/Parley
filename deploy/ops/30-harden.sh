@@ -57,6 +57,7 @@ cat > /etc/sysctl.d/99-parley-hardening-extra.conf <<'C'
 dev.tty.ldisc_autoload = 0
 net.ipv4.conf.default.log_martians = 1
 kernel.core_uses_pid = 1
+fs.protected_fifos = 2
 C
 sysctl --system >/dev/null
 
@@ -69,6 +70,13 @@ fi
 echo "== Logins: stricter defaults (passwords aren't used to sign in here, but if one ever is)"
 sed -i -E 's/^UMASK\s+.*/UMASK\t\t027/; s/^PASS_MAX_DAYS\s+.*/PASS_MAX_DAYS\t365/; s/^PASS_MIN_DAYS\s+.*/PASS_MIN_DAYS\t1/' /etc/login.defs
 grep -q '^SHA_CRYPT_MIN_ROUNDS' /etc/login.defs || printf 'SHA_CRYPT_MIN_ROUNDS 65536\nSHA_CRYPT_MAX_ROUNDS 131072\n' >> /etc/login.defs
+chmod 0750 /etc/sudoers.d
+# The provider's default user isn't used (root signs in with the deploy key). It keeps its files but can't sign in,
+# has no shell, and is in no admin group (sudo, adm, lxd: lxd membership alone is a way to become root).
+if id linuxuser >/dev/null 2>&1; then
+  usermod -L -e 1 -s /usr/sbin/nologin linuxuser
+  for g in sudo adm lxd; do gpasswd -d linuxuser "$g" >/dev/null 2>&1 || true; done
+fi
 
 echo "== Accounting and audit: who changed what"
 apt-get install -y -q auditd libpam-tmpdir apt-show-versions acct sysstat >/dev/null
