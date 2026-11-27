@@ -15,6 +15,7 @@ import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, use
 import { applyUpdate, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
+import { CREATE_CHANNEL_EVENT } from "./channel-context";
 import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
@@ -42,6 +43,7 @@ const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr
 // The Accounts sheet, adding an account and the switch's veil (accounts.tsx) load once the app has drawn.
 const AccountsHost = dynamic(() => import("./accounts").then((m) => m.AccountsHost), { ssr: false });
 const WaitingSheet = dynamic(() => import("./waiting-sheet").then((m) => m.WaitingSheet), { ssr: false });
+const CreateChannel = dynamic(() => import("./channel-create").then((m) => m.CreateChannel), { ssr: false });
 const loadPalette = () => import("./palette");
 const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false });
 function Bump() {
@@ -238,6 +240,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AnimatePresence initial={false}>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
         {paletteSeen && <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />}
         <LinkBrowserHost />
+        <CreateChannelHost />
         <Toasts />
         <Bump />
         <PermissionAsk />
@@ -278,6 +281,22 @@ export function paneEnter(el: HTMLElement | null, change: PaneChange, rtl: boole
   const slide = springCss(0.26, 0);
   const dx = s * (change === "open" ? 14 : change === "back" ? -8 : 8);
   el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
+}
+
+// Create channel from outside the Channels tab (Updates' Channels and its … menu): the same sheet, opened over the page
+// (channel-context.tsx). Its code comes only when it is first asked for.
+function CreateChannelHost() {
+  const [open, setOpen] = useState(false);
+  const [asked, setAsked] = useState(false);
+  useEffect(() => {
+    const show = () => {
+      setAsked(true);
+      setOpen(true);
+    };
+    window.addEventListener(CREATE_CHANNEL_EVENT, show);
+    return () => window.removeEventListener(CREATE_CHANNEL_EVENT, show);
+  }, []);
+  return asked ? <CreateChannel open={open} onClose={() => setOpen(false)} /> : null;
 }
 
 // A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
@@ -633,7 +652,6 @@ const RAIL_LABEL = "relative max-w-[60px] shrink-0 text-[10.5px] leading-[1.25] 
 const PILL = springCss(0.3, 0.1);
 const TAB_POP = springCss(0.32, 0.3);
 const LENS = springCss(0.32, 0.12);
-const LENS_LIFT = springCss(0.26, 0.32);
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.
@@ -834,8 +852,35 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const sign = useRef(lastSign);
   const lens = useMotionValue(0);
   const placed = useRef(false);
-  const [lifted, setLifted] = useState(false);
   const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean } | null>(null);
+  // The tab under a finger fills in where it is held: the lens's own pill, exactly that tab's size, growing in from its
+  // middle, then the lens glides into it as the tab opens and it lets go.
+  const pressEl = useRef<HTMLSpanElement>(null);
+  const pressRun = useRef<Animation | null>(null);
+  const showPress = (x: number) => {
+    const el = pressEl.current;
+    const box = bar.current?.getBoundingClientRect();
+    if (!el || !box || !cell) return;
+    const from = sign.current > 0 ? x - box.left - 6 : box.right - 6 - x;
+    const at = Math.min(tabs.length - 1, Math.max(0, Math.floor(from / cell)));
+    // The open tab already has the lens.
+    if (at === index) return;
+    el.style.transform = `translateX(${sign.current * at * cell}px)`;
+    pressRun.current?.cancel();
+    pressRun.current = el.animate(
+      [
+        { opacity: 0, scale: "0.55" },
+        { opacity: 1, scale: "1" },
+      ],
+      { duration: still ? 0 : 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
+    );
+  };
+  const hidePress = (quick = false) => {
+    const el = pressEl.current;
+    if (!el || !pressRun.current) return;
+    pressRun.current.cancel();
+    pressRun.current = el.animate([{ opacity: Number(getComputedStyle(el).opacity) || 1 }, { opacity: 0 }], { duration: quick || still ? 0 : 220, delay: quick ? 0 : 120, easing: "ease-out", fill: "forwards" });
+  };
   const dragged = useRef(false);
   const lensEl = useRef<HTMLSpanElement>(null);
   // The lens's ink: the tabs again in full colour, seen only through a window the lens's size and place, over the bar's own
@@ -927,8 +972,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       placeLens(at);
     }
     gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: lens.get(), on: false };
-    // A finger on the bar lifts the lens at once (Parley's lens: a touch bigger, a deeper shadow), drag or tap.
-    setLifted(true);
+    showPress(e.clientX);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -939,7 +983,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       // Only a sideways move takes the lens; a tap, or a scroll up the page, is left to the browser.
       if (Math.abs(dx) < BAR_DRAG || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
       g.on = true;
-      setLifted(true);
+      // Dragging takes the lens itself along: the held tab's fill goes.
+      hidePress(true);
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     const last = (tabs.length - 1) * cell;
@@ -954,7 +999,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const settle = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
     const g = gesture.current;
     gesture.current = null;
-    setLifted(false);
+    hidePress();
     if (!g || g.id !== e.pointerId || !g.on) return;
     dragged.current = true;
     const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
@@ -1003,10 +1048,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
             transform: `translateX(${lens.get()}px)`,
             width: cell,
             opacity: cell ? 1 : 0,
-            scale: lifted ? 1.08 : 1,
-            boxShadow: lifted ? "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 18px -8px rgb(0 0 0 / 0.35)" : undefined,
-            transition: `scale ${LENS_LIFT.duration}ms ${LENS_LIFT.easing}, box-shadow 200ms ease-out`,
           }}
+        />
+        <span
+          ref={pressEl}
+          aria-hidden
+          data-tab-press
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] opacity-0"
+          style={{ width: cell }}
         />
         {tabs.map((tab) => {
           const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab);

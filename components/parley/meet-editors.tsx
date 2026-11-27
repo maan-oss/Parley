@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useId, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Download, Eye, Globe2, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
+import { Bike, Building2, CarFront, Download, Eye, Footprints, Globe2, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { languageInfo, type Key, type Lang, type Translate } from "@/lib/i18n";
 import {
@@ -260,8 +260,9 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
   return (
     <div>
       <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={t("meet.speak.clear")} />
-      <p aria-live="polite" className="px-1 pt-3.5 pb-5 text-[13px] font-medium text-muted-foreground tabular-nums">
-        {value.length === 0 ? t("meet.speak.interests.upTo", { max: MAX_INTERESTS }) : t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS })}
+      {/* How many are picked, once any are; its line keeps its place either way, so nothing under it moves. */}
+      <p aria-live="polite" className="min-h-[2.5rem] px-1 pt-3 pb-3 text-[13px] leading-[1.15rem] font-medium text-muted-foreground tabular-nums">
+        {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : null}
       </p>
       {shown.length === 0 ? (
         <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
@@ -301,17 +302,12 @@ const RANGE_WORDS: Partial<Record<number, Key>> = { 2: "meet.range.2", 10: "meet
 const DEFAULT_RANGE: AreaRange = AREA_RANGES.find((km) => km === 10) ?? AREA_RANGES[0];
 type Reach = AreaRange | "any";
 
-// A distance drawn: you as a dot, the area as a ring that grows with it; Anywhere is the globe.
+// A distance drawn as how you'd get there: a walk for your neighbourhood, a ride across your part of town, the city's
+// buildings, a drive to the towns around it, and the globe for anywhere. Each its own picture, so they read apart at a glance.
+const REACH_ICONS: Record<Reach, LucideIcon> = { 2: Footprints, 10: Bike, 25: Building2, 50: CarFront, any: Globe2 };
 function ReachMark({ reach, on }: { reach: Reach; on: boolean }) {
-  const tone = on ? "text-(--metal-text)" : "text-muted-foreground";
-  if (reach === "any") return <Globe2 size={26} strokeWidth={1.6} aria-hidden className={cn("mt-0.5 shrink-0", tone)} />;
-  const r = { 2: 5, 10: 8.5, 25: 11.5, 50: 14.5 }[reach];
-  return (
-    <svg aria-hidden viewBox="0 0 32 32" className={cn("mt-0.5 size-[30px] shrink-0", tone)}>
-      <circle cx="16" cy="16" r={r} fill="currentColor" fillOpacity={0.12} stroke="currentColor" strokeOpacity={0.55} strokeWidth={1.2} />
-      <circle cx="16" cy="16" r={2.2} fill="currentColor" />
-    </svg>
-  );
+  const Icon = REACH_ICONS[reach];
+  return <Icon size={24} strokeWidth={1.7} aria-hidden className={cn("mt-0.5 shrink-0", on ? "text-(--metal-text)" : "text-muted-foreground")} />;
 }
 
 // Where a person is, as a neighbourhood and a point about 1 km wide, and how far to look from there. Their

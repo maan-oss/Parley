@@ -4,8 +4,10 @@ import { createContext, useContext } from "react";
 import type { ChannelInfo } from "@/lib/channel";
 
 // The Channels screens share one way to open the Create channel sheet. The frame (channel-frame.tsx) owns the sheet, and the
-// list and the empty state, which sit in different places on the page, both call it from here.
-export const ChannelsContext = createContext<{ openCreate: () => void }>({ openCreate: () => {} });
+// list and the empty state, which sit in different places on the page, both call it from here. Anywhere else (the Channels
+// part of Updates, and its … menu) the app's own sheet opens instead (CreateChannelHost, shell.tsx).
+export const CREATE_CHANNEL_EVENT = "parley:create-channel";
+export const ChannelsContext = createContext<{ openCreate: () => void }>({ openCreate: () => window.dispatchEvent(new Event(CREATE_CHANNEL_EVENT)) });
 
 export function useOpenCreate(): () => void {
   return useContext(ChannelsContext).openCreate;
