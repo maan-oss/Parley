@@ -92,6 +92,66 @@ C
 augenrules --load >/dev/null 2>&1 || true
 systemctl enable --now auditd >/dev/null 2>&1 || true
 
+echo "== Services that face the internet: each in a sandbox"
+# What every one of them gets: no new privileges, a read-only system, no kernel or device access, only the kinds of
+# network socket it uses, and only the system calls an ordinary service makes. Each then gets the few places it writes.
+sandbox_common='NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK'
+sandbox() {
+  local unit="$1" extra="$2"
+  install -d "/etc/systemd/system/$unit.service.d"
+  printf '# Written by deploy/ops/30-harden.sh.\n[Service]\n%s\n%s\n' "$sandbox_common" "$extra" \
+    > "/etc/systemd/system/$unit.service.d/20-parley-sandbox.conf"
+}
+# Caddy: the web server everyone reaches. It keeps its certificates in /var/lib/caddy, binds ports 80 and 443, and sizes
+# its QUIC buffers (CAP_NET_ADMIN).
+sandbox caddy 'ReadWritePaths=/var/lib/caddy
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE CAP_NET_ADMIN'
+# coturn: the call relay on port 3478. Its user database is in /var/lib/turn.
+if systemctl list-unit-files coturn.service >/dev/null 2>&1; then
+  sandbox coturn 'ReadWritePaths=/var/lib/turn
+CapabilityBoundingSet='
+fi
+# cloudflared: the tunnel to the dashboards. It runs as root only to read its credentials, with no root powers left.
+if systemctl list-unit-files cloudflared.service >/dev/null 2>&1; then
+  sandbox cloudflared 'CapabilityBoundingSet='
+fi
+# The alert relay talks to ntfy and listens on 127.0.0.1 only.
+sandbox parley-alerts 'CapabilityBoundingSet='
+systemctl daemon-reload
+# A service that won't run in its sandbox goes back to running without it, and says so, rather than staying down.
+for unit in caddy coturn cloudflared parley-alerts; do
+  systemctl is-enabled --quiet "$unit" 2>/dev/null || continue
+  systemctl restart "$unit"; sleep 3
+  if ! systemctl is-active --quiet "$unit"; then
+    echo "  $unit didn't start in its sandbox: running it without"
+    rm -f "/etc/systemd/system/$unit.service.d/20-parley-sandbox.conf"
+    systemctl daemon-reload; systemctl restart "$unit"
+  fi
+done
+
+echo "== Packages: no leftover settings from removed ones"
+dpkg -l | awk '/^rc/{print $2}' | xargs -r dpkg --purge >/dev/null 2>&1 || true
+
 echo "== rkhunter: the known-good differences on this server"
 cat > /etc/rkhunter.conf.local <<'C'
 ALLOW_SSH_ROOT_USER=prohibit-password
