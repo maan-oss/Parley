@@ -34,7 +34,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -65,7 +64,7 @@ async function chooseLanguage(page, native, lang, dir) {
 }
 
 // Latin words left on a screen. Names, usernames, the product name and the keys or file formats a Gujarati screen keeps are not English.
-const ALLOWED = new Set(["parley", "enter", "ctrl", "shift", "esc", "alt", "space", "pin", "qr", "mp4", "webm", "quicktime", "kb", "mb", "gb", "txt", "ben", "ann", "writer", "gujarati", "ok", "id", "am", "pm"]);
+const ALLOWED = new Set(["parley", "plus", "enter", "ctrl", "shift", "esc", "alt", "space", "pin", "qr", "mp4", "webm", "quicktime", "kb", "mb", "gb", "txt", "ben", "ann", "writer", "gujarati", "ok", "id", "am", "pm"]);
 const ROLE_WORDS = /^(button|link|heading|img|list|listitem|radio|radiogroup|checkbox|tab|tablist|tabpanel|textbox|switch|dialog|group|menu|menuitem|option|status|alert|navigation|region|main|banner|contentinfo|complementary|combobox|generic|paragraph|text|separator|none|presentation|article|figure|search|form|grid|row|cell|columnheader|rowheader|toolbar|tooltip|progressbar|slider|spinbutton|table|log|level|placeholder|selected|expanded|checked|disabled|pressed|required|invalid)$/i;
 async function latinWords(scope, names) {
   const tree = await scope.ariaSnapshot({ timeout: T });
@@ -94,13 +93,13 @@ try {
   // Ann opens a chat with Ben first, so his message lands in her Chats: a first message from someone who isn't your contact
   // would wait under Message requests (message-requests.mjs).
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator("button", { hasText: BEN.name }).first().click({ timeout: T });
   await A.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
 
   // Ben writes to Ann in English, before Ann changes her language.
   await B.goto(`${BASE}/new/chat`);
-  await B.getByPlaceholder("Name, username or phone").fill(ANN.handle);
+  await B.getByPlaceholder("Name or username").fill(ANN.handle);
   await B.locator("button", { hasText: ANN.name }).first().click({ timeout: T });
   await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await B.getByLabel("Message", { exact: true }).fill(HELLO);

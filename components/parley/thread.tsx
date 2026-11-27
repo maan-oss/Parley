@@ -174,6 +174,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [editing, setEditing] = useState<Message | null>(null);
   const [nowAtMount] = useState(() => Date.now());
   const [focus, setFocus] = useState<Focus | null>(null);
+  // A choice from a held message's menu that opens a sheet of its own (Forward, Message info, Search the web): the lifted copy
+  // goes at once rather than gliding back down over the sheet as it comes up (FocusLayer, `instant`).
+  const [dropLift, setDropLift] = useState(false);
   const [forwardMsgs, setForwardMsgs] = useState<Message[] | null>(null);
   // "Search the web" on a message forwarded many times: its words, while the sheet asks first (they leave Parley).
   const [searching, setSearching] = useState<string | null>(null);
@@ -987,6 +990,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const hold = () => {
       if (!desktop) setFocus({ ...f, held: true });
     };
+    const toSheet = (open: () => void) => () => {
+      if (!desktop) setDropLift(true);
+      open();
+    };
     const askDelete = () => {
       hold();
       setDeleting({ messages: [m], everyone: everyoneOk(m, at), fromPick: false });
@@ -1034,11 +1041,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     }
     // A message forwarded many times can be looked up on the web, after a word that its text then leaves Parley.
     const lookUp = forwardedManyTimes(m) ? searchableText(m) : "";
-    if (lookUp) items.push({ key: "searchWeb", label: t("thread.searchWeb.action"), icon: Search, onSelect: () => setSearching(lookUp) });
+    if (lookUp) items.push({ key: "searchWeb", label: t("thread.searchWeb.action"), icon: Search, onSelect: toSheet(() => setSearching(lookUp)) });
     // A view once photo or video can't be forwarded or starred, and a live location isn't forwarded either.
     const once = !!m.meta.viewOnce;
     // With advanced chat privacy on, a message from this chat isn't forwarded anywhere.
-    if (forwardable(m) && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: () => setForwardMsgs([m]) });
+    if (forwardable(m) && !chat.advancedPrivacy) items.push({ key: "forward", label: t("thread.msg.forward"), icon: Forward, onSelect: toSheet(() => setForwardMsgs([m])) });
     // A photo, video, voice message or document can be kept in Message yourself: a forward there, saved to the Files view.
     if (!selfChat && forwardable(m) && isFileMessage(m) && !chat.advancedPrivacy) items.push({ key: "saveFiles", label: t("thread.msg.saveToFiles"), icon: FolderDown, onSelect: () => void saveToFiles({ ...forwardInput(m), forwarded: true }) });
     if (!once) items.push({ key: "star", label: m.starred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, onSelect: () => act({ type: "star", messageId: m.id, value: !m.starred }) });
@@ -1082,7 +1089,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     // Your words can be changed for a while after sending: a text, or the caption of a photo, an album or a clip.
     const editable = (m.kind === "text" && !m.meta.statusMention) || ((m.kind === "image" || m.kind === "album" || m.kind === "video") && !once && !!captionOf(m));
     if (mine && editable && at - m.createdAt < EDIT_WINDOW_MS && !chat.exited) items.push({ key: "edit", label: t("thread.msg.edit"), icon: Pencil, onSelect: () => setEditing(m) });
-    if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: () => setInfoMsg(m) });
+    if (mine) items.push({ key: "minfo", label: t("thread.msg.info"), icon: Info, onSelect: toSheet(() => setInfoMsg(m)) });
     items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: true, onSelect: askDelete });
     // Laid out short, as the chat's … menu is: Reply, Copy, Forward and Star as small tiles across the top; what this
     // message alone offers (reply privately, react, translate, edit) under them; the rest folded into More; Delete last.
@@ -1611,6 +1618,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       <FocusLayer
         focus={focus}
         desktop={desktop}
+        instant={dropLift}
+        onExited={() => setDropLift(false)}
         onClose={() => setFocus(null)}
         // The pick shows on the row for a beat, then the row and the lifted message go back, as a tapback does on an iPhone.
         onReact={(emoji) => {
@@ -1881,9 +1890,11 @@ function showInPlace(el: HTMLElement | null, shown: boolean) {
 // The lifted copy's way back: onto its place, or (deleted) a fade where it is.
 // `land` is where the message is now, from where it was lifted: a reaction just picked can move it (its chip under it, the
 // chat keeping its foot in view), and the copy lands on it there rather than where it was and then jumping.
+// `instant`: a sheet opened from the menu is coming up, and the copy goes in the same frame, so it never shows over the sheet.
 const LIFT = {
   rest: { y: 0, scale: 1 },
-  leave: ({ gone, land }: { gone: boolean; land: number }) => (gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: land, scale: 1, transition: settleSpring }),
+  leave: ({ gone, land, instant }: { gone: boolean; land: number; instant: boolean }) =>
+    instant ? { opacity: 0, transition: { duration: 0 } } : gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: land, scale: 1, transition: settleSpring },
 };
 
 // The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
@@ -1922,6 +1933,8 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
 function FocusLayer({
   focus,
   desktop,
+  instant = false,
+  onExited,
   onClose,
   onReact,
   onMore,
@@ -1930,6 +1943,8 @@ function FocusLayer({
 }: {
   focus: Focus | null;
   desktop: boolean;
+  instant?: boolean;
+  onExited?: () => void;
   onClose: () => void;
   onReact: (emoji: string) => void;
   onMore: () => void;
@@ -1951,7 +1966,7 @@ function FocusLayer({
   const gone = !!last && (!lastLive || lastLive.deleted);
   // As it closes: where the message sits now, from where it was when lifted.
   const land = !focus && last?.bubble?.isConnected && last.rect ? last.bubble.getBoundingClientRect().top - last.rect.top : 0;
-  const leaving = { gone, land };
+  const leaving = { gone, land, instant };
   const mine = focus?.message.senderId === state.me.id;
   // The message as it is now: a reaction changes it while the row stays open, so the highlight and the lifted copy follow it.
   const live = focus ? ((state.messages[focus.message.chatId] ?? []).find((m) => m.id === focus.message.id) ?? focus.message) : null;
@@ -2113,6 +2128,7 @@ function FocusLayer({
         onExitComplete={() => {
           showInPlace(hiddenRef.current, true);
           hiddenRef.current = null;
+          onExited?.();
         }}
       >
         {lifted && place && (

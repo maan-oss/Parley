@@ -25,7 +25,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: 20000 });
@@ -45,7 +44,7 @@ try {
   await signUp(A, ADA);
   await signUp(B, BEN);
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator('button:has-text("Ben Plan")').first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: 20000 });
   ok("Ada and Ben are in contact");
@@ -53,7 +52,9 @@ try {
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: "Call log options", exact: true }).click();
   await A.getByRole("menuitem", { name: "Schedule a call", exact: true }).click();
-  await A.locator("button[aria-pressed]").filter({ hasText: "Ben" }).first().click();
+  // The only contact is already chosen in "With"; a list to pick from shows only with more than one.
+  const pick = A.locator("button[aria-pressed]").filter({ hasText: "Ben" }).first();
+  if (await pick.isVisible().catch(() => false)) await pick.click();
   await A.getByRole("button", { name: "Schedule call", exact: true }).click();
   await A.locator('section[aria-label="Upcoming calls"]').getByText("Ben", { exact: false }).first().waitFor({ timeout: 15000 });
   ok("a call is booked from the scheduling sheet and listed under Upcoming");

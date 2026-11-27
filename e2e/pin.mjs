@@ -32,7 +32,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -42,7 +41,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -64,7 +63,11 @@ const banner = (page) => page.locator("button").filter({ hasText: /^Pinned/ });
 // Opens the message menu on a bubble and picks an item ("Pin", "Unpin").
 async function menuPick(page, text, item) {
   await bubbleText(page, text).click({ button: "right" });
-  await page.getByRole("menuitem", { name: item, exact: true }).click();
+  // Short menus fold the rarer items (Pin, Select, Message info, Remind me, Save, Search the web) under More.
+  const wanted = page.getByRole("menuitem", { name: item, exact: true }).first();
+  await page.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await wanted.isVisible().catch(() => false))) await page.getByRole("menuitem", { name: "More", exact: true }).click().catch(() => {});
+  await wanted.click();
 }
 
 // Pins a bubble for a stretch of time: Pin from the menu, then the duration on the sheet.
@@ -155,7 +158,8 @@ try {
   await B.goto(benChat);
   // The reloaded page may draw its kept copy first (the banner still there for a frame), so this waits for the message alone.
   await B.getByText("Not pinned", { exact: true }).first().waitFor({ timeout: T });
-  await B.waitForTimeout(600);
+  // The kept copy can show the old pin until the sync after the reload lands: that sync must take it away.
+  await banner(B).waitFor({ state: "detached", timeout: 10_000 }).catch(() => {});
   const leftover = await banner(B).count();
   log(leftover === 0, "Ben's chat has no banner once everything is unpinned", `${leftover} banners`);
 } catch (err) {

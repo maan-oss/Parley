@@ -36,7 +36,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -46,7 +45,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -238,7 +237,7 @@ try {
   // 5. Photo set to My contacts: Cy isn't a contact, so search shows initials and the file is refused.
   await setPrivacy(A, "Profile photo", "My contacts");
   await C.goto(`${BASE}/new/chat`);
-  await C.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+  await C.getByPlaceholder("Name or username").fill(ADA.handle);
   const cySearch = `text:${ADA.name}`;
   await C.locator(`button:has-text("${ADA.name}")`).first().waitFor({ timeout: T });
   const stranger = await avatarState(C, cySearch);

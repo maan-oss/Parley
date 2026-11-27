@@ -45,7 +45,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -317,6 +316,8 @@ try {
 
   // Message info on the broadcast lists each recipient.
   await listThread.getByText(`Broadcast hello ${R}`).click({ button: "right" });
+  await A.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await A.getByRole("menuitem", { name: "Message info", exact: true }).isVisible().catch(() => false))) await A.getByRole("menuitem", { name: "More", exact: true }).click().catch(() => {});
   await A.getByRole("menuitem", { name: "Message info", exact: true }).click();
   const info = A.getByRole("dialog", { name: "Message info" });
   await check("Message info lists both recipients", Promise.all([info.getByText(BEN.name, { exact: true }).waitFor({ timeout: T }), info.getByText(CY.name, { exact: true }).waitFor({ timeout: T })]));

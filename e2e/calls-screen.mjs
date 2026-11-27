@@ -37,7 +37,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -73,14 +72,14 @@ try {
 
   // Make them contacts by starting a chat from Ada's side.
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
 
   // Ada rings Ben.
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: "New call" }).first().click();
-  await A.locator(`button:has-text("${BEN.name}")`).last().click();
+  await A.getByRole("button", { name: `Voice call ${BEN.name}`, exact: true }).or(A.locator(`button:has-text("${BEN.name}")`)).last().click();
   await A.waitForURL(/\/call\//, { timeout: T });
   log(true, "outgoing call opens the call screen for Ada");
   await shot(A, "1-a-outgoing");

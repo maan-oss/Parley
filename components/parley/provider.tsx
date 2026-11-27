@@ -616,6 +616,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => (meId ? whenIdle(() => import("@/lib/status-archive").then((m) => void m.subscribeArchive(meId, () => {})), 3000) : undefined), [meId]);
   // The channels list too, for the same reason (channel-list.tsx); the server leaves it out for an account with channels off.
   useEffect(() => (meId ? whenIdle(() => import("./channel-list").then((m) => m.warmChannels()).catch(() => undefined), 4000) : undefined), [meId]);
+  // The empty screens' pictures too, so a tab opened for the first time draws its picture with its words (empty-art.tsx).
+  useEffect(() => (meId ? whenIdle(() => import("./empty-art").then((m) => m.warmEmptyArt()).catch(() => undefined), 3000) : undefined), [meId]);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
   const lessDataCalls = state.settings.lessDataCalls;
   const protectCallIp = state.settings.protectCallIp === true;
@@ -988,8 +990,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         if (delta.reset) return resync(false, true);
         const opened = await openDelta(delta, stateRef.current.me.id, stateRef.current.settings.language, (id) => stateRef.current.chats.find((c) => c.id === id));
         if (changes.current === before) {
-          // Settings changes still on their way stay as made here (as in resync). What was opened of the delta stays opened.
-          const settings = delta.one?.settings as State["settings"] | undefined;
+          // Settings changes still on their way stay as made here (as in resync). What was opened of the delta stays opened:
+          // the opened settings carry the quick replies (lib/e2e/own.ts), which the server's copy holds only sealed.
+          const settings = (opened.delta.one?.settings ?? delta.one?.settings) as State["settings"] | undefined;
           if (settings) opened.delta = { ...opened.delta, one: { ...opened.delta.one, settings: withUnsettled({ ...stateRef.current, settings }).settings } };
           dispatch({ type: "synced", delta: opened, at: Date.now() });
           setCursor(delta.cursor);

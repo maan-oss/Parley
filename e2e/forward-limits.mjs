@@ -52,7 +52,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -61,7 +60,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -295,6 +294,9 @@ try {
   // On a phone the menu opens with a long press.
   await longPress(C, bubble(C, NEWS));
   await C.getByRole("menuitem", { name: "Forward", exact: true }).waitFor({ timeout: T });
+  // Folded under More in the short menu.
+  await C.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await C.getByRole("menuitem", { name: "Search the web", exact: true }).isVisible().catch(() => false))) await C.getByRole("menuitem", { name: "More", exact: true }).click().catch(() => {});
   log((await C.getByRole("menuitem", { name: "Search the web", exact: true }).count()) === 1, "the message's menu has Search the web");
   await shot(C, "5b-cy-menu.png");
   await C.getByRole("menuitem", { name: "Forward", exact: true }).click();

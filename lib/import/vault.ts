@@ -7,7 +7,7 @@
 // device arrives as a "vault" event (lib/protocol.ts), and the screens are told about each local change (subscribeImports).
 
 import { ownDevices } from "@/app/actions";
-import { openEnvelope, plainFor, rememberPlain, sealKeyFor, signingOut } from "@/lib/e2e/client";
+import { openEnvelope, plainFor, rememberPlain, sealKeyFor, signingOut, whenDeviceReady } from "@/lib/e2e/client";
 import { ENVELOPE_VERSION, type Payload } from "@/lib/e2e/envelope";
 import { encryptFile, toBase64 } from "@/lib/e2e/media";
 import { newKey, openWith, sealWith } from "@/lib/e2e/secret";
@@ -371,6 +371,8 @@ export async function accountKey(create: boolean): Promise<string | null> {
   const run = chain.then(async () => {
     const kept = await keptKey();
     if (kept) return kept;
+    // A new account's first seconds: the server knows this browser only once its device is registered (lib/e2e/client.ts).
+    await Promise.race([whenDeviceReady(), new Promise((r) => setTimeout(r, 15_000))]);
     const state = await readState();
     if (state.key) {
       const opened = await openKeyFrom(state.key.cipher, state.user);

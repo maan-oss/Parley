@@ -33,7 +33,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -140,12 +139,12 @@ try {
   await E.locator("form button[type=submit]").click();
   await E.locator("#auth-birthDate").fill("2000-01-01");
   await E.locator("form button[type=submit]").click();
-  await E.locator("form button[type=submit]").click();
   await E.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup, which keeps the invite to return to afterwards.
   await E.waitForURL(/\/setup\?next=%2Fjoin%2F/, { timeout: T });
   await E.getByRole("button", { name: "Skip setup", exact: true }).click();
-  await E.waitForURL(/\/join\/[A-Za-z0-9_-]+$/, { timeout: T });
+  // An encrypted group's link carries its key after the #, and it comes back with it.
+  await E.waitForURL(/\/join\/[A-Za-z0-9_-]+(#[A-Za-z0-9_-]+)?$/, { timeout: T });
   log(true, "after signing up, Eve returns to the invite");
   await E.getByRole("button", { name: "Join group", exact: true }).click();
   await E.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });

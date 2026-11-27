@@ -94,7 +94,6 @@ try {
   await desk.locator("form button[type=submit]").click();
   await desk.locator("#auth-birthDate").fill("2000-01-01");
   await desk.locator("form button[type=submit]").click();
-  await desk.locator("form button[type=submit]").click();
   await desk.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await desk.waitForURL("**/setup", { timeout: T });
   await desk.getByRole("button", { name: "Skip setup", exact: true }).click();

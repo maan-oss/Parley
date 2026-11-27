@@ -58,10 +58,24 @@ async function sizeOf(m: Message): Promise<number | null> {
     } catch {
       size = undefined;
     }
+    // A small file sealed whole (not in parts) doesn't carry its size: it is read from the file itself, which this device
+    // usually holds already (the service worker opens it, so the bytes counted are the photo's own).
+    if (!size) size = await fetchedSize(id);
     if (!size) return null;
     total += size;
   }
   return total;
+}
+
+async function fetchedSize(id: string): Promise<number | undefined> {
+  try {
+    const res = await fetch(`/media/${id}`, { credentials: "same-origin" });
+    if (!res.ok) return undefined;
+    const bytes = (await res.blob()).size;
+    return bytes > 0 ? bytes : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function hrefOf(m: Message): string {

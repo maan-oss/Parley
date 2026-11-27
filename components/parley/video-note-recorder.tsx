@@ -153,8 +153,6 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
         callbacks.current.onProblem(cameraProblem({ name: "Unsupported" }));
         return;
       }
-      // The first time, what the camera is for, before the browser asks (permission-store.ts).
-      if (!(await ensureDevice("camera", { again: mode === "hold" }))) return;
       const video = document.createElement("video");
       video.muted = true;
       video.playsInline = true;
@@ -184,7 +182,15 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
         then: "send" as const,
         released: false,
       };
+      // Held before anything is awaited, so a finger lifted while the camera is still being asked for stops it (see the
+      // voice recorder): otherwise the lift found nothing to stop and the recording ran on with nobody holding it.
       rec.current = r as NonNullable<typeof rec.current>;
+      // The first time, what the camera is for, before the browser asks (permission-store.ts).
+      const allowed = await ensureDevice("camera", { again: mode === "hold" });
+      if (!allowed || rec.current !== r || r.released) {
+        if (rec.current === r) rec.current = null;
+        return;
+      }
       setState({ phase: "starting", mode });
       setElapsed(0);
       let stream: MediaStream;

@@ -159,14 +159,19 @@ export function useVoiceRecorder({
       } catch {
         ctx = null;
       }
-      // The first time, what the microphone is for, before the browser asks (permission-store.ts). A hold has to be made
-      // again after that question, which took the hold away.
-      if (!(await ensureDevice("mic", { again: mode === "hold" }))) {
-        void ctx?.close().catch(() => {});
-        return;
-      }
+      // Held from here, before anything is awaited: a finger that lifts while the microphone is still being asked for (a
+      // quick tap, which only switches the button) marks it released, and nothing is recorded. Taken only after the
+      // question below, the lift found nothing to stop, and the recording started anyway and ran on with nobody holding it.
       const r = { recorder: null, stream: null, ctx, raf: 0, timer: 0, chunks: [] as Blob[], bytes: 0, levels: [] as number[], startedAt: 0, then: "send" as const, transcript: null as Transcript | null, released: false };
       rec.current = r as NonNullable<typeof rec.current>;
+      // The first time, what the microphone is for, before the browser asks (permission-store.ts). A hold has to be made
+      // again after that question, which took the hold away.
+      const allowed = await ensureDevice("mic", { again: mode === "hold" });
+      if (!allowed || rec.current !== r || r.released) {
+        if (rec.current === r) teardown();
+        else void ctx?.close().catch(() => {});
+        return;
+      }
       setState({ phase: "starting", mode });
       setLevels([]);
       setElapsed(0);

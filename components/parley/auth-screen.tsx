@@ -1297,6 +1297,12 @@ function TextField({
   // What the line under the field last showed, kept while it closes.
   const [last, setLast] = useState({ error, hint, counted });
   if (showRow && (last.error !== error || last.hint !== hint || last.counted !== counted)) setLast({ error, hint, counted });
+  // Once it has shut, the words go too: a message that was put right is gone, not kept out of sight under the field.
+  useEffect(() => {
+    if (showRow || (!last.error && !last.hint && !last.counted)) return;
+    const timer = window.setTimeout(() => setLast({ error: undefined, hint: undefined, counted: false }), 320);
+    return () => window.clearTimeout(timer);
+  }, [showRow, last]);
   const shownError = showRow ? error : last.error;
   const shownHint = showRow ? hint : last.hint;
   const shownCount = last.counted;

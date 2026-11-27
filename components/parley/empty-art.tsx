@@ -91,14 +91,23 @@ const PICTURES: Record<EmptyArtVariant, string> = {
 // The picture comes into focus once it has loaded, not on mount: a slow connection would otherwise spend the fade on an
 // empty frame and then pop the picture in. If it cannot load, its frame stays empty and the words still read.
 const SIDE = 480;
+// The pictures already shown since the app opened: one of them is drawn at once, whole, with the words under it, rather than
+// fading up after them each time its screen opens.
+const seen = new Set<string>();
 export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; className?: string }) {
   const [broken, setBroken] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const still = useReducedMotionConfig() ?? false;
+  const [known] = useState(() => seen.has(PICTURES[variant]));
+  const [loaded, setLoaded] = useState(known);
+  const still = (useReducedMotionConfig() ?? false) || known;
   // A picture already in the cache can finish before React listens for its load, so it is checked when it mounts too.
-  const ready = useCallback((img: HTMLImageElement | null) => {
-    if (img?.complete && img.naturalWidth > 0) setLoaded(true);
-  }, []);
+  const ready = useCallback(
+    (img: HTMLImageElement | null) => {
+      if (!img?.complete || img.naturalWidth === 0) return;
+      seen.add(PICTURES[variant]);
+      setLoaded(true);
+    },
+    [variant],
+  );
   return (
     <motion.span
       initial={still ? false : FOCUS_FROM}
@@ -120,7 +129,10 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
           height={SIDE}
           decoding="async"
           draggable={false}
-          onLoad={() => setLoaded(true)}
+          onLoad={() => {
+            seen.add(PICTURES[variant]);
+            setLoaded(true);
+          }}
           onError={() => setBroken(true)}
           className="block aspect-square h-auto w-full select-none dark:[filter:invert(0.93)_sepia(0.12)]"
         />
@@ -146,4 +158,22 @@ export function EmptyIcon({ icon: Icon, size = 96 }: { icon: LucideIcon; size?: 
       <Icon size={Math.round(size * 0.66)} strokeWidth={1.15} />
     </motion.span>
   );
+}
+
+// The pictures the tabs show when they have nothing yet, fetched once the app has settled (provider.tsx), so a tab opened for the
+// first time draws its picture with its words rather than after them.
+export function warmEmptyArt(variants: EmptyArtVariant[] = ["chats", "calls", "updates", "people", "channels", "communities"]) {
+  for (const v of variants) {
+    const src = PICTURES[v];
+    if (seen.has(src)) continue;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      void img
+        .decode()
+        .catch(() => undefined)
+        .then(() => seen.add(src));
+    };
+    img.src = src;
+  }
 }

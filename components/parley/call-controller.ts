@@ -648,7 +648,8 @@ export class CallController {
       now = was;
       opened = await cameraFacing(was, true);
     }
-    if (!opened) return;
+    // Neither camera would open again (another app took it): said, rather than leaving the last picture standing still.
+    if (!opened) return this.set({ error: deviceProblem("camera", { name: "NotReadableError" }) });
     if (over()) return opened.stop();
     const track = await this.camera.wrap(opened);
     track.enabled = enabled;

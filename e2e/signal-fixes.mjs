@@ -50,7 +50,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -70,7 +69,7 @@ const composer = (page) => page.getByLabel("Message", { exact: true });
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await composer(page).waitFor({ timeout: T });
@@ -184,7 +183,11 @@ try {
   await check("app lock: a PIN of its own turns on, and Parley asks for it after being away", (async () => {
     await A.goto(`${BASE}/settings/privacy`);
     await A.getByRole("switch", { name: "App lock", exact: true }).click();
+    // Where a camera can be had, the lock offers the face first; the PIN is one tap away.
+    const pinInstead = A.getByRole("button", { name: "Use a PIN instead", exact: true });
     const sheet = A.getByRole("dialog", { name: "Turn on app lock", exact: true });
+    await pinInstead.or(sheet).first().waitFor({ timeout: T });
+    if (await pinInstead.isVisible().catch(() => false)) await pinInstead.click();
     await sheet.waitFor({ timeout: T });
     await sheet.getByLabel("New PIN", { exact: true }).fill("1234");
     await sheet.getByRole("button", { name: "Next", exact: true }).click();

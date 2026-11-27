@@ -58,7 +58,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -100,7 +99,7 @@ async function chooseLanguage(page, native, lang, dir) {
 // Hindi and Arabic: any Latin word of three or more letters in the accessibility tree that isn't a name, a
 // role, a product or a brand name.
 const ROLE_WORDS = /^(textbox|button|link|heading|img|list|listitem|menu|menuitem|tab|tablist|switch|dialog|region|navigation|complementary|main|banner|toolbar|status|alert|option|radio|radiogroup|checkbox|group|text|separator|paragraph|article|contentinfo|search|level|checked|disabled|expanded|pressed|selected|time|generic|figure|timer|note|document|application|slider|progressbar|tooltip|false|true|mixed|placeholder|url)$/;
-const PRODUCT_WORDS = ["parley", "chrome", "edge", "safari", "firefox", "linux", "pin", "enter", "shift", "zip", "json", "iphone", "ipad", "wifi", "google", "microsoft"];
+const PRODUCT_WORDS = ["parley", "plus", "chrome", "edge", "safari", "firefox", "linux", "pin", "enter", "shift", "zip", "json", "iphone", "ipad", "wifi", "google", "microsoft"];
 async function latinLeft(scope, names) {
   const ok = new Set([...PRODUCT_WORDS, ...names.flatMap((s) => s.split(/[^A-Za-z]+/)).map((w) => w.toLowerCase())]);
   const tree = await scope.ariaSnapshot({ timeout: T });
@@ -127,7 +126,7 @@ const L = {
     settings: "Paramètres",
     rows: ["Compte", "Confidentialité", "Appareils connectés", "Discussions", "Notifications", "Apparence", "Vos données", "Aide et informations"],
     signOut: "Se déconnecter",
-    account: { title: "Compte", buttons: ["Modifier le nom", "Changer de mot de passe", "Configurer", "Créer un nouveau code de récupération"], saveUsername: "Changer de nom d’utilisateur", username: "Nom d’utilisateur", current: "Mot de passe actuel", del: /^Supprimer le compte/, delSheet: `Supprimer votre compte${NB}?`, keep: "Garder le compte" },
+    account: { title: "Compte", buttons: ["Modifier le nom", "Configurer"], password: "Changer de mot de passe", recovery: "Code de récupération", createCode: "Créer un code", saveUsername: "Changer de nom d’utilisateur", username: "Nom d’utilisateur", current: "Mot de passe actuel", del: /^Supprimer le compte/, delSheet: `Supprimer votre compte${NB}?`, keep: "Garder le compte" },
     privacy: { title: "Confidentialité", photo: "Photo de profil", everyone: "Tout le monde", status: "Statut", except: "Mes contacts sauf…", contacts: "Mes contacts", hideSheet: "Masquer mon statut pour…", none: "Tous vos contacts verront vos statuts", one: "1 personne ne verra pas vos statuts", done: "Terminé", receipts: "Confirmations de lecture", blocked: "Bloqués", blockedTitle: "Bloqués", noneBlocked: "Personne n’est bloqué" },
     devices: { title: "Appareils connectés", lead: "Utiliser Parley dans un autre navigateur", signedIn: "Connectés", row: /Chrome sur Linux · cet appareil/, active: /^Actif maintenant · depuis /, link: "Associer un nouvel appareil" },
     chats: { title: "Discussions", display: "Affichage", enter: "Entrée pour envoyer", opensOn: "La liste des discussions s’ouvre sur", unread: "Non lues", download: "Téléchargement auto des médias", wifi: "Wi-Fi uniquement", timer: /^Messages éphémères par défaut/, timerSheet: "Messages éphémères par défaut", h24: /^24 heures/, timerOn: `Nouvelles discussions${NB}: 24 heures`, lockedShow: "Afficher les discussions verrouillées dans la liste", clearAll: /^Vider toutes les discussions/, clearSheet: `Vider toutes les discussions${NB}?`, cancel: "Annuler" },
@@ -145,7 +144,7 @@ const L = {
     settings: "सेटिंग्स",
     rows: ["खाता", "प्राइवेसी", "लिंक किए गए डिवाइस", "चैट", "नोटिफ़िकेशन", "दिखावट", "आपका डेटा", "मदद और जानकारी"],
     signOut: "साइन आउट करें",
-    account: { title: "खाता", buttons: ["नाम बदलें", "पासवर्ड बदलें", "सेट अप करें", "नया रिकवरी कोड बनाएँ"], saveUsername: "यूज़रनेम बदलें", username: "यूज़रनेम", current: "मौजूदा पासवर्ड", del: /^खाता डिलीट करें/, delSheet: "अपना खाता डिलीट करें?", keep: "खाता रखें" },
+    account: { title: "खाता", buttons: ["नाम बदलें", "सेट अप करें"], password: "पासवर्ड बदलें", recovery: "रिकवरी कोड", createCode: "नया कोड बनाएँ", saveUsername: "यूज़रनेम बदलें", username: "यूज़रनेम", current: "मौजूदा पासवर्ड", del: /^खाता डिलीट करें/, delSheet: "अपना खाता डिलीट करें?", keep: "खाता रखें" },
     privacy: { title: "प्राइवेसी", photo: "प्रोफ़ाइल फ़ोटो", everyone: "सभी", status: "स्टेटस", except: "मेरे कॉन्टैक्ट, इनको छोड़कर…", contacts: "मेरे कॉन्टैक्ट", hideSheet: "स्टेटस इनसे छिपाएँ…", none: "आपके सभी कॉन्टैक्ट आपके अपडेट देखेंगे", one: "1 व्यक्ति आपके अपडेट नहीं देखेगा", done: "हो गया", receipts: "पढ़ने की रसीद", blocked: "ब्लॉक किए गए", blockedTitle: "ब्लॉक किए गए", noneBlocked: "किसी को ब्लॉक नहीं किया गया है" },
     devices: { title: "लिंक किए गए डिवाइस", lead: "किसी दूसरे ब्राउज़र पर Parley इस्तेमाल करें", signedIn: "साइन इन", row: /Linux पर Chrome · यह डिवाइस/, active: /^अभी सक्रिय · .+ से$/, link: "नया डिवाइस लिंक करें" },
     chats: { title: "चैट", display: "डिस्प्ले", enter: "Enter से भेजें", opensOn: "चैट सूची इस पर खुले", unread: "अपठित", download: "मीडिया अपने-आप डाउनलोड", wifi: "सिर्फ़ Wi-Fi", timer: /^डिफ़ॉल्ट गायब होने वाले मैसेज/, timerSheet: "डिफ़ॉल्ट गायब होने वाले मैसेज", h24: /^24 घंटे/, timerOn: "नई चैट में टाइमर: 24 घंटे", lockedShow: "लॉक की गई चैट को चैट सूची में दिखाएँ", clearAll: /^सभी चैट खाली करें/, clearSheet: "सभी चैट खाली करें?", cancel: "रद्द करें" },
@@ -201,6 +200,15 @@ async function settingsTour(page, lang, prefix) {
   await handleField.fill(handleWas);
   await check(`${lang}: and gone again when it is put back`, page.getByRole("button", { name: s.account.saveUsername, exact: true }).waitFor({ state: "detached", timeout: T }));
   await check(`${lang}: current password field`, page.getByRole("textbox", { name: s.account.current, exact: true }).waitFor({ timeout: T }));
+  // Change password, like Save, comes in under the fields once something is typed.
+  await page.getByRole("textbox", { name: s.account.current, exact: true }).fill("x");
+  await check(`${lang}: account button “${s.account.password}” once a password is typed`, page.getByRole("button", { name: s.account.password, exact: true }).waitFor({ timeout: T }));
+  await page.getByRole("textbox", { name: s.account.current, exact: true }).fill("");
+  // The recovery code is a row that opens its own sheet.
+  await page.getByRole("button", { name: new RegExp(`^${s.account.recovery}`) }).first().click();
+  await check(`${lang}: recovery sheet button “${s.account.createCode}”`, page.getByRole("dialog", { name: s.account.recovery }).getByRole("button", { name: s.account.createCode, exact: true }).waitFor({ timeout: T }));
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog", { name: s.account.recovery }).waitFor({ state: "detached", timeout: T }).catch(() => {});
   await page.getByRole("button", { name: s.account.del }).click();
   await check(`${lang}: delete account asks first`, page.getByRole("dialog", { name: s.account.delSheet }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Account");

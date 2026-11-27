@@ -80,7 +80,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -134,7 +133,11 @@ async function openMenuOn(page, target) {
 }
 async function menuPick(page, text, item) {
   await openMenuOn(page, rowWith(page, text).getByText(text, { exact: false }).first());
-  await page.getByRole("menuitem", { name: item }).first().click();
+  // Short menus fold the rarer items under More.
+  const wanted = page.getByRole("menuitem", { name: item }).first();
+  await page.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await wanted.isVisible().catch(() => false))) await page.getByRole("menuitem", { name: "More", exact: true }).click().catch(() => {});
+  await wanted.click();
 }
 async function attach(page, label) {
   const item = page.getByRole("button", { name: label, exact: true });
@@ -146,7 +149,7 @@ async function attach(page, label) {
 }
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await composer(page).waitFor({ timeout: T });
@@ -465,6 +468,9 @@ try {
   log(!!msgReminder && !plainInDoc.includes(benSaysId) && !plainInDoc.includes(groupId) && !plainInDoc.includes(BEN_SAYS), "the server keeps the reminder's time and an opaque id: no chat, message or words");
   // The menu says when.
   await openMenuOn(A, rowWith(A, BEN_SAYS).getByText(BEN_SAYS).first());
+  // The reminder's row is folded under More in the short menu.
+  await A.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await A.getByRole("menuitem", { name: /^Reminder · / }).first().isVisible().catch(() => false))) await A.getByRole("menuitem", { name: "More", exact: true }).click().catch(() => {});
   await A.getByRole("menuitem", { name: /^Reminder · / }).first().waitFor({ timeout: 5000 }).catch(() => {});
   log((await A.getByRole("menuitem", { name: /^Reminder · / }).count()) === 1, "the message's menu says when its reminder is");
   await A.keyboard.press("Escape");
@@ -573,7 +579,7 @@ try {
   // ----- 8. Share recent messages with a new member -----
   await A.goto(`${groupUrl}/info`);
   await infoPanel(A).getByRole("button", { name: "Add people", exact: true }).click({ timeout: T });
-  await A.getByLabel("Search by name, username or number", { exact: true }).fill(CY.handle);
+  await A.getByRole("dialog").last().getByRole("textbox").first().fill(CY.handle);
   await A.getByRole("button", { name: new RegExp(CY.name) }).first().click({ timeout: T });
   const addSheet = A.getByRole("dialog", { name: `Add ${CY.name.split(" ")[0]}?` });
   await addSheet.waitFor({ timeout: T });

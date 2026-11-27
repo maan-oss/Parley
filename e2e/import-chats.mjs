@@ -125,12 +125,13 @@ try {
   await A.locator("form button[type=submit]").click();
   await A.locator("#auth-birthDate").fill("2000-01-01");
   await A.locator("form button[type=submit]").click();
-  await A.locator("form button[type=submit]").click();
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");
   await A.waitForURL("**/setup", { timeout: T });
-  // Name (kept), then the chats screen.
+  // Name (kept), your people (skipped), then the chats screen.
   await A.getByRole("button", { name: "Next", exact: true }).click();
+  await A.getByRole("heading", { name: "Bring your people over", exact: true }).waitFor({ timeout: T });
+  await A.getByRole("button", { name: "Skip", exact: true }).click();
   await check("the setup has a chats screen", A.getByRole("heading", { name: "Bring in your chats?", exact: true }).waitFor({ timeout: T }));
 
   // Pick the export. Its chats are read and imported at once, and the done screen says so.

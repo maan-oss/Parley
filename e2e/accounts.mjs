@@ -61,7 +61,6 @@ async function fillSignUp(page, scope, who) {
   await scope.locator("form button[type=submit]").click();
   await scope.locator("#auth-birthDate").fill("2000-01-01");
   await scope.locator("form button[type=submit]").click();
-  await scope.locator("form button[type=submit]").click();
   await scope.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await tap(page.getByRole("button", { name: "Skip setup", exact: true }));
@@ -76,7 +75,7 @@ async function signUp(page, who) {
 // Writes to someone from New chat, which opens (and accepts) the chat with them.
 async function writeTo(page, who, text) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await tap(page.locator("button", { hasText: who.name }).first());
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).fill(text);

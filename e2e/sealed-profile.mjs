@@ -64,7 +64,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -100,7 +99,7 @@ const userRow = (who) =>
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await composer(page).waitFor({ timeout: T });
@@ -252,7 +251,7 @@ try {
 
   await check("Cy, a stranger, sees Ada's initials in search and no about line", (async () => {
     await C.goto(`${BASE}/new/chat`);
-    await C.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+    await C.getByPlaceholder("Name or username").fill(ADA.handle);
     await C.locator(`button:has-text("${ADA.name}")`).first().waitFor({ timeout: T });
     await waitAvatar(C, `text:${ADA.name}`, "initials");
     if (await C.getByText(ABOUT, { exact: true }).count()) throw new Error("the about line shows");
@@ -275,7 +274,7 @@ try {
   // Cy isn't Ada's contact, so the group opens on its safety card for Cy; search shows Ada as Cy's browser can open her.
   const cySearch = async () => {
     await C.goto(`${BASE}/new/chat`);
-    await C.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+    await C.getByPlaceholder("Name or username").fill(ADA.handle);
     await C.locator(`button:has-text("${ADA.name}")`).first().waitFor({ timeout: T });
     await waitAvatar(C, `text:${ADA.name}`, "photo");
   };

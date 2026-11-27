@@ -38,7 +38,6 @@ await page.getByLabel("Password", { exact: true }).fill(ASHA.pw);
 await page.locator("form button[type=submit]").click();
 await page.locator("#auth-birthDate").fill("2000-01-01");
 await page.locator("form button[type=submit]").click();
-await page.locator("form button[type=submit]").click();
 await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
 await page.waitForURL("**/setup", { timeout: T });
 await page.getByRole("button", { name: "Skip setup", exact: true }).click();

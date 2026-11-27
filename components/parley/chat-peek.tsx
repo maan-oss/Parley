@@ -19,7 +19,9 @@ export function ChatPeek({ chat, state }: { chat: Chat; state: Pick<State, "me" 
   const last = all.filter((m) => m.kind !== "system" && m.kind !== "pin" && !m.deleted).slice(-SHOWN);
   const group = chat.kind !== "direct";
   return (
-    <div className="glass-strong flex min-h-0 w-[min(340px,88vw)] flex-col overflow-hidden rounded-[26px] shadow-[0_30px_70px_-26px_rgb(0_0_0/0.6)]">
+    // A clean card with a crisp edge, as a phone's chat preview is: no wide soft shadow, which the lifted layer's own edges
+    // cut off into a grey square around it.
+    <div className="flex min-h-0 w-[min(340px,88vw)] flex-col overflow-hidden rounded-[22px] bg-background ring-1 ring-black/15 dark:ring-white/15">
       <div className="flex shrink-0 items-center gap-3 px-4 pt-4 pb-3">
         <Avatar name={chat.name} hue={chat.hue} photo={chat.photo || partner?.photo} size={44} />
         <div className="min-w-0 flex-1">
@@ -32,7 +34,7 @@ export function ChatPeek({ chat, state }: { chat: Chat; state: Pick<State, "me" 
         </div>
       </div>
       {last.length > 0 && (
-        <div className="flex min-h-0 flex-col justify-end gap-1 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_12px)] border-t border-foreground/[0.07] px-3 pt-3 pb-3.5">
+        <div className="flex min-h-0 flex-col justify-end gap-1 overflow-hidden border-t border-foreground/[0.08] px-3 pt-3 pb-3.5">
           {last.map((m) => {
             const mine = m.senderId === state.me.id;
             const who = group && !mine ? state.users[m.senderId]?.name.split(" ")[0] : undefined;

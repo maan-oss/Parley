@@ -121,8 +121,7 @@ async function signUp(page, who) {
   await typeText(page.getByLabel("Password", { exact: true }), who.pw);
   await next();
   await page.locator("#auth-birthDate").fill("2000-01-01");
-  await next();
-  await page.locator("#auth-phone").waitFor({ timeout: T });
+  // The date of birth is the last screen outside India (the phone number is asked for only there).
   await next();
   // Going on from the recovery code is a hold for a mouse; the keyboard confirms it at once.
   await ready(page.getByRole("button", { name: "I’ve saved it", exact: true }));
@@ -163,7 +162,7 @@ async function setArea(page, query, label) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await typeText(page.getByPlaceholder("Name, username or phone"), who.handle);
+  await typeText(page.getByPlaceholder("Name or username"), who.handle);
   await press(page, page.locator(`button:has-text("${who.name}")`).first(), () =>
     page.waitForURL(/\/chats\/[^/?]+$/, { timeout: 8000 }),
   );
@@ -215,9 +214,10 @@ try {
   await C.goto(`${BASE}/people`);
   await check("People asks someone with nothing set up to finish setup", C.getByText("Find people you can talk with", { exact: true }).waitFor({ timeout: T }));
   await check(
-    "the setup prompt leads to Meet people settings",
-    press(C, C.getByRole("button", { name: "Set up Meet people", exact: true }), () => C.waitForURL(/\/settings\/meet/, { timeout: 8000 })),
+    "the setup prompt opens Meet people's setup in place",
+    press(C, C.getByRole("button", { name: "Set up Meet people", exact: true }), () => C.getByRole("dialog").first().waitFor({ timeout: 8000 })),
   );
+  await C.keyboard.press("Escape");
 
   // ----- 2. Suggestions say why -----
   await B.goto(`${BASE}/people`);

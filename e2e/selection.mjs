@@ -30,7 +30,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -40,7 +39,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -61,7 +60,11 @@ const bubbleText = (page, text) => rowWith(page, text).getByText(text, { exact: 
 
 async function selectViaMenu(page, text) {
   await bubbleText(page, text).click({ button: "right" });
-  await page.getByText("Select", { exact: true }).first().click();
+  // Select is folded under More in the short menu.
+  const select = page.getByRole("menuitem", { name: "Select", exact: true });
+  await page.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await select.isVisible().catch(() => false))) await page.getByRole("menuitem", { name: "More", exact: true }).click();
+  await select.click();
 }
 
 // Notifications are granted as in run.mjs: the desktop alerts line would otherwise cover the bottom of the message menu
@@ -177,7 +180,11 @@ try {
   await A.goto(benChat);
   await A.getByText("Pick three", { exact: true }).first().waitFor({ timeout: T });
   await bubbleText(A, "Pick three").click({ button: "right" });
-  await A.getByText("Message info", { exact: true }).first().click();
+  // Message info is folded under More in the short menu.
+  const infoItem = A.getByRole("menuitem", { name: "Message info", exact: true });
+  await A.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await infoItem.isVisible().catch(() => false))) await A.getByRole("menuitem", { name: "More", exact: true }).click();
+  await infoItem.click();
   const info = A.getByRole("dialog", { name: "Message info" });
   await info.waitFor({ timeout: T });
   await info.getByText("Delivered", { exact: true }).waitFor({ timeout: T });

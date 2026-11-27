@@ -68,7 +68,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -78,7 +77,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -136,7 +135,7 @@ try {
   await A.getByRole("button", { name: "Share update" }).click();
   await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Add to my updates" }).click();
-  await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(CLIP);
+  await A.locator('input[type=file][accept^="image/*,"]').setInputFiles(CLIP);
   await A.getByLabel("Caption", { exact: true }).fill(CAPTION);
   await A.waitForTimeout(700);
   await A.screenshot({ path: path.join(OUT, "1-ada-video-composer.png") });
@@ -319,7 +318,7 @@ try {
   // 12. Photo updates still work: Ada shares one with a caption, Ben opens it.
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).click();
-  await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(PHOTO);
+  await A.locator('input[type=file][accept^="image/*,"]').setInputFiles(PHOTO);
   await A.getByLabel("Caption", { exact: true }).fill("Bench view");
   await A.getByRole("button", { name: "Share photo" }).click();
   await A.getByText("2 updates ·", { exact: false }).waitFor({ timeout: T });

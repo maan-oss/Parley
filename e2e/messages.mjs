@@ -111,7 +111,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -128,7 +127,7 @@ async function signIn(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -497,6 +496,8 @@ try {
   const plainBefore = await PLAIN.count();
   await attach(A, "Location");
   await sheet.waitFor({ timeout: T });
+  // The place's name is looked up once the position is known; sent before that, the pin goes without it.
+  await sheet.getByText(/Koramangala/).first().waitFor({ timeout: T });
   await sheet.getByRole("button", { name: "Send your current location" }).click();
   await check("a plain location arrives in Ben's chat", PLAIN.nth(plainBefore).waitFor({ timeout: T }));
 
@@ -565,7 +566,9 @@ try {
   await check("the background grid is the upload tile, then Default and the pictures, in order", (async () => {
     const ids = await themes.locator("[data-theme-tile]").evaluateAll((els) => els.map((e) => e.getAttribute("data-theme-tile")));
     const want = "photo,default,misty-pines,open-ocean,cream-marble,linen-paper,rainy-night,desert-dunes,ink-mountains,plum-silk,watercolour-wash,milky-way-lake,northern-lights,autumn-birches,pastel-terrazzo,monstera-shadow,sleepy-otter,paper-boats,moss-hillside,tangerine-dunes,blue-tiles,cherry-blossom,night-harbour,lavender-clouds";
-    if (ids.join() !== want) throw new Error(ids.join());
+    // Parley Plus's own pictures follow the free ones.
+    const rest = ids.join().slice(want.length).split(",").filter(Boolean);
+    if (!ids.join().startsWith(want) || !rest.every((id) => id.startsWith("plus-"))) throw new Error(ids.join());
   })());
   await themes.locator('[data-theme-tile="misty-pines"]').click();
   await check("picking Misty pines marks it and says so", (async () => {

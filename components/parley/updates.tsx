@@ -881,7 +881,7 @@ function MyStatusCard({
         // One clear way to start: New update, which opens on words and offers a photo, voice or a collage from there.
         // A round + rather than a worded button, so My updates and its line keep the card's width in a narrow list.
         <div className="flex shrink-0 items-center pe-3">
-          <IconButton label={t("status.newUpdate")} icon={Plus} tone="glass" data-update-start="text" onClick={onText} />
+          <IconButton label={t("status.mine.addMore")} icon={Plus} tone="glass" data-update-start="text" onClick={onText} />
         </div>
       )}
     </div>

@@ -44,7 +44,6 @@ try {
   await A.locator("form button[type=submit]").click();
   await A.locator("#auth-birthDate").fill("2000-01-01");
   await A.locator("form button[type=submit]").click();
-  await A.locator("form button[type=submit]").click();
   await A.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await A.keyboard.press("Enter");
   await A.waitForURL("**/setup", { timeout: T });

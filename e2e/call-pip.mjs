@@ -65,7 +65,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -93,7 +92,7 @@ try {
 
   // Ada opens a chat with Ben and starts a video call from it.
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = A.url().match(/\/chats\/([^/?]+)/)[1];
@@ -149,7 +148,9 @@ try {
         const end = doc?.querySelector('[data-call-pip] button[aria-label="End call"]');
         return end ? doc.defaultView.getComputedStyle(end).backgroundColor : "";
       });
-      if (red !== "rgb(229, 72, 77)") throw new Error(`End call is ${red || "missing"}`);
+      // The hang-up red (the call screen's --call-end), whatever its exact shade: unstyled, the key would have no background.
+      const [r, g, b] = (red.match(/\d+/g) ?? []).map(Number);
+      if (!(r > 200 && g < 110 && b < 110)) throw new Error(`End call is ${red || "missing"}`);
     });
     await A.screenshot({ path: path.join(OUT, "1-ada-with-the-call-floating.png") });
     await check("Mute in the window mutes the call: Ben sees Ada muted, and the window's key says Unmute", async () => {

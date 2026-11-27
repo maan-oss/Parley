@@ -87,7 +87,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -96,7 +95,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -208,7 +207,9 @@ try {
     await A.getByRole("button", { name: "Add to my updates" }).click();
     await A.getByLabel("Update text", { exact: true }).fill(TEXT);
     await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
-    await A.getByRole("radio", { name: "Background Blue", exact: true }).click();
+    // The colour is turned on a slider (status-composer.tsx): Home takes it to the start.
+    await A.getByRole("slider", { name: "Colour", exact: true }).focus();
+    await A.keyboard.press("Home");
     await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
     await A.getByRole("button", { name: "Share update" }).click();
     await A.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
@@ -219,7 +220,7 @@ try {
   const photo = await makePng(A, "sealed-photo.png");
   await check("Ada posts a photo update, and Ben's Updates screen shows it live", (async () => {
     await A.getByRole("button", { name: "Add to my updates" }).click();
-    await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(photo);
+    await A.locator('input[type=file][accept^="image/*,"]').setInputFiles(photo);
     await A.getByLabel("Caption", { exact: true }).fill(CAPTION);
     await A.getByRole("button", { name: "Share photo" }).click();
     await A.getByText("2 updates ·", { exact: false }).waitFor({ timeout: T });

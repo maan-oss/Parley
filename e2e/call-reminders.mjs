@@ -44,7 +44,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -71,8 +70,8 @@ try {
     await A.goto(`${BASE}/calls`);
     await B.goto(`${BASE}/calls`);
     await B.getByRole("button", { name: "New call", exact: true }).click();
-    await B.getByPlaceholder("Search by name, username or number").fill(ADA.handle);
-    await B.locator(`button:has-text("${ADA.name}")`).first().click();
+    await B.getByPlaceholder(/^Search (people|by name or username)$/).fill(ADA.handle);
+    await B.getByRole("button", { name: `Voice call ${ADA.name}`, exact: true }).or(B.locator(`button:has-text("${ADA.name}")`)).first().click();
     await A.getByRole("dialog", { name: "Incoming call" }).waitFor({ timeout: T });
     await B.getByRole("button", { name: "Cancel call", exact: true }).click();
     await A.getByRole("dialog", { name: "Incoming call" }).waitFor({ state: "detached", timeout: T });

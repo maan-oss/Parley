@@ -46,7 +46,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -55,7 +54,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -112,17 +111,17 @@ const GREEN_INK = [7, 241, 46];
 // The text's green is the swatch's (the text colours are still the seven swatches).
 const GREEN = [47, 179, 109];
 
-// Picks a colour for the drawing: the colour wheel opens the popover, the hue slider sets the hue, a tap near the square's
-// top-right corner takes it to full strength, and Escape closes the popover again.
+// Picks a colour for the drawing: the colour wheel opens the popover, and the Colour slider, from its start (red) by the
+// keyboard (Shift+arrow 10%, arrow 1%), sets the hue; from black, a colour comes in at middle darkness. Escape closes it.
 async function pickColour(page, editor, hue) {
   await editor.getByRole("button", { name: "Colour", exact: true }).click();
   const pop = editor.getByRole("dialog", { name: "Colour", exact: true });
-  await pop.getByRole("slider", { name: "Hue", exact: true }).evaluate((el, h) => {
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(h));
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-  }, hue);
-  const box = await pop.getByLabel("Shade and brightness", { exact: true }).boundingBox();
-  await page.mouse.click(box.x + box.width - 8, box.y + 8);
+  const slider = pop.getByRole("slider", { name: "Colour", exact: true });
+  await slider.focus();
+  await page.keyboard.press("Home");
+  const pct = Math.round((hue / 360) * 100);
+  for (let i = 0; i < Math.floor(pct / 10); i++) await page.keyboard.press("Shift+ArrowRight");
+  for (let i = 0; i < pct % 10; i++) await page.keyboard.press("ArrowRight");
   await page.keyboard.press("Escape");
   await pop.waitFor({ state: "detached", timeout: T });
 }

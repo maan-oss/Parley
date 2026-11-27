@@ -69,7 +69,6 @@ async function fillSignUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
 }
 
@@ -141,8 +140,11 @@ try {
   log(!!token && qr.text === link, "My code is a QR code of Ada's own contact link, read from the picture", `${qr.text} vs ${link}`);
   fs.writeFileSync(path.join(OUT, "ada-code.png"), qr.png);
   await shot(A, "1-a-my-code-desktop.png");
-  log((await sheet.getByRole("button", { name: "Copy link", exact: true }).count()) === 1, "My code offers Copy link (no share sheet in this browser)");
-  await sheet.getByRole("button", { name: "Copy link", exact: true }).click();
+  // The card's … menu: Copy link (and Share in the apps), then Reset.
+  await sheet.getByRole("button", { name: "More", exact: true }).click();
+  const qrMenu = A.getByRole("menu");
+  log((await qrMenu.getByRole("menuitem", { name: "Copy link", exact: true }).count()) === 1 && (await qrMenu.getByRole("menuitem", { name: "Share", exact: true }).count()) === 0, "My code offers Copy link (no share sheet in this browser)");
+  await qrMenu.getByRole("menuitem", { name: "Copy link", exact: true }).click();
   await check("Copy link says so", A.getByText("Link copied", { exact: true }).first().waitFor({ timeout: T }));
   log((await A.evaluate(() => navigator.clipboard.readText()).catch(() => "")) === link, "and the link is on the clipboard");
   // Showing it again keeps the same code.
@@ -156,7 +158,7 @@ try {
   // Ada takes new chats only from her contacts. Ben isn't one, so New chat refuses him.
   log(await chooseMessages(A, adaId, "My contacts", "contacts"), "Ada's Who can message you is My contacts");
   await B.goto(`${BASE}/new/chat`);
-  await B.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+  await B.getByPlaceholder("Name or username").fill(ADA.handle);
   await B.locator("button", { hasText: ADA.name }).first().click({ timeout: T });
   await check("New chat refuses Ben, who isn't Ada's contact", B.getByText(/isn.t taking new chats from you/).first().waitFor({ timeout: T }));
   log(!(await directChat(adaId, benId)), "no chat was made");
@@ -271,7 +273,8 @@ try {
 
   // ===== 7. Reset =====
   const resetSheet = await openMyCode(A);
-  await resetSheet.getByRole("button", { name: "Reset QR code", exact: true }).click();
+  await resetSheet.getByRole("button", { name: "More", exact: true }).click();
+  await A.getByRole("menu").getByRole("menuitem", { name: "Reset QR code", exact: true }).click();
   const confirm = A.getByRole("dialog", { name: "Reset your QR code?" });
   await confirm.waitFor({ timeout: T });
   await shot(A, "10-a-reset-confirm.png");

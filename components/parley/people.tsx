@@ -344,7 +344,9 @@ function PeopleView() {
   // A change of filter or tab fades what's shown over what was there. The status keeps one place in the page: its box holds
   // the height of a screen's empty picture, so moving between filters never moves the picture up and down, and on a phone it
   // stops clear of the tab bar.
-  const shownKey = forYou ? listKey : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
+  // Before Meet people is set up the set-up picture is all there is, whatever the list asked for does: one key, so it isn't
+  // faded out and in again when that answer comes back.
+  const shownKey = forYou ? (hasProfile ? listKey : "setup") : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
 
   const segmented = (
     <div className="px-4 md:px-6">

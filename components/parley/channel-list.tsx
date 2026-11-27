@@ -244,8 +244,10 @@ export function ChannelsShelf() {
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const openCreate = useOpenCreate();
-  // As the full list: the last one read, at once, so the shelf is its size from the first frame.
+  // As the full list: the last one read, at once, so the shelf is its size from the first frame, drawn whole with the page.
+  // Only a list read for the first time settles in.
   const [overview, setOverview] = useState<ChannelOverview | null>(() => lastOverview);
+  const [hadList] = useState(() => lastOverview !== null);
   const sup = useSupervision();
   const off = !!sup && !sup.rules.channels;
   const load = useCallback(async () => {
@@ -283,10 +285,10 @@ export function ChannelsShelf() {
         </h2>
         <IconButton label={t("channels.create")} icon={Plus} tone="bar" onClick={openCreate} />
       </div>
-      {/* Read in after the page is up, so it settles in softly rather than appearing all at once. */}
+      {/* Read in after the page is up the first time, so it settles in softly; known already, it is there with the page. */}
       {overview && (
         <motion.div
-          initial={{ opacity: 0, transform: "translateY(8px)" }}
+          initial={hadList ? false : { opacity: 0, transform: "translateY(8px)" }}
           animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
           transition={spring}
           className="flex flex-col gap-2.5 px-4"

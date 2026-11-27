@@ -98,7 +98,7 @@ export function ShareLinkPanel({ url, message, lead, className }: { url: string 
     <div className={cn("flex flex-col gap-5", className)}>
       {/* The link, with Copy beside it. */}
       <div className="flex items-center gap-2 rounded-[18px] border border-foreground/[0.12] py-1.5 ps-4 pe-1.5">
-        <span dir="ltr" className={cn("min-w-0 flex-1 truncate text-[15px] tabular-nums", url ? "text-foreground" : "text-muted-foreground")}>
+        <span dir="ltr" data-share-url={url ?? undefined} className={cn("min-w-0 flex-1 truncate text-[15px] tabular-nums", url ? "text-foreground" : "text-muted-foreground")}>
           {url ? url.replace(/^https?:\/\//, "") : t("common.loading")}
         </span>
         <button
@@ -130,7 +130,8 @@ export function ShareLinkPanel({ url, message, lead, className }: { url: string 
             >
               {x.mark}
             </span>
-            <span className="w-full truncate text-center text-[13px] font-medium">{x.label}</span>
+            {/* Up to two lines, so a longer name ("Send in a chat") reads whole rather than cut off. */}
+            <span className="line-clamp-2 w-full text-center text-[13px] leading-[1.25] font-medium text-balance break-words">{x.label}</span>
           </button>
         ))}
       </div>

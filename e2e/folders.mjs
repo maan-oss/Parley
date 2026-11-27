@@ -35,7 +35,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -44,7 +43,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor();
@@ -108,7 +107,8 @@ try {
   body = await A.innerText("body");
   log(body.includes(BO.name) && !body.includes(CY.name), "after a reload the folder is still there, with Bo in it");
   const saved = await storedFolders(annId);
-  log(saved.length === 1 && saved[0].name === "Work" && saved[0].chatIds.length === 1, "the server holds the folder");
+  // The folder's name is sealed for Ann's own devices (lib/e2e/own.ts): the server keeps "" and a sealed copy.
+  log(saved.length === 1 && saved[0].name === "" && !!saved[0].nameCipher && saved[0].chatIds.length === 1, "the server holds the folder, its name sealed", JSON.stringify(saved.map((f) => [f.name, !!f.nameCipher])));
 
   // ----- 3. Rename -----
   await openMenu(A, "Edit folder");

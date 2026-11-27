@@ -42,7 +42,6 @@ async function signUp(p, who) {
   await p.locator("form button[type=submit]").click();
   await p.locator("#auth-birthDate").fill("2000-01-01");
   await p.locator("form button[type=submit]").click();
-  await p.locator("form button[type=submit]").click();
   await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await p.waitForURL("**/setup", { timeout: T });
   await p.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -75,7 +74,7 @@ try {
   await signUp(A, ANN);
   await signUp(B, BEN);
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = A.url().match(/\/chats\/([^/?]+)/)[1];
@@ -84,6 +83,9 @@ try {
   // Ann reports the chat from its menu. The report is confirmed first, as the chat's info screen does.
   // The chat's own header (its section is labelled "Chat with …"), not the chat list's menu beside it.
   await A.getByRole("region", { name: `Chat with ${BEN.name}`, exact: true }).getByRole("button", { name: "More options", exact: true }).click();
+  // Report is among the rarer items, folded under More options in the short menu.
+  await A.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await A.getByRole("menuitem", { name: "Report contact", exact: true }).isVisible().catch(() => false))) await A.getByRole("menu").last().getByRole("menuitem", { name: /^More/ }).last().click().catch(() => {});
   await A.getByRole("menuitem", { name: "Report contact", exact: true }).click();
   // The report sheet asks for a reason first (Spam here), then sends it from its details step.
   const reportSheet = A.getByRole("dialog").last();

@@ -43,7 +43,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -90,8 +89,8 @@ try {
     await A.goto(`${BASE}/calls`);
     await A.getByRole("button", { name: /New call link/ }).click();
     await A.getByRole("dialog", { name: "New call link" }).getByRole("button", { name: "Create link", exact: true }).click();
-    await A.locator("[data-call-link]").waitFor({ timeout: T });
-    url = (await A.locator("[data-call-link]").getAttribute("data-call-link")) ?? "";
+    await A.locator("[data-share-url]").waitFor({ timeout: T });
+    url = (await A.locator("[data-share-url]").getAttribute("data-share-url")) ?? "";
     await A.getByRole("dialog", { name: "Video call link" }).getByRole("button", { name: "Join call", exact: true }).click();
     await A.waitForURL(/\/call-room\/cl_/, { timeout: T });
     await A.getByText("Waiting for others to join", { exact: true }).first().waitFor({ timeout: T });

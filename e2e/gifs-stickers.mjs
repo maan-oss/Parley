@@ -71,7 +71,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -80,7 +79,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor();
@@ -262,6 +261,10 @@ try {
 
   // ----- 3. Your GIFs: from a chat, and sent back from there -----
   await longPress(B, B.locator("[data-gif-message] button").last());
+  // Short menus: a GIF's own actions are folded under More.
+  await B.getByRole("menu").getByRole("menuitem").first().waitFor({ timeout: T });
+  const moreRow = B.getByRole("menu").getByRole("menuitem", { name: "More", exact: true });
+  if (await moreRow.isVisible().catch(() => false)) await moreRow.click();
   await B.getByRole("menu").getByRole("menuitem", { name: "Add to Your GIFs" }).click();
   await check("a long press on a GIF in a chat adds it to Your GIFs", B.getByText("Added to Your GIFs").waitFor({ timeout: 8000 }));
   await B.getByLabel("Message", { exact: true }).click();

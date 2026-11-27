@@ -255,49 +255,29 @@ export type ScreenMove = "forward" | "back" | "fade" | "swap" | "tab-forward" | 
 // rises a few pixels as it fades; swapping one chat for another beside the list is a quick fade. Under reduced
 // motion nothing moves: the screen only fades in. Started before paint, so the first frame drawn is the start.
 export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boolean, reduce: boolean) {
-  if (!el) return;
-  const s = rtl ? -1 : 1;
-  if (reduce) {
-    el.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: DUR.base * 1000, easing: EASE_CSS });
-    return;
-  }
-  // A screen opened from another slides in on the smooth spring (no bounce), the screen before it a shorter way back; its
-  // fade is quicker than its slide, so it is solid before it lands. A tab or an area changes in place: only the quickest
-  // settle of the new screen, as a tab does on an iPhone.
+  if (!el || reduce) return;
+  // A screen opened from another slides in on the smooth spring (no bounce), the screen before it a shorter way back, solid
+  // all but the first moment, so its words never seem to arrive after it. A tab, or an area on a computer's rail, is there at
+  // once, whole, as a tab is on an iPhone: nothing on it fades or rises in.
   if (move === "forward" || move === "back") {
+    const s = rtl ? -1 : 1;
     const slide = springCss(0.32, 0);
     const dx = move === "forward" ? s * 48 : s * -32;
     el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
-    el.animate([{ opacity: move === "forward" ? 0.25 : 0.4 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS });
-    return;
+    el.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 110, easing: EASE_CSS });
   }
-  // A tab, or an area on a computer's rail: the new screen glides a short way in from the side of the tab it came from (a
-  // change of area rises a little instead) as it fades up, on the same spring, so every change of screen visibly moves.
-  if (move === "tab-forward" || move === "tab-back" || move === "fade") {
-    const slide = springCss(0.3, 0);
-    const from = move === "fade" ? "translate3d(0,8px,0)" : `translate3d(${(move === "tab-forward" ? 1 : -1) * s * 18}px,0,0)`;
-    el.animate([{ transform: from }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
-    el.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 200, easing: EASE_CSS });
-    return;
-  }
-  paneEnter(el, "swap", rtl, reduce);
 }
 
-// The pane beside a list on a computer (a chat, a channel, a community, a settings section) changing: the same motion in every
-// area. Opened from the list's index it comes in from the list's side as it fades up; another one taking its place does the
-// same a shorter way (from the other side when it is earlier in the list: `back`); closed, the index rises back in.
+// The pane beside a list on a computer (a chat, a channel, a community, a settings section) changing: it is there at once,
+// whole and solid, with only a short glide from the list's side to say where it came from. A fade here made the pane's words
+// seem to come up after it, one part at a time.
 export type PaneChange = "open" | "swap" | "back" | "close";
 export function paneEnter(el: HTMLElement | null, change: PaneChange, rtl: boolean, reduce: boolean) {
-  if (!el) return;
-  if (reduce) {
-    el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
-    return;
-  }
+  if (!el || reduce || change === "close") return;
   const s = rtl ? -1 : 1;
-  const slide = springCss(change === "open" ? 0.34 : 0.28, 0);
-  const from = change === "close" ? "translate3d(0,6px,0)" : `translate3d(${s * (change === "open" ? 32 : change === "back" ? -16 : 16)}px,0,0)`;
-  el.animate([{ transform: from }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
-  el.animate([{ opacity: change === "swap" || change === "back" ? 0.35 : 0.15 }, { opacity: 1 }], { duration: 220, easing: EASE_CSS });
+  const slide = springCss(0.26, 0);
+  const dx = s * (change === "open" ? 14 : change === "back" ? -8 : 8);
+  el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
 }
 
 // A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
@@ -383,7 +363,7 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
       el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: DUR.base * 1000, easing: EASE_CSS });
       return;
     }
-    el.animate([{ transform: `translate3d(${s * 40}px,0,0)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: EASE_CSS });
+    el.animate([{ transform: `translate3d(${s * 40}px,0,0)`, opacity: 0.7 }, { transform: "none", opacity: 1 }], { duration: 240, easing: EASE_CSS });
   });
   useLayoutEffect(() => {
     slideIn();
@@ -760,6 +740,7 @@ const RailView = memo(function RailView({
           <Tooltip key={tab.href} text={label} side="end">
           <Link
             href={tab.href}
+            prefetch
             data-rail-tab={active ? "on" : ""}
             aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label}
             aria-current={isActive(pathname, tab.href) ? "page" : undefined}
@@ -1033,6 +1014,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
             <Link
               key={tab.href}
               href={tab.href}
+              // Every tab is fetched ahead and kept (next.config.ts, staleTimes), so a tap shows it at once.
+              prefetch
               aria-current={isActive(pathname, tab.href) ? "page" : undefined}
               aria-label={badge > 0 ? badgeName(t, tab.href, t(tab.label), badge) : undefined}
               draggable={false}
@@ -1073,7 +1056,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
               return (
                 <span key={tab.href} className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 text-foreground">
                   <span data-tab-icon={active ? "on" : undefined} className="relative grid place-items-center">
-                    {settings && several ? <AccountGlyph me={me} active={active} /> : <TabIcon tab={tab} active={active} />}
+                    {settings && several ? <AccountGlyph me={me} active={active} copy /> : <TabIcon tab={tab} active={active} />}
                     {badge > 0 && (
                       <span className="absolute -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
                         {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}

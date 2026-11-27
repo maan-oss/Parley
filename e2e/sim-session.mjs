@@ -46,7 +46,6 @@ async function createAccount(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
   await saved.focus();

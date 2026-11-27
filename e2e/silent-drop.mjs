@@ -81,7 +81,6 @@ try {
     await B.locator("form button[type=submit]").click();
     await B.locator("#auth-birthDate").fill("2000-01-01");
     await B.locator("form button[type=submit]").click();
-    await B.locator("form button[type=submit]").click();
     await B.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
     await B.waitForURL("**/setup", { timeout: T });
     await B.getByRole("button", { name: "Skip setup", exact: true }).click();

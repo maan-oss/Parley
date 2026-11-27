@@ -47,7 +47,6 @@ async function signUp(p, who) {
   await p.locator("form button[type=submit]").click();
   await p.locator("#auth-birthDate").fill("2000-01-01");
   await p.locator("form button[type=submit]").click();
-  await p.locator("form button[type=submit]").click();
   await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await p.waitForURL("**/setup", { timeout: T });
   await p.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -82,9 +81,12 @@ try {
 
   // Remove it. The same passkey then no longer signs in.
   await A.goto(`${BASE}/settings/account`);
+  // The list is in the Passkeys row's sheet.
+  await A.getByRole("button", { name: /^Passkeys/ }).first().click();
   await A.getByText(KEY_NAME, { exact: true }).waitFor({ timeout: T });
   await A.getByRole("button", { name: "Remove", exact: true }).first().click();
-  await A.getByRole("dialog").getByRole("button", { name: "Remove", exact: true }).click();
+  // The confirmation opens over the Passkeys sheet, which has its own Remove: the one asked is in the dialog on top.
+  await A.getByRole("dialog").nth(1).getByRole("button", { name: "Remove", exact: true }).click();
   await A.getByText(KEY_NAME, { exact: true }).waitFor({ state: "detached", timeout: T }).then(
     () => log(true, "removing the passkey takes it off the list"),
     () => log(false, "removing the passkey takes it off the list"),

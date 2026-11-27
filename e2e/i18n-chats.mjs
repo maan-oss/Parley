@@ -53,7 +53,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -120,7 +119,7 @@ try {
   // Omar opens a chat with Asha first, so her message lands in his Chats: a first message from someone who isn't your
   // contact would wait under Message requests (message-requests.mjs).
   await B.goto(`${BASE}/new/chat`);
-  await B.getByPlaceholder("Name, username or phone").fill(ASHA.handle);
+  await B.getByPlaceholder("Name or username").fill(ASHA.handle);
   await B.locator(`button:has-text("${ASHA.name}")`).first().click();
   await B.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   await chooseLanguage(A, "हिन्दी", "hi", "ltr");
@@ -158,7 +157,7 @@ try {
   // The chat's menu.
   await A.getByRole("button", { name: "चैट के विकल्प", exact: true }).click();
   const menuA = A.getByRole("menu");
-  await check("the chat menu opens in Hindi", menuA.getByRole("menuitem", { name: "नोटिफ़िकेशन म्यूट करें" }).waitFor({ timeout: T }));
+  await check("the chat menu opens in Hindi", menuA.getByRole("menuitem", { name: "म्यूट करें", exact: true }).waitFor({ timeout: T }));
   left = await englishLeft(menuA, ashaWords);
   log(left.length === 0, "no English in the chat menu", left.join(", "));
   await shot(A, "02-hindi-menu.png");
@@ -176,10 +175,10 @@ try {
   const unread = await B.locator("[data-unread]").first().getAttribute("aria-label");
   log(unread === "رسالة واحدة غير مقروءة", "the unread count uses the Arabic singular", unread ?? "");
   const nav = B.getByRole("navigation", { name: "التنقل الرئيسي" });
-  await check("the tab bar is in Arabic", nav.getByText("المكالمات", { exact: true }).waitFor({ timeout: T }));
+  await check("the tab bar is in Arabic", nav.getByRole("link").getByText("المكالمات", { exact: true }).waitFor({ timeout: T }));
   // Mirrored: the first tab (Chats) sits at the right end of the bar, the title on the right.
-  const chatsTab = await box(nav.getByText("الدردشات", { exact: true }));
-  const settingsTab = await box(nav.getByText("الإعدادات", { exact: true }));
+  const chatsTab = await box(nav.getByRole("link").getByText("الدردشات", { exact: true }));
+  const settingsTab = await box(nav.getByRole("link").getByText("الإعدادات", { exact: true }));
   log(chatsTab.x > settingsTab.x, "the tab bar runs right to left", `chats x=${Math.round(chatsTab.x)}, settings x=${Math.round(settingsTab.x)}`);
   const title = await box(B.getByRole("heading", { name: "الدردشات", exact: true }));
   log(title.x + title.width > 300, "the Chats title sits on the right", `right edge ${Math.round(title.x + title.width)}`);
@@ -239,12 +238,15 @@ try {
   await answer.dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true });
   const msgMenu = B.getByRole("menu");
   await check("the message menu opens in Arabic", msgMenu.getByRole("menuitem", { name: "رد", exact: true }).waitFor({ timeout: T }));
-  await check("with Message info", msgMenu.getByRole("menuitem", { name: "معلومات الرسالة" }).waitFor({ timeout: T }));
+  // Message info is folded under More (المزيد) in the short menu.
+  await check("with More", msgMenu.getByRole("menuitem", { name: "المزيد", exact: true }).waitFor({ timeout: T }));
   await check("and the reactions bar", B.getByRole("toolbar", { name: "التفاعل مع الرسالة" }).waitFor({ timeout: T }));
   left = await englishLeft(msgMenu, omarWords);
   log(left.length === 0, "no English in the message menu", left.join(", "));
   await B.waitForTimeout(300);
   await shot(B, "06-arabic-message-menu.png");
+  await msgMenu.getByRole("menuitem", { name: "المزيد", exact: true }).click();
+  await check("with Message info under it", msgMenu.getByRole("menuitem", { name: "معلومات الرسالة" }).waitFor({ timeout: T }));
   await msgMenu.getByRole("menuitem", { name: "معلومات الرسالة" }).click();
   const infoSheet = B.getByRole("dialog", { name: "معلومات الرسالة" });
   await check("Message info is in Arabic", infoSheet.getByText("تم الإرسال", { exact: true }).waitFor({ timeout: T }));

@@ -420,7 +420,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         ]
       : []),
     // "Add", as WhatsApp's tile has it: four tiles to a row leave no room for "Add people".
-    ...(canAddPeople ? [{ key: "add", label: t("groups.share.add"), icon: Plus, run: () => setAddOpen(true) }] : []),
+    // Said in full to a screen reader, which has no row of tiles to read it from.
+    ...(canAddPeople ? [{ key: "add", label: t("groups.share.add"), spoken: t("info.action.addPeople"), icon: Plus, run: () => setAddOpen(true) }] : []),
     {
       key: "search",
       label: t("common.search"),
@@ -555,7 +556,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
       <div className={cn("grid gap-2.5 px-4 pb-5 md:px-5", actions.length === 4 ? "grid-cols-4" : actions.length === 3 ? "grid-cols-3" : actions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
         {actions.map((b) => (
-          <button key={b.key} onClick={b.run} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.08]">
+          <button key={b.key} onClick={b.run} aria-label={"spoken" in b ? b.spoken : undefined} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.08]">
             <b.icon size={20} strokeWidth={1.8} />
             <span className="max-w-full truncate">{b.label}</span>
           </button>

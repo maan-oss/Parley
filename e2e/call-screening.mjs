@@ -47,7 +47,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -66,8 +65,8 @@ async function storedSetting(userId, key, value) {
 async function dialFromCalls(page, who) {
   await page.goto(`${BASE}/calls`);
   await page.getByRole("button", { name: "New call", exact: true }).click();
-  await page.getByPlaceholder("Search by name, username or number").fill(who.handle);
-  await page.locator(`button:has-text("${who.name}")`).first().click();
+  await page.getByPlaceholder(/^Search (people|by name or username)$/).fill(who.handle);
+  await page.getByRole("button", { name: `Voice call ${who.name}`, exact: true }).or(page.locator(`button:has-text("${who.name}")`)).first().click();
 }
 
 const desk = { viewport: { width: 1280, height: 820 } };

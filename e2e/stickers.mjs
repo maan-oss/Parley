@@ -36,7 +36,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -45,7 +44,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor();
@@ -227,6 +226,9 @@ try {
 
   await longPress(B, bSticker);
   const msgMenu = B.getByRole("menu");
+  // Short menus: a sticker's own actions are folded under More.
+  const moreRow = msgMenu.getByRole("menuitem", { name: "More", exact: true });
+  if (await moreRow.isVisible().catch(() => false)) await moreRow.click();
   await msgMenu.getByRole("menuitem", { name: "Add to favourites" }).waitFor({ timeout: 5000 });
   await B.waitForTimeout(400);
   await shot(B, "3a-b-message-menu.png");

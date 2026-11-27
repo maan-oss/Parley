@@ -93,7 +93,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -101,7 +100,7 @@ async function signUp(page, who) {
 }
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -149,7 +148,7 @@ async function shareText(page, text, { close = false, later = false } = {}) {
     await page.getByRole("button", { name: /^Who can see this:/ }).click();
     const sheet = page.getByRole("dialog", { name: "Who gets this update" });
     await sheet.waitFor({ timeout: T });
-    await sheet.getByRole("radio", { name: "Close friends", exact: true }).click();
+    await sheet.getByRole("radio", { name: /^Close friends/ }).click();
     await sheet.waitFor({ state: "detached", timeout: T });
     await page.locator('[data-audience="close"]').waitFor({ timeout: T });
   }
@@ -250,7 +249,7 @@ try {
     await who.waitFor({ timeout: T });
     await A.waitForTimeout(350);
     await shot(A, "03-ada-audience-sheet-desktop.png");
-    await who.getByRole("radio", { name: "Close friends", exact: true }).click();
+    await who.getByRole("radio", { name: /^Close friends/ }).click();
     await check("picking Close friends marks the composer's audience chip", A.locator('[data-audience="close"]').waitFor({ timeout: T }));
     await shot(A, "04-ada-composer-close-desktop.png");
     await A.getByRole("button", { name: "Share update" }).click();
@@ -325,7 +324,7 @@ try {
     const before = await statusCount(ADA);
     await A.goto(`${BASE}/updates`);
     await A.getByRole("button", { name: "Add to my updates" }).click();
-    await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(PHOTO);
+    await A.locator('input[type=file][accept^="image/*,"]').setInputFiles(PHOTO);
     await A.getByLabel("Caption", { exact: true }).fill(`Teal wall ${TAG}`);
     await A.getByRole("button", { name: "Share photo" }).click();
     await waitFor(async () => (await statusCount(ADA)) === before + 1, "the photo didn't reach the server");

@@ -108,7 +108,6 @@ async function signUp(page, who = ADA) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.locator("button", { hasText: /^I’ve saved it$/ }).focus({ timeout: T });
   await page.keyboard.press("Enter");
   await page.waitForURL("**/setup", { timeout: T });

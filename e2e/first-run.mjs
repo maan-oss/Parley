@@ -177,7 +177,6 @@ try {
     await p.locator("form button[type=submit]").click();
     await p.locator("#auth-birthDate").fill("2000-01-01");
     await p.locator("form button[type=submit]").click();
-    await p.locator("form button[type=submit]").click();
     const saved = p.getByRole("button", { name: "I’ve saved it", exact: true });
     await saved.waitFor({ timeout: T });
     log(await p.locator("[data-intro-mark]").isVisible(), `on ${where}, the mark stays on screen over the recovery code`);
@@ -187,7 +186,7 @@ try {
     log(await p.getByText("Hold to continue", { exact: true }).isVisible(), `and its button is at the foot, held to go on`);
     await saved.press("Enter");
     await p.waitForURL("**/setup", { timeout: T });
-    const bar = p.locator('[role="progressbar"][aria-valuetext="Step 1 of 3"]');
+    const bar = p.locator('[role="progressbar"][aria-valuetext="Step 1 of 4"]');
     await bar.waitFor({ timeout: T });
     // The mark is carried here whole, lands, and the pieces still to come lift off, leaving the first.
     await bar.locator('svg[data-laid="0.00"]').waitFor({ timeout: 15000 }).catch(() => {});
@@ -197,11 +196,14 @@ try {
     const moved = onCode && onSetup ? [onCode.x + onCode.width / 2 - (onSetup.x + onSetup.width / 2), onCode.y + onCode.height / 2 - (onSetup.y + onSetup.height / 2), onCode.width - onSetup.width].map((v) => Math.round(Math.abs(v))) : null;
     log(!!moved && moved.every((v) => v <= 3), `on ${where}, setup's mark is where the recovery code's was, so it doesn't move`, JSON.stringify(moved));
     await p.getByRole("button", { name: "Next", exact: true }).click();
-    await p.locator('[role="progressbar"][aria-valuetext="Step 2 of 3"]').waitFor({ timeout: T });
+    await p.locator('[role="progressbar"][aria-valuetext="Step 2 of 4"]').waitFor({ timeout: T });
     await p.waitForTimeout(700);
     log((await p.locator('[role="progressbar"] svg[data-laid]').getAttribute("data-laid")) === "1.00", "finishing the first screen lays the first piece");
+    // Your people, then bringing in chats: both skipped.
     await p.getByRole("button", { name: "Skip", exact: true }).click();
-    await p.locator('[role="progressbar"][aria-valuetext="Step 3 of 3"]').waitFor({ timeout: T });
+    await p.locator('[role="progressbar"][aria-valuetext="Step 3 of 4"]').waitFor({ timeout: T });
+    await p.getByRole("button", { name: "Skip", exact: true }).click();
+    await p.locator('[role="progressbar"][aria-valuetext="Step 4 of 4"]').waitFor({ timeout: T });
     // Leave for Chats from the last screen, whichever button it has (alerts not asked, or asked).
     const notNow = p.getByRole("button", { name: "Not now", exact: true });
     if (await notNow.count()) await notNow.click();

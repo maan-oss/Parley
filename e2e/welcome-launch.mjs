@@ -34,9 +34,11 @@ async function createAccount(page, who) {
   await next();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await next();
-  if (who.phone) await page.locator("#auth-phone").fill(who.phone);
-  else await page.locator("#auth-phone").waitFor({ timeout: T });
-  await next();
+  // The phone step is asked only from India; elsewhere the birth date's step makes the account.
+  if (who.phone) {
+    await page.locator("#auth-phone").fill(who.phone);
+    await next();
+  }
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
   const saved = page.getByRole("button", { name: "I’ve saved it", exact: true });
   await saved.focus();

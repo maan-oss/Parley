@@ -31,7 +31,6 @@ async function signUp(page, who, base) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -51,11 +50,11 @@ try {
   await signUp(B, BEN, B_BASE);
 
   await A.goto(`${A_BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await B.goto(`${B_BASE}/new/chat`);
-  await B.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+  await B.getByPlaceholder("Name or username").fill(ADA.handle);
   await B.locator(`button:has-text("${ADA.name}")`).first().click();
   await B.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await A.getByLabel("Message", { exact: true }).waitFor({ timeout: T });

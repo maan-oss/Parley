@@ -2447,8 +2447,11 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
     const ro = new ResizeObserver(() => {
       const next = list.offsetHeight;
       const from = run ? box.offsetHeight : h;
+      const before = h;
       h = next;
-      if (still || Math.abs(next - from) <= 24 || box.offsetParent === null) {
+      // A card that had no size (its page was out of view, under a section on a phone, or not laid out yet) is drawn at its
+      // size when it shows: its rows don't grow into place every time the page comes back.
+      if (still || before === 0 || Math.abs(next - from) <= 24 || box.offsetParent === null) {
         record();
         return;
       }

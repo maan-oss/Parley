@@ -72,6 +72,9 @@ const nextConfig: NextConfig = {
     // Files go up as binary (PUT /media/<id>, or a Blob in uploadMedia), at most 12 MB each, so an action's
     // body never needs more than that and its form overhead.
     serverActions: { bodySizeLimit: "13mb" },
+    // The app's pages draw from the state on the device, not from the server, so a page once fetched is kept in the browser
+    // and a tab opened again shows at once instead of waiting on the server each time.
+    staleTimes: { dynamic: 300, static: 1800 },
   },
 };
 

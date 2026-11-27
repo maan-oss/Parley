@@ -62,7 +62,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page
     .getByRole("button", { name: "I’ve saved it", exact: true })
     .press("Enter");

@@ -7,13 +7,12 @@
 import { usePathname } from "next/navigation";
 import { AnimatePresence, useAnimationControls } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
   BadgeAlert,
   Ban,
   Check,
   ChevronRight,
-  Delete,
   FileText,
   Flag,
   HeartCrack,
@@ -39,7 +38,8 @@ import { Avatar, Button, CharCount, Kbd, RadioMark, SectionLabel, Sheet, Spinner
 import { useI18n } from "./i18n";
 import type { Key, Lang, Translate, Vars } from "@/lib/i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
-import { haptic } from "@/lib/haptics";
+// The on-screen keys load only with the app lock, which is the only screen that shows them.
+const PinPad = lazy(() => import("./pin-pad").then((m) => ({ default: m.PinPad })));
 
 // ----- Mute -----
 
@@ -206,70 +206,20 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, 
   return (
     <>
       {slots}
-      <PinPad
-        disabled={disabled}
-        canDelete={value.length > 0}
-        onDigit={(d) => {
-          if (value.length >= 6) return;
-          haptic("light");
-          change(value + d);
-        }}
-        onDelete={() => {
-          haptic("light");
-          change(value.slice(0, -1));
-        }}
-      />
+      <Suspense fallback={<div aria-hidden className="h-[calc(4*clamp(64px,19vw,74px)+3*12px+4px)]" />}>
+        <PinPad
+          disabled={disabled}
+          canDelete={value.length > 0}
+          onDigit={(d) => {
+            if (value.length < 6) change(value + d);
+          }}
+          onDelete={() => change(value.slice(0, -1))}
+        />
+      </Suspense>
     </>
   );
 }
 
-// The keys of a passcode screen: round, the digits large and light, Delete in the corner once there is something to take back.
-// Each answers as the finger lands, as a phone's keypad does, not on its lift.
-function PinPad({ onDigit, onDelete, disabled, canDelete }: { onDigit: (d: string) => void; onDelete: () => void; disabled?: boolean; canDelete: boolean }) {
-  const { t } = useI18n();
-  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"];
-  const press = (run: () => void) => ({
-    onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
-      if (e.button !== 0) return;
-      e.preventDefault();
-      run();
-    },
-    // The keyboard (Enter or Space on a focused key) and assistive technology still click.
-    onClick: (e: ReactMouseEvent<HTMLButtonElement>) => {
-      if (e.detail === 0) run();
-    },
-  });
-  return (
-    <div className="mx-auto mt-1 grid w-fit grid-cols-3 gap-x-[clamp(16px,6vw,26px)] gap-y-3" dir="ltr" data-pin-pad>
-      {keys.map((k, i) =>
-        k === "" ? (
-          <span key={i} aria-hidden />
-        ) : k === "del" ? (
-          <button
-            key={k}
-            type="button"
-            aria-label={t("common.delete")}
-            disabled={disabled || !canDelete}
-            {...press(onDelete)}
-            className="grid size-[clamp(64px,19vw,74px)] place-items-center rounded-full text-foreground/75 transition-[opacity,transform,background-color] duration-150 active:scale-[0.92] active:bg-foreground/[0.08] disabled:pointer-events-none disabled:opacity-0"
-          >
-            <Delete size={26} strokeWidth={1.7} className="-translate-x-px" aria-hidden />
-          </button>
-        ) : (
-          <button
-            key={k}
-            type="button"
-            disabled={disabled}
-            {...press(() => onDigit(k))}
-            className="grid size-[clamp(64px,19vw,74px)] place-items-center rounded-full bg-foreground/[0.07] text-[30px] leading-none font-light tabular-nums transition-[transform,background-color] duration-100 active:scale-[0.92] active:bg-foreground/[0.18] disabled:opacity-40"
-          >
-            {k}
-          </button>
-        ),
-      )}
-    </div>
-  );
-}
 
 // One or more PIN steps (enter, or choose and confirm, or current, new and confirm), then onSubmit.
 // Wrong PINs shake the slots and show why; after too many, it counts down to the next try.

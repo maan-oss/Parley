@@ -37,7 +37,6 @@ async function createAccount(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -80,9 +79,9 @@ try {
   await A.waitForTimeout(400);
   await A.screenshot({ path: path.join(OUT, "1-new-link-sheet.png") });
   await sheet.getByRole("button", { name: "Create link", exact: true }).click();
-  const field = A.locator("[data-call-link]");
+  const field = A.locator("[data-share-url]");
   await field.waitFor({ timeout: T });
-  const url = await field.getAttribute("data-call-link");
+  const url = await field.getAttribute("data-share-url");
   const token = url.split("/call-link/")[1] ?? "";
   log(/^[A-Za-z0-9_-]{43}$/.test(token) && url.startsWith(`${BASE}/call-link/`), "a new call link is a long random token under /call-link/", url);
   await A.waitForTimeout(400);
@@ -207,8 +206,8 @@ try {
     const sheet2 = A.getByRole("dialog", { name: "New call link" });
     await sheet2.getByRole("tab", { name: "Voice", exact: true }).click();
     await sheet2.getByRole("button", { name: "Create link", exact: true }).click();
-    await A.locator("[data-call-link]").waitFor({ timeout: T });
-    const url2 = await A.locator("[data-call-link]").getAttribute("data-call-link");
+    await A.locator("[data-share-url]").waitFor({ timeout: T });
+    const url2 = await A.locator("[data-share-url]").getAttribute("data-share-url");
     const token2 = url2.split("/call-link/")[1];
     await withDb(async (db) => {
       await db.run("UPDATE call_links SET expires_at = ? WHERE token_hash = ?", Date.now() - 1000, createHash("sha256").update(token2).digest("hex"));
@@ -231,12 +230,12 @@ try {
     await A.waitForTimeout(300);
     await A.screenshot({ path: path.join(OUT, "14-new-link-week.png") });
     await sheet3.getByRole("button", { name: "Create link", exact: true }).click();
-    await A.locator("[data-call-link]").waitFor({ timeout: T });
+    await A.locator("[data-share-url]").waitFor({ timeout: T });
     const status = await A.getByRole("dialog", { name: "Video call link" }).getByRole("status").first().innerText();
     const weekDay = String(new Date(Date.now() + 7 * 86_400_000).getDate());
     log(picked === "true" && /^Works until /.test(status) && !/tomorrow/.test(status) && new RegExp(`\\b${weekDay}\\b`).test(status), "a link made to work for a week says it works until the date a week away", status);
     if (DB_URL) {
-      const url3 = await A.locator("[data-call-link]").getAttribute("data-call-link");
+      const url3 = await A.locator("[data-share-url]").getAttribute("data-share-url");
       const row = await withDb((db) => db.one("SELECT expires_at, created_at FROM call_links WHERE token_hash = ?", createHash("sha256").update(url3.split("/call-link/")[1]).digest("hex")));
       const days = (Number(row.expires_at) - Number(row.created_at)) / 86_400_000;
       log(Math.abs(days - 7) < 0.05, "the server keeps the week-long link working for seven days", `${days.toFixed(2)} days`);
@@ -263,7 +262,7 @@ try {
     await card.getByText("Call starts", { exact: true }).waitFor({ timeout: T });
     const reminderOn = await card.getByRole("radio", { name: "15 minutes before", exact: true }).getAttribute("aria-checked");
     log(reminderOn === "true", "the scheduled link's details show when it starts, with Ada's reminder set");
-    const url4 = await A.locator("[data-call-link]").getAttribute("data-call-link");
+    const url4 = await A.locator("[data-share-url]").getAttribute("data-share-url");
     const google = await card.locator("[data-calendar-google]").getAttribute("href");
     log(/^https:\/\/calendar\.google\.com\/calendar\/render\?/.test(google ?? "") && /dates=\d{8}T\d{6}Z/.test(google ?? ""), "Google Calendar's page gets the call's time", google ?? "");
     const [download] = await Promise.all([A.waitForEvent("download", { timeout: T }), card.locator("[data-calendar-file]").click()]);

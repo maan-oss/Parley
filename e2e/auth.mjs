@@ -37,7 +37,7 @@ try {
   await page.goto(`${BASE}/welcome`);
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
-  // Creating an account asks one thing a screen (name, username, password, date of birth, then the optional phone number).
+  // Creating an account asks one thing a screen (name, username, password, date of birth; the phone number only in India).
   const next = () => page.locator("form button[type=submit]").click();
   const onStep = (n) => page.locator(`[role="progressbar"][aria-valuenow="${n}"]`).waitFor({ timeout: T });
   // The answers asked for (the date's calendar has a hidden date field of its own behind its button, left out).
@@ -48,7 +48,7 @@ try {
   // 1. The first screen asks for the name, and nothing else.
   log((await inputs()) === "auth-name", "creating an account asks one thing a screen, the name first", await inputs());
   await check("the question is the screen's heading", page.getByRole("heading", { level: 1, name: "What’s your name?", exact: true }).waitFor({ timeout: T }));
-  await check("the progress says this is the first of five", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="5"]').waitFor({ timeout: T }));
+  await check("the progress says this is the first of four", page.locator('[role="progressbar"][aria-valuenow="1"][aria-valuemax="4"]').waitFor({ timeout: T }));
   await check("on a computer the answer has the cursor", page.waitForFunction(() => document.activeElement?.id === "auth-name", null, { timeout: T }));
 
   // 2. Nothing is flagged for an answer that hasn't been sent.
@@ -67,10 +67,13 @@ try {
   // 4. Next with no answer: the answer is flagged and shakes, keeps the cursor, and the screen stays.
   await nameField.fill("");
   await next();
+  // The field's box (the input or one of the few elements around it) runs the shake.
   const shook = await page.waitForFunction(() => {
-    const f = document.querySelector("#auth-name")?.parentElement;
-    return !!f && getComputedStyle(f).transform !== "none";
-  }, null, { timeout: 1500 }).then(() => true, () => false);
+    for (let f = document.querySelector("#auth-name"), i = 0; f && i < 4; f = f.parentElement, i++) {
+      if (getComputedStyle(f).transform !== "none" || f.getAnimations().some((a) => a.effect?.getKeyframes?.().some((k) => String(k.transform ?? "").includes("translateX")))) return true;
+    }
+    return false;
+  }, null, { timeout: 1500, polling: 16 }).then(() => true, () => false);
   log(shook, "an answer refused on Next shakes");
   await check("Next with no name flags it", errorUnder(page, "name").waitFor({ timeout: T }));
   const focused = await page.evaluate(() => document.activeElement?.id);
@@ -131,12 +134,12 @@ try {
   log((await born()) === "", "a date with a part missing gives nothing", await born());
   await page.locator("#auth-birthDate").fill("2000-01-01");
   log((await born()) === "2000-01-01", "a whole date filled into one part (pasted, or by the browser) is taken whole", await born());
-  await next();
-  await check("the optional phone number is last, and its button makes the account", page.getByRole("button", { name: "Create account", exact: true }).waitFor({ timeout: T }));
-  log((await inputs()) === "auth-phone", "the fifth screen asks for the phone number alone", await inputs());
+  // Outside India there is no phone screen: the date of birth is the last, and its button makes the account.
+  const last = ((await page.locator("form button[type=submit]").innerText()) ?? "").trim();
+  log(last === "Create account", "the date of birth is the last screen, and its button makes the account", last);
   await page.getByRole("button", { name: "Back", exact: true }).click();
-  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => document.querySelector("[role=group][data-value]")?.getAttribute("data-value") === "2000-01-01", null, { timeout: T }));
-  for (let i = 0; i < 4; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
+  await check("Back returns to the screen before, with its answer kept", page.waitForFunction(() => (document.querySelector("input[type=password]")?.value ?? "").length > 0, null, { timeout: T }));
+  for (let i = 0; i < 3; i += 1) await page.getByRole("button", { name: "Back", exact: true }).click();
   await check("Back from the first screen is sign in", page.getByRole("button", { name: "Sign in", exact: true }).waitFor({ timeout: T }));
   await page.getByRole("button", { name: "Create account", exact: true }).click();
 
@@ -148,7 +151,6 @@ try {
   await page.getByLabel("Password", { exact: true }).fill(ANA.pw);
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
-  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   // The code is drawn as four groups in a plate whose label is the code with spaces for its dashes.
   const plate = page.locator('div[role="group"][dir="ltr"]').filter({ has: page.locator("li") }).first();

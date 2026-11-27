@@ -176,11 +176,12 @@ export function OthersDot({ meId, className }: { meId: string; className?: strin
 }
 
 // The Settings tab's icon once more than one account is signed in here: the active account's photo, so it is always plain whose
-// Parley this is, with a dot when another account has something unread. The switch's photo lands on it (switch-veil.tsx).
-export function AccountGlyph({ me, active }: { me: Pick<User, "id" | "name" | "hue" | "photo">; active: boolean }) {
+// Parley this is, with a dot when another account has something unread. The switch's photo lands on it (switch-veil.tsx);
+// the tab bar's ink copy (`copy`) is drawn without the mark, so the photo has one home.
+export function AccountGlyph({ me, active, copy = false }: { me: Pick<User, "id" | "name" | "hue" | "photo">; active: boolean; copy?: boolean }) {
   return (
     <span className="relative grid place-items-center">
-      <span data-tab-account className={cn("rounded-full transition-[box-shadow] duration-base", active && "shadow-[0_0_0_2px_var(--background),0_0_0_3.5px_var(--foreground)]")}>
+      <span data-tab-account={copy ? undefined : ""} className={cn("rounded-full transition-[box-shadow] duration-base", active && "shadow-[0_0_0_2px_var(--background),0_0_0_3.5px_var(--foreground)]")}>
         <Avatar name={me.name} hue={me.hue} photo={me.photo} size={24} />
       </span>
       <OthersDot meId={me.id} className="-top-0.5 -end-1 ring-2 ring-background" />

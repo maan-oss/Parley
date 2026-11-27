@@ -49,7 +49,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup**", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -104,8 +103,9 @@ try {
   await B.goto(`${BASE}/chats`);
 
   await check("Ada starts a voice chat from the call button: it docks in the chat and rings nobody", async () => {
-    await A.getByRole("button", { name: "Call", exact: true }).click();
-    await A.getByRole("button", { name: "More ways to call", exact: true }).click();
+    // The group's other ways to call are in the header's … menu, under Call options.
+    await A.locator("header").getByRole("button", { name: "More options", exact: true }).last().click();
+    await A.getByRole("menuitem", { name: "Call options", exact: true }).click();
     await A.getByRole("menuitem", { name: "Voice chat", exact: true }).click();
     await dock(A).waitFor({ timeout: T });
     await dock(A).getByText("Waiting for others to join", { exact: true }).waitFor({ timeout: T });

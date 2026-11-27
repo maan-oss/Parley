@@ -91,7 +91,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -113,7 +112,7 @@ async function readHindi(page) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -137,7 +136,11 @@ const serverAsk = (page) => page.getByRole("dialog").filter({ hasText: "Translat
 // Opens a message's menu with a right click and picks an item by name.
 async function menuPick(page, text, item) {
   await rowWith(page, text).getByText(text, { exact: false }).first().click({ button: "right" });
-  await page.getByRole("menuitem", { name: item, exact: true }).click();
+  // Short menus fold the rarer items (Pin, Select, Message info, Remind me, Save, Search the web) under More.
+  const wanted = page.getByRole("menuitem", { name: item, exact: true }).first();
+  await page.getByRole("menu").last().waitFor({ timeout: 5000 }).catch(() => {});
+  if (!(await wanted.isVisible().catch(() => false))) await page.getByRole("menuitem", { name: "More", exact: true }).click().catch(() => {});
+  await wanted.click();
 }
 
 // Turns "Translate new messages" on or off for the open chat. The chat's info is opened and left in the app (not by

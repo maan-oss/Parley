@@ -115,7 +115,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -133,7 +132,7 @@ async function signIn(page, who) {
 // Writes to someone from New chat, the way a stranger would. Returns the chat's address.
 async function writeTo(page, who, text) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator("button", { hasText: who.name }).first().click({ timeout: T });
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   if (text) await send(page, text);
@@ -149,7 +148,7 @@ async function send(page, text) {
 async function newGroup(page, name, people) {
   await page.goto(`${BASE}/new/group`);
   for (const who of people) {
-    await page.getByPlaceholder("Search people").fill(who.handle);
+    await page.getByPlaceholder(/^Search (people|by name or username)$/).fill(who.handle);
     await page.getByText(who.name, { exact: false }).first().click();
   }
   await page.getByRole("button", { name: "Next", exact: true }).click();
@@ -454,8 +453,13 @@ try {
   await card(Rp).getByRole("button", { name: "Exit group", exact: true }).click();
   await check("Exit group says Rae left", Rp.getByText("You left the group").waitFor({ timeout: T }));
   await Rp.waitForURL(`${BASE}/chats`, { timeout: T });
-  await sleep(1000);
-  log(!(await isMemberRow(idOf(club), RAE.handle)), "Rae is out of the group on the server");
+  // The exit goes through the send queue: on a busy box it can take a few seconds to reach the server.
+  let stillIn = true;
+  for (let i = 0; i < 20 && stillIn; i++) {
+    await sleep(500);
+    stillIn = await isMemberRow(idOf(club), RAE.handle);
+  }
+  log(!stillIn, "Rae is out of the group on the server");
   log((await chatRow(Rp, club).count()) === 0, "and it is gone from her chats");
   await check("Wes sees that Rae left", W.getByText(`${RAE.name.split(" ")[0]} left`, { exact: true }).first().waitFor({ timeout: T }));
 
@@ -483,8 +487,8 @@ try {
   log((await screenOf(idOf(zedChat), RAE.handle)) === "request", "Zed's message waits as a request");
   await Z.goto(`${BASE}/calls`);
   await Z.getByRole("button", { name: "New call", exact: true }).click();
-  await Z.getByPlaceholder("Search by name, username or number").fill(RAE.handle);
-  await Z.locator(`button:has-text("${RAE.name}")`).first().click();
+  await Z.getByPlaceholder(/^Search (people|by name or username)$/).fill(RAE.handle);
+  await Z.getByRole("button", { name: `Voice call ${RAE.name}`, exact: true }).or(Z.locator(`button:has-text("${RAE.name}")`)).first().click();
   const incoming = Rp.getByRole("dialog", { name: "Incoming call" });
   await incoming.waitFor({ timeout: T });
   await incoming.getByRole("button", { name: "Accept", exact: true }).click();
@@ -516,8 +520,8 @@ try {
   // With Sam, a contact before the call, the screen goes at once.
   await S.goto(`${BASE}/calls`);
   await S.getByRole("button", { name: "New call", exact: true }).click();
-  await S.getByPlaceholder("Search by name, username or number").fill(RAE.handle);
-  await S.locator(`button:has-text("${RAE.name}")`).first().click();
+  await S.getByPlaceholder(/^Search (people|by name or username)$/).fill(RAE.handle);
+  await S.getByRole("button", { name: `Voice call ${RAE.name}`, exact: true }).or(S.locator(`button:has-text("${RAE.name}")`)).first().click();
   await incoming.waitFor({ timeout: T });
   await incoming.getByRole("button", { name: "Accept", exact: true }).click();
   await Rp.waitForURL(/\/call\//, { timeout: T });

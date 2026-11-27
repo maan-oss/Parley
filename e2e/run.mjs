@@ -81,7 +81,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   const code = await recoveryCodeOf(page);
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
@@ -154,7 +153,7 @@ try {
   // 2. Direct chat and live messages
   step = "start chat";
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator('button:has-text("' + "Ben Tester" + '")').last().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   ok("Ada starts a chat with Ben from search");
@@ -239,7 +238,7 @@ try {
   step = "call answered";
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: "New call" }).first().click();
-  await A.locator('button:has-text("' + "Ben Tester" + '")').last().click();
+  await A.getByRole("button", { name: "Voice call Ben Tester", exact: true }).or(A.locator('button:has-text("Ben Tester")')).last().click();
   await A.waitForURL(/\/call\//, { timeout: T });
   await B.getByRole("dialog", { name: "Incoming call" }).waitFor({ timeout: T });
   await B.getByRole("button", { name: "Accept" }).click();
@@ -254,7 +253,7 @@ try {
   step = "call declined";
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: "New call" }).first().click();
-  await A.locator('button:has-text("' + "Ben Tester" + '")').last().click();
+  await A.getByRole("button", { name: "Voice call Ben Tester", exact: true }).or(A.locator('button:has-text("Ben Tester")')).last().click();
   await B.getByRole("dialog", { name: "Incoming call" }).waitFor({ timeout: T });
   await B.getByRole("dialog", { name: "Incoming call" }).getByRole("button", { name: "Decline" }).click();
   await B.getByRole("dialog", { name: "Incoming call" }).waitFor({ state: "detached", timeout: T });
@@ -265,7 +264,7 @@ try {
   await ctxB.close();
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: "New call" }).first().click();
-  await A.locator('button:has-text("' + "Ben Tester" + '")').last().click();
+  await A.getByRole("button", { name: "Voice call Ben Tester", exact: true }).or(A.locator('button:has-text("Ben Tester")')).last().click();
   await A.waitForURL(/\/call\//, { timeout: T });
   ctxB = await newContext();
   B = trackPage(await ctxB.newPage(), "ben");

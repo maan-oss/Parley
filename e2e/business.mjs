@@ -46,7 +46,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -55,7 +54,7 @@ async function signUp(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+$/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -157,8 +156,13 @@ try {
   log(!!(await storedProfile(SAM.handle))?.enabled, "the server keeps the business profile, on");
   await S.waitForTimeout(800);
   let doc = await storedDoc(SAM.handle);
-  log((doc.labels ?? []).length === 5 && doc.labels.some((l) => l.name === "Paid"), "the account starts with the usual labels", JSON.stringify((doc.labels ?? []).map((l) => l.name)));
-  log((doc.settings.quickReplies ?? []).some((q) => q.shortcut === "thanks"), "and a /thanks quick reply");
+  // Label names and quick replies are sealed for Sam's own devices (lib/e2e/own.ts): the server keeps "" and a sealed copy.
+  log((doc.labels ?? []).length === 5 && doc.labels.every((l) => l.name === "" && l.nameCipher), "the account starts with the usual labels, their names sealed", JSON.stringify((doc.labels ?? []).map((l) => l.name)));
+  log(!!doc.settings.quickRepliesCipher && !(doc.settings.quickReplies ?? []).length, "and a quick reply, sealed");
+  // Opened again on a fresh load, from the sealed copies.
+  await S.reload();
+  await check("after a reload the labels are named again", S.getByRole("button", { name: /^Labels\s*5/ }).first().waitFor({ timeout: T }));
+  await check("and the quick reply is back", S.getByRole("button", { name: /^Quick replies\s*1/ }).first().waitFor({ timeout: T }));
 
   // ===== 2. Profile, greeting, away note and hours =====
   {
@@ -277,7 +281,7 @@ try {
   await check("the Paid filter shows Cleo", S.locator("a[data-row]").filter({ hasText: CLEO.name }).first().waitFor({ timeout: T }));
   await shot(S, "4-label-filter.png");
   doc = await storedDoc(SAM.handle);
-  log(doc.labels.find((l) => l.name === "Paid")?.chatIds.includes(chatId), "the server keeps the label on the chat");
+  log(doc.labels.some((l) => l.nameCipher && l.chatIds.includes(chatId)), "the server keeps the label on the chat");
 
   // ===== 6. The catalogue =====
   const photo = await makePng(S, "chai.png");

@@ -156,7 +156,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
@@ -164,7 +163,7 @@ async function signUp(page, who) {
 }
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
@@ -212,6 +211,12 @@ async function openTextComposer(page) {
   const add = page.getByRole("button", { name: "Add to my updates" });
   await add.click({ timeout: 4000 }).catch(() => add.dispatchEvent("click"));
   await page.getByLabel("Update text", { exact: true }).waitFor({ timeout: T });
+}
+// The composer's Stickers button opens the tray; a question or a poll from it opens the sticker sheet on that kind.
+async function fromTray(page, kind) {
+  const btn = page.getByRole("button", { name: "Stickers", exact: true }).first();
+  await btn.click({ timeout: 4000 }).catch(() => btn.dispatchEvent("click"));
+  await page.locator(`[data-sticker-tray] [data-tray="${kind}"]`).click();
 }
 // My updates count n updates. The page stays where it is: a reload while an update is still being sealed would drop it.
 // Waits for My status to count n updates, failing straight away (with the reason) if the one being shared doesn't send.
@@ -370,8 +375,7 @@ try {
   // ===== 2. Poll sticker =====
   if (on("poll")) {
   await openTextComposer(A);
-  const pollBtn = A.getByRole("button", { name: "Add a question or poll" });
-  await pollBtn.click({ timeout: 4000 }).catch(() => pollBtn.dispatchEvent("click"));
+  await fromTray(A, "poll");
   const sheet = A.getByRole("dialog", { name: "Add a sticker" });
   await sheet.waitFor({ timeout: T });
   await sheet.getByRole("tab", { name: "Poll" }).click();
@@ -478,7 +482,7 @@ try {
   // ===== 3. Question sticker (Ben, on his phone) =====
   if (on("question")) {
   await openTextComposer(B);
-  await B.getByRole("button", { name: "Add a question or poll" }).click();
+  await fromTray(B, "question");
   const qsheet = B.getByRole("dialog", { name: "Add a sticker" });
   await qsheet.getByLabel("Your question", { exact: true }).fill(QUESTION);
   await B.waitForTimeout(400);
@@ -596,7 +600,7 @@ try {
   await closeViewer(B);
   // The collage composer on the phone too, with three photos.
   await B.goto(`${BASE}/updates`);
-  await B.locator('input[type=file][accept*="video/webm"]').setInputFiles(PHOTOS.slice(0, 3));
+  await B.locator('input[type=file][accept^="image/*,"]').setInputFiles(PHOTOS.slice(0, 3));
   await B.getByRole("dialog", { name: "New collage" }).getByRole("button", { name: "Photo 3 of 3" }).waitFor({ timeout: T });
   await B.waitForTimeout(500);
   await shot(B, "21-ben-collage-composer-phone.png");
@@ -606,7 +610,7 @@ try {
   // ===== 6. A 50-second video, made smaller =====
   if (on("video")) {
   await A.goto(`${BASE}/updates`);
-  await A.locator('input[type=file][accept*="video/webm"]').setInputFiles(CLIP);
+  await A.locator('input[type=file][accept^="image/*,"]').setInputFiles(CLIP);
   await check("a 50-second clip opens in the video editor, all of it kept, within the minute an update may be", A.locator('[data-trim-length="50"]').waitFor({ timeout: T }));
   log((await A.getByText(/^Up to 60 seconds/).count()) === 0, "no “up to 60 seconds” note for 50 seconds");
   await A.waitForTimeout(500);

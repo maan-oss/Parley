@@ -119,7 +119,7 @@ try {
   await A.getByLabel("पासवर्ड", { exact: true }).fill(ASHA.pw);
   await nextA();
   await A.locator("#auth-birthDate").fill("2000-01-01");
-  await nextA();
+  // The date of birth is the last screen (the phone number is asked for only from India).
   await nextA();
   await check("the recovery code screen is in Hindi", A.getByRole("heading", { name: "अपना रिकवरी कोड सेव करें" }).waitFor({ timeout: T }));
   await shot(A, "02-hindi-recovery.png");
@@ -188,7 +188,7 @@ try {
   await B.getByLabel("كلمة المرور", { exact: true }).fill(OMAR.pw);
   await nextB();
   await B.locator("#auth-birthDate").fill("2000-01-01");
-  await nextB();
+  // The date of birth is the last screen (the phone number is asked for only from India).
   await nextB();
   await check("the recovery code screen is in Arabic", B.getByRole("heading", { name: "احفظ رمز الاسترداد" }).waitFor({ timeout: T }));
   await shot(B, "07-arabic-recovery.png");

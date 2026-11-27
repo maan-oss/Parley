@@ -30,7 +30,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: 30000 });
@@ -82,11 +81,11 @@ try {
   await signUp(A, ADA);
   await signUp(B, BEN);
   await A.goto(`${BASE}/new/chat`);
-  await A.getByPlaceholder("Name, username or phone").fill(BEN.handle);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
   await A.locator(`button:has-text("${BEN.name}")`).first().click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: 30000 });
   await B.goto(`${BASE}/new/chat`);
-  await B.getByPlaceholder("Name, username or phone").fill(ADA.handle);
+  await B.getByPlaceholder("Name or username").fill(ADA.handle);
   await B.locator(`button:has-text("${ADA.name}")`).first().click();
   await B.waitForURL(/\/chats\/[^/?]+/, { timeout: 30000 });
   await B.getByLabel("Message", { exact: true }).waitFor();

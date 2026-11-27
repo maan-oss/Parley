@@ -1,4 +1,4 @@
-// First-run setup: three screens, as a messenger's first run should be. Ada (desktop) walks them: a name and photo,
+// First-run setup: four screens, as a messenger's first run should be. Ada (desktop) walks them: a name and photo,
 // the import screen she skips, and alerts, then sees a short all-set moment and lands on Chats. A reload and a second device never show the setup
 // again. Ben (phone) skips it all. Cy (phone) leaves partway and gets it back on the next visit, then skips each
 // screen, which saves nothing. Ada replays it from Settings → Help, only what she changes is saved, and it ends back
@@ -19,10 +19,11 @@ const BEN = { name: "Ben Onboard", handle: `beno${R}`, pw: "setup-pass-2" };
 const CY = { name: "Cy Onboard", handle: `cyo${R}`, pw: "setup-pass-3" };
 const DEE = { name: "Dee Before", handle: `deeo${R}`, pw: "setup-pass-4" };
 const NAME2 = "Ada Lovelace";
-const TOTAL = 3; // name (and photo), chats (optional import), alerts
+const TOTAL = 4; // name (and photo), your people (your link), chats (optional import), alerts
 const NAME_Q = "What should people call you?";
 // A first run has just been asked the name, so its first screen greets by it and asks for the photo instead.
 const HELLO = (first) => `Nice to meet you, ${first}.`;
+const PEOPLE_Q = "Bring your people over";
 const CHATS_Q = "Bring in your chats?";
 const ALERTS_Q = "Get alerts?";
 const T = 20000;
@@ -70,7 +71,6 @@ async function createAccount(page, who) {
   await page.getByLabel("Password", { exact: true }).fill(who.pw);
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
-  await page.locator("form button[type=submit]").click();
   await page.locator("form button[type=submit]").click();
   // The recovery code, drawn as its plate (auth-screen.tsx, RecoveryPlate).
   await page.locator("[role=group]:has(> ol)").first().waitFor({ timeout: T });
@@ -189,10 +189,12 @@ try {
   await A.waitForTimeout(300);
   await shot(A, "3-desktop-name-photo.png");
   await button(A, "Next").click();
-  await atStep(A, 2, CHATS_Q);
+  await atStep(A, 2, PEOPLE_Q);
+  await button(A, "Skip").click();
+  await atStep(A, 3, CHATS_Q);
   await shot(A, "4-desktop-chats.png");
   await button(A, "Skip").click();
-  await atStep(A, 3, ALERTS_Q);
+  await atStep(A, 4, ALERTS_Q);
   const adaMid = await docOf(ADA.handle);
   log(adaMid.me.about === "" && adaMid.settings.lastSeen === "everyone" && meetUntouched(await userOf(ADA.handle)), "the setup asks nothing about the about line, privacy or Meet people, so they keep their defaults");
 
@@ -239,7 +241,9 @@ try {
   await C.getByLabel("Name", { exact: true }).fill("Cy Partway");
   await shot(C, "6-phone-name.png");
   await button(C, "Next").click();
-  await atStep(C, 2, CHATS_Q);
+  await atStep(C, 2, PEOPLE_Q);
+  await button(C, "Skip").click();
+  await atStep(C, 3, CHATS_Q);
   await waitDoc(CY.handle, (d) => d.me.name === "Cy Partway", "Cy's name");
   await shot(C, "7-phone-chats.png");
   await C.close();
@@ -252,9 +256,11 @@ try {
 
   // 8. Skip on the import screen keeps nothing from it, and goes on to alerts.
   await button(C, "Next").click();
-  await atStep(C, 2, CHATS_Q);
+  await atStep(C, 2, PEOPLE_Q);
   await button(C, "Skip").click();
-  await atStep(C, 3, ALERTS_Q);
+  await atStep(C, 3, CHATS_Q);
+  await button(C, "Skip").click();
+  await atStep(C, 4, ALERTS_Q);
   // Cy's browser hasn't allowed notifications. The screen says so plainly, and the setup carries on.
   await button(C, "Get alerts").click();
   await check(
@@ -287,9 +293,11 @@ try {
   log(name === ADA.name && hasPhoto === 1, "the replay shows the current name and photo", name);
   await A.getByLabel("Name", { exact: true }).fill(NAME2);
   await button(A, "Next").click();
-  await atStep(A, 2, CHATS_Q);
+  await atStep(A, 2, PEOPLE_Q);
   await button(A, "Skip").click();
-  await atStep(A, 3, ALERTS_Q);
+  await atStep(A, 3, CHATS_Q);
+  await button(A, "Skip").click();
+  await atStep(A, 4, ALERTS_Q);
   log((await A.getByText("Alerts are on for messages and calls", { exact: true }).count()) === 1, "the replay shows alerts already on");
   await shot(A, "11-desktop-replay-alerts.png");
   await button(A, "Finish").click();

@@ -37,7 +37,6 @@ async function signUp(page, who) {
   await page.locator("form button[type=submit]").click();
   await page.locator("#auth-birthDate").fill("2000-01-01");
   await page.locator("form button[type=submit]").click();
-  await page.locator("form button[type=submit]").click();
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   // A new account opens on the first-run setup. These tests skip it.
   await page.waitForURL("**/setup", { timeout: T });
@@ -55,7 +54,7 @@ async function signIn(page, who) {
 
 async function openChatWith(page, who) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByPlaceholder("Name, username or phone").fill(who.handle);
+  await page.getByPlaceholder("Name or username").fill(who.handle);
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor();
@@ -264,8 +263,9 @@ try {
     await N.goto(chatA);
     await N.locator("[data-chat-header]").waitFor({ timeout: T });
     await N.getByLabel("Record a voice message", { exact: true }).click();
-    const notice = N.locator("[data-composer-notice]");
-    await check("a refused microphone says how to allow it", notice.waitFor({ timeout: 8000 }), await notice.innerText().catch(() => ""));
+    // A refused microphone brings the sheet that says how to allow it (permission-sheet.tsx), not a line of red.
+    await check("a refused microphone says how to allow it", N.getByText("The microphone is blocked", { exact: true }).waitFor({ timeout: 8000 }));
+    log(await N.getByText("allow it for this site", { exact: false }).isVisible(), "with the steps to allow it");
     await shot(N, "6-mic-refused.png");
   } finally {
     await strict.close();
