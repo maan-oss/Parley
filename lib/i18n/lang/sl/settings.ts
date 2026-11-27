@@ -863,7 +863,7 @@ export const sl: Translation<typeof en> = {
   "home.familyWaiting": "Čakam na potrditev: {name}",
   "family.alertTitle": "Družina",
   "family.intro.title": "Družinski nadzor",
-  "family.intro.text": "Starš ali skrbnik lahko izbere, kdo lahko doseže najstnika v Parleyju. Sporočila ostanejo šifrirana od konca do konca: nihče v družini jih ne more brati, tudi Parley ne.",
+  "family.intro.text": "Starš ali skrbnik lahko izbere, kdo lahko doseže najstnika v Parleyju.",
   "family.start.group": "Začnite",
   "family.start.supervise": "Nadzoruj račun najstnika",
   "family.start.join": "Pridruži se družini",

@@ -817,7 +817,7 @@ export const ka: Translation<typeof en> = {
   "home.familyWaiting": "ველოდებით {name}-ის დადასტურებას",
   "family.alertTitle": "ოჯახი",
   "family.intro.title": "ოჯახის ზედამხედველობა",
-  "family.intro.text": "მშობელს ან მეურვეს შეუძლია აირჩიოს, ვის შეუძლია მოზარდთან დაკავშირება Parley-ში. შეტყობინებები ბოლომდე დაშიფრული რჩება: ოჯახში მათ ვერავინ წაიკითხავს, Parley-საც არ შეუძლია.",
+  "family.intro.text": "მშობელს ან მეურვეს შეუძლია აირჩიოს, ვის შეუძლია მოზარდთან დაკავშირება Parley-ში.",
   "family.start.group": "დაწყება",
   "family.start.supervise": "მოზარდის ანგარიშის ზედამხედველობა",
   "family.start.join": "ოჯახში გაწევრიანება",

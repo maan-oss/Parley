@@ -810,7 +810,7 @@ export const uz: Translation<typeof en> = {
   "home.familyWaiting": "{name} ning tasdig‘i kutilmoqda",
   "family.alertTitle": "Oila",
   "family.intro.title": "Oila nazorati",
-  "family.intro.text": "Ota-ona yoki vasiy Parley’da o‘smirga kim yoza olishini tanlay oladi. Xabarlar uchidan uchigacha shifrlangan holda qoladi: oilada hech kim ularni o‘qiy olmaydi, Parley ham o‘qiy olmaydi.",
+  "family.intro.text": "Ota-ona yoki vasiy Parley’da o‘smirga kim yoza olishini tanlay oladi.",
   "family.start.group": "Boshlash",
   "family.start.supervise": "O‘smir hisobini nazorat qilish",
   "family.start.join": "Oilaga qo‘shilish",

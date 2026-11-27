@@ -856,7 +856,7 @@ export const pl: Translation<typeof en> = {
   "home.familyWaiting": "Czekanie na potwierdzenie od: {name}",
   "family.alertTitle": "Rodzina",
   "family.intro.title": "Nadzór rodzinny",
-  "family.intro.text": "Rodzic lub opiekun może wybrać, kto może się skontaktować z nastolatkiem w Parley. Wiadomości pozostają szyfrowane od końca do końca: nikt w rodzinie nie może ich czytać, a Parley też nie.",
+  "family.intro.text": "Rodzic lub opiekun może wybrać, kto może się skontaktować z nastolatkiem w Parley.",
   "family.start.group": "Zacznij",
   "family.start.supervise": "Nadzoruj konto nastolatka",
   "family.start.join": "Dołącz do rodziny",

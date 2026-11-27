@@ -810,7 +810,7 @@ export const tr: Translation<typeof en> = {
   "home.familyWaiting": "{name} kişisinin onaylaması bekleniyor",
   "family.alertTitle": "Aile",
   "family.intro.title": "Aile denetimi",
-  "family.intro.text": "Bir ebeveyn ya da bakım veren, Parley’de bir gence kimlerin ulaşabileceğini seçebilir. Mesajlar uçtan uca şifreli kalır: ailede kimse onları okuyamaz, Parley de okuyamaz.",
+  "family.intro.text": "Bir ebeveyn ya da bakım veren, Parley’de bir gence kimlerin ulaşabileceğini seçebilir.",
   "family.start.group": "Başlayın",
   "family.start.supervise": "Bir gencin hesabını denetle",
   "family.start.join": "Bir aileye katıl",

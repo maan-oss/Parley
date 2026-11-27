@@ -1,6 +1,6 @@
 // The person's own background photos ("Your photo" in the effects tray), kept on this device only, in IndexedDB. Each is
-// stored as prepared by preparePicture (a 16:9 JPEG at most 1280 by 720, and a small square for the picker). Up to
-// MAX_PHOTOS are kept; adding one more drops the oldest. They are never uploaded: the call sends only the picture made
+// stored as prepared by preparePicture (a JPEG of the whole photo, at most 2048 on its long side, and a small square for
+// the picker). Up to MAX_PHOTOS are kept; adding one more drops the oldest. They are never uploaded: the call sends only the picture made
 // with them. Signing out of this browser clears them, with everything else it has read (lib/e2e/client.ts).
 //
 // Only IndexedDB here, nothing of the effects engine, so the tray and the sign-out code can import it cheaply. Each account on

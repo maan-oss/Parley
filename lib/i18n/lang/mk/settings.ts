@@ -810,7 +810,7 @@ export const mk: Translation<typeof en> = {
   "home.familyWaiting": "Чекаме {name} да потврди",
   "family.alertTitle": "Семејство",
   "family.intro.title": "Семејна контрола",
-  "family.intro.text": "Родител или старател може да избира кој може да допре до тинејџер на Parley. Пораките остануваат шифрирани од крај до крај: никој во семејството не може да ги чита, а ниту самиот Parley.",
+  "family.intro.text": "Родител или старател може да избира кој може да допре до тинејџер на Parley.",
   "family.start.group": "Започнете",
   "family.start.supervise": "Контролирај ја сметката на тинејџер",
   "family.start.join": "Придружи се на семејство",

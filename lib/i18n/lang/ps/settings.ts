@@ -810,7 +810,7 @@ export const ps: Translation<typeof en> = {
   "home.familyWaiting": "د {name} د تایید په انتظار",
   "family.alertTitle": "کورنۍ",
   "family.intro.title": "د کورنۍ څارنه",
-  "family.intro.text": "والدین یا سرپرست کولی شي وټاکي چې څوک په Parley کې یو نوجوان ته رسېدای شي. پیغامونه له سره تر پایه انکرپت پاتې کېږي: په کورنۍ کې هیڅوک یې نشي لوستلی، او Parley هم نه.",
+  "family.intro.text": "والدین یا سرپرست کولی شي وټاکي چې څوک په Parley کې یو نوجوان ته رسېدای شي.",
   "family.start.group": "پیل وکړئ",
   "family.start.supervise": "د یو نوجوان حساب وڅارئ",
   "family.start.join": "کورنۍ ته ګډون وکړئ",

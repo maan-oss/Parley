@@ -848,7 +848,7 @@ export const lt: Translation<typeof en> = {
   "home.familyWaiting": "Laukiama, kol {name} patvirtins",
   "family.alertTitle": "Šeima",
   "family.intro.title": "Šeimos priežiūra",
-  "family.intro.text": "Tėvas ar globėjas gali pasirinkti, kas gali susisiekti su paaugliu Parley. Žinutės lieka šifruojamos nuo galo iki galo: niekas šeimoje negali jų perskaityti, ir Parley taip pat.",
+  "family.intro.text": "Tėvas ar globėjas gali pasirinkti, kas gali susisiekti su paaugliu Parley.",
   "family.start.group": "Pradėti",
   "family.start.supervise": "Prižiūrėti paauglio paskyrą",
   "family.start.join": "Prisijungti prie šeimos",

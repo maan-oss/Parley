@@ -810,7 +810,7 @@ export const fil: Translation<typeof en> = {
   "home.familyWaiting": "Hinihintay ang kumpirmasyon ni {name}",
   "family.alertTitle": "Pamilya",
   "family.intro.title": "Pangangasiwa ng pamilya",
-  "family.intro.text": "Maaaring piliin ng magulang o tagapag-alaga kung sino ang makakaabot sa isang teen sa Parley. Nananatiling end-to-end encrypted ang mga mensahe: walang sinuman sa pamilya ang makakabasa nito, at hindi rin ang Parley.",
+  "family.intro.text": "Maaaring piliin ng magulang o tagapag-alaga kung sino ang makakaabot sa isang teen sa Parley.",
   "family.start.group": "Magsimula",
   "family.start.supervise": "Pangasiwaan ang account ng isang teen",
   "family.start.join": "Sumali sa pamilya",

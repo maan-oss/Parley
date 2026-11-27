@@ -810,7 +810,7 @@ export const fa: Translation<typeof en> = {
   "home.familyWaiting": "در انتظار تأیید {name}",
   "family.alertTitle": "خانواده",
   "family.intro.title": "نظارت خانوادگی",
-  "family.intro.text": "یکی از والدین یا سرپرست می‌تواند تعیین کند چه کسانی در Parley به یک نوجوان دسترسی داشته باشند. پیام‌ها همچنان رمزنگاری سرتاسری می‌شوند: هیچ‌کس در خانواده نمی‌تواند آن‌ها را بخواند و Parley هم نمی‌تواند.",
+  "family.intro.text": "یکی از والدین یا سرپرست می‌تواند تعیین کند چه کسانی در Parley به یک نوجوان دسترسی داشته باشند.",
   "family.start.group": "شروع",
   "family.start.supervise": "نظارت بر حساب یک نوجوان",
   "family.start.join": "پیوستن به یک خانواده",

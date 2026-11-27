@@ -810,7 +810,7 @@ export const ha: Translation<typeof en> = {
   "home.familyWaiting": "Ana jiran {name} ya tabbatar",
   "family.alertTitle": "Iyali",
   "family.intro.title": "Sa ido na iyali",
-  "family.intro.text": "Iyaye ko mai kula na iya zaɓar wanda zai iya kai wa matashi saƙo a Parley. Saƙonni suna nan a ɓoye daga ƙarshe zuwa ƙarshe: babu wani a cikin iyali da zai iya karanta su, haka ma Parley.",
+  "family.intro.text": "Iyaye ko mai kula na iya zaɓar wanda zai iya kai wa matashi saƙo a Parley.",
   "family.start.group": "Fara",
   "family.start.supervise": "Sa ido kan asusun matashi",
   "family.start.join": "Shiga iyali",

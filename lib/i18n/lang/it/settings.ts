@@ -820,7 +820,7 @@ export const it: Translation<typeof en> = {
   "home.familyWaiting": "In attesa della conferma di {name}",
   "family.alertTitle": "Famiglia",
   "family.intro.title": "Supervisione familiare",
-  "family.intro.text": "Un genitore o tutore può scegliere chi può raggiungere un adolescente su Parley. I messaggi restano crittografati end-to-end: nessuno in famiglia può leggerli, e nemmeno Parley.",
+  "family.intro.text": "Un genitore o tutore può scegliere chi può raggiungere un adolescente su Parley.",
   "family.start.group": "Come iniziare",
   "family.start.supervise": "Supervisiona l’account di un adolescente",
   "family.start.join": "Entra in una famiglia",

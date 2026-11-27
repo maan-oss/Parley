@@ -266,9 +266,12 @@ class Pipeline implements EffectsPipeline {
     }
     const spent = performance.now() - t0;
     const avg = (this.stats.segmentMs += (spent - this.stats.segmentMs) * 0.1);
-    if (avg > 22) this.segmentEvery = 3;
-    else if (avg > 11) this.segmentEvery = 2;
-    else if (avg < 7) this.segmentEvery = 1;
+    // Every frame while the device keeps up (a mask taken every other frame steps behind a moving head, which shows
+    // as a choppy edge against a photo); every second or third only once a frame as a whole runs long.
+    const whole = this.stats.frameMs;
+    if (avg > 24 || whole > 30) this.segmentEvery = 3;
+    else if (avg > 15 || whole > 23) this.segmentEvery = 2;
+    else if (avg < 11 && whole < 18) this.segmentEvery = 1;
     this.stats.segmentEvery = this.segmentEvery;
   }
 

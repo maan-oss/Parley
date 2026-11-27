@@ -1,10 +1,10 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Link2, Maximize2, Mic, MicOff } from "lucide-react";
-import { useCallback, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
@@ -12,15 +12,55 @@ import { callBackdrop, HangUp, StreamView, useFirstFrame } from "./call-screen";
 import { justFolded, openFromBar } from "./call-motion";
 import { useListHidden } from "./list-layout";
 import { Avatar, spring, useNow } from "./ui";
+import { motionReduced, springCss } from "./spring-css";
 
-// A call's bar arriving: on a phone it sits in the page above the screen, and opens its space as it comes, so the screen
-// under it moves down smoothly rather than jumping. On a computer it floats, so its space here is empty.
+// A call's bar arriving: on a phone it sits in the page above the screen, and the screen under it moves down to make room.
+// The room is made at once and the move is played back as a slide (the bar and everything after it start where they were
+// and glide down together), so the page is laid out once, not on every frame of a growing height, which on a phone made
+// the whole screen judder down. Going, the same in reverse: all of it slides up, and the bar's room goes as it ends. On a
+// computer it floats, so its space here is empty and nothing moves.
 // A call screen that has just folded into it (call-motion.ts) lands on it where it already is: it doesn't come in again.
+function after(el: HTMLElement): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  for (let n = el.nextElementSibling; n; n = n.nextElementSibling) if (n instanceof HTMLElement) out.push(n);
+  return out;
+}
 function BarIn({ children, landed }: { children: ReactNode; landed: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [present, safeToRemove] = usePresence();
+  const moving = useRef<Animation[]>([]);
+  const stop = () => {
+    for (const a of moving.current) a.cancel();
+    moving.current = [];
+  };
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const h = el?.offsetHeight ?? 0;
+    if (el && h && !landed && !motionReduced()) {
+      const { duration, easing } = springCss(0.34, 0);
+      moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: `translateY(${-h}px)` }, { transform: "translateY(0px)" }], { duration, easing }));
+    }
+    return stop;
+    // Only as it arrives.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (present) return;
+    const el = ref.current;
+    const h = el?.offsetHeight ?? 0;
+    stop();
+    if (!el || !h || motionReduced()) return void safeToRemove?.();
+    const timing: KeyframeAnimationOptions = { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" };
+    moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: "translateY(0px)" }, { transform: `translateY(${-h}px)` }], timing));
+    // The room goes in the same frame the slide is let go (the bar's unmount cancels it), so nothing jumps.
+    void Promise.all(moving.current.map((a) => a.finished))
+      .catch(() => undefined)
+      .then(() => safeToRemove?.());
+  }, [present, safeToRemove]);
   return (
-    <motion.div initial={landed ? false : { height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={spring} className="relative z-[45] flow-root shrink-0">
+    <div ref={ref} className="relative z-[45] flow-root shrink-0">
       {children}
-    </motion.div>
+    </div>
   );
 }
 

@@ -52,7 +52,7 @@ import { useRequestActions } from "./requests";
 import { GroupSafetyCard, RequestPanel } from "./request-cards";
 import { MessageRow, TypingBubble, captionOf, previewBody, quoteThumb, retryable, useRowState } from "./messages";
 import { ActivityMark, activityLine, nameList } from "./activity";
-import { ServerTranslateQuestion, requestTranslation, setTranslationOpen, translationEntry, translationTarget } from "./translation";
+import { ServerTranslateQuestion, requestTranslation, setTranslationOpen, translationEntry, translationTarget, useTranslates } from "./translation";
 import { transcribeNote } from "./voice-transcribe";
 import { localTranscript, useLocalTranscripts } from "./voice-words";
 import { MessageInfoSheet } from "./message-info";
@@ -590,7 +590,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       h = now;
     });
     ro.observe(el);
-    return () => ro.disconnect();
+    // The same when what is in it grows while the newest message is in view: a map, a photo or a contact card that takes its
+    // full height a moment after it arrives stays in view above the message box, rather than its foot going under it.
+    let content = -1;
+    const grow = new ResizeObserver(() => {
+      const now = el.scrollHeight;
+      if (content >= 0 && now > content + 0.5 && atBottom.current && !anyFlying()) el.scrollTop = now;
+      content = now;
+    });
+    for (const child of el.children) grow.observe(child);
+    return () => {
+      ro.disconnect();
+      grow.disconnect();
+    };
   }, [shown]);
 
   const now = useNow(60_000);
@@ -722,6 +734,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const photoWall = usePhotoAccent(chat ? findWallpaper(chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper) : undefined);
   // A group's other call choices (voice chat, select people, call link, schedule) are in the header's … menu (canGroupCall).
   const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
+  // Translate is offered only where something here can do it (translation.tsx).
+  const translates = useTranslates();
   if (!chat) {
     return (
       <StatusScreen
@@ -999,7 +1013,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       });
     if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
     // Someone else's words can be shown in the reader's language. Showing or hiding it is the menu's own toggle.
-    if (m.kind === "text" && !mine && m.body) {
+    if (m.kind === "text" && !mine && m.body && translates) {
       const target = translationTarget(state);
       const shown = translationEntry(m.id);
       const open = shown?.phase === "done" && shown.target === target && shown.open;
@@ -1882,7 +1896,9 @@ const BAR_H = 52;
 // opens where you clicked.
 function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number) {
   const vw = window.innerWidth;
-  const vh = window.innerHeight;
+  // The part of the screen that shows: above a keyboard that is up, not the whole window behind it.
+  const vv = window.visualViewport;
+  const vh = vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
   const r = focus.rect ?? new DOMRect(focus.x, focus.y, 0, 0);
   const top = 72;
   let shift = 0;
@@ -1988,7 +2004,27 @@ function FocusLayer({
   // a row under it, a slim band between groups. The message rises far enough for the card to fit under it.
   const strip = items.filter((i) => i.strip);
   const rows = items.filter((i) => !i.strip);
-  const listH = 12 + 8 + (strip.length ? 66 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length * 6;
+  const guessH = 12 + 8 + (strip.length ? 66 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length * 6;
+  // The card's real height (plus the gap above it and the margin under it), read as it opens and before it is painted, so
+  // the message rises exactly as far as the card needs, whatever its rows hold.
+  const cardKey = focus && !desktop && focus.showMenu && !focus.held ? `${focus.message.id}|${items.map((i) => i.key).join(",")}` : "";
+  const [cardH, setCardH] = useState<{ key: string; h: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!cardKey) return;
+    const read = () => {
+      const menus = document.querySelectorAll<HTMLElement>("[role=menu]");
+      const box = menus[menus.length - 1];
+      const listEl = box?.querySelector<HTMLElement>(".no-scrollbar");
+      if (!box) return false;
+      const h = box.offsetHeight - (listEl ? listEl.clientHeight - listEl.scrollHeight : 0) + 20;
+      setCardH((c) => (c && c.key === cardKey && Math.abs(c.h - h) < 1 ? c : { key: cardKey, h }));
+      return true;
+    };
+    if (read()) return;
+    const id = requestAnimationFrame(() => void read());
+    return () => cancelAnimationFrame(id);
+  }, [cardKey]);
+  const listH = cardH?.key === cardKey ? cardH.h : guessH;
   const menuH = focus?.held && heldH ? heldH : listH;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;

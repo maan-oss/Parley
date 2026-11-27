@@ -810,7 +810,7 @@ export const rw: Translation<typeof en> = {
   "home.familyWaiting": "Hategerejwe ko {name} yemeza",
   "family.alertTitle": "Umuryango",
   "family.intro.title": "Ubugenzuzi bw’umuryango",
-  "family.intro.text": "Umubyeyi cyangwa umurezi ashobora guhitamo ushobora kugera ku mwangavu kuri Parley. Ubutumwa buguma birinzwe kuva ku ruhande rumwe kugeza ku rundi: nta muntu wo mu muryango ushobora kubusoma, ndetse na Parley.",
+  "family.intro.text": "Umubyeyi cyangwa umurezi ashobora guhitamo ushobora kugera ku mwangavu kuri Parley.",
   "family.start.group": "Tangira",
   "family.start.supervise": "Genzura konti y’umwangavu",
   "family.start.join": "Injira mu muryango",

@@ -821,7 +821,7 @@ export const fr: Translation<typeof en> = {
   "home.familyWaiting": "En attente de la confirmation de {name}",
   "family.alertTitle": "Famille",
   "family.intro.title": "Supervision familiale",
-  "family.intro.text": "Un parent ou tuteur peut choisir qui peut joindre un ado sur Parley. Les messages restent chiffrés de bout en bout : personne dans la famille ne peut les lire, et Parley non plus.",
+  "family.intro.text": "Un parent ou tuteur peut choisir qui peut joindre un ado sur Parley.",
   "family.start.group": "Premiers pas",
   "family.start.supervise": "Superviser le compte d’un ado",
   "family.start.join": "Rejoindre une famille",

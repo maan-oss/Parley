@@ -810,7 +810,7 @@ export const ko: Translation<typeof en> = {
   "home.familyWaiting": "{name}님의 확인을 기다리는 중",
   "family.alertTitle": "가족",
   "family.intro.title": "가족 감독",
-  "family.intro.text": "보호자는 Parley에서 청소년에게 연락할 수 있는 사람을 정할 수 있어요. 메시지는 계속 종단간 암호화되어, 가족 중 누구도, Parley도 읽을 수 없어요.",
+  "family.intro.text": "보호자는 Parley에서 청소년에게 연락할 수 있는 사람을 정할 수 있어요.",
   "family.start.group": "시작하기",
   "family.start.supervise": "청소년 계정 감독하기",
   "family.start.join": "가족에 참여",

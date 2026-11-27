@@ -810,7 +810,7 @@ export const ur: Translation<typeof en> = {
   "home.familyWaiting": "{name} کی تصدیق کا انتظار",
   "family.alertTitle": "فیملی",
   "family.intro.title": "فیملی کی نگرانی",
-  "family.intro.text": "والدین یا سرپرست چن سکتے ہیں کہ Parley پر کون کسی نوعمر تک پہنچ سکتا ہے۔ پیغامات اینڈ ٹو اینڈ انکرپٹڈ رہتے ہیں: فیملی میں کوئی انہیں نہیں پڑھ سکتا، اور Parley بھی نہیں۔",
+  "family.intro.text": "والدین یا سرپرست چن سکتے ہیں کہ Parley پر کون کسی نوعمر تک پہنچ سکتا ہے۔",
   "family.start.group": "شروع کریں",
   "family.start.supervise": "کسی نوعمر کے اکاؤنٹ کی نگرانی کریں",
   "family.start.join": "فیملی میں شامل ہوں",

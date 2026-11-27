@@ -825,7 +825,7 @@ export const ptPT: Translation<typeof en> = {
   "home.familyWaiting": "À espera de que {name} confirme",
   "family.alertTitle": "Família",
   "family.intro.title": "Supervisão familiar",
-  "family.intro.text": "Um pai, mãe ou tutor pode escolher quem chega a um adolescente no Parley. As mensagens continuam encriptadas de ponta a ponta: ninguém da família as pode ler, nem o Parley.",
+  "family.intro.text": "Um pai, mãe ou tutor pode escolher quem chega a um adolescente no Parley.",
   "family.start.group": "Começar",
   "family.start.supervise": "Supervisionar a conta de um adolescente",
   "family.start.join": "Juntar-se a uma família",

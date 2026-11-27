@@ -810,7 +810,7 @@ export const sv: Translation<typeof en> = {
   "home.familyWaiting": "Väntar på att {name} ska bekräfta",
   "family.alertTitle": "Familj",
   "family.intro.title": "Familjetillsyn",
-  "family.intro.text": "En förälder eller vårdnadshavare kan välja vem som når en tonåring på Parley. Meddelandena förblir krypterade från början till slut: ingen i familjen kan läsa dem, och inte Parley heller.",
+  "family.intro.text": "En förälder eller vårdnadshavare kan välja vem som når en tonåring på Parley.",
   "family.start.group": "Kom igång",
   "family.start.supervise": "Ha tillsyn över en tonårings konto",
   "family.start.join": "Gå med i en familj",

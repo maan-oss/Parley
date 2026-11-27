@@ -614,9 +614,30 @@ export class CallController {
 
   // Swaps the front and back cameras on a phone. The old camera is stopped first, since many phones can't
   // run both at once; if the other one won't start, the first comes back.
-  async flipCamera(): Promise<void> {
+  // One swap at a time: a second tap while the cameras change over turns it once more after this one (a third cancels
+  // that), rather than both opening a camera at once, which leaves the picture frozen on the one that lost.
+  private flipping: Promise<void> | null = null;
+  private flipAgain = false;
+  flipCamera(): Promise<void> {
+    if (this.flipping) {
+      this.flipAgain = !this.flipAgain;
+      return this.flipping;
+    }
+    this.flipping = this.flipOnce().finally(() => {
+      this.flipping = null;
+      if (!this.flipAgain) return;
+      this.flipAgain = false;
+      void this.flipCamera();
+    });
+    return this.flipping;
+  }
+
+  // Works while it rings and connects too, before the connection carries anything: the other camera shows here at once,
+  // and goes on the call as it connects (sendOn sends what the local stream holds).
+  private async flipOnce(): Promise<void> {
     const cam = this.view.localStream?.getVideoTracks()[0];
-    if (!cam || this.view.sharing || !this.videoSender) return;
+    const over = () => this.view.phase === "idle" || this.view.phase === "ended";
+    if (!cam || this.view.sharing || over()) return;
     const was = this.view.facing;
     const facing = was === "user" ? "environment" : "user";
     const enabled = cam.enabled;
@@ -627,10 +648,13 @@ export class CallController {
       now = was;
       opened = await cameraFacing(was, true);
     }
-    if (!opened || !this.videoSender) return;
+    if (!opened) return;
+    if (over()) return opened.stop();
     const track = await this.camera.wrap(opened);
     track.enabled = enabled;
-    await this.videoSender.replaceTrack(this.sendable(track));
+    if (!this.view.sharing) await this.videoSender?.replaceTrack(this.sendable(track)).catch(() => {});
+    // With effects on, the same outgoing track carries on, fed by the new camera: only the mirroring changes.
+    if (track === cam) return this.set({ facing: now });
     const audio = this.view.localStream?.getAudioTracks() ?? [];
     this.set({ localStream: new MediaStream([...audio, track]), facing: now });
   }

@@ -810,7 +810,7 @@ export const bg: Translation<typeof en> = {
   "home.familyWaiting": "Чакаме {name} да потвърди",
   "family.alertTitle": "Семейство",
   "family.intro.title": "Семеен контрол",
-  "family.intro.text": "Родител или настойник може да избира кой да се свързва с тийнейджър в Parley. Съобщенията остават шифровани от край до край: никой в семейството не може да ги чете, нито самият Parley.",
+  "family.intro.text": "Родител или настойник може да избира кой да се свързва с тийнейджър в Parley.",
   "family.start.group": "Първи стъпки",
   "family.start.supervise": "Контролиране на акаунта на тийнейджър",
   "family.start.join": "Присъединяване към семейство",

@@ -810,7 +810,7 @@ export const ms: Translation<typeof en> = {
   "home.familyWaiting": "Menunggu {name} mengesahkan",
   "family.alertTitle": "Keluarga",
   "family.intro.title": "Penyeliaan keluarga",
-  "family.intro.text": "Ibu bapa atau penjaga boleh memilih siapa yang boleh menghubungi remaja di Parley. Mesej kekal disulitkan hujung ke hujung: tiada sesiapa dalam keluarga boleh membacanya, begitu juga Parley.",
+  "family.intro.text": "Ibu bapa atau penjaga boleh memilih siapa yang boleh menghubungi remaja di Parley.",
   "family.start.group": "Mulakan",
   "family.start.supervise": "Selia akaun remaja",
   "family.start.join": "Sertai keluarga",

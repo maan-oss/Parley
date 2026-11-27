@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowRightLeft, Check, ChevronDown, LogOut, MoreHorizontal, UserMinus, UserPlus, X } from "lucide-react";
+import { ArrowRightLeft, Check, ChevronDown, LogOut, UserMinus, UserPlus, X } from "lucide-react";
 import { activeAccount, removeAccountHere, signOutAllHere, switchAccount } from "@/app/actions";
 import { announceSpace, dropRetired, forgetAllSpaces, knownAccounts, retireSpace } from "@/lib/account-space";
 import { arrivalFor, keepArrival, type Arrival } from "@/lib/switch-veil";
@@ -336,10 +336,10 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                       </button>
                       <IconButton
                         label={t("settings.accounts.more", { name: a.name })}
-                        icon={MoreHorizontal}
+                        icon={ChevronDown}
                         tone="ghost"
                         aria-expanded={actionsOpen}
-                        className={cn("ms-1 me-2 transition-transform duration-base", actionsOpen && "rotate-90")}
+                        className={cn("ms-1 me-2 text-muted-foreground [&>svg]:transition-transform [&>svg]:duration-base [&>svg]:ease-out", actionsOpen && "text-foreground [&>svg]:rotate-180")}
                         onClick={() => setOpened(actionsOpen ? null : a.id)}
                       />
                     </div>

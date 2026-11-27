@@ -42,7 +42,7 @@ import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
 import { VoiceNote, mediaItems } from "./messages";
-import { rememberServerAnswer, translationTarget } from "./translation";
+import { rememberServerAnswer, translationTarget, useTranslates } from "./translation";
 import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
 import { EditableBanner, EditablePhoto, bannerTone } from "./profile-photo";
@@ -104,6 +104,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // The invite link's address, as shown and copied (with its key after #, for an encrypted group).
   const [invite, setInvite] = useState<string | null>(null);
   const [translating, setTranslating] = useState(false);
+  // Translating is offered only where something here can do it (translation.tsx).
+  const translates = useTranslates();
   const [bannerOpen, setBannerOpen] = useState(false);
   const [toneOpen, setToneOpen] = useState(false);
   // Opens the banner's photo picker from the colour sheet's upload tile (EditableBanner sets it).
@@ -696,7 +698,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             subtitle={disappearingOn ? <OneLine>{t("info.disappearing.rowOn", { length: disappearingLength(chat.disappearing as Exclude<Chat["disappearing"], "off">, locale) })}</OneLine> : undefined}
             onClick={() => setDis(true)}
           />
-          {!selfChat && (
+          {!selfChat && translates && (
             <Row
               icon={Languages}
               title={t("meet.translate.autoTitle")}

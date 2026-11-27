@@ -830,7 +830,7 @@ export const en = {
   "home.familyWaiting": "Waiting for {name} to confirm",
   "family.alertTitle": "Family",
   "family.intro.title": "Family supervision",
-  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley. Messages stay end-to-end encrypted: nobody in the family can read them, and neither can Parley.",
+  "family.intro.text": "A parent or carer can choose who reaches a teen on Parley.",
   "family.start.group": "Get started",
   "family.start.supervise": "Supervise a teen’s account",
   "family.start.join": "Join a family",

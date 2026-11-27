@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import * as motion from "motion/react-m";
 import { cn } from "@/lib/cn";
-import { MAP_ID, addressFor, boundsOf, mapsApi, mapsEnabled, mapsLink, type GMap, type GMarker, type LatLng, type MapsApi } from "@/lib/google-maps";
+import { MAP_ID, addressFor, boundsOf, mapsApi, mapsEnabled, mapsLink, phoneMapsLink, type GMap, type GMarker, type LatLng, type MapsApi } from "@/lib/google-maps";
 import { useI18n } from "./i18n";
 import { useReduceMotion } from "./ui";
 import { PhotoPin, type PinPerson } from "./map-art";
@@ -180,7 +180,7 @@ function RedPin() {
 // "Open in Google Maps": the spot by its street address when Google has one (addressFor), else its coordinates. The address is
 // looked up as the pointer or a finger comes to the link; one still on its way when it is clicked opens a tab at once, which
 // goes to the address as soon as it is known (or to the coordinates, after a moment).
-export function MapsAnchor({ at, className, children, label }: { at: LatLng; className?: string; children: ReactNode; label?: string }) {
+export function MapsAnchor({ at, className, children, label, place }: { at: LatLng; className?: string; children: ReactNode; label?: string; place?: string | null }) {
   const { lang } = useI18n();
   const key = `${lang}|${at.lat.toFixed(5)},${at.lng.toFixed(5)}`;
   const [address, setAddress] = useState<{ key: string; text: string | null } | null>(null);
@@ -190,6 +190,13 @@ export function MapsAnchor({ at, className, children, label }: { at: LatLng; cla
     void addressFor(at, lang).then((text) => setAddress({ key, text }));
   };
   const open = (e: MouseEvent<HTMLAnchorElement>) => {
+    // An Android phone: its maps app, with the spot named.
+    const phone = phoneMapsLink(at, known ?? place);
+    if (phone) {
+      e.preventDefault();
+      window.location.href = phone;
+      return;
+    }
     if (!mapsEnabled || known !== undefined) return;
     const tab = window.open("", "_blank");
     // A browser that won't open a tab from here follows the link as it is, to the coordinates.

@@ -810,7 +810,7 @@ export const zhCN: Translation<typeof en> = {
   "home.familyWaiting": "等待 {name} 确认",
   "family.alertTitle": "家庭",
   "family.intro.title": "家庭监护",
-  "family.intro.text": "家长或监护人可以决定谁能在 Parley 上联系青少年。消息仍然经过端到端加密：家庭中的任何人都无法阅读，Parley 也无法阅读。",
+  "family.intro.text": "家长或监护人可以决定谁能在 Parley 上联系青少年。",
   "family.start.group": "开始使用",
   "family.start.supervise": "监护青少年的账号",
   "family.start.join": "加入家庭",

@@ -810,7 +810,7 @@ export const bn: Translation<typeof en> = {
   "home.familyWaiting": "{name}-এর নিশ্চিত করার অপেক্ষায়",
   "family.alertTitle": "পরিবার",
   "family.intro.title": "পরিবারের তত্ত্বাবধান",
-  "family.intro.text": "বাবা-মা বা অভিভাবক ঠিক করতে পারেন Parley-তে একজন কিশোরের কাছে কে পৌঁছাতে পারবে। মেসেজ এন্ড-টু-এন্ড এনক্রিপ্টেডই থাকে: পরিবারের কেউ সেগুলো পড়তে পারেন না, Parley-ও পারে না।",
+  "family.intro.text": "বাবা-মা বা অভিভাবক ঠিক করতে পারেন Parley-তে একজন কিশোরের কাছে কে পৌঁছাতে পারবে।",
   "family.start.group": "শুরু করুন",
   "family.start.supervise": "কিশোরের অ্যাকাউন্টের তত্ত্বাবধান করুন",
   "family.start.join": "পরিবারে যোগ দিন",

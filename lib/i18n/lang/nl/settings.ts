@@ -810,7 +810,7 @@ export const nl: Translation<typeof en> = {
   "home.familyWaiting": "Wachten op bevestiging van {name}",
   "family.alertTitle": "Familie",
   "family.intro.title": "Familietoezicht",
-  "family.intro.text": "Een ouder of verzorger kan bepalen wie een tiener op Parley kan bereiken. Berichten blijven eind-tot-eind versleuteld: niemand in de familie kan ze lezen, en Parley ook niet.",
+  "family.intro.text": "Een ouder of verzorger kan bepalen wie een tiener op Parley kan bereiken.",
   "family.start.group": "Aan de slag",
   "family.start.supervise": "Toezicht houden op het account van een tiener",
   "family.start.join": "Lid worden van een familie",

@@ -867,7 +867,7 @@ export const ga: Translation<typeof en> = {
   "home.familyWaiting": "Ag fanacht le {name} chun dearbhú",
   "family.alertTitle": "Teaghlach",
   "family.intro.title": "Maoirseacht teaghlaigh",
-  "family.intro.text": "Is féidir le tuismitheoir nó cúramóir a roghnú cé a bhaineann amach déagóir ar Parley. Fanann teachtaireachtaí criptithe ó cheann go ceann: ní féidir le aon duine sa teaghlach iad a léamh, agus ní féidir le Parley iad a léamh ach an oiread.",
+  "family.intro.text": "Is féidir le tuismitheoir nó cúramóir a roghnú cé a bhaineann amach déagóir ar Parley.",
   "family.start.group": "Tosaigh",
   "family.start.supervise": "Déan maoirseacht ar chuntas déagóra",
   "family.start.join": "Téigh isteach i dteaghlach",

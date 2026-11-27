@@ -810,7 +810,7 @@ export const da: Translation<typeof en> = {
   "home.familyWaiting": "Venter på, at {name} bekræfter",
   "family.alertTitle": "Familie",
   "family.intro.title": "Familietilsyn",
-  "family.intro.text": "En forælder eller værge kan bestemme, hvem der kan kontakte en teenager på Parley. Beskeder forbliver end-to-end-krypterede: Ingen i familien kan læse dem, og det kan Parley heller ikke.",
+  "family.intro.text": "En forælder eller værge kan bestemme, hvem der kan kontakte en teenager på Parley.",
   "family.start.group": "Kom i gang",
   "family.start.supervise": "Før tilsyn med en teenagers konto",
   "family.start.join": "Bliv en del af en familie",

@@ -811,7 +811,7 @@ export const gu: Translation<typeof en> = {
   "home.familyWaiting": "{name} ની પુષ્ટિની રાહ જોવાય છે",
   "family.alertTitle": "પરિવાર",
   "family.intro.title": "પરિવારની દેખરેખ",
-  "family.intro.text": "માતા-પિતા કે વાલી નક્કી કરી શકે છે કે Parley પર કિશોર સુધી કોણ પહોંચી શકે. મેસેજ એન્ડ-ટુ-એન્ડ એન્ક્રિપ્ટેડ જ રહે છે: પરિવારમાં કોઈ તે વાંચી શકતું નથી, અને Parley પણ નહીં.",
+  "family.intro.text": "માતા-પિતા કે વાલી નક્કી કરી શકે છે કે Parley પર કિશોર સુધી કોણ પહોંચી શકે.",
   "family.start.group": "શરૂ કરો",
   "family.start.supervise": "કિશોરના ખાતા પર દેખરેખ રાખો",
   "family.start.join": "પરિવારમાં જોડાઓ",

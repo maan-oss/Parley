@@ -825,7 +825,7 @@ export const he: Translation<typeof en> = {
   "home.familyWaiting": "ממתין לאישור של {name}",
   "family.alertTitle": "משפחה",
   "family.intro.title": "פיקוח משפחתי",
-  "family.intro.text": "הורה או אפוטרופוס יכולים לבחור מי יכול ליצור קשר עם מתבגר/ת ב-Parley. ההודעות נשארות מוצפנות מקצה לקצה: אף אחד במשפחה לא יכול לקרוא אותן, וגם Parley לא.",
+  "family.intro.text": "הורה או אפוטרופוס יכולים לבחור מי יכול ליצור קשר עם מתבגר/ת ב-Parley.",
   "family.start.group": "בוא נתחיל",
   "family.start.supervise": "פקח על חשבון של מתבגר/ת",
   "family.start.join": "הצטרף למשפחה",

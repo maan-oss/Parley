@@ -119,7 +119,7 @@ function MakerBody({ file, onDone, onClose }: { file: File; onDone: (gif: MadeGi
     if (ctl.signal.aborted) return;
     setBusy(null);
     if (made) return onDone({ blob: made.blob, w: made.width, h: made.height, thumb });
-    // A browser without a video encoder (WebCodecs) can't cut the clip or take its sound out, so nothing goes.
+    // Neither the browser's encoder nor its recorder could make it (makeGifClip tries both), so nothing goes.
     setNote(t("thread.gif.cantMake"));
   };
 

@@ -810,7 +810,7 @@ export const hu: Translation<typeof en> = {
   "home.familyWaiting": "Várakozás {name} megerősítésére",
   "family.alertTitle": "Család",
   "family.intro.title": "Családi felügyelet",
-  "family.intro.text": "A szülő vagy gondviselő megválaszthatja, kik érhetnek el egy tinédzsert a Parleyn. Az üzenetek végpontok között titkosítottak maradnak: a családban senki nem olvashatja őket, a Parley sem.",
+  "family.intro.text": "A szülő vagy gondviselő megválaszthatja, kik érhetnek el egy tinédzsert a Parleyn.",
   "family.start.group": "Első lépések",
   "family.start.supervise": "Tinédzser fiókjának felügyelete",
   "family.start.join": "Csatlakozás egy családhoz",

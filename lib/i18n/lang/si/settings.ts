@@ -810,7 +810,7 @@ export const si: Translation<typeof en> = {
   "home.familyWaiting": "{name} තහවුරු කරන තෙක් රැඳී සිටී",
   "family.alertTitle": "පවුල",
   "family.intro.title": "පවුල් අධීක්ෂණය",
-  "family.intro.text": "Parley හි නව යොවුන් වියේ අයෙකුට සම්බන්ධ විය හැක්කේ කාටදැයි දෙමාපියෙකුට හෝ භාරකරුවෙකුට තෝරා ගත හැක. පණිවිඩ අගින් අගට සංකේතනය කර තබයි: පවුලේ කිසිවෙකුට ඒවා කියවිය නොහැක, Parley ට ද නොහැක.",
+  "family.intro.text": "Parley හි නව යොවුන් වියේ අයෙකුට සම්බන්ධ විය හැක්කේ කාටදැයි දෙමාපියෙකුට හෝ භාරකරුවෙකුට තෝරා ගත හැක.",
   "family.start.group": "ආරම්භ කරන්න",
   "family.start.supervise": "නව යොවුන් වියේ අයෙකුගේ ගිණුම අධීක්ෂණය කරන්න",
   "family.start.join": "පවුලකට එක් වන්න",

@@ -810,7 +810,7 @@ export const lo: Translation<typeof en> = {
   "home.familyWaiting": "ລໍຖ້າ {name} ຢືນຢັນ",
   "family.alertTitle": "ຄອບຄົວ",
   "family.intro.title": "ການກຳກັບດູແລຂອງຄອບຄົວ",
-  "family.intro.text": "ພໍ່ແມ່ ຫຼື ຜູ້ປົກຄອງສາມາດເລືອກໄດ້ວ່າໃຜຕິດຕໍ່ໄວລຸ້ນໃນ Parley ໄດ້. ຂໍ້ຄວາມຍັງຄົງຖືກເຂົ້າລະຫັດແບບ end-to-end: ບໍ່ມີໃຜໃນຄອບຄົວອ່ານໄດ້, ແລະ Parley ກໍເຊັ່ນກັນ.",
+  "family.intro.text": "ພໍ່ແມ່ ຫຼື ຜູ້ປົກຄອງສາມາດເລືອກໄດ້ວ່າໃຜຕິດຕໍ່ໄວລຸ້ນໃນ Parley ໄດ້.",
   "family.start.group": "ເລີ່ມຕົ້ນ",
   "family.start.supervise": "ກຳກັບດູແລບັນຊີຂອງໄວລຸ້ນ",
   "family.start.join": "ເຂົ້າຮ່ວມຄອບຄົວ",

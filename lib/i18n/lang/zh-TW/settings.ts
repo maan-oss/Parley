@@ -810,7 +810,7 @@ export const zhTW: Translation<typeof en> = {
   "home.familyWaiting": "等待{name}確認",
   "family.alertTitle": "家庭",
   "family.intro.title": "家庭監護",
-  "family.intro.text": "家長或監護人可以決定誰能在 Parley 上聯絡青少年。訊息仍然採用端對端加密：家庭中的任何人都無法閱讀，Parley 也無法閱讀。",
+  "family.intro.text": "家長或監護人可以決定誰能在 Parley 上聯絡青少年。",
   "family.start.group": "開始使用",
   "family.start.supervise": "監護青少年的帳號",
   "family.start.join": "加入家庭",

@@ -810,7 +810,7 @@ export const te: Translation<typeof en> = {
   "home.familyWaiting": "{name} నిర్ధారించడం కోసం వేచి ఉంది",
   "family.alertTitle": "కుటుంబం",
   "family.intro.title": "కుటుంబ పర్యవేక్షణ",
-  "family.intro.text": "Parleyలో టీనేజర్‌ను ఎవరు సంప్రదించగలరో తల్లిదండ్రులు లేదా సంరక్షకులు ఎంచుకోవచ్చు. మెసేజ్‌లు ఎండ్-టు-ఎండ్ ఎన్‌క్రిప్ట్ చేయబడే ఉంటాయి: కుటుంబంలో ఎవరూ వాటిని చదవలేరు, Parley కూడా చదవలేదు.",
+  "family.intro.text": "Parleyలో టీనేజర్‌ను ఎవరు సంప్రదించగలరో తల్లిదండ్రులు లేదా సంరక్షకులు ఎంచుకోవచ్చు.",
   "family.start.group": "ప్రారంభించండి",
   "family.start.supervise": "టీనేజర్ ఖాతాను పర్యవేక్షించండి",
   "family.start.join": "కుటుంబంలో చేరండి",

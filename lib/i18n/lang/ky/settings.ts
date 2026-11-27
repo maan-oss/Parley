@@ -810,7 +810,7 @@ export const ky: Translation<typeof en> = {
   "home.familyWaiting": "{name} адамынын ырастоосу күтүлүүдө",
   "family.alertTitle": "Үй-бүлө",
   "family.intro.title": "Үй-бүлөлүк көзөмөл",
-  "family.intro.text": "Ата-эне же камкорчу Parley’де өспүрүмгө ким жаза аларын тандай алат. Билдирүүлөр башынан аягына чейин шифрленген бойдон калат: үй-бүлөдө эч ким аларды окуй албайт, Parley да окуй албайт.",
+  "family.intro.text": "Ата-эне же камкорчу Parley’де өспүрүмгө ким жаза аларын тандай алат.",
   "family.start.group": "Баштоо",
   "family.start.supervise": "Өспүрүмдүн аккаунтун көзөмөлдөө",
   "family.start.join": "Үй-бүлөгө кошулуу",

@@ -810,7 +810,7 @@ export const sq: Translation<typeof en> = {
   "home.familyWaiting": "Po pritet që {name} të konfirmojë",
   "family.alertTitle": "Familja",
   "family.intro.title": "Mbikëqyrja familjare",
-  "family.intro.text": "Një prind ose kujdestar mund të zgjedhë kush e kontakton një adoleshent në Parley. Mesazhet mbeten të enkriptuara end-to-end: askush në familje nuk mund t’i lexojë, as Parley.",
+  "family.intro.text": "Një prind ose kujdestar mund të zgjedhë kush e kontakton një adoleshent në Parley.",
   "family.start.group": "Fillo",
   "family.start.supervise": "Mbikëqyr llogarinë e një adoleshenti",
   "family.start.join": "Bashkohu me një familje",

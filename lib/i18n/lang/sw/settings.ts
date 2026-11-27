@@ -810,7 +810,7 @@ export const sw: Translation<typeof en> = {
   "home.familyWaiting": "Inasubiri {name} athibitishe",
   "family.alertTitle": "Familia",
   "family.intro.title": "Usimamizi wa familia",
-  "family.intro.text": "Mzazi au mlezi anaweza kuchagua nani anayemfikia kijana kwenye Parley. Ujumbe unabaki umesimbwa fiche kutoka mwanzo hadi mwisho: hakuna mtu katika familia anayeweza kuusoma, wala Parley.",
+  "family.intro.text": "Mzazi au mlezi anaweza kuchagua nani anayemfikia kijana kwenye Parley.",
   "family.start.group": "Anza",
   "family.start.supervise": "Simamia akaunti ya kijana",
   "family.start.join": "Jiunge na familia",

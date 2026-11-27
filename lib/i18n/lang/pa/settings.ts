@@ -810,7 +810,7 @@ export const pa: Translation<typeof en> = {
   "home.familyWaiting": "{name} ਦੀ ਪੁਸ਼ਟੀ ਦੀ ਉਡੀਕ",
   "family.alertTitle": "ਪਰਿਵਾਰ",
   "family.intro.title": "ਪਰਿਵਾਰ ਦੀ ਨਿਗਰਾਨੀ",
-  "family.intro.text": "ਮਾਪੇ ਜਾਂ ਸਰਪ੍ਰਸਤ ਚੁਣ ਸਕਦੇ ਹਨ ਕਿ Parley ਉੱਤੇ ਕਿਸ਼ੋਰ ਤੱਕ ਕੌਣ ਪਹੁੰਚ ਸਕਦਾ ਹੈ। ਸੁਨੇਹੇ ਐਂਡ-ਟੂ-ਐਂਡ ਇਨਕ੍ਰਿਪਟਡ ਹੀ ਰਹਿੰਦੇ ਹਨ: ਪਰਿਵਾਰ ਵਿੱਚ ਕੋਈ ਉਨ੍ਹਾਂ ਨੂੰ ਪੜ੍ਹ ਨਹੀਂ ਸਕਦਾ, ਅਤੇ Parley ਵੀ ਨਹੀਂ।",
+  "family.intro.text": "ਮਾਪੇ ਜਾਂ ਸਰਪ੍ਰਸਤ ਚੁਣ ਸਕਦੇ ਹਨ ਕਿ Parley ਉੱਤੇ ਕਿਸ਼ੋਰ ਤੱਕ ਕੌਣ ਪਹੁੰਚ ਸਕਦਾ ਹੈ।",
   "family.start.group": "ਸ਼ੁਰੂ ਕਰੋ",
   "family.start.supervise": "ਕਿਸ਼ੋਰ ਦੇ ਖਾਤੇ ਦੀ ਨਿਗਰਾਨੀ ਕਰੋ",
   "family.start.join": "ਪਰਿਵਾਰ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",

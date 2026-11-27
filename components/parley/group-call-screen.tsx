@@ -22,6 +22,7 @@ import { useI18n } from "./i18n";
 import { useApp, useCalmMotion, useGroupView } from "./provider";
 import { enterCall, fadeAway, foldIntoBar, frameOf } from "./call-motion";
 import { Band } from "./banner";
+import { screenBefore } from "./shell";
 import { Avatar, useIsDesktop, useNow, usePrefersReducedMotion } from "./ui";
 import { useScreenShareGuard } from "./screen-share-guard";
 import { groupCallHref } from "./call-href";
@@ -505,8 +506,9 @@ export function GroupStage({
     setSheet(null);
     const r = await openDirect(userId);
     if (!r.ok) return toast(errorText(r));
-    // The call goes on in the call bar while the chat is open.
-    router.push(`/chats/${r.chatId}`);
+    // The call goes on in the call bar while the chat is open, in the call screen's place (so its back arrow doesn't open
+    // the call again).
+    router.replace(`/chats/${r.chatId}`);
   };
   const ring = async (ids: Id[]) => {
     for (const userId of ids) {
@@ -1271,7 +1273,8 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
   // Minimised, the call screen folds up into the call bar as the chat comes in under it (call-motion.ts).
   const back = () => {
     if (inCall) foldIntoBar(stage.current, reduceMotion);
-    router.push(`/chats/${chatId}`);
+    if (screenBefore() === `/chats/${chatId}`) router.back();
+    else router.replace(`/chats/${chatId}`);
   };
   const retry = () => {
     controller.reset();

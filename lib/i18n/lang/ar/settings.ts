@@ -872,7 +872,7 @@ export const ar: Translation<typeof en> = {
   "home.familyWaiting": "بانتظار تأكيد {name}",
   "family.alertTitle": "العائلة",
   "family.intro.title": "الإشراف العائلي",
-  "family.intro.text": "يمكن لولي الأمر اختيار من يستطيع التواصل مع المراهق على Parley. تبقى الرسائل مشفّرة من طرف إلى طرف: لا أحد في العائلة يستطيع قراءتها، ولا Parley نفسه.",
+  "family.intro.text": "يمكن لولي الأمر اختيار من يستطيع التواصل مع المراهق على Parley.",
   "family.start.group": "ابدأ",
   "family.start.supervise": "الإشراف على حساب مراهق",
   "family.start.join": "الانضمام إلى عائلة",

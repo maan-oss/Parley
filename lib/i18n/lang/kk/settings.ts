@@ -810,7 +810,7 @@ export const kk: Translation<typeof en> = {
   "home.familyWaiting": "{name} қолданушысының растауы күтілуде",
   "family.alertTitle": "Отбасы",
   "family.intro.title": "Отбасылық бақылау",
-  "family.intro.text": "Ата-ана немесе қамқоршы Parley-де жасөспірімге кім жаза алатынын таңдай алады. Хабарлар соңынан соңына дейін шифрланған күйде қалады: отбасында ешкім оларды оқи алмайды, Parley де оқи алмайды.",
+  "family.intro.text": "Ата-ана немесе қамқоршы Parley-де жасөспірімге кім жаза алатынын таңдай алады.",
   "family.start.group": "Бастау",
   "family.start.supervise": "Жасөспірімнің аккаунтын бақылау",
   "family.start.join": "Отбасына қосылу",

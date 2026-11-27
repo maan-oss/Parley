@@ -856,7 +856,7 @@ export const uk: Translation<typeof en> = {
   "home.familyWaiting": "Очікуємо підтвердження від користувача {name}",
   "family.alertTitle": "Сім’я",
   "family.intro.title": "Сімейний контроль",
-  "family.intro.text": "Один із батьків або опікун може вибирати, хто може зв’язатися з підлітком у Parley. Повідомлення залишаються захищеними наскрізним шифруванням: ніхто в сім’ї не може їх прочитати, як і сам Parley.",
+  "family.intro.text": "Один із батьків або опікун може вибирати, хто може зв’язатися з підлітком у Parley.",
   "family.start.group": "Початок роботи",
   "family.start.supervise": "Контролювати обліковий запис підлітка",
   "family.start.join": "Приєднатися до сім’ї",

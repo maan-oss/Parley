@@ -1517,6 +1517,26 @@ html[data-reduce-motion="true"] .scroll-recede {
   opacity: 0;
   animation: call-ring 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
 }
+/* The light behind a ringing caller's picture: it swells and settles, slowly, like a held breath. */
+@keyframes call-aura {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.call-aura {
+  animation: call-aura 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-aura {
+    animation: none;
+  }
+}
 /* Call screening's dictation: three bars that rise and fall while speech is heard. */
 @keyframes screening-bar {
   0%,

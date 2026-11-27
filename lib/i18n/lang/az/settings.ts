@@ -810,7 +810,7 @@ export const az: Translation<typeof en> = {
   "home.familyWaiting": "{name} adlı şəxsin təsdiqi gözlənilir",
   "family.alertTitle": "Ailə",
   "family.intro.title": "Ailə nəzarəti",
-  "family.intro.text": "Valideyn və ya qəyyum Parley-də yeniyetməyə kimin yaza biləcəyini seçə bilər. Mesajlar başdan-sona şifrələnmiş qalır: ailədə heç kim onları oxuya bilməz, Parley də oxuya bilməz.",
+  "family.intro.text": "Valideyn və ya qəyyum Parley-də yeniyetməyə kimin yaza biləcəyini seçə bilər.",
   "family.start.group": "Başlayın",
   "family.start.supervise": "Yeniyetmənin hesabına nəzarət et",
   "family.start.join": "Ailəyə qoşul",

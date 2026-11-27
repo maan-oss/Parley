@@ -810,7 +810,7 @@ export const id: Translation<typeof en> = {
   "home.familyWaiting": "Menunggu {name} mengonfirmasi",
   "family.alertTitle": "Keluarga",
   "family.intro.title": "Pengawasan keluarga",
-  "family.intro.text": "Orang tua atau wali dapat memilih siapa yang bisa menjangkau remaja di Parley. Pesan tetap dienkripsi secara end-to-end: tidak ada anggota keluarga yang bisa membacanya, begitu pula Parley.",
+  "family.intro.text": "Orang tua atau wali dapat memilih siapa yang bisa menjangkau remaja di Parley.",
   "family.start.group": "Mulai",
   "family.start.supervise": "Awasi akun remaja",
   "family.start.join": "Gabung ke keluarga",

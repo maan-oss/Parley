@@ -833,7 +833,7 @@ export const ro: Translation<typeof en> = {
   "home.familyWaiting": "Se așteaptă confirmarea lui {name}",
   "family.alertTitle": "Familie",
   "family.intro.title": "Supravegherea familiei",
-  "family.intro.text": "Un părinte sau tutore poate alege cine poate ajunge la un adolescent în Parley. Mesajele rămân criptate cap-coadă: nimeni din familie nu le poate citi, nici Parley.",
+  "family.intro.text": "Un părinte sau tutore poate alege cine poate ajunge la un adolescent în Parley.",
   "family.start.group": "Începeți",
   "family.start.supervise": "Supravegheați contul unui adolescent",
   "family.start.join": "Alăturați-vă unei familii",

@@ -810,7 +810,7 @@ export const fi: Translation<typeof en> = {
   "home.familyWaiting": "Odotetaan, että {name} vahvistaa",
   "family.alertTitle": "Perhe",
   "family.intro.title": "Perheen valvonta",
-  "family.intro.text": "Vanhempi tai huoltaja voi valita, kuka voi tavoittaa nuoren Parleyssa. Viestit pysyvät salattuina päästä päähän: kukaan perheessä ei voi lukea niitä, eikä Parleykaan.",
+  "family.intro.text": "Vanhempi tai huoltaja voi valita, kuka voi tavoittaa nuoren Parleyssa.",
   "family.start.group": "Aloita",
   "family.start.supervise": "Valvo nuoren tiliä",
   "family.start.join": "Liity perheeseen",

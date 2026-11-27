@@ -810,7 +810,7 @@ export const mr: Translation<typeof en> = {
   "home.familyWaiting": "{name} यांच्या पुष्टीची वाट पाहत आहे",
   "family.alertTitle": "कुटुंब",
   "family.intro.title": "कुटुंबाची देखरेख",
-  "family.intro.text": "पालक Parley वर किशोरापर्यंत कोण पोहोचू शकेल हे ठरवू शकतात. संदेश एंड-टू-एंड एन्क्रिप्टेडच राहतात: कुटुंबातील कोणीही ते वाचू शकत नाही, आणि Parley देखील नाही.",
+  "family.intro.text": "पालक Parley वर किशोरापर्यंत कोण पोहोचू शकेल हे ठरवू शकतात.",
   "family.start.group": "सुरू करा",
   "family.start.supervise": "किशोराच्या खात्यावर देखरेख ठेवा",
   "family.start.join": "कुटुंबात सामील व्हा",

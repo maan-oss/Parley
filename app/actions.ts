@@ -461,6 +461,16 @@ export async function changePassword(input: { current: string; next: string }): 
   return { ok: true };
 }
 
+// Whether this is the signed-in person's password: the way to turn off a face lock when the device's own lock can't be asked.
+// Rate-limited as every password check is.
+export async function checkMyPassword(password: string): Promise<Result> {
+  const userId = await requireUser();
+  if (!userId || !checkAgainAllowed(userId)) return failure("settings.passwordIncorrect");
+  const row = await userRow(userId);
+  if (!row || !(await verifyPassword(password, row.password_hash))) return failure("settings.passwordIncorrect");
+  return { ok: true };
+}
+
 export async function regenerateRecoveryCode(password: string): Promise<Result<{ recoveryCode: string }>> {
   const userId = await requireUser();
   if (!userId || !checkAgainAllowed(userId)) return failure("settings.passwordIncorrect");

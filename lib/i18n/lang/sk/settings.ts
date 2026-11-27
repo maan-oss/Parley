@@ -848,7 +848,7 @@ export const sk: Translation<typeof en> = {
   "home.familyWaiting": "Čaká sa na potvrdenie od: {name}",
   "family.alertTitle": "Rodina",
   "family.intro.title": "Rodinný dohľad",
-  "family.intro.text": "Rodič alebo zákonný zástupca môže určiť, kto sa môže teenagerovi v Parley ozvať. Správy zostávajú šifrované end-to-end: nikto v rodine ich nemôže čítať, ani Parley.",
+  "family.intro.text": "Rodič alebo zákonný zástupca môže určiť, kto sa môže teenagerovi v Parley ozvať.",
   "family.start.group": "Začíname",
   "family.start.supervise": "Dohliadať na účet teenagera",
   "family.start.join": "Pripojiť sa k rodine",

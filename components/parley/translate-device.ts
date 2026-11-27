@@ -57,6 +57,20 @@ export function deviceEngine(): DeviceEngine | null {
   return null;
 }
 
+// Whether this device can really translate, not only whether it has an engine: a browser with the built-in APIs can still
+// say they can't run here at all (no room for the models, or a device too small). The phone app's ML Kit always can.
+export async function deviceTranslates(): Promise<boolean> {
+  const engine = deviceEngine();
+  if (engine !== "browser") return engine === "phone";
+  const api = browserApis();
+  if (!api) return false;
+  const [detects, translates] = await Promise.all([
+    api.detector.availability().catch((): Availability => "unavailable"),
+    api.translator.availability({ sourceLanguage: "en", targetLanguage: "es" }).catch((): Availability => "unavailable"),
+  ]);
+  return detects !== "unavailable" && translates !== "unavailable";
+}
+
 // Below this, the detector's best guess is too unsure to translate from.
 const MIN_CONFIDENCE = 0.4;
 

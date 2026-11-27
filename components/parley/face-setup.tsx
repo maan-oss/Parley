@@ -97,8 +97,17 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
     let alive = true;
     const video = videoRef.current;
     if (!video) return;
-    void openCamera(video)
+    // A camera that hasn't started in 15 seconds is given up on (and closed if it starts after).
+    const opening = openCamera(video);
+    let gaveUp = false;
+    void Promise.race([opening, new Promise<MediaStream>((_, no) => setTimeout(() => no(new Error("camera too slow")), 15_000))])
+      .catch((err: unknown) => {
+        gaveUp = true;
+        void opening.then((late) => closeCamera(late, video), () => undefined);
+        throw err;
+      })
       .then((stream) => {
+        if (gaveUp) return;
         if (!alive) return closeCamera(stream, video);
         streamRef.current = stream;
       })
@@ -128,8 +137,10 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
     let lastFull = 0;
     let finishing = false;
     void (async () => {
+      // The face models are about 13 MB: on a slow line they can take a while, but never forever. Past half a minute the
+      // screen says the camera can't be used here, with the PIN as the way on, rather than "Getting ready" for good.
       try {
-        await loadFace();
+        await Promise.race([loadFace(), new Promise((_, no) => setTimeout(() => no(new Error("face models too slow")), 30_000))]);
       } catch {
         if (alive) setStep("camera");
         return;

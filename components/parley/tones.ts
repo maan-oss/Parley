@@ -106,6 +106,60 @@ export function playTone(name: ToneName): boolean {
   return true;
 }
 
+// ----- Calls: the ring of an incoming call, and the ringback a caller hears while the other phone rings -----
+
+// Starts the ring and returns what stops it. It uses the page's one audio context (woken by the first tap, primeAudio), so
+// it can sound without a tap of its own; a page never tapped yet stays quiet (the browser's rule), and the phone vibrates.
+// Incoming: a soft three-note figure, twice, every 2.6 seconds. Outgoing: the familiar double purr, quietly, every 3 seconds.
+export function startRing(kind: "incoming" | "outgoing"): () => void {
+  const c = context();
+  if (!c) return () => {};
+  if (c.state !== "running") void c.resume().catch(() => {});
+  const out = c.createGain();
+  out.gain.value = kind === "incoming" ? 0.9 : 0.55;
+  out.connect(c.destination);
+  const ring = () => {
+    if (c.state !== "running") return;
+    const t = c.currentTime + 0.02;
+    if (kind === "incoming") {
+      for (const start of [0, 0.62]) {
+        [659.25, 830.61, 987.77].forEach((f, i) => {
+          note(c, out, t + start + i * 0.12, { type: "sine", from: f, peak: 0.16, length: 0.5 });
+          note(c, out, t + start + i * 0.12, { type: "triangle", from: f * 2, peak: 0.035, length: 0.28 });
+        });
+      }
+    } else {
+      for (const start of [0, 0.6]) {
+        for (const f of [400, 450]) {
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = "sine";
+          osc.frequency.value = f;
+          gain.gain.setValueAtTime(0.0001, t + start);
+          gain.gain.exponentialRampToValueAtTime(0.05, t + start + 0.03);
+          gain.gain.setValueAtTime(0.05, t + start + 0.37);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + start + 0.42);
+          osc.connect(gain).connect(out);
+          osc.start(t + start);
+          osc.stop(t + start + 0.45);
+        }
+      }
+    }
+  };
+  ring();
+  const timer = window.setInterval(ring, kind === "incoming" ? 2600 : 3000);
+  return () => {
+    window.clearInterval(timer);
+    // A short fade rather than a cut, so a ring answered mid-note doesn't click.
+    try {
+      out.gain.setTargetAtTime(0, c.currentTime, 0.03);
+    } catch {
+      // The context is gone.
+    }
+    window.setTimeout(() => out.disconnect(), 200);
+  };
+}
+
 // The preview button in Settings: a tap is allowed to wake the audio first.
 export async function previewTone(name: ToneName): Promise<void> {
   const c = context();

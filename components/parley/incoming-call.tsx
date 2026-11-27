@@ -1,5 +1,7 @@
 "use client";
 
+import { startRing } from "./tones";
+
 import { useRouter } from "next/navigation";
 import { vibrate as vibrateNow } from "@/lib/haptics";
 import { AnimatePresence } from "motion/react";
@@ -23,7 +25,6 @@ import { fade, Avatar, spring, useIsDesktop } from "./ui";
 function useRingtone(active: boolean) {
   useEffect(() => {
     if (!active || typeof window === "undefined") return;
-    const ctx = window.AudioContext ? new AudioContext() : null;
     const vibrate = (pattern: number | number[]) => {
       try {
         vibrateNow(pattern);
@@ -31,32 +32,15 @@ function useRingtone(active: boolean) {
         // Not allowed before the first tap; the ring still plays.
       }
     };
-    const beep = () => {
-      vibrate([380, 180, 380]);
-      if (!ctx) return;
-      const t = ctx.currentTime;
-      for (const offset of [0, 0.25]) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0, t + offset);
-        gain.gain.linearRampToValueAtTime(0.18, t + offset + 0.02);
-        gain.gain.linearRampToValueAtTime(0, t + offset + 0.18);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(t + offset);
-        osc.stop(t + offset + 0.2);
-      }
-    };
-    beep();
-    const timer = setInterval(beep, 2200);
+    // The ring itself, on the page's own (already woken) audio, so it sounds; a new context made here would be held
+    // silent by the browser until a tap.
+    const stop = startRing("incoming");
+    vibrate([380, 180, 380]);
+    const buzz = setInterval(() => vibrate([380, 180, 380]), 2600);
     return () => {
-      clearInterval(timer);
-      try {
-        vibrate(0);
-      } catch {
-        // Nothing to stop.
-      }
-      void ctx?.close();
+      stop();
+      clearInterval(buzz);
+      vibrate(0);
     };
   }, [active]);
 }

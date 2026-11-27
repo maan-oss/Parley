@@ -829,7 +829,7 @@ export const lv: Translation<typeof en> = {
   "home.familyWaiting": "Gaida, kad {name} apstiprinās",
   "family.alertTitle": "Ģimene",
   "family.intro.title": "Ģimenes uzraudzība",
-  "family.intro.text": "Vecāks vai aizbildnis var izvēlēties, kas var sazināties ar pusaudzi Parley. Ziņas paliek šifrētas no gala līdz galam: neviens ģimenē tās nevar lasīt, un Parley arī ne.",
+  "family.intro.text": "Vecāks vai aizbildnis var izvēlēties, kas var sazināties ar pusaudzi Parley.",
   "family.start.group": "Sākt",
   "family.start.supervise": "Uzraudzīt pusaudža kontu",
   "family.start.join": "Pievienoties ģimenei",

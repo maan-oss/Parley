@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { Fragment, useCallback, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
+import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
+import { startRing } from "./tones";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -28,6 +29,7 @@ import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
 import { useScreenShareGuard } from "./screen-share-guard";
 import { useCallPip, useOnePip } from "./call-pip";
 import { callBackdrop, callGlow } from "./call-light";
+import { DARK_TOP, TopLight, useTopTone, type TopTone } from "./call-tone";
 import { noteAspect } from "./stream-aspect";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
@@ -528,6 +530,9 @@ export function DeviceKey({ kind, children, onPick }: { kind: "mic" | "camera"; 
 
 // A round chip at the top of a call screen, WhatsApp's: a dark disc with a white icon (white with a dark icon while `on`).
 export function TopButton({ label, onClick, on = false, children }: { label: string; onClick: () => void; on?: boolean; children: ReactNode }) {
+  // Over a light picture the chip turns to frosted white with a dark glyph (call-tone.ts), easing across rather than
+  // snapping, so it reads over a white wall as well as over the dark stage.
+  const light = useContext(TopLight);
   return (
     <button
       type="button"
@@ -536,8 +541,8 @@ export function TopButton({ label, onClick, on = false, children }: { label: str
       aria-pressed={on || undefined}
       onClick={onClick}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full backdrop-blur-md transition-[transform,background-color] duration-200 active:scale-[0.96] focus-light",
-        on ? "bg-white text-(--call-stage)" : "bg-white/[0.12] text-white hover:bg-white/[0.2]",
+        "grid size-11 shrink-0 place-items-center rounded-full backdrop-blur-md transition-[transform,background-color,color,box-shadow] duration-300 ease-out active:scale-[0.96] focus-light",
+        on ? "bg-white text-(--call-stage)" : light ? "bg-white/[0.78] text-neutral-900 shadow-[0_1px_6px_rgb(0_0_0/0.14)] hover:bg-white/90" : "bg-white/[0.12] text-white hover:bg-white/[0.2]",
       )}
     >
       {children}
@@ -549,15 +554,21 @@ export function TopButton({ label, onClick, on = false, children }: { label: str
 // the middle, and chips down the end side (add people, message, flip camera, effects). It fades with the rest of the chrome.
 // `large`: no picture fills the screen (a voice call, or a video call before either camera shows), so the name is the
 // screen's title, large over the status, as FaceTime and WhatsApp set it. Over a picture it stays small, out of the way.
-export function CallHeader({ start, title, status, end, hidden = false, overVideo = false, large = false }: { start: ReactNode; title?: string; status?: ReactNode; end?: ReactNode; hidden?: boolean; overVideo?: boolean; large?: boolean }) {
+export function CallHeader({ start, title, status, end, hidden = false, overVideo = false, large = false, tone = DARK_TOP }: { start: ReactNode; title?: string; status?: ReactNode; end?: ReactNode; hidden?: boolean; overVideo?: boolean; large?: boolean; tone?: TopTone }) {
+  // Light all along the top (a white wall behind them): the name and status turn dark too, without their shadow.
+  const lightTop = overVideo && tone.start && tone.end;
   return (
     <div className={cn("absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 px-3 pt-[max(10px,env(safe-area-inset-top))] transition-opacity duration-300 md:px-4", hidden ? "pointer-events-none opacity-0" : "opacity-100")}>
-      <div className="flex w-11 shrink-0 flex-col gap-2.5">{start}</div>
-      <div className={cn("min-w-0 flex-1 text-center", large ? "pt-3 md:pt-5" : "pt-1", overVideo && "[text-shadow:0_1px_3px_rgb(0_0_0/0.6)]")}>
-        {title && <p className={cn("truncate font-semibold", large ? "text-[26px] leading-[1.15] tracking-[-0.015em] md:text-[30px]" : "text-[17px] leading-tight")}>{title}</p>}
-        {status && <div className={cn("flex items-center justify-center gap-1.5", large ? "mt-1 text-[15px]" : "mt-0.5 text-[13.5px]", overVideo ? "text-white/85" : "text-(--call-dim)")}>{status}</div>}
+      <div data-call-col="start" className="flex w-11 shrink-0 flex-col gap-2.5">
+        <TopLight.Provider value={tone.start}>{start}</TopLight.Provider>
       </div>
-      <div className="flex w-11 shrink-0 flex-col items-end gap-2.5">{end}</div>
+      <div className={cn("min-w-0 flex-1 text-center", large ? "pt-3 md:pt-5" : "pt-1", overVideo && !lightTop && "[text-shadow:0_1px_3px_rgb(0_0_0/0.6)]")}>
+        {title && <p className={cn("truncate font-semibold transition-colors duration-300", large ? "text-[26px] leading-[1.15] tracking-[-0.015em] md:text-[30px]" : "text-[17px] leading-tight", lightTop && "text-neutral-900")}>{title}</p>}
+        {status && <div className={cn("flex items-center justify-center gap-1.5 transition-colors duration-300", large ? "mt-1 text-[15px]" : "mt-0.5 text-[13.5px]", lightTop ? "text-neutral-900/70" : overVideo ? "text-white/85" : "text-(--call-dim)")}>{status}</div>}
+      </div>
+      <div data-call-col="end" className="flex w-11 shrink-0 flex-col items-end gap-2.5">
+        <TopLight.Provider value={tone.end}>{end}</TopLight.Provider>
+      </div>
     </div>
   );
 }
@@ -785,7 +796,16 @@ export function EncryptedLine({ className }: { className?: string }) {
 export function CallHalo({ name, hue, photo, size, ringing = false, children }: { name: string; hue: number; photo?: string; size: number; ringing?: boolean; children?: ReactNode }) {
   return (
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
-      {ringing && [0, 1, 2].map((i) => <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border border-white/25" style={{ animationDelay: `${i * 0.8}s` }} />)}
+      {/* While it rings: a soft light in their colour breathes behind the picture, and rings in a paler shade of it go out
+          from it, as the phone apps' ringing screens do. */}
+      {ringing && (
+        <>
+          <span aria-hidden className="call-aura pointer-events-none absolute -inset-[30%] rounded-full" style={{ background: `radial-gradient(circle closest-side, hsl(${hue} 70% 60% / 0.42) 0%, hsl(${hue} 65% 52% / 0.2) 45%, hsl(${hue} 60% 45% / 0.07) 72%, transparent 100%)` }} />
+          {[0, 1, 2].map((i) => (
+            <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border-[1.5px]" style={{ animationDelay: `${i * 0.8}s`, borderColor: `hsl(${hue} 70% 78% / 0.4)` }} />
+          ))}
+        </>
+      )}
       <Avatar name={name} hue={hue} photo={photo} size={size} />
       {children && <div className="absolute top-full left-1/2 mt-6 flex w-[min(360px,calc(100vw-48px))] -translate-x-1/2 flex-col items-center gap-3">{children}</div>}
     </div>
@@ -1134,6 +1154,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   // "Add people": the people this person knows, other than the one on the call, to ring into it.
   const [adding, setAdding] = useState(false);
   const swap = swapped && pictured && selfVideoOn;
+  const swapVideoEl = useRef<HTMLVideoElement | null>(null);
   // The speaker key of the phone apps: at the ear for a voice call, on the loudspeaker once there's video.
   const speaker = useCallSpeaker(live && call.phase !== "incoming", onThisCall && (call.cameraOn || remoteVideoOn));
   // Video effects: the wand chip while the camera is on, which opens the effects tray over the call.
@@ -1258,7 +1279,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   // chats come in under it.
   const minimise = () => {
     foldIntoBar(stage.current, reduceMotion);
-    router.push("/chats");
+    router.replace("/chats");
   };
   // Opens this person's chat while the call goes on: the call bar stays at the top until the call ends. The call folds away
   // into the bar, uncovering the chat.
@@ -1272,7 +1293,10 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     const r = knownChat ? { ok: true as const, chatId: knownChat } : await openDirect(id);
     if (!r.ok) return toast(errorText(r));
     foldIntoBar(stage.current, reduceMotion);
-    router.push(`/chats/${r.chatId}`);
+    // Back to the chat when the call was opened from it, or the chat in the call screen's place: never pushed on top of the
+    // call, so the chat's back arrow doesn't open the call screen again.
+    if (screenBefore() === `/chats/${r.chatId}`) router.back();
+    else router.replace(`/chats/${r.chatId}`);
   };
   // After nobody answered: opens the chat already recording a message for them, as WhatsApp offers: a voice message after
   // a voice call, a video message (the round kind) after a video call.
@@ -1283,6 +1307,16 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     router.replace(`/chats/${r.chatId}?record=${kind}`);
   };
   const recordKind = (onThisCall ? call.media : media) === "video" ? "video" : "voice";
+  // The caller hears the other phone ring (once their Parley is ringing), until it's answered, declined or given up.
+  const ringingThem = onThisCall && call.phase === "outgoing" && !!call.callId && call.screening !== "screen" && !call.calleeBusy;
+  useEffect(() => {
+    if (!ringingThem) return;
+    return startRing("outgoing");
+  }, [ringingThem]);
+  // The top chips turn dark over a light picture (call-tone.ts): whichever picture fills the stage.
+  const swapMirror = !call.sharing && call.facing === "user";
+  const fullVideo = useCallback(() => (swap ? swapVideoEl.current : remoteVideoEl.current), [swap]);
+  const topTone = useTopTone((pictured || swap) && !ended && chrome, stage, fullVideo, swap ? !call.sharing : !call.remoteScreen && remoteFit === "cover", swap && swapMirror);
 
   if (!person) {
     return (
@@ -1356,13 +1390,13 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       <AnimatePresence>
         {swap && (
           <motion.div key="swap" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="absolute inset-0">
-            <StreamView stream={ownPicture} muted fit={call.sharing ? "contain" : "cover"} mirror={ownMirror} className="size-full bg-transparent" />
+            <StreamView stream={ownPicture} muted elementRef={(el) => (swapVideoEl.current = el)} fit={call.sharing ? "contain" : "cover"} mirror={ownMirror} className="size-full bg-transparent" />
           </motion.div>
         )}
       </AnimatePresence>
       {pictured && (
         <>
-          <div className={cn("pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent transition-opacity duration-300", !chrome && "opacity-0")} aria-hidden />
+          <div className={cn("pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent transition-opacity duration-300", (!chrome || (topTone.start && topTone.end)) && "opacity-0")} aria-hidden />
           <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent transition-opacity duration-300", !chrome && "opacity-0")} aria-hidden />
         </>
       )}
@@ -1405,6 +1439,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         <CallHeader
           hidden={!chrome && pictured}
           overVideo={pictured || swap}
+          tone={topTone}
           large={!pictured && !swap}
           start={
             live ? (

@@ -7,12 +7,13 @@
 import { usePathname } from "next/navigation";
 import { AnimatePresence, useAnimationControls } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import {
   BadgeAlert,
   Ban,
   Check,
   ChevronRight,
+  Delete,
   FileText,
   Flag,
   HeartCrack,
@@ -38,6 +39,7 @@ import { Avatar, Button, CharCount, Kbd, RadioMark, SectionLabel, Sheet, Spinner
 import { useI18n } from "./i18n";
 import type { Key, Lang, Translate, Vars } from "@/lib/i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
+import { haptic } from "@/lib/haptics";
 
 // ----- Mute -----
 
@@ -127,7 +129,9 @@ interface PinStep {
 // invisible, so typing, pasting and the phone's number pad all work, and screen readers hear a normal password
 // field. Each digit shows for a moment as it is typed, then turns into a dot, as a phone's passcode does. A step
 // that repeats a PIN (`reveal` off) shows only dots.
-function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal }: { value: string; onChange: (v: string) => void; label: string; disabled?: boolean; autoFocus?: boolean; shake: number; reveal: boolean }) {
+// `keypad`: the digits are typed on keys drawn under the slots, as a phone's passcode screen does, instead of the system
+// keyboard (which, put up by itself as the app opened, slid the screen about). The hidden field is then left alone.
+function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, keypad = false }: { value: string; onChange: (v: string) => void; label: string; disabled?: boolean; autoFocus?: boolean; shake: number; reveal: boolean; keypad?: boolean }) {
   const controls = useAnimationControls();
   const ref = useRef<HTMLInputElement>(null);
   const [peek, setPeek] = useState<number | null>(null);
@@ -137,8 +141,8 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal }
     if (shake) void controls.start({ x: [0, -10, 9, -7, 5, -2, 0], transition: { duration: 0.42 } });
   }, [shake, controls]);
   useEffect(() => {
-    if (autoFocus && !disabled) ref.current?.focus({ preventScroll: true });
-  }, [autoFocus, disabled, label]);
+    if (autoFocus && !disabled && !keypad) ref.current?.focus({ preventScroll: true });
+  }, [autoFocus, disabled, label, keypad]);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const change = (raw: string) => {
@@ -152,12 +156,12 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal }
     onChange(next);
   };
 
-  return (
+  const slots = (
     <motion.div animate={controls} className="relative mx-auto flex w-fit items-center gap-2" dir="ltr">
       {Array.from({ length: 6 }, (_, i) => {
         const filled = i < value.length;
         const shown = filled && peek === i;
-        const next = focused && !disabled && i === value.length;
+        const next = (focused || keypad) && !disabled && i === value.length;
         return (
           <span
             key={i}
@@ -183,7 +187,6 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal }
       <input
         ref={ref}
         type="password"
-        inputMode="numeric"
         autoComplete="off"
         pattern="[0-9]*"
         maxLength={6}
@@ -193,9 +196,78 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal }
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         aria-label={label}
-        className="absolute inset-0 size-full cursor-text opacity-0"
+        tabIndex={keypad ? -1 : undefined}
+        inputMode={keypad ? "none" : "numeric"}
+        className={cn("absolute inset-0 size-full cursor-text opacity-0", keypad && "pointer-events-none")}
       />
     </motion.div>
+  );
+  if (!keypad) return slots;
+  return (
+    <>
+      {slots}
+      <PinPad
+        disabled={disabled}
+        canDelete={value.length > 0}
+        onDigit={(d) => {
+          if (value.length >= 6) return;
+          haptic("light");
+          change(value + d);
+        }}
+        onDelete={() => {
+          haptic("light");
+          change(value.slice(0, -1));
+        }}
+      />
+    </>
+  );
+}
+
+// The keys of a passcode screen: round, the digits large and light, Delete in the corner once there is something to take back.
+// Each answers as the finger lands, as a phone's keypad does, not on its lift.
+function PinPad({ onDigit, onDelete, disabled, canDelete }: { onDigit: (d: string) => void; onDelete: () => void; disabled?: boolean; canDelete: boolean }) {
+  const { t } = useI18n();
+  const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "del"];
+  const press = (run: () => void) => ({
+    onPointerDown: (e: ReactPointerEvent<HTMLButtonElement>) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      run();
+    },
+    // The keyboard (Enter or Space on a focused key) and assistive technology still click.
+    onClick: (e: ReactMouseEvent<HTMLButtonElement>) => {
+      if (e.detail === 0) run();
+    },
+  });
+  return (
+    <div className="mx-auto mt-1 grid w-fit grid-cols-3 gap-x-[clamp(16px,6vw,26px)] gap-y-3" dir="ltr" data-pin-pad>
+      {keys.map((k, i) =>
+        k === "" ? (
+          <span key={i} aria-hidden />
+        ) : k === "del" ? (
+          <button
+            key={k}
+            type="button"
+            aria-label={t("common.delete")}
+            disabled={disabled || !canDelete}
+            {...press(onDelete)}
+            className="grid size-[clamp(64px,19vw,74px)] place-items-center rounded-full text-foreground/75 transition-[opacity,transform,background-color] duration-150 active:scale-[0.92] active:bg-foreground/[0.08] disabled:pointer-events-none disabled:opacity-0"
+          >
+            <Delete size={26} strokeWidth={1.7} className="-translate-x-px" aria-hidden />
+          </button>
+        ) : (
+          <button
+            key={k}
+            type="button"
+            disabled={disabled}
+            {...press(() => onDigit(k))}
+            className="grid size-[clamp(64px,19vw,74px)] place-items-center rounded-full bg-foreground/[0.07] text-[30px] leading-none font-light tabular-nums transition-[transform,background-color] duration-100 active:scale-[0.92] active:bg-foreground/[0.18] disabled:opacity-40"
+          >
+            {k}
+          </button>
+        ),
+      )}
+    </div>
   );
 }
 
@@ -207,12 +279,15 @@ export function PinFlow({
   onSubmit,
   onDone,
   autoFocus = true,
+  keypad = false,
 }: {
   steps: PinStep[];
   submitLabel: string;
   onSubmit: (values: Record<string, string>) => Promise<PinResult>;
   onDone: () => void;
   autoFocus?: boolean;
+  // Keys on the screen instead of the system keyboard (the app lock on a phone).
+  keypad?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [values, setValues] = useState<Record<string, string>>({});
@@ -261,9 +336,12 @@ export function PinFlow({
   const seconds = waiting && now !== null ? Math.ceil((retryAt - now) / 1000) : 0;
   return (
     <form onSubmit={next} className="flex flex-col items-center gap-4 text-center">
-      <span className="metal grid size-14 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
-        {step.confirms ? <ShieldCheck size={22} strokeWidth={1.8} /> : <Lock size={22} strokeWidth={1.8} />}
-      </span>
+      {/* The lock screen (keypad) has its own mark over its title already. */}
+      {!keypad && (
+        <span className="metal grid size-14 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
+          {step.confirms ? <ShieldCheck size={22} strokeWidth={1.8} /> : <Lock size={22} strokeWidth={1.8} />}
+        </span>
+      )}
       {/* Where the steps are: the one being typed is a short bar, the others are dots. The bar slides from one to the next. */}
       {steps.length > 1 && (
         <span className="-mb-1 flex items-center gap-1.5" aria-hidden>
@@ -297,6 +375,7 @@ export function PinFlow({
             autoFocus={autoFocus}
             shake={shake}
             reveal={!step.confirms}
+            keypad={keypad}
           />
         </motion.div>
       </AnimatePresence>

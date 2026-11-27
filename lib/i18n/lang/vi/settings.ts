@@ -810,7 +810,7 @@ export const vi: Translation<typeof en> = {
   "home.familyWaiting": "Đang chờ {name} xác nhận",
   "family.alertTitle": "Gia đình",
   "family.intro.title": "Giám sát gia đình",
-  "family.intro.text": "Phụ huynh hoặc người giám hộ có thể chọn ai được liên lạc với thiếu niên trên Parley. Tin nhắn vẫn được mã hóa đầu cuối: không ai trong gia đình đọc được, và Parley cũng vậy.",
+  "family.intro.text": "Phụ huynh hoặc người giám hộ có thể chọn ai được liên lạc với thiếu niên trên Parley.",
   "family.start.group": "Bắt đầu",
   "family.start.supervise": "Giám sát tài khoản của thiếu niên",
   "family.start.join": "Tham gia một gia đình",

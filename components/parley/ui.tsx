@@ -1456,10 +1456,19 @@ function SheetPanel({
       }
       return el;
     };
+    // Anything that takes its own touches (touch-action: none: a crop frame, a trimmer's handles, a drawing surface) keeps
+    // them: a drag on it pulling the sheet too moved the thing under the finger, which shook back and forth.
+    const ownsTouches = (from: HTMLElement): boolean => {
+      for (let node: HTMLElement | null = from; node && node !== el; node = node.parentElement) {
+        if (getComputedStyle(node).touchAction === "none") return true;
+      }
+      return false;
+    };
     const onStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
-      if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable=true], [role=slider], [data-no-sheet-drag]")) return;
-      start = { y: e.touches[0].clientY, on: false, scroller: scrollerOf(e.target as HTMLElement) };
+      const target = e.target as HTMLElement;
+      if (target.closest("input, textarea, select, [contenteditable=true], [role=slider], [data-no-sheet-drag]") || ownsTouches(target)) return;
+      start = { y: e.touches[0].clientY, on: false, scroller: scrollerOf(target) };
       lastY = start.y;
       lastT = performance.now();
       speed = 0;
@@ -1796,6 +1805,19 @@ function ActionMenuView({
     items[to].focus();
   };
 
+  // The menu's real height, read as it opens and before it is painted: where it fits, and whether it opens up or down, are
+  // worked out from the menu as it is (a name on two lines, a note, a larger text size), not from a count of its rows.
+  const shapeKey = open && mounted ? `${desktop ? "d" : preview ? "c" : anchor ? "p" : "s"}|${items.map((i) => i.key).join(",")}|${note ?? ""}` : "";
+  const [real, setReal] = useState<{ key: string; h: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!shapeKey) return;
+    const listEl = listRef.current;
+    const box = listEl?.closest<HTMLElement>("[role=menu]");
+    if (!listEl || !box) return;
+    const h = box.offsetHeight - listEl.clientHeight + listEl.scrollHeight;
+    setReal((r) => (r && r.key === shapeKey && Math.abs(r.h - h) < 1 ? r : { key: shapeKey, h }));
+  }, [shapeKey]);
+
   if (!mounted) return null;
   // How it shows. A computer: a small menu at the point. A phone, as an iPhone does: from a button (a point to open at), a
   // pull-down card under it; from a held thing (a preview), the thing lifted with the card beneath it; with neither, a sheet.
@@ -1814,7 +1836,8 @@ function ActionMenuView({
   const list = items.filter((i) => !i.strip);
   // The note at the top takes about as many lines as its words fill at that width.
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
-  const tall = 12 + noteH + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
+  const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
+  const tall = real?.key === shapeKey ? real.h : guess;
   const up = !!at && at.y + tall > window.innerHeight - 12;
   // A menu hung under a control (its point just below the control's foot) that has to open upwards opens above the control,
   // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.

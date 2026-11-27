@@ -810,7 +810,7 @@ export const zu: Translation<typeof en> = {
   "home.familyWaiting": "Kulindwe ukuthi {name} aqinisekise",
   "family.alertTitle": "Umndeni",
   "family.intro.title": "Ukwengamela komndeni",
-  "family.intro.text": "Umzali noma umnakekeli angakhetha ukuthi ubani ofinyelela entsheni ku-Parley. Imilayezo ihlala ibethelwe ukusukela esandleni kuya esandleni: akekho emndenini ongayifunda, futhi ne-Parley ayikwazi.",
+  "family.intro.text": "Umzali noma umnakekeli angakhetha ukuthi ubani ofinyelela entsheni ku-Parley.",
   "family.start.group": "Qalisa",
   "family.start.supervise": "Yengamela i-akhawunti yentsha",
   "family.start.join": "Joyina umndeni",

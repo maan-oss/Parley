@@ -825,7 +825,7 @@ export const ca: Translation<typeof en> = {
   "home.familyWaiting": "Esperant que {name} ho confirmi",
   "family.alertTitle": "Família",
   "family.intro.title": "Supervisió familiar",
-  "family.intro.text": "Un pare, mare o tutor pot triar qui pot arribar a un adolescent a Parley. Els missatges continuen xifrats d’extrem a extrem: ningú de la família els pot llegir, ni tampoc Parley.",
+  "family.intro.text": "Un pare, mare o tutor pot triar qui pot arribar a un adolescent a Parley.",
   "family.start.group": "Primers passos",
   "family.start.supervise": "Supervisar el compte d’un adolescent",
   "family.start.join": "Unir-se a una família",

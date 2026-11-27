@@ -810,7 +810,7 @@ export const hi: Translation<typeof en> = {
   "home.familyWaiting": "{name} की पुष्टि का इंतज़ार",
   "family.alertTitle": "परिवार",
   "family.intro.title": "परिवार की देखरेख",
-  "family.intro.text": "माता-पिता या अभिभावक चुन सकते हैं कि Parley पर किशोर तक कौन पहुँच सकता है। मैसेज एंड-टू-एंड एन्क्रिप्टेड ही रहते हैं: परिवार में कोई उन्हें नहीं पढ़ सकता, और Parley भी नहीं।",
+  "family.intro.text": "माता-पिता या अभिभावक चुन सकते हैं कि Parley पर किशोर तक कौन पहुँच सकता है।",
   "family.start.group": "शुरू करें",
   "family.start.supervise": "किशोर के अकाउंट की देखरेख करें",
   "family.start.join": "परिवार से जुड़ें",

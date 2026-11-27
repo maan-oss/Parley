@@ -1,7 +1,7 @@
 "use client";
 
 // The app lock's screen and its settings. The PIN and its rules live in lib/app-lock.ts; this only shows them.
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "react";
 import { Fingerprint, KeyRound, ScanFace, ShieldCheck, Timer } from "lucide-react";
 import { FACE_TRIES, LOCK_AFTER, changeAppPin, checkAppPin, clearFaceFails, noteFace, readAppLock, setAppPin, setBiometricUnlock, setLockAfter, turnOffAppLock, turnOffAppLockChecked, dropFace, type AppLock, type LockAfter } from "@/lib/app-lock";
 import { biometricsAvailable, unlockWithBiometrics } from "@/lib/native/biometric";
@@ -11,10 +11,12 @@ import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { FaceGlyph } from "./face-glyph";
 import { FaceSetup } from "./face-setup";
-import { Button, Group, Reveal, Row, Switch } from "./ui";
+import { Button, FloatField, Group, Reveal, Row, Sheet, Spinner, Switch, useIsDesktop } from "./ui";
+import { checkMyPassword } from "@/app/actions";
+import { answered } from "@/lib/i18n/errors";
 import { PinFlow, PinSheet } from "./chat-sheets";
 import { useApp } from "./provider";
-import { useT } from "./i18n";
+import { useI18n, useT } from "./i18n";
 
 // The lock over the app while it is locked (app-lock-gate.tsx puts it there): the face, or the PIN. Once it opens, the cover
 // fades and grows a little as it goes, and the app is there underneath.
@@ -30,7 +32,9 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="app-lock-title"
-      className={cn("app-lock-cover fixed inset-0 z-[400] grid place-items-center overflow-y-auto bg-background px-6 py-10", leaving && "app-lock-leaving")}
+      // On a phone the PIN is typed on keys of its own (PinFlow's keypad), so no keyboard comes up as the app opens and
+      // nothing slides about; it sits a little below the top, the keys within a thumb's reach. On a computer, in the middle.
+      className={cn("app-lock-cover fixed inset-0 z-[400] grid justify-items-center overflow-y-auto bg-background px-6 pt-[max(8dvh,calc(env(safe-area-inset-top)+28px))] pb-[max(24px,env(safe-area-inset-bottom))] md:place-items-center md:py-10", leaving && "app-lock-leaving")}
     >
       {lock?.method === "face" ? <FaceLock lock={lock} onUnlock={open} /> : <PinLock onUnlock={open} />}
     </div>
@@ -39,6 +43,7 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
 
 function PinLock({ onUnlock }: { onUnlock: () => void }) {
   const t = useT();
+  const desktop = useIsDesktop();
   const [biometric, setBiometric] = useState(false);
   const reason = t("settings.appLock.biometricReason");
   const tryBiometric = async () => {
@@ -69,6 +74,8 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
           submitLabel={t("settings.appLock.unlock")}
           onSubmit={({ pin }) => checkAppPin(pin)}
           onDone={onUnlock}
+          keypad={!desktop}
+          autoFocus={desktop}
         />
         {biometric && (
           <Button variant="ghost" onClick={() => void tryBiometric()} className="mt-3 w-full">
@@ -97,6 +104,7 @@ type FacePhase = "start" | "scan" | "ok" | "fail" | "paused" | "camera" | "pin";
 // FACE_TRIES in a row, only the way in opens it (the device's lock, or the PIN).
 function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: () => void }) {
   const t = useT();
+  const desktop = useIsDesktop();
   const [phase, setPhase] = useState<FacePhase>(lock.faceFails >= FACE_TRIES ? "paused" : "start");
   const [shake, setShake] = useState(0);
   const [attempt, setAttempt] = useState(0);
@@ -240,6 +248,7 @@ function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: () => void }) {
             submitLabel={t("settings.appLock.unlock")}
             onSubmit={({ pin }) => checkAppPin(pin)}
             onDone={onUnlock}
+            keypad={!desktop}
           />
         </div>
       ) : (
@@ -274,7 +283,7 @@ export function AppLockSettings() {
   const t = useT();
   const { toast } = useApp();
   const [lock, setLock] = useState<AppLock | null>(null);
-  const [ask, setAsk] = useState<"set" | "change" | "off" | "toPin" | null>(null);
+  const [ask, setAsk] = useState<"set" | "change" | "off" | "toPin" | "password" | null>(null);
   const [face, setFace] = useState(false);
   const [canBiometric, setCanBiometric] = useState(false);
   // The lock lives in localStorage, which exists only after mount, so it is read here once.
@@ -297,8 +306,9 @@ export function AppLockSettings() {
   const turnOff = async () => {
     if (!lock) return;
     if (lock.hash) return setAsk("off");
-    // A face lock whose way in is the device's lock: the device's lock says it is them.
-    if (!(await askDeviceLock(lock.passkey, t("settings.appLock.biometricReason")))) return;
+    // A face lock whose way in is the device's lock: the device's lock says it is them. Where it can't be asked (or is
+    // turned away), their Parley password does, so the lock can always be turned off.
+    if (!(await askDeviceLock(lock.passkey, t("settings.appLock.biometricReason")))) return setAsk("password");
     turnOffAppLockChecked();
     forget();
     refresh();
@@ -412,6 +422,17 @@ export function AppLockSettings() {
         onSubmit={({ current, next }) => changeAppPin(current, next)}
         onDone={() => toast(t("settings.appLock.changed"))}
       />
+      <PasswordOffSheet
+        open={ask === "password"}
+        onClose={() => setAsk(null)}
+        onDone={() => {
+          setAsk(null);
+          turnOffAppLockChecked();
+          forget();
+          refresh();
+          toast(t("settings.appLock.off"));
+        }}
+      />
       <PinSheet
         open={ask === "off"}
         onClose={() => setAsk(null)}
@@ -479,5 +500,47 @@ export function AppLockSetup({ open, onClose, onDone }: { open: boolean; onClose
         }}
       />
     </>
+  );
+}
+
+// Turning off a face lock with the Parley password, for when the device's own lock can't be asked.
+function PasswordOffSheet({ open, onClose, onDone }: { open: boolean; onClose: () => void; onDone: () => void }) {
+  const t = useT();
+  const { errorText } = useI18n();
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setPassword("");
+      setError(null);
+    }
+  }
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!password || busy) return;
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => checkMyPassword(password));
+    setBusy(false);
+    if (!res.ok) return setError(res);
+    onDone();
+  };
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.appLock.turnOff")}>
+      <form onSubmit={submit} className="flex flex-col gap-4 px-5 pt-1 pb-6">
+        <FloatField id="app-lock-password" type="password" autoComplete="current-password" value={password} onChange={setPassword} label={t("settings.twoStep.yourPassword")} invalid={!!error} />
+        {error && (
+          <p role="alert" className="px-1 text-[13.5px] text-(--danger)">
+            {errorText(error)}
+          </p>
+        )}
+        <Button type="submit" disabled={!password || busy}>
+          {busy ? <Spinner size={16} /> : t("settings.appLock.turnOff")}
+        </Button>
+      </form>
+    </Sheet>
   );
 }

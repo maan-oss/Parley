@@ -21,6 +21,14 @@ import { useApp } from "./provider";
 import { spring } from "./ui";
 import { OwnSticker, PackStickerImage, stickerName } from "./sticker-art";
 
+// How long a tap on the section bar holds its highlight while the list scrolls there (see jump).
+function holdFor(hold: { current: number }, ms: number) {
+  hold.current = performance.now() + ms;
+}
+function held(hold: { current: number }): boolean {
+  return performance.now() < hold.current;
+}
+
 export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string };
 
 // An added pack's section is "added-<its id>".
@@ -98,19 +106,27 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
 
   useEffect(() => () => window.clearTimeout(press.current?.timer), []);
 
+  // A tap on the bar holds its highlight on the section picked until the scroll there has finished: the sections passed
+  // on the way (or the one the list stops at, when the last is too short to reach the top) never pull it back and forth.
+  // A finger or wheel on the list lets go of it.
+  const holdUntil = useRef(0);
   const jump = (s: Section) => {
     const list = listRef.current;
     const el = list?.querySelector<HTMLElement>(`[data-section="${s}"]`);
     if (!list || !el) return;
     setActive(s);
+    holdFor(holdUntil, 1200);
+    list.addEventListener("scrollend", () => (holdUntil.current = 0), { once: true });
     list.scrollTo({ top: offsetIn(list, el), behavior: "smooth" });
   };
+  const letGo = () => (holdUntil.current = 0);
 
   const onScroll = () => {
     const list = listRef.current;
     if (!list) return;
     // The list moving away from under an open menu closes it (a scroll that was still arriving as it opened doesn't).
     if (menu && Math.abs(list.scrollTop - menu.scrollTop) > 6) setMenu(null);
+    if (held(holdUntil)) return;
     let current = sections[0];
     for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
       if (offsetIn(list, el) <= list.scrollTop + 12) current = el.dataset.section as Section;
@@ -316,7 +332,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
 
       <div className="relative flex min-h-0 flex-1 flex-col">
       <SectionHeading state={floating} className="px-3 pt-2.5 pb-1.5" />
-      <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={floating.on ? FADE_TOP : undefined}>
+      <div ref={listRef} onScroll={onScroll} onWheel={letGo} onTouchStart={letGo} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={floating.on ? FADE_TOP : undefined}>
         {results ? (
           results.length ? (
             <div className={cn(grid, "pt-2")}>{results.map((s) => cellButton({ ref: s.id, pack: s, own: false }, `q-${s.id}`))}</div>

@@ -810,7 +810,7 @@ export const ja: Translation<typeof en> = {
   "home.familyWaiting": "{name}の確認待ち",
   "family.alertTitle": "ファミリー",
   "family.intro.title": "ファミリーによる見守り",
-  "family.intro.text": "保護者は、Parley で10代のお子さまに連絡できる相手を選べます。メッセージはエンドツーエンドで暗号化されたままで、家族の誰も、そして Parley も読むことはできません。",
+  "family.intro.text": "保護者は、Parley で10代のお子さまに連絡できる相手を選べます。",
   "family.start.group": "はじめる",
   "family.start.supervise": "10代のアカウントを見守る",
   "family.start.join": "ファミリーに参加",

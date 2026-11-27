@@ -3826,8 +3826,8 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
           </div>
           <div className="flex items-center gap-3 px-3 pt-1.5 pb-2.5">
             {point && (
-              <MapsAnchor at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-                {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+              <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+                {t("thread.location.openMaps")} <ExternalLink size={11} className="rtl:-scale-x-100" />
               </MapsAnchor>
             )}
             <span className="ms-auto"><Stamp m={m} mine={mine} /></span>
@@ -3851,7 +3851,7 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
               </MapArt>
             );
             return point ? (
-              <MapsAnchor at={point} label={t("thread.location.openGoogle")} className="block overflow-hidden">{map}</MapsAnchor>
+              <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} label={t("thread.location.openMaps")} className="block overflow-hidden">{map}</MapsAnchor>
             ) : (
               <div className="block overflow-hidden">{map}</div>
             );
@@ -3860,8 +3860,8 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
             <span className="min-w-0">
               <span dir="auto" className="block truncate text-start text-[14.5px] font-medium">{shownPlace(m.meta.place, named, t)}</span>
               {point && (
-                <MapsAnchor at={point} className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-                  {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+                <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} className="mt-0.5 inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+                  {t("thread.location.openMaps")} <ExternalLink size={11} className="rtl:-scale-x-100" />
                 </MapsAnchor>
               )}
             </span>
@@ -3937,8 +3937,8 @@ function LocationBubble({ m, state, mine, tail, header }: { m: Message; state: S
           {running && dest && <p suppressHydrationWarning className="mt-0.5 text-[12.5px] opacity-70">{t("thread.location.stopsAtOrUntil", { time: format.clock(live.until) })}</p>}
           <div className="mt-1.5 flex items-center gap-3">
             {point && (
-              <MapsAnchor at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
-                {t("thread.location.openGoogle")} <ExternalLink size={11} className="rtl:-scale-x-100" />
+              <MapsAnchor place={m.meta.place ?? (sender ? sender.name : null)} at={point} className="inline-flex items-center gap-1 text-[12.5px] opacity-75 hover:underline">
+                {t("thread.location.openMaps")} <ExternalLink size={11} className="rtl:-scale-x-100" />
               </MapsAnchor>
             )}
             <span className="ms-auto"><Stamp m={m} mine={mine} /></span>

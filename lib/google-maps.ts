@@ -157,6 +157,14 @@ export function placeNameFor(exact: LatLng, lang: string): Promise<string | null
 
 // Google's Maps link for a spot. Same on every device: it opens the app where there is one. With the spot's street address
 // (addressFor), Maps opens on that address by name; without it, on the coordinates.
+// On an Android phone the spot opens straight in its maps app (a geo: link), pinned and named with what's known of it (its
+// address, or the place it was sent as), rather than as bare coordinates in a browser tab.
+export function phoneMapsLink(at: LatLng, name?: string | null): string | null {
+  if (typeof navigator === "undefined" || !/Android/i.test(navigator.userAgent)) return null;
+  const label = name?.trim() ? `(${encodeURIComponent(name.trim())})` : "";
+  return `geo:${at.lat},${at.lng}?q=${at.lat},${at.lng}${label}`;
+}
+
 export function mapsLink(at: LatLng, address?: string | null): string {
   if (address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
   return `https://www.google.com/maps/search/?api=1&query=${at.lat},${at.lng}`;

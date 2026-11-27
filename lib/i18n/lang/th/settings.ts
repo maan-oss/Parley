@@ -810,7 +810,7 @@ export const th: Translation<typeof en> = {
   "home.familyWaiting": "รอ {name} ยืนยัน",
   "family.alertTitle": "ครอบครัว",
   "family.intro.title": "การกำกับดูแลของครอบครัว",
-  "family.intro.text": "ผู้ปกครองเลือกได้ว่าใครติดต่อวัยรุ่นบน Parley ได้ ข้อความยังคงเข้ารหัสแบบ end-to-end ไม่มีใครในครอบครัวอ่านได้ และ Parley ก็อ่านไม่ได้เช่นกัน",
+  "family.intro.text": "ผู้ปกครองเลือกได้ว่าใครติดต่อวัยรุ่นบน Parley ได้",
   "family.start.group": "เริ่มต้นใช้งาน",
   "family.start.supervise": "กำกับดูแลบัญชีของวัยรุ่น",
   "family.start.join": "เข้าร่วมครอบครัว",

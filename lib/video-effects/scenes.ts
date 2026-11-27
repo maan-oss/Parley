@@ -71,30 +71,26 @@ async function toJpeg(ctx: OffscreenCanvasRenderingContext2D | CanvasRenderingCo
   return new Promise((resolve, reject) => (canvas as HTMLCanvasElement).toBlob((b) => (b ? resolve(b) : reject(new Error("video effects: couldn't encode the picture"))), "image/jpeg", quality));
 }
 
-// Makes a background of the person's own photo from an image file: cropped from the middle to the call's 16:9 shape
-// (as a background covers the frame) and made at most 1280 by 720, as the rooms are, plus a small square for the
-// picker. Throws if the file isn't a picture the browser can read.
+// Makes a background of the person's own photo from an image file: the whole photo at up to 2048 on its long side (the
+// call covers its frame with it, cropping as it needs), plus a small square for the picker. Throws if the file isn't a
+// picture the browser can read.
 export async function preparePicture(file: Blob): Promise<{ picture: Blob; thumb: Blob }> {
   const source = await createImageBitmap(file, { imageOrientation: "from-image" });
   try {
-    const aspect = 16 / 9;
-    let cw = source.width;
-    let ch = Math.round(cw / aspect);
-    if (ch > source.height) {
-      ch = source.height;
-      cw = Math.round(ch * aspect);
-    }
-    const scale = Math.min(1, 1280 / cw);
-    const w = Math.max(16, Math.round(cw * scale));
-    const h = Math.max(9, Math.round(ch * scale));
+    // The whole photo, in its own shape, at up to 2048 on its long side: an upright phone's call crops a wide photo to
+    // its middle (and a computer's crops a tall one), so a photo cut to 16:9 and 1280 wide came out magnified and soft
+    // behind the person. Kept whole and sharp, the crop the call makes still has detail to show.
+    const scale = Math.min(1, 2048 / Math.max(source.width, source.height));
+    const w = Math.max(16, Math.round(source.width * scale));
+    const h = Math.max(16, Math.round(source.height * scale));
     const ctx = context2d(w, h);
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(source, (source.width - cw) / 2, (source.height - ch) / 2, cw, ch, 0, 0, w, h);
+    ctx.drawImage(source, 0, 0, source.width, source.height, 0, 0, w, h);
     const t = context2d(160, 160);
     t.imageSmoothingQuality = "high";
     const side = Math.min(source.width, source.height);
     t.drawImage(source, (source.width - side) / 2, (source.height - side) / 2, side, side, 0, 0, 160, 160);
-    return { picture: await toJpeg(ctx, 0.86), thumb: await toJpeg(t, 0.8) };
+    return { picture: await toJpeg(ctx, 0.9), thumb: await toJpeg(t, 0.8) };
   } finally {
     source.close();
   }

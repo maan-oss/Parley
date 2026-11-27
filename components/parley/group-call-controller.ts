@@ -749,7 +749,24 @@ export class GroupCallController {
 
   // Swaps the front and back cameras on a phone. The old camera stops first, since many phones can't run both at once; if
   // the other one won't start, the first comes back.
-  async flipCamera(): Promise<void> {
+  // One swap at a time (as in call-controller.ts): a tap while the cameras change over turns it once more after.
+  private flipping: Promise<void> | null = null;
+  private flipAgain = false;
+  flipCamera(): Promise<void> {
+    if (this.flipping) {
+      this.flipAgain = !this.flipAgain;
+      return this.flipping;
+    }
+    this.flipping = this.flipOnce().finally(() => {
+      this.flipping = null;
+      if (!this.flipAgain) return;
+      this.flipAgain = false;
+      void this.flipCamera();
+    });
+    return this.flipping;
+  }
+
+  private async flipOnce(): Promise<void> {
     const cam = this.view.localStream?.getVideoTracks()[0];
     if (!cam || this.view.sharing || this.view.phase !== "live") return;
     const was = this.view.facing;
@@ -766,6 +783,7 @@ export class GroupCallController {
     const track = await this.camera.wrap(opened);
     track.enabled = enabled;
     await this.putVideo(track);
+    if (track === cam) return this.set({ facing: now });
     const audio = this.view.localStream?.getAudioTracks() ?? [];
     this.set({ localStream: new MediaStream([...audio, track]), facing: now });
   }

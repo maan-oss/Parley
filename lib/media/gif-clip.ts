@@ -26,7 +26,19 @@ export interface CropFraction {
   h: number;
 }
 
-export async function makeGifClip(file: Blob, stretch: { start: number; end: number }, opts: { signal?: AbortSignal; onProgress?: (fraction: number) => void; crop?: CropFraction } = {}): Promise<MadeGif | null> {
+type GifOptions = { signal?: AbortSignal; onProgress?: (fraction: number) => void; crop?: CropFraction };
+
+// Made with the browser's video encoder where it can; where it can't (no WebCodecs, or it can't read this clip, as on
+// many phones' browsers with their own cameras' videos), the stretch is played through once, silently, and recorded off
+// a canvas instead (recordGifClip). That takes as long as the stretch lasts, at most six seconds, and always works where
+// the browser can play the video at all.
+export async function makeGifClip(file: Blob, stretch: { start: number; end: number }, opts: GifOptions = {}): Promise<MadeGif | null> {
+  const made = await encodeGifClip(file, stretch, opts);
+  if (made || opts.signal?.aborted) return made;
+  return recordGifClip(file, stretch, opts);
+}
+
+async function encodeGifClip(file: Blob, stretch: { start: number; end: number }, opts: GifOptions): Promise<MadeGif | null> {
   if (typeof VideoEncoder === "undefined" || typeof VideoDecoder === "undefined") return null;
   const input = new Input({ source: new BlobSource(file), formats: [MP4, QTFF, WEBM, MATROSKA] });
   try {
@@ -79,5 +91,144 @@ export async function makeGifClip(file: Blob, stretch: { start: number; end: num
     return null;
   } finally {
     input.dispose();
+  }
+}
+
+// The clip format this browser's recorder writes, MP4 first (it plays everywhere), else WebM.
+function recorderType(): string | null {
+  if (typeof MediaRecorder === "undefined") return null;
+  for (const type of ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"]) {
+    if (MediaRecorder.isTypeSupported(type)) return type;
+  }
+  return null;
+}
+
+function once(target: EventTarget, type: string, ms: number): Promise<boolean> {
+  return new Promise((done) => {
+    const timer = window.setTimeout(() => finish(false), ms);
+    const finish = (ok: boolean) => {
+      window.clearTimeout(timer);
+      target.removeEventListener(type, yes);
+      target.removeEventListener("error", no);
+      done(ok);
+    };
+    const yes = () => finish(true);
+    const no = () => finish(false);
+    target.addEventListener(type, yes);
+    target.addEventListener("error", no);
+  });
+}
+
+// The stretch played once in a hidden, muted video, each frame drawn (cropped and scaled) onto a canvas whose stream a
+// MediaRecorder writes. Null where the browser can't record a canvas, or can't play the clip.
+export async function recordGifClip(file: Blob, stretch: { start: number; end: number }, opts: GifOptions = {}): Promise<MadeGif | null> {
+  const type = recorderType();
+  if (!type || typeof document === "undefined") return null;
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.muted = true;
+  v.playsInline = true;
+  v.preload = "auto";
+  v.setAttribute("aria-hidden", "true");
+  // In the page but out of sight: some browsers only decode frames for a video that is in the document.
+  Object.assign(v.style, { position: "fixed", left: "0", top: "0", width: "2px", height: "2px", opacity: "0", pointerEvents: "none", zIndex: "-1" });
+  document.body.appendChild(v);
+  let stopDrawing = () => {};
+  try {
+    v.src = url;
+    if (v.readyState < 1 && !(await once(v, "loadedmetadata", 15000))) return null;
+    const fullW = v.videoWidth;
+    const fullH = v.videoHeight;
+    if (!fullW || !fullH) return null;
+    const c = opts.crop;
+    const sx = c ? Math.max(0, c.x * fullW) : 0;
+    const sy = c ? Math.max(0, c.y * fullH) : 0;
+    const sw = c ? Math.max(2, Math.min(fullW - sx, c.w * fullW)) : fullW;
+    const sh = c ? Math.max(2, Math.min(fullH - sy, c.h * fullH)) : fullH;
+    const scale = Math.min(1, GIF_SIDE / Math.max(sw, sh));
+    const width = Math.max(2, Math.round((sw * scale) / 2) * 2);
+    const height = Math.max(2, Math.round((sh * scale) / 2) * 2);
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext("2d");
+    if (!ctx || typeof canvas.captureStream !== "function") return null;
+    ctx.imageSmoothingQuality = "high";
+    const draw = () => ctx.drawImage(v, sx, sy, sw, sh, 0, 0, width, height);
+
+    const start = Math.max(0, stretch.start);
+    const end = Math.max(start + 0.1, Math.min(stretch.end, Number.isFinite(v.duration) ? v.duration : stretch.end));
+    v.currentTime = start;
+    if (!(await once(v, "seeked", 8000))) return null;
+    draw();
+
+    const stream = canvas.captureStream(GIF_FPS);
+    const bitrate = Math.round(width * height * BITS_PER_PIXEL_SECOND * 1.4);
+    const recorder = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: bitrate });
+    const parts: Blob[] = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data.size) parts.push(e.data);
+    };
+    const stopped = new Promise<void>((done) => (recorder.onstop = () => done()));
+    let ended = false;
+    const finish = () => {
+      if (ended) return;
+      ended = true;
+      stopDrawing();
+      v.pause();
+      if (recorder.state !== "inactive") recorder.stop();
+      stream.getTracks().forEach((t) => t.stop());
+    };
+    opts.signal?.addEventListener("abort", finish, { once: true });
+
+    // Each frame the video shows is drawn once; the recorder keeps the canvas's pace.
+    const step = () => {
+      if (ended) return;
+      if (v.currentTime >= end - 0.02 || v.ended) return finish();
+      draw();
+      opts.onProgress?.(Math.max(0, Math.min(1, (v.currentTime - start) / (end - start))));
+    };
+    if (typeof v.requestVideoFrameCallback === "function") {
+      let id = 0;
+      const onFrame = () => {
+        step();
+        if (!ended) id = v.requestVideoFrameCallback(onFrame);
+      };
+      id = v.requestVideoFrameCallback(onFrame);
+      stopDrawing = () => v.cancelVideoFrameCallback(id);
+    } else {
+      let id = 0;
+      const onFrame = () => {
+        step();
+        if (!ended) id = requestAnimationFrame(onFrame);
+      };
+      id = requestAnimationFrame(onFrame);
+      stopDrawing = () => cancelAnimationFrame(id);
+    }
+    // Ends on time even if the video stalls: never longer than the stretch and a few seconds more.
+    const giveUp = window.setTimeout(finish, (end - start) * 1000 + 8000);
+    v.addEventListener("ended", finish, { once: true });
+    recorder.start(250);
+    try {
+      await v.play();
+    } catch {
+      finish();
+      window.clearTimeout(giveUp);
+      return null;
+    }
+    await stopped;
+    window.clearTimeout(giveUp);
+    if (opts.signal?.aborted || !parts.length) return null;
+    opts.onProgress?.(1);
+    const blob = new Blob(parts, { type: type.split(";")[0] });
+    return { blob, width, height, duration: end - start };
+  } catch {
+    return null;
+  } finally {
+    stopDrawing();
+    v.removeAttribute("src");
+    v.load();
+    v.remove();
+    URL.revokeObjectURL(url);
   }
 }

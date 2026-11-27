@@ -17,6 +17,14 @@ import type { Key } from "@/lib/i18n";
 import type { GifSend } from "./gif-panel";
 import { spaced } from "@/lib/account-space";
 
+// How long a tap on the section bar holds its highlight while the list scrolls there (see jump).
+function holdFor(hold: { current: number }, ms: number) {
+  hold.current = performance.now() + ms;
+}
+function held(hold: { current: number }): boolean {
+  return performance.now() < hold.current;
+}
+
 // The emoji, GIF and sticker panel (the composer, reactions, status). Kept apart from the other pickers, so a screen that
 // only needs a sheet or a contact list doesn't load the emoji, the sticker packs and GIF search. The GIF tab's own code
 // loads the first time it opens (gif-panel.tsx).
@@ -309,9 +317,16 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     if (!list || !el) return;
     rememberCategory(c);
     setActive(c);
+    // The highlight stays on the one picked until the jump's scroll has landed, even where the list can't bring a short
+    // last section to the top (it would read the section above as current and slide back to it). A finger or wheel on
+    // the list lets go of it.
+    holdFor(holdUntil, 600);
+    list.addEventListener("scrollend", () => window.setTimeout(() => (holdUntil.current = 0), 60), { once: true });
     // Jump at once: a smooth scroll through a long grid of emoji reads as lag, and the highlight still glides over.
     list.scrollTo({ top: offsetIn(list, el), behavior: "auto" });
   };
+  const holdUntil = useRef(0);
+  const letGo = () => (holdUntil.current = 0);
   // Scroll events arrive far faster than the highlight needs them, so the check runs at most once a frame.
   const scrollFrame = useRef(0);
   const onScroll = () => {
@@ -319,7 +334,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     scrollFrame.current = requestAnimationFrame(() => {
       scrollFrame.current = 0;
       const list = listRef.current;
-      if (!list) return;
+      if (!list || held(holdUntil)) return;
       let current = sections[0];
       for (const el of list.querySelectorAll<HTMLElement>("[data-section]")) {
         if (offsetIn(list, el) <= list.scrollTop + 12) current = el.dataset.section as EmojiCategory | "recent";
@@ -458,7 +473,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       )}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <SectionHeading state={heading} className="px-3 pt-2 pb-1" />
-        <div ref={listRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={heading.on ? FADE_TOP : undefined}>
+        <div ref={listRef} onScroll={onScroll} onWheel={letGo} onTouchStart={letGo} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={heading.on ? FADE_TOP : undefined}>
           {grid}
         </div>
       </div>

@@ -10,7 +10,7 @@ import type { Chat, Message, State } from "@/lib/types";
 import { useApp, usePrefs } from "./provider";
 import { Button, Sheet, Spinner } from "./ui";
 import { useI18n } from "./i18n";
-import { deviceEngine, translateOnDevice } from "./translate-device";
+import { deviceEngine, deviceTranslates, translateOnDevice } from "./translate-device";
 
 // Translating messages for one reader, in this order:
 // 1. On this device (translate-device.ts): ML Kit in the Android app, the browser's own translator on a computer. The
@@ -153,6 +153,43 @@ function serverOffers(): Promise<boolean> {
     return true;
   });
   return offered;
+}
+
+// Whether anything can translate here: this device (ML Kit in the Android app, the browser's own translator on a computer)
+// or Parley's server. Where neither can (a phone's browser, with the server's translation off), nothing offers to
+// translate, rather than offering and then saying it can't. `device`: only this device counts (a draft is translated
+// before it is sent, so it never goes to the server).
+let serverCan: boolean | null = null;
+let deviceCan: boolean | null = null;
+let asked = false;
+const canListeners = new Set<() => void>();
+function watchCan(listener: () => void) {
+  canListeners.add(listener);
+  if (!asked) {
+    asked = true;
+    const told = () => {
+      for (const l of canListeners) l();
+    };
+    void deviceTranslates()
+      .catch(() => false)
+      .then((yes) => {
+        deviceCan = yes;
+        told();
+      });
+    void serverOffers().then((yes) => {
+      serverCan = yes;
+      told();
+    });
+  }
+  return () => canListeners.delete(listener);
+}
+export function useTranslates(device = false): boolean {
+  return useSyncExternalStore(
+    watchCan,
+    // Until the device has answered, an engine it has counts.
+    () => (deviceCan ?? !!deviceEngine()) || (!device && serverCan === true),
+    () => false,
+  );
 }
 
 async function viaServer(ask: TranslationAsk, deviceTried: boolean): Promise<void> {

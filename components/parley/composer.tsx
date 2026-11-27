@@ -35,6 +35,7 @@ import { useEventReminder } from "./reminders";
 import { REPEAT_KEY, ScheduleMessageSheet } from "./schedule";
 import type { Repeat } from "@/lib/repeat";
 import { DraftTranslateSheet } from "./draft-translate";
+import { useTranslates } from "./translation";
 import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
@@ -461,13 +462,20 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     }
   }
 
+  // Only a change made while the chat is open moves focus: a chat opened (or the app started) with a reply or an edit
+  // already in its draft doesn't put the keyboard up by itself.
+  const settled = useRef(false);
   useEffect(() => {
-    if (editing) requestAnimationFrame(() => taRef.current?.focus());
+    const id = requestAnimationFrame(() => (settled.current = true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+  useEffect(() => {
+    if (editing && settled.current) requestAnimationFrame(() => taRef.current?.focus());
   }, [editing]);
 
   // Choosing Reply puts you straight into the message box, as editing does.
   useEffect(() => {
-    if (replyTo) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
+    if (replyTo && settled.current) requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
   }, [replyTo]);
 
   // The box grows with the words, up to about seven lines, then scrolls. Browsers that size a box to its words themselves
@@ -1534,6 +1542,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   };
 
   const disabled = chat.exited;
+  // The words in the box are translated on this device only, so the key shows only where this device can.
+  const draftTranslates = useTranslates(true);
 
   if (disabled) {
     return (
@@ -2095,7 +2105,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
             {/* Translates the words in the box before they go (draft-translate.tsx). Only while there are words to send. */}
             <AnimatePresence initial={false} mode="popLayout">
-              {hasWords && !editing && !reviewing && !lockedRec && !noteLocked && (
+              {hasWords && draftTranslates && !editing && !reviewing && !lockedRec && !noteLocked && (
                 <motion.button
                   key="translate"
                   type="button"

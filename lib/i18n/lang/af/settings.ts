@@ -810,7 +810,7 @@ export const af: Translation<typeof en> = {
   "home.familyWaiting": "Wag vir {name} om te bevestig",
   "family.alertTitle": "Gesin",
   "family.intro.title": "Gesinstoesig",
-  "family.intro.text": "’n Ouer of versorger kan kies wie ’n tiener op Parley kan bereik. Boodskappe bly end-tot-end geënkripteer: niemand in die gesin kan dit lees nie, en Parley ook nie.",
+  "family.intro.text": "’n Ouer of versorger kan kies wie ’n tiener op Parley kan bereik.",
   "family.start.group": "Begin",
   "family.start.supervise": "Hou toesig oor ’n tiener se rekening",
   "family.start.join": "Sluit by ’n gesin aan",

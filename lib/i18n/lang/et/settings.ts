@@ -810,7 +810,7 @@ export const et: Translation<typeof en> = {
   "home.familyWaiting": "Ootame kasutaja {name} kinnitust",
   "family.alertTitle": "Pere",
   "family.intro.title": "Pere järelevalve",
-  "family.intro.text": "Vanem või hooldaja saab valida, kes noorega Parleys ühendust saab võtta. Sõnumid jäävad otsast-lõpuni krüptituks: keegi peres ei saa neid lugeda, ega ka Parley.",
+  "family.intro.text": "Vanem või hooldaja saab valida, kes noorega Parleys ühendust saab võtta.",
   "family.start.group": "Alustamine",
   "family.start.supervise": "Tehke noore konto üle järelevalvet",
   "family.start.join": "Liitu perega",
