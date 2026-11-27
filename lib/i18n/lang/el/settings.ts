@@ -1084,4 +1084,13 @@ export const el: Translation<typeof en> = {
   "security.on": "Ενεργό",
   "security.off": "Ανενεργό",
   "import.drop": "Αφήστε εδώ μια εξαγωγή συνομιλίας",
+  "install.get": "Λήψη της εφαρμογής",
+  "install.titleComputer": "Εγκατάσταση του Parley σε αυτόν τον υπολογιστή",
+  "install.titlePhone": "Προσθήκη του Parley στην οθόνη Αφετηρίας",
+  "install.titleMac": "Προσθήκη του Parley στο Dock",
+  "install.body": "Ανοίγει σαν εφαρμογή, κατευθείαν στις συνομιλίες σας.",
+  "install.action": "Εγκατάσταση",
+  "install.stepsPhone": "Πατήστε Κοινοποίηση και μετά Προσθήκη στην οθόνη Αφετηρίας.",
+  "install.stepsMac": "Στη γραμμή μενού επιλέξτε Αρχείο και μετά Προσθήκη στο Dock.",
+  "install.done": "Το Parley εγκαταστάθηκε",
 };

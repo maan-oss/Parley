@@ -1084,4 +1084,13 @@ export const ta: Translation<typeof en> = {
   "security.on": "இயக்கு",
   "security.off": "நிறுத்து",
   "import.drop": "அரட்டை ஏற்றுமதியை இங்கே விடுங்கள்",
+  "install.get": "ஆப்ஸைப் பெறுக",
+  "install.titleComputer": "இந்தக் கணினியில் Parley-ஐ நிறுவுக",
+  "install.titlePhone": "Parley-ஐ முகப்புத் திரையில் சேர்க்கவும்",
+  "install.titleMac": "Parley-ஐ Dock-இல் சேர்க்கவும்",
+  "install.body": "ஆப்ஸ் போலத் திறக்கும், நேராக உங்கள் அரட்டைகளுக்கு.",
+  "install.action": "நிறுவு",
+  "install.stepsPhone": "பகிர் என்பதைத் தட்டி, பிறகு முகப்புத் திரையில் சேர் என்பதைத் தட்டவும்.",
+  "install.stepsMac": "மெனு பட்டியில் கோப்பு, பிறகு Dock-இல் சேர் என்பதைத் தேர்ந்தெடுக்கவும்.",
+  "install.done": "Parley நிறுவப்பட்டது",
 };

@@ -1084,4 +1084,13 @@ export const vi: Translation<typeof en> = {
   "security.on": "Bật",
   "security.off": "Tắt",
   "import.drop": "Thả tệp xuất cuộc trò chuyện vào đây",
+  "install.get": "Tải ứng dụng",
+  "install.titleComputer": "Cài đặt Parley trên máy tính này",
+  "install.titlePhone": "Thêm Parley vào Màn hình chính",
+  "install.titleMac": "Thêm Parley vào Dock",
+  "install.body": "Mở như một ứng dụng, vào thẳng các cuộc trò chuyện.",
+  "install.action": "Cài đặt",
+  "install.stepsPhone": "Chạm vào Chia sẻ, rồi Thêm vào MH chính.",
+  "install.stepsMac": "Trên thanh menu, chọn Tệp, rồi Thêm vào Dock.",
+  "install.done": "Đã cài đặt Parley",
 };

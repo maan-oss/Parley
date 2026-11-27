@@ -1084,4 +1084,13 @@ export const ms: Translation<typeof en> = {
   "security.on": "Hidup",
   "security.off": "Mati",
   "import.drop": "Lepaskan eksport sembang di sini",
+  "install.get": "Dapatkan aplikasi",
+  "install.titleComputer": "Pasang Parley pada komputer ini",
+  "install.titlePhone": "Tambah Parley pada Skrin Utama",
+  "install.titleMac": "Tambah Parley pada Dock",
+  "install.body": "Dibuka seperti aplikasi, terus ke sembang anda.",
+  "install.action": "Pasang",
+  "install.stepsPhone": "Ketik Kongsi, kemudian Tambah ke Skrin Utama.",
+  "install.stepsMac": "Dalam bar menu, pilih Fail, kemudian Tambah ke Dock.",
+  "install.done": "Parley telah dipasang",
 };

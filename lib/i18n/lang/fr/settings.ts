@@ -1097,4 +1097,13 @@ export const fr: Translation<typeof en> = {
   "security.on": "Activé",
   "security.off": "Désactivé",
   "import.drop": "Déposez ici un export de discussion",
+  "install.get": "Obtenir l'app",
+  "install.titleComputer": "Installer Parley sur cet ordinateur",
+  "install.titlePhone": "Ajouter Parley à l'écran d'accueil",
+  "install.titleMac": "Ajouter Parley au Dock",
+  "install.body": "S'ouvre comme une app, directement sur vos discussions.",
+  "install.action": "Installer",
+  "install.stepsPhone": "Touchez Partager, puis Sur l'écran d'accueil.",
+  "install.stepsMac": "Dans la barre des menus, choisissez Fichier, puis Ajouter au Dock.",
+  "install.done": "Parley est installé",
 };

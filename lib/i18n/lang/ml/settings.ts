@@ -1084,4 +1084,13 @@ export const ml: Translation<typeof en> = {
   "security.on": "ഓൺ",
   "security.off": "ഓഫ്",
   "import.drop": "ചാറ്റ് എക്സ്പോർട്ട് ഇവിടെ ഇടുക",
+  "install.get": "ആപ്പ് നേടുക",
+  "install.titleComputer": "ഈ കമ്പ്യൂട്ടറിൽ Parley ഇൻസ്റ്റാൾ ചെയ്യുക",
+  "install.titlePhone": "Parley ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക",
+  "install.titleMac": "Parley Dock-ലേക്ക് ചേർക്കുക",
+  "install.body": "ആപ്പ് പോലെ തുറക്കും, നേരെ നിങ്ങളുടെ ചാറ്റുകളിലേക്ക്.",
+  "install.action": "ഇൻസ്റ്റാൾ ചെയ്യുക",
+  "install.stepsPhone": "പങ്കിടുക ടാപ്പ് ചെയ്യുക, തുടർന്ന് ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക.",
+  "install.stepsMac": "മെനു ബാറിൽ ഫയൽ തിരഞ്ഞെടുക്കുക, തുടർന്ന് Dock-ലേക്ക് ചേർക്കുക.",
+  "install.done": "Parley ഇൻസ്റ്റാൾ ചെയ്തു",
 };

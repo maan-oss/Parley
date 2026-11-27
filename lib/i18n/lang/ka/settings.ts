@@ -1091,4 +1091,13 @@ export const ka: Translation<typeof en> = {
   "security.on": "ჩართული",
   "security.off": "გამორთული",
   "import.drop": "ჩამოაგდეთ ჩატის ექსპორტი აქ",
+  "install.get": "აპის მიღება",
+  "install.titleComputer": "Parley-ის დაინსტალირება ამ კომპიუტერზე",
+  "install.titlePhone": "Parley-ის დამატება მთავარ ეკრანზე",
+  "install.titleMac": "Parley-ის დამატება Dock-ში",
+  "install.body": "იხსნება როგორც აპი, პირდაპირ თქვენს ჩატებში.",
+  "install.action": "დაინსტალირება",
+  "install.stepsPhone": "შეეხეთ „გაზიარებას“, შემდეგ „მთავარ ეკრანზე დამატებას“.",
+  "install.stepsMac": "მენიუს ზოლში აირჩიეთ „ფაილი“, შემდეგ „Dock-ში დამატება“.",
+  "install.done": "Parley დაინსტალირდა",
 };

@@ -1084,4 +1084,13 @@ export const et: Translation<typeof en> = {
   "security.on": "Sees",
   "security.off": "Väljas",
   "import.drop": "Lohista vestluse eksport siia",
+  "install.get": "Hangi rakendus",
+  "install.titleComputer": "Installi Parley sellesse arvutisse",
+  "install.titlePhone": "Lisa Parley avakuvale",
+  "install.titleMac": "Lisa Parley Docki",
+  "install.body": "Avaneb nagu rakendus, otse sinu vestlustesse.",
+  "install.action": "Installi",
+  "install.stepsPhone": "Puuduta Jaga, siis Lisa avakuvale.",
+  "install.stepsMac": "Vali menüüribalt Fail, siis Lisa Docki.",
+  "install.done": "Parley on installitud",
 };

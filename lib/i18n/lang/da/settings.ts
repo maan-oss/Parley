@@ -1084,4 +1084,13 @@ export const da: Translation<typeof en> = {
   "security.on": "Til",
   "security.off": "Fra",
   "import.drop": "Slip en chateksport her",
+  "install.get": "Hent appen",
+  "install.titleComputer": "Installer Parley på denne computer",
+  "install.titlePhone": "Føj Parley til din hjemmeskærm",
+  "install.titleMac": "Føj Parley til din Dock",
+  "install.body": "Åbner som en app, direkte til dine chats.",
+  "install.action": "Installer",
+  "install.stepsPhone": "Tryk på Del, og derefter Føj til hjemmeskærm.",
+  "install.stepsMac": "Vælg Arkiv i menulinjen og derefter Føj til Dock.",
+  "install.done": "Parley er installeret",
 };

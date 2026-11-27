@@ -1084,4 +1084,13 @@ export const sq: Translation<typeof en> = {
   "security.on": "Aktiv",
   "security.off": "Joaktiv",
   "import.drop": "Lësho këtu një eksport bisede",
+  "install.get": "Merr aplikacionin",
+  "install.titleComputer": "Instalo Parley në këtë kompjuter",
+  "install.titlePhone": "Shto Parley në ekranin bazë",
+  "install.titleMac": "Shto Parley në Dock",
+  "install.body": "Hapet si aplikacion, drejt e te bisedat e tua.",
+  "install.action": "Instalo",
+  "install.stepsPhone": "Trokit Ndaj, pastaj Shto në ekranin bazë.",
+  "install.stepsMac": "Në shiritin e menysë, zgjidh Skedar, pastaj Shto në Dock.",
+  "install.done": "Parley u instalua",
 };

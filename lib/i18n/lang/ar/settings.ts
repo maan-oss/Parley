@@ -1154,4 +1154,13 @@ export const ar: Translation<typeof en> = {
   "security.on": "تشغيل",
   "security.off": "إيقاف",
   "import.drop": "أفلت ملف تصدير الدردشة هنا",
+  "install.get": "احصل على التطبيق",
+  "install.titleComputer": "ثبّت Parley على هذا الكمبيوتر",
+  "install.titlePhone": "أضف Parley إلى الشاشة الرئيسية",
+  "install.titleMac": "أضف Parley إلى Dock",
+  "install.body": "يفتح كتطبيق، مباشرة إلى محادثاتك.",
+  "install.action": "تثبيت",
+  "install.stepsPhone": "اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية.",
+  "install.stepsMac": "من شريط القوائم، اختر ملف، ثم إضافة إلى Dock.",
+  "install.done": "تم تثبيت Parley",
 };

@@ -1084,4 +1084,13 @@ export const zhTW: Translation<typeof en> = {
   "security.on": "開啟",
   "security.off": "關閉",
   "import.drop": "將聊天匯出檔案拖曳到這裡",
+  "install.get": "取得 App",
+  "install.titleComputer": "在這台電腦上安裝 Parley",
+  "install.titlePhone": "將 Parley 加入主畫面",
+  "install.titleMac": "將 Parley 加入 Dock",
+  "install.body": "像 App 一樣開啟，直接進入聊天。",
+  "install.action": "安裝",
+  "install.stepsPhone": "點一下「分享」，再點「加入主畫面」。",
+  "install.stepsMac": "在選單列中選擇「檔案」，再選擇「加入 Dock」。",
+  "install.done": "已安裝 Parley",
 };

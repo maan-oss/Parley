@@ -1084,4 +1084,13 @@ export const zhCN: Translation<typeof en> = {
   "security.on": "开启",
   "security.off": "关闭",
   "import.drop": "将聊天导出文件拖到这里",
+  "install.get": "获取 App",
+  "install.titleComputer": "在这台电脑上安装 Parley",
+  "install.titlePhone": "将 Parley 添加到主屏幕",
+  "install.titleMac": "将 Parley 添加到程序坞",
+  "install.body": "像 App 一样打开，直接进入聊天。",
+  "install.action": "安装",
+  "install.stepsPhone": "轻点“分享”，然后轻点“添加到主屏幕”。",
+  "install.stepsMac": "在菜单栏中选取“文件”，然后选取“添加到程序坞”。",
+  "install.done": "Parley 已安装",
 };

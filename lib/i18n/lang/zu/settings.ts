@@ -1084,4 +1084,13 @@ export const zu: Translation<typeof en> = {
   "security.on": "Kuvuliwe",
   "security.off": "Kuvaliwe",
   "import.drop": "Yehlisa lapha ingxoxo ekhishwe",
+  "install.get": "Thola uhlelo lokusebenza",
+  "install.titleComputer": "Faka i-Parley kule khompyutha",
+  "install.titlePhone": "Engeza i-Parley Esikrinini Sasekhaya",
+  "install.titleMac": "Engeza i-Parley ku-Dock",
+  "install.body": "Ivuleka njengohlelo lokusebenza, iqonde ezingxoxweni zakho.",
+  "install.action": "Faka",
+  "install.stepsPhone": "Thepha okuthi Yabelana, bese okuthi Engeza Esikrinini Sasekhaya.",
+  "install.stepsMac": "Kubha yemenyu, khetha Ifayela, bese okuthi Engeza ku-Dock.",
+  "install.done": "I-Parley ifakiwe",
 };

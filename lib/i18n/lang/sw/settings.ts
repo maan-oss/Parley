@@ -1084,4 +1084,13 @@ export const sw: Translation<typeof en> = {
   "security.on": "Imewashwa",
   "security.off": "Imezimwa",
   "import.drop": "Dondosha hapa faili ya mazungumzo uliyohamisha",
+  "install.get": "Pata programu",
+  "install.titleComputer": "Sakinisha Parley kwenye kompyuta hii",
+  "install.titlePhone": "Ongeza Parley kwenye Skrini ya Kwanza",
+  "install.titleMac": "Ongeza Parley kwenye Dock",
+  "install.body": "Inafunguka kama programu, moja kwa moja kwenye gumzo zako.",
+  "install.action": "Sakinisha",
+  "install.stepsPhone": "Gusa Shiriki, kisha Ongeza kwenye Skrini ya Kwanza.",
+  "install.stepsMac": "Kwenye upau wa menyu, chagua Faili, kisha Ongeza kwenye Dock.",
+  "install.done": "Parley imesakinishwa",
 };

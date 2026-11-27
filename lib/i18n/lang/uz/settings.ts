@@ -1084,4 +1084,13 @@ export const uz: Translation<typeof en> = {
   "security.on": "Yoqilgan",
   "security.off": "O‘chiq",
   "import.drop": "Chat eksportini shu yerga tashlang",
+  "install.get": "Ilovani olish",
+  "install.titleComputer": "Parley’ni bu kompyuterga o‘rnatish",
+  "install.titlePhone": "Parley’ni Bosh ekranga qo‘shish",
+  "install.titleMac": "Parley’ni Dock’ka qo‘shish",
+  "install.body": "Ilova kabi ochiladi, to‘g‘ri chatlaringizga.",
+  "install.action": "O‘rnatish",
+  "install.stepsPhone": "Ulashish, so‘ng Bosh ekranga qo‘shish tugmasini bosing.",
+  "install.stepsMac": "Menyu satrida Fayl, so‘ng Dock’ka qo‘shish bandini tanlang.",
+  "install.done": "Parley o‘rnatildi",
 };

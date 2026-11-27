@@ -1084,4 +1084,13 @@ export const nl: Translation<typeof en> = {
   "security.on": "Aan",
   "security.off": "Uit",
   "import.drop": "Zet hier een chatexport neer",
+  "install.get": "Download de app",
+  "install.titleComputer": "Installeer Parley op deze computer",
+  "install.titlePhone": "Zet Parley op je beginscherm",
+  "install.titleMac": "Zet Parley in je Dock",
+  "install.body": "Opent als een app, meteen naar je chats.",
+  "install.action": "Installeer",
+  "install.stepsPhone": "Tik op Deel en dan op Zet op beginscherm.",
+  "install.stepsMac": "Kies in de menubalk Archief en dan Voeg toe aan Dock.",
+  "install.done": "Parley is geïnstalleerd",
 };

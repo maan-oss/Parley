@@ -1084,4 +1084,13 @@ export const pa: Translation<typeof en> = {
   "security.on": "ਚਾਲੂ",
   "security.off": "ਬੰਦ",
   "import.drop": "ਚੈਟ ਐਕਸਪੋਰਟ ਇੱਥੇ ਛੱਡੋ",
+  "install.get": "ਐਪ ਲਓ",
+  "install.titleComputer": "ਇਸ ਕੰਪਿਊਟਰ 'ਤੇ Parley ਇੰਸਟਾਲ ਕਰੋ",
+  "install.titlePhone": "Parley ਨੂੰ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ",
+  "install.titleMac": "Parley ਨੂੰ Dock ਵਿੱਚ ਜੋੜੋ",
+  "install.body": "ਐਪ ਵਾਂਗ ਖੁੱਲ੍ਹਦਾ ਹੈ, ਸਿੱਧਾ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਵਿੱਚ।",
+  "install.action": "ਇੰਸਟਾਲ ਕਰੋ",
+  "install.stepsPhone": "ਸਾਂਝਾ ਕਰੋ 'ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ।",
+  "install.stepsMac": "ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਫ਼ਾਈਲ ਚੁਣੋ, ਫਿਰ Dock ਵਿੱਚ ਜੋੜੋ।",
+  "install.done": "Parley ਇੰਸਟਾਲ ਹੋ ਗਿਆ",
 };

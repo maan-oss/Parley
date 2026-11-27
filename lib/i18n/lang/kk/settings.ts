@@ -1084,4 +1084,13 @@ export const kk: Translation<typeof en> = {
   "security.on": "Қосулы",
   "security.off": "Өшірулі",
   "import.drop": "Чат экспортын осында тастаңыз",
+  "install.get": "Қолданбаны алу",
+  "install.titleComputer": "Parley-ді осы компьютерге орнату",
+  "install.titlePhone": "Parley-ді Басты экранға қосу",
+  "install.titleMac": "Parley-ді Dock-қа қосу",
+  "install.body": "Қолданба сияқты ашылады, бірден чаттарыңызға.",
+  "install.action": "Орнату",
+  "install.stepsPhone": "«Бөлісу», содан кейін «Басты экранға қосу» түймесін түртіңіз.",
+  "install.stepsMac": "Мәзір жолағында «Файл», содан кейін «Dock-қа қосу» таңдаңыз.",
+  "install.done": "Parley орнатылды",
 };

@@ -1084,4 +1084,13 @@ export const af: Translation<typeof en> = {
   "security.on": "Aan",
   "security.off": "Af",
   "import.drop": "Los ’n geselsuitvoer hier",
+  "install.get": "Kry die app",
+  "install.titleComputer": "Installeer Parley op hierdie rekenaar",
+  "install.titlePhone": "Voeg Parley by jou tuisskerm",
+  "install.titleMac": "Voeg Parley by jou Dock",
+  "install.body": "Maak oop soos 'n app, reguit na jou kletse.",
+  "install.action": "Installeer",
+  "install.stepsPhone": "Tik Deel, dan Voeg by tuisskerm.",
+  "install.stepsMac": "Kies in die kieslysbalk Lêer, dan Voeg by Dock.",
+  "install.done": "Parley is geïnstalleer",
 };

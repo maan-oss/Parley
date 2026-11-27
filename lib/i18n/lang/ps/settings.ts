@@ -1084,4 +1084,13 @@ export const ps: Translation<typeof en> = {
   "security.on": "پرانیستی",
   "security.off": "بند",
   "import.drop": "د چټ صادر شوې فایل دلته پرېږدئ",
+  "install.get": "اپلیکیشن ترلاسه کړئ",
+  "install.titleComputer": "Parley په دې کمپیوټر نصب کړئ",
+  "install.titlePhone": "Parley کور پردې ته ورزیات کړئ",
+  "install.titleMac": "Parley Dock ته ورزیات کړئ",
+  "install.body": "د اپلیکیشن په څېر پرانیستل کېږي، مستقیم ستاسو چیټونو ته.",
+  "install.action": "نصبول",
+  "install.stepsPhone": "شریکول کېکاږئ، بیا کور پردې ته ورزیاتول.",
+  "install.stepsMac": "د مینو په پټۍ کې فایل وټاکئ، بیا Dock ته ورزیاتول.",
+  "install.done": "Parley نصب شو",
 };

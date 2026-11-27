@@ -52,6 +52,7 @@ import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
 import { CARRY_SCRIPT } from "@/lib/first-run";
 import { SwitchArrival } from "@/components/parley/switch-veil";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
+import { INSTALL_SCRIPT } from "@/lib/install";
 import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";
 import { EARLY_TAP_SCRIPT } from "@/lib/early-taps";
 import { cookies, headers } from "next/headers";
@@ -262,6 +263,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: CARRY_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WIDTH_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: EARLY_TAP_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
       </head>
       <body className="flex h-dvh flex-col overflow-hidden">
         <ViewportHint hint={hint}>

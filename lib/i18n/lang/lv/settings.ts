@@ -1105,4 +1105,13 @@ export const lv: Translation<typeof en> = {
   "security.on": "Ieslēgts",
   "security.off": "Izslēgts",
   "import.drop": "Nometiet šeit tērzēšanas eksportu",
+  "install.get": "Iegūt lietotni",
+  "install.titleComputer": "Instalēt Parley šajā datorā",
+  "install.titlePhone": "Pievienot Parley sākuma ekrānam",
+  "install.titleMac": "Pievienot Parley Dock joslai",
+  "install.body": "Atveras kā lietotne, uzreiz jūsu tērzēšanās.",
+  "install.action": "Instalēt",
+  "install.stepsPhone": "Pieskarieties Kopīgot, tad Pievienot sākuma ekrānam.",
+  "install.stepsMac": "Izvēļņu joslā izvēlieties Fails, tad Pievienot Dock joslai.",
+  "install.done": "Parley ir instalēta",
 };

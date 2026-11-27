@@ -1084,4 +1084,13 @@ export const lo: Translation<typeof en> = {
   "security.on": "ເປີດ",
   "security.off": "ປິດ",
   "import.drop": "ວາງໄຟລ໌ສົ່ງອອກແຊັດຢູ່ນີ້",
+  "install.get": "ເອົາແອັບ",
+  "install.titleComputer": "ຕິດຕັ້ງ Parley ໃນຄອມພິວເຕີນີ້",
+  "install.titlePhone": "ເພີ່ມ Parley ໃສ່ໜ້າຈໍຫຼັກ",
+  "install.titleMac": "ເພີ່ມ Parley ໃສ່ Dock",
+  "install.body": "ເປີດຄືແອັບ, ໄປຫາແຊັດຂອງທ່ານທັນທີ.",
+  "install.action": "ຕິດຕັ້ງ",
+  "install.stepsPhone": "ແຕະແບ່ງປັນ, ແລ້ວເພີ່ມໃສ່ໜ້າຈໍຫຼັກ.",
+  "install.stepsMac": "ໃນແຖບເມນູ, ເລືອກ ໄຟລ໌, ແລ້ວ ເພີ່ມໃສ່ Dock.",
+  "install.done": "ຕິດຕັ້ງ Parley ແລ້ວ",
 };

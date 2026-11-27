@@ -1084,4 +1084,13 @@ export const th: Translation<typeof en> = {
   "security.on": "เปิด",
   "security.off": "ปิด",
   "import.drop": "วางไฟล์ส่งออกแชทที่นี่",
+  "install.get": "รับแอป",
+  "install.titleComputer": "ติดตั้ง Parley ในคอมพิวเตอร์เครื่องนี้",
+  "install.titlePhone": "เพิ่ม Parley ไปยังหน้าจอโฮม",
+  "install.titleMac": "เพิ่ม Parley ไปยัง Dock",
+  "install.body": "เปิดเหมือนแอป ไปที่แชทของคุณทันที",
+  "install.action": "ติดตั้ง",
+  "install.stepsPhone": "แตะแชร์ แล้วแตะเพิ่มไปยังหน้าจอโฮม",
+  "install.stepsMac": "ในแถบเมนู เลือกไฟล์ แล้วเลือกเพิ่มไปยัง Dock",
+  "install.done": "ติดตั้ง Parley แล้ว",
 };

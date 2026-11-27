@@ -1084,4 +1084,13 @@ export const az: Translation<typeof en> = {
   "security.on": "Aktiv",
   "security.off": "Söndürülüb",
   "import.drop": "Söhbət ixracını bura atın",
+  "install.get": "Tətbiqi yüklə",
+  "install.titleComputer": "Parley-i bu kompüterə quraşdır",
+  "install.titlePhone": "Parley-i Əsas ekrana əlavə et",
+  "install.titleMac": "Parley-i Dock-a əlavə et",
+  "install.body": "Tətbiq kimi açılır, birbaşa söhbətlərinə.",
+  "install.action": "Quraşdır",
+  "install.stepsPhone": "Paylaş düyməsinə, sonra Əsas ekrana əlavə et düyməsinə toxun.",
+  "install.stepsMac": "Menyu zolağında Fayl, sonra Dock-a əlavə et seçin.",
+  "install.done": "Parley quraşdırıldı",
 };

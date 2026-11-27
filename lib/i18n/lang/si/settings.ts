@@ -1084,4 +1084,13 @@ export const si: Translation<typeof en> = {
   "security.on": "ක්‍රියාත්මකයි",
   "security.off": "ක්‍රියාවිරහිතයි",
   "import.drop": "චැට් අපනයනය මෙහි දමන්න",
+  "install.get": "යෙදුම ලබා ගන්න",
+  "install.titleComputer": "මෙම පරිගණකයේ Parley ස්ථාපනය කරන්න",
+  "install.titlePhone": "Parley මුල් තිරයට එක් කරන්න",
+  "install.titleMac": "Parley Dock වෙත එක් කරන්න",
+  "install.body": "යෙදුමක් ලෙස විවෘත වේ, කෙලින්ම ඔබේ කතාබහවලට.",
+  "install.action": "ස්ථාපනය කරන්න",
+  "install.stepsPhone": "බෙදාගන්න තට්ටු කර, පසුව මුල් තිරයට එක් කරන්න.",
+  "install.stepsMac": "මෙනු තීරුවේ ගොනුව තෝරා, පසුව Dock වෙත එක් කරන්න.",
+  "install.done": "Parley ස්ථාපනය විය",
 };

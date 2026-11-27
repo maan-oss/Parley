@@ -1084,4 +1084,13 @@ export const hu: Translation<typeof en> = {
   "security.on": "Be",
   "security.off": "Ki",
   "import.drop": "Húzz ide egy csevegés-exportot",
+  "install.get": "Az app letöltése",
+  "install.titleComputer": "A Parley telepítése erre a számítógépre",
+  "install.titlePhone": "A Parley hozzáadása a Főképernyőhöz",
+  "install.titleMac": "A Parley hozzáadása a Dockhoz",
+  "install.body": "Appként nyílik meg, egyenesen a csevegéseidhez.",
+  "install.action": "Telepítés",
+  "install.stepsPhone": "Koppints a Megosztás, majd a Főképernyőhöz adás gombra.",
+  "install.stepsMac": "A menüsorban válaszd a Fájl, majd a Hozzáadás a Dockhoz lehetőséget.",
+  "install.done": "A Parley telepítve",
 };

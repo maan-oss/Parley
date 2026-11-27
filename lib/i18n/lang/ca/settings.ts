@@ -1101,4 +1101,13 @@ export const ca: Translation<typeof en> = {
   "security.on": "Activat",
   "security.off": "Desactivat",
   "import.drop": "Deixa aquí una exportació de xat",
+  "install.get": "Obtén l'app",
+  "install.titleComputer": "Instal·la Parley en aquest ordinador",
+  "install.titlePhone": "Afegeix Parley a la pantalla d'inici",
+  "install.titleMac": "Afegeix Parley al Dock",
+  "install.body": "S'obre com una app, directament als teus xats.",
+  "install.action": "Instal·la",
+  "install.stepsPhone": "Toca Comparteix i després Afegeix a la pantalla d'inici.",
+  "install.stepsMac": "A la barra de menús, tria Fitxer i després Afegeix al Dock.",
+  "install.done": "Parley s'ha instal·lat",
 };

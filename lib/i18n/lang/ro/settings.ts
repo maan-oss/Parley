@@ -1109,4 +1109,13 @@ export const ro: Translation<typeof en> = {
   "security.on": "Activat",
   "security.off": "Dezactivat",
   "import.drop": "Plasează aici un export de chat",
+  "install.get": "Obține aplicația",
+  "install.titleComputer": "Instalează Parley pe acest computer",
+  "install.titlePhone": "Adaugă Parley pe ecranul principal",
+  "install.titleMac": "Adaugă Parley în Dock",
+  "install.body": "Se deschide ca o aplicație, direct în conversațiile tale.",
+  "install.action": "Instalează",
+  "install.stepsPhone": "Atinge Partajează, apoi Adaugă pe ecranul principal.",
+  "install.stepsMac": "În bara de meniu, alege Fișier, apoi Adaugă în Dock.",
+  "install.done": "Parley este instalat",
 };

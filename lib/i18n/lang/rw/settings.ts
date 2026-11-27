@@ -1084,4 +1084,13 @@ export const rw: Translation<typeof en> = {
   "security.on": "Biri gukora",
   "security.off": "Byazimye",
   "import.drop": "Shyira hano ikiganiro cyoherejwe",
+  "install.get": "Bona porogaramu",
+  "install.titleComputer": "Shyira Parley kuri iyi mudasobwa",
+  "install.titlePhone": "Shyira Parley kuri ecran y'ibanze",
+  "install.titleMac": "Shyira Parley muri Dock",
+  "install.body": "Ifunguka nka porogaramu, ijya mu biganiro byawe ako kanya.",
+  "install.action": "Shyiramo",
+  "install.stepsPhone": "Kanda Sangiza, hanyuma Shyira kuri ecran y'ibanze.",
+  "install.stepsMac": "Mu murongo wa menu, hitamo Dosiye, hanyuma Shyira muri Dock.",
+  "install.done": "Parley yashyizwemo",
 };

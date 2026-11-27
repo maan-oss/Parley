@@ -1101,4 +1101,13 @@ export const ptPT: Translation<typeof en> = {
   "security.on": "Ativado",
   "security.off": "Desativado",
   "import.drop": "Largue aqui uma exportação de conversa",
+  "install.get": "Obter a app",
+  "install.titleComputer": "Instalar o Parley neste computador",
+  "install.titlePhone": "Adicionar o Parley ao ecrã principal",
+  "install.titleMac": "Adicionar o Parley à Dock",
+  "install.body": "Abre como uma app, diretamente nas suas conversas.",
+  "install.action": "Instalar",
+  "install.stepsPhone": "Toque em Partilhar e depois em Adicionar ao ecrã principal.",
+  "install.stepsMac": "Na barra de menus, escolha Ficheiro e depois Adicionar à Dock.",
+  "install.done": "O Parley foi instalado",
 };

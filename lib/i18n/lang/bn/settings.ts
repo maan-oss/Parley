@@ -1084,4 +1084,13 @@ export const bn: Translation<typeof en> = {
   "security.on": "চালু",
   "security.off": "বন্ধ",
   "import.drop": "চ্যাট এক্সপোর্ট এখানে ছেড়ে দিন",
+  "install.get": "অ্যাপটি নিন",
+  "install.titleComputer": "এই কম্পিউটারে Parley ইনস্টল করুন",
+  "install.titlePhone": "হোম স্ক্রিনে Parley যোগ করুন",
+  "install.titleMac": "Dock-এ Parley যোগ করুন",
+  "install.body": "অ্যাপের মতো খোলে, সরাসরি আপনার চ্যাটে।",
+  "install.action": "ইনস্টল করুন",
+  "install.stepsPhone": "শেয়ার ট্যাপ করুন, তারপর হোম স্ক্রিনে যোগ করুন।",
+  "install.stepsMac": "মেনু বারে ফাইল বেছে নিন, তারপর Dock-এ যোগ করুন।",
+  "install.done": "Parley ইনস্টল হয়েছে",
 };

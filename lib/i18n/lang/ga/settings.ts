@@ -1147,4 +1147,13 @@ export const ga: Translation<typeof en> = {
   "security.on": "Ar siúl",
   "security.off": "As",
   "import.drop": "Scaoil easpórtáil comhrá anseo",
+  "install.get": "Faigh an aip",
+  "install.titleComputer": "Suiteáil Parley ar an ríomhaire seo",
+  "install.titlePhone": "Cuir Parley le do Scáileán Baile",
+  "install.titleMac": "Cuir Parley le do Dock",
+  "install.body": "Osclaíonn sé mar aip, díreach chuig do chomhráite.",
+  "install.action": "Suiteáil",
+  "install.stepsPhone": "Tapáil Comhroinn, ansin Cuir leis an Scáileán Baile.",
+  "install.stepsMac": "Sa bharra roghchláir, roghnaigh Comhad, ansin Cuir leis an Dock.",
+  "install.done": "Tá Parley suiteáilte",
 };

@@ -1134,4 +1134,13 @@ export const ru: Translation<typeof en> = {
   "security.on": "Вкл.",
   "security.off": "Выкл.",
   "import.drop": "Перетащите сюда экспорт чата",
+  "install.get": "Скачать приложение",
+  "install.titleComputer": "Установить Parley на этот компьютер",
+  "install.titlePhone": "Добавить Parley на экран «Домой»",
+  "install.titleMac": "Добавить Parley в Dock",
+  "install.body": "Открывается как приложение, сразу в ваши чаты.",
+  "install.action": "Установить",
+  "install.stepsPhone": "Нажмите «Поделиться», затем «На экран „Домой“».",
+  "install.stepsMac": "В строке меню выберите «Файл», затем «Добавить в Dock».",
+  "install.done": "Parley установлен",
 };

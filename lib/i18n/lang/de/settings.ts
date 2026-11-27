@@ -1084,4 +1084,13 @@ export const de: Translation<typeof en> = {
   "security.on": "An",
   "security.off": "Aus",
   "import.drop": "Chat-Export hier ablegen",
+  "install.get": "App holen",
+  "install.titleComputer": "Parley auf diesem Computer installieren",
+  "install.titlePhone": "Parley zum Home-Bildschirm hinzufügen",
+  "install.titleMac": "Parley zum Dock hinzufügen",
+  "install.body": "Öffnet sich wie eine App, direkt in deine Chats.",
+  "install.action": "Installieren",
+  "install.stepsPhone": "Tippe auf Teilen, dann auf Zum Home-Bildschirm.",
+  "install.stepsMac": "Wähle in der Menüleiste Ablage, dann Zum Dock hinzufügen.",
+  "install.done": "Parley ist installiert",
 };

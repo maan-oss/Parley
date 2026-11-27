@@ -3,12 +3,15 @@ import type { MetadataRoute } from "next";
 // Lets Parley be added to a Home Screen. iPhone and iPad only allow alerts from a Home Screen app.
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    // Its identity once installed: kept the same so an installed Parley is never taken for a new app.
+    id: "/chats",
     name: "Parley",
     short_name: "Parley",
     description: "Messages, calls and updates, in one calm place.",
     start_url: "/chats",
     scope: "/",
     display: "standalone",
+    categories: ["social", "communication"],
     background_color: "#f5f1e8",
     theme_color: "#f5f1e8",
     icons: [

@@ -1084,4 +1084,13 @@ export const bg: Translation<typeof en> = {
   "security.on": "Включено",
   "security.off": "Изключено",
   "import.drop": "Пуснете тук експорт на чат",
+  "install.get": "Изтеглете приложението",
+  "install.titleComputer": "Инсталирайте Parley на този компютър",
+  "install.titlePhone": "Добавете Parley на началния екран",
+  "install.titleMac": "Добавете Parley в Dock",
+  "install.body": "Отваря се като приложение, направо в чатовете ви.",
+  "install.action": "Инсталиране",
+  "install.stepsPhone": "Докоснете „Споделяне“, после „Към началния екран“.",
+  "install.stepsMac": "В лентата с менюта изберете „Файл“, после „Добави в Dock“.",
+  "install.done": "Parley е инсталирано",
 };

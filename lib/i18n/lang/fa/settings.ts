@@ -1084,4 +1084,13 @@ export const fa: Translation<typeof en> = {
   "security.on": "روشن",
   "security.off": "خاموش",
   "import.drop": "خروجی گفتگو را اینجا رها کنید",
+  "install.get": "دریافت برنامه",
+  "install.titleComputer": "نصب Parley روی این رایانه",
+  "install.titlePhone": "افزودن Parley به صفحهٔ اصلی",
+  "install.titleMac": "افزودن Parley به Dock",
+  "install.body": "مثل یک برنامه باز می‌شود، مستقیم به گفتگوهایتان.",
+  "install.action": "نصب",
+  "install.stepsPhone": "روی اشتراک‌گذاری بزنید، سپس «افزودن به صفحهٔ اصلی».",
+  "install.stepsMac": "در نوار منو، «فایل» و سپس «افزودن به Dock» را انتخاب کنید.",
+  "install.done": "Parley نصب شد",
 };

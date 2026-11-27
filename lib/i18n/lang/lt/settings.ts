@@ -1126,4 +1126,13 @@ export const lt: Translation<typeof en> = {
   "security.on": "Įjungta",
   "security.off": "Išjungta",
   "import.drop": "Numeskite pokalbio eksportą čia",
+  "install.get": "Gauti programėlę",
+  "install.titleComputer": "Įdiegti Parley šiame kompiuteryje",
+  "install.titlePhone": "Pridėti Parley prie pradžios ekrano",
+  "install.titleMac": "Pridėti Parley prie Dock",
+  "install.body": "Atsidaro kaip programėlė, iškart jūsų pokalbiuose.",
+  "install.action": "Įdiegti",
+  "install.stepsPhone": "Bakstelėkite Bendrinti, tada Pridėti prie pradžios ekrano.",
+  "install.stepsMac": "Meniu juostoje pasirinkite Failas, tada Pridėti prie Dock.",
+  "install.done": "Parley įdiegta",
 };

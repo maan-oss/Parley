@@ -52,6 +52,7 @@ import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
 import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus } from "./ui";
+import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
@@ -1385,6 +1386,7 @@ function DevicesSection() {
           {t("calls.device.title")}
         </Button>
       </section>
+      <InstallCard onDone={() => toast(t("settings.install.done"))} />
       <Group title={t("settings.devices.signedIn")}>
         {devices === null && (
           <>

@@ -1097,4 +1097,14 @@ export const en = {
   "import.how.messenger": "In Messenger, download your information as JSON with Messages included. Then choose the .zip here.",
   "import.how.instagram": "In Instagram, download your information as JSON with messages included. Then choose the .zip here.",
   "import.how.imessage": "On a Mac, choose chat.db from your Messages library. From an iPhone backup, choose sms.db. Then choose the file here.",
+  // Installing Parley as an app (install.tsx). Chrome and Edge show their own install window; Safari is shown the way.
+  "install.get": "Get the app",
+  "install.titleComputer": "Install Parley on this computer",
+  "install.titlePhone": "Add Parley to your Home Screen",
+  "install.titleMac": "Add Parley to your Dock",
+  "install.body": "Opens like an app, straight to your chats.",
+  "install.action": "Install",
+  "install.stepsPhone": "Tap Share, then Add to Home Screen.",
+  "install.stepsMac": "In the menu bar, choose File, then Add to Dock.",
+  "install.done": "Parley is installed",
 } satisfies Messages;

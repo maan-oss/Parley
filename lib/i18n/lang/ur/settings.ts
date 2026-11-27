@@ -1084,4 +1084,13 @@ export const ur: Translation<typeof en> = {
   "security.on": "آن",
   "security.off": "بند",
   "import.drop": "چیٹ ایکسپورٹ یہاں چھوڑیں",
+  "install.get": "ایپ حاصل کریں",
+  "install.titleComputer": "اس کمپیوٹر پر Parley انسٹال کریں",
+  "install.titlePhone": "Parley کو ہوم اسکرین پر شامل کریں",
+  "install.titleMac": "Parley کو Dock میں شامل کریں",
+  "install.body": "ایپ کی طرح کھلتی ہے، سیدھے آپ کی چیٹس میں۔",
+  "install.action": "انسٹال کریں",
+  "install.stepsPhone": "شیئر پر ٹیپ کریں، پھر ہوم اسکرین پر شامل کریں۔",
+  "install.stepsMac": "مینو بار میں فائل منتخب کریں، پھر Dock میں شامل کریں۔",
+  "install.done": "Parley انسٹال ہو گئی",
 };

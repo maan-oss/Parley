@@ -1109,4 +1109,13 @@ export const sr: Translation<typeof en> = {
   "security.on": "Uključeno",
   "security.off": "Isključeno",
   "import.drop": "Prevucite ovde izvoz ćaskanja",
+  "install.get": "Преузми апликацију",
+  "install.titleComputer": "Инсталирај Parley на овај рачунар",
+  "install.titlePhone": "Додај Parley на почетни екран",
+  "install.titleMac": "Додај Parley у Dock",
+  "install.body": "Отвара се као апликација, право у ваше ћаскање.",
+  "install.action": "Инсталирај",
+  "install.stepsPhone": "Додирните Дели, затим Додај на почетни екран.",
+  "install.stepsMac": "На траци менија изаберите Датотека, затим Додај у Dock.",
+  "install.done": "Parley је инсталиран",
 };

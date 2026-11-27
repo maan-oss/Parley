@@ -1084,4 +1084,13 @@ export const ky: Translation<typeof en> = {
   "security.on": "Күйүк",
   "security.off": "Өчүк",
   "import.drop": "Чат экспортун бул жерге таштаңыз",
+  "install.get": "Колдонмону алуу",
+  "install.titleComputer": "Parley'ди бул компьютерге орнотуу",
+  "install.titlePhone": "Parley'ди Башкы экранга кошуу",
+  "install.titleMac": "Parley'ди Dock'ко кошуу",
+  "install.body": "Колдонмодой ачылат, түз эле чаттарыңызга.",
+  "install.action": "Орнотуу",
+  "install.stepsPhone": "«Бөлүшүү», андан соң «Башкы экранга кошуу» дегенди таптаңыз.",
+  "install.stepsMac": "Меню тилкесинен «Файл», андан соң «Dock'ко кошуу» тандаңыз.",
+  "install.done": "Parley орнотулду",
 };

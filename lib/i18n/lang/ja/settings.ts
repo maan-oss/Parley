@@ -1084,4 +1084,13 @@ export const ja: Translation<typeof en> = {
   "security.on": "オン",
   "security.off": "オフ",
   "import.drop": "チャットのエクスポートをここにドロップ",
+  "install.get": "アプリを入手",
+  "install.titleComputer": "このコンピュータにParleyをインストール",
+  "install.titlePhone": "ホーム画面にParleyを追加",
+  "install.titleMac": "DockにParleyを追加",
+  "install.body": "アプリのように開き、すぐにチャットへ。",
+  "install.action": "インストール",
+  "install.stepsPhone": "共有をタップし、「ホーム画面に追加」を選びます。",
+  "install.stepsMac": "メニューバーで「ファイル」、「Dockに追加」の順に選びます。",
+  "install.done": "Parleyをインストールしました",
 };

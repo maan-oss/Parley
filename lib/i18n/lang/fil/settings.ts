@@ -1084,4 +1084,13 @@ export const fil: Translation<typeof en> = {
   "security.on": "Naka-on",
   "security.off": "Naka-off",
   "import.drop": "I-drop dito ang na-export na chat",
+  "install.get": "Kunin ang app",
+  "install.titleComputer": "I-install ang Parley sa computer na ito",
+  "install.titlePhone": "Idagdag ang Parley sa Home Screen mo",
+  "install.titleMac": "Idagdag ang Parley sa Dock mo",
+  "install.body": "Bumubukas na parang app, diretso sa mga chat mo.",
+  "install.action": "I-install",
+  "install.stepsPhone": "I-tap ang Share, tapos Add to Home Screen.",
+  "install.stepsMac": "Sa menu bar, piliin ang File, tapos Add to Dock.",
+  "install.done": "Naka-install na ang Parley",
 };

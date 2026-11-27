@@ -1085,4 +1085,13 @@ export const gu: Translation<typeof en> = {
   "security.on": "ચાલુ",
   "security.off": "બંધ",
   "import.drop": "ચૅટ એક્સપોર્ટ અહીં મૂકો",
+  "install.get": "ઍપ મેળવો",
+  "install.titleComputer": "આ કમ્પ્યુટર પર Parley ઇન્સ્ટૉલ કરો",
+  "install.titlePhone": "Parleyને તમારી હોમ સ્ક્રીન પર ઉમેરો",
+  "install.titleMac": "Parleyને તમારા Dockમાં ઉમેરો",
+  "install.body": "ઍપની જેમ ખૂલે છે, સીધું તમારી ચૅટમાં.",
+  "install.action": "ઇન્સ્ટૉલ કરો",
+  "install.stepsPhone": "શેર પર ટૅપ કરો, પછી હોમ સ્ક્રીન પર ઉમેરો.",
+  "install.stepsMac": "મેનૂ બારમાં ફાઇલ પસંદ કરો, પછી Dockમાં ઉમેરો.",
+  "install.done": "Parley ઇન્સ્ટૉલ થઈ ગયું",
 };

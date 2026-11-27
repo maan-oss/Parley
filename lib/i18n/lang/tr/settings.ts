@@ -1084,4 +1084,13 @@ export const tr: Translation<typeof en> = {
   "security.on": "Açık",
   "security.off": "Kapalı",
   "import.drop": "Sohbet dışa aktarımını buraya bırakın",
+  "install.get": "Uygulamayı edin",
+  "install.titleComputer": "Parley'yi bu bilgisayara yükle",
+  "install.titlePhone": "Parley'yi Ana Ekran'a ekle",
+  "install.titleMac": "Parley'yi Dock'a ekle",
+  "install.body": "Uygulama gibi açılır, doğrudan sohbetlerine.",
+  "install.action": "Yükle",
+  "install.stepsPhone": "Paylaş'a, ardından Ana Ekrana Ekle'ye dokun.",
+  "install.stepsMac": "Menü çubuğunda Dosya'yı, ardından Dock'a Ekle'yi seç.",
+  "install.done": "Parley yüklendi",
 };

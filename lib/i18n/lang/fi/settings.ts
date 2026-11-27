@@ -1084,4 +1084,13 @@ export const fi: Translation<typeof en> = {
   "security.on": "Päällä",
   "security.off": "Pois",
   "import.drop": "Pudota keskustelun vienti tähän",
+  "install.get": "Hanki sovellus",
+  "install.titleComputer": "Asenna Parley tähän tietokoneeseen",
+  "install.titlePhone": "Lisää Parley Koti-valikkoon",
+  "install.titleMac": "Lisää Parley Dockiin",
+  "install.body": "Avautuu kuin sovellus, suoraan keskusteluihisi.",
+  "install.action": "Asenna",
+  "install.stepsPhone": "Napauta Jaa ja sitten Lisää Koti-valikkoon.",
+  "install.stepsMac": "Valitse valikkoriviltä Arkisto ja sitten Lisää Dockiin.",
+  "install.done": "Parley on asennettu",
 };

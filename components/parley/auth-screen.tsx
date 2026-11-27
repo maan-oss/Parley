@@ -22,6 +22,7 @@ import { useI18n } from "./i18n";
 import { HelloFilm, LAUNCH_MARK, LIGHTS_UP_MS, markFollows, startCarry, type Way } from "./first-run";
 import { EASE_CSS } from "./motion";
 import { LanguageButton } from "./language-picker";
+import { InstallChip } from "./install";
 import { SimOptions } from "./sim-cover";
 import { canListSims, requestSimAccess, simStatus, type SimStatus } from "@/lib/native/sim";
 
@@ -662,7 +663,13 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               {t("auth.mode.signUp")}
             </button>
           )}
-          {!adding && <LanguageButton value={lang} onChange={chooseLanguage} />}
+          {!adding && (
+            // The language, and beside it Parley as an app of its own where this browser can install it (install.tsx).
+            <div className="flex flex-wrap items-center justify-center gap-1">
+              <LanguageButton value={lang} onChange={chooseLanguage} className="mx-0" />
+              {mode === "in" && !needsCode && <InstallChip />}
+            </div>
+          )}
         </>
       }
       bar={

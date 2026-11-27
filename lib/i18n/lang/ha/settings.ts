@@ -1084,4 +1084,13 @@ export const ha: Translation<typeof en> = {
   "security.on": "A kunne",
   "security.off": "A kashe",
   "import.drop": "Saki fitar hira a nan",
+  "install.get": "Samo manhajar",
+  "install.titleComputer": "Saka Parley a wannan kwamfutar",
+  "install.titlePhone": "Ƙara Parley a allon gida",
+  "install.titleMac": "Ƙara Parley a Dock",
+  "install.body": "Tana buɗewa kamar manhaja, kai tsaye zuwa hirarrakinka.",
+  "install.action": "Saka",
+  "install.stepsPhone": "Taɓa Raba, sannan Ƙara zuwa allon gida.",
+  "install.stepsMac": "A sandar menu, zaɓi Fayil, sannan Ƙara zuwa Dock.",
+  "install.done": "An saka Parley",
 };

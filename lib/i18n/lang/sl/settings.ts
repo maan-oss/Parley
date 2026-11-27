@@ -1141,4 +1141,13 @@ export const sl: Translation<typeof en> = {
   "security.on": "Vklopljeno",
   "security.off": "Izklopljeno",
   "import.drop": "Sem spustite izvoz klepeta",
+  "install.get": "Prenesi aplikacijo",
+  "install.titleComputer": "Namesti Parley v ta računalnik",
+  "install.titlePhone": "Dodaj Parley na začetni zaslon",
+  "install.titleMac": "Dodaj Parley v Dock",
+  "install.body": "Odpre se kot aplikacija, naravnost v vaše klepete.",
+  "install.action": "Namesti",
+  "install.stepsPhone": "Tapnite Deli in nato Dodaj na začetni zaslon.",
+  "install.stepsMac": "V menijski vrstici izberite Datoteka in nato Dodaj v Dock.",
+  "install.done": "Parley je nameščen",
 };

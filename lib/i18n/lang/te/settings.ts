@@ -1084,4 +1084,13 @@ export const te: Translation<typeof en> = {
   "security.on": "ఆన్",
   "security.off": "ఆఫ్",
   "import.drop": "చాట్ ఎగుమతిని ఇక్కడ వదలండి",
+  "install.get": "యాప్ పొందండి",
+  "install.titleComputer": "ఈ కంప్యూటర్‌లో Parleyని ఇన్‌స్టాల్ చేయండి",
+  "install.titlePhone": "Parleyని హోమ్ స్క్రీన్‌కు జోడించండి",
+  "install.titleMac": "Parleyని Dockకు జోడించండి",
+  "install.body": "యాప్‌లా తెరుచుకుంటుంది, నేరుగా మీ చాట్‌లకు.",
+  "install.action": "ఇన్‌స్టాల్ చేయండి",
+  "install.stepsPhone": "షేర్ నొక్కండి, ఆపై హోమ్ స్క్రీన్‌కు జోడించండి.",
+  "install.stepsMac": "మెనూ బార్‌లో ఫైల్, ఆపై Dockకు జోడించండి ఎంచుకోండి.",
+  "install.done": "Parley ఇన్‌స్టాల్ అయింది",
 };

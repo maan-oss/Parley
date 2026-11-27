@@ -1084,4 +1084,13 @@ export const ko: Translation<typeof en> = {
   "security.on": "켜짐",
   "security.off": "꺼짐",
   "import.drop": "채팅 내보내기 파일을 여기에 놓으세요",
+  "install.get": "앱 받기",
+  "install.titleComputer": "이 컴퓨터에 Parley 설치",
+  "install.titlePhone": "홈 화면에 Parley 추가",
+  "install.titleMac": "Dock에 Parley 추가",
+  "install.body": "앱처럼 열리고, 바로 채팅으로 갑니다.",
+  "install.action": "설치",
+  "install.stepsPhone": "공유를 탭한 다음 '홈 화면에 추가'를 탭하세요.",
+  "install.stepsMac": "메뉴 막대에서 파일을 선택한 다음 'Dock에 추가'를 선택하세요.",
+  "install.done": "Parley가 설치되었습니다",
 };

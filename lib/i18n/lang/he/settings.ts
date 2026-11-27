@@ -1101,4 +1101,13 @@ export const he: Translation<typeof en> = {
   "security.on": "פועל",
   "security.off": "כבוי",
   "import.drop": "שחררו כאן ייצוא של צ׳אט",
+  "install.get": "להורדת האפליקציה",
+  "install.titleComputer": "התקנת Parley במחשב הזה",
+  "install.titlePhone": "הוספת Parley למסך הבית",
+  "install.titleMac": "הוספת Parley ל-Dock",
+  "install.body": "נפתח כמו אפליקציה, ישר לצ'אטים שלך.",
+  "install.action": "התקנה",
+  "install.stepsPhone": "יש להקיש על 'שיתוף' ואז על 'הוספה למסך הבית'.",
+  "install.stepsMac": "בשורת התפריטים יש לבחור 'קובץ' ואז 'הוספה ל-Dock'.",
+  "install.done": "Parley הותקן",
 };

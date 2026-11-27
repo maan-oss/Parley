@@ -1084,4 +1084,13 @@ export const id: Translation<typeof en> = {
   "security.on": "Aktif",
   "security.off": "Mati",
   "import.drop": "Lepas ekspor chat di sini",
+  "install.get": "Dapatkan aplikasinya",
+  "install.titleComputer": "Instal Parley di komputer ini",
+  "install.titlePhone": "Tambahkan Parley ke Layar Utama",
+  "install.titleMac": "Tambahkan Parley ke Dock",
+  "install.body": "Terbuka seperti aplikasi, langsung ke chat Anda.",
+  "install.action": "Instal",
+  "install.stepsPhone": "Ketuk Bagikan, lalu Tambah ke Layar Utama.",
+  "install.stepsMac": "Di bar menu, pilih File, lalu Tambahkan ke Dock.",
+  "install.done": "Parley sudah terinstal",
 };

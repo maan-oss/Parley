@@ -1126,4 +1126,13 @@ export const sk: Translation<typeof en> = {
   "security.on": "Zapnuté",
   "security.off": "Vypnuté",
   "import.drop": "Sem presuňte export chatu",
+  "install.get": "Stiahnuť aplikáciu",
+  "install.titleComputer": "Nainštalovať Parley do tohto počítača",
+  "install.titlePhone": "Pridať Parley na plochu",
+  "install.titleMac": "Pridať Parley do Docku",
+  "install.body": "Otvorí sa ako aplikácia, rovno do vašich četov.",
+  "install.action": "Inštalovať",
+  "install.stepsPhone": "Ťuknite na Zdieľať a potom na Pridať na plochu.",
+  "install.stepsMac": "Na lište menu vyberte Súbor a potom Pridať do Docku.",
+  "install.done": "Parley je nainštalovaný",
 };

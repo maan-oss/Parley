@@ -1084,4 +1084,13 @@ export const kn: Translation<typeof en> = {
   "security.on": "ಆನ್",
   "security.off": "ಆಫ್",
   "import.drop": "ಚಾಟ್ ರಫ್ತು ಇಲ್ಲಿ ಬಿಡಿ",
+  "install.get": "ಆ್ಯಪ್ ಪಡೆಯಿರಿ",
+  "install.titleComputer": "ಈ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ Parley ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+  "install.titlePhone": "Parley ಅನ್ನು ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ",
+  "install.titleMac": "Parley ಅನ್ನು Dock‌ಗೆ ಸೇರಿಸಿ",
+  "install.body": "ಆ್ಯಪ್‌ನಂತೆ ತೆರೆಯುತ್ತದೆ, ನೇರವಾಗಿ ನಿಮ್ಮ ಚಾಟ್‌ಗಳಿಗೆ.",
+  "install.action": "ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ",
+  "install.stepsPhone": "ಹಂಚಿಕೊಳ್ಳಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ.",
+  "install.stepsMac": "ಮೆನು ಬಾರ್‌ನಲ್ಲಿ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ Dock‌ಗೆ ಸೇರಿಸಿ.",
+  "install.done": "Parley ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ",
 };

@@ -203,7 +203,7 @@ export function LanguageSetting() {
 
 // The sign-in screen: one control with the current language's name, which opens the full list in a sheet. Thirty
 // languages in a row of chips would take the whole screen, and this way the list still fits a phone.
-export function LanguageButton({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
+export function LanguageButton({ value, onChange, className }: { value: Lang; onChange: (lang: Lang) => void; className?: string }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const current = languageInfo(value);
@@ -216,7 +216,7 @@ export function LanguageButton({ value, onChange }: { value: Lang; onChange: (la
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={t("common.languageButton", { name })}
-        className="focus-inset mx-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground"
+        className={cn("focus-inset mx-auto inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground", className)}
       >
         <Globe aria-hidden size={15} />
         <bdi lang={current.locale}>{current.native}</bdi>
