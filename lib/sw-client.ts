@@ -14,7 +14,7 @@ let waiting: ServiceWorker | null = null;
 // Another tab restarted into an update, so the worker now in charge is of a newer build than this page.
 let outdated = false;
 const listeners = new Set<() => void>();
-const openedAt = typeof performance !== "undefined" ? performance.now() : 0;
+let openedAt = typeof performance !== "undefined" ? performance.now() : 0;
 
 function tell() {
   for (const l of listeners) l();
@@ -174,15 +174,55 @@ export function applyUpdate(): void {
     return;
   }
   navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), { once: true });
+  // The worker in charge stops keeping files first (public/sw-core.js, "yield"): a browser holds the new worker back until
+  // the one in charge has nothing in hand, so a download still going made Restart do nothing for as long as it took.
+  navigator.serviceWorker.controller?.postMessage({ type: "yield" });
   waiting.postMessage({ type: "skip-waiting" });
 }
 
 // A page opened a moment ago, not yet touched, with nothing on its way out, loses nothing by restarting, so the update is
-// taken at once.
+// taken at once. Coming back to Parley after a while away (a phone keeps the app in the background rather than closing it)
+// counts as opening it again: an update is looked for, and taken the same way.
 let touched = false;
-if (typeof window !== "undefined") {
+const AWAY_MS = 5 * 60_000;
+let opens = 0;
+const openListeners = new Set<() => void>();
+function watchTouch() {
   for (const type of ["pointerdown", "keydown"]) window.addEventListener(type, () => void (touched = true), { capture: true, passive: true, once: true });
+}
+if (typeof window !== "undefined") {
+  watchTouch();
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      hiddenAt = Date.now();
+      return;
+    }
+    const away = hiddenAt ? Date.now() - hiddenAt : 0;
+    hiddenAt = 0;
+    if (away < AWAY_MS) return;
+    touched = false;
+    openedAt = performance.now();
+    watchTouch();
+    opens += 1;
+    for (const l of openListeners) l();
+    void navigator.serviceWorker
+      ?.getRegistration()
+      .then((reg) => reg?.update())
+      .catch(() => undefined);
+  });
 }
 export function updateCostsNothing(): boolean {
   return !touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000;
+}
+// How many times Parley has been come back to after a while away, for the Update ready bar to look again.
+export function useReopened(): number {
+  return useSyncExternalStore(
+    (cb) => {
+      openListeners.add(cb);
+      return () => openListeners.delete(cb);
+    },
+    () => opens,
+    () => 0,
+  );
 }

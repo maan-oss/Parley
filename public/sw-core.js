@@ -117,7 +117,7 @@ function hasCopy(suffix) {
 // A screen as the server draws it for this device's copy, the files it loads, and the account it was drawn for (the page says,
 // app/layout.tsx). Null when the server sent something else (the sign-in page, for someone signed out).
 async function fetchShell(path) {
-  const res = await fetch(path, { headers: { "X-Parley-Shell": "1", Accept: "text/html" }, credentials: "same-origin", cache: "no-store" });
+  const res = await fetch(path, { headers: { "X-Parley-Shell": "1", Accept: "text/html" }, credentials: "same-origin", cache: "no-store", signal: yielding.signal });
   if (!res.ok) return null;
   const html = await res.text();
   if (!html.includes('id="parley-shell"')) return null;
@@ -128,11 +128,16 @@ async function fetchShell(path) {
 }
 
 // Puts a file in `cache`: from any cache that already has it (the build before), or from the network.
+// Stopped when the page restarts into a waiting update ("yield"): this worker's own downloads (the rest of its build's files,
+// the account's screens) end where they are, since a browser holds the next worker back while this one has work in hand.
+const yielding = new AbortController();
+
 async function keepFile(cache, url) {
+  if (yielding.signal.aborted) throw new Error("yielding");
   if (await cache.match(url, { ignoreVary: true })) return;
   const kept = await caches.match(url, { ignoreVary: true });
   if (kept) return cache.put(url, kept);
-  const res = await fetch(url, { credentials: "same-origin" });
+  const res = await fetch(url, { credentials: "same-origin", signal: yielding.signal });
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   await cache.put(url, res);
 }
@@ -141,12 +146,14 @@ async function keepFile(cache, url) {
 async function keepAll(cache, urls, at = 4, strict = true) {
   const list = [...urls];
   const work = Array.from({ length: Math.min(at, list.length) }, async () => {
-    for (let url = list.shift(); url; url = list.shift()) {
+    for (let url = list.shift(); url && !yielding.signal.aborted; url = list.shift()) {
       if (strict) await keepFile(cache, url);
       else await keepFile(cache, url).catch(() => undefined);
     }
   });
   await Promise.all(work);
+  // Stopped part way: an install or a set of screens that must be whole isn't kept as if it were.
+  if (strict && yielding.signal.aborted) throw new Error("yielding");
 }
 
 // The screens of this build for the signed-in account, and what they load. Returns false when nobody is signed in. Each screen
@@ -476,6 +483,8 @@ self.addEventListener("message", (event) => {
     event.waitUntil(keepShells(!!d.fresh).catch(() => false));
   } else if (d?.type === "fill") {
     event.waitUntil(BUILD ? caches.open(APP_CACHE).then((cache) => keepAll(cache, FILES, 2, false)).catch(() => undefined) : Promise.resolve());
+  } else if (d?.type === "yield") {
+    yielding.abort();
   } else if (d?.type === "skip-waiting") {
     event.waitUntil(self.skipWaiting());
   } else if (d?.type === "claim") {

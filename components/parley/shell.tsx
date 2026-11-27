@@ -12,7 +12,7 @@ import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
-import { applyUpdate, updateCostsNothing, useUpdateReady } from "@/lib/sw-client";
+import { applyUpdate, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { usePhase } from "./bump-store";
@@ -505,11 +505,13 @@ function UpdateBar() {
   const { t } = useI18n();
   const [later, setLater] = useState(false);
   const busy = Object.keys(outbox).length > 0 || call.phase !== "idle" || group.phase !== "idle";
+  // Opened again after a while away counts as opening it (lib/sw-client.ts).
+  const reopened = useReopened();
   useEffect(() => {
     if (!ready || busy || !updateCostsNothing()) return;
     if (Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending"))) return;
     applyUpdate();
-  }, [ready, busy, state.messages]);
+  }, [ready, busy, state.messages, reopened]);
   return (
     <AnimatePresence initial={false}>
       {ready && !later && (
