@@ -182,7 +182,8 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
           <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.search")} clearLabel={t("meet.speak.clear")} />
           <div className="pt-4">
             {rows.length > 0 ? (
-              <ul role="list" className="glass no-scrollbar max-h-[320px] overflow-y-auto overscroll-contain rounded-[20px]">
+              // The whole list, in the page's own scroll: a short box scrolling inside the page left the rest of the sheet empty.
+              <ul role="list" className="glass overflow-hidden rounded-[20px]">
                 {rows.map((code) => (
                   <li key={code} className="border-t border-foreground/[0.07] first:border-t-0">
                     <button type="button" onClick={() => add(code)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
@@ -260,19 +261,23 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
   return (
     <div>
       <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={t("meet.speak.clear")} />
-      {/* How many are picked, once any are; its line keeps its place either way, so nothing under it moves. */}
-      <p aria-live="polite" className="min-h-[2.5rem] px-1 pt-3 pb-3 text-[13px] leading-[1.15rem] font-medium text-muted-foreground tabular-nums">
-        {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : null}
-      </p>
       {shown.length === 0 ? (
-        <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
+        <p className="px-1 pt-5 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
       ) : (
-        <div className="space-y-6">
-          {shown.map((theme) => {
+        <div className="space-y-6 pt-5">
+          {shown.map((theme, i) => {
             const n = THEMES.findIndex((x) => x.label === theme.label);
             return (
               <section key={theme.label} aria-labelledby={`${id}-${n}`}>
-                <PartLabel id={`${id}-${n}`}>{t(theme.label)}</PartLabel>
+                {/* How many are picked sits on the first heading's line, at its end, so it takes no room of its own. */}
+                <div className="flex items-baseline justify-between gap-3">
+                  <PartLabel id={`${id}-${n}`}>{t(theme.label)}</PartLabel>
+                  {i === 0 && (
+                    <span aria-live="polite" className="shrink-0 px-1 pb-2.5 text-[13px] font-medium text-muted-foreground tabular-nums">
+                      {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : ""}
+                    </span>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-2">
                   {theme.items.map((key) => {
                     const on = value.includes(key);
@@ -525,7 +530,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
                 tabIndex={on ? 0 : -1}
                 onClick={() => pickReach(r.value)}
                 className={cn(
-                  "flex min-h-[78px] flex-col items-start justify-center rounded-[20px] ps-4 pe-3 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
+                  "flex min-h-[78px] flex-col items-start justify-start rounded-[20px] ps-4 pe-3 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
                   on ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]",
                 )}
               >
