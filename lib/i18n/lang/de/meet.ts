@@ -39,6 +39,30 @@ export const de: Translation<typeof en> = {
   "interest.cars": "Autos",
   "interest.chess": "Schach",
   "interest.learnLanguages": "Sprachen lernen",
+  "interest.basketball": "Basketball", // en
+  "interest.tennis": "Tennis", // en
+  "interest.swimming": "Schwimmen",
+  "interest.martialArts": "Kampfsport",
+  "interest.kabaddi": "Kabaddi", // en
+  "interest.meditation": "Meditation", // en
+  "interest.podcasts": "Podcasts", // en
+  "interest.comedy": "Comedy", // en
+  "interest.instruments": "Ein Instrument spielen",
+  "interest.theatre": "Theater",
+  "interest.crafts": "Basteln",
+  "interest.design": "Design", // en
+  "interest.poetry": "Lyrik",
+  "interest.baking": "Backen",
+  "interest.coffee": "Kaffee",
+  "interest.diy": "Heimwerken",
+  "interest.investing": "Geldanlage",
+  "interest.psychology": "Psychologie",
+  "interest.philosophy": "Philosophie",
+  "interest.space": "Weltraum",
+  "interest.nature": "Natur",
+  "interest.camping": "Camping", // en
+  "interest.motorbikes": "Motorräder",
+  "interest.environment": "Umwelt",
   "interestGroup.sport": "Sport und Fitness",
   "interestGroup.screen": "Musik, Film und Games",
   "interestGroup.create": "Kunst, Bücher und Stil",
@@ -64,6 +88,8 @@ export const de: Translation<typeof en> = {
   "speak.interests.text": "Wählen Sie ein paar Dinge aus, die Sie mögen. Mit Personen, die dieselben Interessen haben, kommt man leichter ins Gespräch.",
   "speak.interests.count": "{count} von {max} ausgewählt",
   "speak.interests.upTo": "Wählen Sie bis zu {max} aus.",
+  "speak.interests.search": "Interessen suchen",
+  "speak.interests.noMatch": "Nichts passt zu „{query}“.",
   "nearby.useLocation": "Meinen Standort verwenden",
   "nearby.locating": "Ihr Standort wird ermittelt…",
   "nearby.denied": "Ihr Browser teilt Ihren Standort nicht. Suchen Sie stattdessen Ihre Gegend.",
@@ -175,6 +201,7 @@ export const de: Translation<typeof en> = {
   "translate.tapToStart": "Auf diesem Gerät in {language} übersetzen",
   "translate.draftTitle": "Nachricht übersetzen",
   "translate.draftYours": "Ihre Sprache",
+  "translate.draftPick": "Wähle eine Sprache für die Übersetzung.",
   "translate.draftUse": "Übersetzung verwenden",
   "translate.draftKeep": "Meinen Text behalten",
   "translate.draftNone": "Dieses Gerät kann noch nicht nach {language} übersetzen. Probieren Sie eine andere Sprache.",

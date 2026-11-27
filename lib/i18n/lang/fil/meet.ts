@@ -39,6 +39,30 @@ export const fil: Translation<typeof en> = {
   "interest.cars": "Mga sasakyan",
   "interest.chess": "Chess", // en
   "interest.learnLanguages": "Pag-aaral ng wika",
+  "interest.basketball": "Basketball", // en
+  "interest.tennis": "Tennis", // en
+  "interest.swimming": "Paglangoy",
+  "interest.martialArts": "Martial arts", // en
+  "interest.kabaddi": "Kabaddi", // en
+  "interest.meditation": "Meditasyon",
+  "interest.podcasts": "Podcasts", // en
+  "interest.comedy": "Komedya",
+  "interest.instruments": "Pagtugtog ng instrumento",
+  "interest.theatre": "Teatro",
+  "interest.crafts": "Gawaing-kamay",
+  "interest.design": "Disenyo",
+  "interest.poetry": "Tula",
+  "interest.baking": "Pagbe-bake",
+  "interest.coffee": "Kape",
+  "interest.diy": "Gawang-sarili",
+  "interest.investing": "Pamumuhunan",
+  "interest.psychology": "Sikolohiya",
+  "interest.philosophy": "Pilosopiya",
+  "interest.space": "Kalawakan",
+  "interest.nature": "Kalikasan",
+  "interest.camping": "Camping", // en
+  "interest.motorbikes": "Motorsiklo",
+  "interest.environment": "Kapaligiran",
   "interestGroup.sport": "Isports at fitness",
   "interestGroup.screen": "Musika, pelikula at laro",
   "interestGroup.create": "Sining, libro at istilo",
@@ -64,6 +88,8 @@ export const fil: Translation<typeof en> = {
   "speak.interests.text": "Pumili ng ilang bagay na iyong kinagigiliwan. Mas madaling makausap ang mga taong may kaparehong hilig.",
   "speak.interests.count": "{count} sa {max} ang napili",
   "speak.interests.upTo": "Pumili ng hanggang {max}.",
+  "speak.interests.search": "Maghanap ng interes",
+  "speak.interests.noMatch": "Walang tumutugma sa “{query}”.",
   "nearby.useLocation": "Gamitin ang aking lokasyon",
   "nearby.locating": "Hinahanap ka…",
   "nearby.denied": "Hindi nagbabahagi ng lokasyon ang iyong browser. Maghanap na lang ng iyong lugar.",
@@ -175,6 +201,7 @@ export const fil: Translation<typeof en> = {
   "translate.tapToStart": "Isalin sa {language} sa device na ito",
   "translate.draftTitle": "Isalin ang mensahe mo",
   "translate.draftYours": "Ang wika mo",
+  "translate.draftPick": "Pumili ng wikang pagsasalinan.",
   "translate.draftUse": "Gamitin ang salin",
   "translate.draftKeep": "Panatilihin ang sarili kong mga salita",
   "translate.draftNone": "Hindi pa kayang isalin ng device na ito sa {language}. Subukan ang ibang wika.",

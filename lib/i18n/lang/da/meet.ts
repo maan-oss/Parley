@@ -39,6 +39,30 @@ export const da: Translation<typeof en> = {
   "interest.cars": "Biler",
   "interest.chess": "Skak",
   "interest.learnLanguages": "Sprogindlæring",
+  "interest.basketball": "Basketball", // en
+  "interest.tennis": "Tennis", // en
+  "interest.swimming": "Svømning",
+  "interest.martialArts": "Kampsport",
+  "interest.kabaddi": "Kabaddi", // en
+  "interest.meditation": "Meditation", // en
+  "interest.podcasts": "Podcasts", // en
+  "interest.comedy": "Komik",
+  "interest.instruments": "At spille et instrument",
+  "interest.theatre": "Teater",
+  "interest.crafts": "Håndarbejde",
+  "interest.design": "Design", // en
+  "interest.poetry": "Poesi",
+  "interest.baking": "Bagning",
+  "interest.coffee": "Kaffe",
+  "interest.diy": "Gør-det-selv",
+  "interest.investing": "Investering",
+  "interest.psychology": "Psykologi",
+  "interest.philosophy": "Filosofi",
+  "interest.space": "Rummet",
+  "interest.nature": "Natur",
+  "interest.camping": "Camping", // en
+  "interest.motorbikes": "Motorcykler",
+  "interest.environment": "Miljø",
   "interestGroup.sport": "Sport og fitness",
   "interestGroup.screen": "Musik, film og spil",
   "interestGroup.create": "Kunst, bøger og stil",
@@ -64,6 +88,8 @@ export const da: Translation<typeof en> = {
   "speak.interests.text": "Vælg et par ting, du nyder. Personer, der deler dem, er nemmere at begynde at snakke med.",
   "speak.interests.count": "{count} af {max} valgt",
   "speak.interests.upTo": "Vælg op til {max}.",
+  "speak.interests.search": "Søg i interesser",
+  "speak.interests.noMatch": "Intet matcher “{query}”.",
   "nearby.useLocation": "Brug min placering",
   "nearby.locating": "Finder dig…",
   "nearby.denied": "Din browser deler ikke din placering. Søg i stedet efter dit område.",
@@ -175,6 +201,7 @@ export const da: Translation<typeof en> = {
   "translate.tapToStart": "Oversæt til {language} på denne enhed",
   "translate.draftTitle": "Oversæt din besked",
   "translate.draftYours": "Dit sprog",
+  "translate.draftPick": "Vælg et sprog at oversætte til.",
   "translate.draftUse": "Brug oversættelsen",
   "translate.draftKeep": "Behold mine ord",
   "translate.draftNone": "Denne enhed kan endnu ikke oversætte til {language}. Prøv et andet sprog.",

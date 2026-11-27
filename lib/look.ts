@@ -169,7 +169,10 @@ export function fitStatusText(text: string, font: string | undefined, width: num
   if (!ruler) {
     ruler = document.createElement("div");
     ruler.setAttribute("aria-hidden", "true");
-    ruler.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere;letter-spacing:-0.015em;text-align:center;contain:layout style";
+    // Words are kept whole while fitting: a size at which a word would have to break across lines doesn't fit, so a narrow
+    // box makes the words smaller rather than splitting "stretch" into "stre" and "tch". Only a word too long for the box
+    // even at the smallest size breaks (the box itself breaks anywhere).
+    ruler.style.cssText = "position:fixed;left:-10000px;top:0;visibility:hidden;pointer-events:none;white-space:pre-wrap;overflow-wrap:normal;letter-spacing:-0.015em;text-align:center;contain:layout style";
     document.body.appendChild(ruler);
   }
   const el = ruler;

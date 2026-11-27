@@ -323,7 +323,8 @@ export function Avatar({
   const shown = !glyph && !!photo && failed !== attempt ? photo : null;
   const waiting = !glyph && !!photo && !shown && !served;
   return (
-    <div className={cn("relative shrink-0", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : waiting ? "waiting" : "initials"} data-row-avatar={lead ? "" : undefined}>
+    // Round itself, so a ring or shadow given to the picture (a stack of faces, a border) follows the circle, not a square.
+    <div className={cn("relative shrink-0 rounded-full", className)} style={{ width: size, height: size }} data-avatar={shown ? "photo" : waiting ? "waiting" : "initials"} data-row-avatar={lead ? "" : undefined}>
       <div
         className="relative isolate flex h-full w-full items-center justify-center overflow-hidden rounded-full font-semibold text-white select-none"
         // With a photo, a quiet circle holds its place until it arrives (it fades in over it), not the initials on a colour
@@ -804,9 +805,14 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
     setDrag(null);
   };
   const lifted = held && !disabled && !reduce;
+  // Kept live through a change of theme (Pure black, light and dark): the page's crossfade leaves the switch out of its
+  // pictures and the one-frame hold on transitions passes it by, so its knob slides every time, whichever way the page goes.
+  const vt = `switch-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <button
       type="button"
+      data-keep-motion
+      style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties}
       role="switch"
       aria-checked={checked}
       aria-label={label}
@@ -850,6 +856,7 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
     >
       <span
         aria-hidden
+        data-keep-motion
         // At night the switch turns over as the accent does: on, an ivory track with an ink knob. The knob runs on the
         // compositor with a CSS transition on Apple's snappy spring (a touch of give as it lands); under a finger it follows
         // the finger with no transition at all.
@@ -1433,14 +1440,26 @@ function SheetPanel({
   useEffect(() => {
     const el = body.current;
     if (desktop || !el) return;
-    let start: { y: number; on: boolean } | null = null;
+    let start: { y: number; on: boolean; scroller: HTMLElement } | null = null;
     let lastY = 0;
     let lastT = 0;
     let speed = 0;
+    // The box that scrolls under the finger: a list with its own scroll inside the sheet (a language list under its search
+    // field), or else the sheet's body. A pull down only moves the sheet once that box is at its top, so scrolling a list
+    // back up scrolls it, rather than taking the whole sheet down and closing it.
+    const scrollerOf = (from: HTMLElement): HTMLElement => {
+      for (let node: HTMLElement | null = from; node && node !== el; node = node.parentElement) {
+        if (node.scrollHeight > node.clientHeight + 1) {
+          const oy = getComputedStyle(node).overflowY;
+          if (oy === "auto" || oy === "scroll") return node;
+        }
+      }
+      return el;
+    };
     const onStart = (e: TouchEvent) => {
       if (e.touches.length !== 1) return;
       if ((e.target as HTMLElement).closest("input, textarea, select, [contenteditable=true], [role=slider], [data-no-sheet-drag]")) return;
-      start = { y: e.touches[0].clientY, on: false };
+      start = { y: e.touches[0].clientY, on: false, scroller: scrollerOf(e.target as HTMLElement) };
       lastY = start.y;
       lastT = performance.now();
       speed = 0;
@@ -1454,7 +1473,7 @@ function SheetPanel({
       lastY = cy;
       lastT = now;
       if (!start.on) {
-        if (dy > 6 && el.scrollTop <= 0) start.on = true;
+        if (dy > 6 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
         else if (Math.abs(dy) > 6) {
           start = null;
           return;
@@ -1493,6 +1512,7 @@ function SheetPanel({
   // spring (no bounce, so it never lifts off the edge); a computer's dialog settles in from a touch smaller and lower. Going,
   // it leaves quickly on iOS's own curve, from wherever a finger left it.
   const shade = useRef<HTMLDivElement>(null);
+  const shadeArmed = useRef(false);
   const [present, safeToRemove] = usePresence();
   useLayoutEffect(() => {
     const el = panel.current;
@@ -1552,7 +1572,18 @@ function SheetPanel({
 
   return (
     <div className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
-      <div ref={shade} aria-hidden className="absolute inset-0 bg-black/35 dark:bg-black/55" onClick={onClose} />
+      <div
+        ref={shade}
+        aria-hidden
+        className="absolute inset-0 bg-black/35 dark:bg-black/55"
+        // Only a press that starts on the shade closes the sheet, not the lift of a finger that opened it by holding.
+        onPointerDown={() => {
+          shadeArmed.current = true;
+        }}
+        onClick={() => {
+          if (shadeArmed.current) onClose();
+        }}
+      />
       <motion.div
         ref={panel}
         role="dialog"
@@ -1651,6 +1682,34 @@ export interface MenuItem {
 // Like a sheet, a closed menu isn't drawn again while it stays closed.
 export const ActionMenu = memo(ActionMenuView, (a, b) => !a.open && !b.open);
 
+// What a menu was opened from: the last press (a click, a tap, Enter or Space on a control) and the box of the control it
+// was on, read as a menu opens. The menu grows out of that point, so a "…" at the far end of a bar opens from there and not
+// from the menu's other corner, and a menu with no room under its button opens above the button rather than over it.
+type Opener = { x: number; y: number; rect: DOMRect | null; t: number };
+let lastOpener: Opener | null = null;
+if (typeof window !== "undefined") {
+  const controlOf = (el: EventTarget | null) => (el instanceof Element ? el.closest<HTMLElement>("button, [role=button], a, [role=menuitem]") : null);
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      lastOpener = { x: e.clientX, y: e.clientY, rect: controlOf(e.target)?.getBoundingClientRect() ?? null, t: performance.now() };
+    },
+    true,
+  );
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const rect = controlOf(document.activeElement)?.getBoundingClientRect() ?? null;
+      if (rect) lastOpener = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2, rect, t: performance.now() };
+    },
+    true,
+  );
+}
+function freshOpener(): Opener | null {
+  return lastOpener && performance.now() - lastOpener.t < 1500 ? lastOpener : null;
+}
+
 // Under the focused control (where a menu opened from the keyboard belongs), or the middle of the window.
 function focusedPoint(): { x: number; y: number } {
   const el = document.activeElement;
@@ -1697,10 +1756,13 @@ function ActionMenuView({
   const [fallback, setFallback] = useState<{ x: number; y: number } | null>(() => (open && !anchor && typeof document !== "undefined" ? focusedPoint() : null));
   // Which row that opens in place is open (one at a time); every menu opens with them shut.
   const [expanded, setExpanded] = useState<string | null>(null);
+  // The press that opened it, read once as it opens.
+  const [from, setFrom] = useState<Opener | null>(() => (open && typeof window !== "undefined" ? freshOpener() : null));
   if (open !== wasOpen) {
     setWasOpen(open);
     setExpanded(null);
     if (open && !anchor && typeof document !== "undefined") setFallback(focusedPoint());
+    if (open && typeof window !== "undefined") setFrom(freshOpener());
   }
 
   // On a computer a menu (from a right-click or the keyboard) takes focus, so the arrow keys work in it, and
@@ -1754,8 +1816,15 @@ function ActionMenuView({
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
   const tall = 12 + noteH + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
   const up = !!at && at.y + tall > window.innerHeight - 12;
-  const y = at ? Math.max(12, up ? Math.min(at.y, window.innerHeight - 12) - tall : at.y) : 0;
+  // A menu hung under a control (its point just below the control's foot) that has to open upwards opens above the control,
+  // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.
+  const hang = from?.rect && at && at.y >= from.rect.bottom - 2 && at.y <= from.rect.bottom + 20 ? from.rect : null;
+  const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, window.innerHeight - 12) : 0;
+  const y = at ? Math.max(12, up ? foot - tall : at.y) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
+  // It grows out of the point it was opened from (the pressed control, or the pointer), held to the menu's edge; without
+  // one, out of the corner nearest where it was asked to open.
+  const originX = from && at ? `${Math.round(Math.max(16, Math.min(width - 16, from.x - x)))}px` : mode === "pull" ? side : at && at.x - x <= 132 ? "left" : "right";
 
   return createPortal(
     <AnimatePresence>
@@ -1771,7 +1840,7 @@ function ActionMenuView({
           backdrop={mode === "context" ? "bg-black/25 backdrop-blur-[18px] dark:bg-black/45" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
           label={title ?? t("common.menu")}
           // It grows out of the corner nearest the point it was opened at.
-          menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${mode === "pull" ? side : at.x - x <= 132 ? "left" : "right"} ${up ? "bottom" : "top"}` } : undefined}
+          menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
         >
           {mode === "sheet" && (
             <div className="flex justify-center pt-2.5 pb-1">
@@ -1946,6 +2015,7 @@ function MenuLayer({
   const shade = useRef<HTMLDivElement>(null);
   const lifted = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
+  const armed = useRef(false);
   const [present, safeToRemove] = usePresence();
   useLayoutEffect(() => {
     const el = menu.current;
@@ -1957,7 +2027,9 @@ function MenuLayer({
       return;
     }
     if (mode === "desktop") {
-      el.animate([{ opacity: 0, transform: "scale(0.95)" }, { opacity: 1, transform: "none" }], { duration: 150, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+      const grow = springCss(0.24, 0.08);
+      el.animate([{ transform: "scale(0.9)" }, { transform: "none" }], { duration: grow.duration, easing: grow.easing });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
       return;
     }
     if (mode === "pull" || mode === "context") {
@@ -1986,7 +2058,7 @@ function MenuLayer({
     shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
     lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
     const run = quiet || mode === "desktop"
-      ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 120, easing: "ease-out", fill: "forwards" })
+      ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 140, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
       : mode === "sheet"
         ? el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
         : el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.86)" }], { duration: 170, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
@@ -2032,10 +2104,17 @@ function MenuLayer({
       <div
         ref={shade}
         className={cn("absolute inset-0", backdrop)}
-        onClick={onClose}
+        // Only a press that starts on the shade closes the menu: the finger that held something to open it lifts over the
+        // shade, and that lift (and the click a browser makes of it) must not close what it just opened.
+        onPointerDown={() => {
+          armed.current = true;
+        }}
+        onClick={() => {
+          if (armed.current) onClose();
+        }}
         onContextMenu={(e) => {
           e.preventDefault();
-          onClose();
+          if (armed.current) onClose();
         }}
       />
       {mode === "context" ? (
@@ -2382,6 +2461,25 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
           {children}
         </div>
       </div>
+    </div>
+  );
+}
+
+// Where you are in a few steps, as a phone's own set-up pages show it: a dot for each step, the one you're on drawn out into
+// a short bar that leads the way along them. Done ones are ink, ones to come are faint. Used by creating an account and by
+// setting up Meet people, so every set-up in Parley shows its steps the same way.
+export function StepDots({ count, at, label, className }: { count: number; at: number; label: string; className?: string }) {
+  return (
+    <div role="progressbar" aria-valuemin={1} aria-valuemax={count} aria-valuenow={at + 1} aria-valuetext={label} className={cn("pointer-events-none flex items-center justify-center gap-[7px]", className)}>
+      {Array.from({ length: count }, (_, i) => (
+        <span
+          key={i}
+          className={cn(
+            "h-[7px] rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
+            i === at ? "w-[26px] bg-foreground" : i < at ? "w-[7px] bg-foreground/55" : "w-[7px] bg-foreground/15",
+          )}
+        />
+      ))}
     </div>
   );
 }

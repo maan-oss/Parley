@@ -3,18 +3,18 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
-import { Plus, Radio } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { Button, Empty, useIsDesktop, usePrefersReducedMotion } from "./ui";
+import { useIsDesktop, usePrefersReducedMotion } from "./ui";
 import { useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
 import { ChannelList } from "./channel-list";
 import { CreateChannel } from "./channel-create";
-import { ChannelsContext, useOpenCreate } from "./channel-context";
+import { ChannelsContext } from "./channel-context";
 import { goBack } from "./app-nav";
 import { paneEnter } from "./shell";
+import { PaneRest } from "./pane-rest";
 
 // The Channels pages. On a computer the list sits on the left, 360 px wide, and the open channel (or the empty state)
 // fills the rest. On a phone the list is the whole page, and a channel opens as a second screen with its back arrow.
@@ -75,24 +75,8 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
   );
 }
 
-// The right side of the page when no channel is open: what channels are, and a way to make one.
+// The right side of the page when no channel is open: the rest every tab shares (pane-rest.tsx). The drawing and Create
+// channel are with the list when there is nothing in it.
 export function ChannelIndex() {
-  const { t } = useI18n();
-  const openCreate = useOpenCreate();
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <Empty
-        pane
-        icon={Radio}
-        art="channels"
-        title={t("channels.emptyTitle")}
-        action={
-          <Button onClick={openCreate}>
-            <Plus size={16} strokeWidth={2} aria-hidden />
-            {t("channels.create")}
-          </Button>
-        }
-      />
-    </div>
-  );
+  return <PaneRest />;
 }

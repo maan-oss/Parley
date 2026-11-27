@@ -17,7 +17,7 @@ import { sealOwnVote, sealPollVote } from "@/lib/e2e/status-poll";
 import { useApp } from "./provider";
 import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion, revealWhenLoaded } from "./ui";
 import { EmojiPanel } from "./emoji-panel";
-import { MentionWords, directChatWith, quoteOf } from "./status-mentions";
+import { MentionOpen, MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PollResults, PollSticker, QuestionSticker, STICKER_WIDTH } from "./status-stickers";
 import { EmojiArt, MusicRecord, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
 import { VoiceNoteArt } from "./status-voice-note";
@@ -199,6 +199,8 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const requestClose = () => {
     if (closing.current) return;
     closing.current = true;
+    // Its sound and pictures stop the moment it starts to go, not when the card has finished shrinking away.
+    for (const media of overlayRef.current?.querySelectorAll<HTMLMediaElement>("audio, video") ?? []) media.pause();
     if (reduce) return onClose();
     measure();
     from.current = current ? thumbBox(current.userId) : null;
@@ -368,6 +370,11 @@ function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "e
       <Icon size={24} strokeWidth={1.8} />
     </button>
   );
+}
+
+// A pulled box's side as a share of the text area, kept in range whoever made it; a side that wasn't pulled is the whole.
+function share(v: unknown): number {
+  return typeof v === "number" && Number.isFinite(v) ? Math.max(0.12, Math.min(1, v)) : 1;
 }
 
 // One update on screen, inside the run it was opened in. Everything about it is one card: the media or words, the bars and the
@@ -713,7 +720,17 @@ function Story({
   const preview = !waiting && current.kind === "text" ? current.meta?.preview : undefined;
   const wordsAt = !waiting && current.kind === "text" && current.meta?.words && typeof current.meta.words === "object" ? current.meta.words : undefined;
   const collage = current.meta?.collage;
+  // A name mentioned on the update opens that person's profile (their chat's info), and the viewer goes.
+  const openMention = (id: Id) => {
+    if (id === meId) return;
+    void directChatWith({ chat, sync }, id).then((res) => {
+      if (!res.ok) return toast(errorText(res));
+      requestClose();
+      router.push(`/chats/${res.chatId}/info`);
+    });
+  };
   return (
+    <MentionOpen.Provider value={openMention}>
     <div
       ref={cardRef}
       className="absolute inset-0 touch-none select-none [-webkit-touch-callout:none]"
@@ -740,14 +757,24 @@ function Story({
         {!waiting && current.kind === "text" && wordsAt && (
           <PlacedView key={`words-${current.id}`} place={wordsAt} cardW={card.w} cardH={card.h}>
             <motion.div
-              className="flex flex-col items-center"
-              style={{ width: textBox(360).w }}
+              className="flex flex-col items-center justify-center"
+              // A box whose sides the poster pulled: its own width and height, the words fitted inside it.
+              style={{ width: textBox(360).w * share(wordsAt.bw), minHeight: wordsAt.bh ? textBox(360, ((card.h - 224) * 360) / (card.w || 360)).h * share(wordsAt.bh) : undefined }}
               aria-live="polite"
               initial={{ opacity: 0, filter: "blur(6px)" }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
               transition={reduce ? { duration: 0 } : fadeSlow}
             >
-              {current.body && <StatusWords status={current} box={textBox(360, ((card.h - 224) * 360) / (card.w || 360))} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
+              {current.body && (
+                <StatusWords
+                  status={current}
+                  box={(() => {
+                    const b = textBox(360, ((card.h - 224) * 360) / (card.w || 360));
+                    return { w: b.w * share(wordsAt.bw), h: b.h * share(wordsAt.bh) };
+                  })()}
+                  className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")}
+                />
+              )}
               {preview && (
                 <div className={cn("pointer-events-auto w-full", current.body && "mt-5")}>
                   <StatusLinkCard preview={preview} light={light} href />
@@ -1235,6 +1262,7 @@ function Story({
         </Sheet>
       </motion.div>
     </div>
+    </MentionOpen.Provider>
   );
 }
 

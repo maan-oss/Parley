@@ -184,15 +184,12 @@ export class CallCamera {
     const c = active();
     const turn = ++this.changes;
     if (this.pipe) {
+      // Once effects have been used in a call, the camera keeps going through them (with none on, a plain copy), so turning
+      // them off and on again never swaps the picture's track and the picture never blinks.
       this.pipe.setInput(raw);
-      if (hasAny(c)) {
-        const s = await settingsFor(c);
-        if (turn === this.changes) this.pipe?.update(s);
-        return this.pipe?.track ?? raw;
-      }
-      this.pipe.stop();
-      this.pipe = null;
-      return raw;
+      const s = await settingsFor(c);
+      if (turn === this.changes) this.pipe?.update(s);
+      return this.pipe?.track ?? raw;
     }
     if (!hasAny(c)) return raw;
     try {
@@ -222,19 +219,10 @@ export class CallCamera {
     const c = active();
     const turn = ++this.changes;
     if (this.pipe) {
-      if (hasAny(c)) {
-        const s = await settingsFor(c);
-        if (turn === this.changes) this.pipe?.update(s);
-        return null;
-      }
-      const pipe = this.pipe;
-      const raw = this.raw;
-      this.pipe = null;
-      if (!raw) {
-        pipe.stop();
-        return null;
-      }
-      return { track: raw, done: () => pipe.stop() };
+      // All off too: the same track carries on, as a plain copy of the camera (see wrap).
+      const s = await settingsFor(c);
+      if (turn === this.changes) this.pipe?.update(s);
+      return null;
     }
     if (!hasAny(c)) return null;
     this.raw = current;

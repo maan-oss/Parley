@@ -3,7 +3,7 @@
 import { useEffect, useEffectEvent, useId, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Download, Eye, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
+import { Download, Eye, Globe2, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { languageInfo, type Key, type Lang, type Translate } from "@/lib/i18n";
 import {
@@ -212,12 +212,18 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
 // Interests grouped the way people think of them, each with its picture. Only the ones the server accepts
 // (lib/meet.ts INTERESTS) are offered; one it accepts that no theme names goes at the end of the last theme.
 const INTEREST_THEMES: { label: Key; items: [key: string, emoji: string][] }[] = [
-  { label: "meet.interestGroup.sport", items: [["cricket", "🏏"], ["football", "⚽"], ["badminton", "🏸"], ["running", "🏃"], ["fitness", "💪"], ["yoga", "🧘"], ["hiking", "🥾"], ["cycling", "🚴"]] },
-  { label: "meet.interestGroup.screen", items: [["music", "🎵"], ["singing", "🎤"], ["dance", "💃"], ["movies", "🎬"], ["tv", "📺"], ["anime", "🌸"], ["gaming", "🎮"]] },
-  { label: "meet.interestGroup.create", items: [["art", "🎨"], ["photography", "📷"], ["writing", "✍️"], ["books", "📚"], ["fashion", "👗"]] },
-  { label: "meet.interestGroup.home", items: [["cooking", "🍳"], ["food", "🍜"], ["gardening", "🌱"], ["pets", "🐾"], ["parenting", "👶"]] },
-  { label: "meet.interestGroup.learn", items: [["coding", "💻"], ["business", "💼"], ["science", "🔭"], ["history", "🏛️"], ["learnLanguages", "🗣️"], ["chess", "♟️"]] },
-  { label: "meet.interestGroup.world", items: [["travel", "✈️"], ["cars", "🚗"], ["volunteering", "🤝"], ["faith", "🙏"]] },
+  {
+    label: "meet.interestGroup.sport",
+    items: [["cricket", "🏏"], ["football", "⚽"], ["kabaddi", "🤼"], ["badminton", "🏸"], ["basketball", "🏀"], ["tennis", "🎾"], ["running", "🏃"], ["swimming", "🏊"], ["fitness", "💪"], ["yoga", "🧘"], ["meditation", "🪷"], ["martialArts", "🥋"], ["hiking", "🥾"], ["cycling", "🚴"]],
+  },
+  { label: "meet.interestGroup.screen", items: [["music", "🎵"], ["singing", "🎤"], ["instruments", "🎸"], ["dance", "💃"], ["movies", "🎬"], ["tv", "📺"], ["anime", "🌸"], ["comedy", "😂"], ["theatre", "🎭"], ["podcasts", "🎧"], ["gaming", "🎮"]] },
+  { label: "meet.interestGroup.create", items: [["art", "🎨"], ["photography", "📷"], ["design", "📐"], ["crafts", "🧶"], ["writing", "✍️"], ["poetry", "🪶"], ["books", "📚"], ["fashion", "👗"]] },
+  { label: "meet.interestGroup.home", items: [["cooking", "🍳"], ["baking", "🧁"], ["food", "🍜"], ["coffee", "☕"], ["gardening", "🌱"], ["diy", "🔨"], ["pets", "🐾"], ["parenting", "👶"]] },
+  {
+    label: "meet.interestGroup.learn",
+    items: [["coding", "💻"], ["business", "💼"], ["investing", "📈"], ["science", "🔭"], ["space", "🚀"], ["psychology", "🧠"], ["philosophy", "💭"], ["history", "🏛️"], ["learnLanguages", "🗣️"], ["chess", "♟️"]],
+  },
+  { label: "meet.interestGroup.world", items: [["travel", "✈️"], ["nature", "🌿"], ["camping", "🏕️"], ["cars", "🚗"], ["motorbikes", "🏍️"], ["environment", "♻️"], ["volunteering", "🤝"], ["faith", "🙏"]] },
 ];
 
 const EMOJI = new Map<string, string>(INTEREST_THEMES.flatMap((theme) => theme.items));
@@ -237,39 +243,53 @@ export function interestEmoji(key: string): string {
   return EMOJI.get(key) ?? "✨";
 }
 
+// Sixty-odd interests in six themes, with a search over all of them. Picking or searching never moves the ones around a
+// chip: a picked chip only takes the metal finish, and a search hides what doesn't match rather than reordering it.
 export function InterestsEditor({ value, onChange }: { value: string[]; onChange: (interests: string[]) => void }) {
   const { t } = useI18n();
   const id = useId();
+  const [query, setQuery] = useState("");
   const full = value.length >= MAX_INTERESTS;
   const toggle = (key: string) => {
     if (value.includes(key)) onChange(value.filter((k) => k !== key));
     else if (!full) onChange([...value, key]);
   };
+  const q = query.trim().toLocaleLowerCase();
+  const matches = (key: string) => !q || interestLabel(t, key).toLocaleLowerCase().includes(q) || key.toLowerCase().includes(q);
+  const shown = THEMES.map((theme) => ({ ...theme, items: theme.items.filter(matches) })).filter((theme) => theme.items.length > 0);
   return (
     <div>
-      <p aria-live="polite" className="px-1 pb-5 text-[13px] font-medium text-muted-foreground tabular-nums">
+      <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={t("meet.speak.clear")} />
+      <p aria-live="polite" className="px-1 pt-3.5 pb-5 text-[13px] font-medium text-muted-foreground tabular-nums">
         {value.length === 0 ? t("meet.speak.interests.upTo", { max: MAX_INTERESTS }) : t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS })}
       </p>
-      <div className="space-y-6">
-        {THEMES.map((theme, i) => (
-          <section key={theme.label} aria-labelledby={`${id}-${i}`}>
-            <PartLabel id={`${id}-${i}`}>{t(theme.label)}</PartLabel>
-            <div className="flex flex-wrap gap-2">
-              {theme.items.map((key) => {
-                const on = value.includes(key);
-                return (
-                  <Chip key={key} selected={on} disabled={!on && full} onClick={() => toggle(key)} className="h-10 ps-3 pe-4">
-                    <span aria-hidden className="text-[16px] leading-none">
-                      {interestEmoji(key)}
-                    </span>
-                    {interestLabel(t, key)}
-                  </Chip>
-                );
-              })}
-            </div>
-          </section>
-        ))}
-      </div>
+      {shown.length === 0 ? (
+        <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
+      ) : (
+        <div className="space-y-6">
+          {shown.map((theme) => {
+            const n = THEMES.findIndex((x) => x.label === theme.label);
+            return (
+              <section key={theme.label} aria-labelledby={`${id}-${n}`}>
+                <PartLabel id={`${id}-${n}`}>{t(theme.label)}</PartLabel>
+                <div className="flex flex-wrap gap-2">
+                  {theme.items.map((key) => {
+                    const on = value.includes(key);
+                    return (
+                      <Chip key={key} selected={on} disabled={!on && full} onClick={() => toggle(key)} className="h-10 ps-3 pe-4">
+                        <span aria-hidden className="text-[16px] leading-none">
+                          {interestEmoji(key)}
+                        </span>
+                        {interestLabel(t, key)}
+                      </Chip>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -280,6 +300,19 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
 const RANGE_WORDS: Partial<Record<number, Key>> = { 2: "meet.range.2", 10: "meet.range.10", 25: "meet.range.25", 50: "meet.range.50" };
 const DEFAULT_RANGE: AreaRange = AREA_RANGES.find((km) => km === 10) ?? AREA_RANGES[0];
 type Reach = AreaRange | "any";
+
+// A distance drawn: you as a dot, the area as a ring that grows with it; Anywhere is the globe.
+function ReachMark({ reach, on }: { reach: Reach; on: boolean }) {
+  const tone = on ? "text-(--metal-text)" : "text-muted-foreground";
+  if (reach === "any") return <Globe2 size={26} strokeWidth={1.6} aria-hidden className={cn("mt-0.5 shrink-0", tone)} />;
+  const r = { 2: 5, 10: 8.5, 25: 11.5, 50: 14.5 }[reach];
+  return (
+    <svg aria-hidden viewBox="0 0 32 32" className={cn("mt-0.5 size-[30px] shrink-0", tone)}>
+      <circle cx="16" cy="16" r={r} fill="currentColor" fillOpacity={0.12} stroke="currentColor" strokeOpacity={0.55} strokeWidth={1.2} />
+      <circle cx="16" cy="16" r={2.2} fill="currentColor" />
+    </svg>
+  );
+}
 
 // Where a person is, as a neighbourhood and a point about 1 km wide, and how far to look from there. Their
 // browser's exact position is rounded by the server before anything is kept, and a typed place is never stored.
@@ -496,12 +529,17 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
                 tabIndex={on ? 0 : -1}
                 onClick={() => pickReach(r.value)}
                 className={cn(
-                  "flex min-h-[78px] flex-col items-start justify-center rounded-[20px] px-4 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
+                  "flex min-h-[78px] flex-col items-start justify-center rounded-[20px] ps-4 pe-3 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
                   on ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]",
                 )}
               >
-                <span className="text-[17px] leading-tight font-semibold tracking-[-0.01em]">{r.title}</span>
-                <span className={cn("mt-1 text-[12.5px] leading-snug", on ? "opacity-75" : "text-muted-foreground")}>{r.text}</span>
+                <span className="flex w-full items-start gap-2">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[17px] leading-tight font-semibold tracking-[-0.01em]">{r.title}</span>
+                    <span className={cn("mt-1 block text-[12.5px] leading-snug", on ? "opacity-75" : "text-muted-foreground")}>{r.text}</span>
+                  </span>
+                  <ReachMark reach={r.value} on={on} />
+                </span>
               </button>
             );
           })}
@@ -527,7 +565,8 @@ const VISIBILITY: { value: Visibility; label: Key; text: Key }[] = [
   { value: "nobody", label: "meet.visibility.nobody", text: "meet.visibility.nobodyText" },
 ];
 
-// Three choices, one under another, with the chosen one saying in a line what it means.
+// Three choices, one under another, each saying in a line what it means. Every line is always there, so picking another
+// changes only the mark: nothing opens or closes, and the sheet around it keeps its size.
 export function VisibilityChoice({ id, value, onChange }: { id: string; value: Visibility; onChange: (v: Visibility) => void }) {
   const { t, dir } = useI18n();
   return (
@@ -547,7 +586,7 @@ export function VisibilityChoice({ id, value, onChange }: { id: string; value: V
             role="radio"
             aria-checked={on}
             aria-label={t(o.label)}
-            aria-describedby={on ? textId : undefined}
+            aria-describedby={textId}
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
@@ -560,21 +599,9 @@ export function VisibilityChoice({ id, value, onChange }: { id: string; value: V
             </span>
             <span className="min-w-0 flex-1">
               <span className="block text-[15.5px] leading-snug font-medium">{t(o.label)}</span>
-              <AnimatePresence initial={false}>
-                {on && (
-                  <motion.span
-                    key="text"
-                    id={textId}
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={spring}
-                    className="block overflow-hidden"
-                  >
-                    <span className="block pt-1 text-[13.5px] leading-snug text-muted-foreground">{t(o.text)}</span>
-                  </motion.span>
-                )}
-              </AnimatePresence>
+              <span id={textId} className={cn("block pt-1 text-[13.5px] leading-snug transition-colors duration-base", on ? "text-muted-foreground" : "text-muted-foreground/75")}>
+                {t(o.text)}
+              </span>
             </span>
           </button>
         );
@@ -656,14 +683,27 @@ export function MeetSettings({ value, onChange, onDownload }: { value: MeetProfi
         <Row icon={ShieldCheck} title={t("meet.transparency.title")} onClick={() => setOpen("about")} />
       </Group>
 
-      {rows.map((r) => (
-        <Sheet key={r.key} open={open === r.key} onClose={close} title={r.title} bodyClassName="px-5 pt-3.5 pb-6">
-          {editors[r.key]}
-          <Button className="mt-7 w-full" onClick={close}>
-            {t("common.done")}
-          </Button>
-        </Sheet>
-      ))}
+      {/* The pickers with a search or a list keep one size, the list scrolling inside it and Done pinned under it, so a search
+          that narrows the list never shrinks the sheet; who can find you is three rows and fits its sheet to them. */}
+      {rows.map((r) =>
+        r.key === "visibility" ? (
+          <Sheet key={r.key} open={open === r.key} onClose={close} title={r.title} bodyClassName="px-5 pt-3.5 pb-6">
+            {editors[r.key]}
+            <Button className="mt-7 w-full" onClick={close}>
+              {t("common.done")}
+            </Button>
+          </Sheet>
+        ) : (
+          <Sheet key={r.key} open={open === r.key} onClose={close} title={r.title} className="h-[min(88dvh,740px)] md:h-[min(660px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
+            <div className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-3.5 pb-5">{editors[r.key]}</div>
+            <div data-sheet-pinned className="shrink-0 border-t border-foreground/[0.06] px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-6">
+              <Button className="w-full" onClick={close}>
+                {t("common.done")}
+              </Button>
+            </div>
+          </Sheet>
+        ),
+      )}
       <Sheet open={open === "about"} onClose={close} title={t("meet.transparency.title")} bodyClassName="px-5 pt-2 pb-6">
         <TransparencyPanel bare />
         <Button variant="glass" className="mt-6 w-full" onClick={onDownload}>

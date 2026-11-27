@@ -16,8 +16,9 @@ import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type 
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp, useCalmMotion } from "./provider";
-import { Avatar, Button, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
+import { Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
 import { ScrollPage } from "./shell";
+import { PaneRest } from "./pane-rest";
 // The updates booked for later, under My status. Part of the page itself rather than loaded after it, so opening Updates is
 // one drawing, not a second one a moment later when this arrives.
 import { ScheduledUpdates } from "./status-schedule";
@@ -392,45 +393,33 @@ export function UpdatesScreen() {
       </FlipList>
     </div>
   );
-  // On a computer, with new updates to show, the page is two columns: you and the people already seen down the side, the
-  // new ones taking the room beside them. With nobody's updates yet, the picture that says so takes that room instead of
-  // sitting under your own card with the rest of the window bare. Otherwise it is one column.
-  const twoUp = recent.length > 0 || people.length === 0;
 
+  // The phone's title row: a camera for a photo or video update, and … for the rest, as WhatsApp's bar has them. (A
+  // computer's title row is drawn with its two panes, below.)
   const title = (
-    // As wide as the page under it, so the privacy button ends where the cards end, not out at the window's edge.
-    <div className={cn("mx-auto w-full max-w-[400px] split:mx-0", twoUp ? "split:max-w-[1200px]" : "split:max-w-[560px]")}>
+    <div className="mx-auto w-full max-w-[400px]">
       <PageTitle
-        className="md:px-0 split:px-6"
+        className="md:px-0"
         title={t("chats.nav.updates")}
-        // Labelled, not just an icon: a phone has no hover to show what the lock is for. It opens the choice here, over the
-        // page, and nothing moves behind it.
         trailing={
-          split ? (
-            <Button variant="glass" size="sm" onClick={() => setPrivacyOpen(true)}>
-              <Lock size={15} strokeWidth={1.8} aria-hidden />
-              {t("status.privacyButton")}
-            </Button>
-          ) : (
-            // As WhatsApp's bar: a camera for a photo or video update, and … for the rest.
-            <div className="flex items-center gap-2">
-              <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
-              <IconButton
-                label={t("common.more")}
-                icon={MoreHorizontal}
-                tone="bar"
-                aria-haspopup="menu"
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setPageMenu({ x: r.right - 264, y: r.bottom + 6 });
-                }}
-              />
-            </div>
-          )
+          <div className="flex items-center gap-2">
+            <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
+            <IconButton
+              label={t("common.more")}
+              icon={MoreHorizontal}
+              tone="bar"
+              aria-haspopup="menu"
+              onClick={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setPageMenu({ x: r.right - 264, y: r.bottom + 6 });
+              }}
+            />
+          </div>
         }
       />
     </div>
   );
+
 
   // On a phone, as WhatsApp lays out its updates: one row of small cards that runs off the edge of the screen, your own
   // first (to add one, or to watch yours), then each person with something new, then the ones already seen, their ring
@@ -485,95 +474,121 @@ export function UpdatesScreen() {
 
   return (
     <>
-      {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. The
-          title sits where every tab's title sits, so switching tabs never moves it. */}
-      {title}
-      <ScrollPage>
-        {media.input}
-        {photos.input}
-        {videos.input}
-        {layoutPicker.input}
-        {/* The top of the page is a resting place too (snap-start), so the page opens at the top with your status in view
-            rather than snapping down to the middle of the first story. */}
-        <div aria-hidden className="h-0 snap-start" />
-        {!split ? (
-          phonePage
-        ) : (
-          <div
-            ref={pageRef}
-            className={cn(
-              "mx-auto flex w-full max-w-[400px] flex-col gap-6 px-4 pb-6 md:px-0 split:mx-0 split:px-6",
-              twoUp ? "split:grid split:max-w-[1200px] split:grid-cols-[360px_minmax(0,1fr)] split:items-start split:gap-x-8 split:gap-y-6" : "split:max-w-[560px]",
-            )}
-          >
-            {/* When someone moves (seen, muted, new), the sections below them glide to their new places with the cards, rather
-                than jumping there before the cards have arrived. */}
-            <FlipList box={pageRef} order={[recent.map((p) => p.user.id).join(","), seen.map((p) => p.user.id).join(","), quiet.map((p) => p.user.id).join(","), showMuted ? "open" : ""].join("|")}>
-              {/* Your own status, then what's scheduled and the archive under it. */}
-              <div data-flip="me" className="flex flex-col gap-3 split:col-start-1 split:row-start-1">
-                <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
-                <ScheduledUpdates mine={mine} />
-                <ArchiveRow />
-              </div>
+      {split ? (
+        // On a computer Updates is two panes, as every tab is: down the side your own updates (with what's booked and the
+        // archive), the people already seen and the muted ones, under the same title row as Chats; beside them the people
+        // with something new, as large cards. With nothing new, that side rests as every tab's does (pane-rest.tsx), and with
+        // nobody's updates at all the picture sits in the list, as every tab's empty list has it.
+        <div className="flex min-h-0 min-w-0 flex-1">
+          <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">
+            <PageTitle
+              title={t("chats.nav.updates")}
+              trailing={
+                <>
+                  <IconButton label={t("status.privacyButton")} icon={Lock} tone="bar" onClick={() => setPrivacyOpen(true)} />
+                  <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
+                </>
+              }
+            />
+            <ScrollPage>
+              {media.input}
+              {photos.input}
+              {videos.input}
+              {layoutPicker.input}
+              <div ref={pageRef} className="flex flex-col gap-6 px-4 pb-6 md:px-6">
+                {/* When someone moves (seen, muted, new), the sections below them glide to their new places with them. */}
+                <FlipList box={pageRef} order={[seen.map((p) => p.user.id).join(","), quiet.map((p) => p.user.id).join(","), showMuted ? "open" : "", people.length === 0 ? "empty" : ""].join("|")}>
+                  <div data-flip="me" className="flex flex-col gap-3">
+                    <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
+                    <ScheduledUpdates mine={mine} />
+                    <ArchiveRow />
+                  </div>
 
-              {recent.length > 0 && (
-                <section data-flip="recent" aria-label={t("status.recent")} className="split:col-start-2 split:row-span-3 split:row-start-1">
+                  {seen.length > 0 && (
+                    <section data-flip="seen" aria-labelledby="updates-viewed" className="flex flex-col">
+                      <SectionHeading id="updates-viewed">{t("status.viewed")}</SectionHeading>
+                      {/* Seen, they step back: one quiet list in a card, the newest update small at the end of each row. */}
+                      <ul ref={seenRef} role="list" className="inset-rows relative overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+                        <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
+                          <AnimatePresence initial={false} mode="popLayout">
+                            {seen.map((p) => (
+                              <PersonRow key={p.user.id} section="seen" person={p} now={now} onOpen={open} onMenu={openMenu} />
+                            ))}
+                          </AnimatePresence>
+                        </FlipList>
+                      </ul>
+                    </section>
+                  )}
+
+                  {quiet.length > 0 && (
+                    <section data-flip="quiet" className="flex flex-col gap-1">
+                      <button
+                        type="button"
+                        aria-expanded={showMuted}
+                        onClick={() => setShowMuted((v) => !v)}
+                        className="flex w-full items-center gap-2 px-4 py-2 text-start transition-colors hover:text-foreground"
+                      >
+                        <span className="flex-1 text-[13px] font-semibold text-muted-foreground">{t("status.muted")}</span>
+                        <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{quiet.length}</span>
+                        <ChevronDown size={16} aria-hidden className={cn("text-muted-foreground transition-transform duration-300", showMuted && "rotate-180")} />
+                      </button>
+                      <AnimatePresence initial={false}>
+                        {showMuted && (
+                          <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="flex flex-col overflow-hidden">
+                            <AnimatePresence initial={false}>
+                              {quiet.map((p) => (
+                                <PersonRow key={p.user.id} section="quiet" person={p} now={now} onOpen={open} onMenu={openMenu} />
+                              ))}
+                            </AnimatePresence>
+                          </motion.ul>
+                        )}
+                      </AnimatePresence>
+                    </section>
+                  )}
+
+                  {/* The action is My updates above, so the picture carries no button of its own. */}
+                  {people.length === 0 && (
+                    <div data-flip="empty">
+                      <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="px-2" />
+                    </div>
+                  )}
+                </FlipList>
+              </div>
+            </ScrollPage>
+          </div>
+          <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+            {recent.length > 0 ? (
+              <ScrollPage>
+                {/* The new ones, under a heading on the line the list's first row starts on. */}
+                <section aria-labelledby="updates-recent" className="px-6 pt-6 pb-8">
+                  <h2 id="updates-recent" className="pb-4 text-[13px] font-semibold text-muted-foreground">
+                    {t("status.recent")}
+                  </h2>
                   {feed(recent)}
                 </section>
-              )}
-
-              {seen.length > 0 && (
-                <section data-flip="seen" aria-labelledby="updates-viewed" className="flex flex-col split:col-start-1 split:row-start-2">
-                  <SectionHeading id="updates-viewed">{t("status.viewed")}</SectionHeading>
-                  {/* Seen, they step back: one quiet list in a card, the newest update small at the end of each row. */}
-                  <ul ref={seenRef} role="list" className="inset-rows relative overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
-                    <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
-                      <AnimatePresence initial={false} mode="popLayout">
-                        {seen.map((p) => (
-                          <PersonRow key={p.user.id} section="seen" person={p} now={now} onOpen={open} onMenu={openMenu} />
-                        ))}
-                      </AnimatePresence>
-                    </FlipList>
-                  </ul>
-                </section>
-              )}
-
-              {quiet.length > 0 && (
-                <section data-flip="quiet" className="flex flex-col gap-1 split:col-start-1 split:row-start-3">
-                  <button
-                    type="button"
-                    aria-expanded={showMuted}
-                    onClick={() => setShowMuted((v) => !v)}
-                    className="flex w-full items-center gap-2 px-4 py-2 text-start transition-colors hover:text-foreground"
-                  >
-                    <span className="flex-1 text-[13px] font-semibold text-muted-foreground">{t("status.muted")}</span>
-                    <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{quiet.length}</span>
-                    <ChevronDown size={16} aria-hidden className={cn("text-muted-foreground transition-transform duration-300", showMuted && "rotate-180")} />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {showMuted && (
-                      <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="flex flex-col overflow-hidden">
-                        <AnimatePresence initial={false}>
-                          {quiet.map((p) => (
-                            <PersonRow key={p.user.id} section="quiet" person={p} now={now} onOpen={open} onMenu={openMenu} />
-                          ))}
-                        </AnimatePresence>
-                      </motion.ul>
-                    )}
-                  </AnimatePresence>
-                </section>
-              )}
-
-              {/* The action is the My status row above, so the empty picture carries no button of its own. */}
-              {people.length === 0 && (
-                <div data-flip="empty" className="split:col-start-2 split:row-span-3 split:row-start-1 split:grid split:min-h-[min(70dvh,560px)] split:place-items-center split:rounded-[28px] split:bg-foreground/[0.025]">
-                  <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="pt-6 split:pt-0" />
-                </div>
-              )}
-            </FlipList>
+              </ScrollPage>
+            ) : (
+              <PaneRest />
+            )}
           </div>
-        )}
-      </ScrollPage>
+        </div>
+      ) : (
+        <>
+          {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. The
+              title sits where every tab's title sits, so switching tabs never moves it. */}
+          {title}
+          <ScrollPage>
+            {media.input}
+            {photos.input}
+            {videos.input}
+            {layoutPicker.input}
+            {/* The top of the page is a resting place too (snap-start), so the page opens at the top with your status in view
+                rather than snapping down to the middle of the first story. */}
+            <div aria-hidden className="h-0 snap-start" />
+            {phonePage}
+          </ScrollPage>
+        </>
+      )}
 
 
       <ActionMenu
@@ -864,11 +879,9 @@ function MyStatusCard({
       {failed.length > 0 && <IconButton label={t("status.mine.discard")} icon={X} tone="ghost" size="md" className="me-2" onClick={() => failed.forEach((p) => discardStatus(p.key))} />}
       {failed.length === 0 && (
         // One clear way to start: New update, which opens on words and offers a photo, voice or a collage from there.
+        // A round + rather than a worded button, so My updates and its line keep the card's width in a narrow list.
         <div className="flex shrink-0 items-center pe-3">
-          <Button size="sm" variant="glass" data-update-start="text" onClick={onText} className="h-9 gap-1.5 ps-3 pe-3.5">
-            <Plus size={16} strokeWidth={2.2} aria-hidden />
-            {t("status.newUpdate")}
-          </Button>
+          <IconButton label={t("status.newUpdate")} icon={Plus} tone="glass" data-update-start="text" onClick={onText} />
         </div>
       )}
     </div>

@@ -37,13 +37,42 @@ export function settle(yes: boolean) {
 }
 
 type State = "granted" | "prompt" | "denied" | "unknown";
+// A browser that is slow to say (or never says) counts as one that can't: the caller goes straight to the browser's own
+// question rather than waiting on it.
 export async function deviceState(device: Device): Promise<State> {
   try {
-    const status = await navigator.permissions.query({ name: (device === "mic" ? "microphone" : "camera") as PermissionName });
-    return status.state;
+    const query = navigator.permissions.query({ name: (device === "mic" ? "microphone" : "camera") as PermissionName }).then((status) => status.state);
+    return await Promise.race([query, new Promise<State>((done) => setTimeout(() => done("unknown"), 700))]);
   } catch {
     return "unknown";
   }
+}
+
+// The sheet has to be on screen to be answered. If nothing has shown it within a moment (the page that asked has no sheet,
+// or its code couldn't load), the ask answers yes, and the browser's own question takes its place, so nothing waits on it.
+let shownAt = 0;
+export function sheetShown() {
+  shownAt = performance.now();
+}
+function askWithSheet(device: Device): Promise<boolean> {
+  return new Promise<boolean>((answer) => {
+    const asked = performance.now();
+    let done = false;
+    const once = (yes: boolean) => {
+      if (done) return;
+      done = true;
+      answer(yes);
+    };
+    show({ device, mode: "ask", answer: once });
+    setTimeout(() => {
+      if (done || shownAt >= asked) return;
+      if (ask?.answer === once) {
+        ask = null;
+        emit();
+      }
+      once(true);
+    }, 1500);
+  });
 }
 
 // Whether to go on to the device now. Allowed already, or a browser that can't say: yes, straight away. Never asked: the
@@ -55,10 +84,10 @@ export async function ensureDevice(device: Device, opts: { again?: boolean } = {
   // A browser driven by a test (navigator.webdriver) answers its own questions: it goes straight on.
   if (state === "granted" || state === "unknown" || navigator.webdriver) return true;
   if (state === "denied") {
-    showBlocked(device);
+    void showBlocked(device);
     return false;
   }
-  const yes = await new Promise<boolean>((answer) => show({ device, mode: "ask", answer }));
+  const yes = await askWithSheet(device);
   if (!yes) return false;
   // Continue: the browser's own question, then the stream it opened is closed again at once.
   try {
@@ -66,7 +95,7 @@ export async function ensureDevice(device: Device, opts: { again?: boolean } = {
     stream.getTracks().forEach((track) => track.stop());
   } catch (err) {
     const name = err instanceof DOMException || err instanceof Error ? err.name : "";
-    if (name === "NotAllowedError" || name === "SecurityError") showBlocked(device);
+    if (name === "NotAllowedError" || name === "SecurityError") void showBlocked(device);
     return false;
   }
   return !opts.again;
@@ -83,4 +112,21 @@ export function blockedBy(err: unknown, device: Device): boolean {
   if (name !== "NotAllowedError" && name !== "SecurityError") return false;
   void showBlocked(device);
   return true;
+}
+
+// The devices a call needs (the microphone, and the camera for a video call), checked together: one sheet for the first
+// that has never been asked (the camera's, for a video call, which says it's for calls), and then no test stream of its
+// own. The call's own request for both is the browser's one question, so there's one prompt, and the camera isn't opened,
+// closed and opened again (which on some phones leaves it busy for the call).
+export async function ensureDevices(devices: Device[]): Promise<boolean> {
+  const states = await Promise.all(devices.map(deviceState));
+  if (navigator.webdriver) return true;
+  const blocked = devices.find((_, i) => states[i] === "denied");
+  if (blocked) {
+    void showBlocked(blocked);
+    return false;
+  }
+  const unasked = devices.filter((_, i) => states[i] === "prompt");
+  if (!unasked.length) return true;
+  return askWithSheet(unasked.includes("camera") ? "camera" : unasked[0]);
 }

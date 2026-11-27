@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
 import { AtSign } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { answered, type Failure } from "@/lib/i18n/errors";
@@ -236,13 +236,33 @@ export function MentionButton({ onClick, light = false, disabled = false }: { on
 }
 
 // Words with their @mentions picked out: each mention's name in a soft pill, the rest as written.
+// Where a mention leads when it is tapped: the viewer gives this (their profile); elsewhere a mention is only words.
+export const MentionOpen = createContext<((id: Id) => void) | null>(null);
+
 export function MentionWords({ text, mentions, light = false }: { text: string; mentions?: StatusMention[]; light?: boolean }) {
   const parts = useMemo(() => splitMentions(text, mentions ?? []), [text, mentions]);
+  const open = useContext(MentionOpen);
+  const look = cn("rounded-[0.32em] px-[0.14em] box-decoration-clone", light ? "bg-[#1d1b18]/[0.1]" : "bg-white/[0.2]");
   return (
     <>
       {parts.map((p, i) =>
-        p.mention ? (
-          <span key={i} data-status-mention={p.mention} className={cn("rounded-[0.32em] px-[0.14em] box-decoration-clone", light ? "bg-[#1d1b18]/[0.1]" : "bg-white/[0.2]")}>
+        p.mention && open ? (
+          <button
+            key={i}
+            type="button"
+            data-status-mention={p.mention}
+            data-no-hold
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              open(p.mention as Id);
+            }}
+            className={cn(look, "pointer-events-auto inline cursor-pointer font-[inherit] leading-[inherit] transition-[background-color] duration-150", light ? "hover:bg-[#1d1b18]/[0.16]" : "hover:bg-white/[0.3]")}
+          >
+            {p.text}
+          </button>
+        ) : p.mention ? (
+          <span key={i} data-status-mention={p.mention} className={look}>
             {p.text}
           </span>
         ) : (

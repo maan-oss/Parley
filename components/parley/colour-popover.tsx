@@ -308,9 +308,16 @@ export function MixSwatch({ value, custom, open, onClick, label, tone = "dark" }
 
 // The two-way switch at the head of a panel (what the colour is for): a pill whose light glides to the one picked.
 export function PanelSwitch<T extends string>({ options, value, onChange, label, light }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string; light: boolean }) {
-  const lit = useId();
+  const at = Math.max(0, options.findIndex((o) => o.value === value));
   return (
-    <div role="tablist" aria-label={label} className={cn("flex h-9 min-w-0 flex-1 rounded-full p-[3px]", light ? "bg-[#1d1b18]/[0.07]" : "bg-white/[0.1]")}>
+    <div role="tablist" aria-label={label} className={cn("relative isolate flex h-9 min-w-0 flex-1 rounded-full p-[3px]", light ? "bg-[#1d1b18]/[0.07]" : "bg-white/[0.1]")}>
+      {/* The light under the picked side slides across on the compositor (a transform with a short spring), so the switch
+          answers at once, however busy the panel is. */}
+      <span
+        aria-hidden
+        className={cn("absolute inset-y-[3px] start-[3px] -z-10 rounded-full shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)] transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] rtl:[--dir:-1]", light ? "bg-[#1d1b18]" : "bg-white")}
+        style={{ width: `calc((100% - 6px) / ${options.length})`, transform: `translateX(calc(${at * 100}% * var(--dir, 1)))` }}
+      />
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -321,9 +328,8 @@ export function PanelSwitch<T extends string>({ options, value, onChange, label,
             aria-selected={on}
             onClick={() => onChange(o.value)}
             data-colour-target={o.value}
-            className={cn("relative min-w-0 flex-1 rounded-full px-2 text-[13px] font-semibold transition-colors duration-200", on ? (light ? "text-white" : "text-[#1d1b18]") : "opacity-70 hover:opacity-100")}
+            className={cn("relative min-w-0 flex-1 rounded-full px-2 text-[13px] font-semibold transition-[color,opacity] duration-200", on ? (light ? "text-white" : "text-[#1d1b18]") : "opacity-70 hover:opacity-100")}
           >
-            {on && <motion.span layoutId={lit} aria-hidden className={cn("absolute inset-0 rounded-full shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)]", light ? "bg-[#1d1b18]" : "bg-white")} transition={spring} />}
             <span className="relative block truncate">{o.label}</span>
           </button>
         );
@@ -334,7 +340,9 @@ export function PanelSwitch<T extends string>({ options, value, onChange, label,
 
 // Every colour choice: three sliders, the colour itself, how dark it is, and (with `alpha`) how see-through, each drawn in what
 // it changes and starting from the colour in hand (`hex`). The colour shows where it's going — the card, the pen — as it is made.
-export function ColourPicker({ hex, onMix, alpha = false, light }: { hex: string; onMix: (hex: string) => void; alpha?: boolean; light: boolean }) {
+// `reserve`: the see-through slider's room is kept even while it isn't shown, for a panel that switches between a colour with
+// it and one without (a text update's words and background), so the panel keeps one size and nothing moves on the switch.
+export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light }: { hex: string; onMix: (hex: string) => void; alpha?: boolean; reserve?: boolean; light: boolean }) {
   const { t, dir } = useI18n();
   const rtl = dir === "rtl";
   // The mix is kept here rather than worked out from the hex each time, so a colour made all dark keeps its colour, and the
@@ -374,6 +382,20 @@ export function ColourPicker({ hex, onMix, alpha = false, light }: { hex: string
         rtl={rtl}
         light={light}
       />
+      {reserve ? (
+        <div aria-hidden={!alpha || undefined} inert={!alpha || undefined} className={cn("-mx-1 px-1 pb-1 transition-opacity duration-200", !alpha && "invisible opacity-0")}>
+          <ColourSlider
+            label={t("media.editor.transparency")}
+            value={1 - mix.a}
+            valueText={`${Math.round((1 - mix.a) * 100)}%`}
+            onChange={(v) => change({ ...mix, a: Math.max(0.1, 1 - v) })}
+            track={`linear-gradient(to ${side}, ${css(mix, 1)}, ${css(mix, 0.05)}), ${CHECKS}`}
+            thumb={`linear-gradient(${css(mix, mix.a)}, ${css(mix, mix.a)}), ${CHECKS}`}
+            rtl={rtl}
+            light={light}
+          />
+        </div>
+      ) : (
       <AnimatePresence initial={false}>
         {alpha && (
           <motion.div key="alpha" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-1 overflow-hidden px-1 pb-1">
@@ -390,6 +412,7 @@ export function ColourPicker({ hex, onMix, alpha = false, light }: { hex: string
           </motion.div>
         )}
       </AnimatePresence>
+      )}
     </div>
   );
 }

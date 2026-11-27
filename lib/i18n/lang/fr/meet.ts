@@ -39,6 +39,30 @@ export const fr: Translation<typeof en> = {
   "interest.cars": "Voitures",
   "interest.chess": "Échecs",
   "interest.learnLanguages": "Apprendre des langues",
+  "interest.basketball": "Basket",
+  "interest.tennis": "Tennis", // en
+  "interest.swimming": "Natation",
+  "interest.martialArts": "Arts martiaux",
+  "interest.kabaddi": "Kabaddi", // en
+  "interest.meditation": "Méditation",
+  "interest.podcasts": "Podcasts", // en
+  "interest.comedy": "Humour",
+  "interest.instruments": "Jouer d’un instrument",
+  "interest.theatre": "Théâtre",
+  "interest.crafts": "Loisirs créatifs",
+  "interest.design": "Design", // en
+  "interest.poetry": "Poésie",
+  "interest.baking": "Pâtisserie",
+  "interest.coffee": "Café",
+  "interest.diy": "Bricolage",
+  "interest.investing": "Investissement",
+  "interest.psychology": "Psychologie",
+  "interest.philosophy": "Philosophie",
+  "interest.space": "L’espace",
+  "interest.nature": "Nature", // en
+  "interest.camping": "Camping", // en
+  "interest.motorbikes": "Motos",
+  "interest.environment": "Environnement",
   "interestGroup.sport": "Sport et forme",
   "interestGroup.screen": "Musique, cinéma et jeux",
   "interestGroup.create": "Art, livres et style",
@@ -64,6 +88,8 @@ export const fr: Translation<typeof en> = {
   "speak.interests.text": "Choisis quelques activités que tu aimes. Il est plus facile de se lancer avec des personnes qui partagent tes goûts.",
   "speak.interests.count": "{count} sur {max} choisis",
   "speak.interests.upTo": "Choisis-en jusqu’à {max}.",
+  "speak.interests.search": "Rechercher un centre d’intérêt",
+  "speak.interests.noMatch": "Rien ne correspond à « {query} ».",
   "nearby.useLocation": "Utiliser ma position",
   "nearby.locating": "Recherche de ta position…",
   "nearby.denied": "Ton navigateur ne partage pas ta position. Recherche plutôt ta zone.",
@@ -175,6 +201,7 @@ export const fr: Translation<typeof en> = {
   "translate.tapToStart": "Traduire en {language} sur cet appareil",
   "translate.draftTitle": "Traduire votre message",
   "translate.draftYours": "Votre langue",
+  "translate.draftPick": "Choisis une langue de traduction.",
   "translate.draftUse": "Utiliser la traduction",
   "translate.draftKeep": "Garder mes mots",
   "translate.draftNone": "Cet appareil ne peut pas encore traduire en {language}. Essayez une autre langue.",

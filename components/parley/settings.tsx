@@ -1117,7 +1117,9 @@ function StrictCard({ on, onChange, twoStep }: { on: boolean; onChange: (v: bool
           </span>
           <Switch checked={on} onChange={onChange} label={t("settings.strict.title")} />
         </div>
+        <AnimatePresence initial={false}>
         {on && !twoStep && (
+          <Reveal key="nudge">
           <div data-strict-nudge className="flex min-h-[52px] items-center gap-3 border-t border-foreground/[0.07] ps-[17px] pe-3 py-2">
             <KeyRound aria-hidden size={17} strokeWidth={1.9} className="shrink-0 text-foreground/70" />
             <span className="min-w-0 flex-1 text-[13.5px] leading-snug text-muted-foreground">{t("settings.strict.twoStepMissing")}</span>
@@ -1125,7 +1127,9 @@ function StrictCard({ on, onChange, twoStep }: { on: boolean; onChange: (v: bool
               {t("settings.strict.setUpTwoStep")}
             </Button>
           </div>
+          </Reveal>
         )}
+        </AnimatePresence>
       </div>
     </section>
   );

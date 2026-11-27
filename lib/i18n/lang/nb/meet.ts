@@ -39,6 +39,30 @@ export const nb: Translation<typeof en> = {
   "interest.cars": "Biler",
   "interest.chess": "Sjakk",
   "interest.learnLanguages": "Å lære språk",
+  "interest.basketball": "Basketball", // en
+  "interest.tennis": "Tennis", // en
+  "interest.swimming": "Svømming",
+  "interest.martialArts": "Kampsport",
+  "interest.kabaddi": "Kabaddi", // en
+  "interest.meditation": "Meditasjon",
+  "interest.podcasts": "Podkaster",
+  "interest.comedy": "Komikk",
+  "interest.instruments": "Spille et instrument",
+  "interest.theatre": "Teater",
+  "interest.crafts": "Håndarbeid",
+  "interest.design": "Design", // en
+  "interest.poetry": "Poesi",
+  "interest.baking": "Baking", // en
+  "interest.coffee": "Kaffe",
+  "interest.diy": "Gjør det selv",
+  "interest.investing": "Investering",
+  "interest.psychology": "Psykologi",
+  "interest.philosophy": "Filosofi",
+  "interest.space": "Verdensrommet",
+  "interest.nature": "Natur",
+  "interest.camping": "Camping", // en
+  "interest.motorbikes": "Motorsykler",
+  "interest.environment": "Miljø",
   "interestGroup.sport": "Sport og trening",
   "interestGroup.screen": "Musikk, film og spill",
   "interestGroup.create": "Kunst, bøker og stil",
@@ -64,6 +88,8 @@ export const nb: Translation<typeof en> = {
   "speak.interests.text": "Velg noen ting du liker. Folk som deler dem, er lettere å begynne å snakke med.",
   "speak.interests.count": "{count} av {max} valgt",
   "speak.interests.upTo": "Velg opptil {max}.",
+  "speak.interests.search": "Søk etter interesser",
+  "speak.interests.noMatch": "Ingenting passer med «{query}».",
   "nearby.useLocation": "Bruk posisjonen min",
   "nearby.locating": "Finner deg…",
   "nearby.denied": "Nettleseren din deler ikke posisjonen din. Søk etter området ditt i stedet.",
@@ -175,6 +201,7 @@ export const nb: Translation<typeof en> = {
   "translate.tapToStart": "Oversett til {language} på denne enheten",
   "translate.draftTitle": "Oversett meldingen din",
   "translate.draftYours": "Ditt språk",
+  "translate.draftPick": "Velg et språk å oversette til.",
   "translate.draftUse": "Bruk oversettelsen",
   "translate.draftKeep": "Behold ordene mine",
   "translate.draftNone": "Denne enheten kan ikke oversette til {language} ennå. Prøv et annet språk.",

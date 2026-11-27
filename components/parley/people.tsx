@@ -11,7 +11,8 @@ import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Avatar, Button, EASE, Empty, Loading, PageTitle, Reveal, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useNow, useReduceMotion } from "./ui";
+import { Avatar, Button, EASE, Empty, Loading, PageTitle, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useIsSplit, useNow } from "./ui";
+import { PaneRest } from "./pane-rest";
 import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
@@ -40,9 +41,6 @@ const SCOPE: Record<Filter, "all" | "nearby" | "languages" | "interests"> = {
 // and nobody finds them, and the tab says who turned it off rather than looking empty.
 // On a computer the cards sit in rows across the window, each as wide as a phone's.
 const GRID = "split:grid split:grid-cols-[repeat(auto-fill,minmax(340px,1fr))] split:items-start split:gap-4";
-// On a computer the page's own column (the tabs, a picture and its words, a loading line) is as wide as the tabs, so what sits
-// under the tabs lines up with them rather than centring across the whole window; only the cards spread wider.
-const COLUMN = "px-4 md:px-6 split:max-w-[560px]";
 
 export function PeopleScreen() {
   const sup = useSupervision();
@@ -61,6 +59,7 @@ export function PeopleScreen() {
 }
 
 function PeopleView() {
+  const split = useIsSplit();
   const chipScroll = useDragScroll<HTMLDivElement>();
   const interestScroll = useDragScroll<HTMLDivElement>();
   const { state, toast, refresh, refreshRequests } = useApp();
@@ -219,29 +218,156 @@ function PeopleView() {
     { value: "requests", label: requests > 0 ? `${t("meet.people.requests")} · ${f.number(requests)}` : t("meet.people.requests") },
   ];
 
-  return (
-    <>
-      <PageTitle title={t("meet.people.title")} />
-      <MeetSetupSheet open={setupOpen} onClose={() => setSetupOpen(false)} />
-      <ScrollPage>
-        <div className="px-4 md:px-6 split:max-w-[560px]">
-          <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
-        </div>
+  // What the page shows, in parts, so a phone stacks them in one column and a computer splits them as every tab does: the
+  // tabs, the filters and anything that isn't a card (the set-up picture, a loading line, an empty or failed list) down the
+  // side, and the cards beside them; with no cards that side rests (pane-rest.tsx).
+  const forYouStatus: ReactNode = !hasProfile ? (
+    <Empty
+      tight
+      icon={UserRoundPlus}
+      art="people"
+      title={t("meet.people.setupTitle")}
+      text={t("meet.people.intro")}
+      action={<Button onClick={() => setSetupOpen(true)}>{t("meet.people.setupButton")}</Button>}
+    />
+  ) : pickingInterest ? (
+    <Empty tight icon={Heart} art="people" title={t("meet.people.interestPick")} />
+  ) : suggestFailed ? (
+    <Empty tight icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+  ) : cards === null ? (
+    <Loading label={t("meet.people.loading")} className="py-16" />
+  ) : cards.length === 0 ? (
+    <Empty tight icon={UserRoundPlus} art="people" title={t("meet.people.emptyTitle")} action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>} />
+  ) : null;
+  const forYouCards: ReactNode =
+    hasProfile && !pickingInterest && !suggestFailed && cards && cards.length > 0 ? (
+      <ul className={cn("flex flex-col gap-3", GRID)}>
+        <AnimatePresence initial={false} mode="popLayout">
+          {cards.map((card) => (
+            // A card that is not wanted slides off to the side; the ones under it move up to close the gap.
+            <motion.li key={card.id} layout="position" transition={spring} exit={{ x: leaveX, opacity: 0, transition: LEAVE }}>
+              <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                <div className="mt-4 flex gap-2">
+                  <Button variant="metal" size="sm" className="flex-1" onClick={() => setSayHi(card)}>
+                    <Hand size={16} strokeWidth={1.9} aria-hidden />
+                    {t("meet.card.sayHi")}
+                  </Button>
+                  <Button variant="glass" size="sm" onClick={() => void notNow(card)}>
+                    {t("meet.card.notNow")}
+                  </Button>
+                </div>
+              </PersonView>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+    ) : null;
 
-        {tab === "for-you" ? (
-          <div className="mt-4">
-            {/* The bottom padding is room for the chips' shadows, which the scroll row would otherwise cut off; the margin takes it back.
-                Before Meet people is set up there is nothing to filter, so the chips wait until then. */}
-            {hasProfile && <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-2 pb-7 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
-              {filters.map((f) => (
-                <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
-                  {f.label}
-                </Chip>
+  const requestsStatus: ReactNode = listFailed ? (
+    <Empty tight icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
+  ) : !listed ? (
+    <Loading label={t("meet.people.loading")} className="py-16" />
+  ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
+    <Empty tight icon={Clock} art="requests" title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
+  ) : null;
+  const requestsCards: ReactNode =
+    listed && (listed.incoming.length > 0 || listed.outgoing.length > 0) ? (
+      <div className="space-y-7">
+        {listed.incoming.length > 0 && (
+          <section aria-labelledby="meet-incoming">
+            <h2 id="meet-incoming" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
+              {t("meet.requests.incoming")}
+            </h2>
+            <ul className={cn("flex flex-col gap-3", GRID)}>
+              {listed.incoming.map((card) => (
+                <li key={card.requestId ?? card.id}>
+                  <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                    {card.note && <Note text={card.note} />}
+                    <div className="mt-4 flex items-center gap-2">
+                      <Button variant="metal" size="sm" className="flex-1" onClick={() => void answer(card, "accept")}>
+                        {t("meet.requests.accept")}
+                      </Button>
+                      <Button variant="glass" size="sm" className="flex-1" onClick={() => void answer(card, "decline")}>
+                        {t("meet.requests.decline")}
+                      </Button>
+                    </div>
+                    <div className="mt-1 flex justify-end">
+                      <Button variant="danger" size="sm" onClick={() => setBlocking(card)}>
+                        {t("meet.requests.block")}
+                      </Button>
+                    </div>
+                  </PersonView>
+                </li>
               ))}
-            </div>}
+            </ul>
+          </section>
+        )}
 
-            {hasProfile && filter === "interests" && (
-              <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="mt-3 -mb-5 flex cursor-grab gap-2 overflow-x-auto select-none active:cursor-grabbing px-4 pt-1 pb-7 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
+        {listed.outgoing.length > 0 && (
+          <section aria-labelledby="meet-outgoing">
+            <h2 id="meet-outgoing" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
+              {t("meet.requests.outgoing")}
+            </h2>
+            <ul className={cn("flex flex-col gap-3", GRID)}>
+              {listed.outgoing.map((card) => {
+                const waiting = card.relation === "requested";
+                return (
+                  <li key={card.requestId ?? card.id}>
+                    <PersonView card={card} now={now} lang={lang} t={t} f={f}>
+                      {card.note && <Note text={card.note} />}
+                      {waiting ? (
+                        <div className="mt-4 flex items-center justify-between gap-3">
+                          <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
+                            <Clock size={14} strokeWidth={1.9} aria-hidden />
+                            {t("meet.requests.waiting")}
+                          </span>
+                          <Button variant="glass" size="sm" onClick={() => void takeBack(card)}>
+                            {t("meet.card.takeBack")}
+                          </Button>
+                        </div>
+                      ) : (
+                        <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{t("meet.requests.notAccepted", { days: HIDE_DAYS })}</p>
+                      )}
+                    </PersonView>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </div>
+    ) : null;
+
+  const forYou = tab === "for-you";
+  const status = forYou ? forYouStatus : requestsStatus;
+  const cardsNode = forYou ? forYouCards : requestsCards;
+  // A change of filter or tab fades what's shown over what was there. The status keeps one place in the page: its box holds
+  // the height of a screen's empty picture, so moving between filters never moves the picture up and down, and on a phone it
+  // stops clear of the tab bar.
+  const shownKey = forYou ? listKey : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
+
+  const segmented = (
+    <div className="px-4 md:px-6">
+      <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
+    </div>
+  );
+  // Before Meet people is set up there is nothing to filter, so the chips wait until then. The interests' own row opens
+  // and closes in its own space rather than pushing what's under it in one jump. The bottom padding is room for the chips'
+  // shadows, which the scroll row would otherwise cut off; the margin takes it back.
+  const filtersNode =
+    forYou && hasProfile ? (
+      <div className="mt-4">
+        <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto px-4 pt-2 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
+          {filters.map((f) => (
+            <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
+              {f.label}
+            </Chip>
+          ))}
+        </div>
+        <AnimatePresence initial={false}>
+          {filter === "interests" && (
+            <motion.div key="interests" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+              <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto px-4 pt-3 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
                 {INTEREST_ORDER.map((k) => (
                   <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
                     <span aria-hidden className="text-[15px] leading-none">
@@ -251,148 +377,53 @@ function PeopleView() {
                   </Chip>
                 ))}
               </div>
-            )}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    ) : null;
 
-            <div className={cn("mt-4", COLUMN)}>
-              {!hasProfile && (
-                <Reveal>
-                  <MeetHero onSetUp={() => setSetupOpen(true)} />
-                </Reveal>
-              )}
-            </div>
+  const fade = (key: string, child: ReactNode) => (
+    <AnimatePresence initial={false} mode="wait">
+      <motion.div key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
+        {child}
+      </motion.div>
+    </AnimatePresence>
+  );
 
-            <div className="relative mt-4">
-              <AnimatePresence initial={false} mode="popLayout">
-                <motion.div key={listKey} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
-                  {pickingInterest ? (
-                    <div className={COLUMN}>
-                      <Empty icon={Heart} art="people" title={t("meet.people.interestPick")} />
-                    </div>
-                  ) : suggestFailed ? (
-                    <div className={COLUMN}>
-                      <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
-                    </div>
-                  ) : cards === null ? (
-                    <div className={COLUMN}>
-                      <Loading label={t("meet.people.loading")} className="py-16" />
-                    </div>
-                  ) : cards.length === 0 ? (
-                    !hasProfile ? null : (
-                      <div className={COLUMN}>
-                        <Empty
-                          icon={UserRoundPlus}
-                          art="people"
-                          title={t("meet.people.emptyTitle")}
-                          action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>}
-                        />
-                      </div>
-                    )
-                  ) : (
-                    <ul className={cn("flex flex-col gap-3 px-4 md:px-6", GRID)}>
-                      <AnimatePresence initial={false} mode="popLayout">
-                        {cards.map((card) => (
-                          // A card that is not wanted slides off to the side; the ones under it move up to close the gap.
-                          <motion.li key={card.id} layout="position" transition={spring} exit={{ x: leaveX, opacity: 0, transition: LEAVE }}>
-                            <PersonView card={card} now={now} lang={lang} t={t} f={f}>
-                              <div className="mt-4 flex gap-2">
-                                <Button variant="metal" size="sm" className="flex-1" onClick={() => setSayHi(card)}>
-                                  <Hand size={16} strokeWidth={1.9} aria-hidden />
-                                  {t("meet.card.sayHi")}
-                                </Button>
-                                <Button variant="glass" size="sm" onClick={() => void notNow(card)}>
-                                  {t("meet.card.notNow")}
-                                </Button>
-                              </div>
-                            </PersonView>
-                          </motion.li>
-                        ))}
-                      </AnimatePresence>
-                    </ul>
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+  return (
+    <>
+      <MeetSetupSheet open={setupOpen} onClose={() => setSetupOpen(false)} />
+      {split ? (
+        <div className="flex min-h-0 min-w-0 flex-1">
+          <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">
+            <PageTitle title={t("meet.people.title")} />
+            <ScrollPage>
+              {segmented}
+              {filtersNode}
+              <div className="mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
+            </ScrollPage>
           </div>
-        ) : (
-          // A note, a loading line or a picture sits in the tabs' column; the cards spread wider (GRID).
-          <div className={cn("mt-4 px-4 md:px-6", (listFailed || !listed || (listed.incoming.length === 0 && listed.outgoing.length === 0)) && "split:max-w-[560px]")}>
-            {listFailed ? (
-              <Empty icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
-            ) : !listed ? (
-              <Loading label={t("meet.people.loading")} className="py-16" />
-            ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
-              <Empty icon={Clock} art="requests" title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
+          <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
+            {cardsNode ? (
+              <ScrollPage>
+                <div className="px-6 pt-6 pb-8">{fade(`cards|${shownKey}`, cardsNode)}</div>
+              </ScrollPage>
             ) : (
-              <div className="space-y-7">
-                {listed.incoming.length > 0 && (
-                  <section aria-labelledby="meet-incoming">
-                    <h2 id="meet-incoming" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
-                      {t("meet.requests.incoming")}
-                    </h2>
-                    <ul className={cn("flex flex-col gap-3", GRID)}>
-                      {listed.incoming.map((card) => (
-                        <li key={card.requestId ?? card.id}>
-                          <PersonView card={card} now={now} lang={lang} t={t} f={f}>
-                            {card.note && <Note text={card.note} />}
-                            <div className="mt-4 flex items-center gap-2">
-                              <Button variant="metal" size="sm" className="flex-1" onClick={() => void answer(card, "accept")}>
-                                {t("meet.requests.accept")}
-                              </Button>
-                              <Button variant="glass" size="sm" className="flex-1" onClick={() => void answer(card, "decline")}>
-                                {t("meet.requests.decline")}
-                              </Button>
-                            </div>
-                            <div className="mt-1 flex justify-end">
-                              <Button variant="danger" size="sm" onClick={() => setBlocking(card)}>
-                                {t("meet.requests.block")}
-                              </Button>
-                            </div>
-                          </PersonView>
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-
-                {listed.outgoing.length > 0 && (
-                  <section aria-labelledby="meet-outgoing">
-                    <h2 id="meet-outgoing" className="px-1 pb-2.5 text-[13px] font-semibold text-muted-foreground">
-                      {t("meet.requests.outgoing")}
-                    </h2>
-                    <ul className={cn("flex flex-col gap-3", GRID)}>
-                      {listed.outgoing.map((card) => {
-                        const waiting = card.relation === "requested";
-                        return (
-                          <li key={card.requestId ?? card.id}>
-                            <PersonView card={card} now={now} lang={lang} t={t} f={f}>
-                              {card.note && <Note text={card.note} />}
-                              {waiting ? (
-                                <div className="mt-4 flex items-center justify-between gap-3">
-                                  <span className="flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
-                                    <Clock size={14} strokeWidth={1.9} aria-hidden />
-                                    {t("meet.requests.waiting")}
-                                  </span>
-                                  <Button variant="glass" size="sm" onClick={() => void takeBack(card)}>
-                                    {t("meet.card.takeBack")}
-                                  </Button>
-                                </div>
-                              ) : (
-                                <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
-                                  {t("meet.requests.notAccepted", { days: HIDE_DAYS })}
-                                </p>
-                              )}
-                            </PersonView>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </section>
-                )}
-              </div>
+              <PaneRest />
             )}
           </div>
-        )}
-      </ScrollPage>
+        </div>
+      ) : (
+        <>
+          <PageTitle title={t("meet.people.title")} />
+          <ScrollPage>
+            {segmented}
+            {filtersNode}
+            <div className={cn("mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>
+          </ScrollPage>
+        </>
+      )}
 
       {sayHiCard && <SayHiSheet open={!!sayHi} card={sayHiCard} onClose={() => setSayHi(null)} onSent={sent} />}
       {blockingCard && <BlockSheet open={!!blocking} card={blockingCard} onClose={() => setBlocking(null)} onDone={block} />}
@@ -627,50 +658,3 @@ function BlockSheet({ open, card, onClose, onDone }: { open: boolean; card: Pers
 
 // Before Meet people is set up: what it will look like, three cards of the kind it suggests, each with the one reason it
 // gives (nearby, a language, an interest), fanned out over the words that say what it is and the one way to start.
-function MeetHero({ onSetUp }: { onSetUp: () => void }) {
-  const { t, lang } = useI18n();
-  const reduce = useReduceMotion();
-  const other = lang === "en" ? "hi" : "en";
-  const cards: { icon: typeof MapPin; text: string; hue: number; tilt: number }[] = [
-    { icon: MapPin, text: t("meet.reason.nearbyUnder"), hue: 24, tilt: -3.5 },
-    { icon: Languages, text: t("meet.reason.language", { languages: joinNames([nativeName(lang), nativeName(other)], lang) }), hue: 205, tilt: 2.5 },
-    { icon: Heart, text: t("meet.reason.interest", { interests: `${interestEmoji("cricket")} ${interestLabel(t, "cricket")}` }), hue: 145, tilt: -1.5 },
-  ];
-  return (
-    <section className="flex flex-col items-center pt-2 pb-4 text-center">
-      <div aria-hidden className="relative h-[196px] w-full max-w-[330px]">
-        {cards.map((c, i) => (
-          <motion.div
-            key={i}
-            initial={reduce ? false : { opacity: 0, y: 28, scale: 0.92, rotate: 0 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotate: c.tilt }}
-            transition={reduce ? { duration: 0 } : { ...spring, delay: 0.06 + i * 0.09 }}
-            className="glass absolute inset-x-3 flex items-center gap-3 rounded-[20px] px-3 py-2.5 shadow-[0_16px_36px_-22px_rgb(31_29_26/0.55)]"
-            style={{ top: i * 60, zIndex: i }}
-          >
-            <span className="grid size-10 shrink-0 place-items-center rounded-full" style={{ background: `hsl(${c.hue} 55% 86%)`, color: `hsl(${c.hue} 45% 32%)` }}>
-              <Users size={18} strokeWidth={2} />
-            </span>
-            <span className="min-w-0 flex-1 text-start">
-              <span className="block h-2.5 w-[42%] rounded-full bg-foreground/[0.13]" />
-              <span className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] px-2 py-0.5 text-[12px] font-medium text-foreground/80">
-                <c.icon size={12} strokeWidth={2.2} className="shrink-0" />
-                <span dir="auto" className="truncate">
-                  {c.text}
-                </span>
-              </span>
-            </span>
-            <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
-              <Hand size={15} strokeWidth={2} />
-            </span>
-          </motion.div>
-        ))}
-      </div>
-      <h2 className="mt-5 text-[20px] leading-tight font-semibold tracking-[-0.01em]">{t("meet.people.setupTitle")}</h2>
-      <p className="mt-2 max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground">{t("meet.people.intro")}</p>
-      <Button className="mt-5 min-w-[220px]" onClick={onSetUp}>
-        {t("meet.people.setupButton")}
-      </Button>
-    </section>
-  );
-}

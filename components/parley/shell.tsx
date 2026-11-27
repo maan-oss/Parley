@@ -17,6 +17,7 @@ import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
+import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
 import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
@@ -46,8 +47,9 @@ const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false
 function Bump() {
   return useLatch(usePhase().kind !== "off") ? <BumpSheet /> : null;
 }
-// The sheet that asks for the microphone or the camera (permission-store.ts) loads the first time something asks.
-const PermissionSheet = dynamic(() => import("./permission-sheet").then((m) => m.PermissionSheet), { ssr: false });
+// The sheet that asks for the microphone or the camera (permission-store.ts) is part of the app itself, not a piece fetched
+// when first asked: a piece that couldn't arrive (a tab left open across an update) left a call waiting on a sheet that
+// never showed.
 function PermissionAsk() {
   return useLatch(usePermissionAsk() !== null) ? <PermissionSheet /> : null;
 }
@@ -836,7 +838,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     return () => window.clearTimeout(id);
   }, [tapped]);
   const here = tapped ?? pathname;
-  const index = Math.max(0, tabs.findIndex((tab) => isActive(here, tab.href)));
+  // A page with no tab of its own on a phone (Channels, opened from Updates' Discover or from the Chats list) keeps the tab
+  // it was opened from lit; arriving there first, it's Updates, where Discover lives.
+  const found = tabs.findIndex((tab) => isActive(here, tab.href));
+  const [lastTab, setLastTab] = useState(() => (found >= 0 ? found : Math.max(0, tabs.findIndex((tab) => tab.href === "/updates"))));
+  if (found >= 0 && found !== lastTab) setLastTab(found);
+  const index = found >= 0 ? found : Math.min(lastTab, tabs.length - 1);
 
   const bar = useRef<HTMLDivElement>(null);
   // The lens is kept in pixels from the bar's start. `cell` is one tab's width; `sign` is -1 when the page runs right to left.
@@ -848,13 +855,17 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean } | null>(null);
   const dragged = useRef(false);
   const lensEl = useRef<HTMLSpanElement>(null);
-  useEffect(
-    () =>
-      lens.on("change", (v) => {
-        if (lensEl.current) lensEl.current.style.transform = `translateX(${v}px)`;
-      }),
-    [lens],
-  );
+  // The lens's ink: the tabs again in full colour, seen only through a window the lens's size and place, over the bar's own
+  // tabs. Wherever the lens covers a tab's icon or name, even an edge of it, that part reads dark, as through glass; the
+  // window moves with the lens and what's in it moves the other way, so the dark copy stays exactly over the tabs.
+  const inkEl = useRef<HTMLSpanElement>(null);
+  const inkInner = useRef<HTMLSpanElement>(null);
+  const placeLens = (v: number) => {
+    if (lensEl.current) lensEl.current.style.transform = `translateX(${v}px)`;
+    if (inkEl.current) inkEl.current.style.transform = `translateX(${v}px)`;
+    if (inkInner.current) inkInner.current.style.transform = `translateX(${-v}px)`;
+  };
+  useEffect(() => lens.on("change", placeLens), [lens]);
 
   useLayoutEffect(() => {
     const el = bar.current;
@@ -876,7 +887,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // The lens's glides run on the compositor (element.animate on the snappy spring), not in script, so a tap's glide is smooth
   // even while the tab it opens is drawing. Each starts from where the lens is on screen, so a glide cut short by another
   // tap, or by a finger, carries on from there.
-  const lensRun = useRef<Animation | null>(null);
+  const lensRun = useRef<Animation[] | null>(null);
+  const stopLens = () => {
+    for (const a of lensRun.current ?? []) a.cancel();
+    lensRun.current = null;
+  };
   const lensNow = () => {
     const el = lensEl.current;
     if (!el) return lens.get();
@@ -886,11 +901,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const glideLens = (to: number) => {
     const el = lensEl.current;
     const from = lensNow();
-    lensRun.current?.cancel();
-    lensRun.current = null;
+    stopLens();
     lens.set(to);
     if (!el || Math.abs(from - to) < 0.5) return;
-    lensRun.current = el.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }], { duration: LENS.duration, easing: LENS.easing });
+    const timing = { duration: LENS.duration, easing: LENS.easing };
+    const along = [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }];
+    lensRun.current = [el.animate(along, timing)];
+    if (inkEl.current) lensRun.current.push(inkEl.current.animate(along, timing));
+    if (inkInner.current) lensRun.current.push(inkInner.current.animate([{ transform: `translateX(${-from}px)` }, { transform: `translateX(${-to}px)` }], timing));
   };
   // The opened tab's icon gives a small pop as the lens arrives (the compositor runs it, on the bouncy spring); not as the bar
   // first shows, and not under calm motion.
@@ -899,7 +917,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (poppedAt.current === index) return;
     poppedAt.current = index;
     if (still) return;
-    bar.current?.querySelector<HTMLElement>('[data-tab-icon="on"]')?.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
+    for (const icon of bar.current?.querySelectorAll<HTMLElement>('[data-tab-icon="on"]') ?? []) icon.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
   }, [index, still]);
   // The lens goes to the open tab. Its first placement is a jump, so nothing slides in on load; calm motion jumps too.
   useEffect(() => {
@@ -921,9 +939,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     // A finger on the bar catches the lens where it is, mid-glide or not.
     if (lensRun.current) {
       const at = lensNow();
-      lensRun.current.cancel();
-      lensRun.current = null;
+      stopLens();
       lens.set(at);
+      placeLens(at);
     }
     gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: lens.get(), on: false };
     // A finger on the bar lifts the lens at once (Parley's lens: a touch bigger, a deeper shadow), drag or tap.
@@ -1008,7 +1026,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           }}
         />
         {tabs.map((tab) => {
-          const active = isActive(here, tab.href);
+          const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab);
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
           const settings = tab.href === "/settings";
           return (
@@ -1028,7 +1046,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
                 e.preventDefault();
                 backToTop(still);
               }}
-              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-[color,transform] duration-fast [-webkit-touch-callout:none] active:scale-[0.92]"
+              className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-colors duration-fast [-webkit-touch-callout:none]"
             >
               <span data-tab-icon={active ? "on" : undefined} className={cn("relative grid place-items-center", active && "text-foreground")}>
                 {settings && several ? <AccountGlyph me={me} active={active} /> : <TabIcon tab={tab} active={active} />}
@@ -1040,6 +1058,34 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
             </Link>
           );
         })}
+        <span
+          ref={inkEl}
+          aria-hidden
+          data-tab-ink
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 overflow-hidden rounded-[20px]"
+          style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0 }}
+        >
+          <span ref={inkInner} className="absolute inset-y-0 start-0 grid" style={{ transform: `translateX(${-lens.get()}px)`, width: cell * tabs.length, gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
+            {tabs.map((tab) => {
+              const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab);
+              const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
+              const settings = tab.href === "/settings";
+              return (
+                <span key={tab.href} className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 text-foreground">
+                  <span data-tab-icon={active ? "on" : undefined} className="relative grid place-items-center">
+                    {settings && several ? <AccountGlyph me={me} active={active} /> : <TabIcon tab={tab} active={active} />}
+                    {badge > 0 && (
+                      <span className="absolute -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
+                        {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
+                      </span>
+                    )}
+                  </span>
+                  <FitText className="relative text-[11px] leading-[1.25] font-medium">{t(tab.label)}</FitText>
+                </span>
+              );
+            })}
+          </span>
+        </span>
       </div>
     </motion.nav>
   );

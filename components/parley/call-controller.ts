@@ -4,7 +4,7 @@ import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload }
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic, tuned } from "./call-media";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
@@ -99,6 +99,8 @@ interface CallApi {
 // "Use less data for calls": the most each side sends. A video picture at this rate is still clear on a phone screen.
 const LESS_VIDEO_BPS = 300_000;
 const LESS_AUDIO_BPS = 32_000;
+const FULL_VIDEO_BPS = 2_500_000;
+const FULL_AUDIO_BPS = 64_000;
 
 
 // The longest reason a screened caller can give.
@@ -203,7 +205,7 @@ export class CallController {
     if (this.view.phase !== "idle" && this.view.phase !== "ended") return;
     this.reset();
     this.set({ phase: "outgoing", other, media, direction: "out", endReason: null, error: null, remoteMuted: false, reactions: [] });
-    const { stream: local, problem } = await captureForCall(media);
+    const { stream: local, problem } = await captureForCall(media, true);
     // Ended while the devices were being opened (a hang-up can't reach the call before it is placed): they are let go.
     if (this.nowPhase() !== "outgoing") {
       local?.getTracks().forEach((t) => t.stop());
@@ -259,7 +261,7 @@ export class CallController {
     // (a second or more on a phone), rather than leaving the ring up as though the tap hadn't landed.
     this.set({ phase: "connecting" });
     const still = () => this.nowPhase() === "connecting" && this.view.callId === callId;
-    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media);
+    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media, true);
     // The caller gave up while the devices were being opened: they are let go.
     if (!still()) {
       local?.getTracks().forEach((t) => t.stop());
@@ -302,7 +304,7 @@ export class CallController {
       this.teardown();
       this.set({ ...EMPTY_CALL, elsewhere: away });
     };
-    const { stream: local, problem } = await captureForCall(away.media);
+    const { stream: local, problem } = await captureForCall(away.media, true);
     if (!still()) {
       local?.getTracks().forEach((t) => t.stop());
       return;
@@ -336,7 +338,7 @@ export class CallController {
     if (!pc) return;
     try {
       await this.sendOn(pc);
-      const offer = await pc.createOffer();
+      const offer = tuned(await pc.createOffer());
       await pc.setLocalDescription(offer);
       await this.capBitrate();
       this.send(away.callId, { kind: "offer", sdp: offer.sdp ?? "" });
@@ -478,7 +480,7 @@ export class CallController {
     setDeviceChoice({ camera: deviceId });
     const cam = this.view.localStream?.getVideoTracks()[0];
     if (!cam || this.view.sharing || this.view.phase === "idle" || this.view.phase === "ended") return;
-    const opened = await openCamera(deviceId);
+    const opened = await openCamera(deviceId, true);
     if (!opened) return;
     const enabled = cam.enabled;
     this.camera.stopCamera(cam);
@@ -588,7 +590,7 @@ export class CallController {
     if (!this.videoSender || this.view.phase === "ended" || this.view.phase === "idle") return;
     let stream: MediaStream;
     try {
-      stream = await navigator.mediaDevices.getUserMedia({ video: cameraVideo() });
+      stream = await navigator.mediaDevices.getUserMedia({ video: cameraVideo(true) });
     } catch (err) {
       this.set({ error: deviceProblem("camera", err) });
       return;
@@ -620,10 +622,10 @@ export class CallController {
     const enabled = cam.enabled;
     this.camera.stopCamera(cam);
     let now: "user" | "environment" = facing;
-    let opened = await cameraFacing(facing);
+    let opened = await cameraFacing(facing, true);
     if (!opened) {
       now = was;
-      opened = await cameraFacing(was);
+      opened = await cameraFacing(was, true);
     }
     if (!opened || !this.videoSender) return;
     const track = await this.camera.wrap(opened);
@@ -720,7 +722,7 @@ export class CallController {
             const pc = this.pc;
             if (!pc) return;
             await this.sendOn(pc);
-            const offer = await pc.createOffer();
+            const offer = tuned(await pc.createOffer());
             await pc.setLocalDescription(offer);
             await this.capBitrate();
             this.send(event.callId, { kind: "offer", sdp: offer.sdp ?? "" });
@@ -839,7 +841,7 @@ export class CallController {
       await pc.setRemoteDescription({ type: "offer", sdp: payload.sdp });
       await this.sendOn(pc);
       await this.afterRemoteDescription();
-      const answer = await pc.createAnswer();
+      const answer = tuned(await pc.createAnswer());
       await pc.setLocalDescription(answer);
       await this.capBitrate();
       this.send(callId, { kind: "answer", sdp: answer.sdp ?? "" });
@@ -931,15 +933,27 @@ export class CallController {
     if (!pc) return;
     for (const t of pc.getTransceivers()) {
       const sender = t.sender;
-      const max = this.lessData ? (t.receiver.track.kind === "video" ? LESS_VIDEO_BPS : LESS_AUDIO_BPS) : undefined;
+      const video = t.receiver.track.kind === "video";
+      // Otherwise a voice gets room for clear, full-band sound and goes ahead of the picture when the line is tight, and the
+      // picture may use up to 2.5 Mbps at 30 frames a second (the browser sends less on a slower line by itself).
+      const max = this.lessData ? (video ? LESS_VIDEO_BPS : LESS_AUDIO_BPS) : video ? FULL_VIDEO_BPS : FULL_AUDIO_BPS;
       try {
         const params = sender.getParameters();
         if (!params.encodings?.length) continue;
         for (const e of params.encodings) {
-          if (max) e.maxBitrate = max;
-          else delete e.maxBitrate;
+          e.maxBitrate = max;
+          if (video) e.maxFramerate = 30;
+          e.priority = video ? "medium" : "high";
+          e.networkPriority = video ? "medium" : "high";
         }
-        await sender.setParameters(params);
+        // A browser that doesn't know the priorities refuses the whole change; it gets the rates without them.
+        await sender.setParameters(params).catch(() => {
+          for (const e of params.encodings) {
+            delete e.priority;
+            delete e.networkPriority;
+          }
+          return sender.setParameters(params);
+        });
       } catch {
         // The browser refused the change; the call goes on at its own rate.
       }
@@ -959,7 +973,7 @@ export class CallController {
       this.retryTimer = null;
       if (this.pc !== pc || pc.connectionState === "connected" || this.view.callId !== callId) return;
       try {
-        const offer = await pc.createOffer({ iceRestart: true });
+        const offer = tuned(await pc.createOffer({ iceRestart: true }));
         await pc.setLocalDescription(offer);
         this.send(callId, { kind: "offer", sdp: offer.sdp ?? "" });
       } catch {

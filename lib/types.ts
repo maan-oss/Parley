@@ -574,6 +574,9 @@ export interface StatusPlace {
   y?: number;
   s?: number;
   r?: number;
+  // The words' box, when its sides were pulled: its width and height as shares of the card's text area (textBox).
+  bw?: number;
+  bh?: number;
 }
 
 // A sticker on an update that people can answer, placed by the poster.

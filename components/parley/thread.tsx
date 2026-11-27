@@ -985,7 +985,18 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (chat.kind === "group" && !mine && !chat.exited) items.push({ key: "private", label: t("thread.msg.privately"), icon: MessageCircle, onSelect: () => { setPrivateReply(m); void messageContact(m.senderId); } });
     // React: on a computer, the row of quick reactions over the message; on a phone that row is already showing,
     // so this opens every emoji.
-    if (!chat.exited) items.push({ key: "react", label: t("thread.react.open"), icon: Smile, onSelect: () => (desktop ? setFocus({ ...f, showMenu: false }) : setMoreFor(m.id)) });
+    if (!chat.exited)
+      items.push({
+        key: "react",
+        label: t("thread.react.open"),
+        icon: Smile,
+        onSelect: () => {
+          if (desktop) return setFocus({ ...f, showMenu: false });
+          // The message stays lifted over the emoji sheet, so it's clear what the reaction is for.
+          hold();
+          setMoreFor(m.id);
+        },
+      });
     if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
     // Someone else's words can be shown in the reader's language. Showing or hiding it is the menu's own toggle.
     if (m.kind === "text" && !mine && m.body) {
@@ -1594,8 +1605,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           setTimeout(() => setFocus((f) => (f?.message.id === focus.message.id ? null : f)), 160);
         }}
         onMore={() => {
-          if (focus) setMoreFor(focus.message.id);
-          setFocus(null);
+          if (!focus) return;
+          setMoreFor(focus.message.id);
+          // On a phone the message stays lifted, now over the emoji sheet, so it's clear what the reaction is for.
+          setFocus(desktop ? null : { ...focus, held: true, showMenu: true });
         }}
         canReact={!chat.exited && !(focus && outbox[focus.message.id])}
         items={focus ? messageItems(focus) : []}
@@ -1647,11 +1660,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         }}
       />
       <ReactionsSheet message={reactionsOf ? (messages.find((m) => m.id === reactionsOf) ?? null) : null} state={state} onRemove={(m, emoji) => react(m.id, emoji)} onClose={() => setReactionsOf(null)} />
-      <Sheet open={!!moreFor} onClose={() => setMoreFor(null)} title={t("thread.react.more")}>
+      <Sheet
+        open={!!moreFor}
+        onClose={() => {
+          release();
+          setMoreFor(null);
+        }}
+        title={t("thread.react.more")}
+      >
         <div className="px-3 pt-1 pb-5">
           <EmojiPanel
             onPick={(emoji) => {
               if (moreFor) react(moreFor, emoji);
+              release();
               setMoreFor(null);
             }}
           />
@@ -1844,9 +1865,11 @@ function showInPlace(el: HTMLElement | null, shown: boolean) {
 }
 
 // The lifted copy's way back: onto its place, or (deleted) a fade where it is.
+// `land` is where the message is now, from where it was lifted: a reaction just picked can move it (its chip under it, the
+// chat keeping its foot in view), and the copy lands on it there rather than where it was and then jumping.
 const LIFT = {
   rest: { y: 0, scale: 1 },
-  leave: (gone: boolean) => (gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: 0, scale: 1, transition: settleSpring }),
+  leave: ({ gone, land }: { gone: boolean; land: number }) => (gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: land, scale: 1, transition: settleSpring }),
 };
 
 // The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
@@ -1910,6 +1933,9 @@ function FocusLayer({
   if (focus && focus !== last) setLast(focus);
   const lastLive = last ? (state.messages[last.message.chatId] ?? []).find((m) => m.id === last.message.id) : undefined;
   const gone = !!last && (!lastLive || lastLive.deleted);
+  // As it closes: where the message sits now, from where it was when lifted.
+  const land = !focus && last?.bubble?.isConnected && last.rect ? last.bubble.getBoundingClientRect().top - last.rect.top : 0;
+  const leaving = { gone, land };
   const mine = focus?.message.senderId === state.me.id;
   // The message as it is now: a reaction changes it while the row stays open, so the highlight and the lifted copy follow it.
   const live = focus ? ((state.messages[focus.message.chatId] ?? []).find((m) => m.id === focus.message.id) ?? focus.message) : null;
@@ -1958,10 +1984,21 @@ function FocusLayer({
   // The phone's menu sheet: 51px a row, 13px a divider, the handle and the bottom padding.
   // Under a held sheet (Delete message?) the message glides down to sit just above it, or back to its own place if that is
   // clear of the sheet, rather than float mid-chat over other messages where the taller menu had put it.
-  const listH = 30 + items.length * 51 + items.filter((i) => i.divider).length * 13;
+  // On a phone the menu is a card hung just under the lifted message (ui.tsx, the "pull" card): a row of quick actions, 44px
+  // a row under it, a slim band between groups. The message rises far enough for the card to fit under it.
+  const strip = items.filter((i) => i.strip);
+  const rows = items.filter((i) => !i.strip);
+  const listH = 12 + 8 + (strip.length ? 66 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length * 6;
   const menuH = focus?.held && heldH ? heldH : listH;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
+  // Where the card hangs: under the lifted message, lined up with its outer edge (the right for your own messages in English).
+  // On a computer the menu opens where it was asked for (the chevron, or the pointer for a right-click).
+  const menuAt = !focus
+    ? null
+    : lifted && place
+      ? { x: mine !== (dir === "rtl") ? place.r.right - 264 : place.r.left - 264 + 254, y: place.r.bottom + place.shift + 10 }
+      : { x: focus.x, y: focus.y };
 
   // The lifted copy of the bubble: the same markup, without ids or test hooks, and inert.
   useLayoutEffect(() => {
@@ -2036,7 +2073,7 @@ function FocusLayer({
         )}
       </AnimatePresence>
       <AnimatePresence
-        custom={gone}
+        custom={leaving}
         onExitComplete={() => {
           showInPlace(hiddenRef.current, true);
           hiddenRef.current = null;
@@ -2061,7 +2098,7 @@ function FocusLayer({
                 // Lifted on a spring with a little give, and set back down exactly on its place, where the message itself
                 // takes over (no fade, so there is never a second copy). A deleted one fades out where it is instead.
                 variants={LIFT}
-                custom={gone}
+                custom={leaving}
                 initial="rest"
                 animate={{ y: place.shift, scale: 1.03 }}
                 exit="leave"
@@ -2133,7 +2170,7 @@ function FocusLayer({
           </>
         )}
       </AnimatePresence>
-      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={focus ? { x: focus.x, y: focus.y } : null} />
+      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={menuAt} />
     </>
   );
 }

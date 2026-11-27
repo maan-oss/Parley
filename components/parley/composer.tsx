@@ -9,7 +9,7 @@ import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRe
 import { createPortal } from "react-dom";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, Languages, MapPin, MicOff, Pencil, Plus, Reply, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, Languages, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -1554,7 +1554,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   return (
     // The composer floats over the foot of the chat (thread.tsx): only its own pieces take touches, so the messages
     // under the gaps around it still scroll.
-    <div ref={rootRef} className="pointer-events-none relative px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] *:pointer-events-auto md:px-6 md:pb-5">
+    <div ref={rootRef} data-composer-root className="pointer-events-none relative px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] *:pointer-events-auto md:px-6 md:pb-5">
       {gallery.input}
       {camera.input}
       {docs.input}
@@ -1630,60 +1630,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 <X size={16} />
               </button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <AnimatePresence initial={false}>
-        {(replyTo || editing) && (
-          <motion.div
-            key={editing ? `e-${editing.id}` : `r-${replyTo?.id}`}
-            // Folds open; once open, nothing clips its shadow.
-            initial={{ opacity: 0, transform: "translateY(10px)", height: 0, overflow: "hidden" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", height: "auto", transitionEnd: { overflow: "visible", transform: "none" } }}
-            exit={{ opacity: 0, transform: "translateY(6px)", height: 0, overflow: "hidden" }}
-            transition={spring}
-          >
-            {(() => {
-              // Replying: whose message ("You" for your own) in their colour, a line of it, and a thumbnail for
-              // a photo or video. Editing: the words being changed.
-              const target = (editing ?? replyTo) as Message;
-              const own = target.senderId === state.me.id;
-              const hue = own ? state.me.hue : (state.users[target.senderId]?.hue ?? 0);
-              const thumb = editing ? null : quoteThumb(target, replyPart);
-              return (
-                <div className="glass-strong mb-2 flex items-center gap-3 overflow-hidden rounded-2xl py-2 ps-3 pe-2" style={{ "--nh": hue } as CSSProperties}>
-                  <span className="h-10 w-[3px] shrink-0 rounded-full" style={{ background: editing ? "var(--dusk)" : hueGradient(hue) }} />
-                  <div className="min-w-0 flex-1">
-                    <p className={cn("flex items-center gap-1.5 text-[12.5px] font-semibold", !editing && "name-ink")}>
-                      {editing ? (
-                        <>
-                          <Pencil size={12} /> {t("thread.composer.editing")}
-                        </>
-                      ) : (
-                        <>
-                          <Reply size={12} className="shrink-0 rtl:-scale-x-100" />
-                          <span className="truncate">{own ? t("common.you") : (state.users[target.senderId]?.name ?? t("common.unknown"))}</span>
-                        </>
-                      )}
-                    </p>
-                    <p dir="auto" className="truncate text-start text-[13px] text-muted-foreground">{editing ? captionOf(editing) : captionOf(target) || previewBody(target, t)}</p>
-                  </div>
-                  {thumb && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={thumb} alt="" className={cn("size-10 shrink-0 object-cover", isVideoNote(target) ? "rounded-full" : "rounded-[9px]")} />
-                  )}
-                  <button
-                    type="button"
-                    aria-label={t("common.cancel")}
-                    onClick={() => (editing ? onCancelEdit() : onCancelReply())}
-                    className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-              );
-            })()}
           </motion.div>
         )}
       </AnimatePresence>
@@ -1931,10 +1877,61 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           </AnimatePresence>
           {attachTip.node}
 
-          <div
-            data-composer-pill
-            className={cn("relative flex min-h-12 min-w-0 flex-1 gap-0.5 rounded-[24px] bg-surface p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]", voiceBusy ? "items-center" : "items-end")}
-          >
+          <div data-composer-pill className="relative flex min-h-12 min-w-0 flex-1 flex-col rounded-[24px] bg-surface p-1 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.35)]">
+            {/* Replying or editing: a slim quote inside the box, over the words, as a phone's messengers show it: whose message
+                ("You" for your own) in their colour, a line of it, and a thumbnail for a photo or video. */}
+            <AnimatePresence initial={false}>
+              {(replyTo || editing) && (
+                <motion.div
+                  key={editing ? `e-${editing.id}` : `r-${replyTo?.id}`}
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={spring}
+                  className="overflow-hidden"
+                >
+                  {(() => {
+                    const target = (editing ?? replyTo) as Message;
+                    const own = target.senderId === state.me.id;
+                    const hue = own ? state.me.hue : (state.users[target.senderId]?.hue ?? 0);
+                    const thumb = editing ? null : quoteThumb(target, replyPart);
+                    return (
+                      <div data-reply-quote className="mb-1 flex items-center gap-2.5 overflow-hidden rounded-[19px] bg-foreground/[0.05] py-1.5 ps-2 pe-1" style={{ "--nh": hue } as CSSProperties}>
+                        <span className="w-[3px] shrink-0 self-stretch rounded-full" style={{ background: editing ? "var(--dusk)" : hueGradient(hue) }} />
+                        <div className="min-w-0 flex-1 py-0.5">
+                          <p className={cn("flex items-center gap-1.5 text-[12.5px] leading-tight font-semibold", !editing && "name-ink")}>
+                            {editing ? (
+                              <>
+                                <Pencil size={12} className="shrink-0" /> {t("thread.composer.editing")}
+                              </>
+                            ) : (
+                              <span className="truncate">{own ? t("common.you") : (state.users[target.senderId]?.name ?? t("common.unknown"))}</span>
+                            )}
+                          </p>
+                          <p dir="auto" className="mt-0.5 truncate text-start text-[13px] leading-tight text-muted-foreground">
+                            {editing ? captionOf(editing) : captionOf(target) || previewBody(target, t)}
+                          </p>
+                        </div>
+                        {thumb && (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={thumb} alt="" className={cn("size-9 shrink-0 object-cover", isVideoNote(target) ? "rounded-full" : "rounded-[8px]")} />
+                        )}
+                        <button
+                          type="button"
+                          aria-label={t("common.cancel")}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => (editing ? onCancelEdit() : onCancelReply())}
+                          className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]"
+                        >
+                          <X size={15} />
+                        </button>
+                      </div>
+                    );
+                  })()}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          <div className={cn("relative flex min-w-0 gap-0.5", voiceBusy ? "items-center" : "items-end")}>
             {holding ? (
               <HoldBar elapsed={noteOn ? note.elapsed : voice.elapsed} dragX={dragX} starting={noteOn ? noteState.phase === "starting" : recState.phase === "starting"} />
             ) : lockedRec ? (
@@ -2162,6 +2159,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 </motion.button>
               )}
             </AnimatePresence>
+          </div>
           </div>
         </div>
       </div>

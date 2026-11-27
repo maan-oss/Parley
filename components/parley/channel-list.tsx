@@ -191,19 +191,19 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
         <FamilyOff icon={Megaphone} title={t("settings.family.channelsOff.title")} text={t("settings.family.channelsOff.text", { name: firstName(sup.parent.name) })} />
       ) : (
         <>
-          <div className={cn("flex flex-col gap-2.5 px-4 pb-3 md:px-6", bare && "max-md:hidden")}>
+          <div className={cn("flex flex-col gap-2.5 px-4 pb-3 md:px-6", bare && "hidden")}>
             <SearchField value={query} onChange={setQuery} placeholder={t("channels.filter")} />
           </div>
           <div ref={listRef} className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-28 md:px-3 md:pb-10">
-            {/* Nothing followed and nothing to find: on a phone that is an empty screen like every other one, the drawing and
-                the one way forward, rather than two lines of small print. A computer shows the drawing beside the list. */}
+            {/* Nothing followed and nothing to find: an empty screen like every other tab's, the drawing and the one way forward
+                in the list's place, rather than two lines of small print. The side beside it rests (pane-rest.tsx). */}
             {bare && (
-              <div className="md:hidden">
+              <div>
                 <Empty icon={Megaphone} art="channels" title={t("channels.title")} text={t("channels.followingEmpty")} action={!off ? <Button onClick={openCreate}><Plus size={15} /> {t("channels.create")}</Button> : undefined} />
               </div>
             )}
             {/* Out of sight until the list is in, so the sections don't settle into place on screen as it arrives. */}
-            <div className={cn(bare && "max-md:hidden", !loaded && "invisible")}>
+            <div className={cn(bare && "hidden", !loaded && "invisible")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
             <div className="flex flex-col gap-0.5">
               {following.map((c) => (

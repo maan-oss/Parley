@@ -31,12 +31,13 @@ export function TypingDots({ className, tone = "muted" }: { className?: string; 
   const still = useReduceMotion();
   return (
     <span className={cn("inline-flex items-center gap-[3px]", className)} aria-hidden>
+      {/* A CSS animation (app/globals.css, typing-dot), run by the compositor: the dots keep their beat while the chat
+          around them is busy drawing, and cost nothing to the page's own work. */}
       {[0, 1, 2].map((d) => (
-        <motion.span
+        <span
           key={d}
-          className={cn("size-[5px] rounded-full", tone === "green" ? "bg-(--fresh)" : "bg-foreground/55", still && "opacity-70")}
-          animate={still ? undefined : { transform: ["translateY(0px)", "translateY(-3.5px)", "translateY(0px)"], opacity: [0.35, 1, 0.35] }}
-          transition={{ duration: 1.05, repeat: Infinity, delay: d * 0.16, ease: "easeInOut" }}
+          className={cn("size-[5px] rounded-full", tone === "green" ? "bg-(--fresh)" : "bg-foreground/55", still ? "opacity-70" : "typing-dot")}
+          style={still ? undefined : { animationDelay: `${d * 160}ms` }}
         />
       ))}
     </span>

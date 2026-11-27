@@ -12,7 +12,7 @@ import { isBroadcastId } from "@/lib/groups";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
-import { Logo, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
 import { PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
@@ -21,7 +21,7 @@ import { whenIdle } from "./lazy";
 import { goBack, moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
-import { HANDOFF_TARGET } from "@/lib/first-run";
+import { PaneRest } from "./pane-rest";
 
 // The pull tab's pocket, in a 60 by 120 box whose divider sits at x 5.5. From the divider it dips out to x 56 between y 28 and
 // 92, with rounded corners where it turns. PULL_FILL is that pocket, closed back past the divider over the list's own border, so
@@ -451,16 +451,7 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
   );
 }
 
+// The space beside the list with no chat open: the rest every tab shares (pane-rest.tsx), where the first run's mark lands.
 export function DesktopEmpty() {
-  const { t } = useI18n();
-  return (
-    // The same frame as every empty pane (Empty, `pane`), with the mark in the picture's place.
-    <div className="hidden min-h-0 flex-1 flex-col items-center justify-center px-10 pb-[6vh] text-center split:flex">
-      {/* The first run's mark lands here (components/parley/first-run.tsx). */}
-      <span {...{ [HANDOFF_TARGET]: "mark" }} className="block">
-        <Logo size={88} className="drop-shadow-[0_22px_28px_rgb(0_0_0/0.22)]" />
-      </span>
-      <h2 className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">{t("chats.desktop.title")}</h2>
-    </div>
-  );
+  return <PaneRest handoff />;
 }

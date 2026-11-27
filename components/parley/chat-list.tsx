@@ -1369,7 +1369,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
           aria-label={t("chats.row.options", { name: chat.name })}
           onClick={(e) => {
             const r = e.currentTarget.getBoundingClientRect();
-            onMenu(sign === 1 ? r.right - 240 : r.left, r.bottom + 4);
+            onMenu(sign === 1 ? r.right - 264 : r.left, r.bottom + 4);
           }}
           className="hit-area absolute end-3 top-1 grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
         >
@@ -1865,7 +1865,7 @@ function ChatRowView({
             onClick={(e) => {
               e.stopPropagation();
               const r = e.currentTarget.getBoundingClientRect();
-              onMenu(sign === 1 ? r.right - 240 : r.left, r.bottom + 4);
+              onMenu(sign === 1 ? r.right - 264 : r.left, r.bottom + 4);
             }}
             className="hit-area absolute end-3 top-1 grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
           >

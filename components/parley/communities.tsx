@@ -16,13 +16,14 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Logo, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage, paneEnter } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
+import { PaneRest } from "./pane-rest";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { goBack } from "./app-nav";
 
@@ -216,38 +217,12 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
   );
 }
 
-// The right side on a computer with no community open: the picture, and a way to start one (the list's sheet opens).
+// The list's sheet for a new community opens on this event (from anywhere that offers New community).
 const NEW_COMMUNITY = "parley:new-community";
+// The right side on a computer with no community open: the rest every tab shares (pane-rest.tsx). The picture and New
+// community stay with the list, so the two sides never say the same thing twice.
 function CommunityIndex() {
-  const { t } = useI18n();
-  const { state } = useApp();
-  const none = !state.communities.some((c) => c.joined);
-  // With none yet, the list beside this already shows the picture and New community; saying it twice side by side reads as
-  // a broken page, so this side rests on the mark, as Chats does with nothing open.
-  if (none) {
-    return (
-      <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-10 pb-[6vh] text-center">
-        <Logo size={88} className="drop-shadow-[0_22px_28px_rgb(0_0_0/0.22)]" />
-        <h2 className="mt-6 text-[20px] font-semibold tracking-[-0.01em]">{t("chats.desktop.title")}</h2>
-      </div>
-    );
-  }
-  return (
-    <div className="flex min-h-0 flex-1 flex-col">
-      <Empty
-        pane
-        icon={Users}
-        art="communities"
-        title={t("groups.community.title")}
-        text={none ? t("groups.community.empty") : undefined}
-        action={
-          <Button onClick={() => window.dispatchEvent(new Event(NEW_COMMUNITY))}>
-            <Plus size={15} /> {t("groups.community.new")}
-          </Button>
-        }
-      />
-    </div>
-  );
+  return <PaneRest />;
 }
 
 function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compact?: boolean }) {

@@ -6,16 +6,24 @@ import { Camera, CameraOff, Mic, MicOff, SlidersHorizontal } from "lucide-react"
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { Button, Sheet, spring, useIsDesktop, useShake } from "./ui";
-import { deviceState, settle, usePermissionAsk, type Device } from "./permission-store";
+import { deviceState, settle, sheetShown, usePermissionAsk, type Device } from "./permission-store";
 
 // The sheet that asks for the microphone or the camera (permission-store.ts): what it is for, before the browser's own
 // question; and, once the browser has it blocked, where to allow it again, with a small picture of the browser's own site
 // settings to look for. It closes by itself as soon as the device is allowed.
+// A small card on a computer, as a system alert is, rather than a wide dialog with its words in a narrow column.
 export function PermissionSheet() {
   const ask = usePermissionAsk();
   const [shown, setShown] = useState(ask);
   if (ask && ask !== shown) setShown(ask);
-  return <Sheet open={!!ask} onClose={() => settle(false)} bare layer="z-[500]">{shown && <Body device={shown.device} blocked={shown.mode === "blocked"} />}</Sheet>;
+  useEffect(() => {
+    if (ask) sheetShown();
+  }, [ask]);
+  return (
+    <Sheet open={!!ask} onClose={() => settle(false)} bare layer="z-[500]" className="md:max-w-[380px]">
+      {shown && <Body device={shown.device} blocked={shown.mode === "blocked"} />}
+    </Sheet>
+  );
 }
 
 function Body({ device, blocked }: { device: Device; blocked: boolean }) {
@@ -40,7 +48,7 @@ function Body({ device, blocked }: { device: Device; blocked: boolean }) {
   }, [blocked, mic]);
   const Icon = blocked ? (mic ? MicOff : CameraOff) : mic ? Mic : Camera;
   return (
-    <div className="flex flex-col items-center gap-3 px-6 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
+    <div className="flex flex-col items-center gap-3 px-6 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center md:px-7 md:pt-7 md:pb-6">
       <motion.span
         initial={{ scale: 0.6, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -50,11 +58,11 @@ function Body({ device, blocked }: { device: Device; blocked: boolean }) {
         <Icon size={30} strokeWidth={1.7} aria-hidden />
       </motion.span>
       <h2 className="text-[20px] leading-tight font-semibold tracking-[-0.01em]">{blocked ? t(mic ? "media.permission.micBlocked" : "media.permission.cameraBlocked") : t(mic ? "media.permission.micTitle" : "media.permission.cameraTitle")}</h2>
-      <p className="max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground">
+      <p className="max-w-[340px] text-[14.5px] leading-relaxed text-muted-foreground md:text-[14px]">
         {blocked ? t(desktop ? "media.permission.fixComputer" : "media.permission.fixPhone") : t(mic ? "media.permission.micText" : "media.permission.cameraText")}
       </p>
       {blocked && <SiteSettings device={device} />}
-      <div ref={again} className="mt-2 grid w-full max-w-[360px] gap-2">
+      <div ref={again} className="mt-2 grid w-full gap-2">
         <Button
           onClick={async () => {
             if (!blocked) return settle(true);

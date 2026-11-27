@@ -6,7 +6,7 @@ import { nativeName } from "@/lib/meet";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { LanguagePicker } from "./language-picker";
+import { LANGUAGE_SHEET, LanguagePicker } from "./language-picker";
 import { Button, Sheet, Spinner } from "./ui";
 import { translateOnDevice, type DeviceOutcome } from "./translate-device";
 import { translationTarget } from "./translation";
@@ -20,7 +20,9 @@ type Progress = number | "unknown" | null;
 export function DraftTranslateSheet({ open, words, onClose, onUse }: { open: boolean; words: string; onClose: () => void; onUse: (text: string) => void }) {
   const { t } = useI18n();
   return (
-    <Sheet open={open} onClose={onClose} title={t("meet.translate.draftTitle")}>
+    // One size from opening to closing: searching narrows the list inside it, and the result has a place of its own under the
+    // list, so the sheet never stretches or settles while it's used.
+    <Sheet open={open} onClose={onClose} title={t("meet.translate.draftTitle")} className={LANGUAGE_SHEET} bodyClassName="flex flex-col overflow-hidden">
       {open && <DraftTranslateBody words={words} onClose={onClose} onUse={onUse} />}
     </Sheet>
   );
@@ -55,36 +57,41 @@ function DraftTranslateBody({ words, onClose, onUse }: { words: string; onClose:
   const language = nativeName(chosen);
   const pct = typeof progress === "number" ? `${Math.round(progress * 100)}%` : null;
 
+  const ready = phase === "done" && !!result && !result.same;
+  const yoursOn = target === null || target === yours;
+
   return (
-    <div className="flex flex-col gap-4 px-5 pb-6 md:px-6">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 px-5 md:px-6">
       {/* The words, as they are in the box. */}
       {words && (
-        <div className="flex justify-end">
-          <p dir="auto" className="line-clamp-3 max-w-[86%] rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2 text-start text-[14.5px] leading-snug whitespace-pre-wrap text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)] [overflow-wrap:anywhere]">
+        <div className="flex shrink-0 justify-end">
+          <p dir="auto" className="line-clamp-2 max-w-[86%] rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2 text-start text-[14.5px] leading-snug whitespace-pre-wrap text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)] [overflow-wrap:anywhere]">
             {words}
           </p>
         </div>
       )}
 
-      <div className="flex flex-col gap-2">
-        <p className="text-[12.5px] text-muted-foreground">{t("meet.translate.draftYours")}</p>
+      {/* Your own language, one press away, then every other in the list under it. */}
+      <div className="flex shrink-0 items-center gap-3">
+        <p className="min-w-0 flex-1 truncate text-[13px] text-muted-foreground">{t("meet.translate.draftYours")}</p>
         <button
           type="button"
-          aria-pressed={target === null || target === yours}
+          aria-pressed={yoursOn}
           onClick={() => void run(yours)}
-          className={cn("h-10 w-full rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-150", target === null || target === yours ? "metal" : "glass hover:bg-foreground/[0.05]")}
+          className={cn("h-9 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color,color] duration-150", yoursOn ? "metal" : "glass hover:bg-foreground/[0.05]")}
         >
           {nativeName(yours)}
         </button>
-        <div className="glass overflow-hidden rounded-[18px]">
-          <LanguagePicker value={chosen as Lang} onPick={(code) => void run(code)} fit />
-        </div>
+      </div>
+      <div className="glass flex min-h-0 flex-1 flex-col overflow-hidden rounded-[18px]">
+        <LanguagePicker value={chosen as Lang} onPick={(code) => void run(code)} fit scroll />
       </div>
 
-      {/* The result, or what is happening to it. */}
-      <div aria-live="polite" className="flex min-h-14 flex-col gap-2">
+      {/* The result, or what is happening to it, in a place of fixed height. */}
+      <div aria-live="polite" className="scroll-edge h-[84px] shrink-0 overflow-y-auto overscroll-contain">
+        {phase === "idle" && <p className="pt-1 text-[13.5px] leading-snug text-muted-foreground">{t("meet.translate.draftPick")}</p>}
         {phase === "loading" && (
-          <p className="flex items-center gap-2 text-[13.5px] text-muted-foreground">
+          <p className="flex items-center gap-2 pt-1 text-[13.5px] text-muted-foreground">
             <Spinner size={14} />
             {progress === null
               ? t("meet.translate.loading")
@@ -100,7 +107,7 @@ function DraftTranslateBody({ words, onClose, onUse }: { words: string; onClose:
         )}
         {phase === "done" && result && (
           result.same ? (
-            <p className="text-[13.5px] text-muted-foreground">{t("meet.translate.same", { language })}</p>
+            <p className="pt-1 text-[13.5px] text-muted-foreground">{t("meet.translate.same", { language })}</p>
           ) : (
             <div className="rounded-[18px] rounded-ss-[6px] bg-foreground/[0.06] px-3.5 py-2.5">
               <p dir="auto" className="text-[14.5px] leading-snug whitespace-pre-wrap [overflow-wrap:anywhere]">
@@ -110,20 +117,19 @@ function DraftTranslateBody({ words, onClose, onUse }: { words: string; onClose:
             </div>
           )
         )}
-        {phase === "none" && <p role="alert" className="text-[13.5px] leading-snug text-muted-foreground">{t("meet.translate.draftNone", { language })}</p>}
-        {phase === "unknown" && <p role="alert" className="text-[13.5px] leading-snug text-muted-foreground">{t("errors.meet.translateUnknown")}</p>}
-        {phase === "failed" && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{t("errors.meet.translateFailed")}</p>}
+        {phase === "none" && <p role="alert" className="pt-1 text-[13.5px] leading-snug text-muted-foreground">{t("meet.translate.draftNone", { language })}</p>}
+        {phase === "unknown" && <p role="alert" className="pt-1 text-[13.5px] leading-snug text-muted-foreground">{t("errors.meet.translateUnknown")}</p>}
+        {phase === "failed" && <p role="alert" className="pt-1 text-[13.5px] leading-snug text-(--danger)">{t("errors.meet.translateFailed")}</p>}
       </div>
 
-      <div className="flex flex-col gap-2">
-        {phase === "done" && result && !result.same && (
-          <Button className="w-full" onClick={() => onUse(result.text)}>
-            {t("meet.translate.draftUse")}
-          </Button>
-        )}
-        <button type="button" onClick={onClose} className="h-11 w-full rounded-full text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground">
+      {/* The two ways out, always in the same place: Use translation waits until there is one. */}
+      <div data-sheet-pinned className="grid shrink-0 grid-cols-2 gap-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-6">
+        <Button variant="glass" onClick={onClose}>
           {t("meet.translate.draftKeep")}
-        </button>
+        </Button>
+        <Button disabled={!ready} onClick={() => result && onUse(result.text)}>
+          {t("meet.translate.draftUse")}
+        </Button>
       </div>
     </div>
   );

@@ -74,7 +74,7 @@ function LanguageRow({ code, native, here, locale, on, onPick }: { code: Lang; n
 }
 
 // The rows: the languages the browser asks for first, then the rest, or only the matches when something is typed.
-function LanguageOptions({ value, query, onPick }: { value: Lang; query: string; onPick: (lang: Lang) => void }) {
+function LanguageOptions({ value, query, onPick, still = false }: { value: Lang; query: string; onPick: (lang: Lang) => void; still?: boolean }) {
   const { t } = useI18n();
   const suggested = useSuggested();
   const q = fold(query.trim());
@@ -96,7 +96,7 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
     return <p className="px-5 py-8 text-center text-[14px] text-muted-foreground">{t("common.languageNone", { query: query.trim() })}</p>;
   }
   return (
-    <motion.div layout role="radiogroup" aria-label={t("common.language")} className="pb-2" transition={{ layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}>
+    <motion.div layout={!still} role="radiogroup" aria-label={t("common.language")} className="pb-2" transition={{ layout: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}>
       <AnimatePresence initial={false}>
         {top.length > 0 && (
           <motion.div key="suggested" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.14 }}>
@@ -124,12 +124,14 @@ function LanguageOptions({ value, query, onPick }: { value: Lang; query: string;
 
 // The search field and the list. Used in Settings and in the sheet on the sign-in screen.
 // `fit`: the picker sits inside a card, so the field fills the card's width with corners that follow the card's.
-export function LanguagePicker({ value, onPick, fit = false }: { value: Lang; onPick: (lang: Lang) => void; fit?: boolean }) {
+// `scroll`: the picker fills a box of its own height (a sheet that keeps one size) with the field pinned at its top and only the
+// list scrolling under it, so typing narrows the list in place and nothing around it grows or shrinks.
+export function LanguagePicker({ value, onPick, fit = false, scroll = false }: { value: Lang; onPick: (lang: Lang) => void; fit?: boolean; scroll?: boolean }) {
   const { t } = useI18n();
   const [query, setQuery] = useState("");
   return (
-    <div>
-      <div className={fit ? "px-1.5 pt-1.5 pb-1" : "px-4 pb-2 pt-1"}>
+    <div className={scroll ? "flex min-h-0 flex-1 flex-col" : undefined}>
+      <div className={cn(fit ? "px-1.5 pt-1.5 pb-1" : "px-4 pb-2 pt-1", scroll && "shrink-0")}>
         <div className="relative">
           <Search aria-hidden size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <input
@@ -160,10 +162,19 @@ export function LanguagePicker({ value, onPick, fit = false }: { value: Lang; on
           )}
         </div>
       </div>
-      <LanguageOptions value={value} query={query} onPick={onPick} />
+      {scroll ? (
+        <div className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <LanguageOptions value={value} query={query} onPick={onPick} still />
+        </div>
+      ) : (
+        <LanguageOptions value={value} query={query} onPick={onPick} />
+      )}
     </div>
   );
 }
+
+// The size of a sheet that holds the whole list: the same however much a search leaves in it.
+export const LANGUAGE_SHEET = "h-[min(86dvh,720px)] md:h-[min(620px,calc(100dvh-48px))]";
 
 // Settings → Appearance → Language: the list, always open. Picking a row changes the language at once.
 export function LanguageList() {
@@ -188,8 +199,9 @@ export function LanguageSetting() {
   return (
     <>
       <Row icon={Globe} title={t("common.language")} subtitle={current.native} onClick={() => setOpen(true)} />
-      <Sheet open={open} onClose={() => setOpen(false)} title={t("common.language")}>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("common.language")} className={LANGUAGE_SHEET} bodyClassName="flex flex-col overflow-hidden">
         <LanguagePicker
+          scroll
           value={lang}
           onPick={(code) => {
             if (code !== lang) setLang(code);
@@ -222,8 +234,9 @@ export function LanguageButton({ value, onChange, className }: { value: Lang; on
         <bdi lang={current.locale}>{current.native}</bdi>
         <ChevronDown aria-hidden size={14} />
       </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title={t("common.language")}>
+      <Sheet open={open} onClose={() => setOpen(false)} title={t("common.language")} className={LANGUAGE_SHEET} bodyClassName="flex flex-col overflow-hidden">
         <LanguagePicker
+          scroll
           value={value}
           onPick={(code) => {
             onChange(code);

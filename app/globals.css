@@ -1356,14 +1356,14 @@ body {
 }
 @supports (animation-timeline: scroll()) {
   /* A sheet whose Cancel and Save stay pinned at its foot (sheet-foot) fades at the top only: they are never faded. */
-  :is(.edge-top, .scroll-edge):has(.sheet-foot):not(:has(.sticky)) {
+  :is(.edge-top, .scroll-edge):has(.sheet-foot, [data-sheet-pinned]):not(:has(.sticky)) {
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
     mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
     animation: scroll-edge-in linear both;
     animation-timeline: scroll(self block);
     animation-range: 0 28px;
   }
-  :is(.edge-top, .scroll-edge):not(:has(.sticky, .sheet-foot)) {
+  :is(.edge-top, .scroll-edge):not(:has(.sticky, .sheet-foot, [data-sheet-pinned])) {
     -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge), #000 calc(100% - var(--scroll-more)), transparent);
     mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge), #000 calc(100% - var(--scroll-more)), transparent);
     animation:
@@ -2340,10 +2340,51 @@ html[data-reduce-motion="true"] [data-tab-on] :is(.connect-hand, .connect-swish)
 
 /* A sheet on a phone reaches the foot of the screen. With no buttons pinned there (sheet-foot, sheet-bar), its content ends
    above the phone's own bar instead (the space is the sheet's colour, scrolling with it). */
-[data-sheet-body]:not(:has(.sheet-foot, .sheet-bar))::after {
+[data-sheet-body]:not(:has(.sheet-foot, .sheet-bar, [data-sheet-pinned]))::after {
   content: "";
   display: block;
   height: env(safe-area-inset-bottom);
+}
+
+/* A keyboard over the page (lib/keyboard-viewport.ts): the app fits the part of the window left visible, so the message box
+   sits just above the keys, and the room kept for the phone's own bar at the foot isn't needed while the keys are up. */
+html[data-keyboard] [data-shell-ready] {
+  height: var(--vvh) !important;
+  transform: translateY(var(--vvt, 0px));
+}
+html[data-keyboard] [data-composer-root] {
+  padding-bottom: 8px !important;
+}
+
+/* Coming back to an open session (lib/boot-again.ts), the splash holds its mark back for a beat: most loads draw the app
+   before then, so nothing but the app's own ground shows. */
+html[data-boot-again] [data-boot] > * {
+  animation: boot-late 260ms var(--ease-out) 520ms both;
+}
+@keyframes boot-late {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The three dots of "typing" (components/parley/activity.tsx): each rises a little and brightens, in turn. */
+.typing-dot {
+  animation: typing-dot 1.05s cubic-bezier(0.45, 0, 0.55, 1) infinite both;
+  will-change: transform, opacity;
+}
+@keyframes typing-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  45% {
+    transform: translateY(-3.5px);
+    opacity: 1;
+  }
 }
 
 /* The splash's loading bar (components/parley/boot-shell.tsx): a slim track with a short ink stroke running across it,

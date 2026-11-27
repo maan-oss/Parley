@@ -6,7 +6,7 @@
 import type { Visibility } from "./types";
 
 // How far a person wants to be suggested people, in kilometres.
-export const AREA_RANGES = [2, 10, 50] as const;
+export const AREA_RANGES = [2, 10, 25, 50] as const;
 export type AreaRange = (typeof AREA_RANGES)[number];
 
 export interface Area {
@@ -70,6 +70,30 @@ export const INTERESTS = [
   "tv",
   "writing",
   "yoga",
+  "basketball",
+  "tennis",
+  "swimming",
+  "martialArts",
+  "kabaddi",
+  "meditation",
+  "podcasts",
+  "comedy",
+  "instruments",
+  "theatre",
+  "crafts",
+  "design",
+  "poetry",
+  "baking",
+  "coffee",
+  "diy",
+  "investing",
+  "psychology",
+  "philosophy",
+  "space",
+  "nature",
+  "camping",
+  "motorbikes",
+  "environment",
 ] as const;
 export type Interest = (typeof INTERESTS)[number];
 

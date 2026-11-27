@@ -40,9 +40,16 @@ export { callBackdrop, callGlow };
 export function StreamView({ stream, muted, fit = "cover", mirror, className, elementRef, onAspect }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string; elementRef?: (el: HTMLVideoElement | null) => void; onAspect?: (aspect: number) => void }) {
   const ref = useRef<HTMLVideoElement | null>(null);
   const { speaker } = useDeviceChoice();
+  // A new stream for the same picture (effects turned on or off, the microphone changed, the camera turned) restarts the
+  // element, which shows black until the new stream's first frame. The last frame is held as the element's poster for
+  // that moment instead, so the picture never blinks.
   useEffect(() => {
     const el = ref.current;
-    if (el && el.srcObject !== stream) el.srcObject = stream;
+    if (!el || el.srcObject === stream) return;
+    const held = el.srcObject && stream?.getVideoTracks().some((t) => t.readyState === "live") ? stillOf(el) : null;
+    if (held) el.poster = held;
+    else el.removeAttribute("poster");
+    el.srcObject = stream;
   }, [stream]);
   useEffect(() => {
     if (!muted) applySpeaker(ref.current, speaker);
@@ -56,6 +63,7 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
       autoPlay
       playsInline
       muted={muted}
+      onPlaying={(e) => e.currentTarget.removeAttribute("poster")}
       onResize={(e) => {
         const { videoWidth: w, videoHeight: h } = e.currentTarget;
         noteAspect(stream, w, h);
@@ -66,6 +74,23 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
       className={cn("bg-black", fit === "contain" ? "object-contain" : "object-cover object-[50%_30%]", mirror && "-scale-x-100", className)}
     />
   );
+}
+
+// The frame a video element is showing, as a picture (a small JPEG), or null when it has none to give.
+function stillOf(el: HTMLVideoElement): string | null {
+  const w = el.videoWidth;
+  const h = el.videoHeight;
+  if (!w || !h || el.readyState < 2) return null;
+  try {
+    const scale = Math.min(1, 640 / Math.max(w, h));
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * scale);
+    c.height = Math.round(h * scale);
+    c.getContext("2d")?.drawImage(el, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.8);
+  } catch {
+    return null;
+  }
 }
 
 // Whether a video element has drawn a frame since `on` became true: a picture whose camera has just come on is shown once

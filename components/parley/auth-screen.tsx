@@ -13,7 +13,7 @@ import { ageGate } from "@/lib/age";
 import type { Key, Lang } from "@/lib/i18n";
 import type { Vars } from "@/lib/i18n/types";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, useReduceMotion, useShake } from "./ui";
+import { ActionButton, Button, CharCount, CopyButton, fadeFast, FloatField, HoldButton, keepFieldFocus, Logo, nearLimit, Reveal, Spinner, StepDots, useReduceMotion, useShake } from "./ui";
 import { InsecureBar } from "./insecure-bar";
 import { useBotCheck } from "./bot-check";
 // Only the link-from-another-device screen needs it, so its code loads when that screen opens.
@@ -678,26 +678,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             <button type="button" onClick={stepBack} aria-label={t("common.back")} className="hit-area absolute start-0 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full text-foreground/70 transition-[background-color,color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.96] rtl:-scale-x-100">
               <ChevronLeft size={24} strokeWidth={2} />
             </button>
-            {/* Progress, as a phone's own pages: a dot for each screen, the one you're on drawn out into a short bar that
-                leads the way along them. Done ones are ink, ones to come are faint. */}
-            <div
-              role="progressbar"
-              aria-valuemin={1}
-              aria-valuemax={STEPS.length}
-              aria-valuenow={step + 1}
-              aria-valuetext={t("setup.progress", { step: step + 1, total: STEPS.length })}
-              className="pointer-events-none absolute inset-x-0 -bottom-5 flex items-center justify-center gap-[7px] md:-bottom-7"
-            >
-              {STEPS.map((f, i) => (
-                <span
-                  key={f}
-                  className={cn(
-                    "h-[7px] rounded-full transition-[width,background-color] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]",
-                    i === step ? "w-[26px] bg-foreground" : i < step ? "w-[7px] bg-foreground/55" : "w-[7px] bg-foreground/15",
-                  )}
-                />
-              ))}
-            </div>
+            {/* Progress, as a phone's own pages (StepDots, shared with Meet people's set-up). */}
+            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} className="absolute inset-x-0 -bottom-5 md:-bottom-7" />
           </>
         ) : null
       }

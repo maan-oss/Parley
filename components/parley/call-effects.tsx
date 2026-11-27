@@ -304,9 +304,6 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                 ) : (
                   <>
                     <Choice label={t("calls.effects.none")} thumb={null} on={s.background === "none"} onPick={() => onChange({ background: "none" })} />
-                    {BLUR_IDS.map((id) => (
-                      <Choice key={id} label={t(BACKGROUND_KEY[id])} thumb={backgroundThumb(id)} on={s.background === id} onPick={() => onChange({ background: id })} />
-                    ))}
                     <div className="w-[74px] shrink-0 snap-center">
                       <button type="button" disabled={adding} onClick={() => picker.current?.click()} className="flex w-full flex-col items-center gap-1.5 focus-visible:outline-none disabled:opacity-60">
                         <span className={cn(RING, "border-[1.5px] border-dashed border-white/45 text-white active:scale-[0.96]", adding && "animate-pulse")}>
@@ -346,6 +343,9 @@ export function EffectsTray({ stream, mirror, onChange, onClose }: { stream: Med
                         </Choice>
                       );
                     })}
+                    {BLUR_IDS.map((id) => (
+                      <Choice key={id} label={t(BACKGROUND_KEY[id])} thumb={backgroundThumb(id)} on={s.background === id} onPick={() => onChange({ background: id })} />
+                    ))}
                     {SCENE_IDS.map((id) => (
                       <Choice key={id} label={t(BACKGROUND_KEY[id])} thumb={backgroundThumb(id)} on={s.background === id} onPick={() => onChange({ background: id })} />
                     ))}

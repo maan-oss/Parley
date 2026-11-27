@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
+import { PaneRest } from "./pane-rest";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
 import { ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
@@ -44,8 +45,16 @@ export function CallsScreen() {
   // Call info: the calls an entry stands for, as WhatsApp's info page for a call lists them.
   const [info, setInfo] = useState<string[] | null>(null);
   const [reminding, setReminding] = useState<CallLog | null>(null);
-  // On a computer Calls is two panes: the log, and beside it a way to call someone, or the call picked in the log (its info).
+  // On a computer Calls is two panes: the log, and beside it the call picked in the log (its info), who to call, or the rest.
   const split = useIsSplit();
+  // On a computer, Call opens who to call in the space beside the log (CallPad), with a close; that space otherwise rests as
+  // every tab's does (pane-rest.tsx). On a phone it is a sheet.
+  const [pad, setPad] = useState(false);
+  const startCall = () => {
+    if (!split) return setNewCall(true);
+    setInfo(null);
+    setPad(true);
+  };
 
   // Missed means calls that came in and weren't answered, as in WhatsApp: not my own calls that went unanswered.
   // A voice chat shows in Calls only for the people who joined it, and is never a missed call: it rang no one.
@@ -168,7 +177,7 @@ export function CallsScreen() {
         trailing={
           <>
             <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
-            <IconButton label={t("calls.header.newCall")} icon={Plus} tone="bar" onClick={() => setNewCall(true)} />
+            <IconButton label={t("calls.header.newCall")} icon={Plus} tone="bar" onClick={startCall} />
           </>
         }
       />
@@ -181,7 +190,7 @@ export function CallsScreen() {
             phone numbers, so there is no keypad: people are called by who they are. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
         <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex justify-between gap-2 overflow-x-auto px-4 pt-3 pb-4 md:justify-start md:gap-4 md:px-6">
-          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={() => setNewCall(true)} />
+          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} />
           <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
           {favorites.map((u, i) => (
               <motion.button
@@ -332,7 +341,7 @@ export function CallsScreen() {
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
-                key={info ? `info-${info[0]}` : "pad"}
+                key={info ? `info-${info[0]}` : pad ? "pad" : "rest"}
                 initial={{ opacity: 0, transform: "translateY(8px)" }}
                 animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                 exit={{ opacity: 0, transform: "translateY(-6px)" }}
@@ -348,8 +357,10 @@ export function CallsScreen() {
                       </div>
                     </div>
                   </>
+                ) : pad ? (
+                  <CallPad onDial={(id, media) => void dial(id, media)} onClose={() => setPad(false)} />
                 ) : (
-                  <CallPad onDial={(id, media) => void dial(id, media)} />
+                  <PaneRest />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -396,7 +407,7 @@ function Shortcut({ icon: Icon, label, onClick }: { icon: typeof Phone; label: s
 
 // Beside the log on a computer: who to call. A search by name or username, then your favourites and the people you know,
 // each with a voice and a video key, so a call is one press from here.
-function CallPad({ onDial }: { onDial: (id: string, media: CallMedia) => void }) {
+function CallPad({ onDial, onClose }: { onDial: (id: string, media: CallMedia) => void; onClose: () => void }) {
   const { state } = useApp();
   const t = useI18n().t;
   const [q, setQ] = useState("");
@@ -434,7 +445,10 @@ function CallPad({ onDial }: { onDial: (id: string, media: CallMedia) => void })
     <div className="scroll-edge min-h-0 flex-1 overflow-y-auto">
       {/* The title over the same column as the search and the people, not at the pane's edge. */}
       <div className="mx-auto w-full max-w-[520px] px-4 pt-3 pb-10">
-        <h1 className="pt-3 pb-4 text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{t("calls.pick.title")}</h1>
+        <div className="flex items-center gap-3 pt-3 pb-4">
+          <h1 className="min-w-0 flex-1 text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{t("calls.pick.title")}</h1>
+          <IconButton label={t("common.close")} icon={X} tone="ghost" onClick={onClose} />
+        </div>
         <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
         {group(t("calls.shortcuts.favorites"), favs)}
         {group(t("thread.contactSheet.contacts"), known)}

@@ -50,7 +50,7 @@ import { uid, useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { mediaIdFor, uploadBlob } from "./upload";
 import { useFileInput } from "./file-input";
-import { Avatar, Button, ConfirmSheet, Group, Reveal, Row, Sheet, Spinner, Switch, Tick, spring, useNow } from "./ui";
+import { AutoHeight, Avatar, Button, ConfirmSheet, Group, Reveal, Row, Sheet, Spinner, Switch, Tick, spring, useNow } from "./ui";
 import { SHEET_CARD } from "./settings";
 import { BusinessDetails, BusinessPill, CatalogueGrid, ItemPicture, categoryName, dayHoursText, hoursLine, weekOrder, weekdayName } from "./business-view";
 import { LabelDot, useLabels } from "./labels";
@@ -92,7 +92,9 @@ export function BusinessSettings() {
   }, [tries]);
 
   const profile = data?.profile ?? null;
-  const on = !!profile?.on;
+  // The switch moves the moment it's pressed, and goes back if the server refuses.
+  const [wanted, setWanted] = useState<boolean | null>(null);
+  const on = wanted ?? !!profile?.on;
 
   // A change to the profile shows at once, and goes back if the server refuses it.
   const save = async (patch: BusinessPatch, done?: string): Promise<boolean> => {
@@ -115,9 +117,11 @@ export function BusinessSettings() {
   const turn = async (value: boolean) => {
     if (busy) return;
     setBusy(true);
+    setWanted(value);
     const first = profile === null;
     const res = await answered(() => setBusinessAccount(value));
     setBusy(false);
+    setWanted(null);
     if (!res.ok) return toast(errorText(res));
     setData((d) => ({ profile: res.profile, items: d?.items ?? [] }));
     if (value && first) {
@@ -153,18 +157,19 @@ export function BusinessSettings() {
 
   return (
     <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+112px)] md:px-6 md:pb-10" data-business-settings>
+      <AutoHeight className="relative mb-6">
       <AnimatePresence initial={false} mode="popLayout">
         {on && card ? (
           // Who customers see: your picture and name with the Business mark and your category. A tap shows the whole profile.
           <motion.button
             key="card"
             type="button"
-            initial={{ opacity: 0, transform: "translateY(8px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-            exit={{ opacity: 0, transform: "translateY(-6px)" }}
+            initial={{ opacity: 0, transform: "scale(0.98)" }}
+            animate={{ opacity: 1, transform: "scale(1)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "scale(0.98)", transition: { duration: 0.16 } }}
             transition={spring}
             onClick={() => setSheet("preview")}
-            className="glass mb-6 flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-transform duration-150 active:scale-[0.98] md:p-5"
+            className="glass flex w-full items-center gap-4 rounded-[24px] p-4 text-start transition-transform duration-150 active:scale-[0.98] md:p-5"
           >
             <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={60} />
             <span className="flex min-w-0 flex-1 flex-col items-start">
@@ -175,11 +180,11 @@ export function BusinessSettings() {
         ) : (
           <motion.section
             key="intro"
-            initial={{ opacity: 0, transform: "translateY(8px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-            exit={{ opacity: 0, transform: "translateY(-6px)" }}
+            initial={{ opacity: 0, transform: "scale(0.98)" }}
+            animate={{ opacity: 1, transform: "scale(1)", transitionEnd: { transform: "none" } }}
+            exit={{ opacity: 0, transform: "scale(0.98)", transition: { duration: 0.16 } }}
             transition={spring}
-            className="glass mb-6 flex flex-col items-center gap-3 rounded-[24px] px-6 py-7 text-center"
+            className="glass flex flex-col items-center gap-3 rounded-[24px] px-6 py-7 text-center"
           >
             <EmptyArt variant="business" className="mb-1" />
             <p className="text-[18px] font-semibold tracking-tight">{t("settings.business.introTitle")}</p>
@@ -187,6 +192,7 @@ export function BusinessSettings() {
           </motion.section>
         )}
       </AnimatePresence>
+      </AutoHeight>
 
       <Group>
         <Row
