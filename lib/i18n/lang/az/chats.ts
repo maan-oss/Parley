@@ -341,4 +341,6 @@ export const az: Translation<typeof en> = {
   "labels.saved": "Etiketlər yadda saxlanıldı",
   "alert.mentionedRole": "{name} {chat} söhbətində rol qeyd etdi",
   "alert.mentionedEveryone": "{name} {chat} söhbətində hamını qeyd etdi",
+  "update.updating": "Parley yenilənir",
+  "update.wait": "Bir az gözləyin",
 };

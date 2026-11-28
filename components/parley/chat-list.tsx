@@ -41,7 +41,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, Avatar, FlipList, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -926,7 +926,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           <div className="h-3" />
         )}
 
-        {shortcutChats.length > 0 && view === "chats" && !searching && (
+        {/* The pinned people fold away as a search starts and back as it ends, rather than vanishing. */}
+        <Folding show={shortcutChats.length > 0 && view === "chats" && !searching} id="shortcut-people">
           <div ref={shortcutRowRef} className="no-scrollbar edge-fade flex gap-4 overflow-x-auto px-4 pe-8 pt-1 pb-3 md:cursor-grab md:px-6 md:pe-8" aria-label={t("chats.shortcut.list")}>
             {shortcutChats.map((c, i) => (
               <motion.button
@@ -949,24 +950,26 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
               </motion.button>
             ))}
           </div>
-        )}
+        </Folding>
 
-        {searching && chats.length > 0 && view !== "requests" && <ResultsHeading>{t("chats.title")}</ResultsHeading>}
+        <Folding show={searching && chats.length > 0 && view !== "requests"} id="results-chats">
+          <ResultsHeading>{t("chats.title")}</ResultsHeading>
+        </Folding>
         {/* The list is drawn fresh for each view and for search, so switching shows a new list rising in. */}
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
         ) : (
           <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} swap={liveFilter} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
         )}
-        {view === "chats" && activeFilter === "favorites" && !searching && chats.length > 0 && (
-          <div className="flex justify-center px-4 pt-4">
+        <Folding show={view === "chats" && activeFilter === "favorites" && !searching && chats.length > 0} id="fav-edit">
+          <div className="flex justify-center px-4 pt-4 pb-1">
             <Button variant="glass" size="sm" onClick={() => setFavoritesOpen(true)}>
               <Heart size={15} aria-hidden /> {t("chats.favorites.edit")}
             </Button>
           </div>
-        )}
+        </Folding>
 
-        {commonHits.length > 0 && (
+        <Folding show={commonHits.length > 0} id="results-common">
           <section aria-labelledby="chat-search-common" data-search-common>
             <ResultsHeading id="chat-search-common" className="pt-4">
               {t("chats.search.groupsInCommon")}
@@ -991,9 +994,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
               ))}
             </ul>
           </section>
-        )}
+        </Folding>
 
-        {messageHits.length > 0 && (
+        <Folding show={messageHits.length > 0} id="results-messages">
           <section aria-labelledby="chat-search-messages">
             <ResultsHeading id="chat-search-messages" className="pt-4">
               {t("chats.search.messages")}
@@ -1006,7 +1009,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
               ))}
             </ul>
           </section>
-        )}
+        </Folding>
 
         {view === "chats" && filter === "all" && state.broadcasts.length > 0 && <BroadcastSection query={shownQuery} selectedId={selectedId} compact={!desktop} />}
 

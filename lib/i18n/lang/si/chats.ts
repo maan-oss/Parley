@@ -341,4 +341,6 @@ export const si: Translation<typeof en> = {
   "labels.saved": "ලේබල සුරැකිණි",
   "alert.mentionedRole": "{chat} හි {name} භූමිකාවක් සඳහන් කළා",
   "alert.mentionedEveryone": "{chat} හි {name} සියල්ලන් සඳහන් කළා",
+  "update.updating": "Parley යාවත්කාලීන වෙමින්",
+  "update.wait": "මොහොතක්",
 };

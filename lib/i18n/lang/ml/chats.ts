@@ -341,4 +341,6 @@ export const ml: Translation<typeof en> = {
   "labels.saved": "ലേബലുകൾ സേവ് ചെയ്തു",
   "alert.mentionedRole": "{chat}-ൽ {name} ഒരു റോൾ മെൻഷൻ ചെയ്തു",
   "alert.mentionedEveryone": "{chat}-ൽ {name} എല്ലാവരെയും മെൻഷൻ ചെയ്തു",
+  "update.updating": "Parley അപ്‌ഡേറ്റ് ചെയ്യുന്നു",
+  "update.wait": "ഒരു നിമിഷം",
 };

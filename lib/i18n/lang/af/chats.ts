@@ -341,4 +341,6 @@ export const af: Translation<typeof en> = {
   "labels.saved": "Etikette gestoor",
   "alert.mentionedRole": "{name} het ’n rol in {chat} genoem",
   "alert.mentionedEveryone": "{name} het almal in {chat} genoem",
+  "update.updating": "Parley word opgedateer",
+  "update.wait": "Net ’n oomblik",
 };

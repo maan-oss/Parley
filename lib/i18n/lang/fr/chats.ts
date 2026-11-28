@@ -342,4 +342,6 @@ export const fr: Translation<typeof en> = {
   "labels.saved": "Étiquettes enregistrées",
   "alert.mentionedRole": "{name} a mentionné un rôle dans {chat}",
   "alert.mentionedEveryone": "{name} a mentionné tout le monde dans {chat}",
+  "update.updating": "Mise à jour de Parley",
+  "update.wait": "Un instant",
 };

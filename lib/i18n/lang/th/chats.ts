@@ -341,4 +341,6 @@ export const th: Translation<typeof en> = {
   "labels.saved": "บันทึกป้ายกำกับแล้ว",
   "alert.mentionedRole": "{name} กล่าวถึงบทบาทใน {chat}",
   "alert.mentionedEveryone": "{name} กล่าวถึงทุกคนใน {chat}",
+  "update.updating": "กำลังอัปเดต Parley",
+  "update.wait": "รอสักครู่",
 };

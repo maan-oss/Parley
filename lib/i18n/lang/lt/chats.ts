@@ -367,4 +367,6 @@ export const lt: Translation<typeof en> = {
   "labels.saved": "Etiketės išsaugotos",
   "alert.mentionedRole": "{name} paminėjo vaidmenį {chat}",
   "alert.mentionedEveryone": "{name} paminėjo visus {chat}",
+  "update.updating": "Parley atnaujinama",
+  "update.wait": "Akimirką",
 };

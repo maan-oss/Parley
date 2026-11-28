@@ -341,4 +341,6 @@ export const fil: Translation<typeof en> = {
   "labels.saved": "Na-save ang mga label",
   "alert.mentionedRole": "Binanggit ni {name} ang isang role sa {chat}",
   "alert.mentionedEveryone": "Binanggit ni {name} ang lahat sa {chat}",
+  "update.updating": "Ina-update ang Parley",
+  "update.wait": "Sandali lang",
 };

@@ -341,4 +341,6 @@ export const pa: Translation<typeof en> = {
   "labels.saved": "ਲੇਬਲ ਸੇਵ ਹੋ ਗਏ",
   "alert.mentionedRole": "{chat} ਵਿੱਚ {name} ਨੇ ਇੱਕ ਭੂਮਿਕਾ ਦਾ ਜ਼ਿਕਰ ਕੀਤਾ",
   "alert.mentionedEveryone": "{chat} ਵਿੱਚ {name} ਨੇ ਸਭ ਦਾ ਜ਼ਿਕਰ ਕੀਤਾ",
+  "update.updating": "Parley ਅੱਪਡੇਟ ਹੋ ਰਿਹਾ ਹੈ",
+  "update.wait": "ਬੱਸ ਇੱਕ ਪਲ",
 };

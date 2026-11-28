@@ -341,4 +341,6 @@ export const et: Translation<typeof en> = {
   "labels.saved": "Sildid salvestatud",
   "alert.mentionedRole": "{name} mainis {chat}s rolli",
   "alert.mentionedEveryone": "{name} mainis {chat}s kõiki",
+  "update.updating": "Parley uueneb",
+  "update.wait": "Üks hetk",
 };

@@ -360,4 +360,6 @@ export const hr: Translation<typeof en> = {
   "labels.saved": "Oznake spremljene",
   "alert.mentionedRole": "{name} je spomenuo/la ulogu u {chat}",
   "alert.mentionedEveryone": "{name} je spomenuo/la sve u {chat}",
+  "update.updating": "Parley se ažurira",
+  "update.wait": "Samo trenutak",
 };

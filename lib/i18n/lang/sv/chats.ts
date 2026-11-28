@@ -341,4 +341,6 @@ export const sv: Translation<typeof en> = {
   "labels.saved": "Etiketter sparade",
   "alert.mentionedRole": "{name} nämnde en roll i {chat}",
   "alert.mentionedEveryone": "{name} nämnde alla i {chat}",
+  "update.updating": "Parley uppdateras",
+  "update.wait": "Ett ögonblick",
 };

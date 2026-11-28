@@ -355,4 +355,6 @@ export const sr: Translation<typeof en> = {
   "labels.saved": "Etikete su sačuvane",
   "alert.mentionedRole": "{name} je pomenuo/la ulogu u {chat}",
   "alert.mentionedEveryone": "{name} je pomenuo/la sve u {chat}",
+  "update.updating": "Parley се ажурира",
+  "update.wait": "Само тренутак",
 };

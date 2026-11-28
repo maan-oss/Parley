@@ -341,4 +341,6 @@ export const el: Translation<typeof en> = {
   "labels.saved": "Οι ετικέτες αποθηκεύτηκαν",
   "alert.mentionedRole": "Ο/Η {name} ανέφερε έναν ρόλο στο {chat}",
   "alert.mentionedEveryone": "Ο/Η {name} ανέφερε όλους στο {chat}",
+  "update.updating": "Ενημέρωση του Parley",
+  "update.wait": "Μια στιγμή",
 };

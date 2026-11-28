@@ -341,4 +341,6 @@ export const hu: Translation<typeof en> = {
   "labels.saved": "Címkék mentve",
   "alert.mentionedRole": "{name} szerepre hivatkozott a(z) {chat} csoportban",
   "alert.mentionedEveryone": "{name} mindenkit megemlített a(z) {chat} csoportban",
+  "update.updating": "A Parley frissül",
+  "update.wait": "Egy pillanat",
 };

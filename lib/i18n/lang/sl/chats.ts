@@ -379,4 +379,6 @@ export const sl: Translation<typeof en> = {
   "labels.saved": "Oznake shranjene",
   "alert.mentionedRole": "{name} je omenil(a) vlogo v {chat}",
   "alert.mentionedEveryone": "{name} je omenil(a) vse v {chat}",
+  "update.updating": "Parley se posodablja",
+  "update.wait": "Trenutek",
 };

@@ -341,4 +341,6 @@ export const rw: Translation<typeof en> = {
   "labels.saved": "Ibirango byabitswe",
   "alert.mentionedRole": "{name} yavuze umurimo muri {chat}",
   "alert.mentionedEveryone": "{name} yavuze abantu bose muri {chat}",
+  "update.updating": "Parley iri kuvugururwa",
+  "update.wait": "Akanya gato",
 };

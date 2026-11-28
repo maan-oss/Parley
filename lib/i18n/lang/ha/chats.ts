@@ -341,4 +341,6 @@ export const ha: Translation<typeof en> = {
   "labels.saved": "An adana lakabi",
   "alert.mentionedRole": "{name} ya ambaci wani matsayi a {chat}",
   "alert.mentionedEveryone": "{name} ya ambaci kowa a {chat}",
+  "update.updating": "Ana sabunta Parley",
+  "update.wait": "Ɗan lokaci kaɗan",
 };

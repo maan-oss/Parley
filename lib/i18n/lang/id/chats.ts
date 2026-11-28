@@ -341,4 +341,6 @@ export const id: Translation<typeof en> = {
   "labels.saved": "Label disimpan",
   "alert.mentionedRole": "{name} menyebut peran di {chat}",
   "alert.mentionedEveryone": "{name} menyebut semua orang di {chat}",
+  "update.updating": "Memperbarui Parley",
+  "update.wait": "Sebentar",
 };

@@ -341,4 +341,6 @@ export const zhCN: Translation<typeof en> = {
   "labels.saved": "标签已保存",
   "alert.mentionedRole": "{name} 在 {chat} 中提到了一个角色",
   "alert.mentionedEveryone": "{name} 在 {chat} 中提到了所有人",
+  "update.updating": "正在更新 Parley",
+  "update.wait": "请稍候",
 };

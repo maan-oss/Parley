@@ -7,6 +7,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { justSignedIn, readAppLock } from "@/lib/app-lock";
 import { deviceAsked } from "@/lib/device-ask";
+import { restartNote } from "./updating";
 
 const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen), {
   ssr: false,
@@ -29,11 +30,19 @@ export function useLockUp(): boolean {
     () => false,
   );
 }
-// Read once, at the start: a page opened by signing in with the password isn't locked again.
+// Read once, at the start: a page opened by signing in with the password isn't locked again. Nor is a page Parley loaded
+// again to update itself while it was open and unlocked (updating.ts): the person was already in, and the PIN they just
+// typed is not asked for twice. An update taken while Parley was out of sight counts the time away from when it went, so
+// coming back after longer than the lock allows still asks.
 let signedInNow: boolean | null = null;
+let restartLocks: boolean | null = null;
 function openLocked(): boolean {
   signedInNow ??= justSignedIn();
-  return !signedInNow && readAppLock() !== null;
+  const lock = readAppLock();
+  if (signedInNow || lock === null) return false;
+  const restart = restartNote();
+  restartLocks ??= !restart || (restart.awayAt !== null && document.visibilityState === "visible" && Date.now() - restart.awayAt >= lock.lockAfter);
+  return restartLocks;
 }
 
 export function AppLockGate({ children }: { children: ReactNode }) {
@@ -47,6 +56,9 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     // The lock lives in localStorage, which exists only after mount, so it is read here once.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocked((was) => was ?? openLocked());
+    // Loaded again for an update while Parley was in the background: the time away runs from when it went there.
+    const restart = restartNote();
+    if (restart?.awayAt != null && document.visibilityState === "hidden") awayAt.current = restart.awayAt;
     // With a lock set, its screen's code is fetched now, so this device keeps it and can ask for the PIN without a network.
     if (readAppLock()) void import("./app-lock");
     const onVisibility = () => {

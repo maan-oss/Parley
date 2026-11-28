@@ -795,8 +795,8 @@ export function CopyButton({ text, label, doneLabel, onCopied, ...rest }: Omit<C
 // The track is 50 wide with the knob 3 in from either end. Held down, the knob stretches from 24 to 28 toward the
 // middle of the track, as on iOS: it grows from the end it rests at, so it never leaves the track's shape.
 const SWITCH = { track: 50, inset: 3, knob: 24, held: 28 } as const;
-const KNOB = springCss(0.28, 0.14);
-const THUMB = springCss(0.3, 0.1);
+const KNOB = springCss(0.3, 0);
+const THUMB = springCss(0.32, 0);
 // A held thumb's swell: no bounce, so it never overshoots past the track's edge.
 const SWELL = springCss(0.26, 0);
 // Let go, the lens shrinks back to the thumb a little slower than it swelled, still with no bounce.
@@ -878,7 +878,7 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
         aria-hidden
         data-keep-motion
         // At night the switch turns over as the accent does: on, an ivory track with an ink knob. The knob runs on the
-        // compositor with a CSS transition on Apple's snappy spring (a touch of give as it lands); under a finger it follows
+        // compositor with a CSS transition on a spring that lands without overshooting the track; under a finger it follows
         // the finger with no transition at all.
         className={cn("absolute start-[3px] top-[3px] block h-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)]", shownOn && "dark:bg-(--metal-text)")}
         style={{
@@ -977,13 +977,12 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
   const ref = useRef<HTMLDivElement>(null);
   const [grab, setGrab] = useState<{ x: number; dx: number; moved: boolean; seg: number; h: number } | null>(null);
   const sign = dir === "rtl" ? -1 : 1;
-  // Held, it follows the finger along the track and no further: past either end it gives only a few pixels, harder the
-  // further it is pulled, as an iPhone's does, and settles back on the spring when let go.
-  const give = (d: number) => 5 * (1 - 1 / (d / 28 + 1));
+  // Held, it follows the finger along the track and stops dead at either end: it never runs past the first or the last
+  // choice, however far the finger goes.
   const raw = grab?.moved ? grab.dx * sign : 0;
   const lo = grab ? -at * grab.seg : 0;
   const hi = grab ? (count - 1 - at) * grab.seg : 0;
-  const slid = !grab?.moved ? 0 : raw < lo ? lo - give(lo - raw) : raw > hi ? hi + give(raw - hi) : raw;
+  const slid = !grab?.moved ? 0 : Math.max(lo, Math.min(hi, raw));
   const over = grab?.moved ? Math.max(0, Math.min(count - 1, Math.round(at + slid / grab.seg))) : at;
   const lifted = grab !== null && !reduce;
   const handlers = {
@@ -1009,24 +1008,27 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     },
     onPointerCancel: () => setGrab(null),
   };
-  // Held, the thumb turns into Parley's lens, as the tab bar's does: the black thumb clears to glass and swells a little past
-  // the track's edge under the finger, stretching a touch more along the way it is pulled past an end. Let go, it shrinks
-  // back to the thumb's size and darkens back to black as it lands, on a spring with no bounce, so it never swells and
-  // shrinks again on the way (SlideThumb draws the two faces).
-  // It swells by the same few pixels whatever its width, so a wide thumb (two choices across a phone) doesn't balloon.
-  const grow = grab && lifted ? { x: (grab.seg + 16) / Math.max(1, grab.seg), y: Math.min(1.36, (grab.h + inset * 2 + 2) / Math.max(1, grab.h)) } : null;
-  const past = grab?.moved ? Math.abs(slid - Math.max(lo, Math.min(hi, slid))) : 0;
-  const pull = grow ? Math.min(10, past * 0.6) / Math.max(1, grab?.seg ?? 1) : 0;
+  // Held, the thumb turns into Parley's lens, as the tab bar's does: the black thumb clears to glass and swells under the
+  // finger, by the same few pixels whatever its width, so a wide thumb (two choices across a phone) doesn't balloon. It swells
+  // from where it is along the track: from its outer edge at either end, from its middle between, so it always stays inside
+  // the track, a pixel short of its edge. Let go, it shrinks back to the thumb's size and darkens back to black as it lands,
+  // on a spring with no bounce, so it never swells and shrinks again on the way (SlideThumb draws the two faces).
+  const grow = grab && lifted ? { x: (grab.seg + 14) / Math.max(1, grab.seg), y: (grab.h + inset * 2 - 2) / Math.max(1, grab.h) } : null;
+  const along = count > 1 ? Math.max(0, Math.min(1, (at + (grab ? slid / grab.seg : 0)) / (count - 1))) : 0.5;
+  const originX = `${(dir === "rtl" ? 1 - along : along) * 100}%`;
   const thumbStyle: CSSProperties = {
     width: `calc((100% - ${inset * 2}px) / ${count})`,
     insetInlineStart: inset,
-    transform: `translateX(calc(${sign * at * 100}% + ${sign * slid}px))`,
-    scale: grow ? `${grow.x + pull} ${grow.y - pull}` : "1",
+    // The move is the `translate` property, which applies after the swell: as part of `transform` it was swollen too, and the
+    // held thumb ran past the end of the track by as much as it had grown.
+    translate: `calc(${sign * at * 100}% + ${sign * slid}px) 0`,
+    transformOrigin: `${originX} 50%`,
+    scale: grow ? `${grow.x} ${grow.y}` : "1",
     transition: reduce
       ? "none"
       : grab?.moved
         ? `scale ${SWELL.duration}ms ${SWELL.easing}`
-        : `transform ${THUMB.duration}ms ${THUMB.easing}, scale ${grab ? SWELL.duration : SETTLE.duration}ms ${grab ? SWELL.easing : SETTLE.easing}`,
+        : `translate ${THUMB.duration}ms ${THUMB.easing}, transform-origin ${THUMB.duration}ms ${THUMB.easing}, scale ${grab ? SWELL.duration : SETTLE.duration}ms ${grab ? SWELL.easing : SETTLE.easing}`,
   };
   return { ref, handlers, thumbStyle, held: lifted, lit: (i: number) => (grab?.moved ? i === over : i === at) };
 }
@@ -1231,27 +1233,60 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
   );
 }
 
+// Rows and blocks that come and go fold in and out where they are: the height eases on the keyboard's curve while what is in
+// them fades, so everything under them moves up or down with them rather than jumping, and the card they are in grows or
+// shrinks with them. A change of many at once (a search that takes away a long list) is made at once instead: a long list
+// folding row by row would be slower than the change.
+const FOLD_EASE = [0.32, 0.72, 0, 1] as const;
+export const FOLD = {
+  hidden: { height: 0, opacity: 0 },
+  shown: { height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: FOLD_EASE }, opacity: { duration: 0.24, delay: 0.07, ease: "easeOut" } } },
+  gone: (bulk: boolean) =>
+    bulk ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: FOLD_EASE }, opacity: { duration: 0.15, ease: "easeOut" } } },
+} as const;
+export function Folding({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <AnimatePresence initial={false} custom={bulk}>
+      {show && (
+        <motion.div key={id} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className={cn("overflow-clip", className)}>
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
 // A block whose contents change (one form for another, a row added): it eases to its new height rather than jumping. It
 // clips only while it moves, so a focused field's halo shows in full at rest.
 export function AutoHeight({ children, className }: { children: ReactNode; className?: string }) {
+  const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [h, setH] = useState<number | "auto">("auto");
-  const [moving, setMoving] = useState(false);
   useLayoutEffect(() => {
     const el = inner.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setH(el.offsetHeight));
+    let last: number | null = null;
+    const ro = new ResizeObserver(() => {
+      const next = el.offsetHeight;
+      if (next === last) return;
+      // Clipped from the very frame the contents change, before the glide has started, so what was added never shows below
+      // the block for a frame (over what is under it) before the block has grown to hold it.
+      if (last !== null && outer.current) outer.current.style.overflow = "hidden";
+      last = next;
+      setH(next);
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
   return (
     <motion.div
+      ref={outer}
       initial={false}
       animate={{ height: h }}
       transition={{ type: "spring", visualDuration: 0.32, bounce: 0 }}
-      onAnimationStart={() => setMoving(true)}
-      onAnimationComplete={() => setMoving(false)}
-      className={cn(moving && "overflow-hidden", className)}
+      onAnimationComplete={() => {
+        if (outer.current) outer.current.style.overflow = "";
+      }}
+      className={className}
     >
       <div ref={inner}>{children}</div>
     </motion.div>
@@ -2070,7 +2105,9 @@ function ActionMenuView({
                         // Each row 44 px and its hairline.
                         onGrow?.(isOpen ? 0 : (item.children?.length ?? 0) * 45);
                       }}
-                      className={cn(rowClass, "text-foreground")}
+                      // Opened, the row takes the tint of what it opens, easing into it, so the row and its choices read as one
+                      // block that grew out of it; shut, it eases back to the card's own colour.
+                      className={cn(rowClass, "text-foreground transition-[background-color] duration-300 ease-out", isOpen && (card ? "bg-foreground/[0.05]" : "bg-foreground/[0.04]"))}
                     >
                       {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
                       <span className="flex-1">{item.label}</span>
@@ -2089,7 +2126,7 @@ function ActionMenuView({
                             if (typeof def === "object" && def && "height" in def && def.height === "auto")
                               listRef.current?.querySelector(`[data-menu-group="${item.key}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
                           }}
-                          className={cn("overflow-hidden", card ? "bg-foreground/[0.035]" : "")}
+                          className={cn("overflow-hidden", card ? "bg-foreground/[0.05]" : "")}
                         >
                           <div data-menu-group={item.key} className={cn(!card && mode === "desktop" && "ps-3")}>
                             {item.children.map((child, j) => (

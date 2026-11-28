@@ -341,4 +341,6 @@ export const da: Translation<typeof en> = {
   "labels.saved": "Labels gemt",
   "alert.mentionedRole": "{name} nævnte en rolle i {chat}",
   "alert.mentionedEveryone": "{name} nævnte alle i {chat}",
+  "update.updating": "Parley opdateres",
+  "update.wait": "Et øjeblik",
 };

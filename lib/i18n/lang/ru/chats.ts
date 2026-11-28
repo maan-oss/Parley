@@ -369,4 +369,6 @@ export const ru: Translation<typeof en> = {
   "labels.saved": "Ярлыки сохранены",
   "alert.mentionedRole": "{name} упомянул(а) роль в {chat}",
   "alert.mentionedEveryone": "{name} упомянул(а) всех в {chat}",
+  "update.updating": "Parley обновляется",
+  "update.wait": "Минутку",
 };

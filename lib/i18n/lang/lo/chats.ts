@@ -341,4 +341,6 @@ export const lo: Translation<typeof en> = {
   "labels.saved": "ບັນທຶກປ້າຍກຳກັບແລ້ວ",
   "alert.mentionedRole": "{name} ໄດ້ກ່າວເຖິງບົດບາດໃນ {chat}",
   "alert.mentionedEveryone": "{name} ໄດ້ກ່າວເຖິງທຸກຄົນໃນ {chat}",
+  "update.updating": "ກຳລັງອັບເດດ Parley",
+  "update.wait": "ລໍຖ້າບຶດໜຶ່ງ",
 };

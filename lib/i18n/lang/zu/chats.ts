@@ -341,4 +341,6 @@ export const zu: Translation<typeof en> = {
   "labels.saved": "Amalebula agciniwe",
   "alert.mentionedRole": "{name} ukhankanyé indima ku-{chat}",
   "alert.mentionedEveryone": "{name} ukhankanyé bonke ku-{chat}",
+  "update.updating": "I-Parley iyabuyekezwa",
+  "update.wait": "Umzuzwana nje",
 };

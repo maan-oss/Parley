@@ -341,4 +341,6 @@ export const kn: Translation<typeof en> = {
   "labels.saved": "ಲೇಬಲ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ",
   "alert.mentionedRole": "{chat}ನಲ್ಲಿ {name} ಒಂದು ಪಾತ್ರವನ್ನು ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
   "alert.mentionedEveryone": "{chat}ನಲ್ಲಿ {name} ಎಲ್ಲರನ್ನೂ ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
+  "update.updating": "Parley ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತಿದೆ",
+  "update.wait": "ಒಂದು ಕ್ಷಣ",
 };

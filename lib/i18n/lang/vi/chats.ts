@@ -341,4 +341,6 @@ export const vi: Translation<typeof en> = {
   "labels.saved": "Đã lưu nhãn",
   "alert.mentionedRole": "{name} đã nhắc đến một vai trò trong {chat}",
   "alert.mentionedEveryone": "{name} đã nhắc đến mọi người trong {chat}",
+  "update.updating": "Đang cập nhật Parley",
+  "update.wait": "Chờ một chút",
 };

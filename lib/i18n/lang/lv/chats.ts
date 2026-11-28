@@ -357,4 +357,6 @@ export const lv: Translation<typeof en> = {
   "labels.saved": "Etiķetes saglabātas",
   "alert.mentionedRole": "{name} pieminēja lomu čatā {chat}",
   "alert.mentionedEveryone": "{name} pieminēja visus čatā {chat}",
+  "update.updating": "Parley tiek atjaunināts",
+  "update.wait": "Mirkli",
 };

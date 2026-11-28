@@ -12,7 +12,8 @@ import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
-import { applyUpdate, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
+import { markOpened, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
+import { finishUpdate, startUpdate } from "./updating";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { CREATE_CHANNEL_EVENT } from "./channel-context";
@@ -227,7 +228,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div data-shell-ready className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
         <ConnectionBar />
         <InsecureBar />
-        <UpdateBar />
+        <UpdateRunner />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
           <Rail pathname={pathname} onSearch={openPalette} />
           {/* Every area's list on a computer (chats, calls, channels, communities, settings) is the chat list's width, so the
@@ -306,10 +307,12 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
   // once, whole, as a tab is on an iPhone: nothing on it fades or rises in.
   // Between tabs the new one is there in place, as on an iPhone: it doesn't slide in from a side (a screen sliding off one
   // way and the next in the other read as the page running away from the finger). It only comes up from a light fade, short
-  // enough that a quick run of taps along the bar never leaves a screen half drawn.
+  // enough that a quick run of taps along the bar never leaves a screen half drawn, settling the last touch into its size.
   if (move === "tab-forward" || move === "tab-back") {
     el.getAnimations().forEach((a) => a.cancel());
-    el.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 150, easing: EASE_CSS });
+    const settle = springCss(0.3, 0);
+    el.animate([{ transform: "scale(0.985)" }, { transform: "none" }], { duration: settle.duration, easing: settle.easing });
+    el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS });
     return;
   }
   if (move === "fade") {
@@ -351,6 +354,17 @@ function CreateChannelHost() {
     return () => window.removeEventListener(CREATE_CHANNEL_EVENT, show);
   }, []);
   return asked ? <CreateChannel open={open} onClose={() => setOpen(false)} /> : null;
+}
+
+// A tab opened from the tab bar (or the rail) is there in place, as a tab is; the same screen opened from inside another (Channels
+// from the chat list's shortcut) slides in as any screen opened from another does, so it is seen to come from where it was
+// tapped. The bar notes what it opened, and when.
+let barMove: { href: string; at: number } | null = null;
+function noteBarMove(href: string) {
+  barMove = { href, at: performance.now() };
+}
+function cameFromBar(href: string): boolean {
+  return !!barMove && barMove.href === href && performance.now() - barMove.at < 2000;
 }
 
 // A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
@@ -415,7 +429,7 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     if ((prev.startsWith("/new/") || pathname.startsWith("/new/")) && inChats(prev) && inChats(pathname)) return;
     // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
-    const direction: ScreenMove = tabs ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
+    const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : tabs ? "forward" : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
     screenEnter(mainRef.current, direction, dir === "rtl", reduce);
   }, [pathname, split, reduce, dir, mainRef]);
 }
@@ -569,44 +583,42 @@ function useWaitingToSend(active: boolean): WaitingMessage[] {
   }, [active, chats, messages, outbox, me]);
 }
 
-// A new build of Parley is kept on the device and ready (lib/sw-client.ts). It takes over by itself the next time Parley
-// opens; this bar offers it now. Right after Parley opens, with nothing on its way out and no call, the restart costs
-// nothing, so it happens at once instead, before the person has started on anything.
-function UpdateBar() {
+// A new build of Parley is kept on the device and ready (lib/sw-client.ts). Parley takes it by itself, never asking, at a
+// moment that costs nothing: right after it opens or is unlocked, before anything is started; or as soon as it goes out of
+// sight (another app, the home screen), so the person comes back to the new one. Never with a message on its way out or a
+// call on, and never under the lock screen. The update screen covers the change (updating.ts), and the unlock carries over.
+function UpdateRunner() {
   const ready = useUpdateReady();
   const { state } = useApp();
   const outbox = useOutbox();
   const call = useCallView();
   const group = useGroupView();
   const { t } = useI18n();
-  const [later, setLater] = useState(false);
   const busy = Object.keys(outbox).length > 0 || call.phase !== "idle" || group.phase !== "idle";
-  // Opened again after a while away counts as opening it (lib/sw-client.ts). Never under the lock screen: the page loading
-  // again while someone types their PIN took the screen away, then asked again.
+  const sending = Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending"));
   const reopened = useReopened();
   const lockUp = useLockUp();
+  const go = useEffectEvent((awayAt: number | null) => {
+    if (!ready || busy || sending || lockUp) return;
+    startUpdate({ title: t("chats.update.updating"), sub: t("chats.update.wait") }, awayAt);
+  });
+  // The page loaded for an update lets the update screen go once it is drawn.
+  useEffect(() => finishUpdate(), []);
+  // Unlocked: as good as just opened.
+  const wasLocked = useRef(lockUp);
   useEffect(() => {
-    if (!ready || busy || lockUp || !updateCostsNothing()) return;
-    if (Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending"))) return;
-    applyUpdate();
-  }, [ready, busy, lockUp, state.messages, reopened]);
-  return (
-    <AnimatePresence initial={false}>
-      {ready && !later && (
-        <motion.div key="update" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="shrink-0 overflow-hidden">
-          <div role="status" className="flex items-center justify-center gap-3 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+5px)] pb-1 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl md:pt-1">
-            <span className="min-w-0 truncate">{t("chats.update.ready")}</span>
-            <button type="button" onClick={applyUpdate} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-semibold text-foreground transition-colors hover:bg-foreground/[0.07] active:scale-[0.96]">
-              {t("chats.update.restart")}
-            </button>
-            <button type="button" onClick={() => setLater(true)} className="focus-inset shrink-0 rounded-full px-2.5 py-1 text-[12.5px] transition-colors hover:bg-foreground/[0.07] active:scale-[0.96]">
-              {t("chats.update.later")}
-            </button>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+    if (wasLocked.current && !lockUp) markOpened();
+    wasLocked.current = lockUp;
+  }, [lockUp]);
+  useEffect(() => {
+    if (updateCostsNothing()) go(null);
+  }, [ready, busy, sending, lockUp, reopened]);
+  useEffect(() => {
+    const away = () => document.visibilityState === "hidden" && go(Date.now());
+    document.addEventListener("visibilitychange", away);
+    return () => document.removeEventListener("visibilitychange", away);
+  }, []);
+  return null;
 }
 
 // A call going on while its screen isn't open (the bar at the top or the corner): its changes are said aloud
@@ -836,7 +848,10 @@ const RailView = memo(function RailView({
             aria-current={isActive(pathname, tab.href) ? "page" : undefined}
             className={RAIL_ITEM}
             onClick={(e) => {
-              if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(pathname, tab.href)) setTapped(tab.href);
+              if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(pathname, tab.href)) {
+                setTapped(tab.href);
+                noteBarMove(tab.href);
+              }
             }}
           >
             <span data-tab-icon className={cn("relative grid place-items-center", active && "text-foreground")}>
@@ -1178,6 +1193,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
         if (pathname === tab.href) backToTop(still);
         else {
           setTapped(tab.href);
+          noteBarMove(tab.href);
           router.push(tab.href);
         }
         return;
@@ -1192,7 +1208,10 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const to = sign.current * at * cell;
     if (still) lens.set(to);
     else glideLens(to, LENS_SETTLE);
-    if (!cancelled && at !== index) router.push(tabs[at].href);
+    if (!cancelled && at !== index) {
+      noteBarMove(tabs[at].href);
+      router.push(tabs[at].href);
+    }
   };
 
   // A drag ends in a click on whatever is under the finger; that click is not a tap on a tab, so it is dropped.
@@ -1257,7 +1276,10 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
               onClick={(e) => {
                 // Tapping the tab you're already on takes its list back to the top, as a phone's tab bar does.
                 if (pathname !== tab.href) {
-                  if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey) setTapped(tab.href);
+                  if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey) {
+                    setTapped(tab.href);
+                    noteBarMove(tab.href);
+                  }
                   return;
                 }
                 e.preventDefault();

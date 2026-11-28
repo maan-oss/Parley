@@ -351,4 +351,6 @@ export const ca: Translation<typeof en> = {
   "labels.saved": "Etiquetes desades",
   "alert.mentionedRole": "{name} ha esmentat un rol a {chat}",
   "alert.mentionedEveryone": "{name} ha esmentat tothom a {chat}",
+  "update.updating": "S’està actualitzant Parley",
+  "update.wait": "Un moment",
 };

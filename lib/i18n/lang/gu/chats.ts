@@ -341,4 +341,6 @@ export const gu: Translation<typeof en> = {
   "labels.saved": "લેબલ સાચવ્યા",
   "alert.mentionedRole": "{chat} માં {name} એ એક ભૂમિકાનો ઉલ્લેખ કર્યો",
   "alert.mentionedEveryone": "{chat} માં {name} એ બધાનો ઉલ્લેખ કર્યો",
+  "update.updating": "Parley અપડેટ થઈ રહ્યું છે",
+  "update.wait": "એક ક્ષણ",
 };

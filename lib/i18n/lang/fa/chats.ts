@@ -341,4 +341,6 @@ export const fa: Translation<typeof en> = {
   "labels.saved": "برچسب‌ها ذخیره شد",
   "alert.mentionedRole": "{name} در {chat} به یک نقش اشاره کرد",
   "alert.mentionedEveryone": "{name} در {chat} همه را نام برد",
+  "update.updating": "در حال به‌روزرسانی Parley",
+  "update.wait": "یک لحظه",
 };

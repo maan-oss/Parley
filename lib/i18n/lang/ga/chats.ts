@@ -383,4 +383,6 @@ export const ga: Translation<typeof en> = {
   "labels.saved": "Lipéid sábháilte",
   "alert.mentionedRole": "Lua {name} ról i {chat}",
   "alert.mentionedEveryone": "Lua {name} gach duine i {chat}",
+  "update.updating": "Parley á nuashonrú",
+  "update.wait": "Nóiméad amháin",
 };

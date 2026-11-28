@@ -341,4 +341,6 @@ export const ps: Translation<typeof en> = {
   "labels.saved": "لیبلونه خوندي شول",
   "alert.mentionedRole": "{name} په {chat} کې یو رول یادونه وکړه",
   "alert.mentionedEveryone": "{name} په {chat} کې ټولو ته یادونه وکړه",
+  "update.updating": "Parley تازه کېږي",
+  "update.wait": "یوه شېبه",
 };

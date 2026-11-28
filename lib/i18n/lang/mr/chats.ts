@@ -341,4 +341,6 @@ export const mr: Translation<typeof en> = {
   "labels.saved": "लेबल सेव्ह झाले",
   "alert.mentionedRole": "{name} ने {chat} मध्ये एक भूमिका नमूद केली",
   "alert.mentionedEveryone": "{name} ने {chat} मध्ये सर्वांचा उल्लेख केला",
+  "update.updating": "Parley अपडेट होत आहे",
+  "update.wait": "एक क्षण",
 };

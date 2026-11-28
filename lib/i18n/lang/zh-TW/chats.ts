@@ -341,4 +341,6 @@ export const zhTW: Translation<typeof en> = {
   "labels.saved": "已儲存標籤",
   "alert.mentionedRole": "{name} 在 {chat} 中提及了一個角色",
   "alert.mentionedEveryone": "{name} 在 {chat} 中提及了所有人",
+  "update.updating": "正在更新 Parley",
+  "update.wait": "請稍候",
 };

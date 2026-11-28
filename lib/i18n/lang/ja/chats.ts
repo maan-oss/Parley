@@ -341,4 +341,6 @@ export const ja: Translation<typeof en> = {
   "labels.saved": "ラベルを保存しました",
   "alert.mentionedRole": "{name}さんが{chat}でロールをメンションしました",
   "alert.mentionedEveryone": "{name}さんが{chat}で全員をメンションしました",
+  "update.updating": "Parley を更新しています",
+  "update.wait": "少々お待ちください",
 };

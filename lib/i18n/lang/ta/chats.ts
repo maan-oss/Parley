@@ -341,4 +341,6 @@ export const ta: Translation<typeof en> = {
   "labels.saved": "லேபிள்கள் சேமிக்கப்பட்டன",
   "alert.mentionedRole": "{chat}-இல் {name} ஒரு பங்கைக் குறிப்பிட்டார்",
   "alert.mentionedEveryone": "{chat}-இல் {name} அனைவரையும் குறிப்பிட்டார்",
+  "update.updating": "Parley புதுப்பிக்கப்படுகிறது",
+  "update.wait": "ஒரு நொடி",
 };

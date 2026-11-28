@@ -341,4 +341,6 @@ export const sq: Translation<typeof en> = {
   "labels.saved": "Etiketat u ruajtën",
   "alert.mentionedRole": "{name} përmendi një rol në {chat}",
   "alert.mentionedEveryone": "{name} përmendi të gjithë në {chat}",
+  "update.updating": "Parley po përditësohet",
+  "update.wait": "Një moment",
 };

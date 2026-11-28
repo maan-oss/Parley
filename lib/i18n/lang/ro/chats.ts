@@ -356,4 +356,6 @@ export const ro: Translation<typeof en> = {
   "labels.saved": "Etichete salvate",
   "alert.mentionedRole": "{name} a menționat un rol în {chat}",
   "alert.mentionedEveryone": "{name} i-a menționat pe toți în {chat}",
+  "update.updating": "Parley se actualizează",
+  "update.wait": "O clipă",
 };

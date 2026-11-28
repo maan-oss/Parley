@@ -341,4 +341,6 @@ export const sw: Translation<typeof en> = {
   "labels.saved": "Lebo zimehifadhiwa",
   "alert.mentionedRole": "{name} alitaja nafasi katika {chat}",
   "alert.mentionedEveryone": "{name} aliwataja wote katika {chat}",
+  "update.updating": "Parley inasasishwa",
+  "update.wait": "Kidogo tu",
 };

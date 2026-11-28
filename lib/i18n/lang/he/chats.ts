@@ -351,4 +351,6 @@ export const he: Translation<typeof en> = {
   "labels.saved": "התוויות נשמרו",
   "alert.mentionedRole": "{name} איזכר תפקיד ב-{chat}",
   "alert.mentionedEveryone": "{name} איזכר את כולם ב-{chat}",
+  "update.updating": "Parley מתעדכנת",
+  "update.wait": "רק רגע",
 };

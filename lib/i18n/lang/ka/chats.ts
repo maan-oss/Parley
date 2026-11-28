@@ -341,4 +341,6 @@ export const ka: Translation<typeof en> = {
   "labels.saved": "ლეიბლები შენახულია",
   "alert.mentionedRole": "{name}-მა {chat}-ში როლი მოიხსენია",
   "alert.mentionedEveryone": "{name}-მა {chat}-ში ყველა მოიხსენია",
+  "update.updating": "Parley ახლდება",
+  "update.wait": "ერთი წამით",
 };

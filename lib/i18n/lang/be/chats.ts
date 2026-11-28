@@ -377,4 +377,6 @@ export const be: Translation<typeof en> = {
   "labels.saved": "Ярлыкі захаваны",
   "alert.mentionedRole": "{name} згадаў(-ла) ролю ў {chat}",
   "alert.mentionedEveryone": "{name} згадаў(-ла) усіх у {chat}",
+  "update.updating": "Parley абнаўляецца",
+  "update.wait": "Хвілінку",
 };

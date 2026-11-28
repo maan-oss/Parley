@@ -341,4 +341,6 @@ export const fi: Translation<typeof en> = {
   "labels.saved": "Tunnisteet tallennettu",
   "alert.mentionedRole": "{name} mainitsi roolin ryhmässä {chat}",
   "alert.mentionedEveryone": "{name} mainitsi kaikki ryhmässä {chat}",
+  "update.updating": "Parleyta päivitetään",
+  "update.wait": "Hetki vain",
 };

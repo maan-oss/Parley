@@ -341,4 +341,6 @@ export const kk: Translation<typeof en> = {
   "labels.saved": "Жапсырмалар сақталды",
   "alert.mentionedRole": "{name} {chat} ішінде рөлді атап өтті",
   "alert.mentionedEveryone": "{name} {chat} ішінде барлығын атап өтті",
+  "update.updating": "Parley жаңартылуда",
+  "update.wait": "Бір сәт",
 };

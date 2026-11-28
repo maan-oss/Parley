@@ -370,4 +370,6 @@ export const cs: Translation<typeof en> = {
   "labels.saved": "Štítky uloženy",
   "alert.mentionedRole": "{name} zmínil(a) roli v {chat}",
   "alert.mentionedEveryone": "{name} zmínil(a) všechny v {chat}",
+  "update.updating": "Parley se aktualizuje",
+  "update.wait": "Okamžik",
 };

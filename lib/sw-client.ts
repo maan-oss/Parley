@@ -213,6 +213,12 @@ if (typeof window !== "undefined") {
       .catch(() => undefined);
   });
 }
+// Unlocking Parley is opening it, as far as an update goes: what was typed into the lock screen isn't anything in hand.
+export function markOpened(): void {
+  touched = false;
+  openedAt = performance.now();
+  watchTouch();
+}
 export function updateCostsNothing(): boolean {
   return moved || (!touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000);
 }

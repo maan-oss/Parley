@@ -341,4 +341,6 @@ export const bg: Translation<typeof en> = {
   "labels.saved": "Етикетите са запазени",
   "alert.mentionedRole": "{name} спомена роля в {chat}",
   "alert.mentionedEveryone": "{name} спомена всички в {chat}",
+  "update.updating": "Parley се обновява",
+  "update.wait": "Само момент",
 };

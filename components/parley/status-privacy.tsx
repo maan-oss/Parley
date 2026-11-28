@@ -207,11 +207,19 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
         {kept > 0 && (
           <div>
             <Row icon={Trash2} danger title={t("status.archive.clear")} value={asking ? undefined : kept} chevron={false} onClick={() => setAsking((a) => !a)} />
-            {/* Asked here, in the same card, not in a second drawer over this one. */}
-            <AutoHeight>
-              <AnimatePresence initial={false}>
-                {asking && (
-                  <motion.div key="ask" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }} className="flex flex-col gap-3 px-4 pt-0.5 pb-4">
+            {/* Asked here, in the same card, not in a second drawer over this one. It opens to its height as its words fade in,
+                and folds away the same way at once, never sitting below the card before the card has made room for it; the
+                drawer grows and shrinks with it in the same frames (Sheet). */}
+            <AnimatePresence initial={false}>
+              {asking && (
+                <motion.div
+                  key="ask"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1, transition: { height: { type: "spring", visualDuration: 0.34, bounce: 0 }, opacity: { duration: 0.22, delay: 0.06 } } }}
+                  exit={{ height: 0, opacity: 0, transition: { height: { type: "spring", visualDuration: 0.3, bounce: 0 }, opacity: { duration: 0.14 } } }}
+                  className="overflow-hidden"
+                >
+                  <div className="flex flex-col gap-3 px-4 pt-0.5 pb-4">
                     <p className="text-[14px] leading-snug text-muted-foreground">{t("status.archive.clearBody", { count: kept })}</p>
                     <div className="grid grid-cols-2 gap-2.5">
                       <Button variant="glass" onClick={() => setAsking(false)}>
@@ -227,10 +235,10 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
                         <Trash2 size={16} /> {t("status.archive.clearConfirm")}
                       </Button>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </AutoHeight>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
       </div>

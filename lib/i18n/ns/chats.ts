@@ -353,4 +353,6 @@ export const en = {
   "labels.saved": "Labels saved",
   "alert.mentionedRole": "{name} mentioned a role in {chat}",
   "alert.mentionedEveryone": "{name} mentioned everyone in {chat}",
+  "update.updating": "Updating Parley",
+  "update.wait": "Just a moment",
 } satisfies Messages;

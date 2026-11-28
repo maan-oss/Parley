@@ -369,4 +369,6 @@ export const ar: Translation<typeof en> = {
   "labels.saved": "تم حفظ التصنيفات",
   "alert.mentionedRole": "ذكر {name} دورًا في {chat}",
   "alert.mentionedEveryone": "ذكر {name} الجميع في {chat}",
+  "update.updating": "جارٍ تحديث Parley",
+  "update.wait": "لحظة واحدة",
 };

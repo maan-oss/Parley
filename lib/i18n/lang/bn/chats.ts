@@ -341,4 +341,6 @@ export const bn: Translation<typeof en> = {
   "labels.saved": "লেবেল সেভ হয়েছে",
   "alert.mentionedRole": "{chat}-এ {name} একটি ভূমিকাকে উল্লেখ করেছেন",
   "alert.mentionedEveryone": "{chat}-এ {name} সবাইকে উল্লেখ করেছেন",
+  "update.updating": "Parley আপডেট হচ্ছে",
+  "update.wait": "এক মুহূর্ত",
 };

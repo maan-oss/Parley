@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, IconButton, Tick, useIsSplit, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, useIsSplit, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { useDirectory } from "./pickers";
@@ -101,28 +101,6 @@ function Person({ u, trailing, onClick, sub }: { u: User; trailing?: ReactNode; 
   );
 }
 
-// Rows and blocks that come and go fold in and out where they are: the height eases on the keyboard's curve while what is in
-// them fades, so everything under them moves up or down with them rather than jumping, and the card they are in grows or
-// shrinks with them. A change of many at once (a search that takes away a long list) is made at once instead: a long list
-// folding row by row would be slower than the change.
-const EASE = [0.32, 0.72, 0, 1] as const;
-const FOLD = {
-  hidden: { height: 0, opacity: 0 },
-  shown: { height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: EASE }, opacity: { duration: 0.24, delay: 0.07, ease: "easeOut" } } },
-  gone: (bulk: boolean) =>
-    bulk ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: EASE }, opacity: { duration: 0.15, ease: "easeOut" } } },
-} as const;
-function Folding({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
-  return (
-    <AnimatePresence initial={false} custom={bulk}>
-      {show && (
-        <motion.div key={id} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className={cn("overflow-clip", className)}>
-          {children}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
 // A card of people whose rows fold in and out, and glide to new places when the order changes.
 function PeopleCard({ people, bulk, className, row }: { people: User[]; bulk: boolean; className?: string; row: (u: User) => ReactNode }) {
   const box = useRef<HTMLUListElement>(null);

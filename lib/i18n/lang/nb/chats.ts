@@ -341,4 +341,6 @@ export const nb: Translation<typeof en> = {
   "labels.saved": "Etiketter lagret",
   "alert.mentionedRole": "{name} nevnte en rolle i {chat}",
   "alert.mentionedEveryone": "{name} nevnte alle i {chat}",
+  "update.updating": "Parley oppdateres",
+  "update.wait": "Et øyeblikk",
 };

@@ -341,4 +341,6 @@ export const tr: Translation<typeof en> = {
   "labels.saved": "Etiketler kaydedildi",
   "alert.mentionedRole": "{name}, {chat} içinde bir rolü etiketledi",
   "alert.mentionedEveryone": "{name}, {chat} içinde herkesi etiketledi",
+  "update.updating": "Parley güncelleniyor",
+  "update.wait": "Bir saniye",
 };

@@ -22,6 +22,7 @@ import { ReminderHosts } from "@/components/parley/reminder-hosts";
 import { FeaturesProvider } from "@/components/parley/features";
 import { FirstRunHandoff } from "@/components/parley/first-run-handoff";
 import { giphyOn } from "@/lib/server/giphy";
+import { UpdatingCover } from "@/components/parley/updating-cover";
 
 export const instant = false;
 
@@ -48,6 +49,8 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     <>
       {/* Which build drew the page, for the service worker's updates (lib/sw-client.ts). */}
       <template id="parley-build" data-build={buildId() ?? ""} />
+      {/* The update screen: shown from the first frame when the page before is updating into this one (updating.ts). */}
+      <UpdatingCover />
       {/* Starts reading the copy before the page's code has loaded, so it is ready when the app first draws. */}
       {fromDevice && <script id="parley-shell" dangerouslySetInnerHTML={{ __html: DEVICE_COPY_SCRIPT }} />}
       <AppProvider initial={state} expect={userId}>

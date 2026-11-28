@@ -351,4 +351,6 @@ export const ptPT: Translation<typeof en> = {
   "labels.saved": "Etiquetas guardadas",
   "alert.mentionedRole": "{name} mencionou uma função em {chat}",
   "alert.mentionedEveryone": "{name} mencionou toda a gente em {chat}",
+  "update.updating": "A atualizar o Parley",
+  "update.wait": "Só um momento",
 };

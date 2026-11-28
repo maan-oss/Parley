@@ -341,4 +341,6 @@ export const ur: Translation<typeof en> = {
   "labels.saved": "لیبلز محفوظ ہو گئے",
   "alert.mentionedRole": "{name} نے {chat} میں ایک کردار کا ذکر کیا",
   "alert.mentionedEveryone": "{name} نے {chat} میں سب کا ذکر کیا",
+  "update.updating": "Parley اپ ڈیٹ ہو رہا ہے",
+  "update.wait": "بس ایک لمحہ",
 };

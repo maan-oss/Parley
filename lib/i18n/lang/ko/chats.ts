@@ -341,4 +341,6 @@ export const ko: Translation<typeof en> = {
   "labels.saved": "라벨을 저장했어요",
   "alert.mentionedRole": "{name}님이 {chat}에서 역할을 멘션했어요",
   "alert.mentionedEveryone": "{name}님이 {chat}에서 모두를 멘션했어요",
+  "update.updating": "Parley 업데이트 중",
+  "update.wait": "잠시만 기다려 주세요",
 };

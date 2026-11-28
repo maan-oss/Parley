@@ -341,4 +341,6 @@ export const te: Translation<typeof en> = {
   "labels.saved": "లేబుల్‌లు సేవ్ అయ్యాయి",
   "alert.mentionedRole": "{chat}లో {name} ఒక పాత్రను ప్రస్తావించారు",
   "alert.mentionedEveryone": "{chat}లో {name} అందరినీ ప్రస్తావించారు",
+  "update.updating": "Parley అప్‌డేట్ అవుతోంది",
+  "update.wait": "ఒక్క క్షణం",
 };

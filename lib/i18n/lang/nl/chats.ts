@@ -341,4 +341,6 @@ export const nl: Translation<typeof en> = {
   "labels.saved": "Labels opgeslagen",
   "alert.mentionedRole": "{name} noemde een rol in {chat}",
   "alert.mentionedEveryone": "{name} noemde iedereen in {chat}",
+  "update.updating": "Parley wordt bijgewerkt",
+  "update.wait": "Een moment",
 };
