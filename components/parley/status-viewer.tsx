@@ -923,6 +923,7 @@ function Story({
           type="button"
           aria-hidden
           tabIndex={-1}
+          data-story-reveal
           className={cn("absolute inset-y-0 z-[5] cursor-default outline-none", desktop ? "inset-x-0" : "start-[25%] end-[25%]")}
           onClick={tap(() => (chromeHidden ? showChrome() : setBare(true)))}
         />

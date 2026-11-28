@@ -1583,6 +1583,9 @@ function ChatsSection() {
           chevron={false}
           trailing={<Switch checked={s.keepArchived} onChange={(v) => set({ keepArchived: v })} label={t("settings.chats.keepArchived")} />}
         />
+      </Group>
+      {/* The Updates tab is not part of the archive: it has a group of its own. */}
+      <Group>
         <Row
           icon={CircleDashed}
           title={t("settings.chats.showUpdates")}

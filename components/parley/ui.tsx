@@ -2646,7 +2646,7 @@ export function Empty({
   const ready = useCallback(() => setWhole(true), []);
   useEffect(() => {
     if (whole) return;
-    const id = window.setTimeout(() => setWhole(true), 900);
+    const id = window.setTimeout(() => setWhole(true), 1500);
     return () => clearTimeout(id);
   }, [whole]);
   return (

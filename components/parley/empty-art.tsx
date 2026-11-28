@@ -133,6 +133,8 @@ export function EmptyArt({ variant, className, onReady }: { variant: EmptyArtVar
           width={SIDE}
           height={SIDE}
           decoding="async"
+          // The screen's words wait for it (Empty), so it is fetched ahead of anything else on the page.
+          fetchPriority="high"
           draggable={false}
           onLoad={() => {
             seen.add(PICTURES[variant]);

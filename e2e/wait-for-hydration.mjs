@@ -48,3 +48,25 @@ BrowserContext.prototype.clearCookies = async function clearCookiesSeen(options)
   await clearCookiesOnce.call(this, options);
   if (!options || Object.keys(options).length === 0) await this.addCookies([{ name: "parley-hello", value: "1", url: APP }]);
 };
+
+// An update's controls step aside a couple of seconds after they show (status-viewer.tsx), and a tap on the update brings them
+// back, as a person does before reaching for one. A suite clicking one of them while they're away taps the update first, the
+// same way; anything else is clicked as it is.
+const { Locator } = require(fileURLToPath(new URL("../node_modules/playwright-core/lib/client/locator.js", import.meta.url)));
+const clickOnce = Locator.prototype.click;
+Locator.prototype.click = async function clickShown(options) {
+  try {
+    if ((await this.count()) === 1)
+      await this.evaluate(
+        (el) => {
+          const frame = el.closest("[data-story-frame]");
+          if (frame && getComputedStyle(el).pointerEvents === "none") frame.querySelector("[data-story-reveal]")?.click();
+        },
+        null,
+        { timeout: 1000 },
+      );
+  } catch {
+    // Not there yet, or gone: the click below waits for it as usual.
+  }
+  return clickOnce.call(this, options);
+};

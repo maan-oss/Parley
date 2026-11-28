@@ -515,9 +515,10 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <div data-info-avatar={chat.id} className="relative rounded-full ring-[5px] ring-background">
           <EditablePhoto
             still
-            name={chat.name}
+            // Message yourself shows you, your own picture or initials, as the chat list and the chat's header do.
+            name={selfChat ? state.me.name : chat.name}
             hue={chat.hue}
-            photo={chat.photo}
+            photo={selfChat ? state.me.photo || chat.photo : chat.photo}
             size={104}
             online={!!partner?.online}
             canEdit={canEditPhoto}

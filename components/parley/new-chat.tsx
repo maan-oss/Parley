@@ -268,7 +268,7 @@ function NewChat() {
           contacts.length === 0 &&
           !typing && (
             <div className="px-8 py-12">
-              <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} />
+              <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
             </div>
           )
         )}
@@ -385,7 +385,7 @@ function NewGroup() {
             </>
           )}
           {contacts.length === 0 && q.trim().length < 2 && pickedList.length === 0 && (
-            <li><Empty compact icon={Users} art="contacts" title={t("chats.empty.action")} /></li>
+            <li><Empty compact icon={Users} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} /></li>
           )}
         </ul>
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">

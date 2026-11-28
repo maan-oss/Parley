@@ -858,7 +858,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // A page with no tab of its own on a phone (Channels, opened from Updates' Discover or from the Chats list) keeps the tab
   // it was opened from lit; arriving there first, it's Updates, where Discover lives.
   const found = tabs.findIndex((tab) => isActive(here, tab.href));
-  const [lastTab, setLastTab] = useState(() => (found >= 0 ? found : Math.max(0, tabs.findIndex((tab) => tab.href === "/updates"))));
+  // Communities are reached from the Chats list on a phone, so arriving there first lights Chats.
+  const [lastTab, setLastTab] = useState(() => (found >= 0 ? found : Math.max(0, tabs.findIndex((tab) => tab.href === (here.startsWith("/communities") ? "/chats" : "/updates")))));
   if (found >= 0 && found !== lastTab) setLastTab(found);
   const index = found >= 0 ? found : Math.min(lastTab, tabs.length - 1);
 
