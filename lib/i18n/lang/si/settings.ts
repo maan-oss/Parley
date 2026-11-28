@@ -24,6 +24,8 @@ export const si: Translation<typeof en> = {
   "plus.continue": "ගෙවීම වෙත දිගටම යන්න",
   "plus.opening": "ගෙවීම විවෘත වෙමින්…",
   "plus.unavailable": "Plus මිල දැනට ලබා ගත නොහැක. පසුව නැවත උත්සාහ කරන්න.",
+  "plus.soon": "ළඟදීම",
+  "plus.soonText": "ළඟදීම ඔබට මෙතැනින් Plus ලබා ගත හැක, මාසිකව හෝ එක් වරක ගෙවීමකින්.",
   "plus.cancelledNote": "ගෙවීම අවලංගු කරන ලදී. කිසිවක් අය කර නැත.",
   "plus.confirming": "ඔබගේ ගෙවීම තහවුරු කරමින්…",
   "plus.stillWaiting": "ඔබගේ ගෙවීම තවමත් තහවුරු වෙමින් පවතී. මිනිත්තුවකින් නැවත පරීක්ෂා කරන්න.",

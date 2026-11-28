@@ -24,6 +24,8 @@ export const sw: Translation<typeof en> = {
   "plus.continue": "Endelea kwenye malipo",
   "plus.opening": "Inafungua malipo…",
   "plus.unavailable": "Bei za Plus hazipatikani kwa sasa. Jaribu tena baadaye.",
+  "plus.soon": "Inakuja hivi karibuni",
+  "plus.soonText": "Hivi karibuni utaweza kupata Plus hapa, kila mwezi au kwa malipo ya mara moja.",
   "plus.cancelledNote": "Malipo yameghairiwa. Hakuna kiasi kilichokatwa.",
   "plus.confirming": "Tunathibitisha malipo yako…",
   "plus.stillWaiting": "Malipo yako bado yanathibitishwa. Angalia tena baada ya dakika moja.",

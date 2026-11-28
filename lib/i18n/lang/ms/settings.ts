@@ -24,6 +24,8 @@ export const ms: Translation<typeof en> = {
   "plus.continue": "Teruskan ke pembayaran",
   "plus.opening": "Membuka pembayaran…",
   "plus.unavailable": "Harga Plus tidak tersedia buat masa ini. Cuba lagi kemudian.",
+  "plus.soon": "Akan datang",
+  "plus.soonText": "Tidak lama lagi anda boleh mendapatkan Plus di sini, bulanan atau dengan bayaran sekali.",
   "plus.cancelledNote": "Pembayaran dibatalkan. Tiada caj dikenakan.",
   "plus.confirming": "Mengesahkan pembayaran anda…",
   "plus.stillWaiting": "Pembayaran anda masih disahkan. Semak semula selepas seminit.",

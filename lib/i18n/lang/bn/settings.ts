@@ -24,6 +24,8 @@ export const bn: Translation<typeof en> = {
   "plus.continue": "পেমেন্টে যান",
   "plus.opening": "পেমেন্ট খোলা হচ্ছে…",
   "plus.unavailable": "Plus-এর দাম এখন পাওয়া যাচ্ছে না। পরে আবার চেষ্টা করুন।",
+  "plus.soon": "শীঘ্রই আসছে",
+  "plus.soonText": "শীঘ্রই এখানে Plus নিতে পারবেন, মাসিক বা এককালীন পেমেন্টে।",
   "plus.cancelledNote": "পেমেন্ট বাতিল করা হয়েছে। কোনো টাকা কাটা হয়নি।",
   "plus.confirming": "আপনার পেমেন্ট নিশ্চিত করা হচ্ছে…",
   "plus.stillWaiting": "আপনার পেমেন্ট এখনো নিশ্চিত করা হচ্ছে। এক মিনিট পরে আবার দেখুন।",

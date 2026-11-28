@@ -24,6 +24,8 @@ export const fil: Translation<typeof en> = {
   "plus.continue": "Magpatuloy sa payment",
   "plus.opening": "Binubuksan ang payment…",
   "plus.unavailable": "Hindi available ang presyo ng Plus ngayon. Subukan ulit mamaya.",
+  "plus.soon": "Malapit na",
+  "plus.soonText": "Malapit mo nang makuha ang Plus dito, buwanan o sa isang beses na bayad.",
   "plus.cancelledNote": "Na-cancel ang payment. Walang na-charge.",
   "plus.confirming": "Kinukumpirma ang payment mo…",
   "plus.stillWaiting": "Kinukumpirma pa rin ang payment mo. Tingnan ulit makalipas ang isang minuto.",

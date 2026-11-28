@@ -31,6 +31,8 @@ export const sl: Translation<typeof en> = {
   "plus.continue": "Nadaljuj na plačilo",
   "plus.opening": "Odpiranje plačila…",
   "plus.unavailable": "Cene za Plus trenutno niso na voljo. Poskusite pozneje.",
+  "plus.soon": "Kmalu",
+  "plus.soonText": "Kmalu boste Plus lahko dobili tukaj, z mesečnim ali enkratnim plačilom.",
   "plus.cancelledNote": "Plačilo je bilo preklicano. Nič ni bilo zaračunano.",
   "plus.confirming": "Potrjujemo vaše plačilo…",
   "plus.stillWaiting": "Vaše plačilo se še vedno potrjuje. Preverite znova čez minuto.",

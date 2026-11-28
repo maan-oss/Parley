@@ -24,6 +24,8 @@ export const ps: Translation<typeof en> = {
   "plus.continue": "تادیې ته دوام ورکړئ",
   "plus.opening": "تادیه پرانیستل کیږي…",
   "plus.unavailable": "د Plus بیې اوس شتون نلري. وروسته بیا هڅه وکړئ.",
+  "plus.soon": "ډېر ژر",
+  "plus.soonText": "ډېر ژر به وکولای شئ Plus دلته میاشتنی یا په یو ځلي تادیه ترلاسه کړئ.",
   "plus.cancelledNote": "تادیه لغوه شوه. هیڅ پیسې نه دي اخیستل شوې.",
   "plus.confirming": "ستاسو تادیه تاییدیږي…",
   "plus.stillWaiting": "ستاسو تادیه لاهم تاییدیږي. یوه دقیقه وروسته بیا وګورئ.",

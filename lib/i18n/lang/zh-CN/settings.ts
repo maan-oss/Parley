@@ -24,6 +24,8 @@ export const zhCN: Translation<typeof en> = {
   "plus.continue": "前往付款",
   "plus.opening": "正在打开付款页面…",
   "plus.unavailable": "Plus 价格目前不可用。请稍后再试。",
+  "plus.soon": "即将推出",
+  "plus.soonText": "很快你就能在这里获取 Plus，可按月订阅或一次性买断。",
   "plus.cancelledNote": "付款已取消。未收取任何费用。",
   "plus.confirming": "正在确认你的付款…",
   "plus.stillWaiting": "你的付款仍在确认中。请一分钟后再查看。",

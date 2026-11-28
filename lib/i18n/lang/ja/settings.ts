@@ -24,6 +24,8 @@ export const ja: Translation<typeof en> = {
   "plus.continue": "支払いに進む",
   "plus.opening": "支払い画面を開いています…",
   "plus.unavailable": "Plus の料金は現在ご利用いただけません。しばらくしてからもう一度お試しください。",
+  "plus.soon": "近日公開",
+  "plus.soonText": "まもなくここで Plus を購入できるようになります。月額または買い切りでご利用いただけます。",
   "plus.cancelledNote": "支払いはキャンセルされました。料金は請求されていません。",
   "plus.confirming": "お支払いを確認しています…",
   "plus.stillWaiting": "お支払いの確認がまだ完了していません。1分ほどたってから、もう一度確認してください。",

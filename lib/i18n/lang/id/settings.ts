@@ -24,6 +24,8 @@ export const id: Translation<typeof en> = {
   "plus.continue": "Lanjut ke pembayaran",
   "plus.opening": "Membuka pembayaran…",
   "plus.unavailable": "Harga Plus sedang tidak tersedia. Coba lagi nanti.",
+  "plus.soon": "Segera hadir",
+  "plus.soonText": "Sebentar lagi kamu bisa mendapatkan Plus di sini, bulanan atau dengan sekali bayar.",
   "plus.cancelledNote": "Pembayaran dibatalkan. Tidak ada tagihan.",
   "plus.confirming": "Mengonfirmasi pembayaran Anda…",
   "plus.stillWaiting": "Pembayaran Anda masih dikonfirmasi. Periksa lagi dalam satu menit.",

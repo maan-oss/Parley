@@ -24,6 +24,8 @@ export const zu: Translation<typeof en> = {
   "plus.continue": "Qhubeka ukuya ekukhokheni",
   "plus.opening": "Ivula ukukhokha…",
   "plus.unavailable": "Amanani e-Plus awatholakali manje. Zama futhi kamuva.",
+  "plus.soon": "Kuyeza maduze",
+  "plus.soonText": "Maduze uzokwazi ukuthola i-Plus lapha, nyanga zonke noma ngokukhokha kanye.",
   "plus.cancelledNote": "Ukukhokha kukhanseliwe. Akukho okushajiwe.",
   "plus.confirming": "Iqinisekisa ukukhokha kwakho…",
   "plus.stillWaiting": "Ukukhokha kwakho kusaqinisekiswa. Hlola futhi ngemuva komzuzu.",

@@ -24,6 +24,8 @@ export const ca: Translation<typeof en> = {
   "plus.continue": "Continua al pagament",
   "plus.opening": "Obrint el pagament…",
   "plus.unavailable": "Els preus de Plus no estan disponibles ara mateix. Torna-ho a provar més tard.",
+  "plus.soon": "Aviat",
+  "plus.soonText": "Aviat podràs aconseguir Plus aquí, mensualment o amb un sol pagament.",
   "plus.cancelledNote": "El pagament s’ha cancel·lat. No s’ha cobrat res.",
   "plus.confirming": "Confirmant el teu pagament…",
   "plus.stillWaiting": "El teu pagament encara s’està confirmant. Torna a comprovar-ho d’aquí a un minut.",

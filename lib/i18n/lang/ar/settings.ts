@@ -24,6 +24,8 @@ export const ar: Translation<typeof en> = {
   "plus.continue": "المتابعة إلى الدفع",
   "plus.opening": "جارٍ فتح صفحة الدفع…",
   "plus.unavailable": "أسعار Plus غير متاحة الآن. حاول مرة أخرى لاحقًا.",
+  "plus.soon": "قريبًا",
+  "plus.soonText": "ستتمكن قريبًا من الحصول على Plus هنا، شهريًا أو بدفعة واحدة.",
   "plus.cancelledNote": "أُلغي الدفع. لم يُخصم أي مبلغ.",
   "plus.confirming": "جارٍ تأكيد دفعتك…",
   "plus.stillWaiting": "ما زالت دفعتك قيد التأكيد. تحقق مرة أخرى بعد دقيقة.",

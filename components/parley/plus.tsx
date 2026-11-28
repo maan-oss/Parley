@@ -84,10 +84,10 @@ export function usePlus(enabled: boolean) {
   return { status, refresh };
 }
 
-// Whether Plus is offered here at all: the server has billing set up, and this is not a phone app.
+// Whether Plus shows here at all: everywhere but the phone apps. Until the server has billing set up, it shows what Plus
+// gives and that it is coming, with nothing to buy yet.
 export function usePlusOffered(): boolean {
-  const { state } = useApp();
-  return !!state.plusOn && !inPhoneApp();
+  return !inPhoneApp();
 }
 
 function dateText(ms: number | undefined, lang: string): string {
@@ -145,10 +145,12 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   const [celebrate, setCelebrate] = useState(false);
   const reduce = usePrefersReducedMotion();
   const look = findWallpaper("plus-dawn");
+  // Whether Plus can be bought here yet (the server has billing set up).
+  const selling = !!state.plusOn;
 
   // Prices, when there is something to buy.
   useEffect(() => {
-    if (status?.plus) return;
+    if (status?.plus || !selling) return;
     let live = true;
     void (async () => {
       const r = await call<Prices>("/api/billing/prices");
@@ -157,7 +159,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
     return () => {
       live = false;
     };
-  }, [status?.plus]);
+  }, [status?.plus, selling]);
 
   // Take the return address off the page, once it has been read.
   useEffect(() => {
@@ -267,6 +269,16 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
             <span className="block text-[15px] font-medium">{t("settings.plus.confirming")}</span>
           </span>
         </div>
+      ) : !selling ? (
+        <div role="status" className="glass flex items-center gap-3.5 rounded-[20px] px-4 py-4">
+          <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
+            <Sparkles size={18} strokeWidth={1.9} aria-hidden />
+          </span>
+          <span className="min-w-0">
+            <span className="block text-[16px] font-semibold">{t("settings.plus.soon")}</span>
+            <span className="block text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.soonText")}</span>
+          </span>
+        </div>
       ) : (
         <div className="flex flex-col gap-3">
           {stillWaiting && (
@@ -329,7 +341,8 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
         </div>
       </div>
 
-      {plusNow && subscription}
+      {/* Plus as it stands (or that it is coming) under the banner; the choice of plan after what it gives. */}
+      {(plusNow || !selling) && subscription}
 
       <Group>
         <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} />
@@ -344,7 +357,7 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
 
       {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
 
-      {!plusNow && subscription}
+      {!plusNow && selling && subscription}
 
 
       {/* Shown once, and only after coming back from a payment. */}

@@ -24,6 +24,8 @@ export const cs: Translation<typeof en> = {
   "plus.continue": "Pokračovat k platbě",
   "plus.opening": "Otevírání platby…",
   "plus.unavailable": "Ceny Plus teď nejsou k dispozici. Zkuste to později.",
+  "plus.soon": "Již brzy",
+  "plus.soonText": "Plus si tu brzy budete moct pořídit, měsíčně nebo jednorázovou platbou.",
   "plus.cancelledNote": "Platba byla zrušena. Nic nebylo strženo.",
   "plus.confirming": "Potvrzujeme vaši platbu…",
   "plus.stillWaiting": "Vaše platba se stále potvrzuje. Zkontrolujte to znovu za minutu.",

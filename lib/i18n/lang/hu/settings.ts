@@ -24,6 +24,8 @@ export const hu: Translation<typeof en> = {
   "plus.continue": "Tovább a fizetéshez",
   "plus.opening": "Fizetés megnyitása…",
   "plus.unavailable": "A Plus árai jelenleg nem érhetők el. Próbálja újra később.",
+  "plus.soon": "Hamarosan",
+  "plus.soonText": "Hamarosan itt megszerezheted a Plust, havonta vagy egyszeri fizetéssel.",
   "plus.cancelledNote": "A fizetést megszakították. Nem történt terhelés.",
   "plus.confirming": "A fizetés megerősítése folyamatban…",
   "plus.stillWaiting": "A fizetés még megerősítés alatt áll. Nézze meg újra egy perc múlva.",

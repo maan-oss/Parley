@@ -30,6 +30,8 @@ export const en = {
   "plus.continue": "Continue to payment",
   "plus.opening": "Opening payment…",
   "plus.unavailable": "Plus prices aren’t available right now. Try again later.",
+  "plus.soon": "Coming soon",
+  "plus.soonText": "You’ll be able to get Plus here soon, monthly or with a one-time payment.",
   "plus.cancelledNote": "Payment was cancelled. Nothing was charged.",
   "plus.confirming": "Confirming your payment…",
   "plus.stillWaiting": "Your payment is still being confirmed. Check again in a minute.",

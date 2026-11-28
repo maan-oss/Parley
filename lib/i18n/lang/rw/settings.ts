@@ -24,6 +24,8 @@ export const rw: Translation<typeof en> = {
   "plus.continue": "Komeza ujye ku kwishyura",
   "plus.opening": "Kwishyura birafungurwa…",
   "plus.unavailable": "Ibiciro bya Plus ntibiboneka ubu. Ongera ugerageze nyuma.",
+  "plus.soon": "Biraje vuba",
+  "plus.soonText": "Vuba aha uzashobora kubona Plus hano, buri kwezi cyangwa wishyuye rimwe.",
   "plus.cancelledNote": "Kwishyura byahagaritswe. Nta mafaranga yakuweho.",
   "plus.confirming": "Turimo kwemeza kwishyura kwawe…",
   "plus.stillWaiting": "Kwishyura kwawe kuracyemezwa. Ongera ugenzure mu munota umwe.",

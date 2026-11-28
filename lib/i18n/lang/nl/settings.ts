@@ -24,6 +24,8 @@ export const nl: Translation<typeof en> = {
   "plus.continue": "Ga verder naar betaling",
   "plus.opening": "Betaling openen…",
   "plus.unavailable": "Plus-prijzen zijn nu niet beschikbaar. Probeer het later opnieuw.",
+  "plus.soon": "Binnenkort",
+  "plus.soonText": "Binnenkort kun je hier Plus krijgen, per maand of met een eenmalige betaling.",
   "plus.cancelledNote": "De betaling is geannuleerd. Er is niets afgeschreven.",
   "plus.confirming": "Je betaling wordt bevestigd…",
   "plus.stillWaiting": "Je betaling wordt nog steeds bevestigd. Controleer het over een minuut opnieuw.",

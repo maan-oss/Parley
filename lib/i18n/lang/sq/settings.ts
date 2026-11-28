@@ -24,6 +24,8 @@ export const sq: Translation<typeof en> = {
   "plus.continue": "Vazhdo te pagesa",
   "plus.opening": "Po hapet pagesa…",
   "plus.unavailable": "Çmimet e Plus nuk janë të disponueshme tani. Provoni më vonë.",
+  "plus.soon": "Së shpejti",
+  "plus.soonText": "Së shpejti do të mund ta merrni Plus këtu, mujor ose me një pagesë të vetme.",
   "plus.cancelledNote": "Pagesa u anulua. Asgjë nuk u tarifos.",
   "plus.confirming": "Po konfirmojmë pagesën tuaj…",
   "plus.stillWaiting": "Pagesa juaj është ende duke u konfirmuar. Kontrolloni përsëri pas një minute.",

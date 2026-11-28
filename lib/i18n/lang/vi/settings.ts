@@ -24,6 +24,8 @@ export const vi: Translation<typeof en> = {
   "plus.continue": "Tiếp tục đến thanh toán",
   "plus.opening": "Đang mở thanh toán…",
   "plus.unavailable": "Giá Plus hiện không khả dụng. Vui lòng thử lại sau.",
+  "plus.soon": "Sắp ra mắt",
+  "plus.soonText": "Bạn sẽ sớm có thể mua Plus tại đây, theo tháng hoặc thanh toán một lần.",
   "plus.cancelledNote": "Đã hủy thanh toán. Bạn chưa bị tính phí.",
   "plus.confirming": "Đang xác nhận thanh toán của bạn…",
   "plus.stillWaiting": "Thanh toán của bạn vẫn đang được xác nhận. Vui lòng kiểm tra lại sau một phút.",

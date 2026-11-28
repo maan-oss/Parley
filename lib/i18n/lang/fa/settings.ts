@@ -24,6 +24,8 @@ export const fa: Translation<typeof en> = {
   "plus.continue": "ادامه به پرداخت",
   "plus.opening": "در حال باز کردن پرداخت…",
   "plus.unavailable": "قیمت‌های Plus فعلاً در دسترس نیستند. بعداً دوباره امتحان کنید.",
+  "plus.soon": "به‌زودی",
+  "plus.soonText": "به‌زودی می‌توانید Plus را از اینجا، ماهانه یا با یک پرداخت یک‌باره، تهیه کنید.",
   "plus.cancelledNote": "پرداخت لغو شد. چیزی از شما کسر نشد.",
   "plus.confirming": "در حال تأیید پرداخت شما…",
   "plus.stillWaiting": "پرداخت شما هنوز در حال تأیید است. یک دقیقه دیگر دوباره بررسی کنید.",

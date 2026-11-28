@@ -24,6 +24,8 @@ export const ko: Translation<typeof en> = {
   "plus.continue": "결제 계속하기",
   "plus.opening": "결제 창을 여는 중…",
   "plus.unavailable": "Plus 가격을 지금은 이용할 수 없어요. 나중에 다시 시도해 주세요.",
+  "plus.soon": "곧 출시",
+  "plus.soonText": "곧 여기에서 월간 또는 1회 결제로 Plus를 이용할 수 있어요.",
   "plus.cancelledNote": "결제가 취소됐어요. 요금은 청구되지 않았어요.",
   "plus.confirming": "결제를 확인하는 중…",
   "plus.stillWaiting": "결제를 아직 확인하는 중이에요. 1분 뒤에 다시 확인해 주세요.",

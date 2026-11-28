@@ -24,6 +24,8 @@ export const ha: Translation<typeof en> = {
   "plus.continue": "Ci gaba zuwa biyan kuɗi",
   "plus.opening": "Ana buɗe biyan kuɗi…",
   "plus.unavailable": "Farashin Plus ba su samuwa a yanzu. Sake gwadawa daga baya.",
+  "plus.soon": "Yana nan tafe",
+  "plus.soonText": "Nan ba da jimawa ba za ka iya samun Plus a nan, kowane wata ko da biya sau ɗaya.",
   "plus.cancelledNote": "An soke biyan. Ba a cire kuɗi ba.",
   "plus.confirming": "Ana tabbatar da biyan kuɗinka…",
   "plus.stillWaiting": "Har yanzu ana tabbatar da biyan kuɗinka. Sake duba bayan minti ɗaya.",

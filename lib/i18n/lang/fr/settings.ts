@@ -24,6 +24,8 @@ export const fr: Translation<typeof en> = {
   "plus.continue": "Continuer vers le paiement",
   "plus.opening": "Ouverture du paiement…",
   "plus.unavailable": "Les tarifs de Plus ne sont pas disponibles pour le moment. Réessayez plus tard.",
+  "plus.soon": "Bientôt disponible",
+  "plus.soonText": "Vous pourrez bientôt obtenir Plus ici, au mois ou en un seul paiement.",
   "plus.cancelledNote": "Le paiement a été annulé. Aucun montant n’a été débité.",
   "plus.confirming": "Confirmation de votre paiement…",
   "plus.stillWaiting": "Votre paiement est toujours en cours de confirmation. Vérifiez à nouveau dans une minute.",

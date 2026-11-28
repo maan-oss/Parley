@@ -24,6 +24,8 @@ export const uz: Translation<typeof en> = {
   "plus.continue": "To‘lovga davom etish",
   "plus.opening": "To‘lov ochilmoqda…",
   "plus.unavailable": "Plus narxlari hozir mavjud emas. Keyinroq qayta urinib ko‘ring.",
+  "plus.soon": "Tez orada",
+  "plus.soonText": "Tez orada Plus’ni shu yerdan oylik yoki bir martalik to‘lov bilan olishingiz mumkin bo‘ladi.",
   "plus.cancelledNote": "To‘lov bekor qilindi. Hech narsa yechilmadi.",
   "plus.confirming": "To‘lovingiz tasdiqlanmoqda…",
   "plus.stillWaiting": "To‘lovingiz hali ham tasdiqlanmoqda. Bir daqiqadan so‘ng qayta tekshiring.",

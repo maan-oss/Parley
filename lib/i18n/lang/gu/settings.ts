@@ -25,6 +25,8 @@ export const gu: Translation<typeof en> = {
   "plus.continue": "ચુકવણી પર આગળ વધો",
   "plus.opening": "ચુકવણી ખૂલી રહી છે…",
   "plus.unavailable": "Plus ની કિંમતો હમણાં ઉપલબ્ધ નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+  "plus.soon": "જલ્દી આવી રહ્યું છે",
+  "plus.soonText": "જલ્દી જ તમે અહીંથી Plus મેળવી શકશો, માસિક અથવા એક જ વારની ચુકવણીથી.",
   "plus.cancelledNote": "ચુકવણી રદ થઈ. કોઈ ચાર્જ થયો નથી.",
   "plus.confirming": "તમારી ચુકવણીની પુષ્ટિ થઈ રહી છે…",
   "plus.stillWaiting": "તમારી ચુકવણીની પુષ્ટિ હજી થઈ રહી છે. એક મિનિટ પછી ફરી તપાસો.",

@@ -24,6 +24,8 @@ export const ru: Translation<typeof en> = {
   "plus.continue": "Перейти к оплате",
   "plus.opening": "Открываем оплату…",
   "plus.unavailable": "Цены на Plus сейчас недоступны. Попробуйте позже.",
+  "plus.soon": "Скоро",
+  "plus.soonText": "Скоро здесь можно будет оформить Plus — помесячно или разовой оплатой.",
   "plus.cancelledNote": "Оплата отменена. Списания не было.",
   "plus.confirming": "Подтверждаем оплату…",
   "plus.stillWaiting": "Оплата всё ещё подтверждается. Проверьте через минуту.",

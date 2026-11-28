@@ -24,6 +24,8 @@ export const lo: Translation<typeof en> = {
   "plus.continue": "ດຳເນີນການຊຳລະຕໍ່",
   "plus.opening": "ກຳລັງເປີດການຊຳລະ…",
   "plus.unavailable": "ລາຄາ Plus ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້. ລອງໃໝ່ພາຍຫຼັງ.",
+  "plus.soon": "ໄວໆນີ້",
+  "plus.soonText": "ອີກບໍ່ດົນທ່ານຈະສາມາດຮັບ Plus ໄດ້ທີ່ນີ້, ລາຍເດືອນ ຫຼື ຈ່າຍຄັ້ງດຽວ.",
   "plus.cancelledNote": "ຍົກເລີກການຊຳລະແລ້ວ. ບໍ່ມີການເກັບເງິນ.",
   "plus.confirming": "ກຳລັງຢືນຢັນການຊຳລະຂອງທ່ານ…",
   "plus.stillWaiting": "ການຊຳລະຂອງທ່ານຍັງຢືນຢັນຢູ່. ກວດອີກຄັ້ງໃນອີກໜຶ່ງນາທີ.",

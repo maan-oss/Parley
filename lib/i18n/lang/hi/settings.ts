@@ -24,6 +24,8 @@ export const hi: Translation<typeof en> = {
   "plus.continue": "भुगतान के लिए आगे बढ़ें",
   "plus.opening": "भुगतान खुल रहा है…",
   "plus.unavailable": "Plus की कीमतें अभी उपलब्ध नहीं हैं। बाद में फिर कोशिश करें।",
+  "plus.soon": "जल्द आ रहा है",
+  "plus.soonText": "जल्द ही आप यहाँ Plus ले सकेंगे, मासिक या एक बार के भुगतान से।",
   "plus.cancelledNote": "भुगतान रद्द कर दिया गया। कोई शुल्क नहीं लिया गया।",
   "plus.confirming": "आपका भुगतान कन्फ़र्म हो रहा है…",
   "plus.stillWaiting": "आपका भुगतान अभी भी कन्फ़र्म हो रहा है। एक मिनट बाद फिर जाँचें।",

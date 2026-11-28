@@ -24,6 +24,8 @@ export const nb: Translation<typeof en> = {
   "plus.continue": "Fortsett til betaling",
   "plus.opening": "Åpner betaling…",
   "plus.unavailable": "Prisene for Plus er ikke tilgjengelige akkurat nå. Prøv igjen senere.",
+  "plus.soon": "Kommer snart",
+  "plus.soonText": "Snart kan du få Plus her, månedlig eller med én engangsbetaling.",
   "plus.cancelledNote": "Betalingen ble avbrutt. Ingenting ble belastet.",
   "plus.confirming": "Bekrefter betalingen din…",
   "plus.stillWaiting": "Betalingen din bekreftes fortsatt. Sjekk igjen om et minutt.",

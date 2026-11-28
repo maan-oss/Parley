@@ -24,6 +24,8 @@ export const zhTW: Translation<typeof en> = {
   "plus.continue": "前往付款",
   "plus.opening": "正在開啟付款…",
   "plus.unavailable": "目前無法提供 Plus 價格。請稍後再試。",
+  "plus.soon": "即將推出",
+  "plus.soonText": "很快你就能在這裡取得 Plus，可按月訂閱或一次買斷。",
   "plus.cancelledNote": "付款已取消。未收取任何費用。",
   "plus.confirming": "正在確認你的付款…",
   "plus.stillWaiting": "你的付款仍在確認中。請一分鐘後再檢查。",

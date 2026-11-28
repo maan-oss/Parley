@@ -24,6 +24,8 @@ export const tr: Translation<typeof en> = {
   "plus.continue": "Ödemeye devam et",
   "plus.opening": "Ödeme açılıyor…",
   "plus.unavailable": "Plus fiyatları şu anda kullanılamıyor. Daha sonra tekrar deneyin.",
+  "plus.soon": "Çok yakında",
+  "plus.soonText": "Yakında Plus’ı buradan aylık ya da tek seferlik ödemeyle alabileceksiniz.",
   "plus.cancelledNote": "Ödeme iptal edildi. Hiçbir ücret alınmadı.",
   "plus.confirming": "Ödemeniz onaylanıyor…",
   "plus.stillWaiting": "Ödemeniz hâlâ onaylanıyor. Bir dakika sonra tekrar kontrol edin.",

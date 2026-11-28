@@ -24,6 +24,8 @@ export const he: Translation<typeof en> = {
   "plus.continue": "המשך לתשלום",
   "plus.opening": "פותח את התשלום…",
   "plus.unavailable": "מחירי Plus אינם זמינים כרגע. נסה שוב מאוחר יותר.",
+  "plus.soon": "בקרוב",
+  "plus.soonText": "בקרוב אפשר יהיה לקבל כאן את Plus, בתשלום חודשי או בתשלום חד־פעמי.",
   "plus.cancelledNote": "התשלום בוטל. לא חויבת בכלום.",
   "plus.confirming": "מאשרים את התשלום שלך…",
   "plus.stillWaiting": "התשלום שלך עדיין מאושר. בדוק שוב בעוד דקה.",

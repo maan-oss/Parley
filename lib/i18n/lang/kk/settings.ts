@@ -24,6 +24,8 @@ export const kk: Translation<typeof en> = {
   "plus.continue": "Төлемге өту",
   "plus.opening": "Төлем ашылуда…",
   "plus.unavailable": "Plus бағалары қазір қолжетімді емес. Кейінірек қайта көріңіз.",
+  "plus.soon": "Жақында",
+  "plus.soonText": "Жақында Plus-ты осы жерден ай сайын немесе бір реттік төлеммен ала аласыз.",
   "plus.cancelledNote": "Төлем болдырылмады. Ақша алынған жоқ.",
   "plus.confirming": "Төлеміңіз расталуда…",
   "plus.stillWaiting": "Төлеміңіз әлі расталуда. Бір минуттан кейін қайта тексеріңіз.",

@@ -24,6 +24,8 @@ export const az: Translation<typeof en> = {
   "plus.continue": "Ödənişə davam et",
   "plus.opening": "Ödəniş açılır…",
   "plus.unavailable": "Plus qiymətləri hazırda əlçatan deyil. Sonra yenidən cəhd edin.",
+  "plus.soon": "Tezliklə",
+  "plus.soonText": "Tezliklə Plus-ı burada aylıq və ya birdəfəlik ödənişlə əldə edə biləcəksiniz.",
   "plus.cancelledNote": "Ödəniş ləğv edildi. Heç nə ödənilməyib.",
   "plus.confirming": "Ödənişiniz təsdiqlənir…",
   "plus.stillWaiting": "Ödənişiniz hələ də təsdiqlənir. Bir dəqiqə sonra yenidən yoxlayın.",

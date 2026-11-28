@@ -24,6 +24,8 @@ export const be: Translation<typeof en> = {
   "plus.continue": "Перайсці да аплаты",
   "plus.opening": "Адкрываем аплату…",
   "plus.unavailable": "Цэны Plus зараз недаступны. Паспрабуйце пазней.",
+  "plus.soon": "Хутка",
+  "plus.soonText": "Неўзабаве тут можна будзе атрымаць Plus — штомесяц або адной аплатай.",
   "plus.cancelledNote": "Аплата скасавана. Нічога не спісана.",
   "plus.confirming": "Пацвярджаем вашу аплату…",
   "plus.stillWaiting": "Аплата яшчэ пацвярджаецца. Праверце праз хвіліну.",

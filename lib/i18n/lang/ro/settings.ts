@@ -24,6 +24,8 @@ export const ro: Translation<typeof en> = {
   "plus.continue": "Continuați spre plată",
   "plus.opening": "Se deschide plata…",
   "plus.unavailable": "Prețurile Plus nu sunt disponibile momentan. Încercați mai târziu.",
+  "plus.soon": "În curând",
+  "plus.soonText": "În curând vei putea obține Plus aici, lunar sau cu o singură plată.",
   "plus.cancelledNote": "Plata a fost anulată. Nu s-a facturat nimic.",
   "plus.confirming": "Confirmăm plata dvs.…",
   "plus.stillWaiting": "Plata dvs. este încă în curs de confirmare. Verificați din nou peste un minut.",

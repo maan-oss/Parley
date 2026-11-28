@@ -24,6 +24,8 @@ export const ga: Translation<typeof en> = {
   "plus.continue": "Lean ar aghaidh chun íocaíochta",
   "plus.opening": "Ag oscailt na híocaíochta…",
   "plus.unavailable": "Níl praghsanna Plus ar fáil faoi láthair. Bain triail eile as ar ball.",
+  "plus.soon": "Ag teacht go luath",
+  "plus.soonText": "Beidh tú in ann Plus a fháil anseo go luath, gach mí nó le híocaíocht aonuaire.",
   "plus.cancelledNote": "Cealaíodh an íocaíocht. Níor gearradh aon rud.",
   "plus.confirming": "Do íocaíocht á dearbhú…",
   "plus.stillWaiting": "Tá do íocaíocht fós á dearbhú. Seiceáil arís ar ball beag.",

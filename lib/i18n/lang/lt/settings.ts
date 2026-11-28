@@ -24,6 +24,8 @@ export const lt: Translation<typeof en> = {
   "plus.continue": "Tęsti į mokėjimą",
   "plus.opening": "Atidaromas mokėjimas…",
   "plus.unavailable": "Plus kainos šiuo metu nepasiekiamos. Bandykite vėliau.",
+  "plus.soon": "Jau netrukus",
+  "plus.soonText": "Netrukus Plus galėsite įsigyti čia – mokėdami kas mėnesį arba vienu mokėjimu.",
   "plus.cancelledNote": "Mokėjimas atšauktas. Nieko nenuskaityta.",
   "plus.confirming": "Patvirtinamas jūsų mokėjimas…",
   "plus.stillWaiting": "Jūsų mokėjimas vis dar tvirtinamas. Patikrinkite po minutės.",

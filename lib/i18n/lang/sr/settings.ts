@@ -24,6 +24,8 @@ export const sr: Translation<typeof en> = {
   "plus.continue": "Nastavi na plaćanje",
   "plus.opening": "Otvaranje plaćanja…",
   "plus.unavailable": "Cene za Plus trenutno nisu dostupne. Pokušajte kasnije.",
+  "plus.soon": "Ускоро",
+  "plus.soonText": "Ускоро ћете овде моћи да добијете Plus, месечно или једнократном уплатом.",
   "plus.cancelledNote": "Plaćanje je otkazano. Ništa nije naplaćeno.",
   "plus.confirming": "Potvrđujemo vašu uplatu…",
   "plus.stillWaiting": "Vaša uplata se još uvek potvrđuje. Proverite ponovo za minut.",

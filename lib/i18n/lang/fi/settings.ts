@@ -24,6 +24,8 @@ export const fi: Translation<typeof en> = {
   "plus.continue": "Jatka maksamiseen",
   "plus.opening": "Avataan maksua…",
   "plus.unavailable": "Plus-hinnat eivät ole tällä hetkellä saatavilla. Yritä myöhemmin uudelleen.",
+  "plus.soon": "Tulossa pian",
+  "plus.soonText": "Pian voit hankkia Plussan täältä kuukausittain tai kertamaksulla.",
   "plus.cancelledNote": "Maksu peruttiin. Mitään ei veloitettu.",
   "plus.confirming": "Vahvistetaan maksuasi…",
   "plus.stillWaiting": "Maksuasi vahvistetaan yhä. Tarkista uudelleen minuutin kuluttua.",

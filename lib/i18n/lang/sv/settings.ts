@@ -24,6 +24,8 @@ export const sv: Translation<typeof en> = {
   "plus.continue": "Fortsätt till betalning",
   "plus.opening": "Öppnar betalningen…",
   "plus.unavailable": "Priserna för Plus är inte tillgängliga just nu. Försök igen senare.",
+  "plus.soon": "Kommer snart",
+  "plus.soonText": "Snart kan du skaffa Plus här, per månad eller med en engångsbetalning.",
   "plus.cancelledNote": "Betalningen avbröts. Inget debiterades.",
   "plus.confirming": "Bekräftar din betalning…",
   "plus.stillWaiting": "Din betalning bekräftas fortfarande. Kolla igen om en minut.",

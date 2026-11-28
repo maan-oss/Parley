@@ -24,6 +24,8 @@ export const lv: Translation<typeof en> = {
   "plus.continue": "Turpināt uz maksājumu",
   "plus.opening": "Notiek maksājuma atvēršana…",
   "plus.unavailable": "Plus cenas pašlaik nav pieejamas. Mēģiniet vēlāk.",
+  "plus.soon": "Drīzumā",
+  "plus.soonText": "Drīzumā Plus varēsiet iegūt šeit — ar ikmēneša vai vienreizēju maksājumu.",
   "plus.cancelledNote": "Maksājums tika atcelts. Nekas nav iekasēts.",
   "plus.confirming": "Notiek jūsu maksājuma apstiprināšana…",
   "plus.stillWaiting": "Jūsu maksājums joprojām tiek apstiprināts. Pārbaudiet vēlreiz pēc minūtes.",

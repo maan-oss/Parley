@@ -24,6 +24,8 @@ export const et: Translation<typeof en> = {
   "plus.continue": "Jätka maksmisega",
   "plus.opening": "Makse avatakse…",
   "plus.unavailable": "Plus’i hinnad ei ole praegu saadaval. Proovi hiljem uuesti.",
+  "plus.soon": "Peagi tulekul",
+  "plus.soonText": "Peagi saad Plusi siit, igakuiselt või ühekordse maksega.",
   "plus.cancelledNote": "Makse tühistati. Midagi ei arvestatud maha.",
   "plus.confirming": "Kinnitame sinu makset…",
   "plus.stillWaiting": "Sinu makset kinnitatakse veel. Vaata minuti pärast uuesti.",
