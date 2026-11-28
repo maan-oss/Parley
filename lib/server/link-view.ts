@@ -69,7 +69,7 @@ export async function fetchImageThrough(src: string): Promise<{ mime: string; by
   for (let hop = 0; hop <= 4; hop++) {
     const vetted = vetUrl(url);
     if (!vetted) return null;
-    const res = await requestOnce(url, vetted.allowLoopback, "image/avif,image/webp,image/png,image/jpeg,image/gif;q=0.8", signal, { "User-Agent": BROWSER_UA, Referer: `${url.origin}/` }).catch(() => null);
+    const res = await requestOnce(url, vetted.allowLoopback, "image/avif,image/webp,image/png,image/jpeg,image/gif;q=0.8", signal, { "User-Agent": BROWSER_UA, Referer: `${url.protocol}//${siteOf(url.hostname.toLowerCase()) || url.hostname}/` }).catch(() => null);
     if (!res) return null;
     const status = res.statusCode ?? 0;
     if (status >= 300 && status < 400 && res.headers.location) {
@@ -368,7 +368,7 @@ function textOf(nodes: ReaderNode[]): string {
   return nodes.map((n) => (typeof n === "string" ? n : n.c ? textOf(n.c) : "")).join(" ");
 }
 
-type Read = Omit<LinkView, "check" | "url" | "host" | "frame"> & { signals: Signal[] };
+type Read = Omit<LinkView, "check" | "url" | "host" | "frame" | "frameRun"> & { signals: Signal[] };
 
 // What the page says about itself, and the findings on it. With `reader`, also its words for Parley's reading view (only
 // needed when the page can't be shown as the website draws it).
@@ -429,8 +429,16 @@ function readPage(html: string, url: URL, reader: boolean): Read {
 // Parley's script (FRAME_SCRIPT) does what the site's own code would have done to show the page: it fills pictures that
 // wait for a script to load them, shows parts that wait for a script to fade them in, puts away cookie banners that only a
 // script could close, and lets the page scroll. A link tapped in it, and a form, are handed to the Parley browser.
+//
+// A page the check found nothing wrong with is also kept a second way, with the site's own code left in (`run`), so it looks
+// and moves as the website does: its pictures that a script loads, its slideshows, its animations and its videos. It runs in
+// the same sandbox, with no origin of its own, so it still can't reach Parley, its cookies or what Parley keeps, can't move
+// Parley's page, open windows or send a form. Parley's first script (RUN_SHIM) gives it what a page in that sandbox lacks: the
+// page's own address in the address bar (so the site's code finds itself on the page it drew), and storage and cookies kept
+// in memory (they would otherwise stop its code at the first line that uses them). A site whose code leaves for its own
+// address anyway is shown the first way instead (link-browser.tsx).
 
-type Snapshot = { html: string; nonce: string; at: number };
+type Snapshot = { html: string; nonce: string; at: number; run: boolean };
 const g2 = globalThis as typeof globalThis & { __parleyFrames?: Map<string, Snapshot> };
 const frames = (g2.__parleyFrames ??= new Map());
 const FRAME_MS = 20 * 60_000;
@@ -441,11 +449,11 @@ export function frameSnapshot(id: string): Snapshot | null {
   return kept;
 }
 
-function keepFrame(html: string, nonce: string): string {
+function keepFrame(html: string, nonce: string, run: boolean): string {
   const id = randomBytes(18).toString("base64url");
-  frames.set(id, { html, nonce, at: Date.now() });
-  // At most 40 pages, about 40 MB at worst, the oldest let go first.
-  while (frames.size > 40) frames.delete(frames.keys().next().value as string);
+  frames.set(id, { html, nonce, at: Date.now(), run });
+  // At most 80 pages (each page is kept both ways), about 80 MB at worst, the oldest let go first.
+  while (frames.size > 80) frames.delete(frames.keys().next().value as string);
   for (const [k, v] of frames) if (Date.now() - v.at > FRAME_MS) frames.delete(k);
   return `/api/link/frame?id=${id}`;
 }
@@ -453,6 +461,9 @@ function keepFrame(html: string, nonce: string): string {
 const FRAME_SCRIPT = `(() => {
   const post = (data) => parent.postMessage(Object.assign({ parley: "" }, data), "*");
   const page = document.baseURI.split("#")[0];
+  const run = !!window.__parleyRun;
+  // Said first, so the Parley browser knows this is still its copy of the page (and not the site having left for itself).
+  post({ parley: "hello" });
   const fix = () => {
     // Pictures that wait for a script: data-src and the like become src.
     for (const img of document.querySelectorAll("img, source")) {
@@ -498,8 +509,11 @@ const FRAME_SCRIPT = `(() => {
   // The Parley browser shows the page once its styles are in (or after three seconds), as a browser paints it.
   let told = false;
   const ready = () => { if (!told) { told = true; post({ parley: "ready" }); } };
+  // With the site's own code running, its code loads the pictures and fades things in: Parley's fixes wait a few seconds and
+  // then only touch what is still blank, so they never fight the site's own animation.
+  const settle = () => (run ? setTimeout(fix, 2500) : fix());
   const start = () => {
-    fix();
+    settle();
     const sheets = [...document.querySelectorAll("link[rel~=stylesheet]")].filter((l) => !l.sheet);
     let left = sheets.length;
     if (!left) return ready();
@@ -507,14 +521,15 @@ const FRAME_SCRIPT = `(() => {
     setTimeout(ready, 3000);
   };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
-  addEventListener("load", () => { fix(); ready(); });
+  addEventListener("load", () => { settle(); ready(); });
   // A link goes to the Parley browser, which checks it and opens it there. A link within the page scrolls to its place.
   addEventListener("click", (e) => {
     const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
     if (a) {
-      e.preventDefault();
       const href = a.href;
-      if (!/^https?:/i.test(href)) return;
+      // A link that is only a hook for the site's own code (javascript:, an empty #) is left to that code.
+      if (!/^https?:/i.test(href)) { if (!run) e.preventDefault(); return; }
+      e.preventDefault();
       const [base, hash] = href.split("#");
       if (base === page && hash !== undefined) {
         const to = document.getElementById(decodeURIComponent(hash)) || document.getElementsByName(decodeURIComponent(hash))[0];
@@ -543,9 +558,24 @@ const FRAME_SCRIPT = `(() => {
 })();`;
 
 const STRIP_TAGS = "script, iframe, frame, frameset, object, embed, applet, portal, base, meta[http-equiv], link[rel~=preload], link[rel~=modulepreload], link[rel~=prefetch], link[rel~=prerender], link[rel~=manifest], link[rel~=serviceworker], link[rel~=import]";
+// With the site's code left in: only what would act outside the sandbox or replace Parley's base, policy or address.
+const STRIP_RUN = "frameset, object, embed, applet, portal, base, meta[http-equiv], link[rel~=manifest], link[rel~=serviceworker], link[rel~=import]";
 
-// The page, made safe to draw, or null when it is only a shell its code would fill.
-function snapshot(html: string, url: URL): string | null {
+// What a page with its own code running needs first, in a sandbox with no origin: the site's own address in the address bar
+// (the same origin's, only the path, which is all the sandbox allows), storage and cookies that live in memory, and no
+// database (code that finds none goes without; code that finds one in this sandbox stops on its first use).
+const RUN_SHIM = (path: string) => `(() => {
+  window.__parleyRun = true;
+  try { history.replaceState(history.state, "", location.protocol + "//" + location.host + ${JSON.stringify(path)}); } catch (e) {}
+  const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(String(k)) ? m.get(String(k)) : null), setItem: (k, v) => void m.set(String(k), String(v)), removeItem: (k) => void m.delete(String(k)), clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } }; };
+  for (const name of ["localStorage", "sessionStorage"]) { try { void window[name]; } catch (e) { try { Object.defineProperty(window, name, { value: memory(), configurable: true }); } catch (e2) {} } }
+  try { void document.cookie; } catch (e) { const jar = new Map(); try { Object.defineProperty(document, "cookie", { configurable: true, get: () => [...jar].map(([k, v]) => k + "=" + v).join("; "), set: (v) => { const p = String(v).split(";")[0]; const i = p.indexOf("="); if (i > 0) jar.set(p.slice(0, i).trim(), p.slice(i + 1).trim()); } }); } catch (e2) {} }
+  try { void window.indexedDB; } catch (e) {}
+  try { if (!window.indexedDB || (() => { try { indexedDB.open("parley-probe"); return false; } catch (e) { return true; } })()) Object.defineProperty(window, "indexedDB", { value: undefined, configurable: true }); } catch (e) {}
+})();`;
+
+// The page, made safe to draw, or null when it is only a shell its code would fill. `run`: the site's own code is left in.
+function snapshot(html: string, url: URL, run = false): string | null {
   let doc: Document;
   try {
     doc = parseHTML(html).document as unknown as Document;
@@ -553,11 +583,15 @@ function snapshot(html: string, url: URL): string | null {
     return null;
   }
   if (!doc.documentElement || !doc.body) return null;
-  for (const el of [...doc.querySelectorAll(STRIP_TAGS)]) el.remove();
+  for (const el of [...doc.querySelectorAll(run ? STRIP_RUN : STRIP_TAGS)]) el.remove();
   for (const el of [...doc.querySelectorAll("*")]) {
     for (const attr of [...el.attributes]) {
       const name = attr.name.toLowerCase();
       const value = attr.value.trim().toLowerCase().replace(/[\s\u0000-\u001f]+/g, "");
+      if (run) {
+        if (name === "formaction" || name === "ping" || name === "http-equiv") el.removeAttribute(attr.name);
+        continue;
+      }
       if (name.startsWith("on") || name === "integrity" || name === "crossorigin" || name === "nonce" || name === "srcdoc" || name === "formaction" || name === "ping" || name === "http-equiv") el.removeAttribute(attr.name);
       else if ((name === "href" || name === "src" || name === "action" || name === "xlink:href" || name === "data" || name === "poster") && (value.startsWith("javascript:") || value.startsWith("vbscript:") || value.startsWith("data:text/html"))) el.removeAttribute(attr.name);
     }
@@ -580,10 +614,16 @@ function snapshot(html: string, url: URL): string | null {
   script.setAttribute("nonce", nonce);
   script.textContent = FRAME_SCRIPT;
   head.insertBefore(script, head.firstChild);
+  if (run) {
+    const shim = doc.createElement("script");
+    shim.setAttribute("nonce", nonce);
+    shim.textContent = RUN_SHIM(url.pathname + url.search);
+    head.insertBefore(shim, head.firstChild);
+  }
   head.insertBefore(base, head.firstChild);
   head.insertBefore(charset, head.firstChild);
   const out = "<!doctype html>\n" + doc.documentElement.outerHTML;
-  return keepFrame(out, nonce);
+  return keepFrame(out, nonce, run);
 }
 
 // ----- Reports, lists and the site's age -----
@@ -714,6 +754,7 @@ async function build(start: URL, lang: string, ua: string): Promise<Omit<LinkVie
   let kind: ViewKind = "error";
   let read: Read | null = null;
   let frame: string | null = null;
+  let frameRun: string | null = null;
   let live = false;
   const video = youtubeId(final) ?? youtubeId(start);
   if (landed.download) {
@@ -727,6 +768,8 @@ async function build(start: URL, lang: string, ua: string): Promise<Omit<LinkVie
     // it, or in Parley's reading view when the page is only a shell its code would fill.
     live = landed.framable && !video;
     if (!live) frame = snapshot(landed.html, final);
+    // The same page with its own code running, for when the check finds nothing wrong with it (link-browser.tsx).
+    if (frame) frameRun = snapshot(landed.html, final, true);
     read = readPage(landed.html, final, !live && !frame);
     signals.push(...read.signals);
     kind = video ? "video" : read.kind;
@@ -761,6 +804,7 @@ async function build(start: URL, lang: string, ua: string): Promise<Omit<LinkVie
     blocks: read?.blocks ?? null,
     video,
     frame,
+    frameRun,
     live,
     check,
   };
@@ -812,7 +856,7 @@ export async function viewLink(viewer: string, raw: string, lang: string, agent:
     // The address alone is always known; a link the guard won't fetch (a private address, an odd port) is shown with that.
     if (!vetUrl(new URL(start.href))) {
       const signals = addressSignals(start.href);
-      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, frame: null, live: false, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
+      return { url: start.href, host: start.hostname, kind: "error", title: "", site: "", byline: "", published: null, excerpt: "", image: null, lang: null, dir: null, minutes: 0, blocks: null, video: null, frame: null, frameRun: null, live: false, check: { level: verdictOf(signals, false), signals, done: ["address"], final: start.href, hops: [start.hostname] } };
     }
     let pending = inFlight.get(key);
     if (!pending) {

@@ -1,15 +1,42 @@
-// A phone's keyboard that slides over the page instead of making it shorter (Safari on an iPhone, and any browser that
-// ignores interactive-widget): while something is being typed in and the keyboard covers part of the window, the app is
-// fitted to the part left visible (--vvh, from the top of what's visible, --vvt), so the chat's foot and its message box sit
-// just above the keys and the page isn't slid up under the top of the screen and back. Where the browser already makes the
-// page shorter (Chrome on Android, resizes-content), nothing is covered and nothing changes. A pinch zoom is left alone.
+// A phone's keyboard and the app moving with it, as a phone's own apps do: the keys and the message box (or whatever field
+// is being typed in) rise together, at the keyboard's own speed and on its own curve, with nothing showing between them.
 // Runs in <head>, before anything is drawn (app/layout.tsx); the rules are in app/globals.css (data-keyboard).
-// The keys and the message box rise together: the keyboard's height is remembered from the last time it was up, and when a
-// field is tapped the app starts fitting itself to it at once, on the keyboard's own curve (globals.css, data-keyboard-move),
-// instead of waiting for the browser to say how tall the keys are and then jumping up. That goes for a browser that makes the
-// page shorter too (Chrome on Android), which does so only once its keys are all the way up: the app is already that height
-// by then, so nothing moves when it does. The first time on an iPhone, before any keyboard has been measured, a usual
-// keyboard's height stands in. The browser's own numbers take over as they come; a guess not borne out within a moment (a
-// hardware keyboard) is let go. And once the keys are down, the page is put back at the top if the browser left it
-// pushed up (Safari scrolls the whole page to show a field, and sometimes leaves it there, half the app off the top).
-export const KEYBOARD_SCRIPT = `(function(){var v=window.visualViewport;if(!v)return;var d=document.documentElement,r=0,soon=0,moveT=0,mem=0,memR=0,full=window.innerHeight;try{mem=+localStorage.getItem("parley.kb")||0;memR=+localStorage.getItem("parley.kbr")||0}catch(e){}var ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA"||f.isContentEditable||(f.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(f.type)))}function move(){d.setAttribute("data-keyboard-move","");clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}function on(h,t){d.style.setProperty("--vvh",Math.round(h)+"px");d.style.setProperty("--vvt",Math.round(t)+"px");if(!d.hasAttribute("data-keyboard")){move();d.setAttribute("data-keyboard","")}}function off(){if(d.hasAttribute("data-keyboard")){move();d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}function a(){r=0;var ih=window.innerHeight,t=typing();if(!t||ih>full)full=ih;else if(ih<full-80&&Math.abs(full-ih-memR)>8){memR=full-ih;keep("parley.kbr",memR)}var kb=ih-v.height-v.offsetTop;if(kb>80&&v.scale<1.01&&t){soon=0;on(v.height,v.offsetTop);if(Math.abs(kb-mem)>8){mem=kb;keep("parley.kb",kb)}}else if(soon&&t&&Date.now()-soon<900){}else off()}function s(){if(!r)r=requestAnimationFrame(a)}v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);document.addEventListener("focusin",function(){var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&ih>full-80&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}s()});document.addEventListener("focusout",function(){setTimeout(s,60)});a()})();`;
+//
+// - Chrome on Android (and any browser with the VirtualKeyboard API, outside an app's WebView): the keyboard is asked to slide
+//   over the page (overlaysContent) instead of the browser making the page shorter. Left to the browser, the page was cut to
+//   its new height the moment the keys started up, and the strip between the cut and the rising keys was the browser's own
+//   blank. Now nothing is cut: the browser says how tall the keys will be as they start to rise (geometrychange), and the app
+//   fits itself above them on the keyboard's curve (data-kb-overlay), screens over the app too (sheets, editors, composers).
+// - Safari on an iPhone (and any browser that slides the keyboard over the page): the app is fitted to the part left visible
+//   (visualViewport), from the top of what's visible (--vvt), so the chat's foot sits just above the keys and the page isn't
+//   slid up under the top of the screen and back.
+// - Anywhere else the browser makes the page shorter itself (resizes-content), and the app follows that.
+//
+// The keys and the field rise together from the first frame: the keyboard's height is remembered from the last time it was
+// up, and when a field is tapped the app starts fitting itself to it at once, instead of waiting for the browser to say how
+// tall the keys are. The first time on an iPhone, before any keyboard has been measured, a usual keyboard's height stands in.
+// The browser's own numbers take over as they come; a guess not borne out within a moment (a hardware keyboard) is let go.
+// Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone.
+export const KEYBOARD_SCRIPT = `(function(){
+var v=window.visualViewport;if(!v)return;
+var d=document.documentElement,r=0,soon=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
+try{mem=+localStorage.getItem("parley.kb")||0;memR=+localStorage.getItem("parley.kbr")||0}catch(e){}
+var ua=navigator.userAgent,ios=/iP(hone|od|ad)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+var vk=null;
+if(!ios&&!/; wv\\)/.test(ua)&&navigator.virtualKeyboard&&matchMedia("(pointer: coarse)").matches){try{navigator.virtualKeyboard.overlaysContent=true;vk=navigator.virtualKeyboard;d.setAttribute("data-kb-overlay","")}catch(e){vk=null}}
+function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}
+function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA"||f.isContentEditable||(f.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(f.type)))}
+function move(way){d.setAttribute("data-keyboard-move",way);clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}
+function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView)try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
+function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t));d.style.setProperty("--vvh",Math.round(h)+"px");d.style.setProperty("--vvt",Math.round(t)+"px");d.style.setProperty("--kb",kb+"px");if(!d.hasAttribute("data-keyboard")){move("up");d.setAttribute("data-keyboard","");into()}}
+function off(){if(d.hasAttribute("data-keyboard")){move("down");d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt");d.style.removeProperty("--kb")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
+function a(){r=0;var ih=window.innerHeight,t=typing();
+if(vk){var kh=Math.round(vk.boundingRect.height);if(kh>80&&t){soon=0;on(ih-kh,0);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else off();return}
+if(!t||ih>full)full=ih;else if(ih<full-80&&Math.abs(full-ih-memR)>8){memR=full-ih;keep("parley.kbr",memR)}
+var kb=ih-v.height-v.offsetTop;if(kb>80&&v.scale<1.01&&t){soon=0;on(v.height,v.offsetTop);if(Math.abs(kb-mem)>8){mem=kb;keep("parley.kb",kb)}}else if(soon&&t&&Date.now()-soon<900){}else off()}
+function s(){if(!r)r=requestAnimationFrame(a)}
+v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);
+if(vk)vk.addEventListener("geometrychange",a);
+document.addEventListener("focusin",function(){var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}s()});
+document.addEventListener("focusout",function(){setTimeout(s,60)});
+a()})();`;

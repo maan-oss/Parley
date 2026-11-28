@@ -274,16 +274,38 @@ function Blocks({ nodes, onLink, inPre = false }: { nodes: ReaderNode[]; onLink:
 }
 
 // The website as it looks (lib/server/link-view.ts, snapshot): the page's own HTML and styles in a sandboxed frame with no
-// origin of its own, where none of the site's code runs and no form sends. A link tapped in it comes back here to open in the
-// Parley browser; a form asks to open the page in the browser, where it works.
-function Website({ src, title, onLink, onForm, onWarm }: { src: string; title: string; onLink: (href: string) => void; onForm: () => void; onWarm: (href: string) => void }) {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const [ready, setReady] = useState(false);
+// origin of its own, where no form sends. A page the check found nothing wrong with comes with the site's own code running
+// (`run`), so its pictures, slideshows, animations and videos work as on the website; if that code leaves the copy for the
+// site's own address (which can't be shown inside Parley), the copy without its code takes over at once (`plain`). A link
+// tapped in it comes back here to open in the Parley browser; a form asks to open the page in the browser, where it works.
+//
+// Going from one page to the next, the page on screen stays until the next one has drawn, and the next fades in over it, as
+// a browser keeps a page until the next is painted: there is never a blank or a placeholder between two pages.
+type Layer = { id: number; src: string; ready: boolean };
+let layerIds = 0;
+function Website({ src, plain, title, onLink, onForm, onWarm }: { src: string; plain: string | null; title: string; onLink: (href: string) => void; onForm: () => void; onWarm: (href: string) => void }) {
+  const frames = useRef(new Map<number, HTMLIFrameElement>());
+  const [layers, setLayers] = useState<Layer[]>(() => [{ id: ++layerIds, src, ready: false }]);
+  // Whether the page's own code has left it (then its plain copy is shown instead).
+  const [gaveUp, setGaveUp] = useState<string | null>(null);
+  const want = gaveUp === src && plain ? plain : src;
+  const top = layers[layers.length - 1];
+  if (top && top.src !== want) setLayers((ls) => [...ls.filter((l) => l.ready).slice(-1), { id: ++layerIds, src: want, ready: false }]);
+  // Each frame says hello as Parley's copy starts (FRAME_SCRIPT); a frame that loads without having said so has left the copy.
+  const hellos = useRef(new Map<number, number>());
+  const loads = useRef(new Map<number, number>());
+  // A page that has drawn fades in over the one before, which goes once the fade is done.
+  const show = (id: number) => {
+    setLayers((ls) => (ls.some((l) => l.id === id && !l.ready) ? ls.map((l) => (l.id === id ? { ...l, ready: true } : l)) : ls));
+    window.setTimeout(() => setLayers((ls) => (ls.some((l) => l.id < id) ? ls.filter((l) => l.id >= id) : ls)), 240);
+  };
   const message = useEffectEvent((e: MessageEvent) => {
-    if (!frame.current || e.source !== frame.current.contentWindow) return;
+    const id = [...frames.current].find(([, el]) => el.contentWindow === e.source)?.[0];
+    if (id === undefined) return;
     const d = e.data as { parley?: unknown; href?: unknown } | null;
     if (!d || typeof d !== "object") return;
-    if (d.parley === "ready") setReady(true);
+    if (d.parley === "hello") hellos.current.set(id, (hellos.current.get(id) ?? 0) + 1);
+    else if (d.parley === "ready") show(id);
     else if (d.parley === "link" && typeof d.href === "string" && /^https?:\/\//i.test(d.href)) onLink(d.href);
     else if (d.parley === "warm" && typeof d.href === "string" && d.href.length < 4000) onWarm(d.href);
     else if (d.parley === "form") onForm();
@@ -293,22 +315,39 @@ function Website({ src, title, onLink, onForm, onWarm }: { src: string; title: s
     window.addEventListener("message", on);
     return () => window.removeEventListener("message", on);
   }, []);
+  const loaded = (layer: Layer) => {
+    const n = (loads.current.get(layer.id) ?? 0) + 1;
+    loads.current.set(layer.id, n);
+    window.setTimeout(() => {
+      // Its code took it somewhere else (or it couldn't be drawn): the copy without the site's code, from the start.
+      if ((hellos.current.get(layer.id) ?? 0) < n && layer.src === src && plain && plain !== src) setGaveUp(src);
+      else show(layer.id);
+    }, 250);
+  };
+  const anyReady = layers.some((l) => l.ready);
   return (
-    <div className="relative min-h-0 flex-1 overflow-hidden" data-link-website>
-      {!ready && (
-        <div className="absolute inset-0 overflow-hidden">
+    <div className="relative min-h-0 flex-1 overflow-hidden bg-white" data-link-website>
+      {!anyReady && (
+        <div className="absolute inset-0 overflow-hidden bg-surface">
           <Skeleton />
         </div>
       )}
-      <iframe
-        ref={frame}
-        src={src}
-        title={title}
-        sandbox="allow-scripts"
-        referrerPolicy="no-referrer"
-        onLoad={() => setReady(true)}
-        className={cn("absolute inset-0 size-full border-0 bg-white transition-opacity duration-300", ready ? "opacity-100" : "opacity-0")}
-      />
+      {layers.map((layer) => (
+        <iframe
+          key={layer.id}
+          ref={(el) => {
+            if (el) frames.current.set(layer.id, el);
+            else frames.current.delete(layer.id);
+          }}
+          src={layer.src}
+          title={title}
+          sandbox="allow-scripts"
+          allow="autoplay; fullscreen; picture-in-picture"
+          referrerPolicy="no-referrer"
+          onLoad={() => loaded(layer)}
+          className={cn("absolute inset-0 size-full border-0 bg-white transition-opacity duration-200 ease-out", layer.ready ? "opacity-100" : "pointer-events-none opacity-0")}
+        />
+      ))}
     </div>
   );
 }
@@ -527,7 +566,7 @@ function ScanSheet({
   onClose,
 }: {
   open: boolean;
-  // "open": Open in browser was chosen, and a link with nothing found opens at once. "ask": a form on the page was used, which
+  // "open": Open in browser was chosen; the check runs, then Open takes it there. "ask": a form on the page was used, which
   // works only in the browser; it asks first. "details": the check, from the address capsule.
   mode: "open" | "ask" | "details";
   href: string;
@@ -567,17 +606,8 @@ function ScanSheet({
     onClose();
     openOutside(href);
   };
-  // A link with nothing found opens straight away, while the tap that asked for it still counts as the person's own (a browser
-  // only opens a new tab from a tap); a moment after the check is shown, so the tick is seen.
-  const auto = useEffectEvent(() => {
-    const active = (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation?.isActive;
-    if (active) go();
-  });
-  useEffect(() => {
-    if (!open || mode !== "open" || !finished || level !== "safe") return;
-    const id = window.setTimeout(() => auto(), reduce ? 150 : quick ? 420 : 650);
-    return () => window.clearTimeout(id);
-  }, [open, mode, finished, level, reduce, quick]);
+  // Nothing opens by itself: once the check is done, Open takes the link to the phone's or computer's own browser, and only
+  // when it is pressed.
 
   const stepState = (i: number): "busy" | "ok" | "warn" | "skip" => {
     if (i >= shown) return "busy";
@@ -820,6 +850,8 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
   const holdable = (u: string) => u.startsWith("https:") || (typeof location !== "undefined" && location.protocol === "http:");
   const liveSrc = sv && !held && sv.live && (sv.kind === "article" || sv.kind === "page") && holdable(sv.url) ? sv.url : null;
   const website = sv && !held && !liveSrc && sv.frame && (sv.kind === "article" || sv.kind === "page") ? sv.frame : null;
+  // With nothing found, the copy runs the site's own code; a page the check is unsure of shows without it.
+  const websiteRun = website && sv && sv.frameRun && (sv.check.level === "safe" || sv.check.level === "unknown") ? sv.frameRun : null;
   const onNav = (n: FrameHistory | null, depth: number) => {
     nav.current = n;
     setNavDepth(depth);
@@ -960,7 +992,7 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
         ) : website && sv ? (
           <div className="flex min-h-0 flex-1 flex-col">
             {warned && <CautionBanner view={sv} onDetails={() => setScan("details")} />}
-            <Website key={website} src={website} title={sv.title || sv.host} onLink={push} onForm={() => setScan("ask")} onWarm={(href) => warmView(href, lang)} />
+            <Website src={websiteRun ?? website} plain={website} title={sv.title || sv.host} onLink={push} onForm={() => setScan("ask")} onWarm={(href) => warmView(href, lang)} />
           </div>
         ) : (
           <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">

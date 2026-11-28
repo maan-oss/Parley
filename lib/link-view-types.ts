@@ -40,6 +40,9 @@ export type LinkView = {
   // The page as the website draws it, with its own code switched off (app/api/link/frame): the address of that copy, or
   // null when the page is only an empty shell its code would fill (an app), so the safe view or a card shows instead.
   frame: string | null;
+  // The same copy with the site's own code running in the sandbox (its pictures, animations and videos), shown when the check
+  // found nothing wrong with the page.
+  frameRun: string | null;
   // The website lets itself be shown inside Parley: the Parley browser then shows the site itself, live, at `url`.
   live: boolean;
   check: LinkCheck;

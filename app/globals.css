@@ -880,9 +880,12 @@ html[data-carry]::before {
   --swipe-mute: #48433c;
 }
 
-/* The text size setting. Message text, the chat list and the composer are set in rem so they follow it. */
+/* The text size setting. Message text, the chat list and the composer are set in rem so they follow it. The page's own ground
+   is set on the root too, so any edge of the window the browser paints outside the page (as a keyboard comes and goes, or
+   past the end of a pull) is the app's colour, never white. */
 html {
   font-size: calc(100% * var(--text-scale, 1));
+  background-color: var(--background);
 }
 
 html[data-reduce-motion="true"] *,
@@ -2471,8 +2474,36 @@ html[data-keyboard-move] [data-shell-ready] {
     height 320ms cubic-bezier(0.32, 0.72, 0, 1),
     transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
 }
+/* With the keyboard sliding over the page (Chrome on Android, data-kb-overlay; lib/keyboard-viewport.ts), the app moves on
+   Android's own keyboard curve and length, so the field and the keys rise as one. */
+html[data-kb-overlay][data-keyboard-move] [data-shell-ready] {
+  transition:
+    height 285ms cubic-bezier(0.2, 0, 0, 1),
+    transform 285ms cubic-bezier(0.2, 0, 0, 1);
+}
+/* What covers the app (a sheet, a photo or status editor, a full-screen page outside the app's frame) stops at the top of the
+   keys too, so its fields and its buttons sit just above them rather than under them, and a sheet taller than what is left
+   is held to it. */
+html[data-kb-overlay][data-keyboard] .fixed.inset-0 {
+  bottom: var(--kb, 0px);
+}
+:where(html[data-kb-overlay] .fixed.inset-0) {
+  transition: bottom 285ms cubic-bezier(0.2, 0, 0, 1);
+}
+html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen) {
+  height: var(--vvh) !important;
+}
+html[data-kb-overlay][data-keyboard] .min-h-dvh {
+  min-height: var(--vvh) !important;
+}
+html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong {
+  max-height: calc(var(--vvh) - max(10px, env(safe-area-inset-top))) !important;
+}
 @media (prefers-reduced-motion: reduce) {
   html[data-keyboard-move] [data-shell-ready] {
+    transition: none;
+  }
+  :where(html[data-kb-overlay] .fixed.inset-0) {
     transition: none;
   }
 }

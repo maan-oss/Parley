@@ -1295,8 +1295,12 @@ export function AutoHeight({ children, className }: { children: ReactNode; class
       const next = el.offsetHeight;
       if (next === last) return;
       // Clipped from the very frame the contents change, before the glide has started, so what was added never shows below
-      // the block for a frame (over what is under it) before the block has grown to hold it.
-      if (last !== null && outer.current) outer.current.style.overflow = "hidden";
+      // the block for a frame (over what is under it) before the block has grown to hold it; marked while it moves, so a sheet
+      // around it follows it exactly (data-growing).
+      if (last !== null && outer.current) {
+        outer.current.style.overflow = "hidden";
+        outer.current.setAttribute("data-growing", "");
+      }
       last = next;
       setH(next);
     });
@@ -1310,7 +1314,9 @@ export function AutoHeight({ children, className }: { children: ReactNode; class
       animate={{ height: h }}
       transition={{ type: "spring", visualDuration: 0.32, bounce: 0 }}
       onAnimationComplete={() => {
-        if (outer.current) outer.current.style.overflow = "";
+        if (!outer.current) return;
+        outer.current.style.overflow = "";
+        outer.current.removeAttribute("data-growing");
       }}
       className={className}
     >
@@ -1322,14 +1328,19 @@ export function AutoHeight({ children, className }: { children: ReactNode; class
 // A field, panel or note that comes and goes: it opens to its height and fades in, and folds away. It clips only
 // while it's moving: at rest a field's focus halo and a card's shadow show in full instead of being cut at its edge.
 export function Reveal({ children }: { children: ReactNode }) {
-  // Clipped from its first frame to its last (set with the height, not a frame later), on a spring that never overshoots:
-  // the sheet around it grows and shrinks with it in the same frames, so nothing past it bobs or shifts.
+  // Clipped from its first frame to its last (set with the height, not a frame later), on a spring that never overshoots,
+  // and marked while it moves (data-growing): the sheet around it then follows its height exactly, frame by frame, however
+  // big each step, rather than gliding after it.
+  const ref = useRef<HTMLDivElement>(null);
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, height: 0, overflow: "hidden" }}
       animate={{ opacity: 1, height: "auto", overflow: "hidden", transitionEnd: { overflow: "visible" } }}
       exit={{ opacity: 0, height: 0, overflow: "hidden" }}
       transition={REVEAL}
+      onAnimationStart={() => ref.current?.setAttribute("data-growing", "")}
+      onAnimationComplete={() => ref.current?.removeAttribute("data-growing")}
     >
       {children}
     </motion.div>
@@ -1479,28 +1490,32 @@ function SheetPanel({
   // The sheet's place, which the handle's drag, a pull on its body and its own coming and going all move.
   const y = useMotionValue(0);
   const still = usePrefersReducedMotion();
-  // A sheet sized by what is in it follows its content's height as it changes, by one rule so nothing fights: a step in
-  // the content (a tab or a mode switched, a list filled) glides there on a spring, and a glide already under way is turned
-  // towards the newest height, keeping its speed, so a change during a change never snaps. Small steps frame after frame are
-  // something inside easing its own height (a row opening), which the sheet follows exactly. A sheet given its own height
-  // (className h-…) keeps it.
+  // A sheet sized by what is in it follows its content's height as it changes, by one rule so nothing fights. A small step (a
+  // frame of something inside easing its own height: a row opening, a picker unfolding) is followed exactly, in the frame it
+  // happens, so the sheet's edge moves with the content and never trails it. A big step (a tab or a mode switched, a list
+  // filled) glides there on a spring with no bounce, and any change while it glides only turns the glide towards the newest
+  // height, keeping its speed: the sheet is never sent one way by a glide and snapped back the other by a step, which is what
+  // made it shake. Gliding clips the content directly on the element, without drawing the sheet again. A sheet given its own
+  // height (className h-…) keeps it.
   const fits = !/(^|\s)(md:)?h-\[/.test(className ?? "");
   const body = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const bodyH = useMotionValue(0);
   const [sized, setSized] = useState(false);
-  const [gliding, setGliding] = useState(false);
   useLayoutEffect(() => {
     const el = inner.current;
     if (!fits || !el) return;
     let first = true;
     let target = 0;
+    let glide: { stop: () => void } | null = null;
     let run = 0;
-    let moving = false;
-    let lastChange = 0;
+    const clip = (on: boolean) => {
+      const b = body.current;
+      if (!b) return;
+      b.style.overflowY = on ? "hidden" : "";
+    };
     // The height is set here, in the same frame the content changed, as well as through the motion value (which writes it a
-    // frame later): a body a frame behind its content would show a scroll bar for that frame, and a scroll bar that comes and
-    // goes each frame narrows the content and makes it shake.
+    // frame later): a body a frame behind its content would show a scroll bar for that frame.
     const follow = (h: number) => {
       bodyH.jump(h);
       if (body.current) body.current.style.height = `${h}px`;
@@ -1518,30 +1533,21 @@ function SheetPanel({
       }
       if (Math.abs(h - target) < 0.5) return;
       target = h;
-      // Changes frame after frame are something inside easing its own height (a row opening, a picker unfolding): the sheet
-      // follows it exactly, stopping any glide of its own, so the two never pull against each other.
-      const now = performance.now();
-      const easing = now - lastChange < 60;
-      lastChange = now;
-      if (easing) {
-        if (moving) {
-          run++;
-          moving = false;
-          setGliding(false);
-        }
+      // Something inside easing its own height says so (data-growing: Reveal, AutoHeight): followed exactly, whatever the step.
+      if (!glide && (Math.abs(h - bodyH.get()) <= 48 || el.querySelector("[data-growing]"))) {
         follow(h);
         return;
       }
-      if (moving || Math.abs(h - bodyH.get()) > 24) {
-        const id = ++run;
-        moving = true;
-        setGliding(true);
-        void animate(bodyH, h, { type: "spring", visualDuration: 0.3, bounce: 0 }).then(() => {
-          if (id !== run) return;
-          moving = false;
-          setGliding(false);
-        });
-      } else follow(h);
+      // A glide, or one under way turned towards the new height (animate carries the speed it has on).
+      const id = ++run;
+      clip(true);
+      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.3, bounce: 0 });
+      glide = controls;
+      void controls.then(() => {
+        if (id !== run) return;
+        glide = null;
+        clip(false);
+      });
     };
     // The observer's first call, straight after layout and before the first paint, gives the first height, fractions and all.
     const ro = new ResizeObserver((entries) => measure(entries[0]?.borderBoxSize?.[0]?.blockSize));
@@ -1549,6 +1555,7 @@ function SheetPanel({
     return () => {
       ro.disconnect();
       run++;
+      glide?.stop();
     };
   }, [fits, still, bodyH]);
   // On a computer the dialog is placed once, in the middle, and then holds its top edge: a change inside it grows or shrinks
@@ -1841,7 +1848,7 @@ function SheetPanel({
               ref={body}
               // The room for a scroll bar is kept whether or not one shows (a computer's takes width), so the content never
               // narrows and widens as the sheet grows past its height and back: that shook it side to side.
-              className={cn("min-h-0 shrink overscroll-contain md:[scrollbar-gutter:stable_both-edges]", gliding ? "overflow-hidden" : "scroll-edge overflow-y-auto")}
+              className="scroll-edge min-h-0 shrink overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]"
               style={sized ? { height: bodyH } : undefined}
             >
               <div ref={inner} data-sheet-body className={bodyClassName}>
