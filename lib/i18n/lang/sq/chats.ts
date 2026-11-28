@@ -135,6 +135,7 @@ export const sq: Translation<typeof en> = {
   "favorites.noneText": "Mbaji njerëzit me të cilët flet më shumë një prekje larg.",
   "requests.emptyText": "Mesazhet nga njerëz që nuk i njeh presin këtu derisa t’i pranosh.",
   "desktop.title": "Parley për desktop",
+  "desktop.text": "Dërgo dhe merr mesazhe, bëj telefonata dhe ndaj përditësime drejtpërdrejt nga kompjuteri.",
   "pane.title": "Zgjidh një bisedë",
   "pane.text": "Zgjidh një nga lista ose fillo një të re.",
   "keys.ctrl": "Ctrl", // en

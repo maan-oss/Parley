@@ -149,6 +149,7 @@ export const sl: Translation<typeof en> = {
   "favorites.noneText": "Imej ljudi, s katerimi največ govoriš, na en dotik.",
   "requests.emptyText": "Sporočila neznancev čakajo tukaj, dokler jih ne sprejmeš.",
   "desktop.title": "Parley za namizje",
+  "desktop.text": "Pošiljajte in prejemajte sporočila, kličite in delite posodobitve kar z računalnika.",
   "pane.title": "Izberite klepet",
   "pane.text": "Izberite enega s seznama ali začnite novega.",
   "keys.ctrl": "Ctrl", // en

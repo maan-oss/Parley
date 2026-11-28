@@ -135,6 +135,7 @@ export const sw: Translation<typeof en> = {
   "favorites.noneText": "Waweke watu unaozungumza nao zaidi umbali wa mguso mmoja.",
   "requests.emptyText": "Ujumbe kutoka kwa watu usiowajua unasubiri hapa hadi uukubali.",
   "desktop.title": "Parley kwa kompyuta",
+  "desktop.text": "Tuma na pokea ujumbe, piga simu na shiriki masasisho moja kwa moja kutoka kwenye kompyuta yako.",
   "pane.title": "Chagua gumzo",
   "pane.text": "Chagua moja kwenye orodha, au anzisha jipya.",
   "keys.ctrl": "Ctrl", // en

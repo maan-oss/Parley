@@ -135,6 +135,7 @@ export const nb: Translation<typeof en> = {
   "favorites.noneText": "Ha dem du snakker mest med, ett trykk unna.",
   "requests.emptyText": "Meldinger fra folk du ikke kjenner, venter her til du godtar dem.",
   "desktop.title": "Parley for datamaskin",
+  "desktop.text": "Send og motta meldinger, ring og del oppdateringer rett fra datamaskinen.",
   "pane.title": "Velg en chat",
   "pane.text": "Velg en fra listen, eller start en ny.",
   "keys.ctrl": "Ctrl", // en

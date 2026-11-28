@@ -7,9 +7,7 @@ import type { ChannelInfo } from "@/lib/channel";
 // list and the empty state, which sit in different places on the page, both call it from here. Anywhere else (the Channels
 // part of Updates, and its … menu) the app's own sheet opens instead (CreateChannelHost, shell.tsx).
 export const CREATE_CHANNEL_EVENT = "parley:create-channel";
-// `setBare` is how the list says it has nothing in it (nothing followed, nothing to find), so the space beside it shows the
-// empty screen on a computer (ChannelIndex, channel-frame.tsx).
-export const ChannelsContext = createContext<{ openCreate: () => void; bare: boolean; setBare: (bare: boolean) => void }>({ openCreate: () => window.dispatchEvent(new Event(CREATE_CHANNEL_EVENT)), bare: false, setBare: () => {} });
+export const ChannelsContext = createContext<{ openCreate: () => void }>({ openCreate: () => window.dispatchEvent(new Event(CREATE_CHANNEL_EVENT)) });
 
 export function useOpenCreate(): () => void {
   return useContext(ChannelsContext).openCreate;

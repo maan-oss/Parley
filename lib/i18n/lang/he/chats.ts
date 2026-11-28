@@ -135,6 +135,7 @@ export const he: Translation<typeof en> = {
   "favorites.noneText": "השאר/י את מי שאת/ה מדבר/ת איתם הכי הרבה במרחק נגיעה אחת.",
   "requests.emptyText": "הודעות מאנשים שאינך מכיר/ה מחכות כאן עד שתאשר/י אותן.",
   "desktop.title": "Parley למחשב",
+  "desktop.text": "אפשר לשלוח ולקבל הודעות, להתקשר ולשתף עדכונים ישירות מהמחשב.",
   "pane.title": "בחרו צ׳אט",
   "pane.text": "בחרו אחד מהרשימה או התחילו צ׳אט חדש.",
   "keys.ctrl": "Ctrl", // en

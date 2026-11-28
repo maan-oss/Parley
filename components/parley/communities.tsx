@@ -16,7 +16,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, useIsSplit, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage, paneEnter } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -219,25 +219,10 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
 
 // The list's sheet for a new community opens on this event (from anywhere that offers New community).
 const NEW_COMMUNITY = "parley:new-community";
-// The right side on a computer with no community open (pane-rest.tsx): the Communities drawing and a line to pick one, or,
-// with none joined, the empty screen with New community (the list's sheet opens on NEW_COMMUNITY).
+// The right side on a computer with no community open: the rest every tab shares (pane-rest.tsx). The picture and New
+// community stay with the list, so the two sides never say the same thing twice.
 function CommunityIndex() {
-  const { state } = useApp();
-  const { t } = useI18n();
-  if (state.communities.some((c) => c.joined)) return <PaneRest art="desk-communities" icon={Users} title={t("groups.community.paneTitle")} text={t("groups.community.paneText")} />;
-  return (
-    <PaneRest
-      art="desk-communities"
-      icon={Users}
-      title={t("groups.community.title")}
-      text={t("groups.community.empty")}
-      action={
-        <Button onClick={() => window.dispatchEvent(new Event(NEW_COMMUNITY))}>
-          <Plus size={15} /> {t("groups.community.new")}
-        </Button>
-      }
-    />
-  );
+  return <PaneRest />;
 }
 
 function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compact?: boolean }) {
@@ -248,7 +233,6 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
   const [discover, setDiscover] = useState<Discoverable[] | null>(null);
   const [creating, setCreating] = useState(false);
   const joined = state.communities.filter((c) => c.joined);
-  const split = useIsSplit();
   const joinedIds = new Set(joined.map((c) => c.id));
   // The empty state carries its own "New community" button, so the header "+" would only repeat it.
   const empty = joined.length === 0 && discover !== null && discover.length === 0;
@@ -288,7 +272,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
         <h1 className={SUB_TITLE}>{t("groups.community.title")}</h1>
         {!empty && <IconButton label={t("groups.community.new")} icon={Plus} tone="bar" onClick={() => setCreating(true)} />}
       </header>
-      <PageTitle title={t("groups.community.title")} className="hidden md:flex" trailing={!empty && !(split && joined.length === 0) ? <IconButton label={t("groups.community.new")} icon={Plus} tone="bar" onClick={() => setCreating(true)} /> : undefined} />
+      <PageTitle title={t("groups.community.title")} className="hidden md:flex" trailing={!empty ? <IconButton label={t("groups.community.new")} icon={Plus} tone="bar" onClick={() => setCreating(true)} /> : undefined} />
       <ScrollPage>
         {joined.length > 0 && <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6 md:pt-1">{t("groups.community.yours")}</h3>}
         <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-2 px-4", compact && "gap-0.5 px-2.5")}>
@@ -377,12 +361,10 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
         )}
         {/* Nothing of my own to show while the directory loads: a quiet spinner, not an empty page. */}
         {joined.length === 0 && discover === null && <Loading className="py-16" />}
-        {/* On a computer the empty screen is drawn beside the list instead (CommunityIndex). */}
         {empty && (
           <Empty
             icon={Users}
             art="communities"
-            className="split:hidden"
             title={t("groups.community.title")}
             text={t("groups.community.empty")}
             action={

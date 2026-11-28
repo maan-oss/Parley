@@ -1,6 +1,7 @@
 import { all, execLocked, run } from "./pg";
 import { moveLegacyMedia } from "./blobs";
-import { ipBind, isMark, isSealedAtRest, markOf, phoneColumns, sealAtRest, totpBind } from "./at-rest";
+import { ipBind, isMark, isSealedAtRest, markOf, phoneColumns, phoneOf, sealAtRest, totpBind } from "./at-rest";
+import { isIndianMobile } from "../session-policy";
 
 // The key of the advisory lock that serializes schema changes across server processes ("parl" in ASCII).
 const SCHEMA_LOCK = 0x7061726c;
@@ -1338,6 +1339,12 @@ async function sealOldSecrets(): Promise<void> {
   }
   // Link cards cached under their plain address by an older server: only a cache, so they go.
   await run("DELETE FROM link_previews WHERE url NOT LIKE 'm1.%'");
+  // Browser sessions of accounts not tied to an Indian number don't run out at six hours (lib/session-policy.ts): the ones
+  // still open move to the kind that lasts.
+  const browsers = await all<{ sid: string; id: string; phone: string | null; phone_cipher: string | null }>(
+    "SELECT s.id AS sid, u.id, u.phone, u.phone_cipher FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.kind = 'web'",
+  );
+  for (const r of browsers) if (!isIndianMobile(phoneOf(r))) await run("UPDATE sessions SET kind = 'browser' WHERE id = ? AND kind = 'web'", [r.sid]);
   const addresses = await all<{ id: string; ip: string }>("SELECT id, ip FROM sessions WHERE ip IS NOT NULL AND ip NOT LIKE 's1.%'");
   for (const r of addresses) {
     await run("UPDATE sessions SET ip = ?, ip_mark = ? WHERE id = ? AND ip = ?", [sealAtRest(r.ip, ipBind(r.id)), markOf(r.ip, "ip"), r.id, r.ip]);

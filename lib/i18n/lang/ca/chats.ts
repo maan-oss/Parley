@@ -135,6 +135,7 @@ export const ca: Translation<typeof en> = {
   "favorites.noneText": "Tingues a un toc la gent amb qui més parles.",
   "requests.emptyText": "Els missatges de gent que no coneixes esperen aquí fins que els acceptis.",
   "desktop.title": "Parley per a escriptori",
+  "desktop.text": "Envia i rep missatges, fes trucades i comparteix actualitzacions des del teu ordinador.",
   "pane.title": "Tria un xat",
   "pane.text": "Tria’n un de la llista o comença’n un de nou.",
   "keys.ctrl": "Ctrl", // en

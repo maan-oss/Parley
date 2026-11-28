@@ -5,8 +5,9 @@
 
 export const HOUR_MS = 60 * 60 * 1000;
 
-// A browser or desktop session ends six hours after it began. The Parley app's lasts 90 days from when it was last used, so a
-// phone in use stays signed in (and keeps getting its alerts), as WhatsApp's does.
+// A browser or desktop session of an account tied to an Indian number ends six hours after it began. Every other session (the
+// Parley app's, and a browser's for any other account) lasts 90 days from when it was last used, so a device in use stays
+// signed in (and keeps getting its alerts), as WhatsApp's does.
 export const WEB_SESSION_MS = 6 * HOUR_MS;
 export const APP_SESSION_MS = 90 * 24 * HOUR_MS;
 
@@ -14,20 +15,22 @@ export const APP_SESSION_MS = 90 * 24 * HOUR_MS;
 // is a browser.
 export const APP_MARK = "ParleyApp";
 
-export type SessionKind = "web" | "app";
+// "web": a browser's, for an account tied to an Indian number (the six-hour rule); "browser": any other account's browser;
+// "app": the Parley app's.
+export type SessionKind = "web" | "browser" | "app";
 
 export function sessionKindOf(userAgent: string): SessionKind {
   return userAgent.includes(APP_MARK) ? "app" : "web";
 }
 
 export function sessionLifetimeMs(kind: SessionKind): number {
-  return kind === "app" ? APP_SESSION_MS : WEB_SESSION_MS;
+  return kind === "web" ? WEB_SESSION_MS : APP_SESSION_MS;
 }
 
 // Whether a session has run past its lifetime. A browser's check is absolute: a busy session still ends at six hours. An app's
 // counts from `lastSeen`, its latest use, when that is known.
 export function sessionEnded(kind: SessionKind, createdAt: number, now: number = Date.now(), lastSeen?: number | null): boolean {
-  const from = kind === "app" ? Math.max(createdAt, Number(lastSeen ?? createdAt)) : createdAt;
+  const from = kind === "web" ? createdAt : Math.max(createdAt, Number(lastSeen ?? createdAt));
   return now - from > sessionLifetimeMs(kind);
 }
 

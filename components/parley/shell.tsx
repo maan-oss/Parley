@@ -911,36 +911,19 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const lens = useMotionValue(0);
   const placed = useRef(false);
   const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean } | null>(null);
-  // The tab under a finger fills in where it is held: the lens's own pill, exactly that tab's size, growing in from its
-  // middle, then the lens glides into it as the tab opens and it lets go.
-  const pressEl = useRef<HTMLSpanElement>(null);
-  const pressRun = useRef<Animation | null>(null);
-  // The tab under the finger, held or dragged over: its icon fills in as an open tab's does, before it opens.
-  const [held, setHeld] = useState<number | null>(null);
-  const showPress = (x: number) => {
-    const el = pressEl.current;
+  // There is one lens, ever. A finger on another tab takes the lens there (from wherever it is, mid-glide or not), rather than a
+  // second pill growing under it; a finger that lets go without opening that tab sends it back. The open tab, in a ref for the
+  // timers that check after a press.
+  const openAt = useRef(index);
+  useLayoutEffect(() => {
+    openAt.current = index;
+  }, [index]);
+  const backTimer = useRef(0);
+  const tabAt = (x: number) => {
     const box = bar.current?.getBoundingClientRect();
-    if (!el || !box || !cell) return;
-    const from = sign.current > 0 ? x - box.left - 6 : box.right - 6 - x;
-    const at = Math.min(tabs.length - 1, Math.max(0, Math.floor(from / cell)));
-    setHeld(at);
-    // The open tab already has the lens.
-    if (at === index) return;
-    el.style.transform = `translateX(${sign.current * at * cell}px)`;
-    pressRun.current?.cancel();
-    pressRun.current = el.animate(
-      [
-        { opacity: 0, scale: "0.55" },
-        { opacity: 1, scale: "1" },
-      ],
-      { duration: still ? 0 : 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" },
-    );
-  };
-  const hidePress = (quick = false) => {
-    const el = pressEl.current;
-    if (!el || !pressRun.current) return;
-    pressRun.current.cancel();
-    pressRun.current = el.animate([{ opacity: Number(getComputedStyle(el).opacity) || 1 }, { opacity: 0 }], { duration: quick || still ? 0 : 220, delay: quick ? 0 : 120, easing: "ease-out", fill: "forwards" });
+    if (!box || !cell) return index;
+    const from = sign.current > 0 ? x - box.left - BAR_PAD : box.right - BAR_PAD - x;
+    return Math.min(tabs.length - 1, Math.max(0, Math.floor(from / cell)));
   };
   const dragged = useRef(false);
   const lensEl = useRef<HTMLSpanElement>(null);
@@ -1006,10 +989,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (poppedAt.current === index) return;
     poppedAt.current = index;
     if (still) return;
-    for (const icon of bar.current?.querySelectorAll<HTMLElement>('[data-tab-icon="on"]') ?? []) icon.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
+    for (const icon of bar.current?.querySelectorAll<HTMLElement>(`[data-tab-ink] [data-tab-icon="${index}"]`) ?? []) icon.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
   }, [index, still]);
   // The lens goes to the open tab. Its first placement is a jump, so nothing slides in on load; calm motion jumps too.
   useEffect(() => {
+    window.clearTimeout(backTimer.current);
     if (!cell || gesture.current?.on) return;
     const to = sign.current * index * cell;
     if (!placed.current || still) {
@@ -1025,15 +1009,13 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary) return;
     dragged.current = false;
-    // A finger on the bar catches the lens where it is, mid-glide or not.
-    if (lensRun.current) {
-      const at = lensNow();
-      stopLens();
-      lens.set(at);
-      placeLens(at);
-    }
-    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: lens.get(), on: false };
-    showPress(e.clientX);
+    window.clearTimeout(backTimer.current);
+    // The lens goes to the tab under the finger, carrying on from where it is (a second tap mid-glide doesn't stop it).
+    const at = tabAt(e.clientX);
+    const to = sign.current * at * cell;
+    if (still) lens.set(to);
+    else glideLens(to);
+    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: to, on: false };
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -1044,8 +1026,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       // Only a sideways move takes the lens; a tap, or a scroll up the page, is left to the browser.
       if (Math.abs(dx) < BAR_DRAG || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
       g.on = true;
-      // Dragging takes the lens itself along: the held tab's fill goes.
-      hidePress(true);
+      // From here the finger moves the lens itself.
+      stopLens();
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     const last = (tabs.length - 1) * cell;
@@ -1055,19 +1037,26 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (v < lo) v = lo + (v - lo) * 0.3;
     else if (v > hi) v = hi + (v - hi) * 0.3;
     lens.set(v);
-    // The tab the lens is over fills in as it passes.
-    const near = Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * v) / cell)));
-    if (near !== held) setHeld(near);
   };
 
+  // The lens back on the open tab, when a press didn't open the one it went to.
+  const lensHome = () => {
+    const to = sign.current * openAt.current * cell;
+    if (Math.abs(lens.get() - to) < 0.5) return;
+    if (still) lens.set(to);
+    else glideLens(to);
+  };
   const settle = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
     const g = gesture.current;
     gesture.current = null;
-    hidePress();
-    // A tap's fill stays the moment it takes the tap to open the tab, which then keeps it lit; nothing flickers between.
-    if (!g?.on) window.setTimeout(() => setHeld(null), 160);
-    else setHeld(null);
-    if (!g || g.id !== e.pointerId || !g.on) return;
+    if (!g || g.id !== e.pointerId) return;
+    if (!g.on) {
+      // A tap opens its tab, and the lens is already there. Anything else (a hold that opened the accounts, a press the page
+      // scrolled away from) leaves the open tab where it was, and the lens goes back to it.
+      if (cancelled) lensHome();
+      else backTimer.current = window.setTimeout(lensHome, 450);
+      return;
+    }
     dragged.current = true;
     const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
     const to = sign.current * at * cell;
@@ -1117,15 +1106,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
             opacity: cell ? 1 : 0,
           }}
         />
-        <span
-          ref={pressEl}
-          aria-hidden
-          data-tab-press
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] opacity-0"
-          style={{ width: cell }}
-        />
-        {tabs.map((tab, i) => {
-          const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab) || held === i;
+        {tabs.map((tab) => {
+          // Drawn plain: the open look (dark, filled) is the lens's ink, seen only where the lens is (below), so a lens between
+          // two tabs darkens just the part of each it covers.
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
           const settings = tab.href === "/settings";
           return (
@@ -1149,13 +1132,13 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
               }}
               className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 rounded-[20px] text-muted-foreground transition-colors duration-fast [-webkit-touch-callout:none]"
             >
-              <span data-tab-icon={active ? "on" : undefined} className={cn("relative grid place-items-center", active && "text-foreground")}>
-                {settings && several ? <AccountGlyph me={me} active={active} /> : <TabIcon tab={tab} active={active} />}
+              <span className="relative grid place-items-center">
+                {settings && several ? <AccountGlyph me={me} active={false} /> : <TabIcon tab={tab} active={false} />}
                 <PopBadge show={badge > 0} value={badge} quiet className="absolute! -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
                   {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}
                 </PopBadge>
               </span>
-              <FitText className={cn("relative text-[11px] leading-[1.25] font-medium", active && "text-foreground")}>{t(tab.label)}</FitText>
+              <FitText className="relative text-[11px] leading-[1.25] font-medium">{t(tab.label)}</FitText>
             </Link>
           );
         })}
@@ -1168,13 +1151,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
         >
           <span ref={inkInner} className="absolute inset-y-0 start-0 grid" style={{ transform: `translateX(${-lens.get()}px)`, width: cell * tabs.length, gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
             {tabs.map((tab, i) => {
-              const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab) || held === i;
               const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
               const settings = tab.href === "/settings";
               return (
                 <span key={tab.href} className="relative flex h-[54px] min-w-0 flex-col items-center justify-center gap-0.5 text-foreground">
-                  <span data-tab-icon={active ? "on" : undefined} className="relative grid place-items-center">
-                    {settings && several ? <AccountGlyph me={me} active={active} copy /> : <TabIcon tab={tab} active={active} />}
+                  <span data-tab-icon={i} className="relative grid place-items-center">
+                    {settings && several ? <AccountGlyph me={me} active copy /> : <TabIcon tab={tab} active />}
                     {badge > 0 && (
                       <span className="absolute -top-1.5 -end-2.5 grid min-w-[17px] place-items-center rounded-full bg-(--badge) px-1 text-[10px] leading-[17px] font-bold text-(--badge-text) tabular-nums ring-2 ring-background">
                         {badge > 99 ? t("chats.nav.badgeMax", { count: 99 }) : format.number(badge)}

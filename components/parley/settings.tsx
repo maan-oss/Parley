@@ -529,7 +529,7 @@ function SecurityGroup() {
 // ----- Safety -----
 
 // One step of the security check-up: done or not, and what does it (a switch where it's one tap, else a way to where it's set up).
-function CheckStep({ done, title, action }: { done: boolean | null; title: string; action: ReactNode }) {
+function CheckStep({ done, title, action, hidden }: { done: boolean | null; title: string; action: ReactNode; hidden?: boolean }) {
   return (
     <li className="flex min-h-[52px] items-center gap-3 py-1.5">
       <span
@@ -542,7 +542,7 @@ function CheckStep({ done, title, action }: { done: boolean | null; title: strin
         {done && <Check size={13} strokeWidth={3} />}
       </span>
       <span className={cn("min-w-0 flex-1 text-[15px] leading-snug", done && "text-muted-foreground")}>{title}</span>
-      {action}
+      <span className={cn("flex shrink-0 transition-opacity duration-200 ease-out", hidden && "invisible opacity-0")}>{action}</span>
     </li>
   );
 }
@@ -610,7 +610,10 @@ function SafetySection() {
       action: <Switch checked={s.verifiedHold === true} disabled={s.strictMode === true} onChange={(v) => set({ verifiedHold: v })} label={t("settings.security.hold")} />,
     },
   ];
-  const done = steps.filter((x) => x.done).length;
+  // The check-up shows once everything in it is known (the server's two answers and this device's lock), all at once: rows
+  // never fill in one by one. Until then its rows keep their places, empty.
+  const known = sec.twoStep !== null && passkeys !== null;
+  const done = known ? steps.filter((x) => x.done).length : 0;
   return (
     <Pad>
       <section aria-labelledby="safety-checkup" data-safety-checkup className="glass mb-8 rounded-[24px] p-5 md:p-6">
@@ -622,7 +625,7 @@ function SafetySection() {
         </div>
         <ul className="mt-4 flex flex-col divide-y divide-foreground/[0.06]">
           {steps.map((x) => (
-            <CheckStep key={x.key} done={x.done} title={x.title} action={x.action} />
+            <CheckStep key={x.key} done={known ? x.done : null} title={x.title} action={x.action} hidden={!known} />
           ))}
         </ul>
       </section>

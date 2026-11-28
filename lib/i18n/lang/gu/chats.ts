@@ -135,6 +135,7 @@ export const gu: Translation<typeof en> = {
   "favorites.noneText": "તમે જેમની સાથે સૌથી વધુ વાત કરો છો, તેમને એક ટેપ દૂર રાખો.",
   "requests.emptyText": "અજાણ્યા લોકોના મેસેજ તમે સ્વીકારો ત્યાં સુધી અહીં રહે છે.",
   "desktop.title": "ડેસ્કટૉપ માટે Parley",
+  "desktop.text": "તમારા કમ્પ્યૂટર પરથી જ મેસેજ મોકલો અને મેળવો, કૉલ કરો અને અપડેટ શેર કરો.",
   "pane.title": "ચેટ પસંદ કરો",
   "pane.text": "યાદીમાંથી એક પસંદ કરો, અથવા નવી શરૂ કરો.",
   "keys.ctrl": "Ctrl", // en

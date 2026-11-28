@@ -135,6 +135,7 @@ export const af: Translation<typeof en> = {
   "favorites.noneText": "Hou die mense met wie jy die meeste praat een tik weg.",
   "requests.emptyText": "Boodskappe van mense wat jy nie ken nie, wag hier tot jy dit aanvaar.",
   "desktop.title": "Parley vir rekenaar",
+  "desktop.text": "Stuur en ontvang boodskappe, maak oproepe en deel opdaterings, reg hier op jou rekenaar.",
   "pane.title": "Kies ’n klets",
   "pane.text": "Kies een uit die lys, of begin ’n nuwe een.",
   "keys.ctrl": "Ctrl", // en

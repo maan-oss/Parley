@@ -135,6 +135,7 @@ export const de: Translation<typeof en> = {
   "favorites.noneText": "Hab die Leute, mit denen du am meisten redest, nur einen Tipp entfernt.",
   "requests.emptyText": "Nachrichten von Leuten, die du nicht kennst, warten hier, bis du sie annimmst.",
   "desktop.title": "Parley für den Computer",
+  "desktop.text": "Senden und empfangen Sie Nachrichten, telefonieren Sie und teilen Sie Updates – direkt auf Ihrem Computer.",
   "pane.title": "Chat auswählen",
   "pane.text": "Wählen Sie einen aus der Liste oder starten Sie einen neuen.",
   "keys.ctrl": "Strg",

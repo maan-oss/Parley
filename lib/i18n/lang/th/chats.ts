@@ -135,6 +135,7 @@ export const th: Translation<typeof en> = {
   "favorites.noneText": "เก็บคนที่คุณคุยด้วยบ่อยที่สุดไว้ใกล้แค่แตะเดียว",
   "requests.emptyText": "ข้อความจากคนที่คุณไม่รู้จักจะรออยู่ที่นี่จนกว่าคุณจะยอมรับ",
   "desktop.title": "Parley สำหรับเดสก์ท็อป",
+  "desktop.text": "ส่งและรับข้อความ โทร และแชร์อัปเดตได้จากคอมพิวเตอร์ของคุณ",
   "pane.title": "เลือกแชท",
   "pane.text": "เลือกจากรายการ หรือเริ่มแชทใหม่",
   "keys.ctrl": "Ctrl", // en

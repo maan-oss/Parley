@@ -139,6 +139,7 @@ export const ro: Translation<typeof en> = {
   "favorites.noneText": "Ține oamenii cu care vorbești cel mai des la o atingere distanță.",
   "requests.emptyText": "Mesajele de la persoane necunoscute așteaptă aici până le accepți.",
   "desktop.title": "Parley pentru desktop",
+  "desktop.text": "Trimite și primește mesaje, sună și distribuie actualizări direct de pe computer.",
   "pane.title": "Alege un chat",
   "pane.text": "Alege unul din listă sau începe unul nou.",
   "keys.ctrl": "Ctrl", // en

@@ -993,9 +993,10 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     width: `calc((100% - ${inset * 2}px) / ${count})`,
     insetInlineStart: inset,
     transform: `translateX(calc(${sign * at * 100}% + ${sign * slid}px))`,
-    scale: lifted ? LIFT_SCALE : 1,
-    boxShadow: lifted ? LIFT_SHADOW : undefined,
-    transition: reduce ? "none" : grab?.moved ? `scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 200ms ease-out` : `transform ${THUMB.duration}ms ${THUMB.easing}, scale ${LIFT.duration}ms ${LIFT.easing}, box-shadow 220ms ease-out`,
+    // A held thumb deepens its shadow but keeps its size, and the shadow stays tight: grown, or with a wide shadow, it ran over
+    // the track's edge.
+    boxShadow: lifted ? "0 2px 5px -2px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.12) inset" : undefined,
+    transition: reduce ? "none" : grab?.moved ? "box-shadow 200ms ease-out" : `transform ${THUMB.duration}ms ${THUMB.easing}, box-shadow 220ms ease-out`,
   };
   return { ref, handlers, thumbStyle, lit: (i: number) => (grab?.moved ? i === over : i === at) };
 }
@@ -1397,8 +1398,10 @@ function SheetPanel({
       bodyH.jump(h);
       if (body.current) body.current.style.height = `${h}px`;
     };
-    const measure = () => {
-      const h = el.offsetHeight;
+    // The exact height, fractions and all: a whole-pixel height (offsetHeight) rounds a different way from one frame to the
+    // next while a row inside eases open, and everything under that row shook by a pixel.
+    const measure = (exact?: number) => {
+      const h = exact ?? el.offsetHeight;
       if (first || still) {
         first = false;
         target = h;
@@ -1433,8 +1436,8 @@ function SheetPanel({
         });
       } else follow(h);
     };
-    measure();
-    const ro = new ResizeObserver(measure);
+    // The observer's first call, straight after layout and before the first paint, gives the first height, fractions and all.
+    const ro = new ResizeObserver((entries) => measure(entries[0]?.borderBoxSize?.[0]?.blockSize));
     ro.observe(el);
     return () => {
       ro.disconnect();

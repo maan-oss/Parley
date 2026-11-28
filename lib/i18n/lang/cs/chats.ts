@@ -142,6 +142,7 @@ export const cs: Translation<typeof en> = {
   "favorites.noneText": "Mějte lidi, se kterými mluvíte nejvíc, na jedno klepnutí.",
   "requests.emptyText": "Zprávy od lidí, které neznáte, tu čekají, dokud je nepřijmete.",
   "desktop.title": "Parley pro počítač",
+  "desktop.text": "Posílejte a přijímejte zprávy, volejte a sdílejte aktualizace přímo z počítače.",
   "pane.title": "Vyberte chat",
   "pane.text": "Vyberte ze seznamu, nebo začněte nový.",
   "keys.ctrl": "Ctrl", // en

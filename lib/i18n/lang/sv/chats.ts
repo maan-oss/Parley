@@ -135,6 +135,7 @@ export const sv: Translation<typeof en> = {
   "favorites.noneText": "Ha dem du pratar mest med ett tryck bort.",
   "requests.emptyText": "Meddelanden från folk du inte känner väntar här tills du godkänner dem.",
   "desktop.title": "Parley för datorn",
+  "desktop.text": "Skicka och ta emot meddelanden, ring och dela uppdateringar direkt från datorn.",
   "pane.title": "Välj en chatt",
   "pane.text": "Välj en i listan eller starta en ny.",
   "keys.ctrl": "Ctrl", // en

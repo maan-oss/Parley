@@ -135,6 +135,7 @@ export const es: Translation<typeof en> = {
   "favorites.noneText": "Ten a un toque a las personas con las que más hablas.",
   "requests.emptyText": "Los mensajes de personas que no conoces esperan aquí hasta que los aceptes.",
   "desktop.title": "Parley para escritorio",
+  "desktop.text": "Envía y recibe mensajes, haz llamadas y comparte actualizaciones desde tu ordenador.",
   "pane.title": "Elige un chat",
   "pane.text": "Elige uno de la lista o empieza uno nuevo.",
   "keys.ctrl": "Ctrl", // en

@@ -225,19 +225,19 @@ function PeopleView() {
     <Empty
       tight
       icon={UserRoundPlus}
-      art={split ? "desk-people" : "people"}
+      art="people"
       title={t("meet.people.setupTitle")}
       text={t("meet.people.intro")}
       action={<Button onClick={() => setSetupOpen(true)}>{t("meet.people.setupButton")}</Button>}
     />
   ) : pickingInterest ? (
-    <Empty tight icon={Heart} art={split ? "desk-people" : "people"} title={t("meet.people.interestPick")} />
+    <Empty tight icon={Heart} art="people" title={t("meet.people.interestPick")} />
   ) : suggestFailed ? (
     <Empty tight icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
   ) : cards === null ? (
     <Loading label={t("meet.people.loading")} className="py-16" />
   ) : cards.length === 0 ? (
-    <Empty tight icon={UserRoundPlus} art={split ? "desk-people" : "people"} title={t("meet.people.emptyTitle")} action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>} />
+    <Empty tight icon={UserRoundPlus} art="people" title={t("meet.people.emptyTitle")} action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>} />
   ) : null;
   const forYouCards: ReactNode =
     hasProfile && !pickingInterest && !suggestFailed && cards && cards.length > 0 ? (
@@ -268,7 +268,7 @@ function PeopleView() {
   ) : !listed ? (
     <Loading label={t("meet.people.loading")} className="py-16" />
   ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
-    <Empty tight icon={Clock} art={split ? "desk-people" : "requests"} title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
+    <Empty tight icon={Clock} art="requests" title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
   ) : null;
   const requestsCards: ReactNode =
     listed && (listed.incoming.length > 0 || listed.outgoing.length > 0) ? (
@@ -374,7 +374,8 @@ function PeopleView() {
         </div>
         <AnimatePresence initial={false}>
           {filter === "interests" && (
-            <motion.div key="interests" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+            // Clipped only while it opens and closes: left clipped, the row's negative margin cut the chosen chip's glow in half.
+            <motion.div key="interests" initial={{ height: 0, opacity: 0, overflow: "hidden" }} animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }} exit={{ height: 0, opacity: 0, overflow: "hidden" }} transition={spring}>
               <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto px-4 pt-3 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
                 {INTEREST_ORDER.map((k) => (
                   <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
@@ -413,6 +414,7 @@ function PeopleView() {
             <ScrollPage>
               {segmented}
               {filtersNode}
+              <div className="relative mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
             </ScrollPage>
           </div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
@@ -420,11 +422,8 @@ function PeopleView() {
               <ScrollPage>
                 <div className="relative px-6 pt-6 pb-8">{fade(`cards|${shownKey}`, cardsNode)}</div>
               </ScrollPage>
-            ) : status ? (
-              // The set-up picture, a loading line, or an empty or failed list: in the space beside the list, where cards go.
-              <div className="relative flex min-h-0 flex-1 flex-col justify-center pb-[6vh]">{fade(`side|${shownKey}`, status)}</div>
             ) : (
-              <PaneRest art="desk-people" icon={UserRoundPlus} title={t("meet.people.title")} />
+              <PaneRest />
             )}
           </div>
         </div>

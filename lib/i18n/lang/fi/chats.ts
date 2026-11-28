@@ -135,6 +135,7 @@ export const fi: Translation<typeof en> = {
   "favorites.noneText": "Pidä tärkeimmät ihmiset yhden napautuksen päässä.",
   "requests.emptyText": "Tuntemattomien viestit odottavat täällä, kunnes hyväksyt ne.",
   "desktop.title": "Parley työpöydälle",
+  "desktop.text": "Lähetä ja vastaanota viestejä, soita puheluita ja jaa päivityksiä suoraan tietokoneelta.",
   "pane.title": "Valitse keskustelu",
   "pane.text": "Valitse luettelosta tai aloita uusi.",
   "keys.ctrl": "Ctrl", // en

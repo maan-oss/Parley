@@ -135,6 +135,7 @@ export const hi: Translation<typeof en> = {
   "favorites.noneText": "जिनसे सबसे ज़्यादा बात करते हैं, उन्हें बस एक टैप की दूरी पर रखें।",
   "requests.emptyText": "अनजान लोगों के मैसेज तब तक यहाँ रहते हैं जब तक आप उन्हें स्वीकार न करें।",
   "desktop.title": "डेस्कटॉप के लिए Parley",
+  "desktop.text": "अपने कंप्यूटर से ही मैसेज भेजें और पाएं, कॉल करें और अपडेट शेयर करें।",
   "pane.title": "कोई चैट चुनें",
   "pane.text": "सूची से एक चुनें, या नई शुरू करें।",
   "keys.ctrl": "Ctrl", // en

@@ -327,8 +327,7 @@ export function CallsScreen() {
           })}
           </AnimatePresence>
         </ul>
-        {/* On a computer the empty screen is drawn beside the list, where a call's details go. */}
-        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} className="split:hidden" />}
+        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />}
       </ScrollPage>
     </>
   );
@@ -360,10 +359,8 @@ export function CallsScreen() {
                   </>
                 ) : pad ? (
                   <CallPad onDial={(id, media) => void dial(id, media)} onClose={() => setPad(false)} />
-                ) : calls.length === 0 ? (
-                  <PaneRest art="desk-calls" icon={tab === "missed" ? PhoneMissed : PhoneIncoming} title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />
                 ) : (
-                  <PaneRest art="desk-calls" icon={Phone} title={t("calls.pane.title")} text={t("calls.pane.text")} />
+                  <PaneRest />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -494,8 +491,8 @@ function FavoritesPicker({ open, onClose }: { open: boolean; onClose: () => void
 }
 
 // An empty list here is the app's one empty design (Empty, ui.tsx).
-function QuietEmpty({ icon, title, text, art, className }: { icon: LucideIcon; title: string; text?: string; art?: EmptyArtVariant; className?: string }) {
-  return <Empty icon={icon} title={title} text={text} art={art} className={className} />;
+function QuietEmpty({ icon, title, text, art }: { icon: LucideIcon; title: string; text?: string; art?: EmptyArtVariant }) {
+  return <Empty icon={icon} title={title} text={text} art={art} />;
 }
 
 

@@ -25,26 +25,43 @@ const noopSubscribe = () => () => {};
 
 // Whether two-step is on and how many passkeys there are, asked of the server once a screen that shows them opens.
 // `refresh` asks again after a sheet changed one.
+// What the server last said, so a page opened again draws its rows at once, as they were, while it asks again.
+// Kept for the account it was for: another account on this device starts blank.
+let lastSecurity: { who: string; twoStep: boolean | null; passkeys: PasskeyInfo[] | null } = { who: "", twoStep: null, passkeys: null };
+
 export function useSecurityStatus() {
-  const [twoStep, setTwoStep] = useState<boolean | null>(null);
-  const [passkeys, setPasskeys] = useState<PasskeyInfo[] | null>(null);
+  const who = useApp().state.me.id;
+  const [twoStep, setTwoStepState] = useState<boolean | null>(() => (lastSecurity.who === who ? lastSecurity.twoStep : null));
+  const [passkeys, setPasskeysState] = useState<PasskeyInfo[] | null>(() => (lastSecurity.who === who ? lastSecurity.passkeys : null));
   const [tick, setTick] = useState(0);
   useEffect(() => {
     let alive = true;
-    void securityStatus().then((r) => {
+    // Both answers land together, so the rows that wait on them fill in at once rather than one after the other.
+    void Promise.all([securityStatus().catch(() => null), passkeysList().catch(() => null)]).then(([a, b]) => {
       if (!alive) return;
-      setTwoStep(r.twoStep);
-      rememberAccountRows({ twoStep: r.twoStep });
-    });
-    void passkeysList().then((r) => {
-      if (!alive) return;
-      setPasskeys(r.passkeys);
-      rememberAccountRows({ passkeys: r.passkeys.length });
+      if (a) {
+        setTwoStepState(a.twoStep);
+        lastSecurity = { ...(lastSecurity.who === who ? lastSecurity : { who, passkeys: null }), twoStep: a.twoStep };
+        rememberAccountRows({ twoStep: a.twoStep });
+      }
+      if (b) {
+        setPasskeysState(b.passkeys);
+        lastSecurity = { ...(lastSecurity.who === who ? lastSecurity : { who, twoStep: null }), passkeys: b.passkeys };
+        rememberAccountRows({ passkeys: b.passkeys.length });
+      }
     });
     return () => {
       alive = false;
     };
-  }, [tick]);
+  }, [tick, who]);
+  const setTwoStep = (v: boolean | null) => {
+    lastSecurity = { ...(lastSecurity.who === who ? lastSecurity : { who, passkeys: null }), twoStep: v };
+    setTwoStepState(v);
+  };
+  const setPasskeys = (v: PasskeyInfo[] | null) => {
+    lastSecurity = { ...(lastSecurity.who === who ? lastSecurity : { who, twoStep: null }), passkeys: v };
+    setPasskeysState(v);
+  };
   return { twoStep, setTwoStep, passkeys, setPasskeys, refresh: () => setTick((n) => n + 1) };
 }
 

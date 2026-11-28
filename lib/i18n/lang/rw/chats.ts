@@ -135,6 +135,7 @@ export const rw: Translation<typeof en> = {
   "favorites.noneText": "Gumana abo uvugana na bo cyane ku gukanda rimwe.",
   "requests.emptyText": "Ubutumwa buvuye ku bantu utazi butegereza hano kugeza ubwemeye.",
   "desktop.title": "Parley ya mudasobwa",
+  "desktop.text": "Ohereza kandi wakire ubutumwa, hamagara kandi usangize amakuru mashya uhereye kuri mudasobwa yawe.",
   "pane.title": "Hitamo ikiganiro",
   "pane.text": "Hitamo kimwe ku rutonde, cyangwa utangize gishya.",
   "keys.ctrl": "Ctrl", // en

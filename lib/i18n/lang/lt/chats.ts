@@ -139,6 +139,7 @@ export const lt: Translation<typeof en> = {
   "favorites.noneText": "Laikykite žmones, su kuriais kalbatės dažniausiai, per vieną palietimą.",
   "requests.emptyText": "Nepažįstamųjų žinutės laukia čia, kol jas priimsite.",
   "desktop.title": "Parley kompiuteriui",
+  "desktop.text": "Siųskite ir gaukite žinutes, skambinkite ir dalinkitės naujienomis tiesiai iš kompiuterio.",
   "pane.title": "Pasirinkite pokalbį",
   "pane.text": "Pasirinkite iš sąrašo arba pradėkite naują.",
   "keys.ctrl": "Ctrl", // en

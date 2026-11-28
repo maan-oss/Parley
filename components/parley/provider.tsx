@@ -635,7 +635,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // The channels list too, for the same reason (channel-list.tsx); the server leaves it out for an account with channels off.
   useEffect(() => (meId ? whenIdle(() => import("./channel-list").then((m) => m.warmChannels()).catch(() => undefined), 4000) : undefined), [meId]);
   // The empty screens' pictures too, so a tab opened for the first time draws its picture with its words (empty-art.tsx).
-  useEffect(() => (meId ? whenIdle(() => import("./empty-art").then((m) => m.warmEmptyArt()).catch(() => undefined), 3000) : undefined), [meId]);
+  useEffect(() => (meId ? whenIdle(() => import("./empty-art").then((m) => m.warmEmptyArt()).catch(() => undefined), 600) : undefined), [meId]);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
   const lessDataCalls = state.settings.lessDataCalls;
   const protectCallIp = state.settings.protectCallIp === true;

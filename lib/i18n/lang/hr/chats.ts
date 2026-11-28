@@ -142,6 +142,7 @@ export const hr: Translation<typeof en> = {
   "favorites.noneText": "Drži ljude s kojima najviše razgovaraš na jedan dodir.",
   "requests.emptyText": "Poruke od ljudi koje ne poznaješ čekaju ovdje dok ih ne prihvatiš.",
   "desktop.title": "Parley za računalo",
+  "desktop.text": "Šaljite i primajte poruke, upućujte pozive i dijelite ažuriranja izravno s računala.",
   "pane.title": "Odaberite razgovor",
   "pane.text": "Odaberite jedan s popisa ili započnite novi.",
   "keys.ctrl": "Ctrl", // en

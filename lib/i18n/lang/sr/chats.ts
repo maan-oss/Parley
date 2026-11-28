@@ -138,6 +138,7 @@ export const sr: Translation<typeof en> = {
   "favorites.noneText": "Drži ljude s kojima najviše pričaš na jedan dodir.",
   "requests.emptyText": "Poruke od nepoznatih čekaju ovde dok ih ne prihvatiš.",
   "desktop.title": "Parley za računar",
+  "desktop.text": "Шаљите и примајте поруке, позивајте и делите ажурирања директно са рачунара.",
   "pane.title": "Изаберите ћаскање",
   "pane.text": "Изаберите једно са листе или започните ново.",
   "keys.ctrl": "Ctrl", // en

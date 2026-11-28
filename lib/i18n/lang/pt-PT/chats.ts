@@ -135,6 +135,7 @@ export const ptPT: Translation<typeof en> = {
   "favorites.noneText": "Tenha as pessoas com quem mais fala à distância de um toque.",
   "requests.emptyText": "As mensagens de pessoas que não conhece esperam aqui até as aceitar.",
   "desktop.title": "Parley para computador",
+  "desktop.text": "Envie e receba mensagens, faça chamadas e partilhe atualizações diretamente no computador.",
   "pane.title": "Escolha uma conversa",
   "pane.text": "Escolha uma da lista ou inicie uma nova.",
   "keys.ctrl": "Ctrl", // en

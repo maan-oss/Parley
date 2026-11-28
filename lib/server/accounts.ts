@@ -8,7 +8,7 @@ import { randomToken, sha256 } from "./security";
 import { dropSessions, isAttentive } from "./bus";
 import { businessCards } from "./business";
 import type { SealedProfile, User, Visibility } from "../types";
-import { sessionEnded, type SessionKind } from "../session-policy";
+import { isIndianMobile, sessionEnded, type SessionKind } from "../session-policy";
 
 // The viewer's copy of each of these people's profile keys (lib/server/profile-keys.ts), for the current key only. Read here
 // rather than there, so this module needn't load that one's.
@@ -214,6 +214,11 @@ export function deviceLabel(userAgent: string): string {
 // app's session is tied to, when the app reported one. `ip` is the address the sign-in came from (clientAddress), kept while the
 // device stays linked.
 export async function createSession(userId: string, device: string, kind: SessionKind = "web", sim: string | null = null, ip: string | null = null): Promise<string> {
+  // Only a browser of an account tied to an Indian number keeps the six-hour rule; any other browser stays signed in as the app.
+  if (kind === "web") {
+    const u = await one<{ id: string; phone: string | null; phone_cipher: string | null }>("SELECT id, phone, phone_cipher FROM users WHERE id = ?", [userId]);
+    if (!u || !isIndianMobile(phoneOf(u))) kind = "browser";
+  }
   const token = randomToken();
   const now = Date.now();
   const id = randomToken().slice(0, 22);

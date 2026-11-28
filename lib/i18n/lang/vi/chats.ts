@@ -135,6 +135,7 @@ export const vi: Translation<typeof en> = {
   "favorites.noneText": "Giữ những người bạn hay trò chuyện nhất chỉ cách một lần chạm.",
   "requests.emptyText": "Tin nhắn từ người lạ sẽ chờ ở đây cho đến khi bạn chấp nhận.",
   "desktop.title": "Parley cho máy tính",
+  "desktop.text": "Gửi và nhận tin nhắn, gọi điện và chia sẻ cập nhật ngay trên máy tính của bạn.",
   "pane.title": "Chọn một cuộc trò chuyện",
   "pane.text": "Chọn một cuộc trong danh sách, hoặc bắt đầu cuộc mới.",
   "keys.ctrl": "Ctrl", // en
