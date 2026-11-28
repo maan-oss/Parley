@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, animate, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, animate, useIsPresent, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
@@ -50,7 +50,7 @@ const SLOP = 7;
 // How long a finger rests on a motion photo before its clip plays, as a Live Photo's press does.
 const HOLD_MS = 280;
 // How far down a photo is pulled before letting go closes it.
-const DISMISS_AT = 110;
+const DISMISS_AT = 84;
 
 type Size = { w: number; h: number };
 type Box = { width: number; height: number };
@@ -65,7 +65,9 @@ const FLY_SIZE = { type: "spring", visualDuration: 0.42, bounce: 0 } as const;
 // Opening, the photo grows a hair past full size and settles back, as a thing set down does.
 const FLY_GROW = { type: "spring", visualDuration: 0.44, bounce: 0.1 } as const;
 // Going back, a flick carries into the flight, but only so far: a hard throw would sail well past the tile.
-const FLY_BACK = { type: "spring", visualDuration: 0.42, bounce: 0.08 } as const;
+const FLY_BACK = { type: "spring", visualDuration: 0.32, bounce: 0.06 } as const;
+// Its size and crop on the way back, as quick as its place.
+const FLY_HOME = { type: "spring", visualDuration: 0.32, bounce: 0 } as const;
 const carry = (v: number) => Math.max(-1800, Math.min(1800, v * 0.7));
 // The viewer's own rounding of a photo at rest.
 const REST_RADIUS = 6;
@@ -507,7 +509,7 @@ function useGestures({ zoom, mediaRef, stageRef, swipe, dismiss, onTap, onHold }
       return;
     }
     if (s.kind === "dismiss" && dismiss) {
-      if (dy > DISMISS_AT || s.vy > 0.6) dismiss.close({ x: s.vx * 1000, y: s.vy * 1000 });
+      if (dy > DISMISS_AT || s.vy > 0.4) dismiss.close({ x: s.vx * 1000, y: s.vy * 1000 });
       else animate(dismiss.y, 0, spring);
       return;
     }
@@ -977,8 +979,11 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       void animate(dim, 0, { duration: 0.26, ease: "easeOut" });
       void animate(intro, 0, { duration: 0.18, ease: "easeOut" });
       animate(fk, fk.get() * 0.88, { duration: 0.28, ease: [0.32, 0.72, 0, 1] });
-      img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-out", fill: "forwards" });
-      window.setTimeout(onClose, 250);
+      img.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" });
+      const mine = ++trip.current;
+      window.setTimeout(() => {
+        if (trip.current === mine) onClose();
+      }, 210);
       return;
     }
     const to = tile.getBoundingClientRect();
@@ -988,19 +993,20 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     const k = Math.max(to.width / box.width, to.height / box.height);
     cover(tile);
     setFlying(true);
-    void animate(dim, 0, { duration: 0.24, ease: "easeOut" });
+    const mine = ++trip.current;
+    void animate(dim, 0, { duration: 0.2, ease: "easeOut" });
     const runs = [
       animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around }),
       animate(fy, fy.get() + (to.top + to.height / 2 - (now.top + now.height / 2)) / around, { ...FLY_BACK, velocity: carry(fling.y) / around }),
-      animate(fk, k / around, FLY_SIZE),
-      animate(cx, (box.width - to.width / k) / 2, FLY_SIZE),
-      animate(cy, (box.height - to.height / k) / 2, FLY_SIZE),
-      animate(cr, radiusOf(tile, to) / k, FLY_SIZE),
+      animate(fk, k / around, FLY_HOME),
+      animate(cx, (box.width - to.width / k) / 2, FLY_HOME),
+      animate(cy, (box.height - to.height / k) / 2, FLY_HOME),
+      animate(cr, radiusOf(tile, to) / k, FLY_HOME),
       // Each corner from where the photo's are now to the tile's own.
       ...cornersOf(tile, to).map((v, i) => {
         const corner = [ctl, ctr, cbr, cbl][i];
         corner.set(cr.get());
-        return animate(corner, v / k, FLY_SIZE);
+        return animate(corner, v / k, FLY_HOME);
       }),
     ];
     // Landed: the tile shows again under the photo, exactly where and as big as the photo now is, and the viewer goes. It
@@ -1008,14 +1014,41 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     // left the photo to snap from wherever it had got to into the tile's shape.
     let landed = false;
     const land = () => {
-      if (landed) return;
+      if (landed || trip.current !== mine) return;
       landed = true;
       uncover();
       onClose();
     };
     void Promise.all(runs.map((r) => r.finished)).then(land, land);
-    window.setTimeout(land, 1200);
+    window.setTimeout(land, 900);
   };
+  // Opened again while it was flying home (the same photo tapped as it landed): the same viewer is handed back, so it comes
+  // back up from wherever it got to, rather than staying where it landed, over the chat, taking no touches, for good.
+  const trip = useRef(0);
+  const present = useIsPresent();
+  const reopen = useEffectEvent(() => {
+    if (!flying) return;
+    trip.current++;
+    setFlying(false);
+    const tile = tileOf(item.key);
+    if (tile) cover(tile);
+    for (const a of mediaRef.current?.getAnimations() ?? []) a.cancel();
+    dragY.set(0);
+    animate(fx, 0, FLY_MOVE);
+    animate(fy, 0, FLY_MOVE);
+    animate(fk, 1, FLY_GROW);
+    animate(cx, 0, FLY_SIZE);
+    animate(cy, 0, FLY_SIZE);
+    animate(cr, REST_RADIUS, FLY_SIZE);
+    for (const c of [ctl, ctr, cbr, cbl]) c.set(-1);
+    animate(dim, 1, { duration: 0.24, ease: "easeOut" });
+    animate(intro, 1, { duration: 0.24, ease: "easeOut" });
+  });
+  useEffect(() => {
+    if (!present) return;
+    const id = window.setTimeout(reopen, 0);
+    return () => window.clearTimeout(id);
+  }, [present]);
   const close = () => fly({ x: 0, y: 0 });
 
   // Escape closes the viewer (and only the viewer, when it was opened over a sheet). Tab stays inside it.

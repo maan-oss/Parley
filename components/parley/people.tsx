@@ -12,9 +12,9 @@ import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Avatar, Button, EASE, Empty, Loading, PageTitle, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useIsSplit, useNow } from "./ui";
+import { AutoHeight, Avatar, Button, EASE, Empty, Loading, PageTitle, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useIsSplit, useNow } from "./ui";
 import { PaneRest } from "./pane-rest";
-import { Chip, INTEREST_ORDER, interestEmoji, interestLabel, joinNames } from "./meet-editors";
+import { Chip, INTEREST_GROUPS, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
 import { FamilyOff, firstName as firstNameOf, useSupervision } from "./family-parts";
@@ -371,10 +371,13 @@ function PeopleView() {
   const filtersNode = (
     <AnimatePresence initial={false}>
       {forYou && hasProfile && (
-      // The chips fold away with Requests and unfold with For you, rather than the page under them jumping.
-      <motion.div key="filters" initial={{ height: 0, opacity: 0, overflow: "hidden" }} animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }} exit={{ height: 0, opacity: 0, overflow: "hidden" }} transition={spring}>
+      // The chips fold away with Requests and unfold with For you, rather than the page under them jumping. Each row's room for
+      // its chips' glow (the padding under them) is inside the folding box, and the margin that takes that room back folds
+      // with it, so the box can clip what it holds the whole way without ever cutting the chosen chip's glow, and nothing
+      // changes when it comes to rest.
+      <motion.div key="filters" className="overflow-hidden" initial={{ height: 0, opacity: 0, marginBottom: 0 }} animate={{ height: "auto", opacity: 1, marginBottom: -20 }} exit={{ height: 0, opacity: 0, marginBottom: 0 }} transition={spring}>
       <div className="pt-4">
-        <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto px-4 pt-2 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
+        <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="flex cursor-grab gap-2 overflow-x-auto px-4 pt-2 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
           {filters.map((f) => (
             <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
               {f.label}
@@ -383,18 +386,8 @@ function PeopleView() {
         </div>
         <AnimatePresence initial={false}>
           {filter === "interests" && (
-            // Clipped only while it opens and closes: left clipped, the row's negative margin cut the chosen chip's glow in half.
-            <motion.div key="interests" initial={{ height: 0, opacity: 0, overflow: "hidden" }} animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }} exit={{ height: 0, opacity: 0, overflow: "hidden" }} transition={spring}>
-              <div {...interestScroll} role="group" aria-label={t("meet.people.interestPick")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto px-4 pt-3 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
-                {INTEREST_ORDER.map((k) => (
-                  <Chip key={k} selected={interest === k} onClick={() => setInterest(interest === k ? null : (k as Interest))} className="ps-3">
-                    <span aria-hidden className="text-[15px] leading-none">
-                      {interestEmoji(k)}
-                    </span>
-                    {interestLabel(t, k)}
-                  </Chip>
-                ))}
-              </div>
+            <motion.div key="interests" className="overflow-hidden" initial={{ height: 0, opacity: 0, marginTop: 0 }} animate={{ height: "auto", opacity: 1, marginTop: -20 }} exit={{ height: 0, opacity: 0, marginTop: 0 }} transition={spring}>
+              <InterestRows scroll={interestScroll} label={t("meet.people.interestPick")} picked={interest} onPick={(k) => setInterest(interest === k ? null : k)} t={t} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -404,10 +397,10 @@ function PeopleView() {
     </AnimatePresence>
   );
 
-  // One screen of the page giving way to the next crossfades, the new one rising a touch as the old one goes, together.
+  // One screen of the page giving way to the next crossfades in place, the old and the new together: nothing slides away.
   const fade = (key: string, child: ReactNode) => (
     <AnimatePresence initial={false} mode="popLayout">
-      <motion.div key={key} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0 }} transition={fadeFast}>
+      <motion.div key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
         {child}
       </motion.div>
     </AnimatePresence>
@@ -680,3 +673,52 @@ function BlockSheet({ open, card, onClose, onDone }: { open: boolean; card: Pers
 
 // Before Meet people is set up: what it will look like, three cards of the kind it suggests, each with the one reason it
 // gives (nearby, a language, an interest), fanned out over the words that say what it is and the one way to start.
+
+// The interest to find people by, one theme at a time: the six themes along a short row, and the chosen theme's interests
+// under it, wrapped onto a few lines, so any interest is two taps away instead of at the end of a row of sixty. It opens on
+// the theme of the interest already picked. Switching theme crossfades the chips in place and the block eases to its new
+// height. The room under the chips is for the chosen one's glow (the box holding this clips, and takes the room back).
+function InterestRows({ scroll, label, picked, onPick, t }: { scroll: ReturnType<typeof useDragScroll<HTMLDivElement>>; label: string; picked: Interest | null; onPick: (k: Interest) => void; t: Translate }) {
+  const [theme, setTheme] = useState(() => Math.max(0, INTEREST_GROUPS.findIndex((g) => picked !== null && g.items.includes(picked))));
+  const group = INTEREST_GROUPS[theme] ?? INTEREST_GROUPS[0];
+  return (
+    <div role="group" aria-label={label} className="pt-3">
+      <div {...scroll} role="tablist" aria-label={label} className="flex cursor-grab gap-1 overflow-x-auto px-3 select-none active:cursor-grabbing [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+        {INTEREST_GROUPS.map((g, i) => {
+          const on = i === theme;
+          const has = picked !== null && g.items.includes(picked);
+          return (
+            <button
+              key={g.label}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setTheme(i)}
+              className={cn(
+                "relative h-8 shrink-0 rounded-full px-3 text-[13.5px] font-semibold transition-[color,background-color,scale] duration-base active:scale-[0.95]",
+                on ? "bg-foreground/[0.08] text-foreground" : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {t(g.label)}
+              {has && !on && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-full bg-foreground/70" />}
+            </button>
+          );
+        })}
+      </div>
+      <AutoHeight>
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.div key={group.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex flex-wrap gap-2 px-4 pt-2.5 pb-7 md:px-6">
+            {group.items.map((k) => (
+              <Chip key={k} selected={picked === k} onClick={() => onPick(k as Interest)} className="ps-3">
+                <span aria-hidden className="text-[15px] leading-none">
+                  {interestEmoji(k)}
+                </span>
+                {interestLabel(t, k)}
+              </Chip>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </AutoHeight>
+    </div>
+  );
+}

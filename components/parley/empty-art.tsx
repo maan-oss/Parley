@@ -108,11 +108,13 @@ const seen = new Set<string>();
 export function artSeen(variant: EmptyArtVariant): boolean {
   return seen.has(PICTURES[variant]);
 }
-export function EmptyArt({ variant, className, onReady }: { variant: EmptyArtVariant; className?: string; onReady?: () => void }) {
+// `quiet`: the screen around it fades in as one, picture and words together, once the picture is ready (Empty), so the
+// picture doesn't come into focus on its own after the words and the button are already there.
+export function EmptyArt({ variant, className, onReady, quiet = false }: { variant: EmptyArtVariant; className?: string; onReady?: () => void; quiet?: boolean }) {
   const [broken, setBroken] = useState(false);
   const [known] = useState(() => seen.has(PICTURES[variant]));
   const [loaded, setLoaded] = useState(known);
-  const still = (useReducedMotionConfig() ?? false) || known;
+  const still = (useReducedMotionConfig() ?? false) || known || quiet;
   // A picture already in the cache can finish before React listens for its load, so it is checked when it mounts too.
   const ready = useCallback(
     (img: HTMLImageElement | null) => {
@@ -146,10 +148,16 @@ export function EmptyArt({ variant, className, onReady }: { variant: EmptyArtVar
           // The screen's words wait for it (Empty), so it is fetched ahead of anything else on the page.
           fetchPriority="high"
           draggable={false}
-          onLoad={() => {
-            seen.add(PICTURES[variant]);
-            setLoaded(true);
-            onReady?.();
+          // Told ready once it is decoded too, so it is drawn in the same frame as the words that waited for it.
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            const done = () => {
+              seen.add(PICTURES[variant]);
+              setLoaded(true);
+              onReady?.();
+            };
+            if (typeof img.decode === "function") img.decode().then(done, done);
+            else done();
           }}
           onError={() => {
             setBroken(true);

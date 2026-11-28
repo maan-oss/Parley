@@ -304,13 +304,12 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
   // A screen opened from another slides in on the smooth spring (no bounce), the screen before it a shorter way back, solid
   // all but the first moment, so its words never seem to arrive after it. A tab, or an area on a computer's rail, is there at
   // once, whole, as a tab is on an iPhone: nothing on it fades or rises in.
-  // Between tabs the new one comes in from the side it sits on in the bar, a short way, as one piece: the whole screen moves
-  // together and is mostly solid from its first frame, so nothing on it seems to arrive after the rest.
+  // Between tabs the new one is there in place, as on an iPhone: it doesn't slide in from a side (a screen sliding off one
+  // way and the next in the other read as the page running away from the finger). It only comes up from a light fade, short
+  // enough that a quick run of taps along the bar never leaves a screen half drawn.
   if (move === "tab-forward" || move === "tab-back") {
-    const s = (rtl ? -1 : 1) * (move === "tab-forward" ? 1 : -1);
-    const slide = springCss(0.3, 0);
-    el.animate([{ transform: `translate3d(${s * 26}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
-    el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 160, easing: EASE_CSS });
+    el.getAnimations().forEach((a) => a.cancel());
+    el.animate([{ opacity: 0.5 }, { opacity: 1 }], { duration: 150, easing: EASE_CSS });
     return;
   }
   if (move === "fade") {
@@ -711,14 +710,14 @@ const RAIL_LABEL = "relative max-w-[60px] shrink-0 text-[10.5px] leading-[1.25] 
 
 const PILL = springCss(0.3, 0.1);
 const TAB_POP = springCss(0.32, 0.3);
-const LENS = springCss(0.32, 0.12);
+const LENS = springCss(0.32, 0);
 // Under a finger the lens grows out past the bar into a drop of clear glass, as iOS 26's tab bar does: wider, taller than the
 // bar itself, magnifying the tab under it, and it stretches as it is pulled along. Let go, it shrinks back into the bar on a
 // spring with a little bounce and is the plain pill behind the open tab again.
-const LENS_SWELL = springCss(0.3, 0.26);
+const LENS_SWELL = springCss(0.3, 0);
 // Let go, everything about it lands on this one spring together: the shrink, the stretch easing off, the slide to its tab
 // and what is seen through it, so it reads as one drop settling into place rather than parts arriving one after another.
-const LENS_SETTLE = springCss(0.46, 0.16);
+const LENS_SETTLE = springCss(0.42, 0);
 const SWOLLEN = "1.2 1.36";
 // What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
 // this much.
@@ -924,7 +923,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const sign = useRef(lastSign);
   const lens = useMotionValue(0);
   const placed = useRef(false);
-  const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean } | null>(null);
+  const gesture = useRef<{ id: number; x: number; y: number; at: number; on: boolean; tab: number; t: number; touch: boolean } | null>(null);
+  // A tap opened its tab on the finger's lift (settle): the click after it is not opened again.
+  const tapped$ = useRef(false);
   // There is one lens, ever. A finger on another tab takes the lens there (from wherever it is, mid-glide or not), rather than a
   // second pill growing under it; a finger that lets go without opening that tab sends it back. The open tab, in a ref for the
   // timers that check after a press.
@@ -1084,8 +1085,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const j = jelly.current;
     // With no new move for a moment, the speed dies away.
     if (frameAt - j.t > 34) j.v *= 0.82;
-    // Moving, it stretches the way it goes; pressed against an end, it squashes flat against it.
-    stretch(j.over > 0 ? 1 - Math.min(0.08, j.over / 320) : 1 + Math.min(0.16, Math.abs(j.v) * 0.045));
+    // Moving, it stretches the way it goes; resting against an end, it is its own shape.
+    stretch(j.over > 0 ? 1 : 1 + Math.min(0.14, Math.abs(j.v) * 0.04));
     j.frame = requestAnimationFrame(jellyLoop);
   };
   const jellyEnd = () => {
@@ -1107,7 +1108,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const to = sign.current * at * cell;
     if (still) lens.set(to);
     else glideLens(to);
-    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: to, on: false };
+    gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: to, on: false, tab: at, t: e.timeStamp, touch: e.pointerType !== "mouse" };
+    tapped$.current = false;
     // The finger's lift is heard on the window, not the bar: a hold on Settings opens the accounts over the bar, and the lift
     // then lands on that, which left the lens swollen where the finger had been.
     const id = e.pointerId;
@@ -1145,12 +1147,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const last = (tabs.length - 1) * cell;
     const lo = sign.current > 0 ? 0 : -last;
     const hi = sign.current > 0 ? last : 0;
-    // It goes no further than the end tabs: pulled past one it gives a few pixels at most, harder the further it is pulled, and
-    // presses flat against the end instead (jellyLoop), springing back as it is let go.
-    let v = g.at + dx;
-    j.over = v < lo ? lo - v : v > hi ? v - hi : 0;
-    if (v < lo) v = lo - 6 * (1 - 1 / ((lo - v) / 40 + 1));
-    else if (v > hi) v = hi + 6 * (1 - 1 / ((v - hi) / 40 + 1));
+    // It goes no further than the end tabs, and stays its whole size there: pulled past one, it simply rests on that tab.
+    const v = Math.min(hi, Math.max(lo, g.at + dx));
+    j.over = 0;
     lens.set(v);
   };
 
@@ -1168,8 +1167,22 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     swell(false);
     if (jelly.current.frame || g.on) jellyEnd();
     if (!g.on) {
-      // A tap opens its tab, and the lens is already there. Anything else (a hold that opened the accounts, a press the page
-      // scrolled away from) leaves the open tab where it was, and the lens goes back to it.
+      // A finger's tap opens its tab here, on the lift, rather than waiting for the browser's click: a finger that rolled a
+      // little onto the next tab made a click on neither, and the tap did nothing. A hold on Settings (the accounts) opens
+      // nothing; nor does a press the browser took back.
+      const tab = tabs[g.tab];
+      const held = tab?.href === "/settings" && performance.now() - g.t >= 400;
+      if (!cancelled && g.touch && tab && !held) {
+        tapped$.current = true;
+        window.setTimeout(() => (tapped$.current = false), 600);
+        if (pathname === tab.href) backToTop(still);
+        else {
+          setTapped(tab.href);
+          router.push(tab.href);
+        }
+        return;
+      }
+      // Anything else leaves the open tab where it was, and the lens goes back to it.
       if (cancelled) lensHome();
       else backTimer.current = window.setTimeout(lensHome, 450);
       return;
@@ -1184,8 +1197,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
 
   // A drag ends in a click on whatever is under the finger; that click is not a tap on a tab, so it is dropped.
   const onClickCapture = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (!dragged.current) return;
+    if (!dragged.current && !tapped$.current) return;
     dragged.current = false;
+    tapped$.current = false;
     e.preventDefault();
     e.stopPropagation();
   };
@@ -1337,12 +1351,53 @@ export function useWide(query: string) {
 
 // A screen's scrolling body under its header. A hairline shows under the header once it scrolls (edge-top, globals.css);
 // a page whose header scrolls with it has no edge.
+// A step-in page's header floats over the page on a phone, as an iPhone's does since iOS 26: there is no bar, what scrolls up
+// under it fades out towards the top of the screen, and once the page has scrolled the back arrow and the title each take
+// a glass capsule of their own, so they still read over the rows passing beneath (globals.css, data-float). Back at the top
+// they settle back into the page. A page with a sticky heading of its own keeps its header in a bar above it.
+// Room at the foot: on a phone, a page under the tab bar scrolls its last row clear of the bar; a page with no tab bar (a
+// settings section) only clears the screen's edge, rather than leaving a screen of empty space below its last row.
 export function ScrollPage({ children, className, edge = true }: { children: ReactNode; className?: string; edge?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const box = el?.parentElement;
+    const head = el?.previousElementSibling;
+    if (!el || !box || !(head instanceof HTMLElement) || !head.classList.contains("sub-header") || box.firstElementChild !== head || el.querySelector(".sticky")) return;
+    box.setAttribute("data-float", "");
+    const size = () => box.style.setProperty("--float-h", `${head.offsetHeight}px`);
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(head);
+    let up = false;
+    const onScroll = () => {
+      const now = el.scrollTop > 4;
+      if (now === up) return;
+      up = now;
+      box.toggleAttribute("data-scrolled", now);
+    };
+    onScroll();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", onScroll);
+      box.removeAttribute("data-float");
+      box.removeAttribute("data-scrolled");
+      box.style.removeProperty("--float-h");
+    };
+  }, []);
   return (
-    <div data-scroll-page className={cn(edge && "edge-top", "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", className)}>
+    <div ref={ref} data-scroll-page data-own-foot={/\bpb-/.test(className ?? "") || undefined} className={cn(edge && "edge-top", "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", className)}>
       {children}
     </div>
   );
+}
+
+// What a page's title in a floating header does when tapped: takes the page back to its top, as tapping an iPhone's bar does.
+export function scrollPageTop(from: Element) {
+  const page = from.closest(".sub-header")?.parentElement?.querySelector(":scope > [data-scroll-page]");
+  const calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  page?.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
 }
 
 

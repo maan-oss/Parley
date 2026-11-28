@@ -1434,6 +1434,69 @@ body {
   }
 }
 
+/* A step-in page's floating header on a phone (shell.tsx, ScrollPage): the header sits over the top of the page instead of
+   in a bar above it, and the page runs up under it, fading out towards the top of the screen. At the top of the page
+   nothing is under the header and it reads as before. Once the page has scrolled, the back arrow (and any other button in
+   the header) takes a glass circle and the title a glass capsule, easing in around them; back at the top they ease away. */
+@media not all and (width >= 48rem) {
+  [data-float] {
+    position: relative;
+  }
+  [data-float] > .sub-header {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    z-index: 20;
+    pointer-events: none;
+  }
+  [data-float] > .sub-header > * {
+    pointer-events: auto;
+  }
+  [data-float] > [data-scroll-page] {
+    padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
+    scroll-padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px));
+    mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px));
+  }
+  @supports (animation-timeline: scroll()) {
+    [data-float] > [data-scroll-page].edge-top {
+      -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px), #000 calc(100% - var(--scroll-more)), transparent);
+      mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px), #000 calc(100% - var(--scroll-more)), transparent);
+      animation: scroll-more-out linear both;
+      animation-timeline: scroll(self block);
+      animation-range: calc(100% - 28px) 100%;
+    }
+  }
+  [data-float] > .sub-header > button,
+  [data-float] > .sub-header .float-title {
+    border: 1px solid transparent;
+    transition-property: transform, background-color, border-color, box-shadow, color, -webkit-backdrop-filter, backdrop-filter;
+    transition-duration: 320ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  [data-float] > .sub-header .float-title {
+    border-radius: 9999px;
+  }
+  [data-float][data-scrolled] > .sub-header > button,
+  [data-float][data-scrolled] > .sub-header .float-title {
+    background-color: var(--glass-strong);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    border-color: var(--glass-line);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 10px 26px -14px var(--glass-shadow);
+  }
+}
+
+/* The room at a page's foot on a phone (shell.tsx, ScrollPage): only a page under the tab bar needs to scroll its last row
+   clear of the bar. Anywhere else the last row stops a little above the screen's edge. */
+@media not all and (width >= 48rem) {
+  body:not(:has([data-tab-bar])) [data-scroll-page]:not([data-own-foot]) {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 28px);
+  }
+}
+
 /* A hero that recedes as the page scrolls away from it: it eases back, softens and fades, so the content below
    takes the eye. Only plays while the element leaves the top; at rest it is exactly as it was. */
 @supports (animation-timeline: view()) {

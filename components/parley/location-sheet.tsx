@@ -12,7 +12,7 @@ import { roundCoord } from "@/lib/meet";
 import { mapsApi, mapsEnabled, placeCoords, suggestPlaces, type LatLng, type PlaceOption } from "@/lib/google-maps";
 import { hasNativePlugin } from "@/lib/native/plugin";
 import type { LiveDest } from "@/lib/types";
-import { Button, IconButton, Reveal, Spinner, useReduceMotion, useThumbSlide } from "./ui";
+import { Button, IconButton, Reveal, SlideThumb, Spinner, useReduceMotion, useThumbSlide } from "./ui";
 import { MapArt, PinMark, mapSeed } from "./map-art";
 import { GoogleMap, MapsAnchor, usePlaceName } from "./google-map";
 import { DestFlag, DrawnTrail } from "./live-map";
@@ -422,7 +422,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
   // (Sheet does that for whatever is in it, so nothing here animates a height of its own).
   const [dir, setDir] = useState(1);
   const paneKey = step === "background" ? "background" : mode;
-  const { ref: modeRow, handlers: modeHandlers, thumbStyle: modeThumb, lit: modeLit } = useThumbSlide({ count: modes.length, at: Math.max(0, modes.indexOf(mode)), onPick: (i) => switchTo(modes[i]) });
+  const { ref: modeRow, handlers: modeHandlers, thumbStyle: modeThumb, held: modeHeld, lit: modeLit } = useThumbSlide({ count: modes.length, at: Math.max(0, modes.indexOf(mode)), onPick: (i) => switchTo(modes[i]) });
   const switchTo = (m: LocationMode) => {
     if (m === mode && step === "pick") return;
     setDir(modes.indexOf(m) >= modes.indexOf(mode) ? 1 : -1);
@@ -531,7 +531,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
       {modes.length > 1 && (
         // The same thumb as every row of choices (useThumbSlide): held, it lifts and slides to the other mode.
         <div ref={modeRow} role="radiogroup" aria-label={t("thread.location.modes")} className="relative isolate grid touch-pan-y rounded-full bg-foreground/[0.05] p-1 select-none" style={{ gridTemplateColumns: `repeat(${modes.length}, minmax(0, 1fr))` }} {...modeHandlers}>
-          <span aria-hidden className="metal absolute top-1 bottom-1 -z-10 rounded-full" style={modeThumb} />
+          <SlideThumb style={modeThumb} held={modeHeld} />
           {modes.map((m, i) => {
             const on = mode === m;
             return (
@@ -541,7 +541,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                 role="radio"
                 aria-checked={on}
                 onClick={() => switchTo(m)}
-                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", modeLit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground", on && "touch-none")}
+                className={cn("relative h-9 rounded-full text-[13.5px] font-medium transition-colors duration-base", modeLit(i) ? (modeHeld ? "text-foreground" : "text-(--metal-text)") : "text-muted-foreground hover:text-foreground", on && "touch-none")}
               >
                 {t(MODE_LABEL[m])}
               </button>

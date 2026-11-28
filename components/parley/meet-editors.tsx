@@ -239,6 +239,8 @@ const THEMES: { label: Key; items: string[] }[] = (() => {
 
 // Every interest the server accepts, in the order the themes show them (for the People screen's filter).
 export const INTEREST_ORDER: string[] = THEMES.flatMap((theme) => theme.items);
+// The themes themselves, for the People screen's filter, which shows one theme's interests at a time.
+export const INTEREST_GROUPS: readonly { label: Key; items: string[] }[] = THEMES;
 
 export function interestEmoji(key: string): string {
   return EMOJI.get(key) ?? "✨";

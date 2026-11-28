@@ -1681,7 +1681,11 @@ export function PhotoEditor({
   const rtl = dir === "rtl";
   // The bars step aside while a stroke is drawn, a text is moved or written, as WhatsApp's do.
   const quiet = stroking || !!dragging || !!typing;
-  const bars = cn("transition-opacity duration-200", quiet && "pointer-events-none opacity-0");
+  // Until the photo is drawn and its size known, the bars wait unseen: then they come in together, all their buttons at once
+  // and already at the photo's width, the top one settling down a touch and the foot one up, rather than each button
+  // brightening on its own as it becomes usable and sliding over as the bars narrow to the photo.
+  const settled = !!bmp && box.width > 0;
+  const bars = cn("transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]", (quiet || !settled) && "pointer-events-none opacity-0");
   // The bars take the picture's width, so their edges line up with the picture's.
   // A picture as wide as the screen gives the bars the screen's width, with their own room at the sides.
   const barWidth = bmp && box.width > 0 && box.width < stage.w - 24 ? { width: box.width, maxWidth: "100%" } : undefined;
@@ -1709,7 +1713,7 @@ export function PhotoEditor({
       transition={fade}
     >
       {/* The bars take the picture's width exactly, so the buttons on their edges line up with the picture's edges. */}
-      <div style={barWidth} className={cn("relative mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 pt-[max(10px,env(safe-area-inset-top))] pb-2", !barWidth && "px-2", bars)}>
+      <div style={barWidth} className={cn("relative mx-auto flex min-h-[60px] w-full max-w-[640px] items-center gap-1 pt-[max(10px,env(safe-area-inset-top))] pb-2", !barWidth && "px-2", bars, !settled && !instant && "-translate-y-1.5")}>
         {/* Each mode's buttons come in as the last mode's go: a short drop and a fade, so the bar is seen to change. */}
         <AnimatePresence mode="popLayout" initial={false}>
         {cropping ? (
@@ -1945,7 +1949,7 @@ export function PhotoEditor({
         )}
       </div>
 
-      <div className={cn("pt-2 pb-[max(14px,env(safe-area-inset-bottom))]", !barWidth && "px-4 md:px-6", bars)}>
+      <div className={cn("pt-2 pb-[max(14px,env(safe-area-inset-bottom))]", !barWidth && "px-4 md:px-6", bars, !settled && !instant && "translate-y-1.5")}>
         <div style={barWidth} className="relative mx-auto w-full max-w-[640px]">
           <AnimatePresence mode="popLayout" initial={false}>
           {cropping ? (

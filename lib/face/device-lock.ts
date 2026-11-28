@@ -3,6 +3,7 @@
 // screen lock allowed). In a browser it is the computer's or phone's own lock through a passkey made for this alone (Windows
 // Hello, Touch ID, the phone's screen lock), checked here: the passkey's public key is kept with the app lock, and each answer is
 // checked against it, its challenge and the "user verified" flag. Where there is neither, the app lock falls back to a PIN.
+import { askingDevice } from "../device-ask";
 import { isNativeShell } from "../native/files";
 
 export type DeviceLockKind = "native" | "passkey";
@@ -57,6 +58,9 @@ async function askNative(reason: string): Promise<boolean> {
 
 // Makes the passkey that stands for this device's lock. Null when it was cancelled or refused.
 export async function makePasskeyLock(label: string): Promise<PasskeyLock | null> {
+  return askingDevice(() => makePasskey(label));
+}
+async function makePasskey(label: string): Promise<PasskeyLock | null> {
   try {
     const cred = (await navigator.credentials.create({
       publicKey: {
@@ -142,8 +146,10 @@ async function askPasskey(lock: PasskeyLock): Promise<boolean> {
 
 // Asks for the device's lock. True only when the device says it was the person.
 export async function askDeviceLock(passkey: PasskeyLock | undefined, reason: string): Promise<boolean> {
-  if (await isNativeShell()) return askNative(reason);
-  return passkey ? askPasskey(passkey) : false;
+  return askingDevice(async () => {
+    if (await isNativeShell()) return askNative(reason);
+    return passkey ? askPasskey(passkey) : false;
+  });
 }
 
 // What the device's lock is called, for the buttons: "Windows Hello", "Touch ID", "screen lock".

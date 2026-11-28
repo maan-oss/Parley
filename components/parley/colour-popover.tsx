@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { spring, useLayer } from "./ui";
+import { spring, useLayer, useThumbSlide } from "./ui";
 import { useI18n } from "./i18n";
 
 // Every colour choice in the app is made the same way (ColourPicker): the ready colours as round swatches, each a 44px target on
@@ -103,6 +103,8 @@ export function ColourButtonFace({ colour, all, light = false }: { colour: strin
   );
 }
 
+const PANEL_RISE = { type: "spring", visualDuration: 0.38, bounce: 0 } as const;
+
 // A colour choice over a card: a panel that stays open while colours are tried, the card changing behind it. It rises from the
 // card's foot, over the composer's own controls (which step aside for it), within a thumb's reach on a phone, and on a computer
 // too, where dropping from the button at the top would cover the words being coloured. A tap outside it, Done or Escape puts it
@@ -135,10 +137,12 @@ export function ColourPanel({ open, onClose, title, header, light, children }: {
           role="dialog"
           aria-label={title}
           className={cn("absolute inset-x-2 bottom-[max(8px,env(safe-area-inset-bottom))] z-40 mx-auto max-w-[420px] origin-bottom rounded-[28px] px-3.5 pt-3 pb-4 backdrop-blur-2xl backdrop-saturate-150", surface)}
-          initial={{ opacity: 0, y: 40, scale: 0.98 }}
+          // It rises out of the card's foot and grows to its size on a spring with no bounce, its controls settling in just
+          // behind it; it goes back the way it came, quicker.
+          initial={{ opacity: 0, y: 56, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 30, scale: 0.98, transition: { duration: 0.2 } }}
-          transition={spring}
+          exit={{ opacity: 0, y: 44, scale: 0.95, transition: { type: "spring", visualDuration: 0.26, bounce: 0 } }}
+          transition={PANEL_RISE}
           data-colour-panel
         >
           <div className="flex h-9 items-center justify-between gap-3">
@@ -151,7 +155,9 @@ export function ColourPanel({ open, onClose, title, header, light, children }: {
               {t("common.done")}
             </button>
           </div>
-          <div className="pt-3">{children}</div>
+          <motion.div className="pt-3" initial={{ opacity: 0, transform: "translateY(10px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ type: "spring", visualDuration: 0.36, bounce: 0, delay: 0.05 }}>
+            {children}
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -306,29 +312,33 @@ export function MixSwatch({ value, custom, open, onClick, label, tone = "dark" }
   );
 }
 
-// The two-way switch at the head of a panel (what the colour is for): a pill whose light glides to the one picked.
+// The two-way switch at the head of a panel (what the colour is for): a pill whose light glides to the one picked. It is the
+// same thumb as every row of choices (useThumbSlide): held, it swells a little and clears, and can be slid to the other side;
+// let go, it shrinks back into its place on a spring with no bounce.
 export function PanelSwitch<T extends string>({ options, value, onChange, label, light }: { options: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string; light: boolean }) {
   const at = Math.max(0, options.findIndex((o) => o.value === value));
+  const { ref, handlers, thumbStyle, held, lit } = useThumbSlide({ count: options.length, at, inset: 3, onPick: (i) => onChange(options[i].value) });
   return (
-    <div role="tablist" aria-label={label} className={cn("relative isolate flex h-9 min-w-0 flex-1 rounded-full p-[3px]", light ? "bg-[#1d1b18]/[0.07]" : "bg-white/[0.1]")}>
-      {/* The light under the picked side slides across on the compositor (a transform with a short spring), so the switch
-          answers at once, however busy the panel is. */}
+    <div ref={ref} role="tablist" aria-label={label} className={cn("relative isolate flex h-9 min-w-0 flex-1 touch-pan-y rounded-full p-[3px] select-none", light ? "bg-[#1d1b18]/[0.07]" : "bg-white/[0.1]")} {...handlers}>
       <span
         aria-hidden
-        className={cn("absolute inset-y-[3px] start-[3px] -z-10 rounded-full shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)] transition-transform duration-[260ms] ease-[cubic-bezier(0.22,1,0.36,1)] rtl:[--dir:-1]", light ? "bg-[#1d1b18]" : "bg-white")}
-        style={{ width: `calc((100% - 6px) / ${options.length})`, transform: `translateX(calc(${at * 100}% * var(--dir, 1)))` }}
+        className={cn(
+          "absolute inset-y-[3px] -z-10 rounded-full",
+          held ? (light ? "bg-[#1d1b18]/80 shadow-[0_8px_18px_-6px_rgb(0_0_0/0.4)]" : "bg-white/90 shadow-[0_8px_18px_-6px_rgb(0_0_0/0.5)]") : light ? "bg-[#1d1b18] shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)]" : "bg-white shadow-[0_2px_8px_-2px_rgb(0_0_0/0.35)]",
+        )}
+        style={{ ...thumbStyle, transition: thumbStyle.transition === "none" ? "none" : `${thumbStyle.transition}, background-color 200ms ease-out, box-shadow 200ms ease-out` }}
       />
-      {options.map((o) => {
-        const on = o.value === value;
+      {options.map((o, i) => {
+        const on = lit(i);
         return (
           <button
             key={o.value}
             type="button"
             role="tab"
-            aria-selected={on}
+            aria-selected={o.value === value}
             onClick={() => onChange(o.value)}
             data-colour-target={o.value}
-            className={cn("relative min-w-0 flex-1 rounded-full px-2 text-[13px] font-semibold transition-[color,opacity] duration-200", on ? (light ? "text-white" : "text-[#1d1b18]") : "opacity-70 hover:opacity-100")}
+            className={cn("relative min-w-0 flex-1 rounded-full px-2 text-[13px] font-semibold transition-[color,opacity] duration-200", on ? (light ? "text-white" : "text-[#1d1b18]") : "opacity-70 hover:opacity-100", o.value === value && "touch-none")}
           >
             <span className="relative block truncate">{o.label}</span>
           </button>

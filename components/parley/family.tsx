@@ -62,7 +62,7 @@ type ConfirmState = { title: string; body: string; label: string; danger?: boole
 
 // The page's padding, as every settings section has it: on a phone the tab bar floats over the foot of the page.
 function Pad({ children }: { children: ReactNode }) {
-  return <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+112px)] md:px-6 md:pb-10">{children}</div>;
+  return <div className="px-4 md:px-6">{children}</div>;
 }
 
 export function FamilySettings() {

@@ -156,7 +156,7 @@ export function BusinessSettings() {
   const line = (text: string) => (text ? <span dir="auto" className="line-clamp-2 whitespace-pre-line">{text}</span> : notSet);
 
   return (
-    <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+112px)] md:px-6 md:pb-10" data-business-settings>
+    <div className="px-4 md:px-6" data-business-settings>
       <AutoHeight className="relative mb-6">
       <AnimatePresence initial={false} mode="popLayout">
         {on && card ? (

@@ -6,6 +6,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { justSignedIn, readAppLock } from "@/lib/app-lock";
+import { deviceAsked } from "@/lib/device-ask";
 
 const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen), {
   ssr: false,
@@ -49,6 +50,11 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     // With a lock set, its screen's code is fetched now, so this device keeps it and can ask for the PIN without a network.
     if (readAppLock()) void import("./app-lock");
     const onVisibility = () => {
+      // The phone's own Face ID or passkey sheet over Parley hides the page for a moment: that isn't being away.
+      if (deviceAsked()) {
+        awayAt.current = null;
+        return;
+      }
       if (document.visibilityState === "hidden") {
         awayAt.current = Date.now();
         return;

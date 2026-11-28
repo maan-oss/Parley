@@ -553,8 +553,11 @@ export function PlaceLayer({
               sizes.current.set(item.key, size);
               // A sticker that grew (a question changed to a longer poll) is brought back whole onto the card, clear of
               // the bars, from wherever it was.
+              // The words being typed are drawn in the middle at their own size, not where they were put: what they measure
+              // then says nothing about where they were put, which is kept exactly as it was, to the pixel, for when they go
+              // back there (Placed checks them again once typing ends, in case they grew).
               const el = layer.current;
-              if (!el || gesture.current?.key === item.key) return;
+              if (!el || gesture.current?.key === item.key || item.editing) return;
               const p = cleanPlace(item.place);
               const kept = keepOn(p, size, el.clientWidth, el.clientHeight, safe);
               if (Math.abs(kept.x - p.x) > 0.002 || Math.abs(kept.dy - p.dy) > 0.002) onPlace(item.key, keepPlace(kept));
@@ -676,6 +679,13 @@ function Placed({
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+  // Back from typing, the words are checked against the card at the size they are now, so words that grew while being
+  // typed come back whole onto it; words that didn't go back exactly where they were.
+  useEffect(() => {
+    const el = content.current;
+    if (editing || !el) return;
+    sizeRef.current({ w: el.offsetWidth, h: el.offsetHeight });
+  }, [editing]);
   // Going into typing and out of it, the words glide between where they were put and the middle, turning and resizing as
   // they go, rather than jumping. A move by hand follows the finger at once.
   const [glide, setGlide] = useState(false);

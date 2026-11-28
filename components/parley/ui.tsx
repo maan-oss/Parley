@@ -799,6 +799,8 @@ const KNOB = springCss(0.28, 0.14);
 const THUMB = springCss(0.3, 0.1);
 // A held thumb's swell: no bounce, so it never overshoots past the track's edge.
 const SWELL = springCss(0.26, 0);
+// Let go, the lens shrinks back to the thumb a little slower than it swelled, still with no bounce.
+const SETTLE = springCss(0.38, 0);
 // Parley's lens: what a finger holds (a thumb, a switch's knob, the tab bar's lens) lifts a little and casts a deeper
 // shadow, on a spring with some give, and settles back as it is let go.
 const LIFT = springCss(0.26, 0.32);
@@ -1007,24 +1009,40 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     },
     onPointerCancel: () => setGrab(null),
   };
-  // Held, the thumb swells into the track's own padding, to a pixel short of the track's edge and no further, as iOS's does
-  // under a finger, and gives a little along the way it is pulled; let go, it settles back to its size on the spring as it
-  // lands. Its shadow stays tight, so nothing reaches past the outline.
-  const grow = grab && lifted ? { x: (grab.seg + (inset - 1) * 2) / grab.seg, y: (grab.h + (inset - 1) * 2) / Math.max(1, grab.h) } : null;
-  const pull = grab?.moved && grow ? Math.min(0.025, (Math.abs(slid - (raw < lo ? lo : raw > hi ? hi : slid)) / 600) + 0.012) : 0;
+  // Held, the thumb turns into Parley's lens, as the tab bar's does: the black thumb clears to glass and swells a little past
+  // the track's edge under the finger, stretching a touch more along the way it is pulled past an end. Let go, it shrinks
+  // back to the thumb's size and darkens back to black as it lands, on a spring with no bounce, so it never swells and
+  // shrinks again on the way (SlideThumb draws the two faces).
+  // It swells by the same few pixels whatever its width, so a wide thumb (two choices across a phone) doesn't balloon.
+  const grow = grab && lifted ? { x: (grab.seg + 16) / Math.max(1, grab.seg), y: Math.min(1.36, (grab.h + inset * 2 + 2) / Math.max(1, grab.h)) } : null;
+  const past = grab?.moved ? Math.abs(slid - Math.max(lo, Math.min(hi, slid))) : 0;
+  const pull = grow ? Math.min(10, past * 0.6) / Math.max(1, grab?.seg ?? 1) : 0;
   const thumbStyle: CSSProperties = {
     width: `calc((100% - ${inset * 2}px) / ${count})`,
     insetInlineStart: inset,
     transform: `translateX(calc(${sign * at * 100}% + ${sign * slid}px))`,
-    scale: grow ? `${Math.min(grow.x, grow.x - pull)} ${grow.y}` : "1",
-    boxShadow: lifted ? "0 2px 5px -2px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.12) inset" : undefined,
+    scale: grow ? `${grow.x + pull} ${grow.y - pull}` : "1",
     transition: reduce
       ? "none"
       : grab?.moved
-        ? `scale ${SWELL.duration}ms ${SWELL.easing}, box-shadow 200ms ease-out`
-        : `transform ${THUMB.duration}ms ${THUMB.easing}, scale ${grab ? SWELL.duration : THUMB.duration}ms ${grab ? SWELL.easing : THUMB.easing}, box-shadow 220ms ease-out`,
+        ? `scale ${SWELL.duration}ms ${SWELL.easing}`
+        : `transform ${THUMB.duration}ms ${THUMB.easing}, scale ${grab ? SWELL.duration : SETTLE.duration}ms ${grab ? SWELL.easing : SETTLE.easing}`,
   };
-  return { ref, handlers, thumbStyle, lit: (i: number) => (grab?.moved ? i === over : i === at) };
+  return { ref, handlers, thumbStyle, held: lifted, lit: (i: number) => (grab?.moved ? i === over : i === at) };
+}
+
+// The thumb of a row of choices (useThumbSlide): black at rest, the lens's glass while it is held. The two faces cross over
+// as it swells and as it settles, so it never flashes from one to the other.
+export function SlideThumb({ style, held, className }: { style: CSSProperties; held: boolean; className?: string }) {
+  return (
+    <span aria-hidden data-keep-motion className={cn("absolute top-1 bottom-1 -z-10 rounded-full", className)} style={style}>
+      <span className="metal absolute inset-0 rounded-full transition-opacity ease-out" style={{ opacity: held ? 0 : 1, transitionDuration: held ? "140ms" : "260ms", transitionDelay: held ? "0ms" : "70ms" }} />
+      <span
+        className="absolute inset-0 rounded-full transition-opacity ease-out [background:var(--lens-glass)] shadow-[0_8px_20px_-8px_rgb(0_0_0/0.34),0_1px_4px_-1px_rgb(0_0_0/0.14),0_0_0_0.5px_rgb(0_0_0/0.07),inset_0_1px_0.5px_rgb(255_255_255/0.9),inset_0_-1px_1px_rgb(0_0_0/0.05)]"
+        style={{ opacity: held ? 1 : 0, transitionDuration: held ? "140ms" : "260ms", transitionDelay: held ? "0ms" : "70ms" }}
+      />
+    </span>
+  );
 }
 
 export function Segmented<T extends string>({
@@ -1042,7 +1060,7 @@ export function Segmented<T extends string>({
 }) {
   const { dir } = useI18n();
   const at = Math.max(0, options.findIndex((o) => o.value === value));
-  const { ref: slideRef, handlers: slideHandlers, thumbStyle, lit } = useThumbSlide({ count: options.length, at, onPick: (i) => onChange(options[i].value) });
+  const { ref: slideRef, handlers: slideHandlers, thumbStyle, held, lit } = useThumbSlide({ count: options.length, at, onPick: (i) => onChange(options[i].value) });
   // A pick that changes the theme (Light, Dark, Automatic) crossfades the page as a whole (lib/theme.ts). The control is
   // lifted out of that crossfade, so its thumb is seen gliding to the new option as it does for every other choice, rather
   // than the old and new pictures of it fading over each other.
@@ -1059,7 +1077,7 @@ export function Segmented<T extends string>({
   return (
     <div ref={slideRef} role="tablist" aria-label={label} className="glass relative isolate flex w-full touch-pan-y rounded-full p-1 select-none" style={{ viewTransitionName: vt, viewTransitionClass: "seg-thumb" } as CSSProperties} onKeyDown={onKeyDown} {...slideHandlers}>
       {/* One thumb that slides between the options (useThumbSlide): held, it lifts and follows the finger. */}
-      <span aria-hidden data-keep-motion className="metal absolute top-1 bottom-1 -z-10 rounded-full" style={thumbStyle} />
+      <SlideThumb style={thumbStyle} held={held} />
       {options.map((o, i) => {
         const active = o.value === value;
         return (
@@ -1073,7 +1091,7 @@ export function Segmented<T extends string>({
             className={cn(
               // Every option is the same width (the thumb is a share of the track), however long its words: a long one is cut.
               "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-[color,opacity] duration-base",
-              lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground active:opacity-55",
+              lit(i) ? (held ? "text-foreground" : "text-(--metal-text)") : "text-muted-foreground hover:text-foreground active:opacity-55",
               // The picked one is where the thumb is grabbed: the browser leaves touches on it alone, so a slide that wobbles up
               // or down a little isn't taken as a scroll and dropped half way.
               active && "touch-none",
@@ -2695,6 +2713,7 @@ export function Empty({
   // A picture not shown yet holds back the words under it too, so the screen comes up whole, picture and words together,
   // rather than words on an empty frame with the picture after. A slow picture doesn't keep the words away for long.
   const [whole, setWhole] = useState(() => !art || artSeen(art));
+  const [waited] = useState(() => !whole);
   const ready = useCallback(() => setWhole(true), []);
   useEffect(() => {
     if (whole) return;
@@ -2705,15 +2724,15 @@ export function Empty({
     <div
       data-empty
       className={cn(
-        "flex flex-col items-center text-center transition-opacity duration-300 ease-out",
+        "flex flex-col items-center text-center transition-[opacity,scale] duration-300 ease-out",
         pane ? "min-h-0 flex-1 justify-center px-10 pb-[6vh]" : compact ? "px-8 py-10" : tight ? "justify-center px-8 py-8 md:py-16" : "justify-center px-8 py-14",
-        !whole && "opacity-0",
+        !whole && "scale-[0.985] opacity-0",
         className,
       )}
     >
-      {art ? <EmptyArt variant={art} onReady={ready} className={compact ? "w-[160px]" : pane ? "w-[232px]" : undefined} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
+      {art ? <EmptyArt variant={art} quiet={waited} onReady={ready} className={compact ? "w-[152px]" : pane ? "w-[232px]" : "w-[clamp(168px,48vw,208px)]"} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
       {/* A change of words in place (a filter switched) turns one line into the next, rather than the screen going and coming. */}
-      <div className={cn("grid", compact ? "mt-4" : "mt-6")}>
+      <div className={cn("grid", compact ? "mt-3.5" : "mt-5")}>
         <AnimatePresence initial={false} mode="popLayout">
           <motion.div key={`${title}|${text ?? ""}`} className="col-start-1 row-start-1" initial={{ opacity: 0, filter: "blur(4px)", transform: "translateY(6px)" }} animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)", transitionEnd: { filter: "none", transform: "none" } }} exit={{ opacity: 0, filter: "blur(4px)", transform: "translateY(-6px)" }} transition={{ duration: 0.24, ease: EASE }}>
             <p className={cn("font-semibold tracking-[-0.01em] text-balance", pane ? "text-[20px]" : compact ? "text-[16px]" : "text-[17px]")}>{title}</p>
@@ -2724,7 +2743,7 @@ export function Empty({
       <AnimatePresence initial={false}>
         {action && (
           <motion.div key="action" initial={{ opacity: 0, height: 0, overflow: "hidden" }} animate={{ opacity: 1, height: "auto", transitionEnd: { overflow: "visible" } }} exit={{ opacity: 0, height: 0, overflow: "hidden" }} transition={{ duration: 0.24, ease: EASE }}>
-            <div className={cn("flex flex-wrap items-center justify-center gap-2", compact ? "pt-5" : "pt-6")}>{action}</div>
+            <div className={cn("flex flex-wrap items-center justify-center gap-2", compact ? "pt-3.5" : "pt-4")}>{action}</div>
           </motion.div>
         )}
       </AnimatePresence>

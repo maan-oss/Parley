@@ -856,11 +856,14 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       clearTimeout(warm);
     };
   }, []);
+  // The face's name shows under the bar while the faces are being gone through, as one pill whose words change in place;
+  // it goes a moment after the last change.
+  const [flashFace, setFlashFace] = useState(0);
   useEffect(() => {
     if (!flash) return;
     const id = window.setTimeout(() => setFlash(0), 1100);
     return () => clearTimeout(id);
-  }, [flash]);
+  }, [flash, flashFace]);
 
   // A link's card is looked up once the typing pauses on it.
   const link = firstLink(body);
@@ -876,8 +879,26 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
 
   const nextFont = () => {
     setFont(faces[(faces.indexOf(face) + 1) % faces.length] ?? "sans");
-    setFlash(Date.now());
+    setFlash((f) => f || Date.now());
+    setFlashFace((n) => n + 1);
   };
+  // A new face comes in as a quick change of focus: the words soften, settle a touch smaller and sharpen back in the new
+  // face, so the change reads as one movement rather than a jump from one face to the next.
+  const lastFace = useRef(face);
+  useLayoutEffect(() => {
+    if (lastFace.current === face) return;
+    lastFace.current = face;
+    const el = wordsBox.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    el.getAnimations().forEach((a) => a.cancel());
+    el.animate(
+      [
+        { opacity: 0.35, filter: "blur(5px)", transform: "scale(0.96)" },
+        { opacity: 1, filter: "blur(0px)", transform: "scale(1)" },
+      ],
+      { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+    );
+  }, [face]);
 
   const text = body.trim();
   const named = mentionsIn(text, people);
@@ -1265,15 +1286,21 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       <AnimatePresence>
         {flash > 0 && (
           <motion.span
-            key={flash}
+            key="face"
             aria-live="polite"
+            layout
             initial={{ opacity: 0, transform: "translateY(6px) scale(0.94)" }}
             animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-            exit={{ opacity: 0, transform: "translateY(-4px) scale(1)" }}
+            exit={{ opacity: 0, transform: "translateY(-4px) scale(0.98)" }}
             transition={spring}
-            className={cn("pointer-events-none absolute top-[calc(max(12px,env(safe-area-inset-top))+60px)] left-1/2 z-20 -translate-x-1/2 rounded-full px-3 py-1 text-[12.5px] font-semibold", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
+            style={{ borderRadius: 999 }}
+            className={cn("pointer-events-none absolute top-[calc(max(12px,env(safe-area-inset-top))+60px)] left-1/2 z-20 -translate-x-1/2 overflow-hidden px-3 py-1 text-[12.5px] font-semibold whitespace-nowrap", light ? "bg-[#1d1b18]/10 text-[#1d1b18]" : "glass-dark")}
           >
-            {t(`status.font.${face}`)}
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span key={face} layout="position" className="block" initial={{ opacity: 0, transform: "translateY(7px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} exit={{ opacity: 0, transform: "translateY(-7px)" }} transition={spring}>
+                {t(`status.font.${face}`)}
+              </motion.span>
+            </AnimatePresence>
           </motion.span>
         )}
       </AnimatePresence>

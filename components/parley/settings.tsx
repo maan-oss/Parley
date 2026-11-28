@@ -53,7 +53,7 @@ import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
 import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
 import { InstallCard } from "./install";
-import { Crumb, ScrollPage, paneEnter } from "./shell";
+import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
@@ -137,10 +137,10 @@ export { Choices, SHEET_CARD };
 const CARD_FIELD = "block h-[54px] bg-transparent px-4 text-[16px] outline-none placeholder:text-muted-foreground/80 disabled:opacity-60";
 
 function Pad({ children }: { children: ReactNode }) {
-  // On a phone the tab bar floats over the foot of the page, so the last row scrolls clear of it. On a computer a section is one
+  // The room at the foot is the page's own (ScrollPage). On a computer a section is one
   // calm column in the middle of the pane, as a desktop's own settings are: groups read top to bottom, never side by side.
   return (
-    <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+112px)] md:px-6 md:pb-12">
+    <div className="px-4 md:px-6">
       {children}
     </div>
   );
@@ -403,7 +403,11 @@ export function SubHeader({ title, back, backLabel, trailing, onBack }: { title:
     <header className={SUB_HEADER}>
       <IconButton label={backLabel ?? t("settings.back")} icon={BackChevron} mirror tone="ghost" className={back && !parentTitle ? undefined : "split:hidden"} onClick={onBack ?? (() => goBack(router, back ?? "/settings"))} />
       {parent && parentTitle && <Crumb href={`/settings/${parent}`} label={parentTitle} />}
-      <h1 className={cn(SUB_TITLE, "md:text-[26px] md:leading-none md:tracking-[-0.02em]")}>{title}</h1>
+      <h1 className={cn(SUB_TITLE, "max-md:overflow-visible md:text-[26px] md:leading-none md:tracking-[-0.02em]")}>
+        <button type="button" className="float-title block max-w-full truncate text-start max-md:-my-1.5 max-md:px-3.5 max-md:py-1.5" onClick={(e) => scrollPageTop(e.currentTarget)}>
+          {title}
+        </button>
+      </h1>
       {trailing}
     </header>
   );

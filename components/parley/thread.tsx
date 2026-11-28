@@ -1383,7 +1383,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             {/* What this chat is, in a small card floating in the chat: clear of the header, centred, with its icon. In a
                 one-to-one chat or a group it is WhatsApp's notice that the chat is end-to-end encrypted (README: End-to-end
                 encryption), and a tap opens the chat's encryption: the safety number, or what a group's encryption covers. */}
-            <div className="mt-4 mb-3 flex justify-center px-2">
+            {/* Clear of the pin's tab at the side, when there is one, at the same height as without it. */}
+            <div className={cn("mt-4 mb-3 flex justify-center px-2", pinnedList.length > 0 && "max-md:px-[50px]")}>
               {(() => {
                 const sealed = !selfChat && ((chat.kind === "direct" && !!partner) || chat.kind === "group");
                 const Icon = chat.kind === "announcement" ? Megaphone : Lock;
@@ -2488,13 +2489,16 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
   // The pin shows once the bar has nearly folded into the tab, not while the shape is still wide.
   const tabSwap = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.16, delay: 0.2 } } };
   return (
+    // Folded into its tab, the pin takes no room in the chat: the tab hangs at the side over the top of the conversation, so
+    // the encryption notice and the first messages stay exactly where they are without a pin. Opened into the bar, it takes
+    // the bar's height, growing into it as the bar does.
     <motion.div
       data-pinned-bar
-      initial={{ opacity: 0, transform: "translateY(-8px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-      exit={{ opacity: 0, transform: "translateY(-8px)" }}
+      initial={{ opacity: 0, transform: "translateY(-8px)", height: open ? "auto" : 0 }}
+      animate={{ opacity: 1, transform: "translateY(0px)", height: open ? "auto" : 0, transitionEnd: { transform: "none" } }}
+      exit={{ opacity: 0, transform: "translateY(-8px)", height: 0 }}
       transition={spring}
-      className="pointer-events-none flex w-full justify-end"
+      className="pointer-events-none flex w-full items-start justify-end"
     >
       <motion.div
         layout
