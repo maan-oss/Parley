@@ -1059,6 +1059,9 @@ export function Segmented<T extends string>({
               // Every option is the same width (the thumb is a share of the track), however long its words: a long one is cut.
               "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-base",
               lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
+              // The picked one is where the thumb is grabbed: the browser leaves touches on it alone, so a slide that wobbles up
+              // or down a little isn't taken as a scroll and dropped half way.
+              active && "touch-none",
             )}
           >
             {o.label}

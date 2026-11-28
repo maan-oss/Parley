@@ -712,11 +712,15 @@ const RAIL_LABEL = "relative max-w-[60px] shrink-0 text-[10.5px] leading-[1.25] 
 const PILL = springCss(0.3, 0.1);
 const TAB_POP = springCss(0.32, 0.3);
 const LENS = springCss(0.32, 0.12);
-// A held tab's lens swells, as iOS's does under a finger, on a spring with some give, and settles back as it is let go. It
-// grows within the bar's own padding, so it never crosses the bar's edge.
-const LENS_SWELL = springCss(0.34, 0.32);
-const LENS_SETTLE = springCss(0.36, 0.18);
-const SWOLLEN = "1.12 1.1";
+// Under a finger the lens grows out past the bar into a drop of clear glass, as iOS 26's tab bar does: wider, taller than the
+// bar itself, magnifying the tab under it, and it stretches as it is pulled along. Let go, it shrinks back into the bar on a
+// spring with a little bounce and is the plain pill behind the open tab again.
+const LENS_SWELL = springCss(0.3, 0.26);
+const LENS_SETTLE = springCss(0.46, 0.32);
+const SWOLLEN = "1.2 1.36";
+// What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
+// this much.
+const UNSWELL = `${1.14 / 1.2} ${1.14 / 1.36}`;
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.
@@ -940,6 +944,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // window moves with the lens and what's in it moves the other way, so the dark copy stays exactly over the tabs.
   const inkEl = useRef<HTMLSpanElement>(null);
   const inkInner = useRef<HTMLSpanElement>(null);
+  // Inside the lens and its ink: the layer that swells, the layer that stretches with the finger's speed, and the glass.
+  const lensSwell = useRef<HTMLSpanElement>(null);
+  const lensJelly = useRef<HTMLSpanElement>(null);
+  const inkSwell = useRef<HTMLSpanElement>(null);
+  const inkJelly = useRef<HTMLSpanElement>(null);
+  const glassSwell = useRef<HTMLSpanElement>(null);
+  const inkCounter = useRef<HTMLSpanElement>(null);
+  const glassEl = useRef<HTMLSpanElement>(null);
   const placeLens = (v: number) => {
     if (lensEl.current) lensEl.current.style.transform = `translateX(${v}px)`;
     if (inkEl.current) inkEl.current.style.transform = `translateX(${v}px)`;
@@ -1014,16 +1026,61 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, cell, still, lens]);
 
-  // The lens's swell, on its own `scale` (its glide is on `transform`), started from wherever it is now.
-  const swellRun = useRef<Animation | null>(null);
+  // The lens's swell, on its own layer (its glide is on the outer one), started from wherever it is now; the ink swells with it,
+  // so what is under the glass is seen magnified, and the glass itself shows over the bar while it is held.
+  const swellRun = useRef<Animation[]>([]);
   const swell = (on: boolean) => {
-    const el = lensEl.current;
-    if (!el || still) return;
-    const now = getComputedStyle(el).scale;
-    swellRun.current?.cancel();
-    const to = on ? SWOLLEN : "1";
+    if (still) return;
+    for (const a of swellRun.current) a.cancel();
+    swellRun.current = [];
     const timing = on ? LENS_SWELL : LENS_SETTLE;
-    swellRun.current = el.animate([{ scale: now === "none" ? "1" : now }, { scale: to }], { duration: timing.duration, easing: timing.easing, fill: "forwards" });
+    for (const [el, to] of [
+      [lensSwell.current, SWOLLEN],
+      [glassSwell.current, SWOLLEN],
+      [inkSwell.current, UNSWELL],
+    ] as const) {
+      if (!el) continue;
+      const now = getComputedStyle(el).scale;
+      swellRun.current.push(el.animate([{ scale: now === "none" ? "1" : now }, { scale: on ? to : "1" }], { duration: timing.duration, easing: timing.easing, fill: "forwards" }));
+    }
+    const glass = glassEl.current;
+    if (glass) {
+      const from = getComputedStyle(glass).opacity;
+      swellRun.current.push(glass.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { duration: 260, delay: 90, easing: "ease-in", fill: "forwards" }));
+    }
+  };
+  // Pulled along, the glass stretches in the way it is going, more the faster it goes and when pulled past either end, and
+  // eases back as it slows. Set straight on the two stretch layers each frame of the drag.
+  const jelly = useRef({ v: 0, x: 0, t: 0, over: 0, frame: 0 });
+  const stretch = (sx: number) => {
+    const sy = 1 - (sx - 1) * 0.42;
+    for (const el of [lensJelly.current, inkJelly.current]) {
+      if (!el) continue;
+      el.style.transition = "none";
+      el.style.scale = `${sx} ${sy}`;
+    }
+    // What is seen through the glass isn't stretched with it.
+    const c = inkCounter.current;
+    if (c) {
+      c.style.transition = "none";
+      c.style.scale = `${1 / sx} ${1 / sy}`;
+    }
+  };
+  const jellyLoop = (frameAt: number) => {
+    const j = jelly.current;
+    // With no new move for a moment, the speed dies away.
+    if (frameAt - j.t > 34) j.v *= 0.82;
+    stretch(1 + Math.min(0.16, Math.abs(j.v) * 0.045) + Math.min(0.12, j.over / 260));
+    j.frame = requestAnimationFrame(jellyLoop);
+  };
+  const jellyEnd = () => {
+    cancelAnimationFrame(jelly.current.frame);
+    jelly.current.frame = 0;
+    for (const el of [lensJelly.current, inkJelly.current, inkCounter.current]) {
+      if (!el) continue;
+      el.style.transition = `scale ${LENS_SETTLE.duration}ms ${LENS_SETTLE.easing}`;
+      el.style.scale = "1";
+    }
   };
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary) return;
@@ -1057,16 +1114,27 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       // Only a sideways move takes the lens; a tap, or a scroll up the page, is left to the browser.
       if (Math.abs(dx) < BAR_DRAG || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
       g.on = true;
-      // From here the finger moves the lens itself.
+      // From here the finger moves the lens itself (and a hold on Settings for the accounts is off).
       stopLens();
+      press.onPointerCancel();
       e.currentTarget.setPointerCapture(e.pointerId);
+      jelly.current = { v: 0, x: e.clientX, t: performance.now(), over: 0, frame: 0 };
+      if (!still) jelly.current.frame = requestAnimationFrame(jellyLoop);
     }
+    const j = jelly.current;
+    const now = performance.now();
+    const inst = (e.clientX - j.x) / Math.max(1, now - j.t);
+    j.v = j.v * 0.55 + inst * 0.45;
+    j.x = e.clientX;
+    j.t = now;
     const last = (tabs.length - 1) * cell;
     const lo = sign.current > 0 ? 0 : -last;
     const hi = sign.current > 0 ? last : 0;
+    // Past either end it keeps following, more and more slowly, as iOS's does.
     let v = g.at + dx;
-    if (v < lo) v = lo + (v - lo) * 0.3;
-    else if (v > hi) v = hi + (v - hi) * 0.3;
+    j.over = v < lo ? lo - v : v > hi ? v - hi : 0;
+    if (v < lo) v = lo - cell * 0.55 * (1 - 1 / ((lo - v) / (cell * 1.2) + 1));
+    else if (v > hi) v = hi + cell * 0.55 * (1 - 1 / ((v - hi) / (cell * 1.2) + 1));
     lens.set(v);
   };
 
@@ -1082,6 +1150,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (!g || g.id !== pointerId) return;
     gesture.current = null;
     swell(false);
+    if (jelly.current.frame || g.on) jellyEnd();
     if (!g.on) {
       // A tap opens its tab, and the lens is already there. Anything else (a hold that opened the accounts, a press the page
       // scrolled away from) leaves the open tab where it was, and the lens goes back to it.
@@ -1117,7 +1186,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     >
       <div
         ref={bar}
-        className="glass-strong relative grid w-full max-w-[400px] touch-pan-y select-none rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]"
+        className="glass-strong relative grid w-full max-w-[400px] touch-none select-none rounded-[28px] p-1.5 shadow-[0_18px_44px_-18px_rgb(0_0_0/0.5)]"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -1129,13 +1198,17 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           ref={lensEl}
           aria-hidden
           data-tab-lens
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)] motion-reduce:transition-none"
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5"
           style={{
             transform: `translateX(${lens.get()}px)`,
             width: cell,
             opacity: cell ? 1 : 0,
           }}
-        />
+        >
+          <span ref={lensSwell} className="absolute inset-0">
+            <span ref={lensJelly} className="absolute inset-0 rounded-full bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]" />
+          </span>
+        </span>
         {tabs.map((tab) => {
           // Drawn plain: the open look (dark, filled) is the lens's ink, seen only where the lens is (below), so a lens between
           // two tabs darkens just the part of each it covers.
@@ -1176,9 +1249,19 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           ref={inkEl}
           aria-hidden
           data-tab-ink
-          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 overflow-hidden rounded-[20px]"
+          className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 z-[1]"
           style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0 }}
         >
+          {/* The glass, seen only while the lens is held: it swells and stretches with the lens and covers the bar's own tabs
+              under it, so what shows through it is the copy below, magnified evenly (never stretched) as through a lens. */}
+          <span ref={glassSwell} className="absolute inset-0">
+          <span ref={inkJelly} className="absolute inset-0">
+          <span ref={glassEl} className="absolute inset-0 rounded-full opacity-0 [background:var(--lens-glass)] shadow-[0_14px_30px_-12px_rgb(0_0_0/0.38),0_2px_6px_-2px_rgb(0_0_0/0.16),0_0_0_0.5px_rgb(0_0_0/0.07),inset_0_1px_0.5px_rgb(255_255_255/0.9),inset_0_-1px_1px_rgb(0_0_0/0.05)]" />
+          <span className="absolute inset-0 overflow-hidden rounded-full">
+          {/* The copy inside is scaled back by as much as the glass grows and stretches, less the magnification: it fills the whole
+              drop and is seen evenly larger. */}
+          <span ref={inkSwell} className="absolute inset-0">
+          <span ref={inkCounter} className="absolute inset-0">
           <span ref={inkInner} className="absolute inset-y-0 start-0 grid" style={{ transform: `translateX(${-lens.get()}px)`, width: cell * tabs.length, gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
             {tabs.map((tab, i) => {
               const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
@@ -1197,6 +1280,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
                 </span>
               );
             })}
+          </span>
+          </span>
+          </span>
+          </span>
+          </span>
           </span>
         </span>
       </div>

@@ -857,6 +857,8 @@ html[data-carry]::before {
   --read: #3d6df2;
   --read-text: #ffffff;
   --glass-strong: rgb(251 248 242 / 0.88);
+  /* The phone tab bar's lens while it is held: clear glass over the bar. */
+  --lens-glass: linear-gradient(180deg, rgb(255 255 255 / 0.99), rgb(253 252 249 / 0.97));
   /* The quiet actions behind a swiped chat row (pin, mute), each its own grey under white words. */
   --swipe-pin: #77716a;
   --swipe-mute: #5a554e;
@@ -865,6 +867,7 @@ html[data-carry]::before {
   --read: #7ea2ff;
   --read-text: #10131a;
   --glass-strong: rgb(36 34 30 / 0.9);
+  --lens-glass: linear-gradient(180deg, rgb(78 75 70 / 0.99), rgb(62 59 55 / 0.99));
   --swipe-pin: #5f5950;
   --swipe-mute: #48433c;
 }
