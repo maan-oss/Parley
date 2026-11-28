@@ -9,6 +9,9 @@ import { isStickerPack } from "@/lib/gifs";
 import { stickerLook, stickerSrc } from "@/lib/stickers";
 import { useI18n } from "./i18n";
 import { useMediaGate } from "./media-gate";
+import { usePhotoAccent } from "./photo-accent";
+import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
+import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { Avatar } from "./ui";
 
 // What a held chat shows over the blurred list, above its menu (ActionMenu's `preview`): who it is and the last few
@@ -18,7 +21,7 @@ import { Avatar } from "./ui";
 // on a small phone), the oldest lines give way first.
 const SHOWN = 4;
 
-type Peek = Pick<State, "me" | "users" | "messages">;
+type Peek = Pick<State, "me" | "users" | "messages" | "settings">;
 
 export function ChatPeek({ chat, state }: { chat: Chat; state: Peek }) {
   const { format } = useI18n();
@@ -27,6 +30,10 @@ export function ChatPeek({ chat, state }: { chat: Chat; state: Peek }) {
   const all: Message[] = chat.locked ? [] : (state.messages[chat.id] ?? []);
   const last = all.filter((m) => m.kind !== "system" && m.kind !== "pin" && !m.deleted).slice(-SHOWN);
   const group = chat.kind !== "direct";
+  // The chat's own bubbles, in its own colour and shape, as the chat shows them.
+  const wall = usePhotoAccent(findWallpaper(chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper));
+  const choice = chatBubble(chat.bubble, state.settings.bubbleDefault);
+  const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
   return (
     // A clean card with a crisp edge, as a phone's chat preview is: no wide soft shadow, which the lifted layer's own edges
     // cut off into a grey square around it.
@@ -43,7 +50,7 @@ export function ChatPeek({ chat, state }: { chat: Chat; state: Peek }) {
         </div>
       </div>
       {last.length > 0 && (
-        <div className="flex min-h-0 flex-col justify-end gap-1 overflow-hidden border-t border-foreground/[0.08] px-3 pt-3 pb-3.5">
+        <div data-chat-bubble={bubbleShape(choice)} style={look} className="flex min-h-0 flex-col justify-end gap-1 overflow-hidden border-t border-foreground/[0.08] px-3 pt-3 pb-3.5">
           {last.map((m) => {
             const mine = m.senderId === state.me.id;
             const who = group && !mine ? state.users[m.senderId]?.name.split(" ")[0] : undefined;

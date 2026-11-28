@@ -12,6 +12,9 @@ import { useEffect, useMemo } from "react";
 // this device (public/sw-core.js), since the router would wait for the network.
 
 const CHATS = /^\/chats(?:[/?#]|$)/;
+// Settings is drawn the same way (SettingsFrame reads its section from the address), so a section opens in place too, at the
+// tap, instead of after a round trip to the server for a page that is empty anyway.
+const SETTINGS = /^\/settings(?:[/?#]|$)/;
 // The screens the service worker keeps on this device (SHELLS in public/sw-core.js).
 const KEPT = /^\/(?:chats|people|calls|settings|updates)(?:[?#]|$)/;
 
@@ -24,8 +27,11 @@ function pathOf(href: string): string | null {
   }
 }
 
-function inChatsArea(path: string): boolean {
-  return CHATS.test(path);
+// Channels and Communities too: each frame draws its list and the open one from the address.
+const CHANNELS = /^\/channels(?:[/?#]|$)/;
+const COMMUNITIES = /^\/communities(?:[/?#]|$)/;
+function areaOf(path: string): "chats" | "settings" | "channels" | "communities" | null {
+  return CHATS.test(path) ? "chats" : SETTINGS.test(path) ? "settings" : CHANNELS.test(path) ? "channels" : COMMUNITIES.test(path) ? "communities" : null;
 }
 
 // ----- Back -----
@@ -82,6 +88,7 @@ function trackBack() {
 }
 trackBack();
 
+
 // When Parley's own back arrow last stepped back (screen-push.tsx reads it: that move is Parley's to play, not the browser's).
 export let appBackAt = -Infinity;
 
@@ -110,10 +117,11 @@ export function useGoBack(): (parent: string | string[]) => void {
 // Said when a move in place lands on a link to one message (#m-…): the open chat scrolls to it (thread.tsx).
 export const JUMP_EVENT = "parley:jump";
 
-// Moves within the chats area in place. Returns false when the move is to somewhere else.
+// Moves within the chats area (or within Settings) in place. Returns false when the move is to somewhere else.
 export function moveInChats(href: string, replace = false): boolean {
   const path = pathOf(href);
-  if (!path || !inChatsArea(path) || !inChatsArea(window.location.pathname)) return false;
+  const area = path ? areaOf(path) : null;
+  if (!path || !area || area !== areaOf(window.location.pathname)) return false;
   if (path !== window.location.pathname + window.location.search + window.location.hash) {
     if (replace) window.history.replaceState(null, "", path);
     else window.history.pushState(null, "", path);
@@ -152,10 +160,12 @@ export function useInPlaceLinks() {
       if (a.hasAttribute("data-select-id")) return;
       const path = pathOf(a.getAttribute("href") ?? "");
       if (!path) return;
-      if (inChatsArea(path) && inChatsArea(window.location.pathname)) {
+      // Within the chats area, or within Settings (a section opens at the tap rather than after a round trip to the server).
+      const area = areaOf(path);
+      if (area && area === areaOf(window.location.pathname)) {
         // The row's own handlers (marking a chat read) still run: only the browser's and the router's navigation are skipped.
         e.preventDefault();
-        moveInChats(path);
+        moveInChats(path, a.hasAttribute("data-replace"));
         return;
       }
       // Offline, the router would wait for the network to bring the screen: a tab's screen opens as a fresh page instead.

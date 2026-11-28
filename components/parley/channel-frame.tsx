@@ -66,7 +66,10 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
         </div>
         {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
         <div ref={paneRef} className={cn("relative min-h-0 min-w-0 flex-1 flex-col", selectedId || push.both ? "flex" : "hidden md:flex", push.both && PUSHED)}>
-          {shown ? <ChannelFeed key={shown} id={decodeURIComponent(shown)} /> : children}
+          {/* Drawn from the address alone, whatever page the router has under it: moving between the list and a channel
+              happens in place (app-nav.ts), so the page itself is empty. */}
+          {shown ? <ChannelFeed key={shown} id={decodeURIComponent(shown)} /> : <ChannelIndex />}
+          {children}
           <PullEdge push={push} />
         </div>
       </div>

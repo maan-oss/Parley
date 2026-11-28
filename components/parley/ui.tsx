@@ -2333,7 +2333,7 @@ export function Row({
   );
   if (href) {
     return (
-      <Link href={href} replace={replace} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
+      <Link href={href} replace={replace} data-replace={replace || undefined} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
         {main}
         {side}
         {chevronEnd}

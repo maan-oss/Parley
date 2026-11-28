@@ -1545,6 +1545,35 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // The words in the box are translated on this device only, so the key shows only where this device can.
   const draftTranslates = useTranslates(true);
 
+  // The emoji, sticker and GIF panel is drawn once and kept: it doesn't draw again with each letter typed (its callbacks are
+  // read from a ref that follows them), which made every key in the box redraw the whole panel behind it.
+  const panelActs = useRef({ insertEmoji, sendSticker, sendGif });
+  useLayoutEffect(() => {
+    panelActs.current = { insertEmoji, sendSticker, sendGif };
+  });
+  const emojiPanel = useMemo(
+    () => (
+      <EmojiPanel
+        surface={false}
+        onPick={(e) => panelActs.current.insertEmoji(e)}
+        onSticker={broadcast ? undefined : (pick) => panelActs.current.sendSticker(pick)}
+        // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
+        // leaves it where it was.
+        onCreateSticker={() => stickerInput.current?.click()}
+        onSharePack={
+          broadcast
+            ? undefined
+            : () => {
+                setPanel(null);
+                setPackOpen(true);
+              }
+        }
+        onGif={(gif) => panelActs.current.sendGif(gif)}
+        onMakeGif={() => gifInput.current?.click()}
+      />
+    ),
+    [broadcast],
+  );
   if (disabled) {
     return (
       <div className="pointer-events-none flex justify-center px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:px-6 md:pb-5">
@@ -1837,26 +1866,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             // On a phone it spans the whole dock, as the + menu does, rather than hanging off to one side of it.
             className="absolute inset-x-0 bottom-full z-[15] mb-2 md:start-14 md:end-auto md:w-[420px]"
           >
-            <div data-morph-body className="relative">
-              <EmojiPanel
-                surface={false}
-                onPick={insertEmoji}
-                onSticker={broadcast ? undefined : sendSticker}
-                // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
-                // leaves it where it was.
-                onCreateSticker={() => stickerInput.current?.click()}
-                onSharePack={
-                  broadcast
-                    ? undefined
-                    : () => {
-                        setPanel(null);
-                        setPackOpen(true);
-                      }
-                }
-                onGif={sendGif}
-                onMakeGif={() => gifInput.current?.click()}
-              />
-            </div>
+            <div data-morph-body className="relative">{emojiPanel}</div>
           </MorphPanel>
         )}
 

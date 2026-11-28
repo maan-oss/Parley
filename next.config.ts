@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
     config.resolve.fallback = { ...config.resolve.fallback, fs: false, path: false, crypto: false };
     return config;
   },
+  // Source maps for the browser's code only when asked for (a local profiling build), never in a release.
+  productionBrowserSourceMaps: process.env.PARLEY_SOURCEMAPS === "1",
   experimental: {
     // Without a connection, moving between screens and the app's server calls wait for it to come back and
     // then carry on, instead of the browser's "No internet" page (node_modules/next/dist/docs/01-app/

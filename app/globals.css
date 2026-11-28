@@ -1260,6 +1260,18 @@ body {
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
 }
+/* A quick second tap on a control is a second tap, never the phone zooming in on the page. In the base layer, so a
+   control's own touch-action (a drag handle's touch-none) still wins. */
+@layer base {
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  label {
+    touch-action: manipulation;
+  }
+}
 
 body {
   height: 100dvh;
