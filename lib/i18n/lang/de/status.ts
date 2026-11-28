@@ -17,6 +17,8 @@ export const de: Translation<typeof en> = {
   "muted": "Stummgeschaltete Updates",
   "empty.title": "Noch keine Updates von Ihren Kontakten",
   "empty.text": "Wenn deine Kontakte ein Update teilen, erscheint es hier für einen Tag.",
+  "pane.title": "Alles gesehen",
+  "pane.text": "Wählen Sie jemanden aus der Liste, um die Updates erneut anzusehen.",
   "archive.emptyText": "Deine Updates werden hier auf diesem Gerät aufbewahrt, sobald ihr Tag vorbei ist.",
   "mute": "Updates stummschalten",
   "unmute": "Stummschaltung der Updates aufheben",

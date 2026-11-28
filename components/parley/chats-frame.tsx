@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { MessageCircle } from "lucide-react";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
@@ -12,7 +13,8 @@ import { isBroadcastId } from "@/lib/groups";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
-import { useIsSplit, usePrefersReducedMotion } from "./ui";
+import { Button, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { isRequest } from "@/lib/requests";
 import { useTooltip } from "./tooltip";
 import { PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
@@ -451,7 +453,22 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
   );
 }
 
-// The space beside the list with no chat open: the rest every tab shares (pane-rest.tsx), where the first run's mark lands.
+// The space beside the list with no chat open (pane-rest.tsx), where the first run's mark lands: the Chats drawing and a line
+// to pick one, or, with no chats at all, the empty screen the list would otherwise show, with its New chat.
 export function DesktopEmpty() {
-  return <PaneRest handoff />;
+  const { state } = useApp();
+  const { t } = useI18n();
+  const router = useRouter();
+  const hasChats = state.chats.some((c) => !c.locked && !isRequest(c));
+  if (hasChats) return <PaneRest art="chats" icon={MessageCircle} title={t("chats.pane.title")} text={t("chats.pane.text")} />;
+  const locked = state.chats.some((c) => c.locked);
+  return (
+    <PaneRest
+      art="chats"
+      icon={MessageCircle}
+      title={locked ? t("chats.nav.newChat") : t("chats.empty.title")}
+      text={t("chats.empty.text")}
+      action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
+    />
+  );
 }

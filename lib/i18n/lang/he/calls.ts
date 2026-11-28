@@ -36,6 +36,8 @@ export const he: Translation<typeof en> = {
   "empty.all": "אין עדיין שיחות",
   "empty.missed": "אין שיחות שלא נענו",
   "empty.text": "שיחות שאתה מבצע ומקבל יופיעו כאן.",
+  "pane.title": "בחרו שיחה",
+  "pane.text": "בחרו אחת מהרשימה כדי לראות את הפרטים.",
   "pick.title": "התקשר למישהו",
   "pick.noMatch": "אף אחד ב-Parley לא תואם לזה.",
   "favorites.title": "מועדפים",

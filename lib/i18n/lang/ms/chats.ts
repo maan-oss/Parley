@@ -135,6 +135,8 @@ export const ms: Translation<typeof en> = {
   "favorites.noneText": "Simpan orang yang paling kerap anda berbual dalam satu ketikan.",
   "requests.emptyText": "Mesej daripada orang yang anda tidak kenali menunggu di sini sehingga anda menerimanya.",
   "desktop.title": "Parley untuk desktop",
+  "pane.title": "Pilih sembang",
+  "pane.text": "Pilih satu daripada senarai, atau mulakan yang baharu.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

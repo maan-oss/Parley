@@ -41,6 +41,8 @@ export const sq: Translation<typeof en> = {
   "community.joinButton": "Bashkohu",
   "community.joined": "U bashkuat me {name}",
   "community.empty": "Ende pa komunitete. Krijoni një për një grup grupesh, me një kanal njoftimesh.",
+  "community.paneTitle": "Zgjidh një komunitet",
+  "community.paneText": "Zgjidh një nga lista për të parë grupet e tij.",
   "community.notFound": "Komuniteti nuk u gjet.",
   "community.heading": "Komuniteti",
   "community.groups_one": "{count} grup",

@@ -41,6 +41,8 @@ export const ps: Translation<typeof en> = {
   "community.joinButton": "ګډون وکړئ",
   "community.joined": "{name} ته ګډون وشو",
   "community.empty": "تر اوسه هیڅ ټولنه نشته. د ډلو د یوې ډلې لپاره یوه پیل کړئ، د اعلاناتو چینل سره.",
+  "community.paneTitle": "یوه ټولنه وټاکئ",
+  "community.paneText": "د ډلو لیدو لپاره له لېست څخه یوه وټاکئ.",
   "community.notFound": "ټولنه ونه موندل شوه.",
   "community.heading": "ټولنه",
   "community.groups_one": "{count} ډله",

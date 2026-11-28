@@ -41,6 +41,8 @@ export const si: Translation<typeof en> = {
   "community.joinButton": "එක්වන්න",
   "community.joined": "{name} හට එක්වුණා",
   "community.empty": "තවම ප්‍රජාවන් නැත. නිවේදන නාලිකාවක් සහිත ග්‍රූප් සමූහයක් සඳහා එකක් ආරම්භ කරන්න.",
+  "community.paneTitle": "ප්‍රජාවක් තෝරන්න",
+  "community.paneText": "එහි කණ්ඩායම් බැලීමට ලැයිස්තුවෙන් එකක් තෝරන්න.",
   "community.notFound": "ප්‍රජාව හමු නොවීය.",
   "community.heading": "ප්‍රජාව",
   "community.groups_one": "ග්‍රූප් {count}",

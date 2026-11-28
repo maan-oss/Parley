@@ -36,6 +36,8 @@ export const sq: Translation<typeof en> = {
   "empty.all": "Ende nuk ka telefonata",
   "empty.missed": "Nuk ka telefonata të humbura",
   "empty.text": "Telefonatat që bëni dhe merrni shfaqen këtu.",
+  "pane.title": "Zgjidh një telefonatë",
+  "pane.text": "Zgjidh një nga lista për të parë detajet.",
   "pick.title": "Telefono dikë",
   "pick.noMatch": "Asnjë në Parley nuk përputhet me këtë.",
   "favorites.title": "Të preferuarat",

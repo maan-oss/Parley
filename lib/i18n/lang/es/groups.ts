@@ -41,6 +41,8 @@ export const es: Translation<typeof en> = {
   "community.joinButton": "Unirse",
   "community.joined": "Te uniste a {name}",
   "community.empty": "Aún no hay comunidades. Crea una para reunir varios grupos, con un canal de avisos.",
+  "community.paneTitle": "Elige una comunidad",
+  "community.paneText": "Elige una de la lista para ver sus grupos.",
   "community.notFound": "No se encontró la comunidad.",
   "community.heading": "Comunidad",
   "community.groups_one": "{count} grupo",

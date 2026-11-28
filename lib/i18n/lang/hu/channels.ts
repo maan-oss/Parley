@@ -9,6 +9,8 @@ export const hu: Translation<typeof en> = {
   "following": "Követett",
   "discover": "Felfedezés",
   "followingEmpty": "Az Ön által követett csatornák itt jelennek meg.",
+  "pane.title": "Válassz csatornát",
+  "pane.text": "Válassz egyet a listából a bejegyzései olvasásához.",
   "discoverEmpty": "Még nincs felfedezhető csatorna.",
   "noMatch": "Egyetlen csatorna sem egyezik a következővel: „{query}”.",
   "noPosts": "Még nincs bejegyzés",

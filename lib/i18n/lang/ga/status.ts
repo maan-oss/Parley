@@ -17,6 +17,8 @@ export const ga: Translation<typeof en> = {
   "muted": "Nuashonruithe ciúnaithe",
   "empty.title": "Níl aon nuashonruithe ó do theagmhálacha go fóill",
   "empty.text": "Nuair a roinneann do theagmhálaithe nuashonrú, taispeántar anseo é ar feadh lae.",
+  "pane.title": "Tá gach rud feicthe agat",
+  "pane.text": "Roghnaigh duine ón liosta chun a nuashonruithe a fheiceáil arís.",
   "archive.emptyText": "Coinnítear do nuashonruithe anseo ar an ngléas seo nuair a bhíonn a lá thart.",
   "mute": "Ciúnaigh nuashonruithe",
   "unmute": "Bain an ciúnú de na nuashonruithe",

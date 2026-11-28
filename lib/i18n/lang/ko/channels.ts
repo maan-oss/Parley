@@ -9,6 +9,8 @@ export const ko: Translation<typeof en> = {
   "following": "팔로우 중",
   "discover": "둘러보기",
   "followingEmpty": "팔로우한 채널이 여기에 표시돼요.",
+  "pane.title": "채널 선택",
+  "pane.text": "목록에서 하나를 골라 게시물을 읽어 보세요.",
   "discoverEmpty": "아직 둘러볼 채널이 없어요.",
   "noMatch": "‘{query}’와(과) 일치하는 채널이 없어요.",
   "noPosts": "아직 게시물이 없어요",

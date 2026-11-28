@@ -36,6 +36,8 @@ export const nl: Translation<typeof en> = {
   "empty.all": "Nog geen oproepen",
   "empty.missed": "Geen gemiste oproepen",
   "empty.text": "Oproepen die u maakt en ontvangt, verschijnen hier.",
+  "pane.title": "Kies een gesprek",
+  "pane.text": "Kies er een uit de lijst om de details te zien.",
   "pick.title": "Iemand bellen",
   "pick.noMatch": "Niemand op Parley komt daarmee overeen.",
   "favorites.title": "Favorieten",

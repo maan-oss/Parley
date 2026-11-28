@@ -36,6 +36,8 @@ export const az: Translation<typeof en> = {
   "empty.all": "Hələ zəng yoxdur",
   "empty.missed": "Buraxılmış zəng yoxdur",
   "empty.text": "Etdiyiniz və qəbul etdiyiniz zənglər burada görünür.",
+  "pane.title": "Zəng seçin",
+  "pane.text": "Təfərrüatları görmək üçün siyahıdan birini seçin.",
   "pick.title": "Birinə zəng et",
   "pick.noMatch": "Parley-də buna uyğun heç kim yoxdur.",
   "favorites.title": "Sevimlilər",

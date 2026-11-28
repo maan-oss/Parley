@@ -19,6 +19,8 @@ export const lt: Translation<typeof en> = {
   "muted": "Nutildyti atnaujinimai",
   "empty.title": "Kontaktų atnaujinimų dar nėra",
   "empty.text": "Kai jūsų kontaktai pasidalija naujiena, ji čia matoma parą.",
+  "pane.title": "Viską peržiūrėjote",
+  "pane.text": "Pasirinkite ką nors iš sąrašo, kad vėl peržiūrėtumėte naujienas.",
   "archive.emptyText": "Jūsų naujienos laikomos čia, šiame įrenginyje, kai baigiasi jų para.",
   "mute": "Nutildyti atnaujinimus",
   "unmute": "Įjungti atnaujinimų garsą",

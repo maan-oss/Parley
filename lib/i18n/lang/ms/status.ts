@@ -17,6 +17,8 @@ export const ms: Translation<typeof en> = {
   "muted": "Kemas kini yang disenyapkan",
   "empty.title": "Belum ada kemas kini daripada kenalan anda",
   "empty.text": "Apabila kenalan anda berkongsi kemas kini, ia dipaparkan di sini selama sehari.",
+  "pane.title": "Anda sudah melihat semuanya",
+  "pane.text": "Pilih seseorang daripada senarai untuk menonton kemas kininya semula.",
   "archive.emptyText": "Kemas kini anda disimpan di sini pada peranti ini selepas harinya tamat.",
   "mute": "Senyapkan kemas kini",
   "unmute": "Nyahsenyapkan kemas kini",

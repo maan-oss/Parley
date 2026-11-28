@@ -135,6 +135,8 @@ export const fa: Translation<typeof en> = {
   "favorites.noneText": "کسانی را که بیشتر با آن‌ها حرف می‌زنید، یک لمس دورتر نگه دارید.",
   "requests.emptyText": "پیام‌های افرادی که نمی‌شناسید تا وقتی بپذیرید اینجا می‌مانند.",
   "desktop.title": "Parley برای دسکتاپ",
+  "pane.title": "یک گفتگو انتخاب کنید",
+  "pane.text": "یکی را از فهرست انتخاب کنید یا گفتگوی تازه‌ای شروع کنید.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

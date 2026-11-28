@@ -41,6 +41,8 @@ export const et: Translation<typeof en> = {
   "community.joinButton": "Liitu",
   "community.joined": "Liitusite kogukonnaga {name}",
   "community.empty": "Kogukondi pole veel. Looge üks gruppide jaoks, millel on teadetekanal.",
+  "community.paneTitle": "Vali kogukond",
+  "community.paneText": "Vali loendist üks, et näha selle gruppe.",
   "community.notFound": "Kogukonda ei leitud.",
   "community.heading": "Kogukond",
   "community.groups_one": "{count} grupp",

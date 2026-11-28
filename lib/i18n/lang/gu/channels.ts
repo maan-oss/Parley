@@ -9,6 +9,8 @@ export const gu: Translation<typeof en> = {
   "following": "ફૉલો કરો છો",
   "discover": "શોધો",
   "followingEmpty": "તમે ફૉલો કરો છો તે ચૅનલ્સ અહીં દેખાશે.",
+  "pane.title": "ચેનલ પસંદ કરો",
+  "pane.text": "તેની પોસ્ટ વાંચવા માટે યાદીમાંથી એક પસંદ કરો.",
   "discoverEmpty": "હજી શોધવા માટે કોઈ ચૅનલ નથી.",
   "noMatch": "“{query}” સાથે કોઈ ચૅનલ મળતી નથી.",
   "noPosts": "હજી કોઈ પોસ્ટ નથી",

@@ -50,6 +50,8 @@ export const be: Translation<typeof en> = {
   "community.joinButton": "Далучыцца",
   "community.joined": "Вы далучыліся да «{name}»",
   "community.empty": "Супольнасцей пакуль няма. Стварыце сваю для групы груп з каналам аб’яў.",
+  "community.paneTitle": "Выберыце супольнасць",
+  "community.paneText": "Выберыце супольнасць са спіса, каб убачыць яе групы.",
   "community.notFound": "Супольнасць не знойдзена.",
   "community.heading": "Супольнасць",
   "community.groups_one": "{count} група",

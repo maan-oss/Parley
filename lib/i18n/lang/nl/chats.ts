@@ -135,6 +135,8 @@ export const nl: Translation<typeof en> = {
   "favorites.noneText": "Houd de mensen met wie je het meest praat één tik verwijderd.",
   "requests.emptyText": "Berichten van mensen die je niet kent, wachten hier tot je ze accepteert.",
   "desktop.title": "Parley voor desktop",
+  "pane.title": "Kies een chat",
+  "pane.text": "Kies er een uit de lijst of begin een nieuwe.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

@@ -36,6 +36,8 @@ export const ka: Translation<typeof en> = {
   "empty.all": "ზარები ჯერ არ არის",
   "empty.missed": "გამოტოვებული ზარები არ არის",
   "empty.text": "თქვენი შემომავალი და გამავალი ზარები აქ გამოჩნდება.",
+  "pane.title": "აირჩიეთ ზარი",
+  "pane.text": "აირჩიეთ სიიდან დეტალების სანახავად.",
   "pick.title": "ვინმეს დარეკვა",
   "pick.noMatch": "Parley-ზე ამის შესაბამისი არავინ არის.",
   "favorites.title": "რჩეულები",

@@ -41,6 +41,8 @@ export const ml: Translation<typeof en> = {
   "community.joinButton": "ചേരുക",
   "community.joined": "{name} ൽ ചേർന്നു",
   "community.empty": "ഇതുവരെ കമ്മ്യൂണിറ്റികളില്ല. ഗ്രൂപ്പുകളുടെ ഒരു കൂട്ടത്തിനായി, അറിയിപ്പുകളുടെ ചാനലോടെ ഒന്ന് തുടങ്ങുക.",
+  "community.paneTitle": "ഒരു കമ്മ്യൂണിറ്റി തിരഞ്ഞെടുക്കുക",
+  "community.paneText": "ഗ്രൂപ്പുകൾ കാണാൻ പട്ടികയിൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക.",
   "community.notFound": "കമ്മ്യൂണിറ്റി കണ്ടെത്തിയില്ല.",
   "community.heading": "കമ്മ്യൂണിറ്റി",
   "community.groups_one": "{count} ഗ്രൂപ്പ്",

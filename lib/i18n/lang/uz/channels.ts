@@ -9,6 +9,8 @@ export const uz: Translation<typeof en> = {
   "following": "Kuzatilayotganlar",
   "discover": "Kashf etish",
   "followingEmpty": "Siz kuzatadigan kanallar shu yerda ko‘rinadi.",
+  "pane.title": "Kanalni tanlang",
+  "pane.text": "Postlarini o‘qish uchun ro‘yxatdan birini tanlang.",
   "discoverEmpty": "Kashf etish uchun hali kanallar yo‘q.",
   "noMatch": "“{query}” ga mos kanal yo‘q.",
   "noPosts": "Hali postlar yo‘q",

@@ -9,6 +9,8 @@ export const rw: Translation<typeof en> = {
   "following": "Ibyo ukurikira",
   "discover": "Shakisha",
   "followingEmpty": "Imiyoboro ukurikira izagaragara hano.",
+  "pane.title": "Hitamo umuyoboro",
+  "pane.text": "Hitamo umwe ku rutonde usome ibyo wanditse.",
   "discoverEmpty": "Nta miyoboro yo gushakisha irahari.",
   "noMatch": "Nta muyoboro uhuye na “{query}”.",
   "noPosts": "Nta cyashyizweho kugeza ubu",

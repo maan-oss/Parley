@@ -9,6 +9,8 @@ export const da: Translation<typeof en> = {
   "following": "Følger",
   "discover": "Udforsk",
   "followingEmpty": "Kanaler, du følger, vises her.",
+  "pane.title": "Vælg en kanal",
+  "pane.text": "Vælg en fra listen for at læse dens opslag.",
   "discoverEmpty": "Der er endnu ingen kanaler at udforske.",
   "noMatch": "Ingen kanaler matcher „{query}“.",
   "noPosts": "Ingen opslag endnu",

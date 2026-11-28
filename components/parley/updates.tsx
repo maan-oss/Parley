@@ -564,12 +564,6 @@ export function UpdatesScreen() {
                     </section>
                   )}
 
-                  {/* The action is My updates above, so the picture carries no button of its own. */}
-                  {people.length === 0 && (
-                    <div data-flip="empty">
-                      <Empty icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="px-2" />
-                    </div>
-                  )}
                 </FlipList>
               </div>
             </ScrollPage>
@@ -585,8 +579,11 @@ export function UpdatesScreen() {
                   {feed(recent)}
                 </section>
               </ScrollPage>
+            ) : people.length === 0 ? (
+              // Nothing from anyone yet: the empty screen, beside the list (whose My updates is the way forward).
+              <PaneRest art="updates" icon={CircleDashed} title={t("status.empty.title")} text={t("status.empty.text")} />
             ) : (
-              <PaneRest />
+              <PaneRest art="updates" icon={CircleDashed} title={t("status.pane.title")} text={t("status.pane.text")} />
             )}
           </div>
         </div>

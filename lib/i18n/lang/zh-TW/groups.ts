@@ -41,6 +41,8 @@ export const zhTW: Translation<typeof en> = {
   "community.joinButton": "加入",
   "community.joined": "已加入 {name}",
   "community.empty": "還沒有社群。建立一個社群，把多個群組放在一起，並設置公告頻道。",
+  "community.paneTitle": "選擇一個社群",
+  "community.paneText": "從清單中選擇一個，查看它的群組。",
   "community.notFound": "找不到此社群。",
   "community.heading": "社群",
   "community.groups_one": "{count} 個群組",

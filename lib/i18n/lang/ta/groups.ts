@@ -41,6 +41,8 @@ export const ta: Translation<typeof en> = {
   "community.joinButton": "சேர்",
   "community.joined": "{name} இல் சேர்ந்தீர்கள்",
   "community.empty": "இன்னும் சமூகங்கள் இல்லை. அறிவிப்புச் சேனலுடன் குழுக்களின் குழுவுக்கு ஒன்றைத் தொடங்குங்கள்.",
+  "community.paneTitle": "ஒரு சமூகத்தைத் தேர்ந்தெடுக்கவும்",
+  "community.paneText": "அதன் குழுக்களைப் பார்க்க பட்டியலில் ஒன்றைத் தேர்ந்தெடுக்கவும்.",
   "community.notFound": "சமூகம் கிடைக்கவில்லை.",
   "community.heading": "சமூகம்",
   "community.groups_one": "{count} குழு",

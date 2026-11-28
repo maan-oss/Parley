@@ -36,6 +36,8 @@ export const ca: Translation<typeof en> = {
   "empty.all": "Encara no hi ha cap trucada",
   "empty.missed": "No hi ha cap trucada perduda",
   "empty.text": "Les trucades que faci i rebi apareixeran aquí.",
+  "pane.title": "Tria una trucada",
+  "pane.text": "Tria’n una de la llista per veure’n els detalls.",
   "pick.title": "Truca a algú",
   "pick.noMatch": "Ningú de Parley coincideix amb això.",
   "favorites.title": "Preferits",

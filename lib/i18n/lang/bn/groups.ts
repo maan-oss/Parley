@@ -41,6 +41,8 @@ export const bn: Translation<typeof en> = {
   "community.joinButton": "যোগ দিন",
   "community.joined": "{name}-এ যোগ দেওয়া হয়েছে",
   "community.empty": "এখনও কোনো কমিউনিটি নেই। একাধিক গ্রুপ নিয়ে একটি কমিউনিটি শুরু করুন, সঙ্গে থাকবে ঘোষণা চ্যানেল।",
+  "community.paneTitle": "একটি কমিউনিটি বেছে নিন",
+  "community.paneText": "গ্রুপগুলো দেখতে তালিকা থেকে একটি বেছে নিন।",
   "community.notFound": "কমিউনিটিটি পাওয়া যায়নি।",
   "community.heading": "কমিউনিটি",
   "community.groups_one": "{count}টি গ্রুপ",

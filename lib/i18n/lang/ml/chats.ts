@@ -135,6 +135,8 @@ export const ml: Translation<typeof en> = {
   "favorites.noneText": "ഏറ്റവും കൂടുതൽ സംസാരിക്കുന്നവരെ ഒരു ടാപ്പ് അകലെ നിർത്തുക.",
   "requests.emptyText": "അറിയാത്തവരുടെ സന്ദേശങ്ങൾ നിങ്ങൾ സ്വീകരിക്കുന്നത് വരെ ഇവിടെ കാത്തിരിക്കും.",
   "desktop.title": "Parley ഡെസ്ക്ടോപ്പിന്",
+  "pane.title": "ഒരു ചാറ്റ് തിരഞ്ഞെടുക്കുക",
+  "pane.text": "പട്ടികയിൽ നിന്ന് ഒന്ന് തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ പുതിയത് ആരംഭിക്കുക.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

@@ -41,6 +41,8 @@ export const fi: Translation<typeof en> = {
   "community.joinButton": "Liity",
   "community.joined": "Liityitte yhteisöön {name}",
   "community.empty": "Ei vielä yhteisöjä. Luo yhteisö, johon voi kuulua useita ryhmiä ja ilmoituskanava.",
+  "community.paneTitle": "Valitse yhteisö",
+  "community.paneText": "Valitse luettelosta nähdäksesi sen ryhmät.",
   "community.notFound": "Yhteisöä ei löytynyt.",
   "community.heading": "Yhteisö",
   "community.groups_one": "{count} ryhmä",

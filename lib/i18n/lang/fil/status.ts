@@ -17,6 +17,8 @@ export const fil: Translation<typeof en> = {
   "muted": "Mga naka-mute na update",
   "empty.title": "Wala pang update mula sa iyong mga contact",
   "empty.text": "Kapag nagbahagi ng update ang mga contact mo, makikita ito rito sa loob ng isang araw.",
+  "pane.title": "Nakita mo na lahat",
+  "pane.text": "Pumili ng tao sa listahan para panoorin ulit ang mga update niya.",
   "archive.emptyText": "Itinatago rito sa device na ito ang mga update mo kapag tapos na ang araw nila.",
   "mute": "I-mute ang mga update",
   "unmute": "I-unmute ang mga update",

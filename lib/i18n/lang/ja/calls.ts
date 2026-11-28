@@ -36,6 +36,8 @@ export const ja: Translation<typeof en> = {
   "empty.all": "まだ通話はありません",
   "empty.missed": "不在着信はありません",
   "empty.text": "発信・着信した通話がここに表示されます。",
+  "pane.title": "通話を選択",
+  "pane.text": "詳細を見るには、リストから選んでください。",
   "pick.title": "相手を選んで発信",
   "pick.noMatch": "該当する人は Parley にいません。",
   "favorites.title": "お気に入り",

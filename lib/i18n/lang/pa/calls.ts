@@ -36,6 +36,8 @@ export const pa: Translation<typeof en> = {
   "empty.all": "ਅਜੇ ਕੋਈ ਕਾਲ ਨਹੀਂ",
   "empty.missed": "ਕੋਈ ਮਿਸ ਹੋਈ ਕਾਲ ਨਹੀਂ",
   "empty.text": "ਤੁਹਾਡੀਆਂ ਕੀਤੀਆਂ ਅਤੇ ਪ੍ਰਾਪਤ ਕੀਤੀਆਂ ਕਾਲਾਂ ਇੱਥੇ ਦਿਖਣਗੀਆਂ।",
+  "pane.title": "ਕਾਲ ਚੁਣੋ",
+  "pane.text": "ਵੇਰਵੇ ਦੇਖਣ ਲਈ ਸੂਚੀ ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ।",
   "pick.title": "ਕਿਸੇ ਨੂੰ ਕਾਲ ਕਰੋ",
   "pick.noMatch": "Parley 'ਤੇ ਇਸ ਨਾਲ ਕੋਈ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
   "favorites.title": "ਪਸੰਦੀਦਾ",

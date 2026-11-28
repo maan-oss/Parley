@@ -41,6 +41,8 @@ export const de: Translation<typeof en> = {
   "community.joinButton": "Beitreten",
   "community.joined": "{name} beigetreten",
   "community.empty": "Noch keine Communities. Starten Sie eine für mehrere Gruppen, mit einem Ankündigungskanal.",
+  "community.paneTitle": "Community auswählen",
+  "community.paneText": "Wählen Sie eine aus der Liste, um ihre Gruppen zu sehen.",
   "community.notFound": "Community nicht gefunden.",
   "community.heading": "Community", // en
   "community.groups_one": "{count} Gruppe",

@@ -36,6 +36,8 @@ export const es: Translation<typeof en> = {
   "empty.all": "Aún no hay llamadas",
   "empty.missed": "No hay llamadas perdidas",
   "empty.text": "Aquí aparecen las llamadas que haces y recibes.",
+  "pane.title": "Elige una llamada",
+  "pane.text": "Elige una de la lista para ver sus detalles.",
   "pick.title": "Llamar a alguien",
   "pick.noMatch": "Nadie en Parley coincide con eso.",
   "favorites.title": "Favoritos",

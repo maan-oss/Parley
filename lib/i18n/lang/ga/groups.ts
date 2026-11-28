@@ -47,6 +47,8 @@ export const ga: Translation<typeof en> = {
   "community.joinButton": "Téigh isteach",
   "community.joined": "Chuaigh tú isteach i {name}",
   "community.empty": "Níl aon phobal ann go fóill. Tosaigh ceann do ghrúpa de ghrúpaí, le cainéal fógairtí.",
+  "community.paneTitle": "Roghnaigh pobal",
+  "community.paneText": "Roghnaigh ceann ón liosta chun a ghrúpaí a fheiceáil.",
   "community.notFound": "Níor aimsíodh an pobal.",
   "community.heading": "Pobal",
   "community.groups_one": "{count} grúpa",

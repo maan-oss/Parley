@@ -41,6 +41,8 @@ export const kn: Translation<typeof en> = {
   "community.joinButton": "ಸೇರಿ",
   "community.joined": "{name} ಗೆ ಸೇರಲಾಗಿದೆ",
   "community.empty": "ಇನ್ನೂ ಯಾವುದೇ ಸಮುದಾಯಗಳಿಲ್ಲ. ಗುಂಪುಗಳ ಗುಂಪಿಗಾಗಿ ಒಂದನ್ನು ಪ್ರಾರಂಭಿಸಿ, ಪ್ರಕಟಣೆಗಳ ಚಾನಲ್‌ನೊಂದಿಗೆ.",
+  "community.paneTitle": "ಸಮುದಾಯ ಆಯ್ಕೆಮಾಡಿ",
+  "community.paneText": "ಅದರ ಗುಂಪುಗಳನ್ನು ನೋಡಲು ಪಟ್ಟಿಯಿಂದ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
   "community.notFound": "ಸಮುದಾಯ ಸಿಗಲಿಲ್ಲ.",
   "community.heading": "ಸಮುದಾಯ",
   "community.groups_one": "{count} ಗುಂಪು",

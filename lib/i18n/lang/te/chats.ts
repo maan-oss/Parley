@@ -135,6 +135,8 @@ export const te: Translation<typeof en> = {
   "favorites.noneText": "మీరు ఎక్కువగా మాట్లాడేవారిని ఒక్క ట్యాప్ దూరంలో ఉంచండి.",
   "requests.emptyText": "తెలియని వ్యక్తుల సందేశాలు మీరు అంగీకరించే వరకు ఇక్కడ ఉంటాయి.",
   "desktop.title": "డెస్క్‌టాప్ కోసం Parley",
+  "pane.title": "చాట్‌ను ఎంచుకోండి",
+  "pane.text": "జాబితా నుండి ఒకటి ఎంచుకోండి, లేదా కొత్తది ప్రారంభించండి.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

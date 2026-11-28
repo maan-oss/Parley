@@ -41,6 +41,8 @@ export const bg: Translation<typeof en> = {
   "community.joinButton": "Присъедини се",
   "community.joined": "Присъединихте се към {name}",
   "community.empty": "Още няма общности. Създайте една за група от групи, с канал за обяви.",
+  "community.paneTitle": "Изберете общност",
+  "community.paneText": "Изберете от списъка, за да видите групите ѝ.",
   "community.notFound": "Общността не е намерена.",
   "community.heading": "Общност",
   "community.groups_one": "{count} група",

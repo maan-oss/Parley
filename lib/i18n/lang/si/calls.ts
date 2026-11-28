@@ -36,6 +36,8 @@ export const si: Translation<typeof en> = {
   "empty.all": "තවම ඇමතුම් නැත",
   "empty.missed": "මග හැරුණු ඇමතුම් නැත",
   "empty.text": "ඔබ කරන සහ ලබන ඇමතුම් මෙහි පෙන්වයි.",
+  "pane.title": "ඇමතුමක් තෝරන්න",
+  "pane.text": "විස්තර බැලීමට ලැයිස්තුවෙන් එකක් තෝරන්න.",
   "pick.title": "යමෙකු ඇමතන්න",
   "pick.noMatch": "එයට ගැළපෙන කිසිවෙක් Parley හි නැත.",
   "favorites.title": "ප්‍රියතම",

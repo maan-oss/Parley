@@ -36,6 +36,8 @@ export const sk: Translation<typeof en> = {
   "empty.all": "Zatiaľ žiadne hovory",
   "empty.missed": "Žiadne zmeškané hovory",
   "empty.text": "Tu sa zobrazia hovory, ktoré uskutočníte a prijmete.",
+  "pane.title": "Vyberte hovor",
+  "pane.text": "Vyberte zo zoznamu a uvidíte podrobnosti.",
   "pick.title": "Zavolať niekomu",
   "pick.noMatch": "Na Parley nikto nezodpovedá tomuto hľadaniu.",
   "favorites.title": "Obľúbené",

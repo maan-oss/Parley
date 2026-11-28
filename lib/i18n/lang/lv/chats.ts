@@ -139,6 +139,8 @@ export const lv: Translation<typeof en> = {
   "favorites.noneText": "Turi cilvēkus, ar kuriem runā visvairāk, viena pieskāriena attālumā.",
   "requests.emptyText": "Ziņas no nepazīstamiem cilvēkiem gaida šeit, līdz tās pieņem.",
   "desktop.title": "Parley darbvirsmai",
+  "pane.title": "Izvēlieties tērzēšanu",
+  "pane.text": "Izvēlieties no saraksta vai sāciet jaunu.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

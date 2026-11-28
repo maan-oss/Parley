@@ -36,6 +36,8 @@ export const zhCN: Translation<typeof en> = {
   "empty.all": "还没有通话",
   "empty.missed": "没有未接来电",
   "empty.text": "你拨出和接听的通话会显示在这里。",
+  "pane.title": "选择一个通话",
+  "pane.text": "从列表中选择一个，查看详细信息。",
   "pick.title": "呼叫某人",
   "pick.noMatch": "Parley 上没有与之匹配的人。",
   "favorites.title": "收藏",

@@ -36,6 +36,8 @@ export const kn: Translation<typeof en> = {
   "empty.all": "ಇನ್ನೂ ಯಾವುದೇ ಕರೆಗಳಿಲ್ಲ",
   "empty.missed": "ತಪ್ಪಿದ ಕರೆಗಳಿಲ್ಲ",
   "empty.text": "ನೀವು ಮಾಡುವ ಮತ್ತು ಸ್ವೀಕರಿಸುವ ಕರೆಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "pane.title": "ಕರೆ ಆಯ್ಕೆಮಾಡಿ",
+  "pane.text": "ವಿವರಗಳನ್ನು ನೋಡಲು ಪಟ್ಟಿಯಿಂದ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
   "pick.title": "ಯಾರಿಗಾದರೂ ಕರೆ ಮಾಡಿ",
   "pick.noMatch": "Parley ನಲ್ಲಿ ಆ ಹೆಸರಿಗೆ ಹೊಂದುವ ಯಾರೂ ಇಲ್ಲ.",
   "favorites.title": "ಮೆಚ್ಚಿನವುಗಳು",

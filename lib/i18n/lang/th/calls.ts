@@ -36,6 +36,8 @@ export const th: Translation<typeof en> = {
   "empty.all": "ยังไม่มีการโทร",
   "empty.missed": "ไม่มีสายที่ไม่ได้รับ",
   "empty.text": "การโทรที่คุณโทรออกและรับสายจะแสดงที่นี่",
+  "pane.title": "เลือกการโทร",
+  "pane.text": "เลือกจากรายการเพื่อดูรายละเอียด",
   "pick.title": "โทรหาใครสักคน",
   "pick.noMatch": "ไม่พบใครบน Parley ที่ตรงกับคำค้นนี้",
   "favorites.title": "รายการโปรด",

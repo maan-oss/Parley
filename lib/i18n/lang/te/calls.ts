@@ -36,6 +36,8 @@ export const te: Translation<typeof en> = {
   "empty.all": "ఇంకా కాల్స్ లేవు",
   "empty.missed": "మిస్ అయిన కాల్స్ లేవు",
   "empty.text": "మీరు చేసిన, మీకు వచ్చిన కాల్స్ ఇక్కడ కనిపిస్తాయి.",
+  "pane.title": "కాల్‌ను ఎంచుకోండి",
+  "pane.text": "వివరాలు చూడటానికి జాబితా నుండి ఒకటి ఎంచుకోండి.",
   "pick.title": "ఎవరికైనా కాల్ చేయండి",
   "pick.noMatch": "Parleyలో అలాంటి వారు ఎవరూ లేరు.",
   "favorites.title": "ఇష్టాలు",

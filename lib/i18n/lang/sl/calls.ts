@@ -36,6 +36,8 @@ export const sl: Translation<typeof en> = {
   "empty.all": "Še ni klicev",
   "empty.missed": "Ni zgrešenih klicev",
   "empty.text": "Tukaj se prikažejo klici, ki jih opravite in prejmete.",
+  "pane.title": "Izberite klic",
+  "pane.text": "Izberite enega s seznama za podrobnosti.",
   "pick.title": "Pokličite nekoga",
   "pick.noMatch": "Nihče na Parleyju ne ustreza iskanju.",
   "favorites.title": "Priljubljeni",

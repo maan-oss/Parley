@@ -17,6 +17,8 @@ export const sq: Translation<typeof en> = {
   "muted": "Përditësime të heshtura",
   "empty.title": "Ende asnjë përditësim nga kontaktet tuaja",
   "empty.text": "Kur kontaktet e tua ndajnë një përditësim, ai shfaqet këtu për një ditë.",
+  "pane.title": "I ke parë të gjitha",
+  "pane.text": "Zgjidh dikë nga lista për t’i parë sërish përditësimet.",
   "archive.emptyText": "Përditësimet e tua ruhen këtu në këtë pajisje pasi u mbaron dita.",
   "mute": "Heshto përditësimet",
   "unmute": "Hiq heshtjen e përditësimeve",

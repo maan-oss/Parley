@@ -41,6 +41,8 @@ export const fa: Translation<typeof en> = {
   "community.joinButton": "پیوستن",
   "community.joined": "به {name} پیوستید",
   "community.empty": "هنوز جامعه‌ای نیست. یکی برای مجموعه‌ای از گروه‌ها با کانال اعلان‌ها بسازید.",
+  "community.paneTitle": "یک انجمن انتخاب کنید",
+  "community.paneText": "برای دیدن گروه‌هایش، یکی را از فهرست انتخاب کنید.",
   "community.notFound": "جامعه پیدا نشد.",
   "community.heading": "جامعه",
   "community.groups_one": "{count} گروه",

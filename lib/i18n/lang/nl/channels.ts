@@ -9,6 +9,8 @@ export const nl: Translation<typeof en> = {
   "following": "Gevolgd",
   "discover": "Ontdekken",
   "followingEmpty": "Kanalen die u volgt, verschijnen hier.",
+  "pane.title": "Kies een kanaal",
+  "pane.text": "Kies er een uit de lijst om de berichten te lezen.",
   "discoverEmpty": "Er zijn nog geen kanalen om te ontdekken.",
   "noMatch": "Geen kanalen komen overeen met “{query}”.",
   "noPosts": "Nog geen posts",

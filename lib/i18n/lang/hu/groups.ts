@@ -41,6 +41,8 @@ export const hu: Translation<typeof en> = {
   "community.joinButton": "Csatlakozás",
   "community.joined": "Csatlakozott: {name}",
   "community.empty": "Még nincsenek közösségek. Hozzon létre egyet csoportok összefogására, közlemények csatornájával.",
+  "community.paneTitle": "Válassz közösséget",
+  "community.paneText": "Válassz egyet a listából a csoportjaihoz.",
   "community.notFound": "A közösség nem található.",
   "community.heading": "Közösség",
   "community.groups_one": "{count} csoport",

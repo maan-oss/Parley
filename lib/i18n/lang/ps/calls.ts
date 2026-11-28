@@ -36,6 +36,8 @@ export const ps: Translation<typeof en> = {
   "empty.all": "تر اوسه هیڅ زنګ نشته",
   "empty.missed": "هیڅ ځواب نشوی زنګ نشته",
   "empty.text": "هغه زنګونه چې تاسو یې کوئ او ترلاسه کوئ دلته ښکاري.",
+  "pane.title": "یوه زنګ وټاکئ",
+  "pane.text": "د جزیاتو لیدو لپاره له لېست څخه یو وټاکئ.",
   "pick.title": "یو چا ته زنګ وکړئ",
   "pick.noMatch": "په Parley کې دې سره سمون لرونکی هیچا نشته.",
   "favorites.title": "خوښې",

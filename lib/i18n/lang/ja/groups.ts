@@ -41,6 +41,8 @@ export const ja: Translation<typeof en> = {
   "community.joinButton": "参加",
   "community.joined": "{name}に参加しました",
   "community.empty": "まだコミュニティがありません。お知らせチャンネル付きで、グループをまとめるコミュニティを作成できます。",
+  "community.paneTitle": "コミュニティを選択",
+  "community.paneText": "グループを見るには、リストから選んでください。",
   "community.notFound": "コミュニティが見つかりません。",
   "community.heading": "コミュニティ",
   "community.groups_one": "グループ {count}件",

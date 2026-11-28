@@ -135,6 +135,8 @@ export const mr: Translation<typeof en> = {
   "favorites.noneText": "ज्यांच्याशी सर्वाधिक बोलता, त्यांना एका टॅपच्या अंतरावर ठेवा.",
   "requests.emptyText": "अनोळखी लोकांचे संदेश तुम्ही स्वीकारेपर्यंत इथे राहतात.",
   "desktop.title": "डेस्कटॉपसाठी Parley",
+  "pane.title": "चॅट निवडा",
+  "pane.text": "यादीतून एक निवडा, किंवा नवीन सुरू करा.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

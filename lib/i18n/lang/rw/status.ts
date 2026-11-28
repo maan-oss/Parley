@@ -17,6 +17,8 @@ export const rw: Translation<typeof en> = {
   "muted": "Amakuru yahagaritswe",
   "empty.title": "Nta makuru y’abo muvugana aratangwa",
   "empty.text": "Iyo abo muhuza basangije amakuru mashya, agaragara hano umunsi umwe.",
+  "pane.title": "Wabonye byose",
+  "pane.text": "Hitamo umuntu ku rutonde urebe amakuru ye mashya bundi bushya.",
   "archive.emptyText": "Amakuru yawe abikwa hano kuri iki gikoresho iyo umunsi wayo urangiye.",
   "mute": "Hagarika amakuru",
   "unmute": "Fungura amakuru",

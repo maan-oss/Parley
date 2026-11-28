@@ -41,6 +41,8 @@ export const nl: Translation<typeof en> = {
   "community.joinButton": "Meedoen",
   "community.joined": "Lid geworden van {name}",
   "community.empty": "Nog geen communities. Maak er één aan voor een groep groepen, met een aankondigingskanaal.",
+  "community.paneTitle": "Kies een community",
+  "community.paneText": "Kies er een uit de lijst om de groepen te zien.",
   "community.notFound": "Community niet gevonden.",
   "community.heading": "Community", // en
   "community.groups_one": "{count} groep",

@@ -17,6 +17,8 @@ export const hu: Translation<typeof en> = {
   "muted": "Némított állapotok",
   "empty.title": "Még nincsenek állapotfrissítések a névjegyeitől",
   "empty.text": "Ha a partnereid megosztanak valamit, az egy napig itt látható.",
+  "pane.title": "Mindent láttál",
+  "pane.text": "Válassz valakit a listából, hogy újra megnézd a frissítéseit.",
   "archive.emptyText": "A megosztásaid a napjuk lejárta után itt maradnak ezen az eszközön.",
   "mute": "Állapotok némítása",
   "unmute": "Állapotok némításának feloldása",

@@ -21,6 +21,8 @@ export const sl: Translation<typeof en> = {
   "muted": "Utišane posodobitve",
   "empty.title": "Od vaših stikov še ni posodobitev",
   "empty.text": "Ko tvoji stiki delijo novico, je tukaj vidna en dan.",
+  "pane.title": "Vse ste si ogledali",
+  "pane.text": "Izberite nekoga s seznama, da si znova ogledate njegove posodobitve.",
   "archive.emptyText": "Tvoje novice se po izteku njihovega dne hranijo tukaj na tej napravi.",
   "mute": "Utišaj posodobitve",
   "unmute": "Prekliči utišanje posodobitev",

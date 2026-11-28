@@ -142,6 +142,8 @@ export const cs: Translation<typeof en> = {
   "favorites.noneText": "Mějte lidi, se kterými mluvíte nejvíc, na jedno klepnutí.",
   "requests.emptyText": "Zprávy od lidí, které neznáte, tu čekají, dokud je nepřijmete.",
   "desktop.title": "Parley pro počítač",
+  "pane.title": "Vyberte chat",
+  "pane.text": "Vyberte ze seznamu, nebo začněte nový.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

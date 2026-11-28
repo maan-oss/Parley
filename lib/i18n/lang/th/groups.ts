@@ -41,6 +41,8 @@ export const th: Translation<typeof en> = {
   "community.joinButton": "เข้าร่วม",
   "community.joined": "เข้าร่วม {name} แล้ว",
   "community.empty": "ยังไม่มีชุมชน สร้างชุมชนเพื่อรวมหลายกลุ่มเข้าด้วยกัน พร้อมช่องประกาศ",
+  "community.paneTitle": "เลือกชุมชน",
+  "community.paneText": "เลือกจากรายการเพื่อดูกลุ่มของชุมชน",
   "community.notFound": "ไม่พบชุมชนนี้",
   "community.heading": "ชุมชน",
   "community.groups_one": "{count} กลุ่ม",

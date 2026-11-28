@@ -9,6 +9,8 @@ export const zhCN: Translation<typeof en> = {
   "following": "已关注",
   "discover": "发现",
   "followingEmpty": "你关注的频道会显示在这里。",
+  "pane.title": "选择一个频道",
+  "pane.text": "从列表中选择一个，阅读它的帖子。",
   "discoverEmpty": "暂时还没有可发现的频道。",
   "noMatch": "没有与“{query}”匹配的频道。",
   "noPosts": "还没有帖子",

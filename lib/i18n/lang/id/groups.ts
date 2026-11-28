@@ -41,6 +41,8 @@ export const id: Translation<typeof en> = {
   "community.joinButton": "Gabung",
   "community.joined": "Bergabung ke {name}",
   "community.empty": "Belum ada komunitas. Mulai satu untuk kumpulan grup, dengan saluran pengumuman.",
+  "community.paneTitle": "Pilih komunitas",
+  "community.paneText": "Pilih satu dari daftar untuk melihat grupnya.",
   "community.notFound": "Komunitas tidak ditemukan.",
   "community.heading": "Komunitas",
   "community.groups_one": "{count} grup",

@@ -41,6 +41,8 @@ export const az: Translation<typeof en> = {
   "community.joinButton": "Qoşulun",
   "community.joined": "{name} icmasına qoşuldunuz",
   "community.empty": "Hələ icma yoxdur. Qrupların qrupu üçün elanlar kanalı ilə yeni icma yaradın.",
+  "community.paneTitle": "İcma seçin",
+  "community.paneText": "Qruplarını görmək üçün siyahıdan birini seçin.",
   "community.notFound": "İcma tapılmadı.",
   "community.heading": "İcma",
   "community.groups_one": "{count} qrup",

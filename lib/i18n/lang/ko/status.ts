@@ -17,6 +17,8 @@ export const ko: Translation<typeof en> = {
   "muted": "음소거한 업데이트",
   "empty.title": "연락처 사람들의 업데이트가 아직 없어요",
   "empty.text": "연락처가 업데이트를 공유하면 여기에 하루 동안 표시돼요.",
+  "pane.title": "모두 확인했어요",
+  "pane.text": "목록에서 사람을 골라 업데이트를 다시 보세요.",
   "archive.emptyText": "업데이트는 하루가 지나면 이 기기의 여기에 보관돼요.",
   "mute": "업데이트 음소거",
   "unmute": "업데이트 음소거 해제",

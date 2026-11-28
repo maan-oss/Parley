@@ -9,6 +9,8 @@ export const bn: Translation<typeof en> = {
   "following": "ফলো করছেন",
   "discover": "খুঁজে দেখুন",
   "followingEmpty": "আপনি যেসব চ্যানেল ফলো করেন, সেগুলো এখানে দেখাবে।",
+  "pane.title": "একটি চ্যানেল বেছে নিন",
+  "pane.text": "পোস্ট পড়তে তালিকা থেকে একটি বেছে নিন।",
   "discoverEmpty": "খুঁজে দেখার মতো কোনো চ্যানেল এখনও নেই।",
   "noMatch": "“{query}”-এর সঙ্গে কোনো চ্যানেল মেলেনি।",
   "noPosts": "এখনও কোনো পোস্ট নেই",

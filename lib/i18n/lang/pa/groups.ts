@@ -41,6 +41,8 @@ export const pa: Translation<typeof en> = {
   "community.joinButton": "ਸ਼ਾਮਲ ਹੋਵੋ",
   "community.joined": "{name} ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਗਏ",
   "community.empty": "ਅਜੇ ਕੋਈ ਕਮਿਊਨਿਟੀ ਨਹੀਂ। ਗਰੁੱਪਾਂ ਦੇ ਸਮੂਹ ਲਈ ਇੱਕ ਬਣਾਓ, ਜਿਸ ਵਿੱਚ ਐਲਾਨ ਚੈਨਲ ਹੋਵੇ।",
+  "community.paneTitle": "ਕਮਿਊਨਿਟੀ ਚੁਣੋ",
+  "community.paneText": "ਉਸਦੇ ਗਰੁੱਪ ਦੇਖਣ ਲਈ ਸੂਚੀ ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ।",
   "community.notFound": "ਕਮਿਊਨਿਟੀ ਨਹੀਂ ਮਿਲੀ।",
   "community.heading": "ਕਮਿਊਨਿਟੀ",
   "community.groups_one": "{count} ਗਰੁੱਪ",

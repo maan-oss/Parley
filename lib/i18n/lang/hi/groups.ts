@@ -41,6 +41,8 @@ export const hi: Translation<typeof en> = {
   "community.joinButton": "जुड़ें",
   "community.joined": "आप {name} से जुड़ गए",
   "community.empty": "अभी कोई कम्युनिटी नहीं है। कई ग्रुपों को एक साथ रखने के लिए, घोषणा चैनल वाली एक कम्युनिटी शुरू करें।",
+  "community.paneTitle": "कोई कम्युनिटी चुनें",
+  "community.paneText": "उसके ग्रुप देखने के लिए सूची से एक चुनें।",
   "community.notFound": "कम्युनिटी नहीं मिली।",
   "community.heading": "कम्युनिटी",
   "community.groups_one": "{count} ग्रुप",

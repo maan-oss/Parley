@@ -36,6 +36,8 @@ export const ga: Translation<typeof en> = {
   "empty.all": "Níl aon ghlao ann go fóill",
   "empty.missed": "Níl aon ghlao caillte ann",
   "empty.text": "Taispeánfar anseo na glaonna a dhéanann tú agus a fhaigheann tú.",
+  "pane.title": "Roghnaigh glao",
+  "pane.text": "Roghnaigh ceann ón liosta chun na sonraí a fheiceáil.",
   "pick.title": "Glaoigh ar dhuine",
   "pick.noMatch": "Níl aon duine ar Parley ag teacht leis sin.",
   "favorites.title": "Ceanáin",

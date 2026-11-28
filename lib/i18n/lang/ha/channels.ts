@@ -9,6 +9,8 @@ export const ha: Translation<typeof en> = {
   "following": "Kuna bi",
   "discover": "Gano",
   "followingEmpty": "Tashoshin da kuke bi za su bayyana a nan.",
+  "pane.title": "Zaɓi tasha",
+  "pane.text": "Zaɓi ɗaya daga jerin don karanta rubuce-rubucenta.",
   "discoverEmpty": "Babu tashoshin da za a gano tukuna.",
   "noMatch": "Babu tashar da ta dace da “{query}”.",
   "noPosts": "Babu wallafe-wallafe tukuna",

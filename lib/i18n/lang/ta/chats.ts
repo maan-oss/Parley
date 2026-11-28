@@ -135,6 +135,8 @@ export const ta: Translation<typeof en> = {
   "favorites.noneText": "நீங்கள் அதிகம் பேசுபவர்களை ஒரே தட்டலில் அணுகுங்கள்.",
   "requests.emptyText": "தெரியாதவர்களின் செய்திகள் நீங்கள் ஏற்கும் வரை இங்கே காத்திருக்கும்.",
   "desktop.title": "டெஸ்க்டாப்புக்கான Parley",
+  "pane.title": "ஒரு அரட்டையைத் தேர்ந்தெடுக்கவும்",
+  "pane.text": "பட்டியலில் ஒன்றைத் தேர்ந்தெடுக்கவும் அல்லது புதியதைத் தொடங்கவும்.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

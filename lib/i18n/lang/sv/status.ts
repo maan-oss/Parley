@@ -17,6 +17,8 @@ export const sv: Translation<typeof en> = {
   "muted": "Tystade uppdateringar",
   "empty.title": "Inga uppdateringar från era kontakter än",
   "empty.text": "När dina kontakter delar en uppdatering visas den här i ett dygn.",
+  "pane.title": "Du har sett allt",
+  "pane.text": "Välj någon i listan för att se deras uppdateringar igen.",
   "archive.emptyText": "Dina uppdateringar sparas här på den här enheten när deras dygn är slut.",
   "mute": "Tysta uppdateringar",
   "unmute": "Ljud på för uppdateringar",

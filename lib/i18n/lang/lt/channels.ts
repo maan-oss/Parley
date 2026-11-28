@@ -9,6 +9,8 @@ export const lt: Translation<typeof en> = {
   "following": "Sekami",
   "discover": "Atrasti",
   "followingEmpty": "Čia atsiras kanalai, kuriuos sekate.",
+  "pane.title": "Pasirinkite kanalą",
+  "pane.text": "Pasirinkite iš sąrašo, kad skaitytumėte jo įrašus.",
   "discoverEmpty": "Kol kas nėra kanalų, kuriuos būtų galima atrasti.",
   "noMatch": "Nė vienas kanalas neatitinka „{query}“.",
   "noPosts": "Įrašų dar nėra",

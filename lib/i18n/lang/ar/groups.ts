@@ -47,6 +47,8 @@ export const ar: Translation<typeof en> = {
   "community.joinButton": "انضمام",
   "community.joined": "انضممت إلى {name}",
   "community.empty": "لا توجد مجتمعات بعد. أنشئ مجتمعًا يجمع عدة مجموعات، مع قناة للإعلانات.",
+  "community.paneTitle": "اختر مجتمعًا",
+  "community.paneText": "اختر واحدًا من القائمة لرؤية مجموعاته.",
   "community.notFound": "لم يتم العثور على المجتمع.",
   "community.heading": "المجتمع",
   "community.groups_one": "مجموعة واحدة",

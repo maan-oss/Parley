@@ -9,6 +9,8 @@ export const vi: Translation<typeof en> = {
   "following": "Đang theo dõi",
   "discover": "Khám phá",
   "followingEmpty": "Các kênh bạn theo dõi sẽ hiện ở đây.",
+  "pane.title": "Chọn một kênh",
+  "pane.text": "Chọn một kênh trong danh sách để đọc bài đăng.",
   "discoverEmpty": "Chưa có kênh nào để khám phá.",
   "noMatch": "Không có kênh nào khớp với “{query}”.",
   "noPosts": "Chưa có bài đăng",

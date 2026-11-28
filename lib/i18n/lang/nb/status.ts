@@ -17,6 +17,8 @@ export const nb: Translation<typeof en> = {
   "muted": "Dempede oppdateringer",
   "empty.title": "Ingen oppdateringer fra kontaktene dine ennå",
   "empty.text": "Når kontaktene dine deler en oppdatering, vises den her i et døgn.",
+  "pane.title": "Du har sett alt",
+  "pane.text": "Velg noen fra listen for å se oppdateringene deres igjen.",
   "archive.emptyText": "Oppdateringene dine lagres her på denne enheten når døgnet deres er over.",
   "mute": "Demp oppdateringer",
   "unmute": "Slå på lyd for oppdateringer",

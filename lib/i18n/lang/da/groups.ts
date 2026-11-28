@@ -41,6 +41,8 @@ export const da: Translation<typeof en> = {
   "community.joinButton": "Deltag",
   "community.joined": "Du er nu med i {name}",
   "community.empty": "Ingen fællesskaber endnu. Start et for en gruppe af grupper med en kanal til meddelelser.",
+  "community.paneTitle": "Vælg et fællesskab",
+  "community.paneText": "Vælg et fra listen for at se dets grupper.",
   "community.notFound": "Fællesskabet blev ikke fundet.",
   "community.heading": "Fællesskab",
   "community.groups_one": "{count} gruppe",

@@ -9,6 +9,8 @@ export const sq: Translation<typeof en> = {
   "following": "Të ndjekura",
   "discover": "Zbulo",
   "followingEmpty": "Kanalet që ndiqni do të shfaqen këtu.",
+  "pane.title": "Zgjidh një kanal",
+  "pane.text": "Zgjidh një nga lista për të lexuar postimet e tij.",
   "discoverEmpty": "Ende nuk ka kanale për të zbuluar.",
   "noMatch": "Asnjë kanal nuk përputhet me “{query}”.",
   "noPosts": "Ende asnjë postim",

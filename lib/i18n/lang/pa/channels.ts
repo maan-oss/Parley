@@ -9,6 +9,8 @@ export const pa: Translation<typeof en> = {
   "following": "ਫ਼ਾਲੋ ਕੀਤੇ",
   "discover": "ਖੋਜੋ",
   "followingEmpty": "ਜਿਨ੍ਹਾਂ ਚੈਨਲਾਂ ਨੂੰ ਤੁਸੀਂ ਫ਼ਾਲੋ ਕਰੋਗੇ, ਉਹ ਇੱਥੇ ਦਿਖਣਗੇ।",
+  "pane.title": "ਚੈਨਲ ਚੁਣੋ",
+  "pane.text": "ਉਸਦੀਆਂ ਪੋਸਟਾਂ ਪੜ੍ਹਨ ਲਈ ਸੂਚੀ ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ।",
   "discoverEmpty": "ਅਜੇ ਖੋਜਣ ਲਈ ਕੋਈ ਚੈਨਲ ਨਹੀਂ ਹੈ।",
   "noMatch": "“{query}” ਨਾਲ ਕੋਈ ਚੈਨਲ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।",
   "noPosts": "ਅਜੇ ਕੋਈ ਪੋਸਟ ਨਹੀਂ",

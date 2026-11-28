@@ -135,6 +135,8 @@ export const kn: Translation<typeof en> = {
   "favorites.noneText": "ನೀವು ಹೆಚ್ಚು ಮಾತನಾಡುವವರನ್ನು ಒಂದು ಟ್ಯಾಪ್ ದೂರದಲ್ಲಿ ಇಡಿ.",
   "requests.emptyText": "ಪರಿಚಯವಿಲ್ಲದವರ ಸಂದೇಶಗಳು ನೀವು ಸ್ವೀಕರಿಸುವವರೆಗೆ ಇಲ್ಲಿ ಇರುತ್ತವೆ.",
   "desktop.title": "ಡೆಸ್ಕ್‌ಟಾಪ್‌ಗಾಗಿ Parley",
+  "pane.title": "ಚಾಟ್ ಆಯ್ಕೆಮಾಡಿ",
+  "pane.text": "ಪಟ್ಟಿಯಿಂದ ಒಂದನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಹೊಸದನ್ನು ಪ್ರಾರಂಭಿಸಿ.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

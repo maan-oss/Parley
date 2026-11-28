@@ -9,6 +9,8 @@ export const lv: Translation<typeof en> = {
   "following": "Sekoju",
   "discover": "Atklāt",
   "followingEmpty": "Šeit parādīsies kanāli, kuriem sekojat.",
+  "pane.title": "Izvēlieties kanālu",
+  "pane.text": "Izvēlieties no saraksta, lai lasītu tā ierakstus.",
   "discoverEmpty": "Vēl nav kanālu, ko atklāt.",
   "noMatch": "Neviens kanāls neatbilst vaicājumam „{query}“.",
   "noPosts": "Vēl nav ierakstu",

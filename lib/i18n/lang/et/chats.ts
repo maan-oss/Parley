@@ -135,6 +135,8 @@ export const et: Translation<typeof en> = {
   "favorites.noneText": "Hoia inimesed, kellega kõige rohkem räägid, ühe puudutuse kaugusel.",
   "requests.emptyText": "Võõraste sõnumid ootavad siin, kuni need vastu võtad.",
   "desktop.title": "Parley töölaual",
+  "pane.title": "Vali vestlus",
+  "pane.text": "Vali loendist üks või alusta uut.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

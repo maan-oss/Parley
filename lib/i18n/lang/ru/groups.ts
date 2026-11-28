@@ -45,6 +45,8 @@ export const ru: Translation<typeof en> = {
   "community.joinButton": "Вступить",
   "community.joined": "Вы вступили в сообщество «{name}»",
   "community.empty": "Сообществ пока нет. Создайте сообщество, чтобы объединить группы и вести канал объявлений.",
+  "community.paneTitle": "Выберите сообщество",
+  "community.paneText": "Выберите сообщество в списке, чтобы увидеть его группы.",
   "community.notFound": "Сообщество не найдено.",
   "community.heading": "Сообщество",
   "community.groups_one": "{count} группа",

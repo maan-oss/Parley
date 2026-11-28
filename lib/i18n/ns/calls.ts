@@ -44,6 +44,8 @@ export const en = {
   "empty.all": "No calls yet",
   "empty.missed": "No missed calls",
   "empty.text": "Calls you make and receive show up here.",
+  "pane.title": "Choose a call",
+  "pane.text": "Pick one from the list to see its details.",
   "pick.title": "Call someone",
   "pick.noMatch": "No one on Parley matches that.",
   "favorites.title": "Favourites",

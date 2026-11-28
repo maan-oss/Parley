@@ -13,6 +13,8 @@ export const en = {
   "following": "Following",
   "discover": "Discover",
   "followingEmpty": "Channels you follow will show up here.",
+  "pane.title": "Choose a channel",
+  "pane.text": "Pick one from the list to read its posts.",
   "discoverEmpty": "There are no channels to discover yet.",
   "noMatch": "No channels match “{query}”.",
   "noPosts": "No posts yet",

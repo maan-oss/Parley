@@ -36,6 +36,8 @@ export const ru: Translation<typeof en> = {
   "empty.all": "Звонков пока нет",
   "empty.missed": "Пропущенных звонков нет",
   "empty.text": "Здесь появятся ваши входящие и исходящие звонки.",
+  "pane.title": "Выберите звонок",
+  "pane.text": "Выберите звонок в списке, чтобы увидеть подробности.",
   "pick.title": "Позвонить кому-нибудь",
   "pick.noMatch": "В Parley никого с таким именем нет.",
   "favorites.title": "Избранное",

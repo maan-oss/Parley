@@ -17,6 +17,8 @@ export const tr: Translation<typeof en> = {
   "muted": "Sessize alınan güncellemeler",
   "empty.title": "Kişilerinizden henüz güncelleme yok",
   "empty.text": "Kişilerin bir güncelleme paylaştığında burada bir gün görünür.",
+  "pane.title": "Hepsini gördünüz",
+  "pane.text": "Güncellemelerini yeniden izlemek için listeden birini seçin.",
   "archive.emptyText": "Güncellemelerin günleri dolunca bu cihazda burada saklanır.",
   "mute": "Güncellemeleri sessize al",
   "unmute": "Güncellemelerin sesini aç",

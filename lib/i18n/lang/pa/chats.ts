@@ -135,6 +135,8 @@ export const pa: Translation<typeof en> = {
   "favorites.noneText": "ਜਿਨ੍ਹਾਂ ਨਾਲ ਸਭ ਤੋਂ ਵੱਧ ਗੱਲ ਕਰਦੇ ਹੋ, ਉਨ੍ਹਾਂ ਨੂੰ ਇੱਕ ਟੈਪ ਦੀ ਦੂਰੀ 'ਤੇ ਰੱਖੋ।",
   "requests.emptyText": "ਅਣਜਾਣ ਲੋਕਾਂ ਦੇ ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਮਨਜ਼ੂਰ ਕਰਨ ਤੱਕ ਇੱਥੇ ਰਹਿੰਦੇ ਹਨ।",
   "desktop.title": "ਡੈਸਕਟਾਪ ਲਈ Parley",
+  "pane.title": "ਚੈਟ ਚੁਣੋ",
+  "pane.text": "ਸੂਚੀ ਵਿੱਚੋਂ ਇੱਕ ਚੁਣੋ, ਜਾਂ ਨਵੀਂ ਸ਼ੁਰੂ ਕਰੋ।",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

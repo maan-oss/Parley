@@ -9,6 +9,8 @@ export const bg: Translation<typeof en> = {
   "following": "Последвани",
   "discover": "Откриване",
   "followingEmpty": "Каналите, които следвате, ще се показват тук.",
+  "pane.title": "Изберете канал",
+  "pane.text": "Изберете от списъка, за да прочетете публикациите му.",
   "discoverEmpty": "Още няма канали за откриване.",
   "noMatch": "Няма канали, които съвпадат с „{query}“.",
   "noPosts": "Още няма публикации",

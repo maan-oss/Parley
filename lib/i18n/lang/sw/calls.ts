@@ -36,6 +36,8 @@ export const sw: Translation<typeof en> = {
   "empty.all": "Bado hakuna simu",
   "empty.missed": "Hakuna simu zilizokosekana",
   "empty.text": "Simu unazopiga na kupokea zinaonekana hapa.",
+  "pane.title": "Chagua simu",
+  "pane.text": "Chagua moja kwenye orodha ili kuona maelezo yake.",
   "pick.title": "Mpigie mtu simu",
   "pick.noMatch": "Hakuna mtu kwenye Parley anayelingana na hilo.",
   "favorites.title": "Vipendwa",

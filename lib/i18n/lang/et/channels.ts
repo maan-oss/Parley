@@ -9,6 +9,8 @@ export const et: Translation<typeof en> = {
   "following": "Jälgitavad",
   "discover": "Avasta",
   "followingEmpty": "Siin kuvatakse kanalid, mida jälgite.",
+  "pane.title": "Vali kanal",
+  "pane.text": "Vali loendist üks, et lugeda selle postitusi.",
   "discoverEmpty": "Avastamiseks pole veel ühtegi kanalit.",
   "noMatch": "Ükski kanal ei vasta päringule „{query}“.",
   "noPosts": "Postitusi pole veel",

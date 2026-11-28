@@ -36,6 +36,8 @@ export const bn: Translation<typeof en> = {
   "empty.all": "এখনও কোনো কল নেই",
   "empty.missed": "কোনো মিসড কল নেই",
   "empty.text": "আপনার করা ও আসা কল এখানে দেখা যাবে।",
+  "pane.title": "একটি কল বেছে নিন",
+  "pane.text": "বিস্তারিত দেখতে তালিকা থেকে একটি বেছে নিন।",
   "pick.title": "কাউকে কল করুন",
   "pick.noMatch": "Parley-তে এর সঙ্গে কেউ মেলেনি।",
   "favorites.title": "পছন্দের তালিকা",

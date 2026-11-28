@@ -9,6 +9,8 @@ export const nb: Translation<typeof en> = {
   "following": "Følger",
   "discover": "Oppdag",
   "followingEmpty": "Kanaler du følger, vises her.",
+  "pane.title": "Velg en kanal",
+  "pane.text": "Velg en fra listen for å lese innleggene.",
   "discoverEmpty": "Det er ingen kanaler å oppdage ennå.",
   "noMatch": "Ingen kanaler samsvarer med «{query}».",
   "noPosts": "Ingen innlegg ennå",

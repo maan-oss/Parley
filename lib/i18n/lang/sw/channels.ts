@@ -9,6 +9,8 @@ export const sw: Translation<typeof en> = {
   "following": "Unazofuata",
   "discover": "Gundua",
   "followingEmpty": "Chaneli unazofuata zitaonekana hapa.",
+  "pane.title": "Chagua kituo",
+  "pane.text": "Chagua kimoja kwenye orodha ili kusoma machapisho yake.",
   "discoverEmpty": "Bado hakuna chaneli za kugundua.",
   "noMatch": "Hakuna chaneli inayolingana na “{query}”.",
   "noPosts": "Bado hakuna machapisho",

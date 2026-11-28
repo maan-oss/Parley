@@ -36,6 +36,8 @@ export const lv: Translation<typeof en> = {
   "empty.all": "Vēl nav zvanu",
   "empty.missed": "Nav neatbildētu zvanu",
   "empty.text": "Šeit tiks rādīti jūsu veiktie un saņemtie zvani.",
+  "pane.title": "Izvēlieties zvanu",
+  "pane.text": "Izvēlieties no saraksta, lai redzētu detaļas.",
   "pick.title": "Zvanīt kādam",
   "pick.noMatch": "Parley nav neviena, kas atbilstu šim.",
   "favorites.title": "Izlase",

@@ -36,6 +36,8 @@ export const zhTW: Translation<typeof en> = {
   "empty.all": "還沒有通話紀錄",
   "empty.missed": "沒有未接來電",
   "empty.text": "你撥出和接聽的通話會顯示在這裡。",
+  "pane.title": "選擇一通通話",
+  "pane.text": "從清單中選擇一通，查看詳細資訊。",
   "pick.title": "撥打給某人",
   "pick.noMatch": "Parley 上沒有符合的人。",
   "favorites.title": "我的最愛",

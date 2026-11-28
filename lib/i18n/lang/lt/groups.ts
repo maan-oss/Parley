@@ -43,6 +43,8 @@ export const lt: Translation<typeof en> = {
   "community.joinButton": "Prisijungti",
   "community.joined": "Prisijungta prie {name}",
   "community.empty": "Bendruomenių dar nėra. Sukurkite jų grupių grupę su skelbimų kanalu.",
+  "community.paneTitle": "Pasirinkite bendruomenę",
+  "community.paneText": "Pasirinkite iš sąrašo, kad pamatytumėte jos grupes.",
   "community.notFound": "Bendruomenė nerasta.",
   "community.heading": "Bendruomenė",
   "community.groups_one": "{count} grupė",

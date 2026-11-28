@@ -9,6 +9,8 @@ export const fi: Translation<typeof en> = {
   "following": "Seuratut",
   "discover": "Löydä",
   "followingEmpty": "Seuraamanne kanavat näkyvät täällä.",
+  "pane.title": "Valitse kanava",
+  "pane.text": "Valitse luettelosta lukeaksesi sen julkaisuja.",
   "discoverEmpty": "Löydettäviä kanavia ei ole vielä.",
   "noMatch": "Mikään kanava ei vastaa hakua ”{query}”.",
   "noPosts": "Ei vielä julkaisuja",

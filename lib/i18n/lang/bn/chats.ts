@@ -135,6 +135,8 @@ export const bn: Translation<typeof en> = {
   "favorites.noneText": "যাদের সাথে সবচেয়ে বেশি কথা বলেন, তাদের এক ট্যাপের দূরত্বে রাখুন।",
   "requests.emptyText": "অচেনা মানুষের মেসেজ আপনি গ্রহণ না করা পর্যন্ত এখানে থাকে।",
   "desktop.title": "ডেস্কটপের জন্য Parley",
+  "pane.title": "একটি চ্যাট বেছে নিন",
+  "pane.text": "তালিকা থেকে একটি বেছে নিন, অথবা নতুন শুরু করুন।",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

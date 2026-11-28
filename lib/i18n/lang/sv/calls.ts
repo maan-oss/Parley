@@ -36,6 +36,8 @@ export const sv: Translation<typeof en> = {
   "empty.all": "Inga samtal än",
   "empty.missed": "Inga missade samtal",
   "empty.text": "Samtal ni ringer och tar emot visas här.",
+  "pane.title": "Välj ett samtal",
+  "pane.text": "Välj ett i listan för att se detaljerna.",
   "pick.title": "Ring någon",
   "pick.noMatch": "Ingen på Parley matchar det.",
   "favorites.title": "Favoriter",

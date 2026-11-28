@@ -9,6 +9,8 @@ export const zu: Translation<typeof en> = {
   "following": "Olandelayo",
   "discover": "Thola",
   "followingEmpty": "Amachaneli olandelayo azovela lapha.",
+  "pane.title": "Khetha isiteshi",
+  "pane.text": "Khetha esisodwa ohlwini ukuze ufunde okuthunyelwe kwaso.",
   "discoverEmpty": "Awekho amachaneli okuwathola okwamanje.",
   "noMatch": "Awekho amachaneli ahambisana no-“{query}”.",
   "noPosts": "Akukho okushicilelwe okwamanje",

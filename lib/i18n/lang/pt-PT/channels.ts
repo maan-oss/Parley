@@ -9,6 +9,8 @@ export const ptPT: Translation<typeof en> = {
   "following": "A seguir",
   "discover": "Descobrir",
   "followingEmpty": "Os canais que seguir aparecem aqui.",
+  "pane.title": "Escolha um canal",
+  "pane.text": "Escolha um da lista para ler as publicações.",
   "discoverEmpty": "Ainda não há canais para descobrir.",
   "noMatch": "Nenhum canal corresponde a “{query}”.",
   "noPosts": "Ainda sem publicações",

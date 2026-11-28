@@ -41,6 +41,8 @@ export const ptPT: Translation<typeof en> = {
   "community.joinButton": "Entrar",
   "community.joined": "Entrou em {name}",
   "community.empty": "Ainda não há comunidades. Crie uma para um conjunto de grupos, com um canal de anúncios.",
+  "community.paneTitle": "Escolha uma comunidade",
+  "community.paneText": "Escolha uma da lista para ver os grupos.",
   "community.notFound": "Comunidade não encontrada.",
   "community.heading": "Comunidade",
   "community.groups_one": "{count} grupo",

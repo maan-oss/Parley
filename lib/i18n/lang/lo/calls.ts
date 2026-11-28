@@ -36,6 +36,8 @@ export const lo: Translation<typeof en> = {
   "empty.all": "ຍັງບໍ່ມີການໂທ",
   "empty.missed": "ບໍ່ມີສາຍທີ່ບໍ່ໄດ້ຮັບ",
   "empty.text": "ການໂທທີ່ທ່ານໂທອອກ ແລະ ຮັບສາຍຈະສະແດງຢູ່ທີ່ນີ້.",
+  "pane.title": "ເລືອກການໂທ",
+  "pane.text": "ເລືອກອັນໜຶ່ງຈາກລາຍການເພື່ອເບິ່ງລາຍລະອຽດ.",
   "pick.title": "ໂທຫາໃຜຜູ້ໜຶ່ງ",
   "pick.noMatch": "ບໍ່ມີໃຜໃນ Parley ທີ່ກົງກັບນັ້ນ.",
   "favorites.title": "ລາຍການໂປຣດ",

@@ -43,6 +43,8 @@ export const sr: Translation<typeof en> = {
   "community.joinButton": "Pridružite se",
   "community.joined": "Pridružili ste se zajednici „{name}“",
   "community.empty": "Još nema zajednica. Napravite jednu za grupu grupa, sa kanalom za obaveštenja.",
+  "community.paneTitle": "Изаберите заједницу",
+  "community.paneText": "Изаберите једну са листе да видите њене групе.",
   "community.notFound": "Zajednica nije pronađena.",
   "community.heading": "Zajednica",
   "community.groups_one": "{count} grupa",

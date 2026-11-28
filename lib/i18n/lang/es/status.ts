@@ -17,6 +17,8 @@ export const es: Translation<typeof en> = {
   "muted": "Silenciados",
   "empty.title": "Tus contactos aún no han publicado estados",
   "empty.text": "Cuando tus contactos compartan una novedad, aparecerá aquí durante un día.",
+  "pane.title": "Estás al día",
+  "pane.text": "Elige a alguien de la lista para volver a ver sus actualizaciones.",
   "archive.emptyText": "Tus novedades se guardan aquí en este dispositivo cuando termina su día.",
   "mute": "Silenciar estados",
   "unmute": "Dejar de silenciar estados",

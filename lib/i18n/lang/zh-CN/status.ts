@@ -17,6 +17,8 @@ export const zhCN: Translation<typeof en> = {
   "muted": "已静音的动态",
   "empty.title": "你的联系人还没有发布动态",
   "empty.text": "联系人分享动态后，会在这里显示一天。",
+  "pane.title": "你已全部看完",
+  "pane.text": "从列表中选择一个人，再看一遍他们的动态。",
   "archive.emptyText": "你的动态满一天后，会保存在这台设备的这里。",
   "mute": "静音动态",
   "unmute": "取消静音动态",

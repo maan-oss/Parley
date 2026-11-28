@@ -9,6 +9,8 @@ export const ru: Translation<typeof en> = {
   "following": "Подписки",
   "discover": "Обзор",
   "followingEmpty": "Здесь появятся каналы, на которые вы подписаны.",
+  "pane.title": "Выберите канал",
+  "pane.text": "Выберите канал в списке, чтобы читать его публикации.",
   "discoverEmpty": "Пока нет каналов для обзора.",
   "noMatch": "Нет каналов по запросу «{query}».",
   "noPosts": "Публикаций пока нет",

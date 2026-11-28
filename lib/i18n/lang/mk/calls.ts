@@ -36,6 +36,8 @@ export const mk: Translation<typeof en> = {
   "empty.all": "Сè уште нема повици",
   "empty.missed": "Нема пропуштени повици",
   "empty.text": "Повиците што ги остварувате и примате се прикажуваат тука.",
+  "pane.title": "Изберете повик",
+  "pane.text": "Изберете од списокот за да ги видите деталите.",
   "pick.title": "Повикајте некого",
   "pick.noMatch": "Никој на Parley не одговара на тоа.",
   "favorites.title": "Омилени",

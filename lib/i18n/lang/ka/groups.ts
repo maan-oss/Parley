@@ -41,6 +41,8 @@ export const ka: Translation<typeof en> = {
   "community.joinButton": "შეერთება",
   "community.joined": "შეუერთდით საზოგადოებას: {name}",
   "community.empty": "საზოგადოებები ჯერ არ არის. დაიწყეთ ერთი ჯგუფების ჯგუფისთვის, გამოცხადებების არხით.",
+  "community.paneTitle": "აირჩიეთ საზოგადოება",
+  "community.paneText": "აირჩიეთ სიიდან მისი ჯგუფების სანახავად.",
   "community.notFound": "საზოგადოება ვერ მოიძებნა.",
   "community.heading": "საზოგადოება",
   "community.groups_one": "{count} ჯგუფი",

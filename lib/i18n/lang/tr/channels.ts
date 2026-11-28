@@ -9,6 +9,8 @@ export const tr: Translation<typeof en> = {
   "following": "Takip edilenler",
   "discover": "Keşfet",
   "followingEmpty": "Takip ettiğiniz kanallar burada görünür.",
+  "pane.title": "Bir kanal seçin",
+  "pane.text": "Gönderilerini okumak için listeden birini seçin.",
   "discoverEmpty": "Henüz keşfedilecek kanal yok.",
   "noMatch": "“{query}” ile eşleşen kanal yok.",
   "noPosts": "Henüz gönderi yok",

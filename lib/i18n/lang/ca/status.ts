@@ -17,6 +17,8 @@ export const ca: Translation<typeof en> = {
   "muted": "Actualitzacions silenciades",
   "empty.title": "Encara no hi ha actualitzacions dels seus contactes",
   "empty.text": "Quan els teus contactes comparteixen una novetat, es mostra aquí durant un dia.",
+  "pane.title": "Ho has vist tot",
+  "pane.text": "Tria algú de la llista per tornar a veure les seves actualitzacions.",
   "archive.emptyText": "Les teves novetats es guarden aquí en aquest dispositiu un cop passat el seu dia.",
   "mute": "Silenciar les actualitzacions",
   "unmute": "Deixar de silenciar les actualitzacions",

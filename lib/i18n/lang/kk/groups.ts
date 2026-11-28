@@ -41,6 +41,8 @@ export const kk: Translation<typeof en> = {
   "community.joinButton": "Қосылу",
   "community.joined": "{name} қауымдастығына қосылдыңыз",
   "community.empty": "Әзірге қауымдастық жоқ. Топтар тобы үшін хабарландыру арнасымен жаңасын бастаңыз.",
+  "community.paneTitle": "Қауымдастықты таңдаңыз",
+  "community.paneText": "Топтарын көру үшін тізімнен таңдаңыз.",
   "community.notFound": "Қауымдастық табылмады.",
   "community.heading": "Қауымдастық",
   "community.groups_one": "{count} топ",

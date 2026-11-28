@@ -135,6 +135,8 @@ export const id: Translation<typeof en> = {
   "favorites.noneText": "Simpan orang yang paling sering kamu ajak bicara sejauh satu ketukan.",
   "requests.emptyText": "Pesan dari orang yang tidak kamu kenal menunggu di sini sampai kamu menerimanya.",
   "desktop.title": "Parley untuk desktop",
+  "pane.title": "Pilih chat",
+  "pane.text": "Pilih satu dari daftar, atau mulai yang baru.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

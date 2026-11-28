@@ -9,6 +9,8 @@ export const ms: Translation<typeof en> = {
   "following": "Mengikuti",
   "discover": "Terokai",
   "followingEmpty": "Saluran yang anda ikuti akan dipaparkan di sini.",
+  "pane.title": "Pilih saluran",
+  "pane.text": "Pilih satu daripada senarai untuk membaca siarannya.",
   "discoverEmpty": "Belum ada saluran untuk diterokai.",
   "noMatch": "Tiada saluran yang sepadan dengan “{query}”.",
   "noPosts": "Belum ada hantaran",

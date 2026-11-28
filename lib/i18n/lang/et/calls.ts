@@ -36,6 +36,8 @@ export const et: Translation<typeof en> = {
   "empty.all": "Kõnesid pole veel",
   "empty.missed": "Vastamata kõnesid pole",
   "empty.text": "Siin kuvatakse teie tehtud ja vastuvõetud kõned.",
+  "pane.title": "Vali kõne",
+  "pane.text": "Vali loendist üks, et näha üksikasju.",
   "pick.title": "Helista kellelegi",
   "pick.noMatch": "Parleys pole sellele vastavat inimest.",
   "favorites.title": "Lemmikud",

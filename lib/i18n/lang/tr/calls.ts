@@ -36,6 +36,8 @@ export const tr: Translation<typeof en> = {
   "empty.all": "Henüz arama yok",
   "empty.missed": "Cevapsız arama yok",
   "empty.text": "Yaptığınız ve aldığınız aramalar burada görünür.",
+  "pane.title": "Bir arama seçin",
+  "pane.text": "Ayrıntıları görmek için listeden birini seçin.",
   "pick.title": "Birini ara",
   "pick.noMatch": "Parley’de bununla eşleşen kimse yok.",
   "favorites.title": "Sık kullanılanlar",

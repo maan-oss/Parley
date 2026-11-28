@@ -135,6 +135,8 @@ export const si: Translation<typeof en> = {
   "favorites.noneText": "ඔබ වැඩිපුරම කතා කරන අය එක් තට්ටුවකින් ළඟා කර ගන්න.",
   "requests.emptyText": "ඔබ නොදන්නා අයගේ පණිවිඩ ඔබ පිළිගන්නා තුරු මෙහි රැඳේ.",
   "desktop.title": "ඩෙස්ක්ටොප් සඳහා Parley",
+  "pane.title": "චැට් එකක් තෝරන්න",
+  "pane.text": "ලැයිස්තුවෙන් එකක් තෝරන්න, නැතහොත් අලුතින් අරඹන්න.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

@@ -9,6 +9,8 @@ export const ro: Translation<typeof en> = {
   "following": "Urmărite",
   "discover": "Descoperiți",
   "followingEmpty": "Canalele pe care le urmăriți vor apărea aici.",
+  "pane.title": "Alege un canal",
+  "pane.text": "Alege unul din listă ca să-i citești postările.",
   "discoverEmpty": "Nu există încă canale de descoperit.",
   "noMatch": "Niciun canal nu corespunde „{query}”.",
   "noPosts": "Nicio postare deocamdată",

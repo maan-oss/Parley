@@ -9,6 +9,8 @@ export const sv: Translation<typeof en> = {
   "following": "Följer",
   "discover": "Upptäck",
   "followingEmpty": "Kanaler ni följer visas här.",
+  "pane.title": "Välj en kanal",
+  "pane.text": "Välj en i listan för att läsa dess inlägg.",
   "discoverEmpty": "Det finns inga kanaler att upptäcka än.",
   "noMatch": "Inga kanaler matchar ”{query}”.",
   "noPosts": "Inga inlägg än",

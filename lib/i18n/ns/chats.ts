@@ -142,6 +142,8 @@ export const en = {
   "favorites.noneText": "Keep the people you talk to most one tap away.",
   "requests.emptyText": "Messages from people you don’t know wait here until you accept them.",
   "desktop.title": "Parley for desktop",
+  "pane.title": "Choose a chat",
+  "pane.text": "Pick one from the list, or start a new one.",
   "keys.ctrl": "Ctrl",
   "keys.alt": "Alt",
   "keys.shift": "Shift",

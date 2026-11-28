@@ -17,6 +17,8 @@ export const zu: Translation<typeof en> = {
   "muted": "Izibuyekezo ezithulisiwe",
   "empty.title": "Azikho izibuyekezo ezivela kuoxhumana nabo okwamanje",
   "empty.text": "Lapho oxhumana nabo bebelana ngesibuyekezo, sibonakala lapha usuku olulodwa.",
+  "pane.title": "Usubone konke",
+  "pane.text": "Khetha othile ohlwini ukuze ubuke izibuyekezo zakhe futhi.",
   "archive.emptyText": "Izibuyekezo zakho zigcinwa lapha kule divayisi uma usuku lwazo seluphelile.",
   "mute": "Thulisa izibuyekezo",
   "unmute": "Vula izibuyekezo",

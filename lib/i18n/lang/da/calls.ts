@@ -36,6 +36,8 @@ export const da: Translation<typeof en> = {
   "empty.all": "Ingen opkald endnu",
   "empty.missed": "Ingen ubesvarede opkald",
   "empty.text": "Opkald, du foretager og modtager, vises her.",
+  "pane.title": "Vælg et opkald",
+  "pane.text": "Vælg et fra listen for at se detaljerne.",
   "pick.title": "Ring til nogen",
   "pick.noMatch": "Ingen på Parley matcher det.",
   "favorites.title": "Favoritter",

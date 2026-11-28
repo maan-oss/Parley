@@ -43,6 +43,8 @@ export const cs: Translation<typeof en> = {
   "community.joinButton": "Připojit",
   "community.joined": "Připojeno: {name}",
   "community.empty": "Zatím žádné komunity. Založte jednu pro skupinu skupin s kanálem oznámení.",
+  "community.paneTitle": "Vyberte komunitu",
+  "community.paneText": "Vyberte ze seznamu a uvidíte její skupiny.",
   "community.notFound": "Komunita nenalezena.",
   "community.heading": "Komunita",
   "community.groups_one": "{count} skupina",

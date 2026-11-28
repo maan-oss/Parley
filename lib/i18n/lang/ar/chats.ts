@@ -155,6 +155,8 @@ export const ar: Translation<typeof en> = {
   "favorites.noneText": "اجعل من تتحدث معهم أكثر على بعد نقرة واحدة.",
   "requests.emptyText": "تنتظر هنا رسائل من لا تعرفهم حتى تقبلها.",
   "desktop.title": "Parley لسطح المكتب",
+  "pane.title": "اختر محادثة",
+  "pane.text": "اختر واحدة من القائمة أو ابدأ محادثة جديدة.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

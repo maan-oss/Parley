@@ -41,6 +41,8 @@ export const gu: Translation<typeof en> = {
   "community.joinButton": "જોડાઓ",
   "community.joined": "{name} માં જોડાયા",
   "community.empty": "હજુ કોઈ કમ્યુનિટી નથી. ઘણા ગ્રુપના જૂથ માટે, જાહેરાત ચૅનલ સાથે, એક કમ્યુનિટી શરૂ કરો.",
+  "community.paneTitle": "કમ્યુનિટી પસંદ કરો",
+  "community.paneText": "તેના ગ્રૂપ જોવા માટે યાદીમાંથી એક પસંદ કરો.",
   "community.notFound": "કમ્યુનિટી મળી નથી.",
   "community.heading": "કમ્યુનિટી",
   "community.groups_one": "{count} ગ્રુપ",

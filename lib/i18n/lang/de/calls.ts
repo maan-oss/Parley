@@ -36,6 +36,8 @@ export const de: Translation<typeof en> = {
   "empty.all": "Noch keine Anrufe",
   "empty.missed": "Keine verpassten Anrufe",
   "empty.text": "Ihre ein- und ausgehenden Anrufe erscheinen hier.",
+  "pane.title": "Anruf auswählen",
+  "pane.text": "Wählen Sie einen aus der Liste, um Details zu sehen.",
   "pick.title": "Jemanden anrufen",
   "pick.noMatch": "Niemand auf Parley passt dazu.",
   "favorites.title": "Favoriten",

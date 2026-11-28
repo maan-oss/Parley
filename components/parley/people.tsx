@@ -413,7 +413,6 @@ function PeopleView() {
             <ScrollPage>
               {segmented}
               {filtersNode}
-              <div className="relative mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
             </ScrollPage>
           </div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
@@ -421,8 +420,11 @@ function PeopleView() {
               <ScrollPage>
                 <div className="relative px-6 pt-6 pb-8">{fade(`cards|${shownKey}`, cardsNode)}</div>
               </ScrollPage>
+            ) : status ? (
+              // The set-up picture, a loading line, or an empty or failed list: in the space beside the list, where cards go.
+              <div className="relative flex min-h-0 flex-1 flex-col justify-center pb-[6vh]">{fade(`side|${shownKey}`, status)}</div>
             ) : (
-              <PaneRest />
+              <PaneRest art="people" icon={UserRoundPlus} title={t("meet.people.title")} />
             )}
           </div>
         </div>

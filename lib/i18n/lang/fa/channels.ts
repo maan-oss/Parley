@@ -9,6 +9,8 @@ export const fa: Translation<typeof en> = {
   "following": "دنبال‌شده",
   "discover": "کشف",
   "followingEmpty": "کانال‌هایی که دنبال می‌کنید اینجا نمایش داده می‌شوند.",
+  "pane.title": "یک کانال انتخاب کنید",
+  "pane.text": "برای خواندن پست‌هایش، یکی را از فهرست انتخاب کنید.",
   "discoverEmpty": "هنوز کانالی برای کشف نیست.",
   "noMatch": "هیچ کانالی با «{query}» مطابقت ندارد.",
   "noPosts": "هنوز پستی نیست",

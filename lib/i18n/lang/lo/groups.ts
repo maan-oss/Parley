@@ -41,6 +41,8 @@ export const lo: Translation<typeof en> = {
   "community.joinButton": "ເຂົ້າຮ່ວມ",
   "community.joined": "ເຂົ້າຮ່ວມ {name} ແລ້ວ",
   "community.empty": "ຍັງບໍ່ມີຊຸມຊົນ. ເລີ່ມຕົ້ນໜຶ່ງ ສຳລັບກຸ່ມຂອງກຸ່ມ ພ້ອມຊ່ອງປະກາດ.",
+  "community.paneTitle": "ເລືອກຊຸມຊົນ",
+  "community.paneText": "ເລືອກອັນໜຶ່ງຈາກລາຍການເພື່ອເບິ່ງກຸ່ມຂອງມັນ.",
   "community.notFound": "ບໍ່ພົບຊຸມຊົນ.",
   "community.heading": "ຊຸມຊົນ",
   "community.groups_one": "ກຸ່ມ {count} ກຸ່ມ",

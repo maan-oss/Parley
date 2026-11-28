@@ -9,6 +9,8 @@ export const th: Translation<typeof en> = {
   "following": "กำลังติดตาม",
   "discover": "ค้นพบ",
   "followingEmpty": "ช่องที่คุณติดตามจะแสดงที่นี่",
+  "pane.title": "เลือกช่อง",
+  "pane.text": "เลือกจากรายการเพื่ออ่านโพสต์ของช่อง",
   "discoverEmpty": "ยังไม่มีช่องให้ค้นพบ",
   "noMatch": "ไม่มีช่องที่ตรงกับ “{query}”",
   "noPosts": "ยังไม่มีโพสต์",

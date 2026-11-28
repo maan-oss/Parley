@@ -36,6 +36,8 @@ export const fr: Translation<typeof en> = {
   "empty.all": "Aucun appel pour l’instant",
   "empty.missed": "Aucun appel manqué",
   "empty.text": "Les appels passés et reçus s’affichent ici.",
+  "pane.title": "Choisissez un appel",
+  "pane.text": "Choisissez-en un dans la liste pour voir les détails.",
   "pick.title": "Appeler quelqu’un",
   "pick.noMatch": "Personne sur Parley ne correspond.",
   "favorites.title": "Favoris",

@@ -36,6 +36,8 @@ export const id: Translation<typeof en> = {
   "empty.all": "Belum ada panggilan",
   "empty.missed": "Tidak ada panggilan tak terjawab",
   "empty.text": "Panggilan yang Anda lakukan dan terima muncul di sini.",
+  "pane.title": "Pilih panggilan",
+  "pane.text": "Pilih satu dari daftar untuk melihat detailnya.",
   "pick.title": "Panggil seseorang",
   "pick.noMatch": "Tidak ada yang cocok di Parley.",
   "favorites.title": "Favorit",

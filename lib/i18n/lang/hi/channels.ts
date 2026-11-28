@@ -9,6 +9,8 @@ export const hi: Translation<typeof en> = {
   "following": "फ़ॉलो कर रहे हैं",
   "discover": "खोजें",
   "followingEmpty": "जिन चैनलों को आप फ़ॉलो करते हैं, वे यहाँ दिखेंगे।",
+  "pane.title": "कोई चैनल चुनें",
+  "pane.text": "उसकी पोस्ट पढ़ने के लिए सूची से एक चुनें।",
   "discoverEmpty": "अभी खोजने के लिए कोई चैनल नहीं है।",
   "noMatch": "“{query}” से कोई चैनल मेल नहीं खाता।",
   "noPosts": "अभी कोई पोस्ट नहीं",

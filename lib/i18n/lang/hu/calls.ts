@@ -36,6 +36,8 @@ export const hu: Translation<typeof en> = {
   "empty.all": "Még nincs hívás",
   "empty.missed": "Nincs nem fogadott hívás",
   "empty.text": "Az Ön által indított és fogadott hívások itt jelennek meg.",
+  "pane.title": "Válassz hívást",
+  "pane.text": "Válassz egyet a listából a részletekhez.",
   "pick.title": "Hívjon valakit",
   "pick.noMatch": "Nincs a Parleyon olyan személy, akire ez illik.",
   "favorites.title": "Kedvencek",

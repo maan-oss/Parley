@@ -149,6 +149,8 @@ export const uk: Translation<typeof en> = {
   "favorites.noneText": "Тримайте тих, з ким спілкуєтеся найбільше, на відстані одного дотику.",
   "requests.emptyText": "Повідомлення від незнайомих людей чекають тут, доки ви їх не приймете.",
   "desktop.title": "Parley для комп’ютера",
+  "pane.title": "Виберіть чат",
+  "pane.text": "Виберіть чат зі списку або почніть новий.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

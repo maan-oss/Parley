@@ -17,6 +17,8 @@ export const ja: Translation<typeof en> = {
   "muted": "ミュート中のアップデート",
   "empty.title": "連絡先からのアップデートはまだありません",
   "empty.text": "連絡先がアップデートをシェアすると、ここに1日表示されます。",
+  "pane.title": "すべて見ました",
+  "pane.text": "もう一度見るには、リストから相手を選んでください。",
   "archive.emptyText": "アップデートは1日が過ぎると、この端末のここに保存されます。",
   "mute": "アップデートをミュート",
   "unmute": "アップデートのミュートを解除",

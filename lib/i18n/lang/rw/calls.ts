@@ -36,6 +36,8 @@ export const rw: Translation<typeof en> = {
   "empty.all": "Nta mahamagarwa arahari",
   "empty.missed": "Nta mahamagarwa yabuze",
   "empty.text": "Amahamagarwa ukora cyangwa wakira agaragara hano.",
+  "pane.title": "Hitamo umuhamagaro",
+  "pane.text": "Hitamo umwe ku rutonde urebe ibisobanuro.",
   "pick.title": "Hamagara umuntu",
   "pick.noMatch": "Nta muntu uri kuri Parley uhuye n’ibyo.",
   "favorites.title": "Abakunzwe",

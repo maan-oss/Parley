@@ -36,6 +36,8 @@ export const vi: Translation<typeof en> = {
   "empty.all": "Chưa có cuộc gọi nào",
   "empty.missed": "Không có cuộc gọi nhỡ nào",
   "empty.text": "Cuộc gọi bạn thực hiện và nhận sẽ hiện ở đây.",
+  "pane.title": "Chọn một cuộc gọi",
+  "pane.text": "Chọn một cuộc trong danh sách để xem chi tiết.",
   "pick.title": "Gọi cho ai đó",
   "pick.noMatch": "Không có ai trên Parley khớp với nội dung đó.",
   "favorites.title": "Yêu thích",

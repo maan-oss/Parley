@@ -36,6 +36,8 @@ export const pl: Translation<typeof en> = {
   "empty.all": "Brak połączeń",
   "empty.missed": "Brak nieodebranych połączeń",
   "empty.text": "Tutaj pojawią się połączenia, które wykonasz i odbierzesz.",
+  "pane.title": "Wybierz połączenie",
+  "pane.text": "Wybierz z listy, aby zobaczyć szczegóły.",
   "pick.title": "Zadzwoń do kogoś",
   "pick.noMatch": "Nikt w Parley nie pasuje do tego.",
   "favorites.title": "Ulubione",

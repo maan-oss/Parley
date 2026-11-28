@@ -17,6 +17,8 @@ export const af: Translation<typeof en> = {
   "muted": "Gedempte opdaterings",
   "empty.title": "Nog geen opdaterings van u kontakte nie",
   "empty.text": "Wanneer jou kontakte ’n opdatering deel, wys dit hier vir ’n dag.",
+  "pane.title": "Jy is op hoogte",
+  "pane.text": "Kies iemand uit die lys om hul opdaterings weer te kyk.",
   "archive.emptyText": "Jou opdaterings word hier op hierdie toestel gehou sodra hul dag verby is.",
   "mute": "Demp opdaterings",
   "unmute": "Hef demp op opdaterings",

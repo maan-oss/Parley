@@ -9,6 +9,8 @@ export const he: Translation<typeof en> = {
   "following": "במעקב",
   "discover": "גלה",
   "followingEmpty": "ערוצים שאתה עוקב אחריהם יופיעו כאן.",
+  "pane.title": "בחרו ערוץ",
+  "pane.text": "בחרו אחד מהרשימה כדי לקרוא את הפוסטים שלו.",
   "discoverEmpty": "עדיין אין ערוצים לגילוי.",
   "noMatch": "אין ערוצים שתואמים ל-“{query}”.",
   "noPosts": "עדיין אין פוסטים",

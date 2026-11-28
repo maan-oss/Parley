@@ -9,6 +9,8 @@ export const pl: Translation<typeof en> = {
   "following": "Obserwowane",
   "discover": "Odkrywaj",
   "followingEmpty": "Tutaj pojawią się kanały, które obserwujesz.",
+  "pane.title": "Wybierz kanał",
+  "pane.text": "Wybierz z listy, aby czytać jego posty.",
   "discoverEmpty": "Nie ma jeszcze kanałów do odkrycia.",
   "noMatch": "Brak kanałów pasujących do „{query}”.",
   "noPosts": "Brak wpisów",

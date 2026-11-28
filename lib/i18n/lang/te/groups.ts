@@ -41,6 +41,8 @@ export const te: Translation<typeof en> = {
   "community.joinButton": "చేరండి",
   "community.joined": "{name}లో చేరారు",
   "community.empty": "ఇంకా కమ్యూనిటీలు లేవు. గ్రూప్‌ల సమూహం కోసం ప్రకటనల ఛానల్‌తో ఒకటి ప్రారంభించండి.",
+  "community.paneTitle": "కమ్యూనిటీని ఎంచుకోండి",
+  "community.paneText": "దాని గ్రూప్‌లు చూడటానికి జాబితా నుండి ఒకటి ఎంచుకోండి.",
   "community.notFound": "కమ్యూనిటీ కనబడలేదు.",
   "community.heading": "కమ్యూనిటీ",
   "community.groups_one": "{count} గ్రూప్",

@@ -19,6 +19,8 @@ export const sk: Translation<typeof en> = {
   "muted": "Stíšené aktualizácie",
   "empty.title": "Zatiaľ žiadne aktualizácie od vašich kontaktov",
   "empty.text": "Keď vaše kontakty niečo zdieľajú, ukáže sa to tu na jeden deň.",
+  "pane.title": "Všetko ste videli",
+  "pane.text": "Vyberte niekoho zo zoznamu a pozrite si jeho aktualizácie znova.",
   "archive.emptyText": "Vaše príspevky sa tu na tomto zariadení uložia, keď skončí ich deň.",
   "mute": "Stíšiť aktualizácie",
   "unmute": "Zrušiť stíšenie aktualizácií",

@@ -17,6 +17,8 @@ export const nl: Translation<typeof en> = {
   "muted": "Gedempte updates",
   "empty.title": "Nog geen updates van uw contacten",
   "empty.text": "Als je contacten een update delen, staat die hier een dag lang.",
+  "pane.title": "Je bent helemaal bij",
+  "pane.text": "Kies iemand uit de lijst om de updates opnieuw te bekijken.",
   "archive.emptyText": "Je updates worden hier op dit apparaat bewaard zodra hun dag voorbij is.",
   "mute": "Updates dempen",
   "unmute": "Dempen van updates opheffen",

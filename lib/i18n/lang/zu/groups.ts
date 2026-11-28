@@ -41,6 +41,8 @@ export const zu: Translation<typeof en> = {
   "community.joinButton": "Joyina",
   "community.joined": "Ujoyine {name}",
   "community.empty": "Azikho imiphakathi okwamanje. Qala eyodwa yamaqembu amaningi, enechaneli yezimemezelo.",
+  "community.paneTitle": "Khetha umphakathi",
+  "community.paneText": "Khetha owodwa ohlwini ukuze ubone amaqembu awo.",
   "community.notFound": "Umphakathi awutholakalanga.",
   "community.heading": "Umphakathi",
   "community.groups_one": "iqembu elingu-{count}",

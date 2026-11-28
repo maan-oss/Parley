@@ -41,6 +41,8 @@ export const ms: Translation<typeof en> = {
   "community.joinButton": "Sertai",
   "community.joined": "Menyertai {name}",
   "community.empty": "Belum ada komuniti. Mulakan satu untuk sekumpulan kumpulan, dengan saluran pengumuman.",
+  "community.paneTitle": "Pilih komuniti",
+  "community.paneText": "Pilih satu daripada senarai untuk melihat kumpulannya.",
   "community.notFound": "Komuniti tidak dijumpai.",
   "community.heading": "Komuniti",
   "community.groups_one": "{count} kumpulan",

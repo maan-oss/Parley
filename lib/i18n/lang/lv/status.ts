@@ -19,6 +19,8 @@ export const lv: Translation<typeof en> = {
   "muted": "Izslēgtie atjauninājumi",
   "empty.title": "Vēl nav atjauninājumu no jūsu kontaktiem",
   "empty.text": "Kad tavi kontakti kopīgo jaunumu, tas šeit redzams vienu dienu.",
+  "pane.title": "Esat visu redzējis",
+  "pane.text": "Izvēlieties kādu no saraksta, lai vēlreiz skatītu jaunumus.",
   "archive.emptyText": "Tavi jaunumi tiek glabāti šeit šajā ierīcē, kad to diena ir beigusies.",
   "mute": "Izslēgt atjauninājumus",
   "unmute": "Ieslēgt atjauninājumus",

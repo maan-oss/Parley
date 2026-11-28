@@ -21,6 +21,8 @@ export const pl: Translation<typeof en> = {
   "muted": "Wyciszone aktualizacje",
   "empty.title": "Brak aktualizacji od Twoich kontaktów",
   "empty.text": "Gdy twoje kontakty coś udostępnią, pojawi się to tutaj na jeden dzień.",
+  "pane.title": "Wszystko obejrzane",
+  "pane.text": "Wybierz kogoś z listy, aby jeszcze raz obejrzeć jego aktualizacje.",
   "archive.emptyText": "Twoje relacje są przechowywane tutaj, na tym urządzeniu, gdy minie ich dzień.",
   "mute": "Wycisz aktualizacje",
   "unmute": "Wyłącz wyciszenie aktualizacji",

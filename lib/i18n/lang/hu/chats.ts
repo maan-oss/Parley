@@ -135,6 +135,8 @@ export const hu: Translation<typeof en> = {
   "favorites.noneText": "Akikkel a legtöbbet beszélsz, legyenek egy koppintásnyira.",
   "requests.emptyText": "Az ismeretlenektől érkező üzenetek itt várnak, amíg el nem fogadod őket.",
   "desktop.title": "A Parley asztali gépre",
+  "pane.title": "Válassz csevegést",
+  "pane.text": "Válassz egyet a listából, vagy kezdj újat.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

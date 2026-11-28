@@ -135,6 +135,8 @@ export const da: Translation<typeof en> = {
   "favorites.noneText": "Hav dem, du taler mest med, ét tryk væk.",
   "requests.emptyText": "Beskeder fra folk, du ikke kender, venter her, til du accepterer dem.",
   "desktop.title": "Parley til desktop",
+  "pane.title": "Vælg en chat",
+  "pane.text": "Vælg en fra listen, eller start en ny.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

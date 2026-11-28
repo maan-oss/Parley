@@ -41,6 +41,8 @@ export const ca: Translation<typeof en> = {
   "community.joinButton": "Unir-se",
   "community.joined": "Ara és membre de {name}",
   "community.empty": "Encara no hi ha comunitats. Creï’n una per a un grup de grups, amb un canal d’anuncis.",
+  "community.paneTitle": "Tria una comunitat",
+  "community.paneText": "Tria’n una de la llista per veure’n els grups.",
   "community.notFound": "No s’ha trobat la comunitat.",
   "community.heading": "Comunitat",
   "community.groups_one": "{count} grup",

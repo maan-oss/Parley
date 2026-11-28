@@ -9,6 +9,8 @@ export const ja: Translation<typeof en> = {
   "following": "フォロー中",
   "discover": "見つける",
   "followingEmpty": "フォローしたチャンネルがここに表示されます。",
+  "pane.title": "チャンネルを選択",
+  "pane.text": "投稿を読むには、リストから選んでください。",
   "discoverEmpty": "見つけられるチャンネルはまだありません。",
   "noMatch": "「{query}」に一致するチャンネルはありません。",
   "noPosts": "まだ投稿はありません",

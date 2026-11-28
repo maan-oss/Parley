@@ -9,6 +9,8 @@ export const hr: Translation<typeof en> = {
   "following": "Pratim",
   "discover": "Otkrij",
   "followingEmpty": "Ovdje će se prikazivati kanali koje pratite.",
+  "pane.title": "Odaberite kanal",
+  "pane.text": "Odaberite jedan s popisa da pročitate njegove objave.",
   "discoverEmpty": "Još nema kanala za otkrivanje.",
   "noMatch": "Nijedan kanal ne odgovara upitu „{query}“.",
   "noPosts": "Još nema objava",

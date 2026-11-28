@@ -135,6 +135,8 @@ export const zu: Translation<typeof en> = {
   "favorites.noneText": "Gcina abantu oxoxa nabo kakhulu buqamama bokuthinta okukodwa.",
   "requests.emptyText": "Imilayezo evela kubantu ongabazi ilinde lapha uze uyamukele.",
   "desktop.title": "I-Parley yekhompuyutha",
+  "pane.title": "Khetha ingxoxo",
+  "pane.text": "Khetha eyodwa ohlwini, noma uqale entsha.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

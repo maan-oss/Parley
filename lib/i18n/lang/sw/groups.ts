@@ -41,6 +41,8 @@ export const sw: Translation<typeof en> = {
   "community.joinButton": "Jiunge",
   "community.joined": "Umejiunga na {name}",
   "community.empty": "Bado hakuna jumuiya. Anzisha moja kwa ajili ya kundi la vikundi, pamoja na chaneli ya matangazo.",
+  "community.paneTitle": "Chagua jumuiya",
+  "community.paneText": "Chagua moja kwenye orodha ili kuona vikundi vyake.",
   "community.notFound": "Jumuiya haijapatikana.",
   "community.heading": "Jumuiya",
   "community.groups_one": "Kikundi {count}",

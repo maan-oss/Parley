@@ -135,6 +135,8 @@ export const uz: Translation<typeof en> = {
   "favorites.noneText": "Eng ko‘p gaplashadigan odamlaringizni bir teginish masofasida saqlang.",
   "requests.emptyText": "Notanish odamlardan kelgan xabarlar siz qabul qilmaguncha shu yerda turadi.",
   "desktop.title": "Parley kompyuter uchun",
+  "pane.title": "Chatni tanlang",
+  "pane.text": "Ro‘yxatdan birini tanlang yoki yangisini boshlang.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

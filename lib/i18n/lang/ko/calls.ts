@@ -36,6 +36,8 @@ export const ko: Translation<typeof en> = {
   "empty.all": "아직 통화 기록이 없어요",
   "empty.missed": "부재중 통화가 없어요",
   "empty.text": "걸고 받은 통화가 여기에 표시돼요.",
+  "pane.title": "통화 선택",
+  "pane.text": "목록에서 하나를 골라 자세히 보세요.",
   "pick.title": "통화할 사람 선택",
   "pick.noMatch": "Parley에서 일치하는 사람이 없어요.",
   "favorites.title": "즐겨찾기",

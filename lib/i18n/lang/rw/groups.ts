@@ -41,6 +41,8 @@ export const rw: Translation<typeof en> = {
   "community.joinButton": "Injira",
   "community.joined": "Winjiye muri {name}",
   "community.empty": "Nta miryango irahari. Tangira imwe y’amatsinda, ifite umuyoboro w’amatangazo.",
+  "community.paneTitle": "Hitamo umuryango",
+  "community.paneText": "Hitamo umwe ku rutonde urebe amatsinda yawo.",
   "community.notFound": "Umuryango ntiboneka.",
   "community.heading": "Umuryango",
   "community.groups_one": "Itsinda {count}",

@@ -23,6 +23,8 @@ export const en = {
   muted: "Muted updates",
   "empty.title": "No updates from your contacts yet",
   "empty.text": "When your contacts share an update, it shows here for a day.",
+  "pane.title": "You’re all caught up",
+  "pane.text": "Pick someone from the list to watch their updates again.",
   "archive.emptyText": "Your updates are kept here on this device once their day is over.",
   mute: "Mute updates",
   unmute: "Unmute updates",

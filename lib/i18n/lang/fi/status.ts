@@ -17,6 +17,8 @@ export const fi: Translation<typeof en> = {
   "muted": "Mykistetyt päivitykset",
   "empty.title": "Yhteystietojenne päivityksiä ei ole vielä",
   "empty.text": "Kun yhteystietosi jakavat päivityksen, se näkyy täällä vuorokauden.",
+  "pane.title": "Olet nähnyt kaiken",
+  "pane.text": "Valitse joku luettelosta katsoaksesi hänen päivityksensä uudelleen.",
   "archive.emptyText": "Päivityksesi säilytetään täällä tällä laitteella, kun niiden päivä on ohi.",
   "mute": "Mykistä päivitykset",
   "unmute": "Poista päivitysten mykistys",

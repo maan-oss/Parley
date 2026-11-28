@@ -41,6 +41,8 @@ export const ko: Translation<typeof en> = {
   "community.joinButton": "참여",
   "community.joined": "{name} 커뮤니티에 참여했어요",
   "community.empty": "아직 커뮤니티가 없어요. 여러 그룹을 묶는 커뮤니티를 공지 채널과 함께 만들어 보세요.",
+  "community.paneTitle": "커뮤니티 선택",
+  "community.paneText": "목록에서 하나를 골라 그룹을 보세요.",
   "community.notFound": "커뮤니티를 찾을 수 없어요.",
   "community.heading": "커뮤니티",
   "community.groups_one": "그룹 {count}개",

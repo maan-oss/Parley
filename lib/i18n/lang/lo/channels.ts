@@ -9,6 +9,8 @@ export const lo: Translation<typeof en> = {
   "following": "ກຳລັງຕິດຕາມ",
   "discover": "ຄົ້ນພົບ",
   "followingEmpty": "ຊ່ອງທີ່ທ່ານຕິດຕາມຈະສະແດງຢູ່ທີ່ນີ້.",
+  "pane.title": "ເລືອກຊ່ອງ",
+  "pane.text": "ເລືອກອັນໜຶ່ງຈາກລາຍການເພື່ອອ່ານໂພສຂອງມັນ.",
   "discoverEmpty": "ຍັງບໍ່ມີຊ່ອງໃຫ້ຄົ້ນພົບເທື່ອ.",
   "noMatch": "ບໍ່ມີຊ່ອງທີ່ກົງກັບ “{query}”.",
   "noPosts": "ຍັງບໍ່ມີໂພສ",

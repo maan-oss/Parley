@@ -36,6 +36,8 @@ export const nb: Translation<typeof en> = {
   "empty.all": "Ingen samtaler ennå",
   "empty.missed": "Ingen tapte samtaler",
   "empty.text": "Samtaler du ringer og mottar, vises her.",
+  "pane.title": "Velg en samtale",
+  "pane.text": "Velg en fra listen for å se detaljene.",
   "pick.title": "Ring noen",
   "pick.noMatch": "Ingen på Parley samsvarer med det.",
   "favorites.title": "Favoritter",

@@ -43,6 +43,8 @@ export const sk: Translation<typeof en> = {
   "community.joinButton": "Pripojiť sa",
   "community.joined": "Pripojili ste sa do komunity {name}",
   "community.empty": "Zatiaľ žiadne komunity. Založte si jednu pre skupinu skupín s kanálom oznamov.",
+  "community.paneTitle": "Vyberte komunitu",
+  "community.paneText": "Vyberte zo zoznamu a uvidíte jej skupiny.",
   "community.notFound": "Komunita sa nenašla.",
   "community.heading": "Komunita",
   "community.groups_one": "{count} skupina",

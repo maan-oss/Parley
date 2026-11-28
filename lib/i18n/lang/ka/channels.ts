@@ -9,6 +9,8 @@ export const ka: Translation<typeof en> = {
   "following": "გამოწერილი",
   "discover": "აღმოჩენა",
   "followingEmpty": "თქვენ მიერ გამოწერილი არხები აქ გამოჩნდება.",
+  "pane.title": "აირჩიეთ არხი",
+  "pane.text": "აირჩიეთ სიიდან მისი პოსტების წასაკითხად.",
   "discoverEmpty": "აღმოსაჩენი არხები ჯერ არ არის.",
   "noMatch": "„{query}“-ს არცერთი არხი არ ემთხვევა.",
   "noPosts": "პოსტები ჯერ არ არის",

@@ -17,6 +17,8 @@ export const id: Translation<typeof en> = {
   "muted": "Status yang dibisukan",
   "empty.title": "Belum ada status dari kontak Anda",
   "empty.text": "Saat kontakmu membagikan pembaruan, itu muncul di sini selama sehari.",
+  "pane.title": "Semua sudah dilihat",
+  "pane.text": "Pilih seseorang dari daftar untuk menonton pembaruannya lagi.",
   "archive.emptyText": "Pembaruanmu disimpan di sini di perangkat ini setelah harinya berakhir.",
   "mute": "Bisukan status",
   "unmute": "Aktifkan suara status",

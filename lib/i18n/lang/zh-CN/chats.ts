@@ -135,6 +135,8 @@ export const zhCN: Translation<typeof en> = {
   "favorites.noneText": "把最常联系的人放在一触即达的地方。",
   "requests.emptyText": "陌生人发来的消息会在这里等你接受。",
   "desktop.title": "Parley 桌面版",
+  "pane.title": "选择一个聊天",
+  "pane.text": "从列表中选择一个，或开始新的聊天。",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

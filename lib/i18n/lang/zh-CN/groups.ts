@@ -41,6 +41,8 @@ export const zhCN: Translation<typeof en> = {
   "community.joinButton": "加入",
   "community.joined": "已加入 {name}",
   "community.empty": "还没有社区。可以创建一个包含多个群组和公告频道的社区。",
+  "community.paneTitle": "选择一个社群",
+  "community.paneText": "从列表中选择一个，查看它的群组。",
   "community.notFound": "未找到该社区。",
   "community.heading": "社区",
   "community.groups_one": "{count} 个群组",

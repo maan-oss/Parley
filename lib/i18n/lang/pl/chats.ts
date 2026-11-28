@@ -149,6 +149,8 @@ export const pl: Translation<typeof en> = {
   "favorites.noneText": "Miej osoby, z którymi rozmawiasz najczęściej, na jedno dotknięcie.",
   "requests.emptyText": "Wiadomości od nieznajomych czekają tutaj, aż je zaakceptujesz.",
   "desktop.title": "Parley na komputer",
+  "pane.title": "Wybierz czat",
+  "pane.text": "Wybierz z listy albo zacznij nowy.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

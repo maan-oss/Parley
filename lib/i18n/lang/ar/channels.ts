@@ -9,6 +9,8 @@ export const ar: Translation<typeof en> = {
   "following": "المتابَعة",
   "discover": "اكتشف",
   "followingEmpty": "ستظهر هنا القنوات التي تتابعها.",
+  "pane.title": "اختر قناة",
+  "pane.text": "اختر واحدة من القائمة لقراءة منشوراتها.",
   "discoverEmpty": "لا توجد قنوات لاكتشافها بعد.",
   "noMatch": "لا توجد قنوات تطابق «{query}».",
   "noPosts": "لا منشورات بعد",

@@ -41,6 +41,8 @@ export const af: Translation<typeof en> = {
   "community.joinButton": "Sluit aan",
   "community.joined": "Aangesluit by {name}",
   "community.empty": "Nog geen gemeenskappe nie. Begin een vir ’n groep groepe, met ’n aankondigingskanaal.",
+  "community.paneTitle": "Kies ’n gemeenskap",
+  "community.paneText": "Kies een uit die lys om sy groepe te sien.",
   "community.notFound": "Gemeenskap nie gevind nie.",
   "community.heading": "Gemeenskap",
   "community.groups_one": "{count} groep",

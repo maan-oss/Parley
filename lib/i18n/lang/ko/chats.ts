@@ -135,6 +135,8 @@ export const ko: Translation<typeof en> = {
   "favorites.noneText": "가장 자주 이야기하는 사람을 한 번의 탭으로 만나세요.",
   "requests.emptyText": "모르는 사람의 메시지는 수락할 때까지 여기서 기다려요.",
   "desktop.title": "데스크톱용 Parley",
+  "pane.title": "채팅 선택",
+  "pane.text": "목록에서 하나를 고르거나 새로 시작하세요.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

@@ -41,6 +41,8 @@ export const uz: Translation<typeof en> = {
   "community.joinButton": "Qo‘shilish",
   "community.joined": "{name} ga qo‘shildingiz",
   "community.empty": "Hozircha hamjamiyatlar yo‘q. E’lonlar kanali bo‘lgan guruhlar guruhi uchun birini boshlang.",
+  "community.paneTitle": "Hamjamiyatni tanlang",
+  "community.paneText": "Guruhlarini ko‘rish uchun ro‘yxatdan birini tanlang.",
   "community.notFound": "Hamjamiyat topilmadi.",
   "community.heading": "Hamjamiyat",
   "community.groups_one": "{count} guruh",

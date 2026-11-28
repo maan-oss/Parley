@@ -17,6 +17,8 @@ export const az: Translation<typeof en> = {
   "muted": "Səssiz yeniliklər",
   "empty.title": "Kontaktlarınızdan hələ yenilik yoxdur",
   "empty.text": "Kontaktlarınız yenilik paylaşanda o, bir gün burada görünür.",
+  "pane.title": "Hamısına baxmısınız",
+  "pane.text": "Yeniləmələrinə yenidən baxmaq üçün siyahıdan birini seçin.",
   "archive.emptyText": "Yenilikləriniz günü bitəndən sonra bu cihazda burada saxlanılır.",
   "mute": "Yeniliklərin səsini bağlayın",
   "unmute": "Yeniliklərin səsini açın",

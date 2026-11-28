@@ -147,6 +147,8 @@ export const be: Translation<typeof en> = {
   "favorites.noneText": "Трымайце тых, з кім размаўляеце найчасцей, на адлегласці аднаго дотыку.",
   "requests.emptyText": "Паведамленні ад незнаёмых людзей чакаюць тут, пакуль вы іх не прымеце.",
   "desktop.title": "Parley для кампутара",
+  "pane.title": "Выберыце чат",
+  "pane.text": "Выберыце чат са спіса або пачніце новы.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

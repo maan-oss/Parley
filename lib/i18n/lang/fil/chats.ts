@@ -135,6 +135,8 @@ export const fil: Translation<typeof en> = {
   "favorites.noneText": "Panatilihing isang tap lang ang layo ng mga taong pinakamadalas mong kausap.",
   "requests.emptyText": "Naghihintay dito ang mga mensahe mula sa hindi mo kilala hanggang tanggapin mo sila.",
   "desktop.title": "Parley para sa desktop",
+  "pane.title": "Pumili ng chat",
+  "pane.text": "Pumili ng isa sa listahan, o magsimula ng bago.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

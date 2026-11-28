@@ -36,6 +36,8 @@ export const mr: Translation<typeof en> = {
   "empty.all": "अजून कोणताही कॉल नाही",
   "empty.missed": "कोणताही चुकलेला कॉल नाही",
   "empty.text": "तुम्ही केलेले आणि आलेले कॉल इथे दिसतील.",
+  "pane.title": "कॉल निवडा",
+  "pane.text": "तपशील पाहण्यासाठी यादीतून एक निवडा.",
   "pick.title": "कोणालातरी कॉल करा",
   "pick.noMatch": "Parley वर त्याच्याशी जुळणारे कोणी नाही.",
   "favorites.title": "आवडते",

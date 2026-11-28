@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Megaphone, Plus } from "lucide-react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { useIsDesktop, usePrefersReducedMotion } from "./ui";
+import { Button, useIsDesktop, usePrefersReducedMotion } from "./ui";
 import { useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
@@ -33,7 +34,8 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
   const selectedId = /^\/channels\/([^/]+)/.exec(pathname)?.[1];
   const [creating, setCreating] = useState(false);
   const openCreate = useCallback(() => setCreating(true), []);
-  const context = useMemo(() => ({ openCreate }), [openCreate]);
+  const [bare, setBare] = useState(false);
+  const context = useMemo(() => ({ openCreate, bare, setBare }), [openCreate, bare]);
   // On a phone a channel is pushed over the list (screen-push.tsx), as a chat is over the chat list.
   const desktop = useIsDesktop();
   const calm = useCalmMotion();
@@ -78,8 +80,23 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
   );
 }
 
-// The right side of the page when no channel is open: the rest every tab shares (pane-rest.tsx). The drawing and Create
-// channel are with the list when there is nothing in it.
+// The right side of the page when no channel is open (pane-rest.tsx): the Channels drawing and a line to pick one, or, with
+// nothing followed and nothing to find, the empty screen with Create channel.
 export function ChannelIndex() {
-  return <PaneRest />;
+  const { bare, openCreate } = useContext(ChannelsContext);
+  const { t } = useI18n();
+  if (!bare) return <PaneRest art="channels" icon={Megaphone} title={t("channels.pane.title")} text={t("channels.pane.text")} />;
+  return (
+    <PaneRest
+      art="channels"
+      icon={Megaphone}
+      title={t("channels.title")}
+      text={t("channels.followingEmpty")}
+      action={
+        <Button onClick={openCreate}>
+          <Plus size={15} /> {t("channels.create")}
+        </Button>
+      }
+    />
+  );
 }

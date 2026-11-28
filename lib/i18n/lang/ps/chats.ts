@@ -135,6 +135,8 @@ export const ps: Translation<typeof en> = {
   "favorites.noneText": "هغه خلک چې ډېرې خبرې ورسره کوئ، یو ټک لرې وساتئ.",
   "requests.emptyText": "د هغو خلکو پیغامونه چې نه یې پېژنئ، تر هغه دلته پاتې کېږي چې ومنئ یې.",
   "desktop.title": "د ډیسکټاپ لپاره Parley",
+  "pane.title": "یوه چټ وټاکئ",
+  "pane.text": "له لېست څخه یو وټاکئ، یا نوی پیل کړئ.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

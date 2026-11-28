@@ -141,6 +141,8 @@ export const ru: Translation<typeof en> = {
   "favorites.noneText": "Держите тех, с кем общаетесь чаще всего, на расстоянии одного касания.",
   "requests.emptyText": "Сообщения от незнакомых людей ждут здесь, пока вы их не примете.",
   "desktop.title": "Parley для компьютера",
+  "pane.title": "Выберите чат",
+  "pane.text": "Выберите чат из списка или начните новый.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

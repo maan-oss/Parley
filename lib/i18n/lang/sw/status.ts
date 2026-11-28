@@ -17,6 +17,8 @@ export const sw: Translation<typeof en> = {
   "muted": "Masasisho yaliyonyamazishwa",
   "empty.title": "Bado hakuna masasisho kutoka kwa anwani zako",
   "empty.text": "Watu unaowasiliana nao wakishiriki taarifa, inaonekana hapa kwa siku moja.",
+  "pane.title": "Umeona yote",
+  "pane.text": "Chagua mtu kwenye orodha ili kutazama tena masasisho yake.",
   "archive.emptyText": "Taarifa zako huhifadhiwa hapa kwenye kifaa hiki siku yao ikiisha.",
   "mute": "Nyamazisha masasisho",
   "unmute": "Washa sauti ya masasisho",

@@ -9,6 +9,8 @@ export const zhTW: Translation<typeof en> = {
   "following": "追蹤中",
   "discover": "探索",
   "followingEmpty": "你追蹤的頻道會顯示在這裡。",
+  "pane.title": "選擇一個頻道",
+  "pane.text": "從清單中選擇一個，閱讀它的貼文。",
   "discoverEmpty": "目前還沒有可探索的頻道。",
   "noMatch": "沒有符合「{query}」的頻道。",
   "noPosts": "還沒有貼文",

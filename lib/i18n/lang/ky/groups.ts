@@ -41,6 +41,8 @@ export const ky: Translation<typeof en> = {
   "community.joinButton": "Кошулуу",
   "community.joined": "{name} коомчулугуна кошулдуңуз",
   "community.empty": "Азырынча коомчулук жок. Топтордун тобу үчүн жарыялар каналы менен биринчисин түзүп көрүңүз.",
+  "community.paneTitle": "Жамаатты тандаңыз",
+  "community.paneText": "Топторун көрүү үчүн тизмеден тандаңыз.",
   "community.notFound": "Коомчулук табылган жок.",
   "community.heading": "Коомчулук",
   "community.groups_one": "{count} топ",

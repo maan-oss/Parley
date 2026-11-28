@@ -135,6 +135,8 @@ export const pt: Translation<typeof en> = {
   "favorites.noneText": "Deixe as pessoas com quem você mais conversa a um toque.",
   "requests.emptyText": "Mensagens de pessoas que você não conhece esperam aqui até você aceitá-las.",
   "desktop.title": "Parley para computador",
+  "pane.title": "Escolha uma conversa",
+  "pane.text": "Escolha uma da lista ou comece uma nova.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

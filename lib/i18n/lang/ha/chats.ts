@@ -135,6 +135,8 @@ export const ha: Translation<typeof en> = {
   "favorites.noneText": "Ajiye mutanen da kake magana da su sosai a taɓawa ɗaya.",
   "requests.emptyText": "Saƙonni daga mutanen da ba ka sani ba suna jira a nan har sai ka karɓe su.",
   "desktop.title": "Parley don kwamfuta",
+  "pane.title": "Zaɓi hira",
+  "pane.text": "Zaɓi ɗaya daga jerin, ko fara sabuwa.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

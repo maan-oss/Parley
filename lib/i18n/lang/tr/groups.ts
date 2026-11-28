@@ -41,6 +41,8 @@ export const tr: Translation<typeof en> = {
   "community.joinButton": "Katıl",
   "community.joined": "{name} topluluğuna katıldınız",
   "community.empty": "Henüz topluluk yok. Gruplarınızı ve duyurular kanalınızı bir araya getirmek için bir topluluk başlatın.",
+  "community.paneTitle": "Bir topluluk seçin",
+  "community.paneText": "Gruplarını görmek için listeden birini seçin.",
   "community.notFound": "Topluluk bulunamadı.",
   "community.heading": "Topluluk",
   "community.groups_one": "{count} grup",

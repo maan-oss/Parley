@@ -1035,10 +1035,12 @@ export function ChatList({ className, selectedId }: { className?: string; select
 
         {/* "No chats yet" when there are none at all; with every chat locked away (the Locked chats row above), a way to start one. */}
         {!hasChats && view === "chats" && !searching && activeFilter === "all" && (
+          // On a computer this screen is drawn in the space beside the list instead (DesktopEmpty, chats-frame.tsx).
           <Empty
             icon={MessageCircle}
             art="chats"
             tight
+            className="split:hidden"
             title={lockedChats.length ? t("chats.nav.newChat") : t("chats.empty.title")}
             text={t("chats.empty.text")}
             action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}

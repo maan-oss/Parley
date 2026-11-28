@@ -9,6 +9,8 @@ export const ga: Translation<typeof en> = {
   "following": "Ag leanúint",
   "discover": "Aimsigh",
   "followingEmpty": "Taispeánfar anseo na cainéil a leanann tú.",
+  "pane.title": "Roghnaigh cainéal",
+  "pane.text": "Roghnaigh ceann ón liosta chun a phostálacha a léamh.",
   "discoverEmpty": "Níl aon chainéal le haimsiú go fóill.",
   "noMatch": "Níl aon chainéal ag teacht le “{query}”.",
   "noPosts": "Níl aon phostáil ann go fóill",

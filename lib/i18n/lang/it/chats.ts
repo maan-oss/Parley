@@ -141,6 +141,8 @@ export const it: Translation<typeof en> = {
   "favorites.noneText": "Tieni a un tocco le persone con cui parli di più.",
   "requests.emptyText": "I messaggi di persone che non conosci aspettano qui finché non li accetti.",
   "desktop.title": "Parley per desktop",
+  "pane.title": "Scegli una chat",
+  "pane.text": "Scegline una dall’elenco o iniziane una nuova.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Maiusc",

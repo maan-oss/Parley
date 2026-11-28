@@ -17,6 +17,8 @@ export const fr: Translation<typeof en> = {
   "muted": "En sourdine",
   "empty.title": "Vos contacts n’ont encore rien publié",
   "empty.text": "Quand vos contacts partagent une actu, elle s’affiche ici pendant une journée.",
+  "pane.title": "Vous avez tout vu",
+  "pane.text": "Choisissez quelqu’un dans la liste pour revoir ses actus.",
   "archive.emptyText": "Vos actus sont gardées ici, sur cet appareil, une fois leur journée passée.",
   "mute": "Mettre les statuts en sourdine",
   "unmute": "Réactiver les statuts",

@@ -41,6 +41,8 @@ export const nb: Translation<typeof en> = {
   "community.joinButton": "Bli med",
   "community.joined": "Ble med i {name}",
   "community.empty": "Ingen fellesskap ennå. Start ett for en gruppe av grupper, med en kanal for kunngjøringer.",
+  "community.paneTitle": "Velg et fellesskap",
+  "community.paneText": "Velg et fra listen for å se gruppene.",
   "community.notFound": "Fant ikke fellesskapet.",
   "community.heading": "Fellesskap",
   "community.groups_one": "{count} gruppe",

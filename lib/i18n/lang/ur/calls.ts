@@ -36,6 +36,8 @@ export const ur: Translation<typeof en> = {
   "empty.all": "ابھی تک کوئی کال نہیں",
   "empty.missed": "کوئی چھوٹی ہوئی کال نہیں",
   "empty.text": "آپ کی کی گئی اور آنے والی کالز یہاں نظر آئیں گی۔",
+  "pane.title": "کال منتخب کریں",
+  "pane.text": "تفصیلات دیکھنے کے لیے فہرست میں سے ایک منتخب کریں۔",
   "pick.title": "کسی کو کال کریں",
   "pick.noMatch": "Parley پر اس سے کوئی میل نہیں کھاتا۔",
   "favorites.title": "پسندیدہ",

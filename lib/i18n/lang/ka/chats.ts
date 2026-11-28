@@ -135,6 +135,8 @@ export const ka: Translation<typeof en> = {
   "favorites.noneText": "ის ადამიანები, ვისაც ყველაზე ხშირად ესაუბრებით, ერთ შეხებაზე გყავდეთ.",
   "requests.emptyText": "უცნობებისგან მიღებული შეტყობინებები აქ ელოდება, სანამ არ მიიღებთ.",
   "desktop.title": "Parley დესკტოპისთვის",
+  "pane.title": "აირჩიეთ ჩატი",
+  "pane.text": "აირჩიეთ სიიდან ან დაიწყეთ ახალი.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

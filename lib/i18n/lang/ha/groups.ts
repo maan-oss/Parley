@@ -41,6 +41,8 @@ export const ha: Translation<typeof en> = {
   "community.joinButton": "Shiga",
   "community.joined": "An shiga {name}",
   "community.empty": "Babu al'umma tukuna. Fara ɗaya don rukunoni masu yawa, tare da tashar sanarwa.",
+  "community.paneTitle": "Zaɓi al’umma",
+  "community.paneText": "Zaɓi ɗaya daga jerin don ganin rukunoninta.",
   "community.notFound": "Ba a sami al'umma ba.",
   "community.heading": "Al'umma",
   "community.groups_one": "Rukuni {count}",

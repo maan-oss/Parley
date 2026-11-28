@@ -36,6 +36,8 @@ export const fil: Translation<typeof en> = {
   "empty.all": "Wala pang tawag",
   "empty.missed": "Walang hindi nasagot na tawag",
   "empty.text": "Dito lalabas ang mga tawag na ginawa at natanggap mo.",
+  "pane.title": "Pumili ng tawag",
+  "pane.text": "Pumili ng isa sa listahan para makita ang detalye.",
   "pick.title": "Tawagan ang isang tao",
   "pick.noMatch": "Walang taga-Parley na tumutugma roon.",
   "favorites.title": "Mga paborito",

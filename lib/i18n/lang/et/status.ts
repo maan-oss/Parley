@@ -17,6 +17,8 @@ export const et: Translation<typeof en> = {
   "muted": "Vaigistatud uuendused",
   "empty.title": "Teie kontaktidelt pole veel uuendusi",
   "empty.text": "Kui su kontaktid midagi jagavad, on see siin ühe päeva.",
+  "pane.title": "Oled kõik näinud",
+  "pane.text": "Vali loendist keegi, et tema uuendusi uuesti vaadata.",
   "archive.emptyText": "Sinu postitused hoitakse siin selles seadmes, kui nende päev on läbi.",
   "mute": "Vaigista uuendused",
   "unmute": "Tühista uuenduste vaigistus",

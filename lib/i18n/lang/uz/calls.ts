@@ -36,6 +36,8 @@ export const uz: Translation<typeof en> = {
   "empty.all": "Hali qo‘ng‘iroqlar yo‘q",
   "empty.missed": "O‘tkazib yuborilgan qo‘ng‘iroqlar yo‘q",
   "empty.text": "Qilgan va qabul qilgan qo‘ng‘iroqlaringiz shu yerda ko‘rinadi.",
+  "pane.title": "Qo‘ng‘iroqni tanlang",
+  "pane.text": "Tafsilotlarni ko‘rish uchun ro‘yxatdan birini tanlang.",
   "pick.title": "Kimgadir qo‘ng‘iroq qiling",
   "pick.noMatch": "Parley’da bunga mos keladigan hech kim yo‘q.",
   "favorites.title": "Sevimlilar",

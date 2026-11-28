@@ -9,6 +9,8 @@ export const sl: Translation<typeof en> = {
   "following": "Sledim",
   "discover": "Odkrij",
   "followingEmpty": "Tukaj se bodo prikazali kanali, ki jim sledite.",
+  "pane.title": "Izberite kanal",
+  "pane.text": "Izberite enega s seznama, da berete njegove objave.",
   "discoverEmpty": "Za odkrivanje še ni kanalov.",
   "noMatch": "Noben kanal ne ustreza iskanju „{query}“.",
   "noPosts": "Še ni objav",

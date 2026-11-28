@@ -135,6 +135,8 @@ export const ky: Translation<typeof en> = {
   "favorites.noneText": "Эң көп сүйлөшкөн адамдарыңызды бир басуу аралыгында кармаңыз.",
   "requests.emptyText": "Тааныбаган адамдардын билдирүүлөрү сиз кабыл алганга чейин ушул жерде турат.",
   "desktop.title": "Компьютер үчүн Parley",
+  "pane.title": "Чатты тандаңыз",
+  "pane.text": "Тизмеден бирин тандаңыз же жаңысын баштаңыз.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

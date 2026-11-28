@@ -41,6 +41,8 @@ export const sv: Translation<typeof en> = {
   "community.joinButton": "Gå med",
   "community.joined": "Gick med i {name}",
   "community.empty": "Inga gemenskaper än. Starta en för en grupp av grupper, med en annonskanal.",
+  "community.paneTitle": "Välj en gemenskap",
+  "community.paneText": "Välj en i listan för att se dess grupper.",
   "community.notFound": "Gemenskapen hittades inte.",
   "community.heading": "Gemenskap",
   "community.groups_one": "{count} grupp",

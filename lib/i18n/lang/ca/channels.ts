@@ -9,6 +9,8 @@ export const ca: Translation<typeof en> = {
   "following": "Seguint",
   "discover": "Descobrir",
   "followingEmpty": "Els canals que segueixi apareixeran aquí.",
+  "pane.title": "Tria un canal",
+  "pane.text": "Tria’n un de la llista per llegir-ne les publicacions.",
   "discoverEmpty": "Encara no hi ha canals per descobrir.",
   "noMatch": "Cap canal coincideix amb «{query}».",
   "noPosts": "Encara no hi ha publicacions",

@@ -36,6 +36,8 @@ export const ha: Translation<typeof en> = {
   "empty.all": "Babu kira tukuna",
   "empty.missed": "Babu kiran da aka rasa",
   "empty.text": "Kiran da kuke yi da wanda kuke karɓa suna bayyana a nan.",
+  "pane.title": "Zaɓi kira",
+  "pane.text": "Zaɓi ɗaya daga jerin don ganin bayanansa.",
   "pick.title": "Kira wani",
   "pick.noMatch": "Babu wanda ke Parley da ya dace da wannan.",
   "favorites.title": "Waɗanda aka fi so",

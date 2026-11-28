@@ -19,6 +19,8 @@ export const cs: Translation<typeof en> = {
   "muted": "Ztlumené aktualizace",
   "empty.title": "Zatím žádné aktualizace od vašich kontaktů",
   "empty.text": "Když vaše kontakty něco sdílejí, ukáže se to tady na jeden den.",
+  "pane.title": "Máte všechno zhlédnuté",
+  "pane.text": "Vyberte někoho ze seznamu a pusťte si jeho aktualizace znovu.",
   "archive.emptyText": "Vaše příspěvky se tu na tomto zařízení uloží, jakmile skončí jejich den.",
   "mute": "Ztlumit aktualizace",
   "unmute": "Zrušit ztlumení aktualizací",

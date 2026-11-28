@@ -17,6 +17,8 @@ export const ptPT: Translation<typeof en> = {
   "muted": "Atualizações silenciadas",
   "empty.title": "Ainda não há atualizações dos seus contactos",
   "empty.text": "Quando os seus contactos partilham uma atualização, ela aparece aqui durante um dia.",
+  "pane.title": "Já viu tudo",
+  "pane.text": "Escolha alguém da lista para voltar a ver as atualizações.",
   "archive.emptyText": "As suas atualizações ficam guardadas aqui neste dispositivo depois de o dia delas terminar.",
   "mute": "Silenciar atualizações",
   "unmute": "Reativar atualizações",

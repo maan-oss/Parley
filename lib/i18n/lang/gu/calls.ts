@@ -36,6 +36,8 @@ export const gu: Translation<typeof en> = {
   "empty.all": "હજુ સુધી કોઈ કૉલ નથી",
   "empty.missed": "કોઈ ચૂકી ગયેલો કૉલ નથી",
   "empty.text": "તમે કરેલા અને આવેલા કૉલ અહીં દેખાશે.",
+  "pane.title": "કૉલ પસંદ કરો",
+  "pane.text": "વિગતો જોવા માટે યાદીમાંથી એક પસંદ કરો.",
   "pick.title": "કોઈને કૉલ કરો",
   "pick.noMatch": "Parley પર આ સાથે કોઈ મેળ ખાતું નથી.",
   "favorites.title": "મનપસંદ",

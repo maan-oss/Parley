@@ -36,6 +36,8 @@ export const pt: Translation<typeof en> = {
   "empty.all": "Nenhuma ligação ainda",
   "empty.missed": "Nenhuma ligação perdida",
   "empty.text": "As ligações que você faz e recebe aparecem aqui.",
+  "pane.title": "Escolha uma chamada",
+  "pane.text": "Escolha uma da lista para ver os detalhes.",
   "pick.title": "Ligar para alguém",
   "pick.noMatch": "Ninguém no Parley corresponde a isso.",
   "favorites.title": "Favoritos",

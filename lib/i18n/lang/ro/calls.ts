@@ -36,6 +36,8 @@ export const ro: Translation<typeof en> = {
   "empty.all": "Încă nu există apeluri",
   "empty.missed": "Niciun apel pierdut",
   "empty.text": "Apelurile pe care le efectuați și le primiți apar aici.",
+  "pane.title": "Alege un apel",
+  "pane.text": "Alege unul din listă ca să vezi detaliile.",
   "pick.title": "Sunați pe cineva",
   "pick.noMatch": "Nicio persoană de pe Parley nu se potrivește.",
   "favorites.title": "Favorite",

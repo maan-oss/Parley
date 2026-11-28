@@ -43,6 +43,8 @@ export const ro: Translation<typeof en> = {
   "community.joinButton": "Alăturați-vă",
   "community.joined": "Ați intrat în {name}",
   "community.empty": "Nu există încă nicio comunitate. Creați una pentru un grup de grupuri, cu un canal de anunțuri.",
+  "community.paneTitle": "Alege o comunitate",
+  "community.paneText": "Alege una din listă ca să-i vezi grupurile.",
   "community.notFound": "Comunitatea nu a fost găsită.",
   "community.heading": "Comunitate",
   "community.groups_one": "{count} grup",

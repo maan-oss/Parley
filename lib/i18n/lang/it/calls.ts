@@ -36,6 +36,8 @@ export const it: Translation<typeof en> = {
   "empty.all": "Nessuna chiamata per ora",
   "empty.missed": "Nessuna chiamata persa",
   "empty.text": "Qui compaiono le chiamate fatte e ricevute.",
+  "pane.title": "Scegli una chiamata",
+  "pane.text": "Scegline una dall’elenco per vederne i dettagli.",
   "pick.title": "Chiamare qualcuno",
   "pick.noMatch": "Nessuno su Parley corrisponde.",
   "favorites.title": "Preferiti",

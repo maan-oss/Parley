@@ -9,6 +9,8 @@ export const be: Translation<typeof en> = {
   "following": "Падпіскі",
   "discover": "Знайсці",
   "followingEmpty": "Каналы, на якія вы падпісаны, будуць паказаныя тут.",
+  "pane.title": "Выберыце канал",
+  "pane.text": "Выберыце канал са спіса, каб пачытаць допісы.",
   "discoverEmpty": "Каналаў, якія можна знайсці, пакуль няма.",
   "noMatch": "Няма каналаў па запыце «{query}».",
   "noPosts": "Допісаў пакуль няма",

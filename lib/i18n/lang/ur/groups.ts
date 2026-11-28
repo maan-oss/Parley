@@ -41,6 +41,8 @@ export const ur: Translation<typeof en> = {
   "community.joinButton": "شامل ہوں",
   "community.joined": "{name} میں شامل ہو گئے",
   "community.empty": "ابھی کوئی کمیونٹی نہیں۔ گروپس کے گروپ کے لیے ایک بنائیں، جس میں اعلانات کا چینل ہو۔",
+  "community.paneTitle": "کمیونٹی منتخب کریں",
+  "community.paneText": "اس کے گروپس دیکھنے کے لیے فہرست میں سے ایک منتخب کریں۔",
   "community.notFound": "کمیونٹی نہیں ملی۔",
   "community.heading": "کمیونٹی",
   "community.groups_one": "{count} گروپ",

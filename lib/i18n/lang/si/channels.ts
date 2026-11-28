@@ -9,6 +9,8 @@ export const si: Translation<typeof en> = {
   "following": "අනුගමනය කරන",
   "discover": "සොයා ගන්න",
   "followingEmpty": "ඔබ අනුගමනය කරන නාලිකා මෙහි පෙන්වයි.",
+  "pane.title": "නාලිකාවක් තෝරන්න",
+  "pane.text": "එහි පළ කිරීම් කියවීමට ලැයිස්තුවෙන් එකක් තෝරන්න.",
   "discoverEmpty": "සොයා ගැනීමට නාලිකා තවම නැත.",
   "noMatch": "“{query}” ට ගැළපෙන නාලිකා නැත.",
   "noPosts": "තවම පළ කිරීම් නැත",

@@ -135,6 +135,8 @@ export const mk: Translation<typeof en> = {
   "favorites.noneText": "Држи ги луѓето со кои најмногу зборуваш на еден допир.",
   "requests.emptyText": "Пораките од непознати чекаат тука додека не ги прифатиш.",
   "desktop.title": "Parley за компјутер",
+  "pane.title": "Изберете разговор",
+  "pane.text": "Изберете од списокот или започнете нов.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

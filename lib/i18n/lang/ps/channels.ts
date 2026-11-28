@@ -9,6 +9,8 @@ export const ps: Translation<typeof en> = {
   "following": "تعقیب شوي",
   "discover": "کشف کړئ",
   "followingEmpty": "هغه چینلونه چې تاسو یې تعقیبوئ دلته ښکاري.",
+  "pane.title": "یو چینل وټاکئ",
+  "pane.text": "د پوسټونو لوستلو لپاره له لېست څخه یو وټاکئ.",
   "discoverEmpty": "تر اوسه د کشف لپاره هیڅ چینل نشته.",
   "noMatch": "د “{query}” سره سمون لرونکی هیڅ چینل نشته.",
   "noPosts": "تر اوسه هیڅ پوسټ نشته",

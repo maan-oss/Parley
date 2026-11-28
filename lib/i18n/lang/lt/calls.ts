@@ -36,6 +36,8 @@ export const lt: Translation<typeof en> = {
   "empty.all": "Skambučių dar nėra",
   "empty.missed": "Praleistų skambučių nėra",
   "empty.text": "Čia rodomi jūsų atlikti ir gauti skambučiai.",
+  "pane.title": "Pasirinkite skambutį",
+  "pane.text": "Pasirinkite iš sąrašo, kad pamatytumėte išsamią informaciją.",
   "pick.title": "Paskambinti kam nors",
   "pick.noMatch": "Parley nėra nieko, kas atitiktų tai.",
   "favorites.title": "Mėgstamiausi",

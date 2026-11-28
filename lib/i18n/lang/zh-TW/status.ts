@@ -17,6 +17,8 @@ export const zhTW: Translation<typeof en> = {
   "muted": "已靜音的動態",
   "empty.title": "你的聯絡人還沒有發布動態",
   "empty.text": "聯絡人分享動態後，會在這裡顯示一天。",
+  "pane.title": "你已全部看完",
+  "pane.text": "從清單中選擇一個人，再看一次他們的動態。",
   "archive.emptyText": "你的動態滿一天後，會保存在這台裝置的這裡。",
   "mute": "靜音動態",
   "unmute": "取消靜音動態",

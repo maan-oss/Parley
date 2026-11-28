@@ -135,6 +135,8 @@ export const el: Translation<typeof en> = {
   "favorites.noneText": "Κράτα όσους μιλάς πιο συχνά σε απόσταση ενός πατήματος.",
   "requests.emptyText": "Τα μηνύματα από αγνώστους περιμένουν εδώ μέχρι να τα αποδεχτείς.",
   "desktop.title": "Το Parley για υπολογιστή",
+  "pane.title": "Επιλέξτε συνομιλία",
+  "pane.text": "Επιλέξτε μία από τη λίστα ή ξεκινήστε νέα.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

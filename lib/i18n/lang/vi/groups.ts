@@ -41,6 +41,8 @@ export const vi: Translation<typeof en> = {
   "community.joinButton": "Tham gia",
   "community.joined": "Đã tham gia {name}",
   "community.empty": "Chưa có cộng đồng nào. Hãy tạo một cộng đồng gồm nhiều nhóm, có kênh thông báo riêng.",
+  "community.paneTitle": "Chọn một cộng đồng",
+  "community.paneText": "Chọn một cộng đồng trong danh sách để xem các nhóm.",
   "community.notFound": "Không tìm thấy cộng đồng.",
   "community.heading": "Cộng đồng",
   "community.groups_one": "{count} nhóm",

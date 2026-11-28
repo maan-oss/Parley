@@ -9,6 +9,8 @@ export const fr: Translation<typeof en> = {
   "following": "Abonnements",
   "discover": "Découvrir",
   "followingEmpty": "Les chaînes auxquelles vous êtes abonné apparaîtront ici.",
+  "pane.title": "Choisissez une chaîne",
+  "pane.text": "Choisissez-en une dans la liste pour lire ses publications.",
   "discoverEmpty": "Il n’y a pas encore de chaîne à découvrir.",
   "noMatch": "Aucune chaîne ne correspond à « {query} ».",
   "noPosts": "Aucune publication",

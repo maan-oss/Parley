@@ -41,6 +41,8 @@ export const he: Translation<typeof en> = {
   "community.joinButton": "הצטרף",
   "community.joined": "הצטרפת ל-{name}",
   "community.empty": "עדיין אין קהילות. התחל אחת לקבוצת קבוצות, עם ערוץ הכרזות.",
+  "community.paneTitle": "בחרו קהילה",
+  "community.paneText": "בחרו אחת מהרשימה כדי לראות את הקבוצות שלה.",
   "community.notFound": "הקהילה לא נמצאה.",
   "community.heading": "קהילה",
   "community.groups_one": "{count} קבוצה",

@@ -36,6 +36,8 @@ export const hr: Translation<typeof en> = {
   "empty.all": "Još nema poziva",
   "empty.missed": "Nema propuštenih poziva",
   "empty.text": "Ovdje se prikazuju pozivi koje upućujete i primate.",
+  "pane.title": "Odaberite poziv",
+  "pane.text": "Odaberite jedan s popisa da vidite pojedinosti.",
   "pick.title": "Nazovi nekoga",
   "pick.noMatch": "Na Parleyju nema nikoga tko odgovara tome.",
   "favorites.title": "Favoriti",

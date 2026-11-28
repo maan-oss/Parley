@@ -135,6 +135,8 @@ export const lo: Translation<typeof en> = {
   "favorites.noneText": "ເກັບຄົນທີ່ທ່ານລົມນຳຫຼາຍທີ່ສຸດໄວ້ໃກ້ແຕ່ແຕະດຽວ.",
   "requests.emptyText": "ຂໍ້ຄວາມຈາກຄົນທີ່ທ່ານບໍ່ຮູ້ຈັກ ຈະລໍຢູ່ບ່ອນນີ້ຈົນກວ່າທ່ານຈະຮັບ.",
   "desktop.title": "Parley ສຳລັບຄອມພິວເຕີ",
+  "pane.title": "ເລືອກແຊັດ",
+  "pane.text": "ເລືອກອັນໜຶ່ງຈາກລາຍການ ຫຼື ເລີ່ມອັນໃໝ່.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

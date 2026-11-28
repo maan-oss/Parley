@@ -36,6 +36,8 @@ export const fi: Translation<typeof en> = {
   "empty.all": "Ei vielä puheluita",
   "empty.missed": "Ei vastaamatta jääneitä puheluita",
   "empty.text": "Soittamanne ja vastaanottamanne puhelut näkyvät täällä.",
+  "pane.title": "Valitse puhelu",
+  "pane.text": "Valitse luettelosta nähdäksesi tiedot.",
   "pick.title": "Soita jollekulle",
   "pick.noMatch": "Parleyssä ei ole tähän sopivaa henkilöä.",
   "favorites.title": "Suosikit",

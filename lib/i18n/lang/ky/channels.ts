@@ -9,6 +9,8 @@ export const ky: Translation<typeof en> = {
   "following": "Жазылгандар",
   "discover": "Издеп табуу",
   "followingEmpty": "Жазылган каналдарыңыз ушул жерде көрүнөт.",
+  "pane.title": "Каналды тандаңыз",
+  "pane.text": "Жазууларын окуу үчүн тизмеден тандаңыз.",
   "discoverEmpty": "Азырынча табууга боло турган каналдар жок.",
   "noMatch": "«{query}» боюнча каналдар табылган жок.",
   "noPosts": "Азырынча пост жок",

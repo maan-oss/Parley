@@ -135,6 +135,8 @@ export const ja: Translation<typeof en> = {
   "favorites.noneText": "よく話す相手を、ワンタップで呼び出せるようにしましょう。",
   "requests.emptyText": "知らない人からのメッセージは、承認するまでここで待機します。",
   "desktop.title": "デスクトップ版 Parley",
+  "pane.title": "チャットを選択",
+  "pane.text": "リストから選ぶか、新しく始めましょう。",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

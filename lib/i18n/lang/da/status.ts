@@ -17,6 +17,8 @@ export const da: Translation<typeof en> = {
   "muted": "Opdateringer med lyden slået fra",
   "empty.title": "Ingen opdateringer fra dine kontakter endnu",
   "empty.text": "Når dine kontakter deler en opdatering, vises den her i et døgn.",
+  "pane.title": "Du er helt opdateret",
+  "pane.text": "Vælg en person på listen for at se deres opdateringer igen.",
   "archive.emptyText": "Dine opdateringer gemmes her på denne enhed, når deres døgn er gået.",
   "mute": "Slå lyd fra for opdateringer",
   "unmute": "Slå lyd til for opdateringer",

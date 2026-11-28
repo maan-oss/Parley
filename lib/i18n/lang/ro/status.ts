@@ -19,6 +19,8 @@ export const ro: Translation<typeof en> = {
   "muted": "Actualizări pe silențios",
   "empty.title": "Nicio actualizare de la contactele dumneavoastră deocamdată",
   "empty.text": "Când contactele tale distribuie o noutate, apare aici pentru o zi.",
+  "pane.title": "Ai văzut tot",
+  "pane.text": "Alege pe cineva din listă ca să-i revezi actualizările.",
   "archive.emptyText": "Noutățile tale sunt păstrate aici, pe acest dispozitiv, după ce le trece ziua.",
   "mute": "Puneți actualizările pe silențios",
   "unmute": "Scoateți actualizările de pe silențios",

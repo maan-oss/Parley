@@ -36,6 +36,8 @@ export const ptPT: Translation<typeof en> = {
   "empty.all": "Ainda não há chamadas",
   "empty.missed": "Não há chamadas perdidas",
   "empty.text": "As chamadas que fizer e receber aparecem aqui.",
+  "pane.title": "Escolha uma chamada",
+  "pane.text": "Escolha uma da lista para ver os detalhes.",
   "pick.title": "Ligar a alguém",
   "pick.noMatch": "Ninguém no Parley corresponde à pesquisa.",
   "favorites.title": "Favoritos",

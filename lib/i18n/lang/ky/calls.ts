@@ -36,6 +36,8 @@ export const ky: Translation<typeof en> = {
   "empty.all": "Азырынча чалуулар жок",
   "empty.missed": "Өткөрүлүп жиберилген чалуулар жок",
   "empty.text": "Сиз чалган жана кабыл алган чалуулар ушул жерде көрүнөт.",
+  "pane.title": "Чалууну тандаңыз",
+  "pane.text": "Чоо-жайын көрүү үчүн тизмеден тандаңыз.",
   "pick.title": "Бирөөгө чалуу",
   "pick.noMatch": "Parley'де ушундай адам жок.",
   "favorites.title": "Тандамдуулар",

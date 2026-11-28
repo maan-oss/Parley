@@ -17,6 +17,8 @@ export const ha: Translation<typeof en> = {
   "muted": "Sabuntawar da aka kashe sauti",
   "empty.title": "Babu sabuntawa daga lambobin sadarwarku tukuna",
   "empty.text": "Idan abokan hulɗarka suka raba sabuntawa, yana bayyana a nan na kwana ɗaya.",
+  "pane.title": "Ka gani duka",
+  "pane.text": "Zaɓi wani daga jerin don sake kallon sabuntawarsa.",
   "archive.emptyText": "Ana ajiye sabuntawarka a nan a wannan na'ura bayan ranarsu ta wuce.",
   "mute": "Kashe sautin sabuntawa",
   "unmute": "Kunna sautin sabuntawa",

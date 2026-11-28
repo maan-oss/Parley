@@ -47,6 +47,8 @@ export const en = {
   "community.joinButton": "Join",
   "community.joined": "Joined {name}",
   "community.empty": "No communities yet. Start one for a group of groups, with an announcements channel.",
+  "community.paneTitle": "Choose a community",
+  "community.paneText": "Pick one from the list to see its groups.",
   "community.notFound": "Community not found.",
   "community.heading": "Community",
   "community.groups_one": "{count} group",

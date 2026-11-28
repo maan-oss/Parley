@@ -36,6 +36,8 @@ export const hi: Translation<typeof en> = {
   "empty.all": "अभी तक कोई कॉल नहीं",
   "empty.missed": "कोई मिस्ड कॉल नहीं",
   "empty.text": "आपकी की गई और आई कॉल यहाँ दिखेंगी।",
+  "pane.title": "कोई कॉल चुनें",
+  "pane.text": "विवरण देखने के लिए सूची से एक चुनें।",
   "pick.title": "किसी को कॉल करें",
   "pick.noMatch": "Parley पर इससे कोई मेल नहीं खाता।",
   "favorites.title": "पसंदीदा",

@@ -36,6 +36,8 @@ export const ar: Translation<typeof en> = {
   "empty.all": "لا توجد مكالمات بعد",
   "empty.missed": "لا توجد مكالمات فائتة",
   "empty.text": "تظهر هنا المكالمات التي تجريها وتتلقاها.",
+  "pane.title": "اختر مكالمة",
+  "pane.text": "اختر واحدة من القائمة لرؤية تفاصيلها.",
   "pick.title": "الاتصال بشخص",
   "pick.noMatch": "لا أحد على Parley يطابق ذلك.",
   "favorites.title": "المفضلة",

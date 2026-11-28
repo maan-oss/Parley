@@ -36,6 +36,8 @@ export const zu: Translation<typeof en> = {
   "empty.all": "Azikho amakholi okwamanje",
   "empty.missed": "Azikho amakholi angaphendulwanga",
   "empty.text": "Amakholi owashayayo nowamukelayo avela lapha.",
+  "pane.title": "Khetha ikholi",
+  "pane.text": "Khetha eyodwa ohlwini ukuze ubone imininingwane.",
   "pick.title": "Shayela umuntu",
   "pick.noMatch": "Akekho ku-Parley ofana nalokho.",
   "favorites.title": "Izintandokazi",

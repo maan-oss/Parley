@@ -41,6 +41,8 @@ export const fil: Translation<typeof en> = {
   "community.joinButton": "Sumali",
   "community.joined": "Nakasali ka na sa {name}",
   "community.empty": "Wala pang komunidad. Gumawa ng isa para sa mga grupo, na may announcements channel.",
+  "community.paneTitle": "Pumili ng community",
+  "community.paneText": "Pumili ng isa sa listahan para makita ang mga grupo nito.",
   "community.notFound": "Hindi nahanap ang komunidad.",
   "community.heading": "Komunidad",
   "community.groups_one": "{count} grupo",

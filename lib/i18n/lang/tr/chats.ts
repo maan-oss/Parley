@@ -135,6 +135,8 @@ export const tr: Translation<typeof en> = {
   "favorites.noneText": "En çok konuştuğun kişileri bir dokunuş uzağında tut.",
   "requests.emptyText": "Tanımadığın kişilerden gelen mesajlar sen kabul edene kadar burada bekler.",
   "desktop.title": "Parley masaüstü",
+  "pane.title": "Bir sohbet seçin",
+  "pane.text": "Listeden birini seçin ya da yeni bir tane başlatın.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

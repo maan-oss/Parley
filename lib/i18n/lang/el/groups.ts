@@ -41,6 +41,8 @@ export const el: Translation<typeof en> = {
   "community.joinButton": "Συμμετοχή",
   "community.joined": "Συμμετάσχατε στην κοινότητα «{name}»",
   "community.empty": "Δεν υπάρχουν ακόμη κοινότητες. Δημιουργήστε μία για ένα σύνολο ομάδων, με κανάλι ανακοινώσεων.",
+  "community.paneTitle": "Επιλέξτε κοινότητα",
+  "community.paneText": "Επιλέξτε μία από τη λίστα για να δείτε τις ομάδες της.",
   "community.notFound": "Η κοινότητα δεν βρέθηκε.",
   "community.heading": "Κοινότητα",
   "community.groups_one": "{count} ομάδα",

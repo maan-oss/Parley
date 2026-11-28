@@ -17,6 +17,8 @@ export const vi: Translation<typeof en> = {
   "muted": "Cập nhật đã tắt tiếng",
   "empty.title": "Chưa có cập nhật nào từ liên hệ của bạn",
   "empty.text": "Khi danh bạ của bạn chia sẻ cập nhật, nó hiện ở đây trong một ngày.",
+  "pane.title": "Bạn đã xem hết",
+  "pane.text": "Chọn một người trong danh sách để xem lại cập nhật của họ.",
   "archive.emptyText": "Cập nhật của bạn được giữ ở đây trên thiết bị này khi hết một ngày.",
   "mute": "Tắt tiếng cập nhật",
   "unmute": "Bật tiếng cập nhật",

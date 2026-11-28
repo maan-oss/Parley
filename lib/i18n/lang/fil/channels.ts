@@ -9,6 +9,8 @@ export const fil: Translation<typeof en> = {
   "following": "Sinusundan",
   "discover": "Tumuklas",
   "followingEmpty": "Dito lalabas ang mga channel na sinusundan mo.",
+  "pane.title": "Pumili ng channel",
+  "pane.text": "Pumili ng isa sa listahan para basahin ang mga post nito.",
   "discoverEmpty": "Wala pang channel na matutuklasan.",
   "noMatch": "Walang channel na tumutugma sa “{query}”.",
   "noPosts": "Wala pang post",

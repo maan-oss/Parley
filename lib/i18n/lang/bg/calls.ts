@@ -36,6 +36,8 @@ export const bg: Translation<typeof en> = {
   "empty.all": "Още няма обаждания",
   "empty.missed": "Няма пропуснати обаждания",
   "empty.text": "Обажданията, които правите и получавате, се показват тук.",
+  "pane.title": "Изберете обаждане",
+  "pane.text": "Изберете от списъка, за да видите подробностите.",
   "pick.title": "Обадете се на някого",
   "pick.noMatch": "Никой в Parley не отговаря на това.",
   "favorites.title": "Любими",

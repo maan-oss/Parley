@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BellOff, ChevronRight, Megaphone, Plus } from "lucide-react";
@@ -17,7 +17,7 @@ import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
-import { rememberChannels, useOpenCreate } from "./channel-context";
+import { ChannelsContext, rememberChannels, useOpenCreate } from "./channel-context";
 
 // The list is read again this often while the page is in view, so new posts and unread counts show without a reload.
 const LIST_POLL_MS = 30_000;
@@ -162,6 +162,8 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
   // Nothing followed and nothing to find: a phone shows the empty screen alone, as Communities does, with its one button,
   // no + over it and no filter for a list that isn't there.
   const bare = followingEmpty && discoverEmpty;
+  const setBare = useContext(ChannelsContext).setBare;
+  useEffect(() => setBare(bare), [bare, setBare]);
 
   // Up and down move focus between the rows (and the filter's arrow down reaches the first one).
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -199,7 +201,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
                 in the list's place, rather than two lines of small print. The side beside it rests (pane-rest.tsx). */}
             {bare && (
               <div>
-                <Empty icon={Megaphone} art="channels" title={t("channels.title")} text={t("channels.followingEmpty")} action={!off ? <Button onClick={openCreate}><Plus size={15} /> {t("channels.create")}</Button> : undefined} />
+                <Empty icon={Megaphone} art="channels" className="split:hidden" title={t("channels.title")} text={t("channels.followingEmpty")} action={!off ? <Button onClick={openCreate}><Plus size={15} /> {t("channels.create")}</Button> : undefined} />
               </div>
             )}
             {/* Out of sight until the list is in, so the sections don't settle into place on screen as it arrives. */}

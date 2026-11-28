@@ -43,6 +43,8 @@ export const lv: Translation<typeof en> = {
   "community.joinButton": "Pievienoties",
   "community.joined": "Jūs pievienojāties kopienai „{name}“",
   "community.empty": "Vēl nav kopienu. Izveidojiet jaunu kopienu grupām ar paziņojumu kanālu.",
+  "community.paneTitle": "Izvēlieties kopienu",
+  "community.paneText": "Izvēlieties no saraksta, lai redzētu tās grupas.",
   "community.notFound": "Kopiena nav atrasta.",
   "community.heading": "Kopiena",
   "community.groups_one": "{count} grupa",

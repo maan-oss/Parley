@@ -19,6 +19,8 @@ export const sr: Translation<typeof en> = {
   "muted": "Utišana ažuriranja",
   "empty.title": "Još nema ažuriranja od vaših kontakata",
   "empty.text": "Kad tvoji kontakti podele novost, prikazuje se ovde jedan dan.",
+  "pane.title": "Све сте погледали",
+  "pane.text": "Изаберите некога са листе да поново погледате његова ажурирања.",
   "archive.emptyText": "Tvoje novosti se čuvaju ovde na ovom uređaju kad im prođe dan.",
   "mute": "Utišaj ažuriranja",
   "unmute": "Uključi zvuk za ažuriranja",

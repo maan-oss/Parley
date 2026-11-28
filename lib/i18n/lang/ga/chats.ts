@@ -144,6 +144,8 @@ export const ga: Translation<typeof en> = {
   "favorites.noneText": "Coinnigh na daoine is mó a labhraíonn tú leo tadhall amháin uait.",
   "requests.emptyText": "Fanann teachtaireachtaí ó dhaoine nach bhfuil aithne agat orthu anseo go nglacann tú leo.",
   "desktop.title": "Parley le haghaidh deisce",
+  "pane.title": "Roghnaigh comhrá",
+  "pane.text": "Roghnaigh ceann ón liosta, nó tosaigh ceann nua.",
   "keys.ctrl": "Ctrl", // en
   "keys.alt": "Alt", // en
   "keys.shift": "Shift", // en

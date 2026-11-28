@@ -45,6 +45,8 @@ export const uk: Translation<typeof en> = {
   "community.joinButton": "Приєднатися",
   "community.joined": "Ви приєдналися до {name}",
   "community.empty": "Спільнот ще немає. Створіть першу для кількох груп із каналом оголошень.",
+  "community.paneTitle": "Виберіть спільноту",
+  "community.paneText": "Виберіть спільноту зі списку, щоб побачити її групи.",
   "community.notFound": "Спільноту не знайдено.",
   "community.heading": "Спільнота",
   "community.groups_one": "{count} група",
