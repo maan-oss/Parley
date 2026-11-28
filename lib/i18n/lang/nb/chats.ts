@@ -148,6 +148,7 @@ export const nb: Translation<typeof en> = {
   "new.contacts": "Kontaktene dine",
   "new.opening": "Åpner…",
   "new.onParley": "På Parley",
+  "new.frequent": "Ofte kontaktet",
   "new.noMatch": "Ingen på Parley samsvarer med det. Sjekk stavingen, eller spør dem om brukernavnet deres.",
   "group.search": "Søk etter personer",
   "group.selected": "Valgt",

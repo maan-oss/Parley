@@ -148,6 +148,7 @@ export const ko: Translation<typeof en> = {
   "new.contacts": "내 연락처",
   "new.opening": "여는 중…",
   "new.onParley": "Parley 사용 중",
+  "new.frequent": "자주 연락하는 사람",
   "new.noMatch": "Parley에서 일치하는 사람이 없어요. 철자를 확인하거나 상대방에게 사용자 이름을 물어보세요.",
   "group.search": "사람 검색",
   "group.selected": "선택됨",

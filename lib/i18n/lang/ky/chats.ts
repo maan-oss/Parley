@@ -148,6 +148,7 @@ export const ky: Translation<typeof en> = {
   "new.contacts": "Сиздин байланыштар",
   "new.opening": "Ачылууда…",
   "new.onParley": "Parley'де",
+  "new.frequent": "Көп байланышкандар",
   "new.noMatch": "Parley'де ушундай адам жок. Жазылышын текшерип көрүңүз же колдонуучу атын сураңыз.",
   "group.search": "Адамдарды издөө",
   "group.selected": "Тандалган",

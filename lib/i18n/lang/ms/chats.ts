@@ -148,6 +148,7 @@ export const ms: Translation<typeof en> = {
   "new.contacts": "Kenalan anda",
   "new.opening": "Sedang dibuka…",
   "new.onParley": "Di Parley",
+  "new.frequent": "Kerap dihubungi",
   "new.noMatch": "Tiada sesiapa di Parley yang sepadan. Semak ejaannya, atau minta nama pengguna mereka.",
   "group.search": "Cari orang",
   "group.selected": "Dipilih",

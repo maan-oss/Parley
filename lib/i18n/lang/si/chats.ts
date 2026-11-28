@@ -148,6 +148,7 @@ export const si: Translation<typeof en> = {
   "new.contacts": "ඔබේ සම්බන්ධතා",
   "new.opening": "විවෘත කරමින්…",
   "new.onParley": "Parley හි",
+  "new.frequent": "නිතර සම්බන්ධ කරගත්",
   "new.noMatch": "එයට ගැළපෙන කිසිවෙක් Parley හි නැත. අක්ෂර වින්‍යාසය පරීක්ෂා කරන්න, නැතහොත් ඔවුන්ගේ පරිශීලක නාමය ඉල්ලන්න.",
   "group.search": "පුද්ගලයින් සොයන්න",
   "group.selected": "තෝරා ඇත",

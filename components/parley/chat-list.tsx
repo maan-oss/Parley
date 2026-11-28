@@ -13,7 +13,7 @@ import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { motionReduced } from "./spring-css";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, Search, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, Phone, PhoneMissed, VideoOff } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, Phone, PhoneMissed, VideoOff } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -45,6 +45,7 @@ import { BackChevron, fadeFast, ActionMenu, Avatar, FlipList, Button, Empty, Ico
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
+import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { Highlight, ResultsHeading, messageText, searchMessages, snippet, type MessageHit } from "./search-results";
 import { useLocalTranscripts } from "./voice-words";
 import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggle, useOpenLocked, usePreloadChatSheets } from "./chat-controls";
@@ -278,6 +279,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const [swiped, setSwiped] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const fold = useSearchFold();
   const mute = useMuteToggle();
   const openLocked = useOpenLocked();
   // Deleting a chat asks what the person wants first (delete, block, report, archive), as its info screen does.
@@ -332,7 +334,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // The shortcuts over the list (rendered as tiles further down): what's waiting for you first, then the places to go.
   // The shortcuts stay while a filter is picked, so the filter pressed doesn't slide away from under the pointer; a search
   // folds them away, as it takes the list over.
-  const shelfOpen = view === "chats" && !searching;
+  const shelfOpen = view === "chats" && !searching && !fold.on;
   const shelfRef = useRef<HTMLDivElement>(null);
   const count = (n: number, loud = false) => (
     <span className={cn("grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums", loud ? "bg-(--badge) text-(--badge-text)" : "bg-foreground/[0.07] text-muted-foreground")}>
@@ -721,6 +723,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
   return (
     <aside className={cn("relative flex min-h-0 flex-col", className)} aria-label={t("chats.title")}>
+      <FoldTitle fold={fold}>
       {selecting ? (
         <header className={SUB_HEADER}>
           <IconButton label={t("chats.select.cancel")} icon={X} tone="ghost" onClick={exitSelect} />
@@ -761,6 +764,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           {moreButton}
         </header>
       )}
+      </FoldTitle>
 
       {view === "chats" && !selecting && (
         // Floats over the foot of the list. In the flow, the line would push the rows down between a press and its release,
@@ -772,60 +776,32 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         </div>
       )}
       {/* The search sits close under the title, with room under it, so the first row's highlight (Locked chats, Communities,
-          a chat) never touches it. */}
-      <div className="px-4 pb-2.5 md:px-6">
-        <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
-          <Search size={17} className="shrink-0 text-muted-foreground" />
-          <input
-            ref={searchRef}
-            value={query}
-            onChange={(e) => {
-              setQuery(e.target.value);
-              setSwiped(null);
-            }}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                setQuery("");
-                e.currentTarget.blur();
-              } else if (e.key === "ArrowDown") {
-                const first = rows()[0];
-                if (first) {
-                  e.preventDefault();
-                  first.focus();
-                }
-              }
-            }}
-            placeholder={view === "locked" ? t("chats.search.locked") : view === "archived" ? t("chats.search.archived") : view === "requests" ? t("chats.requests.search") : t("chats.search.placeholder")}
-            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
-            aria-label={t("chats.search.label")}
-            enterKeyHint="search"
-            autoComplete="off"
-          />
-          <AnimatePresence>
-            {query && (
-              <motion.button
-                type="button"
-                initial={{ opacity: 0, transform: "scale(0.6)" }}
-                animate={{ opacity: 1, transform: "scale(1)" }}
-                exit={{ opacity: 0, transform: "scale(0.6)" }}
-                transition={fadeFast}
-                aria-label={t("chats.search.clear")}
-                onClick={() => {
-                  setQuery("");
-                  searchRef.current?.focus();
-                }}
-                className="hit-area relative grid size-6 shrink-0 place-items-center rounded-full bg-foreground/10 text-muted-foreground transition-colors hover:bg-foreground/15 hover:text-foreground"
-              >
-                <X size={13} />
-              </motion.button>
-            )}
-          </AnimatePresence>
-        </label>
-      </div>
-
+          a chat) never touches it. On a phone, tapping it lifts it to the top (search-fold.tsx). */}
+      <SearchBar
+        fold={fold}
+        className="px-4 pb-2.5 md:px-6"
+        inputRef={searchRef}
+        value={query}
+        onValue={(v) => {
+          setQuery(v);
+          setSwiped(null);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowDown") {
+            const first = rows()[0];
+            if (first) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }}
+        placeholder={view === "locked" ? t("chats.search.locked") : view === "archived" ? t("chats.search.archived") : view === "requests" ? t("chats.requests.search") : t("chats.search.placeholder")}
+        label={t("chats.search.label")}
+      />
 
       <div
         ref={scrollRef}
+        data-search-moves
         onKeyDown={onListKey}
         onScroll={() => swiped && setSwiped(null)}
         className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"

@@ -148,6 +148,7 @@ export const uz: Translation<typeof en> = {
   "new.contacts": "Kontaktlaringiz",
   "new.opening": "Ochilmoqda…",
   "new.onParley": "Parley’da",
+  "new.frequent": "Tez-tez bog‘lanilganlar",
   "new.noMatch": "Parley’da bunga mos keladigan hech kim yo‘q. Imloni tekshiring yoki ulardan foydalanuvchi nomini so‘rang.",
   "group.search": "Odamlarni qidirish",
   "group.selected": "Tanlangan",

@@ -148,6 +148,7 @@ export const ja: Translation<typeof en> = {
   "new.contacts": "連絡先",
   "new.opening": "開いています…",
   "new.onParley": "Parleyのユーザー",
+  "new.frequent": "よく連絡する相手",
   "new.noMatch": "一致するユーザーが Parley にいません。綴りを確認するか、相手にユーザー名を教えてもらってください。",
   "group.search": "相手を検索",
   "group.selected": "選択中",

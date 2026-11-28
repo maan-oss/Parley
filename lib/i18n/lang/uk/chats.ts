@@ -162,6 +162,7 @@ export const uk: Translation<typeof en> = {
   "new.contacts": "Ваші контакти",
   "new.opening": "Відкриваємо…",
   "new.onParley": "У Parley",
+  "new.frequent": "Часті контакти",
   "new.noMatch": "У Parley нікого не знайдено за цим запитом. Перевірте написання або попросіть у людини її ім’я користувача.",
   "group.search": "Пошук людей",
   "group.selected": "Обрано",

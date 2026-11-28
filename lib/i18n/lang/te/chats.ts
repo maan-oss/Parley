@@ -148,6 +148,7 @@ export const te: Translation<typeof en> = {
   "new.contacts": "మీ కాంటాక్ట్‌లు",
   "new.opening": "తెరుస్తోంది…",
   "new.onParley": "Parleyలో ఉన్నవారు",
+  "new.frequent": "తరచుగా సంప్రదించినవారు",
   "new.noMatch": "Parleyలో అలాంటి వారు ఎవరూ లేరు. స్పెల్లింగ్ చూడండి, లేదా వారి యూజర్‌నేమ్ అడగండి.",
   "group.search": "వ్యక్తులను వెతకండి",
   "group.selected": "ఎంచుకున్నవి",

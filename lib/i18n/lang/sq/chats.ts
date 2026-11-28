@@ -148,6 +148,7 @@ export const sq: Translation<typeof en> = {
   "new.contacts": "Kontaktet tuaja",
   "new.opening": "Duke hapur…",
   "new.onParley": "Në Parley",
+  "new.frequent": "Kontaktet e shpeshta",
   "new.noMatch": "Askush në Parley nuk përputhet me këtë. Kontrolloni shkrimin, ose kërkojini emrin e përdoruesit.",
   "group.search": "Kërko persona",
   "group.selected": "Të zgjedhur",

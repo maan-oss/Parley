@@ -148,6 +148,7 @@ export const ca: Translation<typeof en> = {
   "new.contacts": "Els seus contactes",
   "new.opening": "Obrint…",
   "new.onParley": "A Parley",
+  "new.frequent": "Contactes freqüents",
   "new.noMatch": "Ningú a Parley coincideix amb això. Comprovi l’ortografia o demani’ls el seu nom d’usuari.",
   "group.search": "Cercar persones",
   "group.selected": "Seleccionats",

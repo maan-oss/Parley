@@ -148,6 +148,7 @@ export const zhTW: Translation<typeof en> = {
   "new.contacts": "你的聯絡人",
   "new.opening": "開啟中…",
   "new.onParley": "在 Parley 上",
+  "new.frequent": "常用聯絡人",
   "new.noMatch": "Parley 上沒有符合的人。請檢查拼字，或請對方提供使用者名稱。",
   "group.search": "搜尋人",
   "group.selected": "已選取",

@@ -155,6 +155,7 @@ export const hr: Translation<typeof en> = {
   "new.contacts": "Vaši kontakti",
   "new.opening": "Otvaranje…",
   "new.onParley": "Na Parleyju",
+  "new.frequent": "Česti kontakti",
   "new.noMatch": "Nitko na Parleyju ne odgovara upitu. Provjerite pisanje ili ih zamolite za korisničko ime.",
   "group.search": "Pretraži osobe",
   "group.selected": "Odabrano",

@@ -148,6 +148,7 @@ export const ha: Translation<typeof en> = {
   "new.contacts": "Lambobin sadarwarku",
   "new.opening": "Ana buɗewa…",
   "new.onParley": "A Parley",
+  "new.frequent": "Waɗanda ake yawan tuntuɓa",
   "new.noMatch": "Babu wanda ke Parley da ya dace da hakan. Duba rubutun, ko ku tambaye su sunan mai amfani.",
   "group.search": "Bincika mutane",
   "group.selected": "An zaɓa",

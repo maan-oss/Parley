@@ -148,6 +148,7 @@ export const bn: Translation<typeof en> = {
   "new.contacts": "আপনার পরিচিতি",
   "new.opening": "খোলা হচ্ছে…",
   "new.onParley": "Parley-তে আছেন",
+  "new.frequent": "প্রায়ই যোগাযোগ করা",
   "new.noMatch": "Parley-তে কেউ এর সাথে মেলেননি। বানানটি দেখুন, অথবা তাঁর ইউজারনেম চেয়ে নিন।",
   "group.search": "মানুষ খুঁজুন",
   "group.selected": "বেছে নেওয়া",

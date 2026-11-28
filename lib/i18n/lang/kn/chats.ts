@@ -148,6 +148,7 @@ export const kn: Translation<typeof en> = {
   "new.contacts": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳು",
   "new.opening": "ತೆರೆಯಲಾಗುತ್ತಿದೆ…",
   "new.onParley": "Parley ನಲ್ಲಿ",
+  "new.frequent": "ಆಗಾಗ ಸಂಪರ್ಕಿಸಿದವರು",
   "new.noMatch": "Parley ನಲ್ಲಿ ಆ ಹೆಸರಿಗೆ ಹೊಂದುವ ಯಾರೂ ಇಲ್ಲ. ಕಾಗುಣಿತ ಪರಿಶೀಲಿಸಿ, ಅಥವಾ ಅವರ ಬಳಕೆದಾರ ಹೆಸರು ಕೇಳಿ.",
   "group.search": "ಜನರನ್ನು ಹುಡುಕಿ",
   "group.selected": "ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ",

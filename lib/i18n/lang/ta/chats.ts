@@ -148,6 +148,7 @@ export const ta: Translation<typeof en> = {
   "new.contacts": "உங்கள் தொடர்புகள்",
   "new.opening": "திறக்கிறது…",
   "new.onParley": "Parley இல்",
+  "new.frequent": "அடிக்கடி தொடர்புகொண்டவர்கள்",
   "new.noMatch": "அதற்குப் பொருந்தும் எவரும் Parley இல் இல்லை. எழுத்துப்பிழையைச் சரிபாருங்கள், அல்லது அவர்களின் பயனர் பெயரைக் கேளுங்கள்.",
   "group.search": "நபர்களைத் தேடு",
   "group.selected": "தேர்ந்தவை",

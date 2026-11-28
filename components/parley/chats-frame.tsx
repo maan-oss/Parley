@@ -12,13 +12,13 @@ import { isBroadcastId } from "@/lib/groups";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
-import { useIsSplit, usePrefersReducedMotion } from "./ui";
+import { Sheet, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
 import { PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
-import { goBack, moveInChats } from "./app-nav";
+import { goBack, leaveArea, moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
 import { PaneRest } from "./pane-rest";
@@ -61,6 +61,9 @@ const chatsRouter = { back: () => window.history.back(), replace: (href: string)
 // group or broadcast list, starred messages and imported chats. One imported chat opens beside its list, where a chat would.
 // A phone shows each as a screen of its own.
 const DRAWER_PATH = /^\/(?:new\/[^/]+|starred|imports)(?:\/|$)/;
+// On a phone a new chat, group or broadcast list is a tall sheet over the chats, as WhatsApp's New chat is, and going from one
+// to the next (New chat to New group) moves inside the sheet.
+const NEW_PATH = /^\/new\/[^/]+\/?$/;
 const IMPORT_PATH = /^\/imports\/([^/]+)/;
 // The imported chats' list, at /imports and with one of them open beside it (/imports/<id>): one list, kept on the page
 // across both, so opening a chat doesn't draw the list again (a flash of its loading spinner and an empty pane).
@@ -124,6 +127,10 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     setPanelSettled(false);
   }
   const listUnder = !(split && drawer && panelSettled);
+  // The sheet keeps the page it last showed while it slides away.
+  const newSheet = !split && NEW_PATH.test(pathname);
+  const [sheetPage, setSheetPage] = useState<{ path: string; page: ReactNode } | null>(null);
+  if (newSheet && (sheetPage?.path !== pathname || sheetPage.page !== children)) setSheetPage({ path: pathname, page: children });
   // Beside a side panel the chat that was open stays open, while it is still there.
   const keptChat = split && drawer && !importOpen && lastChat && state.chats.some((c) => c.id === decodeURIComponent(lastChat)) ? lastChat : undefined;
   const paneChat = selectedId ?? (push.both ? lastChat : keptChat);
@@ -226,7 +233,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     };
   }, [split, pageOpen, edge, rtl, viewport]);
 
-  if (drawer && !split) return <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>;
+  if (drawer && !split && !newSheet) return <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>;
 
   return (
     <div
@@ -372,7 +379,52 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
         {!onInfo && <PullEdge push={push} />}
       </div>
       {pane.page && <LinkBrowser key={pane.page.key} url={pane.page.url} closing={pane.page.closing} mode={split ? "split" : "cover"} onClose={pane.close} onGone={pane.gone} />}
+      {!split && (
+        <Sheet
+          open={newSheet}
+          onClose={() => leaveArea(NEW_PATH, chatsRouter, "/chats")}
+          title={t("chats.newChat")}
+          bare
+          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] !bg-background"
+          bodyClassName="relative flex flex-col overflow-hidden"
+        >
+          {sheetPage && <SheetPages path={sheetPage.path}>{sheetPage.page}</SheetPages>}
+        </Sheet>
+      )}
     </div>
+  );
+}
+
+// The pages inside the new chat sheet, one pushed over another as on an iPhone: the next comes in from the end over the one
+// before, which draws back a little and dims; going back, the reverse.
+const SHEET_DEPTH = (path: string) => (/^\/new\/chat\/?$/.test(path) ? 0 : 1);
+const PUSH_EASE = [0.32, 0.72, 0, 1] as const;
+function SheetPages({ path, children }: { path: string; children: ReactNode }) {
+  const { dir } = useI18n();
+  const depth = SHEET_DEPTH(path);
+  const [was, setWas] = useState({ path, depth, forward: true });
+  if (was.path !== path) setWas({ path, depth, forward: depth >= was.depth });
+  const forward = was.path !== path ? depth >= was.depth : was.forward;
+  const s = dir === "rtl" ? -1 : 1;
+  const variants = {
+    in: (f: boolean) => ({ x: f ? `${100 * s}%` : `${-28 * s}%`, opacity: f ? 1 : 0.7 }),
+    shown: { x: "0%", opacity: 1, transition: { duration: 0.42, ease: PUSH_EASE }, transitionEnd: { x: 0 } },
+    out: (f: boolean) => ({ x: f ? `${-28 * s}%` : `${100 * s}%`, opacity: f ? 0.7 : 1, transition: { duration: 0.42, ease: PUSH_EASE } }),
+  };
+  return (
+    <AnimatePresence initial={false} custom={forward}>
+      <motion.div
+        key={path}
+        custom={forward}
+        variants={variants}
+        initial="in"
+        animate="shown"
+        exit="out"
+        className={cn("absolute inset-0 flex min-h-0 flex-col bg-background [&_.sub-header]:min-h-[52px] [&_.sub-header]:pt-1", forward ? "z-[1]" : "z-0")}
+      >
+        {children}
+      </motion.div>
+    </AnimatePresence>
   );
 }
 

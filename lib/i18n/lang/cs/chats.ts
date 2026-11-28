@@ -155,6 +155,7 @@ export const cs: Translation<typeof en> = {
   "new.contacts": "Vaše kontakty",
   "new.opening": "Otevírání…",
   "new.onParley": "Na Parley",
+  "new.frequent": "Časté kontakty",
   "new.noMatch": "Na Parley nikdo takový není. Zkontrolujte pravopis, nebo si od něj vyžádejte uživatelské jméno.",
   "group.search": "Hledat lidi",
   "group.selected": "Vybráno",

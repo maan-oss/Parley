@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowRight, ContactRound, Megaphone, NotebookPen, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/hues";
@@ -15,8 +16,10 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, Empty, IconButton, spring, Tick, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
-import { SearchField, useDirectory } from "./pickers";
+import { BackChevron, Avatar, Button, CloseX, Empty, IconButton, spring, Tick, useIsSplit, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
+import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
+import { haptic } from "@/lib/haptics";
+import { useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
 import { PhoneContactsSheet } from "./phone-contacts";
@@ -40,14 +43,16 @@ export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }
   return mode === "group" ? <NewGroup /> : mode === "broadcast" ? <NewBroadcast /> : <NewChat />;
 }
 
-// One of the ways to start something, above the people: its icon in a round metal mark the size of their pictures, so
-// the icons, the names and the words all line up down the page.
-const ACTION_ROW = "group flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:px-6";
+// The ways to start something, together in one card at the top, as WhatsApp groups New group, New contact and New community:
+// each icon in a round mark the size of the people's pictures below, so icons, names and words line up down the sheet.
+const CARD = "inset-rows relative mx-4 overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] md:mx-6";
+const ROW = "group flex min-h-[58px] w-full items-center gap-3.5 px-4 py-2 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0";
+const HEADING = "px-8 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-10";
 function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIcon; title: string; subtitle?: string; href?: string; onClick?: () => void }) {
   const body = (
     <>
-      <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full bg-foreground/[0.065] text-foreground transition-[background-color] duration-200 group-hover:bg-foreground/[0.1]">
-        <Icon size={20} strokeWidth={1.9} />
+      <span aria-hidden data-row-avatar="" className="grid size-[42px] shrink-0 place-items-center rounded-full bg-foreground/[0.065] text-foreground">
+        <Icon size={19} strokeWidth={1.9} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15.5px] font-medium">{title}</span>
@@ -55,38 +60,91 @@ function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIc
       </span>
     </>
   );
-  return href ? (
-    <Link scroll={false} href={href} className={ACTION_ROW}>
-      {body}
-    </Link>
-  ) : (
-    <button type="button" onClick={onClick} className={ACTION_ROW}>
-      {body}
-    </button>
+  return (
+    <li>
+      {href ? (
+        <Link scroll={false} href={href} className={ROW}>
+          {body}
+        </Link>
+      ) : (
+        <button type="button" onClick={onClick} className={ROW}>
+          {body}
+        </button>
+      )}
+    </li>
   );
 }
 
-function Person({ u, trailing, onClick, index = 0 }: { u: User; trailing?: React.ReactNode; onClick?: () => void; index?: number }) {
+function Person({ u, trailing, onClick, sub, index = 0 }: { u: User; trailing?: ReactNode; onClick?: () => void; sub?: string; index?: number }) {
   const body = (
     <>
-      <Avatar name={u.name} hue={u.hue} photo={u.photo} size={46} online={u.online} />
+      <span data-row-avatar="" className="shrink-0">
+        <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
+      </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
-        <span className="block truncate text-[13px] text-muted-foreground">{u.about || `@${u.handle}`}</span>
+        <span className="block truncate text-[13px] text-muted-foreground">{sub ?? (u.about || `@${u.handle}`)}</span>
       </span>
       {trailing}
     </>
   );
   return (
-    <motion.li initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: Math.min(index, 10) * 0.03 }}>
+    <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...spring, delay: Math.min(index, 10) * 0.025 }}>
       {onClick ? (
-        <button onClick={onClick} className="flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:px-6">
+        <button type="button" onClick={onClick} className={ROW}>
           {body}
         </button>
       ) : (
-        <div className="flex w-full items-center gap-3.5 px-4 py-2.5 md:px-6">{body}</div>
+        <div className={ROW}>{body}</div>
       )}
     </motion.li>
+  );
+}
+
+// What a sorted list files a name under: its first letter, or # for a name that starts with anything else.
+function letterOf(name: string): string {
+  const c = name.trim().charAt(0).toLocaleUpperCase();
+  return c && c.toLocaleLowerCase() !== c ? c : "#";
+}
+
+// The letters down the sheet's edge, as an iPhone's contact list has them: a touch on one, or a slide along them, jumps the list
+// to that letter, with a tick for each new one.
+function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: string) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const last = useRef<string | null>(null);
+  const pick = (y: number) => {
+    const el = box.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const at = Math.min(letters.length - 1, Math.max(0, Math.floor(((y - r.top) / r.height) * letters.length)));
+    const l = letters[at];
+    if (l && l !== last.current) {
+      last.current = l;
+      haptic("selection");
+      onPick(l);
+    }
+  };
+  return (
+    <div
+      ref={box}
+      aria-hidden
+      data-no-sheet-drag
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        last.current = null;
+        pick(e.clientY);
+      }}
+      onPointerMove={(e) => {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) pick(e.clientY);
+      }}
+      className="absolute end-0.5 top-1/2 z-[2] flex -translate-y-1/2 touch-none flex-col items-center px-1.5 py-1 select-none"
+    >
+      {letters.map((l) => (
+        <span key={l} className="text-[11px] leading-[15px] font-semibold text-(--fresh-ink)">
+          {l}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -190,88 +248,185 @@ function NewChat() {
     router.replace(`/chats/${res.chatId}`);
   };
 
+  // On a phone this is a tall sheet over the chats (chats-frame.tsx): its own title and close, and the search lifts to the
+  // sheet's top while it is used. On a computer it is the side panel, with a way back.
+  const split = useIsSplit();
+  const fold = useSearchFold();
+  const looking = typing || fold.on;
+  const list = useRef<HTMLDivElement>(null);
+  const [since] = useState(() => Date.now() - 30 * 24 * 3600 * 1000);
+
+  // The people talked with most over the last month, as WhatsApp's Frequently contacted: only worth a list of its own once
+  // there are enough contacts that they would be hard to find.
+  const frequent = useMemo(() => {
+    if (typing) return [];
+    const direct = contactIdsOf({ chats: state.chats, blocked: state.blocked, removedContacts: state.removedContacts });
+    if (direct.size < 6) return [];
+    return state.chats
+      .filter((c) => c.kind === "direct" && !c.screen)
+      .map((c) => {
+        const id = c.memberIds.find((m) => m !== state.me.id);
+        const u = id ? state.users[id] : undefined;
+        const count = (state.messages[c.id] ?? []).filter((m) => m.createdAt > since && !m.deleted).length;
+        return { u, score: count + (c.lastAt > since ? 2 : 0) };
+      })
+      .filter((x): x is { u: User; score: number } => !!x.u && direct.has(x.u.id) && x.score > 2)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4)
+      .map((x) => x.u);
+  }, [typing, since, state.chats, state.blocked, state.removedContacts, state.users, state.messages, state.me.id]);
+
+  // The contacts filed under their letters, for the list and the letters down its edge.
+  const sections = useMemo(() => {
+    const out: { letter: string; people: User[] }[] = [];
+    for (const u of contacts) {
+      const l = letterOf(u.name);
+      const last = out[out.length - 1];
+      if (last && last.letter === l) last.people.push(u);
+      else out.push({ letter: l, people: [u] });
+    }
+    // Names that start with something else come last, under #.
+    return [...out.filter((x) => x.letter !== "#"), ...out.filter((x) => x.letter === "#")];
+  }, [contacts]);
+  const jump = (letter: string) => {
+    const box = list.current;
+    const at = box?.querySelector<HTMLElement>(`[data-letter="${CSS.escape(letter)}"]`);
+    if (box && at) box.scrollTop = at.offsetTop - 4;
+  };
+  const opener = (u: User) => (opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null);
+  const close = () => goBack(router, "/chats");
+
   return (
     <>
-      {header(t("chats.newChat"), t("common.back"), () => goBack(router, "/chats"))}
-      <div className="px-4 pb-3 md:px-6">
-        <SearchField value={q} onChange={setQ} placeholder={t("chats.new.search")} />
-      </div>
-      <div className="edge-top min-h-0 flex-1 overflow-y-auto pb-28 md:pb-10">
-        {/* While a name is being typed the ways to start something step aside, so who it finds is at the top. */}
-        {!typing && (
-          <div className="mb-2">
-            <Action icon={NotebookPen} title={t("chats.messageYourself")} onClick={() => open(state.me.id)} />
-            <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
-            <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
-            <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
-            {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
-            <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
-            {canImport && (
-              <Action
-                icon={ContactRound}
-                title={t("chats.new.fromContacts")}
-                subtitle={importing ? t("chats.new.importing") : undefined}
-                onClick={importFromContacts}
-              />
-            )}
-          </div>
-        )}
-        {imported && (
-          <>
-            <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.fromContacts")}</h3>
-            {imported.length === 0 ? (
-              <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
-            ) : (
-              <ul role="list">
-                {imported.map((u, i) => (
-                  <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
-                ))}
-              </ul>
-            )}
-          </>
-        )}
-        {contacts.length > 0 && (
-          <>
-            <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</h3>
-            <ul role="list">
-              {contacts.map((u, i) => (
-                <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null} />
-              ))}
-            </ul>
-          </>
-        )}
-        <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
-        <InviteSheet open={inviting} onClose={() => setInviting(false)} />
-        {phoneList && (
-          <PhoneContactsSheet
-            contacts={phoneList}
-            onClose={() => setPhoneList(null)}
-            onCheck={(numbers) => {
-              setPhoneList(null);
-              void checkNumbers(numbers);
-            }}
-          />
-        )}
-        {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
-          <>
-            <h3 className="px-4 pt-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
-            <ul role="list">
-              {others.map((u, i) => (
-                <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="text-muted-foreground" />} />
-              ))}
-            </ul>
-            {!searching && others.length === 0 && contacts.length === 0 && (
-              <p className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("chats.new.noMatch")}</p>
-            )}
-          </>
+      <FoldTitle fold={fold}>
+        {split ? (
+          header(t("chats.newChat"), t("common.back"), close)
         ) : (
-          contacts.length === 0 &&
-          !typing && (
-            <div className="px-8 py-12">
-              <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
-            </div>
-          )
+          <header className="relative flex h-[50px] shrink-0 items-center justify-center px-14">
+            <h1 className="truncate text-[17px] font-semibold tracking-[-0.012em]">{t("chats.newChat")}</h1>
+            <CloseX label={t("common.close")} onClick={close} className="absolute end-3 top-1/2 -translate-y-1/2" />
+          </header>
         )}
+      </FoldTitle>
+      <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
+      <div data-search-moves className="relative flex min-h-0 flex-1 flex-col">
+        <div ref={list} className="edge-top relative min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10">
+          {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top. */}
+          <AnimatePresence initial={false}>
+            {!looking && (
+              <motion.div
+                key="start"
+                initial={{ height: 0, opacity: 0, overflow: "hidden" }}
+                animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
+                exit={{ height: 0, opacity: 0, overflow: "hidden" }}
+                transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}
+              >
+                <ul role="list" className={cn(CARD, "mt-1")}>
+                  <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
+                  <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
+                  <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
+                  {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
+                  <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
+                  {canImport && <Action icon={ContactRound} title={t("chats.new.fromContacts")} subtitle={importing ? t("chats.new.importing") : undefined} onClick={importFromContacts} />}
+                </ul>
+                {frequent.length > 0 && (
+                  <section aria-labelledby="new-frequent">
+                    <h3 id="new-frequent" className={HEADING}>
+                      {t("chats.new.frequent")}
+                    </h3>
+                    <ul role="list" className={CARD}>
+                      {frequent.map((u, i) => (
+                        <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opener(u)} />
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {imported && (
+            <section>
+              <h3 className={HEADING}>{t("chats.new.fromContacts")}</h3>
+              {imported.length === 0 ? (
+                <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
+              ) : (
+                <ul role="list" className={CARD}>
+                  {imported.map((u, i) => (
+                    <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opener(u)} />
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
+
+          {/* Your contacts: yourself first (notes to yourself), then everyone under their letters; while searching, the ones
+              that match in one card. */}
+          {(contacts.length > 0 || !typing) && (
+            <section aria-labelledby="new-contacts">
+              <h3 id="new-contacts" className={HEADING}>
+                {t("chats.new.contacts")}
+              </h3>
+              {!typing && (
+                <ul role="list" className={cn(CARD, "mb-3")}>
+                  <Person u={state.me} sub={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} trailing={opener(state.me)} />
+                </ul>
+              )}
+              {typing ? (
+                <ul role="list" className={CARD}>
+                  {contacts.map((u, i) => (
+                    <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opener(u)} />
+                  ))}
+                </ul>
+              ) : (
+                sections.map((sec) => (
+                  <div key={sec.letter} data-letter={sec.letter} className="pb-3">
+                    <h4 className="sticky top-0 z-[1] bg-background/90 px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground backdrop-blur-md md:px-10">{sec.letter}</h4>
+                    <ul role="list" className={CARD}>
+                      {sec.people.map((u) => (
+                        <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              )}
+            </section>
+          )}
+
+          <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
+          <InviteSheet open={inviting} onClose={() => setInviting(false)} />
+          {phoneList && (
+            <PhoneContactsSheet
+              contacts={phoneList}
+              onClose={() => setPhoneList(null)}
+              onCheck={(numbers) => {
+                setPhoneList(null);
+                void checkNumbers(numbers);
+              }}
+            />
+          )}
+          {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
+            <section>
+              <h3 className={HEADING}>{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
+              {others.length > 0 && (
+                <ul role="list" className={CARD}>
+                  {others.map((u, i) => (
+                    <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="me-1 text-muted-foreground" />} />
+                  ))}
+                </ul>
+              )}
+              {!searching && others.length === 0 && contacts.length === 0 && <p className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("chats.new.noMatch")}</p>}
+            </section>
+          ) : (
+            contacts.length === 0 &&
+            !looking && (
+              <div className="px-8 py-8">
+                <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
+              </div>
+            )
+          )}
+        </div>
+        {!split && !looking && sections.length > 1 && contacts.length >= 12 && <LetterIndex letters={sections.map((x) => x.letter)} onPick={jump} />}
       </div>
     </>
   );
@@ -279,7 +434,7 @@ function NewChat() {
 
 function NewGroup() {
   const { state, sync, toast } = useApp();
-  const { t, errorText } = useI18n();
+  const { t, errorText, dir } = useI18n();
   const router = useRouter();
   const params = useSearchParams();
   const communityId = params.get("community");
@@ -355,52 +510,57 @@ function NewGroup() {
     router.replace(`/chats/${res.chatId}`);
   };
 
-  if (step === 1) {
-    const unpickedContacts = contacts.filter((u) => !picked[u.id]);
-    const unpickedOthers = others.filter((u) => !picked[u.id]);
-    return (
+  // The two steps (who, then the name) move as screens do, the next in from the end and back from the start.
+  const split = useIsSplit();
+  const fold = useSearchFold();
+  const [wentForward, setWentForward] = useState(true);
+  const goStep = (next: 1 | 2) => {
+    setWentForward(next === 2);
+    setStep(next);
+  };
+  const unpickedContacts = contacts.filter((u) => !picked[u.id]);
+  const unpickedOthers = others.filter((u) => !picked[u.id]);
+  const stepOne = (
       <div className="flex min-h-0 flex-1 flex-col">
-        {header(t("chats.menu.newGroup"), t("common.back"), () => goBack(router, community ? `/communities/${community.id}` : "/chats"), null)}
-        <div className="px-4 pb-3 md:px-6">
-          <SearchField value={q} onChange={setQ} placeholder={t("chats.group.search")} />
-        </div>
-        <ul role="list" className="scroll-edge min-h-0 flex-1 overflow-y-auto pb-4">
-          {pickedList.length > 0 && (
-            <li className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.group.selected")}</li>
-          )}
-          {pickedList.map((u) => (
-            <Pick key={u.id} u={u} on onToggle={() => toggle(u)} />
-          ))}
-          {/* A heading only over people to show: everyone matching may already be picked above. */}
-          {unpickedContacts.length > 0 && <li className="px-4 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</li>}
-          {unpickedContacts.map((u) => (
-            <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
-          ))}
-          {(q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4) && (searching || unpickedOthers.length > 0) && (
-            <>
-              <li className="px-4 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</li>
-              {unpickedOthers.map((u) => (
-                <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
-              ))}
-            </>
-          )}
-          {contacts.length === 0 && q.trim().length < 2 && pickedList.length === 0 && (
-            <li><Empty compact icon={Users} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} /></li>
-          )}
-        </ul>
-        <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
-          <span className="text-[14px] text-muted-foreground">{pickedList.length ? t("chats.selected", { count: pickedList.length }) : t("chats.group.choose")}</span>
-          <Button disabled={pickedList.length === 0} onClick={() => setStep(2)}>
-            {t("common.next")} <ArrowRight size={16} className="rtl:-scale-x-100" />
-          </Button>
-        </div>
+      <FoldTitle fold={fold}>{header(t("chats.menu.newGroup"), t("common.back"), () => goBack(router, community ? `/communities/${community.id}` : "/chats"), null)}</FoldTitle>
+      <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.group.search")} />
+      <ul role="list" data-search-moves className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">
+        {pickedList.length > 0 && (
+          <li className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.group.selected")}</li>
+        )}
+        {pickedList.map((u) => (
+          <Pick key={u.id} u={u} on onToggle={() => toggle(u)} />
+        ))}
+        {/* A heading only over people to show: everyone matching may already be picked above. */}
+        {unpickedContacts.length > 0 && <li className="px-4 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.new.contacts")}</li>}
+        {unpickedContacts.map((u) => (
+          <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
+        ))}
+        {(q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4) && (searching || unpickedOthers.length > 0) && (
+          <>
+            <li className="px-4 pt-3 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{searching ? t("common.searching") : t("chats.new.onParley")}</li>
+            {unpickedOthers.map((u) => (
+              <Pick key={u.id} u={u} on={false} onToggle={() => toggle(u)} />
+            ))}
+          </>
+        )}
+        {contacts.length === 0 && q.trim().length < 2 && pickedList.length === 0 && (
+          <li><Empty compact icon={Users} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} /></li>
+        )}
+      </ul>
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/[0.08] bg-background/85 px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+12px)] backdrop-blur-xl md:px-7 md:pb-4">
+        <span className="text-[14px] text-muted-foreground">{pickedList.length ? t("chats.selected", { count: pickedList.length }) : t("chats.group.choose")}</span>
+        <Button disabled={pickedList.length === 0} onClick={() => goStep(2)}>
+          {t("common.next")} <ArrowRight size={16} className="rtl:-scale-x-100" />
+        </Button>
       </div>
-    );
-  }
+    </div>
+  );
 
-  return (
+  const stepTwo = (
+    <div className="flex min-h-0 flex-1 flex-col">
     <>
-      {header(t("chats.menu.newGroup"), t("common.back"), () => setStep(1))}
+      {header(t("chats.menu.newGroup"), t("common.back"), () => goStep(1))}
       <div className="flex flex-col gap-5 px-5 md:px-6">
         <div className="flex items-center gap-4">
           <span className="metal grid size-[72px] shrink-0 place-items-center rounded-full">
@@ -439,6 +599,23 @@ function NewGroup() {
         }}
       />
     </>
+    </div>
+  );
+
+  const s = dir === "rtl" ? -1 : 1;
+  const variants = {
+    in: (f: boolean) => ({ x: f ? `${100 * s}%` : `${-28 * s}%`, opacity: f ? 1 : 0.7 }),
+    shown: { x: "0%", opacity: 1, transition: { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const }, transitionEnd: { x: 0 } },
+    out: (f: boolean) => ({ x: f ? `${-28 * s}%` : `${100 * s}%`, opacity: f ? 0.7 : 1, transition: { duration: 0.42, ease: [0.32, 0.72, 0, 1] as const } }),
+  };
+  return (
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+      <AnimatePresence initial={false} custom={wentForward}>
+        <motion.div key={step} custom={wentForward} variants={variants} initial="in" animate="shown" exit="out" className={cn("absolute inset-0 flex min-h-0 flex-col", split ? "bg-surface" : "bg-background", wentForward ? "z-[1]" : "z-0")}>
+          {step === 1 ? stepOne : stepTwo}
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
 

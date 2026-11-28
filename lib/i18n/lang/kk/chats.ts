@@ -148,6 +148,7 @@ export const kk: Translation<typeof en> = {
   "new.contacts": "Контактілеріңіз",
   "new.opening": "Ашылуда…",
   "new.onParley": "Parley-де",
+  "new.frequent": "Жиі байланысатындар",
   "new.noMatch": "Parley-де бұған сай ешкім жоқ. Жазылуын тексеріңіз немесе олардан пайдаланушы атын сұраңыз.",
   "group.search": "Адамдарды іздеу",
   "group.selected": "Таңдалғандар",

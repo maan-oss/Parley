@@ -23,6 +23,8 @@ import { groupCallHref } from "./call-href";
 import { CallLinkEntry, CallLinkSheet, NewCallLinkRow, linkStatus } from "./call-link";
 import { copyText, readKnownLink } from "./call-link-store";
 import { RemindSheet, reminderWhen } from "./call-reminders";
+import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
+import { matchesQuery } from "@/lib/search-fold";
 
 
 export function CallsScreen() {
@@ -33,6 +35,10 @@ export function CallsScreen() {
   const { t, format, dir, errorText } = useI18n();
   const router = useRouter();
   const [tab, setTab] = useState<"all" | "missed">("all");
+  // Searching the log by who was called, and the people to call by name, as WhatsApp's Calls search does.
+  const [needle, setNeedle] = useState("");
+  const fold = useSearchFold();
+  const looking = needle.trim().length > 0;
   const [favPick, setFavPick] = useState(false);
   const [menu, setMenu] = useState<{ call: CallLog; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
@@ -72,6 +78,11 @@ export function CallsScreen() {
     }
     return out;
   }, [calls]);
+  const nameOf = (c: CallLog) => (c.link ? t("calls.link.title") : c.chatId ? (state.chats.find((x) => x.id === c.chatId)?.name ?? "") : (state.users[c.userId]?.name ?? ""));
+  const shownRows = looking ? rows.filter(({ call: c }) => matchesQuery(needle, nameOf(c), c.chatId || c.link ? undefined : state.users[c.userId]?.handle)) : rows;
+  // People to call who match, beyond the ones already in the log's results.
+  const inLog = new Set(shownRows.map((r) => (r.call.chatId || r.call.link ? "" : r.call.userId)));
+  const callable = looking ? Object.values(state.users).filter((u) => !u.isMe && !inLog.has(u.id) && !state.blocked.includes(u.id) && matchesQuery(needle, u.name, u.handle)).sort((a, b) => a.name.localeCompare(b.name)).slice(0, 12) : [];
   // Group calls going on now in this person's groups, that they aren't in: WhatsApp's "Ongoing" card, with Join.
   const ongoing = Object.entries(group.live).flatMap(([chatId, live]) => {
     const chat = state.chats.find((c) => c.id === chatId && c.kind === "group");
@@ -172,20 +183,34 @@ export function CallsScreen() {
 
   const log = (
     <>
-      <PageTitle
-        title={t("calls.title")}
-        trailing={
-          <>
-            <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
-            <IconButton label={t("calls.header.newCall")} icon={Plus} tone="bar" onClick={startCall} />
-          </>
-        }
-      />
+      <FoldTitle fold={fold}>
+        <PageTitle
+          title={t("calls.title")}
+          trailing={
+            <>
+              <IconButton label={t("calls.header.options")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setHeaderMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
+              <IconButton label={t("calls.header.newCall")} icon={Plus} tone="bar" onClick={startCall} />
+            </>
+          }
+        />
+      </FoldTitle>
+      <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} />
+      <div data-search-moves className="flex min-h-0 flex-1 flex-col">
       <ScrollPage>
         <div className="px-4 md:px-6">
           <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
         </div>
 
+        {/* While searching, only what is found: the shortcuts, links and booked calls step aside. */}
+        <AnimatePresence initial={false}>
+          {!(fold.on || looking) && (
+            <motion.div
+              key="extras"
+              initial={{ height: 0, opacity: 0, overflow: "hidden" }}
+              animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
+              exit={{ height: 0, opacity: 0, overflow: "hidden" }}
+              transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}
+            >
         {/* The row of shortcuts: call someone, schedule a call, then the favourites, then a way to pick them. Parley has no
             phone numbers, so there is no keypad: people are called by who they are. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
@@ -242,14 +267,17 @@ export function CallsScreen() {
         )}
 
         <UpcomingCalls onEdit={(call) => setScheduling({ open: true, call })} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* No heading over nothing: with no calls the empty picture says it. */}
-        {rows.length > 0 && <h3 className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>}
+        {shownRows.length > 0 && <h3 className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>}
         <ul role="list" aria-label={t("calls.recent")} className="mx-0 md:mx-2">
           {/* Switching between All and Missed, the calls that stay glide to their new places and the others fade out, rather
               than the list jumping. */}
           <AnimatePresence initial={false} mode="popLayout">
-          {rows.map(({ call: c, ids }, i) => {
+          {shownRows.map(({ call: c, ids }, i) => {
             const link = c.link;
             if (link) {
               return (
@@ -327,8 +355,30 @@ export function CallsScreen() {
           })}
           </AnimatePresence>
         </ul>
-        {calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />}
+        {callable.length > 0 && (
+          <section aria-labelledby="calls-search-people">
+            <h3 id="calls-search-people" className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("thread.contactSheet.contacts")}</h3>
+            <ul role="list" className="mx-0 md:mx-2">
+              {callable.map((u) => (
+                <motion.li key={u.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={spring} className="flex items-center gap-1 px-3 md:px-1">
+                  <span className="flex min-w-0 flex-1 items-center gap-3.5 px-2 py-2.5">
+                    <Avatar name={u.name} hue={u.hue} photo={u.photo} size={48} online={u.online} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15.5px] font-semibold">{u.name}</span>
+                      <span className="block truncate text-[13px] text-muted-foreground"><bdi dir="ltr">@{u.handle}</bdi></span>
+                    </span>
+                  </span>
+                  <IconButton label={t("calls.log.callVoice", { name: u.name })} icon={Phone} tone="ghost" size="md" onClick={() => void dial(u.id, "voice")} />
+                  <IconButton label={t("calls.log.callVideo", { name: u.name })} icon={Video} tone="ghost" size="md" onClick={() => void dial(u.id, "video")} />
+                </motion.li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {looking && shownRows.length === 0 && callable.length === 0 && <p className="px-8 pt-10 text-center text-[14px] text-muted-foreground">{t("calls.pick.noMatch")}</p>}
+        {!looking && calls.length === 0 && <QuietEmpty icon={tab === "missed" ? PhoneMissed : PhoneIncoming} art="calls" title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />}
       </ScrollPage>
+      </div>
     </>
   );
   const onInfoCall = (c: CallLog, media: CallMedia) => (c.chatId ? router.push(groupCallHref(c.chatId, media, group.live[c.chatId])) : void dial(c.userId, media));

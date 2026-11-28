@@ -148,6 +148,7 @@ export const hu: Translation<typeof en> = {
   "new.contacts": "Az Ön névjegyei",
   "new.opening": "Megnyitás…",
   "new.onParley": "A Parleyon",
+  "new.frequent": "Gyakori kapcsolatok",
   "new.noMatch": "Erre senki sem található a Parleyon. Ellenőrizze a helyesírást, vagy kérje el tőle a felhasználónevét.",
   "group.search": "Emberek keresése",
   "group.selected": "Kiválasztva",

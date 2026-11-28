@@ -148,6 +148,7 @@ export const tr: Translation<typeof en> = {
   "new.contacts": "Kişileriniz",
   "new.opening": "Açılıyor…",
   "new.onParley": "Parley’de",
+  "new.frequent": "Sık iletişim kurulanlar",
   "new.noMatch": "Parley’de bu isme uyan kimse yok. Yazımını kontrol edin ya da kullanıcı adını isteyin.",
   "group.search": "Kişi ara",
   "group.selected": "Seçilenler",

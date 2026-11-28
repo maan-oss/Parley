@@ -148,6 +148,7 @@ export const ur: Translation<typeof en> = {
   "new.contacts": "آپ کے رابطے",
   "new.opening": "کھل رہی ہے…",
   "new.onParley": "Parley پر",
+  "new.frequent": "اکثر رابطہ کیے گئے",
   "new.noMatch": "Parley پر اس سے کوئی میل نہیں کھاتا۔ ہجے چیک کریں، یا ان سے ان کا صارف نام پوچھیں۔",
   "group.search": "لوگوں کو تلاش کریں",
   "group.selected": "منتخب شدہ",

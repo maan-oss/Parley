@@ -152,6 +152,7 @@ export const lt: Translation<typeof en> = {
   "new.contacts": "Jūsų kontaktai",
   "new.opening": "Atveriama…",
   "new.onParley": "Parley naudotojai",
+  "new.frequent": "Dažni kontaktai",
   "new.noMatch": "Nė vienas Parley naudotojas neatitinka paieškos. Patikrinkite rašybą arba paprašykite jo naudotojo vardo.",
   "group.search": "Ieškoti žmonių",
   "group.selected": "Pasirinkti",

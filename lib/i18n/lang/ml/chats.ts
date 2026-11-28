@@ -148,6 +148,7 @@ export const ml: Translation<typeof en> = {
   "new.contacts": "നിങ്ങളുടെ കോൺടാക്റ്റുകൾ",
   "new.opening": "തുറക്കുന്നു…",
   "new.onParley": "Parley-യിൽ ഉള്ളവർ",
+  "new.frequent": "പതിവായി ബന്ധപ്പെടുന്നവർ",
   "new.noMatch": "അതുമായി പൊരുത്തപ്പെടുന്ന ആരും Parley-യിൽ ഇല്ല. അക്ഷരത്തെറ്റ് ഉണ്ടോ എന്ന് നോക്കുക, അല്ലെങ്കിൽ അവരുടെ യൂസർനെയിം ചോദിക്കുക.",
   "group.search": "ആളുകളെ തിരയുക",
   "group.selected": "തിരഞ്ഞെടുത്തത്",

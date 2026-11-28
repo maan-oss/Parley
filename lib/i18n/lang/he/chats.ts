@@ -148,6 +148,7 @@ export const he: Translation<typeof en> = {
   "new.contacts": "אנשי הקשר שלך",
   "new.opening": "פותח…",
   "new.onParley": "ב-Parley",
+  "new.frequent": "אנשי קשר תכופים",
   "new.noMatch": "אף אחד ב-Parley לא תואם לזה. בדוק את האיות, או בקש ממנו את שם המשתמש שלו.",
   "group.search": "חפש אנשים",
   "group.selected": "נבחרו",

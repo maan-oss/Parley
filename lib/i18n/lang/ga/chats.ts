@@ -157,6 +157,7 @@ export const ga: Translation<typeof en> = {
   "new.contacts": "Do theagmhálacha",
   "new.opening": "Ag oscailt…",
   "new.onParley": "Ar Parley",
+  "new.frequent": "Teagmhálacha go minic",
   "new.noMatch": "Níl aon duine ar Parley ag teacht leis sin. Seiceáil an litriú, nó iarr a n-ainm úsáideora orthu.",
   "group.search": "Cuardaigh daoine",
   "group.selected": "Roghnaithe",

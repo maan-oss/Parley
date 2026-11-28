@@ -154,6 +154,7 @@ export const ru: Translation<typeof en> = {
   "new.contacts": "Ваши контакты",
   "new.opening": "Открываем…",
   "new.onParley": "В Parley",
+  "new.frequent": "Частые контакты",
   "new.noMatch": "В Parley никого с таким запросом нет. Проверьте написание или попросите имя пользователя.",
   "group.search": "Поиск людей",
   "group.selected": "Выбрано",

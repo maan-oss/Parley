@@ -148,6 +148,7 @@ export const rw: Translation<typeof en> = {
   "new.contacts": "Abo muvugana",
   "new.opening": "Birimo gufungurwa…",
   "new.onParley": "Kuri Parley",
+  "new.frequent": "Abo uvugana kenshi",
   "new.noMatch": "Nta muntu uri kuri Parley uhuye n’ibyo. Reba uko wanditse, cyangwa umusabe izina rye ry’ukoresha.",
   "group.search": "Shakisha abantu",
   "group.selected": "Byatoranyijwe",

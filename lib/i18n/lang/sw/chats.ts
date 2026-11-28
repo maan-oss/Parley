@@ -148,6 +148,7 @@ export const sw: Translation<typeof en> = {
   "new.contacts": "Anwani zako",
   "new.opening": "Inafungua…",
   "new.onParley": "Kwenye Parley",
+  "new.frequent": "Unaowasiliana nao mara kwa mara",
   "new.noMatch": "Hakuna mtu kwenye Parley anayelingana na hilo. Angalia tahajia, au mwombe jina lake la mtumiaji.",
   "group.search": "Tafuta watu",
   "group.selected": "Waliochaguliwa",

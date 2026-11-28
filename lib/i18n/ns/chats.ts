@@ -155,6 +155,7 @@ export const en = {
   "new.contacts": "Your contacts",
   "new.opening": "Opening…",
   "new.onParley": "On Parley",
+  "new.frequent": "Frequently contacted",
   "new.noMatch": "Nobody on Parley matches that. Check the spelling, or ask them for their username.",
   "group.search": "Search people",
   "group.selected": "Selected",

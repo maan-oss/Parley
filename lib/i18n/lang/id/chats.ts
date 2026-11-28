@@ -148,6 +148,7 @@ export const id: Translation<typeof en> = {
   "new.contacts": "Kontak Anda",
   "new.opening": "Membuka…",
   "new.onParley": "Di Parley",
+  "new.frequent": "Sering dihubungi",
   "new.noMatch": "Tidak ada yang di Parley cocok dengan itu. Periksa ejaannya, atau minta nama pengguna mereka.",
   "group.search": "Cari orang",
   "group.selected": "Dipilih",

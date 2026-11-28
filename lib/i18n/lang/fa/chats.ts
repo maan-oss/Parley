@@ -148,6 +148,7 @@ export const fa: Translation<typeof en> = {
   "new.contacts": "مخاطبین شما",
   "new.opening": "در حال باز کردن…",
   "new.onParley": "در Parley",
+  "new.frequent": "مخاطبان پرتکرار",
   "new.noMatch": "کسی در Parley با این مشخصات پیدا نشد. املای آن را بررسی کنید، یا از او نام کاربری‌اش را بخواهید.",
   "group.search": "جستجوی افراد",
   "group.selected": "انتخاب‌شده",

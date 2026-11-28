@@ -148,6 +148,7 @@ export const ps: Translation<typeof en> = {
   "new.contacts": "ستاسو اړیکې",
   "new.opening": "پرانستل کېږي…",
   "new.onParley": "په Parley کې",
+  "new.frequent": "ډېر اړیکه نیول شوي",
   "new.noMatch": "په Parley کې دې سره سم هیچا نشته. املا وګورئ، یا ترې د کارن نوم وغواړئ.",
   "group.search": "خلک ولټوئ",
   "group.selected": "ټاکل شوي",

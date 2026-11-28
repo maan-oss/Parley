@@ -130,40 +130,15 @@ export function UpdatesScreen() {
   useEffect(() => whenIdle(() => Promise.all([loadViewer(), warmComposers()]), 1200), []);
   const [menu, setMenu] = useState<{ person: Person; anchor: { x: number; y: number } | null } | null>(null);
   const [showMuted, setShowMuted] = useState(false);
+  // The phone's viewed list folds away, as WhatsApp's does; it starts open.
+  const [showSeen, setShowSeen] = useState(true);
+  const recentRef = useRef<HTMLUListElement>(null);
   const meId = state.me.id;
   const railRef = useRef<HTMLDivElement>(null);
   const seenRef = useRef<HTMLUListElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
-  const strip = useRef<HTMLDivElement>(null);
   // A phone (or any window too narrow to split) shows updates as WhatsApp does; a computer, as large cards (below).
   const split = useIsSplit();
-  // Which ends of the phone's row have more cards past them; each such edge fades softly into the page.
-  const [edges, setEdges] = useState({ start: false, end: false });
-  useEffect(() => {
-    const el = strip.current;
-    if (split || !el) return;
-    let frame = 0;
-    const read = () => {
-      frame = 0;
-      const at = Math.abs(el.scrollLeft);
-      const start = at > 4;
-      const end = at + el.clientWidth < el.scrollWidth - 4;
-      setEdges((e) => (e.start === start && e.end === end ? e : { start, end }));
-    };
-    const soon = () => {
-      if (!frame) frame = requestAnimationFrame(read);
-    };
-    const ro = new ResizeObserver(soon);
-    ro.observe(el);
-    for (const child of el.children) ro.observe(child);
-    el.addEventListener("scroll", soon, { passive: true });
-    soon();
-    return () => {
-      cancelAnimationFrame(frame);
-      ro.disconnect();
-      el.removeEventListener("scroll", soon);
-    };
-  }, [split]);
 
   // Updates last a day. The server drops them; the screen stops showing them on the minute too.
   const live = useMemo(() => (now === null ? state.statuses : state.statuses.filter((s) => isLive(s, now))), [state.statuses, now]);
@@ -434,68 +409,95 @@ export function UpdatesScreen() {
   );
 
 
-  // On a phone, as WhatsApp lays out its updates: one row of small cards that runs off the edge of the screen, your own
-  // first (to add one, or to watch yours), then each person with something new, then the ones already seen, their ring
-  // grey. Muted people are folded away under the row. Holding a card (or a right-click) gives its menu.
-  const tile = (p: Person, section: "recent" | "seen" | "quiet") => (
-    <StatusTile key={p.user.id} section={section} person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
+  // On a phone, in the spirit of WhatsApp's page: your own card first, then one list of the people with something new, each a
+  // row with their picture in a ring and their newest update small at the end, then the ones already seen in a list that folds
+  // away, then the muted ones folded, then channels. Holding a row (or a right-click) gives its menu.
+  const card = "inset-rows relative overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]";
+  const rows = (list: Person[], section: "recent" | "seen" | "quiet") => (
+    <AnimatePresence initial={false} mode="popLayout">
+      {list.map((p) => (
+        <PersonRow key={p.user.id} section={section} person={p} now={now} onOpen={open} onMenu={openMenu} />
+      ))}
+    </AnimatePresence>
+  );
+  const fold = (id: string, label: string, count: number, on: boolean, toggle: () => void) => (
+    <button
+      type="button"
+      id={id}
+      aria-expanded={on}
+      onClick={toggle}
+      className="flex w-full items-center gap-2 rounded-xl px-4 pt-1 pb-2 text-start transition-colors outline-none focus-light hover:text-foreground"
+    >
+      <span className="flex-1 text-[13px] font-semibold text-muted-foreground">{label}</span>
+      {!on && <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{count}</span>}
+      <ChevronDown size={16} aria-hidden className={cn("text-muted-foreground transition-transform duration-300", on && "rotate-180")} />
+    </button>
   );
   const phonePage = (
-    <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 pb-6">
-      {/* Nobody's updates yet: your own card at full width, rather than one small card alone at the start of an empty row. With
-          channels under it (or your own updates in the card) the page isn't empty, so a quiet line says so, as WhatsApp's
-          page does, rather than an empty screen's picture; only a page with nothing else on it has the picture. */}
-      {people.length === 0 ? (
-        <section aria-label={t("status.recent")} className="flex flex-col gap-1 px-4">
+    <div ref={pageRef} className="mx-auto flex w-full max-w-[760px] flex-col gap-6 pb-6">
+      <FlipList box={pageRef} order={[recent.map((p) => p.user.id).join(","), seen.map((p) => p.user.id).join(","), quiet.length, showSeen ? "seen" : "", showMuted ? "muted" : "", people.length === 0 ? "empty" : ""].join("|")}>
+        <div data-flip="me" className="flex flex-col gap-3 px-4 md:px-0">
           <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
-          {channelsOff && mine.length === 0 ? (
-            <Empty tight icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="py-6" />
-          ) : (
-            <p className="px-1 pt-2 pb-1 text-[13.5px] leading-snug text-muted-foreground">{t("status.empty.title")}</p>
-          )}
-        </section>
-      ) : (
-      <section aria-label={t("status.recent")} className="relative">
-        <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 start-0 z-10 w-6 bg-gradient-to-r from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-l", edges.start ? "opacity-100" : "opacity-0")} />
-        <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 end-0 z-10 w-10 bg-gradient-to-l from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-r", edges.end ? "opacity-100" : "opacity-0")} />
-        <div ref={strip} className="no-scrollbar relative flex snap-x gap-2.5 overflow-x-auto overscroll-x-contain scroll-px-4 px-4 py-1 md:px-0">
-          <FlipList box={strip} order={["me", ...recent.map((p) => p.user.id), ...seen.map((p) => p.user.id)].join(",")}>
-            <MyStatusCard tile mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
-            <AnimatePresence initial={false} mode="popLayout">
-              {recent.map((p) => tile(p, "recent"))}
-              {seen.map((p) => tile(p, "seen"))}
-            </AnimatePresence>
-          </FlipList>
+          <ScheduledUpdates mine={mine} />
+          <ArchiveRow />
+          {/* Nobody's updates yet. With channels under it (or your own updates in the card) the page isn't empty, so a quiet
+              line says so, as WhatsApp's page does, rather than an empty screen's picture; only a page with nothing else on it
+              has the picture. */}
+          {people.length === 0 &&
+            (channelsOff && mine.length === 0 ? (
+              <Empty tight icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="py-6" />
+            ) : (
+              <p className="px-1 pt-1 text-[13.5px] leading-snug text-muted-foreground">{t("status.empty.title")}</p>
+            ))}
         </div>
-      </section>
-      )}
 
-      {quiet.length > 0 && (
-        <section className="flex flex-col gap-1">
-          <button type="button" aria-expanded={showMuted} onClick={() => setShowMuted((v) => !v)} className="flex w-full items-center gap-2 px-5 py-2 text-start transition-colors hover:text-foreground md:px-1">
-            <span className="flex-1 text-[13px] font-semibold text-muted-foreground">{t("status.muted")}</span>
-            <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{quiet.length}</span>
-            <ChevronDown size={16} aria-hidden className={cn("text-muted-foreground transition-transform duration-300", showMuted && "rotate-180")} />
-          </button>
-          <AnimatePresence initial={false}>
-            {showMuted && (
-              <motion.div key="muted" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
-                <div className="no-scrollbar flex gap-2.5 overflow-x-auto overscroll-x-contain px-4 py-1 md:px-0">
-                  <AnimatePresence initial={false}>{quiet.map((p) => tile(p, "quiet"))}</AnimatePresence>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </section>
-      )}
+        {recent.length > 0 && (
+          <section data-flip="recent" aria-labelledby="updates-recent" className="flex flex-col px-4 md:px-0">
+            <SectionHeading id="updates-recent">{t("status.recent")}</SectionHeading>
+            <ul ref={recentRef} role="list" className={card}>
+              <FlipList box={recentRef} order={recent.map((p) => p.user.id).join(",")}>
+                {rows(recent, "recent")}
+              </FlipList>
+            </ul>
+          </section>
+        )}
 
-      <div className="flex flex-col gap-3 px-4 empty:hidden md:px-0">
-        <ScheduledUpdates mine={mine} />
-        <ArchiveRow />
-      </div>
+        {seen.length > 0 && (
+          <section data-flip="seen" className="flex flex-col px-4 md:px-0">
+            {fold("updates-viewed", t("status.viewed"), seen.length, showSeen, () => setShowSeen((v) => !v))}
+            <AnimatePresence initial={false}>
+              {showSeen && (
+                <motion.div key="seen" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
+                  <ul ref={seenRef} role="list" aria-labelledby="updates-viewed" className={card}>
+                    <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
+                      {rows(seen, "seen")}
+                    </FlipList>
+                  </ul>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </section>
+        )}
 
-      <ChannelsShelf />
+        {quiet.length > 0 && (
+          <section data-flip="quiet" className="flex flex-col px-4 md:px-0">
+            {fold("updates-muted", t("status.muted"), quiet.length, showMuted, () => setShowMuted((v) => !v))}
+            <AnimatePresence initial={false}>
+              {showMuted && (
+                <motion.div key="muted" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
+                  <ul role="list" aria-labelledby="updates-muted" className={card}>
+                    {rows(quiet, "quiet")}
+                  </ul>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </section>
+        )}
 
+        <div data-flip="channels">
+          <ChannelsShelf />
+        </div>
+      </FlipList>
     </div>
   );
 
@@ -561,7 +563,7 @@ export function UpdatesScreen() {
                       </button>
                       <AnimatePresence initial={false}>
                         {showMuted && (
-                          <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="flex flex-col overflow-hidden">
+                          <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className={card}>
                             <AnimatePresence initial={false}>
                               {quiet.map((p) => (
                                 <PersonRow key={p.user.id} section="quiet" person={p} now={now} onOpen={open} onMenu={openMenu} />
@@ -742,7 +744,6 @@ const SectionHeading = memo(function SectionHeading({ id, children }: { id: stri
 // My status, as a card at the top: the picture in its ring (with progress while it goes up, red if it didn't), what it says,
 // and the buttons to add to it. The words and the buttons keep their labels, which the tests and screen readers use.
 function MyStatusCard({
-  tile = false,
   mine,
   pending,
   now,
@@ -750,8 +751,6 @@ function MyStatusCard({
   onAdd,
   onText,
 }: {
-  // The phone's form: a card at the start of the row of updates, as WhatsApp's own card.
-  tile?: boolean;
   mine: Status[];
   pending: PendingStatus[];
   now: number | null;
@@ -822,60 +821,6 @@ function MyStatusCard({
     if (mine.length) return onView(e);
     onAdd(e);
   };
-
-  if (tile) {
-    // Behind it: what you're sending, else your newest update, else your own picture; with none of them, a quiet card.
-    const back = shown?.preview ? (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img ref={revealWhenLoaded} src={shown.preview} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
-    ) : latest ? (
-      <UpdateThumb status={latest} size={104} />
-    ) : me.photo ? (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img ref={revealWhenLoaded} src={me.photo} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
-    ) : null;
-    return (
-      <div data-flip="me" className="relative h-[178px] w-[106px] shrink-0 snap-start">
-        <button
-          type="button"
-          onClick={press}
-          aria-label={label}
-          className={cn(
-            "relative block size-full overflow-hidden rounded-[16px] text-start outline-none focus-light active:scale-[0.96]",
-            back ? "bg-[#12110f] text-white" : "bg-foreground/[0.06] text-foreground",
-          )}
-        >
-          <span data-status-thumb={me.id} className="absolute inset-0">
-            {back}
-          </span>
-          {back && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />}
-          {/* Your picture up in the corner, big enough to know at a glance, with the + tucked on its edge. */}
-          <span className="absolute start-1.5 top-1.5">
-            <StoryRing tone={tone} progress={going?.progress ?? 0} close={latest?.audience === "close"}>
-              <Avatar name={me.name} hue={me.hue} photo={me.photo} size={40} />
-            </StoryRing>
-          </span>
-          <span className="absolute inset-x-2.5 bottom-2.5 flex flex-col gap-0.5">
-            <span className="line-clamp-2 text-[13px] leading-tight font-semibold">{mine.length || going || failed.length ? t("status.mine.title") : t("status.mine.addMore")}</span>
-            {(failed.length > 0 || going) && (
-              <span className={cn("truncate text-[11.5px] leading-tight", back ? "text-white/80" : "text-muted-foreground")}>{subtitle}</span>
-            )}
-          </span>
-        </button>
-        {/* The + adds another update: it sits on your picture, beside the card's button, so both are real buttons. */}
-        <motion.button
-          type="button"
-          aria-label={t("status.mine.addMore")}
-          title={t("status.mine.addMore")}
-          onClick={onText}
-          whileTap={{ scale: 0.86 }}
-          className="metal hit-area absolute start-[41px] top-[41px] grid size-[17px] place-items-center rounded-full ring-[2px] ring-background"
-        >
-          <Plus size={11} strokeWidth={2.9} />
-        </motion.button>
-      </div>
-    );
-  }
 
   return (
     // The row is the button: its hover and press fill it edge to edge.
@@ -1129,61 +1074,44 @@ const StoryCard = memo(
     a.person.items.every((s, i) => s === b.person.items[i]),
 );
 
-// A person's card in the phone's row, as WhatsApp draws one: their newest update filling a small card the shape of a phone,
-// their picture in a ring at the top (white while there is something to see, faint once seen, green for close friends) and
-// their name at the foot. Tapping it opens their updates, growing out of the card; holding it (or a right-click) gives its
-// menu. Muted people's cards are dimmer.
-const StatusTile = memo(
-  function StatusTile({
-    ref,
-    section,
-    person,
-    now,
-    seenKey,
-    onOpen,
-    onMenu,
-  }: {
-    // From AnimatePresence, so a card that leaves can be taken out of the row while it fades (popLayout).
-    ref?: Ref<HTMLDivElement>;
-    section: "recent" | "seen" | "quiet";
-    person: Person;
-    now: number | null;
-    seenKey: string;
-    onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void;
-    onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void;
-  }) {
-    const { t } = useI18n();
+// A person in a plain row: the ones with something new (their ring lit), the ones seen already (the ring faint), each with their
+// newest update small at the end; and the ones muted (quieter still, folded away). Holding one (or a right-click) gives its
+// menu; on a computer a … at the end of the row gives it too.
+const PersonRow = memo(
+  function PersonRow({ ref, section, person, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "recent" | "seen" | "quiet"; person: Person; now: number | null; onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
+    const { t, dir } = useI18n();
     const when = useStatusTime();
     const { user, latest: s, items } = person;
     const what = describeStatus(s, t);
     const plain = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what, count: items.length }) : t("status.tile.label", { name: user.name, what });
-    const label = s.audience === "close" ? t("status.tile.closeLabel", { label: plain }) : plain;
-    const seen = !seenKey.includes("0");
     const close = s.audience === "close";
+    const label = close && section === "recent" ? t("status.tile.closeLabel", { label: plain }) : plain;
+    const muted = section === "quiet";
     const hold = useRef<{ x: number; y: number; timer: number } | null>(null);
     const held = useRef(false);
-    const [pressing, setPressing] = useState(false);
     const endHold = () => {
       if (hold.current) window.clearTimeout(hold.current.timer);
       hold.current = null;
-      setPressing(false);
     };
     return (
-      <motion.div
+      <motion.li
         ref={ref}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={spring}
         data-flip={user.id}
+        className="group flex items-center gap-1 pe-1 select-none [-webkit-touch-callout:none] split:pe-2"
         onPointerDown={(e) => {
           held.current = false;
           if (e.pointerType === "mouse") return;
           endHold();
-          setPressing(true);
           hold.current = {
             x: e.clientX,
             y: e.clientY,
             timer: window.setTimeout(() => {
               held.current = true;
               hold.current = null;
-              setPressing(false);
               haptic("light");
               swallowNextClick();
               onMenu(user.id, null);
@@ -1203,11 +1131,6 @@ const StatusTile = memo(
           endHold();
           onMenu(user.id, { x: e.clientX, y: e.clientY });
         }}
-        initial={{ opacity: 0, transform: "scale(0.94)" }}
-        animate={{ opacity: section === "quiet" ? 0.6 : 1, transform: pressing ? "scale(0.96)" : "scale(1)" }}
-        exit={{ opacity: 0, transform: "scale(0.94)" }}
-        transition={spring}
-        className="relative h-[178px] w-[106px] shrink-0 snap-start select-none [-webkit-touch-callout:none]"
       >
         <button
           type="button"
@@ -1220,96 +1143,22 @@ const StatusTile = memo(
           }}
           aria-label={label}
           data-status-thumb={user.id}
-          className="relative block size-full overflow-hidden rounded-[16px] bg-[#12110f] text-start text-white outline-none focus-light"
+          className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0"
         >
-          <UpdateThumb status={s} size={106} />
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black/40 to-transparent" />
-          <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
-          <span aria-hidden data-close-friends={close ? "" : undefined} data-seen={seen ? "" : undefined} className="absolute inset-x-2 top-2 flex gap-[3px]">
-            {items.slice(-12).map((item, i, all) => {
-              const fresh = seenKey[seenKey.length - all.length + i] === "0";
-              return (
-                <span
-                  key={item.id}
-                  className={cn("h-[3px] min-w-0 flex-1 rounded-full transition-[background-color,opacity] duration-500", fresh ? "opacity-100" : "opacity-40")}
-                  style={{ background: close && fresh ? "linear-gradient(90deg, var(--close-ring-a), var(--close-ring-b))" : "#fff" }}
-                />
-              );
-            })}
-          </span>
-          {/* Who, small under the bars, clear of a text update's words in the middle of the card. */}
-          <span className="absolute start-2 top-[15px] rounded-full p-[1.5px]" style={{ background: close ? "linear-gradient(135deg, var(--close-ring-a), var(--close-ring-b))" : "rgb(255 255 255 / 0.85)" }}>
-            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={26} />
-          </span>
-          <span className="absolute inset-x-2.5 bottom-2.5 flex flex-col">
-            <span className="flex w-full min-w-0 flex-col [text-shadow:0_1px_6px_rgb(0_0_0/0.4)]">
-              <span className="line-clamp-2 text-[13px] leading-tight font-semibold">{user.name}</span>
-              {now !== null && <span className="mt-0.5 truncate text-[11.5px] leading-tight text-white/75 tabular-nums">{when(s.createdAt, now, true)}</span>}
-            </span>
-          </span>
-        </button>
-      </motion.div>
-    );
-  },
-  (a, b) =>
-    a.ref === b.ref &&
-    a.section === b.section &&
-    a.now === b.now &&
-    a.seenKey === b.seenKey &&
-    a.onOpen === b.onOpen &&
-    a.onMenu === b.onMenu &&
-    a.person.user.id === b.person.user.id &&
-    a.person.user.name === b.person.user.name &&
-    a.person.user.photo === b.person.user.photo &&
-    a.person.items.length === b.person.items.length &&
-    a.person.items.every((s, i) => s === b.person.items[i]),
-);
-
-// A person in a plain row: the ones seen already (in their card, the newest update small at the end), and the ones muted
-// (quieter still, folded away). Still openable, with the same menu.
-const PersonRow = memo(
-  function PersonRow({ ref, section, person, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "seen" | "quiet"; person: Person; now: number | null; onOpen: (section: "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
-    const { t, dir } = useI18n();
-    const when = useStatusTime();
-    const { user, latest: s, items } = person;
-    const label = items.length > 1 ? t("status.tile.labelMany", { name: user.name, what: describeStatus(s, t), count: items.length }) : t("status.tile.label", { name: user.name, what: describeStatus(s, t) });
-    const muted = section === "quiet";
-    return (
-      <motion.li
-        ref={ref}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={spring}
-        data-flip={user.id}
-        className={cn("group flex items-center gap-1 select-none [-webkit-touch-callout:none]", !muted && "pe-2")}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          onMenu(user.id, { x: e.clientX, y: e.clientY });
-        }}
-      >
-        <button
-          type="button"
-          onClick={(e) => onOpen(section, user.id, e)}
-          aria-label={label}
-          data-status-thumb={user.id}
-          className={cn(
-            "flex min-w-0 flex-1 items-center gap-3 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0",
-            muted ? "rounded-2xl px-2 py-2" : "min-h-[64px] px-3.5 py-2.5",
-          )}
-        >
-          <span data-row-avatar="" className={muted ? "opacity-60" : "rounded-full p-[2px] ring-[1.5px] ring-foreground/15"}>
-            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={muted ? 46 : 42} />
+          <span data-row-ring="" className={cn("shrink-0", muted && "opacity-60")}>
+            <StoryRing tone={section === "recent" ? "live" : section === "seen" ? "seen" : "none"} close={close}>
+              <Avatar name={user.name} hue={user.hue} photo={user.photo} size={44} />
+            </StoryRing>
           </span>
           <span className={cn("min-w-0 flex-1", muted && "opacity-70")}>
             <span className="block truncate text-[15.5px] leading-tight font-semibold tracking-[-0.01em]">{user.name}</span>
-            <span suppressHydrationWarning className="mt-0.5 block truncate text-[13px] text-muted-foreground">
+            <span suppressHydrationWarning className="mt-0.5 block truncate text-[13px] text-muted-foreground tabular-nums">
               {when(s.createdAt, now)}
             </span>
           </span>
           {!muted && (
             // Their newest update, small: enough to know which one it was.
-            <span aria-hidden className="relative h-[52px] w-[34px] shrink-0 overflow-hidden rounded-[9px] bg-[#12110f] shadow-[0_1px_2px_rgb(0_0_0/0.12)]">
+            <span aria-hidden className={cn("relative h-[52px] w-[34px] shrink-0 overflow-hidden rounded-[9px] bg-[#12110f] shadow-[0_1px_2px_rgb(0_0_0/0.12)]", section === "seen" && "opacity-80")}>
               <UpdateThumb status={s} size={52} />
             </span>
           )}
@@ -1323,12 +1172,12 @@ const PersonRow = memo(
             const r = e.currentTarget.getBoundingClientRect();
             onMenu(user.id, { x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
           }}
-          className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,opacity] duration-fast hover:bg-foreground/[0.07] hover:text-foreground"
+          className="hit-area relative hidden size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,opacity] duration-fast hover:bg-foreground/[0.07] hover:text-foreground split:grid"
         >
           <MoreHorizontal size={19} />
         </button>
       </motion.li>
     );
   },
-  (a, b) => a.ref === b.ref && a.section === b.section && a.now === b.now && a.person.user.id === b.person.user.id && a.person.latest === b.person.latest && a.person.items.length === b.person.items.length && a.person.items.every((s, i) => s === b.person.items[i]),
+  (a, b) => a.ref === b.ref && a.section === b.section && a.now === b.now && a.onOpen === b.onOpen && a.onMenu === b.onMenu && a.person.user.id === b.person.user.id && a.person.user.name === b.person.user.name && a.person.user.photo === b.person.user.photo && a.person.latest === b.person.latest && a.person.items.length === b.person.items.length && a.person.items.every((s, i) => s === b.person.items[i]),
 );

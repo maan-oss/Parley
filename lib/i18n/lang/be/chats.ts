@@ -160,6 +160,7 @@ export const be: Translation<typeof en> = {
   "new.contacts": "Вашы кантакты",
   "new.opening": "Адкрываем…",
   "new.onParley": "У Parley",
+  "new.frequent": "Частыя кантакты",
   "new.noMatch": "Ніхто ў Parley не адпавядае гэтаму запыту. Праверце напісанне або папрасіце іх імя карыстальніка.",
   "group.search": "Пошук людзей",
   "group.selected": "Абраныя",

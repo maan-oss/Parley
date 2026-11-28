@@ -148,6 +148,7 @@ export const zu: Translation<typeof en> = {
   "new.contacts": "Oxhumana nabo",
   "new.opening": "Iyavula…",
   "new.onParley": "Ku-Parley",
+  "new.frequent": "Abaxhumana nabo njalo",
   "new.noMatch": "Akekho ku-Parley ofana nalokho. Hlola ukubhalwa, noma umcele igama lakhe lomsebenzisi.",
   "group.search": "Sesha abantu",
   "group.selected": "Okukhethiwe",

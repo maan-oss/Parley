@@ -148,6 +148,7 @@ export const nl: Translation<typeof en> = {
   "new.contacts": "Uw contacten",
   "new.opening": "Openen…",
   "new.onParley": "Op Parley",
+  "new.frequent": "Vaak gecontacteerd",
   "new.noMatch": "Niemand op Parley komt daarmee overeen. Controleer de spelling, of vraag naar hun gebruikersnaam.",
   "group.search": "Mensen zoeken",
   "group.selected": "Geselecteerd",

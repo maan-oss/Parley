@@ -148,6 +148,7 @@ export const mr: Translation<typeof en> = {
   "new.contacts": "तुमचे संपर्क",
   "new.opening": "उघडत आहे…",
   "new.onParley": "Parley वर",
+  "new.frequent": "वारंवार संपर्क केलेले",
   "new.noMatch": "Parley वर त्याच्याशी जुळणारे कोणी नाही. स्पेलिंग तपासा, किंवा त्यांना त्यांचा यूजरनेम विचारा.",
   "group.search": "लोकांना शोधा",
   "group.selected": "निवडलेले",

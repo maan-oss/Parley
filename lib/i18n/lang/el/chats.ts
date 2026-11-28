@@ -148,6 +148,7 @@ export const el: Translation<typeof en> = {
   "new.contacts": "Οι επαφές σας",
   "new.opening": "Άνοιγμα…",
   "new.onParley": "Στο Parley",
+  "new.frequent": "Συχνές επαφές",
   "new.noMatch": "Κανείς στο Parley δεν ταιριάζει με αυτό. Ελέγξτε την ορθογραφία ή ζητήστε του το όνομα χρήστη του.",
   "group.search": "Αναζήτηση ατόμων",
   "group.selected": "Επιλεγμένα",

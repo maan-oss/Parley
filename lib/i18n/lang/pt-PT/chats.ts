@@ -148,6 +148,7 @@ export const ptPT: Translation<typeof en> = {
   "new.contacts": "Os seus contactos",
   "new.opening": "A abrir…",
   "new.onParley": "No Parley",
+  "new.frequent": "Contactos frequentes",
   "new.noMatch": "Ninguém no Parley corresponde à pesquisa. Verifique a grafia ou peça-lhe o nome de utilizador.",
   "group.search": "Pesquisar pessoas",
   "group.selected": "Selecionadas",

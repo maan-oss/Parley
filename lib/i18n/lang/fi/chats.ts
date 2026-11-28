@@ -148,6 +148,7 @@ export const fi: Translation<typeof en> = {
   "new.contacts": "Yhteystietonne",
   "new.opening": "Avataan…",
   "new.onParley": "Parleyssa",
+  "new.frequent": "Usein yhteydessä",
   "new.noMatch": "Kukaan Parleyn käyttäjä ei vastaa hakua. Tarkista kirjoitusasu tai pyydä häneltä käyttäjätunnus.",
   "group.search": "Hae ihmisiä",
   "group.selected": "Valitut",

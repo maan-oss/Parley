@@ -148,6 +148,7 @@ export const sv: Translation<typeof en> = {
   "new.contacts": "Era kontakter",
   "new.opening": "Öppnar…",
   "new.onParley": "På Parley",
+  "new.frequent": "Ofta kontaktade",
   "new.noMatch": "Ingen på Parley matchar det. Kontrollera stavningen, eller be personen om användarnamnet.",
   "group.search": "Sök personer",
   "group.selected": "Valda",

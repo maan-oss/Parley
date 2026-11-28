@@ -148,6 +148,7 @@ export const lo: Translation<typeof en> = {
   "new.contacts": "ລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງທ່ານ",
   "new.opening": "ກຳລັງເປີດ…",
   "new.onParley": "ໃນ Parley",
+  "new.frequent": "ຕິດຕໍ່ເລື້ອຍໆ",
   "new.noMatch": "ບໍ່ມີໃຜໃນ Parley ທີ່ກົງກັນ. ກວດການສະກົດ, ຫຼື ຂໍຊື່ຜູ້ໃຊ້ຂອງເຂົາເຈົ້າ.",
   "group.search": "ຄົ້ນຫາຄົນ",
   "group.selected": "ເລືອກແລ້ວ",

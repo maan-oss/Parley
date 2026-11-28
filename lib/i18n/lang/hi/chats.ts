@@ -148,6 +148,7 @@ export const hi: Translation<typeof en> = {
   "new.contacts": "आपके कॉन्टैक्ट",
   "new.opening": "खुल रहा है…",
   "new.onParley": "Parley पर",
+  "new.frequent": "अक्सर संपर्क किए गए",
   "new.noMatch": "Parley पर इससे कोई मेल नहीं खाता। स्पेलिंग जाँचें, या उनसे उनका यूज़रनेम पूछें।",
   "group.search": "लोगों को खोजें",
   "group.selected": "चुने गए",

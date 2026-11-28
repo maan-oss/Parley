@@ -1348,6 +1348,10 @@ body {
 .inset-rows > *:has([data-row-avatar]) + *:has([data-row-avatar])::before {
   inset-inline-start: calc(1rem + 42px + 0.875rem);
 }
+/* A person's updates: the picture in its ring (54px), so the rule starts where the name does. */
+.inset-rows > *:has([data-row-ring]) + *:has([data-row-ring])::before {
+  inset-inline-start: calc(0.875rem + 54px + 0.75rem);
+}
 
 /* The edge under a screen's header (and a sheet's title). At the top of a page there is none; once the page scrolls, what
    passes under the header fades into it over its last few pixels, as iOS draws a scroll edge, instead of being sliced off

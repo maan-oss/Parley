@@ -168,6 +168,7 @@ export const ar: Translation<typeof en> = {
   "new.contacts": "جهات اتصالك",
   "new.opening": "جارٍ الفتح…",
   "new.onParley": "على Parley",
+  "new.frequent": "جهات الاتصال المتكررة",
   "new.noMatch": "لا أحد على Parley يطابق ذلك. تحقّق من الكتابة، أو اطلب منه اسم المستخدم الخاص به.",
   "group.search": "البحث عن أشخاص",
   "group.selected": "المحدَّدون",

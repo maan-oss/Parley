@@ -148,6 +148,7 @@ export const et: Translation<typeof en> = {
   "new.contacts": "Teie kontaktid",
   "new.opening": "Avamine…",
   "new.onParley": "Parley’is",
+  "new.frequent": "Sagedased kontaktid",
   "new.noMatch": "Parley’is pole selle järgi kedagi. Kontrollige kirjapilti või küsige tema kasutajanime.",
   "group.search": "Otsi inimesi",
   "group.selected": "Valitud",

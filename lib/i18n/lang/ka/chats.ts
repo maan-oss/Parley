@@ -148,6 +148,7 @@ export const ka: Translation<typeof en> = {
   "new.contacts": "თქვენი კონტაქტები",
   "new.opening": "იხსნება…",
   "new.onParley": "Parley-ზე",
+  "new.frequent": "ხშირი კონტაქტები",
   "new.noMatch": "Parley-ზე ამ მოთხოვნით არავინ არ არის. შეამოწმეთ მართლწერა ან სთხოვეთ მათ მომხმარებლის სახელი.",
   "group.search": "ადამიანების ძებნა",
   "group.selected": "არჩეული",

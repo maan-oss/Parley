@@ -162,6 +162,7 @@ export const pl: Translation<typeof en> = {
   "new.contacts": "Twoje kontakty",
   "new.opening": "Otwieranie…",
   "new.onParley": "W Parley",
+  "new.frequent": "Częste kontakty",
   "new.noMatch": "Nikt w Parley nie pasuje do tej frazy. Sprawdź pisownię albo poproś o nazwę użytkownika.",
   "group.search": "Szukaj osób",
   "group.selected": "Wybrane",

@@ -411,6 +411,9 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     // On a phone the chats area and Settings push their own screens (screen-push.tsx): a chat over the list, its info over
     // the chat, a section over the settings list.
     if (pushedOnPhone(prev, pathname)) return;
+    // A new chat, group or broadcast list is a sheet over the chats (chats-frame.tsx), which carries its own coming and going.
+    const inChats = (p: string) => /^\/(?:chats|new)(?:\/|$)/.test(p);
+    if ((prev.startsWith("/new/") || pathname.startsWith("/new/")) && inChats(prev) && inChats(pathname)) return;
     // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
     const direction: ScreenMove = tabs ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";

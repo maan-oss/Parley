@@ -152,6 +152,7 @@ export const ro: Translation<typeof en> = {
   "new.contacts": "Contactele dumneavoastră",
   "new.opening": "Se deschide…",
   "new.onParley": "Pe Parley",
+  "new.frequent": "Contactați frecvent",
   "new.noMatch": "Nimeni de pe Parley nu corespunde. Verificați scrierea sau cereți-i numele de utilizator.",
   "group.search": "Căutați persoane",
   "group.selected": "Selectate",

@@ -148,6 +148,7 @@ export const th: Translation<typeof en> = {
   "new.contacts": "รายชื่อติดต่อของคุณ",
   "new.opening": "กำลังเปิด…",
   "new.onParley": "บน Parley",
+  "new.frequent": "ติดต่อบ่อย",
   "new.noMatch": "ไม่มีใครบน Parley ที่ตรงกับคำนี้ กรุณาตรวจสอบการสะกด หรือขอชื่อผู้ใช้จากเขา",
   "group.search": "ค้นหาคน",
   "group.selected": "ที่เลือก",

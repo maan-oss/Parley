@@ -152,6 +152,7 @@ export const lv: Translation<typeof en> = {
   "new.contacts": "Jūsu kontakti",
   "new.opening": "Atver…",
   "new.onParley": "Parley lietotāji",
+  "new.frequent": "Bieži sazinātie",
   "new.noMatch": "Parley nav neviena, kas atbilstu. Pārbaudiet pareizrakstību vai pajautājiet lietotājvārdu.",
   "group.search": "Meklēt cilvēkus",
   "group.selected": "Atlasītie",

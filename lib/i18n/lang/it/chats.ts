@@ -154,6 +154,7 @@ export const it: Translation<typeof en> = {
   "new.contacts": "I suoi contatti",
   "new.opening": "Apertura…",
   "new.onParley": "Su Parley",
+  "new.frequent": "Contatti frequenti",
   "new.noMatch": "Nessuno su Parley corrisponde. Controlli l’ortografia oppure chieda loro il nome utente.",
   "group.search": "Cerca persone",
   "group.selected": "Selezionati",

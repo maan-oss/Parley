@@ -148,6 +148,7 @@ export const bg: Translation<typeof en> = {
   "new.contacts": "Вашите контакти",
   "new.opening": "Отваряне…",
   "new.onParley": "В Parley",
+  "new.frequent": "Чести контакти",
   "new.noMatch": "Никой в Parley не отговаря на това. Проверете изписването или ги помолете за потребителското им име.",
   "group.search": "Търсене на хора",
   "group.selected": "Избрани",

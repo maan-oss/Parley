@@ -148,6 +148,7 @@ export const gu: Translation<typeof en> = {
   "new.contacts": "તમારા સંપર્કો",
   "new.opening": "ખુલી રહ્યું છે…",
   "new.onParley": "Parley પર",
+  "new.frequent": "વારંવાર સંપર્ક કરેલા",
   "new.noMatch": "Parley પર તેની સાથે કોઈ મેળ ખાતું નથી. સ્પેલિંગ તપાસો, અથવા તેમને તેમનું યુઝરનેમ પૂછો.",
   "group.search": "લોકોને શોધો",
   "group.selected": "પસંદ કરેલા",

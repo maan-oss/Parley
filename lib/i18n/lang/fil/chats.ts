@@ -148,6 +148,7 @@ export const fil: Translation<typeof en> = {
   "new.contacts": "Iyong mga contact",
   "new.opening": "Binubuksan…",
   "new.onParley": "Nasa Parley",
+  "new.frequent": "Madalas makausap",
   "new.noMatch": "Walang nasa Parley na tumutugma roon. Tingnan ang spelling, o itanong ang kanilang username.",
   "group.search": "Maghanap ng tao",
   "group.selected": "Napili",

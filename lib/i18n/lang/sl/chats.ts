@@ -162,6 +162,7 @@ export const sl: Translation<typeof en> = {
   "new.contacts": "Vaši stiki",
   "new.opening": "Odpiram…",
   "new.onParley": "V Parleyju",
+  "new.frequent": "Pogosti stiki",
   "new.noMatch": "Noben uporabnik Parleya ne ustreza iskanju. Preverite črkovanje ali ga prosite za uporabniško ime.",
   "group.search": "Išči osebe",
   "group.selected": "Izbrano",

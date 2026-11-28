@@ -148,6 +148,7 @@ export const az: Translation<typeof en> = {
   "new.contacts": "Kontaktlarınız",
   "new.opening": "Açılır…",
   "new.onParley": "Parley-də",
+  "new.frequent": "Tez-tez əlaqə saxlanılanlar",
   "new.noMatch": "Parley-də bununla uyğun heç kəs yoxdur. Yazılışı yoxlayın və ya onlardan istifadəçi adını soruşun.",
   "group.search": "İnsanları axtarın",
   "group.selected": "Seçilib",

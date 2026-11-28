@@ -148,6 +148,7 @@ export const vi: Translation<typeof en> = {
   "new.contacts": "Danh bạ của bạn",
   "new.opening": "Đang mở…",
   "new.onParley": "Đang dùng Parley",
+  "new.frequent": "Thường liên hệ",
   "new.noMatch": "Không có ai trên Parley khớp với tìm kiếm này. Hãy kiểm tra lại chính tả, hoặc hỏi họ tên người dùng của họ.",
   "group.search": "Tìm người",
   "group.selected": "Đã chọn",

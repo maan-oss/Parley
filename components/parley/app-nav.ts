@@ -43,6 +43,8 @@ function areaOf(path: string): "chats" | "settings" | "channels" | "communities"
 const STACK_KEY = "parley.backStack";
 let stack: string[] = [];
 let tracking = false;
+// How many entries the next popstate goes back by (leaveArea goes back over several at once).
+let pendingSteps = 1;
 const here = () => window.location.pathname + window.location.search;
 function saveStack() {
   try {
@@ -81,7 +83,10 @@ function trackBack() {
   };
   window.addEventListener("popstate", () => {
     const at = here();
-    if (stack.length >= 2 && stack[stack.length - 2] === at) stack.pop();
+    const steps = pendingSteps;
+    pendingSteps = 1;
+    if (steps > 1 && stack.length > steps && stack[stack.length - 1 - steps] === at) stack.length -= steps;
+    else if (stack.length >= 2 && stack[stack.length - 2] === at) stack.pop();
     else if (stack[stack.length - 1] !== at) stack.push(at);
     saveStack();
   });
@@ -103,6 +108,21 @@ export function goBack(router: { back: () => void; replace: (href: string) => vo
   if (stack.length >= 2 && stack[stack.length - 2] !== here()) {
     appBackAt = performance.now();
     router.back();
+    return;
+  }
+  router.replace(parent);
+}
+
+// Out of a set of screens opened one from another (a new chat, then a new group, in their sheet): back past all of them at
+// once, to the screen they were opened over, or up to `parent` when they were opened straight from a link.
+export function leaveArea(inside: RegExp, router: { replace: (href: string) => void }, parent: string) {
+  trackBack();
+  let n = 0;
+  for (let i = stack.length - 1; i >= 0 && inside.test(stack[i].split(/[?#]/)[0]); i--) n++;
+  if (n > 0 && n < stack.length) {
+    appBackAt = performance.now();
+    pendingSteps = n;
+    window.history.go(-n);
     return;
   }
   router.replace(parent);

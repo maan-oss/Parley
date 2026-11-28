@@ -148,6 +148,7 @@ export const zhCN: Translation<typeof en> = {
   "new.contacts": "你的联系人",
   "new.opening": "正在打开…",
   "new.onParley": "在 Parley 上",
+  "new.frequent": "常用联系人",
   "new.noMatch": "Parley 上没有符合的人。请检查拼写，或向对方索取用户名。",
   "group.search": "搜索用户",
   "group.selected": "已选择",

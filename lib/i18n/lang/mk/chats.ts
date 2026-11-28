@@ -148,6 +148,7 @@ export const mk: Translation<typeof en> = {
   "new.contacts": "Вашите контакти",
   "new.opening": "Се отвора…",
   "new.onParley": "На Parley",
+  "new.frequent": "Чести контакти",
   "new.noMatch": "Никој на Parley не одговара на тоа. Проверете го правописот или замолете го за неговото корисничко име.",
   "group.search": "Пребарај луѓе",
   "group.selected": "Избрани",

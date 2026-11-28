@@ -148,6 +148,7 @@ export const pa: Translation<typeof en> = {
   "new.contacts": "ਤੁਹਾਡੇ ਸੰਪਰਕ",
   "new.opening": "ਖੋਲ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…",
   "new.onParley": "Parley 'ਤੇ",
+  "new.frequent": "ਅਕਸਰ ਸੰਪਰਕ ਕੀਤੇ",
   "new.noMatch": "Parley 'ਤੇ ਇਸ ਨਾਲ ਕੋਈ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ। ਸਪੈਲਿੰਗ ਜਾਂਚੋ, ਜਾਂ ਉਹਨਾਂ ਤੋਂ ਯੂਜ਼ਰਨੇਮ ਮੰਗੋ।",
   "group.search": "ਲੋਕ ਖੋਜੋ",
   "group.selected": "ਚੁਣੇ ਹੋਏ",
