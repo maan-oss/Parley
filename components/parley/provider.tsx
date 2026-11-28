@@ -633,12 +633,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => whenIdle(() => Promise.all([calls.one.preload(), calls.group.preload()]), 8000), [calls]);
   // The updates kept in this device's archive are read once the app has settled, so the Updates page has them from its first
   // frame rather than its rows moving down as they arrive (status-archive.ts keeps them for the visit).
-  useEffect(() => (meId ? whenIdle(() => import("@/lib/status-archive").then((m) => void m.subscribeArchive(meId, () => {})), 3000) : undefined), [meId]);
+  useEffect(() => (meId ? whenIdle(() => import("@/lib/status-archive").then((m) => void m.subscribeArchive(meId, () => {})), 1200) : undefined), [meId]);
   // The channels list too, for the same reason (channel-list.tsx); the server leaves it out for an account with channels off.
-  useEffect(() => (meId ? whenIdle(() => import("./channel-list").then((m) => m.warmChannels()).catch(() => undefined), 4000) : undefined), [meId]);
+  useEffect(() => (meId ? whenIdle(() => import("./channel-list").then((m) => m.warmChannels()).catch(() => undefined), 1200) : undefined), [meId]);
   // The Communities directory and Connect's people too, so those tabs open on their lists rather than a spinner (tab-data.ts).
   const meetOn = !!state.meet?.area || (state.meet?.languages.length ?? 0) > 0 || (state.meet?.interests.length ?? 0) > 0;
-  useEffect(() => (meId ? whenIdle(() => import("./tab-data").then((m) => m.warmTabs(meetOn)).catch(() => undefined), 2500) : undefined), [meId, meetOn]);
+  useEffect(() => (meId ? whenIdle(() => import("./tab-data").then((m) => m.warmTabs(meetOn)).catch(() => undefined), 1400) : undefined), [meId, meetOn]);
   // The empty screens' pictures too, so a tab opened for the first time draws its picture with its words (empty-art.tsx).
   useEffect(() => (meId ? whenIdle(() => import("./empty-art").then((m) => m.warmEmptyArt()).catch(() => undefined), 600) : undefined), [meId]);
   // "Use less data for calls" applies to the call in progress, and to every call after it.
