@@ -23,6 +23,7 @@ import { PaneRest } from "./pane-rest";
 // one drawing, not a second one a moment later when this arrives.
 import { ScheduledUpdates } from "./status-schedule";
 import { ChannelsShelf } from "./channel-list";
+import { useSupervision } from "./family-parts";
 import { useOpenCreate } from "./channel-context";
 import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
@@ -168,6 +169,9 @@ export function UpdatesScreen() {
   const live = useMemo(() => (now === null ? state.statuses : state.statuses.filter((s) => isLive(s, now))), [state.statuses, now]);
   // My status is my own updates to my contacts; a group's or channel's update is listed in that group's or channel's row.
   const mine = useMemo(() => live.filter((s) => storyKeyOf(s) === meId).sort((a, b) => a.createdAt - b.createdAt), [live, meId]);
+  // Channels can be off for a supervised teen (family-parts.tsx); the page then has nothing under the updates.
+  const supervision = useSupervision();
+  const channelsOff = !!supervision && !supervision.rules.channels;
   const people = useMemo<Person[]>(
     () =>
       storyPeople(live, meId, (id) => !!state.users[id]).flatMap((p) => {
@@ -438,12 +442,17 @@ export function UpdatesScreen() {
   );
   const phonePage = (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 pb-6">
-      {/* Nobody's updates yet: your own card at full width, with the picture and a word on what comes here under it, rather
-          than one small card alone at the start of an empty row. */}
+      {/* Nobody's updates yet: your own card at full width, rather than one small card alone at the start of an empty row. With
+          channels under it (or your own updates in the card) the page isn't empty, so a quiet line says so, as WhatsApp's
+          page does, rather than an empty screen's picture; only a page with nothing else on it has the picture. */}
       {people.length === 0 ? (
         <section aria-label={t("status.recent")} className="flex flex-col gap-1 px-4">
           <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
-          <Empty tight icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="py-6" />
+          {channelsOff && mine.length === 0 ? (
+            <Empty tight icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="py-6" />
+          ) : (
+            <p className="px-1 pt-2 pb-1 text-[13.5px] leading-snug text-muted-foreground">{t("status.empty.title")}</p>
+          )}
         </section>
       ) : (
       <section aria-label={t("status.recent")} className="relative">
