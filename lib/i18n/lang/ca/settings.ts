@@ -318,6 +318,7 @@ export const ca: Translation<typeof en> = {
   "bump.again": "Torna-ho a provar",
   "bump.noSound": "Aquest navegador no pot compartir pel so",
   "bump.micOff": "Permeti el micròfon perquè Parley pugui fer el toc",
+  "bump.motionOff": "Permet el moviment perquè Parley noti el toc",
   "bump.save": "Desa el contacte",
   "bump.notNow": "Ara no",
   "bump.saved": "Desat als seus contactes",

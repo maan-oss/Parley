@@ -318,6 +318,7 @@ export const he: Translation<typeof en> = {
   "bump.again": "נסה שוב",
   "bump.noSound": "הדפדפן הזה לא יכול לשתף באמצעות צליל",
   "bump.micOff": "אשר גישה למיקרופון כדי ש-Parley יוכל להצמיד",
+  "bump.motionOff": "אפשרו תנועה כדי ש-Parley ירגיש את הנגיעה",
   "bump.save": "שמור איש קשר",
   "bump.notNow": "לא עכשיו",
   "bump.saved": "נשמר לאנשי הקשר שלך",

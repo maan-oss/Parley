@@ -315,6 +315,7 @@ export const ms: Translation<typeof en> = {
   "bump.again": "Cuba lagi",
   "bump.noSound": "Pelayar ini tidak boleh berkongsi melalui bunyi",
   "bump.micOff": "Benarkan mikrofon untuk Parley bagi membolehkan hentakan",
+  "bump.motionOff": "Benarkan gerakan supaya Parley dapat merasai sentuhan",
   "bump.save": "Simpan kenalan",
   "bump.notNow": "Bukan sekarang",
   "bump.saved": "Disimpan ke kenalan anda",

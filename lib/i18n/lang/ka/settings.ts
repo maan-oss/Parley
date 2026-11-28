@@ -322,6 +322,7 @@ export const ka: Translation<typeof en> = {
   "bump.again": "ხელახლა ცდა",
   "bump.noSound": "ეს ბრაუზერი ხმით გაზიარებას ვერ უზრუნველყოფს",
   "bump.micOff": "მიეცით Parley-ს მიკროფონის ნებართვა შეხებით გაზიარებისთვის",
+  "bump.motionOff": "დაუშვით მოძრაობა, რომ Parley-მ შეხება იგრძნოს",
   "bump.save": "კონტაქტის შენახვა",
   "bump.notNow": "ახლა არა",
   "bump.saved": "შეინახა თქვენს კონტაქტებში",

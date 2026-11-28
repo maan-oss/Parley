@@ -315,6 +315,7 @@ export const ta: Translation<typeof en> = {
   "bump.again": "மீண்டும் முயற்சி செய்",
   "bump.noSound": "இந்த உலாவியால் ஒலி மூலம் பகிர முடியாது",
   "bump.micOff": "பம்ப் செய்ய Parley க்கு மைக்ரோஃபோன் அனுமதியுங்கள்",
+  "bump.motionOff": "Parley தொடுதலை உணர இயக்கத்தை அனுமதிக்கவும்",
   "bump.save": "தொடர்பைச் சேமி",
   "bump.notNow": "இப்போது வேண்டாம்",
   "bump.saved": "உங்கள் தொடர்புகளில் சேமிக்கப்பட்டது",

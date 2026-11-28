@@ -315,6 +315,7 @@ export const si: Translation<typeof en> = {
   "bump.again": "නැවත උත්සාහ කරන්න",
   "bump.noSound": "මෙම බ්‍රව්සරයට ශබ්දය මගින් බෙදාගත නොහැක",
   "bump.micOff": "ගැසීම සඳහා Parley හට මයික්‍රොෆෝනයට ඉඩ දෙන්න",
+  "bump.motionOff": "Parley හට ස්පර්ශය දැනීමට චලනයට ඉඩ දෙන්න",
   "bump.save": "සම්බන්ධතාව සුරකින්න",
   "bump.notNow": "දැන් නොවේ",
   "bump.saved": "ඔබේ සම්බන්ධතා වෙත සුරැකිණි",

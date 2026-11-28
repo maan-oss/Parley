@@ -1,9 +1,11 @@
 "use client";
 
-// The bump's state, and the sound that drives it (bump-sound.ts). Kept apart from the sheet (bump.tsx), so the event
-// stream can hand a match over without importing a screen.
+// The bump's state, and what drives it. Kept apart from the sheet (bump.tsx), so the event stream can hand a match over
+// without importing a screen.
 //
-// A listening phone starts from a tap, takes the microphone, asks the server for its channel, then plays its tone and
+// A phone feels the bump (bump-motion.ts): touched against another, each feels the same knock and tells the server, which
+// pairs the two that knocked together. It is silent. A phone with no motion sensor uses the quiet tones instead:
+// a listening phone starts from a tap, takes the microphone, asks the server for its channel, then plays its tone and
 // hears the others. It reports the channels it hears, and the server pairs two phones that hear each other. A phone
 // that hears nothing for a few seconds moves to another channel, since two phones on one channel can't hear each
 // other. Every way out of listening (cancel, timeout, a match, the page going to the background) goes through halt(),
@@ -11,8 +13,9 @@
 import { useSyncExternalStore } from "react";
 import type { ErrorCode } from "@/lib/i18n/errors";
 import type { User } from "@/lib/types";
-import { bumpAccept, bumpListen, bumpRechannel, bumpReport, bumpStop } from "@/app/actions";
-import { closeMic, hearTones, openMic, playTone, soundSupported, unlockSound } from "./bump-sound";
+import { bumpAccept, bumpKnock, bumpListen, bumpRechannel, bumpReport, bumpStop } from "@/app/actions";
+import { closeMic, hearTones, openMic, playTone, soundRelayed, soundSupported, unlockSound } from "./bump-sound";
+import { askMotion, feelKnocks, motionSupported } from "./bump-motion";
 import { haptic } from "@/lib/haptics";
 
 // How long a phone listens, in milliseconds. The server stops listening at the same time.
@@ -25,9 +28,10 @@ const MAX_MOVES = 3;
 
 export type Phase =
   | { kind: "off" }
-  | { kind: "listening"; until: number }
+  // `knocks` counts the knocks felt, so the screen can answer each one.
+  | { kind: "listening"; until: number; knocks: number }
   | { kind: "timeout" }
-  | { kind: "error"; reason: "noSound" | "micOff" }
+  | { kind: "error"; reason: "noSound" | "micOff" | "motionOff" }
   | { kind: "error"; reason: "failed"; code: ErrorCode | undefined }
   | { kind: "matched"; id: string; person: User }
   | { kind: "saved"; person: User };
@@ -51,7 +55,9 @@ export function usePhase(): Phase {
 
 // What a listening phone holds while it listens. halt() releases all of it.
 interface Session {
-  mic: MediaStream;
+  // No microphone when the bump is felt rather than heard.
+  mic: MediaStream | null;
+  stopFeel: () => void;
   channel: number;
   stopTone: () => void;
   stopHear: () => void;
@@ -76,7 +82,8 @@ function halt() {
   session = null;
   s.stopHear();
   s.stopTone();
-  closeMic(s.mic);
+  s.stopFeel();
+  if (s.mic) closeMic(s.mic);
   window.clearTimeout(s.endTimer);
   window.clearTimeout(s.moveTimer);
 }
@@ -91,6 +98,7 @@ function onVisibility() {
 
 // Plays this phone's tone on its channel, and hears the others.
 function attach(s: Session) {
+  if (!s.mic) return;
   s.stopTone = playTone(s.channel);
   s.stopHear = hearTones(s.mic, s.channel, (heard) => onHeard(s, heard));
 }
@@ -148,10 +156,11 @@ function checkChannel(s: Session) {
 // microphone, after one. Only phones have bump: the button and the sheet are not shown on a computer (bump.tsx).
 export async function startBump(): Promise<void> {
   if (phase.kind === "listening" || phase.kind === "matched") return;
+  if (!soundRelayed() && motionSupported()) return startFeeling();
   if (!soundSupported()) return set({ kind: "error", reason: "noSound" });
   unlockSound();
   const mine = ++run;
-  set({ kind: "listening", until: Date.now() + LISTEN_MS });
+  set({ kind: "listening", until: Date.now() + LISTEN_MS, knocks: 0 });
   document.addEventListener("visibilitychange", onVisibility);
 
   let mic: MediaStream;
@@ -176,6 +185,7 @@ export async function startBump(): Promise<void> {
 
   const s: Session = {
     mic,
+    stopFeel: () => {},
     channel: listening.channel,
     stopTone: () => {},
     stopHear: () => {},
@@ -196,6 +206,56 @@ export async function startBump(): Promise<void> {
     set({ kind: "timeout" });
   }, LISTEN_MS);
   s.moveTimer = window.setTimeout(() => checkChannel(s), MOVE_AFTER_MS);
+}
+
+// The silent bump: the phone listens for a knock rather than a tone. iOS asks for the motion sensors from the tap itself, so
+// that is asked before anything else waits.
+async function startFeeling(): Promise<void> {
+  const allowed = askMotion();
+  const mine = ++run;
+  set({ kind: "listening", until: Date.now() + LISTEN_MS, knocks: 0 });
+  document.addEventListener("visibilitychange", onVisibility);
+  if (!(await allowed)) {
+    if (mine === run) {
+      halt();
+      set({ kind: "error", reason: "motionOff" });
+    }
+    return;
+  }
+  if (mine !== run) return;
+  const listening = await bumpListen().catch(() => null);
+  if (mine !== run) return;
+  if (!listening || !listening.ok) {
+    halt();
+    return set({ kind: "error", reason: "failed", code: listening && !listening.ok ? listening.code : undefined });
+  }
+  const s: Session = {
+    mic: null,
+    stopFeel: () => {},
+    channel: listening.channel,
+    stopTone: () => {},
+    stopHear: () => {},
+    endTimer: 0,
+    moveTimer: 0,
+    latestKey: "",
+    pending: null,
+    heardAt: 0,
+    heardAny: false,
+    moves: 0,
+    reporting: false,
+  };
+  session = s;
+  s.stopFeel = feelKnocks(() => {
+    if (session !== s || phase.kind !== "listening") return;
+    haptic("rigid");
+    set({ ...phase, knocks: phase.knocks + 1 });
+    void bumpKnock().catch(() => {});
+  });
+  s.endTimer = window.setTimeout(() => {
+    halt();
+    void bumpStop().catch(() => {});
+    set({ kind: "timeout" });
+  }, LISTEN_MS);
 }
 
 export function cancelBump() {

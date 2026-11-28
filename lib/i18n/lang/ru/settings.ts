@@ -335,6 +335,7 @@ export const ru: Translation<typeof en> = {
   "bump.again": "Попробовать снова",
   "bump.noSound": "Этот браузер не может передавать контакт звуком",
   "bump.micOff": "Разрешите Parley доступ к микрофону, чтобы использовать касание",
+  "bump.motionOff": "Разрешите движение, чтобы Parley почувствовал касание",
   "bump.save": "Сохранить контакт",
   "bump.notNow": "Не сейчас",
   "bump.saved": "Сохранено в контактах",

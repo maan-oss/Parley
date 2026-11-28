@@ -315,6 +315,7 @@ export const hu: Translation<typeof en> = {
   "bump.again": "Próbálja újra",
   "bump.noSound": "Ez a böngésző nem tud hang alapján megosztani",
   "bump.micOff": "Engedélyezze a mikrofont, hogy a Parley koppintással működhessen",
+  "bump.motionOff": "Engedélyezd a mozgást, hogy a Parley érezze az érintést",
   "bump.save": "Névjegy mentése",
   "bump.notNow": "Most nem",
   "bump.saved": "Mentve a névjegyei közé",

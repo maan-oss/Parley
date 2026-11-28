@@ -316,6 +316,7 @@ export const gu: Translation<typeof en> = {
   "bump.again": "ફરી પ્રયાસ કરો",
   "bump.noSound": "આ બ્રાઉઝર અવાજ દ્વારા શેર કરી શકતું નથી",
   "bump.micOff": "બમ્પ કરવા માટે Parley ને માઇક્રોફોનની મંજૂરી આપો",
+  "bump.motionOff": "Parley સ્પર્શ અનુભવી શકે તે માટે ગતિની મંજૂરી આપો",
   "bump.save": "સંપર્ક સેવ કરો",
   "bump.notNow": "અત્યારે નહીં",
   "bump.saved": "તમારા સંપર્કોમાં સેવ થયું",

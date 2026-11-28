@@ -328,6 +328,7 @@ export const lt: Translation<typeof en> = {
   "bump.again": "Bandyti dar kartą",
   "bump.noSound": "Ši naršyklė negali bendrinti garsu",
   "bump.micOff": "Leiskite Parley naudoti mikrofoną, kad veiktų susidūrimas",
+  "bump.motionOff": "Leiskite judesį, kad Parley pajustų prisilietimą",
   "bump.save": "Išsaugoti kontaktą",
   "bump.notNow": "Ne dabar",
   "bump.saved": "Išsaugota į kontaktus",

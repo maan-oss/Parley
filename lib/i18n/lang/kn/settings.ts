@@ -315,6 +315,7 @@ export const kn: Translation<typeof en> = {
   "bump.again": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
   "bump.noSound": "ಈ ಬ್ರೌಸರ್ ಧ್ವನಿಯ ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲಾಗುವುದಿಲ್ಲ",
   "bump.micOff": "ಬಂಪ್ ಮಾಡಲು Parley ಗೆ ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿಸಿ",
+  "bump.motionOff": "Parley ಸ್ಪರ್ಶವನ್ನು ಗ್ರಹಿಸಲು ಚಲನೆಗೆ ಅನುಮತಿ ನೀಡಿ",
   "bump.save": "ಸಂಪರ್ಕ ಉಳಿಸಿ",
   "bump.notNow": "ಈಗ ಬೇಡ",
   "bump.saved": "ನಿಮ್ಮ ಸಂಪರ್ಕಗಳಿಗೆ ಉಳಿಸಲಾಗಿದೆ",

@@ -333,6 +333,7 @@ export const ga: Translation<typeof en> = {
   "bump.again": "Bain triail eile as",
   "bump.noSound": "Ní féidir leis an mbrabhsálaí seo a roinnt trí fhuaim",
   "bump.micOff": "Ceadaigh an micreafón do Parley chun bualadh",
+  "bump.motionOff": "Ceadaigh gluaiseacht ionas go mbraitheann Parley an teagmháil",
   "bump.save": "Sábháil an teagmháil",
   "bump.notNow": "Ní anois",
   "bump.saved": "Sábháladh i do theagmhálacha",

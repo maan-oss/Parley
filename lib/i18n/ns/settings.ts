@@ -323,6 +323,7 @@ export const en = {
   "bump.again": "Try again",
   "bump.noSound": "This browser can’t share by sound",
   "bump.micOff": "Allow the microphone for Parley to bump",
+  "bump.motionOff": "Allow motion for Parley to feel the bump",
   "bump.save": "Save contact",
   "bump.notNow": "Not now",
   "bump.saved": "Saved to your contacts",

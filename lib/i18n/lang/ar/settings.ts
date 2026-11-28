@@ -342,6 +342,7 @@ export const ar: Translation<typeof en> = {
   "bump.again": "حاول مرة أخرى",
   "bump.noSound": "هذا المتصفح لا يستطيع المشاركة بالصوت",
   "bump.micOff": "اسمح بالميكروفون لـ Parley للاصطدام",
+  "bump.motionOff": "اسمح بالحركة ليشعر Parley بالتلامس",
   "bump.save": "حفظ جهة الاتصال",
   "bump.notNow": "ليس الآن",
   "bump.saved": "تم الحفظ في جهات اتصالك",

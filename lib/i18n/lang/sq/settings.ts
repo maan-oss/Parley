@@ -315,6 +315,7 @@ export const sq: Translation<typeof en> = {
   "bump.again": "Provo përsëri",
   "bump.noSound": "Ky shfletues nuk mund të ndajë me zë",
   "bump.micOff": "Lejoni mikrofonin për Parley që të përplasë",
+  "bump.motionOff": "Lejo lëvizjen që Parley të ndiejë prekjen",
   "bump.save": "Ruaj kontaktin",
   "bump.notNow": "Jo tani",
   "bump.saved": "U ruajt te kontaktet tuaja",

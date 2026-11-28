@@ -315,6 +315,7 @@ export const el: Translation<typeof en> = {
   "bump.again": "Δοκιμάστε ξανά",
   "bump.noSound": "Αυτό το πρόγραμμα περιήγησης δεν μπορεί να κάνει κοινοποίηση μέσω ήχου",
   "bump.micOff": "Επιτρέψτε το μικρόφωνο για να κάνει το Parley bump",
+  "bump.motionOff": "Επιτρέψτε την κίνηση για να νιώσει το Parley το άγγιγμα",
   "bump.save": "Αποθήκευση επαφής",
   "bump.notNow": "Όχι τώρα",
   "bump.saved": "Αποθηκεύτηκε στις επαφές σας",

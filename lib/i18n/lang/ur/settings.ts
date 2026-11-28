@@ -315,6 +315,7 @@ export const ur: Translation<typeof en> = {
   "bump.again": "دوبارہ کوشش کریں",
   "bump.noSound": "یہ براؤزر آواز کے ذریعے شیئر نہیں کر سکتا",
   "bump.micOff": "بمپ کرنے کے لیے Parley کو مائیکروفون کی اجازت دیں",
+  "bump.motionOff": "Parley کو ٹکر محسوس کرنے کے لیے موشن کی اجازت دیں",
   "bump.save": "رابطہ محفوظ کریں",
   "bump.notNow": "ابھی نہیں",
   "bump.saved": "آپ کے رابطوں میں محفوظ ہو گیا",

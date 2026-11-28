@@ -317,6 +317,7 @@ export const it: Translation<typeof en> = {
   "bump.again": "Riprova",
   "bump.noSound": "Questo browser non può condividere tramite suono",
   "bump.micOff": "Consenta a Parley l’uso del microfono per l’avvicinamento",
+  "bump.motionOff": "Consenti il movimento perché Parley senta il tocco",
   "bump.save": "Salva contatto",
   "bump.notNow": "Non ora",
   "bump.saved": "Salvato nei contatti",

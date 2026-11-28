@@ -315,6 +315,7 @@ export const ha: Translation<typeof en> = {
   "bump.again": "Sake gwadawa",
   "bump.noSound": "Wannan burauzan ba zai iya raba ta sauti ba",
   "bump.micOff": "Ba da izinin makirifo don Parley ya taɓa waya",
+  "bump.motionOff": "Ba da izinin motsi don Parley ya ji karo",
   "bump.save": "Ajiye abokin hulɗa",
   "bump.notNow": "Ba yanzu ba",
   "bump.saved": "An ajiye a abokan hulɗarku",

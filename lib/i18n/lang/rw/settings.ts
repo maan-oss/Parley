@@ -315,6 +315,7 @@ export const rw: Translation<typeof en> = {
   "bump.again": "Ongera ugerageze",
   "bump.noSound": "Iyi browser ntishobora gusangiza hakoreshejwe amajwi",
   "bump.micOff": "Emerera mikoro kugira ngo Parley ikubite",
+  "bump.motionOff": "Emerera kugenda kugira ngo Parley yumve guhura",
   "bump.save": "Bika umuntu",
   "bump.notNow": "Ntabwo ubu",
   "bump.saved": "Byabitswe mu bo muvugana",

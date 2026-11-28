@@ -16,7 +16,7 @@ import { liveFn } from "./live";
 import { failure, type Failure } from "../i18n/errors";
 import { userFor } from "./accounts";
 import { emit } from "./bus";
-import { isBlocked, makeContact } from "./engine";
+import { ensureDirectChat, isBlocked, makeContact } from "./engine";
 import type { Id } from "../types";
 import type { BumpEvent } from "../protocol";
 
@@ -25,12 +25,16 @@ export const CHANNELS = 12;
 export const LISTEN_MS = 60_000;
 // A report older than this no longer counts toward a match.
 const REPORT_MS = 2_500;
+// Two phones touched together each feel the knock at the same moment (bump-motion.ts) and say so straight away; the two
+// arrive within this much of each other, whatever the networks.
+const KNOCK_MS = 900;
 
 interface Listener {
   channel: number;
   until: number;
   heard: number[];
   heardAt: number;
+  knockedAt: number;
 }
 interface Match {
   a: Id;
@@ -83,7 +87,7 @@ function listen$impl(userId: Id): number {
   prune(now);
   unlist(userId);
   const channel = pickChannel();
-  listeners.set(userId, { channel, until: now + LISTEN_MS, heard: [], heardAt: 0 });
+  listeners.set(userId, { channel, until: now + LISTEN_MS, heard: [], heardAt: 0, knockedAt: 0 });
   seat(userId, channel);
   return channel;
 }
@@ -129,6 +133,22 @@ async function report$impl(userId: Id, heard: readonly number[]): Promise<void> 
   }
 }
 
+// A phone felt a knock: touched against another (bump-motion.ts). It pairs with the one other listening phone that felt one at the
+// same moment. A knock alone, or three phones knocking at once, pairs nobody, and the phones just try again.
+async function knock$impl(userId: Id): Promise<void> {
+  const now = Date.now();
+  prune(now);
+  const me = listeners.get(userId);
+  if (!me) return;
+  me.knockedAt = now;
+  const near = [...listeners].filter(([id, l]) => id !== userId && l.knockedAt > 0 && Math.abs(now - l.knockedAt) <= KNOCK_MS);
+  if (near.length !== 1) return;
+  const [otherId, other] = near[0];
+  if ((await isBlocked(userId, otherId)) || (await isBlocked(otherId, userId))) return;
+  if (listeners.get(userId) !== me || listeners.get(otherId) !== other) return;
+  await pair(userId, otherId, now);
+}
+
 async function pair(a: Id, b: Id, now: number): Promise<void> {
   unlist(a);
   unlist(b);
@@ -150,7 +170,13 @@ async function acceptMatch$impl(userId: Id, matchId: string): Promise<{ ok: true
   prune(now);
   const m = matches.get(matchId);
   if (!m || (m.a !== userId && m.b !== userId)) return failure("bump.gone");
-  return makeContact(userId, m.a === userId ? m.b : m.a);
+  const other = m.a === userId ? m.b : m.a;
+  const res = await makeContact(userId, other);
+  if (!res.ok) return res;
+  // Saved, they are in the chat list straight away, a chat with nothing in it yet, for both: they met on purpose, so it is no
+  // message request for the other.
+  await ensureDirectChat(userId, other, true);
+  return { ok: true };
 }
 
 // Reached from the other machines through the live node (lib/server/live.ts). Each runs where its state is.
@@ -158,4 +184,5 @@ export const listen = liveFn("bump.listen", listen$impl);
 export const rechannel = liveFn("bump.rechannel", rechannel$impl);
 export const stopListening = liveFn("bump.stopListening", stopListening$impl);
 export const report = liveFn("bump.report", report$impl);
+export const knock = liveFn("bump.knock", knock$impl);
 export const acceptMatch = liveFn("bump.acceptMatch", acceptMatch$impl);

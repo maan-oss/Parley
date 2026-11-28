@@ -315,6 +315,7 @@ export const ja: Translation<typeof en> = {
   "bump.again": "もう一度試す",
   "bump.noSound": "このブラウザーでは、音で共有できません",
   "bump.micOff": "近づけて共有するには、Parley にマイクの使用を許可してください",
+  "bump.motionOff": "Parleyが触れ合いを感じ取れるよう、モーションを許可してください",
   "bump.save": "連絡先を保存",
   "bump.notNow": "今はしない",
   "bump.saved": "連絡先に保存しました",

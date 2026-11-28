@@ -315,6 +315,7 @@ export const et: Translation<typeof en> = {
   "bump.again": "Proovi uuesti",
   "bump.noSound": "See brauser ei saa heli kaudu jagada",
   "bump.micOff": "Lubage Parleyl puudutamiseks mikrofon",
+  "bump.motionOff": "Luba liikumine, et Parley tunneks puudet",
   "bump.save": "Salvesta kontakt",
   "bump.notNow": "Mitte praegu",
   "bump.saved": "Salvestati teie kontaktidesse",

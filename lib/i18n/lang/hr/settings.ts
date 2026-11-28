@@ -331,6 +331,7 @@ export const hr: Translation<typeof en> = {
   "bump.again": "Pokušaj ponovo",
   "bump.noSound": "Ovaj preglednik ne može dijeliti zvukom",
   "bump.micOff": "Dopustite pristup mikrofonu za Parley da biste koristili dodir telefona",
+  "bump.motionOff": "Dopustite pokret kako bi Parley osjetio dodir",
   "bump.save": "Spremi kontakt",
   "bump.notNow": "Ne sada",
   "bump.saved": "Spremljeno među kontakte",

@@ -315,6 +315,7 @@ export const de: Translation<typeof en> = {
   "bump.again": "Erneut versuchen",
   "bump.noSound": "Dieser Browser kann nicht über Ton teilen",
   "bump.micOff": "Erlauben Sie Parley den Zugriff auf das Mikrofon, um aneinanderzustoßen",
+  "bump.motionOff": "Erlaube Bewegung, damit Parley das Antippen spürt",
   "bump.save": "Kontakt speichern",
   "bump.notNow": "Nicht jetzt",
   "bump.saved": "In Ihren Kontakten gespeichert",

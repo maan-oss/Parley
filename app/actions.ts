@@ -29,7 +29,7 @@ import {
   profileFor as profileForAccount,
 } from "@/lib/server/accounts";
 import { forgetDoc, readDoc, writeDoc } from "@/lib/server/docs";
-import { CHANNELS, acceptMatch, listen as listenFor, rechannel as rechannelFor, report as reportFrom, stopListening } from "@/lib/server/bump";
+import { CHANNELS, acceptMatch, knock as knockFrom, listen as listenFor, rechannel as rechannelFor, report as reportFrom, stopListening } from "@/lib/server/bump";
 import { finishChunked, removeMedia, startChunked } from "@/lib/server/uploads";
 import { accountLanguage, rememberLanguage } from "@/lib/server/language";
 import { checkBot, turnstileSiteKey } from "@/lib/server/turnstile";
@@ -1266,6 +1266,13 @@ export async function bumpReport(heard: number[]): Promise<void> {
   const userId = await requireUser();
   if (!userId || !Array.isArray(heard) || heard.length > CHANNELS) return;
   await reportFrom(userId, heard);
+}
+
+// This phone felt a knock: touched against another listening phone (components/parley/bump-motion.ts).
+export async function bumpKnock(): Promise<void> {
+  const userId = await requireUser();
+  if (!userId) return;
+  await knockFrom(userId);
 }
 
 // Moves this phone to another channel. Asked for when it has heard nothing: two phones on one channel can't hear each other.

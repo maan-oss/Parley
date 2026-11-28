@@ -335,6 +335,7 @@ export const be: Translation<typeof en> = {
   "bump.again": "Паспрабаваць яшчэ раз",
   "bump.noSound": "Гэты браўзер не можа дзяліцца гукам",
   "bump.micOff": "Дазвольце Parley доступ да мікрафона, каб стукаць",
+  "bump.motionOff": "Дазвольце рух, каб Parley адчуў дотык",
   "bump.save": "Захаваць кантакт",
   "bump.notNow": "Не зараз",
   "bump.saved": "Захавана ў кантактах",

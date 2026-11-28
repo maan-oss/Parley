@@ -318,6 +318,7 @@ export const ptPT: Translation<typeof en> = {
   "bump.again": "Tentar novamente",
   "bump.noSound": "Este navegador não consegue partilhar por som",
   "bump.micOff": "Permita o microfone para o Parley poder usar o encostar",
+  "bump.motionOff": "Permita o movimento para o Parley sentir o toque",
   "bump.save": "Guardar contacto",
   "bump.notNow": "Agora não",
   "bump.saved": "Guardado nos seus contactos",

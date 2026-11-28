@@ -716,7 +716,9 @@ const LENS = springCss(0.32, 0.12);
 // bar itself, magnifying the tab under it, and it stretches as it is pulled along. Let go, it shrinks back into the bar on a
 // spring with a little bounce and is the plain pill behind the open tab again.
 const LENS_SWELL = springCss(0.3, 0.26);
-const LENS_SETTLE = springCss(0.46, 0.32);
+// Let go, everything about it lands on this one spring together: the shrink, the stretch easing off, the slide to its tab
+// and what is seen through it, so it reads as one drop settling into place rather than parts arriving one after another.
+const LENS_SETTLE = springCss(0.46, 0.16);
 const SWOLLEN = "1.2 1.36";
 // What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
 // this much.
@@ -990,13 +992,16 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const t = getComputedStyle(el).transform;
     return t && t !== "none" ? new DOMMatrixReadOnly(t).m41 : 0;
   };
-  const glideLens = (to: number) => {
+  const glideLens = (to: number, spring: { duration: number; easing: string } = LENS) => {
+    // Already on its way there (a second tap on the same tab while it glides): it carries on as it is, rather than starting
+    // the glide over from where it has got to, which made it crawl the rest of the way.
+    if (Math.abs(lens.get() - to) < 0.5 && lensRun.current?.some((a) => a.playState === "running")) return;
     const el = lensEl.current;
     const from = lensNow();
     stopLens();
     lens.set(to);
     if (!el || Math.abs(from - to) < 0.5) return;
-    const timing = { duration: LENS.duration, easing: LENS.easing };
+    const timing = { duration: spring.duration, easing: spring.easing };
     const along = [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }];
     lensRun.current = [el.animate(along, timing)];
     if (inkEl.current) lensRun.current.push(inkEl.current.animate(along, timing));
@@ -1046,7 +1051,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const glass = glassEl.current;
     if (glass) {
       const from = getComputedStyle(glass).opacity;
-      swellRun.current.push(glass.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { duration: 260, delay: 90, easing: "ease-in", fill: "forwards" }));
+      // Going, the glass clears over the second half of the drop, so the pill under it is what lands.
+      swellRun.current.push(glass.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { duration: 280, delay: 140, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }));
     }
   };
   // Pulled along, the glass stretches in the way it is going, more the faster it goes and when pulled past either end, and
@@ -1162,7 +1168,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
     const to = sign.current * at * cell;
     if (still) lens.set(to);
-    else glideLens(to);
+    else glideLens(to, LENS_SETTLE);
     if (!cancelled && at !== index) router.push(tabs[at].href);
   };
 

@@ -315,6 +315,7 @@ export const pa: Translation<typeof en> = {
   "bump.again": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
   "bump.noSound": "ਇਹ ਬ੍ਰਾਊਜ਼ਰ ਆਵਾਜ਼ ਰਾਹੀਂ ਸਾਂਝਾ ਨਹੀਂ ਕਰ ਸਕਦਾ",
   "bump.micOff": "ਬੰਪ ਲਈ Parley ਨੂੰ ਮਾਈਕ੍ਰੋਫ਼ੋਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
+  "bump.motionOff": "Parley ਨੂੰ ਟੱਕਰ ਮਹਿਸੂਸ ਕਰਨ ਲਈ ਮੋਸ਼ਨ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ",
   "bump.save": "ਸੰਪਰਕ ਸੇਵ ਕਰੋ",
   "bump.notNow": "ਹੁਣ ਨਹੀਂ",
   "bump.saved": "ਤੁਹਾਡੇ ਸੰਪਰਕਾਂ ਵਿੱਚ ਸੇਵ ਹੋ ਗਿਆ",

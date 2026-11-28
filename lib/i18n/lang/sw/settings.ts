@@ -315,6 +315,7 @@ export const sw: Translation<typeof en> = {
   "bump.again": "Jaribu tena",
   "bump.noSound": "Kivinjari hiki hakiwezi kushiriki kwa sauti",
   "bump.micOff": "Ruhusu maikrofoni ili Parley igusanishe",
+  "bump.motionOff": "Ruhusu mwendo ili Parley ihisi mguso",
   "bump.save": "Hifadhi anwani",
   "bump.notNow": "Sio sasa",
   "bump.saved": "Imehifadhiwa kwenye anwani zako",

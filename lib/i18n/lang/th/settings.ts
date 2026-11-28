@@ -315,6 +315,7 @@ export const th: Translation<typeof en> = {
   "bump.again": "ลองอีกครั้ง",
   "bump.noSound": "เบราว์เซอร์นี้แชร์ด้วยเสียงไม่ได้",
   "bump.micOff": "อนุญาตให้ Parley ใช้ไมโครโฟนเพื่อการแตะ",
+  "bump.motionOff": "อนุญาตการเคลื่อนไหวเพื่อให้ Parley รับรู้การชน",
   "bump.save": "บันทึกผู้ติดต่อ",
   "bump.notNow": "ไว้ทีหลัง",
   "bump.saved": "บันทึกลงผู้ติดต่อแล้ว",

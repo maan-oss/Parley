@@ -315,6 +315,7 @@ export const az: Translation<typeof en> = {
   "bump.again": "Yenidən cəhd et",
   "bump.noSound": "Bu brauzer səs ilə paylaşa bilmir",
   "bump.micOff": "Parley-nin toqquşdurması üçün mikrofona icazə verin",
+  "bump.motionOff": "Parley toqquşmanı hiss etsin deyə hərəkətə icazə verin",
   "bump.save": "Kontaktı yadda saxla",
   "bump.notNow": "Hal-hazırda yox",
   "bump.saved": "Kontaktlarınıza yadda saxlandı",

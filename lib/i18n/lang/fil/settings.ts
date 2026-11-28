@@ -315,6 +315,7 @@ export const fil: Translation<typeof en> = {
   "bump.again": "Subukan ulit",
   "bump.noSound": "Hindi kayang magbahagi sa pamamagitan ng tunog ang browser na ito",
   "bump.micOff": "Payagan ang mikropono para makapag-bump ang Parley",
+  "bump.motionOff": "Payagan ang galaw para maramdaman ng Parley ang bump",
   "bump.save": "I-save ang contact",
   "bump.notNow": "Hindi muna",
   "bump.saved": "Na-save sa iyong mga contact",

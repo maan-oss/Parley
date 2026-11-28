@@ -315,6 +315,7 @@ export const kk: Translation<typeof en> = {
   "bump.again": "Қайта көру",
   "bump.noSound": "Бұл браузер дыбыс арқылы бөлісе алмайды",
   "bump.micOff": "Parley соғу үшін микрофонға рұқсат беріңіз",
+  "bump.motionOff": "Parley түйісуді сезуі үшін қозғалысқа рұқсат беріңіз",
   "bump.save": "Контактіні сақтау",
   "bump.notNow": "Қазір емес",
   "bump.saved": "Контактілеріңізге сақталды",

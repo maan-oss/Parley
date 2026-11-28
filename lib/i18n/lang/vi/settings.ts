@@ -315,6 +315,7 @@ export const vi: Translation<typeof en> = {
   "bump.again": "Thử lại",
   "bump.noSound": "Trình duyệt này không thể chia sẻ bằng âm thanh",
   "bump.micOff": "Hãy cho phép micro để Parley thực hiện chạm điện thoại",
+  "bump.motionOff": "Cho phép chuyển động để Parley cảm nhận được cú chạm",
   "bump.save": "Lưu liên hệ",
   "bump.notNow": "Để sau",
   "bump.saved": "Đã lưu vào danh bạ của bạn",

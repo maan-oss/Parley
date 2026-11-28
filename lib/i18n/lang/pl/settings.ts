@@ -335,6 +335,7 @@ export const pl: Translation<typeof en> = {
   "bump.again": "Spróbuj ponownie",
   "bump.noSound": "Ta przeglądarka nie może udostępniać dźwiękiem",
   "bump.micOff": "Zezwól Parley na dostęp do mikrofonu, aby mogło działać stukanie",
+  "bump.motionOff": "Zezwól na ruch, aby Parley wyczuł stuknięcie",
   "bump.save": "Zapisz kontakt",
   "bump.notNow": "Nie teraz",
   "bump.saved": "Zapisano w kontaktach",

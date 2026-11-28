@@ -328,6 +328,7 @@ export const cs: Translation<typeof en> = {
   "bump.again": "Zkusit znovu",
   "bump.noSound": "Tento prohlížeč neumí sdílet zvukem",
   "bump.micOff": "Povolte mikrofon, aby Parley mohl využít klepnutí",
+  "bump.motionOff": "Povolte pohyb, aby Parley ucítil ťuknutí",
   "bump.save": "Uložit kontakt",
   "bump.notNow": "Teď ne",
   "bump.saved": "Uloženo do kontaktů",

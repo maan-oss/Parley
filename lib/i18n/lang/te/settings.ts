@@ -315,6 +315,7 @@ export const te: Translation<typeof en> = {
   "bump.again": "మళ్ళీ ప్రయత్నించండి",
   "bump.noSound": "ఈ బ్రౌజర్ శబ్దం ద్వారా షేర్ చేయలేదు",
   "bump.micOff": "బంప్ చేయడానికి Parleyకి మైక్రోఫోన్ అనుమతించండి",
+  "bump.motionOff": "Parley తాకిడిని గుర్తించేలా మోషన్‌ను అనుమతించండి",
   "bump.save": "కాంటాక్ట్ సేవ్ చేయండి",
   "bump.notNow": "ఇప్పుడు వద్దు",
   "bump.saved": "మీ కాంటాక్ట్‌లకు సేవ్ అయింది",

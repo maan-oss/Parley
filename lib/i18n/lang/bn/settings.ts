@@ -315,6 +315,7 @@ export const bn: Translation<typeof en> = {
   "bump.again": "আবার চেষ্টা করুন",
   "bump.noSound": "এই ব্রাউজার শব্দের মাধ্যমে শেয়ার করতে পারে না",
   "bump.micOff": "বাম্প করতে Parley-র জন্য মাইক্রোফোনের অনুমতি দিন",
+  "bump.motionOff": "Parley যেন ছোঁয়া টের পায়, তাই মোশন চালু করুন",
   "bump.save": "কন্টাক্ট সেভ করুন",
   "bump.notNow": "এখন না",
   "bump.saved": "কন্টাক্টে সেভ করা হয়েছে",

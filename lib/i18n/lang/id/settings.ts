@@ -315,6 +315,7 @@ export const id: Translation<typeof en> = {
   "bump.again": "Coba lagi",
   "bump.noSound": "Browser ini tidak bisa berbagi lewat suara",
   "bump.micOff": "Izinkan mikrofon untuk Parley agar bisa bump",
+  "bump.motionOff": "Izinkan gerakan agar Parley bisa merasakan benturan",
   "bump.save": "Simpan kontak",
   "bump.notNow": "Nanti saja",
   "bump.saved": "Disimpan ke kontak Anda",

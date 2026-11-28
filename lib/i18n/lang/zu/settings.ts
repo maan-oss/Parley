@@ -315,6 +315,7 @@ export const zu: Translation<typeof en> = {
   "bump.again": "Zama futhi",
   "bump.noSound": "Lesi siphequluli asikwazi ukwabelana ngomsindo",
   "bump.micOff": "Vumela imakrofoni ukuze i-Parley ishaye",
+  "bump.motionOff": "Vumela ukunyakaza ukuze i-Parley izwe ukushayisana",
   "bump.save": "Gcina oxhumana naye",
   "bump.notNow": "Hhayi manje",
   "bump.saved": "Kugcinwe kuoxhumana nabo",

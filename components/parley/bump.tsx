@@ -1,7 +1,8 @@
 "use client";
 
-// Bump to share: hold two phones close with Parley open on both, and each gets the other's contact card. The phones
-// trade a quiet tone (bump-sound.ts), the server pairs them (lib/server/bump.ts), and this sheet shows each step.
+// Bump to share: touch two phones together with Parley open on both, and each gets the other's contact card. Each phone feels
+// the knock (bump-motion.ts), silently, the server pairs them (lib/server/bump.ts), and this sheet shows each step. Saving
+// the card puts them in the chat list too.
 //
 // The motion follows iPhone's NameDrop. The two cards come in on springs from either edge and meet with a quick give,
 // a tap of haptic and a ripple at the seam. Then the other person's card glides down under its banner while the name
@@ -112,7 +113,7 @@ export function BumpSheet() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18 }}
               >
-                {p.kind === "listening" && <Listening me={state.me} />}
+                {p.kind === "listening" && <Listening me={state.me} knocks={p.knocks} />}
                 {p.kind === "matched" && <Match me={state.me} them={p.person} onSave={() => void saveMatch()} onLater={notNow} />}
                 {p.kind === "saved" && <Saved person={p.person} />}
                 {p.kind === "timeout" && <Stopped line={t("settings.bump.timeout")} action={<Button onClick={() => void startBump()}>{t("settings.bump.again")}</Button>} />}
@@ -136,20 +137,22 @@ export function BumpSheet() {
   );
 }
 
-function errorKey(reason: "noSound" | "micOff"): Key {
+function errorKey(reason: "noSound" | "micOff" | "motionOff"): Key {
   if (reason === "noSound") return "settings.bump.noSound";
+  if (reason === "motionOff") return "settings.bump.motionOff";
   return "settings.bump.micOff";
 }
 
-// Text that comes up out of a soft blur, the way a name settles in. It is simply there under reduced motion.
+// Text that rises softly into place, the way a name settles in. Only its place and its opacity move (no blur, which a phone
+// has to paint again every frame), so it stays smooth while the cards move. It is simply there under reduced motion.
 function Rise({ delay = 0, className, children }: { delay?: number; className?: string; children: ReactNode }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, transform: "translateY(14px)", filter: "blur(10px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)", transitionEnd: { transform: "none" } }}
-      transition={{ duration: 0.6, ease: EASE, delay }}
+      initial={reduce ? false : { opacity: 0, transform: "translateY(12px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+      transition={{ duration: 0.55, ease: EASE, delay }}
     >
       {children}
     </motion.div>
@@ -175,10 +178,19 @@ function Rings({ reduce }: { reduce: boolean | null }) {
   );
 }
 
-// Waiting: the rings drift out from the photo in the middle, one line, and Cancel.
-function Listening({ me }: { me: User }) {
+// Waiting: the rings drift out from the photo in the middle, one line, and Cancel. Each knock the phone feels is answered at
+// once: the photo gives under it and springs back, and a ring goes out from it, so a bump that found no other phone yet is
+// still seen to have been felt.
+function Listening({ me, knocks }: { me: User; knocks: number }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
+  const photo = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!knocks || reduce) return;
+    photo.current?.animate([{ transform: "scale(1)" }, { transform: "scale(0.9)", offset: 0.22 }, { transform: "scale(1)" }], { duration: 520, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    ring.current?.animate([{ transform: "scale(1)", opacity: 0.8 }, { transform: "scale(2.4)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }, [knocks, reduce]);
   return (
     <div className="relative flex min-h-0 flex-1 flex-col items-center justify-between overflow-hidden px-6 py-12 text-center [container-type:size]">
       <Rings reduce={reduce} />
@@ -186,13 +198,16 @@ function Listening({ me }: { me: User }) {
         <h2 className="max-w-[18ch] text-[28px] leading-[1.15] font-bold tracking-[-0.02em]">{t("settings.bump.listenTitle")}</h2>
       </Rise>
       <motion.div className="relative z-10" initial={reduce ? false : { opacity: 0, transform: "scale(0.86)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={glide}>
-        <motion.div
-          className="rounded-full ring-[6px] ring-background"
-          animate={reduce ? undefined : { transform: ["scale(1)", "scale(1.035)", "scale(1)"] }}
-          transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={112} />
-        </motion.div>
+        <span ref={ring} aria-hidden className="pointer-events-none absolute inset-0 rounded-full border-2 border-foreground/40 opacity-0" />
+        <div ref={photo}>
+          <motion.div
+            className="rounded-full ring-[6px] ring-background"
+            animate={reduce ? undefined : { transform: ["scale(1)", "scale(1.035)", "scale(1)"] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Avatar name={me.name} hue={me.hue} photo={me.photo} size={112} />
+          </motion.div>
+        </div>
       </motion.div>
       <Button variant="glass" className="relative z-10 w-full max-w-[280px]" onClick={cancelBump}>
         {t("common.cancel")}
@@ -260,22 +275,25 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
   const revealed = beat === "reveal";
 
   // Mine comes in from the left, stops at the seam, gives, then dissolves into the other card.
+  // Each card's whole move is one transform, so the browser runs it on the compositor: smooth even while the poster below
+  // is being drawn.
+  const at = (x: number, y: number, scale: number) => `translate(${x}px, ${y}px) scale(${scale})`;
   const mine =
     beat === "meet"
-      ? { x: -half, scale: 1, opacity: 1 }
+      ? { transform: at(-half, 0, 1), opacity: 1 }
       : beat === "impact"
-        ? { x: -half, scale: 0.92, opacity: 1 }
-        : { x: 0, scale: 0.7, opacity: 0 };
+        ? { transform: at(-half, 0, 0.92), opacity: 1 }
+        : { transform: at(0, 0, 0.7), opacity: 0 };
   const mineMove = beat === "meet" ? fly : beat === "impact" ? give : merge;
   // The other person's card comes in from the right and stays: it is the one that gets saved and then glides down.
   const theirs =
     beat === "meet"
-      ? { x: half, y: 0, scale: 1, opacity: 1 }
+      ? { transform: at(half, 0, 1), opacity: 1 }
       : beat === "impact"
-        ? { x: half, y: 0, scale: 0.92, opacity: 1 }
+        ? { transform: at(half, 0, 0.92), opacity: 1 }
         : beat === "merge"
-          ? { x: 0, y: 0, scale: 1, opacity: 1 }
-          : { x: 0, y: drop, scale: POSTER_SCALE, opacity: 1 };
+          ? { transform: at(0, 0, 1), opacity: 1 }
+          : { transform: at(0, drop, POSTER_SCALE), opacity: 1 };
   const theirsMove = beat === "meet" ? fly : beat === "impact" ? give : beat === "merge" ? merge : glide;
 
   return (
@@ -314,7 +332,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
         aria-hidden
         className="absolute top-1/2 left-1/2 rounded-full ring-[6px] ring-background"
         style={{ marginLeft: -half, marginTop: -half }}
-        initial={reduce ? false : { x: -start, scale: 0.8, opacity: 0 }}
+        initial={reduce ? false : { transform: at(-start, 0, 0.8), opacity: 0 }}
         animate={mine}
         transition={mineMove}
       >
@@ -324,7 +342,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
         aria-hidden
         className="absolute top-1/2 left-1/2 rounded-full ring-[5px] ring-white/80 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)]"
         style={{ marginLeft: -half, marginTop: -half }}
-        initial={reduce ? false : { x: start, scale: 0.8, opacity: 0 }}
+        initial={reduce ? false : { transform: at(start, 0, 0.8), opacity: 0 }}
         animate={theirs}
         transition={theirsMove}
       >

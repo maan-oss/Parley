@@ -321,6 +321,7 @@ export const lv: Translation<typeof en> = {
   "bump.again": "Mēģināt vēlreiz",
   "bump.noSound": "Šī pārlūkprogramma nevar kopīgot ar skaņas palīdzību",
   "bump.micOff": "Atļaujiet Parley piekļuvi mikrofonam, lai varētu piesist",
+  "bump.motionOff": "Atļaujiet kustību, lai Parley sajustu pieskārienu",
   "bump.save": "Saglabāt kontaktu",
   "bump.notNow": "Ne tagad",
   "bump.saved": "Saglabāts jūsu kontaktos",

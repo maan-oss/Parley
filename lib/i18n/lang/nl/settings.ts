@@ -315,6 +315,7 @@ export const nl: Translation<typeof en> = {
   "bump.again": "Opnieuw proberen",
   "bump.noSound": "Deze browser kan niet via geluid delen",
   "bump.micOff": "Sta Parley toe de microfoon te gebruiken om te bumpen",
+  "bump.motionOff": "Sta beweging toe zodat Parley de tik voelt",
   "bump.save": "Contact opslaan",
   "bump.notNow": "Niet nu",
   "bump.saved": "Opgeslagen in uw contacten",

@@ -50,6 +50,11 @@ function seam(): SoundSeam | undefined {
   return typeof window === "undefined" ? undefined : (window as unknown as { __parleyBump?: SoundSeam }).__parleyBump;
 }
 
+// Whether a test has put its relay in place of the sound (the bump then goes by sound, as the test expects).
+export function soundRelayed(): boolean {
+  return !!seam();
+}
+
 // Whether this browser can share by sound: it needs an audio context and a microphone.
 export function soundSupported(): boolean {
   if (typeof window === "undefined" || typeof navigator === "undefined") return false;

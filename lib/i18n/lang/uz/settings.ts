@@ -315,6 +315,7 @@ export const uz: Translation<typeof en> = {
   "bump.again": "Qayta urinib ko‘ring",
   "bump.noSound": "Bu brauzer ovoz orqali ulasha olmaydi",
   "bump.micOff": "Parley urishi uchun mikrofonga ruxsat bering",
+  "bump.motionOff": "Parley teginishni sezishi uchun harakatga ruxsat bering",
   "bump.save": "Kontaktni saqlash",
   "bump.notNow": "Hozir emas",
   "bump.saved": "Kontaktlaringizga saqlandi",

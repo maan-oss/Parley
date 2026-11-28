@@ -325,6 +325,7 @@ export const ro: Translation<typeof en> = {
   "bump.again": "Încercați din nou",
   "bump.noSound": "Acest browser nu poate partaja prin sunet",
   "bump.micOff": "Permiteți accesul la microfon ca Parley să funcționeze la atingere",
+  "bump.motionOff": "Permite mișcarea ca Parley să simtă atingerea",
   "bump.save": "Salvați contactul",
   "bump.notNow": "Nu acum",
   "bump.saved": "Salvat în contactele dumneavoastră",

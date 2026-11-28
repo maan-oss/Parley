@@ -315,6 +315,7 @@ export const mk: Translation<typeof en> = {
   "bump.again": "Обиди се повторно",
   "bump.noSound": "Овој прелистувач не може да споделува со звук",
   "bump.micOff": "Дозволете го микрофонот за Parley за да работи ударањето",
+  "bump.motionOff": "Дозволете движење за Parley да го почувствува допирот",
   "bump.save": "Зачувај контакт",
   "bump.notNow": "Не сега",
   "bump.saved": "Зачувано во вашите контакти",

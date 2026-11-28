@@ -315,6 +315,7 @@ export const ps: Translation<typeof en> = {
   "bump.again": "بیا هڅه وکړئ",
   "bump.noSound": "دا براوزر د غږ په مرسته شریکولی نشي",
   "bump.micOff": "د Parley لپاره مایکروفون ته اجازه ورکړئ ترڅو ټکر وکړي",
+  "bump.motionOff": "حرکت ته اجازه ورکړئ چې Parley ټکر احساس کړي",
   "bump.save": "اړیکه خوندي کړئ",
   "bump.notNow": "اوس نه",
   "bump.saved": "ستاسو اړیکو ته خوندي شو",

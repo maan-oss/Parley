@@ -315,6 +315,7 @@ export const af: Translation<typeof en> = {
   "bump.again": "Probeer weer",
   "bump.noSound": "Hierdie blaaier kan nie deur klank deel nie",
   "bump.micOff": "Laat die mikrofoon vir Parley toe om te stamp",
+  "bump.motionOff": "Laat beweging toe sodat Parley die stamp kan voel",
   "bump.save": "Stoor kontak",
   "bump.notNow": "Nie nou nie",
   "bump.saved": "Gestoor na u kontakte",

@@ -315,6 +315,7 @@ export const zhTW: Translation<typeof en> = {
   "bump.again": "再試一次",
   "bump.noSound": "此瀏覽器無法以聲音分享",
   "bump.micOff": "請允許 Parley 使用麥克風以進行碰觸",
+  "bump.motionOff": "允許動作權限，讓 Parley 感應到碰觸",
   "bump.save": "儲存聯絡人",
   "bump.notNow": "暫不",
   "bump.saved": "已儲存到你的聯絡人",

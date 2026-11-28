@@ -315,6 +315,7 @@ export const tr: Translation<typeof en> = {
   "bump.again": "Yeniden dene",
   "bump.noSound": "Bu tarayıcı ses yoluyla paylaşamıyor",
   "bump.micOff": "Parley’in çarpıştırabilmesi için mikrofona izin verin",
+  "bump.motionOff": "Parley'nin dokunuşu hissetmesi için harekete izin verin",
   "bump.save": "Kişiyi kaydet",
   "bump.notNow": "Şimdi değil",
   "bump.saved": "Kişilerinize kaydedildi",

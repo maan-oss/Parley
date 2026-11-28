@@ -315,6 +315,7 @@ export const fa: Translation<typeof en> = {
   "bump.again": "تلاش دوباره",
   "bump.noSound": "این مرورگر نمی‌تواند با صدا به اشتراک بگذارد",
   "bump.micOff": "برای برخورد، دسترسی میکروفون را برای Parley مجاز کنید",
+  "bump.motionOff": "اجازهٔ حرکت را بدهید تا Parley برخورد را حس کند",
   "bump.save": "ذخیره مخاطب",
   "bump.notNow": "نه الان",
   "bump.saved": "در مخاطبین شما ذخیره شد",

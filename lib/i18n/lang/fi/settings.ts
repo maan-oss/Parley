@@ -315,6 +315,7 @@ export const fi: Translation<typeof en> = {
   "bump.again": "Yritä uudelleen",
   "bump.noSound": "Tämä selain ei voi jakaa äänen avulla",
   "bump.micOff": "Salli mikrofonin käyttö, jotta Parley voi käyttää törmäytystä",
+  "bump.motionOff": "Salli liike, jotta Parley tuntee kosketuksen",
   "bump.save": "Tallenna yhteystieto",
   "bump.notNow": "Ei nyt",
   "bump.saved": "Tallennettu yhteystietoihinne",

@@ -867,7 +867,7 @@ html[data-carry]::before {
   --read: #7ea2ff;
   --read-text: #10131a;
   --glass-strong: rgb(36 34 30 / 0.9);
-  --lens-glass: linear-gradient(180deg, rgb(78 75 70 / 0.99), rgb(62 59 55 / 0.99));
+  --lens-glass: linear-gradient(180deg, rgb(104 100 94 / 0.99), rgb(76 73 68 / 0.99));
   --swipe-pin: #5f5950;
   --swipe-mute: #48433c;
 }

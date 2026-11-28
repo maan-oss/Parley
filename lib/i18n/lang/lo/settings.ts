@@ -315,6 +315,7 @@ export const lo: Translation<typeof en> = {
   "bump.again": "ລອງອີກຄັ້ງ",
   "bump.noSound": "ໂປຣແກຣມທ່ອງເວັບນີ້ບໍ່ສາມາດແບ່ງປັນດ້ວຍສຽງໄດ້",
   "bump.micOff": "ອະນຸຍາດໄມໂຄຣໂຟນໃຫ້ Parley ເພື່ອແຕະ",
+  "bump.motionOff": "ອະນຸຍາດການເຄື່ອນໄຫວເພື່ອໃຫ້ Parley ຮູ້ສຶກເຖິງການແຕະ",
   "bump.save": "ບັນທຶກຜູ້ຕິດຕໍ່",
   "bump.notNow": "ບໍ່ແມ່ນດຽວນີ້",
   "bump.saved": "ບັນທຶກໃສ່ລາຍຊື່ຜູ້ຕິດຕໍ່ແລ້ວ",

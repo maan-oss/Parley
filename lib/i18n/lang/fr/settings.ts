@@ -318,6 +318,7 @@ export const fr: Translation<typeof en> = {
   "bump.again": "Réessayer",
   "bump.noSound": "Ce navigateur ne peut pas partager par le son",
   "bump.micOff": "Autorisez le micro pour Parley pour cogner",
+  "bump.motionOff": "Autorisez le mouvement pour que Parley sente le contact",
   "bump.save": "Enregistrer le contact",
   "bump.notNow": "Pas maintenant",
   "bump.saved": "Enregistré dans vos contacts",

@@ -315,6 +315,7 @@ export const mr: Translation<typeof en> = {
   "bump.again": "पुन्हा प्रयत्न करा",
   "bump.noSound": "हा ब्राउझर आवाजाद्वारे शेअर करू शकत नाही",
   "bump.micOff": "Parley ला बंप करण्यासाठी मायक्रोफोनला परवानगी द्या",
+  "bump.motionOff": "Parley ला स्पर्श जाणवण्यासाठी मोशनला परवानगी द्या",
   "bump.save": "संपर्क सेव्ह करा",
   "bump.notNow": "आत्ता नको",
   "bump.saved": "तुमच्या संपर्कांमध्ये सेव्ह झाले",

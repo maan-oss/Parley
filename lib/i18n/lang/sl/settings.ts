@@ -342,6 +342,7 @@ export const sl: Translation<typeof en> = {
   "bump.again": "Poskusite znova",
   "bump.noSound": "Ta brskalnik ne more deliti z zvokom",
   "bump.micOff": "Za trkanje dovolite Parleyju dostop do mikrofona",
+  "bump.motionOff": "Dovolite gibanje, da Parley začuti dotik",
   "bump.save": "Shraniti stik",
   "bump.notNow": "Ne zdaj",
   "bump.saved": "Shranjeno med stike",

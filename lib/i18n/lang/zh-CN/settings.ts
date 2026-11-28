@@ -315,6 +315,7 @@ export const zhCN: Translation<typeof en> = {
   "bump.again": "重试",
   "bump.noSound": "此浏览器无法通过声音分享",
   "bump.micOff": "请允许 Parley 使用麦克风以进行碰一碰",
+  "bump.motionOff": "允许运动权限，以便 Parley 感应到碰触",
   "bump.save": "保存联系人",
   "bump.notNow": "暂不",
   "bump.saved": "已保存到你的联系人",

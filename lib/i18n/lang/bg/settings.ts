@@ -315,6 +315,7 @@ export const bg: Translation<typeof en> = {
   "bump.again": "Опитайте отново",
   "bump.noSound": "Този браузър не може да споделя чрез звук",
   "bump.micOff": "Разрешете достъп до микрофона, за да може Parley да се допира",
+  "bump.motionOff": "Разрешете движението, за да усети Parley допира",
   "bump.save": "Запази контакта",
   "bump.notNow": "Не сега",
   "bump.saved": "Запазено в контактите ви",

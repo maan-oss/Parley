@@ -315,6 +315,7 @@ export const ko: Translation<typeof en> = {
   "bump.again": "다시 시도",
   "bump.noSound": "이 브라우저는 소리로 공유할 수 없어요",
   "bump.micOff": "부딪혀서 공유하려면 Parley에 마이크 사용을 허용하세요",
+  "bump.motionOff": "Parley가 부딪힘을 느낄 수 있도록 모션을 허용하세요",
   "bump.save": "연락처 저장",
   "bump.notNow": "나중에",
   "bump.saved": "연락처에 저장했어요",

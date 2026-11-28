@@ -315,6 +315,7 @@ export const da: Translation<typeof en> = {
   "bump.again": "Prøv igen",
   "bump.noSound": "Denne browser kan ikke dele via lyd",
   "bump.micOff": "Tillad mikrofonen, så Parley kan bruge bump",
+  "bump.motionOff": "Tillad bevægelse, så Parley kan mærke stødet",
   "bump.save": "Gem kontakt",
   "bump.notNow": "Ikke nu",
   "bump.saved": "Gemt i dine kontakter",
