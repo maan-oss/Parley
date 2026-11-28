@@ -136,11 +136,12 @@ export function useAppRouter(): ReturnType<typeof useRouter> {
   return useMemo(
     () => ({
       ...router,
+      // Every screen scrolls inside itself, so the router's own scrolling (which measures the page on each move) is left out.
       push: (href: string, options?: Parameters<typeof router.push>[1]) => {
-        if (!moveInChats(href)) router.push(href, options);
+        if (!moveInChats(href)) router.push(href, { scroll: false, ...options });
       },
       replace: (href: string, options?: Parameters<typeof router.replace>[1]) => {
-        if (!moveInChats(href, true)) router.replace(href, options);
+        if (!moveInChats(href, true)) router.replace(href, { scroll: false, ...options });
       },
     }),
     [router],

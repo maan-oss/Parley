@@ -56,7 +56,7 @@ function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIc
     </>
   );
   return href ? (
-    <Link href={href} className={ACTION_ROW}>
+    <Link scroll={false} href={href} className={ACTION_ROW}>
       {body}
     </Link>
   ) : (

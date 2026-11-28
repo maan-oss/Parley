@@ -79,6 +79,8 @@ import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
 import { storyRingOf } from "@/lib/status";
 import { StatusHalo } from "./status-strip";
 
+// How many of the newest messages glide into place when the chat under them changes (messages.tsx, `settles`).
+const SETTLING = 12;
 const FIVE_MIN = 5 * 60_000;
 // The space between the composer and the emoji panel above it (its mb-2, composer.tsx).
 const PANEL_GAP = 8;
@@ -1498,6 +1500,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           desktop={desktop}
                           flash={flashId === m.id}
                           fresh={m.createdAt > nowAtMount}
+                          // Only the last messages slide when the ones under them change size: measuring every bubble of a long
+                          // chat on each change (motion's layout) was most of the work of opening one on a phone.
+                          settles={visible.length - i <= SETTLING}
                           replyable={canReply}
                           onReply={() => {
                             if (canReply) replyWith(m);

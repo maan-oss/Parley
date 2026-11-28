@@ -175,6 +175,17 @@ function useMedia(query: string, guess = query) {
 
 // Wide enough for the chat list beside the open chat (and the settings list beside a section): the `split` variant in
 // globals.css, which is SPLIT_QUERY. Narrower windows show one of them at a time, as a phone does.
+// The address, as it last was inside `area`. A screen kept mounted (hidden) under the other tabs reads this rather than the
+// live address, so moving about elsewhere doesn't draw it again each time: on a phone those redraws, of screens nobody can
+// see, were felt as stutter on every move.
+export function useAreaPathname(area: RegExp): string {
+  const address = usePathname();
+  const [kept, setKept] = useState(address);
+  const here = area.test(address);
+  if (here && kept !== address) setKept(address);
+  return here ? address : kept;
+}
+
 export function useIsSplit() {
   return useMedia(SPLIT_QUERY);
 }
@@ -2356,7 +2367,7 @@ export function Row({
   );
   if (href) {
     return (
-      <Link href={href} replace={replace} data-replace={replace || undefined} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
+      <Link scroll={false} href={href} replace={replace} data-replace={replace || undefined} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
         {main}
         {side}
         {chevronEnd}

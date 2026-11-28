@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as motion from "motion/react-m";
 import { Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil, Palette } from "lucide-react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { addGroupMembers, discoverCommunities, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
 import { COMMUNITIES_KEY, askTab, peekTab } from "./tab-data";
 import { isEncryptedGroup, keyEnvelopeForPeople, newAnnouncementId, rememberGroupKey, sealCommunityEdit, sealNewCommunity } from "@/lib/e2e/group";
@@ -17,7 +17,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField, useAreaPathname } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage, paneEnter } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -171,7 +171,7 @@ function CreateCommunity({ open, onClose }: { open: boolean; onClose: () => void
 // list: the list stays on the page beneath, and a community just closed stays on top while it slides off. Both are drawn here
 // from the address; their pages only give them one.
 export function CommunitiesFrame({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useAreaPathname(/^\/communities(?:\/|$)/);
   const router = useRouter();
   const { dir } = useI18n();
   const id = /^\/communities\/([^/?#]+)/.exec(pathname)?.[1];
@@ -289,7 +289,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
             // beside it. The community opens in the pane beside the list.
             if (compact)
               return (
-                <Link
+                <Link scroll={false}
                   key={c.id}
                   href={`/communities/${c.id}`}
                   aria-current={selectedId === c.id ? "page" : undefined}
@@ -314,7 +314,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
               );
             return (
               <motion.div key={c.id} initial={firstShow ? { opacity: 0, transform: "translateY(10px)" } : false} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...spring, delay: stagger(i, 0.05) }}>
-                <Link
+                <Link scroll={false}
                   href={`/communities/${c.id}`}
                   onClick={(e) => {
                     const cover = e.currentTarget.querySelector<HTMLElement>("[data-community-cover]");

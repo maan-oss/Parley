@@ -73,8 +73,17 @@ const ImportGuide = dynamic(() => import("./imports").then((m) => m.ImportGuideP
 // page-pane.ts).
 const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBrowser), { ssr: false });
 
+// The addresses this frame draws (the chats, and the pages that open beside the list).
+const CHATS_AREA = /^\/(?:chats|new|starred|imports)(?:\/|$)/;
+
 export function ChatsFrame({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  // Kept as it last was while another tab is open: the frame stays mounted (hidden) under every other tab, and following every
+  // address there redrew the whole chat list on each move in Settings or Updates, which a phone felt as a stutter.
+  const address = usePathname();
+  const [kept, setKept] = useState(address);
+  const here = CHATS_AREA.test(address);
+  if (here && kept !== address) setKept(address);
+  const pathname = here ? address : kept;
   const selectedId = /^\/chats\/([^/]+)/.exec(pathname)?.[1];
   const open = !!selectedId;
   const split = useIsSplit();

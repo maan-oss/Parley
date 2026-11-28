@@ -549,7 +549,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {partner && <p suppressHydrationWarning className="-mt-0.5 text-[12.5px] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
         {partner?.business && <BusinessPill card={partner.business} />}
         {community && (
-          <Link href={`/communities/${community.id}`} className="glass mt-1.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]">
+          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-1.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]">
             <Users size={14} /> {t("info.partOf", { name: community.name })}
           </Link>
         )}
@@ -800,7 +800,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               />
             )}
             {(allCommon ? commonGroups : commonGroups.slice(0, 4)).map((g) => (
-              <Link
+              <Link scroll={false}
                 key={g.id}
                 href={`/chats/${g.id}`}
                 data-common-group={g.id}

@@ -5,9 +5,9 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { MorphPanel } from "./morph-panel";
 import { haptic } from "@/lib/haptics";
-import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
-import { usePathname, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
 import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, Languages, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
@@ -40,7 +40,7 @@ import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon } from "./ui";
+import { EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname } from "./ui";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
@@ -421,7 +421,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 600));
     const cancel = window.cancelIdleCallback ?? window.clearTimeout;
     let id = 0;
-    const wait = window.setTimeout(() => (id = idle(() => setEmojiBuilt(true), { timeout: 3000 })), emojiUsed ? 0 : 1500);
+    // As a transition, so React builds it in small slices between frames and drops them for anything the person does (a
+    // move back to the list, a tap): built in one go, it landed in the middle of those moves and stalled them on a phone.
+    const wait = window.setTimeout(() => (id = idle(() => startTransition(() => setEmojiBuilt(true)), { timeout: 4000 })), emojiUsed ? 300 : 2500);
     return () => {
       window.clearTimeout(wait);
       if (id) cancel(id);
@@ -626,7 +628,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // Opened from a call nobody answered ("Record voice message" or "Record video note"): the microphone or the camera starts
   // recording at once, locked, as WhatsApp does. The address loses its ?record= so a reload doesn't start another.
   const searchParams = useSearchParams();
-  const pathname = usePathname();
+  const pathname = useAreaPathname(/^\/(?:chats|channels|communities)(?:\/|$)/);
   const router = useAppRouter();
   const asked = broadcast ? null : searchParams.get("record");
   const autoRecord = asked === "voice" || asked === "video" ? asked : null;

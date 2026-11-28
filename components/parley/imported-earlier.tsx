@@ -45,7 +45,7 @@ export function ImportedEarlier({ userId }: { userId: string }) {
   return (
     <div className="mb-3 flex flex-col items-center gap-2 px-2">
       {mine.map((c) => (
-        <Link
+        <Link scroll={false}
           key={c.id}
           href={`/imports/${encodeURIComponent(c.id)}`}
           className="flex w-fit max-w-[min(380px,100%)] items-center gap-2 rounded-[16px] bg-surface px-3.5 py-2 text-[12.5px] leading-[17px] text-foreground/80 shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-[transform,background-color] duration-150 hover:bg-[color-mix(in_oklab,var(--foreground)_4%,var(--surface))] active:scale-[0.98]"

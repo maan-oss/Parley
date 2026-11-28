@@ -6,7 +6,7 @@ import type * as Qr from "./qr-code";
 import { useLatch, whenIdle } from "./lazy";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles,
   Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus,
@@ -51,7 +51,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus } from "./ui";
+import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -276,7 +276,7 @@ function SettingsHome({ selected }: { selected?: string }) {
 // Settings on a computer: the list stays on the start side and the open section fills the rest, as in
 // WhatsApp's desktop app. On a phone one shows at a time, and the section slides in over the list.
 export function SettingsFrame({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useAreaPathname(/^\/settings(?:\/|$)/);
   const router = useRouter();
   const { dir } = useI18n();
   useEffect(() => whenIdle(preloadSettingsParts), []);
@@ -354,7 +354,7 @@ export function SettingsPicker() {
       art="settings"
       title={t("settings.title")}
       action={
-        <Link href="/settings/account" className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4 transition-colors hover:bg-foreground/[0.04]">
+        <Link scroll={false} href="/settings/account" className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4 transition-colors hover:bg-foreground/[0.04]">
           <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={30} />
           <span className="text-[13px] text-muted-foreground">
             <bdi dir="ltr">@{state.me.handle}</bdi>

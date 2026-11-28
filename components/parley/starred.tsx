@@ -74,7 +74,7 @@ export function StarredList({ chatId, onOpen }: { chatId?: string; onOpen?: () =
             transition={{ ...spring, delay: stagger(i) }}
             className="flex items-center gap-1 rounded-2xl pe-1 transition-colors hover:bg-foreground/[0.04]"
           >
-            <Link href={`/chats/${chat.id}#m-${m.id}`} onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl px-2.5 py-2.5 focus-inset focus-visible:bg-foreground/[0.05]">
+            <Link scroll={false} href={`/chats/${chat.id}#m-${m.id}`} onClick={onOpen} className="flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl px-2.5 py-2.5 focus-inset focus-visible:bg-foreground/[0.05]">
               <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={46} />
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline gap-2">

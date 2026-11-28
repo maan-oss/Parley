@@ -39,7 +39,7 @@ export function BroadcastSection({ query, selectedId, compact }: { query: string
     <section aria-labelledby="broadcast-lists" className="mt-3">
       <div className="flex items-center justify-between px-5 pt-2 pb-1.5 md:px-5">
         <h2 id="broadcast-lists" className="text-[12.5px] font-semibold text-muted-foreground">{t("groups.broadcast.lists")}</h2>
-        <Link href="/new/broadcast" className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground">{t("groups.broadcast.newList")}</Link>
+        <Link scroll={false} href="/new/broadcast" className="rounded-full px-2.5 py-1 text-[12.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.06] hover:text-foreground">{t("groups.broadcast.newList")}</Link>
       </div>
       <ul role="list" className="flex flex-col">
         {lists.map((b) => {
@@ -49,7 +49,7 @@ export function BroadcastSection({ query, selectedId, compact }: { query: string
           return (
             <li key={b.id} className="relative">
               {selected && !compact && <motion.span layoutId="row-active" className="glass absolute inset-x-2 inset-y-0 rounded-2xl" transition={spring} />}
-              <Link
+              <Link scroll={false}
                 href={`/chats/${b.id}`}
                 aria-current={selected ? "page" : undefined}
                 className={cn("relative flex items-center gap-3.5 px-5 py-3 transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5", !selected && "md:hover:bg-foreground/[0.04]", "active:bg-foreground/[0.05]")}

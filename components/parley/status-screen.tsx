@@ -77,7 +77,7 @@ export function StatusAction({ href, onClick, primary = false, reload = false, c
   }
   if (href) {
     return (
-      <Link href={href} className={look}>
+      <Link scroll={false} href={href} className={look}>
         {children}
       </Link>
     );

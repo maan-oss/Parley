@@ -435,7 +435,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
       <div className="grid flex-1 place-items-center p-8 text-center text-muted-foreground">
         <div>
           <p className="text-[17px] font-semibold text-foreground">{t("groups.broadcast.gone")}</p>
-          <Link href="/chats" className="mt-3 inline-block text-[14px] underline underline-offset-4">{t("chats.backToChats")}</Link>
+          <Link scroll={false} href="/chats" className="mt-3 inline-block text-[14px] underline underline-offset-4">{t("chats.backToChats")}</Link>
         </div>
       </div>
     );

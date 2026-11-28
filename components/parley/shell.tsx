@@ -798,7 +798,7 @@ const RailView = memo(function RailView({
     <nav ref={railRef} aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
       <span ref={pillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-[18px] bg-foreground/[0.08] opacity-0" />
       <Tooltip text={me.name} side="end">
-      <Link href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
+      <Link scroll={false} href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
         <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={28} />
           <OthersDot meId={me.id} className="-top-0.5 -end-0.5 ring-2 ring-sidebar" />
@@ -815,7 +815,7 @@ const RailView = memo(function RailView({
         const label = t(tab.label);
         return (
           <Tooltip key={tab.href} text={label} side="end">
-          <Link
+          <Link scroll={false}
             href={tab.href}
             prefetch
             data-rail-tab={active ? "on" : ""}
@@ -1112,7 +1112,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
           const settings = tab.href === "/settings";
           return (
-            <Link
+            <Link scroll={false}
               key={tab.href}
               href={tab.href}
               // Every tab is fetched ahead and kept (next.config.ts, staleTimes), so a tap shows it at once.
@@ -1228,7 +1228,7 @@ export function Wide({ children }: { children: ReactNode }) {
 export function Crumb({ href, label }: { href: string; label: string }) {
   return (
     <span className="hidden min-w-0 shrink items-center gap-1.5 split:flex">
-      <Link href={href} className="focus-light min-w-0 truncate rounded-lg px-1 text-[26px] leading-[1.2] font-bold tracking-[-0.02em] text-muted-foreground transition-colors hover:text-foreground">
+      <Link scroll={false} href={href} className="focus-light min-w-0 truncate rounded-lg px-1 text-[26px] leading-[1.2] font-bold tracking-[-0.02em] text-muted-foreground transition-colors hover:text-foreground">
         {label}
       </Link>
       <ChevronRight size={22} strokeWidth={2.2} aria-hidden className="shrink-0 text-muted-foreground/60 rtl:-scale-x-100" />

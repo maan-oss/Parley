@@ -240,7 +240,8 @@ function tileSpan(count: number, index: number): 2 | 3 | 6 {
   return 2;
 }
 
-export function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
+// Drawn again only for its own reasons (the chats, the open one), not each time the frame around it is.
+export const ChatList = memo(function ChatList({ className, selectedId }: { className?: string; selectedId?: string }) {
   const { state: liveState, act, toast, listView, setListView, lockedOpen, setLockedOpen, markRead } = useApp();
   // The list follows the app a moment behind, in a render of its own that gives way to taps and keys: sending a message
   // (or one arriving) draws the open chat first and the list after. On a phone the list waits under the open chat, so
@@ -997,7 +998,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
             <ul role="list" className="flex flex-col">
               {commonHits.map((hit) => (
                 <li key={hit.chat.id}>
-                  <Link
+                  <Link scroll={false}
                     href={`/chats/${hit.chat.id}`}
                     data-row=""
                     className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
@@ -1108,7 +1109,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
       />
     </aside>
   );
-}
+});
 
 type RowProps = Parameters<typeof ChatRowView>[0];
 
@@ -1278,7 +1279,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   return (
     <div className="group relative">
       {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
-      <Link
+      <Link scroll={false}
         href={`/chats/${chat.id}`}
         prefetch={false}
         data-row=""
@@ -1389,7 +1390,7 @@ function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string
   const mine = m.senderId === state.me.id;
   const sender = !mine && chat.kind !== "direct" ? state.users[m.senderId]?.name.split(" ")[0] : null;
   return (
-    <Link
+    <Link scroll={false}
       href={`/chats/${chat.id}#m-${m.id}`}
       prefetch={false}
       data-row=""
@@ -1696,7 +1697,7 @@ function ChatRowView({
         className="group relative md:bg-transparent"
       >
         {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
-        <Link
+        <Link scroll={false}
           href={`/chats/${chat.id}`}
           prefetch={false}
           data-row=""

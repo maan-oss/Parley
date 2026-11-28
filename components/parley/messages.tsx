@@ -157,6 +157,8 @@ interface MessageRowProps {
   desktop: boolean;
   flash: boolean;
   fresh: boolean;
+  // Whether it glides to its new place when the chat around it changes size (the newest messages only).
+  settles?: boolean;
   onReply: () => void;
   // Whether swiping replies now. Callbacks are not compared when a row decides whether to draw again (MessageRow), so what
   // onReply depends on comes as a prop too.
@@ -204,6 +206,7 @@ export const MessageRow = memo(MessageRowView, (a, b) => {
     a.desktop === b.desktop &&
     a.flash === b.flash &&
     a.fresh === b.fresh &&
+    a.settles === b.settles &&
     a.picking === b.picking &&
     a.picked === b.picked &&
     a.pinned === b.pinned &&
@@ -274,7 +277,7 @@ function rowStateOf(state: State, users: State["users"], chat: Chat | undefined,
   return { ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] };
 }
 
-function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, onReply, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
+function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, settles = true, onReply, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
   "use memo";
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
@@ -470,7 +473,7 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
         initial={!flies && (fresh || outgoing) ? (outgoing ? { opacity: 0, y: 12, scale: 0.96 } : { opacity: 0, y: 10, scale: 0.86 }) : false}
         animate={{ opacity: sending ? 0.72 : 1, y: 0, scale: 1 }}
         transition={sending ? SEND_RISE : spring}
-        layout="position"
+        layout={settles ? "position" : false}
         className={cn(
           "relative flex min-w-0 max-w-[84%] flex-col md:max-w-[min(64%,480px)]",
           mine ? "items-end origin-bottom-right rtl:origin-bottom-left" : "items-start origin-bottom-left rtl:origin-bottom-right",

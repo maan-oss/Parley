@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { useIsDesktop, usePrefersReducedMotion } from "./ui";
+import { useIsDesktop, usePrefersReducedMotion, useAreaPathname } from "./ui";
 import { useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
@@ -27,7 +27,7 @@ const ChannelFeed = dynamic(() => import("./channel-feed").then((m) => m.Channel
 const loadFeed = () => import("./channel-feed");
 
 export function ChannelsFrame({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useAreaPathname(/^\/channels(?:\/|$)/);
   const router = useRouter();
   const { dir } = useI18n();
   const selectedId = /^\/channels\/([^/]+)/.exec(pathname)?.[1];

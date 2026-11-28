@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { BellOff, ChevronRight, Megaphone, Plus } from "lucide-react";
 import { FamilyOff, firstName, useSupervision } from "./family-parts";
 import { channelOverview, followChannelAction } from "@/app/channel-actions";
@@ -13,7 +12,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -28,7 +27,7 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
   const unread = channel.unread > 0;
   const preview = channel.last ? channel.last.body || (channel.last.poll ? t("channels.pollPreview", { question: channel.last.poll }) : t("channels.picture")) : t("channels.noPosts");
   return (
-    <Link
+    <Link scroll={false}
       data-nav
       href={`/channels/${channel.id}`}
       aria-current={selected ? "page" : undefined}
@@ -72,7 +71,7 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
   // The channel open beside the list is lit here as it is among the ones followed.
   return (
     <div className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.04]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
-      <Link data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
+      <Link scroll={false} data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
         <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-medium" dir="auto">
@@ -106,7 +105,7 @@ export async function warmChannels(): Promise<void> {
 }
 
 export function ChannelList({ selectedId }: { selectedId?: string }) {
-  const pathname = usePathname();
+  const pathname = useAreaPathname(/^\/(?:channels|updates)(?:\/|$)/);
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const openCreate = useOpenCreate();
@@ -316,7 +315,7 @@ export function ChannelsShelf() {
             </AnimatePresence>
           </div>
           <div className="flex flex-col">
-            <Link href="/channels" className="flex items-center gap-1 px-1 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
+            <Link scroll={false} href="/channels" className="flex items-center gap-1 px-1 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
               <span className="flex-1">{t("channels.discover")}</span>
               <ChevronRight size={16} aria-hidden className="rtl:-scale-x-100" />
             </Link>
