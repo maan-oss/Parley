@@ -7,6 +7,7 @@ import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { EASE } from "./motion";
 import { HANDOFF_TARGET } from "@/lib/first-run";
+import { SPLIT_QUERY } from "@/lib/viewport";
 
 // The picture comes into focus when it appears: soft and a little large, then sharp and settled on its frame. It is the
 // one moment an empty screen has; reduced motion shows it at once.
@@ -48,7 +49,14 @@ export type EmptyArtVariant =
   | "comments"
   | "broadcast"
   | "duplicates"
-  | "offline";
+  | "offline"
+  // The space beside the list on a computer has its own, wider scenes (pane-rest.tsx).
+  | "desk-chats"
+  | "desk-updates"
+  | "desk-calls"
+  | "desk-people"
+  | "desk-channels"
+  | "desk-communities";
 
 // The set the pictures belong to: a new set gets a new number, so no browser or cache keeps showing an old picture.
 const ART_SET = 4;
@@ -84,6 +92,12 @@ const PICTURES: Record<EmptyArtVariant, string> = {
   broadcast: `/empty/broadcast.webp?v=${ART_SET}`,
   duplicates: `/empty/duplicates.webp?v=${ART_SET}`,
   offline: `/empty/offline.webp?v=${ART_SET}`,
+  "desk-chats": `/empty/desk-chats.webp?v=${ART_SET}`,
+  "desk-updates": `/empty/desk-updates.webp?v=${ART_SET}`,
+  "desk-calls": `/empty/desk-calls.webp?v=${ART_SET}`,
+  "desk-people": `/empty/desk-people.webp?v=${ART_SET}`,
+  "desk-channels": `/empty/desk-channels.webp?v=${ART_SET}`,
+  "desk-communities": `/empty/desk-communities.webp?v=${ART_SET}`,
 };
 
 // The picture for an empty screen: centred, on the same frame everywhere, with one soft fade and then still. The frame is
@@ -120,7 +134,7 @@ export function EmptyArt({ variant, className, onReady }: { variant: EmptyArtVar
       transition={FOCUS_IN}
       className={cn("mx-auto block aspect-square w-[216px] max-w-full", className)}
       // The first run's mark lands on the first Chats screen's drawing (components/parley/first-run.tsx).
-      {...(variant === "chats" ? { [HANDOFF_TARGET]: "art" } : null)}
+      {...(variant === "chats" || variant === "desk-chats" ? { [HANDOFF_TARGET]: "art" } : null)}
     >
       {broken ? (
         <span aria-hidden="true" className="block aspect-square w-full" />
@@ -174,7 +188,9 @@ export function EmptyIcon({ icon: Icon, size = 96 }: { icon: LucideIcon; size?: 
 // The pictures the tabs show when they have nothing yet, fetched once the app has settled (provider.tsx), so a tab opened for the
 // first time draws its picture with its words rather than after them.
 export function warmEmptyArt(variants: EmptyArtVariant[] = ["chats", "calls", "updates", "people", "channels", "communities"]) {
-  for (const v of variants) {
+  // A computer shows each tab's own scene beside the list too (pane-rest.tsx).
+  const wide = window.matchMedia(SPLIT_QUERY).matches;
+  for (const v of wide ? [...variants, ...variants.map((n) => `desk-${n}`).filter((n): n is EmptyArtVariant => n in PICTURES)] : variants) {
     const src = PICTURES[v];
     if (seen.has(src)) continue;
     const img = new Image();

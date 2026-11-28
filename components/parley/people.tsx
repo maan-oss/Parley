@@ -225,19 +225,19 @@ function PeopleView() {
     <Empty
       tight
       icon={UserRoundPlus}
-      art="people"
+      art={split ? "desk-people" : "people"}
       title={t("meet.people.setupTitle")}
       text={t("meet.people.intro")}
       action={<Button onClick={() => setSetupOpen(true)}>{t("meet.people.setupButton")}</Button>}
     />
   ) : pickingInterest ? (
-    <Empty tight icon={Heart} art="people" title={t("meet.people.interestPick")} />
+    <Empty tight icon={Heart} art={split ? "desk-people" : "people"} title={t("meet.people.interestPick")} />
   ) : suggestFailed ? (
     <Empty tight icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
   ) : cards === null ? (
     <Loading label={t("meet.people.loading")} className="py-16" />
   ) : cards.length === 0 ? (
-    <Empty tight icon={UserRoundPlus} art="people" title={t("meet.people.emptyTitle")} action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>} />
+    <Empty tight icon={UserRoundPlus} art={split ? "desk-people" : "people"} title={t("meet.people.emptyTitle")} action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>} />
   ) : null;
   const forYouCards: ReactNode =
     hasProfile && !pickingInterest && !suggestFailed && cards && cards.length > 0 ? (
@@ -268,7 +268,7 @@ function PeopleView() {
   ) : !listed ? (
     <Loading label={t("meet.people.loading")} className="py-16" />
   ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
-    <Empty tight icon={Clock} art="requests" title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
+    <Empty tight icon={Clock} art={split ? "desk-people" : "requests"} title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
   ) : null;
   const requestsCards: ReactNode =
     listed && (listed.incoming.length > 0 || listed.outgoing.length > 0) ? (
@@ -424,7 +424,7 @@ function PeopleView() {
               // The set-up picture, a loading line, or an empty or failed list: in the space beside the list, where cards go.
               <div className="relative flex min-h-0 flex-1 flex-col justify-center pb-[6vh]">{fade(`side|${shownKey}`, status)}</div>
             ) : (
-              <PaneRest art="people" icon={UserRoundPlus} title={t("meet.people.title")} />
+              <PaneRest art="desk-people" icon={UserRoundPlus} title={t("meet.people.title")} />
             )}
           </div>
         </div>

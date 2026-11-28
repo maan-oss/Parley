@@ -224,10 +224,10 @@ const NEW_COMMUNITY = "parley:new-community";
 function CommunityIndex() {
   const { state } = useApp();
   const { t } = useI18n();
-  if (state.communities.some((c) => c.joined)) return <PaneRest art="communities" icon={Users} title={t("groups.community.paneTitle")} text={t("groups.community.paneText")} />;
+  if (state.communities.some((c) => c.joined)) return <PaneRest art="desk-communities" icon={Users} title={t("groups.community.paneTitle")} text={t("groups.community.paneText")} />;
   return (
     <PaneRest
-      art="communities"
+      art="desk-communities"
       icon={Users}
       title={t("groups.community.title")}
       text={t("groups.community.empty")}

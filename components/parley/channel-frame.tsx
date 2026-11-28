@@ -85,10 +85,10 @@ export function ChannelsFrame({ children }: { children: ReactNode }) {
 export function ChannelIndex() {
   const { bare, openCreate } = useContext(ChannelsContext);
   const { t } = useI18n();
-  if (!bare) return <PaneRest art="channels" icon={Megaphone} title={t("channels.pane.title")} text={t("channels.pane.text")} />;
+  if (!bare) return <PaneRest art="desk-channels" icon={Megaphone} title={t("channels.pane.title")} text={t("channels.pane.text")} />;
   return (
     <PaneRest
-      art="channels"
+      art="desk-channels"
       icon={Megaphone}
       title={t("channels.title")}
       text={t("channels.followingEmpty")}

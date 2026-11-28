@@ -460,11 +460,11 @@ export function DesktopEmpty() {
   const { t } = useI18n();
   const router = useRouter();
   const hasChats = state.chats.some((c) => !c.locked && !isRequest(c));
-  if (hasChats) return <PaneRest art="chats" icon={MessageCircle} title={t("chats.pane.title")} text={t("chats.pane.text")} />;
+  if (hasChats) return <PaneRest art="desk-chats" icon={MessageCircle} title={t("chats.pane.title")} text={t("chats.pane.text")} />;
   const locked = state.chats.some((c) => c.locked);
   return (
     <PaneRest
-      art="chats"
+      art="desk-chats"
       icon={MessageCircle}
       title={locked ? t("chats.nav.newChat") : t("chats.empty.title")}
       text={t("chats.empty.text")}

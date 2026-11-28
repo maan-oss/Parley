@@ -361,9 +361,9 @@ export function CallsScreen() {
                 ) : pad ? (
                   <CallPad onDial={(id, media) => void dial(id, media)} onClose={() => setPad(false)} />
                 ) : calls.length === 0 ? (
-                  <PaneRest art="calls" icon={tab === "missed" ? PhoneMissed : PhoneIncoming} title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />
+                  <PaneRest art="desk-calls" icon={tab === "missed" ? PhoneMissed : PhoneIncoming} title={tab === "missed" ? t("calls.empty.missed") : t("calls.empty.all")} text={tab === "missed" ? undefined : t("calls.empty.text")} />
                 ) : (
-                  <PaneRest art="calls" icon={Phone} title={t("calls.pane.title")} text={t("calls.pane.text")} />
+                  <PaneRest art="desk-calls" icon={Phone} title={t("calls.pane.title")} text={t("calls.pane.text")} />
                 )}
               </motion.div>
             </AnimatePresence>

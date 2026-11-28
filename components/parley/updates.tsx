@@ -581,9 +581,9 @@ export function UpdatesScreen() {
               </ScrollPage>
             ) : people.length === 0 ? (
               // Nothing from anyone yet: the empty screen, beside the list (whose My updates is the way forward).
-              <PaneRest art="updates" icon={CircleDashed} title={t("status.empty.title")} text={t("status.empty.text")} />
+              <PaneRest art="desk-updates" icon={CircleDashed} title={t("status.empty.title")} text={t("status.empty.text")} />
             ) : (
-              <PaneRest art="updates" icon={CircleDashed} title={t("status.pane.title")} text={t("status.pane.text")} />
+              <PaneRest art="desk-updates" icon={CircleDashed} title={t("status.pane.title")} text={t("status.pane.text")} />
             )}
           </div>
         </div>
