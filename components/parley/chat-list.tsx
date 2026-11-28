@@ -1265,6 +1265,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   return (
     <div className="group relative">
       {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
+      {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-0 rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
       <Link scroll={false}
         href={`/chats/${chat.id}`}
         prefetch={false}
@@ -1302,7 +1303,6 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
         }}
         className={cn(
           "focus-inset relative flex items-center gap-3.5 px-4 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-3 md:rounded-2xl md:px-3 md:py-2.5",
-          !selected && "md:hover:bg-foreground/[0.04]",
           "focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
         )}
       >
@@ -1683,6 +1683,9 @@ function ChatRowView({
         className="group relative md:bg-transparent"
       >
         {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
+        {/* Under a pointer a row lifts onto the same raised card the open chat sits on, a touch lighter, rather than taking a flat
+            tint edge to edge. */}
+        {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-0 rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
         <Link scroll={false}
           href={`/chats/${chat.id}`}
           prefetch={false}
@@ -1724,7 +1727,6 @@ function ChatRowView({
             // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
             // against it (the name near the picture's top, the last message under it), as a phone's list reads.
             "relative flex items-center gap-3 px-4 py-2.5 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-6 md:py-2.5",
-            !selected && "md:hover:bg-foreground/[0.04]",
             "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
           )}
         >

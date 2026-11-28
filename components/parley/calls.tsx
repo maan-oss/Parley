@@ -3,17 +3,16 @@
 import * as motion from "motion/react-m";
 import { useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, Trash2, Plus, X, type LucideIcon } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
-import { PaneRest } from "./pane-rest";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
+import { ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
@@ -42,6 +41,7 @@ export function CallsScreen() {
   const [favPick, setFavPick] = useState(false);
   const [menu, setMenu] = useState<{ call: CallLog; x: number; y: number } | null>(null);
   const [headerMenu, setHeaderMenu] = useState<{ x: number; y: number } | null>(null);
+  const [favMenu, setFavMenu] = useState<{ id: string; x: number; y: number } | null>(null);
   const [newCall, setNewCall] = useState(false);
   const [scheduling, setScheduling] = useState<{ open: boolean; call: ScheduledCall | null }>({ open: false, call: null });
   // The call link sheet: making a new link (null id), or one from the log.
@@ -217,22 +217,34 @@ export function CallsScreen() {
         <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex justify-between gap-2 overflow-x-auto px-4 pt-3 pb-4 md:justify-start md:gap-4 md:px-6">
           <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} />
           <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
-          {favorites.map((u, i) => (
+          {/* A favourite added or taken off grows in or shrinks away where it is, and the ones after it slide along. A right-click
+              (or a long press) on one offers calling them by video, or taking them off. */}
+          <AnimatePresence initial={false} mode="popLayout">
+            {favorites.map((u, i) => (
               <motion.button
                 key={u.id}
-                initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : false}
-                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                transition={{ ...spring, delay: stagger(i, 0.04) }}
+                layout="position"
+                initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : { opacity: 0, transform: "scale(0.6)" }}
+                animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "scale(0.6)", transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
+                transition={{ ...FAV_MOVE, delay: firstShow ? stagger(i, 0.04) : 0 }}
                 onClick={() => void dial(u.id, "voice")}
-                className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5"
+                onContextMenu={(e) => {
+                  e.preventDefault();
+                  setFavMenu({ id: u.id, x: e.clientX, y: e.clientY });
+                }}
+                className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5 select-none [-webkit-touch-callout:none]"
               >
-                <span className="relative rounded-full transition-[box-shadow] duration-200 group-hover:ring-4 group-hover:ring-foreground/10 group-active:scale-[0.96]">
+                <span className="relative rounded-full transition-[scale] duration-150 group-active:scale-[0.96]">
                   <Avatar name={u.name} hue={u.hue} photo={u.photo} size={60} online={u.online} />
                 </span>
                 <span className="w-full truncate text-center text-[12.5px] font-medium">{u.name.split(" ")[0]}</span>
               </motion.button>
             ))}
-          <Shortcut icon={Star} label={t("calls.shortcuts.favorites")} onClick={() => setFavPick(true)} />
+            <motion.div key="pick" layout="position" transition={FAV_MOVE} className="shrink-0">
+              <Shortcut icon={Star} label={t("calls.shortcuts.favorites")} onClick={() => setFavPick(true)} />
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         <NewCallLinkRow onClick={() => setLinkSheet({ open: true, id: null })} />
@@ -305,19 +317,22 @@ export function CallsScreen() {
             return (
               <motion.li key={c.id} layout="position" initial={firstShow ? { opacity: 0, transform: `translateX(${dir === "rtl" ? 6 : -6}px)` } : { opacity: 0 }} animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
-                  className={cn("group flex items-center gap-1 px-3 transition-colors select-none hover:bg-foreground/[0.04] [-webkit-touch-callout:none] md:rounded-2xl md:px-1", split && info?.[0] === c.id && "bg-foreground/[0.06] hover:bg-foreground/[0.06]")}
+                  className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.05] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
                   onContextMenu={(e) => {
                     e.preventDefault();
                     setMenu({ call: c, x: e.clientX, y: e.clientY });
                   }}
                 >
+                  {/* On a computer the open call sits on a raised card, as the open chat does, and a row under the pointer lifts
+                      onto the same card, a touch lighter. */}
+                  <RowCard on={split && info?.[0] === c.id} />
                   {/* The row opens the call's menu (call back, video, favourite, delete); the button at the end calls back at once. On a
                       computer it opens the call's info beside the log, and the menu is a right-click. */}
                   <button
                     type="button"
                     aria-current={split && info?.[0] === c.id ? "true" : undefined}
                     onClick={(e) => (split ? setInfo(ids) : setMenu({ call: c, x: e.clientX || e.currentTarget.getBoundingClientRect().left + 24, y: e.clientY || e.currentTarget.getBoundingClientRect().bottom }))}
-                    className="flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start outline-none"
+                    className="relative flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start outline-none"
                   >
                     <Avatar name={who.name} hue={who.hue} photo={who.photo} size={48} />
                     <span className="min-w-0 flex-1">
@@ -410,7 +425,7 @@ export function CallsScreen() {
                 ) : pad ? (
                   <CallPad onDial={(id, media) => void dial(id, media)} onClose={() => setPad(false)} />
                 ) : (
-                  <PaneRest />
+                  <CallsHome onCall={() => setPad(true)} onLink={() => setLinkSheet({ open: true, id: null })} onSchedule={() => setScheduling({ open: true, call: null })} />
                 )}
               </motion.div>
             </AnimatePresence>
@@ -438,9 +453,62 @@ export function CallsScreen() {
       <CallInfoSheet ids={split ? null : info} onClose={() => setInfo(null)} onCall={onInfoCall} />
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={menu ? callItems(menu.call) : []} title={menu ? menuTitle(menu.call) : undefined} anchor={menu ? { x: menu.x, y: menu.y } : null} />
       <ActionMenu open={!!headerMenu} onClose={() => setHeaderMenu(null)} items={headerItems} anchor={headerMenu} />
+      <ActionMenu
+        open={!!favMenu}
+        onClose={() => setFavMenu(null)}
+        title={favMenu ? state.users[favMenu.id]?.name : undefined}
+        anchor={favMenu ? { x: favMenu.x, y: favMenu.y } : null}
+        items={
+          favMenu
+            ? [
+                { key: "voice", label: t("calls.voiceCall"), icon: Phone, onSelect: () => void dial(favMenu.id, "voice") },
+                { key: "video", label: t("calls.videoCall"), icon: Video, onSelect: () => void dial(favMenu.id, "video") },
+                { key: "unfav", label: t("calls.menu.removeFavorite"), icon: StarOff, danger: true, divider: true, onSelect: () => act({ type: "favorite", userId: favMenu.id, value: false }) },
+              ]
+            : []
+        }
+      />
     </>
   );
 }
+
+// Beside the log on a computer, with no call picked: the three ways to start, as large tiles in the middle of the pane, so a
+// call, a call link or a booked call is one click from Calls itself rather than behind the + and … menus. Calling someone
+// opens who to call here (CallPad); a link and a booking open their own windows.
+function CallsHome({ onCall, onLink, onSchedule }: { onCall: () => void; onLink: () => void; onSchedule: () => void }) {
+  const { t } = useI18n();
+  const tiles = [
+    { key: "call", icon: Phone, label: t("calls.pick.title"), onClick: onCall, primary: true },
+    { key: "link", icon: Link2, label: t("calls.link.new"), onClick: onLink, primary: false },
+    { key: "schedule", icon: CalendarClock, label: t("calls.header.schedule"), onClick: onSchedule, primary: false },
+  ];
+  return (
+    <div data-calls-home className="flex min-h-0 flex-1 flex-col items-center justify-center px-10 pb-[6vh]">
+      <div className="grid w-full max-w-[600px] grid-cols-3 gap-4">
+        {tiles.map((x, i) => (
+          <motion.button
+            key={x.key}
+            type="button"
+            initial={{ opacity: 0, transform: "translateY(10px)" }}
+            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+            transition={{ type: "spring", visualDuration: 0.36, bounce: 0, delay: i * 0.05 }}
+            onClick={x.onClick}
+            className="group relative flex aspect-[1/0.9] flex-col items-center justify-center gap-3.5 rounded-[26px] px-3 text-center transition-transform duration-150 focus-inset active:scale-[0.97]"
+          >
+            <span aria-hidden className="glass absolute inset-0 rounded-[26px] transition-[translate,box-shadow] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:shadow-[0_22px_40px_-22px_var(--glass-shadow)]" />
+            <span className={cn("relative grid size-14 place-items-center rounded-full transition-transform duration-200 ease-out group-hover:-translate-y-0.5", x.primary ? "metal-sheen" : "bg-foreground/[0.07] text-foreground")}>
+              <x.icon size={24} strokeWidth={1.8} aria-hidden />
+            </span>
+            <span className="relative text-[14.5px] leading-tight font-semibold text-balance transition-transform duration-200 ease-out group-hover:-translate-y-0.5">{x.label}</span>
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// A favourite coming, going or moving along the row: a smooth spring, no bounce.
+const FAV_MOVE = { type: "spring", visualDuration: 0.3, bounce: 0 } as const;
 
 // One of the round shortcuts at the top of Calls, with its name under it, the size of a favourite's picture.
 function Shortcut({ icon: Icon, label, onClick }: { icon: typeof Phone; label: string; onClick: () => void }) {

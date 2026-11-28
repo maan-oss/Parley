@@ -907,28 +907,50 @@ export function Tick({ on, size = 13, strokeWidth = 2.6, className }: { on: bool
           key="tick"
           aria-hidden
           className={cn("grid place-items-center", className)}
-          initial={{ transform: "scale(0.3)", opacity: 0 }}
+          initial={{ transform: "scale(0.6)", opacity: 0 }}
           animate={{ transform: "scale(1)", opacity: 1 }}
-          exit={{ transform: "scale(0.3)", opacity: 0, transition: fadeFast }}
-          transition={popSpring}
+          exit={{ transform: "scale(0.8)", opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
+          transition={MARK_IN}
         >
-          <Check size={size} strokeWidth={strokeWidth} />
+          <CheckGlyph size={size} strokeWidth={strokeWidth} />
         </motion.span>
       )}
     </AnimatePresence>
   );
 }
 
-// A radio's round mark. The filled disc is one per list (`group`, a useId of the list), so picking another choice moves it
-// there rather than one going out and another coming in. `fill` colours the disc (close friends has its own green).
+// The tick in every round mark: drawn for the circle, so it sits in its true middle (lucide's check rides a little high and
+// to one side of its box) at a size that reads in a 22px ring.
+const MARK_IN = { type: "spring", visualDuration: 0.24, bounce: 0 } as const;
+export function CheckGlyph({ size = 13, strokeWidth = 2.6 }: { size?: number; strokeWidth?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="block">
+      <path d="M5.5 12.6l4.3 4.2L18.5 7.6" />
+    </svg>
+  );
+}
+
+// A radio's round mark: an empty ring, filled with a tick for the one picked. A new pick fills in where it is, the old one
+// clearing as it does, rather than the fill sliding across from one to the other. `fill` colours the disc (close friends has
+// its own green). `group` is kept for the callers.
 export function RadioMark({ on, group, fill = "metal", className }: { on: boolean; group: string; fill?: string; className?: string }) {
+  void group;
   return (
     <span aria-hidden className={cn("relative grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] border-foreground/30", className)}>
-      {on && (
-        <motion.span layoutId={`radio-${group}`} transition={spring} className={cn("absolute -inset-[1.5px] grid place-items-center rounded-full", fill)}>
-          <Check size={13} strokeWidth={2.6} />
-        </motion.span>
-      )}
+      <AnimatePresence initial={false}>
+        {on && (
+          <motion.span
+            key="on"
+            initial={{ transform: "scale(0.6)", opacity: 0 }}
+            animate={{ transform: "scale(1)", opacity: 1 }}
+            exit={{ transform: "scale(0.85)", opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
+            transition={MARK_IN}
+            className={cn("absolute -inset-[1.5px] grid place-items-center rounded-full", fill)}
+          >
+            <CheckGlyph size={14} strokeWidth={2.8} />
+          </motion.span>
+        )}
+      </AnimatePresence>
     </span>
   );
 }
@@ -937,7 +959,7 @@ export function RadioMark({ on, group, fill = "metal", className }: { on: boolea
 export const SHEET_CARD = "overflow-hidden rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]";
 
 // One choice of a few, each with a line saying what it does, and at its end the round mark every single choice in Parley
-// has: an empty ring, filled with a tick for the one picked (the tick glides to a new pick). Settings and Chat info both
+// has: an empty ring, filled with a tick for the one picked. Settings and Chat info both
 // use it inside their sheets.
 export function Choices<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; label: string; sub?: string }[]; onChange: (v: T) => void }) {
   const group = useId();
@@ -1008,14 +1030,12 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     },
     onPointerCancel: () => setGrab(null),
   };
-  // Held, the thumb turns into Parley's lens, as the tab bar's does: the black thumb clears to glass and swells under the
-  // finger, by the same few pixels whatever its width, so a wide thumb (two choices across a phone) doesn't balloon. It swells
-  // from where it is along the track: from its outer edge at either end, from its middle between, so it always stays inside
-  // the track, a pixel short of its edge. Let go, it shrinks back to the thumb's size and darkens back to black as it lands,
-  // on a spring with no bounce, so it never swells and shrinks again on the way (SlideThumb draws the two faces).
-  const grow = grab && lifted ? { x: (grab.seg + 14) / Math.max(1, grab.seg), y: (grab.h + inset * 2 - 2) / Math.max(1, grab.h) } : null;
-  const along = count > 1 ? Math.max(0, Math.min(1, (at + (grab ? slid / grab.seg : 0)) / (count - 1))) : 0.5;
-  const originX = `${(dir === "rtl" ? 1 - along : along) * 100}%`;
+  // Held, the thumb turns into Parley's lens, as the tab bar's does: the black thumb clears to glass and swells evenly from its
+  // middle, every way at once, by the track's own padding, so it fills its place to the track's edge (at either end too) and
+  // no further, the same few pixels whatever its width, so a wide thumb doesn't balloon. Let go, it shrinks back to the
+  // thumb's size and darkens back to black as it lands, on a spring with no bounce (SlideThumb draws the two faces).
+  const grow = grab && lifted ? { x: (grab.seg + inset * 2) / Math.max(1, grab.seg), y: (grab.h + inset * 2) / Math.max(1, grab.h) } : null;
+  const originX = "50%";
   const thumbStyle: CSSProperties = {
     width: `calc((100% - ${inset * 2}px) / ${count})`,
     insetInlineStart: inset,
@@ -1040,7 +1060,7 @@ export function SlideThumb({ style, held, className }: { style: CSSProperties; h
     <span aria-hidden data-keep-motion className={cn("absolute top-1 bottom-1 -z-10 rounded-full", className)} style={style}>
       <span className="metal absolute inset-0 rounded-full transition-opacity ease-out" style={{ opacity: held ? 0 : 1, transitionDuration: held ? "140ms" : "260ms", transitionDelay: held ? "0ms" : "70ms" }} />
       <span
-        className="absolute inset-0 rounded-full transition-opacity ease-out [background:var(--lens-glass)] shadow-[0_8px_20px_-8px_rgb(0_0_0/0.34),0_1px_4px_-1px_rgb(0_0_0/0.14),0_0_0_0.5px_rgb(0_0_0/0.07),inset_0_1px_0.5px_rgb(255_255_255/0.9),inset_0_-1px_1px_rgb(0_0_0/0.05)]"
+        className="absolute inset-0 rounded-full transition-opacity ease-out [background:var(--lens-glass)] shadow-[var(--lens-shadow-sm)]"
         style={{ opacity: held ? 1 : 0, transitionDuration: held ? "140ms" : "260ms", transitionDelay: held ? "0ms" : "70ms" }}
       />
     </span>
@@ -1255,6 +1275,12 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
     </AnimatePresence>
   );
 }
+// The raised card under a row of a list on a computer: shown under the open one, and, a touch lighter, under the one the
+// pointer is on, easing in and out. The row is `group relative`; what is in it sits over the card (relative).
+export function RowCard({ on = false, className }: { on?: boolean; className?: string }) {
+  return <span aria-hidden className={cn("glass pointer-events-none absolute inset-0 hidden rounded-2xl transition-opacity duration-200 md:block", on ? "opacity-100" : "opacity-0 group-hover:opacity-70", className)} />;
+}
+
 // A block whose contents change (one form for another, a row added): it eases to its new height rather than jumping. It
 // clips only while it moves, so a focused field's halo shows in full at rest.
 export function AutoHeight({ children, className }: { children: ReactNode; className?: string }) {
@@ -1296,21 +1322,20 @@ export function AutoHeight({ children, className }: { children: ReactNode; class
 // A field, panel or note that comes and goes: it opens to its height and fades in, and folds away. It clips only
 // while it's moving: at rest a field's focus halo and a card's shadow show in full instead of being cut at its edge.
 export function Reveal({ children }: { children: ReactNode }) {
-  const [moving, setMoving] = useState(false);
+  // Clipped from its first frame to its last (set with the height, not a frame later), on a spring that never overshoots:
+  // the sheet around it grows and shrinks with it in the same frames, so nothing past it bobs or shifts.
   return (
     <motion.div
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={spring}
-      onAnimationStart={() => setMoving(true)}
-      onAnimationComplete={() => setMoving(false)}
-      className={moving ? "overflow-hidden" : undefined}
+      initial={{ opacity: 0, height: 0, overflow: "hidden" }}
+      animate={{ opacity: 1, height: "auto", overflow: "hidden", transitionEnd: { overflow: "visible" } }}
+      exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+      transition={REVEAL}
     >
       {children}
     </motion.div>
   );
 }
+const REVEAL = { type: "spring", visualDuration: 0.32, bounce: 0 } as const;
 
 // A closed sheet draws nothing, so while it stays closed it isn't drawn again with the screen around it. Opening and
 // closing change `open`, so those still draw, and AnimatePresence plays the way out on its own.
@@ -1814,7 +1839,9 @@ function SheetPanel({
           {fits ? (
             <motion.div
               ref={body}
-              className={cn("min-h-0 shrink overscroll-contain", gliding ? "overflow-hidden" : "scroll-edge overflow-y-auto")}
+              // The room for a scroll bar is kept whether or not one shows (a computer's takes width), so the content never
+              // narrows and widens as the sheet grows past its height and back: that shook it side to side.
+              className={cn("min-h-0 shrink overscroll-contain md:[scrollbar-gutter:stable_both-edges]", gliding ? "overflow-hidden" : "scroll-edge overflow-y-auto")}
               style={sized ? { height: bodyH } : undefined}
             >
               <div ref={inner} data-sheet-body className={bodyClassName}>
@@ -1822,7 +1849,7 @@ function SheetPanel({
               </div>
             </motion.div>
           ) : (
-            <div ref={body} data-sheet-body className={cn("scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain", bodyClassName)}>
+            <div ref={body} data-sheet-body className={cn("scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)}>
               {children}
             </div>
           )}

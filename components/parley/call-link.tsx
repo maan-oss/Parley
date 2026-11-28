@@ -13,10 +13,9 @@ import { sameDay } from "@/lib/format";
 import { EVENT_LENGTH_MS, EVENT_REMINDERS, beforeLabel, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import type { CallLinkInfo, CallLog, CallMedia, Id } from "@/lib/types";
 import { newCallLink, revokeCallLink, setLinkApproval } from "@/app/actions";
-import { Tilt } from "@/components/marketing/motion-kit";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Button, Reveal, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
+import { Button, Reveal, RowCard, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
 import { ForwardSheet } from "./pickers";
 import { ShareLinkPanel } from "./invite";
 import { DateTimeCard } from "./schedule";
@@ -69,23 +68,25 @@ function LinkMark({ media, size = 48 }: { media: CallMedia; size?: number }) {
 // and its metal disc sweeps when the card is hovered.
 export function NewCallLinkRow({ onClick }: { onClick: () => void }) {
   const t = useI18n().t;
+  // A plain raised card: it answers a press by giving a little, and has no hover tint, tilt or glow.
   return (
-    <Tilt max={3} className="mx-5 mt-4 md:mx-6">
+    <div className="mx-5 mt-4 md:mx-6">
       <button
         type="button"
         onClick={onClick}
-        className="group glass-strong scroll-rise focus-inset flex w-full items-center gap-3.5 rounded-[24px] p-4 text-start transition-[transform,background-color] duration-200 hover:bg-foreground/[0.03] active:scale-[0.98]"
+        className="group relative scroll-rise focus-inset flex w-full items-center gap-3.5 rounded-[24px] p-4 text-start transition-transform duration-200 active:scale-[0.98]"
       >
-        <span className="grid size-12 shrink-0 place-items-center transition-transform duration-200 group-active:scale-[0.96]">
+        <span aria-hidden className="glass-strong absolute inset-0 rounded-[24px]" />
+        <span className="relative grid size-12 shrink-0 place-items-center">
           <span className="metal-sheen grid size-12 place-items-center rounded-full">
             <Link2 size={21} strokeWidth={1.9} />
           </span>
         </span>
-        <span className="min-w-0 flex-1">
+        <span className="relative min-w-0 flex-1">
           <span className="block text-[15.5px] font-semibold">{t("calls.link.new")}</span>
         </span>
       </button>
-    </Tilt>
+    </div>
   );
 }
 
@@ -124,16 +125,17 @@ export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link
   const from = creator?.name ?? t("calls.link.someone");
   return (
     <div
-      className="group flex items-center gap-3.5 px-5 py-2.5 transition-colors hover:bg-foreground/[0.04] md:rounded-2xl md:px-3"
+      className="group relative flex items-center gap-3.5 px-5 py-2.5 active:bg-foreground/[0.05] md:rounded-2xl md:px-3 md:active:bg-transparent"
       onContextMenu={(e) => {
         e.preventDefault();
         onMenu(e.clientX, e.clientY);
       }}
     >
+      <RowCard />
       <button
         type="button"
         onClick={onOpen}
-        className="flex min-w-0 flex-1 items-center gap-3.5 text-start"
+        className="relative flex min-w-0 flex-1 items-center gap-3.5 text-start"
         aria-label={mine ? t("calls.link.labelMine", { detail }) : t("calls.link.labelFrom", { name: from, detail })}
       >
         <LinkMark media={call.media} />

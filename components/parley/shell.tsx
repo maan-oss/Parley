@@ -974,12 +974,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (lensEl.current) lensEl.current.style.transform = `translateX(${v}px)`;
     if (inkEl.current) inkEl.current.style.transform = `translateX(${v}px)`;
     if (inkInner.current) inkInner.current.style.transform = `translateX(${-v}px)`;
-    // Held over an end tab, the drop swells inwards from that end, so it stays inside the bar's own sides: it grows from a
-    // point that moves from a third of the way in at the first tab to two thirds at the last.
-    const last = (tabs.length - 1) * cell;
-    const along = last ? Math.min(1, Math.max(0, (sign.current * v) / last)) : 0.5;
-    const origin = `${30 + 40 * (sign.current > 0 ? along : 1 - along)}% 50%`;
-    for (const el of [lensSwell.current, glassSwell.current, inkSwell.current]) if (el) el.style.transformOrigin = origin;
+    // The drop swells evenly from its middle wherever it is, the end tabs too: over the first or the last tab it reaches out to
+    // the bar's own edge on that side just as it does on the other, rather than growing inwards and leaving a gap at the end.
+    for (const el of [lensSwell.current, glassSwell.current, inkSwell.current]) if (el) el.style.transformOrigin = "50% 50%";
   };
   const onLens = useEffectEvent(placeLens);
   useEffect(() => lens.on("change", (v) => onLens(v)), [lens]);
@@ -1030,15 +1027,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (inkEl.current) lensRun.current.push(inkEl.current.animate(along, timing));
     if (inkInner.current) lensRun.current.push(inkInner.current.animate([{ transform: `translateX(${-from}px)` }, { transform: `translateX(${-to}px)` }], timing));
   };
-  // The opened tab's icon gives a small pop as the lens arrives (the compositor runs it, on the bouncy spring); not as the bar
-  // first shows, and not under calm motion.
-  const poppedAt = useRef(index);
-  useEffect(() => {
-    if (poppedAt.current === index) return;
-    poppedAt.current = index;
-    if (still) return;
-    for (const icon of bar.current?.querySelectorAll<HTMLElement>(`[data-tab-ink] [data-tab-icon="${index}"]`) ?? []) icon.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
-  }, [index, still]);
+  // The opened tab's icon doesn't pop as the lens arrives: on a phone the lens gliding to it is the whole of the change.
   // The lens goes to the open tab. Its first placement is a jump, so nothing slides in on load; calm motion jumps too.
   useEffect(() => {
     window.clearTimeout(backTimer.current);
@@ -1255,7 +1244,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           }}
         >
           <span ref={lensSwell} className="absolute inset-0">
-            <span ref={lensJelly} className="absolute inset-0 rounded-full bg-foreground/[0.09] shadow-[inset_0_1px_0_rgb(255_255_255/0.12)]" />
+            <span ref={lensJelly} className="absolute inset-0 rounded-full bg-foreground/[0.09] shadow-[inset_0_1px_0_var(--lens-pill-rim)]" />
           </span>
         </span>
         {tabs.map((tab) => {
@@ -1308,7 +1297,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
               under it, so what shows through it is the copy below, magnified evenly (never stretched) as through a lens. */}
           <span ref={glassSwell} className="absolute inset-0">
           <span ref={inkJelly} className="absolute inset-0">
-          <span ref={glassEl} className="absolute inset-0 rounded-full opacity-0 [background:var(--lens-glass)] shadow-[0_14px_30px_-12px_rgb(0_0_0/0.38),0_2px_6px_-2px_rgb(0_0_0/0.16),0_0_0_0.5px_rgb(0_0_0/0.07),inset_0_1px_0.5px_rgb(255_255_255/0.9),inset_0_-1px_1px_rgb(0_0_0/0.05)]" />
+          <span ref={glassEl} className="absolute inset-0 rounded-full opacity-0 [background:var(--lens-glass)] shadow-[var(--lens-shadow)]" />
           <span className="absolute inset-0 overflow-hidden rounded-full">
           {/* The copy inside is scaled back by as much as the glass grows and stretches, less the magnification: it fills the whole
               drop and is seen evenly larger. */}
