@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Makes, on the server, the keys Parley keeps for good, once each: the data key (it seals phone numbers, two-step secrets
-# and sign-in addresses), the archive key (it seals old messages), the key-directory key (browsers remember it), and the
-# web push pair. Each is written into /etc/parley/parley.env only if
+# and sign-in addresses), the archive key (it seals old messages), the server-call key (keeps the app's server calls'
+# names from build to build), the key-directory key (browsers remember it), and the web push pair. Each is written into /etc/parley/parley.env only if
 # it isn't there yet, and none is printed: copy /etc/parley/parley.env to your password manager. Run as root:
 #   sudo bash deploy/vm/keys.sh
 set -euo pipefail
@@ -17,6 +17,9 @@ if ! has PARLEY_DATA_KEY; then
   else put PARLEY_DATA_KEY "$(openssl rand -hex 32)"; echo "made the data key"; fi
 fi
 if ! has PARLEY_ARCHIVE_KEY; then put PARLEY_ARCHIVE_KEY "$(openssl rand -hex 32)"; echo "made the archive key"; fi
+# Names the app's server calls the same in every build (Next.js takes it as their salt), so a page still open on the last
+# build keeps working across a deploy instead of finding its calls gone. Read at build time too (deploy.sh).
+if ! has NEXT_SERVER_ACTIONS_ENCRYPTION_KEY; then put NEXT_SERVER_ACTIONS_ENCRYPTION_KEY "$(openssl rand -base64 32)"; echo "made the server-call key"; fi
 if ! has PARLEY_KT_SIGNING_KEY; then
   put PARLEY_KT_SIGNING_KEY "$(node -e "console.log(require('crypto').generateKeyPairSync('ed25519').privateKey.export({type:'pkcs8',format:'der'}).toString('base64'))")"
   echo "made the key-directory key"

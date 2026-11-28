@@ -69,6 +69,7 @@ export function useWorkerServes(): boolean {
 export function registerWorker(): void {
   if (ready || typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
   ready = true;
+  watchServerMoves();
   // A page loaded past the worker (a hard reload) isn't served by it until the next load, so its sealed pictures wouldn't
   // open. The worker is asked to take it over now, when it is of this page's build.
   if (!navigator.serviceWorker.controller) {
@@ -213,7 +214,40 @@ if (typeof window !== "undefined") {
   });
 }
 export function updateCostsNothing(): boolean {
-  return !touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000;
+  return moved || (!touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000);
+}
+
+// The server is on a newer build than this page: it answers one of the page's calls (a server action, which each build
+// names afresh) with "not found". Nothing the page asks of it can work until it restarts, so the update is taken as soon as
+// nothing is on its way out (the Update ready bar, shell.tsx), the newer worker looked for first if the browser hasn't yet.
+let moved = false;
+function watchServerMoves() {
+  const base = window.fetch.bind(window);
+  window.fetch = async (...args: Parameters<typeof fetch>) => {
+    const res = await base(...args);
+    if (!moved && res.headers.get("x-nextjs-action-not-found") === "1") serverMoved();
+    return res;
+  };
+}
+function serverMoved() {
+  moved = true;
+  opens += 1;
+  for (const l of openListeners) l();
+  if (waiting || outdated) {
+    tell();
+    return;
+  }
+  // No worker in charge (a page loaded past it): loading again brings the new build straight from the server.
+  if (!navigator.serviceWorker.controller) {
+    void import("./new-build").then((m) => {
+      if (m.mayReloadForNewBuild()) window.location.reload();
+    });
+    return;
+  }
+  void navigator.serviceWorker
+    .getRegistration()
+    .then((reg) => reg?.update())
+    .catch(() => undefined);
 }
 // How many times Parley has been come back to after a while away, for the Update ready bar to look again.
 export function useReopened(): number {
