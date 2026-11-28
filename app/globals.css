@@ -2477,12 +2477,7 @@ html[data-boot-again] [data-boot] > * {
   }
 }
 
-/* The music sticker on a text update (status-place.tsx): its record turns and its bars move while the song plays. */
-@keyframes music-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
+/* The music sticker on a text update (status-place.tsx): its bars move while the song plays. */
 @keyframes music-eq {
   0% {
     height: 28%;
@@ -2493,9 +2488,6 @@ html[data-boot-again] [data-boot] > * {
   100% {
     height: 46%;
   }
-}
-.music-spin.music-spin-on {
-  animation: music-spin 3.6s linear infinite;
 }
 .music-eq > span {
   height: 40%;
@@ -2510,7 +2502,6 @@ html[data-boot-again] [data-boot] > * {
   animation: music-eq 0.9s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .music-spin.music-spin-on,
   .music-eq.music-eq-on > span {
     animation: none;
   }

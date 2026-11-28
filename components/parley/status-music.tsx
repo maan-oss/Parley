@@ -216,7 +216,7 @@ export function MusicSheet({ open, initial, onClose, onDone, placeable = false }
             className="glass flex w-full items-center gap-4 rounded-[22px] px-4 py-4 text-start transition-colors hover:bg-foreground/[0.04] active:scale-[0.99]"
           >
             {loading ? (
-              <span aria-hidden className="grid h-12 w-16 shrink-0 place-items-center">
+              <span aria-hidden className="grid size-12 shrink-0 place-items-center">
                 <Spinner size={20} />
               </span>
             ) : (
