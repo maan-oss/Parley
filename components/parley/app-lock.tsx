@@ -283,7 +283,9 @@ function closeStream(stream: MediaStream | null, video: HTMLVideoElement | null)
 
 // Settings → Privacy: turn the app lock on or off, change its PIN, and choose how long Parley can be away.
 // `onChange`: the lock was turned on or off, or changed (the security check-up on Settings → Safety ticks its step from it).
-export function AppLockSettings({ onChange }: { onChange?: () => void } = {}) {
+// `offAsk`: a count that, each time it goes up, asks to turn the lock off (the Safety check-up's switch), the same way this
+// group's own switch does.
+export function AppLockSettings({ onChange, offAsk = 0 }: { onChange?: () => void; offAsk?: number } = {}) {
   const t = useT();
   const { toast } = useApp();
   const [lock, setLock] = useState<AppLock | null>(null);
@@ -322,6 +324,14 @@ export function AppLockSettings({ onChange }: { onChange?: () => void } = {}) {
     refresh();
     toast(t("settings.appLock.off"));
   };
+  const asked = useRef(offAsk);
+  useEffect(() => {
+    if (offAsk === asked.current) return;
+    asked.current = offAsk;
+    void turnOff();
+    // turnOff reads the lock as it is now.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [offAsk]);
   const faceToPin = () => {
     if (dropFace()) {
       forget();

@@ -71,6 +71,9 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
   const [saveFailed, setSaveFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  // The camera's picture shows as soon as the camera is on, not once the face models have arrived (about 13 MB, which on a
+  // phone's connection kept the circle blank for a long while).
+  const [streaming, setStreaming] = useState(false);
   const looks = useRef<{ scan1: Look[]; scan2: Look[] }>({ scan1: [], scan2: [] });
   const scanning = step === "scan1" || step === "scan2";
   const cameraOn = scanning || step === "between";
@@ -110,6 +113,7 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
         if (gaveUp) return;
         if (!alive) return closeCamera(stream, video);
         streamRef.current = stream;
+        setStreaming(true);
       })
       .catch(() => alive && setStep("camera"));
     return () => {
@@ -120,6 +124,8 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
     if (cameraOn) return;
     closeCamera(streamRef.current, videoRef.current);
     streamRef.current = null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setStreaming(false);
   }, [cameraOn]);
   useEffect(() => () => closeCamera(streamRef.current, videoRef.current), []);
 
@@ -387,7 +393,7 @@ function FaceSetupScreen({ onClose, onDone, onUsePin }: { onClose: () => void; o
         <p aria-live="polite" className="mt-2 min-h-[2.75rem] max-w-[320px] text-center text-[15px] leading-snug text-muted-foreground">
           {step === "between" ? t("settings.appLock.faceFirstDoneBody") : ready ? t(hint) : t("settings.appLock.faceReady")}
         </p>
-        <Viewfinder lit={lit} videoRef={videoRef} live={ready && (scanning || step === "between")} done={step === "between"} />
+        <Viewfinder lit={lit} videoRef={videoRef} live={streaming && (scanning || step === "between")} done={step === "between"} />
         <div className="mt-8 flex h-11 w-full max-w-[340px] items-center justify-center">
           {step === "between" && (
             <Button className="face-step-in w-full" onClick={() => setStep("scan2")}>

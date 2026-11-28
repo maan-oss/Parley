@@ -6,6 +6,7 @@ import * as motion from "motion/react-m";
 import { Megaphone, Users, LogOut, Plus, Hash, Globe, Lock, UserPlus, CalendarDays, Layers, Pencil, Palette } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { addGroupMembers, discoverCommunities, joinCommunity, newCommunity, addCommunityGroup, communityDetails, groupsToAdd, removeCommunityGroup, updateCommunity } from "@/app/actions";
+import { COMMUNITIES_KEY, askTab, peekTab } from "./tab-data";
 import { isEncryptedGroup, keyEnvelopeForPeople, newAnnouncementId, rememberGroupKey, sealCommunityEdit, sealNewCommunity } from "@/lib/e2e/group";
 import { EditableBanner } from "./profile-photo";
 import { BannerToneSheet } from "./banner-tone-sheet";
@@ -230,7 +231,11 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
   const firstShow = useFirstShow("communities");
   const { state, sync, toast } = useApp();
   const { t, errorText } = useI18n();
-  const [discover, setDiscover] = useState<Discoverable[] | null>(null);
+  // Drawn at once from what the app fetched ahead (tab-data.ts), then read again.
+  const [discover, setDiscover] = useState<Discoverable[] | null>(() => {
+    const list = peekTab<Discoverable[]>(COMMUNITIES_KEY);
+    return list ? list.filter((c) => !state.communities.some((m) => m.joined && m.id === c.id)) : null;
+  });
   const [creating, setCreating] = useState(false);
   const joined = state.communities.filter((c) => c.joined);
   const joinedIds = new Set(joined.map((c) => c.id));
@@ -242,7 +247,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
   const joinedCount = joined.length;
   useEffect(() => {
     let alive = true;
-    void discoverCommunities().then((list) => {
+    void askTab(COMMUNITIES_KEY, () => discoverCommunities()).then((list) => {
       if (alive) setDiscover(notJoined(list));
     });
     return () => {

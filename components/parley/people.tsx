@@ -6,6 +6,7 @@ import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
 import { Clock, Heart, Hand, Languages, MapPin, UserRoundPlus, Users } from "lucide-react";
 import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
+import { MEET_REQUESTS_KEY, askTab, meetKey, peekTab } from "./tab-data";
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
 import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -73,8 +74,15 @@ function PeopleView() {
   const [interest, setInterest] = useState<Interest | null>(null);
   const [reload, setReload] = useState(0);
   // `filterKey` is the filter the cards were asked for, so a new filter's cards fade in over the last ones.
-  const [suggested, setSuggested] = useState<{ key: string; filterKey: string; cards: PersonCard[] } | { key: string; filterKey: string; failed: true } | null>(null);
-  const [lists, setLists] = useState<{ key: number; incoming: PersonCard[]; outgoing: PersonCard[] } | { key: number; failed: true } | null>(null);
+  // Drawn at once from what the app fetched ahead (tab-data.ts), then read again.
+  const [suggested, setSuggested] = useState<{ key: string; filterKey: string; cards: PersonCard[] } | { key: string; filterKey: string; failed: true } | null>(() => {
+    const cards = peekTab<PersonCard[]>(meetKey("all"));
+    return cards ? { key: "", filterKey: "all|", cards } : null;
+  });
+  const [lists, setLists] = useState<{ key: number; incoming: PersonCard[]; outgoing: PersonCard[] } | { key: number; failed: true } | null>(() => {
+    const r = peekTab<{ incoming: PersonCard[]; outgoing: PersonCard[] }>(MEET_REQUESTS_KEY);
+    return r ? { key: 0, ...r } : null;
+  });
   const [sayHi, setSayHi] = useState<PersonCard | null>(null);
   // Meet people set up right here, in a sheet over the tab (meet-setup.tsx), rather than in Settings.
   const [setupOpen, setSetupOpen] = useState(false);
@@ -98,7 +106,8 @@ function PeopleView() {
   // `key` already stands for filter, interest, reload and the profile; the cards are asked for with the values it names.
   const askSuggested = useEffectEvent(() => {
     let live = true;
-    meetPeople(SCOPE[filter], filter === "interests" ? (interest ?? undefined) : undefined).then(
+    const which = filter === "interests" ? (interest ?? undefined) : undefined;
+    askTab(meetKey(SCOPE[filter], which), () => meetPeople(SCOPE[filter], which)).then(
       (cards) => {
         if (live) setSuggested({ key, filterKey, cards });
       },
@@ -117,7 +126,7 @@ function PeopleView() {
 
   useEffect(() => {
     let live = true;
-    meetRequests().then(
+    askTab(MEET_REQUESTS_KEY, () => meetRequests()).then(
       (r) => {
         if (live) setLists({ key: reload, ...r });
       },
