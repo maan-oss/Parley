@@ -89,6 +89,8 @@ export const es: Translation<typeof en> = {
   "report.contact": "Reportar contacto",
   "report.title": "¿Reportar este chat?",
   "report.body": "Parley guarda un registro de este reporte. Nada más cambia en el chat.",
+  "profile.private": "Perfil privado",
+  "profile.privateText": "Solo los contactos de {name} pueden ver su foto y su info.",
   "report.action": "Reportar",
   "report.done": "Reportado. Gracias por ayudar a que Parley sea seguro.",
   "exit.action": "Salir del grupo",

@@ -87,6 +87,8 @@ export const ky: Translation<typeof en> = {
   "report.contact": "Байланышты кабарлоо",
   "report.title": "Бул чат жөнүндө кабарлансынбы?",
   "report.body": "Parley бул кабарлоонун жазуусун сактайт. Чаттагы башка нерселер өзгөрбөйт.",
+  "profile.private": "Жабык профиль",
+  "profile.privateText": "{name} сүрөтүн жана өзү тууралуу маалыматты анын байланыштары гана көрөт.",
   "report.action": "Кабарлоо",
   "report.done": "Кабарланды. Parley'ди коопсуз кармаганыңыз үчүн рахмат.",
   "exit.action": "Топтон чыгуу",

@@ -87,6 +87,8 @@ export const tr: Translation<typeof en> = {
   "report.contact": "Kişiyi bildir",
   "report.title": "Bu sohbet bildirilsin mi?",
   "report.body": "Parley bu bildirimin kaydını tutar. Sohbetteki başka hiçbir şey değişmez.",
+  "profile.private": "Gizli profil",
+  "profile.privateText": "{name} adlı kişinin fotoğrafını ve hakkında bilgisini yalnızca kişileri görebilir.",
   "report.action": "Bildir",
   "report.done": "Bildirildi. Parley’i güvende tuttuğunuz için teşekkürler.",
   "exit.action": "Gruptan çık",

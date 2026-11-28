@@ -87,6 +87,8 @@ export const hu: Translation<typeof en> = {
   "report.contact": "Névjegy jelentése",
   "report.title": "Jelenti ezt a csevegést?",
   "report.body": "A Parley megőrzi ezt a jelentést. A csevegés többi része nem változik.",
+  "profile.private": "Privát profil",
+  "profile.privateText": "{name} fotóját és bemutatkozását csak a névjegyei látják.",
   "report.action": "Jelentés",
   "report.done": "Jelentve. Köszönjük, hogy segít biztonságban tartani a Parleyt.",
   "exit.action": "Kilépés a csoportból",

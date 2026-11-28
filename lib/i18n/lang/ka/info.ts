@@ -93,6 +93,8 @@ export const ka: Translation<typeof en> = {
   "report.contact": "კონტაქტის საჩივარი",
   "report.title": "ამ ჩატზე საჩივარი შევიტანოთ?",
   "report.body": "Parley ინახავს ამ საჩივრის ჩანაწერს. ჩატში სხვა არაფერი შეიცვლება.",
+  "profile.private": "პირადი პროფილი",
+  "profile.privateText": "{name}-ის ფოტოსა და ინფორმაციას მხოლოდ მისი კონტაქტები ხედავენ.",
   "report.action": "საჩივარი",
   "report.done": "საჩივარი შეტანილია. გმადლობთ, რომ Parley-ს უსაფრთხოს ხდით.",
   "exit.action": "ჯგუფიდან გასვლა",

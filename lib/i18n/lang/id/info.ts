@@ -87,6 +87,8 @@ export const id: Translation<typeof en> = {
   "report.contact": "Laporkan kontak",
   "report.title": "Laporkan chat ini?",
   "report.body": "Parley menyimpan catatan laporan ini. Tidak ada yang lain di chat yang berubah.",
+  "profile.private": "Profil pribadi",
+  "profile.privateText": "Hanya kontak {name} yang bisa melihat foto dan info mereka.",
   "report.action": "Laporkan",
   "report.done": "Dilaporkan. Terima kasih sudah menjaga keamanan Parley.",
   "exit.action": "Keluar dari grup",

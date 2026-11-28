@@ -125,6 +125,18 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
   };
 }
 
+// A person's profile as `viewerId` may see it (userFor), and whether they keep their photo or their about line from this
+// viewer: the card then says the profile is private rather than showing an empty one.
+export async function profileFor(viewerId: string, targetId: string): Promise<{ user: User; private: boolean } | null> {
+  const user = await userFor(viewerId, targetId);
+  if (!user) return null;
+  if (viewerId === targetId) return { user, private: false };
+  const privacy = await docPrivacy(targetId);
+  const photoOk = await visibleTo(privacy.photo, targetId, viewerId);
+  const aboutOk = privacy.about === privacy.photo ? photoOk : await visibleTo(privacy.about, targetId, viewerId);
+  return { user, private: !photoOk || !aboutOk };
+}
+
 // userFor for many people at once, with the same rules: a handful of queries in all, however many people there are, instead of
 // several for each one. Opening the app projects everyone in the person's chats and statuses (lib/server/projection.ts), which
 // for a busy account is hundreds of people. People who don't exist are left out. The result keeps the order of `targetIds`.

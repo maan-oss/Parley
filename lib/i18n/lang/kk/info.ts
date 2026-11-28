@@ -87,6 +87,8 @@ export const kk: Translation<typeof en> = {
   "report.contact": "Контактіні шағымдану",
   "report.title": "Бұл чатты шағымдану керек пе?",
   "report.body": "Parley бұл шағымның жазбасын сақтайды. Чаттың басқа ешбір бөлігі өзгермейді.",
+  "profile.private": "Жабық профиль",
+  "profile.privateText": "{name} фотосы мен өзі туралы ақпаратты тек оның контактілері көреді.",
   "report.action": "Шағымдану",
   "report.done": "Шағымданды. Parley-ді қауіпсіз ұстағаныңыз үшін рахмет.",
   "exit.action": "Топтан шығу",

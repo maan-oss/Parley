@@ -87,6 +87,8 @@ export const rw: Translation<typeof en> = {
   "report.contact": "Tanga raporo y’umuntu",
   "report.title": "Tanga raporo y’iki kiganiro?",
   "report.body": "Parley ibika inyandiko y’iyi raporo. Nta kindi kiganiro gihinduka.",
+  "profile.private": "Umwirondoro wihariye",
+  "profile.privateText": "Abo {name} afite muri contacts bonyine ni bo babona ifoto n'ibimwerekeyeho.",
   "report.action": "Tanga raporo",
   "report.done": "Raporo yatanzwe. Murakoze kurinda Parley umutekano.",
   "exit.action": "Sohoka mu itsinda",

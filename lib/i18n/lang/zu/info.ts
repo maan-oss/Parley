@@ -87,6 +87,8 @@ export const zu: Translation<typeof en> = {
   "report.contact": "Bika oxhumana naye",
   "report.title": "Bika le ngxoxo?",
   "report.body": "I-Parley igcina irekhodi lalo mbiko. Akukho okunye engxoxweni okushintsha.",
+  "profile.private": "Iphrofayili eyimfihlo",
+  "profile.privateText": "Oxhumana nabo baka-{name} kuphela abangabona isithombe nemininingwane yakhe.",
   "report.action": "Bika",
   "report.done": "Kubikiwe. Siyabonga ngokugcina i-Parley iphephile.",
   "exit.action": "Phuma eqenjini",

@@ -1264,6 +1264,22 @@ export function LockChip({ label, title, text, inline = false }: { label: string
 
 export const Sheet = memo(SheetView, (a, b) => !a.open && !b.open);
 
+// Coming back to Parley on a phone after a while away (shell.tsx, useFreshAfterAway): whatever was left open, a sheet, a
+// menu, a held message, is put away, and Chats opens. What was being done then is not waiting half-finished.
+export const FRESH_EVENT = "parley:fresh";
+export function useOnFresh(open: boolean, close: () => void) {
+  const latest = useRef(close);
+  useEffect(() => {
+    latest.current = close;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const onFresh = () => latest.current();
+    window.addEventListener(FRESH_EVENT, onFresh);
+    return () => window.removeEventListener(FRESH_EVENT, onFresh);
+  }, [open]);
+}
+
 function SheetView({
   open,
   onClose,
@@ -1289,6 +1305,7 @@ function SheetView({
   bare?: boolean;
 }) {
   const mounted = useMounted();
+  useOnFresh(open, onClose);
   // The close sound (tones.ts): the moment `open` turns false, before the panel's exit animation. Every way out of a sheet
   // gets here, whether Escape, the backdrop, the close button, a drag, or the sheet's own Done button.
   const wasOpen = useRef(open);
@@ -1824,6 +1841,7 @@ function ActionMenuView({
   layer?: string;
 }) {
   const mounted = useMounted();
+  useOnFresh(open, onClose);
   const desktop = useIsDesktop();
   const { t } = useI18n();
   const listRef = useRef<HTMLDivElement>(null);

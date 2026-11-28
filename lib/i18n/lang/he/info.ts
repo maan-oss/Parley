@@ -89,6 +89,8 @@ export const he: Translation<typeof en> = {
   "report.contact": "דווח על איש הקשר",
   "report.title": "לדווח על הצ'אט הזה?",
   "report.body": "Parley שומר רשומה של הדיווח הזה. שום דבר אחר בצ'אט לא משתנה.",
+  "profile.private": "פרופיל פרטי",
+  "profile.privateText": "רק אנשי הקשר של {name} רואים את התמונה ואת המידע עליו.",
   "report.action": "דווח",
   "report.done": "הדיווח נשלח. תודה ששמרת על Parley בטוח.",
   "exit.action": "צא מהקבוצה",

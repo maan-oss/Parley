@@ -99,6 +99,8 @@ export const be: Translation<typeof en> = {
   "report.contact": "Паскардзіцца на кантакт",
   "report.title": "Паскардзіцца на гэты чат?",
   "report.body": "Parley захоўвае запіс пра скаргу. Нічога іншага ў чаце не змяняецца.",
+  "profile.private": "Закрыты профіль",
+  "profile.privateText": "Фота і звесткі пра сябе {name} бачаць толькі яго кантакты.",
   "report.action": "Паскардзіцца",
   "report.done": "Скарга адпраўлена. Дзякуй, што клапоціцеся пра бяспеку Parley.",
   "exit.action": "Выйсці з групы",

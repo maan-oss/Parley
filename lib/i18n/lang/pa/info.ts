@@ -87,6 +87,8 @@ export const pa: Translation<typeof en> = {
   "report.contact": "ਸੰਪਰਕ ਦੀ ਰਿਪੋਰਟ ਕਰੋ",
   "report.title": "ਇਸ ਚੈਟ ਦੀ ਰਿਪੋਰਟ ਕਰਨੀ ਹੈ?",
   "report.body": "Parley ਇਸ ਰਿਪੋਰਟ ਦਾ ਰਿਕਾਰਡ ਰੱਖਦਾ ਹੈ। ਚੈਟ ਵਿੱਚ ਹੋਰ ਕੁਝ ਨਹੀਂ ਬਦਲਦਾ।",
+  "profile.private": "ਨਿੱਜੀ ਪ੍ਰੋਫਾਈਲ",
+  "profile.privateText": "ਸਿਰਫ਼ {name} ਦੇ ਸੰਪਰਕ ਹੀ ਉਨ੍ਹਾਂ ਦੀ ਫ਼ੋਟੋ ਅਤੇ ਜਾਣ-ਪਛਾਣ ਦੇਖ ਸਕਦੇ ਹਨ।",
   "report.action": "ਰਿਪੋਰਟ ਕਰੋ",
   "report.done": "ਰਿਪੋਰਟ ਕੀਤੀ ਗਈ। Parley ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖਣ ਲਈ ਧੰਨਵਾਦ।",
   "exit.action": "ਗਰੁੱਪ ਛੱਡੋ",

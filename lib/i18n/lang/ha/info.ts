@@ -87,6 +87,8 @@ export const ha: Translation<typeof en> = {
   "report.contact": "Kai rahoton abokin hulɗa",
   "report.title": "Kai rahoton wannan hira?",
   "report.body": "Parley tana ajiye rikodin wannan rahoto. Babu wani abu da zai canza a cikin hira.",
+  "profile.private": "Bayanan sirri",
+  "profile.privateText": "Lambobin {name} ne kaɗai ke ganin hotonsa da bayaninsa.",
   "report.action": "Kai rahoto",
   "report.done": "An kai rahoto. Mun gode da kiyaye Parley lafiya.",
   "exit.action": "Fita daga rukuni",

@@ -89,6 +89,8 @@ export const it: Translation<typeof en> = {
   "report.contact": "Segnala contatto",
   "report.title": "Segnalare questa chat?",
   "report.body": "Parley conserva una registrazione di questa segnalazione. Nient’altro nella chat cambia.",
+  "profile.private": "Profilo privato",
+  "profile.privateText": "Solo i contatti di {name} possono vedere la sua foto e le sue info.",
   "report.action": "Segnala",
   "report.done": "Segnalazione inviata. Grazie per contribuire alla sicurezza di Parley.",
   "exit.action": "Esci dal gruppo",

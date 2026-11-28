@@ -87,6 +87,8 @@ export const el: Translation<typeof en> = {
   "report.contact": "Αναφορά επαφής",
   "report.title": "Αναφορά αυτής της συνομιλίας;",
   "report.body": "Το Parley κρατά αρχείο αυτής της αναφοράς. Τίποτα άλλο στη συνομιλία δεν αλλάζει.",
+  "profile.private": "Ιδιωτικό προφίλ",
+  "profile.privateText": "Μόνο οι επαφές του/της {name} βλέπουν τη φωτογραφία και το «Σχετικά».",
   "report.action": "Αναφορά",
   "report.done": "Υποβλήθηκε αναφορά. Ευχαριστούμε που προστατεύετε το Parley.",
   "exit.action": "Έξοδος από την ομάδα",

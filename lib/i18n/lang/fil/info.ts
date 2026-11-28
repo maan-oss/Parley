@@ -87,6 +87,8 @@ export const fil: Translation<typeof en> = {
   "report.contact": "I-report ang contact",
   "report.title": "I-report ang chat na ito?",
   "report.body": "Nagtatago ang Parley ng talaan ng report na ito. Walang ibang magbabago sa chat.",
+  "profile.private": "Pribadong profile",
+  "profile.privateText": "Ang mga contact lang ni {name} ang nakakakita ng kanyang larawan at about.",
   "report.action": "I-report",
   "report.done": "Na-report na. Salamat sa pagtulong na mapanatiling ligtas ang Parley.",
   "exit.action": "Umalis sa grupo",

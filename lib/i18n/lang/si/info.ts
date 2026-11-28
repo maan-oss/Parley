@@ -87,6 +87,8 @@ export const si: Translation<typeof en> = {
   "report.contact": "සම්බන්ධතාව වාර්තා කරන්න",
   "report.title": "මෙම චැට් වාර්තා කරන්නද?",
   "report.body": "Parley මෙම වාර්තාවේ සටහනක් තබයි. චැට් එකේ වෙනත් කිසිවක් වෙනස් නොවේ.",
+  "profile.private": "පෞද්ගලික පැතිකඩ",
+  "profile.privateText": "{name}ගේ සම්බන්ධතාවලට පමණක් ඔවුන්ගේ ඡායාරූපය සහ විස්තරය දැකිය හැක.",
   "report.action": "වාර්තා කරන්න",
   "report.done": "වාර්තා කළා. Parley ආරක්ෂිතව තබා ගැනීමට උපකාර කළාට ස්තූතියි.",
   "exit.action": "ග්‍රූප් එකෙන් ඉවත් වන්න",

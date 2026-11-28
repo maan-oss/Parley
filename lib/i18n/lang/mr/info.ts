@@ -87,6 +87,8 @@ export const mr: Translation<typeof en> = {
   "report.contact": "संपर्काची तक्रार करा",
   "report.title": "या चॅटची तक्रार करायची?",
   "report.body": "Parley या तक्रारीची नोंद ठेवते. चॅटमधील इतर काहीही बदलत नाही.",
+  "profile.private": "खाजगी प्रोफाइल",
+  "profile.privateText": "फक्त {name} यांचे संपर्कच त्यांचा फोटो आणि माहिती पाहू शकतात.",
   "report.action": "तक्रार करा",
   "report.done": "तक्रार नोंदवली. Parley सुरक्षित ठेवल्याबद्दल धन्यवाद.",
   "exit.action": "ग्रुप सोडा",

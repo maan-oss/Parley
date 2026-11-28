@@ -101,6 +101,8 @@ export const ru: Translation<typeof en> = {
   "report.contact": "Пожаловаться на контакт",
   "report.title": "Пожаловаться на этот чат?",
   "report.body": "Parley сохраняет запись об этой жалобе. Ничего другого в чате не меняется.",
+  "profile.private": "Закрытый профиль",
+  "profile.privateText": "Фото и сведения о себе {name} показывает только своим контактам.",
   "report.action": "Пожаловаться",
   "report.done": "Жалоба отправлена. Спасибо, что помогаете делать Parley безопаснее.",
   "exit.action": "Выйти из группы",

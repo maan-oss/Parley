@@ -91,6 +91,8 @@ export const fr: Translation<typeof en> = {
   "report.contact": "Signaler le contact",
   "report.title": "Signaler cette discussion ?",
   "report.body": "Parley conserve une trace de ce signalement. Rien d’autre ne change dans la discussion.",
+  "profile.private": "Profil privé",
+  "profile.privateText": "Seuls les contacts de {name} voient sa photo et sa description.",
   "report.action": "Signaler",
   "report.done": "Signalement envoyé. Merci de contribuer à la sécurité de Parley.",
   "exit.action": "Quitter le groupe",

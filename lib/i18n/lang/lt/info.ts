@@ -96,6 +96,8 @@ export const lt: Translation<typeof en> = {
   "report.contact": "Pranešti apie kontaktą",
   "report.title": "Pranešti apie šį pokalbį?",
   "report.body": "Parley saugo šio pranešimo įrašą. Nieko kito pokalbyje nekeičiama.",
+  "profile.private": "Privatus profilis",
+  "profile.privateText": "{name} nuotrauką ir aprašą mato tik jo kontaktai.",
   "report.action": "Pranešti",
   "report.done": "Pranešta. Ačiū, kad saugote Parley.",
   "exit.action": "Išeiti iš grupės",

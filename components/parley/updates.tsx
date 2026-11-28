@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { memo, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref, startTransition } from "react";
+import { memo, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref, startTransition } from "react";
 import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, X } from "lucide-react";
 import { PickerSheet } from "./pickers";
 import { StatusPrivacy } from "./status-privacy";
@@ -15,8 +15,8 @@ import { COLLAGE_MIN, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_TYPES, isLive, isScop
 import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type ArchivedUpdate } from "@/lib/status-archive";
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
-import { useApp, useCalmMotion } from "./provider";
-import { Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
+import { useApp } from "./provider";
+import { Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useNow, revealWhenLoaded } from "./ui";
 import { ScrollPage } from "./shell";
 import { PaneRest } from "./pane-rest";
 // The updates booked for later, under My status. Part of the page itself rather than loaded after it, so opening Updates is
@@ -234,6 +234,15 @@ export function UpdatesScreen() {
     if (mine.length) setViewing({ ids: mine.map((s) => s.id), start: 0, origin });
     else setCompose({ mode: "text" });
   }, [confirmed, mine]);
+  // Leaving the tab (Next keeps it, hidden, to come back to: preserving-ui-state.md) puts away an update being watched and the
+  // person's menu: coming back finds the list, not an update left open.
+  useLayoutEffect(
+    () => () => {
+      setViewing(null);
+      setMenu(null);
+    },
+    [],
+  );
   const closeViewer = () => {
     setViewing(null);
     setSnap((s) => (s ? { seen: null, recent: s.recent } : s));
@@ -429,6 +438,14 @@ export function UpdatesScreen() {
   );
   const phonePage = (
     <div className="mx-auto flex w-full max-w-[760px] flex-col gap-5 pb-6">
+      {/* Nobody's updates yet: your own card at full width, with the picture and a word on what comes here under it, rather
+          than one small card alone at the start of an empty row. */}
+      {people.length === 0 ? (
+        <section aria-label={t("status.recent")} className="flex flex-col gap-1 px-4">
+          <MyStatusCard mine={mine} pending={pending} now={now} onView={openMine} onAdd={addFirst} onText={() => setCompose({ mode: "text" })} />
+          <Empty tight icon={CircleDashed} art="updates" title={t("status.empty.title")} text={t("status.empty.text")} className="py-6" />
+        </section>
+      ) : (
       <section aria-label={t("status.recent")} className="relative">
         <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 start-0 z-10 w-6 bg-gradient-to-r from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-l", edges.start ? "opacity-100" : "opacity-0")} />
         <span aria-hidden className={cn("pointer-events-none absolute inset-y-0 end-0 z-10 w-10 bg-gradient-to-l from-background to-transparent transition-opacity duration-300 rtl:bg-gradient-to-r", edges.end ? "opacity-100" : "opacity-0")} />
@@ -442,6 +459,7 @@ export function UpdatesScreen() {
           </FlipList>
         </div>
       </section>
+      )}
 
       {quiet.length > 0 && (
         <section className="flex flex-col gap-1">
@@ -759,10 +777,7 @@ function MyStatusCard({
   const label = failed.length ? t("status.mine.retryLabel") : mine.length ? t("status.mine.label", { count: mine.length }) : t("status.mine.add");
 
   const tone = failed.length ? "failed" : going ? "sending" : mine.length ? "live" : "none";
-  // The glint round a live ring plays only when motion is on.
-  const reduce = useReduceMotion();
-  const calm = useCalmMotion();
-  const still = reduce || calm;
+  // No glint runs round your ring: it is there, still, each time the tab shows.
   const picture = shown ? (
     <span data-status-thumb={me.id} className="relative grid size-[56px] place-items-center overflow-hidden rounded-full bg-[#12110f]" style={shown.kind === "voice" || shown.kind === "text" ? { background: statusBackground(shown.bg ?? "") } : undefined}>
       {shown.preview ? (
@@ -827,7 +842,7 @@ function MyStatusCard({
           {back && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/70 to-transparent" />}
           {/* Your picture up in the corner, big enough to know at a glance, with the + tucked on its edge. */}
           <span className="absolute start-1.5 top-1.5">
-            <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still} close={latest?.audience === "close"}>
+            <StoryRing tone={tone} progress={going?.progress ?? 0} close={latest?.audience === "close"}>
               <Avatar name={me.name} hue={me.hue} photo={me.photo} size={40} />
             </StoryRing>
           </span>
@@ -863,7 +878,7 @@ function MyStatusCard({
         className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[24px] px-3.5 py-3.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
       >
         {/* Green when the newest update is for close friends, as the people it went to see it. */}
-        <StoryRing tone={tone} progress={going?.progress ?? 0} orbit={tone === "live" && !still} close={latest?.audience === "close"}>
+        <StoryRing tone={tone} progress={going?.progress ?? 0} close={latest?.audience === "close"}>
           {picture}
         </StoryRing>
         <span className="min-w-0 flex-1">

@@ -87,6 +87,8 @@ export const sw: Translation<typeof en> = {
   "report.contact": "Ripoti mtu",
   "report.title": "Ripoti mazungumzo haya?",
   "report.body": "Parley inahifadhi rekodi ya ripoti hii. Hakuna kingine kwenye mazungumzo kinachobadilika.",
+  "profile.private": "Wasifu wa faragha",
+  "profile.privateText": "Ni waasiliani wa {name} pekee wanaoweza kuona picha na maelezo yake.",
   "report.action": "Ripoti",
   "report.done": "Imeripotiwa. Asante kwa kusaidia kuweka Parley salama.",
   "exit.action": "Ondoka kwenye kikundi",

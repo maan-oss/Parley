@@ -89,6 +89,8 @@ export const ptPT: Translation<typeof en> = {
   "report.contact": "Denunciar contacto",
   "report.title": "Denunciar esta conversa?",
   "report.body": "O Parley guarda um registo desta denúncia. Nada mais na conversa muda.",
+  "profile.private": "Perfil privado",
+  "profile.privateText": "Só os contactos de {name} podem ver a fotografia e a info.",
   "report.action": "Denunciar",
   "report.done": "Denúncia enviada. Obrigado por manter o Parley seguro.",
   "exit.action": "Sair do grupo",

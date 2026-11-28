@@ -87,6 +87,8 @@ export const bn: Translation<typeof en> = {
   "report.contact": "কন্টাক্ট রিপোর্ট করুন",
   "report.title": "এই চ্যাট রিপোর্ট করবেন?",
   "report.body": "Parley এই রিপোর্টের একটি রেকর্ড রাখে। চ্যাটের অন্য কিছু বদলায় না।",
+  "profile.private": "ব্যক্তিগত প্রোফাইল",
+  "profile.privateText": "শুধু {name}-এর পরিচিতিরা তাঁর ছবি ও পরিচিতি দেখতে পান।",
   "report.action": "রিপোর্ট করুন",
   "report.done": "রিপোর্ট করা হয়েছে। Parley-কে নিরাপদ রাখায় ধন্যবাদ।",
   "exit.action": "গ্রুপ ছাড়ুন",

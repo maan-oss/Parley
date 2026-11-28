@@ -87,6 +87,8 @@ export const te: Translation<typeof en> = {
   "report.contact": "కాంటాక్ట్‌ను నివేదించండి",
   "report.title": "ఈ చాట్‌ను నివేదించాలా?",
   "report.body": "Parley ఈ నివేదిక రికార్డును ఉంచుతుంది. చాట్‌లో మరేదీ మారదు.",
+  "profile.private": "ప్రైవేట్ ప్రొఫైల్",
+  "profile.privateText": "{name} కాంటాక్ట్‌లు మాత్రమే వారి ఫోటో, పరిచయం చూడగలరు.",
   "report.action": "నివేదించండి",
   "report.done": "నివేదించబడింది. Parleyని సురక్షితంగా ఉంచినందుకు ధన్యవాదాలు.",
   "exit.action": "గ్రూప్ నుండి వెళ్ళండి",

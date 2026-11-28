@@ -90,6 +90,8 @@ export const ca: Translation<typeof en> = {
   "report.contact": "Informa del contacte",
   "report.title": "Vol informar d’aquest xat?",
   "report.body": "Parley guarda un registre d’aquest informe. No canvia res més del xat.",
+  "profile.private": "Perfil privat",
+  "profile.privateText": "Només els contactes de {name} poden veure la seva foto i la seva descripció.",
   "report.action": "Informa",
   "report.done": "Informe enviat. Gràcies per mantenir Parley segur.",
   "exit.action": "Surt del grup",

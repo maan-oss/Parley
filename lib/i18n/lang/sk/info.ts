@@ -96,6 +96,8 @@ export const sk: Translation<typeof en> = {
   "report.contact": "Nahlásiť kontakt",
   "report.title": "Nahlásiť túto konverzáciu?",
   "report.body": "Parley si uchováva záznam o tomto hlásení. Nič iné v konverzácii sa nemení.",
+  "profile.private": "Súkromný profil",
+  "profile.privateText": "Fotku a informácie o sebe ukazuje {name} len svojim kontaktom.",
   "report.action": "Nahlásiť",
   "report.done": "Nahlásené. Ďakujeme, že pomáhate udržiavať Parley bezpečný.",
   "exit.action": "Opustiť skupinu",

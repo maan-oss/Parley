@@ -97,6 +97,20 @@ function radiusOf(el: HTMLElement, r: DOMRect) {
   return REST_RADIUS;
 }
 
+// Each corner of the tile as the chat shows it (a bubble's corner by its tail is tighter than the others), so the photo flying
+// back lands in exactly that shape, not in an even rounding that the tile then snaps out of. Top left, top right, bottom
+// right, bottom left.
+function cornersOf(el: HTMLElement, r: DOMRect): number[] {
+  const most = Math.min(r.width, r.height) / 2;
+  const px = (v: string) => (v.endsWith("%") ? (parseFloat(v) / 100) * Math.min(r.width, r.height) : parseFloat(v)) || 0;
+  for (let n: HTMLElement | null = el, i = 0; n && i < 3; n = n.parentElement, i++) {
+    const cs = getComputedStyle(n);
+    const four = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(px);
+    if (four.some((v) => v > 0)) return four.map((v) => Math.min(v, most));
+  }
+  return [REST_RADIUS, REST_RADIUS, REST_RADIUS, REST_RADIUS];
+}
+
 // The largest box a photo or video takes at rest, leaving room for the bars above and below it (and, on a
 // computer, for the arrows either side). Zoomed in, it reaches under them.
 function fitBox(w: number, h: number, vp: Size): Box {
@@ -829,12 +843,18 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const cx = useMotionValue(0);
   const cy = useMotionValue(0);
   const cr = useMotionValue(REST_RADIUS);
+  // The corners on the way back: each follows the tile's own (cornersOf); otherwise all four are `cr`.
+  const ctl = useMotionValue(-1);
+  const ctr = useMotionValue(-1);
+  const cbr = useMotionValue(-1);
+  const cbl = useMotionValue(-1);
   // Down while pulling to close: the black thins as it's pulled, and the photo's corners round off as it comes away,
   // like a card lifted out of the screen.
   const dragY = useMotionValue(0);
-  const clip = useTransform([cx, cy, cr, dragY, fk], ([x, y, r, d, k]: number[]) => {
+  const clip = useTransform([cx, cy, cr, dragY, fk, ctl, ctr, cbr, cbl], ([x, y, r, d, k, a, b, c, e]: number[]) => {
     const lift = Math.min(18, Math.max(0, d) / 8) / Math.max(0.2, k);
-    return `inset(${Math.max(0, y)}px ${Math.max(0, x)}px round ${Math.max(0, r + lift)}px)`;
+    const round = a < 0 ? `${Math.max(0, r + lift)}px` : [a, b, c, e].map((v) => `${Math.max(0, v + lift)}px`).join(" ");
+    return `inset(${Math.max(0, y)}px ${Math.max(0, x)}px round ${round})`;
   });
   const ground = useTransform(dragY, [0, 320], [1, 0.25]);
   // The black behind the photo comes up as the photo leaves its tile, and clears as it flies back, so the chat shows
@@ -969,17 +989,32 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     cover(tile);
     setFlying(true);
     void animate(dim, 0, { duration: 0.24, ease: "easeOut" });
-    animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around });
-    animate(fy, fy.get() + (to.top + to.height / 2 - (now.top + now.height / 2)) / around, { ...FLY_BACK, velocity: carry(fling.y) / around });
-    animate(fk, k / around, FLY_SIZE);
-    animate(cx, (box.width - to.width / k) / 2, FLY_SIZE);
-    animate(cy, (box.height - to.height / k) / 2, FLY_SIZE);
-    animate(cr, radiusOf(tile, to) / k, FLY_SIZE);
-    // Landed: the tile shows again under the photo, which then fades off it.
-    window.setTimeout(() => {
+    const runs = [
+      animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around }),
+      animate(fy, fy.get() + (to.top + to.height / 2 - (now.top + now.height / 2)) / around, { ...FLY_BACK, velocity: carry(fling.y) / around }),
+      animate(fk, k / around, FLY_SIZE),
+      animate(cx, (box.width - to.width / k) / 2, FLY_SIZE),
+      animate(cy, (box.height - to.height / k) / 2, FLY_SIZE),
+      animate(cr, radiusOf(tile, to) / k, FLY_SIZE),
+      // Each corner from where the photo's are now to the tile's own.
+      ...cornersOf(tile, to).map((v, i) => {
+        const corner = [ctl, ctr, cbr, cbl][i];
+        corner.set(cr.get());
+        return animate(corner, v / k, FLY_SIZE);
+      }),
+    ];
+    // Landed: the tile shows again under the photo, exactly where and as big as the photo now is, and the viewer goes. It
+    // waits for the flight itself to end, not for a clock: on a busy page the flight runs behind, and a viewer gone early
+    // left the photo to snap from wherever it had got to into the tile's shape.
+    let landed = false;
+    const land = () => {
+      if (landed) return;
+      landed = true;
       uncover();
       onClose();
-    }, FLY_SIZE.visualDuration * 1000);
+    };
+    void Promise.all(runs.map((r) => r.finished)).then(land, land);
+    window.setTimeout(land, 1200);
   };
   const close = () => fly({ x: 0, y: 0 });
 

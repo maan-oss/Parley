@@ -87,6 +87,8 @@ export const ko: Translation<typeof en> = {
   "report.contact": "연락처 신고",
   "report.title": "이 채팅을 신고할까요?",
   "report.body": "Parley가 이 신고 기록을 보관해요. 채팅의 다른 내용은 바뀌지 않아요.",
+  "profile.private": "비공개 프로필",
+  "profile.privateText": "{name}님의 연락처에 있는 사람만 사진과 소개를 볼 수 있어요.",
   "report.action": "신고",
   "report.done": "신고했어요. Parley를 안전하게 지켜 주셔서 감사해요.",
   "exit.action": "그룹 나가기",

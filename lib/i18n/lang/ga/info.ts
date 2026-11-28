@@ -108,6 +108,8 @@ export const ga: Translation<typeof en> = {
   "report.contact": "Tuairisc an teagmháil",
   "report.title": "An dtuairisceoidh tú an comhrá seo?",
   "report.body": "Coinníonn Parley taifead den tuairisc seo. Ní athraíonn aon rud eile sa chomhrá.",
+  "profile.private": "Próifíl phríobháideach",
+  "profile.privateText": "Ní fheiceann ach teagmhálaithe {name} a ngrianghraf agus a gcur síos.",
   "report.action": "Tuairisc",
   "report.done": "Tuairiscíodh. Go raibh maith agat as Parley a choinneáil sábháilte.",
   "exit.action": "Fág an grúpa",

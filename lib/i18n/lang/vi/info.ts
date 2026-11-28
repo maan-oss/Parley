@@ -87,6 +87,8 @@ export const vi: Translation<typeof en> = {
   "report.contact": "Báo cáo liên hệ",
   "report.title": "Báo cáo trò chuyện này?",
   "report.body": "Parley lưu một bản ghi về báo cáo này. Không có gì khác trong trò chuyện thay đổi.",
+  "profile.private": "Hồ sơ riêng tư",
+  "profile.privateText": "Chỉ danh bạ của {name} mới xem được ảnh và phần giới thiệu.",
   "report.action": "Báo cáo",
   "report.done": "Đã báo cáo. Cảm ơn bạn đã giúp Parley an toàn.",
   "exit.action": "Rời nhóm",

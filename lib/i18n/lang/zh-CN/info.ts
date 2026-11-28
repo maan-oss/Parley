@@ -87,6 +87,8 @@ export const zhCN: Translation<typeof en> = {
   "report.contact": "举报联系人",
   "report.title": "举报此聊天？",
   "report.body": "Parley 会保留此次举报的记录。聊天中的其他内容不会改变。",
+  "profile.private": "私密资料",
+  "profile.privateText": "只有 {name} 的联系人能看到其头像和简介。",
   "report.action": "举报",
   "report.done": "已举报。感谢你帮助保障 Parley 的安全。",
   "exit.action": "退出群组",

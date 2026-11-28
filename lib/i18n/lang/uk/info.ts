@@ -101,6 +101,8 @@ export const uk: Translation<typeof en> = {
   "report.contact": "Поскаржитися на контакт",
   "report.title": "Поскаржитися на цей чат?",
   "report.body": "Parley зберігає запис про цю скаргу. Більше в чаті нічого не змінюється.",
+  "profile.private": "Закритий профіль",
+  "profile.privateText": "Фото й відомості про себе {name} показує лише своїм контактам.",
   "report.action": "Поскаржитися",
   "report.done": "Скаргу надіслано. Дякуємо, що допомагаєте зберігати Parley безпечним.",
   "exit.action": "Вийти з групи",

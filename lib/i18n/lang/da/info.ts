@@ -87,6 +87,8 @@ export const da: Translation<typeof en> = {
   "report.contact": "Rapportér kontakt",
   "report.title": "Rapportér denne chat?",
   "report.body": "Parley gemmer en registrering af denne rapport. Intet andet i chatten ændres.",
+  "profile.private": "Privat profil",
+  "profile.privateText": "Kun {name}s kontakter kan se deres billede og om-tekst.",
   "report.action": "Rapportér",
   "report.done": "Rapporteret. Tak, fordi du hjælper med at holde Parley sikkert.",
   "exit.action": "Forlad gruppe",

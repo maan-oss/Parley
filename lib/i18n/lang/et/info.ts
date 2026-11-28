@@ -87,6 +87,8 @@ export const et: Translation<typeof en> = {
   "report.contact": "Teata kontaktist",
   "report.title": "Kas teatada sellest vestlusest?",
   "report.body": "Parley säilitab selle teate. Vestluse muu sisu ei muutu.",
+  "profile.private": "Privaatne profiil",
+  "profile.privateText": "Kasutaja {name} fotot ja tutvustust näevad ainult tema kontaktid.",
   "report.action": "Teata",
   "report.done": "Teatatud. Aitäh, et hoiate Parley turvalisena.",
   "exit.action": "Lahku grupist",

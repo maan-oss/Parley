@@ -87,6 +87,8 @@ export const fi: Translation<typeof en> = {
   "report.contact": "Ilmianna yhteystieto",
   "report.title": "Ilmiannetaanko tämä keskustelu?",
   "report.body": "Parley tallentaa tämän ilmiannon. Mikään muu keskustelussa ei muutu.",
+  "profile.private": "Yksityinen profiili",
+  "profile.privateText": "Vain käyttäjän {name} yhteystiedot näkevät kuvan ja tietoja-tekstin.",
   "report.action": "Ilmianna",
   "report.done": "Ilmiannettu. Kiitos, että pidätte Parleyn turvallisena.",
   "exit.action": "Poistu ryhmästä",

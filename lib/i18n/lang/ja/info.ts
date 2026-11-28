@@ -87,6 +87,8 @@ export const ja: Translation<typeof en> = {
   "report.contact": "連絡先を報告",
   "report.title": "このチャットを報告しますか？",
   "report.body": "Parley はこの報告の記録を保存します。チャットのほかの内容は変わりません。",
+  "profile.private": "非公開のプロフィール",
+  "profile.privateText": "{name}さんの写真と自己紹介は、連絡先の人だけが見られます。",
   "report.action": "報告",
   "report.done": "報告しました。Parley の安全を守ってくださり、ありがとうございます。",
   "exit.action": "グループを退出",

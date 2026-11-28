@@ -87,6 +87,8 @@ export const ps: Translation<typeof en> = {
   "report.contact": "اړیکه راپور کړئ",
   "report.title": "ایا دا چټ راپور کړئ؟",
   "report.body": "Parley د دې راپور ریکارډ ساتي. په چټ کې نور هیڅ نه بدلېږي.",
+  "profile.private": "شخصي پروفایل",
+  "profile.privateText": "یوازې د {name} اړیکې د هغه انځور او پېژندنه لیدلای شي.",
   "report.action": "راپور ورکړئ",
   "report.done": "راپور ورکړل شو. د Parley خوندي ساتلو لپاره مننه.",
   "exit.action": "له ډلې ووځئ",

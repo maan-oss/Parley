@@ -87,6 +87,8 @@ export const af: Translation<typeof en> = {
   "report.contact": "Rapporteer kontak",
   "report.title": "Rapporteer hierdie klets?",
   "report.body": "Parley hou ’n rekord van hierdie verslag. Niks anders in die klets verander nie.",
+  "profile.private": "Privaat profiel",
+  "profile.privateText": "Net {name} se kontakte kan hul foto en meer oor hulle sien.",
   "report.action": "Rapporteer",
   "report.done": "Gerapporteer. Dankie dat u Parley veilig help hou.",
   "exit.action": "Verlaat groep",

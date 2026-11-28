@@ -87,6 +87,8 @@ export const th: Translation<typeof en> = {
   "report.contact": "รายงานผู้ติดต่อ",
   "report.title": "รายงานแชทนี้ไหม?",
   "report.body": "Parley เก็บบันทึกของการรายงานนี้ ส่วนอื่นของแชทจะไม่เปลี่ยนแปลง",
+  "profile.private": "โปรไฟล์ส่วนตัว",
+  "profile.privateText": "เฉพาะรายชื่อติดต่อของ {name} เท่านั้นที่เห็นรูปและข้อมูลเกี่ยวกับเขา",
   "report.action": "รายงาน",
   "report.done": "รายงานแล้ว ขอบคุณที่ช่วยให้ Parley ปลอดภัย",
   "exit.action": "ออกจากกลุ่ม",

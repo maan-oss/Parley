@@ -87,6 +87,8 @@ export const lo: Translation<typeof en> = {
   "report.contact": "ລາຍງານຜູ້ຕິດຕໍ່",
   "report.title": "ລາຍງານແຊັດນີ້ບໍ?",
   "report.body": "Parley ເກັບບັນທຶກການລາຍງານນີ້ໄວ້. ບໍ່ມີສິ່ງອື່ນໃນແຊັດປ່ຽນແປງ.",
+  "profile.private": "ໂປຣໄຟລ໌ສ່ວນຕົວ",
+  "profile.privateText": "ມີແຕ່ລາຍຊື່ຕິດຕໍ່ຂອງ {name} ທີ່ເຫັນຮູບ ແລະ ຂໍ້ມູນຂອງເຂົາ.",
   "report.action": "ລາຍງານ",
   "report.done": "ລາຍງານແລ້ວ. ຂອບໃຈທີ່ຊ່ວຍໃຫ້ Parley ປອດໄພ.",
   "exit.action": "ອອກຈາກກຸ່ມ",

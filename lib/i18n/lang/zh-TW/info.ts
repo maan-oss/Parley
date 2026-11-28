@@ -87,6 +87,8 @@ export const zhTW: Translation<typeof en> = {
   "report.contact": "檢舉聯絡人",
   "report.title": "要檢舉此聊天嗎？",
   "report.body": "Parley 會保存此檢舉紀錄。聊天中的其他內容不會變動。",
+  "profile.private": "私人個人檔案",
+  "profile.privateText": "只有 {name} 的聯絡人能看到其大頭貼和簡介。",
   "report.action": "檢舉",
   "report.done": "已檢舉。感謝你協助維護 Parley 的安全。",
   "exit.action": "離開群組",

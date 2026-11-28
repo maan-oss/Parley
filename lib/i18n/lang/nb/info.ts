@@ -87,6 +87,8 @@ export const nb: Translation<typeof en> = {
   "report.contact": "Rapporter kontakt",
   "report.title": "Rapportere denne chatten?",
   "report.body": "Parley lagrer en logg over denne rapporten. Ingenting annet i chatten endres.",
+  "profile.private": "Privat profil",
+  "profile.privateText": "Bare kontaktene til {name} kan se bildet og om-teksten.",
   "report.action": "Rapporter",
   "report.done": "Rapportert. Takk for at du hjelper med å holde Parley trygt.",
   "exit.action": "Forlat gruppen",

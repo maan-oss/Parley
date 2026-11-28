@@ -87,6 +87,8 @@ export const az: Translation<typeof en> = {
   "report.contact": "Kontakta şikayət et",
   "report.title": "Bu söhbətə şikayət edilsin?",
   "report.body": "Parley bu şikayətin qeydini saxlayır. Söhbətin qalan hissəsi dəyişmir.",
+  "profile.private": "Gizli profil",
+  "profile.privateText": "Yalnız {name} adlı şəxsin kontaktları onun şəklini və haqqında məlumatı görə bilər.",
   "report.action": "Şikayət et",
   "report.done": "Şikayət göndərildi. Parley-i təhlükəsiz saxladığınız üçün təşəkkür edirik.",
   "exit.action": "Qrupdan çıx",

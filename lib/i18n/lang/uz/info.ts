@@ -87,6 +87,8 @@ export const uz: Translation<typeof en> = {
   "report.contact": "Kontakt haqida shikoyat",
   "report.title": "Bu suhbat haqida shikoyat qilinsinmi?",
   "report.body": "Parley bu shikoyat qaydini saqlaydi. Suhbatdagi boshqa narsa o‘zgarmaydi.",
+  "profile.private": "Yopiq profil",
+  "profile.privateText": "{name} rasmini va o‘zi haqidagi ma’lumotni faqat uning kontaktlari ko‘radi.",
   "report.action": "Shikoyat qilish",
   "report.done": "Shikoyat yuborildi. Parley’ni xavfsiz saqlashga yordam berganingiz uchun rahmat.",
   "exit.action": "Guruhdan chiqish",

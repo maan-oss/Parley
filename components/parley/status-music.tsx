@@ -16,6 +16,7 @@ import { useI18n } from "./i18n";
 import { AutoHeight, Button, Sheet, Spinner, Switch, spring } from "./ui";
 import { uploadBlob } from "./upload";
 import { RecordMini } from "./status-place";
+import { songArtwork } from "@/app/actions";
 
 export const MUSIC_SECONDS = 15;
 const PICK_MAX_BYTES = 60 * 1024 * 1024;
@@ -160,9 +161,17 @@ export function MusicSheet({ open, initial, onClose, onDone, placeable = false }
     setPick((was) => ({ file, title: titleOf(file.name), start: Math.max(0, Math.min(duration - MUSIC_SECONDS, duration / 3)), duration, art: null, shown: was?.shown ?? true }));
     setPlaying(true);
     // Its cover and tagged name, read from the file as it plays.
+    // Its cover and tagged name, read from the file as it plays; a file with no cover of its own gets the song's cover from
+    // the catalogue, by its name (songArtwork, through Parley's server).
     void import("@/lib/media/music")
       .then((m) => m.songTags(file))
-      .then((tags) => setPick((p) => (p && p.file === file ? { ...p, art: tags.art, title: tags.title?.slice(0, 80) || p.title } : p)))
+      .then(async (tags) => {
+        const title = tags.title?.slice(0, 80) || titleOf(file.name);
+        setPick((p) => (p && p.file === file ? { ...p, art: tags.art, title } : p));
+        if (tags.art) return;
+        const art = await songArtwork(title, tags.artist ?? undefined);
+        if (art) setPick((p) => (p && p.file === file && !p.art ? { ...p, art } : p));
+      })
       .catch(() => {});
   };
 

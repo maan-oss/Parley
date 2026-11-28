@@ -87,6 +87,8 @@ export const sq: Translation<typeof en> = {
   "report.contact": "Raporto kontaktin",
   "report.title": "Të raportohet kjo bisedë?",
   "report.body": "Parley mban një regjistër të këtij raporti. Asgjë tjetër në bisedë nuk ndryshon.",
+  "profile.private": "Profil privat",
+  "profile.privateText": "Vetëm kontaktet e {name} mund ta shohin foton dhe përshkrimin.",
   "report.action": "Raporto",
   "report.done": "U raportua. Faleminderit që e mbani Parley të sigurt.",
   "exit.action": "Dil nga grupi",

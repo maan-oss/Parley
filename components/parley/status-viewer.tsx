@@ -18,6 +18,7 @@ import { useApp } from "./provider";
 import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion, revealWhenLoaded } from "./ui";
 import { EmojiPanel } from "./emoji-panel";
 import { MentionOpen, MentionWords, directChatWith, quoteOf } from "./status-mentions";
+import { PersonSheet } from "./person-sheet";
 import { PollResults, PollSticker, QuestionSticker, STICKER_WIDTH } from "./status-stickers";
 import { EmojiArt, MusicRecord, NameTag, PlacedView, TextArt, cleanDecor } from "./status-place";
 import { VoiceNoteArt } from "./status-voice-note";
@@ -145,6 +146,7 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const from = useRef<Box | null>(origin);
   const rest = useRef<Box & { r: number }>({ x: 0, y: 0, w: 1, h: 1, r: 0 });
   const closing = useRef(false);
+  const closeStale = useRef(false);
   const radius = desktop ? 28 : 0;
 
   // The card's resting place, unaffected by the pull or the zoom (offsets ignore transforms).
@@ -201,8 +203,16 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const chrome = useTransform(p, [0.55, 1], [0, 1]);
 
   const requestClose = () => {
-    if (closing.current) return;
+    // Already on its way out: a second tap does nothing, unless the first never finished (its animation cut off with the
+    // screen put away), when it goes at once rather than leaving the viewer stuck open.
+    if (closing.current) {
+      if (closeStale.current) onClose();
+      return;
+    }
     closing.current = true;
+    window.setTimeout(() => {
+      closeStale.current = true;
+    }, 900);
     // Its sound and pictures stop the moment it starts to go, not when the card has finished shrinking away.
     for (const media of overlayRef.current?.querySelectorAll<HTMLMediaElement>("audio, video") ?? []) media.pause();
     if (reduce) return onClose();
@@ -464,6 +474,8 @@ function Story({
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [viewersOpen, setViewersOpen] = useState(false);
   const [confirm, setConfirm] = useState(false);
+  // Someone mentioned on the update, whose profile is open over it (person-sheet.tsx).
+  const [profile, setProfile] = useState<{ id: Id; name: string } | null>(null);
   const [away, setAway] = useState(false);
   const [burst, setBurst] = useState<{ emoji: string; key: number } | null>(null);
   const [announce, setAnnounce] = useState("");
@@ -480,7 +492,7 @@ function Story({
   const [answering, setAnswering] = useState(false);
   // An update this browser has no key for yet (lib/e2e/flow.ts): nothing of it shows, only that it is on its way.
   const waiting = current.meta?.undecryptable === true;
-  const sheetOpen = viewersOpen || confirm;
+  const sheetOpen = viewersOpen || confirm || !!profile;
   // The story holds still while you hold it, pause it, type, react, a menu or sheet is over it, or the tab is away.
   const holding = held || stopped || typing || answering || replying || reactOpen || moreOpen || sheetOpen || !!menu || away;
   const musicMs = music ? Math.max(3, Math.min(15, music.dur)) * 1000 : 0;
@@ -764,13 +776,19 @@ function Story({
   const preview = !waiting && current.kind === "text" ? current.meta?.preview : undefined;
   const wordsAt = !waiting && current.kind === "text" && current.meta?.words && typeof current.meta.words === "object" ? current.meta.words : undefined;
   const collage = current.meta?.collage;
-  // A name mentioned on the update opens that person's profile (their chat's info), and the viewer goes.
+  // A name mentioned on the update opens that person's profile over it, the update held still under it. Closing the profile
+  // goes back to the update; Message goes to the chat with them, and the viewer goes.
   const openMention = (id: Id) => {
     if (id === meId) return;
+    const named = (current.meta?.mentions ?? []).find((m) => m.id === id)?.name ?? decor.flatMap((d) => (d.kind === "mention" && d.id === id ? [d.name] : []))[0] ?? state.users[id]?.name ?? "";
+    setProfile({ id, name: named });
+  };
+  const messagePerson = (id: Id) => {
+    setProfile(null);
     void directChatWith({ chat, sync }, id).then((res) => {
       if (!res.ok) return toast(errorText(res));
       requestClose();
-      router.push(`/chats/${res.chatId}/info`);
+      router.push(`/chats/${res.chatId}`);
     });
   };
   return (
@@ -1356,6 +1374,7 @@ function Story({
           }
         />
         {own && <ViewersSheet open={viewersOpen} onClose={() => setViewersOpen(false)} status={current} />}
+        <PersonSheet person={profile} onClose={() => setProfile(null)} onMessage={messagePerson} layer="z-[75]" />
         <Sheet open={confirm} onClose={() => setConfirm(false)} title={t("status.story.deleteTitle")} layer="z-[70]">
           <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
             <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("status.story.deleteBody")}</p>

@@ -87,6 +87,8 @@ export const gu: Translation<typeof en> = {
   "report.contact": "સંપર્ક રિપોર્ટ કરો",
   "report.title": "આ ચૅટ રિપોર્ટ કરશો?",
   "report.body": "Parley આ રિપોર્ટનો રેકૉર્ડ રાખે છે. ચૅટમાં બીજું કંઈ બદલાતું નથી.",
+  "profile.private": "ખાનગી પ્રોફાઇલ",
+  "profile.privateText": "ફક્ત {name}ના સંપર્કો જ તેમનો ફોટો અને પરિચય જોઈ શકે છે.",
   "report.action": "રિપોર્ટ કરો",
   "report.done": "રિપોર્ટ થઈ ગયો. Parleyને સુરક્ષિત રાખવા બદલ આભાર.",
   "exit.action": "ગ્રુપ છોડો",

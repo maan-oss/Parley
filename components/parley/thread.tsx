@@ -37,7 +37,7 @@ import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
-import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded } from "./ui";
+import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -174,6 +174,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [editing, setEditing] = useState<Message | null>(null);
   const [nowAtMount] = useState(() => Date.now());
   const [focus, setFocus] = useState<Focus | null>(null);
+  // A message held when Parley was put away isn't still held on coming back after a while (FRESH_EVENT).
+  useOnFresh(!!focus, () => setFocus(null));
   // A choice from a held message's menu that opens a sheet of its own (Forward, Message info, Search the web): the lifted copy
   // goes at once rather than gliding back down over the sheet as it comes up (FocusLayer, `instant`).
   const [dropLift, setDropLift] = useState(false);
@@ -935,7 +937,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       divider: true,
     },
     { key: "wall", label: t("thread.wallpaper.title"), icon: Wallpaper, onSelect: () => setWallOpen(true) },
-    { key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: true, children: rest },
+    // On a phone the rarer choices fold into More, to keep the card short; on a computer, with room and a pointer, they are
+    // all simply there.
+    ...(desktop ? rest.map((i, n) => ({ ...i, divider: n === 0 })) : [{ key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: true, children: rest }]),
   ];
 
   const togglePick = (id: Id) =>
@@ -1097,7 +1101,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const FOLD = new Set(["searchWeb", "saveFiles", "remind", "favouriteSticker", "favouriteGif", "pin", "select", "minfo"]);
     const tiles = items.filter((i) => STRIP.includes(i.key)).map((i) => ({ ...i, strip: true, divider: false }));
     const folded = items.filter((i) => FOLD.has(i.key)).map((i) => ({ ...i, divider: false }));
-    const fold = folded.length > 1;
+    // Folded into More on a phone only: a computer's menu lists them all.
+    const fold = !desktop && folded.length > 1;
     const main = items.filter((i) => !STRIP.includes(i.key) && i.key !== "delete" && (!fold || !FOLD.has(i.key))).map((i) => ({ ...i, divider: false }));
     const del = items.filter((i) => i.key === "delete").map((i) => ({ ...i, divider: true }));
     return [...tiles, ...main, ...(fold ? [{ key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: main.length > 0, children: folded }] : []), ...del];
@@ -2519,7 +2524,8 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                 ) : (
                   <Pin aria-hidden size={15} strokeWidth={2} className="shrink-0 rotate-45 text-muted-foreground" />
                 )}
-                <span className="relative block h-[34px] min-w-0 flex-1 overflow-hidden">
+                {/* Its own height from the words (any text size), so a "g" or a "y" is never cut off at the foot. */}
+                <span className="relative block min-h-[34px] min-w-0 flex-1 overflow-hidden py-px">
                   <AnimatePresence initial={false} mode="popLayout">
                     <motion.span
                       key={current.id}
@@ -2529,11 +2535,11 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                       transition={spring}
                       className="block"
                     >
-                      <span className="block truncate text-[11.5px] leading-[15px] font-semibold text-muted-foreground">
+                      <span className="block truncate text-[11.5px] leading-[1.35] font-semibold text-muted-foreground">
                         <span>{label}</span>
                         {who && <span> · {who}</span>}
                       </span>
-                      <span dir="auto" className="block truncate text-start text-[14px] leading-[19px]">
+                      <span dir="auto" className="block truncate pb-px text-start text-[14px] leading-[1.4]">
                         {line}
                       </span>
                     </motion.span>

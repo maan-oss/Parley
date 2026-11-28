@@ -26,6 +26,7 @@ import {
   usersByPhones,
   bindSimToSession,
   simOfSession,
+  profileFor as profileForAccount,
 } from "@/lib/server/accounts";
 import { forgetDoc, readDoc, writeDoc } from "@/lib/server/docs";
 import { CHANNELS, acceptMatch, listen as listenFor, rechannel as rechannelFor, report as reportFrom, stopListening } from "@/lib/server/bump";
@@ -51,6 +52,7 @@ import {
   joinRequestsFor,
   decideJoin,
   callableUser as callableUserEngine,
+  isBlocked,
   leaveChat,
   send,
   inviteLinkFor,
@@ -1147,6 +1149,42 @@ export async function callableUser(otherId: string): Promise<Result<{ user: User
   if (!userId) return failure("session.signInAgain");
   if (typeof otherId !== "string" || otherId.length > 100) return failure("calls.notOnParley");
   return await callableUserEngine(userId, otherId);
+}
+
+// A song's cover, for music on an update whose file carries none (status-music.tsx): looked up by its name in Apple's public
+// music catalogue, from the server, so the person's device never asks Apple itself. Only the name goes; the result comes back
+// as a small picture to keep in the update. Nothing when it isn't found, or the catalogue doesn't answer quickly.
+export async function songArtwork(title: string, artist?: string): Promise<string | null> {
+  const userId = await requireUser();
+  if (!userId || typeof title !== "string") return null;
+  const term = [title, typeof artist === "string" ? artist : ""].join(" ").replace(/[_]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+  if (term.length < 2) return null;
+  try {
+    const found = await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=1&term=${encodeURIComponent(term)}`, { signal: AbortSignal.timeout(4000), cache: "no-store" });
+    if (!found.ok) return null;
+    const body = (await found.json()) as { results?: { artworkUrl100?: string }[] };
+    const art = body.results?.[0]?.artworkUrl100;
+    if (typeof art !== "string" || !/^https:\/\/[a-z0-9.-]+\.mzstatic\.com\//i.test(art)) return null;
+    const image = await fetch(art.replace(/\/\d+x\d+bb\./, "/160x160bb."), { signal: AbortSignal.timeout(4000), cache: "no-store" });
+    const type = image.headers.get("content-type") ?? "";
+    if (!image.ok || !/^image\/(jpeg|png)/.test(type)) return null;
+    const bytes = Buffer.from(await image.arrayBuffer());
+    if (bytes.length > 45_000) return null;
+    return `data:${type.startsWith("image/png") ? "image/png" : "image/jpeg"};base64,${bytes.toString("base64")}`;
+  } catch {
+    return null;
+  }
+}
+
+// Someone's profile as this account sees it (a name mentioned on an update, say): what their privacy choices let it see, and
+// whether they keep the rest to their contacts. Nothing for someone blocked either way.
+export async function profileOf(otherId: string): Promise<Result<{ user: User; private: boolean }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof otherId !== "string" || otherId.length > 100) return failure("calls.notOnParley");
+  if ((await isBlocked(userId, otherId)) || (await isBlocked(otherId, userId))) return failure("calls.blocked");
+  const found = await profileForAccount(userId, otherId);
+  return found ? { ok: true, ...found } : failure("calls.notOnParley");
 }
 
 // The people who can be picked in Settings → Privacy → Status: this account's contacts, as the server counts them.

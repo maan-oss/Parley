@@ -87,6 +87,8 @@ export const fa: Translation<typeof en> = {
   "report.contact": "گزارش مخاطب",
   "report.title": "این گفتگو گزارش شود؟",
   "report.body": "Parley سابقه این گزارش را نگه می‌دارد. چیز دیگری در گفتگو تغییر نمی‌کند.",
+  "profile.private": "نمایه خصوصی",
+  "profile.privateText": "فقط مخاطبان {name} می‌توانند عکس و درباره او را ببینند.",
   "report.action": "گزارش",
   "report.done": "گزارش شد. متشکریم که Parley را امن نگه می‌دارید.",
   "exit.action": "خروج از گروه",

@@ -100,6 +100,8 @@ export const hr: Translation<typeof en> = {
   "report.contact": "Prijavi kontakt",
   "report.title": "Prijaviti ovaj razgovor?",
   "report.body": "Parley bilježi ovu prijavu. Ništa drugo u razgovoru se ne mijenja.",
+  "profile.private": "Privatni profil",
+  "profile.privateText": "Samo kontakti korisnika {name} vide njegovu fotografiju i opis.",
   "report.action": "Prijavi",
   "report.done": "Prijavljeno. Hvala što pomažete da Parley bude siguran.",
   "exit.action": "Napusti grupu",

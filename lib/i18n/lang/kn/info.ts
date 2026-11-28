@@ -87,6 +87,8 @@ export const kn: Translation<typeof en> = {
   "report.contact": "ಸಂಪರ್ಕವನ್ನು ವರದಿ ಮಾಡಿ",
   "report.title": "ಈ ಚಾಟ್ ವರದಿ ಮಾಡಬೇಕೇ?",
   "report.body": "ಈ ವರದಿಯ ದಾಖಲೆಯನ್ನು Parley ಇಡುತ್ತದೆ. ಚಾಟ್‌ನ ಬೇರೆ ಯಾವುದೂ ಬದಲಾಗುವುದಿಲ್ಲ.",
+  "profile.private": "ಖಾಸಗಿ ಪ್ರೊಫೈಲ್",
+  "profile.privateText": "{name} ಅವರ ಸಂಪರ್ಕಗಳು ಮಾತ್ರ ಅವರ ಫೋಟೋ ಮತ್ತು ಪರಿಚಯವನ್ನು ನೋಡಬಹುದು.",
   "report.action": "ವರದಿ ಮಾಡಿ",
   "report.done": "ವರದಿ ಮಾಡಲಾಗಿದೆ. Parley ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಲು ಸಹಾಯ ಮಾಡಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
   "exit.action": "ಗುಂಪಿನಿಂದ ಹೊರಬನ್ನಿ",

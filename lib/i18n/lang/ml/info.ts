@@ -87,6 +87,8 @@ export const ml: Translation<typeof en> = {
   "report.contact": "കോൺടാക്റ്റ് റിപ്പോർട്ട് ചെയ്യുക",
   "report.title": "ഈ ചാറ്റ് റിപ്പോർട്ട് ചെയ്യണോ?",
   "report.body": "ഈ റിപ്പോർട്ടിന്റെ രേഖ Parley സൂക്ഷിക്കും. ചാറ്റിലെ മറ്റൊന്നും മാറില്ല.",
+  "profile.private": "സ്വകാര്യ പ്രൊഫൈൽ",
+  "profile.privateText": "{name}-ന്റെ കോൺടാക്റ്റുകൾക്ക് മാത്രമേ ഫോട്ടോയും വിവരണവും കാണാനാകൂ.",
   "report.action": "റിപ്പോർട്ട് ചെയ്യുക",
   "report.done": "റിപ്പോർട്ട് ചെയ്തു. Parley സുരക്ഷിതമാക്കുന്നതിന് നന്ദി.",
   "exit.action": "ഗ്രൂപ്പ് വിടുക",

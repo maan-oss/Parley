@@ -87,6 +87,8 @@ export const bg: Translation<typeof en> = {
   "report.contact": "Докладвай контакта",
   "report.title": "Да се докладва ли този чат?",
   "report.body": "Parley пази запис за този доклад. Нищо друго в чата не се променя.",
+  "profile.private": "Личен профил",
+  "profile.privateText": "Само контактите на {name} виждат снимката и информацията за него.",
   "report.action": "Докладвай",
   "report.done": "Докладът е изпратен. Благодарим, че пазите Parley безопасен.",
   "exit.action": "Напусни групата",

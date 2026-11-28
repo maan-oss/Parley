@@ -96,6 +96,8 @@ export const cs: Translation<typeof en> = {
   "report.contact": "Nahlásit kontakt",
   "report.title": "Nahlásit tento chat?",
   "report.body": "Parley si tuto zprávu o nahlášení uchová. Nic jiného v chatu se nemění.",
+  "profile.private": "Soukromý profil",
+  "profile.privateText": "Fotku a informace o sobě ukazuje {name} jen svým kontaktům.",
   "report.action": "Nahlásit",
   "report.done": "Nahlášeno. Díky, že pomáháte udržovat Parley bezpečný.",
   "exit.action": "Opustit skupinu",

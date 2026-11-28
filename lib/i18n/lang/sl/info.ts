@@ -107,6 +107,8 @@ export const sl: Translation<typeof en> = {
   "report.contact": "Prijaviti stik",
   "report.title": "Ali želite prijaviti ta klepet?",
   "report.body": "Parley hrani zapis o tej prijavi. Nič drugega v klepetu se ne spremeni.",
+  "profile.private": "Zasebni profil",
+  "profile.privateText": "Fotografijo in opis uporabnika {name} vidijo le njegovi stiki.",
   "report.action": "Prijaviti",
   "report.done": "Prijavljeno. Hvala, ker pomagate varovati Parley.",
   "exit.action": "Zapustiti skupino",

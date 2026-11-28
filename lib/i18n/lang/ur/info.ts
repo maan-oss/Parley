@@ -87,6 +87,8 @@ export const ur: Translation<typeof en> = {
   "report.contact": "رابطے کی رپورٹ کریں",
   "report.title": "یہ چیٹ رپورٹ کریں؟",
   "report.body": "Parley اس رپورٹ کا ریکارڈ رکھتا ہے۔ چیٹ کی کوئی اور چیز نہیں بدلتی۔",
+  "profile.private": "نجی پروفائل",
+  "profile.privateText": "صرف {name} کے رابطے ان کی تصویر اور تعارف دیکھ سکتے ہیں۔",
   "report.action": "رپورٹ کریں",
   "report.done": "رپورٹ ہو گئی۔ Parley کو محفوظ رکھنے میں مدد کرنے کا شکریہ۔",
   "exit.action": "گروپ سے نکلیں",

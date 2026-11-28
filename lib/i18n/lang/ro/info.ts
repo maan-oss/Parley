@@ -94,6 +94,8 @@ export const ro: Translation<typeof en> = {
   "report.contact": "Raportați contactul",
   "report.title": "Raportați această conversație?",
   "report.body": "Parley păstrează o înregistrare a acestui raport. Nimic altceva din conversație nu se schimbă.",
+  "profile.private": "Profil privat",
+  "profile.privateText": "Doar contactele lui {name} îi pot vedea fotografia și descrierea.",
   "report.action": "Raportați",
   "report.done": "Raportat. Vă mulțumim că păstrați Parley sigur.",
   "exit.action": "Părăsiți grupul",

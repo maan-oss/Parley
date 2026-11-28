@@ -112,6 +112,8 @@ export const ar: Translation<typeof en> = {
   "report.contact": "الإبلاغ عن جهة الاتصال",
   "report.title": "الإبلاغ عن هذه الدردشة؟",
   "report.body": "يحتفظ Parley بسجل لهذا البلاغ، ولا يتغيّر شيء آخر في الدردشة.",
+  "profile.private": "ملف شخصي خاص",
+  "profile.privateText": "جهات اتصال {name} فقط يمكنها رؤية صورته ونبذته.",
   "report.action": "إبلاغ",
   "report.done": "تم الإبلاغ. شكرًا لمساعدتك في إبقاء Parley آمنًا.",
   "exit.action": "مغادرة المجموعة",

@@ -101,6 +101,8 @@ export const pl: Translation<typeof en> = {
   "report.contact": "Zgłoś kontakt",
   "report.title": "Zgłosić ten czat?",
   "report.body": "Parley zapisuje informację o zgłoszeniu. Nic innego w czacie się nie zmienia.",
+  "profile.private": "Profil prywatny",
+  "profile.privateText": "Zdjęcie i opis {name} widzą tylko jego kontakty.",
   "report.action": "Zgłoś",
   "report.done": "Zgłoszono. Dziękujemy, że dbasz o bezpieczeństwo w Parley.",
   "exit.action": "Opuść grupę",

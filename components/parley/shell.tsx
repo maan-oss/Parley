@@ -21,7 +21,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText } from "./ui";
+import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -32,7 +32,7 @@ import type { WaitingMessage } from "./waiting-sheet";
 import type { Key, Translate } from "@/lib/i18n";
 import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
-import { matchesAtWidth } from "@/lib/viewport";
+import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { useSelectBarUp } from "./select-bars";
 import { pushedOnPhone } from "./screen-push";
@@ -152,6 +152,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   usePageTransition(pathname, mainRef);
   // Links inside the chats area move in place; without a network, a tab opens from this device (app-nav.ts).
   useInPlaceLinks();
+  useFreshAfterAway(router);
 
   useEffect(() => {
     if (needsSetup) router.replace(pathname === "/chats" ? "/setup" : `/setup?next=${encodeURIComponent(pathname)}`);
@@ -250,6 +251,46 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
     </MotionConfig>
   );
+}
+
+// Back on a phone after a minute or more away, Parley opens fresh, as a phone's app does: on Chats, with whatever was left
+// open put away (FRESH_EVENT: a sheet, a menu, a held message, an update being watched). A quick look at another app comes
+// back to just where it was. Not on a computer, where a window is left and come back to all day; not during a call; not when
+// a photo was being taken or picked (the camera puts Parley away); and not when something else moved it meanwhile (an alert
+// tapped opens its chat).
+const AWAY_FRESH_MS = 60_000;
+function useFreshAfterAway(router: { replace: (href: string) => void }) {
+  useEffect(() => {
+    let hiddenAt: number | null = null;
+    let hiddenPath = "";
+    let picking = 0;
+    const onPick = (e: Event) => {
+      if (e.target instanceof HTMLInputElement && e.target.type === "file") picking = Date.now();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") {
+        hiddenAt = Date.now();
+        hiddenPath = window.location.pathname;
+        return;
+      }
+      const away = hiddenAt === null ? 0 : Date.now() - hiddenAt;
+      hiddenAt = null;
+      if (away < AWAY_FRESH_MS || Date.now() - picking < 10 * 60_000) return;
+      if (window.matchMedia(SPLIT_QUERY).matches || !window.matchMedia("(pointer: coarse)").matches) return;
+      window.setTimeout(() => {
+        const path = window.location.pathname;
+        if (path !== hiddenPath || /^\/(call|group-call|call-room|setup)(\/|$)/.test(path)) return;
+        window.dispatchEvent(new Event(FRESH_EVENT));
+        if (path !== "/chats") router.replace("/chats");
+      }, 350);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    document.addEventListener("click", onPick, true);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("click", onPick, true);
+    };
+  }, [router]);
 }
 
 export type ScreenMove = "forward" | "back" | "fade" | "swap" | "tab-forward" | "tab-back";

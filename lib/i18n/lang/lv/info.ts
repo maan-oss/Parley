@@ -94,6 +94,8 @@ export const lv: Translation<typeof en> = {
   "report.contact": "Ziņot par kontaktu",
   "report.title": "Ziņot par šo tērzēšanu?",
   "report.body": "Parley glabā šī ziņojuma ierakstu. Nekas cits tērzēšanā nemainās.",
+  "profile.private": "Privāts profils",
+  "profile.privateText": "{name} foto un aprakstu redz tikai viņa kontakti.",
   "report.action": "Ziņot",
   "report.done": "Ziņojums nosūtīts. Paldies, ka palīdzat padarīt Parley drošu.",
   "exit.action": "Pamest grupu",

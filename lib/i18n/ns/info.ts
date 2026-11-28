@@ -92,6 +92,8 @@ export const en = {
   "report.contact": "Report contact",
   "report.title": "Report this chat?",
   "report.body": "Parley keeps a record of this report. Nothing else in the chat changes.",
+  "profile.private": "Private profile",
+  "profile.privateText": "Only {name}’s contacts can see their photo and about.",
   "report.action": "Report",
   "report.done": "Reported. Thanks for keeping Parley safe.",
   "exit.action": "Exit group",

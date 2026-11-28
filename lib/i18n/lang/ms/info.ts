@@ -87,6 +87,8 @@ export const ms: Translation<typeof en> = {
   "report.contact": "Laporkan kenalan",
   "report.title": "Laporkan sembang ini?",
   "report.body": "Parley menyimpan rekod laporan ini. Tiada apa-apa lain dalam sembang berubah.",
+  "profile.private": "Profil peribadi",
+  "profile.privateText": "Hanya kenalan {name} boleh melihat foto dan maklumat mereka.",
   "report.action": "Laporkan",
   "report.done": "Dilaporkan. Terima kasih kerana membantu memastikan Parley selamat.",
   "exit.action": "Keluar kumpulan",

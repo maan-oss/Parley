@@ -94,6 +94,8 @@ export const sr: Translation<typeof en> = {
   "report.contact": "Prijavi kontakt",
   "report.title": "Prijaviti ovaj razgovor?",
   "report.body": "Parley čuva zapis o ovoj prijavi. Ništa drugo u razgovoru se ne menja.",
+  "profile.private": "Приватни профил",
+  "profile.privateText": "Само контакти корисника {name} виде његову фотографију и опис.",
   "report.action": "Prijavi",
   "report.done": "Prijavljeno. Hvala što čuvate Parley bezbednim.",
   "exit.action": "Napusti grupu",
