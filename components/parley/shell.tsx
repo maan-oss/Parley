@@ -709,6 +709,11 @@ const RAIL_LABEL = "relative max-w-[60px] shrink-0 text-[10.5px] leading-[1.25] 
 const PILL = springCss(0.3, 0.1);
 const TAB_POP = springCss(0.32, 0.3);
 const LENS = springCss(0.32, 0.12);
+// A held tab's lens swells, as iOS's does under a finger, on a spring with some give, and settles back as it is let go. It
+// grows within the bar's own padding, so it never crosses the bar's edge.
+const LENS_SWELL = springCss(0.34, 0.32);
+const LENS_SETTLE = springCss(0.36, 0.18);
+const SWOLLEN = "1.12 1.1";
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.
@@ -1006,10 +1011,22 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, cell, still, lens]);
 
+  // The lens's swell, on its own `scale` (its glide is on `transform`), started from wherever it is now.
+  const swellRun = useRef<Animation | null>(null);
+  const swell = (on: boolean) => {
+    const el = lensEl.current;
+    if (!el || still) return;
+    const now = getComputedStyle(el).scale;
+    swellRun.current?.cancel();
+    const to = on ? SWOLLEN : "1";
+    const timing = on ? LENS_SWELL : LENS_SETTLE;
+    swellRun.current = el.animate([{ scale: now === "none" ? "1" : now }, { scale: to }], { duration: timing.duration, easing: timing.easing, fill: "forwards" });
+  };
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary) return;
     dragged.current = false;
     window.clearTimeout(backTimer.current);
+    swell(true);
     // The lens goes to the tab under the finger, carrying on from where it is (a second tap mid-glide doesn't stop it).
     const at = tabAt(e.clientX);
     const to = sign.current * at * cell;
@@ -1050,6 +1067,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const g = gesture.current;
     gesture.current = null;
     if (!g || g.id !== e.pointerId) return;
+    swell(false);
     if (!g.on) {
       // A tap opens its tab, and the lens is already there. Anything else (a hold that opened the accounts, a press the page
       // scrolled away from) leaves the open tab where it was, and the lens goes back to it.
