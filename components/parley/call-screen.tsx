@@ -1335,6 +1335,10 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const selfBottom = desktop ? "124px" : "calc(env(safe-area-inset-bottom) + 132px)";
   const ownPicture = call.sharing ? call.screenStream : call.localStream;
   const ownMirror = !call.sharing && call.facing === "user";
+  // Your own picture fills the screen while theirs isn't on (a video call ringing, or your camera just turned on in a voice
+  // call), as FaceTime and WhatsApp show it, rather than a small square over their photo; when their picture comes, yours
+  // goes to the corner.
+  const selfFull = selfVideoOn && !pictured && !swap && !ended;
   const callAgainIcon = (onThisCall ? call.media : media) === "video" ? Video : Phone;
   const moreItems: MoreItem[] = [
     ...(canShare && !desktop && active ? [{ label: call.sharing ? t("calls.control.stopSharing") : t("calls.control.shareScreen"), icon: call.sharing ? MonitorOff : MonitorUp, onSelect: toggleShare }] : []),
@@ -1385,7 +1389,14 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       )}
       {/* With no picture on the stage, it takes the person's colour as a soft light behind them. It fades as their picture
           comes in, and dims once the call is over. */}
-      <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
+      <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap || selfFull ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
+      <AnimatePresence>
+        {selfFull && (
+          <motion.div key="self-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="pointer-events-none absolute inset-0">
+            <StreamView stream={ownPicture} muted fit={call.sharing ? "contain" : "cover"} mirror={ownMirror} className="size-full bg-transparent" />
+          </motion.div>
+        )}
+      </AnimatePresence>
       {/* Swapped: this person's own picture large, coming up over the other's, which stays under it. */}
       <AnimatePresence>
         {swap && (
@@ -1394,14 +1405,14 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           </motion.div>
         )}
       </AnimatePresence>
-      {pictured && (
+      {(pictured || selfFull) && (
         <>
           <div className={cn("pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent transition-opacity duration-300", (!chrome || (topTone.start && topTone.end)) && "opacity-0")} aria-hidden />
           <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent transition-opacity duration-300", !chrome && "opacity-0")} aria-hidden />
         </>
       )}
 
-      {selfVideoOn && (
+      {selfVideoOn && !selfFull && (
         <SelfView
           stage={stage}
           stream={swap ? call.remoteStream : ownPicture}
@@ -1493,7 +1504,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {/* While there is no picture to show: the person's picture large in the middle, with their mute under it. After the
           call: the name large at the top, with how it ended, as WhatsApp shows "No answer". While a picture fills the
           screen it stays in its place, faded out under it, so the picture can come up over it and go back to it. */}
-      <div aria-hidden={pictured || swap || undefined} className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center transition-opacity duration-300", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]", (pictured || swap) && "pointer-events-none opacity-0")}>
+      <div aria-hidden={pictured || swap || selfFull || undefined} className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center transition-opacity duration-300", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]", (pictured || swap || selfFull) && "pointer-events-none opacity-0")}>
         {deviceStop && <h1 className="max-w-full truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>}
         <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">
           <CallHalo name={name} hue={hue} photo={person.photo} size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156} ringing={ringing && !screeningShown}>

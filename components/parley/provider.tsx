@@ -603,6 +603,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const queue = useRef<Promise<void>>(Promise.resolve());
   // How many messages have been queued in each chat, for the drafts queued before them (persist).
   const sendsQueued = useRef(new Map<Id, number>());
+  // Messages waiting for someone who has no device to seal them for yet, and how many times each has been tried.
+  const waitingForKeys = useRef(new Map<Id, number>());
   // Counts the changes made here and the updates that came from the server. A fresh copy that was asked for before one of
   // them can be older than it, so resync checks this before it replaces anything.
   const changes = useRef(0);
@@ -1081,6 +1083,22 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           if ("ok" in sealed) {
             // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
             if (op.type === "chat") return;
+            // Nobody to seal it for yet (they haven't opened Parley on a device since signing up, or are signed out everywhere):
+            // the message isn't refused. It waits in the chat with its clock, as one does with no connection, and is sealed
+            // again now and then, so it goes as soon as they have a device. It is kept for a reload meanwhile (lib/outbox.ts).
+            if (op.type === "insert" && sealed.code === "e2e.noDevices") {
+              const id = op.message.id;
+              const tries = (waitingForKeys.current.get(id) ?? 0) + 1;
+              waitingForKeys.current.set(id, tries);
+              window.setTimeout(
+                () => {
+                  if (stateRef.current.messages[op.message.chatId]?.some((m) => m.id === id)) persistRef.current(op);
+                  else waitingForKeys.current.delete(id);
+                },
+                Math.min(60_000, 4_000 * tries),
+              );
+              return;
+            }
             if (op.type === "insert") {
               await failedHere();
               dispatch({ type: "delete", messageId: op.message.id, forEveryone: false });

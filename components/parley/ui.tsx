@@ -2187,16 +2187,18 @@ function MenuLayer({
     for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
     shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
     if (mode === "context" && column.current) {
-      const out = column.current.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.95)" }], { duration: 170, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+      // Long enough to be seen going, and eased in and out, so it shrinks away rather than blinking out (a fast-out curve had
+      // it at a third of its strength by the second frame).
+      const out = column.current.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
       void out.finished.catch(() => {}).then(() => safeToRemove?.());
       return;
     }
-    lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
+    lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
     const run = quiet || mode === "desktop"
-      ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 140, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
+      ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
       : mode === "sheet"
-        ? el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
-        : el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.86)" }], { duration: 170, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+        ? el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
+        : el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.88)" }], { duration: 230, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
   }, [present, safeToRemove, mode]);
   // Moved while open (what it hangs from rose to make room for a row opening in it): it glides to its new place on the

@@ -63,11 +63,11 @@ export function useDeviceChoice(): DeviceChoice {
   return useSyncExternalStore(subscribe, deviceChoice, () => ({ noise: true }));
 }
 
-// What to ask the browser for when opening the microphone: the chosen one (if any), with echo cancellation and gain control
-// always on, and noise suppression as the person set it.
+// What to ask the browser for when opening the microphone: the chosen one (if any), with echo cancellation, gain control and
+// the browser's own noise suppression always on. The person's noise setting is for RNNoise on top (call-denoise.ts).
 export function micAudio(): MediaTrackConstraints {
-  const { mic, noise } = deviceChoice();
-  return { ...(mic ? { deviceId: { ideal: mic } } : {}), echoCancellation: true, autoGainControl: true, noiseSuppression: noise };
+  const { mic } = deviceChoice();
+  return { ...(mic ? { deviceId: { ideal: mic } } : {}), echoCancellation: true, autoGainControl: true, noiseSuppression: true };
 }
 
 // The camera the person picked on a computer, when there is one. A phone's front and back cameras are chosen by facing instead.

@@ -53,12 +53,20 @@ export function cameraVideo(one = false): MediaTrackConstraints {
 }
 
 // The size and rate a call's camera is asked for (see cameraVideo).
+// A phone held upright asks for an upright picture: asked for a wide one, a phone's camera starts wide and turns upright a
+// moment later, and the face in the picture jumps in size as it does.
 function cameraSize(one = false): MediaTrackConstraints {
-  return one || frameCryptoSupported() ? { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } } : {};
+  if (!(one || frameCryptoSupported())) return {};
+  const upright = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches && window.innerHeight > window.innerWidth;
+  return upright ? { width: { ideal: 720 }, height: { ideal: 1280 }, frameRate: { ideal: 30 } } : { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
 }
 
 // A call's microphone: marked as speech, so the browser tunes its processing and encoding for a voice, and with noise
 // cancellation on (Settings → the call's own devices; on unless turned off), put through RNNoise (call-denoise.ts).
+function onPhone(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
 async function speech(stream: MediaStream): Promise<MediaStream> {
   const mic = stream.getAudioTracks()[0];
   if (!mic) return stream;
@@ -67,7 +75,10 @@ async function speech(stream: MediaStream): Promise<MediaStream> {
   } catch {
     // Not every browser lets it be set; the call sounds as before.
   }
-  if (!deviceChoice().noise) return stream;
+  // On a phone the browser's own echo cancellation and noise suppression do the work: putting the microphone through Web Audio
+  // there (RNNoise) can take a phone's audio out of its call mode, which weakens its echo cancellation, and the other person
+  // hears themselves.
+  if (!deviceChoice().noise || onPhone()) return stream;
   const clean = await denoised(mic);
   if (clean === mic) return stream;
   return new MediaStream([clean, ...stream.getVideoTracks()]);
