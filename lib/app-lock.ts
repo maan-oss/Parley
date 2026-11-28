@@ -198,12 +198,32 @@ export async function turnOffAppLock(pin: string): Promise<AppLockResult> {
   return { ok: true };
 }
 
-export function setBiometricUnlock(on: boolean): void {
+// Face ID, Touch ID or a fingerprint as a way in beside the PIN. In a browser it is a passkey made for this alone
+// (lib/face/device-lock.ts), kept with the lock; in the apps the phone is asked directly.
+export function setBiometricUnlock(on: boolean, passkey?: PasskeyLock): void {
   const lock = readAppLock();
-  if (lock) writeAppLock({ ...lock, biometric: on });
+  if (lock) writeAppLock({ ...lock, biometric: on, ...(passkey ? { passkey } : {}) });
 }
 
 export function setLockAfter(lockAfter: LockAfter): void {
   const lock = readAppLock();
   if (lock) writeAppLock({ ...lock, lockAfter });
+}
+
+// Signing in with the account's password is a stronger check than the app lock, so the page it opens isn't locked again
+// (auth-screen.tsx notes it; app-lock-gate.tsx reads it once, at the start). It lasts the next minute only.
+const SIGNED_IN_KEY = "parley.signedInAt";
+export function noteSignedIn(): void {
+  try {
+    sessionStorage.setItem(SIGNED_IN_KEY, String(Date.now()));
+  } catch {}
+}
+export function justSignedIn(): boolean {
+  try {
+    const at = Number(sessionStorage.getItem(SIGNED_IN_KEY) || 0);
+    sessionStorage.removeItem(SIGNED_IN_KEY);
+    return Date.now() - at < 60_000;
+  } catch {
+    return false;
+  }
 }

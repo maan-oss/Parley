@@ -241,6 +241,7 @@ export const fil: Translation<typeof en> = {
   "music.stop": "Ihinto",
   "music.part": "Ang bahagi ng kanta na ipe-play",
   "music.another": "Pumili ng iba",
+  "music.show": "Ipakita sa update",
   "close.title": "Malalapit na kaibigan",
   "close.empty": "Piliin kung sino ang makakatanggap ng mga update mo para sa malalapit na kaibigan",
   "close.edit": "I-edit ang malalapit mong kaibigan",

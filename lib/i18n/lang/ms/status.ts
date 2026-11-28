@@ -241,6 +241,7 @@ export const ms: Translation<typeof en> = {
   "music.stop": "Henti",
   "music.part": "Bahagian lagu yang dimainkan",
   "music.another": "Pilih yang lain",
+  "music.show": "Tunjukkan pada kemas kini",
   "close.title": "Kawan rapat",
   "close.empty": "Pilih siapa yang menerima kemas kini kawan rapat anda",
   "close.edit": "Edit kawan rapat anda",

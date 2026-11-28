@@ -2040,7 +2040,10 @@ function FocusLayer({
     return () => cancelAnimationFrame(id);
   }, [cardKey]);
   const listH = cardH?.key === cardKey ? cardH.h : guessH;
-  const menuH = focus?.held && heldH ? heldH : listH;
+  // More opened in the card: the message, its reactions and the card all rise together by as much, and settle back as it shuts.
+  const [grow, setGrow] = useState<{ key: string; h: number } | null>(null);
+  const extra = grow && grow.key === cardKey ? grow.h : 0;
+  const menuH = focus?.held && heldH ? heldH : listH + extra;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
   // Where the card hangs: under the lifted message, lined up with its outer edge (the right for your own messages in English).
@@ -2048,7 +2051,7 @@ function FocusLayer({
   const menuAt = !focus
     ? null
     : lifted && place
-      ? { x: mine !== (dir === "rtl") ? place.r.right - 264 : place.r.left - 264 + 254, y: place.r.bottom + place.shift + 10 }
+      ? { x: mine !== (dir === "rtl") ? place.r.right - 264 : place.r.left - 264 + 254, y: place.r.top + place.shift + Math.min(place.r.height, place.room ?? Infinity) + 10 }
       : { x: focus.x, y: focus.y };
 
   // The lifted copy of the bubble: the same markup, without ids or test hooks, and inert.
@@ -2154,7 +2157,7 @@ function FocusLayer({
                 initial="rest"
                 animate={{ y: place.shift, scale: 1.03 }}
                 exit="leave"
-                transition={{ type: "spring", visualDuration: 0.34, bounce: 0.22 }}
+                transition={{ type: "spring", visualDuration: 0.34, bounce: 0.18 }}
               >
                 <div ref={copyRef} className="flex w-full flex-col items-stretch" />
               </motion.div>
@@ -2171,13 +2174,14 @@ function FocusLayer({
                 key="bar"
                 role="toolbar"
                 aria-label={t("thread.react.bar")}
-                initial={{ opacity: 0, scale: 0.7, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.7, y: 10, top: place.barTop }}
+                animate={{ opacity: 1, scale: 1, y: 0, top: place.barTop }}
                 // Closing is a quick fade and shrink, not the slow spring it opens with, so it is gone as the choice is made.
                 exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
-                transition={spring}
+                // It moves with the message (More opening under it) on the message's own spring.
+                transition={{ ...spring, top: { type: "spring", visualDuration: 0.34, bounce: 0.18 } }}
                 className="menu-surface fixed z-[58] flex touch-none items-center gap-0.5 rounded-full p-1.5"
-                style={{ left: place.left, top: place.barTop, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
+                style={{ left: place.left, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
                 {...scrubHandlers}
               >
                 {EMOJI_QUICK.map((e, i) => (
@@ -2222,7 +2226,7 @@ function FocusLayer({
           </>
         )}
       </AnimatePresence>
-      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={menuAt} />
+      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={menuAt} onGrow={(h) => setGrow({ key: cardKey, h })} />
     </>
   );
 }

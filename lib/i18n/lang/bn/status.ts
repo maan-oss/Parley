@@ -241,6 +241,7 @@ export const bn: Translation<typeof en> = {
   "music.stop": "থামান",
   "music.part": "গানের যে অংশটি বাজবে",
   "music.another": "অন্য গান বেছে নিন",
+  "music.show": "আপডেটে দেখান",
   "close.title": "ঘনিষ্ঠ বন্ধু",
   "close.empty": "ঘনিষ্ঠ বন্ধুদের আপডেট কারা পাবে তা বেছে নিন",
   "close.edit": "আপনার ঘনিষ্ঠ বন্ধুদের বদলান",

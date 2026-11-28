@@ -241,6 +241,7 @@ export const kk: Translation<typeof en> = {
   "music.stop": "Тоқтату",
   "music.part": "Ойналатын ән бөлігі",
   "music.another": "Басқасын таңдау",
+  "music.show": "Жаңартуда көрсету",
   "close.title": "Жақын достар",
   "close.empty": "Жақын достарға арналған жаңалықтарды кім алатынын таңдаңыз",
   "close.edit": "Жақын достарыңызды өңдеу",

@@ -241,6 +241,7 @@ export const zhCN: Translation<typeof en> = {
   "music.stop": "停止",
   "music.part": "要播放的歌曲片段",
   "music.another": "选择其他歌曲",
+  "music.show": "在动态上显示",
   "close.title": "亲密好友",
   "close.empty": "选择谁能收到你的亲密好友动态",
   "close.edit": "编辑亲密好友",

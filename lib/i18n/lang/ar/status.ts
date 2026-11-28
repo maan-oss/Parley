@@ -274,6 +274,7 @@ export const ar: Translation<typeof en> = {
   "music.stop": "إيقاف",
   "music.part": "الجزء الذي يُشغَّل من الأغنية",
   "music.another": "اختيار أخرى",
+  "music.show": "إظهارها على التحديث",
   "close.title": "الأصدقاء المقرّبون",
   "close.empty": "اختر من تصله تحديثات الأصدقاء المقرّبين",
   "close.edit": "تعديل قائمة الأصدقاء المقرّبين",

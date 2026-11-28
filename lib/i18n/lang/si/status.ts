@@ -241,6 +241,7 @@ export const si: Translation<typeof en> = {
   "music.stop": "නවත්වන්න",
   "music.part": "වාදනය වන ගීතයේ කොටස",
   "music.another": "වෙනත් එකක් තෝරන්න",
+  "music.show": "යාවත්කාලීනයේ පෙන්වන්න",
   "close.title": "සමීප මිතුරන්",
   "close.empty": "ඔබේ සමීප මිතුරන්ගේ යාවත්කාලීන ලැබිය යුත්තේ කවුරුන්දැයි තෝරන්න",
   "close.edit": "ඔබේ සමීප මිතුරන් සංස්කරණය කරන්න",

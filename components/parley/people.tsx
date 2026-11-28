@@ -346,7 +346,10 @@ function PeopleView() {
   // stops clear of the tab bar.
   // Before Meet people is set up the set-up picture is all there is, whatever the list asked for does: one key, so it isn't
   // faded out and in again when that answer comes back.
-  const shownKey = forYou ? (hasProfile ? listKey : "setup") : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
+  // An empty answer for one filter and the next (or the interest to pick) is the same picture with other words: one key,
+  // so the words turn into the next ones in place (Empty) rather than the whole screen fading out and back.
+  const forYouKey = !hasProfile ? "setup" : pickingInterest ? "people-empty" : suggestFailed ? "failed" : cards === null ? "loading" : cards.length === 0 ? "people-empty" : `cards|${listKey}`;
+  const shownKey = forYou ? forYouKey : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
 
   const segmented = (
     <div className="px-4 md:px-6">
@@ -356,9 +359,12 @@ function PeopleView() {
   // Before Meet people is set up there is nothing to filter, so the chips wait until then. The interests' own row opens
   // and closes in its own space rather than pushing what's under it in one jump. The bottom padding is room for the chips'
   // shadows, which the scroll row would otherwise cut off; the margin takes it back.
-  const filtersNode =
-    forYou && hasProfile ? (
-      <div className="mt-4">
+  const filtersNode = (
+    <AnimatePresence initial={false}>
+      {forYou && hasProfile && (
+      // The chips fold away with Requests and unfold with For you, rather than the page under them jumping.
+      <motion.div key="filters" initial={{ height: 0, opacity: 0, overflow: "hidden" }} animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }} exit={{ height: 0, opacity: 0, overflow: "hidden" }} transition={spring}>
+      <div className="pt-4">
         <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="-mb-5 flex cursor-grab gap-2 overflow-x-auto px-4 pt-2 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
           {filters.map((f) => (
             <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
@@ -383,11 +389,15 @@ function PeopleView() {
           )}
         </AnimatePresence>
       </div>
-    ) : null;
+      </motion.div>
+      )}
+    </AnimatePresence>
+  );
 
+  // One screen of the page giving way to the next crossfades, the new one rising a touch as the old one goes, together.
   const fade = (key: string, child: ReactNode) => (
-    <AnimatePresence initial={false} mode="wait">
-      <motion.div key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
+    <AnimatePresence initial={false} mode="popLayout">
+      <motion.div key={key} initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0 }} transition={fadeFast}>
         {child}
       </motion.div>
     </AnimatePresence>
@@ -403,13 +413,13 @@ function PeopleView() {
             <ScrollPage>
               {segmented}
               {filtersNode}
-              <div className="mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
+              <div className="relative mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
             </ScrollPage>
           </div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             {cardsNode ? (
               <ScrollPage>
-                <div className="px-6 pt-6 pb-8">{fade(`cards|${shownKey}`, cardsNode)}</div>
+                <div className="relative px-6 pt-6 pb-8">{fade(`cards|${shownKey}`, cardsNode)}</div>
               </ScrollPage>
             ) : (
               <PaneRest />
@@ -422,7 +432,7 @@ function PeopleView() {
           <ScrollPage>
             {segmented}
             {filtersNode}
-            <div className={cn("mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>
+            <div className={cn("relative mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>
           </ScrollPage>
         </>
       )}

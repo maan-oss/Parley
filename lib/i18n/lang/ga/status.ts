@@ -274,6 +274,7 @@ export const ga: Translation<typeof en> = {
   "music.stop": "Stad",
   "music.part": "An chuid den amhrán a sheinntear",
   "music.another": "Roghnaigh ceann eile",
+  "music.show": "Taispeáin ar an nuashonrú",
   "close.title": "Dlúthchairde",
   "close.empty": "Roghnaigh cé a fhaigheann do nuashonruithe dlúthchairde",
   "close.edit": "Cuir do dhlúthchairde in eagar",

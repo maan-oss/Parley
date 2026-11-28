@@ -241,6 +241,7 @@ export const es: Translation<typeof en> = {
   "music.stop": "Detener",
   "music.part": "La parte de la canción que suena",
   "music.another": "Elegir otra",
+  "music.show": "Mostrar en la actualización",
   "close.title": "Amigos cercanos",
   "close.empty": "Elige quién recibe tus estados para amigos cercanos",
   "close.edit": "Editar tus amigos cercanos",

@@ -255,6 +255,7 @@ export const ro: Translation<typeof en> = {
   "music.stop": "Opriți",
   "music.part": "Fragmentul din melodie care se redă",
   "music.another": "Alegeți alta",
+  "music.show": "Afișează pe actualizare",
   "close.title": "Prieteni apropiați",
   "close.empty": "Alegeți cine primește actualizările pentru prieteni apropiați",
   "close.edit": "Editați lista de prieteni apropiați",

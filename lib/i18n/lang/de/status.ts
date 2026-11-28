@@ -241,6 +241,7 @@ export const de: Translation<typeof en> = {
   "music.stop": "Stopp",
   "music.part": "Der Teil des Songs, der abgespielt wird",
   "music.another": "Anderen auswählen",
+  "music.show": "Im Status zeigen",
   "close.title": "Enge Freunde",
   "close.empty": "Wählen Sie, wer Ihre Updates für enge Freunde bekommt",
   "close.edit": "Enge Freunde bearbeiten",

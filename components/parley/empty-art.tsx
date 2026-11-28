@@ -94,7 +94,11 @@ const SIDE = 480;
 // The pictures already shown since the app opened: one of them is drawn at once, whole, with the words under it, rather than
 // fading up after them each time its screen opens.
 const seen = new Set<string>();
-export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; className?: string }) {
+// Whether a picture has been shown already (or fetched ahead), so it draws at once.
+export function artSeen(variant: EmptyArtVariant): boolean {
+  return seen.has(PICTURES[variant]);
+}
+export function EmptyArt({ variant, className, onReady }: { variant: EmptyArtVariant; className?: string; onReady?: () => void }) {
   const [broken, setBroken] = useState(false);
   const [known] = useState(() => seen.has(PICTURES[variant]));
   const [loaded, setLoaded] = useState(known);
@@ -105,8 +109,9 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
       if (!img?.complete || img.naturalWidth === 0) return;
       seen.add(PICTURES[variant]);
       setLoaded(true);
+      onReady?.();
     },
-    [variant],
+    [variant, onReady],
   );
   return (
     <motion.span
@@ -132,8 +137,12 @@ export function EmptyArt({ variant, className }: { variant: EmptyArtVariant; cla
           onLoad={() => {
             seen.add(PICTURES[variant]);
             setLoaded(true);
+            onReady?.();
           }}
-          onError={() => setBroken(true)}
+          onError={() => {
+            setBroken(true);
+            onReady?.();
+          }}
           className="block aspect-square h-auto w-full select-none dark:[filter:invert(0.93)_sepia(0.12)]"
         />
       )}

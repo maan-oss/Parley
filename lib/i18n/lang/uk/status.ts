@@ -269,6 +269,7 @@ export const uk: Translation<typeof en> = {
   "music.stop": "Зупинити",
   "music.part": "Фрагмент пісні, що відтворюється",
   "music.another": "Вибрати іншу",
+  "music.show": "Показувати в оновленні",
   "close.title": "Близькі друзі",
   "close.empty": "Виберіть, хто отримує оновлення для близьких друзів",
   "close.edit": "Змінити список близьких друзів",

@@ -13,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import type { StatusMeta } from "@/lib/types";
 import { useI18n } from "./i18n";
-import { AutoHeight, Button, Sheet, Spinner, spring } from "./ui";
+import { AutoHeight, Button, Sheet, Spinner, Switch, spring } from "./ui";
 import { uploadBlob } from "./upload";
 import { RecordMini } from "./status-place";
 
@@ -26,6 +26,10 @@ export interface MusicPick {
   title: string;
   start: number;
   duration: number;
+  // The song's cover from its own tags (lib/media/music.ts, songTags), a small JPEG data URL; null when it has none.
+  art?: string | null;
+  // Whether its record shows on a text update (where it was placed), or only plays, with its name in the top bar.
+  shown?: boolean;
 }
 
 const titleOf = (name: string) => name.replace(/\.[a-z0-9]{2,5}$/i, "").replace(/[_]+/g, " ").trim().slice(0, 80) || "Music";
@@ -40,7 +44,7 @@ export async function uploadMusic(pick: MusicPick, report: (f: number) => void):
   const id = crypto.randomUUID().replace(/-/g, "").slice(0, 24);
   const res = await uploadBlob(id, blob, { onProgress: report, encrypt: true });
   if (!res.ok) return { ok: false, error: res.error };
-  return { ok: true, music: { src: `/media/${id}`, title: pick.title, start: cut ? 0 : pick.start, dur: Math.min(MUSIC_SECONDS, Math.max(1, pick.duration - pick.start)) } };
+  return { ok: true, music: { src: `/media/${id}`, title: pick.title, start: cut ? 0 : pick.start, dur: Math.min(MUSIC_SECONDS, Math.max(1, pick.duration - pick.start)), ...(pick.art ? { art: pick.art } : {}) } };
 }
 
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -59,7 +63,12 @@ export function MusicChip({ pick, light = false, onEdit, onRemove }: { pick: Mus
       className={cn("inline-flex h-9 max-w-[240px] min-w-0 items-center rounded-full text-[13px] font-medium", light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18]" : "glass-dark text-white")}
     >
       <button type="button" onClick={onEdit} aria-label={t("status.music.change", { title: pick.title })} className="flex h-full min-w-0 items-center gap-1.5 ps-3 pe-1">
-        <Music size={14} strokeWidth={2} className="shrink-0" />
+        {pick.art ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={pick.art} alt="" className="size-5 shrink-0 rounded-[5px] object-cover" />
+        ) : (
+          <Music size={14} strokeWidth={2} className="shrink-0" />
+        )}
         <span className="truncate">{pick.title}</span>
       </button>
       <button type="button" onClick={onRemove} aria-label={t("status.music.remove")} className="grid size-8 shrink-0 place-items-center rounded-full opacity-75 hover:opacity-100">
@@ -70,7 +79,7 @@ export function MusicChip({ pick, light = false, onEdit, onRemove }: { pick: Mus
 }
 
 // Choosing the song and the stretch of it.
-export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; initial: MusicPick | null; onClose: () => void; onDone: (pick: MusicPick) => void }) {
+export function MusicSheet({ open, initial, onClose, onDone, placeable = false }: { open: boolean; initial: MusicPick | null; onClose: () => void; onDone: (pick: MusicPick) => void; placeable?: boolean }) {
   const { t } = useI18n();
   const input = useRef<HTMLInputElement>(null);
   const [pick, setPick] = useState<MusicPick | null>(initial);
@@ -148,8 +157,13 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
     if (!duration) return setProblem(t("status.music.unreadable"));
     // A song's best-known part is rarely its first seconds: the window starts a third of the way in, as a guess to move from.
     // It starts playing at once, so the part is heard as it is placed.
-    setPick({ file, title: titleOf(file.name), start: Math.max(0, Math.min(duration - MUSIC_SECONDS, duration / 3)), duration });
+    setPick((was) => ({ file, title: titleOf(file.name), start: Math.max(0, Math.min(duration - MUSIC_SECONDS, duration / 3)), duration, art: null, shown: was?.shown ?? true }));
     setPlaying(true);
+    // Its cover and tagged name, read from the file as it plays.
+    void import("@/lib/media/music")
+      .then((m) => m.songTags(file))
+      .then((tags) => setPick((p) => (p && p.file === file ? { ...p, art: tags.art, title: tags.title?.slice(0, 80) || p.title } : p)))
+      .catch(() => {});
   };
 
   // Dragging the window along the song.
@@ -205,7 +219,7 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
         ) : (
           <motion.div key={`song-${pick.title}`} initial={{ opacity: 0, transform: "translateY(10px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-10px)" }} transition={spring} className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <RecordMini title={pick.title} />
+              <RecordMini title={pick.title} art={pick.art} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15.5px] font-semibold" data-music-title>{pick.title}</span>
                 <span className="block text-[13px] text-muted-foreground tabular-nums">
@@ -272,6 +286,13 @@ export function MusicSheet({ open, initial, onClose, onDone }: { open: boolean; 
                 </AnimatePresence>
               </span>
             </div>
+            {/* Its record on the update, or the song with only its name in the top bar. */}
+            {placeable && (
+              <div className="flex items-center gap-3 rounded-[16px] bg-foreground/[0.05] px-4 py-3">
+                <span className="min-w-0 flex-1 text-[15px] font-medium">{t("status.music.show")}</span>
+                <Switch checked={pick.shown !== false} onChange={(v) => setPick({ ...pick, shown: v })} label={t("status.music.show")} />
+              </div>
+            )}
             {/* Another song takes the room its words need; adding it takes the rest, so neither wraps on a small phone. */}
             <div className="flex gap-2.5">
               <Button variant="glass" className="shrink-0 whitespace-nowrap" onClick={() => input.current?.click()}>

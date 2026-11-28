@@ -248,6 +248,7 @@ export const en = {
   "music.stop": "Stop",
   "music.part": "The part of the song that plays",
   "music.another": "Choose another",
+  "music.show": "Show on the update",
 
   // Close friends (status-privacy.tsx, the composer's audience sheet, the marks in the list and the viewer).
   "close.title": "Close friends",

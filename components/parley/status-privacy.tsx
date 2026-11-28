@@ -9,7 +9,7 @@ import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
 import { archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { AutoHeight, Avatar, Button, RadioMark, Row, SectionLabel, Sheet, spring, Loading, Switch } from "./ui";
+import { AutoHeight, Avatar, Button, RadioMark, Row, SectionLabel, spring, Loading, Switch } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { CloseMark } from "./status-bits";
 import { useI18n } from "./i18n";
@@ -204,29 +204,38 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
       {heading && <SectionLabel className={cn("pt-6", inSheet && "px-1")}>{t("status.archive.title")}</SectionLabel>}
       <div className={cn("divide-y divide-foreground/[0.07] overflow-hidden", card)}>
         <Row icon={Archive} title={t("status.archive.setting")} chevron={false} trailing={<Switch checked={on} onChange={setArchiveOn} label={t("status.archive.setting")} />} />
-        {kept > 0 && <Row icon={Trash2} danger title={t("status.archive.clear")} value={kept} chevron={false} onClick={() => setAsking(true)} />}
+        {kept > 0 && (
+          <div>
+            <Row icon={Trash2} danger title={t("status.archive.clear")} value={asking ? undefined : kept} chevron={false} onClick={() => setAsking((a) => !a)} />
+            {/* Asked here, in the same card, not in a second drawer over this one. */}
+            <AutoHeight>
+              <AnimatePresence initial={false}>
+                {asking && (
+                  <motion.div key="ask" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.16 }} className="flex flex-col gap-3 px-4 pt-0.5 pb-4">
+                    <p className="text-[14px] leading-snug text-muted-foreground">{t("status.archive.clearBody", { count: kept })}</p>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <Button variant="glass" onClick={() => setAsking(false)}>
+                        {t("common.cancel")}
+                      </Button>
+                      <Button
+                        variant="destructive"
+                        onClick={() => {
+                          setAsking(false);
+                          void clearAccountArchive(me).then(() => toast(t("status.archive.cleared")));
+                        }}
+                      >
+                        <Trash2 size={16} /> {t("status.archive.clearConfirm")}
+                      </Button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </AutoHeight>
+          </div>
+        )}
       </div>
       {/* One line: where it's kept. */}
       <p className={note}>{t("status.archive.onlyHere")}</p>
-      <Sheet open={asking} onClose={() => setAsking(false)} title={t("status.archive.clearTitle")} layer="z-[60]">
-        <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("status.archive.clearBody", { count: kept })}</p>
-          <div className="grid grid-cols-2 gap-2.5">
-            <Button variant="glass" onClick={() => setAsking(false)}>
-              {t("common.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={() => {
-                setAsking(false);
-                void clearAccountArchive(me).then(() => toast(t("status.archive.cleared")));
-              }}
-            >
-              <Trash2 size={16} /> {t("status.archive.clearConfirm")}
-            </Button>
-          </div>
-        </div>
-      </Sheet>
     </>
   );
 }

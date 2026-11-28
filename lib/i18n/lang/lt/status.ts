@@ -257,6 +257,7 @@ export const lt: Translation<typeof en> = {
   "music.stop": "Sustabdyti",
   "music.part": "Dainos dalis, kuri grojama",
   "music.another": "Pasirinkti kitą",
+  "music.show": "Rodyti naujinyje",
   "close.title": "Artimi draugai",
   "close.empty": "Pasirinkite, kas gauna jūsų artimų draugų atnaujinimus",
   "close.edit": "Redaguoti artimus draugus",

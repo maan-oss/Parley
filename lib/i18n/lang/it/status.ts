@@ -245,6 +245,7 @@ export const it: Translation<typeof en> = {
   "music.stop": "Interrompi",
   "music.part": "La parte del brano che viene riprodotta",
   "music.another": "Scegli un altro",
+  "music.show": "Mostra nell’aggiornamento",
   "close.title": "Amici stretti",
   "close.empty": "Scelga chi riceve gli aggiornamenti per gli amici stretti",
   "close.edit": "Modifica gli amici stretti",

@@ -241,6 +241,7 @@ export const sw: Translation<typeof en> = {
   "music.stop": "Simamisha",
   "music.part": "Sehemu ya wimbo inayochezwa",
   "music.another": "Chagua mwingine",
+  "music.show": "Onyesha kwenye taarifa",
   "close.title": "Marafiki wa karibu",
   "close.empty": "Chagua nani anapata masasisho yako ya marafiki wa karibu",
   "close.edit": "Hariri marafiki wako wa karibu",

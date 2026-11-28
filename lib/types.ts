@@ -623,7 +623,7 @@ export interface StatusMeta {
   // starts in that file, how long it plays, and the song's name. Sealed with the update.
   // On a text update, `at` is where its record sits on the card (StatusPlace); without one only the top bar names the song.
   // A voice note put on a text update as a sticker goes the same way, with `voice` set and its waveform in `wave`.
-  music?: { src: string; title: string; start: number; dur: number; at?: StatusPlace; voice?: boolean; wave?: number[] };
+  music?: { src: string; title: string; start: number; dur: number; at?: StatusPlace; voice?: boolean; wave?: number[]; art?: string };
   // Emoji and name tags placed on a text update.
   decor?: StatusDecor[];
   // Where a text update's words were put, when they were moved, resized or turned from the middle of the card.

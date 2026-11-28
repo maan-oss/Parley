@@ -267,6 +267,7 @@ export const ru: Translation<typeof en> = {
   "music.stop": "Стоп",
   "music.part": "Фрагмент песни, который будет звучать",
   "music.another": "Выбрать другую",
+  "music.show": "Показывать в обновлении",
   "close.title": "Близкие друзья",
   "close.empty": "Выберите, кто получает обновления для близких друзей",
   "close.edit": "Изменить список близких друзей",

@@ -2375,6 +2375,17 @@ html[data-keyboard] [data-shell-ready] {
 html[data-keyboard] [data-composer-root] {
   padding-bottom: 8px !important;
 }
+/* As the keys come up or go down, the app follows them on the keyboard's own curve rather than jumping after them. */
+html[data-keyboard-move] [data-shell-ready] {
+  transition:
+    height 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-keyboard-move] [data-shell-ready] {
+    transition: none;
+  }
+}
 
 /* Coming back to an open session (lib/boot-again.ts), the splash holds its mark back for a beat: most loads draw the app
    before then, so nothing but the app's own ground shows. */

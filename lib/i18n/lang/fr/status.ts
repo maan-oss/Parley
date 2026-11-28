@@ -243,6 +243,7 @@ export const fr: Translation<typeof en> = {
   "music.stop": "Arrêter",
   "music.part": "Le passage du morceau qui sera joué",
   "music.another": "En choisir un autre",
+  "music.show": "Afficher sur le statut",
   "close.title": "Amis proches",
   "close.empty": "Choisissez qui reçoit vos statuts réservés aux amis proches",
   "close.edit": "Modifier vos amis proches",

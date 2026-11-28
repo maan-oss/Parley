@@ -5,7 +5,7 @@
 // the lock is on; until it is there, a plain cover hides the app.
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { readAppLock } from "@/lib/app-lock";
+import { justSignedIn, readAppLock } from "@/lib/app-lock";
 
 const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen), {
   ssr: false,
@@ -14,17 +14,38 @@ const LockScreen = dynamic(() => import("./app-lock").then((m) => m.LockScreen),
 
 const noChange = () => () => {};
 
+// Whether the lock screen is up, for what must wait until it is down (an update's restart, shell.tsx): the page loading again
+// under someone typing their PIN made the screen vanish, then ask again.
+let lockUp = false;
+const lockListeners = new Set<() => void>();
+export function useLockUp(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      lockListeners.add(cb);
+      return () => lockListeners.delete(cb);
+    },
+    () => lockUp,
+    () => false,
+  );
+}
+// Read once, at the start: a page opened by signing in with the password isn't locked again.
+let signedInNow: boolean | null = null;
+function openLocked(): boolean {
+  signedInNow ??= justSignedIn();
+  return !signedInNow && readAppLock() !== null;
+}
+
 export function AppLockGate({ children }: { children: ReactNode }) {
   // Whether the app opens locked. Drawn by the server, the page can't know (the lock lives in this device's localStorage),
   // so it opens unlocked and locks once mounted, as before. Drawn first here (from this device's copy, lib/device-store.ts),
   // it knows at once, so nothing of the app shows before the PIN screen.
-  const lockedAtStart = useSyncExternalStore(noChange, () => readAppLock() !== null, () => false);
+  const lockedAtStart = useSyncExternalStore(noChange, openLocked, () => false);
   const [locked, setLocked] = useState<boolean | null>(null);
   const awayAt = useRef<number | null>(null);
   useEffect(() => {
     // The lock lives in localStorage, which exists only after mount, so it is read here once.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLocked((was) => was ?? readAppLock() !== null);
+    setLocked((was) => was ?? openLocked());
     // With a lock set, its screen's code is fetched now, so this device keeps it and can ask for the PIN without a network.
     if (readAppLock()) void import("./app-lock");
     const onVisibility = () => {
@@ -43,6 +64,10 @@ export function AppLockGate({ children }: { children: ReactNode }) {
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
   const shown = locked ?? lockedAtStart;
+  useEffect(() => {
+    lockUp = shown;
+    for (const l of lockListeners) l();
+  }, [shown]);
   return (
     <>
       <div inert={shown || undefined}>{children}</div>

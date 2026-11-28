@@ -241,6 +241,7 @@ export const te: Translation<typeof en> = {
   "music.stop": "ఆపండి",
   "music.part": "పాటలో ప్లే అయ్యే భాగం",
   "music.another": "మరొకటి ఎంచుకోండి",
+  "music.show": "అప్‌డేట్‌లో చూపించు",
   "close.title": "క్లోజ్ ఫ్రెండ్స్",
   "close.empty": "మీ క్లోజ్ ఫ్రెండ్స్ అప్‌డేట్‌లు ఎవరికి వెళ్ళాలో ఎంచుకోండి",
   "close.edit": "మీ క్లోజ్ ఫ్రెండ్స్‌ను ఎడిట్ చేయండి",

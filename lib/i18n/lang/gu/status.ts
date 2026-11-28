@@ -241,6 +241,7 @@ export const gu: Translation<typeof en> = {
   "music.stop": "રોકો",
   "music.part": "ગીતનો જે ભાગ વાગશે",
   "music.another": "બીજું પસંદ કરો",
+  "music.show": "અપડેટ પર બતાવો",
   "close.title": "નજીકના મિત્રો",
   "close.empty": "તમારા નજીકના મિત્રોના અપડેટ કોને મળે તે પસંદ કરો",
   "close.edit": "તમારા નજીકના મિત્રો બદલો",

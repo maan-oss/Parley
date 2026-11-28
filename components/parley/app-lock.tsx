@@ -6,7 +6,7 @@ import { Fingerprint, KeyRound, ScanFace, ShieldCheck, Timer } from "lucide-reac
 import { FACE_TRIES, LOCK_AFTER, changeAppPin, checkAppPin, clearFaceFails, noteFace, readAppLock, setAppPin, setBiometricUnlock, setLockAfter, turnOffAppLock, turnOffAppLockChecked, dropFace, type AppLock, type LockAfter } from "@/lib/app-lock";
 import { biometricsAvailable, unlockWithBiometrics } from "@/lib/native/biometric";
 import { isNativeShell } from "@/lib/native/files";
-import { askDeviceLock, deviceLockName } from "@/lib/face/device-lock";
+import { askDeviceLock, deviceLockKind, deviceLockName, makePasskeyLock } from "@/lib/face/device-lock";
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { FaceGlyph } from "./face-glyph";
@@ -46,15 +46,18 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
   const desktop = useIsDesktop();
   const [biometric, setBiometric] = useState(false);
   const reason = t("settings.appLock.biometricReason");
+  // In the apps the phone is asked; in a browser, the passkey that stands for Face ID or Touch ID here.
   const tryBiometric = async () => {
-    if (await unlockWithBiometrics(reason)) onUnlock();
+    const lock = readAppLock();
+    if ((await isNativeShell()) ? await unlockWithBiometrics(reason) : await askDeviceLock(lock?.passkey, reason)) onUnlock();
   };
   // With face or fingerprint on, the prompt opens by itself once for each lock. A cancel leaves the PIN and the button.
   const offerBiometric = useEffectEvent(() => tryBiometric());
   useEffect(() => {
     let alive = true;
     void (async () => {
-      if (!readAppLock()?.biometric || !(await biometricsAvailable()) || !alive) return;
+      const lock = readAppLock();
+      if (!lock?.biometric || !((await isNativeShell()) ? await biometricsAvailable() : !!lock.passkey) || !alive) return;
       setBiometric(true);
       await offerBiometric();
     })();
@@ -279,7 +282,8 @@ function closeStream(stream: MediaStream | null, video: HTMLVideoElement | null)
 }
 
 // Settings → Privacy: turn the app lock on or off, change its PIN, and choose how long Parley can be away.
-export function AppLockSettings() {
+// `onChange`: the lock was turned on or off, or changed (the security check-up on Settings → Safety ticks its step from it).
+export function AppLockSettings({ onChange }: { onChange?: () => void } = {}) {
   const t = useT();
   const { toast } = useApp();
   const [lock, setLock] = useState<AppLock | null>(null);
@@ -289,10 +293,14 @@ export function AppLockSettings() {
   // The lock lives in localStorage, which exists only after mount, so it is read here once.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setLock(readAppLock()), []);
+  // Face ID or a fingerprint beside the PIN: the phone's own in the apps, a passkey for it in a browser (Safari, Chrome).
   useEffect(() => {
-    void biometricsAvailable().then(setCanBiometric);
+    void (async () => setCanBiometric((await isNativeShell()) ? await biometricsAvailable() : (await deviceLockKind()) === "passkey"))();
   }, []);
-  const refresh = () => setLock(readAppLock());
+  const refresh = () => {
+    setLock(readAppLock());
+    onChange?.();
+  };
   const forget = () => void import("@/lib/face/template").then((m) => m.forgetFace());
   const after = (v: LockAfter) => (v === 0 ? t("settings.appLock.now") : v === 60_000 ? t("settings.appLock.oneMinute") : t("settings.appLock.fiveMinutes"));
   const cycle = () => {
@@ -360,9 +368,20 @@ export function AppLockSettings() {
               <Switch
                 checked={lock.biometric}
                 onChange={async (v) => {
-                  // Turning it on asks for the face or fingerprint once, so it's known to work before it's relied on.
-                  if (v && !(await unlockWithBiometrics(t("settings.appLock.biometricReason")))) return;
-                  setBiometricUnlock(v);
+                  // Turning it on asks for the face or fingerprint once, so it's known to work before it's relied on. In a
+                  // browser that makes the passkey it will be asked with.
+                  if (!v) {
+                    setBiometricUnlock(false);
+                    return refresh();
+                  }
+                  if (await isNativeShell()) {
+                    if (!(await unlockWithBiometrics(t("settings.appLock.biometricReason")))) return;
+                    setBiometricUnlock(true);
+                  } else {
+                    const passkey = await makePasskeyLock(t("settings.appLock.passkeyName"));
+                    if (!passkey) return;
+                    setBiometricUnlock(true, passkey);
+                  }
                   refresh();
                 }}
                 label={t("settings.appLock.biometric")}

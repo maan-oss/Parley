@@ -241,6 +241,7 @@ export const ja: Translation<typeof en> = {
   "music.stop": "停止",
   "music.part": "再生される部分",
   "music.another": "別の曲を選ぶ",
+  "music.show": "アップデートに表示",
   "close.title": "親しい友だち",
   "close.empty": "「親しい友だち」向けアップデートの共有先を選んでください",
   "close.edit": "親しい友だちを編集",

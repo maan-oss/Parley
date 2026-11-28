@@ -241,6 +241,7 @@ export const ps: Translation<typeof en> = {
   "music.stop": "ودروئ",
   "music.part": "د سندرې هغه برخه چې غږېږي",
   "music.another": "بله وټاکئ",
+  "music.show": "په تازه حال کې يې وښايه",
   "close.title": "نږدې ملګري",
   "close.empty": "وټاکئ چې ستاسو د نږدې ملګرو حالتونه څوک ترلاسه کوي",
   "close.edit": "خپل نږدې ملګري سم کړئ",

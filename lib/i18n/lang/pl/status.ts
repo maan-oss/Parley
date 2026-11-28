@@ -269,6 +269,7 @@ export const pl: Translation<typeof en> = {
   "music.stop": "Zatrzymaj",
   "music.part": "Fragment utworu, który będzie odtwarzany",
   "music.another": "Wybierz inny",
+  "music.show": "Pokaż w aktualizacji",
   "close.title": "Bliscy znajomi",
   "close.empty": "Wybierz, kto dostaje aktualizacje dla bliskich znajomych",
   "close.edit": "Edytuj bliskich znajomych",

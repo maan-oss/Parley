@@ -241,6 +241,7 @@ export const pa: Translation<typeof en> = {
   "music.stop": "ਰੋਕੋ",
   "music.part": "ਗਾਣੇ ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ ਚੱਲਦਾ ਹੈ",
   "music.another": "ਹੋਰ ਚੁਣੋ",
+  "music.show": "ਅੱਪਡੇਟ ’ਤੇ ਦਿਖਾਓ",
   "close.title": "ਨੇੜਲੇ ਦੋਸਤ",
   "close.empty": "ਚੁਣੋ ਕਿ ਤੁਹਾਡੇ ਨੇੜਲੇ ਦੋਸਤਾਂ ਵਾਲੇ ਅੱਪਡੇਟ ਕਿਸਨੂੰ ਮਿਲਣ",
   "close.edit": "ਆਪਣੇ ਨੇੜਲੇ ਦੋਸਤ ਬਦਲੋ",

@@ -16,6 +16,7 @@ import { applyUpdate, updateCostsNothing, useReopened, useUpdateReady } from "@/
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { CREATE_CHANNEL_EVENT } from "./channel-context";
+import { useLockUp } from "./app-lock-gate";
 import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
@@ -262,6 +263,19 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
   // A screen opened from another slides in on the smooth spring (no bounce), the screen before it a shorter way back, solid
   // all but the first moment, so its words never seem to arrive after it. A tab, or an area on a computer's rail, is there at
   // once, whole, as a tab is on an iPhone: nothing on it fades or rises in.
+  // Between tabs the new one comes in from the side it sits on in the bar, a short way, as one piece: the whole screen moves
+  // together and is mostly solid from its first frame, so nothing on it seems to arrive after the rest.
+  if (move === "tab-forward" || move === "tab-back") {
+    const s = (rtl ? -1 : 1) * (move === "tab-forward" ? 1 : -1);
+    const slide = springCss(0.3, 0);
+    el.animate([{ transform: `translate3d(${s * 26}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
+    el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 160, easing: EASE_CSS });
+    return;
+  }
+  if (move === "fade") {
+    el.animate([{ opacity: 0.55 }, { opacity: 1 }], { duration: 150, easing: EASE_CSS });
+    return;
+  }
   if (move === "forward" || move === "back") {
     const s = rtl ? -1 : 1;
     const slide = springCss(0.32, 0);
@@ -524,13 +538,15 @@ function UpdateBar() {
   const { t } = useI18n();
   const [later, setLater] = useState(false);
   const busy = Object.keys(outbox).length > 0 || call.phase !== "idle" || group.phase !== "idle";
-  // Opened again after a while away counts as opening it (lib/sw-client.ts).
+  // Opened again after a while away counts as opening it (lib/sw-client.ts). Never under the lock screen: the page loading
+  // again while someone types their PIN took the screen away, then asked again.
   const reopened = useReopened();
+  const lockUp = useLockUp();
   useEffect(() => {
-    if (!ready || busy || !updateCostsNothing()) return;
+    if (!ready || busy || lockUp || !updateCostsNothing()) return;
     if (Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending"))) return;
     applyUpdate();
-  }, [ready, busy, state.messages, reopened]);
+  }, [ready, busy, lockUp, state.messages, reopened]);
   return (
     <AnimatePresence initial={false}>
       {ready && !later && (
@@ -857,12 +873,15 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // middle, then the lens glides into it as the tab opens and it lets go.
   const pressEl = useRef<HTMLSpanElement>(null);
   const pressRun = useRef<Animation | null>(null);
+  // The tab under the finger, held or dragged over: its icon fills in as an open tab's does, before it opens.
+  const [held, setHeld] = useState<number | null>(null);
   const showPress = (x: number) => {
     const el = pressEl.current;
     const box = bar.current?.getBoundingClientRect();
     if (!el || !box || !cell) return;
     const from = sign.current > 0 ? x - box.left - 6 : box.right - 6 - x;
     const at = Math.min(tabs.length - 1, Math.max(0, Math.floor(from / cell)));
+    setHeld(at);
     // The open tab already has the lens.
     if (at === index) return;
     el.style.transform = `translateX(${sign.current * at * cell}px)`;
@@ -994,12 +1013,18 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (v < lo) v = lo + (v - lo) * 0.3;
     else if (v > hi) v = hi + (v - hi) * 0.3;
     lens.set(v);
+    // The tab the lens is over fills in as it passes.
+    const near = Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * v) / cell)));
+    if (near !== held) setHeld(near);
   };
 
   const settle = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
     const g = gesture.current;
     gesture.current = null;
     hidePress();
+    // A tap's fill stays the moment it takes the tap to open the tab, which then keeps it lit; nothing flickers between.
+    if (!g?.on) window.setTimeout(() => setHeld(null), 160);
+    else setHeld(null);
     if (!g || g.id !== e.pointerId || !g.on) return;
     dragged.current = true;
     const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
@@ -1057,8 +1082,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           className="pointer-events-none absolute start-1.5 top-1.5 bottom-1.5 rounded-[20px] bg-foreground/[0.09] opacity-0"
           style={{ width: cell }}
         />
-        {tabs.map((tab) => {
-          const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab);
+        {tabs.map((tab, i) => {
+          const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab) || held === i;
           const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
           const settings = tab.href === "/settings";
           return (
@@ -1100,8 +1125,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
           style={{ transform: `translateX(${lens.get()}px)`, width: cell, opacity: cell ? 1 : 0 }}
         >
           <span ref={inkInner} className="absolute inset-y-0 start-0 grid" style={{ transform: `translateX(${-lens.get()}px)`, width: cell * tabs.length, gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}>
-            {tabs.map((tab) => {
-              const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab);
+            {tabs.map((tab, i) => {
+              const active = isActive(here, tab.href) || (found < 0 && tabs[index] === tab) || held === i;
               const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
               const settings = tab.href === "/settings";
               return (

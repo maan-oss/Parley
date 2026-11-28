@@ -241,6 +241,7 @@ export const hu: Translation<typeof en> = {
   "music.stop": "Leállítás",
   "music.part": "A dal lejátszott része",
   "music.another": "Másik választása",
+  "music.show": "Megjelenítés a frissítésen",
   "close.title": "Közeli barátok",
   "close.empty": "Válassza ki, kik kapják a közeli barátoknak szóló állapotait",
   "close.edit": "Közeli barátok szerkesztése",

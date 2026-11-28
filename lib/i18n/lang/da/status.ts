@@ -241,6 +241,7 @@ export const da: Translation<typeof en> = {
   "music.stop": "Stop", // en
   "music.part": "Den del af sangen, der afspilles",
   "music.another": "Vælg en anden",
+  "music.show": "Vis på opdateringen",
   "close.title": "Nære venner",
   "close.empty": "Vælg, hvem der får dine opdateringer til nære venner",
   "close.edit": "Rediger dine nære venner",

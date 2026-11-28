@@ -255,6 +255,7 @@ export const lv: Translation<typeof en> = {
   "music.stop": "Apturēt",
   "music.part": "Dziesmas daļa, kas tiek atskaņota",
   "music.another": "Izvēlēties citu",
+  "music.show": "Rādīt atjauninājumā",
   "close.title": "Tuvie draugi",
   "close.empty": "Izvēlieties, kam nosūtīt atjauninājumus tuvajiem draugiem",
   "close.edit": "Rediģēt tuvos draugus",

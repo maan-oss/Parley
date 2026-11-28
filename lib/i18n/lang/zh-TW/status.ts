@@ -241,6 +241,7 @@ export const zhTW: Translation<typeof en> = {
   "music.stop": "停止",
   "music.part": "要播放的歌曲片段",
   "music.another": "選擇其他歌曲",
+  "music.show": "在動態上顯示",
   "close.title": "摯友",
   "close.empty": "選擇誰能收到你的摯友動態",
   "close.edit": "編輯摯友",

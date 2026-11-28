@@ -271,6 +271,7 @@ export const be: Translation<typeof en> = {
   "music.stop": "Спыніць",
   "music.part": "Фрагмент песні, які будзе гучаць",
   "music.another": "Выбраць іншую",
+  "music.show": "Паказваць у абнаўленні",
   "close.title": "Блізкія сябры",
   "close.empty": "Выберыце, хто атрымлівае абнаўленні для блізкіх сяброў",
   "close.edit": "Змяніць спіс блізкіх сяброў",

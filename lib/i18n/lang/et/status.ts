@@ -241,6 +241,7 @@ export const et: Translation<typeof en> = {
   "music.stop": "Peata",
   "music.part": "Laulu osa, mis mängib",
   "music.another": "Vali mõni teine",
+  "music.show": "Näita uuendusel",
   "close.title": "Lähedased sõbrad",
   "close.empty": "Valige, kes saavad teie lähedaste sõprade uuendusi",
   "close.edit": "Muutke oma lähedasi sõpru",

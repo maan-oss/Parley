@@ -241,6 +241,7 @@ export const kn: Translation<typeof en> = {
   "music.stop": "ನಿಲ್ಲಿಸಿ",
   "music.part": "ಪ್ಲೇ ಆಗುವ ಹಾಡಿನ ಭಾಗ",
   "music.another": "ಬೇರೆಯದನ್ನು ಆರಿಸಿ",
+  "music.show": "ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ತೋರಿಸಿ",
   "close.title": "ಆಪ್ತ ಸ್ನೇಹಿತರು",
   "close.empty": "ನಿಮ್ಮ ಆಪ್ತ ಸ್ನೇಹಿತರ ಅಪ್‌ಡೇಟ್‌ಗಳು ಯಾರಿಗೆ ಹೋಗಬೇಕು ಎಂದು ಆರಿಸಿ",
   "close.edit": "ನಿಮ್ಮ ಆಪ್ತ ಸ್ನೇಹಿತರನ್ನು ಸಂಪಾದಿಸಿ",

@@ -150,7 +150,7 @@ export function NameTag({ name, hue, photo }: { name: string; hue?: number; phot
 
 // The music: a sleeve in colours drawn from the song's name with its record slid half out, and the name beside it over a few
 // bars that move while it plays. The record turns while it plays too.
-export function MusicRecord({ title, playing = true }: { title: string; playing?: boolean }) {
+export function MusicRecord({ title, playing = true, art }: { title: string; playing?: boolean; art?: string }) {
   const hue = songHue(title);
   return (
     <span className="flex w-[236px] items-center gap-2.5 rounded-[22px] bg-white p-[7px] pe-4 text-[#1d1b18] shadow-[0_18px_34px_-18px_rgb(0_0_0/0.6),0_0_0_1px_rgb(0_0_0/0.04)]" data-music-record>
@@ -164,10 +164,15 @@ export function MusicRecord({ title, playing = true }: { title: string; playing?
         <span className="absolute top-[3px] left-[23px] size-[46px] rounded-full bg-[conic-gradient(from_200deg,transparent_0_18%,rgb(255_255_255/0.16)_24%,transparent_31%_66%,rgb(255_255_255/0.1)_72%,transparent_79%)]" />
         <span
           className="absolute inset-y-0 left-0 w-[52px] overflow-hidden rounded-[12px] shadow-[2px_0_8px_-2px_rgb(0_0_0/0.35)]"
-          style={{ background: `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}
+          style={{ background: art ? `center / cover no-repeat url("${art}")` : `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}
         >
-          <span className="absolute -right-3 -bottom-3 size-10 rounded-full border-[5px] border-white/25" />
-          <span className="absolute -right-1 -bottom-1 size-4 rounded-full bg-white/30" />
+          {/* The song's own cover when it has one; else a sleeve drawn in colours from its name. */}
+          {!art && (
+            <>
+              <span className="absolute -right-3 -bottom-3 size-10 rounded-full border-[5px] border-white/25" />
+              <span className="absolute -right-1 -bottom-1 size-4 rounded-full bg-white/30" />
+            </>
+          )}
         </span>
       </span>
       <span className="min-w-0 flex-1">
@@ -186,7 +191,7 @@ export function MusicRecord({ title, playing = true }: { title: string; playing?
 
 // The music's mark at a small size: the sleeve with the record peeking out, in the song's colours (or the warm ones before a
 // song is chosen). For the music sheet and the tray.
-export function RecordMini({ title, size = 48 }: { title?: string; size?: number }) {
+export function RecordMini({ title, size = 48, art }: { title?: string; size?: number; art?: string | null }) {
   const hue = title ? songHue(title) : 30;
   const k = size / 48;
   return (
@@ -195,8 +200,8 @@ export function RecordMini({ title, size = 48 }: { title?: string; size?: number
         className="absolute rounded-full"
         style={{ left: 22 * k, top: 4 * k, width: 40 * k, height: 40 * k, background: `radial-gradient(circle, #1d1b18 0 ${1.4 * k}px, hsl(${hue} 72% 58%) ${1.8 * k}px ${6.5 * k}px, #121110 ${7 * k}px ${8 * k}px, transparent ${8.4 * k}px), repeating-radial-gradient(circle, #1c1b1a 0 ${1.2 * k}px, #2c2a28 ${1.6 * k}px ${2.4 * k}px)` }}
       />
-      <span className="absolute inset-y-0 left-0 overflow-hidden rounded-[11px] shadow-[2px_0_8px_-2px_rgb(0_0_0/0.35)]" style={{ width: 48 * k, background: `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}>
-        <span className="absolute -right-3 -bottom-3 size-9 rounded-full border-[5px] border-white/25" />
+      <span className="absolute inset-y-0 left-0 overflow-hidden rounded-[11px] shadow-[2px_0_8px_-2px_rgb(0_0_0/0.35)]" style={{ width: 48 * k, background: art ? `center / cover no-repeat url("${art}")` : `linear-gradient(150deg, hsl(${hue} 82% 66%), hsl(${(hue + 48) % 360} 70% 44%))` }}>
+        {!art && <span className="absolute -right-3 -bottom-3 size-9 rounded-full border-[5px] border-white/25" />}
       </span>
     </span>
   );

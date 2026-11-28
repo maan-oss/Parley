@@ -241,6 +241,7 @@ export const fi: Translation<typeof en> = {
   "music.stop": "Pysäytä",
   "music.part": "Kappaleen toistettava osa",
   "music.another": "Valitse toinen",
+  "music.show": "Näytä päivityksessä",
   "close.title": "Läheiset ystävät",
   "close.empty": "Valitse, kuka saa läheisille ystäville tarkoitetut päivitykset",
   "close.edit": "Muokkaa läheisiä ystäviänne",

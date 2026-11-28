@@ -241,6 +241,7 @@ export const sq: Translation<typeof en> = {
   "music.stop": "Ndalo",
   "music.part": "Pjesa e këngës që luhet",
   "music.another": "Zgjidh tjetër",
+  "music.show": "Shfaqe në përditësim",
   "close.title": "Miqtë e ngushtë",
   "close.empty": "Zgjidhni kush merr përditësimet tuaja për miqtë e ngushtë",
   "close.edit": "Redakto miqtë e ngushtë",

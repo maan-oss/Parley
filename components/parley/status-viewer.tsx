@@ -194,6 +194,10 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   });
   const backdrop = useTransform([p, dragY], ([q, d]: number[]) => q * (1 - Math.min(0.85, Math.max(0, d) / 420)));
   const dragScale = useTransform(dragY, [0, 500], [1, 0.84], { clamp: true });
+  // Swiped sideways, the card follows the finger and dims a little as it goes; let go far or fast enough, it slides off and
+  // the next person's (or the one before's) slides in from the other side.
+  const dragX = useMotionValue(0);
+  const swipeFade = useTransform(dragX, (x) => 1 - Math.min(0.45, Math.abs(x) / ((rest.current.w || 400) * 1.5)));
   const chrome = useTransform(p, [0.55, 1], [0, 1]);
 
   const requestClose = () => {
@@ -219,6 +223,8 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const owner = current?.userId;
   const nextPerson = ids.findIndex((id, i) => i > at && present.has(id) && present.get(id)?.userId !== owner);
   const prevPerson = ids.findLastIndex((id, i) => i < at && present.has(id) && present.get(id)?.userId !== owner);
+  const canOn = nextPerson !== -1 || nextIndex !== -1;
+  const canBack = prevPerson !== -1 || prevIndex !== -1;
   const goNextPerson = () => {
     if (nextPerson === -1) return requestClose();
     setShown(ids[nextPerson]);
@@ -306,23 +312,37 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
         ref={frameRef}
         data-story-frame
         className="relative h-dvh w-full md:h-[86vh] md:w-[calc(86vh*9/16)]"
-        style={{ y: dragY, scale: dragScale }}
-        drag={desktop ? false : "y"}
+        style={{ x: dragX, y: dragY, scale: dragScale, opacity: swipeFade }}
+        drag={desktop ? false : true}
+        dragDirectionLock
         dragControls={drag}
         dragListener={false}
-        dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={{ top: 0.04, bottom: 0.9 }}
+        dragConstraints={{ top: 0, bottom: 0, left: 0, right: 0 }}
+        dragElastic={{ top: 0.04, bottom: 0.9, left: (dir === "rtl" ? canBack : canOn) ? 0.95 : 0.16, right: (dir === "rtl" ? canOn : canBack) ? 0.95 : 0.16 }}
         dragMomentum={false}
         onDragStart={() => {
           dragged.current = true;
         }}
         onDragEnd={(_, info) => {
-          if (fromTop.current) {
-            // From the top bar only a pull down closes; a drag up there does nothing.
-            if (info.offset.y > 110 || info.velocity.y > 650) return requestClose();
-          } else if (info.offset.y > 80 || info.velocity.y > 500) goPrevPerson();
-          else if (info.offset.y < -80 || info.velocity.y < -500) goNextPerson();
+          if (Math.abs(info.offset.x) > Math.abs(info.offset.y)) {
+            const w = rest.current.w || window.innerWidth;
+            const toEnd = info.offset.x < 0 !== (dir === "rtl");
+            const go = toEnd ? (nextPerson !== -1 ? goNextPerson : nextIndex !== -1 ? goNext : null) : prevPerson !== -1 ? goPrevPerson : prevIndex !== -1 ? goPrev : null;
+            animate(dragY, 0, spring);
+            if (go && (Math.abs(info.offset.x) > w * 0.2 || Math.abs(info.velocity.x) > 450)) {
+              const out = info.offset.x < 0 ? -w : w;
+              void animate(dragX, out, { duration: 0.17, ease: [0.4, 0, 1, 1] }).then(() => {
+                go();
+                dragX.jump(-out * 0.45);
+                animate(dragX, 0, { type: "spring", visualDuration: 0.3, bounce: 0 });
+              });
+            } else animate(dragX, 0, spring);
+            return;
+          }
+          // Pulled down, from anywhere on it, it closes; a drag up does nothing.
+          if (info.offset.y > 110 || info.velocity.y > 650) return requestClose();
           animate(dragY, 0, spring);
+          animate(dragX, 0, spring);
         }}
       >
         <motion.div
@@ -352,6 +372,12 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
 }
 
 // The arrows beside the card on a computer.
+// A song's cover as it came in the sealed update: only a small JPEG or PNG data URL is shown, never an address to fetch.
+const songArtOf = (art: unknown): string | undefined => (typeof art === "string" && art.length < 60_000 && /^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(art) ? art : undefined);
+
+// The controls going and coming: the top ones up and out of the top, the bottom ones down and out of the foot.
+const chromeSlide = { type: "spring", visualDuration: 0.32, bounce: 0 } as const;
+
 function SideArrow({ side, label, disabled, onClick, dir }: { side: "start" | "end"; label: string; disabled: boolean; onClick: () => void; dir: "ltr" | "rtl" }) {
   const Icon = (side === "start") === (dir === "ltr") ? ChevronLeft : ChevronRight;
   return (
@@ -708,7 +734,25 @@ function Story({
   const hearted = current.myReaction === "❤️";
   // A picture about the card's own shape fills it; anything wider or taller shows whole, on black.
   const fit = useFit(current.meta?.w, current.meta?.h);
-  const chromeHidden = still;
+  // The controls step aside a couple of seconds after they show, so the update is seen whole; a tap on the middle of it
+  // brings them back, or puts them away. Anything being done with them (typing, reacting, a menu, a pause) keeps them up.
+  const [bare, setBare] = useState(false);
+  const [poke, setPoke] = useState(0);
+  const busy = typing || answering || replying || reactOpen || moreOpen || sheetOpen || !!menu || stopped || waiting || (isVideo && !started);
+  useEffect(() => {
+    if (bare || busy) return;
+    const id = window.setTimeout(() => setBare(true), 2000);
+    return () => clearTimeout(id);
+  }, [bare, busy, poke, current.id]);
+  const showChrome = () => {
+    setBare(false);
+    setPoke((n) => n + 1);
+  };
+  const chromeHidden = still || (bare && !busy);
+  const lastMove = useRef(0);
+  // A video's own state, for the play and pause button: it shows what the clip is doing, whatever paused it.
+  const [clipPlaying, setClipPlaying] = useState(false);
+  const pausedLook = stopped || (isVideo ? !started || !clipPlaying : holding && !held);
 
   void fontsTick;
   const sticker = waiting ? undefined : current.meta?.sticker;
@@ -735,6 +779,14 @@ function Story({
       ref={cardRef}
       className="absolute inset-0 touch-none select-none [-webkit-touch-callout:none]"
       onPointerDown={onDown}
+      // A mouse moving over the update brings its controls back, as a video player's do.
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const now = performance.now();
+        if (now - lastMove.current < 400) return;
+        lastMove.current = now;
+        showChrome();
+      }}
       onPointerUp={onUp}
       onPointerCancel={onUp}
       onPointerLeave={onUp}
@@ -743,7 +795,7 @@ function Story({
       <motion.div
         key={current.userId}
         className="absolute inset-0"
-        initial={slide ? { transform: `translateY(${slide * 72}px)`, opacity: 0.25 } : false}
+        initial={slide ? { opacity: 0.5 } : false}
         animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
         transition={reduce ? { duration: 0 } : spring}
       >
@@ -785,7 +837,7 @@ function Story({
         )}
         {!waiting && current.kind === "text" && !wordsAt && (
           <div
-            className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden py-28"
+            className="pointer-events-none absolute inset-0 z-[6] flex flex-col items-center justify-center overflow-hidden py-28"
             style={{ paddingInline: STATUS_TEXT_INSET * ((card.w || 360) / 360) }}
             aria-live="polite"
           >
@@ -800,7 +852,7 @@ function Story({
               >
                 {current.body && <StatusWords status={current} box={textBox(360, ((card.h - 224) * 360) / (card.w || 360))} grow={(card.w || 360) / 360} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />}
                 {preview && (
-                  <div className={cn("w-full max-w-[320px]", current.body && "mt-5")}>
+                  <div className={cn("pointer-events-auto w-full max-w-[320px]", current.body && "mt-5")}>
                     <StatusLinkCard preview={preview} light={light} href />
                   </div>
                 )}
@@ -843,6 +895,8 @@ function Story({
               playsInline
               preload="auto"
               onEnded={() => nextRef.current()}
+              onPlay={() => setClipPlaying(true)}
+              onPause={() => setClipPlaying(false)}
               aria-label={current.meta?.caption || t("status.story.videoFrom", { name })}
               className={cn("absolute inset-0 size-full", fit)}
             />
@@ -857,8 +911,35 @@ function Story({
 
         {/* Back is the left third, on the side a line starts from: the left in English, the right in Arabic. Forward is the rest.
             On a computer the arrows beside the card do the same, so these stay out of the way of a screen reader there. */}
-        <button type="button" aria-label={t("status.story.previous")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 start-0 z-[5] w-[30%] cursor-default outline-none" onClick={tap(goPrev)} />
-        <button type="button" aria-label={t("status.story.next")} aria-hidden={desktop || undefined} tabIndex={desktop ? -1 : undefined} className="absolute inset-y-0 end-0 z-[5] w-[70%] cursor-default outline-none" onClick={tap(goNext)} />
+        {/* On a phone the outer quarters step back and on; the middle shows or puts away the controls. On a computer the arrows
+            beside the card step, and a click anywhere on it shows or hides the controls. */}
+        {!desktop && (
+          <>
+            <button type="button" aria-label={t("status.story.previous")} className="absolute inset-y-0 start-0 z-[5] w-[25%] cursor-default outline-none" onClick={tap(goPrev)} />
+            <button type="button" aria-label={t("status.story.next")} className="absolute inset-y-0 end-0 z-[5] w-[25%] cursor-default outline-none" onClick={tap(goNext)} />
+          </>
+        )}
+        <button
+          type="button"
+          aria-hidden
+          tabIndex={-1}
+          className={cn("absolute inset-y-0 z-[5] cursor-default outline-none", desktop ? "inset-x-0" : "start-[25%] end-[25%]")}
+          onClick={tap(() => (chromeHidden ? showChrome() : setBare(true)))}
+        />
+        {/* While the reactions are open, a tap anywhere else puts them away (and nothing more): the update stays. */}
+        {(reactOpen || moreOpen) && (
+          <div
+            aria-hidden
+            data-no-hold
+            className="absolute inset-0 z-[9]"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              setReactOpen(false);
+              setMoreOpen(false);
+            }}
+          />
+        )}
 
         {/* The play button over a video's still frame. */}
         {!waiting && isVideo && !started && (
@@ -885,13 +966,13 @@ function Story({
 
         {/* The music's record, emoji and name tags, where the poster put them, under the sticker. A tap goes through them. */}
         {record?.at && (
-          <PlacedView key={`record-${current.id}`} place={record.at} cardW={card.w} cardH={card.h} className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
-            {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} />}
+          <PlacedView key={`record-${current.id}`} place={record.at} cardW={card.w} cardH={card.h}>
+            {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} art={songArtOf(record.art)} />}
           </PlacedView>
         )}
         {decor.length > 0 && (
           // On a video, under its play button and the dimming while a reply is typed; on words, as it was put.
-          <div aria-hidden={current.kind === "video" || undefined} className={cn("pointer-events-none absolute", decorBox ? "z-[6]" : "z-[8]")} style={decorBox ? { left: decorBox.left, top: decorBox.top, width: decorBox.w, height: decorBox.h } : { inset: 0 }}>
+          <div className={cn("pointer-events-none absolute", decorBox ? "z-[6]" : "z-[8]")} style={decorBox ? { left: decorBox.left, top: decorBox.top, width: decorBox.w, height: decorBox.h } : { inset: 0 }}>
             {decor.map((d, i) => (
               <PlacedView key={`${current.id}-${i}`} place={d} cardW={decorBox?.w ?? card.w} cardH={decorBox?.h ?? card.h}>
                 {d.kind === "emoji" ? (
@@ -899,7 +980,20 @@ function Story({
                 ) : d.kind === "text" ? (
                   <TextArt text={d.text} color={d.color} look={d.look} font={d.font} size={d.size} wrap={d.wrap} />
                 ) : (
-                  <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />
+                  // A name tag opens that person, as a mention in the words does.
+                  <button
+                    type="button"
+                    data-no-hold
+                    aria-label={state.users[d.id]?.name ?? d.name}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      openMention(d.id);
+                    }}
+                    className="pointer-events-auto block transition-transform duration-150 active:scale-[0.96]"
+                  >
+                    <NameTag name={state.users[d.id]?.name ?? d.name} hue={state.users[d.id]?.hue} photo={state.users[d.id]?.photo} />
+                  </button>
                 )}
               </PlacedView>
             ))}
@@ -907,7 +1001,7 @@ function Story({
         )}
         {/* A question or poll sticker, where the poster put it. It takes its own taps. */}
         {sticker && (
-          <PlacedView key={current.id} place={sticker} cardW={card.w} cardH={card.h} width={STICKER_WIDTH} interactive className={cn("transition-opacity duration-200", chromeHidden && "opacity-0")}>
+          <PlacedView key={current.id} place={sticker} cardW={card.w} cardH={card.h} width={STICKER_WIDTH} interactive>
             {sticker.kind === "question" ? (
               <QuestionSticker prompt={sticker.prompt} mode={own ? "own" : "other"} ownerName={first} onTyping={setAnswering} onAnswer={(text) => sendReply(text, sticker.prompt)} />
             ) : (
@@ -917,9 +1011,8 @@ function Story({
         )}
 
         {/* The top: a segment for each of the person's updates, then who and when, and the controls. */}
-        <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-x-0 top-0 z-10">
-          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, transform: `translateY(${chromeHidden ? -8 : 0}px)` }} transition={fade} className="pointer-events-auto">
-            <div className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
+        <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-x-0 top-0 z-10" onFocusCapture={showChrome}>
+            <motion.div initial={false} animate={{ opacity: still ? 0 : 1 }} transition={fade} className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
               {group.map((id, i) => (
                 <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")} data-segment-close={present.get(id)?.audience === "close" ? "" : undefined}>
                   <span
@@ -932,7 +1025,13 @@ function Story({
                   />
                 </span>
               ))}
-            </div>
+            </motion.div>
+          <motion.div
+            initial={false}
+            animate={{ opacity: chromeHidden ? 0 : 1, transform: `translateY(${chromeHidden ? -44 : 0}px)` }}
+            transition={chromeSlide}
+            className={chromeHidden ? "pointer-events-none" : "pointer-events-auto"}
+          >
             <div data-no-hold className={cn("flex items-center gap-1 ps-2 pe-1 pt-2.5 pb-2", ink)}>
               <Avatar name={user?.name ?? ""} hue={user?.hue ?? 0} photo={user?.photo} size={36} className="ms-1" />
               <div className="ms-2 min-w-0 flex-1">
@@ -943,7 +1042,14 @@ function Story({
                     // It gives way first when the line is short (a phone, with Paused beside it): cut off cleanly, never under Paused.
                     <span data-status-music className="flex min-w-0 items-center gap-1 overflow-hidden">
                       <span aria-hidden>·</span>
-                      {music.voice ? <Mic size={12} strokeWidth={2.2} className="shrink-0" /> : <Music size={12} strokeWidth={2.2} className="shrink-0" />}
+                      {music.voice ? (
+                        <Mic size={12} strokeWidth={2.2} className="shrink-0" />
+                      ) : songArtOf(music.art) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={songArtOf(music.art)} alt="" className="size-4 shrink-0 rounded-[4px] object-cover" />
+                      ) : (
+                        <Music size={12} strokeWidth={2.2} className="shrink-0" />
+                      )}
                       <span className="truncate">{music.voice ? t("status.compose.mode.voice") : music.title}</span>
                     </span>
                   )}
@@ -963,13 +1069,19 @@ function Story({
               )}
               {!waiting && (
                 <ViewerButton
-                  label={stopped ? t("status.story.play") : t("status.story.pause")}
+                  label={pausedLook ? t("status.story.play") : t("status.story.pause")}
                   onClick={() => {
                     if (isVideo && !started) return setStarted(true);
+                    // Paused by the reaction picker rather than by this button: playing again puts the picker away.
+                    if (pausedLook && !stopped) {
+                      setReactOpen(false);
+                      setMoreOpen(false);
+                      return;
+                    }
                     setStopped((v) => !v);
                   }}
                 >
-                  {stopped || (isVideo && !started) ? <Play size={19} fill="currentColor" className="rtl:-scale-x-100" /> : <Pause size={19} fill="currentColor" />}
+                  {pausedLook ? <Play size={19} fill="currentColor" className="rtl:-scale-x-100" /> : <Pause size={19} fill="currentColor" />}
                 </ViewerButton>
               )}
               <ViewerButton
@@ -1032,8 +1144,13 @@ function Story({
         </p>
 
         {/* The foot: who has seen your own update, or the reply bar under someone else's. */}
-        <motion.div style={{ opacity: chrome }} className="absolute inset-x-0 bottom-0 z-10">
-          <motion.div initial={false} animate={{ opacity: chromeHidden ? 0 : 1, transform: `translateY(${chromeHidden ? 10 : 0}px)` }} transition={fade}>
+        <motion.div style={{ opacity: chrome }} className="pointer-events-none absolute inset-x-0 bottom-0 z-10" onFocusCapture={showChrome}>
+          <motion.div
+            initial={false}
+            animate={{ opacity: chromeHidden ? 0 : 1, transform: `translateY(${chromeHidden ? 72 : 0}px)` }}
+            transition={chromeSlide}
+            className={chromeHidden ? "pointer-events-none" : "pointer-events-auto"}
+          >
             {own ? (
               <div className="flex justify-center px-3 pb-[max(16px,env(safe-area-inset-bottom))]">
                 <button

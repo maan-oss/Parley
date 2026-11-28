@@ -255,6 +255,7 @@ export const sr: Translation<typeof en> = {
   "music.stop": "Zaustavi",
   "music.part": "Deo pesme koji se pušta",
   "music.another": "Izaberi drugu",
+  "music.show": "Прикажи на ажурирању",
   "close.title": "Bliski prijatelji",
   "close.empty": "Izaberite ko dobija ažuriranja za bliske prijatelje",
   "close.edit": "Izmeni bliske prijatelje",

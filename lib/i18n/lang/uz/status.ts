@@ -241,6 +241,7 @@ export const uz: Translation<typeof en> = {
   "music.stop": "To‘xtatish",
   "music.part": "Qo‘shiqning ijro etiladigan qismi",
   "music.another": "Boshqasini tanlash",
+  "music.show": "Yangilanishda ko‘rsatish",
   "close.title": "Yaqin do‘stlar",
   "close.empty": "Yaqin do‘stlar uchun yangilanishlarni kim olishini tanlang",
   "close.edit": "Yaqin do‘stlaringizni tahrirlash",

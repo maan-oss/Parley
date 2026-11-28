@@ -585,6 +585,7 @@ function SafetySection() {
   const sec = useSecurityStatus();
   // The lock lives on this device (localStorage): read after mount, and again once it has been set up here.
   const [lockTick, setLockTick] = useState(0);
+  const [lockSetUp, setLockSetUp] = useState(0);
   const appLock = useSyncExternalStore(noopSubscribe, () => readAppLock() !== null, () => false);
   void lockTick;
   // Each step that needs setting up opens its own sheet right here, over the check-up, rather than taking the person off to
@@ -627,7 +628,17 @@ function SafetySection() {
       </section>
       <TwoStepSheet open={open === "twoStep"} onClose={() => setOpen(null)} on={sec.twoStep} onChanged={sec.setTwoStep} />
       <PasskeysSheet open={open === "passkeys"} onClose={() => setOpen(null)} list={sec.passkeys} onList={sec.setPasskeys} />
-      <AppLockSetup open={open === "appLock"} onClose={() => setOpen(null)} onDone={() => setLockTick((n) => n + 1)} />
+      <AppLockSetup
+        open={open === "appLock"}
+        onClose={() => setOpen(null)}
+        onDone={() => {
+          setLockTick((n) => n + 1);
+          setLockSetUp((n) => n + 1);
+        }}
+      />
+      {/* The app lock's own switches, here as on Privacy: turning it off, the face, a new PIN, Face ID or fingerprint. Read
+          again when the check-up above has just set it up. */}
+      <AppLockSettings key={lockSetUp} onChange={() => setLockTick((n) => n + 1)} />
       <Group title={t("settings.safety.protection")}>
         <Row
           icon={ShieldCheck}

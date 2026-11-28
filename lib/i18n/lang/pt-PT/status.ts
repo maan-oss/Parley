@@ -244,6 +244,7 @@ export const ptPT: Translation<typeof en> = {
   "music.stop": "Parar",
   "music.part": "A parte da canção que toca",
   "music.another": "Escolher outra",
+  "music.show": "Mostrar na atualização",
   "close.title": "Amigos próximos",
   "close.empty": "Escolha quem recebe as atualizações para amigos próximos",
   "close.edit": "Editar os seus amigos próximos",

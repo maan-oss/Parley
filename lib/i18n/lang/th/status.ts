@@ -241,6 +241,7 @@ export const th: Translation<typeof en> = {
   "music.stop": "หยุด",
   "music.part": "ช่วงของเพลงที่จะเล่น",
   "music.another": "เลือกเพลงอื่น",
+  "music.show": "แสดงบนอัปเดต",
   "close.title": "เพื่อนสนิท",
   "close.empty": "เลือกคนที่จะได้รับอัปเดตสำหรับเพื่อนสนิทของคุณ",
   "close.edit": "แก้ไขเพื่อนสนิทของคุณ",

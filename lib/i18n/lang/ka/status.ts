@@ -241,6 +241,7 @@ export const ka: Translation<typeof en> = {
   "music.stop": "გაჩერება",
   "music.part": "სიმღერის ნაწილი, რომელიც დაუკრავს",
   "music.another": "სხვის არჩევა",
+  "music.show": "განახლებაზე ჩვენება",
   "close.title": "ახლო მეგობრები",
   "close.empty": "აირჩიეთ, ვინ მიიღებს ახლო მეგობრების განახლებებს",
   "close.edit": "ახლო მეგობრების რედაქტირება",

@@ -241,6 +241,7 @@ export const vi: Translation<typeof en> = {
   "music.stop": "Dừng",
   "music.part": "Đoạn nhạc sẽ phát",
   "music.another": "Chọn bài khác",
+  "music.show": "Hiện trên cập nhật",
   "close.title": "Bạn thân",
   "close.empty": "Chọn người nhận cập nhật dành cho bạn thân của bạn",
   "close.edit": "Sửa danh sách bạn thân",

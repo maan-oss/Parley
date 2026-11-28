@@ -458,6 +458,18 @@ export function rootScreen(): string {
 // loads again into the one active now. False when there is none to go to: nobody is signed in here, or it is this page's own.
 // While this page is adding an account and showing its recovery code, it stays: it loads into the new account once the code is
 // saved (holdForAdding).
+// Whether this browser's session is really over: asked of the sync route, which answers 401 only then (app/api/sync/route.ts).
+// A failure of anything else (no network, the server restarting for a deploy, a page on the last build whose server calls are
+// gone) is not the end of the session, and never sends anyone to sign in again.
+async function signedOutForSure(): Promise<boolean> {
+  try {
+    const res = await fetch("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", cache: "no-store" });
+    return res.status === 401;
+  } catch {
+    return false;
+  }
+}
+
 async function followActiveAccount(): Promise<boolean> {
   if (heldForAdding()) return true;
   const now = await activeAccount().catch(() => null);
@@ -511,15 +523,21 @@ function DeviceBoot({ expect, children }: { expect: string; children: ReactNode 
       // Another account's copy is never drawn from: it goes, and this account's state comes from the server.
       if (copy) await clearDeviceCopy(true).catch(() => undefined);
       setWaiting(true);
-      try {
-        const fresh = await fetchState();
-        // The page was drawn for one account and the browser has moved to another since (another tab switched it).
-        if (fresh.me.id !== expect) return void followActiveAccount();
-        if (!live) return;
-        handOver();
-        setBoot({ state: fresh, from: "server" });
-      } catch {
-        if (live && !signingOut()) router.replace("/welcome");
+      // Asked until it comes: a failure only sends the page to sign in when the session is really over.
+      for (let tries = 0; live; tries++) {
+        try {
+          const fresh = await fetchState();
+          // The page was drawn for one account and the browser has moved to another since (another tab switched it).
+          if (fresh.me.id !== expect) return void followActiveAccount();
+          if (!live) return;
+          handOver();
+          setBoot({ state: fresh, from: "server" });
+          return;
+        } catch {
+          if (!live || signingOut()) return;
+          if (await signedOutForSure()) return void router.replace("/welcome");
+          await new Promise((r) => setTimeout(r, Math.min(15_000, 1500 * (tries + 1))));
+        }
       }
     })();
     return () => {
@@ -679,6 +697,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   // Up while the event stream is open and the device has a network. Anything that fails for want of a network
   // waits for `whenLinked()` and tries again, in order, the way WhatsApp holds messages with a clock.
   const [streamUp, setStreamUp] = useState(true);
+  // Bumped to open the event stream again after it closed without the session ending.
+  const [streamTry, setStreamTry] = useState(0);
   // The pending requests to talk, for the People tab's badge. Refreshed on mount and on every connections event.
   const [requests, setRequests] = useState(0);
   const refreshRequests = useCallback(() => {
@@ -930,8 +950,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
     } catch {
       // A copy that fails while this browser is signing out is expected: the sign-out itself sends the page on, once the
-      // wipe is done.
-      if (!signingOut()) routerRef.current.replace("/welcome");
+      // wipe is done. Otherwise only a session that is really over goes to sign in; anything else (no network, a server
+      // restarting, a newer build) keeps what is on screen, and the next sync asks again.
+      if (signingOut()) return;
+      if (await signedOutForSure()) routerRef.current.replace("/welcome");
     }
   }, [whole]);
 
@@ -1622,13 +1644,18 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
     };
     es.onerror = () => {
-      // Refused for good: the session is over, or the browser's active account is another one now. Another account signed in
-      // here takes over (followActiveAccount); with none, the welcome screen.
+      // Closed for good: the session is over, or the browser's active account is another one now, and another account signed
+      // in here takes over (followActiveAccount); with none, the welcome screen. A stream closed for anything else (the server
+      // restarting for a deploy, a gateway error) is opened again, the "Connecting…" bar up meanwhile.
       if (es.readyState === EventSource.CLOSED) {
         if (signingOut()) return;
-        void followActiveAccount().then((moved) => {
-          if (!moved) router.replace("/welcome");
-        });
+        setStreamUp(false);
+        linkUp.current = false;
+        void (async () => {
+          if (await followActiveAccount()) return;
+          if (await signedOutForSure()) return void router.replace("/welcome");
+          window.setTimeout(() => setStreamTry((n) => n + 1), 2500);
+        })();
         return;
       }
       // Reconnecting by itself: the "Connecting…" bar shows until it's back.
@@ -1641,7 +1668,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       document.removeEventListener("visibilitychange", checkIn);
       for (const t of timers.values()) clearTimeout(t);
     };
-  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, afterKept, router, showAlert, setLinkUp, syncDelta, resync, toast]);
+  }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, afterKept, router, showAlert, setLinkUp, syncDelta, resync, toast, streamTry]);
 
   // Uploads that stopped for want of a network carry on, from the next part the server doesn't have, once the server can
   // be reached. One paused in the meantime stays paused.

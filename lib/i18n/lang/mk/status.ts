@@ -241,6 +241,7 @@ export const mk: Translation<typeof en> = {
   "music.stop": "Запри",
   "music.part": "Делот од песната што се пушта",
   "music.another": "Избери друга",
+  "music.show": "Прикажи на ажурирањето",
   "close.title": "Блиски пријатели",
   "close.empty": "Изберете кој ги добива новостите за блиски пријатели",
   "close.edit": "Уреди ги блиските пријатели",

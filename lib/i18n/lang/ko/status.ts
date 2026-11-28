@@ -241,6 +241,7 @@ export const ko: Translation<typeof en> = {
   "music.stop": "정지",
   "music.part": "재생되는 노래 구간",
   "music.another": "다른 노래 선택",
+  "music.show": "업데이트에 표시",
   "close.title": "친한 친구",
   "close.empty": "친한 친구 업데이트를 받을 사람을 선택하세요",
   "close.edit": "친한 친구 편집",

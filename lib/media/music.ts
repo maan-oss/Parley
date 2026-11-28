@@ -64,3 +64,38 @@ export async function cutSong(file: Blob, start: number, seconds = MUSIC_SECONDS
     input.dispose();
   }
 }
+
+// The song's cover art, from its own tags (ID3, MP4, Vorbis), as a small square JPEG data URL to show as its sleeve: about
+// 6 KB, sealed in the update with the song's name. Also its title and artist as tagged. Null pieces when the file has none.
+export async function songTags(file: Blob): Promise<{ art: string | null; title: string | null; artist: string | null }> {
+  const input = new Input({ source: new BlobSource(file), formats: ALL_FORMATS });
+  try {
+    const tags = await input.getMetadataTags();
+    const image = tags.images?.find((i) => i.kind === "coverFront") ?? tags.images?.[0];
+    let art: string | null = null;
+    if (image?.data.byteLength) {
+      try {
+        const bitmap = await createImageBitmap(new Blob([image.data as BlobPart], { type: image.mimeType || "image/jpeg" }));
+        const side = 120;
+        const canvas = document.createElement("canvas");
+        canvas.width = side;
+        canvas.height = side;
+        const g = canvas.getContext("2d");
+        if (g) {
+          // Cropped to a square from its middle, as a sleeve is.
+          const s = Math.min(bitmap.width, bitmap.height);
+          g.drawImage(bitmap, (bitmap.width - s) / 2, (bitmap.height - s) / 2, s, s, 0, 0, side, side);
+          art = canvas.toDataURL("image/jpeg", 0.78);
+        }
+        bitmap.close();
+      } catch {
+        art = null;
+      }
+    }
+    return { art, title: tags.title?.trim() || null, artist: tags.artist?.trim() || null };
+  } catch {
+    return { art: null, title: null, artist: null };
+  } finally {
+    input.dispose();
+  }
+}

@@ -892,7 +892,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const stickerH = (s: StatusSticker) => (s.kind === "poll" ? 112 + 52 * s.options.length : 160);
   const sizes = (skip?: string): { place: StatusPlace; w: number; h: number }[] => [
     ...decor.map((d) => ({ place: d as StatusPlace, w: d.kind === "emoji" ? 84 : 130, h: d.kind === "emoji" ? 84 : 42 })),
-    ...(skip === "music" ? [] : music ? [{ place: musicAt, w: 236, h: 66 }] : voice ? [{ place: musicAt, w: 228, h: 56 }] : []),
+    ...(skip === "music" ? [] : music && music.shown !== false ? [{ place: musicAt, w: 236, h: 66 }] : voice ? [{ place: musicAt, w: 228, h: 56 }] : []),
     ...(sticker && skip !== "sticker" ? [{ place: sticker.sticker as StatusPlace, w: 280, h: stickerH(sticker.sticker) }] : []),
   ];
   // `skip`: the one being placed again, which doesn't count as in its own way.
@@ -990,7 +990,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     });
   };
   const placed: PlacedItem[] = [];
-  if (music) placed.push({ key: "music", place: musicAt, label: t("status.place.music", { title: music.title }), scale: PLACE_SCALE.music, onEdit: () => setMusicOpen(true), children: <MusicRecord title={music.title} /> });
+  if (music && music.shown !== false) placed.push({ key: "music", place: musicAt, label: t("status.place.music", { title: music.title }), scale: PLACE_SCALE.music, onEdit: () => setMusicOpen(true), children: <MusicRecord title={music.title} art={music.art ?? undefined} /> });
   else if (voice) placed.push({ key: "music", place: musicAt, label: t("status.compose.mode.voice"), scale: PLACE_SCALE.music, onEdit: () => setVoiceOpen(true), children: <VoiceNoteArt wave={voice.wave} duration={voice.duration} /> });
   for (const d of decor) {
     if (d.kind === "emoji") placed.push({ key: d.key, place: d, label: d.e, scale: PLACE_SCALE.emoji, children: <EmojiArt e={d.e} /> });
@@ -1058,7 +1058,8 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
           if (!pick) return failure("media.uploadFailed");
           const up = await uploadMusic(pick, report);
           if (!up.ok) return failure("media.uploadFailed");
-          return { ok: true, status: { ...status, meta: { ...meta, music: { ...up.music, at } } } };
+          // Shown on the update where it was put, or only heard (its name in the top bar) when its record was turned off.
+          return { ok: true, status: { ...status, meta: { ...meta, music: { ...up.music, ...(pick.shown === false ? {} : { at }) } } } };
         },
         (s) => {
           if (share(s) === "now") onPosted?.(s.id);
@@ -1306,6 +1307,11 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
             style={{ maskImage: "linear-gradient(to top, #000 40%, transparent)", WebkitMaskImage: "linear-gradient(to top, #000 40%, transparent)" }}
           />
         </span>
+        {music && music.shown === false && (
+          <div className="flex">
+            <MusicChip pick={music} light={light} onEdit={() => setMusicOpen(true)} onRemove={() => setMusic(null)} />
+          </div>
+        )}
         <div className="flex items-center gap-2">
           <AudienceChip light={light} />
           <ShareButton label={t("status.compose.share")} onClick={send} disabled={!ready} light={light} />
@@ -1360,6 +1366,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       <MusicSheet
         open={musicOpen}
         initial={music}
+        placeable
         onClose={() => setMusicOpen(false)}
         onDone={(pick) => {
           if (!music && !voice) setMusicAt(spot(236, 66, PLACE_SCALE.music.min));

@@ -241,6 +241,7 @@ export const sv: Translation<typeof en> = {
   "music.stop": "Stopp",
   "music.part": "Den del av låten som spelas upp",
   "music.another": "Välj en annan",
+  "music.show": "Visa på uppdateringen",
   "close.title": "Nära vänner",
   "close.empty": "Välj vilka som får era uppdateringar för nära vänner",
   "close.edit": "Redigera era nära vänner",

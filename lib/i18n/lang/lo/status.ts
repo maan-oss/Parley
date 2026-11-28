@@ -241,6 +241,7 @@ export const lo: Translation<typeof en> = {
   "music.stop": "ຢຸດ",
   "music.part": "ຊ່ວງຂອງເພງທີ່ຈະຫຼິ້ນ",
   "music.another": "ເລືອກເພງອື່ນ",
+  "music.show": "ສະແດງໃນອັບເດດ",
   "close.title": "ໝູ່ສະໜິດ",
   "close.empty": "ເລືອກຄົນທີ່ຈະໄດ້ຮັບອັບເດດສຳລັບໝູ່ສະໜິດຂອງທ່ານ",
   "close.edit": "ແກ້ໄຂໝູ່ສະໜິດຂອງທ່ານ",

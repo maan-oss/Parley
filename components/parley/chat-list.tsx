@@ -4,6 +4,7 @@ import { lastShown } from "@/lib/pins";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { haptic } from "@/lib/haptics";
+import { ChatPeek } from "./chat-peek";
 import { useAppRouter } from "./app-nav";
 import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
@@ -170,7 +171,6 @@ const LabelChatSheet = dynamic(() => import("./label-sheets").then((m) => m.Labe
 // The selection bar and its header actions load with the first selection (or once idle, below).
 const loadSelect = () => import("./chat-select");
 // The long-press preview, and broadcast lists for the few who keep any.
-const ChatPeek = dynamic(() => import("./chat-peek").then((m) => m.ChatPeek), { ssr: false });
 const BroadcastSection = dynamic(() => import("./broadcast-list").then((m) => m.BroadcastSection), { ssr: false });
 const SelectBar = dynamic(() => loadSelect().then((m) => m.SelectBar), { ssr: false });
 const SelectHeaderActions = dynamic(() => loadSelect().then((m) => m.SelectHeaderActions), { ssr: false });
@@ -253,7 +253,7 @@ export function ChatList({ className, selectedId }: { className?: string; select
   const importedCount = useImportedCount();
   usePreloadChatSheets();
   useEffect(() => whenIdle(loadThread, 800), []);
-  useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect(), import("./chat-peek")]), 2500), []);
+  useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect()]), 2500), []);
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");
   const desktop = useIsDesktop();

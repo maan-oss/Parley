@@ -241,6 +241,7 @@ export const ha: Translation<typeof en> = {
   "music.stop": "Dakatar",
   "music.part": "Ɓangaren waƙar da ke kunnawa",
   "music.another": "Zaɓi wata",
+  "music.show": "Nuna a kan sabuntawar",
   "close.title": "Abokan kut da kut",
   "close.empty": "Ku zaɓi waɗanda za su samu sabuntawar abokan kut da kut ɗinku",
   "close.edit": "Gyara abokan kut da kut ɗinku",

@@ -241,6 +241,7 @@ export const zu: Translation<typeof en> = {
   "music.stop": "Misa",
   "music.part": "Ingxenye yengoma edlalwayo",
   "music.another": "Khetha enye",
+  "music.show": "Bonisa kusibuyekezo",
   "close.title": "Abangane abasondelene",
   "close.empty": "Khetha ukuthi ngubani otholayo izibuyekezo zakho zabangane abasondelene",
   "close.edit": "Hlela abangane bakho abasondelene",

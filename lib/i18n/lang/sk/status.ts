@@ -258,6 +258,7 @@ export const sk: Translation<typeof en> = {
   "music.stop": "Zastaviť",
   "music.part": "Časť skladby, ktorá sa prehrá",
   "music.another": "Vybrať inú",
+  "music.show": "Zobraziť v aktualizácii",
   "close.title": "Blízki priatelia",
   "close.empty": "Vyberte, kto dostáva aktualizácie pre blízkych priateľov",
   "close.edit": "Upraviť blízkych priateľov",

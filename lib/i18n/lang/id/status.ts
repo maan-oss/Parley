@@ -241,6 +241,7 @@ export const id: Translation<typeof en> = {
   "music.stop": "Berhenti",
   "music.part": "Bagian lagu yang diputar",
   "music.another": "Pilih yang lain",
+  "music.show": "Tampilkan di pembaruan",
   "close.title": "Teman dekat",
   "close.empty": "Pilih siapa yang menerima pembaruan teman dekat Anda",
   "close.edit": "Edit teman dekat Anda",

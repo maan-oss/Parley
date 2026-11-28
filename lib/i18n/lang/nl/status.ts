@@ -241,6 +241,7 @@ export const nl: Translation<typeof en> = {
   "music.stop": "Stoppen",
   "music.part": "Het deel van het nummer dat wordt afgespeeld",
   "music.another": "Kies een ander",
+  "music.show": "Tonen op de update",
   "close.title": "Beste vrienden",
   "close.empty": "Kies wie uw updates voor beste vrienden krijgt",
   "close.edit": "Uw beste vrienden bewerken",

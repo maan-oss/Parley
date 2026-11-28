@@ -241,6 +241,7 @@ export const tr: Translation<typeof en> = {
   "music.stop": "Durdur",
   "music.part": "Şarkının çalacak kısmı",
   "music.another": "Başka birini seç",
+  "music.show": "Güncellemede göster",
   "close.title": "Yakın arkadaşlar",
   "close.empty": "Yakın arkadaş güncellemelerini kimin alacağını seçin",
   "close.edit": "Yakın arkadaşlarınızı düzenleyin",

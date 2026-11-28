@@ -241,6 +241,7 @@ export const ky: Translation<typeof en> = {
   "music.stop": "Токтотуу",
   "music.part": "Ойногон ырдын бөлүгү",
   "music.another": "Башкасын тандоо",
+  "music.show": "Жаңыртууда көрсөтүү",
   "close.title": "Жакын достор",
   "close.empty": "Жакын достор үчүн жаңылыктарды ким алаарын тандаңыз",
   "close.edit": "Жакын досторуңузду түзөтүү",

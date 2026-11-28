@@ -7,7 +7,7 @@
 import { usePathname } from "next/navigation";
 import { AnimatePresence, useAnimationControls } from "motion/react";
 import * as motion from "motion/react-m";
-import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, type CSSProperties, useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import {
   BadgeAlert,
   Ban,
@@ -184,10 +184,15 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, 
           </span>
         );
       })}
+      {/* A text field masked like one, not a password field: a phone's browser offers to save a password field's value as
+          the account's password, every time a PIN is typed. */}
       <input
         ref={ref}
-        type="password"
+        type="text"
         autoComplete="off"
+        data-1p-ignore
+        data-lpignore="true"
+        style={{ WebkitTextSecurity: "disc" } as CSSProperties}
         pattern="[0-9]*"
         maxLength={6}
         value={value}

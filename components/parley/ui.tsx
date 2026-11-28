@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { Component, forwardRef, memo, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
+import { Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -15,7 +15,7 @@ import { isMotionPath } from "@/lib/photo-path";
 import { useApp, useToastList } from "./provider";
 import { useI18n } from "./i18n";
 import { useTooltip, withTip, type TipSide } from "./tooltip";
-import { EmptyArt, EmptyIcon, type EmptyArtVariant } from "./empty-art";
+import { EmptyArt, EmptyIcon, artSeen, type EmptyArtVariant } from "./empty-art";
 import type { Ticks } from "@/lib/types";
 
 // Current time, refreshed on an interval. Null until mounted, so server and client
@@ -957,7 +957,13 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
   const ref = useRef<HTMLDivElement>(null);
   const [grab, setGrab] = useState<{ x: number; dx: number; moved: boolean; seg: number } | null>(null);
   const sign = dir === "rtl" ? -1 : 1;
-  const slid = grab?.moved ? Math.max(-at * grab.seg - 14, Math.min((count - 1 - at) * grab.seg + 14, grab.dx * sign)) : 0;
+  // Held, it follows the finger along the track and no further: past either end it gives only a few pixels, harder the
+  // further it is pulled, as an iPhone's does, and settles back on the spring when let go.
+  const give = (d: number) => 5 * (1 - 1 / (d / 28 + 1));
+  const raw = grab?.moved ? grab.dx * sign : 0;
+  const lo = grab ? -at * grab.seg : 0;
+  const hi = grab ? (count - 1 - at) * grab.seg : 0;
+  const slid = !grab?.moved ? 0 : raw < lo ? lo - give(lo - raw) : raw > hi ? hi + give(raw - hi) : raw;
   const over = grab?.moved ? Math.max(0, Math.min(count - 1, Math.round(at + slid / grab.seg))) : at;
   const lifted = grab !== null && !reduce;
   const handlers = {
@@ -1303,6 +1309,20 @@ function SheetView({
   );
 }
 
+// One drawer at a time. A sheet opened from inside another takes its place: the one under it slides away while the new one
+// is up, and comes back as it closes, so two drawers are never seen stacked.
+const sheetStack: string[] = [];
+const sheetListeners = new Set<() => void>();
+function stackChanged() {
+  for (const l of sheetListeners) l();
+}
+function onSheetStack(cb: () => void) {
+  sheetListeners.add(cb);
+  return () => {
+    sheetListeners.delete(cb);
+  };
+}
+
 // Every sheet and dialog in Parley. On a phone it rises from the bottom on a spring, with a handle; dragging the
 // handle or the title down (or flicking) closes it. On a computer it is a dialog in the middle of the window.
 // Either way the page behind dims (no blur: blurring the whole page each frame of the slide made it stutter), focus moves into it and stays there, and Escape closes it.
@@ -1524,6 +1544,48 @@ function SheetPanel({
   const shadeArmed = useRef(false);
   const [present, safeToRemove] = usePresence();
   useLayoutEffect(() => {
+    if (!present) return;
+    sheetStack.push(titleId);
+    stackChanged();
+    return () => {
+      const i = sheetStack.indexOf(titleId);
+      if (i >= 0) sheetStack.splice(i, 1);
+      stackChanged();
+    };
+  }, [present, titleId]);
+  const covered = useSyncExternalStore(
+    onSheetStack,
+    () => sheetStack.includes(titleId) && sheetStack[sheetStack.length - 1] !== titleId,
+    () => false,
+  );
+  const away = useRef<Animation[]>([]);
+  useEffect(() => {
+    const el = panel.current;
+    const bg = shade.current;
+    if (!el || !bg || !present) return;
+    if (covered) {
+      el.style.pointerEvents = "none";
+      bg.style.pointerEvents = "none";
+      const quiet = motionReduced();
+      const iosOut = "cubic-bezier(0.32, 0.72, 0, 1)";
+      away.current = [
+        quiet || desktop
+          ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 160, easing: iosOut, fill: "both" })
+          : el.animate([{ transform: `translateY(${y.get()}px)` }, { transform: "translateY(100%)" }], { duration: 300, easing: iosOut, fill: "both" }),
+        bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "both" }),
+      ];
+    } else if (away.current.length) {
+      el.style.pointerEvents = "";
+      bg.style.pointerEvents = "";
+      const runs = away.current;
+      away.current = [];
+      for (const a of runs) {
+        a.onfinish = () => a.cancel();
+        a.reverse();
+      }
+    }
+  }, [covered, present, desktop, y]);
+  useLayoutEffect(() => {
     const el = panel.current;
     const bg = shade.current;
     if (!el || !bg) return;
@@ -1553,13 +1615,16 @@ function SheetPanel({
     bg.style.pointerEvents = "none";
     const quiet = motionReduced();
     const iosOut = "cubic-bezier(0.32, 0.72, 0, 1)";
-    // From however far a pull down has already lifted the shade.
+    // From however far a pull down has already lifted the shade, and from wherever the panel is: a sheet put away under
+    // another one closes from where it is, out of sight, rather than jumping back up to leave.
+    const now = getComputedStyle(el);
+    const atY = new DOMMatrixReadOnly(now.transform === "none" ? undefined : now.transform).m42;
     bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], { duration: quiet ? 120 : 220, easing: "ease-out", fill: "forwards" });
     const run = quiet
-      ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
+      ? el.animate([{ opacity: now.opacity }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
       : desktop
-        ? el.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
-        : el.animate([{ transform: `translateY(${y.get()}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
+        ? el.animate([{ transform: now.transform, opacity: now.opacity }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
+        : el.animate([{ transform: `translateY(${atY}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
   }, [present, safeToRemove, desktop, y]);
 
@@ -1739,11 +1804,15 @@ function ActionMenuView({
   preview,
   onPreview,
   note,
+  onGrow,
 }: {
   open: boolean;
   onClose: () => void;
   items: MenuItem[];
   title?: string;
+  // A row opening in place (More) makes the card this much taller, or 0 as it shuts: what the card hangs from can move up
+  // to make room for it, rather than the card scrolling.
+  onGrow?: (extra: number) => void;
   // A line that says why the menu is there (why a message didn't go), at its top in every form of the menu.
   note?: string;
   anchor?: { x: number; y: number } | null;
@@ -1925,7 +1994,16 @@ function ActionMenuView({
                 return (
                   <div key={item.key}>
                     {sep}
-                    <button role="menuitem" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? null : item.key)} className={cn(rowClass, "text-foreground")}>
+                    <button
+                      role="menuitem"
+                      aria-expanded={isOpen}
+                      onClick={() => {
+                        setExpanded(isOpen ? null : item.key);
+                        // Each row 44 px and its hairline.
+                        onGrow?.(isOpen ? 0 : (item.children?.length ?? 0) * 45);
+                      }}
+                      className={cn(rowClass, "text-foreground")}
+                    >
                       {item.icon && !card && <item.icon size={desktop ? 16 : 19} strokeWidth={1.8} className="shrink-0 opacity-80" />}
                       <span className="flex-1">{item.label}</span>
                       <ChevronDown size={card ? 19 : 15} strokeWidth={2} aria-hidden className={cn("shrink-0 opacity-70 transition-transform duration-200 ease-out", isOpen && "rotate-180")} />
@@ -2038,6 +2116,7 @@ function MenuLayer({
   const shade = useRef<HTMLDivElement>(null);
   const lifted = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
+  const column = useRef<HTMLDivElement>(null);
   const armed = useRef(false);
   const [present, safeToRemove] = usePresence();
   useLayoutEffect(() => {
@@ -2053,6 +2132,13 @@ function MenuLayer({
       const grow = springCss(0.24, 0.08);
       el.animate([{ transform: "scale(0.9)" }, { transform: "none" }], { duration: grow.duration, easing: grow.easing });
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
+      return;
+    }
+    if (mode === "context" && column.current) {
+      // The held thing and its card arrive as one piece, together, on one spring: neither leads the other in from its own side.
+      const rise = springCss(0.34, 0.14);
+      column.current.animate([{ transform: "translateY(22px) scale(0.92)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+      column.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
       return;
     }
     if (mode === "pull" || mode === "context") {
@@ -2079,6 +2165,11 @@ function MenuLayer({
     const quiet = motionReduced();
     for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
     shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
+    if (mode === "context" && column.current) {
+      const out = column.current.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.95)" }], { duration: 170, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+      void out.finished.catch(() => {}).then(() => safeToRemove?.());
+      return;
+    }
     lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
     const run = quiet || mode === "desktop"
       ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 140, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
@@ -2087,6 +2178,18 @@ function MenuLayer({
         : el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.86)" }], { duration: 170, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
   }, [present, safeToRemove, mode]);
+  // Moved while open (what it hangs from rose to make room for a row opening in it): it glides to its new place on the
+  // same spring, through `translate`, which leaves its coming and going (on `transform`) alone.
+  const atTop = typeof menuStyle?.top === "number" ? menuStyle.top : null;
+  const wasTop = useRef(atTop);
+  useLayoutEffect(() => {
+    const el = menu.current;
+    const before = wasTop.current;
+    wasTop.current = atTop;
+    if (!el || before === null || atTop === null || Math.abs(before - atTop) < 1 || motionReduced()) return;
+    const glide = springCss(0.34, 0.18);
+    el.animate([{ translate: `0 ${before - atTop}px` }, { translate: "0 0" }], { duration: glide.duration, easing: glide.easing });
+  }, [atTop]);
   const card = mode === "pull" || mode === "context";
   // The held thing rises out of the screen with its menu card under it, and settles with a little spring.
   const lift = preview && (
@@ -2142,7 +2245,7 @@ function MenuLayer({
       />
       {mode === "context" ? (
         // The held thing and its card as one column in the middle of the screen, the card hanging from its leading edge.
-        <div className="pointer-events-none relative flex max-h-full min-h-0 w-fit max-w-full flex-col items-start self-center">
+        <div ref={column} className="pointer-events-none relative flex max-h-full min-h-0 w-fit max-w-full origin-center flex-col items-start self-center">
           {lift}
           {list}
         </div>
@@ -2537,21 +2640,42 @@ export function Empty({
   compact?: boolean;
   className?: string;
 }) {
+  // A picture not shown yet holds back the words under it too, so the screen comes up whole, picture and words together,
+  // rather than words on an empty frame with the picture after. A slow picture doesn't keep the words away for long.
+  const [whole, setWhole] = useState(() => !art || artSeen(art));
+  const ready = useCallback(() => setWhole(true), []);
+  useEffect(() => {
+    if (whole) return;
+    const id = window.setTimeout(() => setWhole(true), 900);
+    return () => clearTimeout(id);
+  }, [whole]);
   return (
     <div
       data-empty
       className={cn(
-        "flex flex-col items-center text-center",
+        "flex flex-col items-center text-center transition-opacity duration-300 ease-out",
         pane ? "min-h-0 flex-1 justify-center px-10 pb-[6vh]" : compact ? "px-8 py-10" : tight ? "justify-center px-8 py-8 md:py-16" : "justify-center px-8 py-14",
+        !whole && "opacity-0",
         className,
       )}
     >
-      {art ? <EmptyArt variant={art} className={compact ? "w-[160px]" : pane ? "w-[232px]" : undefined} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
-      <div className={compact ? "mt-4" : "mt-6"}>
-        <p className={cn("font-semibold tracking-[-0.01em] text-balance", pane ? "text-[20px]" : compact ? "text-[16px]" : "text-[17px]")}>{title}</p>
-        {text && <p className="mx-auto mt-1.5 max-w-[34ch] text-[14.5px] leading-relaxed text-pretty text-muted-foreground">{text}</p>}
+      {art ? <EmptyArt variant={art} onReady={ready} className={compact ? "w-[160px]" : pane ? "w-[232px]" : undefined} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
+      {/* A change of words in place (a filter switched) turns one line into the next, rather than the screen going and coming. */}
+      <div className={cn("grid", compact ? "mt-4" : "mt-6")}>
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.div key={`${title}|${text ?? ""}`} className="col-start-1 row-start-1" initial={{ opacity: 0, filter: "blur(4px)", transform: "translateY(6px)" }} animate={{ opacity: 1, filter: "blur(0px)", transform: "translateY(0px)", transitionEnd: { filter: "none", transform: "none" } }} exit={{ opacity: 0, filter: "blur(4px)", transform: "translateY(-6px)" }} transition={{ duration: 0.24, ease: EASE }}>
+            <p className={cn("font-semibold tracking-[-0.01em] text-balance", pane ? "text-[20px]" : compact ? "text-[16px]" : "text-[17px]")}>{title}</p>
+            {text && <p className="mx-auto mt-1.5 max-w-[34ch] text-[14.5px] leading-relaxed text-pretty text-muted-foreground">{text}</p>}
+          </motion.div>
+        </AnimatePresence>
       </div>
-      {action && <div className={cn("flex flex-wrap items-center justify-center gap-2", compact ? "mt-5" : "mt-6")}>{action}</div>}
+      <AnimatePresence initial={false}>
+        {action && (
+          <motion.div key="action" initial={{ opacity: 0, height: 0, overflow: "hidden" }} animate={{ opacity: 1, height: "auto", transitionEnd: { overflow: "visible" } }} exit={{ opacity: 0, height: 0, overflow: "hidden" }} transition={{ duration: 0.24, ease: EASE }}>
+            <div className={cn("flex flex-wrap items-center justify-center gap-2", compact ? "pt-5" : "pt-6")}>{action}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

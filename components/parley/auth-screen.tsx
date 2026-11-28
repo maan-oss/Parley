@@ -1,5 +1,6 @@
 "use client";
 
+import { noteSignedIn } from "@/lib/app-lock";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
@@ -124,6 +125,8 @@ async function arrive(to: string) {
   } catch {
     // The app sorts it out as it opens (it announces its account itself).
   }
+  // Just signed in with the account itself: the app it opens doesn't ask for the app lock's PIN on top (app-lock-gate.tsx).
+  noteSignedIn();
   window.location.replace(to);
 }
 

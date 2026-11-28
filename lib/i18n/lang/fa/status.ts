@@ -241,6 +241,7 @@ export const fa: Translation<typeof en> = {
   "music.stop": "توقف",
   "music.part": "بخشی از آهنگ که پخش می‌شود",
   "music.another": "انتخاب آهنگ دیگر",
+  "music.show": "نمایش روی به‌روزرسانی",
   "close.title": "دوستان نزدیک",
   "close.empty": "انتخاب کنید چه کسانی به‌روزرسانی‌های دوستان نزدیک را دریافت کنند",
   "close.edit": "ویرایش دوستان نزدیک",

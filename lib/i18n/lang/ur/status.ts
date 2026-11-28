@@ -241,6 +241,7 @@ export const ur: Translation<typeof en> = {
   "music.stop": "روکیں",
   "music.part": "گانے کا وہ حصہ جو چلے گا",
   "music.another": "کوئی اور منتخب کریں",
+  "music.show": "اپ ڈیٹ پر دکھائیں",
   "close.title": "قریبی دوست",
   "close.empty": "منتخب کریں کہ آپ کی قریبی دوستوں کی اپ ڈیٹس کون حاصل کرے",
   "close.edit": "اپنے قریبی دوستوں میں ترمیم کریں",

@@ -244,6 +244,7 @@ export const he: Translation<typeof en> = {
   "music.stop": "עצור",
   "music.part": "החלק בשיר שמתנגן",
   "music.another": "בחר אחר",
+  "music.show": "להציג בעדכון",
   "close.title": "חברים קרובים",
   "close.empty": "בחר מי יקבל את העדכונים לחברים הקרובים שלך",
   "close.edit": "ערוך את רשימת החברים הקרובים",

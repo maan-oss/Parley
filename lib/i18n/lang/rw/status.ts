@@ -241,6 +241,7 @@ export const rw: Translation<typeof en> = {
   "music.stop": "Hagarika",
   "music.part": "Igice cy’indirimbo gicurangwa",
   "music.another": "Hitamo indi",
+  "music.show": "Yerekane ku butumwa bushya",
   "close.title": "Inshuti za hafi",
   "close.empty": "Hitamo abazabona amakuru yawe y’inshuti za hafi",
   "close.edit": "Hindura inshuti zawe za hafi",

@@ -241,6 +241,7 @@ export const hi: Translation<typeof en> = {
   "music.stop": "रोकें",
   "music.part": "गाने का वह हिस्सा जो चलेगा",
   "music.another": "दूसरा चुनें",
+  "music.show": "अपडेट पर दिखाएँ",
   "close.title": "करीबी दोस्त",
   "close.empty": "चुनें कि आपके करीबी दोस्तों वाले अपडेट किसे मिलें",
   "close.edit": "अपने करीबी दोस्त बदलें",

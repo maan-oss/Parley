@@ -244,6 +244,7 @@ export const ca: Translation<typeof en> = {
   "music.stop": "Aturar",
   "music.part": "La part de la cançó que es reprodueix",
   "music.another": "Triar-ne una altra",
+  "music.show": "Mostra-la a l’actualització",
   "close.title": "Amics íntims",
   "close.empty": "Triï qui rep les actualitzacions per als amics íntims",
   "close.edit": "Editar els amics íntims",
