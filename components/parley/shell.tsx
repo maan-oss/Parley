@@ -1033,6 +1033,17 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (still) lens.set(to);
     else glideLens(to);
     gesture.current = { id: e.pointerId, x: e.clientX, y: e.clientY, at: to, on: false };
+    // The finger's lift is heard on the window, not the bar: a hold on Settings opens the accounts over the bar, and the lift
+    // then lands on that, which left the lens swollen where the finger had been.
+    const id = e.pointerId;
+    const end = (ev: PointerEvent) => {
+      if (ev.pointerId !== id) return;
+      window.removeEventListener("pointerup", end, true);
+      window.removeEventListener("pointercancel", end, true);
+      settle(id, ev.type === "pointercancel");
+    };
+    window.addEventListener("pointerup", end, true);
+    window.addEventListener("pointercancel", end, true);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -1063,10 +1074,10 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (still) lens.set(to);
     else glideLens(to);
   };
-  const settle = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
+  const settle = (pointerId: number, cancelled: boolean) => {
     const g = gesture.current;
+    if (!g || g.id !== pointerId) return;
     gesture.current = null;
-    if (!g || g.id !== e.pointerId) return;
     swell(false);
     if (!g.on) {
       // A tap opens its tab, and the lens is already there. Anything else (a hold that opened the accounts, a press the page
@@ -1107,8 +1118,6 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={(e) => settle(e, false)}
-        onPointerCancel={(e) => settle(e, true)}
         onClickCapture={onClickCapture}
       >
         {/* Moved by hand from the lens value (below), not by the motion engine: the engine loads after the first screen, and
