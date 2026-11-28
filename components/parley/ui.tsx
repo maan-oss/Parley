@@ -797,6 +797,8 @@ export function CopyButton({ text, label, doneLabel, onCopied, ...rest }: Omit<C
 const SWITCH = { track: 50, inset: 3, knob: 24, held: 28 } as const;
 const KNOB = springCss(0.28, 0.14);
 const THUMB = springCss(0.3, 0.1);
+// A held thumb's swell: no bounce, so it never overshoots past the track's edge.
+const SWELL = springCss(0.26, 0);
 // Parley's lens: what a finger holds (a thumb, a switch's knob, the tab bar's lens) lifts a little and casts a deeper
 // shadow, on a spring with some give, and settles back as it is let go.
 const LIFT = springCss(0.26, 0.32);
@@ -971,7 +973,7 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
   const { dir } = useI18n();
   const reduce = useReduceMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const [grab, setGrab] = useState<{ x: number; dx: number; moved: boolean; seg: number } | null>(null);
+  const [grab, setGrab] = useState<{ x: number; dx: number; moved: boolean; seg: number; h: number } | null>(null);
   const sign = dir === "rtl" ? -1 : 1;
   // Held, it follows the finger along the track and no further: past either end it gives only a few pixels, harder the
   // further it is pulled, as an iPhone's does, and settles back on the spring when let go.
@@ -991,7 +993,7 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
       const fromStart = dir === "rtl" ? r.right - inset - e.clientX : e.clientX - r.left - inset;
       if (Math.floor(fromStart / seg) !== at) return;
       el.setPointerCapture(e.pointerId);
-      setGrab({ x: e.clientX, dx: 0, moved: false, seg });
+      setGrab({ x: e.clientX, dx: 0, moved: false, seg, h: r.height - inset * 2 });
     },
     onPointerMove: (e: ReactPointerEvent<HTMLDivElement>) => {
       if (!grab) return;
@@ -1005,14 +1007,22 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     },
     onPointerCancel: () => setGrab(null),
   };
+  // Held, the thumb swells into the track's own padding, to a pixel short of the track's edge and no further, as iOS's does
+  // under a finger, and gives a little along the way it is pulled; let go, it settles back to its size on the spring as it
+  // lands. Its shadow stays tight, so nothing reaches past the outline.
+  const grow = grab && lifted ? { x: (grab.seg + (inset - 1) * 2) / grab.seg, y: (grab.h + (inset - 1) * 2) / Math.max(1, grab.h) } : null;
+  const pull = grab?.moved && grow ? Math.min(0.025, (Math.abs(slid - (raw < lo ? lo : raw > hi ? hi : slid)) / 600) + 0.012) : 0;
   const thumbStyle: CSSProperties = {
     width: `calc((100% - ${inset * 2}px) / ${count})`,
     insetInlineStart: inset,
     transform: `translateX(calc(${sign * at * 100}% + ${sign * slid}px))`,
-    // A held thumb deepens its shadow but keeps its size, and the shadow stays tight: grown, or with a wide shadow, it ran over
-    // the track's edge.
+    scale: grow ? `${Math.min(grow.x, grow.x - pull)} ${grow.y}` : "1",
     boxShadow: lifted ? "0 2px 5px -2px rgb(0 0 0 / 0.4), 0 0 0 0.5px rgb(255 255 255 / 0.12) inset" : undefined,
-    transition: reduce ? "none" : grab?.moved ? "box-shadow 200ms ease-out" : `transform ${THUMB.duration}ms ${THUMB.easing}, box-shadow 220ms ease-out`,
+    transition: reduce
+      ? "none"
+      : grab?.moved
+        ? `scale ${SWELL.duration}ms ${SWELL.easing}, box-shadow 200ms ease-out`
+        : `transform ${THUMB.duration}ms ${THUMB.easing}, scale ${grab ? SWELL.duration : THUMB.duration}ms ${grab ? SWELL.easing : THUMB.easing}, box-shadow 220ms ease-out`,
   };
   return { ref, handlers, thumbStyle, lit: (i: number) => (grab?.moved ? i === over : i === at) };
 }
@@ -1062,8 +1072,8 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               // Every option is the same width (the thumb is a share of the track), however long its words: a long one is cut.
-              "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-base",
-              lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground",
+              "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-[color,opacity] duration-base",
+              lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground active:opacity-55",
               // The picked one is where the thumb is grabbed: the browser leaves touches on it alone, so a slide that wobbles up
               // or down a little isn't taken as a scroll and dropped half way.
               active && "touch-none",

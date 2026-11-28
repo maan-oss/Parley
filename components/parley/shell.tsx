@@ -958,8 +958,15 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (lensEl.current) lensEl.current.style.transform = `translateX(${v}px)`;
     if (inkEl.current) inkEl.current.style.transform = `translateX(${v}px)`;
     if (inkInner.current) inkInner.current.style.transform = `translateX(${-v}px)`;
+    // Held over an end tab, the drop swells inwards from that end, so it stays inside the bar's own sides: it grows from a
+    // point that moves from a third of the way in at the first tab to two thirds at the last.
+    const last = (tabs.length - 1) * cell;
+    const along = last ? Math.min(1, Math.max(0, (sign.current * v) / last)) : 0.5;
+    const origin = `${30 + 40 * (sign.current > 0 ? along : 1 - along)}% 50%`;
+    for (const el of [lensSwell.current, glassSwell.current, inkSwell.current]) if (el) el.style.transformOrigin = origin;
   };
-  useEffect(() => lens.on("change", placeLens), [lens]);
+  const onLens = useEffectEvent(placeLens);
+  useEffect(() => lens.on("change", (v) => onLens(v)), [lens]);
 
   useLayoutEffect(() => {
     const el = bar.current;
@@ -1036,6 +1043,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const swellRun = useRef<Animation[]>([]);
   const swell = (on: boolean) => {
     if (still) return;
+    if (on) placeLens(lens.get());
     for (const a of swellRun.current) a.cancel();
     swellRun.current = [];
     const timing = on ? LENS_SWELL : LENS_SETTLE;
@@ -1076,7 +1084,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const j = jelly.current;
     // With no new move for a moment, the speed dies away.
     if (frameAt - j.t > 34) j.v *= 0.82;
-    stretch(1 + Math.min(0.16, Math.abs(j.v) * 0.045) + Math.min(0.12, j.over / 260));
+    // Moving, it stretches the way it goes; pressed against an end, it squashes flat against it.
+    stretch(j.over > 0 ? 1 - Math.min(0.08, j.over / 320) : 1 + Math.min(0.16, Math.abs(j.v) * 0.045));
     j.frame = requestAnimationFrame(jellyLoop);
   };
   const jellyEnd = () => {
@@ -1136,11 +1145,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const last = (tabs.length - 1) * cell;
     const lo = sign.current > 0 ? 0 : -last;
     const hi = sign.current > 0 ? last : 0;
-    // Past either end it keeps following, more and more slowly, as iOS's does.
+    // It goes no further than the end tabs: pulled past one it gives a few pixels at most, harder the further it is pulled, and
+    // presses flat against the end instead (jellyLoop), springing back as it is let go.
     let v = g.at + dx;
     j.over = v < lo ? lo - v : v > hi ? v - hi : 0;
-    if (v < lo) v = lo - cell * 0.55 * (1 - 1 / ((lo - v) / (cell * 1.2) + 1));
-    else if (v > hi) v = hi + cell * 0.55 * (1 - 1 / ((v - hi) / (cell * 1.2) + 1));
+    if (v < lo) v = lo - 6 * (1 - 1 / ((lo - v) / 40 + 1));
+    else if (v > hi) v = hi + 6 * (1 - 1 / ((v - hi) / 40 + 1));
     lens.set(v);
   };
 

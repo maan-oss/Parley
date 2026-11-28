@@ -299,7 +299,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
               {accounts.map((a, i) => {
                 const actionsOpen = opened === a.id;
                 return (
-                  <motion.li key={a.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="flex flex-col">
+                  <motion.li key={a.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="relative flex flex-col">
                     <div className="flex items-center">
                       <button
                         type="button"
@@ -343,17 +343,18 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                         onClick={() => setOpened(actionsOpen ? null : a.id)}
                       />
                     </div>
-                    {/* The row's actions open under it, in the same card: no second sheet over this one. */}
-                    <AnimatePresence initial={false}>
+                    {/* The row's actions open under it, in the same card: no second sheet over this one. They take their room at
+                        once and the sheet glides to its new height on one spring (ui.tsx, Sheet), rather than the row easing its
+                        height open frame by frame with the sheet following it, which shook the row's arrow as it turned. They
+                        fade in once there is room, and going, fade where they are while the sheet closes over them. */}
+                    <AnimatePresence initial={false} mode="popLayout">
                       {actionsOpen && (
                         <motion.div
                           key="actions"
                           data-account-actions={a.handle}
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={still ? { duration: 0.15 } : settleSpring}
-                          className="overflow-hidden"
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1, transition: { duration: 0.22, delay: still ? 0 : 0.08, ease: "easeOut" } }}
+                          exit={{ opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
                         >
                           <div className="flex gap-2 px-4 pt-0.5 pb-3.5">
                             {a.id !== me.id && (

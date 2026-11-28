@@ -518,6 +518,7 @@ export function PhotoEditor({
   instant = false,
   initialViewOnce = false,
   allowViewOnce = true,
+  allowOriginal = true,
   sendLabel,
   maxCaption = 1000,
   footer,
@@ -538,7 +539,7 @@ export function PhotoEditor({
   initialViewOnce?: boolean;
   // Off where view once can't be sent (a broadcast list): the "1" button isn't shown.
   allowViewOnce?: boolean;
-  // No longer used: only the edited photo is ever sent. Still accepted, so older callers keep working.
+  // Off where the photo as it was can't be sent (a status update): the "original" button isn't shown.
   allowOriginal?: boolean;
   // The send button's name, where it does something other than send a message ("Share photo").
   sendLabel?: string;
@@ -798,7 +799,9 @@ export function PhotoEditor({
   // While cropping, the view is on screen (it has the picture's shape, so the box doesn't change as it zooms);
   // otherwise the cropped picture.
   const region = cropping ? view : crop;
-  const pad = cropping ? 28 : 12;
+  // The picture takes the whole width of a phone's screen, edge to edge, as WhatsApp's editor shows it; while cropping it
+  // sits in a little, so the frame's handles can be reached.
+  const pad = cropping ? 28 : 0;
   const box = stage.w && stage.h ? fit(region.w * rw, region.h * rh, stage.w - pad * 2, stage.h - pad * 2) : { width: 0, height: 0 };
   // The smallest crop frame, as a share of the view.
   const minShare = { w: MIN_CROP_PX / Math.max(1, box.width), h: MIN_CROP_PX / Math.max(1, box.height) };
@@ -1680,7 +1683,8 @@ export function PhotoEditor({
   const quiet = stroking || !!dragging || !!typing;
   const bars = cn("transition-opacity duration-200", quiet && "pointer-events-none opacity-0");
   // The bars take the picture's width, so their edges line up with the picture's.
-  const barWidth = bmp && box.width > 0 ? { width: box.width, maxWidth: "100%" } : undefined;
+  // A picture as wide as the screen gives the bars the screen's width, with their own room at the sides.
+  const barWidth = bmp && box.width > 0 && box.width < stage.w - 24 ? { width: box.width, maxWidth: "100%" } : undefined;
   const showHandles = !cropping && !drawing && !typing;
 
   // The picked strokes' box, on screen (its corners, in the box's own pixels).
@@ -2081,6 +2085,7 @@ export function PhotoEditor({
                     dir="auto"
                     className="min-w-0 flex-1 bg-transparent text-[15px] text-white outline-none placeholder:text-white/50 disabled:cursor-not-allowed"
                   />
+                  {allowOriginal && (
                   <button
                     type="button"
                     aria-label={t("media.sendOriginal")}
@@ -2092,6 +2097,7 @@ export function PhotoEditor({
                     {/* The file itself, as it is: a picture with a folded corner, not a "full screen" mark. */}
                     <FileImage size={20} strokeWidth={original ? 2.1 : 1.8} />
                   </button>
+                  )}
                   {allowViewOnce && (
                     <button
                       type="button"
