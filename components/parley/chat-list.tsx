@@ -1022,7 +1022,14 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           />
         )}
         {/* Every empty list here is the one empty design (Empty, ui.tsx): a line picture, a title, and one way on. */}
-        {noMatch && <Empty compact icon={SearchX} art="search" title={t("chats.empty.noMatch", { query: shownQuery })} text={t("chats.empty.noMatchText")} />}
+        {/* Nothing found rises in softly, and goes as soon as something is. */}
+        <AnimatePresence initial={false}>
+          {noMatch && (
+            <motion.div key="no-match" initial={{ opacity: 0, transform: "translateY(10px) scale(0.98)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }} transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}>
+              <Empty compact icon={SearchX} art="search" title={t("chats.empty.noMatch", { query: shownQuery })} text={t("chats.empty.noMatchText")} />
+            </motion.div>
+          )}
+        </AnimatePresence>
         {!searching && chats.length === 0 && hasChats && view === "chats" && activeFilter === "favorites" ? (
           // The Favourites filter with none yet: what it is, and a way to pick some.
           <div data-favorites-empty>

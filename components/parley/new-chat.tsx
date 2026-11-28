@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, IconButton, spring, Tick, useIsSplit, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, IconButton, Tick, useIsSplit, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { useDirectory } from "./pickers";
@@ -75,7 +75,7 @@ function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIc
   );
 }
 
-function Person({ u, trailing, onClick, sub, index = 0 }: { u: User; trailing?: ReactNode; onClick?: () => void; sub?: string; index?: number }) {
+function Person({ u, trailing, onClick, sub }: { u: User; trailing?: ReactNode; onClick?: () => void; sub?: string }) {
   const body = (
     <>
       <span data-row-avatar="" className="shrink-0">
@@ -89,7 +89,7 @@ function Person({ u, trailing, onClick, sub, index = 0 }: { u: User; trailing?: 
     </>
   );
   return (
-    <motion.li initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ ...spring, delay: Math.min(index, 10) * 0.025 }}>
+    <motion.li data-flip={u.id} variants={FOLD} initial="hidden" animate="shown" exit="gone" className="overflow-clip">
       {onClick ? (
         <button type="button" onClick={onClick} className={ROW}>
           {body}
@@ -98,6 +98,42 @@ function Person({ u, trailing, onClick, sub, index = 0 }: { u: User; trailing?: 
         <div className={ROW}>{body}</div>
       )}
     </motion.li>
+  );
+}
+
+// Rows and blocks that come and go fold in and out where they are: the height eases on the keyboard's curve while what is in
+// them fades, so everything under them moves up or down with them rather than jumping, and the card they are in grows or
+// shrinks with them. A change of many at once (a search that takes away a long list) is made at once instead: a long list
+// folding row by row would be slower than the change.
+const EASE = [0.32, 0.72, 0, 1] as const;
+const FOLD = {
+  hidden: { height: 0, opacity: 0 },
+  shown: { height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: EASE }, opacity: { duration: 0.24, delay: 0.07, ease: "easeOut" } } },
+  gone: (bulk: boolean) =>
+    bulk ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: EASE }, opacity: { duration: 0.15, ease: "easeOut" } } },
+} as const;
+function Folding({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
+  return (
+    <AnimatePresence initial={false} custom={bulk}>
+      {show && (
+        <motion.div key={id} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className={cn("overflow-clip", className)}>
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+// A card of people whose rows fold in and out, and glide to new places when the order changes.
+function PeopleCard({ people, bulk, className, row }: { people: User[]; bulk: boolean; className?: string; row: (u: User) => ReactNode }) {
+  const box = useRef<HTMLUListElement>(null);
+  return (
+    <ul ref={box} role="list" className={cn(CARD, className)}>
+      <FlipList box={box} order={people.map((u) => u.id).join(",")}>
+        <AnimatePresence initial={false} custom={bulk}>
+          {people.map(row)}
+        </AnimatePresence>
+      </FlipList>
+    </ul>
   );
 }
 
@@ -236,8 +272,19 @@ function NewChat() {
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [state.users, state.chats, state.blocked, state.removedContacts, q]);
 
+  // Who the directory found stays listed while the next letters are looked up (only those still matching), rather than the
+  // list emptying and filling again at every key.
+  const asking = q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4;
+  const [lastFound, setLastFound] = useState<User[]>([]);
+  if (asking && !searching && lastFound !== results) setLastFound(results);
+  const found = !asking ? [] : searching ? lastFound.filter((u) => matchesQuery(q, u.name, u.handle, u.phone)) : results;
   const contactIds = new Set(contacts.map((u) => u.id));
-  const others = results.filter((u) => !contactIds.has(u.id));
+  const others = found.filter((u) => !contactIds.has(u.id));
+  const meShown = !typing || matchesQuery(q, state.me.name, state.me.handle);
+  // A big change at once (more than a screenful of people going or coming) is made at once, not row by row.
+  const [change, setChange] = useState({ n: contacts.length, bulk: false });
+  if (change.n !== contacts.length) setChange({ n: contacts.length, bulk: Math.abs(change.n - contacts.length) > 18 });
+  const bulk = change.n !== contacts.length ? Math.abs(change.n - contacts.length) > 18 : change.bulk;
 
   const open = async (userId: string) => {
     setOpening(userId);
@@ -312,86 +359,60 @@ function NewChat() {
       <div data-search-moves className="relative flex min-h-0 flex-1 flex-col">
         <div ref={list} className="edge-top relative min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10">
           {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top. */}
-          <AnimatePresence initial={false}>
-            {!looking && (
-              <motion.div
-                key="start"
-                initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-                animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-                exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-                transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}
-              >
-                <ul role="list" className={cn(CARD, "mt-1")}>
-                  <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
-                  <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
-                  <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
-                  {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
-                  <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
-                  {canImport && <Action icon={ContactRound} title={t("chats.new.fromContacts")} subtitle={importing ? t("chats.new.importing") : undefined} onClick={importFromContacts} />}
-                </ul>
-                {frequent.length > 0 && (
-                  <section aria-labelledby="new-frequent">
-                    <h3 id="new-frequent" className={HEADING}>
-                      {t("chats.new.frequent")}
-                    </h3>
-                    <ul role="list" className={CARD}>
-                      {frequent.map((u, i) => (
-                        <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opener(u)} />
-                      ))}
-                    </ul>
-                  </section>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <Folding show={!looking} id="start">
+            <ul role="list" className={cn(CARD, "mt-1")}>
+              <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
+              <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
+              <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
+              {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
+              <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
+              {canImport && <Action icon={ContactRound} title={t("chats.new.fromContacts")} subtitle={importing ? t("chats.new.importing") : undefined} onClick={importFromContacts} />}
+            </ul>
+            <Folding show={frequent.length > 0} id="frequent" className="pb-1">
+              <section aria-labelledby="new-frequent">
+                <h3 id="new-frequent" className={HEADING}>
+                  {t("chats.new.frequent")}
+                </h3>
+                <PeopleCard people={frequent} bulk={false} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
+              </section>
+            </Folding>
+          </Folding>
 
-          {imported && (
+          <Folding show={!!imported} id="imported">
             <section>
               <h3 className={HEADING}>{t("chats.new.fromContacts")}</h3>
-              {imported.length === 0 ? (
+              {imported?.length === 0 ? (
                 <p className="px-8 pb-4 text-center text-[14px] text-muted-foreground">{t("chats.new.importNone")}</p>
               ) : (
-                <ul role="list" className={CARD}>
-                  {imported.map((u, i) => (
-                    <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opener(u)} />
-                  ))}
-                </ul>
+                <PeopleCard people={imported ?? []} bulk={false} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
               )}
             </section>
-          )}
+          </Folding>
 
-          {/* Your contacts: yourself first (notes to yourself), then everyone under their letters; while searching, the ones
-              that match in one card. */}
-          {(contacts.length > 0 || !typing) && (
+          {/* Your contacts: yourself first (notes to yourself), then everyone under their letters. A search keeps the same
+              list and folds away whoever doesn't match, and a letter with nobody left goes with them. */}
+          <Folding show={meShown || contacts.length > 0} id="contacts" className="pb-4">
             <section aria-labelledby="new-contacts">
               <h3 id="new-contacts" className={HEADING}>
                 {t("chats.new.contacts")}
               </h3>
-              {!typing && (
-                <ul role="list" className={cn(CARD, "mb-3")}>
-                  <Person u={state.me} sub={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} trailing={opener(state.me)} />
-                </ul>
-              )}
-              {typing ? (
+              <Folding show={meShown} id="me" bulk={bulk} className="pb-3">
                 <ul role="list" className={CARD}>
-                  {contacts.map((u, i) => (
-                    <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={opener(u)} />
-                  ))}
+                  <AnimatePresence initial={false}>
+                    <Person key="me" u={state.me} sub={t("chats.messageYourselfHint")} onClick={() => open(state.me.id)} trailing={opener(state.me)} />
+                  </AnimatePresence>
                 </ul>
-              ) : (
-                sections.map((sec) => (
-                  <div key={sec.letter} data-letter={sec.letter} className="pb-3">
-                    <h4 className="sticky top-0 z-[1] bg-background/90 px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground backdrop-blur-md md:px-10">{sec.letter}</h4>
-                    <ul role="list" className={CARD}>
-                      {sec.people.map((u) => (
-                        <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />
-                      ))}
-                    </ul>
-                  </div>
-                ))
-              )}
+              </Folding>
+              <AnimatePresence initial={false} custom={bulk}>
+                {sections.map((sec) => (
+                  <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="overflow-clip pb-3">
+                    <h4 className={cn("sticky top-0 z-[1] px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground backdrop-blur-md md:px-10", split ? "bg-surface/90" : "bg-background/90")}>{sec.letter}</h4>
+                    <PeopleCard people={sec.people} bulk={bulk} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
             </section>
-          )}
+          </Folding>
 
           <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
           <InviteSheet open={inviting} onClose={() => setInviting(false)} />
@@ -405,28 +426,31 @@ function NewChat() {
               }}
             />
           )}
-          {q.trim().length >= 2 || q.replace(/\D/g, "").length >= 4 ? (
+
+          {/* Anyone else on Parley who matches, as they are found. */}
+          <Folding show={asking && others.length > 0} id="others" className="pb-4">
             <section>
-              <h3 className={HEADING}>{searching ? t("common.searching") : t("chats.new.onParley")}</h3>
-              {others.length > 0 && (
-                <ul role="list" className={CARD}>
-                  {others.map((u, i) => (
-                    <Person key={u.id} u={u} index={i} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="me-1 text-muted-foreground" />} />
-                  ))}
-                </ul>
-              )}
-              {!searching && others.length === 0 && contacts.length === 0 && <p className="px-8 py-10 text-center text-[14px] text-muted-foreground">{t("chats.new.noMatch")}</p>}
+              <h3 className={HEADING}>{t("chats.new.onParley")}</h3>
+              <PeopleCard people={others} bulk={false} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={<UserPlus size={18} className="me-1 text-muted-foreground" />} />} />
             </section>
-          ) : (
-            contacts.length === 0 &&
-            !looking && (
-              <div className="px-8 py-8">
-                <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
-              </div>
-            )
-          )}
+          </Folding>
+          <Folding show={asking && !searching && others.length === 0 && contacts.length === 0 && !meShown} id="none">
+            <p className="px-8 py-10 text-center text-[14px] text-pretty text-muted-foreground">{t("chats.new.noMatch")}</p>
+          </Folding>
+          {/* No contacts yet: the picture, which steps aside while a search is on. */}
+          <Folding show={!looking && contacts.length === 0} id="empty">
+            <div className="px-8 py-6">
+              <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
+            </div>
+          </Folding>
         </div>
-        {!split && !looking && sections.length > 1 && contacts.length >= 12 && <LetterIndex letters={sections.map((x) => x.letter)} onPick={jump} />}
+        <AnimatePresence initial={false}>
+          {!split && !looking && sections.length > 1 && contacts.length >= 12 && (
+            <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+              <LetterIndex letters={sections.map((x) => x.letter)} onPick={jump} />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </>
   );
