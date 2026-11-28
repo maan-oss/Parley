@@ -84,10 +84,10 @@ export function usePlus(enabled: boolean) {
   return { status, refresh };
 }
 
-// Whether Plus shows here at all: everywhere but the phone apps. Until the server has billing set up, it shows what Plus
-// gives and that it is coming, with nothing to buy yet.
+// Whether Plus is offered here at all: the server has billing set up, and this is not a phone app.
 export function usePlusOffered(): boolean {
-  return !inPhoneApp();
+  const { state } = useApp();
+  return !!state.plusOn && !inPhoneApp();
 }
 
 function dateText(ms: number | undefined, lang: string): string {
