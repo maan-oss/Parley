@@ -29,8 +29,6 @@ import { clearPrivateReply, peekPrivateReply, quotedFrom, setPrivateReply } from
 import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
-import { bannerTone } from "./banner-tone";
-import { HelloHand } from "./nav-glyphs";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
@@ -2687,69 +2685,83 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
   );
 }
 
-// The first thing in a chat with someone new, as Telegram greets an empty chat with a sticker to tap and Instagram opens a new
-// conversation on the person: who they are at the top (their picture in a glow of their own colour, their name, username and
-// about line), and under it the app's own waving hand, large, on a disc of metal with rings going out from it, to press to
-// say hello. Four faces under it send a smile, a cheer, a coffee or a party instead. The hand waves as the card arrives and
-// again a little later; pressed, it waves hard and the hello goes. It folds away as the first message comes in.
+// The first thing in a chat with someone new, made the way an iPhone's NameDrop brings a contact up: light gathers at the top
+// of the chat, a wave of it runs down the page (blurring and lifting what it passes over, as a lens would), and the person's
+// card grows out of that light, soft at first and coming sharp as it reaches its size, with a glow of colour round its edge
+// that fades once it has landed. The card is their poster: their colour, their picture large, their name big over two lines,
+// their username, and a white "Say hi" with four faces under it. Pressed, the hand waves, the line at the top says it went,
+// and the card folds back up into the light as the hello lands in the chat.
 const HELLO_FACES = ["😊", "🙌", "☕", "🎉"];
 function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => void }) {
   const { t } = useI18n();
   const reduce = usePrefersReducedMotion();
   const first = user.name.split(" ")[0] || user.name;
-  const [pressed, setPressed] = useState(false);
-  const wave = () => {
-    if (pressed) return;
-    setPressed(true);
-    // The hard wave is seen before the card folds away for the message.
-    window.setTimeout(() => onSend("👋"), reduce ? 0 : 280);
+  // The name over two lines, as a poster sets it: the first word, then the rest.
+  const space = user.name.indexOf(" ");
+  const lines = space > 0 ? [user.name.slice(0, space), user.name.slice(space + 1)] : [user.name];
+  const [sent, setSent] = useState<string | null>(null);
+  const say = (body: string) => {
+    if (sent) return;
+    setSent(body);
+    // The wave and the "sent" line are seen before the card folds away for the message.
+    window.setTimeout(() => onSend(body), reduce ? 0 : 420);
   };
   return (
     <motion.div
       data-first-hello
-      initial={reduce ? false : { opacity: 0, transform: "translateY(16px) scale(0.97)" }}
-      animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
-      // Going, it folds away where it is, so the first message, coming in under it, rises into its place with it.
-      exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, overflow: "hidden", transform: "scale(0.96)", transition: { duration: 0.34, ease: [0.32, 0.72, 0, 1] } }}
-      transition={settleSpring}
-      className={cn("first-hello mx-auto my-8 flex w-full max-w-[340px] flex-col items-center text-center", reduce && "first-hello-still")}
+      // Going, it folds back up into the light it came from, and the first message rises into its place.
+      exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, transform: "scale(0.86)", filter: "blur(10px)", transition: { duration: 0.42, ease: [0.32, 0.72, 0, 1] } }}
+      className={cn("hello-stage relative mx-auto my-6 w-full max-w-[330px] origin-top", reduce && "hello-still")}
     >
-      {/* Who they are. */}
-      <div className="relative">
-        <span aria-hidden className="first-hello-glow absolute -inset-8 -z-10 rounded-full" style={{ background: bannerTone(user.hue) }} />
-        <span className="block rounded-full ring-[5px] ring-(--surface)">
-          <Avatar name={user.name} hue={user.hue} photo={user.photo} size={92} />
-        </span>
-      </div>
-      <p dir="auto" className="mt-4 max-w-full truncate text-[22px] leading-tight font-bold tracking-[-0.02em]">{user.name}</p>
-      <p className="mt-1 text-[13.5px] text-muted-foreground">
-        <bdi dir="ltr">@{user.handle}</bdi>
-      </p>
-      {user.about && (
-        <p dir="auto" className="mt-2 line-clamp-2 max-w-[30ch] text-[14px] leading-snug text-pretty text-foreground/70">
-          {user.about}
+      {/* The light: it gathers above the card, and a wave of it runs down the page. */}
+      <span aria-hidden className="hello-bloom pointer-events-none absolute start-1/2 -top-16 -z-10 h-40 w-[140%] -translate-x-1/2 rtl:translate-x-1/2" />
+      <span aria-hidden className="hello-wave pointer-events-none absolute -inset-x-10 -top-20 z-10 h-24" />
+      <div className="hello-card relative isolate overflow-hidden rounded-[34px] px-6 pt-5 pb-5 text-center text-white" style={{ background: posterTone(user.hue) }}>
+        <p className="hello-in relative h-5 text-[13px] font-medium text-white/80" style={{ animationDelay: "380ms" }}>
+          <AnimatePresence initial={false} mode="popLayout">
+            <motion.span key={sent ? "sent" : "ask"} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} exit={{ opacity: 0, transform: "translateY(-6px)" }} transition={{ duration: 0.22, ease: "easeOut" }} className="inline-flex items-center gap-1.5">
+              {sent ? (
+                <>
+                  <Check size={14} strokeWidth={2.6} aria-hidden />
+                  {t("thread.info.sent")}
+                </>
+              ) : (
+                t("meet.sayHi.title", { name: first })
+              )}
+            </motion.span>
+          </AnimatePresence>
         </p>
-      )}
-
-      {/* The hello: one card under them, the hand to press in the middle of it. */}
-      <div className="first-hello-card mt-6 flex w-full flex-col items-center rounded-[30px] px-6 pt-7 pb-5">
-        <button type="button" onClick={wave} aria-label={t("meet.sayHi.title", { name: first })} className={cn("hello-disc group relative grid size-[104px] place-items-center rounded-full", pressed && "hello-disc-pressed")}>
-          <span aria-hidden className="hello-ring absolute inset-0 rounded-full" />
-          <span aria-hidden className="hello-ring hello-ring-2 absolute inset-0 rounded-full" />
-          <span aria-hidden className="metal relative grid size-full place-items-center rounded-full transition-transform duration-200 ease-out group-hover:scale-[1.03] group-active:scale-[0.94]">
-            <HelloHand size={50} />
-          </span>
+        <div className="hello-in mx-auto mt-4 w-fit rounded-full shadow-[0_18px_40px_-16px_rgb(0_0_0/0.45)] ring-[5px] ring-white/35" style={{ animationDelay: "300ms" }}>
+          <Avatar name={user.name} hue={user.hue} photo={user.photo} size={116} />
+        </div>
+        <p dir="auto" className="hello-in mt-4 text-[31px] leading-[1.05] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_1px_12px_rgb(0_0_0/0.12)]" style={{ animationDelay: "360ms" }}>
+          {lines.map((line, i) => (
+            <span key={i} className="block truncate">
+              {line}
+            </span>
+          ))}
+        </p>
+        <p className="hello-in mt-2 text-[13.5px] font-medium text-white/80" style={{ animationDelay: "400ms" }}>
+          <bdi dir="ltr">@{user.handle}</bdi>
+        </p>
+        <button
+          type="button"
+          onClick={() => say("👋")}
+          style={{ animationDelay: "460ms" }}
+          className="hello-in mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-[15.5px] font-semibold text-[#1d1b18] shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)] transition-transform duration-150 active:scale-[0.97]"
+        >
+          <span aria-hidden className={cn("emoji-text inline-block text-[19px] leading-none", sent === "👋" && "hello-hand-wave")}>👋</span>
+          {t("meet.card.sayHi")}
         </button>
-        <p dir="auto" className="mt-5 text-[16.5px] leading-tight font-semibold tracking-[-0.01em]">{t("meet.sayHi.title", { name: first })}</p>
-        <div className="mt-4 flex justify-center gap-2">
+        <div className="mt-3 flex justify-center gap-2.5">
           {HELLO_FACES.map((face, i) => (
             <button
               key={face}
               type="button"
               aria-label={face}
-              onClick={() => onSend(face)}
-              style={{ animationDelay: `${520 + i * 60}ms` }}
-              className="hello-face emoji-text grid size-11 place-items-center rounded-full bg-foreground/[0.055] text-[21px] leading-none transition-[transform,background-color] duration-150 hover:bg-foreground/[0.1] active:scale-[0.88]"
+              onClick={() => say(face)}
+              style={{ animationDelay: `${520 + i * 50}ms` }}
+              className={cn("hello-in emoji-text grid size-11 place-items-center rounded-full bg-white/22 text-[21px] leading-none ring-1 ring-white/25 transition-[transform,background-color] duration-150 hover:bg-white/30 active:scale-[0.88]", sent === face && "hello-face-sent")}
             >
               {face}
             </button>
@@ -2758,4 +2770,16 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
       </div>
     </motion.div>
   );
+}
+
+// A poster in the person's colour, deep enough for white words on it: their hue from light to a richer neighbour, with a soft
+// light in the top corner and a fine grain, as their banner has (banner-tone.ts).
+function posterTone(hue: number): string {
+  const h = (x: number) => (x + 360) % 360;
+  return [
+    "radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.28), transparent 60%)",
+    // A step round the wheel from their picture's own colour and quieter than it, so the picture stands out on it, as a
+    // contact's photo does on its poster.
+    `linear-gradient(165deg, hsl(${h(hue + 24)} var(--poster-sat) var(--poster-hi)), hsl(${h(hue + 48)} calc(var(--poster-sat) + 6%) var(--poster-lo)))`,
+  ].join(", ");
 }
