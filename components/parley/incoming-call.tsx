@@ -13,7 +13,7 @@ import { openDirect } from "@/app/actions";
 import type { Key } from "@/lib/i18n";
 import { answered } from "@/lib/i18n/errors";
 import type { Id } from "@/lib/types";
-import { AnswerButtons, answerWhenShown, CallHalo, CallHeader, CallSheet, EncryptedLine, SheetAction, VideoOffPill } from "./call-screen";
+import { AnswerButtons, answerWhenShown, CallHalo, CallHeader, CallSheet, EncryptedLine, SheetAction, useRingBeats, VideoOffPill } from "./call-screen";
 import { callGlow } from "./call-light";
 import { ScreenedWords } from "./call-screening";
 import { useI18n, useT } from "./i18n";
@@ -135,6 +135,8 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
   const [replying, setReplying] = useState(false);
   const [videoOff, setVideoOff] = useState(false);
   const list = useRef<HTMLDivElement>(null);
+  const cardRings = useRef<HTMLSpanElement>(null);
+  const cardFace = useRef<HTMLSpanElement>(null);
   const canReply = !!onReply && !!onWriteOwn;
   // Answered: the ring says so at once (its keys go, and the line under the name reads as the call's will), while the call
   // screen opens under it. A second tap does nothing.
@@ -154,6 +156,7 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
   useEffect(() => {
     if (!desktop) stale.forEach(dismissToast);
   }, [desktop, stale, dismissToast]);
+  useRingBeats(desktop ? "incoming" : null, { box: cardRings, face: cardFace, color: "rgb(255 255 255 / 0.32)" });
   if (desktop) {
     return (
       <motion.div
@@ -166,9 +169,11 @@ function RingScreen({ label, kind, name, hue, photo, from, video, onAccept, onDe
         className="fixed end-6 top-6 z-[70] w-[344px] rounded-[22px] bg-(--call-card) p-4 text-(--call-ink) shadow-[0_30px_70px_-24px_rgb(0_0_0/0.75)] ring-1 ring-white/[0.08]"
       >
         <div className="flex items-center gap-3.5">
-          <span className="relative grid shrink-0 place-items-center">
-            {[0, 1].map((i) => <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border border-white/30" style={{ animationDelay: `${i * 1.2}s` }} />)}
-            <Avatar name={name} hue={hue} photo={photo} size={56} />
+          {/* A ring goes out from the picture on each figure of the ring, as it is heard (useRingBeats). */}
+          <span ref={cardRings} className="relative grid shrink-0 place-items-center">
+            <span ref={cardFace} className="grid place-items-center">
+              <Avatar name={name} hue={hue} photo={photo} size={56} />
+            </span>
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-[17px] font-semibold text-white">{name}</h2>

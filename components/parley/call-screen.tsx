@@ -6,7 +6,8 @@ import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
-import { startRing } from "./tones";
+import { onRingBeat, startRing, type RingKind } from "./tones";
+import { motionReduced } from "./spring-css";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
@@ -793,34 +794,57 @@ export function EncryptedLine({ className }: { className?: string }) {
 // The person's picture while there is no video: large and plain, with rings spreading out from it while the call rings.
 // `children` hang under it (a mute, the choice of camera on a ring) without moving it, so the picture holds its place from
 // the ring to the call to its end.
-// The caller's side has its own: while the call is being put through ("Calling…"), a light runs round the picture, reaching;
-// once the other phone rings, the picture gives the small double push of the ringback heard, every three seconds in time
-// with it (tones.ts), and a pair of rings goes out with each.
+// The picture moves with the ring it shows, on the very moment each sound of it is heard (tones.ts, onRingBeat): a ring goes
+// out from the picture, the light behind it brightens, and the picture gives a small push, the caller's a firmer one with each
+// purr of the ringback, the one being called a softer one with each figure of the ring. Each sound is announced a little ahead
+// with how long until it plays, so every move is set to start on that exact moment, on the compositor.
+export function useRingBeats(kind: RingKind | null, parts: { box: RefObject<HTMLElement | null>; face: RefObject<HTMLElement | null>; aura?: RefObject<HTMLElement | null>; color: string }) {
+  const { box, face, aura, color } = parts;
+  useEffect(() => {
+    if (!kind) return;
+    return onRingBeat((heard, inMs) => {
+      if (heard !== kind || motionReduced()) return;
+      const host = box.current;
+      if (!host) return;
+      const ring = document.createElement("span");
+      ring.setAttribute("aria-hidden", "true");
+      ring.className = "pointer-events-none absolute inset-0 rounded-full border-[1.5px]";
+      ring.style.borderColor = color;
+      ring.style.opacity = "0";
+      host.insertBefore(ring, face.current);
+      const out = ring.animate([{ transform: "scale(1)", opacity: 0.65 }, { transform: "scale(1.95)", opacity: 0 }], { duration: 1250, delay: inMs, easing: "cubic-bezier(0.12, 0.75, 0.3, 1)" });
+      out.onfinish = () => ring.remove();
+      out.oncancel = () => ring.remove();
+      const push = kind === "outgoing" ? 1.05 : 1.03;
+      face.current?.animate([{ transform: "scale(1)" }, { transform: `scale(${push})`, offset: 0.16, easing: "cubic-bezier(0.3, 0, 0.2, 1)" }, { transform: "scale(1)" }], { duration: 440, delay: inMs, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)" });
+      aura?.current?.animate([{ opacity: 0.55, transform: "scale(0.94)" }, { opacity: 1, transform: "scale(1.04)", offset: 0.14 }, { opacity: 0.55, transform: "scale(0.94)" }], { duration: 950, delay: inMs, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
+    });
+  }, [kind, box, face, aura, color]);
+}
+
+// The person's picture while there is no video: large and plain, moving with the ring while it rings (useRingBeats). The
+// caller, while the call is still being put through ("Calling…"), sees a light run round the picture instead, reaching.
+// `children` hang under it (a mute, the choice of camera on a ring) without moving it, so the picture holds its place from
+// the ring to the call to its end.
 export function CallHalo({ name, hue, photo, size, ringing = false, calling = null, children }: { name: string; hue: number; photo?: string; size: number; ringing?: boolean; calling?: "placing" | "ringing" | null; children?: ReactNode }) {
   const tint = { "--halo": `${hue} 75% 80%` } as CSSProperties;
+  const beat: RingKind | null = calling === "ringing" ? "outgoing" : ringing ? "incoming" : null;
+  const box = useRef<HTMLDivElement>(null);
+  const face = useRef<HTMLSpanElement>(null);
+  const aura = useRef<HTMLSpanElement>(null);
+  useRingBeats(beat, { box, face, aura, color: `hsl(${hue} 75% 80% / 0.5)` });
   return (
-    <div className="relative grid place-items-center" style={{ width: size, height: size, ...tint }}>
-      {calling && (
-        <>
-          <span aria-hidden className={cn("pointer-events-none absolute -inset-[30%] rounded-full", calling === "ringing" ? "call-aura-purr" : "call-aura")} style={{ background: `radial-gradient(circle closest-side, hsl(${hue} 70% 60% / 0.36) 0%, hsl(${hue} 65% 52% / 0.16) 45%, hsl(${hue} 60% 45% / 0.05) 72%, transparent 100%)` }} />
-          {calling === "placing" ? (
-            <span key="orbit" aria-hidden className="call-orbit pointer-events-none absolute -inset-[7px] rounded-full" />
-          ) : (
-            [0, 1].map((i) => <span key={`purr-${i}`} aria-hidden className="call-purr pointer-events-none absolute inset-0 rounded-full border-[1.5px]" style={{ animationDelay: `${i * 0.6}s`, borderColor: `hsl(${hue} 75% 80% / 0.5)` }} />)
-          )}
-        </>
+    <div ref={box} className="relative grid place-items-center" style={{ width: size, height: size, ...tint }}>
+      {(beat || calling === "placing") && (
+        <span
+          ref={aura}
+          aria-hidden
+          className={cn("pointer-events-none absolute -inset-[30%] rounded-full", calling === "placing" ? "call-aura" : "opacity-55 [transform:scale(0.94)]")}
+          style={{ background: `radial-gradient(circle closest-side, hsl(${hue} 70% 60% / 0.42) 0%, hsl(${hue} 65% 52% / 0.2) 45%, hsl(${hue} 60% 45% / 0.07) 72%, transparent 100%)` }}
+        />
       )}
-      {/* While it rings: a soft light in their colour breathes behind the picture, and rings in a paler shade of it go out
-          from it, as the phone apps' ringing screens do. */}
-      {ringing && (
-        <>
-          <span aria-hidden className="call-aura pointer-events-none absolute -inset-[30%] rounded-full" style={{ background: `radial-gradient(circle closest-side, hsl(${hue} 70% 60% / 0.42) 0%, hsl(${hue} 65% 52% / 0.2) 45%, hsl(${hue} 60% 45% / 0.07) 72%, transparent 100%)` }} />
-          {[0, 1, 2].map((i) => (
-            <span key={i} aria-hidden className="call-ring pointer-events-none absolute inset-0 rounded-full border-[1.5px]" style={{ animationDelay: `${i * 0.8}s`, borderColor: `hsl(${hue} 70% 78% / 0.4)` }} />
-          ))}
-        </>
-      )}
-      <span className={cn("grid place-items-center", calling === "ringing" && "call-purr-face")}>
+      {calling === "placing" && <span aria-hidden className="call-orbit pointer-events-none absolute -inset-[7px] rounded-full" />}
+      <span ref={face} className="grid place-items-center">
         <Avatar name={name} hue={hue} photo={photo} size={size} />
       </span>
       {children && <div className="absolute top-full left-1/2 mt-6 flex w-[min(360px,calc(100vw-48px))] -translate-x-1/2 flex-col items-center gap-3">{children}</div>}

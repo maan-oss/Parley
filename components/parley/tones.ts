@@ -108,48 +108,88 @@ export function playTone(name: ToneName): boolean {
 
 // ----- Calls: the ring of an incoming call, and the ringback a caller hears while the other phone rings -----
 
+// The ring's beats, for the picture that moves with it (call-screen.tsx, CallHalo): each sound of the ring is announced a
+// moment before it plays, with how many milliseconds from now it will be heard, so the picture can be set to move on the very
+// same moment (the sound is timed on the audio clock, and the speaker's own delay is added). When the page can't make sound
+// yet, the beats still come, on the page's clock, so the picture keeps the ring's time on its own.
+export type RingKind = "incoming" | "outgoing";
+type RingBeat = (kind: RingKind, inMs: number, strong: boolean) => void;
+const ringBeats = new Set<RingBeat>();
+export function onRingBeat(fn: RingBeat): () => void {
+  ringBeats.add(fn);
+  return () => void ringBeats.delete(fn);
+}
+// Incoming: a soft three-note figure, twice, every 2.6 seconds. Outgoing: the familiar double purr, every 3 seconds.
+const RING = { incoming: { period: 2.6, beats: [0, 0.62] }, outgoing: { period: 3, beats: [0, 0.6] } } as const;
+
+function playRing(c: AudioContext, out: AudioNode, kind: RingKind, t: number) {
+  if (kind === "incoming") {
+    for (const start of RING.incoming.beats) {
+      [659.25, 830.61, 987.77].forEach((f, i) => {
+        note(c, out, t + start + i * 0.12, { type: "sine", from: f, peak: 0.16, length: 0.5 });
+        note(c, out, t + start + i * 0.12, { type: "triangle", from: f * 2, peak: 0.035, length: 0.28 });
+      });
+    }
+    return;
+  }
+  for (const start of RING.outgoing.beats) {
+    for (const f of [400, 450]) {
+      const osc = c.createOscillator();
+      const gain = c.createGain();
+      osc.type = "sine";
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(0.0001, t + start);
+      gain.gain.exponentialRampToValueAtTime(0.05, t + start + 0.03);
+      gain.gain.setValueAtTime(0.05, t + start + 0.37);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + start + 0.42);
+      osc.connect(gain).connect(out);
+      osc.start(t + start);
+      osc.stop(t + start + 0.45);
+    }
+  }
+}
+
 // Starts the ring and returns what stops it. It uses the page's one audio context (woken by the first tap, primeAudio), so
 // it can sound without a tap of its own; a page never tapped yet stays quiet (the browser's rule), and the phone vibrates.
-// Incoming: a soft three-note figure, twice, every 2.6 seconds. Outgoing: the familiar double purr, quietly, every 3 seconds.
-export function startRing(kind: "incoming" | "outgoing"): () => void {
+// Each ring is put on the audio clock a little ahead (never by a timer firing late), so the rhythm never drifts.
+export function startRing(kind: RingKind): () => void {
   const c = context();
-  if (!c) return () => {};
-  if (c.state !== "running") void c.resume().catch(() => {});
-  const out = c.createGain();
-  out.gain.value = kind === "incoming" ? 0.9 : 0.55;
-  out.connect(c.destination);
-  const ring = () => {
-    if (c.state !== "running") return;
-    const t = c.currentTime + 0.02;
-    if (kind === "incoming") {
-      for (const start of [0, 0.62]) {
-        [659.25, 830.61, 987.77].forEach((f, i) => {
-          note(c, out, t + start + i * 0.12, { type: "sine", from: f, peak: 0.16, length: 0.5 });
-          note(c, out, t + start + i * 0.12, { type: "triangle", from: f * 2, peak: 0.035, length: 0.28 });
-        });
+  if (c && c.state !== "running") void c.resume().catch(() => {});
+  const out = c?.createGain() ?? null;
+  if (c && out) {
+    out.gain.value = kind === "incoming" ? 0.9 : 0.55;
+    out.connect(c.destination);
+  }
+  const { period, beats } = RING[kind];
+  const AHEAD = 0.35;
+  // When the next ring starts: on the audio clock while there is sound, on the page's clock while there isn't.
+  let next = c && c.state === "running" ? c.currentTime + 0.03 : -1;
+  let wallNext = performance.now() + 30;
+  const announce = (inMs: number) => beats.forEach((b, i) => ringBeats.forEach((fn) => fn(kind, Math.max(0, inMs + b * 1000), i === 0)));
+  const tick = () => {
+    if (c && out && c.state === "running") {
+      // The sound has just woken (or the page was away): the ring carries on from where the page's clock had it.
+      if (next < c.currentTime) next = c.currentTime + Math.max(0.03, (wallNext - performance.now()) / 1000);
+      const lag = (c.outputLatency || 0) + (c.baseLatency || 0);
+      while (next < c.currentTime + AHEAD) {
+        playRing(c, out, kind, next);
+        announce((next - c.currentTime + lag) * 1000);
+        next += period;
       }
-    } else {
-      for (const start of [0, 0.6]) {
-        for (const f of [400, 450]) {
-          const osc = c.createOscillator();
-          const gain = c.createGain();
-          osc.type = "sine";
-          osc.frequency.value = f;
-          gain.gain.setValueAtTime(0.0001, t + start);
-          gain.gain.exponentialRampToValueAtTime(0.05, t + start + 0.03);
-          gain.gain.setValueAtTime(0.05, t + start + 0.37);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + start + 0.42);
-          osc.connect(gain).connect(out);
-          osc.start(t + start);
-          osc.stop(t + start + 0.45);
-        }
-      }
+      wallNext = performance.now() + (next - c.currentTime) * 1000;
+      return;
+    }
+    const now = performance.now();
+    while (wallNext < now + AHEAD * 1000) {
+      announce(wallNext - now);
+      wallNext += period * 1000;
     }
   };
-  ring();
-  const timer = window.setInterval(ring, kind === "incoming" ? 2600 : 3000);
+  tick();
+  const timer = window.setInterval(tick, 100);
   return () => {
     window.clearInterval(timer);
+    if (!c || !out) return;
     // A short fade rather than a cut, so a ring answered mid-note doesn't click.
     try {
       out.gain.setTargetAtTime(0, c.currentTime, 0.03);
