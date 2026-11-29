@@ -4,7 +4,7 @@ import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload }
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, openMicOn, reopenMic, tuned } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, openMicOn, preferCodecs, reopenMic, tuned } from "./call-media";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
@@ -951,7 +951,8 @@ export class CallController {
       return;
     }
     if (payload.kind === "offer") {
-      await pc.setRemoteDescription({ type: "offer", sdp: payload.sdp });
+      await pc.setRemoteDescription(tuned({ type: "offer", sdp: payload.sdp }));
+      preferCodecs(pc);
       await this.sendOn(pc);
       await this.afterRemoteDescription();
       const answer = tuned(await pc.createAnswer());
@@ -961,7 +962,7 @@ export class CallController {
       return;
     }
     if (payload.kind === "answer") {
-      await pc.setRemoteDescription({ type: "answer", sdp: payload.sdp });
+      await pc.setRemoteDescription(tuned({ type: "answer", sdp: payload.sdp }));
       await this.afterRemoteDescription();
     }
   }
@@ -987,6 +988,7 @@ export class CallController {
     if (offering) {
       pc.addTransceiver("audio", { direction: "sendrecv" });
       pc.addTransceiver("video", { direction: "sendrecv" });
+      preferCodecs(pc);
     }
     pc.ontrack = (event) => {
       if (this.view.held && event.track.kind === "audio") event.track.enabled = false;

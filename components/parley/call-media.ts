@@ -151,16 +151,76 @@ export async function openCamera(deviceId: string, one = false): Promise<MediaSt
 // Opus as a call wants it, set in the description this side sends: forward error correction on (a lost packet is rebuilt
 // from the next, rather than heard as a click), no silence suppression (whose "comfort noise" hisses between words), one
 // channel, and room for up to 64 kbps, so a voice sounds full rather than thin.
+// A one-to-one call's sound and picture, set up to sound and look better than a phone app's call:
+// - The voice: Opus at up to 48 kbps, full band (the whole range a voice has, not a phone line's narrow slice), each packet
+//   carrying a little of the one before (forward error correction) and, where both browsers can, a second copy of the last
+//   one alongside (RED, as Google Meet sends it), so a lost packet on a mobile network is not heard as a gap.
+// - The picture: H.264 High first (every phone and computer encodes it in hardware, so it stays sharp and smooth without
+//   heating the phone), then VP9; 720p at 30 frames a second, up to 2.5 Mbps, and starting at 1 Mbps rather than the browser's
+//   usual 300 kbps, so it is sharp from the first second instead of after a blurry few.
+const VOICE_KBPS = 48000;
+const START_KBPS = 1000;
+const MIN_KBPS = 150;
+const MAX_KBPS = 2500;
+
 export function tuned(d: RTCSessionDescriptionInit): RTCSessionDescriptionInit {
   if (!d.sdp) return d;
-  const opus = [...d.sdp.matchAll(/^a=rtpmap:(\d+) opus\/48000/gim)].map((m) => m[1]);
-  if (!opus.length) return d;
-  const want: Record<string, string> = { useinbandfec: "1", usedtx: "0", stereo: "0", "sprop-stereo": "0", maxaveragebitrate: "64000" };
-  const sdp = d.sdp.replace(/^a=fmtp:(\d+) (.*)$/gim, (line, pt: string, params: string) => {
-    if (!opus.includes(pt)) return line;
+  const opus = new Set([...d.sdp.matchAll(/^a=rtpmap:(\d+) opus\/48000/gim)].map((m) => m[1]));
+  const video = new Set([...d.sdp.matchAll(/^a=rtpmap:(\d+) (H264|VP9|VP8|AV1)\/90000/gim)].map((m) => m[1]));
+  const set = (params: string, want: Record<string, string>) => {
     const map = new Map(params.split(";").map((p) => p.trim()).filter(Boolean).map((p) => p.split("=") as [string, string]));
     for (const [k, v] of Object.entries(want)) map.set(k, v);
-    return `a=fmtp:${pt} ${[...map].map(([k, v]) => (v === undefined ? k : `${k}=${v}`)).join(";")}`;
+    return [...map].map(([k, v]) => (v === undefined ? k : `${k}=${v}`)).join(";");
+  };
+  const voice = { useinbandfec: "1", usedtx: "0", stereo: "0", "sprop-stereo": "0", maxaveragebitrate: String(VOICE_KBPS), maxplaybackrate: "48000" };
+  const picture = { "x-google-start-bitrate": String(START_KBPS), "x-google-min-bitrate": String(MIN_KBPS), "x-google-max-bitrate": String(MAX_KBPS) };
+  const fmtp = new Set<string>();
+  let sdp = d.sdp.replace(/^a=fmtp:(\d+) (.*)$/gim, (line, pt: string, params: string) => {
+    fmtp.add(pt);
+    if (opus.has(pt)) return `a=fmtp:${pt} ${set(params, voice)}`;
+    if (video.has(pt)) return `a=fmtp:${pt} ${set(params, picture)}`;
+    return line;
+  });
+  // A codec with no parameters of its own (VP8, often) gets a line for them, after its name.
+  sdp = sdp.replace(/^a=rtpmap:(\d+) [^\r\n]*/gim, (line, pt: string) => {
+    if (fmtp.has(pt)) return line;
+    if (video.has(pt)) return `${line}\r\na=fmtp:${pt} ${set("", picture)}`;
+    if (opus.has(pt)) return `${line}\r\na=fmtp:${pt} ${set("", voice)}`;
+    return line;
   });
   return { type: d.type, sdp };
+}
+
+// The codecs a call's two directions use, in order: the voice with its redundant copy (RED) first where the browser has it,
+// then Opus; the picture in H.264 High, then H.264's other profiles, then VP9, AV1 and VP8. Everything else the browser lists
+// (retransmission, error correction) is kept after them, so a lost picture packet is still sent again.
+function ordered(kind: "audio" | "video"): RTCRtpCodec[] | null {
+  const caps = typeof RTCRtpReceiver !== "undefined" ? RTCRtpReceiver.getCapabilities?.(kind)?.codecs : undefined;
+  if (!caps?.length) return null;
+  const rank = (c: RTCRtpCodec): number => {
+    const mime = c.mimeType.toLowerCase();
+    if (kind === "audio") return mime === "audio/red" ? 0 : mime === "audio/opus" ? 1 : 9;
+    if (mime === "video/h264") {
+      const profile = /profile-level-id=([0-9a-f]{2})/i.exec(c.sdpFmtpLine ?? "")?.[1]?.toLowerCase();
+      const packetized = /packetization-mode=1/.test(c.sdpFmtpLine ?? "");
+      return (profile === "64" ? 0 : profile === "4d" ? 1 : 2) + (packetized ? 0 : 0.5);
+    }
+    return mime === "video/vp9" ? 3 : mime === "video/av1" ? 4 : mime === "video/vp8" ? 5 : 9;
+  };
+  return caps.map((c, i) => ({ c, i, r: rank(c) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.c);
+}
+
+// Puts that order on a connection's transceivers. Before an offer is made (the caller) or answered (the one called).
+export function preferCodecs(pc: RTCPeerConnection) {
+  for (const t of pc.getTransceivers()) {
+    const kind = t.receiver.track?.kind as "audio" | "video" | undefined;
+    if (!kind || typeof t.setCodecPreferences !== "function") continue;
+    const list = ordered(kind);
+    if (!list) continue;
+    try {
+      t.setCodecPreferences(list);
+    } catch {
+      // The browser refused the list: it keeps its own order.
+    }
+  }
 }
