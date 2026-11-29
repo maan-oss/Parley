@@ -363,8 +363,13 @@ function PeopleView() {
   // Where the page is along its choices (the tab, then the filter, then the interest), so a change of what it shows comes
   // in from the side of what was picked: measured each time the screen shown changes, from where it was the last time.
   const at = forYou ? 1 + filters.findIndex((x) => x.value === filter) * 100 + (filter === "interests" && interest ? INTEREST_ORDER.indexOf(interest) + 1 : 0) : 10_000;
-  const [swap, setSwap] = useState({ key: shownKey, at, dx: 0 });
-  if (swap.key !== shownKey) setSwap({ key: shownKey, at, dx: swapShift(swap.at, at, dir === "rtl") });
+  // How much stands over the list: no filters (Requests, or before setup), the filters, or the filters with the interests'
+  // row. When that changes, the list moves up or down with it as it folds, so the next screen only fades in where it lands:
+  // a slide from the side as well made it come in on a slant (from the top corner, then down) and judder.
+  const over = forYou && hasProfile ? (filter === "interests" ? 2 : 1) : 0;
+  const [swap, setSwap] = useState({ key: shownKey, at, over, dx: 0 });
+  if (swap.key !== shownKey) setSwap({ key: shownKey, at, over, dx: swap.over === over ? swapShift(swap.at, at, dir === "rtl") : 0 });
+  else if (swap.over !== over) setSwap({ ...swap, over });
   const still = useReduceMotion();
 
   const segmented = (

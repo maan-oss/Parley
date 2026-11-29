@@ -208,7 +208,7 @@ export function CallsScreen() {
       </FoldTitle>
       <SearchBar fold={fold} className="px-4 pb-3 md:px-6" value={needle} onValue={setNeedle} placeholder={t("common.search")} />
       <div data-search-moves className="flex min-h-0 flex-1 flex-col">
-      <ScrollPage>
+      <ScrollPage drop="calls">
         <div className="px-4 md:px-6">
           <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
         </div>
@@ -237,7 +237,7 @@ export function CallsScreen() {
               <motion.button
                 key={u.id}
                 layout="position"
-                initial={firstShow ? { opacity: 0, transform: "translateY(-12px)" } : { opacity: 0, transform: "scale(0.6)" }}
+                initial={firstShow ? { opacity: 0 } : { opacity: 0, transform: "scale(0.6)" }}
                 animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
                 exit={{ opacity: 0, transform: "scale(0.6)", transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
                 transition={{ ...FAV_MOVE, delay: firstShow ? stagger(i, 0.04) : 0 }}
@@ -306,7 +306,7 @@ export function CallsScreen() {
             const link = c.link;
             if (link) {
               return (
-                <motion.li key={c.id} layout="position" initial={firstShow ? { opacity: 0, transform: "translateY(-12px)" } : { opacity: 0 }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
+                <motion.li key={c.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                   <CallLinkEntry call={{ ...c, link }} onOpen={() => openLink(link.id)} onMenu={(x, y) => setMenu({ call: c, x, y })} />
                 </motion.li>
               );
@@ -328,7 +328,7 @@ export function CallsScreen() {
             ];
             const callBack = () => (grp ? router.push(groupCallHref(grp.id, c.media, group.live[grp.id])) : void dial(c.userId, c.media));
             return (
-              <motion.li key={c.id} layout="position" initial={firstShow ? { opacity: 0, transform: "translateY(-12px)" } : { opacity: 0 }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
+              <motion.li key={c.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
                   className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.05] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
                   onContextMenu={(e) => {

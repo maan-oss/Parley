@@ -64,6 +64,22 @@ export function useFirstShow(key: string) {
   return first;
 }
 
+// A tab's list coming down into place the first time it shows in a visit, the page's own first screen included: drawn by the
+// server, or from this device's copy, it comes down too. It is done in CSS (list-drop and rows-drop, globals.css), which plays
+// as the page is painted and needs none of the app's code, so it holds nothing back on a slow phone, and the server's page
+// and the app's first draw of it agree. Shown again later in the visit (a tab kept, or opened again), it is simply there.
+const droppedLists = new Set<string>();
+export function useFirstDrop(key: string): boolean {
+  const [first, setFirst] = useState(() => !!key && !droppedLists.has(key));
+  useEffect(() => {
+    if (key) droppedLists.add(key);
+    if (!first) return;
+    const id = window.setTimeout(() => setFirst(false), 1600);
+    return () => window.clearTimeout(id);
+  }, [key, first]);
+  return first;
+}
+
 // Reduced motion as the app sees it: the device's setting or Parley's own switch (both feed MotionConfig in
 // AppShell). Loops (typing dots, pulses, rings) check this and stand still.
 export function useReduceMotion() {
@@ -1065,10 +1081,9 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
     },
     onPointerCancel: () => setGrab(null),
   };
-  // Held, the thumb turns into Parley's lens, as the tab bar's does: the black thumb clears to glass and swells evenly from its
-  // middle, every way at once, by the track's own padding, so it fills its place to the track's edge (at either end too) and
-  // no further, the same few pixels whatever its width, so a wide thumb doesn't balloon. Let go, it shrinks back to the
-  // thumb's size and darkens back to black as it lands, on a spring with no bounce (SlideThumb draws the two faces).
+  // Held, the thumb swells evenly from its middle, every way at once, by the track's own padding, so it fills its place to the
+  // track's edge (at either end too) and no further, the same few pixels whatever its width, so a wide thumb doesn't balloon,
+  // and lifts (SlideThumb). Let go, it shrinks back to the thumb's size as it lands, on a spring with no bounce.
   const grow = grab && lifted ? { x: (grab.seg + inset * 2) / Math.max(1, grab.seg), y: (grab.h + inset * 2) / Math.max(1, grab.h) } : null;
   const originX = "50%";
   const thumbStyle: CSSProperties = {
@@ -1090,18 +1105,18 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
   return { ref, handlers, thumbStyle, held: lifted, lit: (i: number) => (grab?.moved ? i === over : i === at) };
 }
 
-// The thumb of a row of choices (useThumbSlide): black at rest, the lens's glass while it is held. The two faces cross over
-// as it swells and as it settles, so it never flashes from one to the other.
+// The thumb of a row of choices (useThumbSlide), its own thing rather than the tab bar's lens: held, the black thumb stays
+// black, swells by the track's padding to fill its place and lifts off the track on a softer, deeper shadow, its words still
+// light on it, so the choice under the finger is always the one shown on black. Let go, it sinks back as it shrinks. The
+// shadow is its own layer that fades, so nothing is repainted as it lifts.
 export function SlideThumb({ style, held, className }: { style: CSSProperties; held: boolean; className?: string }) {
   return (
     <span aria-hidden data-keep-motion className={cn("absolute top-1 bottom-1 -z-10 rounded-full", className)} style={style}>
-      {/* The two faces cross over as it swells, and as it settles from the same moment the slide and the shrink start, done by
-          the time it is the thumb's size again. */}
-      <span className="metal absolute inset-0 rounded-full transition-opacity" style={{ opacity: held ? 0 : 1, transitionDuration: held ? "140ms" : `${Math.round(SETTLE.duration * 0.55)}ms`, transitionTimingFunction: "cubic-bezier(0.3, 0, 0.2, 1)" }} />
       <span
-        className="absolute inset-0 rounded-full transition-opacity [background:var(--lens-glass)] shadow-[var(--lens-shadow-sm)]"
-        style={{ opacity: held ? 1 : 0, transitionDuration: held ? "140ms" : `${Math.round(SETTLE.duration * 0.55)}ms`, transitionTimingFunction: "cubic-bezier(0.3, 0, 0.2, 1)" }}
+        className="absolute inset-0 rounded-full shadow-[0_10px_22px_-8px_rgb(0_0_0/0.5),0_2px_6px_-2px_rgb(0_0_0/0.25)] transition-opacity dark:shadow-[0_10px_24px_-8px_rgb(0_0_0/0.8),0_2px_6px_-2px_rgb(0_0_0/0.5)]"
+        style={{ opacity: held ? 1 : 0, transitionDuration: held ? "180ms" : `${Math.round(SETTLE.duration * 0.6)}ms`, transitionTimingFunction: "cubic-bezier(0.3, 0, 0.2, 1)" }}
       />
+      <span className="metal absolute inset-0 rounded-full" />
     </span>
   );
 }
@@ -1152,7 +1167,7 @@ export function Segmented<T extends string>({
             className={cn(
               // Every option is the same width (the thumb is a share of the track), however long its words: a long one is cut.
               "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-[color,opacity] duration-base",
-              lit(i) ? (held ? "text-foreground" : "text-(--metal-text)") : "text-muted-foreground hover:text-foreground active:opacity-55",
+              lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground active:opacity-55",
               // The picked one is where the thumb is grabbed: the browser leaves touches on it alone, so a slide that wobbles up
               // or down a little isn't taken as a scroll and dropped half way.
               active && "touch-none",

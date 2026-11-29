@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, popSpring, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { useDirectory } from "./pickers";
@@ -122,57 +122,131 @@ function letterOf(name: string): string {
 }
 
 // The letters down the sheet's edge. A touch on one, or a slide along them, jumps the list to that letter, with a tick for
-// each new one. While held, the letters near the finger swell and bow out from the edge in a curve (as Niagara's do), the one
-// under it largest, a round bubble beside the finger shows it big, and a soft blur comes up behind them so they read over the
-// list. Let go, they settle back into the edge.
-const BOW_PX = 30;
+// each new one. While held, the letters round the finger swell and bow out from the edge in a curve, the one under it the
+// largest, and make room for each other as they grow (the ones above move up, the ones below down), so no two ever touch. A
+// round bubble beside the finger shows the letter big, and a soft blur comes up behind the curve so it reads over the list.
+// The curve follows the finger on a spring, drawn straight onto the letters each frame (nothing is laid out again), and
+// let go, it eases back into the edge.
+const BOW_PX = 34;
+const SWELL = 0.85;
 function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: string) => void }) {
   const { dir } = useI18n();
   const still = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const last = useRef<string | null>(null);
-  // Where the finger is: `pos` in letters down the column (0 at its top), `y` in pixels down the sheet, `at` the letter.
-  const [touch, setTouch] = useState<{ pos: number; y: number; at: number } | null>(null);
-  const [lastY, setLastY] = useState(0);
-  const read = (clientY: number) => {
-    const el = box.current;
-    const top = root.current?.getBoundingClientRect().top ?? 0;
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    const inside = Math.min(r.height - 0.01, Math.max(0, clientY - r.top));
-    const pos = (inside / r.height) * letters.length;
-    return { pos, y: Math.min(r.bottom, Math.max(r.top, clientY)) - top, at: Math.min(letters.length - 1, Math.floor(pos)) };
-  };
-  const move = (clientY: number) => {
-    const t = read(clientY);
-    if (!t) return;
-    const l = letters[t.at];
-    if (l && l !== last.current) {
-      last.current = l;
-      haptic("selection");
-      onPick(l);
+  const marks = useRef<(HTMLSpanElement | null)[]>([]);
+  const bubble = useRef<HTMLDivElement>(null);
+  const veil = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const [shown, setShown] = useState(0);
+  // The finger (`target`, in letters down the column), where the curve is (`pos`, following it on a spring) and how far the
+  // letters are out (`amount`, 0 at rest to 1 held), with their speeds.
+  const run = useRef({ target: 0, pos: 0, v: 0, amount: 0, av: 0, held: false, raf: 0, last: 0, picked: -1 });
+  const geo = useRef({ boxTop: 0, top: 0, slot: 15 });
+  const n = letters.length;
+  const out = dir === "rtl" ? 1 : -1;
+
+  const draw = () => {
+    const r = run.current;
+    const { slot, top } = geo.current;
+    const a = r.amount;
+    const near: number[] = [];
+    const extra: number[] = [];
+    let before = 0;
+    for (let i = 0; i < n; i++) {
+      const d = r.pos - (i + 0.5);
+      const g = still ? 0 : Math.exp(-(d * d) / 3.4) * a;
+      near.push(g);
+      // How much taller this letter is drawn than its place, and so how much room it takes from its neighbours.
+      extra.push(SWELL * g * slot);
+      before += extra[i] * Math.min(1, Math.max(0, r.pos - i));
     }
-    setTouch(t);
-    setLastY(t.y);
+    let above = 0;
+    for (let i = 0; i < n; i++) {
+      const el = marks.current[i];
+      const dy = above + extra[i] / 2 - before;
+      above += extra[i];
+      if (!el) continue;
+      el.style.transform = `translate3d(${out * BOW_PX * near[i]}px, ${dy.toFixed(2)}px, 0) scale(${(1 + SWELL * near[i]).toFixed(3)})`;
+      // The rest of the column steps back a little while the curve is out, so the letters by the finger stand forward.
+      el.style.opacity = String(1 - 0.45 * a * (1 - near[i] / Math.max(0.001, a)));
+    }
+    const y = top + r.pos * slot;
+    if (bubble.current) {
+      bubble.current.style.transform = `translate3d(0, ${(y - 28).toFixed(2)}px, 0) scale(${(0.55 + 0.45 * a).toFixed(3)})`;
+      bubble.current.style.opacity = String(Math.min(1, a * 1.25));
+    }
+    if (veil.current) {
+      veil.current.style.transform = `translate3d(0, ${(y - 150).toFixed(2)}px, 0)`;
+      veil.current.style.opacity = String(a);
+    }
+  };
+  const frame = (now: number) => {
+    const r = run.current;
+    const dt = Math.min(0.032, Math.max(0.001, (now - r.last) / 1000));
+    r.last = now;
+    // Two springs with no bounce: the curve after the finger (quick), the letters coming out and going back (softer going).
+    const k = 900;
+    r.v += ((r.target - r.pos) * k - 2 * Math.sqrt(k) * r.v) * dt;
+    r.pos += r.v * dt;
+    const goal = r.held ? 1 : 0;
+    const ka = r.held ? 520 : 240;
+    r.av += ((goal - r.amount) * ka - 2 * Math.sqrt(ka) * r.av) * dt;
+    r.amount += r.av * dt;
+    const done = Math.abs(r.target - r.pos) < 0.002 && Math.abs(r.v) < 0.01 && Math.abs(goal - r.amount) < 0.002 && Math.abs(r.av) < 0.01;
+    if (done) {
+      r.pos = r.target;
+      r.amount = goal;
+    }
+    draw();
+    r.raf = done ? 0 : requestAnimationFrame(frame);
+  };
+  const kick = () => {
+    const r = run.current;
+    if (r.raf) return;
+    r.last = performance.now();
+    r.raf = requestAnimationFrame(frame);
+  };
+  useEffect(() => () => cancelAnimationFrame(run.current.raf), []);
+
+  const measure = () => {
+    const b = box.current?.getBoundingClientRect();
+    const top = root.current?.getBoundingClientRect().top ?? 0;
+    if (b) geo.current = { boxTop: b.top, top: b.top - top, slot: b.height / Math.max(1, n) };
+  };
+  const follow = (clientY: number) => {
+    const r = run.current;
+    const { boxTop, slot } = geo.current;
+    r.target = Math.min(n - 0.001, Math.max(0, (clientY - boxTop) / slot));
+    const at = Math.floor(r.target);
+    if (at !== r.picked) {
+      r.picked = at;
+      haptic("selection");
+      onPick(letters[at]);
+      setActive(at);
+      setShown(at);
+    }
+    kick();
   };
   const release = () => {
-    last.current = null;
-    setTouch(null);
+    const r = run.current;
+    if (!r.held) return;
+    r.held = false;
+    r.picked = -1;
+    setActive(null);
+    kick();
   };
-  const out = dir === "rtl" ? 1 : -1;
-  const held = !!touch;
+
   return (
     <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
-      {/* The blur behind the bowed letters, round the finger, fading out into the list. */}
+      {/* The blur behind the curve, round the finger, fading out into the list. */}
       <div
-        className="absolute end-0 h-[300px] w-[150px] backdrop-blur-[12px] transition-opacity duration-200 ease-out"
+        ref={veil}
+        className="absolute end-0 top-0 h-[300px] w-[160px] opacity-0 backdrop-blur-[12px]"
         style={{
-          top: lastY - 150,
-          opacity: held ? 1 : 0,
-          background: "color-mix(in oklab, var(--background) 50%, transparent)",
-          WebkitMaskImage: `radial-gradient(150px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
-          maskImage: `radial-gradient(150px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
+          background: "color-mix(in oklab, var(--background) 55%, transparent)",
+          WebkitMaskImage: `radial-gradient(160px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
+          maskImage: `radial-gradient(160px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
         }}
       />
       <div
@@ -180,11 +254,18 @@ function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: 
         data-no-sheet-drag
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
-          last.current = null;
-          move(e.clientY);
+          measure();
+          const r = run.current;
+          // From rest the curve starts under the finger rather than running down to it from wherever it last was.
+          if (r.amount < 0.05) {
+            r.target = r.pos = Math.min(n - 0.001, Math.max(0, (e.clientY - geo.current.boxTop) / geo.current.slot));
+            r.v = 0;
+          }
+          r.held = true;
+          follow(e.clientY);
         }}
         onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e.clientY);
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) follow(e.clientY);
         }}
         onPointerUp={release}
         onPointerCancel={release}
@@ -192,42 +273,25 @@ function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: 
         className="pointer-events-auto absolute end-1 top-1/2 flex -translate-y-1/2 touch-none flex-col items-center rounded-full px-1 py-1.5 select-none"
         style={{ background: "color-mix(in oklab, var(--background) 62%, transparent)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)" }}
       >
-        {letters.map((l, i) => {
-          // How near the finger this letter is, from 1 under it to nothing a few letters away, on a bell curve.
-          const d = touch ? touch.pos - (i + 0.5) : 99;
-          const near = still ? 0 : Math.exp(-(d * d) / 4.5);
-          const on = touch?.at === i;
-          return (
-            <span
-              key={l}
-              className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold transition-colors duration-150", on ? "text-foreground" : "text-(--fresh-ink)")}
-              style={{
-                transform: `translateX(${out * BOW_PX * near}px) scale(${1 + 0.55 * near})`,
-                transition: held ? "transform 140ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms" : "transform 420ms cubic-bezier(0.32, 0.72, 0, 1), color 150ms",
-              }}
-            >
-              {l}
-            </span>
-          );
-        })}
+        {letters.map((l, i) => (
+          <span
+            key={l}
+            ref={(el) => {
+              marks.current[i] = el;
+            }}
+            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold will-change-transform transition-colors duration-150", active === i ? "text-foreground" : "text-(--fresh-ink)")}
+          >
+            {l}
+          </span>
+        ))}
       </div>
       {/* The letter under the finger, big, in a round bubble beside it. */}
-      <div className="absolute end-[66px] top-0" style={{ transform: `translateY(${lastY - 28}px)`, transition: held ? "transform 120ms cubic-bezier(0.22, 1, 0.36, 1)" : "none" }}>
-        <AnimatePresence>
-          {touch && (
-            <motion.div
-              key="bubble"
-              initial={still ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={still ? { opacity: 0 } : { opacity: 0, scale: 0.6, transition: { duration: 0.16, ease: "easeOut" } }}
-              transition={popSpring}
-              className="grid size-14 place-items-center rounded-full text-[26px] font-semibold text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45),inset_0_1px_0_var(--glass-edge)]"
-              style={{ background: "color-mix(in oklab, var(--card) 72%, transparent)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", backdropFilter: "blur(18px) saturate(1.4)" }}
-            >
-              {letters[touch.at]}
-            </motion.div>
-          )}
-        </AnimatePresence>
+      <div
+        ref={bubble}
+        className="absolute end-[70px] top-0 grid size-14 place-items-center rounded-full text-[26px] font-semibold text-foreground opacity-0 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45),inset_0_1px_0_var(--glass-edge)]"
+        style={{ background: "color-mix(in oklab, var(--card) 72%, transparent)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", backdropFilter: "blur(18px) saturate(1.4)" }}
+      >
+        {letters[shown]}
       </div>
     </div>
   );

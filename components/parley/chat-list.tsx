@@ -40,7 +40,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -1104,9 +1104,10 @@ type RowProps = Parameters<typeof ChatRowView>[0];
 // The rows of one view. A new message moves its row to the top with a short spring; a row that is archived,
 // deleted or filtered out slides away and the rows below close the gap. On first show the rows rise in turn.
 function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { chats: Chat[]; rowProps: (chat: Chat) => RowProps; sign: number; listKey: string; swap: string; swapAt: number; label: string }) {
-  // The rise plays the first time each list shows in a visit; coming back to Chats later, it is simply there.
-  // A chat that arrives afterwards still rises in on its own.
-  const firstShow = useFirstShow(`chat-rows-${listKey}`);
+  // The first time each list shows in a visit (the page's first screen too), its rows come down into place from just above,
+  // top row first, as WhatsApp's do (rows-drop, globals.css); coming back to Chats later, it is simply there. A chat that
+  // arrives afterwards rises in on its own.
+  const firstDrop = useFirstDrop(`chat-rows-${listKey}`);
   // Drawn from this device's copy as the app starts (first-draw.ts), the rows the screen can show come first and the rest
   // straight after, without holding up the first frame: on a slow phone the whole list takes seconds to draw. The later
   // rows simply appear, below the fold.
@@ -1140,16 +1141,14 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
     if (swapped) swapIn(list.current, swapped.dx);
   }, [swapped]);
   return (
-    <ul ref={list} key={swap} role="list" aria-label={label} className="relative flex flex-col">
+    <ul ref={list} key={swap} role="list" aria-label={label} className={cn("relative flex flex-col", firstDrop && swapped === null && "rows-drop")}>
       <FlipList box={list} order={shown.map((c) => c.id).join(",")}>
-        <AnimatePresence initial={firstShow && swapped === null}>
+        <AnimatePresence initial={false}>
           {shown.map((chat, i) => (
             <ClosingRow
               key={chat.id}
               data-flip={chat.id}
-              // The first time the list shows, its rows come down into place from just above, top row first (as WhatsApp's do); a
-              // chat that arrives later rises in on its own.
-              initial={firstRows && i >= firstRows ? false : { opacity: 0, transform: `translateX(0px) translateY(${firstShow ? -12 : 8}px)` }}
+              initial={firstRows && i >= firstRows ? false : { opacity: 0, transform: "translateX(0px) translateY(8px)" }}
               // The delay only plays when a row first appears; after that the row only moves (FlipList) or closes up as it goes.
               animate={{ opacity: 1, transform: "translateX(0px) translateY(0px)", transition: { ...spring, delay: stagger(i, 0.022, 12) }, transitionEnd: { transform: "none" } }}
               transition={spring}

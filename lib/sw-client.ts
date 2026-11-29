@@ -111,6 +111,13 @@ export function registerWorker(): void {
   ready = true;
   watchServerMoves();
   void checkWaitingNow();
+  // A newer build is looked for at once too (only the worker's script is asked for: a few hundred bytes when unchanged). A page
+  // on the build before can't move between screens without loading the whole page again until the new build takes over, so
+  // it is found, kept and in charge (public/sw-core.js) as soon as it can be, not seconds after the page has settled.
+  void navigator.serviceWorker
+    .getRegistration()
+    .then((reg) => reg?.update())
+    .catch(() => undefined);
   // A page loaded past the worker (a hard reload) isn't served by it until the next load, so its sealed pictures wouldn't
   // open. The worker is asked to take it over now, when it is of this page's build.
   if (!navigator.serviceWorker.controller) {

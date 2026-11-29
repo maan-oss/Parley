@@ -37,9 +37,9 @@ const COMET_BAND = "radial-gradient(farthest-side, transparent calc(100% - 4px),
 
 // The ring in pieces, one for each update, with the same small gap between each: drawn as strokes round one circle (SVG), so
 // every piece is exactly as long as the others, the line is the same width all the way round, and its ends are smooth at any
-// size. The pieces go round from the top, oldest first; those not yet seen are in the update's colour, those seen grey.
-// One update is a whole ring (the caller draws that itself).
-const PIECE_GAP_PX = 3.2;
+// size. Each piece ends round, not cut square. The pieces go round from the top, oldest first; those not yet seen are in the
+// update's colour, those seen grey. One update is a whole ring (the caller draws that itself).
+const PIECE_GAP_PX = 3.4;
 function RingPieces({ viewed, width, close = false, shown = true, className }: { viewed: readonly boolean[]; width: number; close?: boolean; shown?: boolean; className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState(0);
@@ -56,7 +56,9 @@ function RingPieces({ viewed, width, close = false, shown = true, className }: {
   const r = Math.max(0, size / 2 - width / 2);
   const around = 2 * Math.PI * r;
   const each = around / Math.max(1, n);
-  const dash = Math.max(0.5, each - PIECE_GAP_PX);
+  // A round end reaches half the line's width past where the stroke stops, at both ends: taken off each piece's length, so
+  // the gap between two ends is still the gap.
+  const dash = Math.max(0.01, each - PIECE_GAP_PX - width);
   return (
     <svg ref={ref} aria-hidden className={cn("pointer-events-none absolute overflow-visible transition-opacity duration-500", className)} style={{ opacity: shown ? 1 : 0 }}>
       <defs>
@@ -75,9 +77,10 @@ function RingPieces({ viewed, width, close = false, shown = true, className }: {
             fill="none"
             strokeWidth={width}
             style={{ stroke: seen ? GREY : `url(#${grad})` }}
+            strokeLinecap="round"
             strokeDasharray={`${dash} ${around - dash}`}
-            // From the top, going round: each piece starts half a gap after its share begins.
-            strokeDashoffset={-(i * each + PIECE_GAP_PX / 2) + around / 4}
+            // From the top, going round: each piece starts half a gap (and its round end) after its share begins.
+            strokeDashoffset={-(i * each + PIECE_GAP_PX / 2 + width / 2) + around / 4}
             className="transition-[stroke] duration-500"
           />
         ))}
@@ -85,6 +88,55 @@ function RingPieces({ viewed, width, close = false, shown = true, className }: {
   );
 }
 const split = (segments: readonly boolean[] | undefined): segments is readonly boolean[] => !!segments && segments.length > 1;
+
+// The ring filling round as an update goes up: a grey ring with the update's colour drawn round it from the top, its leading
+// end round (as the pieces' are), easing from one step to the next when `ease` is on.
+function RingFill({ fill, ease, shown }: { fill: number; ease: boolean; shown: boolean }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [size, setSize] = useState(0);
+  const grad = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => setSize(entries[0]?.contentRect.width ?? 0));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const width = 2.5;
+  const r = Math.max(0, size / 2 - width / 2);
+  const around = 2 * Math.PI * r;
+  // A round end reaches past the stroke's end by half its width: the arc is drawn that much shorter at each end, so a full
+  // ring closes exactly and a nearly empty one is a short round mark, not a blob.
+  const arc = Math.max(0, Math.min(1, fill)) * around;
+  const drawn = fill >= 1 ? around : Math.max(0.01, arc - width);
+  return (
+    <svg ref={ref} aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible transition-opacity duration-500" style={{ opacity: shown ? 1 : 0 }}>
+      <defs>
+        <linearGradient id={grad} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: "var(--fresh)" }} />
+          <stop offset="1" style={{ stopColor: "var(--fresh-ink)" }} />
+        </linearGradient>
+      </defs>
+      {size > 0 && (
+        <>
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={width} style={{ stroke: GREY }} />
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            strokeWidth={width}
+            strokeLinecap={fill >= 1 ? "butt" : "round"}
+            transform={`rotate(-90 ${size / 2} ${size / 2})`}
+            strokeDasharray={`${drawn} ${around}`}
+            strokeDashoffset={fill >= 1 ? 0 : -width / 2}
+            style={{ stroke: `url(#${grad})`, transition: ease ? `stroke-dasharray ${FILL_MS}ms cubic-bezier(0.22, 1, 0.36, 1)` : undefined }}
+          />
+        </>
+      )}
+    </svg>
+  );
+}
 
 // While an update goes up, the ring fills round with it; the fill follows the upload on a short ease rather than jumping from
 // step to step, and once it is up the ring fills the rest of the way before it turns to the update's colour.
@@ -137,7 +189,7 @@ export function StoryRing({ tone, progress = 0, orbit = false, close = false, se
       {layer(whole && shownTone === "seen", { background: GREY })}
       {pieces && <RingPieces viewed={segments} width={2.5} close={close} shown={shownTone === "live" || shownTone === "seen"} className="inset-0 size-full" />}
       {layer(shownTone === "failed", { background: "var(--danger)" })}
-      {layer(shownTone === "sending", { background: `conic-gradient(var(--fresh) var(--ring-fill), ${GREY} 0)`, ["--ring-fill" as string]: `${fill * 360}deg`, transition: easeFill ? `--ring-fill ${FILL_MS}ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms` : "opacity 500ms" })}
+      <RingFill fill={fill} ease={easeFill} shown={shownTone === "sending"} />
       {orbit && tone === "live" && (
         <motion.span
           aria-hidden

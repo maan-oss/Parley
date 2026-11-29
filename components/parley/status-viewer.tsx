@@ -1036,13 +1036,15 @@ function Story({
             <motion.div initial={false} animate={{ opacity: still ? 0 : 1 }} transition={fade} className="flex gap-1 px-3 pt-[max(12px,env(safe-area-inset-top))]" aria-hidden>
               {group.map((id, i) => (
                 <span key={id} className={cn("h-[3px] flex-1 overflow-hidden rounded-full", light ? "bg-[#1d1b18]/22" : "bg-white/30")} data-segment-close={present.get(id)?.audience === "close" ? "" : undefined}>
+                  {/* The fill is a whole round-ended bar slid in from the start, not one stretched: stretched, its leading end
+                      was squashed flat, a square edge running along the line. */}
                   <span
                     className={cn(
-                      "block h-full origin-left rounded-full rtl:origin-right",
+                      "block h-full rounded-full",
                       // A close friends update's segment fills green, as its mark is.
                       present.get(id)?.audience === "close" ? "bg-(--close-ring-a)" : light ? "bg-[#1d1b18]" : "bg-white shadow-[0_0_6px_rgb(255_255_255/0.4)]",
                     )}
-                    style={{ transform: `scaleX(${i < mineInGroup ? 1 : i === mineInGroup ? progress : 0})` }}
+                    style={{ transform: `translateX(${((i < mineInGroup ? 1 : i === mineInGroup ? progress : 0) - 1) * (dir === "rtl" ? -100 : 100)}%)` }}
                   />
                 </span>
               ))}

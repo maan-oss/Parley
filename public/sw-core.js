@@ -195,10 +195,13 @@ self.addEventListener("install", (event) => {
   }
   event.waitUntil(
     (async () => {
-      // The first build to keep the app has no earlier one to wait for: the worker before it kept no screens.
-      const first = !(await caches.keys()).some((name) => name.startsWith(APP_PREFIX) && name !== APP_CACHE);
       await installBuild();
-      if (first) await self.skipWaiting();
+      // A new build takes over as soon as it is kept whole, rather than waiting for the page to hand over. A page left on the
+      // build before couldn't move between screens without loading the whole page again (the server, already on the new
+      // build, can't draw the old one's screens), every time, for as long as the update waited; and a page whose own code
+      // held the update back kept it so. Taken over now, the next screen it opens is the new build's, and the page still
+      // running the old one keeps its own files (activate keeps the build before) and offers its restart (sw-client.ts).
+      await self.skipWaiting();
     })(),
   );
 });
@@ -206,7 +209,8 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      // This build's cache and the one before it stay (a tab may still run it); older ones go.
+      // This build's cache and the two before it stay (a tab may still run one: the build before can itself have been an
+      // update that was kept but never took over); older ones go.
       if (BUILD) {
         const builds = [];
         for (const name of await caches.keys()) {
@@ -215,7 +219,7 @@ self.addEventListener("activate", (event) => {
           builds.push([name, at ? Number(await at.text()) || 0 : 0]);
         }
         builds.sort((a, b) => b[1] - a[1]);
-        for (const [name] of builds.slice(1)) await caches.delete(name);
+        for (const [name] of builds.slice(2)) await caches.delete(name);
       }
       await self.clients.claim();
     })(),

@@ -60,11 +60,13 @@ export function useSearchFold(): SearchFold {
     if (Math.abs(shift) < 0.5) return;
     const movers = [row, ...Array.from(row.parentElement?.querySelectorAll<HTMLElement>(":scope > [data-search-moves]") ?? [])].filter((el, i, all) => all.indexOf(el) === i);
     for (const el of movers) el.animate([{ transform: `translateY(${shift}px)` }, { transform: "translateY(0px)" }], { duration: LONG, easing: CURVE });
+    // The title goes up (or comes down) with the field, by as much and on the same curve, fading as it goes, so the field never
+    // passes over it: the two stay one above the other the whole way, as an iPhone's large title and search bar do.
     const head = title.current?.firstElementChild as HTMLElement | null;
-    head?.animate(
-      on ? [{ opacity: 1, transform: "translateY(0px)" }, { opacity: 0, transform: "translateY(-14px)" }] : [{ opacity: 0, transform: "translateY(-14px)" }, { opacity: 1, transform: "translateY(0px)" }],
-      { duration: on ? 240 : LONG, easing: CURVE },
-    );
+    if (head) {
+      head.animate(on ? [{ transform: "translateY(0px)" }, { transform: `translateY(${-shift}px)` }] : [{ transform: `translateY(${shift}px)` }, { transform: "translateY(0px)" }], { duration: LONG, easing: CURVE });
+      head.animate(on ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1 }], { duration: on ? 200 : LONG, easing: on ? "cubic-bezier(0.4, 0, 1, 1)" : "ease-out" });
+    }
   }, [on]);
   return { on, enter, leave, bar, title };
 }

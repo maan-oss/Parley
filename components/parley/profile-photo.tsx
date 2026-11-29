@@ -692,9 +692,9 @@ export function PhotoCropper({
             tabIndex={-1}
             aria-label={t("media.photo.cropLabel", { title })}
             className="app-canvas relative flex h-dvh w-full flex-col pt-[env(safe-area-inset-top)] outline-none pb-[max(16px,env(safe-area-inset-bottom))] md:glass-strong md:h-auto md:max-w-[440px] md:rounded-[30px] md:bg-none md:p-5"
-            initial={desktop ? { opacity: 0, scale: 0.96, y: 8 } : { y: "100%" }}
-            animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
-            exit={desktop ? { opacity: 0, scale: 0.97 } : { y: "100%", transition: settleSpring }}
+            initial={desktop ? { opacity: 0, scale: 0.96, y: 8 } : { transform: "translateY(100%)" }}
+            animate={desktop ? { opacity: 1, scale: 1, y: 0 } : { transform: "translateY(0%)" }}
+            exit={desktop ? { opacity: 0, scale: 0.97 } : { transform: "translateY(100%)", transition: settleSpring }}
             transition={desktop ? spring : sheetSpring}
           >
             <header className="flex items-center gap-2 px-3 py-2.5 md:px-0 md:pt-0 md:pb-4">

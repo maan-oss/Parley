@@ -24,7 +24,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstShow } from "./ui";
+import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -1430,7 +1430,7 @@ export function useWide(query: string) {
 // `drop`: a tab's page, named: the first time it opens in a visit, what is under its title and search comes down into place
 // from just above (as WhatsApp's lists do), the title and search standing still; opened again later, it is simply there.
 export function ScrollPage({ children, className, edge = true, drop }: { children: ReactNode; className?: string; edge?: boolean; drop?: string }) {
-  const firstShow = useFirstShow(drop ? `page-${drop}` : "");
+  const firstShow = useFirstDrop(drop ? `page-${drop}` : "");
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;

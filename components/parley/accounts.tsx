@@ -455,9 +455,9 @@ function AddAccountLayer({ onClose, onAdded }: { onClose: () => void; onAdded: (
       aria-label={t("settings.accounts.addTitle")}
       data-accounts-adding
       className="app-canvas fixed inset-0 z-[60] flex flex-col"
-      initial={reduce ? { opacity: 0 } : desktop ? { opacity: 0, scale: 0.985 } : { y: "100%" }}
-      animate={reduce ? { opacity: 1 } : desktop ? { opacity: 1, scale: 1 } : { y: 0 }}
-      exit={reduce ? { opacity: 0 } : desktop ? { opacity: 0, scale: 0.99, transition: fade } : { y: "100%", transition: settleSpring }}
+      initial={reduce ? { opacity: 0 } : desktop ? { opacity: 0, scale: 0.985 } : { transform: "translateY(100%)" }}
+      animate={reduce ? { opacity: 1 } : desktop ? { opacity: 1, scale: 1 } : { transform: "translateY(0%)" }}
+      exit={reduce ? { opacity: 0 } : desktop ? { opacity: 0, scale: 0.99, transition: fade } : { transform: "translateY(100%)", transition: settleSpring }}
       transition={reduce || desktop ? fade : sheetSpring}
     >
       <header className="flex shrink-0 items-center gap-2 px-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-1 md:px-5 md:pt-4">
