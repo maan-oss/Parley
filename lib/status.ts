@@ -96,6 +96,17 @@ export function scopeUserOf(key: string, chats: Chat[], sample: Status | undefin
   return { id: key, name, handle: "", phone: "", hue, about: "", photo: chat?.photo ?? "", banner: "", online: false, lastSeen: null, isMe: false };
 }
 
+// The ring split into one piece for each of a person's live updates, oldest first, each marked seen or not (StatusHalo and
+// StoryRing draw it): one update is a whole ring, two are two halves, five are five pieces with a gap between each. Empty with
+// none (or with their updates muted).
+export function storySegmentsOf(statuses: Status[], userId: Id, muted: readonly Id[] = [], now: number = Date.now()): boolean[] {
+  if (muted.includes(userId)) return [];
+  return statuses
+    .filter((s) => s.userId === userId && storyKeyOf(s) === userId && isLive(s, now))
+    .sort((a, b) => a.createdAt - b.createdAt)
+    .map((s) => !!s.viewed);
+}
+
 // The ring round a person's picture in Chats and in their chat (components/parley/status-strip.tsx, StatusHalo): "new" while
 // they have a live update you haven't seen, "seen" once you've seen them all, and null with none (or with their updates muted).
 export function storyRingOf(statuses: Status[], userId: Id, muted: readonly Id[] = [], now: number = Date.now()): "new" | "seen" | null {

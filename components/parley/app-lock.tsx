@@ -16,6 +16,7 @@ import { answered } from "@/lib/i18n/errors";
 import { PinFlow, PinSheet } from "./chat-sheets";
 import { useApp } from "./provider";
 import { useI18n, useT } from "./i18n";
+import { updateSettled } from "./updating";
 
 // The lock over the app while it is locked (app-lock-gate.tsx puts it there): the face, or the PIN. Once it opens, the cover
 // fades and grows a little as it goes, and the app is there underneath.
@@ -79,6 +80,10 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
       const lock = readAppLock();
       if (!lock?.biometric || !((await isNativeShell()) ? await biometricsAvailable() : !!lock.passkey) || !alive) return;
       setBiometric(true);
+      // Not while Parley is updating itself (updating.ts): the phone's prompt would come up over the update screen, or just
+      // before the page loads again. It is offered once the app is staying as it is.
+      await updateSettled();
+      if (!alive) return;
       await offerBiometric();
     })();
     return () => {

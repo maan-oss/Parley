@@ -1,7 +1,7 @@
 "use client";
 
 import * as motion from "motion/react-m";
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode, type Ref } from "react";
 import { AnimatePresence, useIsPresent } from "motion/react";
 import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
@@ -487,16 +487,20 @@ export function CallsScreen() {
 // What the space beside the log shows, changing over: the new one rises in as the old one fades. The one going can't be
 // reached while it fades (a press, a key or a screen reader finds only the one coming), so two of the same are never there
 // at once.
-function PaneSwap({ children }: { children: ReactNode }) {
+// The ref is passed on to the moving element: AnimatePresence's popLayout lifts the one going out of the layout through it, so
+// the one coming in takes the whole space from its first frame (without it both shared the space, the new one starting in
+// the lower half and jumping to the top as the old one went). A plain crossfade: neither moves.
+function PaneSwap({ children, ref }: { children: ReactNode; ref?: Ref<HTMLDivElement> }) {
   const present = useIsPresent();
   return (
     <motion.div
+      ref={ref}
       inert={!present}
       aria-hidden={!present || undefined}
-      initial={{ opacity: 0, transform: "translateY(8px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-      exit={{ opacity: 0, transform: "translateY(-6px)" }}
-      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className="flex min-h-0 flex-1 flex-col"
     >
       {children}

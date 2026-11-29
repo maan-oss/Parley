@@ -161,6 +161,12 @@ export function UpdatesScreen() {
   const seen = people.filter((p) => !muted.has(p.user.id) && !isRecent(p));
   const quiet = people.filter((p) => muted.has(p.user.id));
   const shownSeen = (s: Status) => s.viewed && !(snap?.seen && !snap.seen.has(s.id));
+  // A person's ring in pieces, one for each update, oldest first, "1" where seen (status-strip.tsx, StoryRing).
+  const piecesOf = (p: Person) =>
+    [...p.items]
+      .sort((a, b) => a.createdAt - b.createdAt)
+      .map((s) => (shownSeen(s) ? "1" : "0"))
+      .join("");
 
   // After the viewer has closed and the rings have turned, people settle into their sections.
   useEffect(() => {
@@ -416,7 +422,7 @@ export function UpdatesScreen() {
   const rows = (list: Person[], section: "recent" | "seen" | "quiet") => (
     <AnimatePresence initial={false} mode="popLayout">
       {list.map((p) => (
-        <PersonRow key={p.user.id} section={section} person={p} now={now} onOpen={open} onMenu={openMenu} />
+        <PersonRow key={p.user.id} section={section} person={p} pieces={piecesOf(p)} now={now} onOpen={open} onMenu={openMenu} />
       ))}
     </AnimatePresence>
   );
@@ -541,7 +547,7 @@ export function UpdatesScreen() {
                         <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
                           <AnimatePresence initial={false} mode="popLayout">
                             {seen.map((p) => (
-                              <PersonRow key={p.user.id} section="seen" person={p} now={now} onOpen={open} onMenu={openMenu} />
+                              <PersonRow key={p.user.id} section="seen" person={p} pieces={piecesOf(p)} now={now} onOpen={open} onMenu={openMenu} />
                             ))}
                           </AnimatePresence>
                         </FlipList>
@@ -566,7 +572,7 @@ export function UpdatesScreen() {
                           <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className={card}>
                             <AnimatePresence initial={false}>
                               {quiet.map((p) => (
-                                <PersonRow key={p.user.id} section="quiet" person={p} now={now} onOpen={open} onMenu={openMenu} />
+                                <PersonRow key={p.user.id} section="quiet" person={p} pieces={piecesOf(p)} now={now} onOpen={open} onMenu={openMenu} />
                               ))}
                             </AnimatePresence>
                           </motion.ul>
@@ -832,7 +838,7 @@ function MyStatusCard({
         className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[24px] px-3.5 py-3.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
       >
         {/* Green when the newest update is for close friends, as the people it went to see it. */}
-        <StoryRing tone={tone} progress={going?.progress ?? 0} close={latest?.audience === "close"}>
+        <StoryRing tone={tone} progress={going?.progress ?? 0} close={latest?.audience === "close"} segments={mine.map(() => false)} grow>
           {picture}
         </StoryRing>
         <span className="min-w-0 flex-1">
@@ -1078,7 +1084,7 @@ const StoryCard = memo(
 // newest update small at the end; and the ones muted (quieter still, folded away). Holding one (or a right-click) gives its
 // menu; on a computer a … at the end of the row gives it too.
 const PersonRow = memo(
-  function PersonRow({ ref, section, person, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "recent" | "seen" | "quiet"; person: Person; now: number | null; onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
+  function PersonRow({ ref, section, person, pieces, now, onOpen, onMenu }: { ref?: Ref<HTMLLIElement>; section: "recent" | "seen" | "quiet"; person: Person; pieces: string; now: number | null; onOpen: (section: "recent" | "seen" | "quiet", personId: Id, e: ReactMouseEvent<HTMLElement>) => void; onMenu: (personId: Id, anchor: { x: number; y: number } | null) => void }) {
     const { t, dir } = useI18n();
     const when = useStatusTime();
     const { user, latest: s, items } = person;
@@ -1146,7 +1152,7 @@ const PersonRow = memo(
           className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0"
         >
           <span data-row-ring="" className={cn("shrink-0", muted && "opacity-60")}>
-            <StoryRing tone={section === "recent" ? "live" : section === "seen" ? "seen" : "none"} close={close}>
+            <StoryRing tone={section === "recent" ? "live" : section === "seen" ? "seen" : "none"} close={close} segments={section === "quiet" ? undefined : [...pieces].map((c) => c === "1")}>
               <Avatar name={user.name} hue={user.hue} photo={user.photo} size={44} />
             </StoryRing>
           </span>

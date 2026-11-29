@@ -8,6 +8,7 @@ import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { glintMessage } from "./glint";
+import { useReadyWallpaper } from "./wallpaper-ready";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
@@ -79,7 +80,7 @@ import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
 import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety-number";
 import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
-import { storyRingOf } from "@/lib/status";
+import { storyRingOf, storySegmentsOf } from "@/lib/status";
 import { StatusHalo } from "./status-strip";
 
 // How many of the newest messages glide into place when the chat under them changes (messages.tsx, `settles`).
@@ -778,6 +779,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const blocked = !!partner && state.blocked.includes(partner.id);
   // Their story ring round the header's picture (lib/status.ts), while they have a live update. Not after a block.
   const storyRing = partner && !selfChat && !blocked ? storyRingOf(state.statuses, partner.id, state.mutedUpdates ?? []) : null;
+  // Its pieces, one for each of their updates (lib/status.ts), as a string so it is equal from draw to draw.
+  const storyPieces = storyRing && partner ? storySegmentsOf(state.statuses, partner.id, state.mutedUpdates ?? []).map((v) => (v ? "1" : "0")).join("") : "";
   // Calls are one-to-one only. Groups and announcement channels don't have a call button.
   const canCall = chat.kind === "direct" && !!partner && !blocked && !chat.exited;
   const canPost = chat.kind !== "announcement" || chat.admins.includes(state.me.id);
@@ -1205,7 +1208,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
                         Someone with a live update has their story ring round it (StatusHalo). */}
-                    <StatusHalo ring={storyRing}>
+                    <StatusHalo ring={storyRing} segments={[...storyPieces].map((c) => c === "1")}>
                       <Avatar name={chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id) ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 40 : 38} online={!!partner?.online && !blocked} />
                     </StatusHalo>
                   </span>
@@ -1795,14 +1798,17 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // A message that can be sent on: not view once, not a live location, not a status mention note, readable on this device, and not deleted. A card from before payments were removed is never passed on.
 // The chat's picture, drawn behind the messages. A new picture fades in over the old one, which fades out underneath, so
 // a change is a soft blend rather than a jump.
+// A picture picked for the first time is drawn from its small copy until the full one is ready, which then fades in over it
+// (wallpaper-ready.ts), so the change shows at once rather than after the download.
 function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: boolean }) {
+  const shown = useReadyWallpaper(css);
   return (
     <AnimatePresence initial={false}>
       <motion.div
-        key={id}
+        key={shown.full ? id : `${id}:small`}
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: css }}
+        style={{ background: shown.css }}
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}

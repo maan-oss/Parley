@@ -1,18 +1,22 @@
 import { MARK } from "./mark";
 
-// The screen Parley shows while it updates itself (components/parley/updating.ts): the Parley mark drawing itself, its
-// ribbon laid down piece by piece as the first run draws it (ribbon-mark.tsx), over and over, with a line saying what is
-// happening. It is in the page from the server, hidden, so the page that loads after the update can show it from its very
-// first frame, before any of the app's code has run: the script under it shows it when the page before asked it to
-// (sessionStorage), with the words that page wrote in the person's own language. The drawing runs on its own (SVG
-// animation), so it moves before the app has loaded too.
+// The screen Parley shows while it updates itself (components/parley/updating.ts): the Parley mark drawn once, a piece for
+// each step the update really goes through, over a faint outline of the whole, with a line saying what is happening.
+//   1. The stem, while the new version takes over from the old one (this page, before it loads again).
+//   2. The band, while the new version loads (the page after, from its first frame until the app's code is running).
+//   3. The wedge, while the app opens; the mark is then whole, and the screen goes.
+// A step that takes a while creeps most of the way along its piece and waits there; a step that is over fills the rest of
+// its piece at once (never faster than a pen would draw it). Nothing is drawn twice.
+//
+// It is in the page from the server, hidden, so the page that loads after the update can show it from its very first frame,
+// before any of the app's code has run: the script under it shows it when the page before asked it to (sessionStorage), with
+// the words that page wrote in the person's own language and as far drawn as that page had it. Opening Parley with a new
+// version already waiting on the device, the script shows it at once too (window.__parleyUpdateEarly), before the app or its
+// lock screen; the app then takes the update (updating.ts), or lets the screen go if it can't now. The script also holds the
+// drawing (window.__parleyUpdate), which updating.ts moves on as each step ends.
 
 const NOTE = "parley.restart";
 const FAR = 4000;
-// The loop's length, and how far into it the mark is whole (updating.ts waits for that before the screen goes).
-export const UPDATE_LOOP = 2.8;
-export const UPDATE_DRAWN = 0.62;
-const LOOP = UPDATE_LOOP;
 
 const [WEDGE, STEM, BAND] = MARK.d.split(/(?=M)/).map((s) => s.trim());
 function piece(d: string, angle: number) {
@@ -29,28 +33,46 @@ function piece(d: string, angle: number) {
 }
 // In the order the stroke is made: up the stem from the tail, down the band, back in along the wedge.
 const PIECES = [piece(STEM, -90), piece(BAND, 30), piece(WEDGE, 150)];
-const SPANS = PIECES.map((p) => p.max - p.min);
-const WHOLE = SPANS.reduce((a, b) => a + b, 0);
-// Each piece's share of the drawing, at one steady speed, between 4% and 62% of the loop; the mark then rests, and fades
-// away before it is drawn again.
-const DRAW_FROM = 0.04;
-const DRAW_TO = UPDATE_DRAWN;
-const WINDOWS = SPANS.map((_, i) => {
-  const before = SPANS.slice(0, i).reduce((a, b) => a + b, 0);
-  const from = DRAW_FROM + ((DRAW_TO - DRAW_FROM) * before) / WHOLE;
-  const to = DRAW_FROM + ((DRAW_TO - DRAW_FROM) * (before + SPANS[i])) / WHOLE;
-  return [from, to].map((x) => Number(x.toFixed(4)));
-});
 
-// Shows the screen if the page before this one is updating into it (a minute at most, so an old note never shows it).
-// Hidden, its drawing is held still: the browser runs an SVG's own animation even when nothing of it is drawn, and this one,
-// looping in the page for its whole life, kept a phone's processor busy for nothing (updating.ts starts it when it shows).
-// Shown, the drawing carries on from where the page before had it (it started when the note was written), so nothing is
-// undrawn and drawn again across the reload. And it never outstays the app: if nothing lets it go (updating.ts,
-// finishUpdate) within a few seconds of the app's code arriving, it goes by itself.
-const SHOW = `(function(){try{var el=document.getElementById("parley-updating");if(!el)return;var sv=el.querySelector("svg");var n=JSON.parse(sessionStorage.getItem(${JSON.stringify(NOTE)})||"null");if(!n||Date.now()-n.at>60000){if(sv&&sv.pauseAnimations)sv.pauseAnimations();return}var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;try{if(sv&&sv.setCurrentTime)sv.setCurrentTime(Math.max(0,(Date.now()-n.at)/1000))}catch(e){}el.setAttribute("data-state","still");el.hidden=false;var go=function(){if(el.hidden||el.getAttribute("data-state")!=="still")return;try{sessionStorage.removeItem(${JSON.stringify(NOTE)})}catch(e){}el.setAttribute("data-state","out");setTimeout(function(){el.hidden=true;el.removeAttribute("data-state");if(sv&&sv.pauseAnimations)sv.pauseAnimations()},460)};var later=function(){setTimeout(go,6000)};if(document.readyState==="complete")later();else addEventListener("load",later,{once:true});setTimeout(go,15000)}catch(e){}})();`;
+// The drawing's controller, and the showing of the screen on a page loaded for an update. Plain script, in the page.
+// p: how much is drawn, 0 to 3 (a piece a unit); it moves towards the target at a pen's pace at most. A step begun creeps
+// its target towards 85% of its piece over the time it is expected to take; a step done moves the target to its end.
+const SCRIPT = `(function(){try{
+var el=document.getElementById("parley-updating");if(!el)return;
+var rects=el.querySelectorAll("[data-piece]");var p=0,target=0,creep=null,raf=0,last=0,leaving=false,onWhole=null;
+var PEN=300;
+function draw(){for(var i=0;i<rects.length;i++){var r=rects[i];var f=Math.max(0,Math.min(1,p-i));var a=+r.getAttribute("data-a"),b=+r.getAttribute("data-b");r.setAttribute("width",String(a+(b-a)*f))}}
+function tick(now){var dt=last?Math.min(64,now-last):16;last=now;
+if(creep){var k=Math.min(1,(now-creep.t)/creep.ms);var e=1-Math.pow(1-k,2.2);target=Math.max(target,creep.from+(creep.to-creep.from)*e)}
+if(p<target){p=Math.min(target,p+dt/PEN);draw()}
+if(p>=3&&onWhole){var w=onWhole;onWhole=null;w()}
+if(p<target||(creep&&target<creep.to)||onWhole){raf=requestAnimationFrame(tick)}else{raf=0;last=0}}
+function run(){if(!raf){last=0;raf=requestAnimationFrame(tick)}}
+var ctl={
+get p(){return p},
+at:function(v){p=Math.max(0,Math.min(3,v));target=Math.max(target,p);draw()},
+begin:function(step,ms){creep={from:Math.max(target,step),to:step+0.85,t:performance.now(),ms:ms};run()},
+done:function(step){if(creep&&creep.to<=step+1)creep=null;target=Math.max(target,step+1);run()},
+show:function(state){if(!el.hidden)return;el.setAttribute("data-state",state);el.hidden=false},
+cancel:function(){if(el.hidden||leaving)return;leaving=true;creep=null;el.setAttribute("data-state","out");setTimeout(function(){el.hidden=true;el.removeAttribute("data-state");leaving=false;p=0;target=0;draw()},460)},
+finish:function(){if(leaving||el.hidden)return;leaving=true;ctl.done(2);onWhole=function(){setTimeout(function(){try{sessionStorage.removeItem(${JSON.stringify(NOTE)})}catch(e){}
+el.setAttribute("data-state","out");setTimeout(function(){el.hidden=true;el.removeAttribute("data-state");leaving=false;p=0;target=0;creep=null;draw()},460)},240)};run()}
+};
+window.__parleyUpdate=ctl;draw();
+var n=JSON.parse(sessionStorage.getItem(${JSON.stringify(NOTE)})||"null");
+if(!n||Date.now()-n.at>60000){
+var sw=navigator.serviceWorker,bt=document.getElementById("parley-build"),mine=bt&&bt.getAttribute("data-build");
+var early=function(){if(!el.hidden||performance.now()>5000)return;window.__parleyUpdateEarly=true;ctl.at(0);ctl.show("still");ctl.begin(0,1100)};
+if(sw&&sw.getRegistration&&sw.controller){var c=sw.controller;if(mine){var ch=new MessageChannel();ch.port1.onmessage=function(e){if(typeof e.data==="string"&&e.data&&e.data!==mine)early()};c.postMessage({type:"version"},[ch.port2])}
+[0,300,700,1200,1800].forEach(function(ms){setTimeout(function(){if(window.__parleyUpdateEarly)return;sw.getRegistration().then(function(r){if(r&&r.waiting&&r.active)early()}).catch(function(){})},ms)})}
+return}
+var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;
+ctl.at(typeof n.drawn==="number"?n.drawn:0.5);ctl.show("still");ctl.done(0);ctl.begin(1,1600);
+var later=function(){setTimeout(ctl.finish,6000)};if(document.readyState==="complete")later();else addEventListener("load",later,{once:true});setTimeout(ctl.finish,15000)
+}catch(e){}})();`;
 
-export function UpdatingCover() {
+// `title` and `sub` in the person's language (the page loaded for an update writes in the ones the page before had).
+export function UpdatingCover({ title, sub }: { title: string; sub: string }) {
   return (
     <>
       <div id="parley-updating" hidden role="status" aria-live="polite">
@@ -60,32 +82,26 @@ export function UpdatingCover() {
               {PIECES.map((pc, i) => {
                 const a = pc.min + FAR;
                 const b = pc.max + FAR;
-                const [from, to] = WINDOWS[i];
                 return (
                   <clipPath key={i} id={`parley-updating-c${i}`}>
-                    <rect x={-FAR} y={-FAR} width={a} height={FAR * 2} transform={`rotate(${pc.angle})`}>
-                      <animate attributeName="width" dur={`${LOOP}s`} repeatCount="indefinite" values={`${a};${a};${b};${b}`} keyTimes={`0;${from};${to};1`} calcMode="spline" keySplines="0 0 1 1;0.45 0 0.3 1;0 0 1 1" />
-                    </rect>
+                    <rect data-piece={i} data-a={a} data-b={b} x={-FAR} y={-FAR} width={a} height={FAR * 2} transform={`rotate(${pc.angle})`} />
                   </clipPath>
                 );
               })}
             </defs>
-            {/* The whole mark, faintly, under what is laid. */}
+            {/* The whole mark, faintly, under what is drawn: what is left to do. */}
             {PIECES.map((pc, i) => (
               <path key={i} d={pc.d} fill="var(--logo)" fillOpacity={0.06} stroke="var(--logo)" strokeOpacity={0.28} strokeWidth={9} strokeLinejoin="round" />
             ))}
-            <g>
-              <animate attributeName="opacity" dur={`${LOOP}s`} repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.8;0.95;1" />
-              {PIECES.map((pc, i) => (
-                <path key={i} d={pc.d} fill="var(--logo)" clipPath={`url(#parley-updating-c${i})`} />
-              ))}
-            </g>
+            {PIECES.map((pc, i) => (
+              <path key={i} d={pc.d} fill="var(--logo)" clipPath={`url(#parley-updating-c${i})`} />
+            ))}
           </svg>
         </div>
-        <p data-updating-title>Updating Parley</p>
-        <p data-updating-sub>Just a moment</p>
+        <p data-updating-title>{title}</p>
+        <p data-updating-sub>{sub}</p>
       </div>
-      <script dangerouslySetInnerHTML={{ __html: SHOW }} />
+      <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
     </>
   );
 }

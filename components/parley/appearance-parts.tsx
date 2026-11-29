@@ -12,6 +12,7 @@ import { Tail } from "./bubble-tail";
 import { Ticks } from "./ui";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
+import { useReadyWallpaper } from "./wallpaper-ready";
 
 // Nine forty-one, as phones show it in their pictures; written the way this device writes a time.
 const SHOWN_AT = new Date(2026, 0, 1, 9, 41).getTime();
@@ -20,6 +21,8 @@ export function AppearancePreview() {
   const { state } = useApp();
   const { t, format } = useI18n();
   const wall = usePhotoAccent(findWallpaper(state.settings.wallpaperDefault));
+  // A picture picked for the first time shows from its small copy until the full one is ready (wallpaper-ready.ts).
+  const shownWall = useReadyWallpaper(wall && wall.id !== "default" ? wall.css : "none");
   const choice = chatBubble(undefined, state.settings.bubbleDefault);
   const style = (choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice)) as CSSProperties | undefined;
   const bubble = "relative max-w-[78%] rounded-(--bubble-radius) px-3 pt-1.5 pb-1.5 text-[0.9375rem] leading-[1.42] [backdrop-filter:var(--bubble-backdrop)]";
@@ -31,7 +34,7 @@ export function AppearancePreview() {
       className="appearance-preview relative isolate overflow-hidden rounded-[24px] border border-(--glass-line) bg-background"
       style={style}
     >
-      {wall && wall.id !== "default" && <div className="absolute inset-0 -z-10" style={{ background: wall.css }} />}
+      {wall && wall.id !== "default" && <div className="absolute inset-0 -z-10" style={{ background: shownWall.css }} />}
       <div className="flex flex-col gap-1.5 px-5 pt-5 pb-5">
         <span className="mx-auto mb-1.5 rounded-full bg-(--bubble-in) px-2.5 py-1 text-[11.5px] font-medium text-muted-foreground [box-shadow:var(--bubble-in-shadow)]">{t("calls.schedule.today")}</span>
         <div className="flex justify-start ps-2">

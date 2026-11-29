@@ -32,7 +32,7 @@ export function useLockUp(): boolean {
 }
 // Read once, at the start: a page opened by signing in with the password isn't locked again. Nor is a page Parley loaded
 // again to update itself while it was open and unlocked (updating.ts): the person was already in, and the PIN they just
-// typed is not asked for twice. An update taken while Parley was out of sight counts the time away from when it went, so
+// typed is not asked for twice. One loaded again while it was still locked (an update taken as Parley opened) stays locked. An update taken while Parley was out of sight counts the time away from when it went, so
 // coming back after longer than the lock allows still asks.
 let signedInNow: boolean | null = null;
 let restartLocks: boolean | null = null;
@@ -41,7 +41,7 @@ function openLocked(): boolean {
   const lock = readAppLock();
   if (signedInNow || lock === null) return false;
   const restart = restartNote();
-  restartLocks ??= !restart || (restart.awayAt !== null && document.visibilityState === "visible" && Date.now() - restart.awayAt >= lock.lockAfter);
+  restartLocks ??= !restart || restart.locked === true || (restart.awayAt !== null && document.visibilityState === "visible" && Date.now() - restart.awayAt >= lock.lockAfter);
   return restartLocks;
 }
 

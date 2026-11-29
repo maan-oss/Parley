@@ -13,8 +13,9 @@ import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
-import { markOpened, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
-import { finishUpdate, startUpdate, updateMissedLately } from "./updating";
+import { checkWaitingNow, markOpened, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
+import { dropEarlyUpdate, finishUpdate, startUpdate, updateMissedLately } from "./updating";
+import { warmPicture } from "./wallpaper-ready";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { CREATE_CHANNEL_EVENT } from "./channel-context";
@@ -131,6 +132,34 @@ export function AppShell({ children }: { children: ReactNode }) {
   // The page loaded for an update lets the update screen go once it is drawn, whichever screen it opened on (a call's
   // screen and setup have no tab bar or Update runner of their own).
   useEffect(() => finishUpdate(), []);
+  // The update screen put up as Parley opened (updating-cover.tsx) goes again if the update wasn't taken by then.
+  useEffect(() => {
+    let alive = true;
+    // Once the lookups as Parley opens are over (lib/sw-client.ts, checkWaitingNow), and a beat for the update to start.
+    void checkWaitingNow().then(() =>
+      window.setTimeout(() => {
+        if (alive) dropEarlyUpdate();
+      }, 2600),
+    );
+    return () => {
+      alive = false;
+    };
+  }, []);
+  // Your own banner and photo are fetched and made ready once the app has settled, so your profile opens whole, the banner
+  // with the rest rather than a moment after.
+  const { me } = useApp().state;
+  useEffect(() => {
+    const urls = [me.banner, me.photo].filter((u): u is string => !!u);
+    if (!urls.length) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const run = () => urls.forEach((u) => void warmPicture(u));
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(run, { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(run, 1500);
+    return () => window.clearTimeout(id);
+  }, [me.banner, me.photo]);
   // While a chat list's select bar is up on a phone, the tab bar steps aside for it (chat-select.tsx).
   const selectUp = useSelectBarUp();
   const pathname = usePathname();
@@ -588,9 +617,10 @@ function useWaitingToSend(active: boolean): WaitingMessage[] {
 }
 
 // A new build of Parley is kept on the device and ready (lib/sw-client.ts). Parley takes it by itself, never asking, at a
-// moment that costs nothing: right after it opens or is unlocked, before anything is started; or as soon as it goes out of
-// sight (another app, the home screen), so the person comes back to the new one. Never with a message on its way out or a
-// call on, and never under the lock screen. The update screen covers the change (updating.ts), and the unlock carries over.
+// moment that costs nothing: the moment it opens, before anything is started (before its lock screen too: the lock comes
+// back once it has loaded again); or as soon as it goes out of sight (another app, the home screen), so the person comes back
+// to the new one. Never with a message on its way out or a call on. The update screen covers the change (updating.ts), and an
+// unlock carries over.
 function UpdateRunner() {
   const ready = useUpdateReady();
   const { state } = useApp();
@@ -603,8 +633,8 @@ function UpdateRunner() {
   const reopened = useReopened();
   const lockUp = useLockUp();
   const go = useEffectEvent((awayAt: number | null) => {
-    if (!ready || busy || sending || lockUp || updateMissedLately()) return;
-    startUpdate({ title: t("chats.update.updating"), sub: t("chats.update.wait") }, awayAt);
+    if (!ready || busy || sending || updateMissedLately()) return;
+    startUpdate({ title: t("chats.update.updating"), sub: t("chats.update.wait") }, awayAt, lockUp);
   });
   // Unlocked: as good as just opened.
   const wasLocked = useRef(lockUp);
@@ -615,6 +645,7 @@ function UpdateRunner() {
   useEffect(() => {
     if (updateCostsNothing()) go(null);
   }, [ready, busy, sending, lockUp, reopened]);
+
   useEffect(() => {
     const away = () => document.visibilityState === "hidden" && go(Date.now());
     document.addEventListener("visibilitychange", away);
@@ -785,7 +816,8 @@ const RailView = memo(function RailView({
   const railRef = useRef<HTMLElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const railStill = usePrefersReducedMotion();
-  const activeTab = railTabs(showUpdates).find((tab) => tab.href !== "/settings" && isActive(here, tab.href))?.href ?? (isActive(here, RAIL_ONLY.href) ? RAIL_ONLY.href : "");
+  // Your profile is one of the rail's places too: the same pill sits behind your photo while it is open.
+  const activeTab = meActive ? "/settings/account" : (railTabs(showUpdates).find((tab) => tab.href !== "/settings" && isActive(here, tab.href))?.href ?? (isActive(here, RAIL_ONLY.href) ? RAIL_ONLY.href : ""));
   useLayoutEffect(() => {
     const nav = railRef.current;
     const pill = pillRef.current;
@@ -830,8 +862,8 @@ const RailView = memo(function RailView({
     <nav ref={railRef} aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
       <span ref={pillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-[18px] bg-foreground/[0.08] opacity-0" />
       <Tooltip text={me.name} side="end">
-      <Link scroll={false} href="/settings/account" data-rail-profile aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
-        <span className={cn("relative rounded-full transition-[box-shadow] duration-base", meActive && "shadow-[0_0_0_2px_var(--sidebar),0_0_0_3.5px_var(--foreground)]")}>
+      <Link scroll={false} href="/settings/account" data-rail-profile data-rail-tab={meActive ? "on" : ""} aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
+        <span className="relative rounded-full">
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={28} />
           <OthersDot meId={me.id} className="-top-0.5 -end-0.5 ring-2 ring-sidebar" />
         </span>

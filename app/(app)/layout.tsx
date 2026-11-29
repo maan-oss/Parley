@@ -23,6 +23,8 @@ import { FeaturesProvider } from "@/components/parley/features";
 import { FirstRunHandoff } from "@/components/parley/first-run-handoff";
 import { giphyOn } from "@/lib/server/giphy";
 import { UpdatingCover } from "@/components/parley/updating-cover";
+import { requestLanguage } from "@/lib/server/language";
+import { loadLanguage, t } from "@/lib/i18n";
 
 export const instant = false;
 
@@ -44,13 +46,16 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   // The cookie lists every account on this browser that keeps a copy (each in its own database, lib/account-space.ts).
   const fromDevice = (await headers()).get(SHELL_HEADER) === "1" || ((await cookies()).get(COPY_COOKIE)?.value ?? "").split(COPY_SEP).includes(userId);
   const state = fromDevice ? null : await projectState(userId);
+  // The update screen's words, in the page's language (the root layout has loaded it).
+  const lang = await requestLanguage();
+  await loadLanguage(lang);
   if (!fromDevice && !state) redirect("/welcome");
   return (
     <>
       {/* Which build drew the page, for the service worker's updates (lib/sw-client.ts). */}
       <template id="parley-build" data-build={buildId() ?? ""} />
       {/* The update screen: shown from the first frame when the page before is updating into this one (updating.ts). */}
-      <UpdatingCover />
+      <UpdatingCover title={t(lang, "chats.update.updating")} sub={t(lang, "chats.update.wait")} />
       {/* Starts reading the copy before the page's code has loaded, so it is ready when the app first draws. */}
       {fromDevice && <script id="parley-shell" dangerouslySetInnerHTML={{ __html: DEVICE_COPY_SCRIPT }} />}
       <AppProvider initial={state} expect={userId}>

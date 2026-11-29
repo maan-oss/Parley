@@ -17,6 +17,7 @@ import { useApp } from "./provider";
 import { Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
 
 import { nameList } from "./activity";
+import { warmWallpaper } from "./wallpaper-ready";
 import { useFileInput } from "./file-input";
 import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
@@ -686,7 +687,7 @@ function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: stri
       >
         {on && (
           <>
-            <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
+            <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.92)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />
             <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center">
               <Check size={14} strokeWidth={2.8} />
             </motion.span>
@@ -766,7 +767,7 @@ function CustomColourTile({ hex, on, name, onPick }: { hex: string; on: boolean;
         <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.92]">
           {on && (
             <>
-              <motion.span layoutId="colour-ring" transition={spring} aria-hidden className={COLOUR_RING} />
+              <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.92)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />
               <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
                 <Check size={14} strokeWidth={2.8} />
               </motion.span>
@@ -870,22 +871,65 @@ function ColourSquare({ hex, onCommit }: { hex: string; onCommit: (hex: string) 
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
         />
       </div>
-      <input
-        type="range"
-        min={0}
-        max={359}
-        step={1}
-        value={Math.round(hsv.h)}
-        aria-label={t("thread.wallpaper.hue")}
-        onChange={(e) => setHsv((p) => ({ ...p, h: Number(e.target.value) }))}
-        onPointerUp={() => onCommit(current)}
-        onKeyUp={() => onCommit(current)}
-        className="h-3.5 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] [&::-moz-range-thumb]:size-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-[3px] [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-transparent [&::-webkit-slider-thumb]:-mt-[3px] [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[3px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-transparent [&::-webkit-slider-thumb]:shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_1px_4px_rgb(0_0_0/0.3)]"
+      <HueStrip
+        hue={hsv.h}
+        label={t("thread.wallpaper.hue")}
+        onChange={(h) => setHsv((p) => ({ ...p, h }))}
+        onDone={() => onCommit(current)}
       />
       <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
         <span aria-hidden className="size-4 rounded-full ring-1 ring-foreground/15" style={{ background: current }} />
         <span className="tabular-nums">{current}</span>
       </div>
+    </div>
+  );
+}
+
+// The hue strip under the square: a thin rainbow with its knob centred on it (drawn here, not the browser's own range
+// control, whose knob each browser places differently). Dragged or stepped with the arrows; the colour is saved when the
+// press or the key ends.
+function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string; onChange: (h: number) => void; onDone: () => void }) {
+  const strip = useRef<HTMLDivElement>(null);
+  const at = (x: number) => {
+    const r = strip.current?.getBoundingClientRect();
+    if (!r) return;
+    onChange(Math.round(clamp01((x - r.left - 10) / Math.max(1, r.width - 20)) * 359));
+  };
+  return (
+    <div
+      ref={strip}
+      role="slider"
+      tabIndex={0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={359}
+      aria-valuenow={Math.round(hue)}
+      onPointerDown={(e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        at(e.clientX);
+      }}
+      onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && at(e.clientX)}
+      onPointerUp={onDone}
+      onPointerCancel={onDone}
+      onKeyDown={(e) => {
+        const step = e.shiftKey ? 20 : 4;
+        const by = e.key === "ArrowRight" || e.key === "ArrowUp" ? step : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -step : 0;
+        if (!by) return;
+        e.preventDefault();
+        onChange(Math.max(0, Math.min(359, Math.round(hue) + by)));
+      }}
+      onKeyUp={(e) => {
+        if (e.key.startsWith("Arrow")) onDone();
+      }}
+      className="relative h-5 w-full cursor-pointer touch-none outline-none select-none focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <span aria-hidden className="absolute inset-x-0 top-1/2 h-3.5 -translate-y-1/2 rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]" />
+      <span
+        aria-hidden
+        className="pointer-events-none absolute top-0 size-5 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_1px_4px_rgb(0_0_0/0.3)]"
+        style={{ left: `calc((100% - 20px) * ${hue / 359})`, background: `hsl(${hue} 100% 50%)` }}
+      />
     </div>
   );
 }
@@ -1024,7 +1068,7 @@ export function WallpaperSheet({
   const gridItem = "min-w-0";
   const wallTile = (w: Wallpaper) => (
     <div key={w.id} className={gridItem}>
-      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} data={w.id} disabled={selecting} onClick={() => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}>
+      <ThemeTile label={label(w.id)} on={active === w.id} background={look(w.id)} data={w.id} disabled={selecting} warm={w.css} onClick={() => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}>
       </ThemeTile>
     </div>
   );
@@ -1198,11 +1242,21 @@ export function WallpaperSheet({
           )}
         </AnimatePresence>
       </div>
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={tab} initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={reduce ? undefined : { opacity: 0, transform: "translateY(-4px)" }} transition={{ duration: 0.16 }}>
+      {/* The other tab's content comes in at once, as the sheet starts to take its size: the one going fades over it rather
+          than holding the change back until it has gone. */}
+      <div className="relative">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={tab}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+        >
           {tab === "background" ? background : bubbles}
         </motion.div>
       </AnimatePresence>
+      </div>
     </PickerSheet>
     <PlusSheet open={plusOpen} onClose={() => setPlusOpen(false)} />
     <PhotoCropper picked={adjusting} title={t("settings.wallpaper.photo")} aspect={screenShape} output={WALLPAPER_OUTPUT} onCancel={dropAdjusting} onSave={saveAdjusted} onDone={dropAdjusting} />
@@ -1227,6 +1281,7 @@ function ThemeTile({
   bubble = false,
   disabled = false,
   picked,
+  warm,
   onClick,
   children,
 }: {
@@ -1240,6 +1295,8 @@ function ThemeTile({
   bubble?: boolean;
   disabled?: boolean;
   picked?: boolean;
+  // How the look draws in a chat: its full picture starts loading as the tile is pointed at or pressed (wallpaper-ready.ts).
+  warm?: string;
   onClick: () => void;
   children?: ReactNode;
 }) {
@@ -1250,23 +1307,30 @@ function ThemeTile({
       aria-pressed={selecting ? picked : dashed ? undefined : on}
       aria-label={ariaLabel}
       disabled={disabled}
+      onPointerEnter={warm ? () => warmWallpaper(warm) : undefined}
+      onPointerDown={warm ? () => warmWallpaper(warm) : undefined}
       data-theme-tile={bubble ? undefined : data}
       data-bubble-tile={bubble ? data : undefined}
       onClick={onClick}
       className={cn("group relative flex w-full min-w-0 flex-col items-center gap-2 rounded-[18px] disabled:cursor-default", disabled && "opacity-45")}
     >
-      {/* The one tick, shared by layout id: picking another look moves it from the old tile to the new one, nothing else.
-          It sits on the button, outside the tile's clipped picture, so it is seen the whole way across. */}
-      {on && !selecting && (
-        <motion.span
-          layoutId={bubble ? "bubble-tick" : "theme-tick"}
-          transition={spring}
-          aria-hidden
-          className="pointer-events-none absolute end-2 top-2 z-10 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
-        >
-          <Check size={13} strokeWidth={2.8} />
-        </motion.span>
-      )}
+      {/* The tick: picking another look takes it off the old tile and puts it on the new one, each where it is (it doesn't
+          travel between them). */}
+      <AnimatePresence initial={false}>
+        {on && !selecting && (
+          <motion.span
+            key="tick"
+            initial={{ opacity: 0, transform: "scale(0.5)" }}
+            animate={{ opacity: 1, transform: "scale(1)" }}
+            exit={{ opacity: 0, transform: "scale(0.7)", transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
+            transition={popSpring}
+            aria-hidden
+            className="pointer-events-none absolute end-2 top-2 z-10 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.3)]"
+          >
+            <Check size={13} strokeWidth={2.8} />
+          </motion.span>
+        )}
+      </AnimatePresence>
       <span
         className={cn(
           "relative block w-full overflow-hidden rounded-[16px] border transition-transform duration-base group-active:scale-[0.92]",

@@ -11,6 +11,9 @@ import { spaceSuffix } from "./account-space";
 
 let ready = false;
 let waiting: ServiceWorker | null = null;
+// Looks again at the registration for a waiting worker (a browser can learn of one it already has a moment after the page
+// opens, with no event to say so).
+let recheck: (() => void) | null = null;
 // Another tab restarted into an update, so the worker now in charge is of a newer build than this page.
 let outdated = false;
 const listeners = new Set<() => void>();
@@ -36,7 +39,13 @@ function workerBuild(worker: ServiceWorker): Promise<string | null> {
   });
 }
 
+const watched = new WeakSet<ServiceWorkerRegistration>();
 function watch(reg: ServiceWorkerRegistration) {
+  if (watched.has(reg)) {
+    recheck?.();
+    return;
+  }
+  watched.add(reg);
   const check = () => {
     // A waiting worker beside an active one is an update. Without an active one, it is this browser's first and takes over by itself.
     const next = reg.waiting && reg.active ? reg.waiting : null;
@@ -45,6 +54,7 @@ function watch(reg: ServiceWorkerRegistration) {
       tell();
     }
   };
+  recheck = check;
   check();
   reg.addEventListener("updatefound", () => {
     const worker = reg.installing;
@@ -65,11 +75,42 @@ export function useWorkerServes(): boolean {
   return useSyncExternalStore(onServed, served, () => true);
 }
 
+// Whether a new version is already waiting on this device, looked up as the page opens (the worker's own registration below
+// waits until the app has settled). An update downloaded the last time Parley was open is then taken straight away, before
+// anything else (shell.tsx, UpdateRunner), the lock screen included.
+let early: Promise<void> | null = null;
+export function checkWaitingNow(): Promise<void> {
+  if (early) return early;
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return (early = Promise.resolve());
+  early = navigator.serviceWorker
+    .getRegistration()
+    .then(async (reg) => {
+      if (reg) watch(reg);
+      // The worker in charge already of a newer build (it took over while this page was loading): this page is the one behind.
+      const worker = navigator.serviceWorker.controller;
+      const mine = pageBuild();
+      if (!worker || !mine || outdated) return;
+      const theirs = await workerBuild(worker);
+      if (theirs && theirs !== mine && !outdated) {
+        outdated = true;
+        tell();
+      }
+    })
+    .catch(() => undefined);
+  // The browser may only know of a waiting worker a moment after the page opens: asked again a few times in the first
+  // seconds (cheap: a lookup, no network).
+  for (const ms of [300, 700, 1200, 1800]) {
+    window.setTimeout(() => void navigator.serviceWorker.getRegistration().then((reg) => reg && watch(reg)).catch(() => undefined), ms);
+  }
+  return early;
+}
+
 // Puts the worker in place (or checks it is the newest), once per page.
 export function registerWorker(): void {
   if (ready || typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
   ready = true;
   watchServerMoves();
+  void checkWaitingNow();
   // A page loaded past the worker (a hard reload) isn't served by it until the next load, so its sealed pictures wouldn't
   // open. The worker is asked to take it over now, when it is of this page's build.
   if (!navigator.serviceWorker.controller) {
@@ -218,6 +259,10 @@ export function markOpened(): void {
   touched = false;
   openedAt = performance.now();
   watchTouch();
+}
+// The server answered one of this page's calls as a newer build (below): the page is in use, and its update can't wait.
+export function serverHasMoved(): boolean {
+  return moved;
 }
 export function updateCostsNothing(): boolean {
   return moved || (!touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000);

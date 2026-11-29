@@ -1582,7 +1582,7 @@ function SheetPanel({
       // A glide, or one under way turned towards the new height (animate carries the speed it has on).
       const id = ++run;
       clip(true);
-      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.3, bounce: 0 });
+      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.24, bounce: 0 });
       glide = controls;
       void controls.then(() => {
         if (id !== run) return;
@@ -2563,10 +2563,18 @@ export function Row({
   );
 }
 
-// A row of chips that scrolls sideways: a mouse can drag it (a click after a drag does nothing), and the wheel moves it.
+// A row of chips that scrolls sideways: a mouse can drag it and throw it (let go while moving, it carries on and slows to a
+// stop, as a finger's flick does), a click after a drag does nothing, and the wheel moves it. A mouse wheel's steps glide
+// rather than jump; a trackpad's, already smooth, are followed as they come.
 export function useDragScroll<T extends HTMLElement>() {
   const ref = useRef<T>(null);
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean; id: number; trail: { x: number; t: number }[] } | null>(null);
+  // The one glide running (a throw or a wheel step), stopped by anything that moves the row itself.
+  const glide = useRef<{ raf: number; target?: number } | null>(null);
+  const stop = () => {
+    if (glide.current) cancelAnimationFrame(glide.current.raf);
+    glide.current = null;
+  };
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -2574,32 +2582,92 @@ export function useDragScroll<T extends HTMLElement>() {
       // The page-wide handler (side-scroll.ts) may have turned it already.
       if (e.defaultPrevented || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
       e.preventDefault();
-      el.scrollLeft += e.deltaY;
+      const step = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      // A trackpad sends many small steps, already eased: followed as they come.
+      if (Math.abs(step) < 40 || motionReduced()) {
+        stop();
+        el.scrollLeft += step;
+        return;
+      }
+      // A mouse wheel's notch: glides to where it points, a further notch carrying on from where the last was going.
+      const max = el.scrollWidth - el.clientWidth;
+      const from = glide.current?.target ?? el.scrollLeft;
+      const target = Math.max(0, Math.min(max, from + step));
+      if (glide.current) cancelAnimationFrame(glide.current.raf);
+      const run = { raf: 0, target };
+      glide.current = run;
+      const tick = () => {
+        const left = el.scrollLeft;
+        const next = left + (target - left) * 0.22;
+        el.scrollLeft = Math.abs(target - next) < 0.5 ? target : next;
+        if (el.scrollLeft !== target && glide.current === run) run.raf = requestAnimationFrame(tick);
+        else if (glide.current === run) glide.current = null;
+      };
+      run.raf = requestAnimationFrame(tick);
     };
     el.addEventListener("wheel", wheel, { passive: false });
-    return () => el.removeEventListener("wheel", wheel);
+    return () => {
+      el.removeEventListener("wheel", wheel);
+      stop();
+    };
   }, []);
+  // Let go while moving: the row carries on at the speed it had and eases to a stop (about the way a phone's list does).
+  const fling = (el: T, velocity: number) => {
+    if (Math.abs(velocity) < 0.08 || motionReduced()) return;
+    let v = velocity;
+    let last = performance.now();
+    const run = { raf: 0 };
+    glide.current = run;
+    const tick = (now: number) => {
+      const dt = Math.min(32, now - last);
+      last = now;
+      const before = el.scrollLeft;
+      el.scrollLeft = before + v * dt;
+      v *= Math.pow(0.995, dt);
+      // Stopped by its own slowing, or by the end of the row.
+      if (Math.abs(v) > 0.02 && el.scrollLeft !== before && glide.current === run) run.raf = requestAnimationFrame(tick);
+      else if (glide.current === run) glide.current = null;
+    };
+    run.raf = requestAnimationFrame(tick);
+  };
   return {
     ref,
     onPointerDown: (e: ReactPointerEvent<T>) => {
       if (e.pointerType !== "mouse" || e.button !== 0 || !ref.current) return;
-      drag.current = { x: e.clientX, left: ref.current.scrollLeft, moved: false };
+      stop();
+      drag.current = { x: e.clientX, left: ref.current.scrollLeft, moved: false, id: e.pointerId, trail: [{ x: e.clientX, t: e.timeStamp }] };
     },
     onPointerMove: (e: ReactPointerEvent<T>) => {
       const d = drag.current;
       const el = ref.current;
-      if (!d || !el) return;
+      if (!d || !el || e.pointerId !== d.id) return;
       const dx = e.clientX - d.x;
       if (!d.moved && Math.abs(dx) < 5) return;
-      d.moved = true;
+      if (!d.moved) {
+        d.moved = true;
+        // Held from here on, so the drag carries on if the mouse leaves the row.
+        el.setPointerCapture(e.pointerId);
+      }
       el.scrollLeft = d.left - dx;
+      d.trail.push({ x: e.clientX, t: e.timeStamp });
+      if (d.trail.length > 6) d.trail.shift();
     },
-    onPointerUp: () => {
-      if (drag.current?.moved) window.setTimeout(() => (drag.current = null), 0);
-      else drag.current = null;
+    onPointerUp: (e: ReactPointerEvent<T>) => {
+      const d = drag.current;
+      const el = ref.current;
+      if (d?.moved && el) {
+        // The speed over the last few moves (pixels a millisecond), if the mouse was still moving when it let go.
+        const recent = d.trail.filter((p) => e.timeStamp - p.t < 100);
+        if (recent.length >= 2) {
+          const a = recent[0];
+          const b = recent[recent.length - 1];
+          if (b.t > a.t) fling(el, -(b.x - a.x) / (b.t - a.t));
+        }
+        window.setTimeout(() => (drag.current = null), 0);
+      } else drag.current = null;
     },
-    onPointerLeave: () => {
-      if (!drag.current?.moved) drag.current = null;
+    onPointerCancel: () => {
+      drag.current = null;
     },
     onClickCapture: (e: ReactMouseEvent<T>) => {
       if (drag.current?.moved) {

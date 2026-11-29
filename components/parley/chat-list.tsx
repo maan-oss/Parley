@@ -27,7 +27,7 @@ import { labelColor, labelFilter, labelOfFilter, type ChatLabel } from "@/lib/la
 import { canFavorite, favoriteIdOf, isFavorite } from "@/lib/favorites";
 import { groupsInCommon } from "@/lib/groups";
 import { matchesQuery } from "@/lib/search-fold";
-import { storyRingOf } from "@/lib/status";
+import { storyRingOf, storySegmentsOf } from "@/lib/status";
 import { StatusHalo } from "./status-strip";
 import { useToggleFavorite } from "./favorite-toggle";
 import { plainMarks } from "@/lib/format-text";
@@ -678,13 +678,15 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   }, [outbox]);
   // The story ring round each person's picture (lib/status.ts, storyRingOf), worked out once for the whole list. Read on the
   // minute (now), so an update that runs out loses its ring.
+  // With it, the ring's pieces (one for each update, "1" where seen: storySegmentsOf), as a string so a row's props stay equal
+  // from one draw to the next.
   const rings = useMemo(() => {
-    const out = new Map<Id, "new" | "seen">();
+    const out = new Map<Id, { ring: "new" | "seen"; pieces: string }>();
     const muted = state.mutedUpdates ?? [];
     for (const s of state.statuses) {
-      if (out.get(s.userId) === "new" || s.userId === state.me.id) continue;
+      if (out.has(s.userId) || s.userId === state.me.id) continue;
       const ring = storyRingOf(state.statuses, s.userId, muted, now ?? undefined);
-      if (ring) out.set(s.userId, ring);
+      if (ring) out.set(s.userId, { ring, pieces: storySegmentsOf(state.statuses, s.userId, muted, now ?? undefined).map((v) => (v ? "1" : "0")).join("") });
     }
     return out;
   }, [state.statuses, state.mutedUpdates, state.me.id, now]);
@@ -693,7 +695,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     const other = chat.kind === "direct" ? chat.memberIds.find((id) => id !== state.me.id) : undefined;
     return {
       chat,
-      ring: (other ? rings.get(other) : undefined) ?? null,
+      ring: (other ? rings.get(other)?.ring : undefined) ?? null,
+      ringPieces: (other ? rings.get(other)?.pieces : undefined) ?? "",
       messages: state.messages[chat.id] ?? NO_MESSAGES,
       call: lastCallIn(chat, callIndex, state.me.id),
       labels: byChat.get(chat.id) ?? NO_CHAT_LABELS,
@@ -1431,6 +1434,7 @@ function SwipeButton({ tone, icon: Icon, label, onClick }: { tone: SwipeTone; ic
 const ChatRow = memo(ChatRowView, (a, b) =>
   a.chat === b.chat &&
   a.ring === b.ring &&
+  a.ringPieces === b.ringPieces &&
   a.messages === b.messages &&
   a.call === b.call &&
   a.labels === b.labels &&
@@ -1452,6 +1456,7 @@ const ChatRow = memo(ChatRowView, (a, b) =>
 function ChatRowView({
   chat,
   ring,
+  ringPieces,
   messages,
   call,
   labels,
@@ -1474,6 +1479,7 @@ function ChatRowView({
   chat: Chat;
   // The person's story ring, in a one-to-one chat (StatusHalo).
   ring: "new" | "seen" | null;
+  ringPieces: string;
   // This chat's messages, and the newest thing this screen is still sending in it (a photo going up, or one that failed).
   messages: Message[];
   // The chat's newest call, if it has had one (it shows as the latest line when nothing was said after it).
@@ -1747,7 +1753,7 @@ function ChatRowView({
             )}
           </AnimatePresence>
           <span data-chat-avatar className="flex shrink-0">
-            <StatusHalo ring={selfChat ? null : ring}>
+            <StatusHalo ring={selfChat ? null : ring} segments={[...ringPieces].map((c) => c === "1")}>
               <Avatar name={selfChat ? state.me.name : chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
             </StatusHalo>
           </span>

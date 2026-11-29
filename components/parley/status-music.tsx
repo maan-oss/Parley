@@ -5,7 +5,7 @@
 // be heard before it is added. The chosen stretch is cut in the browser and goes up sealed with the update (lib/media/music.ts);
 // people who see the update hear it, with the song's name on the update.
 
-import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type Ref } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ChevronRight, Music, Pause, Play, X } from "lucide-react";
@@ -51,10 +51,12 @@ export async function uploadMusic(pick: MusicPick, report: (f: number) => void):
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 // The music on the update being made: its name, a tap to change it, and a cross to take it off.
-export function MusicChip({ pick, light = false, onEdit, onRemove }: { pick: MusicPick; light?: boolean; onEdit: () => void; onRemove: () => void }) {
+// The ref goes on to its root, so AnimatePresence's popLayout can lift it out of the line as it goes.
+export function MusicChip({ pick, light = false, onEdit, onRemove, ref }: { pick: MusicPick; light?: boolean; onEdit: () => void; onRemove: () => void; ref?: Ref<HTMLSpanElement> }) {
   const { t } = useI18n();
   return (
     <motion.span
+      ref={ref}
       layout
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}

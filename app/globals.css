@@ -1441,6 +1441,13 @@ body {
     opacity: 0;
   }
 }
+/* How far round an update's ring has filled while it goes up (status-strip.tsx, StoryRing), as an angle so it can ease. */
+@property --ring-fill {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 /* The colour round it, and nothing white: one rainbow, its hues running evenly into each other all the way round (mixed in
    OKLCH, so no band is muddier or brighter than the next), turning slowly as it shows, as a fine line on the card's edge and
    a soft glow just outside it (rainbow-edge.tsx). The two turn together, light as the card lands, and fade gently once it is
