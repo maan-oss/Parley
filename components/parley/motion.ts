@@ -22,7 +22,8 @@ export const EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 export const spring: Transition = {
   type: "spring",
   visualDuration: 0.28,
-  bounce: 0.08,
+  // No give: even a faint overshoot read as a judder on anything that moved far (a list sliding, a card moving up).
+  bounce: 0,
   height: { type: "spring", visualDuration: 0.3, bounce: 0 },
   width: { type: "spring", visualDuration: 0.3, bounce: 0 },
 };

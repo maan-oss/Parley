@@ -207,7 +207,7 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
         <Row icon={Archive} title={t("status.archive.setting")} chevron={false} trailing={<Switch checked={on} onChange={setArchiveOn} label={t("status.archive.setting")} />} />
         {kept > 0 && (
           <div>
-            <Row icon={Trash2} danger title={t("status.archive.clear")} value={asking ? undefined : kept} chevron={false} onClick={() => setAsking((a) => !a)} />
+            <Row icon={Trash2} danger title={t("status.archive.clear")} value={kept} chevron={false} onClick={() => setAsking((a) => !a)} />
             {/* Asked here, in the same card, not in a second drawer over this one. It opens to its height as its words fade in,
                 and folds away the same way at once, never sitting below the card before the card has made room for it; the
                 drawer grows and shrinks with it in the same frames (Sheet). */}
@@ -217,9 +217,11 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
                 // frame by frame, rather than each gliding after it on a spring of its own, which shook.
                 <motion.div
                   key="ask"
+                  // Its words and buttons fade over the same time it takes to open or fold, so what is in it and the room it
+                  // takes come and go as one, rather than the buttons vanishing first and an empty band closing after them.
                   initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1, transition: { height: { type: "spring", visualDuration: 0.3, bounce: 0 }, opacity: { duration: 0.2, delay: 0.05 } } }}
-                  exit={{ height: 0, opacity: 0, transition: { height: { type: "spring", visualDuration: 0.26, bounce: 0 }, opacity: { duration: 0.12 } } }}
+                  animate={{ height: "auto", opacity: 1, transition: { height: { type: "spring", visualDuration: 0.3, bounce: 0 }, opacity: { duration: 0.26, ease: "easeOut" } } }}
+                  exit={{ height: 0, opacity: 0, transition: { height: { type: "spring", visualDuration: 0.28, bounce: 0 }, opacity: { duration: 0.24, ease: "easeIn" } } }}
                   onAnimationStart={() => askRef.current?.setAttribute("data-growing", "")}
                   onAnimationComplete={() => askRef.current?.removeAttribute("data-growing")}
                   ref={askRef}

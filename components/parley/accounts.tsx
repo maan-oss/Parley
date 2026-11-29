@@ -12,7 +12,7 @@ import { forgetDevice } from "@/lib/e2e/client";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { rootScreen, useApp, useCallView, useGroupView } from "./provider";
-import { Avatar, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, usePrefersReducedMotion } from "./ui";
+import { Avatar, Folding, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, usePrefersReducedMotion } from "./ui";
 import { SwitchVeil } from "./switch-veil";
 import { disablePush, joinBrowserAlerts } from "./push";
 import { useI18n } from "./i18n";
@@ -344,46 +344,36 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                         icon={ChevronDown}
                         tone="ghost"
                         aria-expanded={actionsOpen}
-                        className={cn("ms-1 me-2 text-muted-foreground [&>svg]:transition-transform [&>svg]:duration-base [&>svg]:ease-out", actionsOpen && "text-foreground [&>svg]:rotate-180")}
+                        className={cn("ms-1 me-2 text-muted-foreground [&>svg]:transition-transform [&>svg]:duration-[340ms] [&>svg]:ease-[cubic-bezier(0.32,0.72,0,1)]", actionsOpen && "text-foreground [&>svg]:rotate-180")}
                         onClick={() => setOpened(actionsOpen ? null : a.id)}
                       />
                     </div>
-                    {/* The row's actions open under it, in the same card: no second sheet over this one. They take their room at
-                        once and the sheet glides to its new height on one spring (ui.tsx, Sheet), rather than the row easing its
-                        height open frame by frame with the sheet following it, which shook the row's arrow as it turned. They
-                        fade in once there is room, and going, fade where they are while the sheet closes over them. */}
-                    <AnimatePresence initial={false} mode="popLayout">
-                      {actionsOpen && (
-                        <motion.div
-                          key="actions"
-                          data-account-actions={a.handle}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1, transition: { duration: 0.22, delay: still ? 0 : 0.08, ease: "easeOut" } }}
-                          exit={{ opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
+                    {/* The row's actions open under it, in the same card: no second sheet over this one. They open to their height
+                        as they fade in, and fold away the same way, and the sheet grows and shrinks with them in the same frames
+                        (Folding marks itself while it moves, and the sheet follows it exactly), so the buttons appearing and the
+                        sheet making room for them are one movement, with the arrow turning over the same time. */}
+                    <Folding show={actionsOpen} id={`actions-${a.id}`}>
+                      <div data-account-actions={a.handle} className="flex gap-2 px-4 pt-0.5 pb-3.5">
+                        {a.id !== me.id && (
+                          <button
+                            type="button"
+                            onClick={() => pick(a, rowOf(a))}
+                            className="glass-strong flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-transform duration-fast active:scale-[0.96]"
+                          >
+                            <ArrowRightLeft size={16} aria-hidden className="shrink-0" />
+                            <span className="truncate">{t("settings.accounts.switchTo")}</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => askRemove(a)}
+                          className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-(--danger)/12 px-3 text-[14px] font-semibold text-(--danger) transition-transform duration-fast active:scale-[0.96]"
                         >
-                          <div className="flex gap-2 px-4 pt-0.5 pb-3.5">
-                            {a.id !== me.id && (
-                              <button
-                                type="button"
-                                onClick={() => pick(a, rowOf(a))}
-                                className="glass-strong flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-3 text-[14px] font-semibold transition-transform duration-fast active:scale-[0.96]"
-                              >
-                                <ArrowRightLeft size={16} aria-hidden className="shrink-0" />
-                                <span className="truncate">{t("settings.accounts.switchTo")}</span>
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => askRemove(a)}
-                              className="flex h-10 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-(--danger)/12 px-3 text-[14px] font-semibold text-(--danger) transition-transform duration-fast active:scale-[0.96]"
-                            >
-                              <UserMinus size={16} aria-hidden className="shrink-0" />
-                              <span className="truncate">{t("settings.accounts.remove")}</span>
-                            </button>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                          <UserMinus size={16} aria-hidden className="shrink-0" />
+                          <span className="truncate">{t("settings.accounts.remove")}</span>
+                        </button>
+                      </div>
+                    </Folding>
                   </motion.li>
                 );
               })}

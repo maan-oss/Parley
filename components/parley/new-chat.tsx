@@ -19,6 +19,7 @@ import { useApp } from "./provider";
 import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
+import { motionReduced } from "./spring-css";
 import { useDirectory } from "./pickers";
 import { RefusedSheet, type RefusedResult } from "./group-admin";
 import { NewBroadcast } from "./broadcast";
@@ -129,7 +130,11 @@ function letterOf(name: string): string {
 // let go, it eases back into the edge.
 const BOW_PX = 34;
 const SWELL = 0.85;
-function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: string) => void }) {
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+// The search lifting and coming down: an iPhone's keyboard curve and length, the same as the field's (search-fold.tsx).
+const LIFT_CURVE = "cubic-bezier(0.32, 0.72, 0, 1)";
+const LIFT_MS = 380;
+function LetterIndex({ letters, have, onPick }: { letters: string[]; have: ReadonlySet<string>; onPick: (letter: string) => void }) {
   const { dir } = useI18n();
   const still = useReduceMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -279,7 +284,7 @@ function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: 
             ref={(el) => {
               marks.current[i] = el;
             }}
-            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold will-change-transform transition-colors duration-150", active === i ? "text-foreground" : "text-(--fresh-ink)")}
+            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold will-change-transform transition-colors duration-150", active === i ? "text-foreground" : have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55")}
           >
             {l}
           </span>
@@ -414,23 +419,34 @@ function NewChat() {
   const fold = useSearchFold();
   const looking = typing || fold.on;
   const list = useRef<HTMLDivElement>(null);
-  // Put down (Cancel), the sheet is back as it was in one move: the ways to start something are there again at once and the
-  // list fades up in its place from the top, rather than each part unfolding and the whole list sliding down the sheet after
-  // them. Lifting the search still folds them away as the field rises.
-  const [wasLooking, setWasLooking] = useState(looking);
-  const [putDown, setPutDown] = useState(false);
-  if (wasLooking !== looking) {
-    setWasLooking(looking);
-    setPutDown(!looking);
-  }
+  // Lifting the search: the ways to start something (and the people talked to most) lift out of the list where they are,
+  // fading, and the contacts come up into their room on the field's own curve and length, so the field, Cancel and the
+  // list all arrive together. Put down, the same in reverse: the contacts slide down to make room as the field comes down,
+  // and the ways to start something fade back in over it. Each moves on the compositor (the new places are laid out at once
+  // and the list glides from where it was), so nothing is laid out again frame after frame. A list scrolled far down while
+  // searching is put back at its top with a short fade instead of a long slide.
+  const startRef = useRef<HTMLDivElement>(null);
+  const rest = useRef<HTMLDivElement>(null);
   const lookedBefore = useRef(looking);
   useLayoutEffect(() => {
     const was = lookedBefore.current;
     lookedBefore.current = looking;
-    const el = list.current;
-    if (!was || looking || !el) return;
-    el.scrollTop = 0;
-    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    const box = list.current;
+    const moving = rest.current;
+    if (was === looking || !box || !moving || motionReduced()) return;
+    const room = startRef.current?.offsetHeight ?? 0;
+    const glide = (from: number) => moving.animate([{ transform: `translateY(${from}px)` }, { transform: "translateY(0px)" }], { duration: LIFT_MS, easing: LIFT_CURVE });
+    if (looking) {
+      if (room) glide(room);
+      return;
+    }
+    const down = box.scrollTop;
+    box.scrollTop = 0;
+    if (down > 160) {
+      moving.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: LIFT_CURVE });
+      return;
+    }
+    if (room + down) glide(-(room + down));
   }, [looking]);
   const [since] = useState(() => Date.now() - 30 * 24 * 3600 * 1000);
 
@@ -466,10 +482,21 @@ function NewChat() {
     // Names that start with something else come last, under #.
     return [...out.filter((x) => x.letter !== "#"), ...out.filter((x) => x.letter === "#")];
   }, [contacts]);
+  // The whole alphabet down the edge, as an iPhone's contacts and Niagara have it, whatever letters are in use: those with
+  // nobody under them are quieter, and a touch on one goes to the next letter that has someone (or the last one, past the end).
+  const filed = useMemo(() => new Set(sections.map((x) => x.letter)), [sections]);
+  const indexLetters = useMemo(() => {
+    const extra = sections.map((x) => x.letter).filter((l) => l !== "#" && !ALPHABET.includes(l));
+    return [...ALPHABET, ...extra, "#"];
+  }, [sections]);
   const jump = (letter: string) => {
     const box = list.current;
-    const at = box?.querySelector<HTMLElement>(`[data-letter="${CSS.escape(letter)}"]`);
-    if (box && at) box.scrollTop = at.offsetTop - 4;
+    if (!box) return;
+    const order = indexLetters;
+    const from = order.indexOf(letter);
+    const target = [...order.slice(from), ...order.slice(0, from).reverse()].find((l) => filed.has(l));
+    const at = target ? box.querySelector<HTMLElement>(`[data-letter="${CSS.escape(target)}"]`) : null;
+    if (at) box.scrollTop = at.offsetTop - 4;
   };
   const opener = (u: User) => (opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null);
   const close = () => goBack(router, "/chats");
@@ -488,10 +515,21 @@ function NewChat() {
       </FoldTitle>
       <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
       <div data-search-moves className="relative flex min-h-0 flex-1 flex-col">
-        <div ref={list} className="edge-top relative min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10">
-          {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top. */}
-          <Folding show={!looking} id="start" bulk={putDown}>
-            <ul role="list" className={cn(CARD, "mt-1")}>
+        <div ref={list} className="edge-top relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10">
+          {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top.
+              They leave the list's flow at once (popLayout) and fade where they are, while the rest glides up (above). */}
+          <AnimatePresence initial={false} mode="popLayout">
+          {!looking && (
+          <motion.div
+            key="start"
+            ref={startRef}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.26, delay: 0.1, ease: "easeOut" } }}
+            exit={{ opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
+            // Its room above the card is padding, not the card's margin, so the height measured (startRef) is all the room it takes.
+            className="relative z-[1] pt-1"
+          >
+            <ul role="list" className={CARD}>
               <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
               <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
               <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
@@ -507,7 +545,11 @@ function NewChat() {
                 <PeopleCard people={frequent} bulk={false} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
               </section>
             </Folding>
-          </Folding>
+          </motion.div>
+          )}
+          </AnimatePresence>
+
+          <div ref={rest}>
 
           <Folding show={!!imported} id="imported">
             <section>
@@ -569,16 +611,17 @@ function NewChat() {
             <p className="px-8 py-10 text-center text-[14px] text-pretty text-muted-foreground">{t("chats.new.noMatch")}</p>
           </Folding>
           {/* No contacts yet: the picture, which steps aside while a search is on. */}
-          <Folding show={!looking && contacts.length === 0} id="empty" bulk={putDown}>
+          <Folding show={!looking && contacts.length === 0} id="empty">
             <div className="px-8 py-6">
               <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
             </div>
           </Folding>
+          </div>
         </div>
         <AnimatePresence initial={false}>
-          {!split && !looking && sections.length > 1 && contacts.length >= 12 && (
+          {!split && !looking && contacts.length >= 2 && (
             <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
-              <LetterIndex letters={sections.map((x) => x.letter)} onPick={jump} />
+              <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>
           )}
         </AnimatePresence>

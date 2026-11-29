@@ -1312,17 +1312,38 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
 // shrinks with them. A change of many at once (a search that takes away a long list) is made at once instead: a long list
 // folding row by row would be slower than the change.
 const FOLD_EASE = [0.32, 0.72, 0, 1] as const;
+// What is in a fold fades over most of the time its room takes to open or close, so the two read as one movement: never
+// the buttons gone and an empty band closing after them, or the room open and the buttons arriving late.
 export const FOLD = {
   hidden: { height: 0, opacity: 0 },
-  shown: { height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: FOLD_EASE }, opacity: { duration: 0.24, delay: 0.07, ease: "easeOut" } } },
+  shown: { height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: FOLD_EASE }, opacity: { duration: 0.28, delay: 0.03, ease: "easeOut" } } },
   gone: (bulk: boolean) =>
-    bulk ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: FOLD_EASE }, opacity: { duration: 0.15, ease: "easeOut" } } },
+    bulk ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: FOLD_EASE }, opacity: { duration: 0.24, ease: [0.4, 0, 1, 1] } } },
 } as const;
 export function Folding({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const mark = (on: boolean) => {
+    const el = box.current;
+    if (!el) return;
+    if (on) el.setAttribute("data-growing", "");
+    else el.removeAttribute("data-growing");
+  };
   return (
     <AnimatePresence initial={false} custom={bulk}>
       {show && (
-        <motion.div key={id} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className={cn("overflow-clip", className)}>
+        <motion.div
+          key={id}
+          custom={bulk}
+          variants={FOLD}
+          initial={bulk ? false : "hidden"}
+          animate="shown"
+          exit="gone"
+          // Marked while it opens or folds, so a sheet round it moves with it frame by frame (SheetPanel).
+          onAnimationStart={() => mark(true)}
+          onAnimationComplete={() => mark(false)}
+          ref={box}
+          className={cn("overflow-clip", className)}
+        >
           {children}
         </motion.div>
       )}
@@ -1572,7 +1593,10 @@ function SheetPanel({
     };
     // The height is set here, in the same frame the content changed, as well as through the motion value (which writes it a
     // frame later): a body a frame behind its content would show a scroll bar for that frame.
-    const follow = (h: number) => {
+    // Rounded up to the next whole pixel (always up, so it never flips between two): a body a fraction shorter than what is in
+    // it could be scrolled by that fraction, and a phone flashed its scroll bar as a row opened.
+    const follow = (exact: number) => {
+      const h = Math.ceil(exact - 0.01);
       bodyH.jump(h);
       if (body.current) body.current.style.height = `${h}px`;
     };
@@ -1588,9 +1612,22 @@ function SheetPanel({
         return;
       }
       if (Math.abs(h - target) < 0.5) return;
+      // How far the content moved since the last frame it was measured: a small step is something inside easing its height.
+      const step = Math.abs(h - target);
       target = h;
-      // Something inside easing its own height says so (data-growing: Reveal, AutoHeight): followed exactly, whatever the step.
-      if (!glide && (Math.abs(h - bodyH.get()) <= 48 || el.querySelector("[data-growing]"))) {
+      // Something inside easing its own height (it says so with data-growing: Folding, Reveal, AutoHeight, a row's question
+      // opening) is followed exactly, in the frame it moves, whatever the step: the sheet's edge and what opens are one
+      // movement, opening and closing alike, never the content first and the sheet catching up after it (that left an empty
+      // band in the card as a question folded away, and a flash of scroll bar as one opened). A glide still under way gives
+      // way to it. Any other small step is followed exactly too, unless a glide is under way, which turns towards it instead.
+      const growing = !!el.querySelector("[data-growing]");
+      if (growing || (!glide && step <= 48)) {
+        if (glide) {
+          run++;
+          glide.stop();
+          glide = null;
+          clip(false);
+        }
         follow(h);
         return;
       }
@@ -1906,7 +1943,7 @@ function SheetPanel({
               ref={body}
               // The room for a scroll bar is kept whether or not one shows (a computer's takes width), so the content never
               // narrows and widens as the sheet grows past its height and back: that shook it side to side.
-              className="scroll-edge min-h-0 shrink overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]"
+              className="scroll-edge min-h-0 shrink overflow-y-auto overscroll-contain [overflow-anchor:none] md:[scrollbar-gutter:stable_both-edges]"
               style={sized ? { height: bodyH } : undefined}
             >
               <div ref={inner} data-sheet-body className={bodyClassName}>

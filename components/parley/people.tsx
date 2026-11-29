@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Form
 import { useRouter } from "next/navigation";
 import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
-import { Clock, Ellipsis, Heart, Hand, Languages, MapPin, Plus, Settings2, UserRoundPlus, Users } from "lucide-react";
+import { Clock, Ellipsis, Heart, Hand, Languages, MapPin, Settings2, UserRoundPlus, Users } from "lucide-react";
 import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
 import { MEET_REQUESTS_KEY, askTab, meetKey, peekTab } from "./tab-data";
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
@@ -425,21 +425,18 @@ function PeopleView() {
     </AnimatePresence>
   );
 
-  // The title row's buttons, where every tab has them: … (Meet settings) and, at the far end, + for a new chat.
+  // The title row's one button, at its end: … (Meet settings). Connect has nothing to make, so no +.
   const titleButtons = (
-    <>
-      <IconButton
-        label={t("common.more")}
-        icon={Ellipsis}
-        tone="bar"
-        aria-haspopup="menu"
-        onClick={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          setPageMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
-        }}
-      />
-      <IconButton label={t("chats.newChat")} icon={Plus} tone="bar" onClick={() => router.push("/new/chat")} />
-    </>
+    <IconButton
+      label={t("common.more")}
+      icon={Ellipsis}
+      tone="bar"
+      aria-haspopup="menu"
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        setPageMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+      }}
+    />
   );
 
   return (

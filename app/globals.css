@@ -4,6 +4,16 @@
    with the ink accent turned to ivory. Settings → Appearance picks Light, Dark or Automatic (lib/theme.ts), which puts the
    `dark` class on <html>; the dark: variants and the :root.dark tokens below follow it. */
 @custom-variant dark (&:is(.dark *));
+/* A pointer resting over something lights it only with a mouse or a trackpad. A phone's browser keeps the last place a
+   finger touched as "hovered", so a row a finger had just left (or one that slid under where it lifted, as a card folded)
+   stayed lit, and lit up again as things moved under it. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 
 /* `split` is the list beside the open chat, and `max-split` is below it. Both follow SPLIT_QUERY (lib/viewport.ts), which the
    script reads too: 900px and wider, or a tall window of an iPad or an unfolded iPhone (744px and up, 600px tall and up). */
@@ -1012,7 +1022,7 @@ html[data-contrast="high"].dark {
   transition: border-color var(--notch-dur) var(--notch-ease);
 }
 .notched[data-size="lg"] > fieldset { border-radius: 18px; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .notched:hover:not(:focus-within) > fieldset { border-color: color-mix(in oklab, var(--foreground) 36%, transparent); }
 }
 .notched > fieldset > legend {
@@ -1124,7 +1134,7 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
   background-color: color-mix(in oklab, var(--danger) 11%, var(--card));
   color: var(--danger);
   font-weight: 600;
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled) { background-color: color-mix(in oklab, var(--danger) 16%, var(--card)); }
   }
   &:active:not(:disabled) { background-color: color-mix(in oklab, var(--danger) 20%, var(--card)); }
@@ -1166,7 +1176,7 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
    takes a wash of its own text colour instead: lighter on dark metal, deeper on light metal. Only where a pointer can hover, so
    a tap on a phone doesn't leave a button lit. */
 @utility metal-hover {
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled) {
       background-image:
         linear-gradient(color-mix(in oklab, var(--metal-text) 12%, transparent), color-mix(in oklab, var(--metal-text) 12%, transparent)),
@@ -2872,7 +2882,7 @@ html[data-boot-again] [data-boot] > * {
 @utility bar-button {
   background-color: color-mix(in oklab, var(--foreground) 6.5%, transparent);
   color: var(--foreground);
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     }
