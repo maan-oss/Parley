@@ -108,6 +108,27 @@ export const MAX_REASON_CHARS = 300;
 
 // How long a dropped connection is given to come back before the call ends, and how often it is tried again meanwhile.
 const RECONNECT_GIVE_UP_MS = 30_000;
+// The relay's credentials last some hours (app/actions.ts, iceServers): a page open longer asks for fresh ones before a call,
+// or a call that needs the relay (most phones on a mobile network) would find its credentials refused.
+const ICE_FRESH_MS = 20 * 60_000;
+
+// Until the connection has found its addresses, or `ms` has gone by: what it found by then goes inside the offer itself, so
+// the other side can reach this one as soon as the offer is in, rather than after a candidate at a time has followed it.
+function gathered(pc: RTCPeerConnection, ms: number): Promise<void> {
+  if (pc.iceGatheringState === "complete") return Promise.resolve();
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      pc.removeEventListener("icegatheringstatechange", check);
+      resolve();
+    };
+    const check = () => {
+      if (pc.iceGatheringState === "complete") done();
+    };
+    const timer = setTimeout(done, ms);
+    pc.addEventListener("icegatheringstatechange", check);
+  });
+}
 const RECONNECT_RETRY_MS = 8000;
 // How often the connection's quality is read.
 const QUALITY_EVERY_MS = 3000;
@@ -146,6 +167,12 @@ export class CallController {
   private pendingIce: RTCIceCandidateInit[] = [];
   private remoteDescriptionSet = false;
   private ice: RTCIceServer[] | null = null;
+  private iceAt = 0;
+  private iceAsking: Promise<RTCIceServer[]> | null = null;
+  // While the offer is being made ahead: the addresses found go inside it rather than one by one (see warmOffer).
+  private holdIce = false;
+  // The caller's connection, made and its offer written while the other phone rings, so an answer is met at once.
+  private warm: Promise<RTCPeerConnection> | null = null;
   private api: CallApi;
   private disconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
@@ -199,12 +226,47 @@ export class CallController {
     return this.view.phase;
   }
 
+  // The relay's address and credentials, asked for once and again when they are getting old.
+  private freshIce(): Promise<RTCIceServer[]> {
+    if (this.ice && Date.now() - this.iceAt < ICE_FRESH_MS) return Promise.resolve(this.ice);
+    this.iceAsking ??= this.api
+      .iceServers()
+      .then((ice) => {
+        this.ice = ice;
+        this.iceAt = Date.now();
+        return ice;
+      })
+      .finally(() => (this.iceAsking = null));
+    return this.iceAsking;
+  }
+
+  // While it rings for the other person: the connection is made and its offer written, with the addresses it finds put
+  // inside, so when they answer the offer goes at once.
+  private warmOffer(callId: string) {
+    if (this.warm || this.pc) return;
+    this.holdIce = true;
+    const warm = (async () => {
+      const pc = await this.createPeer(callId, true);
+      await this.sendOn(pc);
+      const offer = tuned(await pc.createOffer());
+      await pc.setLocalDescription(offer);
+      await this.capBitrate();
+      return pc;
+    })();
+    this.warm = warm;
+    warm.catch(() => {
+      if (this.warm === warm) this.warm = null;
+    });
+  }
+
   // ----- Starting, answering, ending -----
 
   async start(other: User, media: CallMedia): Promise<void> {
     if (this.view.phase !== "idle" && this.view.phase !== "ended") return;
     this.reset();
     this.set({ phase: "outgoing", other, media, direction: "out", endReason: null, error: null, remoteMuted: false, reactions: [] });
+    // The relay's credentials come while the microphone opens.
+    void this.freshIce().catch(() => {});
     const { stream: local, problem } = await captureForCall(media, true);
     // Ended while the devices were being opened (a hang-up can't reach the call before it is placed): they are let go.
     if (this.nowPhase() !== "outgoing") {
@@ -230,6 +292,7 @@ export class CallController {
     if (res.status === "unavailable") return this.finish("unavailable");
     if (res.status === "busy") return this.finish("busy");
     this.set({ callId: res.callId ?? null, calleeBusy: res.status === "waiting", screening: res.status === "screen" ? "screen" : null });
+    if (res.callId && res.status !== "screen") this.warmOffer(res.callId);
   }
 
   // A screened call (the person being called filters unknown callers): says why this person is calling. The words are
@@ -248,7 +311,10 @@ export class CallController {
     const res = await this.api.screenReason(callId, sealed.cipher);
     if (!res.ok) return res;
     // `reason` holds the words sent, for the caller's screen.
-    if (this.view.callId === callId) this.set({ screening: "sent", reason: words });
+    if (this.view.callId === callId) {
+      this.set({ screening: "sent", reason: words });
+      this.warmOffer(callId);
+    }
     return { ok: true };
   }
 
@@ -260,15 +326,30 @@ export class CallController {
     // Answered: the ring stops and the call screen says it's connecting at once, while the camera and microphone open
     // (a second or more on a phone), rather than leaving the ring up as though the tap hadn't landed.
     this.set({ phase: "connecting" });
-    const still = () => this.nowPhase() === "connecting" && this.view.callId === callId;
-    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media, true);
-    // The caller gave up while the devices were being opened: they are let go.
+    // Still this call: connecting, or already connected (the connection can come up before the microphone is open).
+    const still = () => (this.nowPhase() === "connecting" || this.nowPhase() === "active") && this.view.callId === callId;
+    // The microphone (and camera) open while the connection is made and the answer goes back: the caller's offer can come and
+    // the connection come up in the meantime, and the sound joins it the moment the microphone is open.
+    const capture = captureForCall(options.camera === false ? "voice" : media, true);
+    const letGo = () => void capture.then(({ stream }) => stream?.getTracks().forEach((t) => t.stop()));
+    let pc: RTCPeerConnection;
+    try {
+      pc = await this.createPeer(callId, false);
+    } catch {
+      letGo();
+      return this.failCall(callId);
+    }
+    // The caller gave up while the connection was being prepared: nothing more is sent.
+    if (!still()) return letGo();
+    this.offerer = false;
+    const answered = this.api.answerCall(callId, true, TAB);
+    const { stream: local, problem } = await capture;
     if (!still()) {
       local?.getTracks().forEach((t) => t.stop());
       return;
     }
     if (!local) {
-      await this.api.answerCall(callId, false);
+      await this.api.hangUp(callId).catch(() => {});
       return this.finish("permission", problem ?? undefined);
     }
     const sent = await this.withEffects(local);
@@ -280,16 +361,11 @@ export class CallController {
     // A mute pressed while the devices were opening holds.
     sent.getAudioTracks().forEach((t) => (t.enabled = !this.view.muted && !this.view.held));
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
-    try {
-      await this.createPeer(callId, false);
-    } catch {
-      return this.failCall(callId);
-    }
-    // The call ended while the connection was being prepared (the other person hung up): nothing more is sent.
-    if (this.nowPhase() !== "connecting") return;
-    this.offerer = false;
-    const res = await this.api.answerCall(callId, true, TAB);
-    if (!res.ok) this.finish("failed", res);
+    // The offer may have been answered already, with nothing to send yet: the microphone and camera go on it now.
+    if (this.pc === pc && pc.getTransceivers().length > 0) await this.sendOn(pc).catch(() => {});
+    if (this.view.cameraOn && pc.connectionState === "connected") this.announceVideo();
+    const res = await answered;
+    if (!res.ok && this.view.callId === callId && this.nowPhase() !== "ended") this.finish("failed", res);
   }
 
   // Moves the call this person is in on another tab or device to this one. That one leaves the call quietly; the other person
@@ -726,6 +802,8 @@ export class CallController {
         }
         this.reset();
         this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null, remoteMuted: false, reactions: [], reason: null });
+        // The relay's credentials come while it rings, so answering doesn't wait on them.
+        void this.freshIce().catch(() => {});
         // A screened call: why they're calling, opened on this device.
         if (typeof event.reason === "string") {
           const callId = event.callId;
@@ -742,17 +820,26 @@ export class CallController {
         if (event.callId !== this.view.callId || this.view.phase !== "outgoing") return;
         this.offerer = true;
         this.set({ phase: "connecting" });
-        void this.createPeer(event.callId, true)
-          .then(async () => {
-            const pc = this.pc;
-            if (!pc) return;
+        const callId = event.callId;
+        const warm = this.warm;
+        void (async () => {
+          // The offer made while it rang, with the addresses found since inside it; or, without one, made now.
+          let pc = warm ? await warm.catch(() => null) : null;
+          if (this.view.callId !== callId || this.nowPhase() !== "connecting") return;
+          if (!pc || this.pc !== pc || pc.signalingState === "closed") {
+            this.holdIce = true;
+            pc = await this.createPeer(callId, true);
             await this.sendOn(pc);
             const offer = tuned(await pc.createOffer());
             await pc.setLocalDescription(offer);
             await this.capBitrate();
-            this.send(event.callId, { kind: "offer", sdp: offer.sdp ?? "" });
-          })
-          .catch(() => this.failCall(event.callId));
+          }
+          await gathered(pc, 250);
+          if (this.view.callId !== callId || this.pc !== pc) return;
+          this.warm = null;
+          this.holdIce = false;
+          this.send(callId, { kind: "offer", sdp: pc.localDescription?.sdp ?? "" });
+        })().catch(() => this.failCall(callId));
         return;
       }
       case "declined":
@@ -890,8 +977,8 @@ export class CallController {
   // side takes the ones the offer brings in (see sendOn). Adding its own would leave the offer's video with no
   // sender, so the answer would not send video back.
   private async createPeer(callId: string, offering: boolean) {
-    this.ice ??= await this.api.iceServers();
-    const pc = new RTCPeerConnection({ iceServers: this.ice, iceTransportPolicy: this.relayOnly && hasRelay(this.ice) ? "relay" : "all" });
+    const ice = await this.freshIce();
+    const pc = new RTCPeerConnection({ iceServers: ice, iceTransportPolicy: this.relayOnly && hasRelay(ice) ? "relay" : "all", iceCandidatePoolSize: 1 });
     this.pc = pc;
     this.remoteDescriptionSet = false;
     this.pendingIce = [];
@@ -906,7 +993,8 @@ export class CallController {
       this.set({ remoteStream: new MediaStream([...this.remoteTracks.values()]) });
     };
     pc.onicecandidate = (event) => {
-      if (event.candidate) this.send(callId, { kind: "ice", candidate: event.candidate.toJSON() });
+      // Held while the offer is made ahead: what is found goes inside it (see warmOffer).
+      if (event.candidate && !(this.holdIce && this.pc === pc)) this.send(callId, { kind: "ice", candidate: event.candidate.toJSON() });
     };
     pc.onconnectionstatechange = () => {
       const state = pc.connectionState;
@@ -1118,5 +1206,7 @@ export class CallController {
     this.remoteTracks.clear();
     this.remoteDescriptionSet = false;
     this.pendingIce = [];
+    this.holdIce = false;
+    this.warm = null;
   }
 }

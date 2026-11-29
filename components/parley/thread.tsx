@@ -7,6 +7,8 @@ import { AnimatePresence } from "motion/react";
 import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
+import { glintMessage } from "./glint";
+import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
@@ -970,7 +972,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   };
   const copyPicked = () => {
     const text = pickedMsgs.filter((m) => m.kind === "text").map((m) => m.body).join("\n");
-    void copyToClipboard(text).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed")));
+    void copyToClipboard(text).then((ok) => {
+      toast(t(ok ? "common.copied" : "common.copyFailed"));
+      if (ok) for (const m of pickedMsgs) if (m.kind === "text") glintMessage(m.id, 120);
+    });
     endPick();
   };
 
@@ -987,7 +992,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       if (out.progress !== null || out.waiting) items.push({ key: "pause", label: t("thread.send.pause"), icon: Pause, onSelect: () => cancelSend(m.id) });
       else if (out.paused) items.push({ key: "resume", label: t("thread.send.resume"), icon: Play, onSelect: () => retrySend(m.id) });
       else if (retryable(out.error)) items.push({ key: "retry", label: t("thread.send.retry"), icon: RotateCw, onSelect: () => retrySend(m.id) });
-      if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
+      if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => (toast(t(ok ? "common.copied" : "common.copyFailed")), ok && glintMessage(m.id))) });
       items.push({ key: "delete", label: t("common.delete"), icon: Trash2, danger: true, divider: items.length > 0, onSelect: () => discardSend(m.id) });
       return items;
     }
@@ -1024,7 +1029,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           setMoreFor(m.id);
         },
       });
-    if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => toast(t(ok ? "common.copied" : "common.copyFailed"))) });
+    if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => (toast(t(ok ? "common.copied" : "common.copyFailed")), ok && glintMessage(m.id))) });
     // Someone else's words can be shown in the reader's language. Showing or hiding it is the menu's own toggle.
     if (m.kind === "text" && !mine && m.body && translates) {
       const target = translationTarget(state);
@@ -2772,14 +2777,3 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
   );
 }
 
-// A poster in the person's colour, deep enough for white words on it: their hue from light to a richer neighbour, with a soft
-// light in the top corner and a fine grain, as their banner has (banner-tone.ts).
-function posterTone(hue: number): string {
-  const h = (x: number) => (x + 360) % 360;
-  return [
-    "radial-gradient(120% 80% at 20% 0%, rgb(255 255 255 / 0.28), transparent 60%)",
-    // A step round the wheel from their picture's own colour and quieter than it, so the picture stands out on it, as a
-    // contact's photo does on its poster.
-    `linear-gradient(165deg, hsl(${h(hue + 24)} var(--poster-sat) var(--poster-hi)), hsl(${h(hue + 48)} calc(var(--poster-sat) + 6%) var(--poster-lo)))`,
-  ].join(", ");
-}

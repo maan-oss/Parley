@@ -22,6 +22,7 @@ var v=window.visualViewport;if(!v)return;
 var d=document.documentElement,r=0,soon=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
 try{mem=+localStorage.getItem("parley.kb")||0;memR=+localStorage.getItem("parley.kbr")||0}catch(e){}
 var ua=navigator.userAgent,ios=/iP(hone|od|ad)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(ios){var vm=document.querySelector('meta[name="viewport"]');if(vm&&!/maximum-scale/.test(vm.content))vm.content+=", maximum-scale=1"}
 var vk=null;
 if(!ios&&!/; wv\\)/.test(ua)&&navigator.virtualKeyboard&&matchMedia("(pointer: coarse)").matches){try{navigator.virtualKeyboard.overlaysContent=true;vk=navigator.virtualKeyboard;d.setAttribute("data-kb-overlay","")}catch(e){vk=null}}
 function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}

@@ -35,6 +35,35 @@ export function springCss(visualDuration: number, bounce = 0): { easing: string;
   return out;
 }
 
+// The same spring, started already moving: `velocity` is how fast the thing was going when the finger let go, as a share of
+// the whole way per second (pixels a second over the pixels to go). This is how an iPhone hands a gesture over to its
+// animation: the spring picks up at the finger's own speed, so a flick carries on and settles rather than stopping dead and
+// setting off again. The curve may run past 1 on the way (overshoot) and come back.
+export function springFrom(visualDuration: number, bounce: number, velocity: number): { easing: string; duration: number } {
+  if (!Number.isFinite(velocity) || Math.abs(velocity) < 0.05) return springCss(visualDuration, bounce);
+  const root = (2 * Math.PI) / (visualDuration * 1.2);
+  const stiffness = root * root;
+  const damping = 2 * Math.min(1, Math.max(0.05, 1 - bounce)) * Math.sqrt(stiffness);
+  const dt = 1 / 600;
+  const points = [0];
+  let x = 0;
+  let v = Math.max(-40, Math.min(40, velocity));
+  let t = 0;
+  let next = 1 / 60;
+  while (t < 3) {
+    v += (-stiffness * (x - 1) - damping * v) * dt;
+    x += v * dt;
+    t += dt;
+    if (t >= next) {
+      points.push(x);
+      next += 1 / 60;
+      if (Math.abs(1 - x) < 0.002 && Math.abs(v) < 0.05) break;
+    }
+  }
+  points[points.length - 1] = 1;
+  return { easing: `linear(${points.map((p) => Number(p.toFixed(4))).join(", ")})`, duration: Math.round(t * 1000) };
+}
+
 // Whether movement is turned down, by the system or in Parley's own settings.
 export function motionReduced(): boolean {
   if (typeof window === "undefined") return false;

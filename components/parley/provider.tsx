@@ -15,7 +15,8 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, admitAllWaiting, answerCall, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, hangUp, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, placeCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, signal, startGroupCall, activeAccount } from "@/app/actions";
+import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
+import { fastAnswerCall, fastHangUp, fastPlaceCall, fastSignal } from "./call-route";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -399,7 +400,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "unremind",
 ]);
 
-const CALLABLE_API = { placeCall, answerCall, moveCallHere, hangUp, signal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
+const CALLABLE_API = { placeCall: fastPlaceCall, answerCall: fastAnswerCall, moveCallHere, hangUp: fastHangUp, signal: fastSignal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
 // Settings the controllers are given before any call: kept for them without loading their code (call-lazy.ts).
 const QUIET_CALL = ["setRelayOnly", "setLessData", "applyEffects", "setAdmins"] as const;
 const GROUP_API = {

@@ -1436,12 +1436,12 @@ body {
   0% {
     opacity: 0;
     transform: translateY(-46px) scale(0.16, 0.08);
-    filter: blur(18px) brightness(1.6);
+    filter: blur(18px) brightness(1.3) saturate(0.85);
     border-radius: 60px;
   }
   45% {
     opacity: 1;
-    filter: blur(6px) brightness(1.15);
+    filter: blur(6px) brightness(1.08) saturate(0.95);
   }
   72% {
     transform: translateY(0) scale(1.015);
@@ -2937,5 +2937,318 @@ html[data-boot-again] [data-boot] > * {
 @media (prefers-reduced-motion: reduce) {
   #parley-updating[data-state] > * {
     animation: none;
+  }
+}
+
+/* "Copied": the notice's ink disc lands with the small give a confirmation has on an iPhone, and its tick is drawn in after
+   it, as a pen would (ui.tsx, ToastPill). */
+.toast-done {
+  animation: toast-done-in 420ms linear(0, 0.18 7%, 0.58 17%, 0.92 28%, 1.06 38%, 1.08 45%, 1.04 58%, 1 72%, 0.995 86%, 1) both;
+}
+.toast-done path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: toast-done-tick 300ms cubic-bezier(0.3, 0, 0.2, 1) 140ms forwards;
+}
+@keyframes toast-done-in {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes toast-done-tick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* A message just copied: a band of light crosses its bubble once, as across polished metal, so it is plain which words went
+   to the clipboard (glint.ts). */
+.copy-glint {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.copy-glint::before {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 70%;
+  background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0) 18%, rgb(255 255 255 / 0.55) 50%, rgb(255 255 255 / 0) 82%, transparent 100%);
+  mix-blend-mode: soft-light;
+  filter: blur(2px);
+  transform: translateX(-110%) skewX(-12deg);
+  animation: copy-glint-run 720ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+}
+.dark .copy-glint::before {
+  mix-blend-mode: overlay;
+}
+@keyframes copy-glint-run {
+  to {
+    transform: translateX(260%) skewX(-12deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-done,
+  .toast-done path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .copy-glint {
+    display: none;
+  }
+}
+
+/* A call going out (call-screen.tsx, CallHalo). Being put through: a light runs round the picture, a thin bright arc that
+   fades along its tail. Ringing: the ringback's double purr every three seconds (tones.ts), felt as a small push of the
+   picture and seen as two rings going out, the aura brightening with each. */
+.call-orbit {
+  background: conic-gradient(from 0deg, transparent 0turn, transparent 0.55turn, hsl(var(--halo) / 0.05) 0.6turn, hsl(var(--halo) / 0.95) 0.995turn, transparent 1turn);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+  animation: call-orbit 1.25s linear infinite;
+  filter: drop-shadow(0 0 6px hsl(var(--halo) / 0.6));
+}
+@keyframes call-orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.call-purr {
+  opacity: 0;
+  animation: call-purr 3s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+@keyframes call-purr {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  55% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.call-purr-face {
+  animation: call-purr-face 3s infinite;
+}
+@keyframes call-purr-face {
+  0%,
+  13%,
+  33%,
+  100% {
+    transform: scale(1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  4%,
+  24% {
+    transform: scale(1.04);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  20% {
+    transform: scale(1);
+  }
+}
+.call-aura-purr {
+  animation: call-aura-purr 3s infinite;
+}
+@keyframes call-aura-purr {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  6%,
+  26% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+  18% {
+    transform: scale(0.98);
+    opacity: 0.8;
+  }
+  55% {
+    transform: scale(0.94);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .call-orbit,
+  .call-purr,
+  .call-purr-face,
+  .call-aura-purr {
+    animation: none;
+  }
+  .call-purr {
+    opacity: 0;
+  }
+}
+
+/* Bump to share, as NameDrop shows two phones touching (bump.tsx, Match). */
+/* This phone's own picture sinks back out of focus as the light comes. */
+.bump-behind {
+  animation: bump-behind 700ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes bump-behind {
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(14px);
+  }
+}
+/* The edge of the screen lights in colour, from the top where the phones met, down both sides, and fades. */
+.bump-edge {
+  background: conic-gradient(from 180deg at 50% 0%, #ff7a59, #ffcf5a, #7be0a8, #5ab8ff, #b18cff, #ff6fae, #ff7a59);
+  -webkit-mask:
+    linear-gradient(to right, #000, transparent 16px, transparent calc(100% - 16px), #000),
+    linear-gradient(to bottom, #000, transparent 18px, transparent calc(100% - 18px), #000);
+  mask:
+    linear-gradient(to right, #000, transparent 16px, transparent calc(100% - 16px), #000),
+    linear-gradient(to bottom, #000, transparent 18px, transparent calc(100% - 18px), #000);
+  opacity: 0;
+  animation: bump-edge 1500ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes bump-edge {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  12% {
+    opacity: 0.75;
+  }
+  48% {
+    opacity: 0.6;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* The light where they met. */
+.bump-bloom {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.4) 42%, transparent 70%);
+  opacity: 0;
+  animation: bump-bloom 1000ms ease-out both;
+}
+.dark .bump-bloom {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.14) 42%, transparent 70%);
+}
+@keyframes bump-bloom {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+/* The wave: a band that softens and lifts what is under it, running down the whole screen. */
+.bump-wave {
+  -webkit-backdrop-filter: blur(6px) brightness(1.14) saturate(1.35);
+  backdrop-filter: blur(6px) brightness(1.14) saturate(1.35);
+  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.2) 50%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
+  opacity: 0;
+  animation: bump-wave 900ms 80ms cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+@keyframes bump-wave {
+  0% {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 100cqh;
+  }
+}
+/* The card grows down out of the light at the top, soft and bright, coming sharp as it lands. */
+.bump-card {
+  transform-origin: 50% 0%;
+  box-shadow: 0 34px 70px -34px rgb(0 0 0 / 0.6);
+  animation: bump-card 900ms 150ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+@keyframes bump-card {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.3, 0.05);
+    filter: blur(20px) brightness(1.35) saturate(0.85);
+    border-radius: 80px;
+  }
+  40% {
+    opacity: 1;
+    filter: blur(8px) brightness(1.1) saturate(0.95);
+  }
+  70% {
+    transform: translateY(0) scale(1.012);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.bump-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.55),
+    inset 0 0 34px 8px rgb(255 255 255 / 0.4);
+  opacity: 0;
+  animation: hello-rim 1500ms 280ms ease-out both;
+}
+.bump-card-stage::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  border-radius: 52px;
+  background: conic-gradient(from 200deg, #ff7a59, #ffcf5a, #7be0a8, #5ab8ff, #b18cff, #ff6fae, #ff7a59);
+  filter: blur(26px);
+  opacity: 0;
+  animation: hello-aura 1800ms 240ms ease-out both;
+}
+.bump-in {
+  animation: hello-in 560ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+.bump-still :is(.bump-behind, .bump-edge, .bump-bloom, .bump-wave, .bump-card, .bump-card::after, .bump-in),
+.bump-still.bump-card-stage::before,
+.bump-still .bump-card-stage::before {
+  animation: none !important;
+}
+.bump-still :is(.bump-edge, .bump-bloom, .bump-wave),
+.bump-still .bump-behind {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.bump-behind, .bump-edge, .bump-bloom, .bump-wave, .bump-card, .bump-card::after, .bump-in),
+  .bump-card-stage::before {
+    animation: none !important;
+  }
+  :is(.bump-edge, .bump-bloom, .bump-wave, .bump-behind) {
+    display: none;
   }
 }

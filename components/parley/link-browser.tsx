@@ -21,7 +21,8 @@ import { addressSignals, verdictOf, type LinkLevel, type Signal } from "@/lib/li
 import type { LinkView, ReaderNode } from "@/lib/link-view-types";
 import { followLink, inPhoneBrowser, openInBrowserSheet } from "@/lib/native/browser";
 import { useI18n } from "./i18n";
-import { EASE_CSS, popSpring, spring } from "./motion";
+import { popSpring, spring } from "./motion";
+import { springCss } from "./spring-css";
 import { PanelGlyph } from "./panel-glyph";
 import { copyText } from "./call-link-store";
 import { useApp } from "./provider";
@@ -751,6 +752,8 @@ function StatusIcon({ level, https }: { level: LinkLevel | "checking"; https: bo
 // screen on a phone, and "panel": a panel over any screen on a computer (both held by LinkBrowserHost).
 export type BrowserMode = "split" | "cover" | "full" | "panel";
 
+const SLIDE = springCss(0.42, 0);
+
 export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: string; closing: boolean; mode: BrowserMode; onClose: () => void; onGone: () => void }) {
   const { t, dir, lang } = useI18n();
   const { toast } = useApp();
@@ -796,23 +799,46 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
     scroller.current?.scrollTo({ top: 0 });
   }, [shown?.url]);
 
-  // The browser slides in from its side when it comes in, and back to it when it goes, on the same curve as the chat beside it.
+  // The browser slides in from its side when it comes in and back to it when it goes, on one spring with no give, as a page
+  // pushed onto an iPhone's screen does, the screen under it dimming a little as it covers it. Each move starts from where
+  // the pane is on screen, so a close in the middle of the slide in turns it round rather than jumping. It reports itself
+  // gone when the slide away has finished.
+  const shade = useRef<HTMLDivElement>(null);
+  const slide = useRef<Animation[]>([]);
+  const goneNow = useEffectEvent(() => onGone());
   useLayoutEffect(() => {
     const node = pane.current;
     if (!node) return;
     const away = `translateX(${rtl ? "-100%" : "100%"})`;
-    if (!entered.current) {
-      entered.current = true;
-      node.style.transform = away;
-      node.getBoundingClientRect();
+    const first = !entered.current;
+    entered.current = true;
+    const from = first ? away : getComputedStyle(node).transform;
+    const dim = shade.current;
+    const dimFrom = first ? "0" : dim ? getComputedStyle(dim).opacity : "0";
+    for (const a of slide.current) a.cancel();
+    slide.current = [];
+    if (reduce) {
+      node.style.transform = closing ? away : "";
+      if (dim) dim.style.opacity = closing ? "0" : "1";
+      if (closing) goneNow();
+      return;
     }
-    node.style.transform = closing ? away : "translateX(0%)";
-  }, [closing, rtl]);
+    const curve = SLIDE;
+    const run = node.animate([{ transform: from === "none" ? "translateX(0%)" : from }, { transform: closing ? away : "translateX(0%)" }], { duration: curve.duration, easing: curve.easing, fill: "forwards" });
+    slide.current.push(run);
+    if (dim) slide.current.push(dim.animate([{ opacity: dimFrom }, { opacity: closing ? "0" : "1" }], { duration: curve.duration * 0.8, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" }));
+    if (closing) run.onfinish = () => goneNow();
+  }, [closing, rtl, reduce]);
+  // A browser replaced by a new one mid-slide (a link opened as it went) stops its slide, so it can't report the new one gone.
+  useEffect(() => () => {
+    for (const a of slide.current) a.cancel();
+  }, []);
+  // Should the slide away be cut short (the tab hidden, the animation dropped), the browser still goes.
   useEffect(() => {
     if (!closing) return;
-    const id = window.setTimeout(onGone, reduce ? 0 : 480);
+    const id = window.setTimeout(() => goneNow(), reduce ? 0 : SLIDE.duration + 250);
     return () => window.clearTimeout(id);
-  }, [closing, onGone, reduce]);
+  }, [closing, reduce]);
   // Focus moves into the browser as it opens, so the keyboard and a screen reader are where the page is.
   useEffect(() => {
     pane.current?.focus({ preventScroll: true });
@@ -923,11 +949,16 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
 
   return (
     <>
-      {mode === "panel" && (
+      {mode !== "split" && (
         <div
+          ref={shade}
           aria-hidden
-          onClick={onClose}
-          className={cn("fixed inset-0 z-[69] bg-black/20 transition-opacity duration-300 dark:bg-black/40", closing ? "opacity-0" : "opacity-100")}
+          onClick={mode === "panel" ? onClose : undefined}
+          style={{ opacity: 0 }}
+          className={cn(
+            "inset-0",
+            mode === "panel" ? "fixed z-[69] bg-black/20 dark:bg-black/40" : cn("pointer-events-none z-[39] bg-black/[0.16] dark:bg-black/40", mode === "cover" ? "absolute" : "fixed z-[69]"),
+          )}
         />
       )}
       <div
@@ -937,10 +968,6 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
         aria-label={t("thread.browser.check")}
         data-link-browser-pane
         data-level={level}
-        style={{ transition: reduce ? "none" : `transform 400ms ${EASE_CSS}` }}
-        onTransitionEnd={(e) => {
-          if (closing && e.target === e.currentTarget) onGone();
-        }}
         className={cn("flex min-h-0 flex-col bg-surface outline-none", frame)}
       >
         <div className="relative flex items-center gap-1 border-b border-foreground/[0.07] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-3 md:pt-2.5">

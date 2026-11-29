@@ -26,7 +26,7 @@ import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, 
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
-import { springCss } from "./spring-css";
+import { springCss, springFrom } from "./spring-css";
 import { setListHidden, useListWidth } from "./list-layout";
 import type { Chat, Id, State } from "@/lib/types";
 import type { WaitingMessage } from "./waiting-sheet";
@@ -727,9 +727,14 @@ const LENS = springCss(0.32, 0);
 // bar itself, magnifying the tab under it, and it stretches as it is pulled along. Let go, it shrinks back into the bar on a
 // spring with a little bounce and is the plain pill behind the open tab again.
 const LENS_SWELL = springCss(0.3, 0);
-// Let go, everything about it lands on this one spring together: the shrink, the stretch easing off, the slide to its tab
-// and what is seen through it, so it reads as one drop settling into place rather than parts arriving one after another.
-const LENS_SETTLE = springCss(0.42, 0);
+// Let go, everything about it lands on this one spring together, as an iPhone settles a thing let go: the shrink, the stretch
+// easing off, the glass clearing back to the pill, the slide to its tab and what is seen through it, all from the same moment
+// on the same curve, so it reads as one drop settling into place rather than parts arriving one after another. No overshoot,
+// so it never runs past an end tab, and a slide let go mid-swipe carries on at the finger's speed into it (springFrom)
+// instead of stopping dead and setting off again.
+const SETTLE_DUR = 0.42;
+const SETTLE_BOUNCE = 0;
+const LENS_SETTLE = springCss(SETTLE_DUR, SETTLE_BOUNCE);
 const SWOLLEN = "1.2 1.36";
 // What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
 // this much.
@@ -1013,7 +1018,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const t = getComputedStyle(el).transform;
     return t && t !== "none" ? new DOMMatrixReadOnly(t).m41 : 0;
   };
-  const glideLens = (to: number, spring: { duration: number; easing: string } = LENS) => {
+  const glideLens = (to: number, spring: { duration: number; easing: string } = LENS, velocity = 0) => {
     // Already on its way there (a second tap on the same tab while it glides): it carries on as it is, rather than starting
     // the glide over from where it has got to, which made it crawl the rest of the way.
     if (Math.abs(lens.get() - to) < 0.5 && lensRun.current?.some((a) => a.playState === "running")) return;
@@ -1022,7 +1027,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     stopLens();
     lens.set(to);
     if (!el || Math.abs(from - to) < 0.5) return;
-    const timing = { duration: spring.duration, easing: spring.easing };
+    // Let go while moving: the settle starts at the finger's speed (pixels a second, as a share of the way left to go).
+    // Held under the spring's own rate, so even a hard flick lands without running past its tab (a spring with no bounce
+    // overshoots only when it starts faster than that).
+    const run = velocity ? springFrom(SETTLE_DUR, SETTLE_BOUNCE, Math.min(velocity / (to - from), (2 * Math.PI) / (SETTLE_DUR * 1.2) - 0.5)) : spring;
+    const timing = { duration: run.duration, easing: run.easing };
     const along = [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }];
     lensRun.current = [el.animate(along, timing)];
     if (inkEl.current) lensRun.current.push(inkEl.current.animate(along, timing));
@@ -1065,8 +1074,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const glass = glassEl.current;
     if (glass) {
       const from = getComputedStyle(glass).opacity;
-      // Going, the glass clears over the second half of the drop, so the pill under it is what lands.
-      swellRun.current.push(glass.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { duration: 280, delay: 140, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }));
+      // Going, the glass clears as the drop shrinks, from the same moment and on the same curve, gone by the time it is the
+      // pill's size, so the pill under it is what lands, with no moment where both or neither show.
+      swellRun.current.push(
+        glass.animate(
+          [{ opacity: from }, { opacity: on ? 1 : 0 }],
+          on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { duration: Math.round(timing.duration * 0.55), easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" },
+        ),
+      );
     }
   };
   // Pulled along, the glass stretches in the way it is going, more the faster it goes and when pulled past either end, and
@@ -1194,10 +1209,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       return;
     }
     dragged.current = true;
-    const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * lens.get()) / cell)));
+    // Where it lands: the tab it is over, or, flicked, the next one the way it was going (as a page flicked on an iPhone goes
+    // on to the next rather than back), and it carries the finger's speed into the landing.
+    const speed = cancelled ? 0 : jelly.current.v * 1000;
+    const projected = lens.get() + (Math.abs(speed) > 450 ? speed * 0.12 : 0);
+    const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * projected) / cell)));
     const to = sign.current * at * cell;
     if (still) lens.set(to);
-    else glideLens(to, LENS_SETTLE);
+    else glideLens(to, LENS_SETTLE, speed);
     if (!cancelled && at !== index) {
       noteBarMove(tabs[at].href);
       router.push(tabs[at].href);

@@ -206,9 +206,15 @@ const metadata: Metadata = {
 // The browser's bar takes the page's colour in the theme the page is drawn in; for Automatic, the one that matches the phone.
 export async function generateViewport(): Promise<Viewport> {
   const theme = await requestTheme();
+  // Safari on an iPhone zooms the whole page in when a field whose words are smaller than 16px is tapped (the message box,
+  // a search), and leaves it zoomed: the screen is then cut off at its sides and everything is too big. A largest scale of 1
+  // stops that zoom; Safari still lets a person pinch to zoom whatever this says. Only there: elsewhere it would stop the pinch.
+  const ua = (await headers()).get("user-agent") ?? "";
+  const iphone = /iP(hone|od|ad)/.test(ua) || (/Macintosh/.test(ua) && /Mobile\//.test(ua));
   return {
     width: "device-width",
     initialScale: 1,
+    ...(iphone ? { maximumScale: 1 } : {}),
     viewportFit: "cover",
     // On Android the keyboard makes the page shorter rather than sliding over it, as an app's does: the chat header stays on
     // screen and the message box sits just above the keys (Chrome's default only shrinks the visible part and slides the

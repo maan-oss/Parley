@@ -40,7 +40,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -1139,19 +1139,18 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
   return (
     <ul ref={list} key={swap} role="list" aria-label={label} className="relative flex flex-col">
       <FlipList box={list} order={shown.map((c) => c.id).join(",")}>
-        <AnimatePresence mode="popLayout" initial={firstShow && swapped === null}>
+        <AnimatePresence initial={firstShow && swapped === null}>
           {shown.map((chat, i) => (
-            <motion.li
+            <ClosingRow
               key={chat.id}
               data-flip={chat.id}
               initial={firstRows && i >= firstRows ? false : { opacity: 0, transform: "translateX(0px) translateY(8px)" }}
-              // The delay only plays when a row first appears; after that the row only moves (FlipList) or leaves.
+              // The delay only plays when a row first appears; after that the row only moves (FlipList) or closes up as it goes.
               animate={{ opacity: 1, transform: "translateX(0px) translateY(0px)", transition: { ...spring, delay: stagger(i, 0.022, 12) }, transitionEnd: { transform: "none" } }}
-              exit={{ opacity: 0, transform: `translateX(${-32 * sign}px) translateY(0px)`, transition: fadeFast }}
               transition={spring}
             >
               <ChatRow {...rowProps(chat)} />
-            </motion.li>
+            </ClosingRow>
           ))}
         </AnimatePresence>
       </FlipList>
@@ -1181,18 +1180,17 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
     <>
       <ul ref={list} role="list" aria-label={t("chats.requests.title")} className="relative flex flex-col">
         <FlipList box={list} order={chats.map((c) => c.id).join(",")}>
-          <AnimatePresence mode="popLayout" initial={firstShow}>
+          <AnimatePresence initial={firstShow}>
             {chats.map((chat, i) => (
-              <motion.li
+              <ClosingRow
                 key={chat.id}
                 data-flip={chat.id}
                 initial={{ opacity: 0, transform: "translateY(8px) scale(1)" }}
                 animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transition: { ...spring, delay: stagger(i, 0.022, 12) } }}
-                exit={{ opacity: 0, transform: "translateY(0px) scale(0.98)", transition: fadeFast }}
                 transition={spring}
               >
                 <RequestRow chat={chat} selected={selectedId === chat.id} desktop={desktop} now={now} onMenu={(x, y) => setMenu({ chat, x, y })} />
-              </motion.li>
+              </ClosingRow>
             ))}
           </AnimatePresence>
         </FlipList>

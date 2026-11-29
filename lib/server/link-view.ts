@@ -585,11 +585,16 @@ function snapshot(html: string, url: URL, run = false): string | null {
   if (!doc.documentElement || !doc.body) return null;
   for (const el of [...doc.querySelectorAll(run ? STRIP_RUN : STRIP_TAGS)]) el.remove();
   for (const el of [...doc.querySelectorAll("*")]) {
+    // A picture, a style sheet or a plain script asked for with CORS comes from a page with no origin here, which a site's
+    // CDN that answers only its own origin refuses: the picture is then missing. Asked for plainly, it loads as it would in a
+    // browser (a check of its contents, which needs CORS, goes with it). A module script always asks with CORS, so it keeps both.
+    const tag = el.tagName.toLowerCase();
+    const plainFetch = tag === "img" || tag === "source" || tag === "video" || tag === "audio" || (tag === "link" && /\bstylesheet\b/i.test(el.getAttribute("rel") ?? "")) || (tag === "script" && (el.getAttribute("type") ?? "").toLowerCase() !== "module");
     for (const attr of [...el.attributes]) {
       const name = attr.name.toLowerCase();
       const value = attr.value.trim().toLowerCase().replace(/[\s\u0000-\u001f]+/g, "");
       if (run) {
-        if (name === "formaction" || name === "ping" || name === "http-equiv") el.removeAttribute(attr.name);
+        if (name === "formaction" || name === "ping" || name === "http-equiv" || (plainFetch && (name === "crossorigin" || name === "integrity"))) el.removeAttribute(attr.name);
         continue;
       }
       if (name.startsWith("on") || name === "integrity" || name === "crossorigin" || name === "nonce" || name === "srcdoc" || name === "formaction" || name === "ping" || name === "http-equiv") el.removeAttribute(attr.name);
@@ -631,9 +636,18 @@ function snapshot(html: string, url: URL, run = false): string | null {
 const ageCache = new Map<string, { at: number; created: number | null }>();
 
 // When the website was registered, from RDAP (the registries' public record). Null when the registry doesn't say.
-async function registered(site: string): Promise<number | null> {
+const ageAsking = new Map<string, Promise<number | null>>();
+function registered(site: string): Promise<number | null> {
   const kept = ageCache.get(site);
-  if (kept && Date.now() - kept.at < 24 * 3_600_000) return kept.created;
+  if (kept && Date.now() - kept.at < 24 * 3_600_000) return Promise.resolve(kept.created);
+  let asking = ageAsking.get(site);
+  if (!asking) {
+    asking = askRegistry(site).finally(() => ageAsking.delete(site));
+    ageAsking.set(site, asking);
+  }
+  return asking;
+}
+async function askRegistry(site: string): Promise<number | null> {
   let created: number | null = null;
   try {
     let url = new URL(`https://rdap.org/domain/${encodeURIComponent(site)}`);
@@ -666,9 +680,32 @@ async function registered(site: string): Promise<number | null> {
   return created;
 }
 
-async function safeBrowsing(urls: string[]): Promise<boolean> {
+// What Safe Browsing said of each address, kept half an hour: a site's pages are looked at again as the person moves through
+// it, and each page asks about the same addresses.
+const listedCache = new Map<string, { at: number; listed: boolean }>();
+const LISTED_MS = 30 * 60_000;
+
+const listedAsking = new Map<string, Promise<boolean>>();
+function safeBrowsing(all: string[]): Promise<boolean> {
+  const id = all.join(" ");
+  let asking = listedAsking.get(id);
+  if (!asking) {
+    asking = askSafeBrowsing(all).finally(() => listedAsking.delete(id));
+    listedAsking.set(id, asking);
+  }
+  return asking;
+}
+async function askSafeBrowsing(all: string[]): Promise<boolean> {
   const key = process.env.PARLEY_SAFE_BROWSING_KEY;
   if (!key) return false;
+  const now = Date.now();
+  const kept = all.map((u) => listedCache.get(u)).filter((k) => k && now - k.at < LISTED_MS);
+  if (kept.some((k) => k!.listed)) return true;
+  const urls = all.filter((u) => {
+    const k = listedCache.get(u);
+    return !k || now - k.at >= LISTED_MS;
+  });
+  if (urls.length === 0) return false;
   try {
     const res = await fetch(`https://safebrowsing.googleapis.com/v4/threatMatches:find?key=${encodeURIComponent(key)}`, {
       method: "POST",
@@ -685,11 +722,31 @@ async function safeBrowsing(urls: string[]): Promise<boolean> {
       }),
     });
     if (!res.ok) return false;
-    const data = (await res.json()) as { matches?: unknown[] };
+    const data = (await res.json()) as { matches?: { threat?: { url?: string } }[] };
+    const hit = new Set((data.matches ?? []).map((m) => m.threat?.url ?? ""));
+    for (const u of urls.slice(0, 10)) listedCache.set(u, { at: Date.now(), listed: hit.has(u) });
+    if (listedCache.size > 5000) listedCache.delete(listedCache.keys().next().value as string);
     return !!data.matches?.length;
   } catch {
     return false;
   }
+}
+
+// What a slow lookup has said by `ms`, or `fallback`. The lookup carries on and keeps its answer for the next page.
+function within<T>(work: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    void work.then(
+      (v) => {
+        clearTimeout(timer);
+        resolve(v);
+      },
+      () => {
+        clearTimeout(timer);
+        resolve(fallback);
+      },
+    );
+  });
 }
 
 // Big, well-known sites a public list or a few reports must never mark as scams.
@@ -817,9 +874,11 @@ async function finish(view: Omit<LinkView, "check"> & { check: LinkCheck }, view
   const site = siteOf(host);
   const signals = view.check.signals.filter((s) => s.code !== "listed" && s.code !== "reported" && s.code !== "young");
   const known = wellKnown(host);
+  // The site's age and the public list are asked while the page itself is fetched (viewLink), and here waited on only a short
+  // while: a registry that is slow to answer never holds the page back. What comes later is kept for the site's next page.
   const [created, listed, reports] = await Promise.all([
-    known || sharedHost(host) || /^\d/.test(host) ? Promise.resolve(null) : registered(site),
-    known ? Promise.resolve(false) : safeBrowsing([...new Set([view.check.final, ...view.check.hops.map((h) => `https://${h}/`)])]),
+    known || sharedHost(host) || /^\d/.test(host) ? Promise.resolve(null) : within(registered(site), 700, null),
+    known ? Promise.resolve(false) : within(safeBrowsing([...new Set([view.check.final, ...view.check.hops.map((h) => `https://${h}/`)])]), 1200, false),
     known ? Promise.resolve({ count: 0, mine: false }) : reportCount(site, viewer),
   ]);
   const onList = known ? false : view.check.hops.some((h) => onPhishList(h.toLowerCase(), siteOf(h.toLowerCase())) === true);
@@ -860,6 +919,13 @@ export async function viewLink(viewer: string, raw: string, lang: string, agent:
     }
     let pending = inFlight.get(key);
     if (!pending) {
+      // The site's age and the public list are asked at once, beside the page: most links land on the site they name, so by
+      // the time the page is in, both have usually answered (finish, above).
+      const startHost = start.hostname.toLowerCase();
+      if (!wellKnown(startHost)) {
+        if (!sharedHost(startHost) && !/^\d/.test(startHost)) void registered(siteOf(startHost));
+        void safeBrowsing([start.href, `https://${start.hostname}/`]);
+      }
       pending = build(start, lang, ua).finally(() => inFlight.delete(key));
       inFlight.set(key, pending);
     }

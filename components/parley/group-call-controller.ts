@@ -1122,7 +1122,7 @@ export class GroupCallController {
       const { Device } = await import("mediasoup-client");
       const device = new Device();
       await device.load({ routerRtpCapabilities: room.rtpCapabilities as ms.RtpCapabilities });
-      this.ice ??= await this.api.iceServers();
+      await this.iceFor();
       const sendT = await this.openTransport(callId, "send", device);
       const recvT = await this.openTransport(callId, "recv", device);
       if (!this.sfuLive(session)) {
@@ -1538,9 +1538,18 @@ export class GroupCallController {
     for (const id of offerTo) void mesh.connect(id);
   }
 
-  // The ice servers (the routes between two browsers), fetched once.
+  // The ice servers (the routes between two browsers), fetched once and again before a call when the relay's credentials
+  // are getting old (they last some hours; app/actions.ts).
+  private iceAt = 0;
   private async iceFor(): Promise<RTCIceServer[]> {
-    if (!this.ice) this.ice = await this.api.iceServers().catch(() => []);
+    if (!this.ice || Date.now() - this.iceAt > 20 * 60_000) {
+      const ice = await this.api.iceServers().catch(() => null);
+      if (ice) {
+        this.ice = ice;
+        this.iceAt = Date.now();
+      }
+      this.ice ??= [];
+    }
     return this.ice;
   }
 

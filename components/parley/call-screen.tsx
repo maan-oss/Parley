@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type ReactNode, type RefObject } from "react";
+import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
 import { startRing } from "./tones";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
@@ -793,9 +793,23 @@ export function EncryptedLine({ className }: { className?: string }) {
 // The person's picture while there is no video: large and plain, with rings spreading out from it while the call rings.
 // `children` hang under it (a mute, the choice of camera on a ring) without moving it, so the picture holds its place from
 // the ring to the call to its end.
-export function CallHalo({ name, hue, photo, size, ringing = false, children }: { name: string; hue: number; photo?: string; size: number; ringing?: boolean; children?: ReactNode }) {
+// The caller's side has its own: while the call is being put through ("Calling…"), a light runs round the picture, reaching;
+// once the other phone rings, the picture gives the small double push of the ringback heard, every three seconds in time
+// with it (tones.ts), and a pair of rings goes out with each.
+export function CallHalo({ name, hue, photo, size, ringing = false, calling = null, children }: { name: string; hue: number; photo?: string; size: number; ringing?: boolean; calling?: "placing" | "ringing" | null; children?: ReactNode }) {
+  const tint = { "--halo": `${hue} 75% 80%` } as CSSProperties;
   return (
-    <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+    <div className="relative grid place-items-center" style={{ width: size, height: size, ...tint }}>
+      {calling && (
+        <>
+          <span aria-hidden className={cn("pointer-events-none absolute -inset-[30%] rounded-full", calling === "ringing" ? "call-aura-purr" : "call-aura")} style={{ background: `radial-gradient(circle closest-side, hsl(${hue} 70% 60% / 0.36) 0%, hsl(${hue} 65% 52% / 0.16) 45%, hsl(${hue} 60% 45% / 0.05) 72%, transparent 100%)` }} />
+          {calling === "placing" ? (
+            <span key="orbit" aria-hidden className="call-orbit pointer-events-none absolute -inset-[7px] rounded-full" />
+          ) : (
+            [0, 1].map((i) => <span key={`purr-${i}`} aria-hidden className="call-purr pointer-events-none absolute inset-0 rounded-full border-[1.5px]" style={{ animationDelay: `${i * 0.6}s`, borderColor: `hsl(${hue} 75% 80% / 0.5)` }} />)
+          )}
+        </>
+      )}
       {/* While it rings: a soft light in their colour breathes behind the picture, and rings in a paler shade of it go out
           from it, as the phone apps' ringing screens do. */}
       {ringing && (
@@ -806,7 +820,9 @@ export function CallHalo({ name, hue, photo, size, ringing = false, children }: 
           ))}
         </>
       )}
-      <Avatar name={name} hue={hue} photo={photo} size={size} />
+      <span className={cn("grid place-items-center", calling === "ringing" && "call-purr-face")}>
+        <Avatar name={name} hue={hue} photo={photo} size={size} />
+      </span>
       {children && <div className="absolute top-full left-1/2 mt-6 flex w-[min(360px,calc(100vw-48px))] -translate-x-1/2 flex-col items-center gap-3">{children}</div>}
     </div>
   );
@@ -1507,7 +1523,14 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       <div aria-hidden={pictured || swap || selfFull || undefined} className={cn("relative z-10 flex min-h-0 flex-1 flex-col items-center px-6 text-center transition-opacity duration-300", deviceStop ? "pt-[calc(max(8px,env(safe-area-inset-top))+48px)]" : "pt-[calc(max(8px,env(safe-area-inset-top))+96px)]", (pictured || swap || selfFull) && "pointer-events-none opacity-0")}>
         {deviceStop && <h1 className="max-w-full truncate text-[28px] font-semibold tracking-[-0.01em] md:text-[32px]">{name}</h1>}
         <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-5 py-6">
-          <CallHalo name={name} hue={hue} photo={person.photo} size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156} ringing={ringing && !screeningShown}>
+          <CallHalo
+            name={name}
+            hue={hue}
+            photo={person.photo}
+            size={screeningShown ? (desktop ? 120 : 104) : desktop ? 168 : 156}
+            ringing={ringing && !screeningShown && call.phase === "incoming"}
+            calling={onThisCall && call.phase === "outgoing" && !screeningShown ? (ringingThem ? "ringing" : "placing") : null}
+          >
             {/* Their mute hangs under their picture without moving it. */}
             <AnimatePresence>
               {active && call.remoteMuted && (

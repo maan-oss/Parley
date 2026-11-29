@@ -875,6 +875,7 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
   if (bare) return <div className={cn("relative min-w-0", className)}>{children}</div>;
   return (
     <div
+      data-bubble-face
       className={cn(
         // The shape and the depth come from the chat's bubble style (lib/bubbles.ts, app/globals.css): the sent colour is the
         // chat's own, set on the stage.

@@ -4,12 +4,11 @@
 // the knock (bump-motion.ts), silently, the server pairs them (lib/server/bump.ts), and this sheet shows each step. Saving
 // the card puts them in the chat list too.
 //
-// The motion follows iPhone's NameDrop. The two cards come in on springs from either edge and meet with a quick give,
-// a tap of haptic and a ripple at the seam. Then the other person's card glides down under its banner while the name
-// settles in out of a soft blur. Every move is a damped spring, so nothing wobbles except the give at contact.
+// The motion follows iPhone's NameDrop between two phones touching top to top: light where they met, a wave of it down the
+// screen, and the other person's card growing out of it (Match, below).
 //
 // The screens take the whole phone and say as little as they can: a moving picture, one line, and one or two buttons.
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { haptic } from "@/lib/haptics";
 import { createPortal } from "react-dom";
 import { AnimatePresence, useReducedMotion, type Transition } from "motion/react";
@@ -21,22 +20,11 @@ import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { cancelBump, notNow, saveMatch, set, startBump, usePhase } from "./bump-store";
 import { Avatar, Button, EASE, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted } from "./ui";
-import { PosterReveal } from "./bump-poster";
+import { posterTone } from "./banner-tone";
+import { cn } from "@/lib/cn";
 
-// The size of a card in the match, and the moments of the bump in milliseconds from the match: the contact, the
-// merge into one card, and the reveal.
-const AVATAR = 120;
-// On the contact poster the photo is 148px, a little larger than in the meeting.
-const POSTER_SCALE = 148 / 120;
-const IMPACT_MS = 540;
-const MERGE_MS = 780;
-const REVEAL_MS = 1280;
-
-// The springs. A card flies in, gives a little at contact and glides into its place. The merge is a plain ease.
-const fly: Transition = { type: "spring", stiffness: 240, damping: 30, mass: 1 };
-const give: Transition = { type: "spring", stiffness: 700, damping: 24, mass: 0.6 };
+// A picture or a screen settling into place.
 const glide: Transition = { type: "spring", stiffness: 180, damping: 28, mass: 1 };
-const merge: Transition = { duration: 0.34, ease: EASE };
 
 // The button on the account page, on a phone only: bump to share is not offered on a computer. The sheet opens over whatever
 // screen is showing.
@@ -216,221 +204,106 @@ function Listening({ me, knocks }: { me: User; knocks: number }) {
   );
 }
 
-// The size of a stage in CSS pixels. It follows the stage when the window changes size (a PC) or the phone turns, so the
-// cards stay where they belong. Measured before the first paint, so nothing is drawn at the wrong size.
-const PHONE = { w: 390, h: 844 };
-function useStageSize(ref: RefObject<HTMLDivElement | null>): { w: number; h: number } {
-  const [size, setSize] = useState(PHONE);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
-      setSize((cur) => (cur.w === w && cur.h === h ? cur : { w, h }));
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return size;
+// The match, as two iPhones touching top to top show it with NameDrop. Where the phones met, at the top, light blooms; the
+// edge of the screen lights from there down both sides; a wave of it runs down the screen, softening what it passes over as
+// a lens would, while this phone's own picture sinks back out of focus. Out of the light at the top the other person's card
+// grows down, soft and bright at first and coming sharp as it reaches its size, with a ring of colour round its edge that
+// fades once it has landed: their poster, their picture large, their name big over two lines, their username. Then the two
+// choices rise under it. Reduced motion shows the card as it ends.
+function splitName(name: string): string[] {
+  const space = name.indexOf(" ");
+  return space > 0 ? [name.slice(0, space), name.slice(space + 1)] : [name];
 }
 
-// The match, in four beats. The two cards fly in from either edge and meet in the middle. The meeting gives a little,
-// throws a soft flash and rings out from the seam. The other person's card then glides down under its banner, the
-// banner drops in from the top, and the name and the choice to save settle in. Reduced motion goes straight to the end.
-type Beat = "meet" | "impact" | "merge" | "reveal";
-
-function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: () => void; onLater: () => void }) {
-  const { t } = useI18n();
-  const reduce = useReducedMotion();
-  const [timed, setTimed] = useState<Beat>("meet");
-  // Under reduced motion the match is shown at its last beat straight away.
-  const beat: Beat = reduce ? "reveal" : timed;
-  // The cards travel across the stage, so they need its size, and it follows the window.
-  const stage = useRef<HTMLDivElement>(null);
-  const box = useStageSize(stage);
-
-  useEffect(() => {
-    if (reduce) return;
-    const timers = [
-      window.setTimeout(() => {
-        setTimed("impact");
-        haptic("rigid");
-      }, IMPACT_MS),
-      window.setTimeout(() => setTimed("merge"), MERGE_MS),
-      window.setTimeout(() => setTimed("reveal"), REVEAL_MS),
-    ];
-    return () => timers.forEach((id) => window.clearTimeout(id));
-  }, [reduce]);
-
-  const half = AVATAR / 2;
-  // Off the edge of the phone, where each card starts.
-  const start = box.w / 2 + AVATAR;
-  // On the poster the photo sits at 40% of the phone; the other person's card glides up to it and grows a little.
-  const posterY = box.h * 0.4;
-  const drop = posterY - box.h / 2;
-  const posterSize = AVATAR * POSTER_SCALE;
-  const revealed = beat === "reveal";
-
-  // Mine comes in from the left, stops at the seam, gives, then dissolves into the other card.
-  // Each card's whole move is one transform, so the browser runs it on the compositor: smooth even while the poster below
-  // is being drawn.
-  const at = (x: number, y: number, scale: number) => `translate(${x}px, ${y}px) scale(${scale})`;
-  const mine =
-    beat === "meet"
-      ? { transform: at(-half, 0, 1), opacity: 1 }
-      : beat === "impact"
-        ? { transform: at(-half, 0, 0.92), opacity: 1 }
-        : { transform: at(0, 0, 0.7), opacity: 0 };
-  const mineMove = beat === "meet" ? fly : beat === "impact" ? give : merge;
-  // The other person's card comes in from the right and stays: it is the one that gets saved and then glides down.
-  const theirs =
-    beat === "meet"
-      ? { transform: at(half, 0, 1), opacity: 1 }
-      : beat === "impact"
-        ? { transform: at(half, 0, 0.92), opacity: 1 }
-        : beat === "merge"
-          ? { transform: at(0, 0, 1), opacity: 1 }
-          : { transform: at(0, drop, POSTER_SCALE), opacity: 1 };
-  const theirsMove = beat === "meet" ? fly : beat === "impact" ? give : beat === "merge" ? merge : glide;
-
+function ContactCard({ person, badge, still = false }: { person: User; badge?: ReactNode; still?: boolean }) {
+  const lines = splitName(person.name);
+  const ground = person.banner ? `linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent 32%, rgb(0 0 0 / 0.12) 52%, rgb(0 0 0 / 0.62)), url(${JSON.stringify(person.banner)}) center / cover` : posterTone(person.hue);
   return (
-    <div ref={stage} className="relative min-h-0 flex-1 overflow-hidden [container-type:size]">
-      {/* The other person's contact poster breaks into tiles behind everything else, and settles into place. */}
-      <PosterReveal person={them} w={box.w} h={box.h} open={revealed} reduce={reduce} />
-
-      {/* The ripples that go out from the seam when the cards touch. */}
-      {!reduce &&
-        beat !== "meet" &&
-        [0, 1].map((i) => (
-          <motion.span
-            key={i}
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-1/2 size-[140cqmax] rounded-full border-2 border-foreground/35"
-            style={{ marginLeft: "-70cqmax", marginTop: "-70cqmax" }}
-            initial={{ transform: "scale(0.15)", opacity: 0.9 }}
-            animate={{ transform: "scale(1.05)", opacity: 0 }}
-            transition={{ duration: 1.1, delay: i * 0.14, ease: EASE }}
-          />
-        ))}
-
-      {/* The soft flash at the moment of contact, which then fades away. */}
-      {!reduce && (
-        <motion.span
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 left-1/2 size-[90cqmax] rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255),rgb(255_255_255/0))] dark:bg-[radial-gradient(closest-side,rgb(255_255_255/0.4),rgb(255_255_255/0))]"
-          style={{ marginLeft: "-45cqmax", marginTop: "-45cqmax" }}
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={beat === "impact" ? { opacity: 0.85, scale: 1 } : { opacity: 0, scale: 1.25 }}
-          transition={beat === "impact" ? { duration: 0.14, ease: "easeOut" } : { duration: 0.7, ease: EASE }}
-        />
-      )}
-
-      <motion.div
-        aria-hidden
-        className="absolute top-1/2 left-1/2 rounded-full ring-[6px] ring-background"
-        style={{ marginLeft: -half, marginTop: -half }}
-        initial={reduce ? false : { transform: at(-start, 0, 0.8), opacity: 0 }}
-        animate={mine}
-        transition={mineMove}
-      >
-        <Avatar name={me.name} hue={me.hue} photo={me.photo} size={AVATAR} />
-      </motion.div>
-      <motion.div
-        aria-hidden
-        className="absolute top-1/2 left-1/2 rounded-full ring-[5px] ring-white/80 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)]"
-        style={{ marginLeft: -half, marginTop: -half }}
-        initial={reduce ? false : { transform: at(start, 0, 0.8), opacity: 0 }}
-        animate={theirs}
-        transition={theirsMove}
-      >
-        <Avatar name={them.name} hue={them.hue} photo={them.photo} size={AVATAR} />
-      </motion.div>
-
-      {revealed && (
-        <div className="absolute inset-x-6 text-center text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.4)]" style={{ top: posterY + posterSize / 2 + 20 }}>
-          <Rise>
-            <p dir="auto" className="text-[34px] leading-[1.1] font-semibold tracking-[-0.025em] break-words">
-              {them.name}
-            </p>
-          </Rise>
-          <Rise delay={0.08}>
-            <p dir="ltr" className="mt-1.5 text-[16px] text-white/80">
-              @{them.handle}
-            </p>
-          </Rise>
-          {them.about && (
-            <Rise delay={0.14}>
-              <p dir="auto" className="mx-auto mt-3 line-clamp-2 max-w-[28ch] text-[15px] leading-snug text-white/85">
-                {them.about}
-              </p>
-            </Rise>
-          )}
+    <div className={cn("bump-card-stage relative flex min-h-0 flex-1", still && "bump-still")}>
+      <div className="bump-card relative isolate flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden rounded-[44px] px-6 text-center text-white" style={{ background: ground }}>
+        <div className="bump-in relative rounded-full shadow-[0_22px_46px_-18px_rgb(0_0_0/0.5)] ring-[5px] ring-white/35" style={{ animationDelay: "330ms" }}>
+          <Avatar name={person.name} hue={person.hue} photo={person.photo} size={148} />
+          {badge}
         </div>
-      )}
-      {revealed && (
-        <motion.div
-          className="glass absolute inset-x-4 bottom-4 flex flex-col items-center gap-1 rounded-[30px] p-2.5"
-          initial={reduce ? false : { transform: "translateY(110px)", opacity: 0 }}
-          animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
-          transition={{ ...glide, delay: 0.28 }}
-        >
-          <Button className="h-[52px] w-full" onClick={onSave}>
-            {t("settings.bump.save")}
-          </Button>
-          <button type="button" onClick={onLater} className="focus-inset h-11 w-full rounded-[22px] text-[15px] font-medium text-foreground/85 transition-colors hover:text-foreground">
-            {t("settings.bump.notNow")}
-          </button>
-        </motion.div>
-      )}
+        <p dir="auto" className="bump-in mt-6 max-w-full text-[38px] leading-[1.04] font-extrabold tracking-[-0.03em] [text-shadow:0_2px_18px_rgb(0_0_0/0.18)]" style={{ animationDelay: "400ms" }}>
+          {lines.map((line, i) => (
+            <span key={i} className="block truncate">
+              {line}
+            </span>
+          ))}
+        </p>
+        <p className="bump-in mt-2.5 text-[16px] font-medium text-white/80" style={{ animationDelay: "450ms" }}>
+          <bdi dir="ltr">@{person.handle}</bdi>
+        </p>
+        {person.about && (
+          <p dir="auto" className="bump-in mx-auto mt-3 line-clamp-2 max-w-[28ch] text-[15px] leading-snug text-white/85" style={{ animationDelay: "500ms" }}>
+            {person.about}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
 
-// Saved: the other person's poster, their photo with a tick drawn on it and one ripple out from it. The sheet closes by itself.
+function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: () => void; onLater: () => void }) {
+  const { t } = useI18n();
+  const reduce = useReducedMotion();
+  // The knock is felt as the light comes, and again, lightly, as the card lands.
+  useEffect(() => {
+    if (reduce) return;
+    haptic("rigid");
+    const id = window.setTimeout(() => haptic("light"), 640);
+    return () => window.clearTimeout(id);
+  }, [reduce]);
+  return (
+    <div className={cn("relative flex min-h-0 flex-1 flex-col overflow-hidden px-3 pt-3 pb-4 [container-type:size]", reduce && "bump-still")}>
+      {/* This phone's own picture, where it waited: it sinks back out of focus under the light. */}
+      <div aria-hidden className="bump-behind pointer-events-none absolute inset-0 grid place-items-center">
+        <div className="rounded-full ring-[6px] ring-background">
+          <Avatar name={me.name} hue={me.hue} photo={me.photo} size={112} />
+        </div>
+      </div>
+      <span aria-hidden className="bump-edge pointer-events-none absolute inset-0 z-20" />
+      <span aria-hidden className="bump-bloom pointer-events-none absolute start-1/2 -top-[18cqw] z-20 h-[80cqw] w-[140cqw] -translate-x-1/2 rtl:translate-x-1/2" />
+      <span aria-hidden className="bump-wave pointer-events-none absolute inset-x-0 top-0 z-20 h-[30cqh]" />
+      <ContactCard person={them} />
+      <div className="bump-in relative z-10 mt-3 flex flex-col items-center gap-1 px-1" style={{ animationDelay: "560ms" }}>
+        <button type="button" onClick={onSave} className="focus-light h-[54px] w-full rounded-full bg-white text-[16.5px] font-semibold text-[#1d1b18] shadow-[0_12px_28px_-14px_rgb(0_0_0/0.45)] transition-transform duration-150 active:scale-[0.97] dark:bg-[#f4efe6]">
+          {t("settings.bump.save")}
+        </button>
+        <button type="button" onClick={onLater} className="focus-inset h-11 w-full rounded-[22px] text-[15px] font-medium text-foreground/80 transition-colors hover:text-foreground">
+          {t("settings.bump.notNow")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// Saved: the same card where it stood, a tick drawn on its picture, and the words under it. The sheet closes by itself.
 function Saved({ person }: { person: User }) {
   const { t } = useI18n();
   const reduce = useReducedMotion();
-  const stage = useRef<HTMLDivElement>(null);
-  const box = useStageSize(stage);
   useEffect(() => {
     haptic("success");
   }, []);
+  const badge = (
+    <motion.span
+      aria-hidden
+      className="metal absolute -right-1 -bottom-1 grid size-12 place-items-center rounded-full ring-[4px] ring-white/80"
+      initial={reduce ? false : { transform: "scale(0)" }}
+      animate={{ transform: "scale(1)" }}
+      transition={{ type: "spring", stiffness: 600, damping: 22, mass: 0.6, delay: 0.12 }}
+    >
+      <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+        <motion.path d="M5 12.5 9.5 17 19 7.5" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, ease: EASE, delay: 0.26 }} />
+      </svg>
+    </motion.span>
+  );
   return (
-    <div ref={stage} className="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-6 pb-[24%] text-center text-white [text-shadow:0_2px_18px_rgb(0_0_0/0.4)]">
-      <PosterReveal person={person} w={box.w} h={box.h} open instant reduce={reduce} />
-      <motion.div
-        className="relative z-10 rounded-full ring-[5px] ring-white/80 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.5)]"
-        initial={reduce ? false : { transform: "scale(0.86)", opacity: 0 }}
-        animate={{ transform: "scale(1)", opacity: 1 }}
-        transition={glide}
-      >
-        {!reduce && (
-          <motion.span
-            aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-full border-2 border-white/70"
-            initial={{ transform: "scale(1)", opacity: 0.9 }}
-            animate={{ transform: "scale(2.6)", opacity: 0 }}
-            transition={{ duration: 1.1, ease: EASE, delay: 0.05 }}
-          />
-        )}
-        <Avatar name={person.name} hue={person.hue} photo={person.photo} size={132} />
-        <motion.span
-          aria-hidden
-          className="metal absolute right-0 bottom-0 grid size-11 place-items-center rounded-full ring-[4px] ring-background"
-          initial={reduce ? false : { transform: "scale(0)" }}
-          animate={{ transform: "scale(1)" }}
-          transition={{ type: "spring", stiffness: 600, damping: 22, mass: 0.6, delay: 0.22 }}
-        >
-          <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
-            <motion.path d="M5 12.5 9.5 17 19 7.5" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, ease: EASE, delay: 0.36 }} />
-          </svg>
-        </motion.span>
-      </motion.div>
-      <Rise delay={0.3} className="relative z-10 mt-7">
-        <p role="status" className="text-[26px] font-semibold tracking-[-0.02em]">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden px-3 pt-3 pb-4">
+      <ContactCard person={person} badge={badge} still />
+      <Rise delay={0.18} className="relative z-10 flex h-[98px] items-center justify-center">
+        <p role="status" className="text-[22px] font-semibold tracking-[-0.02em]">
           {t("settings.bump.saved")}
         </p>
       </Rise>

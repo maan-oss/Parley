@@ -799,8 +799,9 @@ const KNOB = springCss(0.3, 0);
 const THUMB = springCss(0.32, 0);
 // A held thumb's swell: no bounce, so it never overshoots past the track's edge.
 const SWELL = springCss(0.26, 0);
-// Let go, the lens shrinks back to the thumb a little slower than it swelled, still with no bounce.
-const SETTLE = springCss(0.38, 0);
+// Let go, everything lands together on one spring, as an iPhone settles what a finger lets go: the slide to the choice, the
+// shrink back to the thumb and the glass clearing to black, from the same moment, with no overshoot past the end of the track.
+const SETTLE = springCss(0.4, 0);
 // Parley's lens: what a finger holds (a thumb, a switch's knob, the tab bar's lens) lifts a little and casts a deeper
 // shadow, on a spring with some give, and settles back as it is let go.
 const LIFT = springCss(0.26, 0.32);
@@ -1082,7 +1083,9 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
       ? "none"
       : grab?.moved
         ? `scale ${SWELL.duration}ms ${SWELL.easing}`
-        : `translate ${THUMB.duration}ms ${THUMB.easing}, transform-origin ${THUMB.duration}ms ${THUMB.easing}, scale ${grab ? SWELL.duration : SETTLE.duration}ms ${grab ? SWELL.easing : SETTLE.easing}`,
+        : grab
+          ? `translate ${THUMB.duration}ms ${THUMB.easing}, scale ${SWELL.duration}ms ${SWELL.easing}`
+          : `translate ${SETTLE.duration}ms ${SETTLE.easing}, scale ${SETTLE.duration}ms ${SETTLE.easing}`,
   };
   return { ref, handlers, thumbStyle, held: lifted, lit: (i: number) => (grab?.moved ? i === over : i === at) };
 }
@@ -1092,10 +1095,12 @@ export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number;
 export function SlideThumb({ style, held, className }: { style: CSSProperties; held: boolean; className?: string }) {
   return (
     <span aria-hidden data-keep-motion className={cn("absolute top-1 bottom-1 -z-10 rounded-full", className)} style={style}>
-      <span className="metal absolute inset-0 rounded-full transition-opacity ease-out" style={{ opacity: held ? 0 : 1, transitionDuration: held ? "140ms" : "260ms", transitionDelay: held ? "0ms" : "70ms" }} />
+      {/* The two faces cross over as it swells, and as it settles from the same moment the slide and the shrink start, done by
+          the time it is the thumb's size again. */}
+      <span className="metal absolute inset-0 rounded-full transition-opacity" style={{ opacity: held ? 0 : 1, transitionDuration: held ? "140ms" : `${Math.round(SETTLE.duration * 0.55)}ms`, transitionTimingFunction: "cubic-bezier(0.3, 0, 0.2, 1)" }} />
       <span
-        className="absolute inset-0 rounded-full transition-opacity ease-out [background:var(--lens-glass)] shadow-[var(--lens-shadow-sm)]"
-        style={{ opacity: held ? 1 : 0, transitionDuration: held ? "140ms" : "260ms", transitionDelay: held ? "0ms" : "70ms" }}
+        className="absolute inset-0 rounded-full transition-opacity [background:var(--lens-glass)] shadow-[var(--lens-shadow-sm)]"
+        style={{ opacity: held ? 1 : 0, transitionDuration: held ? "140ms" : `${Math.round(SETTLE.duration * 0.55)}ms`, transitionTimingFunction: "cubic-bezier(0.3, 0, 0.2, 1)" }}
       />
     </span>
   );
@@ -1857,8 +1862,8 @@ function SheetPanel({
         }}
       >
         {/* No handle across the top: the title and its X say what this is and how to put it away, and the whole sheet
-            still comes down with a finger. A sheet without a title row keeps a little room at the top, and its X floats in
-            the corner over whatever it opens with (a banner, a mark). */}
+            still comes down with a finger. A sheet without a title row keeps a little room at the top and draws its own
+            header, if it has one (the new chat sheet's has its X; a person's card goes with a pull or a tap outside). */}
         <div onPointerDown={grab} className={cn("shrink-0", !desktop && "cursor-grab touch-none active:cursor-grabbing", (!title || bare) && "h-4 md:h-3")}>
           {/* The title sits up at the top start, larger than the body, and the close X is a bare mark on the same line as
               it, centred on the title's first line, with no circle behind it. */}
@@ -1878,7 +1883,6 @@ function SheetPanel({
             </div>
           )}
         </div>
-        {bare && <CloseX label={t("common.close")} onClick={onClose} className="glass-strong absolute end-5 top-5 z-10 size-9 rounded-full text-foreground/70 [&>svg]:size-[19px]" />}
         {/* Its own layout group for each opening: a sliding highlight inside (a chosen tab, a picked colour) starts where
             it is, rather than flying in from where it was when this sheet last closed. */}
         <LayoutGroup id={titleId}>
@@ -2707,6 +2711,43 @@ export class FlipList extends Component<FlipProps> {
     return this.props.children;
   }
 }
+// A row going from a list (a chat deleted, archived, or filtered away), the way an iPhone's Mail and Messages do it: it
+// stays where it was and closes up, its contents fading and settling back a touch while the space it took shuts on one
+// spring, so the rows under it rise into the gap together rather than sliding over a row still fading out under them.
+// Used as the list's item in place of a motion.li, inside the list's AnimatePresence (in its plain mode, so the row keeps its
+// place while it goes).
+const CLOSE_UP = springCss(0.34, 0);
+export const ClosingRow = forwardRef<HTMLLIElement, ComponentProps<typeof motion.li>>(function ClosingRow({ children, ...rest }, outer) {
+  const [present, safeToRemove] = usePresence();
+  const own = useRef<HTMLLIElement | null>(null);
+  useLayoutEffect(() => {
+    if (present) return;
+    const el = own.current;
+    if (!el || motionReduced()) return void safeToRemove?.();
+    const h = el.getBoundingClientRect().height;
+    el.style.overflow = "hidden";
+    el.style.pointerEvents = "none";
+    const face = el.firstElementChild as HTMLElement | null;
+    face?.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.965)" }], { duration: CLOSE_UP.duration * 0.62, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" });
+    const run = el.animate([{ height: `${h}px` }, { height: "0px" }], { duration: CLOSE_UP.duration, easing: CLOSE_UP.easing, fill: "forwards" });
+    const done = () => safeToRemove?.();
+    run.onfinish = done;
+    run.oncancel = done;
+  }, [present, safeToRemove]);
+  return (
+    <motion.li
+      ref={(el: HTMLLIElement | null) => {
+        own.current = el;
+        if (typeof outer === "function") outer(el);
+        else if (outer) outer.current = el;
+      }}
+      {...rest}
+    >
+      {children}
+    </motion.li>
+  );
+});
+
 export function RowsCard({ children, className }: { children: ReactNode; className?: string }) {
   const clip = useRef<HTMLDivElement>(null);
   const rows = useRef<HTMLDivElement>(null);
@@ -2878,6 +2919,8 @@ export function Toasts() {
   // (alerts-notice.tsx), which sits outside this box, reads it too. Read when a notice shows, on a change of screen and
   // when the window changes size.
   const count = toasts.length;
+  // "Copied", in each of the ways Parley says it: that notice draws a tick as it comes, so what was done reads at a glance.
+  const copiedWords = new Set([t("common.copied"), t("calls.link.copied"), t("channels.post.copied"), t("info.share.copied"), t("info.share.usernameCopied"), t("settings.chatBackup.copied"), t("channels.feed.linkCopied")]);
   const pathname = usePathname();
   const showing = useRef(false);
   useLayoutEffect(() => {
@@ -2968,14 +3011,14 @@ export function Toasts() {
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (
-          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} closeLabel={t("common.close")} onDismiss={dismissToast} />
+          <ToastPill key={toast.id} id={toast.id} text={toast.text} ms={toast.ms} done={copiedWords.has(toast.text)} closeLabel={t("common.close")} onDismiss={dismissToast} />
         ))}
       </AnimatePresence>
     </div>
   );
 }
 
-function ToastPill({ id, text, ms, closeLabel, onDismiss }: { id: string; text: string; ms: number; closeLabel: string; onDismiss: (id: string) => void }) {
+function ToastPill({ id, text, ms, done, closeLabel, onDismiss }: { id: string; text: string; ms: number; done: boolean; closeLabel: string; onDismiss: (id: string) => void }) {
   const [paused, setPaused] = useState(false);
   const left = useRef(ms);
   useEffect(() => {
@@ -3001,8 +3044,16 @@ function ToastPill({ id, text, ms, closeLabel, onDismiss }: { id: string; text: 
       onBlur={() => setPaused(false)}
       // Solid white, like the menus: it reads the same over any chat or page. One line when it fits, two or more when
       // it doesn't, never cut off.
-      className="menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 rounded-[20px] py-1.5 ps-4 pe-1.5 text-[14px] font-medium"
+      className={cn("menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 rounded-[20px] py-1.5 pe-1.5 text-[14px] font-medium", done ? "ps-2" : "ps-4")}
     >
+      {done && (
+        // A small ink disc whose tick is drawn in, stroke by stroke, a beat after the pill lands.
+        <span aria-hidden className="toast-done me-1.5 grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground text-background">
+          <svg viewBox="0 0 24 24" className="size-[13px]" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
+            <path pathLength={1} d="M5.5 12.6l4.3 4.2L18.5 7.6" />
+          </svg>
+        </span>
+      )}
       <span className="min-w-0 flex-1 py-1 leading-snug [overflow-wrap:anywhere]">{text}</span>
       <button
         type="button"

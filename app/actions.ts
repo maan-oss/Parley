@@ -1229,7 +1229,7 @@ export async function finishMedia(id: string): Promise<Result> {
 // ----- Calls -----
 
 // Only for signed-in people. With PARLEY_TURN_SECRET (the TURN server's shared secret), each person gets a credential
-// that expires within the hour, so one that leaks is short-lived. Otherwise the static PARLEY_TURN_USERNAME and
+// that expires within twelve hours, so one that leaks is short-lived. Otherwise the static PARLEY_TURN_USERNAME and
 // PARLEY_TURN_CREDENTIAL are sent, which every signed-in person can read.
 export async function iceServers(): Promise<RTCIceServer[]> {
   const userId = await requireCaller();
@@ -1239,7 +1239,9 @@ export async function iceServers(): Promise<RTCIceServer[]> {
   if (!urls?.length) return servers;
   const secret = process.env.PARLEY_TURN_SECRET;
   if (secret) {
-    const username = `${Math.floor(Date.now() / 1000) + 3600}:${userId}`;
+    // Twelve hours: the relay checks the time each time the call's route is renewed, so a call has to fit inside it. A page
+    // asks again for each call once its credentials are twenty minutes old (call-controller.ts).
+    const username = `${Math.floor(Date.now() / 1000) + 12 * 3600}:${userId}`;
     servers.push({ urls, username, credential: createHmac("sha1", secret).update(username).digest("base64") });
   } else if (process.env.PARLEY_TURN_USERNAME && process.env.PARLEY_TURN_CREDENTIAL) {
     servers.push({ urls, username: process.env.PARLEY_TURN_USERNAME, credential: process.env.PARLEY_TURN_CREDENTIAL });
