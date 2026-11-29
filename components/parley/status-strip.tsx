@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import * as motion from "motion/react-m";
 import type { Status } from "@/lib/types";
 import type { Translate } from "@/lib/i18n";
@@ -34,32 +35,56 @@ const COMET = "conic-gradient(from 0deg, transparent 0deg 215deg, var(--fresh) 3
 const CLOSE_COMET = "conic-gradient(from 0deg, transparent 0deg 215deg, var(--close-ring-b) 318deg, var(--close-ring-a) 346deg, transparent 360deg)";
 const COMET_BAND = "radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 1px))";
 
-// The ring in pieces, one for each update, with a small gap between them: a mask for the pieces not yet seen (drawn in the
-// update's colour) and one for those seen (drawn grey), as conic gradients from the top, going round with the oldest first.
-// One update is a whole ring (no masks). The gap is a few degrees, a little less the more pieces there are.
-function pieceMasks(viewed: readonly boolean[] | undefined): { fresh?: string; seen?: string } {
-  const n = viewed?.length ?? 0;
-  if (!viewed || n < 2) return {};
-  const gap = n > 24 ? 3 : n > 12 ? 4.5 : 7;
-  const seg = 360 / n;
-  const mask = (want: boolean) =>
-    `conic-gradient(${viewed
-      .map((v, i) => {
-        const a = (i * seg + gap / 2).toFixed(2);
-        const b = ((i + 1) * seg - gap / 2).toFixed(2);
-        const c = v === want ? "#000" : "transparent";
-        return `transparent ${(i * seg).toFixed(2)}deg ${a}deg, ${c} ${a}deg ${b}deg, transparent ${b}deg ${((i + 1) * seg).toFixed(2)}deg`;
-      })
-      .join(", ")})`;
-  return { fresh: mask(false), seen: mask(true) };
+// The ring in pieces, one for each update, with the same small gap between each: drawn as strokes round one circle (SVG), so
+// every piece is exactly as long as the others, the line is the same width all the way round, and its ends are smooth at any
+// size. The pieces go round from the top, oldest first; those not yet seen are in the update's colour, those seen grey.
+// One update is a whole ring (the caller draws that itself).
+const PIECE_GAP_PX = 3.2;
+function RingPieces({ viewed, width, close = false, shown = true, className }: { viewed: readonly boolean[]; width: number; close?: boolean; shown?: boolean; className?: string }) {
+  const ref = useRef<SVGSVGElement>(null);
+  const [size, setSize] = useState(0);
+  const grad = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // Its own box, untouched by any scale it is shown at (a row rising in, a picture pressed).
+    const ro = new ResizeObserver((entries) => setSize(entries[0]?.contentRect.width ?? 0));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const n = viewed.length;
+  const r = Math.max(0, size / 2 - width / 2);
+  const around = 2 * Math.PI * r;
+  const each = around / Math.max(1, n);
+  const dash = Math.max(0.5, each - PIECE_GAP_PX);
+  return (
+    <svg ref={ref} aria-hidden className={cn("pointer-events-none absolute overflow-visible transition-opacity duration-500", className)} style={{ opacity: shown ? 1 : 0 }}>
+      <defs>
+        <linearGradient id={grad} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style={{ stopColor: close ? "var(--close-ring-a)" : "var(--fresh)" }} />
+          <stop offset="1" style={{ stopColor: close ? "var(--close-ring-b)" : "var(--fresh-ink)" }} />
+        </linearGradient>
+      </defs>
+      {size > 0 &&
+        viewed.map((seen, i) => (
+          <circle
+            key={i}
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            strokeWidth={width}
+            style={{ stroke: seen ? GREY : `url(#${grad})` }}
+            strokeDasharray={`${dash} ${around - dash}`}
+            // From the top, going round: each piece starts half a gap after its share begins.
+            strokeDashoffset={-(i * each + PIECE_GAP_PX / 2) + around / 4}
+            className="transition-[stroke] duration-500"
+          />
+        ))}
+    </svg>
+  );
 }
-const masked = (style: CSSProperties, ...masks: (string | undefined)[]): CSSProperties => {
-  const list = masks.filter((m): m is string => !!m);
-  if (!list.length) return style;
-  const image = list.join(", ");
-  const many = list.length > 1;
-  return { ...style, WebkitMaskImage: image, maskImage: image, ...(many ? { WebkitMaskComposite: "source-in", maskComposite: "intersect" } : null) };
-};
+const split = (segments: readonly boolean[] | undefined): segments is readonly boolean[] => !!segments && segments.length > 1;
 
 // While an update goes up, the ring fills round with it; the fill follows the upload on a short ease rather than jumping from
 // step to step, and once it is up the ring fills the rest of the way before it turns to the update's colour.
@@ -102,16 +127,15 @@ export function StoryRing({ tone, progress = 0, orbit = false, close = false, se
   if (prevShown !== shownTone) setPrevShown(shownTone);
   const easeFill = shownTone === "sending" && prevShown === "sending" && fillAt !== 0;
   const fill = shownTone === "sending" ? (fillAt ?? Math.max(0.04, Math.min(1, progress))) : 1;
-  const pieces = pieceMasks(segments);
-  const anyFresh = !segments || segments.some((v) => !v);
-  const anySeen = !!segments && segments.length > 1 && segments.some((v) => v);
+  const pieces = split(segments);
   const layer = (on: boolean, style: CSSProperties) => <span aria-hidden className="absolute inset-0 rounded-full transition-opacity duration-500" style={{ ...style, opacity: on ? 1 : 0 }} />;
-  const liveOn = (shownTone === "live" || (shownTone === "seen" && !!segments && segments.length > 1)) && anyFresh;
+  const whole = !pieces || shownTone === "sending" || shownTone === "failed";
   return (
-    <span className="relative grid shrink-0 place-items-center rounded-full p-[2.5px]" data-ring-close={close && tone === "live" ? "" : undefined} data-ring-pieces={segments && segments.length > 1 ? segments.length : undefined}>
-      {layer(liveOn && !close, masked({ background: LIVE }, pieces.fresh))}
-      {layer(liveOn && close, masked({ background: CLOSE }, pieces.fresh))}
-      {layer((shownTone === "seen" && !(segments && segments.length > 1)) || ((shownTone === "seen" || shownTone === "live") && anySeen), masked({ background: GREY }, pieces.seen))}
+    <span className="relative grid shrink-0 place-items-center rounded-full p-[2.5px]" data-ring-close={close && tone === "live" ? "" : undefined} data-ring-pieces={pieces ? segments.length : undefined}>
+      {layer(whole && shownTone === "live" && !close, { background: LIVE })}
+      {layer(whole && shownTone === "live" && close, { background: CLOSE })}
+      {layer(whole && shownTone === "seen", { background: GREY })}
+      {pieces && <RingPieces viewed={segments} width={2.5} close={close} shown={shownTone === "live" || shownTone === "seen"} className="inset-0 size-full" />}
       {layer(shownTone === "failed", { background: "var(--danger)" })}
       {layer(shownTone === "sending", { background: `conic-gradient(var(--fresh) var(--ring-fill), ${GREY} 0)`, ["--ring-fill" as string]: `${fill * 360}deg`, transition: easeFill ? `--ring-fill ${FILL_MS}ms cubic-bezier(0.22, 1, 0.36, 1), opacity 500ms` : "opacity 500ms" })}
       {orbit && tone === "live" && (
@@ -136,19 +160,18 @@ const HALO_BAND = "radial-gradient(farthest-side, transparent calc(100% - 2px), 
 // `segments`: one entry for each of their live updates, oldest first, true where seen: the halo is drawn in that many pieces,
 // the ones not yet seen in the update's colour and the ones seen in grey.
 export function StatusHalo({ ring, segments, children }: { ring: "new" | "seen" | null; segments?: readonly boolean[]; children: ReactNode }) {
-  const split = !!segments && segments.length > 1;
-  const pieces = pieceMasks(segments);
-  const band = "pointer-events-none absolute -inset-[4px] rounded-full transition-opacity duration-500";
+  const pieces = split(segments);
   return (
-    <span className="relative grid shrink-0 place-items-center rounded-full" data-status-ring={ring ?? undefined} data-ring-pieces={split ? segments.length : undefined}>
+    <span className="relative grid shrink-0 place-items-center rounded-full" data-status-ring={ring ?? undefined} data-ring-pieces={pieces ? segments.length : undefined}>
       {children}
-      {split ? (
-        <>
-          <span aria-hidden className={band} style={{ ...masked({ background: LIVE }, HALO_BAND, pieces.fresh), opacity: ring && segments.some((v) => !v) ? 1 : 0 }} />
-          <span aria-hidden className={band} style={{ ...masked({ background: GREY }, HALO_BAND, pieces.seen), opacity: ring && segments.some((v) => v) ? 1 : 0 }} />
-        </>
+      {pieces ? (
+        <RingPieces viewed={segments} width={2} shown={!!ring} className="-inset-[4px] size-[calc(100%+8px)]" />
       ) : (
-        <span aria-hidden className={band} style={{ background: ring === "seen" ? GREY : LIVE, WebkitMaskImage: HALO_BAND, maskImage: HALO_BAND, opacity: ring ? 1 : 0 }} />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -inset-[4px] rounded-full transition-opacity duration-500"
+          style={{ background: ring === "seen" ? GREY : LIVE, WebkitMaskImage: HALO_BAND, maskImage: HALO_BAND, opacity: ring ? 1 : 0 }}
+        />
       )}
     </span>
   );

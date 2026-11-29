@@ -1,11 +1,14 @@
 import { DAY } from "./defaults";
+import { clockOffset } from "./clock";
 import type { Chat, Id, Status, User } from "./types";
 
 // Status updates last 24 hours from when they were shared, on the server and on screen alike.
 export const STATUS_TTL = DAY;
 
+// `now` is this device's clock; its difference from the server's (lib/clock.ts, learned from the server's own time) is taken
+// out, so a phone whose clock runs fast doesn't see updates end early (or a slow one late). On the server the difference is 0.
 export function isLive(s: Pick<Status, "createdAt">, now: number = Date.now()): boolean {
-  return now - s.createdAt < STATUS_TTL;
+  return now + clockOffset() - s.createdAt < STATUS_TTL;
 }
 
 // A video update: at most a minute long, as on WhatsApp. A clip is made smaller in the browser before it goes up (standard

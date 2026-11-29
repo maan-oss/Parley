@@ -52,7 +52,6 @@ import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
-import { AppearancePreview, ThemeCards } from "./appearance-parts";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings, AppLockSetup } from "./app-lock";
 import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus } from "./account-security";
@@ -2194,15 +2193,17 @@ function AppearanceSection() {
   const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
   return (
     <Pad>
-      {/* A chat as it will look, with everything on this page in it: the theme, the chat theme, the bubbles, the text size. */}
-      <div className="mb-6">
-        <AppearancePreview />
-      </div>
       <Group title={t("settings.appearance.theme")} plain>
-        <ThemeCards
+        <Segmented
+          id="app-theme"
+          label={t("settings.appearance.theme")}
+          options={[
+            { value: "light", label: t("settings.appearance.themeLight") },
+            { value: "dark", label: t("settings.appearance.themeDark") },
+            { value: "auto", label: t("settings.appearance.themeAuto") },
+          ]}
           value={s.theme === "schedule" ? "auto" : s.theme}
           onChange={(v) => set({ theme: v })}
-          labels={{ light: t("settings.appearance.themeLight"), dark: t("settings.appearance.themeDark"), auto: t("settings.appearance.themeAuto") }}
         />
       </Group>
       {/* One card under the choice, always there, so choosing never splits, merges or drops a card: the chat theme and pure

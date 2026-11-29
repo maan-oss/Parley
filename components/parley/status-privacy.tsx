@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useId, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { Archive, Check, ChevronRight, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id, Settings, StatusAudience, User } from "@/lib/types";
@@ -199,6 +199,7 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
   const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
   const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items.length;
   const [asking, setAsking] = useState(false);
+  const askRef = useRef<HTMLDivElement>(null);
   return (
     <>
       {heading && <SectionLabel className={cn("pt-6", inSheet && "px-1")}>{t("status.archive.title")}</SectionLabel>}
@@ -212,11 +213,16 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
                 drawer grows and shrinks with it in the same frames (Sheet). */}
             <AnimatePresence initial={false}>
               {asking && (
+                // Marked while it opens or folds (data-growing): the drawer and the card round it then follow its height
+                // frame by frame, rather than each gliding after it on a spring of its own, which shook.
                 <motion.div
                   key="ask"
                   initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1, transition: { height: { type: "spring", visualDuration: 0.34, bounce: 0 }, opacity: { duration: 0.22, delay: 0.06 } } }}
-                  exit={{ height: 0, opacity: 0, transition: { height: { type: "spring", visualDuration: 0.3, bounce: 0 }, opacity: { duration: 0.14 } } }}
+                  animate={{ height: "auto", opacity: 1, transition: { height: { type: "spring", visualDuration: 0.3, bounce: 0 }, opacity: { duration: 0.2, delay: 0.05 } } }}
+                  exit={{ height: 0, opacity: 0, transition: { height: { type: "spring", visualDuration: 0.26, bounce: 0 }, opacity: { duration: 0.12 } } }}
+                  onAnimationStart={() => askRef.current?.setAttribute("data-growing", "")}
+                  onAnimationComplete={() => askRef.current?.removeAttribute("data-growing")}
+                  ref={askRef}
                   className="overflow-hidden"
                 >
                   <div className="flex flex-col gap-3 px-4 pt-0.5 pb-4">

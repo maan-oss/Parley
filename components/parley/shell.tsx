@@ -24,7 +24,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark } from "./ui";
+import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstShow } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -338,14 +338,11 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
   // A screen opened from another slides in on the smooth spring (no bounce), the screen before it a shorter way back, solid
   // all but the first moment, so its words never seem to arrive after it. A tab, or an area on a computer's rail, is there at
   // once, whole, as a tab is on an iPhone: nothing on it fades or rises in.
-  // Between tabs the new one is there in place, as on an iPhone: it doesn't slide in from a side (a screen sliding off one
-  // way and the next in the other read as the page running away from the finger). It only comes up from a light fade, short
-  // enough that a quick run of taps along the bar never leaves a screen half drawn, settling the last touch into its size.
+  // Between tabs the new one is simply there, in place and still, as on an iPhone: its title, search and buttons stand where
+  // the last tab's did. Only the first time a tab opens in a visit does its list come down into place under them
+  // (ScrollPage's `drop`, and the rows of Chats and Calls).
   if (move === "tab-forward" || move === "tab-back") {
     el.getAnimations().forEach((a) => a.cancel());
-    const settle = springCss(0.3, 0);
-    el.animate([{ transform: "scale(0.985)" }, { transform: "none" }], { duration: settle.duration, easing: settle.easing });
-    el.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS });
     return;
   }
   if (move === "fade") {
@@ -628,8 +625,11 @@ function UpdateRunner() {
   const call = useCallView();
   const group = useGroupView();
   const { t } = useI18n();
-  const busy = Object.keys(outbox).length > 0 || call.phase !== "idle" || group.phase !== "idle";
-  const sending = Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending"));
+  // Only what is going out right now holds an update back. A send that failed, is paused or waits for the network is kept on
+  // the device and carries on after the reload; a message still marked as sending from long ago is stuck, not on its way.
+  // Either, counted, held every update back for as long as it stayed, and the screen came and went on every open.
+  const busy = Object.values(outbox).some((o) => !o.error && !o.paused && !o.waiting) || call.phase !== "idle" || group.phase !== "idle";
+  const sending = Object.values(state.messages).some((list) => list.some((m) => m.ticks === "sending" && Date.now() - m.createdAt < 60_000));
   const reopened = useReopened();
   const lockUp = useLockUp();
   const go = useEffectEvent((awayAt: number | null) => {
@@ -1093,21 +1093,26 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const swell = (on: boolean) => {
     if (still) return;
     if (on) placeLens(lens.get());
-    for (const a of swellRun.current) a.cancel();
-    swellRun.current = [];
     const timing = on ? LENS_SWELL : LENS_SETTLE;
-    for (const [el, to] of [
+    const layers = [
       [lensSwell.current, SWOLLEN],
       [glassSwell.current, SWOLLEN],
       [inkSwell.current, UNSWELL],
-    ] as const) {
-      if (!el) continue;
-      const now = getComputedStyle(el).scale;
-      swellRun.current.push(el.animate([{ scale: now === "none" ? "1" : now }, { scale: on ? to : "1" }], { duration: timing.duration, easing: timing.easing, fill: "forwards" }));
-    }
+    ] as const;
+    // Where each layer is now, read before the running swell is stopped: stopped first, a layer read as its resting size,
+    // and letting go snapped the drop straight back to the pill instead of settling into it.
+    const scales = layers.map(([el]) => (el ? getComputedStyle(el).scale : "none"));
     const glass = glassEl.current;
+    const glassFrom = glass ? getComputedStyle(glass).opacity : "0";
+    for (const a of swellRun.current) a.cancel();
+    swellRun.current = [];
+    layers.forEach(([el, to], i) => {
+      if (!el) return;
+      const now = scales[i];
+      swellRun.current.push(el.animate([{ scale: now === "none" ? "1" : now }, { scale: on ? to : "1" }], { duration: timing.duration, easing: timing.easing, fill: "forwards" }));
+    });
     if (glass) {
-      const from = getComputedStyle(glass).opacity;
+      const from = glassFrom;
       // Going, the glass clears as the drop shrinks, from the same moment and on the same curve, gone by the time it is the
       // pill's size, so the pill under it is what lands, with no moment where both or neither show.
       swellRun.current.push(
@@ -1422,7 +1427,10 @@ export function useWide(query: string) {
 // they settle back into the page. A page with a sticky heading of its own keeps its header in a bar above it.
 // Room at the foot: on a phone, a page under the tab bar scrolls its last row clear of the bar; a page with no tab bar (a
 // settings section) only clears the screen's edge, rather than leaving a screen of empty space below its last row.
-export function ScrollPage({ children, className, edge = true }: { children: ReactNode; className?: string; edge?: boolean }) {
+// `drop`: a tab's page, named: the first time it opens in a visit, what is under its title and search comes down into place
+// from just above (as WhatsApp's lists do), the title and search standing still; opened again later, it is simply there.
+export function ScrollPage({ children, className, edge = true, drop }: { children: ReactNode; className?: string; edge?: boolean; drop?: string }) {
+  const firstShow = useFirstShow(drop ? `page-${drop}` : "");
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -1452,7 +1460,7 @@ export function ScrollPage({ children, className, edge = true }: { children: Rea
     };
   }, []);
   return (
-    <div ref={ref} data-scroll-page data-own-foot={/\bpb-/.test(className ?? "") || undefined} className={cn(edge && "edge-top", "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", className)}>
+    <div ref={ref} data-scroll-page data-own-foot={/\bpb-/.test(className ?? "") || undefined} className={cn(edge && "edge-top", "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", !!drop && firstShow && "list-drop", className)}>
       {children}
     </div>
   );

@@ -10,7 +10,7 @@ import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
 import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, SUB_HEADER, revealWhenLoaded } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, useNow, SUB_HEADER, revealWhenLoaded } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { STATUS_TEXT_INSET, textBox, useFontsTick, useSize } from "./status-composer";
@@ -70,7 +70,11 @@ export function StatusArchiveScreen() {
   const router = useRouter();
   const me = state.me.id;
   const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
-  const { items, loaded } = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive);
+  const { items: kept, loaded } = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive);
+  // Kept from the moment they are shared (so one that ends while Parley is closed is already here), but shown here only once
+  // they have ended: an update still up is on your status, not in the archive.
+  const now = useNow(60_000);
+  const items = useMemo(() => (now === null ? [] : kept.filter((u) => !isLive(u, now))), [kept, now]);
   const on = useSyncExternalStore(subscribeArchiveSwitch, archiveSwitchSnapshot, () => true);
   const firstShow = useFirstShow("status-archive");
   const [open, setOpen] = useState<string | null>(null);

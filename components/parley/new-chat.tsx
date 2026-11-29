@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ArrowRight, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, useIsSplit, useMounted, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, popSpring, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { useDirectory } from "./pickers";
@@ -121,43 +121,114 @@ function letterOf(name: string): string {
   return c && c.toLocaleLowerCase() !== c ? c : "#";
 }
 
-// The letters down the sheet's edge, as an iPhone's contact list has them: a touch on one, or a slide along them, jumps the list
-// to that letter, with a tick for each new one.
+// The letters down the sheet's edge. A touch on one, or a slide along them, jumps the list to that letter, with a tick for
+// each new one. While held, the letters near the finger swell and bow out from the edge in a curve (as Niagara's do), the one
+// under it largest, a round bubble beside the finger shows it big, and a soft blur comes up behind them so they read over the
+// list. Let go, they settle back into the edge.
+const BOW_PX = 30;
 function LetterIndex({ letters, onPick }: { letters: string[]; onPick: (letter: string) => void }) {
+  const { dir } = useI18n();
+  const still = useReduceMotion();
+  const root = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const last = useRef<string | null>(null);
-  const pick = (y: number) => {
+  // Where the finger is: `pos` in letters down the column (0 at its top), `y` in pixels down the sheet, `at` the letter.
+  const [touch, setTouch] = useState<{ pos: number; y: number; at: number } | null>(null);
+  const [lastY, setLastY] = useState(0);
+  const read = (clientY: number) => {
     const el = box.current;
-    if (!el) return;
+    const top = root.current?.getBoundingClientRect().top ?? 0;
+    if (!el) return null;
     const r = el.getBoundingClientRect();
-    const at = Math.min(letters.length - 1, Math.max(0, Math.floor(((y - r.top) / r.height) * letters.length)));
-    const l = letters[at];
+    const inside = Math.min(r.height - 0.01, Math.max(0, clientY - r.top));
+    const pos = (inside / r.height) * letters.length;
+    return { pos, y: Math.min(r.bottom, Math.max(r.top, clientY)) - top, at: Math.min(letters.length - 1, Math.floor(pos)) };
+  };
+  const move = (clientY: number) => {
+    const t = read(clientY);
+    if (!t) return;
+    const l = letters[t.at];
     if (l && l !== last.current) {
       last.current = l;
       haptic("selection");
       onPick(l);
     }
+    setTouch(t);
+    setLastY(t.y);
   };
+  const release = () => {
+    last.current = null;
+    setTouch(null);
+  };
+  const out = dir === "rtl" ? 1 : -1;
+  const held = !!touch;
   return (
-    <div
-      ref={box}
-      aria-hidden
-      data-no-sheet-drag
-      onPointerDown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId);
-        last.current = null;
-        pick(e.clientY);
-      }}
-      onPointerMove={(e) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) pick(e.clientY);
-      }}
-      className="absolute end-0.5 top-1/2 z-[2] flex -translate-y-1/2 touch-none flex-col items-center px-1.5 py-1 select-none"
-    >
-      {letters.map((l) => (
-        <span key={l} className="text-[11px] leading-[15px] font-semibold text-(--fresh-ink)">
-          {l}
-        </span>
-      ))}
+    <div ref={root} aria-hidden className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+      {/* The blur behind the bowed letters, round the finger, fading out into the list. */}
+      <div
+        className="absolute end-0 h-[300px] w-[150px] backdrop-blur-[12px] transition-opacity duration-200 ease-out"
+        style={{
+          top: lastY - 150,
+          opacity: held ? 1 : 0,
+          background: "color-mix(in oklab, var(--background) 50%, transparent)",
+          WebkitMaskImage: `radial-gradient(150px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
+          maskImage: `radial-gradient(150px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
+        }}
+      />
+      <div
+        ref={box}
+        data-no-sheet-drag
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          last.current = null;
+          move(e.clientY);
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e.clientY);
+        }}
+        onPointerUp={release}
+        onPointerCancel={release}
+        onLostPointerCapture={release}
+        className="pointer-events-auto absolute end-1 top-1/2 flex -translate-y-1/2 touch-none flex-col items-center rounded-full px-1 py-1.5 select-none"
+        style={{ background: "color-mix(in oklab, var(--background) 62%, transparent)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)" }}
+      >
+        {letters.map((l, i) => {
+          // How near the finger this letter is, from 1 under it to nothing a few letters away, on a bell curve.
+          const d = touch ? touch.pos - (i + 0.5) : 99;
+          const near = still ? 0 : Math.exp(-(d * d) / 4.5);
+          const on = touch?.at === i;
+          return (
+            <span
+              key={l}
+              className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold transition-colors duration-150", on ? "text-foreground" : "text-(--fresh-ink)")}
+              style={{
+                transform: `translateX(${out * BOW_PX * near}px) scale(${1 + 0.55 * near})`,
+                transition: held ? "transform 140ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms" : "transform 420ms cubic-bezier(0.32, 0.72, 0, 1), color 150ms",
+              }}
+            >
+              {l}
+            </span>
+          );
+        })}
+      </div>
+      {/* The letter under the finger, big, in a round bubble beside it. */}
+      <div className="absolute end-[66px] top-0" style={{ transform: `translateY(${lastY - 28}px)`, transition: held ? "transform 120ms cubic-bezier(0.22, 1, 0.36, 1)" : "none" }}>
+        <AnimatePresence>
+          {touch && (
+            <motion.div
+              key="bubble"
+              initial={still ? { opacity: 0 } : { opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={still ? { opacity: 0 } : { opacity: 0, scale: 0.6, transition: { duration: 0.16, ease: "easeOut" } }}
+              transition={popSpring}
+              className="grid size-14 place-items-center rounded-full text-[26px] font-semibold text-foreground shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45),inset_0_1px_0_var(--glass-edge)]"
+              style={{ background: "color-mix(in oklab, var(--card) 72%, transparent)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", backdropFilter: "blur(18px) saturate(1.4)" }}
+            >
+              {letters[touch.at]}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -279,6 +350,24 @@ function NewChat() {
   const fold = useSearchFold();
   const looking = typing || fold.on;
   const list = useRef<HTMLDivElement>(null);
+  // Put down (Cancel), the sheet is back as it was in one move: the ways to start something are there again at once and the
+  // list fades up in its place from the top, rather than each part unfolding and the whole list sliding down the sheet after
+  // them. Lifting the search still folds them away as the field rises.
+  const [wasLooking, setWasLooking] = useState(looking);
+  const [putDown, setPutDown] = useState(false);
+  if (wasLooking !== looking) {
+    setWasLooking(looking);
+    setPutDown(!looking);
+  }
+  const lookedBefore = useRef(looking);
+  useLayoutEffect(() => {
+    const was = lookedBefore.current;
+    lookedBefore.current = looking;
+    const el = list.current;
+    if (!was || looking || !el) return;
+    el.scrollTop = 0;
+    el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  }, [looking]);
   const [since] = useState(() => Date.now() - 30 * 24 * 3600 * 1000);
 
   // The people talked with most over the last month, as WhatsApp's Frequently contacted: only worth a list of its own once
@@ -337,7 +426,7 @@ function NewChat() {
       <div data-search-moves className="relative flex min-h-0 flex-1 flex-col">
         <div ref={list} className="edge-top relative min-h-0 flex-1 overflow-y-auto overscroll-contain pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10">
           {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top. */}
-          <Folding show={!looking} id="start">
+          <Folding show={!looking} id="start" bulk={putDown}>
             <ul role="list" className={cn(CARD, "mt-1")}>
               <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
               <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
@@ -416,7 +505,7 @@ function NewChat() {
             <p className="px-8 py-10 text-center text-[14px] text-pretty text-muted-foreground">{t("chats.new.noMatch")}</p>
           </Folding>
           {/* No contacts yet: the picture, which steps aside while a search is on. */}
-          <Folding show={!looking && contacts.length === 0} id="empty">
+          <Folding show={!looking && contacts.length === 0} id="empty" bulk={putDown}>
             <div className="px-8 py-6">
               <Empty compact icon={UserPlus} art="contacts" title={t("chats.empty.action")} text={t("chats.empty.text")} />
             </div>

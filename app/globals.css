@@ -1363,20 +1363,6 @@ body {
 .inset-rows > *:has([data-row-icon]) + *:has([data-row-icon])::before {
   inset-inline-start: calc(1rem + 1.5rem + 0.875rem);
 }
-/* Appearance's three themes (appearance-parts.tsx): a small screen each, ringed by a hairline at rest and by the ink when
-   picked, with a gap of the page between, as the picked wallpaper on an iPhone is ringed. */
-.theme-card {
-  --card-ring: color-mix(in oklab, var(--foreground) 12%, transparent);
-  box-shadow:
-    0 0 0 1px var(--card-ring),
-    0 10px 24px -14px rgb(0 0 0 / 0.35);
-}
-.theme-card-on {
-  box-shadow:
-    0 0 0 2.5px var(--background),
-    0 0 0 4.5px var(--foreground),
-    0 14px 28px -14px rgb(0 0 0 / 0.4);
-}
 /* A form beside the Calls log on a computer (calls.tsx, PaneForm): its button bar at the foot fades into the page, not a sheet. */
 [data-calls-pane] :is(.sheet-foot, .sheet-bar) {
   background: linear-gradient(to bottom, transparent, var(--background) 0.875rem);
@@ -1602,10 +1588,6 @@ body {
   :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent) {
     animation: none !important;
   }
-}
-/* The chat preview at the top of Appearance takes the chat's soft depth. */
-.appearance-preview {
-  box-shadow: 0 18px 40px -24px var(--glass-shadow);
 }
 /* Rows led by a picture (people, groups) start their rule where their names start. */
 .inset-rows > *:has([data-row-avatar]) + *:has([data-row-avatar])::before {
@@ -2786,13 +2768,19 @@ html[data-kb-overlay][data-keyboard] .min-h-dvh {
   min-height: var(--vvh) !important;
 }
 html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong {
-  max-height: calc(var(--vvh) - max(10px, env(safe-area-inset-top))) !important;
+  max-height: calc(var(--vvh) - var(--sheet-top, max(10px, env(safe-area-inset-top)))) !important;
+}
+/* A sheet held to what is left above the keys shrinks on the same curve as its foot rises, so its top stays where it was
+   rather than dropping by the keys' height and climbing back. A tall sheet names where its top is (--sheet-top). */
+:where(html[data-kb-overlay] [role="dialog"].glass-strong) {
+  transition: max-height 285ms cubic-bezier(0.2, 0, 0, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-keyboard-move] [data-shell-ready] {
     transition: none;
   }
-  :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch])) {
+  :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch])),
+  :where(html[data-kb-overlay] [role="dialog"].glass-strong) {
     transition: none;
   }
 }
@@ -3246,3 +3234,12 @@ html[data-boot-again] [data-boot] > * {
     display: none;
   }
 }
+
+/* A tab's list the first time it opens in a visit (ScrollPage's `drop`, and the rows of Chats and Calls): it comes down into
+   place from just above, under a title and search that stand still. `backwards`: nothing is left on it once it is in place. */
+@keyframes list-drop {
+  from { opacity: 0; transform: translateY(-14px); }
+}
+.list-drop { animation: list-drop 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@media (prefers-reduced-motion: reduce) { .list-drop { animation: none; } }
+html[data-reduce-motion="true"] .list-drop { animation: none; }

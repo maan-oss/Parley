@@ -262,8 +262,9 @@ export async function keepUpdates(account: string, statuses: Status[]): Promise<
   if (!archiveOn() || typeof indexedDB === "undefined") return;
   await start(account);
   const now = Date.now();
+  const gone = letGoList(account);
   for (const s of statuses) {
-    if (items.has(s.id) || !keepable(s, account)) continue;
+    if (items.has(s.id) || gone[s.id] || !keepable(s, account)) continue;
     if ((trying.get(s.id) ?? 0) > now - 60_000) continue;
     trying.set(s.id, now);
     let file: Blob | undefined;
@@ -322,6 +323,7 @@ async function forget(id: string) {
 // and the server's removal of one deleted on another device, lib/e2e/flow.ts).
 export async function removeArchived(account: string, id: string): Promise<void> {
   await start(account);
+  letGoOf(account, [id]);
   if (!items.has(id)) return;
   await forget(id).catch(() => {});
   publish();
@@ -330,8 +332,36 @@ export async function removeArchived(account: string, id: string): Promise<void>
 // Deletes everything kept for this account here (Settings → Privacy → Status → Clear archive).
 export async function clearAccountArchive(account: string): Promise<void> {
   await start(account);
-  for (const id of [...items.keys()]) await forget(id).catch(() => {});
+  const ids = [...items.keys()];
+  letGoOf(account, ids);
+  for (const id of ids) await forget(id).catch(() => {});
   publish();
+}
+
+// Updates deleted from the archive here, by id: never kept again. One deleted while it is still up on the status was kept
+// again at once (the keeper keeps every live update of yours), so a cleared archive filled itself back up. Kept for as long
+// as an update can be up (and a little), then let go; a short list in localStorage.
+const LET_GO_KEY = "parley.statusArchive.letGo";
+const LET_GO_MS = 2 * 24 * 60 * 60_000;
+function letGoList(account: string): Record<string, number> {
+  try {
+    const all = JSON.parse(localStorage.getItem(spaced(LET_GO_KEY)) ?? "{}") as Record<string, Record<string, number>>;
+    return all[account] ?? {};
+  } catch {
+    return {};
+  }
+}
+function letGoOf(account: string, ids: string[]): void {
+  try {
+    const all = JSON.parse(localStorage.getItem(spaced(LET_GO_KEY)) ?? "{}") as Record<string, Record<string, number>>;
+    const now = Date.now();
+    const mine = Object.fromEntries(Object.entries(all[account] ?? {}).filter(([, at]) => now - at < LET_GO_MS));
+    for (const id of ids) mine[id] = now;
+    all[account] = mine;
+    localStorage.setItem(spaced(LET_GO_KEY), JSON.stringify(all));
+  } catch {
+    // Not remembered: a live update cleared here may be kept again.
+  }
 }
 
 // Forgets everything (signing out of this browser).

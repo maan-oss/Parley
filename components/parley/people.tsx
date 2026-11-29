@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type Form
 import { useRouter } from "next/navigation";
 import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
-import { Clock, Heart, Hand, Languages, MapPin, UserRoundPlus, Users } from "lucide-react";
+import { Clock, Ellipsis, Heart, Hand, Languages, MapPin, Plus, Settings2, UserRoundPlus, Users } from "lucide-react";
 import { answerAsk, askToTalk, meetPeople, meetRequests, notNowPerson, takeBackAsk, type Result } from "@/app/actions";
 import { MEET_REQUESTS_KEY, askTab, meetKey, peekTab } from "./tab-data";
 import { HIDE_DAYS, NOTE_MAX, nativeName, type Interest, type PersonCard, type Reason } from "@/lib/meet";
@@ -12,7 +12,7 @@ import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { Avatar, Button, EASE, Empty, Loading, PageTitle, Segmented, Sheet, SheetActions, spring, useIsSplit, useNow, useReduceMotion } from "./ui";
+import { ActionMenu, Avatar, Button, EASE, Empty, IconButton, Loading, PageTitle, Segmented, Sheet, SheetActions, spring, useIsSplit, useNow, useReduceMotion } from "./ui";
 import { SWAP_FADE_MS, swapIn, swapShift } from "./sliding-pill";
 import { PaneRest } from "./pane-rest";
 import { Chip, ChipRow, INTEREST_GROUPS, INTEREST_ORDER, SideScroll, interestEmoji, interestLabel, joinNames } from "./meet-editors";
@@ -85,6 +85,7 @@ function PeopleView() {
   const [sayHi, setSayHi] = useState<PersonCard | null>(null);
   // Meet people set up right here, in a sheet over the tab (meet-setup.tsx), rather than in Settings.
   const [setupOpen, setSetupOpen] = useState(false);
+  const [pageMenu, setPageMenu] = useState<{ x: number; y: number } | null>(null);
   const [blocking, setBlocking] = useState<PersonCard | null>(null);
   const sayHiCard = useHeldCard(sayHi);
   const blockingCard = useHeldCard(blocking);
@@ -419,14 +420,37 @@ function PeopleView() {
     </AnimatePresence>
   );
 
+  // The title row's buttons, where every tab has them: … (Meet settings) and, at the far end, + for a new chat.
+  const titleButtons = (
+    <>
+      <IconButton
+        label={t("common.more")}
+        icon={Ellipsis}
+        tone="bar"
+        aria-haspopup="menu"
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setPageMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+        }}
+      />
+      <IconButton label={t("chats.newChat")} icon={Plus} tone="bar" onClick={() => router.push("/new/chat")} />
+    </>
+  );
+
   return (
     <>
       <MeetSetupSheet open={setupOpen} onClose={() => setSetupOpen(false)} />
+      <ActionMenu
+        open={!!pageMenu}
+        onClose={() => setPageMenu(null)}
+        anchor={pageMenu}
+        items={[{ key: "settings", label: t("meet.people.emptyButton"), icon: Settings2, onSelect: () => setSetupOpen(true) }]}
+      />
       {split ? (
         <div className="flex min-h-0 min-w-0 flex-1">
           <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">
-            <PageTitle title={t("meet.people.title")} />
-            <ScrollPage>
+            <PageTitle title={t("meet.people.title")} trailing={titleButtons} />
+            <ScrollPage drop="people-side">
               {segmented}
               {filtersNode}
               <div className="relative mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
@@ -444,8 +468,8 @@ function PeopleView() {
         </div>
       ) : (
         <>
-          <PageTitle title={t("meet.people.title")} />
-          <ScrollPage>
+          <PageTitle title={t("meet.people.title")} trailing={titleButtons} />
+          <ScrollPage drop="people">
             {segmented}
             {filtersNode}
             <div className={cn("relative mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>

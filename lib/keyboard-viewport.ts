@@ -16,7 +16,9 @@
 // up, and when a field is tapped the app starts fitting itself to it at once, instead of waiting for the browser to say how
 // tall the keys are. The first time on an iPhone, before any keyboard has been measured, a usual keyboard's height stands in.
 // The browser's own numbers take over as they come; a guess not borne out within a moment (a hardware keyboard) is let go.
-// Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone.
+// Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone. A
+// search field is never scrolled into view: it lifts itself to the top as it is tapped (search-fold.tsx), and being scrolled
+// as well moved the sheet or page it is in.
 export const KEYBOARD_SCRIPT = `(function(){
 var v=window.visualViewport;if(!v)return;
 var d=document.documentElement,r=0,soon=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
@@ -28,7 +30,7 @@ if(!ios&&!/; wv\\)/.test(ua)&&navigator.virtualKeyboard&&matchMedia("(pointer: c
 function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}
 function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA"||f.isContentEditable||(f.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(f.type)))}
 function move(way){d.setAttribute("data-keyboard-move",way);clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}
-function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView)try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
+function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
 function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t));d.style.setProperty("--vvh",Math.round(h)+"px");d.style.setProperty("--vvt",Math.round(t)+"px");d.style.setProperty("--kb",kb+"px");if(!d.hasAttribute("data-keyboard")){move("up");d.setAttribute("data-keyboard","");into()}}
 function off(){if(d.hasAttribute("data-keyboard")){move("down");d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt");d.style.removeProperty("--kb")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
 function a(){r=0;var ih=window.innerHeight,t=typing();

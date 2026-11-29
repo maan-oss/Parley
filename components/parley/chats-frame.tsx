@@ -385,7 +385,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
           onClose={() => leaveArea(NEW_PATH, chatsRouter, "/chats")}
           title={t("chats.newChat")}
           bare
-          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] !bg-background"
+          className="h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] max-h-[calc(100dvh-max(10px,env(safe-area-inset-top))-8px)] [--sheet-top:calc(max(10px,env(safe-area-inset-top))+8px)] !bg-background"
           bodyClassName="relative flex flex-col overflow-hidden"
         >
           {sheetPage && <SheetPages path={sheetPage.path}>{sheetPage.page}</SheetPages>}

@@ -120,7 +120,7 @@ interface Viewing {
 
 export function UpdatesScreen() {
   const { state, act, toast, confirmed } = useApp();
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const router = useRouter();
   const now = useNow(30_000);
   const pending = usePendingStatuses();
@@ -388,32 +388,28 @@ export function UpdatesScreen() {
     </div>
   );
 
-  // The phone's title row: a camera for a photo or video update, and … for the rest, as WhatsApp's bar has them. (A
-  // computer's title row is drawn with its two panes, below.)
+  // The title row's two buttons, in the same places as every tab's: … (who sees your updates, a new channel) and, at the far
+  // end, the camera for a photo or video update, where Chats and Calls have their +.
+  const titleButtons = (
+    <>
+      <IconButton
+        label={t("common.more")}
+        icon={MoreHorizontal}
+        tone="bar"
+        aria-haspopup="menu"
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setPageMenu({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 });
+        }}
+      />
+      <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
+    </>
+  );
   const title = (
     <div className="mx-auto w-full max-w-[400px]">
-      <PageTitle
-        className="md:px-0"
-        title={t("chats.nav.updates")}
-        trailing={
-          <div className="flex items-center gap-2">
-            <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
-            <IconButton
-              label={t("common.more")}
-              icon={MoreHorizontal}
-              tone="bar"
-              aria-haspopup="menu"
-              onClick={(e) => {
-                const r = e.currentTarget.getBoundingClientRect();
-                setPageMenu({ x: r.right - 264, y: r.bottom + 6 });
-              }}
-            />
-          </div>
-        }
-      />
+      <PageTitle className="md:px-0" title={t("chats.nav.updates")} trailing={titleButtons} />
     </div>
   );
-
 
   // On a phone, in the spirit of WhatsApp's page: your own card first, then one list of the people with something new, each a
   // row with their picture in a ring and their newest update small at the end, then the ones already seen in a list that folds
@@ -518,14 +514,9 @@ export function UpdatesScreen() {
           <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">
             <PageTitle
               title={t("chats.nav.updates")}
-              trailing={
-                <>
-                  <IconButton label={t("status.privacyButton")} icon={Lock} tone="bar" onClick={() => setPrivacyOpen(true)} />
-                  <IconButton label={t("status.compose.photoOrVideo")} icon={Camera} tone="bar" onClick={() => media.open()} />
-                </>
-              }
+              trailing={titleButtons}
             />
-            <ScrollPage>
+            <ScrollPage drop="updates-side">
               {media.input}
               {photos.input}
               {videos.input}
@@ -612,7 +603,7 @@ export function UpdatesScreen() {
           {/* Statuses is a tab now, so its header is the same title row as Chats and Calls, not a step in from somewhere. The
               title sits where every tab's title sits, so switching tabs never moves it. */}
           {title}
-          <ScrollPage>
+          <ScrollPage drop="updates">
             {media.input}
             {photos.input}
             {videos.input}
@@ -656,7 +647,7 @@ export function UpdatesScreen() {
         }
       />
 
-      {/* The phone's … at the top: who sees your updates, and a new channel. */}
+      {/* The … at the top: who sees your updates, and a new channel. */}
       <ActionMenu
         open={!!pageMenu}
         onClose={() => setPageMenu(null)}
@@ -871,7 +862,10 @@ function ArchiveRow() {
   const router = useRouter();
   const me = state.me.id;
   const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
-  const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items;
+  const all = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items;
+  // Only updates that have ended count (one still up is on your status, not in the archive: status-archive.tsx).
+  const tick = useNow(60_000);
+  const kept = useMemo(() => (tick === null ? [] : all.filter((u) => !isLive(u, tick))), [all, tick]);
   // It rises in only when it arrives while the page is open; coming back to Updates, it is simply there.
   const [there] = useState(() => archiveSnapshot().loaded);
   const newest = kept[0];

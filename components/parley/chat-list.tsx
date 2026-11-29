@@ -12,7 +12,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, PhoneMissed, VideoOff } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, PhoneMissed, VideoOff } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -740,7 +740,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           trailing={
             <>
               {moreButton}
-              <IconButton label={t("chats.newChat")} icon={SquarePen} size="md" tone="bar" tip="bottom" onClick={() => router.push("/new/chat")} />
+              <IconButton label={t("chats.newChat")} icon={Plus} size="md" tone="bar" tip="bottom" onClick={() => router.push("/new/chat")} />
             </>
           }
         />
@@ -1147,7 +1147,9 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
             <ClosingRow
               key={chat.id}
               data-flip={chat.id}
-              initial={firstRows && i >= firstRows ? false : { opacity: 0, transform: "translateX(0px) translateY(8px)" }}
+              // The first time the list shows, its rows come down into place from just above, top row first (as WhatsApp's do); a
+              // chat that arrives later rises in on its own.
+              initial={firstRows && i >= firstRows ? false : { opacity: 0, transform: `translateX(0px) translateY(${firstShow ? -12 : 8}px)` }}
               // The delay only plays when a row first appears; after that the row only moves (FlipList) or closes up as it goes.
               animate={{ opacity: 1, transform: "translateX(0px) translateY(0px)", transition: { ...spring, delay: stagger(i, 0.022, 12) }, transitionEnd: { transform: "none" } }}
               transition={spring}

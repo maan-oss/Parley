@@ -216,6 +216,11 @@ export function applyUpdate(): void {
     return;
   }
   navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload(), { once: true });
+  // Taken over as soon as the new version says it has (a browser can be slow to tell the page its controller changed).
+  const next = waiting;
+  next.addEventListener("statechange", () => {
+    if (next.state === "activated") window.location.reload();
+  });
   // The worker in charge stops keeping files first (public/sw-core.js, "yield"): a browser holds the new worker back until
   // the one in charge has nothing in hand, so a download still going made Restart do nothing for as long as it took.
   navigator.serviceWorker.controller?.postMessage({ type: "yield" });

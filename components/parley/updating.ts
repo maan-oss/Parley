@@ -14,6 +14,8 @@ const NOTE = "parley.restart";
 export type RestartNote = { at: number; title: string; sub: string; awayAt: number | null; from?: string | null; drawn?: number; locked?: boolean };
 // When an update last didn't take: Parley doesn't try again by itself for a while, so it never goes round and round.
 const MISSED = "parley.update-missed";
+// When the screen put up as Parley opened last had to go again, the update not taken (dropEarlyUpdate).
+const DROPPED = "parley.update-dropped";
 const MISSED_PAUSE_MS = 3 * 60_000;
 const pageBuild = () => document.getElementById("parley-build")?.getAttribute("data-build") || null;
 export function updateMissedLately(): boolean {
@@ -37,6 +39,12 @@ export function dropEarlyUpdate(): void {
   if (going || !shownEarly()) return;
   (window as UpdateWindow).__parleyUpdateEarly = false;
   drawing()?.cancel();
+  // Not put up again as pages load for a while (updating-cover.tsx reads this), so it doesn't come and go on each one.
+  try {
+    sessionStorage.setItem(DROPPED, String(Date.now()));
+  } catch {
+    // It may show once more; nothing worse.
+  }
 }
 
 let read = false;
@@ -94,9 +102,9 @@ export function startUpdate(words: { title: string; sub: string }, awayAt: numbe
   // The screen comes up over the app and settles before the page goes (its rise is over by then, so the page after, which
   // shows it at rest, takes over with nothing moving).
   window.setTimeout(applyUpdate, awayAt === null ? 480 : 0);
-  // A worker that never takes over (it shouldn't happen) still gets the new build on a plain reload, soon: the screen can't
-  // be used while it is up.
-  window.setTimeout(() => window.location.reload(), 4500);
+  // A worker that never takes over (it shouldn't happen) still gets the new build on a plain reload. Not too soon: a reload
+  // while the new version is still taking over loads the old one again, and the update is missed.
+  window.setTimeout(() => window.location.reload(), 9000);
 }
 
 // The page loaded for an update has its code running: the second piece is done, and the third is drawn while the app draws
