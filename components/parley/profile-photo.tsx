@@ -1,5 +1,6 @@
 "use client";
 
+import { bannerTone } from "./banner-tone";
 import dynamic from "next/dynamic";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -439,18 +440,8 @@ export function EditableBanner({
 }
 
 // The colour a banner shows before there is a picture: the person's own hue, pale in light mode and deep in dark mode.
-// A banner with no picture: the person's own colour as light falls across a wall, brighter at one corner, deeper at the other,
-// with a neighbouring hue drifting in from the far side, over a fine grain so it reads as a surface rather than a flat fill.
-export function bannerTone(hue: number): string {
-  const tone = (h: number, light: string, sat = "var(--tone-sat)") => `hsl(${(h + 360) % 360} ${sat} ${light})`;
-  return [
-    BANNER_GRAIN,
-    `radial-gradient(90% 140% at 8% 0%, ${tone(hue - 12, "calc(var(--tone-hi) + 2%)", "calc(var(--tone-sat) + 8%)")} 0%, transparent 62%)`,
-    `radial-gradient(80% 130% at 100% 100%, ${tone(hue + 30, "var(--tone-lo)", "calc(var(--tone-sat) + 14%)")} 0%, transparent 70%)`,
-    `linear-gradient(120deg, ${tone(hue, "var(--tone-hi)")}, ${tone(hue, "var(--tone-lo)", "calc(var(--tone-sat) - 5%)")})`,
-  ].join(", ");
-}
-const BANNER_GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 160px 160px`;
+// The colour a banner without a picture shows (banner-tone.ts), here for the screens that took it from here.
+export { bannerTone };
 
 // ----- Cropping: move and scale the picture inside a frame -----
 
