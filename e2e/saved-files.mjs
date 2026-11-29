@@ -216,7 +216,7 @@ try {
   await check("Ann signs up on the first device", signUp(A, ANN));
   await check("Ann opens Message yourself", (async () => {
     await A.goto(`${BASE}/new/chat`);
-    await A.getByText("Message yourself", { exact: true }).click();
+    await A.getByText("Notes and reminders for yourself", { exact: true }).click();
     await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
     await composer(A).waitFor({ timeout: T });
   })());

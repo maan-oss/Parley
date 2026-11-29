@@ -212,7 +212,7 @@ await A.evaluate(() => {
     }
   }).observe(document.body, { childList: true, subtree: true });
   new MutationObserver((_muts, obs) => {
-    if (document.querySelector('[role="dialog"][aria-label="Bump to share"] div[style*="margin-left: -60px"]')) {
+    if (document.querySelector('[role="dialog"][aria-label="Bump to share"] .bump-behind')) {
       window.__matchStart = Date.now();
       obs.disconnect();
     }

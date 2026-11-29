@@ -596,8 +596,10 @@ function Story({
       v.pause();
       return;
     }
-    v.play().catch(() => {
-      // A browser that won't play sound without a fresh tap still plays it muted.
+    v.play().catch((err: unknown) => {
+      // A browser that won't play sound without a fresh tap still plays it muted. Only that refusal mutes it: a play cut
+      // short by a pause (a press held on the update, the next clip) is just started again by this effect.
+      if ((err as { name?: string } | null)?.name !== "NotAllowedError") return;
       v.muted = true;
       setMuted(true);
       void v.play().catch(() => {});

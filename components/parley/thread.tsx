@@ -8,6 +8,7 @@ import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { glintMessage } from "./glint";
+import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
@@ -2717,6 +2718,7 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
       exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, transform: "scale(0.86)", filter: "blur(10px)", transition: { duration: 0.42, ease: [0.32, 0.72, 0, 1] } }}
       className={cn("hello-stage relative mx-auto my-6 w-full max-w-[330px] origin-top", reduce && "hello-still")}
     >
+      <RainbowEdge kind="hello" />
       <div className="hello-card relative isolate overflow-hidden rounded-[34px] px-6 pt-5 pb-5 text-center text-white" style={{ background: posterTone(user.hue) }}>
         <p className="hello-in relative h-5 text-[13px] font-medium text-white/80" style={{ animationDelay: "380ms" }}>
           <AnimatePresence initial={false} mode="popLayout">
@@ -2737,9 +2739,10 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
         </div>
         <p dir="auto" className="hello-in mt-4 text-[31px] leading-[1.05] font-extrabold tracking-[-0.025em] text-balance [text-shadow:0_1px_12px_rgb(0_0_0/0.12)]" style={{ animationDelay: "360ms" }}>
           {lines.map((line, i) => (
-            <span key={i} className="block truncate">
-              {line}
-            </span>
+            <Fragment key={i}>
+              {i > 0 && " "}
+              <span className="block truncate">{line}</span>
+            </Fragment>
           ))}
         </p>
         <p className="hello-in mt-2 text-[13.5px] font-medium text-white/80" style={{ animationDelay: "400ms" }}>

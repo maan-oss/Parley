@@ -164,7 +164,7 @@ try {
   await calm.ctx.close();
 
   // ----- Setup's progress is the mark, and the mark is carried into Chats -----
-  for (const [where, options, place] of [["a phone", PHONE, "art"], ["a computer", DESK, "mark"]]) {
+  for (const [where, options, place] of [["a phone", PHONE, "art"], ["a computer", DESK, "art"]]) {
     const run = await open(options);
     const p = run.page;
     await p.goto(`${BASE}/welcome`);
@@ -198,7 +198,8 @@ try {
     await p.getByRole("button", { name: "Next", exact: true }).click();
     await p.locator('[role="progressbar"][aria-valuetext="Step 2 of 4"]').waitFor({ timeout: T });
     await p.waitForTimeout(700);
-    log((await p.locator('[role="progressbar"] svg[data-laid]').getAttribute("data-laid")) === "1.00", "finishing the first screen lays the first piece");
+    // Three pieces across the four screens: a share of them for each screen done, the last laid by finishing.
+    log((await p.locator('[role="progressbar"] svg[data-laid]').getAttribute("data-laid")) === (3 / 4).toFixed(2), "finishing the first screen lays its share of the mark");
     // Your people, then bringing in chats: both skipped.
     await p.getByRole("button", { name: "Skip", exact: true }).click();
     await p.locator('[role="progressbar"][aria-valuetext="Step 3 of 4"]').waitFor({ timeout: T });

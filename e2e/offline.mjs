@@ -347,22 +347,35 @@ try {
   })());
 
   // ===== A new build takes over =====
-  await check("a new build downloads beside the old one, is offered as Update ready, and takes over whole", (async () => {
+  await check("a new build downloads beside the old one and takes over whole once Parley is out of sight", (async () => {
     await A.goto(`${BASE}/chats`);
     await row(A, BEN.name).waitFor({ timeout: T });
     const before = await A.evaluate(() => document.getElementById("parley-build")?.getAttribute("data-build"));
-    // A page that has been used is offered the update rather than restarted into it (lib/sw-client.ts updateCostsNothing).
+    // A page that has been used isn't restarted under the person's hands (lib/sw-client.ts updateCostsNothing).
     await A.keyboard.press("Shift");
     await A.waitForTimeout(500);
     fs.writeFileSync(TAG_FILE, `t${R}`);
     await A.evaluate(() => navigator.serviceWorker.getRegistration().then((r) => r?.update()));
-    await A.getByRole("button", { name: "Restart", exact: true }).waitFor({ timeout: 60_000 });
-    await shot(A, "update-ready-desktop");
+    await A.waitForTimeout(3000);
     // The old build still runs, and its chats still open.
     await row(A, BEN.name).click();
     await thread(A).getByText(W.later).first().waitFor({ timeout: T });
-    await A.getByRole("button", { name: "Restart", exact: true }).click();
+    log((await A.evaluate(() => document.getElementById("parley-build")?.getAttribute("data-build"))) === before, "while it is in use, the page stays on the build it opened with");
+    // Parley takes the update by itself as it goes out of sight (shell.tsx, UpdateRunner): the page is sent to the background
+    // until it has, once the new build is kept and ready.
+    const build = () => A.evaluate(() => document.getElementById("parley-build")?.getAttribute("data-build")).catch(() => before);
+    const hide = () =>
+      A.evaluate(() => {
+        Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+        document.dispatchEvent(new Event("visibilitychange"));
+      }).catch(() => {});
+    const until = Date.now() + 60_000;
+    while ((await build()) === before && Date.now() < until) {
+      await hide();
+      await A.waitForTimeout(1500);
+    }
     await A.waitForFunction((b) => document.getElementById("parley-build")?.getAttribute("data-build") !== b, before, { timeout: T });
+    await A.waitForLoadState("load");
     const after = await A.evaluate(() => document.getElementById("parley-build")?.getAttribute("data-build"));
     if (!after?.endsWith(`-t${R}`)) throw new Error(`page build ${after}`);
     const worker = await A.evaluate(

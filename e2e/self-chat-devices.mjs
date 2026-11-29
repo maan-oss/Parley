@@ -88,7 +88,7 @@ try {
   })());
 
   await A.goto(`${BASE}/new/chat`);
-  await A.getByText("Message yourself", { exact: true }).click();
+  await A.getByText("Notes and reminders for yourself", { exact: true }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = A.url().match(/\/chats\/([^/?]+)/)[1];
   await composer(A).waitFor({ timeout: T });

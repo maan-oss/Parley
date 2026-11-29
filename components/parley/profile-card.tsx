@@ -160,7 +160,7 @@ function EditableLine({
         type="button"
         aria-label={label}
         onClick={() => setEditing(true)}
-        className={cn("focus-inset group flex max-w-full items-center gap-2 rounded-xl px-2 py-0.5 text-center transition-colors hover:bg-foreground/[0.05]", className)}
+        className={cn("hit-area focus-inset group relative flex max-w-full items-center gap-2 rounded-xl px-2 py-0.5 text-center transition-colors hover:bg-foreground/[0.05]", className)}
       >
         <span dir="auto" className={cn("min-w-0 break-words", !value && "border-b border-dashed border-foreground/30")}>
           {value || placeholder}

@@ -161,7 +161,7 @@ async function waitForDevice(who, page) {
 async function postText(page, text, audience = null) {
   await page.goto(`${BASE}/updates`);
   await page.getByRole("button", { name: "Add to my updates" }).click();
-  await page.getByLabel("Update text", { exact: true }).fill(text);
+  await page.getByRole("textbox", { name: "Update text", exact: true }).fill(text);
   await page.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await page.getByRole("slider", { name: "Colour", exact: true }).focus();
   await page.keyboard.press("Shift+ArrowRight");

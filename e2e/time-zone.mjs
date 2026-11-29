@@ -58,7 +58,7 @@ try {
 
   // A note to self: a chat with a text message in it.
   await page.goto(`${BASE}/new/chat`);
-  await page.getByText("Message yourself", { exact: true }).click();
+  await page.getByText("Notes and reminders for yourself", { exact: true }).click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const box = page.getByLabel("Message", { exact: true });
   await box.fill("What time is it here?");

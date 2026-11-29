@@ -1,8 +1,8 @@
 "use client";
 
 import * as motion from "motion/react-m";
-import { useMemo, useState, type ReactNode } from "react";
-import { AnimatePresence } from "motion/react";
+import { useId, useMemo, useState, type ReactNode } from "react";
+import { AnimatePresence, useIsPresent } from "motion/react";
 import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
@@ -418,14 +418,7 @@ export function CallsScreen() {
           <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">{log}</div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <AnimatePresence mode="popLayout" initial={false}>
-              <motion.div
-                key={info ? `info-${info[0]}` : pane ? `${pane.kind}-${pane.n}` : "call"}
-                initial={{ opacity: 0, transform: "translateY(8px)" }}
-                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                exit={{ opacity: 0, transform: "translateY(-6px)" }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-h-0 flex-1 flex-col"
-              >
+              <PaneSwap key={info ? `info-${info[0]}` : pane ? `${pane.kind}-${pane.n}` : "call"}>
                 {info ? (
                   <>
                     <PageTitle title={t("calls.info.title")} trailing={<IconButton label={t("common.close")} icon={X} tone="ghost" onClick={() => setInfo(null)} />} />
@@ -444,7 +437,7 @@ export function CallsScreen() {
                 ) : (
                   <CallPad onDial={(id, media) => void dial(id, media)} />
                 )}
-              </motion.div>
+              </PaneSwap>
             </AnimatePresence>
           </div>
         </div>
@@ -491,14 +484,47 @@ export function CallsScreen() {
 
 // A form beside the log on a computer (a new call link, a booked call): its title over the same column as the form, with a
 // close that goes back to who to call. The form's own button stays at the foot of the pane as it does at a sheet's.
+// What the space beside the log shows, changing over: the new one rises in as the old one fades. The one going can't be
+// reached while it fades (a press, a key or a screen reader finds only the one coming), so two of the same are never there
+// at once.
+function PaneSwap({ children }: { children: ReactNode }) {
+  const present = useIsPresent();
+  return (
+    <motion.div
+      inert={!present}
+      aria-hidden={!present || undefined}
+      initial={{ opacity: 0, transform: "translateY(8px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+      exit={{ opacity: 0, transform: "translateY(-6px)" }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="flex min-h-0 flex-1 flex-col"
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 function PaneForm({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const { t } = useI18n();
+  const heading = useId();
   return (
-    <div data-calls-pane className="flex min-h-0 flex-1 flex-col">
+    // A region named by its title, so it can be found as the sheet it stands in for on a phone; Escape closes it, as it
+    // closes the sheet (a menu or picker open inside it takes its own Escape first).
+    <div
+      data-calls-pane
+      role="region"
+      aria-labelledby={heading}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || e.defaultPrevented) return;
+        e.preventDefault();
+        onClose();
+      }}
+      className="flex min-h-0 flex-1 flex-col"
+    >
       <div className="scroll-edge min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-col px-4">
           <div className="flex items-center gap-3 px-5 pt-6 pb-4 md:px-6">
-            <h1 className="min-w-0 flex-1 text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{title}</h1>
+            <h1 id={heading} className="min-w-0 flex-1 text-[26px] leading-[1.2] font-bold tracking-[-0.02em]">{title}</h1>
             <IconButton label={t("common.close")} icon={X} tone="ghost" onClick={onClose} />
           </div>
           {children}

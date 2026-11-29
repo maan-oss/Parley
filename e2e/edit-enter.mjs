@@ -47,7 +47,7 @@ try {
   await A.waitForURL("**/chats", { timeout: T });
 
   await A.goto(`${BASE}/new/chat`);
-  await A.getByText("Message yourself", { exact: true }).click();
+  await A.getByText("Notes and reminders for yourself", { exact: true }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await composer().waitFor({ timeout: T });
 

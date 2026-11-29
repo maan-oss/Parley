@@ -8,7 +8,7 @@
 // screen, and the other person's card growing out of it (Match, below).
 //
 // The screens take the whole phone and say as little as they can: a moving picture, one line, and one or two buttons.
-import { useEffect, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, type ReactNode } from "react";
 import { haptic } from "@/lib/haptics";
 import { createPortal } from "react-dom";
 import { AnimatePresence, useReducedMotion, type Transition } from "motion/react";
@@ -21,6 +21,7 @@ import { useApp } from "./provider";
 import { cancelBump, notNow, saveMatch, set, startBump, usePhase } from "./bump-store";
 import { Avatar, Button, EASE, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted } from "./ui";
 import { posterTone } from "./banner-tone";
+import { RainbowEdge } from "./rainbow-edge";
 import { cn } from "@/lib/cn";
 
 // A picture or a screen settling into place.
@@ -205,11 +206,11 @@ function Listening({ me, knocks }: { me: User; knocks: number }) {
 }
 
 // The match, as two iPhones touching top to top show it with NameDrop. Where the phones met, at the top, light blooms; the
-// edge of the screen lights from there down both sides; a wave of it runs down the screen, softening what it passes over as
-// a lens would, while this phone's own picture sinks back out of focus. Out of the light at the top the other person's card
-// grows down, soft and bright at first and coming sharp as it reaches its size, with a ring of colour round its edge that
-// fades once it has landed: their poster, their picture large, their name big over two lines, their username. Then the two
-// choices rise under it. Reduced motion shows the card as it ends.
+// edge of the screen lights from there down both sides; a wave of it runs down the screen, lifting what it passes over,
+// while this phone's own picture sinks back out of focus. Out of the light at the top the other person's card grows down,
+// soft and bright at first and coming sharp as it reaches its size, with a ring of colour round its edge that fades once it
+// has landed (rainbow-edge.tsx): their poster, their picture large, their name big over two lines, their username. Then the
+// two choices rise under it. Reduced motion shows the card as it ends.
 function splitName(name: string): string[] {
   const space = name.indexOf(" ");
   return space > 0 ? [name.slice(0, space), name.slice(space + 1)] : [name];
@@ -220,16 +221,19 @@ function ContactCard({ person, badge, still = false }: { person: User; badge?: R
   const ground = person.banner ? `linear-gradient(to bottom, rgb(0 0 0 / 0.22), transparent 32%, rgb(0 0 0 / 0.12) 52%, rgb(0 0 0 / 0.62)), url(${JSON.stringify(person.banner)}) center / cover` : posterTone(person.hue);
   return (
     <div className={cn("bump-card-stage relative flex min-h-0 flex-1", still && "bump-still")}>
+      <RainbowEdge kind="bump" />
       <div className="bump-card relative isolate flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden rounded-[44px] px-6 text-center text-white" style={{ background: ground }}>
         <div className="bump-in relative rounded-full shadow-[0_22px_46px_-18px_rgb(0_0_0/0.5)] ring-[5px] ring-white/35" style={{ animationDelay: "330ms" }}>
           <Avatar name={person.name} hue={person.hue} photo={person.photo} size={148} />
           {badge}
         </div>
         <p dir="auto" className="bump-in mt-6 max-w-full text-[38px] leading-[1.04] font-extrabold tracking-[-0.03em] [text-shadow:0_2px_18px_rgb(0_0_0/0.18)]" style={{ animationDelay: "400ms" }}>
+          {/* Two lines on screen, one name to a screen reader (and to a copy): the space between them is kept. */}
           {lines.map((line, i) => (
-            <span key={i} className="block truncate">
-              {line}
-            </span>
+            <Fragment key={i}>
+              {i > 0 && " "}
+              <span className="block truncate">{line}</span>
+            </Fragment>
           ))}
         </p>
         <p className="bump-in mt-2.5 text-[16px] font-medium text-white/80" style={{ animationDelay: "450ms" }}>

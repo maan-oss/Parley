@@ -161,7 +161,7 @@ try {
   const chats = {};
   for (const who of [ADA, CY, DEE, EVE, FAY, GUS]) chats[who.handle] = await openChatWith(B, who);
   await B.goto(`${BASE}/new/chat`);
-  await B.getByText("Message yourself", { exact: true }).click();
+  await B.getByText("Notes and reminders for yourself", { exact: true }).click();
   await B.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
 
   // Ada writes to Ben: a text, and an album of two photos with a caption.

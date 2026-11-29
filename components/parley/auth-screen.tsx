@@ -682,7 +682,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
               <ChevronLeft size={24} strokeWidth={2} />
             </button>
             {/* Progress, as a phone's own pages (StepDots, shared with Meet people's set-up). */}
-            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} className="absolute inset-x-0 -bottom-5 md:-bottom-7" />
+            <StepDots count={STEPS.length} at={step} label={t("setup.progress", { step: step + 1, total: STEPS.length })} name={t("auth.mode.signUp")} className="absolute inset-x-0 -bottom-5 md:-bottom-7" />
           </>
         ) : null
       }

@@ -45,7 +45,7 @@ try {
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
   await page.waitForURL("**/chats", { timeout: T });
   await page.goto(`${BASE}/new/chat`);
-  await page.getByText("Message yourself", { exact: true }).click({ timeout: T });
+  await page.getByText("Notes and reminders for yourself", { exact: true }).click({ timeout: T });
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = page.url().match(/\/chats\/([^/?]+)/)[1];
   await page.close();

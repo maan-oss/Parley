@@ -33,9 +33,12 @@ const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const isAction = (r) => r.request().method() === "POST" && Boolean(r.request().headers()["next-action"]);
 
+const pages = [];
 async function newPage() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 820 } });
-  return ctx.newPage();
+  const page = await ctx.newPage();
+  pages.push(page);
+  return page;
 }
 
 // Waits until React has taken a control over. The server draws the page first, so a control can be on screen before
@@ -99,6 +102,12 @@ async function press(page, loc, done, { saves = false } = {}) {
 async function choose(page, loc, attrName) {
   if ((await loc.getAttribute(attrName)) === "true") return;
   await press(page, loc, () => waitAttr(loc, attrName, "true"), { saves: true });
+}
+
+// The interests show one theme at a time; a search shows its matches from every theme together.
+async function pickInterest(page, name) {
+  await typeText(page.getByPlaceholder("Search interests"), name);
+  await choose(page, page.getByRole("button", { name, exact: true }), "aria-pressed");
 }
 
 // A language leaves the quick picks for the Languages card once it's picked, so the card's "Remove" button is what
@@ -202,12 +211,12 @@ try {
 
   // ----- 1. Setting up: languages, an interest, an area -----
   await inSheet(A, "Languages", () => pickLanguage(A, "English"));
-  await inSheet(A, "Interests", () => choose(A, A.getByRole("button", { name: "Music", exact: true }), "aria-pressed"));
+  await inSheet(A, "Interests", () => pickInterest(A, "Music"));
   await inSheet(A, "Your area", () => setArea(A, "Koramangala", PLACE));
   await check("Ada's area is saved as a neighbourhood, not an address", meetSettings(A).then(() => A.getByText(PLACE, { exact: false }).first().waitFor({ timeout: T })));
 
   await inSheet(B, "Languages", () => pickLanguage(B, "English"));
-  await inSheet(B, "Interests", () => choose(B, B.getByRole("button", { name: "Music", exact: true }), "aria-pressed"));
+  await inSheet(B, "Interests", () => pickInterest(B, "Music"));
   await inSheet(B, "Your area", () => setArea(B, "Koramangala", PLACE));
 
   // Cy has set nothing up, so People asks for setup rather than listing anyone.
@@ -345,6 +354,8 @@ try {
   await shot(A, "3-meet-settings.png");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);
+  console.log(err.stack?.split("\n").filter((l) => l.includes("meet.mjs")).slice(0, 3).join(" | "));
+  for (const [i, p] of pages.entries()) await p.screenshot({ path: path.join(OUT, `fail-${i}.png`) }).catch(() => {});
 } finally {
   if (failed) process.exitCode = 1;
   await browser.close();

@@ -124,7 +124,7 @@ try {
   // 1. Ada shares a text update and a video update.
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).click();
-  await A.getByLabel("Update text", { exact: true }).fill(TEXT);
+  await A.getByRole("textbox", { name: "Update text", exact: true }).fill(TEXT);
   // The colour button opens the colour panel; Ada turns the colour round to a red of her own.
   await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
   await A.getByRole("slider", { name: "Colour", exact: true }).focus();
@@ -284,8 +284,8 @@ try {
     B.getByRole("button", { name: "Muted updates" }).waitFor({ state: "detached", timeout: T }).then(() => adaTile(B).waitFor({ timeout: T })),
     "Unmute brings Ada's card back",
   );
-  // Seen, she comes back after the people with something new, her ring faint.
-  await B.locator(`[data-status-thumb] [data-seen]`).first().waitFor({ timeout: T });
+  // Seen, she comes back in the Viewed list, after the people with something new.
+  await B.locator(`[data-flip="seen"] [data-status-thumb]`).first().waitFor({ timeout: T });
 
   // 10. Ada deletes the video update. It leaves Ben's open list at once, and its file is gone.
   await B.getByRole("button", { name: `${ADA.name}: video update, 2 updates`, exact: true }).waitFor({ timeout: T });
@@ -336,7 +336,8 @@ try {
   // colours (Teal first, Cream the one light colour) over a square for any shade, and the rainbow under it.
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: "Add to my updates" }).first().click();
-  const colours = B.getByRole("dialog", { name: "Colour" });
+  // The panel is named by what it colours: the background first (a switch at its head turns it to the words).
+  const colours = B.getByRole("dialog", { name: "Background" });
   await check(
     (async () => {
       await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
@@ -359,7 +360,7 @@ try {
   await colours.getByRole("slider", { name: "Darkness" }).focus();
   await B.keyboard.press("Home");
   await B.getByRole("button", { name: "Backgrounds", exact: true }).click();
-  await B.getByLabel("Update text", { exact: true }).fill("Chai at four?");
+  await B.getByRole("textbox", { name: "Update text", exact: true }).fill("Chai at four?");
   await check(
     B.waitForFunction(() => getComputedStyle(document.querySelector('textarea[aria-label="Update text"]')).color === "rgb(29, 27, 24)", null, { timeout: 5000 }),
     "a colour made light takes dark words",
@@ -367,7 +368,7 @@ try {
   await B.waitForTimeout(500);
   await B.screenshot({ path: path.join(OUT, "12b-ben-cream-composer.png") });
   await B.getByRole("button", { name: "Close without sharing", exact: true }).click();
-  await B.getByLabel("Update text", { exact: true }).waitFor({ state: "detached", timeout: T });
+  await B.getByRole("textbox", { name: "Update text", exact: true }).waitFor({ state: "detached", timeout: T });
 
   // 12. A day later the update is gone everywhere.
   if (DB_URL) {

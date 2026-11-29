@@ -83,7 +83,7 @@ function avatarState(page, selector) {
   return page.evaluate((sel) => {
     const el = !sel.startsWith("text:")
       ? document.querySelector(sel + " [data-avatar]")
-      : ([...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(sel.slice(5))) ?? null);
+      : ([...document.querySelectorAll("[data-avatar]")].find((a) => [a.parentElement, a.closest("button, a, li")].some((n) => n?.textContent?.includes(sel.slice(5)))) ?? null);
     if (!el) return { kind: "missing" };
     const img = el.querySelector("img");
     return { kind: el.getAttribute("data-avatar"), loaded: !!img && img.complete && img.naturalWidth > 0, w: img?.naturalWidth ?? 0, h: img?.naturalHeight ?? 0, src: img?.getAttribute("src") ?? "" };
@@ -95,7 +95,7 @@ function waitAvatar(page, selector, kind) {
     ({ sel, kind }) => {
       const el = !sel.startsWith("text:")
         ? document.querySelector(sel + " [data-avatar]")
-        : ([...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(sel.slice(5))) ?? null);
+        : ([...document.querySelectorAll("[data-avatar]")].find((a) => [a.parentElement, a.closest("button, a, li")].some((n) => n?.textContent?.includes(sel.slice(5)))) ?? null);
       if (!el || el.getAttribute("data-avatar") !== kind) return false;
       if (kind === "initials") return true;
       const img = el.querySelector("img");

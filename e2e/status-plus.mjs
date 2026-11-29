@@ -210,7 +210,7 @@ async function openTextComposer(page) {
   // If the page header sits over the button (the list can settle a little way down), a click lands on the header; dispatch the click instead.
   const add = page.getByRole("button", { name: "Add to my updates" });
   await add.click({ timeout: 4000 }).catch(() => add.dispatchEvent("click"));
-  await page.getByLabel("Update text", { exact: true }).waitFor({ timeout: T });
+  await page.getByRole("textbox", { name: "Update text", exact: true }).waitFor({ timeout: T });
 }
 // The composer's Stickers button opens the tray; a question or a poll from it opens the sticker sheet on that kind.
 async function fromTray(page, kind) {
@@ -317,7 +317,7 @@ try {
     window.__alerts.length = 0;
   });
   await openTextComposer(A);
-  const box = A.getByLabel("Update text", { exact: true });
+  const box = A.getByRole("textbox", { name: "Update text", exact: true });
   await box.pressSequentially(`${MENTION_TEXT} @Be`);
   const list = A.getByRole("listbox", { name: "People to mention" });
   await check("typing @ in a text update lists the people it will be shared with", list.getByRole("option", { name: new RegExp(BEN.name) }).waitFor({ timeout: T }));
@@ -356,7 +356,7 @@ try {
   await check("Reshare opens Ben's text composer with Ada's words and her name on it", (async () => {
     await B.waitForURL("**/updates", { timeout: T });
     await B.getByText(`Reshared from ${ADA.name}`, { exact: true }).waitFor({ timeout: T });
-    const v = await B.getByLabel("Update text", { exact: true }).inputValue();
+    const v = await B.getByRole("textbox", { name: "Update text", exact: true }).inputValue();
     if (!v.includes(MENTION_TEXT)) throw new Error(v);
   })());
   await B.waitForTimeout(400);
@@ -389,15 +389,15 @@ try {
   await shot(A, "06-ada-poll-sheet-desktop.png");
   await sheet.getByRole("button", { name: "Done" }).click();
   await check("the poll sits on the update in the composer", A.locator('[data-status-sticker="poll"]').getByText(POLL_Q).waitFor({ timeout: T }));
-  await A.getByLabel("Update text", { exact: true }).fill("Vote!");
+  await A.getByRole("textbox", { name: "Update text", exact: true }).fill("Vote!");
   await A.waitForTimeout(400);
-  // The words move out of the sticker's way, into the larger space it leaves (above it, where it's put by default).
+  // The words and the sticker each have their own place on the card: the words are never under it.
   const clear = async (page, words) => {
     const w = await words.boundingBox();
     const s = await page.locator("[data-status-sticker]").boundingBox();
-    return !!w && !!s && w.y + w.height <= s.y + 1;
+    return !!w && !!s && (w.y + w.height <= s.y + 1 || s.y + s.height <= w.y + 1);
   };
-  log(await clear(A, A.getByLabel("Update text", { exact: true })), "the words sit above the sticker in the composer, not under it");
+  log(await clear(A, A.getByRole("textbox", { name: "Update text", exact: true })), "the words sit clear of the sticker in the composer, not under it");
   await shot(A, "07-ada-poll-composer-desktop.png");
   await A.getByRole("button", { name: "Share update" }).click();
   await countUpdates(A, ++adaShared);
@@ -512,11 +512,11 @@ try {
   log(answerStored.size === 0, "the answer and the question are stored only sealed", [...answerStored].join(", "));
 
   }
-  // ===== 4. Voice update (Ben records on his phone) =====
+  // ===== 4. Voice (Ben records it on his phone; it goes on a text update as a sticker, from the tray) =====
   if (on("voice")) {
   await openTextComposer(B);
-  await B.getByRole("button", { name: "Record a voice update" }).click();
-  const voice = B.getByRole("dialog", { name: "New voice update" });
+  await fromTray(B, "voice");
+  const voice = B.getByRole("dialog", { name: "Voice" });
   await voice.waitFor({ timeout: T });
   await B.waitForTimeout(300);
   await shot(B, "15-ben-voice-ready-phone.png");
@@ -526,38 +526,28 @@ try {
   await shot(B, "16-ben-voice-recording-phone.png");
   await voice.getByRole("button", { name: "Stop recording" }).click();
   await check("the take is ready to listen to and share", voice.getByRole("button", { name: "Play" }).waitFor({ timeout: T }));
-  await voice.getByRole("button", { name: "Backgrounds", exact: true }).click();
-  await voice.getByRole("slider", { name: "Colour", exact: true }).focus();
-  await B.keyboard.press("Shift+ArrowRight");
-  await voice.getByRole("dialog", { name: "Colour" }).getByRole("button", { name: "Done" }).click();
+  await voice.getByRole("button", { name: "Done", exact: true }).click();
+  await voice.waitFor({ state: "detached", timeout: T });
+  await check("the voice sits on the update as a sticker", B.locator("[data-voice-note]").first().waitFor({ timeout: T }));
   await B.waitForTimeout(400);
   await shot(B, "17-ben-voice-review-phone.png");
-  await voice.getByRole("button", { name: "Share voice update" }).click();
+  await B.getByRole("button", { name: "Share update" }).click();
   await countUpdates(B, ++benShared);
-  await openUpdate(A, BEN, () => viewer(A).locator("[data-status-wave]"), true);
-  await check("Ada's viewer plays Ben's voice update over its waveform", (async () => {
-    await viewer(A).locator("[data-status-wave]").waitFor({ timeout: T });
-    await A.waitForFunction(() => (document.querySelector("[data-status-audio]")?.currentTime ?? 0) > 0.8, null, { timeout: T });
-  })());
+  await openUpdate(A, BEN, () => viewer(A).locator("[data-voice-note]"), true);
+  await check(
+    "Ada's viewer plays Ben's voice on his update",
+    A.waitForFunction(() => (document.querySelector("[data-status-music-audio]")?.currentTime ?? 0) > 0.8, null, { timeout: T }),
+  );
   await shot(A, "18-ada-voice-viewer-desktop.png");
-  // A recording's own length can read as Infinity until it has played through, so the length sealed with it is checked.
-  const dur = await A.evaluate(() => Number(document.querySelector("[data-status-audio]")?.dataset.duration ?? 0));
-  log(dur > 1.5 && dur < 31, "the voice update lasts the few seconds recorded", `${dur.toFixed?.(1)} s`);
   await closeViewer(A);
-  // The voice composer on the computer too.
-  await openTextComposer(A);
-  await A.getByRole("button", { name: "Record a voice update" }).click();
-  await A.getByRole("dialog", { name: "New voice update" }).waitFor({ timeout: T });
-  await A.waitForTimeout(400);
-  await shot(A, "18b-ada-voice-composer-desktop.png");
-  await A.keyboard.press("Escape");
 
   }
   // ===== 5. Collage =====
   if (on("collage")) {
   await openTextComposer(A);
   const chooser = A.waitForEvent("filechooser");
-  await A.getByRole("button", { name: "Make a collage" }).click();
+  // Photo, at the foot of the text composer: two or more photos picked together make a collage.
+  await A.getByRole("group", { name: "Kind of update" }).getByRole("button", { name: "Photo", exact: true }).click();
   await (await chooser).setFiles(PHOTOS);
   const collage = A.getByRole("dialog", { name: "New collage" });
   await collage.waitFor({ timeout: T });
@@ -638,7 +628,7 @@ try {
   // ===== 7. Text polish =====
   if (on("text")) {
   await openTextComposer(A);
-  const ta = A.getByLabel("Update text", { exact: true });
+  const ta = A.getByRole("textbox", { name: "Update text", exact: true });
   await ta.fill("Hi");
   const shortSize = await ta.evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   await ta.fill("A longer update that goes on for a while, to see the words drawn smaller so that all of them fit on the card at once without running off the edge, however long it gets.");
@@ -676,7 +666,7 @@ try {
   }
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: "Add to my updates" }).click();
-  await B.getByLabel("Update text", { exact: true }).fill(scripts[1][1]);
+  await B.getByRole("textbox", { name: "Update text", exact: true }).fill(scripts[1][1]);
   await B.getByRole("button", { name: /^Font: / }).click();
   await B.getByRole("button", { name: /^Font: / }).click();
   await B.waitForTimeout(800);

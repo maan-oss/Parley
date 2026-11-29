@@ -228,7 +228,7 @@ try {
   step = "status";
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).first().click();
-  await A.getByLabel("Update text", { exact: true }).fill("Hello from Ada");
+  await A.getByRole("textbox", { name: "Update text", exact: true }).fill("Hello from Ada");
   await A.getByRole("button", { name: /Share update/ }).click();
   await B.goto(`${BASE}/updates`);
   await see(B, "Hello from Ada");

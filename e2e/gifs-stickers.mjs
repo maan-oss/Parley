@@ -264,7 +264,7 @@ try {
   // Short menus: a GIF's own actions are folded under More.
   await B.getByRole("menu").getByRole("menuitem").first().waitFor({ timeout: T });
   const moreRow = B.getByRole("menu").getByRole("menuitem", { name: "More", exact: true });
-  if (await moreRow.isVisible().catch(() => false)) await moreRow.click();
+  if (await moreRow.waitFor({ timeout: 2000 }).then(() => true, () => false)) await moreRow.click();
   await B.getByRole("menu").getByRole("menuitem", { name: "Add to Your GIFs" }).click();
   await check("a long press on a GIF in a chat adds it to Your GIFs", B.getByText("Added to Your GIFs").waitFor({ timeout: 8000 }));
   await B.getByLabel("Message", { exact: true }).click();

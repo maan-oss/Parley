@@ -19,6 +19,8 @@ const DEE = { name: "Dee Enc", handle: `deee${R}`, pw: "enc-pass-4" };
 const GROUP = `Enc crew ${R}`;
 const T = 30000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
+// On a phone a call link opens in a sheet; on a computer, in the Calls page's own pane (a region named by its title).
+const panel = (page, name) => page.getByRole("dialog", { name }).or(page.getByRole("region", { name }));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium", args: ARGS });
 let failed = 0;
 const log = (ok, label, extra = "") => {
@@ -204,7 +206,7 @@ try {
   await harvest(A);
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: /New call link/ }).click();
-  const sheet = A.getByRole("dialog", { name: "New call link" });
+  const sheet = panel(A, "New call link");
   await sheet.waitFor({ timeout: T });
   await sheet.getByRole("button", { name: "Create link", exact: true }).click();
   const field = A.locator("[data-share-url]");
@@ -215,7 +217,7 @@ try {
   const entry = A.getByRole("button", { name: /^Call link, works until/ });
   await entry.waitFor({ timeout: T });
   await entry.click();
-  await A.getByRole("dialog", { name: "Video call link" }).getByRole("button", { name: "Join call", exact: true }).click();
+  await panel(A, "Video call link").getByRole("button", { name: "Join call", exact: true }).click();
   await A.waitForURL(/\/call-room\/cl_/, { timeout: T });
   await A.getByText("Waiting for others to join", { exact: true }).first().waitFor({ timeout: T });
 

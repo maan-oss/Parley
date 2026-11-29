@@ -64,6 +64,8 @@ const picture = (page, name) =>
 const STARTED = Date.now();
 const guestCount = async () => (DB_URL ? Number((await withDb((db) => db.one("SELECT COUNT(*) AS n FROM users WHERE name = 'Gina' AND id LIKE 'gu\\_%' ESCAPE '\\' AND created_at >= ?", STARTED))).n) : -1);
 
+// On a phone a call link opens in a sheet; on a computer, in the Calls page's own pane (a region named by its title).
+const panel = (page, name) => page.getByRole("dialog", { name }).or(page.getByRole("region", { name }));
 const ctxA = await browser.newContext({ viewport: { width: 1280, height: 820 } });
 const ctxG = await browser.newContext({ viewport: { width: 1280, height: 820 } });
 const A = await ctxA.newPage();
@@ -88,10 +90,10 @@ try {
   await check("Ada makes a video call link and goes into its call", async () => {
     await A.goto(`${BASE}/calls`);
     await A.getByRole("button", { name: /New call link/ }).click();
-    await A.getByRole("dialog", { name: "New call link" }).getByRole("button", { name: "Create link", exact: true }).click();
+    await panel(A, "New call link").getByRole("button", { name: "Create link", exact: true }).click();
     await A.locator("[data-share-url]").waitFor({ timeout: T });
     url = (await A.locator("[data-share-url]").getAttribute("data-share-url")) ?? "";
-    await A.getByRole("dialog", { name: "Video call link" }).getByRole("button", { name: "Join call", exact: true }).click();
+    await panel(A, "Video call link").getByRole("button", { name: "Join call", exact: true }).click();
     await A.waitForURL(/\/call-room\/cl_/, { timeout: T });
     await A.getByText("Waiting for others to join", { exact: true }).first().waitFor({ timeout: T });
   });

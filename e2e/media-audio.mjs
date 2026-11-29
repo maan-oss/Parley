@@ -82,7 +82,7 @@ try {
 
   // A chat with no voice notes yet: the Audio tab says so.
   await A.goto(`${BASE}/new/chat`);
-  await A.getByText("Message yourself", { exact: true }).click({ timeout: T });
+  await A.getByText("Notes and reminders for yourself", { exact: true }).click({ timeout: T });
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const selfId = A.url().match(/\/chats\/([^/?]+)/)[1];
   // With nothing shared, the info page shows the Media, links and docs row alone (no tiles): it opens the sheet on Media.

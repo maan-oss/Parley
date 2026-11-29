@@ -27,6 +27,9 @@ const log = (ok, label, extra = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
 };
 
+// On a phone a call link opens in a sheet; on a computer, in the Calls page's own pane (a region named by its title).
+const panel = (page, name) => page.getByRole("dialog", { name }).or(page.getByRole("region", { name }));
+
 async function createAccount(page, who) {
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await page.getByLabel("Your name", { exact: true }).fill(who.name);
@@ -74,7 +77,7 @@ try {
   // 1. Ada makes a video call link from Calls.
   await A.goto(`${BASE}/calls`);
   await A.getByRole("button", { name: /New call link/ }).click();
-  const sheet = A.getByRole("dialog", { name: "New call link" });
+  const sheet = panel(A, "New call link");
   await sheet.waitFor({ timeout: T });
   await A.waitForTimeout(400);
   await A.screenshot({ path: path.join(OUT, "1-new-link-sheet.png") });
@@ -111,7 +114,7 @@ try {
   await entry.waitFor({ timeout: T });
   log(true, "the Calls log shows the link as a Call link entry");
   await entry.click();
-  await A.getByRole("dialog", { name: "Video call link" }).getByRole("button", { name: "Join call", exact: true }).click();
+  await panel(A, "Video call link").getByRole("button", { name: "Join call", exact: true }).click();
   await A.waitForURL(/\/call-room\/cl_/, { timeout: T });
   const roomUrl = A.url();
   await A.getByText("Waiting for others to join", { exact: true }).first().waitFor({ timeout: T });
@@ -160,7 +163,7 @@ try {
 
   // 5. Ada revokes the link mid-call. The call ends for both of them.
   await A.getByRole("button", { name: "Call link details", exact: true }).click();
-  const details = A.getByRole("dialog", { name: "Video call link" });
+  const details = panel(A, "Video call link");
   await details.waitFor({ timeout: T });
   await A.waitForTimeout(300);
   await A.screenshot({ path: path.join(OUT, "8-details-in-call.png") });
@@ -203,7 +206,7 @@ try {
   // 7. A link past its 24 hours is refused as expired.
   if (DB_URL) {
     await A.getByRole("button", { name: /New call link/ }).click();
-    const sheet2 = A.getByRole("dialog", { name: "New call link" });
+    const sheet2 = panel(A, "New call link");
     await sheet2.getByRole("tab", { name: "Voice", exact: true }).click();
     await sheet2.getByRole("button", { name: "Create link", exact: true }).click();
     await A.locator("[data-share-url]").waitFor({ timeout: T });
@@ -224,14 +227,14 @@ try {
   try {
     await A.goto(`${BASE}/calls`);
     await A.getByRole("button", { name: /New call link/ }).click();
-    const sheet3 = A.getByRole("dialog", { name: "New call link" });
+    const sheet3 = panel(A, "New call link");
     await sheet3.getByRole("radio", { name: "1 week", exact: true }).click();
     const picked = await sheet3.getByRole("radio", { name: "1 week", exact: true }).getAttribute("aria-checked");
     await A.waitForTimeout(300);
     await A.screenshot({ path: path.join(OUT, "14-new-link-week.png") });
     await sheet3.getByRole("button", { name: "Create link", exact: true }).click();
     await A.locator("[data-share-url]").waitFor({ timeout: T });
-    const status = await A.getByRole("dialog", { name: "Video call link" }).getByRole("status").first().innerText();
+    const status = await panel(A, "Video call link").getByRole("status").first().innerText();
     const weekDay = String(new Date(Date.now() + 7 * 86_400_000).getDate());
     log(picked === "true" && /^Works until /.test(status) && !/tomorrow/.test(status) && new RegExp(`\\b${weekDay}\\b`).test(status), "a link made to work for a week says it works until the date a week away", status);
     if (DB_URL) {
@@ -250,14 +253,14 @@ try {
   try {
     await A.goto(`${BASE}/calls`);
     await A.getByRole("button", { name: /New call link/ }).click();
-    const sheet4 = A.getByRole("dialog", { name: "New call link" });
+    const sheet4 = panel(A, "New call link");
     await sheet4.getByRole("switch", { name: "Schedule the call", exact: true }).click();
     await sheet4.getByRole("radio", { name: "15 minutes before", exact: true }).waitFor({ timeout: T });
     log((await sheet4.getByRole("radio", { name: "15 minutes before", exact: true }).getAttribute("aria-checked")) === "true", "scheduling offers a reminder, a quarter of an hour before by default");
     await A.waitForTimeout(400);
     await A.screenshot({ path: path.join(OUT, "15-new-link-scheduled.png") });
     await sheet4.getByRole("button", { name: "Create scheduled link", exact: true }).click();
-    const details = A.getByRole("dialog", { name: "Video call link" });
+    const details = panel(A, "Video call link");
     const card = details.locator("[data-link-scheduled]");
     await card.getByText("Call starts", { exact: true }).waitFor({ timeout: T });
     const reminderOn = await card.getByRole("radio", { name: "15 minutes before", exact: true }).getAttribute("aria-checked");

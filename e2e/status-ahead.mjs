@@ -138,12 +138,12 @@ async function openTextComposer(page) {
   await page.waitForTimeout(300);
   const add = page.getByRole("button", { name: "Add to my updates" });
   await add.click({ timeout: 4000 }).catch(() => add.dispatchEvent("click"));
-  await page.getByLabel("Update text", { exact: true }).waitFor({ timeout: T });
+  await page.getByRole("textbox", { name: "Update text", exact: true }).waitFor({ timeout: T });
 }
 // Shares a text update from the composer: Done shows it as it will go, and the round button shares (or books) it.
 async function shareText(page, text, { close = false, later = false } = {}) {
   await openTextComposer(page);
-  await page.getByLabel("Update text", { exact: true }).fill(text);
+  await page.getByRole("textbox", { name: "Update text", exact: true }).fill(text);
   if (close) {
     await page.getByRole("button", { name: /^Who can see this:/ }).click();
     const sheet = page.getByRole("dialog", { name: "Who gets this update" });
@@ -243,7 +243,7 @@ try {
     await waitFor(async () => (await statusCount(ADA)) === 1, "the everyone update didn't reach the server");
     // The close friends choice, in the composer's audience sheet.
     await openTextComposer(A);
-    await A.getByLabel("Update text", { exact: true }).fill(CLOSE_TEXT);
+    await A.getByRole("textbox", { name: "Update text", exact: true }).fill(CLOSE_TEXT);
     await A.getByRole("button", { name: /^Who can see this:/ }).click();
     const who = A.getByRole("dialog", { name: "Who gets this update" });
     await who.waitFor({ timeout: T });
@@ -405,7 +405,7 @@ try {
     const before = await statusCount(ADA);
     // A booked update that mentions Ben.
     await openTextComposer(A);
-    const box = A.getByLabel("Update text", { exact: true });
+    const box = A.getByRole("textbox", { name: "Update text", exact: true });
     await box.pressSequentially(`${LATER_TEXT} @Be`);
     const list = A.getByRole("listbox", { name: "People to mention" });
     await list.getByRole("option", { name: new RegExp(BEN.name) }).click();

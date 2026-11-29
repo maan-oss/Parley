@@ -205,7 +205,7 @@ try {
   await check("Ada posts a text update, and Ben's Updates screen shows it live", (async () => {
     await A.goto(`${BASE}/updates`);
     await A.getByRole("button", { name: "Add to my updates" }).click();
-    await A.getByLabel("Update text", { exact: true }).fill(TEXT);
+    await A.getByRole("textbox", { name: "Update text", exact: true }).fill(TEXT);
     await A.getByRole("button", { name: "Backgrounds", exact: true }).click();
     // The colour is turned on a slider (status-composer.tsx): Home takes it to the start.
     await A.getByRole("slider", { name: "Colour", exact: true }).focus();

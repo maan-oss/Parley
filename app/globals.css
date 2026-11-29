@@ -1443,37 +1443,36 @@ body {
 }
 /* The colour round it, and nothing white: one rainbow, its hues running evenly into each other all the way round (mixed in
    OKLCH, so no band is muddier or brighter than the next), turning slowly as it shows, as a fine line on the card's edge and
-   a soft glow just outside it. The two turn together (the angle is set on the stage and they take it from there), light as
-   the card lands, and fade gently once it is there. */
-@property --hello-turn {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
-.hello-stage {
+   a soft glow just outside it (rainbow-edge.tsx). The two turn together, light as the card lands, and fade gently once it is
+   there. The colours turn by rotating a layer under a fixed clip, which the compositor runs: nothing is drawn again on each
+   frame, so the turn stays smooth however busy the page is. */
+.hello-stage,
+.bump-card-stage {
   isolation: isolate;
-  animation: hello-turn 2600ms 300ms linear both;
 }
-.hello-stage::before,
-.hello-stage::after {
-  content: "";
+.rainbow-glow,
+.rainbow-ring {
   position: absolute;
   pointer-events: none;
-  background: conic-gradient(from var(--hello-turn), #ff9f7a, #ffd76e, #86e3b6, #74c4ff, #b597ff, #ff8fc8, #ff9f7a);
-  background: conic-gradient(in oklch longer hue from var(--hello-turn), oklch(0.8 0.125 25), oklch(0.8 0.125 25));
-}
-.hello-stage::before {
-  inset: -8px;
-  z-index: -1;
-  border-radius: 42px;
-  filter: blur(24px);
   opacity: 0;
-  animation: hello-aura 2400ms 380ms both;
 }
-.hello-stage::after {
+.rainbow-glow {
+  z-index: -1;
+  inset: var(--rb-out);
+  filter: blur(var(--rb-blur));
+  animation: hello-aura var(--rb-glow-time) both;
+}
+.rainbow-clip {
+  position: absolute;
   inset: 0;
+  overflow: hidden;
+  border-radius: var(--rb-glow-radius);
+}
+.rainbow-ring {
   z-index: 1;
-  border-radius: 34px;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--rb-radius);
   padding: 2px;
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -1482,8 +1481,49 @@ body {
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  opacity: 0;
-  animation: hello-ring 2200ms 460ms both;
+  animation: hello-ring var(--rb-ring-time) both;
+}
+/* Twice the card's size about its middle, so it covers the card at every angle as it turns. */
+.rainbow-spin {
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(#ff9f7a, #ffd76e, #86e3b6, #74c4ff, #b597ff, #ff8fc8, #ff9f7a);
+  background: conic-gradient(in oklch longer hue, oklch(0.8 0.125 25), oklch(0.8 0.125 25));
+  animation: rainbow-spin var(--rb-turn-time) linear both;
+}
+@keyframes rainbow-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 240deg;
+  }
+}
+.rainbow-hello {
+  --rb-out: -8px;
+  --rb-blur: 24px;
+  --rb-glow-radius: 42px;
+  --rb-radius: 34px;
+  --rb-glow-time: 2400ms 380ms;
+  --rb-ring-time: 2200ms 460ms;
+  --rb-turn-time: 2600ms 300ms;
+}
+.rainbow-bump {
+  --rb-out: -6px;
+  --rb-blur: 22px;
+  --rb-glow-radius: 50px;
+  --rb-radius: 44px;
+  --rb-glow-time: 1800ms 420ms;
+  --rb-ring-time: 1600ms 500ms;
+  --rb-turn-time: 1900ms 420ms;
+}
+:is(.hello-still, .bump-still) :is(.rainbow-glow, .rainbow-ring, .rainbow-spin) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.rainbow-glow, .rainbow-ring, .rainbow-spin) {
+    animation: none !important;
+  }
 }
 @keyframes hello-aura {
   0% {
@@ -1523,14 +1563,6 @@ body {
     opacity: 0;
   }
 }
-@keyframes hello-turn {
-  from {
-    --hello-turn: 0deg;
-  }
-  to {
-    --hello-turn: 240deg;
-  }
-}
 /* What is on the card comes up as it sharpens. */
 .hello-in {
   animation: hello-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
@@ -1556,17 +1588,11 @@ body {
   0% { scale: 0.8; }
   100% { scale: 1.18; }
 }
-.hello-still :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent),
-.hello-still,
-.hello-still::before,
-.hello-still::after {
+.hello-still :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent) {
   animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent),
-  .hello-stage,
-  .hello-stage::before,
-  .hello-stage::after {
+  :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent) {
     animation: none !important;
   }
 }
@@ -2738,11 +2764,12 @@ html[data-kb-overlay][data-keyboard-move] [data-shell-ready] {
 }
 /* What covers the app (a sheet, a photo or status editor, a full-screen page outside the app's frame) stops at the top of the
    keys too, so its fields and its buttons sit just above them rather than under them, and a sheet taller than what is left
-   is held to it. */
-html[data-kb-overlay][data-keyboard] .fixed.inset-0 {
+   is held to it. The opening film's layer is the exception: it is clearing as the keys come up, and its mark is on its way
+   to the form's, so it keeps the whole screen rather than move with them. */
+html[data-kb-overlay][data-keyboard] .fixed.inset-0:not([data-launch]) {
   bottom: var(--kb, 0px);
 }
-:where(html[data-kb-overlay] .fixed.inset-0) {
+:where(html[data-kb-overlay] .fixed.inset-0:not([data-launch])) {
   transition: bottom 285ms cubic-bezier(0.2, 0, 0, 1);
 }
 html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen) {
@@ -2758,7 +2785,7 @@ html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong {
   html[data-keyboard-move] [data-shell-ready] {
     transition: none;
   }
-  :where(html[data-kb-overlay] .fixed.inset-0) {
+  :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch])) {
     transition: none;
   }
 }
@@ -3077,7 +3104,7 @@ html[data-boot-again] [data-boot] > * {
 /* The edge of the screen lights in colour, from the top where the phones met, down both sides, and fades. The colour runs
    down with a soft front (a gradient mask sliding down), never a hard line. */
 .bump-edge {
-  background: conic-gradient(from calc(180deg + var(--hello-turn)) at 50% 0%, #ff9f7a, #ffd76e, #86e3b6, #74c4ff, #b597ff, #ff8fc8, #ff9f7a);
+  background: conic-gradient(from 180deg at 50% 0%, #ff9f7a, #ffd76e, #86e3b6, #74c4ff, #b597ff, #ff8fc8, #ff9f7a);
   -webkit-mask:
     linear-gradient(to bottom, #000 45%, transparent 62%) 0 100% / 100% 220% no-repeat,
     linear-gradient(to right, #000, transparent 18px, transparent calc(100% - 18px), #000),
@@ -3091,8 +3118,7 @@ html[data-boot-again] [data-boot] > * {
   opacity: 0;
   animation:
     bump-edge 1500ms cubic-bezier(0.3, 0, 0.2, 1) both,
-    bump-edge-run 700ms cubic-bezier(0.3, 0, 0.25, 1) both,
-    hello-turn 1500ms linear both;
+    bump-edge-run 700ms cubic-bezier(0.3, 0, 0.25, 1) both;
 }
 @keyframes bump-edge {
   0% {
@@ -3140,10 +3166,9 @@ html[data-boot-again] [data-boot] > * {
     scale: 1.3;
   }
 }
-/* The wave: a band that softens and lifts what is under it, running down the whole screen. */
+/* The wave: a band of light that lifts what is under it, running down the whole screen. Light only (no blur behind it, which
+   would have to be worked out again on every frame of the run). */
 .bump-wave {
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
   background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.18) 50%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 65%, transparent);
@@ -3187,52 +3212,10 @@ html[data-boot-again] [data-boot] > * {
   opacity: 0;
   animation: hello-rim 1400ms 460ms ease-out both;
 }
-/* The pale iridescence round the card, turning as it shows: a halo outside and a fine line on its edge. */
-.bump-card-stage {
-  isolation: isolate;
-}
-.bump-card-stage::before,
-.bump-card-stage::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  background: conic-gradient(from var(--hello-turn), #ff9f7a, #ffd76e, #86e3b6, #74c4ff, #b597ff, #ff8fc8, #ff9f7a);
-}
-.bump-card-stage::before {
-  inset: -6px;
-  z-index: -1;
-  border-radius: 50px;
-  filter: blur(22px);
-  opacity: 0;
-  animation:
-    hello-aura 1800ms 420ms cubic-bezier(0.3, 0, 0.2, 1) both,
-    hello-turn 1800ms 420ms linear both;
-}
-.bump-card-stage::after {
-  inset: 0;
-  z-index: 1;
-  border-radius: 44px;
-  padding: 2px;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  opacity: 0;
-  animation:
-    hello-ring 1600ms 500ms cubic-bezier(0.3, 0, 0.2, 1) both,
-    hello-turn 1600ms 500ms linear both;
-}
 .bump-in {
   animation: hello-in 560ms cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
-.bump-still :is(.bump-behind, .bump-edge, .bump-bloom, .bump-wave, .bump-card, .bump-card::after, .bump-in),
-.bump-still.bump-card-stage::before,
-.bump-still.bump-card-stage::after,
-.bump-still .bump-card-stage::before,
-.bump-still .bump-card-stage::after {
+.bump-still :is(.bump-behind, .bump-edge, .bump-bloom, .bump-wave, .bump-card, .bump-card::after, .bump-in) {
   animation: none !important;
 }
 .bump-still :is(.bump-edge, .bump-bloom, .bump-wave),
@@ -3240,9 +3223,7 @@ html[data-boot-again] [data-boot] > * {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.bump-behind, .bump-edge, .bump-bloom, .bump-wave, .bump-card, .bump-card::after, .bump-in),
-  .bump-card-stage::before,
-  .bump-card-stage::after {
+  :is(.bump-behind, .bump-edge, .bump-bloom, .bump-wave, .bump-card, .bump-card::after, .bump-in) {
     animation: none !important;
   }
   :is(.bump-edge, .bump-bloom, .bump-wave, .bump-behind) {

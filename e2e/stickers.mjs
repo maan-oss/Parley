@@ -228,7 +228,7 @@ try {
   const msgMenu = B.getByRole("menu");
   // Short menus: a sticker's own actions are folded under More.
   const moreRow = msgMenu.getByRole("menuitem", { name: "More", exact: true });
-  if (await moreRow.isVisible().catch(() => false)) await moreRow.click();
+  if (await moreRow.waitFor({ timeout: 2000 }).then(() => true, () => false)) await moreRow.click();
   await msgMenu.getByRole("menuitem", { name: "Add to favourites" }).waitFor({ timeout: 5000 });
   await B.waitForTimeout(400);
   await shot(B, "3a-b-message-menu.png");

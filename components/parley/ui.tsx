@@ -2814,9 +2814,10 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
 // Where you are in a few steps, as a phone's own set-up pages show it: a dot for each step, the one you're on drawn out into
 // a short bar that leads the way along them. Done ones are ink, ones to come are faint. Used by creating an account and by
 // setting up Meet people, so every set-up in Parley shows its steps the same way.
-export function StepDots({ count, at, label, className }: { count: number; at: number; label: string; className?: string }) {
+// `name` says what the steps are of (a screen reader reads it with the step: "Create account, step 1 of 4").
+export function StepDots({ count, at, label, name, className }: { count: number; at: number; label: string; name: string; className?: string }) {
   return (
-    <div role="progressbar" aria-valuemin={1} aria-valuemax={count} aria-valuenow={at + 1} aria-valuetext={label} className={cn("pointer-events-none flex items-center justify-center gap-[7px]", className)}>
+    <div role="progressbar" aria-label={name} aria-valuemin={1} aria-valuemax={count} aria-valuenow={at + 1} aria-valuetext={label} className={cn("pointer-events-none flex items-center justify-center gap-[7px]", className)}>
       {Array.from({ length: count }, (_, i) => (
         <span
           key={i}

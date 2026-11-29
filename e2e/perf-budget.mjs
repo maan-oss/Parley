@@ -149,7 +149,7 @@ try {
 
   // Stickers show their still while it is on.
   await A.goto(`${BASE}/new/chat`);
-  await A.getByText("Message yourself", { exact: true }).click();
+  await A.getByText("Notes and reminders for yourself", { exact: true }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const selfChat = A.url();
   await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();

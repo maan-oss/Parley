@@ -75,7 +75,7 @@ const userId = (handle) => withDb(async (db) => (await db.one("SELECT id FROM us
 // from the device's copy and the server's.
 async function contactsListed(page, who, expect) {
   await page.goto(`${BASE}/new/chat`);
-  await page.getByText("Message yourself", { exact: true }).waitFor({ timeout: T });
+  await page.getByText("Notes and reminders for yourself", { exact: true }).waitFor({ timeout: T });
   const row = page.locator("ul[role=list] li").filter({ hasText: who.name });
   const end = Date.now() + (expect ? 10_000 : 3_000);
   while (Date.now() < end) {
@@ -201,7 +201,7 @@ try {
   // ===== A status heart, and the story ring in Chats =====
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: "Add to my updates" }).click();
-  await B.getByLabel("Update text", { exact: true }).fill(`Sunny day ${R}`);
+  await B.getByRole("textbox", { name: "Update text", exact: true }).fill(`Sunny day ${R}`);
   await B.getByRole("button", { name: "Share update" }).click();
   await B.getByText("1 update ·", { exact: false }).waitFor({ timeout: T });
   const ring = () => A.locator(`aside a[href="${chatPath}"] [data-status-ring]`).first();

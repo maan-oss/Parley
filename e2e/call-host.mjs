@@ -20,6 +20,8 @@ const CY = { name: "Cy Guest", handle: `cyg${R}`, pw: "host-pass-3" };
 const DEE = { name: "Dee Guest", handle: `deeg${R}`, pw: "host-pass-4" };
 const T = 30000;
 const ARGS = ["--no-sandbox", "--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
+// On a phone a call link opens in a sheet; on a computer, in the Calls page's own pane (a region named by its title).
+const panel = (page, name) => page.getByRole("dialog", { name }).or(page.getByRole("region", { name }));
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium", args: ARGS });
 let failed = 0;
 const log = (ok, label, extra = "") => {
@@ -86,7 +88,7 @@ try {
   await check("the New call link sheet has Require approval to join, and the link is made with it on", async () => {
     await A.goto(`${BASE}/calls`);
     await A.getByRole("button", { name: /New call link/ }).click();
-    const sheet = A.getByRole("dialog", { name: "New call link" });
+    const sheet = panel(A, "New call link");
     await sheet.waitFor({ timeout: T });
     const toggle = sheet.getByRole("switch", { name: "Require approval to join" });
     await toggle.click();
@@ -97,7 +99,7 @@ try {
     await A.locator("[data-share-url]").waitFor({ timeout: T });
     url = (await A.locator("[data-share-url]").getAttribute("data-share-url")) ?? "";
     // Made, the sheet is the link's details ("Video call link"), with the switch as it was set.
-    const details = A.getByRole("dialog", { name: "Video call link" });
+    const details = panel(A, "Video call link");
     const on = await details.getByRole("switch", { name: "Require approval to join" }).getAttribute("aria-checked");
     if (on !== "true") throw new Error("the link's details don't show approval on");
     await A.waitForTimeout(300);

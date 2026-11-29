@@ -100,7 +100,7 @@ try {
   await desk.waitForURL("**/chats", { timeout: T });
 
   await desk.goto(`${BASE}/new/chat`);
-  await desk.getByText("Message yourself", { exact: true }).click();
+  await desk.getByText("Notes and reminders for yourself", { exact: true }).click();
   await desk.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatUrl = desk.url();
   await composer(desk).waitFor({ timeout: T });

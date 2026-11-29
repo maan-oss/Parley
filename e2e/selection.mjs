@@ -200,7 +200,7 @@ try {
   // 6. Status viewers: Ben views Ada's update, Ada sees who.
   await A.goto(`${BASE}/updates`);
   await A.getByRole("button", { name: "Add to my updates" }).first().click();
-  await A.getByLabel("Update text", { exact: true }).fill("Viewers test");
+  await A.getByRole("textbox", { name: "Update text", exact: true }).fill("Viewers test");
   await A.getByRole("button", { name: /Share update/ }).click();
   await B.goto(`${BASE}/updates`);
   await B.getByRole("button", { name: `${ADA.name}: Viewers test` }).click();
