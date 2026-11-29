@@ -21,10 +21,21 @@ import { useI18n, useT } from "./i18n";
 // fades and grows a little as it goes, and the app is there underneath.
 export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   const [lock] = useState(() => readAppLock());
-  const [leaving, setLeaving] = useState(false);
-  const open = () => {
-    setLeaving(true);
-    window.setTimeout(onUnlock, 340);
+  // Opened: a green tick draws itself all the way in the middle (the face's own mark already ends on one), and only once it
+  // has finished does the cover go.
+  const [phase, setPhase] = useState<"locked" | "done" | "leaving">("locked");
+  const going = useRef(false);
+  const open = (tick: boolean) => {
+    if (going.current) return;
+    going.current = true;
+    if (tick) setPhase("done");
+    window.setTimeout(
+      () => {
+        setPhase("leaving");
+        window.setTimeout(onUnlock, 340);
+      },
+      tick ? TICK_MS : 0,
+    );
   };
   return (
     <div
@@ -33,12 +44,22 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
       aria-labelledby="app-lock-title"
       // On a phone the PIN is typed on keys of its own (PinFlow's keypad), so no keyboard comes up as the app opens and
       // nothing slides about; it sits a little below the top, the keys within a thumb's reach. On a computer, in the middle.
-      className={cn("app-lock-cover fixed inset-0 z-[400] grid justify-items-center overflow-y-auto bg-background px-6 pt-[max(8dvh,calc(env(safe-area-inset-top)+28px))] pb-[max(24px,env(safe-area-inset-bottom))] md:place-items-center md:py-10", leaving && "app-lock-leaving")}
+      className={cn("app-lock-cover fixed inset-0 z-[400] grid justify-items-center overflow-y-auto bg-background px-6 pt-[max(8dvh,calc(env(safe-area-inset-top)+28px))] pb-[max(24px,env(safe-area-inset-bottom))] md:place-items-center md:py-10", phase === "leaving" && "app-lock-leaving")}
     >
-      {lock?.method === "face" ? <FaceLock lock={lock} onUnlock={open} /> : <PinLock onUnlock={open} />}
+      <div className={cn("app-lock-body flex w-full justify-center", phase !== "locked" && "app-lock-body-done")}>
+        {lock?.method === "face" ? <FaceLock lock={lock} onUnlock={open} /> : <PinLock onUnlock={() => open(true)} />}
+      </div>
+      {phase !== "locked" && (
+        <div className="app-lock-tick pointer-events-none fixed inset-0 grid place-items-center" aria-hidden>
+          <FaceGlyph state="ok" size={96} />
+        </div>
+      )}
     </div>
   );
 }
+
+// How long the tick takes to draw itself in full (globals.css, face-tick: 110ms in, 440ms long), and a beat to see it done.
+const TICK_MS = 680;
 
 function PinLock({ onUnlock }: { onUnlock: () => void }) {
   const t = useT();
@@ -93,7 +114,7 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
 // The face lock is the phone's own: Face ID (or the fingerprint, or the phone's code) asked for as Parley opens, as WhatsApp's
 // lock is, in the apps through the phone and in a browser through the passkey that stands for it (lib/face/device-lock.ts).
 // It asks by itself once; a cancel leaves the button to ask again, and the PIN where the lock has one.
-function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: () => void }) {
+function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: (tick: boolean) => void }) {
   const t = useT();
   const desktop = useIsDesktop();
   const [state, setState] = useState<"asking" | "missed" | "ok">("asking");
@@ -102,7 +123,8 @@ function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: () => void }) {
     if (await askDeviceLock(lock.passkey, t("settings.appLock.biometricReason"))) {
       setState("ok");
       clearFaceFails();
-      window.setTimeout(onUnlock, 260);
+      // The face's mark ends on its own tick: it draws in full before the app opens.
+      window.setTimeout(() => onUnlock(false), TICK_MS);
       return;
     }
     setState("missed");
@@ -124,7 +146,7 @@ function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: () => void }) {
       </h1>
       {pin ? (
         <div className="mt-6 w-full">
-          <PinFlow steps={[{ key: "pin", title: t("settings.appLock.enter") }]} submitLabel={t("settings.appLock.unlock")} onSubmit={({ pin: p }) => checkAppPin(p)} onDone={onUnlock} keypad={!desktop} autoFocus={desktop} />
+          <PinFlow steps={[{ key: "pin", title: t("settings.appLock.enter") }]} submitLabel={t("settings.appLock.unlock")} onSubmit={({ pin: p }) => checkAppPin(p)} onDone={() => onUnlock(true)} keypad={!desktop} autoFocus={desktop} />
         </div>
       ) : (
         <div className="face-step-in mt-7 flex w-full flex-col gap-2">

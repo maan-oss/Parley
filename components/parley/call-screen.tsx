@@ -604,7 +604,7 @@ export function CallSheet({ open, onClose, label, children }: { open: boolean; o
             transition={spring}
             className="focus-light relative max-h-[78dvh] w-full overflow-y-auto overscroll-contain rounded-t-[24px] bg-(--call-card) pb-[max(14px,env(safe-area-inset-bottom))] text-(--call-ink) shadow-[0_-24px_60px_-24px_rgb(0_0_0/0.85)] outline-none md:w-[400px] md:rounded-[24px] md:pt-3.5 md:pb-3"
           >
-            <span aria-hidden className="mx-auto mt-2.5 mb-1.5 block h-1 w-9 rounded-full bg-white/20 md:hidden" />
+            <span aria-hidden className="block h-3 md:hidden" />
             {children}
           </motion.div>
         </motion.div>

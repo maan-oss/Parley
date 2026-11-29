@@ -37,6 +37,7 @@ var kb=ih-v.height-v.offsetTop;if(kb>80&&v.scale<1.01&&t){soon=0;on(v.height,v.o
 function s(){if(!r)r=requestAnimationFrame(a)}
 v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);
 if(vk)vk.addEventListener("geometrychange",a);
-document.addEventListener("focusin",function(){var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}s()});
-document.addEventListener("focusout",function(){setTimeout(s,60)});
+function ty(){if(typing())d.setAttribute("data-typing","");else d.removeAttribute("data-typing")}
+document.addEventListener("focusin",function(){ty();var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}s()});
+document.addEventListener("focusout",function(){setTimeout(function(){ty();s()},60)});
 a()})();`;

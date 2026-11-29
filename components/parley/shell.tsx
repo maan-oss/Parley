@@ -22,7 +22,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT } from "./ui";
+import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -899,6 +899,7 @@ function TabBar({ pathname }: { pathname: string }) {
 }
 
 const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me }: { pathname: string; unread: number; showUpdates: boolean; me: State["me"] }) {
+  useRootMark("data-has-tab-bar");
   const requests = useRequests();
   const { t, format } = useI18n();
   const router = useAppRouter();

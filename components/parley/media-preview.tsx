@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import * as motion from "motion/react-m";
 import { ArrowDown, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -36,8 +37,30 @@ export function DownloadPill({ text, className }: { text: string; className?: st
   );
 }
 
+// A download's progress as its ring shows it: while it comes down, how far it has got; once it has come (`done`), the ring
+// stays a moment longer, running on to full before it fades, so the download is seen to finish rather than vanishing at
+// whatever it last showed. Null when there is no ring to show.
+export type RingProgress = { value: number; leaving: boolean };
+export function useFinishingRing(progress: { loaded: number; total: number } | null | undefined, done: boolean): RingProgress | null {
+  const live = !!progress && progress.total > 0;
+  const [had, setHad] = useState(live);
+  const [ending, setEnding] = useState(false);
+  if (had !== live) {
+    setHad(live);
+    setEnding(!live && done);
+  }
+  useEffect(() => {
+    if (!ending) return;
+    const id = window.setTimeout(() => setEnding(false), RING_FINISH_MS);
+    return () => window.clearTimeout(id);
+  }, [ending]);
+  if (live) return { value: progress.loaded / progress.total, leaving: false };
+  return ending ? { value: 1, leaving: true } : null;
+}
+const RING_FINISH_MS = 620;
+
 // A download on its way: a ring that fills, with a cross when it can be stopped.
-export function DownloadRing({ value, size = 44, onCancel, className }: { value: number; size?: number; onCancel?: () => void; className?: string }) {
+export function DownloadRing({ value, size = 44, onCancel, className, leaving = false }: { value: number; size?: number; onCancel?: () => void; className?: string; leaving?: boolean }) {
   const { t, locale } = useI18n();
   const r = size / 2 - 3;
   const c = 2 * Math.PI * r;
@@ -62,7 +85,7 @@ export function DownloadRing({ value, size = 44, onCancel, className }: { value:
       />
     </svg>
   );
-  const base = cn("relative grid shrink-0 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/20 backdrop-blur-md", className);
+  const base = cn("relative grid shrink-0 place-items-center rounded-full bg-black/45 text-white ring-1 ring-white/20 backdrop-blur-md transition-[opacity,scale] duration-200 ease-out", leaving && "scale-90 opacity-0 delay-[380ms]", className);
   if (!onCancel) {
     return (
       <span role="progressbar" aria-label={t("media.downloading", { percent })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(v * 100)} data-download-ring className={base} style={{ width: size, height: size }}>

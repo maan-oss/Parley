@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { springCss } from "./spring-css";
+import { motionReduced, springCss } from "./spring-css";
 
 // One highlight that slides from choice to choice in a row of choices of different sizes (the chat list's filters): it is a
 // single shape placed under the chosen one ([data-pill-on]) and moved with a CSS transition on the snappy spring, so the
@@ -52,4 +52,21 @@ export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(cho
     return () => ro.disconnect();
   }, [chosen, still]);
   return { row, pill };
+}
+
+// Changing what a row of choices shows (the chat list's filters, Connect's, the interests' themes): the next one comes in a
+// short way from the side of the choice picked as it fades up, on the smooth spring with no bounce, and the same way in each
+// of them. Picked further along the row, it comes from the end of the line; picked back, from the start. A change that isn't
+// a move along the row (the same choice, its answer arriving) only fades.
+export const SWAP_SHIFT = 22;
+export const SWAP_SPRING = springCss(0.34, 0);
+export const SWAP_FADE_MS = 220;
+export function swapShift(from: number, to: number, rtl: boolean): number {
+  if (from === to || from < 0 || to < 0) return 0;
+  return (to > from ? 1 : -1) * (rtl ? -1 : 1) * SWAP_SHIFT;
+}
+export function swapIn(el: HTMLElement | null, dx: number) {
+  if (!el || motionReduced()) return;
+  if (dx) el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: SWAP_SPRING.duration, easing: SWAP_SPRING.easing });
+  el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: SWAP_FADE_MS, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
 }

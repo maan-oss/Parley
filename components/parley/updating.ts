@@ -5,6 +5,7 @@
 // update taken while the app was open and unlocked doesn't ask for the PIN again, and one taken while Parley was in the
 // background counts the time away from when it went there, as if the page had never loaded again.
 import { applyUpdate } from "@/lib/sw-client";
+import { UPDATE_DRAWN, UPDATE_LOOP } from "./updating-cover";
 
 const NOTE = "parley.restart";
 export type RestartNote = { at: number; title: string; sub: string; awayAt: number | null };
@@ -41,8 +42,14 @@ export function startUpdate(words: { title: string; sub: string }, awayAt: numbe
     const sub = el.querySelector("[data-updating-sub]");
     if (title) title.textContent = words.title;
     if (sub) sub.textContent = words.sub;
-    // The drawing starts from nothing as the screen comes up.
-    el.querySelector<SVGSVGElement>("svg")?.setCurrentTime?.(0);
+    // The drawing starts from nothing as the screen comes up (it is held still while the screen is hidden).
+    const svg = el.querySelector<SVGSVGElement>("svg");
+    try {
+      svg?.setCurrentTime?.(0);
+      svg?.unpauseAnimations?.();
+    } catch {
+      // The mark shows whole without SVG animation.
+    }
     el.setAttribute("data-state", awayAt === null ? "in" : "still");
     el.hidden = false;
   }
@@ -52,8 +59,11 @@ export function startUpdate(words: { title: string; sub: string }, awayAt: numbe
   window.setTimeout(() => window.location.reload(), 8000);
 }
 
-// The app is drawn under the screen: it goes, the app showing through as it fades. It stays at least a moment, so it is
-// seen to finish rather than flashing.
+// The app is drawn under the screen: it goes, the app showing through as it fades, but only once the mark has been drawn in
+// full (updating-cover.tsx: the loop lays the ribbon down over its first 62%, rests until 80%, then fades to start again).
+// Caught while it is still being laid, it waits for the last piece; caught resting, a beat; caught fading, it waits for the
+// next drawing to finish. The drawing is held still as the screen fades, so it never starts over on the way out.
+const UPDATE_REST = 0.8;
 export function finishUpdate(): void {
   const el = cover();
   try {
@@ -62,12 +72,31 @@ export function finishUpdate(): void {
     // Nothing to clear.
   }
   if (!el || el.hidden) return;
-  const wait = Math.max(0, 900 - performance.now());
-  window.setTimeout(() => {
+  const svg = el.querySelector<SVGSVGElement>("svg");
+  const out = () => {
+    try {
+      svg?.pauseAnimations?.();
+    } catch {
+      // A browser without SVG animation shows the mark whole anyway.
+    }
     el.setAttribute("data-state", "out");
+    // Gone, its drawing stays held still (updating-cover.tsx): nothing ticks in the page for a screen no one sees.
     window.setTimeout(() => {
       el.hidden = true;
       el.removeAttribute("data-state");
     }, 460);
-  }, wait);
+  };
+  const whenDrawn = () => {
+    let at = 0;
+    try {
+      at = (svg?.getCurrentTime?.() ?? UPDATE_LOOP) % UPDATE_LOOP;
+    } catch {
+      at = UPDATE_LOOP * UPDATE_DRAWN;
+    }
+    const drawn = UPDATE_LOOP * UPDATE_DRAWN;
+    const beat = 0.22;
+    const wait = at < drawn ? drawn - at + beat : at < UPDATE_LOOP * UPDATE_REST - 0.1 ? 0.12 : UPDATE_LOOP - at + drawn + beat;
+    window.setTimeout(out, wait * 1000);
+  };
+  window.setTimeout(whenDrawn, Math.max(0, 600 - performance.now()));
 }

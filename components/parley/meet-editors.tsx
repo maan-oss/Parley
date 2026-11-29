@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useId, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, type ButtonHTMLAttributes, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Bike, Building2, CarFront, Download, Eye, Footprints, Globe2, Heart, Info, Languages, LocateFixed, MapPin, Plus, Search, ShieldCheck, X, type LucideIcon } from "lucide-react";
@@ -21,7 +21,8 @@ import {
 } from "@/lib/meet";
 import type { Visibility } from "@/lib/types";
 import { findPlace, placeAtSpot } from "@/app/actions";
-import { Button, Group, Row, Sheet, Spinner, fadeFast, popSpring, spring, stagger } from "./ui";
+import { AutoHeight, Button, Folding, Group, Row, Sheet, Spinner, fadeFast, popSpring, spring, stagger, useDragScroll, useReduceMotion } from "./ui";
+import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
 import { useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
 
@@ -42,12 +43,15 @@ const CHIP =
   "focus-inset inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[14px] font-medium select-none transition-[transform,background-color,opacity,filter] duration-base active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40";
 
 // A chip you press to pick something. Picked chips take the metal finish.
-export function Chip({ selected = false, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean }) {
+// `slid`: the row draws one highlight that slides from the picked chip to the next (sliding-pill.ts), so the picked chip itself
+// only takes its words' colour.
+export function Chip({ selected = false, slid = false, className, children, ...rest }: ButtonHTMLAttributes<HTMLButtonElement> & { selected?: boolean; slid?: boolean }) {
   return (
     <button
       type="button"
       aria-pressed={selected}
-      className={cn(CHIP, selected ? "metal text-(--metal-text) metal-hover" : "glass text-foreground hover:bg-foreground/[0.05]", className)}
+      data-pill-on={slid && selected ? "" : undefined}
+      className={cn(CHIP, selected ? (slid ? "relative text-(--metal-text)" : "metal text-(--metal-text) metal-hover") : "glass text-foreground hover:bg-foreground/[0.05]", className)}
       {...rest}
     >
       {children}
@@ -208,6 +212,45 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
   );
 }
 
+// A row of chips that scrolls sideways (a mouse wheel or a mouse drag move it too), with one highlight that slides from the
+// picked chip to the next, as the chat list's filters do: the metal one under Connect's filters, a quiet glass one under the
+// interests' themes. The picked chip is marked with data-pill-on.
+export function ChipRow({ chosen, label, className, pill = "metal", children }: { chosen: string; label: string; className?: string; pill?: "metal" | "glass"; children: ReactNode }) {
+  const { ref: scrollRef, ...scroll } = useDragScroll<HTMLDivElement>();
+  const still = useReduceMotion();
+  const { row: rowRef, pill: shapeRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(chosen, still);
+  const ref = useCallback(
+    (el: HTMLDivElement | null) => {
+      scrollRef.current = el;
+      rowRef.current = el;
+    },
+    [scrollRef, rowRef],
+  );
+  return (
+    <div ref={ref} {...scroll} role="group" aria-label={label} className={cn("relative flex cursor-grab overflow-x-auto select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}>
+      <span ref={shapeRef} aria-hidden className={cn("pointer-events-none absolute top-0 left-0 rounded-full opacity-0", pill === "metal" ? "metal" : "bg-foreground/[0.08]")} />
+      {children}
+    </div>
+  );
+}
+
+// A strip that scrolls sideways with a finger, a mouse wheel or a mouse drag.
+export function SideScroll({ ref: outerRef, className, children }: { ref: RefObject<HTMLDivElement | null>; className?: string; children: ReactNode }) {
+  const { ref: scrollRef, ...scroll } = useDragScroll<HTMLDivElement>();
+  const ref = useCallback(
+    (el: HTMLDivElement | null) => {
+      scrollRef.current = el;
+      outerRef.current = el;
+    },
+    [scrollRef, outerRef],
+  );
+  return (
+    <div ref={ref} {...scroll} className={cn("cursor-grab overflow-x-auto select-none active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", className)}>
+      {children}
+    </div>
+  );
+}
+
 // ---------- Interests ----------
 
 // Interests grouped the way people think of them, each with its picture. Only the ones the server accepts
@@ -246,58 +289,80 @@ export function interestEmoji(key: string): string {
   return EMOJI.get(key) ?? "✨";
 }
 
-// Sixty-odd interests in six themes, with a search over all of them. Picking or searching never moves the ones around a
-// chip: a picked chip only takes the metal finish, and a search hides what doesn't match rather than reordering it.
+// Sixty-odd interests in six themes, one theme at a time so the picker stays short: the themes in a row (each with how many
+// of its interests are picked), the chosen theme's interests under it, and a search over all of them, whose matches show
+// together. Picking never moves the chips around it: a picked chip only takes the metal finish.
 export function InterestsEditor({ value, onChange }: { value: string[]; onChange: (interests: string[]) => void }) {
-  const { t } = useI18n();
-  const id = useId();
+  const { t, dir } = useI18n();
   const [query, setQuery] = useState("");
+  const [theme, setTheme] = useState(() => Math.max(0, THEMES.findIndex((x) => x.items.some((k) => value.includes(k)))));
   const full = value.length >= MAX_INTERESTS;
   const toggle = (key: string) => {
     if (value.includes(key)) onChange(value.filter((k) => k !== key));
     else if (!full) onChange([...value, key]);
   };
   const q = query.trim().toLocaleLowerCase();
-  const matches = (key: string) => !q || interestLabel(t, key).toLocaleLowerCase().includes(q) || key.toLowerCase().includes(q);
-  const shown = THEMES.map((theme) => ({ ...theme, items: theme.items.filter(matches) })).filter((theme) => theme.items.length > 0);
+  const matches = (key: string) => interestLabel(t, key).toLocaleLowerCase().includes(q) || key.toLowerCase().includes(q);
+  const found = q ? INTEREST_ORDER.filter(matches) : null;
+  const shown = found ?? THEMES[theme]?.items ?? [];
+  // A theme picked comes in from its side, as a filter's list does (sliding-pill.ts); a search's matches only fade.
+  const showing = found ? `q:${q}` : `t:${theme}`;
+  const [seen, setSeen] = useState({ showing, theme, dx: 0, n: 0 });
+  if (seen.showing !== showing) setSeen({ showing, theme, dx: found || seen.showing.startsWith("q:") ? 0 : swapShift(seen.theme, theme, dir === "rtl"), n: seen.n + 1 });
+  const block = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (seen.n) swapIn(block.current, seen.dx);
+  }, [seen]);
   return (
     <div>
       <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={t("meet.speak.clear")} />
-      {shown.length === 0 ? (
-        <p className="px-1 pt-5 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
-      ) : (
-        <div className="space-y-6 pt-5">
-          {shown.map((theme, i) => {
-            const n = THEMES.findIndex((x) => x.label === theme.label);
-            return (
-              <section key={theme.label} aria-labelledby={`${id}-${n}`}>
-                {/* How many are picked sits on the first heading's line, at its end, so it takes no room of its own. */}
-                <div className="flex items-baseline justify-between gap-3">
-                  <PartLabel id={`${id}-${n}`}>{t(theme.label)}</PartLabel>
-                  {i === 0 && (
-                    <span aria-live="polite" className="shrink-0 px-1 pb-2.5 text-[13px] font-medium text-muted-foreground tabular-nums">
-                      {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : ""}
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {theme.items.map((key) => {
-                    const on = value.includes(key);
-                    return (
-                      <Chip key={key} selected={on} disabled={!on && full} onClick={() => toggle(key)} className="h-10 ps-3 pe-4">
-                        <span aria-hidden className="text-[16px] leading-none">
-                          {interestEmoji(key)}
-                        </span>
-                        {interestLabel(t, key)}
-                      </Chip>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
+      <Folding show={!found} id="interest-themes">
+        <div className="-mx-1 flex items-center gap-2 pt-3">
+          <ChipRow chosen={String(theme)} label={t("meet.section.interests")} pill="glass" className="min-w-0 flex-1 gap-0.5 px-1">
+            {THEMES.map((x, i) => {
+              const on = i === theme;
+              const picked = x.items.filter((k) => value.includes(k)).length;
+              return (
+                <button
+                  key={x.label}
+                  type="button"
+                  aria-pressed={on}
+                  data-pill-on={on ? "" : undefined}
+                  onClick={() => setTheme(i)}
+                  className={cn("relative flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13.5px] font-semibold transition-[color,scale] duration-base active:scale-[0.95]", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+                >
+                  {t(x.label)}
+                  {picked > 0 && <span className="min-w-[1.05rem] rounded-full bg-foreground/[0.1] px-1 text-center text-[11px] leading-[1.05rem] font-semibold tabular-nums">{picked}</span>}
+                </button>
+              );
+            })}
+          </ChipRow>
         </div>
-      )}
+      </Folding>
+      <div className="flex justify-end px-1 pt-2">
+        <span aria-live="polite" className="text-[12.5px] font-medium text-muted-foreground tabular-nums">
+          {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : "\u00a0"}
+        </span>
+      </div>
+      <AutoHeight>
+        {shown.length === 0 ? (
+          <p className="px-1 pt-1 pb-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
+        ) : (
+          <div ref={block} key={showing} className="flex flex-wrap gap-2 pt-1 pb-1">
+            {shown.map((key) => {
+              const on = value.includes(key);
+              return (
+                <Chip key={key} selected={on} disabled={!on && full} onClick={() => toggle(key)} className="ps-3 pe-3.5">
+                  <span aria-hidden className="text-[15px] leading-none">
+                    {interestEmoji(key)}
+                  </span>
+                  {interestLabel(t, key)}
+                </Chip>
+              );
+            })}
+          </div>
+        )}
+      </AutoHeight>
     </div>
   );
 }

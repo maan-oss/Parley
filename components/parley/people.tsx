@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, type Transition } from "motion/react";
 import * as motion from "motion/react-m";
@@ -12,9 +12,10 @@ import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { AutoHeight, Avatar, Button, EASE, Empty, Loading, PageTitle, Segmented, Sheet, SheetActions, fadeFast, spring, useDragScroll, useIsSplit, useNow } from "./ui";
+import { Avatar, Button, EASE, Empty, Loading, PageTitle, Segmented, Sheet, SheetActions, spring, useIsSplit, useNow, useReduceMotion } from "./ui";
+import { SWAP_FADE_MS, swapIn, swapShift } from "./sliding-pill";
 import { PaneRest } from "./pane-rest";
-import { Chip, INTEREST_GROUPS, interestEmoji, interestLabel, joinNames } from "./meet-editors";
+import { Chip, ChipRow, INTEREST_GROUPS, INTEREST_ORDER, SideScroll, interestEmoji, interestLabel, joinNames } from "./meet-editors";
 import { useFormat, useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
 import { FamilyOff, firstName as firstNameOf, useSupervision } from "./family-parts";
@@ -61,8 +62,6 @@ export function PeopleScreen() {
 
 function PeopleView() {
   const split = useIsSplit();
-  const chipScroll = useDragScroll<HTMLDivElement>();
-  const interestScroll = useDragScroll<HTMLDivElement>();
   const { state, toast, refresh, refreshRequests } = useApp();
   const requests = useRequests();
   const { t, errorText, lang, dir } = useI18n();
@@ -360,6 +359,13 @@ function PeopleView() {
   const forYouKey = !hasProfile ? "setup" : pickingInterest ? "people-empty" : suggestFailed ? "failed" : cards === null ? "loading" : cards.length === 0 ? "people-empty" : `cards|${listKey}`;
   const shownKey = forYou ? forYouKey : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
 
+  // Where the page is along its choices (the tab, then the filter, then the interest), so a change of what it shows comes
+  // in from the side of what was picked: measured each time the screen shown changes, from where it was the last time.
+  const at = forYou ? 1 + filters.findIndex((x) => x.value === filter) * 100 + (filter === "interests" && interest ? INTEREST_ORDER.indexOf(interest) + 1 : 0) : 10_000;
+  const [swap, setSwap] = useState({ key: shownKey, at, dx: 0 });
+  if (swap.key !== shownKey) setSwap({ key: shownKey, at, dx: swapShift(swap.at, at, dir === "rtl") });
+  const still = useReduceMotion();
+
   const segmented = (
     <div className="px-4 md:px-6">
       <Segmented id="meet-tab" label={t("meet.people.title")} options={tabs} value={tab} onChange={setTab} />
@@ -377,17 +383,17 @@ function PeopleView() {
       // changes when it comes to rest.
       <motion.div key="filters" className="overflow-hidden" initial={{ height: 0, opacity: 0, marginBottom: 0 }} animate={{ height: "auto", opacity: 1, marginBottom: -20 }} exit={{ height: 0, opacity: 0, marginBottom: 0 }} transition={spring}>
       <div className="pt-4">
-        <div {...chipScroll} role="group" aria-label={t("meet.people.filter")} className="flex cursor-grab gap-2 overflow-x-auto px-4 pt-2 pb-7 select-none active:cursor-grabbing [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden">
+        <ChipRow chosen={filter} label={t("meet.people.filter")} className="gap-2 px-4 pt-2 pb-7 md:px-6">
           {filters.map((f) => (
-            <Chip key={f.value} selected={filter === f.value} onClick={() => setFilter(f.value)}>
+            <Chip key={f.value} slid selected={filter === f.value} onClick={() => setFilter(f.value)}>
               {f.label}
             </Chip>
           ))}
-        </div>
+        </ChipRow>
         <AnimatePresence initial={false}>
           {filter === "interests" && (
             <motion.div key="interests" className="overflow-hidden" initial={{ height: 0, opacity: 0, marginTop: 0 }} animate={{ height: "auto", opacity: 1, marginTop: -20 }} exit={{ height: 0, opacity: 0, marginTop: 0 }} transition={spring}>
-              <InterestRows scroll={interestScroll} label={t("meet.people.interestPick")} picked={interest} onPick={(k) => setInterest(interest === k ? null : k)} t={t} />
+              <InterestRows label={t("meet.people.interestPick")} picked={interest} onPick={(k) => setInterest(interest === k ? null : k)} t={t} />
             </motion.div>
           )}
         </AnimatePresence>
@@ -397,10 +403,17 @@ function PeopleView() {
     </AnimatePresence>
   );
 
-  // One screen of the page giving way to the next crossfades in place, the old and the new together: nothing slides away.
+  // One screen of the page giving way to the next: the new one comes in a short way from the side of the filter (or tab)
+  // picked as it fades up, and the last one fades where it is, quickly, as the chat list's filters change (sliding-pill.ts).
   const fade = (key: string, child: ReactNode) => (
     <AnimatePresence initial={false} mode="popLayout">
-      <motion.div key={key} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast}>
+      <motion.div
+        key={key}
+        initial={still ? { opacity: 0 } : { opacity: 0, x: swap.dx }}
+        animate={{ opacity: 1, x: 0, transitionEnd: { transform: "none" } }}
+        exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }}
+        transition={{ x: { type: "spring", visualDuration: 0.34, bounce: 0 }, opacity: { duration: SWAP_FADE_MS / 1000, ease: EASE } }}
+      >
         {child}
       </motion.div>
     </AnimatePresence>
@@ -678,12 +691,26 @@ function BlockSheet({ open, card, onClose, onDone }: { open: boolean; card: Pers
 // under it, wrapped onto a few lines, so any interest is two taps away instead of at the end of a row of sixty. It opens on
 // the theme of the interest already picked. Switching theme crossfades the chips in place and the block eases to its new
 // height. The room under the chips is for the chosen one's glow (the box holding this clips, and takes the room back).
-function InterestRows({ scroll, label, picked, onPick, t }: { scroll: ReturnType<typeof useDragScroll<HTMLDivElement>>; label: string; picked: Interest | null; onPick: (k: Interest) => void; t: Translate }) {
+function InterestRows({ label, picked, onPick, t }: { label: string; picked: Interest | null; onPick: (k: Interest) => void; t: Translate }) {
+  const { dir } = useI18n();
   const [theme, setTheme] = useState(() => Math.max(0, INTEREST_GROUPS.findIndex((g) => picked !== null && g.items.includes(picked))));
   const group = INTEREST_GROUPS[theme] ?? INTEREST_GROUPS[0];
+  // A theme picked comes in from its side (sliding-pill.ts), its chips on one line that scrolls, back to its start.
+  const [seen, setSeen] = useState({ theme, dx: 0, n: 0 });
+  if (seen.theme !== theme) setSeen({ theme, dx: swapShift(seen.theme, theme, dir === "rtl"), n: seen.n + 1 });
+  const chips = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (!seen.n) return;
+    const el = chips.current;
+    if (!el) return;
+    el.scrollLeft = 0;
+    swapIn(el.firstElementChild as HTMLElement | null, seen.dx);
+  }, [seen]);
   return (
-    <div role="group" aria-label={label} className="pt-3">
-      <div {...scroll} role="tablist" aria-label={label} className="flex cursor-grab gap-1 overflow-x-auto px-3 select-none active:cursor-grabbing [scrollbar-width:none] md:px-5 [&::-webkit-scrollbar]:hidden">
+    // Two slim lines and no more: the themes, then the chosen theme's interests in a row that scrolls sideways, so picking
+    // an interest never pushes the people under it far down the page.
+    <div role="group" aria-label={label} className="pt-2.5">
+      <ChipRow chosen={String(theme)} label={label} pill="glass" className="gap-0.5 px-3 md:px-5">
         {INTEREST_GROUPS.map((g, i) => {
           const on = i === theme;
           const has = picked !== null && g.items.includes(picked);
@@ -691,34 +718,30 @@ function InterestRows({ scroll, label, picked, onPick, t }: { scroll: ReturnType
             <button
               key={g.label}
               type="button"
-              role="tab"
-              aria-selected={on}
+              aria-pressed={on}
+              data-pill-on={on ? "" : undefined}
               onClick={() => setTheme(i)}
-              className={cn(
-                "relative h-8 shrink-0 rounded-full px-3 text-[13.5px] font-semibold transition-[color,background-color,scale] duration-base active:scale-[0.95]",
-                on ? "bg-foreground/[0.08] text-foreground" : "text-muted-foreground hover:text-foreground",
-              )}
+              className={cn("relative h-8 shrink-0 rounded-full px-3 text-[13.5px] font-semibold transition-[color,scale] duration-base active:scale-[0.95]", on ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
             >
               {t(g.label)}
               {has && !on && <span aria-hidden className="absolute top-1 end-1 size-1.5 rounded-full bg-foreground/70" />}
             </button>
           );
         })}
-      </div>
-      <AutoHeight>
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.div key={group.label} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fadeFast} className="flex flex-wrap gap-2 px-4 pt-2.5 pb-7 md:px-6">
-            {group.items.map((k) => (
-              <Chip key={k} selected={picked === k} onClick={() => onPick(k as Interest)} className="ps-3">
-                <span aria-hidden className="text-[15px] leading-none">
-                  {interestEmoji(k)}
-                </span>
-                {interestLabel(t, k)}
-              </Chip>
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </AutoHeight>
+      </ChipRow>
+      <SideScroll ref={chips} className="px-4 pt-2 pb-7 md:px-6">
+        <div key={group.label} className="flex w-max gap-2">
+          {group.items.map((k) => (
+            <Chip key={k} selected={picked === k} onClick={() => onPick(k as Interest)} className="ps-3">
+              <span aria-hidden className="text-[15px] leading-none">
+                {interestEmoji(k)}
+              </span>
+              {interestLabel(t, k)}
+            </Chip>
+          ))}
+        </div>
+      </SideScroll>
     </div>
   );
 }
+

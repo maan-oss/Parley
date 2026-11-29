@@ -11,7 +11,7 @@ import { useApp, useCallView, useGroupView } from "./provider";
 import { callBackdrop, HangUp, StreamView, useFirstFrame } from "./call-screen";
 import { justFolded, openFromBar } from "./call-motion";
 import { useListHidden } from "./list-layout";
-import { Avatar, spring, useNow } from "./ui";
+import { Avatar, spring, useNow, useRootMark } from "./ui";
 import { motionReduced, springCss } from "./spring-css";
 
 // A call's bar arriving: on a phone it sits in the page above the screen, and the screen under it moves down to make room.
@@ -85,6 +85,7 @@ export function CallMini() {
   const person = call.other;
   const onCallScreen = pathname.startsWith("/call/");
   const show = !!person && !onCallScreen && (call.phase === "outgoing" || call.phase === "connecting" || call.phase === "active");
+  useRootMark("data-has-call-mini", show);
   const landed = useLandedWhen(show);
   const elapsed = call.startedAt && now ? Math.max(0, Math.floor((now - call.startedAt) / 1000)) : 0;
   const pictured = call.phase === "active" && call.remoteVideo && !!call.remoteStream;
@@ -228,6 +229,7 @@ export function GroupCallMini() {
   // A voice chat docks in its own chat (voice-chat.tsx), so there it needs no bar; elsewhere the bar leads back to the chat.
   const inVoiceChatHere = group.voiceChat && !!chat && pathname === `/chats/${chat.id}`;
   const show = inCall && !onGroupScreen && !!chat && !inVoiceChatHere;
+  useRootMark("data-has-call-mini", show);
   const landed = useLandedWhen(show);
   const elapsed = group.startedAt && now ? Math.max(0, Math.floor((now - group.startedAt) / 1000)) : 0;
   const back = (e: React.MouseEvent<HTMLElement>) => {

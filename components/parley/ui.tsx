@@ -809,7 +809,8 @@ const LIFT_SHADOW = "0 8px 18px -6px rgb(0 0 0 / 0.38), 0 0 0 0.5px rgb(255 255 
 
 export function Switch({ checked, onChange, label, disabled = false }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   const { dir } = useI18n();
-  const reduce = useReduceMotion();
+  const settled = useSettledMotion();
+  const reduce = useReduceMotion() || !settled;
   // Held, the knob stretches and lifts (Parley's lens: a touch bigger, a deeper shadow). It can be slid across: it follows
   // the finger, the track takes the colour of the side it is over, and letting go there sets it. A tap flips it.
   const [held, setHeld] = useState(false);
@@ -993,9 +994,42 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
 // tap on another choice glides it there. It runs on the compositor (CSS transitions on springs), so it never stutters
 // while the page redraws for the choice. Give the row `ref`, the handlers, and `select-none touch-pan-y`; the thumb gets
 // `thumbStyle`; a choice is lit with `lit(i)`. `inset` is the row's padding (the thumb's distance from its edges).
+// A mark on the page's root while a part of the screen is there (the tab bar, a call's bar), for the rules that change the page
+// around it (globals.css). The root is asked directly, rather than the whole page being searched for the part with :has() on
+// every change anywhere in it, which a phone paid for on each message, each keystroke and each frame of a list moving.
+const rootMarks = new Map<string, number>();
+export function useRootMark(name: string, on = true) {
+  useLayoutEffect(() => {
+    if (!on) return;
+    const root = document.documentElement;
+    rootMarks.set(name, (rootMarks.get(name) ?? 0) + 1);
+    root.setAttribute(name, "");
+    return () => {
+      const left = (rootMarks.get(name) ?? 1) - 1;
+      rootMarks.set(name, left);
+      if (left <= 0) root.removeAttribute(name);
+    };
+  }, [name, on]);
+}
+
+// A control's own glide (a thumb, a knob) starts once it has been on screen a moment: as its page opens (slid in over the last
+// one, or shown again), whatever it shows is simply there in its place, never seen sliding or growing into it.
+export function useSettledMotion(ms = 450): boolean {
+  const [live, setLive] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setLive(true), ms);
+    return () => {
+      window.clearTimeout(id);
+      setLive(false);
+    };
+  }, [ms]);
+  return live;
+}
+
 export function useThumbSlide({ count, at, onPick, inset = 4 }: { count: number; at: number; onPick: (i: number) => void; inset?: number }) {
   const { dir } = useI18n();
-  const reduce = useReduceMotion();
+  const settled = useSettledMotion();
+  const reduce = useReduceMotion() || !settled;
   const ref = useRef<HTMLDivElement>(null);
   const [grab, setGrab] = useState<{ x: number; dx: number; moved: boolean; seg: number; h: number } | null>(null);
   const sign = dir === "rtl" ? -1 : 1;
@@ -1636,14 +1670,14 @@ function SheetPanel({
       lastY = cy;
       lastT = now;
       if (!start.on) {
-        if (dy > 6 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
-        else if (Math.abs(dy) > 6) {
+        if (dy > 10 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
+        else if (Math.abs(dy) > 10) {
           start = null;
           return;
         } else return;
       }
       e.preventDefault();
-      const pull = dy - 6;
+      const pull = dy - 10;
       // Up past where it sits, it gives a little and no more.
       y.set(pull >= 0 ? pull : pull * 0.2);
     };
@@ -1651,7 +1685,9 @@ function SheetPanel({
       const was = start;
       start = null;
       if (!was?.on) return;
-      if (y.get() > 110 || speed > 650) onClose();
+      // A flick closes it only once it has really moved: a tap whose finger slips a few pixels as it lifts is quick, and
+      // read as a flick, it closed the sheet when a row was meant.
+      if (y.get() > 110 || (speed > 650 && y.get() > 36)) onClose();
       else void animate(y, 0, still ? { duration: 0.15 } : settleSpring);
     };
     el.addEventListener("touchstart", onStart, { passive: true });
@@ -1815,17 +1851,17 @@ function SheetPanel({
         dragMomentum={false}
         dragTransition={{ bounceStiffness: 420, bounceDamping: 40 }}
         onDragEnd={(_, info) => {
-          if (info.offset.y > 100 || info.velocity.y > 600) onClose();
+          if (info.offset.y > 100 || (info.velocity.y > 600 && info.offset.y > 36)) onClose();
         }}
       >
-        <div onPointerDown={grab} className={cn("shrink-0", !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
-          <div className="flex justify-center pt-2.5 pb-1 md:hidden" aria-hidden>
-            <span className="h-[5px] w-10 rounded-full bg-foreground/20" />
-          </div>
+        {/* No handle across the top: the title and its X say what this is and how to put it away, and the whole sheet
+            still comes down with a finger. A sheet without a title row keeps a little room at the top, and its X floats in
+            the corner over whatever it opens with (a banner, a mark). */}
+        <div onPointerDown={grab} className={cn("shrink-0", !desktop && "cursor-grab touch-none active:cursor-grabbing", (!title || bare) && "h-4 md:h-3")}>
           {/* The title sits up at the top start, larger than the body, and the close X is a bare mark on the same line as
               it, centred on the title's first line, with no circle behind it. */}
           {title && !bare && (
-            <div className="flex items-start gap-3 ps-5 pe-3 pt-1 pb-3 md:pt-4">
+            <div className="flex items-start gap-3 ps-5 pe-3 pt-4 pb-3">
               <div className="min-w-0 flex-1">
                 <h2 id={titleId} className="text-[21px] leading-[32px] font-bold tracking-[-0.015em]">
                   {title}
@@ -1840,6 +1876,7 @@ function SheetPanel({
             </div>
           )}
         </div>
+        {bare && <CloseX label={t("common.close")} onClick={onClose} className="glass-strong absolute end-5 top-5 z-10 size-9 rounded-full text-foreground/70 [&>svg]:size-[19px]" />}
         {/* Its own layout group for each opening: a sliding highlight inside (a chosen tab, a picked colour) starts where
             it is, rather than flying in from where it was when this sheet last closed. */}
         <LayoutGroup id={titleId}>
@@ -2071,11 +2108,7 @@ function ActionMenuView({
           // It grows out of the corner nearest the point it was opened at.
           menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
         >
-          {mode === "sheet" && (
-            <div className="flex justify-center pt-2.5 pb-1">
-              <span className="h-1.5 w-10 rounded-full bg-foreground/20" />
-            </div>
-          )}
+          {mode === "sheet" && <div className="h-2.5 shrink-0" aria-hidden />}
           {title && mode === "sheet" && <p className="px-5 pt-1.5 pb-2 text-center text-[13px] text-muted-foreground">{title}</p>}
           {note && (
             <p className={cn("text-muted-foreground", mode === "sheet" ? "px-6 pt-1 pb-3 text-center text-[14px] leading-snug" : "border-b border-foreground/[0.09] px-4 pt-3 pb-2.5 text-[13px] leading-snug")}>{note}</p>

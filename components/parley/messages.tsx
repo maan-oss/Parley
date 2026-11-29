@@ -48,7 +48,7 @@ import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
 import { useStillSrc } from "./still-frame";
 import { MediaFrom, mediaSourceOf, useDownloadProgress, useDownloadState, useKeptShare, useMediaGate, useMediaSize, useNearScreen, usePrefetch } from "./media-gate";
-import { BlurThumb, DownloadPill, DownloadRing } from "./media-preview";
+import { BlurThumb, DownloadPill, DownloadRing, useFinishingRing } from "./media-preview";
 import { cancelDownload, cancelPrefetch, downloadFile, isOnDevice, pauseDownload, resumeDownload } from "@/lib/media-cache";
 import { Swap, TransferLine, TransferRing, transferText, type TransferState } from "./transfer";
 import { forgetLiveShare } from "./live-location";
@@ -1486,6 +1486,7 @@ function GifClip({ m, mine, onOpen }: { m: Message; mine: boolean; onOpen: () =>
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
   const progress = useDownloadProgress(gate.show && !ready ? id : undefined);
+  const ring = useFinishingRing(progress, ready);
   const supply = useFileSupply(id);
   const size = fitPhoto(m.meta.w ?? 4, m.meta.h ?? 3);
   useEffect(() => {
@@ -1529,9 +1530,9 @@ function GifClip({ m, mine, onOpen }: { m: Message; mine: boolean; onOpen: () =>
           data-playing={playing ? "" : undefined}
           className={cn("absolute inset-0 size-full object-cover transition-opacity duration-200", ready ? "opacity-100" : "opacity-0")}
         />
-        {progress && progress.total > 0 && (
-          <span className="absolute inset-0 z-[2] grid place-items-center">
-            <DownloadRing value={progress.loaded / progress.total} />
+        {ring && (
+          <span className="pointer-events-none absolute inset-0 z-[2] grid place-items-center">
+            <DownloadRing value={ring.value} leaving={ring.leaving} />
           </span>
         )}
         {supply.waiting && !ready && <FromChat />}
@@ -1709,6 +1710,7 @@ function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: Album
   const { loaded: upLoaded, fade: upFade, attach: upAttach, onLoad: upOnLoad } = useBlurUp();
   const id = mediaIdOf(item.src);
   const progress = useDownloadProgress(upLoaded ? undefined : id);
+  const ring = useFinishingRing(progress, upLoaded);
   // A photo whose copy on the server has gone comes back from a device in the chat (lib/file-supply.ts), at a fresh address.
   const supply = useFileSupply(id);
   // Under power saving a GIF shows its first frame (still-frame.ts); the viewer still plays it.
@@ -1746,9 +1748,9 @@ function Photo({ item, thumb, layoutKey, motion = false, onOpen }: { item: Album
           <MotionGlyph size={15} />
         </span>
       )}
-      {progress && progress.total > 0 && (
-        <span className="absolute inset-0 z-[2] grid place-items-center">
-          <DownloadRing value={progress.loaded / progress.total} />
+      {ring && (
+        <span className="pointer-events-none absolute inset-0 z-[2] grid place-items-center">
+          <DownloadRing value={ring.value} leaving={ring.leaving} />
         </span>
       )}
       {supply.waiting && !upLoaded && <FromChat />}

@@ -10,8 +10,7 @@ import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { useSlidingPill } from "./sliding-pill";
-import { motionReduced } from "./spring-css";
+import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, SquarePen, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, Phone, PhoneMissed, VideoOff } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
@@ -959,7 +958,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         {view === "requests" ? (
           <RequestRows key={`requests-${searching ? "search" : "list"}`} chats={chats} selectedId={selectedId} desktop={desktop} now={now} />
         ) : (
-          <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} swap={liveFilter} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
+          <ChatRows key={`${view}-${searching ? "search" : "list"}`} listKey={`${view}-${searching ? "search" : "list"}`} swap={liveFilter} swapAt={tabs.findIndex((f) => f.value === liveFilter)} label={view === "archived" ? t("chats.archived") : view === "locked" ? t("chats.locked") : t("chats.title")} chats={chats} rowProps={rowProps} sign={dir === "rtl" ? -1 : 1} />
         )}
         <Folding show={view === "chats" && activeFilter === "favorites" && !searching && chats.length > 0} id="fav-edit">
           <div className="flex justify-center px-4 pt-4 pb-1">
@@ -1101,7 +1100,7 @@ type RowProps = Parameters<typeof ChatRowView>[0];
 
 // The rows of one view. A new message moves its row to the top with a short spring; a row that is archived,
 // deleted or filtered out slides away and the rows below close the gap. On first show the rows rise in turn.
-function ChatRows({ chats, rowProps, sign, listKey, swap, label }: { chats: Chat[]; rowProps: (chat: Chat) => RowProps; sign: number; listKey: string; swap: string; label: string }) {
+function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { chats: Chat[]; rowProps: (chat: Chat) => RowProps; sign: number; listKey: string; swap: string; swapAt: number; label: string }) {
   // The rise plays the first time each list shows in a visit; coming back to Chats later, it is simply there.
   // A chat that arrives afterwards still rises in on its own.
   const firstShow = useFirstShow(`chat-rows-${listKey}`);
@@ -1123,19 +1122,19 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, label }: { chats: Chat
     };
   }, [allRows]);
   const shown = allRows ? chats : chats.slice(0, firstRows);
-  // A filter chosen (Unread, a folder) is a different list, not this one rearranged: it changes in one quick crossfade on
-  // the compositor, as Mail's do, rather than every row leaving, arriving and sliding at once. A chat that arrives or moves
-  // within a list still rises in and slides on its own.
-  const [swapped, setSwapped] = useState<string | null>(null);
-  const [seenSwap, setSeenSwap] = useState(swap);
-  if (seenSwap !== swap) {
-    setSeenSwap(swap);
-    setSwapped(swap);
+  // A filter chosen (Unread, a folder) is a different list, not this one rearranged: the new list comes in as a whole, a
+  // short way from the side of the filter picked as it fades up (sliding-pill.ts, swapIn: the same move as Connect's
+  // filters), rather than every row leaving, arriving and sliding at once. A chat that arrives or moves within a list still
+  // rises in and slides on its own.
+  const [seenSwap, setSeenSwap] = useState({ swap, at: swapAt });
+  const [swapped, setSwapped] = useState<{ n: number; dx: number } | null>(null);
+  if (seenSwap.swap !== swap) {
+    setSeenSwap({ swap, at: swapAt });
+    setSwapped({ n: (swapped?.n ?? 0) + 1, dx: swapShift(seenSwap.at, swapAt, sign === -1) });
   }
   const list = useRef<HTMLUListElement>(null);
   useLayoutEffect(() => {
-    if (swapped === null || motionReduced()) return;
-    list.current?.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 200, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    if (swapped) swapIn(list.current, swapped.dx);
   }, [swapped]);
   return (
     <ul ref={list} key={swap} role="list" aria-label={label} className="relative flex flex-col">

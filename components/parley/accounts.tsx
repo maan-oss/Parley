@@ -189,7 +189,11 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
   const refused = list?.addRefused ?? null;
 
   const pick = (account: DeviceAccount, row: Element | null) => {
-    if (account.id === me.id) return onClose();
+    // This account's own row opens what can be done with it, as its arrow does: anywhere on the row, not just the arrow.
+    if (account.id === me.id) {
+      haptic("light");
+      return setOpened((o) => (o === account.id ? null : account.id));
+    }
     // A call belongs to the account it was made in; switching would end it.
     if (call.phase !== "idle" || group.phase !== "idle") return toast(t("settings.accounts.inCall"));
     haptic("light");
@@ -306,6 +310,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                         data-account-row={a.id}
                         data-account-handle={a.handle}
                         aria-current={a.id === me.id ? "true" : undefined}
+                        aria-expanded={a.id === me.id ? actionsOpen : undefined}
                         onClick={(e) => pick(a, e.currentTarget)}
                         onContextMenu={(e) => {
                           e.preventDefault();
@@ -394,9 +399,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                 </button>
               </li>
             </ul>
-            <p className="px-4 pt-2.5 text-[13px] leading-relaxed text-muted-foreground">
-              {t("settings.accounts.note")} {t(desktop ? "settings.accounts.holdDesktop" : "settings.accounts.holdPhone")}
-            </p>
+            <p className="px-4 pt-2.5 text-[13px] leading-snug text-muted-foreground">{t(desktop ? "settings.accounts.holdDesktop" : "settings.accounts.holdPhone")}</p>
             {many && (
               <div className="glass mt-5 overflow-hidden rounded-[22px]">
                 <button

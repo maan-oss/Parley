@@ -9,7 +9,10 @@ import { MARK } from "./mark";
 
 const NOTE = "parley.restart";
 const FAR = 4000;
-const LOOP = 2.8;
+// The loop's length, and how far into it the mark is whole (updating.ts waits for that before the screen goes).
+export const UPDATE_LOOP = 2.8;
+export const UPDATE_DRAWN = 0.62;
+const LOOP = UPDATE_LOOP;
 
 const [WEDGE, STEM, BAND] = MARK.d.split(/(?=M)/).map((s) => s.trim());
 function piece(d: string, angle: number) {
@@ -31,7 +34,7 @@ const WHOLE = SPANS.reduce((a, b) => a + b, 0);
 // Each piece's share of the drawing, at one steady speed, between 4% and 62% of the loop; the mark then rests, and fades
 // away before it is drawn again.
 const DRAW_FROM = 0.04;
-const DRAW_TO = 0.62;
+const DRAW_TO = UPDATE_DRAWN;
 const WINDOWS = SPANS.map((_, i) => {
   const before = SPANS.slice(0, i).reduce((a, b) => a + b, 0);
   const from = DRAW_FROM + ((DRAW_TO - DRAW_FROM) * before) / WHOLE;
@@ -40,7 +43,9 @@ const WINDOWS = SPANS.map((_, i) => {
 });
 
 // Shows the screen if the page before this one is updating into it (a minute at most, so an old note never shows it).
-const SHOW = `(function(){try{var n=JSON.parse(sessionStorage.getItem(${JSON.stringify(NOTE)})||"null");if(!n||Date.now()-n.at>60000)return;var el=document.getElementById("parley-updating");if(!el)return;var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;el.setAttribute("data-state","still");el.hidden=false}catch(e){}})();`;
+// Hidden, its drawing is held still: the browser runs an SVG's own animation even when nothing of it is drawn, and this one,
+// looping in the page for its whole life, kept a phone's processor busy for nothing (updating.ts starts it when it shows).
+const SHOW = `(function(){try{var el=document.getElementById("parley-updating");if(!el)return;var n=JSON.parse(sessionStorage.getItem(${JSON.stringify(NOTE)})||"null");if(!n||Date.now()-n.at>60000){var sv=el.querySelector("svg");if(sv&&sv.pauseAnimations)sv.pauseAnimations();return}var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;el.setAttribute("data-state","still");el.hidden=false}catch(e){}})();`;
 
 export function UpdatingCover() {
   return (

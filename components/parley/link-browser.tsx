@@ -356,6 +356,28 @@ function Website({ src, plain, title, onLink, onForm, onWarm }: { src: string; p
 // runs as in any browser, in a frame of its own origin that can't reach Parley or move Parley's page. Links in it open in it,
 // and the Parley browser's back goes back through them (frame-history.ts). Forms work, except on a page the check was unsure
 // of. Nothing is sent to the site about where the link came from.
+// A thin bar along the bottom edge while the page is on its way. When it has come, the bar runs on to the far end before it
+// fades, so the loading is seen to finish rather than just stopping.
+function LoadingLine({ busy }: { busy: boolean }) {
+  const [was, setWas] = useState(busy);
+  const [done, setDone] = useState(false);
+  if (was !== busy) {
+    setWas(busy);
+    setDone(!busy);
+  }
+  useEffect(() => {
+    if (!done) return;
+    const id = window.setTimeout(() => setDone(false), 600);
+    return () => window.clearTimeout(id);
+  }, [done]);
+  return (
+    <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-[2px] overflow-hidden", busy || done ? "opacity-100" : "opacity-0 transition-opacity duration-300")}>
+      {busy && <span className="link-loading-bar absolute inset-y-0 w-1/3 rounded-full bg-foreground/45" />}
+      {done && <span className="link-loading-done absolute inset-0 rounded-full bg-foreground/45" />}
+    </span>
+  );
+}
+
 function LiveSite({ src, title, forms, closing, onNav, onLoading }: { src: string; title: string; forms: boolean; closing: boolean; onNav: (nav: FrameHistory | null, depth: number) => void; onLoading: (loading: boolean) => void }) {
   const nav = useRef<FrameHistory | null>(null);
   const report = useEffectEvent((n: FrameHistory | null) => onNav(n, n?.depth() ?? 0));
@@ -971,10 +993,7 @@ export function LinkBrowser({ url, closing, mode, onClose, onGone }: { url: stri
               setMenu({ x: rtl ? r.left : r.right - 264, y: r.bottom + 6 });
             }}
           />
-          {/* A thin bar runs along the bottom edge while the page is on its way. */}
-          <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -bottom-px h-[2px] overflow-hidden transition-opacity duration-300", busy ? "opacity-100" : "opacity-0")}>
-            <span className="link-loading-bar absolute inset-y-0 w-1/3 rounded-full bg-foreground/45" />
-          </span>
+          <LoadingLine busy={busy} />
         </div>
         {liveSrc && sv ? (
           <div className="flex min-h-0 flex-1 flex-col">
