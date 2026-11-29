@@ -216,7 +216,7 @@ export function ScheduleSheet({
 // Laid out as the new call link sheet is: rounded cards of rows, each with its small grey icon, Voice or Video between
 // them, and the button pinned at the foot. Who: one row that opens the list in place. When: the quick times as the
 // missed-call reminder lists them, with any day and time under the last row. A note, and the button.
-function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCall | null; presetUserId?: Id; onDone: () => void }) {
+export function ScheduleForm({ initial, presetUserId, onDone }: { initial: ScheduledCall | null; presetUserId?: Id; onDone: () => void }) {
   const { state, act, toast, uid } = useApp();
   const { t, locale, format } = useI18n();
   const [opened] = useState(() => Date.now());

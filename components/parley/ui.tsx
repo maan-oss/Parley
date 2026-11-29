@@ -1311,8 +1311,10 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
 }
 // The raised card under a row of a list on a computer: shown under the open one, and, a touch lighter, under the one the
 // pointer is on, easing in and out. The row is `group relative`; what is in it sits over the card (relative).
+// Each row's card stands a little inside its row, top and bottom, so a lit row and the picked one beside it are two cards
+// with a gap between them, never one card's edge pressed against the other's.
 export function RowCard({ on = false, className }: { on?: boolean; className?: string }) {
-  return <span aria-hidden className={cn("glass pointer-events-none absolute inset-0 hidden rounded-2xl transition-opacity duration-200 md:block", on ? "opacity-100" : "opacity-0 group-hover:opacity-70", className)} />;
+  return <span aria-hidden className={cn("glass pointer-events-none absolute inset-x-0 inset-y-[3px] hidden rounded-2xl transition-opacity duration-200 md:block", on ? "opacity-100" : "opacity-0 group-hover:opacity-70", className)} />;
 }
 
 // A block whose contents change (one form for another, a row added): it eases to its new height rather than jumping. It
@@ -2433,25 +2435,6 @@ function MenuLayer({
 // One line of a settings or info list: an icon tile, a title, a line under it (often the current value), and a
 // switch, a value or a chevron at the end. A chevron shows on any row that opens something (a page, a sheet),
 // unless `chevron` is false; rows that act at once pass false. Destructive rows tint their tile and words red.
-// The tiles the top of Settings puts its icons on: one colour for each part of the app, so each is found by its colour as
-// much as by its name. Calm, deep hues (globals.css, .row-tile, lights them from the top), the same by day and night.
-export const ROW_TILES = {
-  blue: "#3c7be6",
-  indigo: "#5a62d6",
-  green: "#2fa65a",
-  orange: "#e9822f",
-  teal: "#1f9c93",
-  purple: "#8656d6",
-  mint: "#25a487",
-  red: "#e0483f",
-  slate: "#6a7385",
-  pink: "#d6508c",
-  sky: "#2c97d4",
-  graphite: "#4d5260",
-  gold: "#c99418",
-} as const;
-export type RowTile = keyof typeof ROW_TILES;
-
 export function Row({
   icon: Icon,
   leading,
@@ -2467,7 +2450,6 @@ export function Row({
   active,
   className,
   chevron = true,
-  tile,
 }: {
   icon?: LucideIcon;
   // In place of the icon, a mark of the row's own (a device's browser and system, on Linked devices).
@@ -2490,25 +2472,18 @@ export function Row({
   active?: boolean;
   className?: string;
   chevron?: boolean;
-  // The icon on a tile of its own colour (ROW_TILES), as the top of Settings shows each part of the app.
-  tile?: RowTile;
 }) {
   // The row's own content: an icon, the words and a value.
   const main = (
     <>
       {leading ??
-        (Icon &&
-          (tile ? (
-            <span data-row-tile aria-hidden className="row-tile grid size-[30px] shrink-0 place-items-center rounded-[9px] text-white" style={{ "--tile": ROW_TILES[tile] } as CSSProperties}>
-              <Icon size={18} strokeWidth={2} />
-            </span>
-          ) : (
-            // The icon sits on the card's own inset, so it lines up with the label over the card and the words start one
-            // step after it.
-            <span data-row-icon className={cn("grid h-9 w-6 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
-              <Icon size={22} strokeWidth={1.8} />
-            </span>
-          )))}
+        (Icon && (
+          // The icon sits on the card's own inset, so it lines up with the label over the card and the words start one
+          // step after it.
+          <span data-row-icon className={cn("grid h-9 w-6 shrink-0 place-items-center", danger ? "text-(--danger)" : "text-foreground")}>
+            <Icon size={22} strokeWidth={1.8} />
+          </span>
+        ))}
       <span className="min-w-0 flex-1">
         {/* A row's name is never cut short: it wraps for as many lines as it needs. */}
         <span className={cn("block text-[15.5px] leading-snug font-medium [overflow-wrap:anywhere]", danger && "text-(--danger)")}>{title}</span>

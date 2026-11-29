@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { AlarmClock, CalendarClock, CalendarDays, Clock3, Download, ExternalLink, Link2, Link2Off, Phone, ShieldCheck } from "lucide-react";
@@ -66,17 +66,19 @@ function LinkMark({ media, size = 48 }: { media: CallMedia; size?: number }) {
 // The row at the top of Calls that makes a new link.
 // It is the first thing on Calls, so it is a card of its own: it leans a little toward the pointer on a computer,
 // and its metal disc sweeps when the card is hovered.
-export function NewCallLinkRow({ onClick }: { onClick: () => void }) {
+export function NewCallLinkRow({ onClick, on = false }: { onClick: () => void; on?: boolean }) {
   const t = useI18n().t;
-  // A plain raised card: it answers a press by giving a little, and has no hover tint, tilt or glow.
+  // A plain raised card: it answers a press by giving a little, and has no hover tint, tilt or glow. On a computer, while the new
+  // link's form is open beside the log, its edge is drawn in ink.
   return (
     <div className="mx-5 mt-4 md:mx-6">
       <button
         type="button"
         onClick={onClick}
+        aria-pressed={on || undefined}
         className="group relative scroll-rise focus-inset flex w-full items-center gap-3.5 rounded-[24px] p-4 text-start transition-transform duration-200 active:scale-[0.98]"
       >
-        <span aria-hidden className="glass-strong absolute inset-0 rounded-[24px]" />
+        <span aria-hidden className={cn("glass-strong absolute inset-0 rounded-[24px] transition-[box-shadow] duration-200", on && "shadow-[0_0_0_1.5px_var(--foreground),0_18px_40px_-24px_var(--glass-shadow)]")} />
         <span className="relative grid size-12 shrink-0 place-items-center">
           <span className="metal-sheen grid size-12 place-items-center rounded-full">
             <Link2 size={21} strokeWidth={1.9} />
@@ -201,6 +203,23 @@ export function CallLinkSheet({ open, onClose, linkId, fallback }: { open: boole
       {info ? <LinkDetails info={info} onClose={onClose} /> : <NewLinkForm onMade={setMade} />}
     </Sheet>
   );
+}
+
+// The same beside the log on a computer (calls.tsx): a new link's form, and once it is made (or for a link picked in the log)
+// its details, framed by the pane with the title they call for. Keyed by the pane, so each new link starts from now.
+export function CallLinkPane({ linkId, onClose, frame }: { linkId: Id | null; onClose: () => void; frame: (title: string, body: ReactNode) => ReactNode }) {
+  const { state } = useApp();
+  const { t } = useI18n();
+  const [made, setMade] = useState<{ linkId: Id; media: CallMedia; expiresAt: number; approval: boolean; startsAt?: number } | null>(null);
+  const id = linkId ?? made?.linkId ?? null;
+  const entry = id ? state.calls.find((c) => c.link?.id === id) : undefined;
+  const info: LinkFacts | null = entry?.link
+    ? { ...entry.link, media: entry.media }
+    : made
+      ? { id: made.linkId, creatorId: state.me.id, expiresAt: made.expiresAt, media: made.media, ...(made.approval ? { approval: true } : {}), ...(made.startsAt ? { startsAt: made.startsAt } : {}) }
+      : null;
+  const title = info ? (info.media === "video" ? t("calls.link.videoTitle") : t("calls.link.voiceTitle")) : t("calls.link.new");
+  return frame(title, info ? <LinkDetails info={info} onClose={onClose} /> : <NewLinkForm onMade={setMade} />);
 }
 
 // Making a link: the kind of call; how long it works (a day, a week, or until a date); a time for its call, with a reminder,

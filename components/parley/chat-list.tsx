@@ -1263,8 +1263,8 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   };
   return (
     <div className="group relative">
-      {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
-      {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-0 rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
+      {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-[3px] rounded-2xl" transition={spring} />}
+      {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-[3px] rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
       <Link scroll={false}
         href={`/chats/${chat.id}`}
         prefetch={false}
@@ -1357,7 +1357,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
             const r = e.currentTarget.getBoundingClientRect();
             onMenu(sign === 1 ? r.right - 264 : r.left, r.bottom + 4);
           }}
-          className="hit-area absolute end-3 top-1 grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
+          className="hit-area absolute end-4 top-[7px] grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
         >
           <ChevronDown size={17} />
         </button>
@@ -1681,10 +1681,10 @@ function ChatRowView({
         onDragEnd={onDragEnd}
         className="group relative md:bg-transparent"
       >
-        {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-0 rounded-2xl" transition={spring} />}
+        {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-[3px] rounded-2xl" transition={spring} />}
         {/* Under a pointer a row lifts onto the same raised card the open chat sits on, a touch lighter, rather than taking a flat
             tint edge to edge. */}
-        {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-0 rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
+        {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-[3px] rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
         <Link scroll={false}
           href={`/chats/${chat.id}`}
           prefetch={false}
@@ -1855,7 +1855,7 @@ function ChatRowView({
               const r = e.currentTarget.getBoundingClientRect();
               onMenu(sign === 1 ? r.right - 264 : r.left, r.bottom + 4);
             }}
-            className="hit-area absolute end-3 top-1 grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
+            className="hit-area absolute end-4 top-[7px] grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
           >
             <ChevronDown size={17} />
           </button>

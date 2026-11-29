@@ -51,7 +51,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { type RowTile, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
+import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -195,10 +195,8 @@ function SettingsHome({ selected }: { selected?: string }) {
     await signOutHere();
   };
 
-  // Each part of the app on its own colour (ui.tsx, ROW_TILES).
-  const TILES: Record<string, RowTile> = { account: "blue", plus: "gold", privacy: "indigo", safety: "green", meet: "orange", family: "teal", business: "purple", chats: "mint", notifications: "red", storage: "slate", appearance: "pink", help: "sky", devices: "graphite" };
   const row = (section: string, icon: LucideIcon, subtitle?: ReactNode) => (
-    <Row icon={icon} tile={TILES[section]} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={(selected && SECTION_PARENTS[selected]) === section || selected === section} />
+    <Row icon={icon} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={(selected && SECTION_PARENTS[selected]) === section || selected === section} />
   );
 
   return (
@@ -249,7 +247,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           <Group>
             {row("help", CircleHelp)}
             {row("devices", Smartphone)}
-            <Row icon={UserPlus} tile="green" title={t("settings.home.invite")} chevron={false} onClick={() => void inviteFriend(toast, t)} />
+            <Row icon={UserPlus} title={t("settings.home.invite")} chevron={false} onClick={() => void inviteFriend(toast, t)} />
           </Group>
           <Group>
             <Row
