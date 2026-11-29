@@ -8,7 +8,7 @@ import { RevealLine } from "./reveal-line";
 import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered } from "@/lib/i18n/errors";
-import { Fragment, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
 import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Phone, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play } from "lucide-react";
 import { messageText } from "./search-results";
@@ -30,6 +30,7 @@ import { CLEAR_CHAT_EVENT, type ClearChatRequest } from "./clear-chat";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { bannerTone } from "./banner-tone";
+import { HelloHand } from "./nav-glyphs";
 import { EMOJI_QUICK, bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { usePhotoAccent } from "./photo-accent";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
@@ -1426,9 +1427,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               })()}
             </div>
             {/* A new chat with someone, nothing said yet: who they are, and a wave to start with. */}
-            {chat.kind === "direct" && partner && !selfChat && search === null && !blocked && canReply && !request && visible.length === 0 && !partnerBusiness && (
-              <FirstHello me={state.me} user={partner} onSend={(body) => send(chat.id, { kind: "text", body })} />
-            )}
+            <AnimatePresence initial={false}>
+              {chat.kind === "direct" && partner && !selfChat && search === null && !blocked && canReply && !request && visible.length === 0 && !partnerBusiness && (
+                <FirstHello key="hello" user={partner} onSend={(body) => send(chat.id, { kind: "text", body })} />
+              )}
+            </AnimatePresence>
             {/* The history with this person brought in from another app, once it has been linked to them (imports.tsx). */}
             {chat.kind === "direct" && partner && !selfChat && search === null && <ImportedEarlier userId={partner.id} />}
             {/* A business's greeting, at the top of a chat it hasn't written in yet. The customer's own app draws it from the
@@ -2684,68 +2687,69 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
   );
 }
 
-// The first thing in a chat with someone new. You and them, a dotted line drawing itself from you across to them with a hand
-// waving where it peaks, their colour washed across the top of the card, their name, username and about line, and one press
-// to say hello: a wave, or one of four friendly faces. It goes once anything is said.
-const HELLO_ARC = "M70 58C105 14 143 14 178 58";
+// The first thing in a chat with someone new, as Telegram greets an empty chat with a sticker to tap and Instagram opens a new
+// conversation on the person: who they are at the top (their picture in a glow of their own colour, their name, username and
+// about line), and under it the app's own waving hand, large, on a disc of metal with rings going out from it, to press to
+// say hello. Four faces under it send a smile, a cheer, a coffee or a party instead. The hand waves as the card arrives and
+// again a little later; pressed, it waves hard and the hello goes. It folds away as the first message comes in.
 const HELLO_FACES = ["😊", "🙌", "☕", "🎉"];
-function FirstHello({ me, user, onSend }: { me: State["me"]; user: User; onSend: (body: string) => void }) {
+function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => void }) {
   const { t } = useI18n();
   const reduce = usePrefersReducedMotion();
-  const mask = `hello-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const first = user.name.split(" ")[0] || user.name;
+  const [pressed, setPressed] = useState(false);
+  const wave = () => {
+    if (pressed) return;
+    setPressed(true);
+    // The hard wave is seen before the card folds away for the message.
+    window.setTimeout(() => onSend("👋"), reduce ? 0 : 280);
+  };
   return (
     <motion.div
       data-first-hello
-      initial={reduce ? false : { opacity: 0, transform: "translateY(14px) scale(0.97)" }}
+      initial={reduce ? false : { opacity: 0, transform: "translateY(16px) scale(0.97)" }}
       animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
+      // Going, it folds away where it is, so the first message, coming in under it, rises into its place with it.
+      exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, overflow: "hidden", transform: "scale(0.96)", transition: { duration: 0.34, ease: [0.32, 0.72, 0, 1] } }}
       transition={settleSpring}
-      className={cn("first-hello relative isolate mx-auto my-6 w-full max-w-[340px] overflow-hidden rounded-[32px] text-center", reduce && "first-hello-still")}
+      className={cn("first-hello mx-auto my-8 flex w-full max-w-[340px] flex-col items-center text-center", reduce && "first-hello-still")}
     >
-      {/* Their colour, as their banner has it, washed across the top and fading into the card. */}
-      <div aria-hidden className="first-hello-wash absolute inset-x-0 top-0 -z-10 h-[132px]" style={{ background: bannerTone(user.hue) }} />
-      <div className="px-6 pt-6 pb-5">
-        <div aria-hidden className="relative mx-auto h-[96px] w-[248px]">
-          <svg viewBox="0 0 248 96" className="absolute inset-0 overflow-visible text-foreground/45">
-            <defs>
-              <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="248" height="96">
-                <path d={HELLO_ARC} pathLength={1} className="hello-draw" fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" />
-              </mask>
-            </defs>
-            <path d={HELLO_ARC} fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeDasharray="0.01 8.5" mask={`url(#${mask})`} />
-          </svg>
-          <span className="absolute start-0 bottom-0 rounded-full ring-4 ring-(--surface)">
-            <Avatar name={me.name} hue={me.hue} photo={me.photo} size={64} />
-          </span>
-          <span className="hello-them absolute end-0 bottom-0 rounded-full ring-4 ring-(--surface)">
-            <Avatar name={user.name} hue={user.hue} photo={user.photo} size={64} />
-          </span>
-          <span className="hello-pop absolute start-1/2 top-0 grid size-11 -translate-x-1/2 place-items-center rounded-full bg-(--surface) shadow-[0_0_0_1px_color-mix(in_oklab,var(--foreground)_7%,transparent),0_8px_20px_-8px_rgb(0_0_0/0.35)] rtl:translate-x-1/2">
-            <span className="hello-hand emoji-text text-[22px] leading-none">👋</span>
-          </span>
-        </div>
-        <p dir="auto" className="mt-4 truncate text-[20px] leading-tight font-semibold tracking-[-0.015em]">{t("meet.sayHi.title", { name: first })}</p>
-        <p className="mt-1 text-[13.5px] text-muted-foreground">
-          <bdi dir="ltr">@{user.handle}</bdi>
+      {/* Who they are. */}
+      <div className="relative">
+        <span aria-hidden className="first-hello-glow absolute -inset-8 -z-10 rounded-full" style={{ background: bannerTone(user.hue) }} />
+        <span className="block rounded-full ring-[5px] ring-(--surface)">
+          <Avatar name={user.name} hue={user.hue} photo={user.photo} size={92} />
+        </span>
+      </div>
+      <p dir="auto" className="mt-4 max-w-full truncate text-[22px] leading-tight font-bold tracking-[-0.02em]">{user.name}</p>
+      <p className="mt-1 text-[13.5px] text-muted-foreground">
+        <bdi dir="ltr">@{user.handle}</bdi>
+      </p>
+      {user.about && (
+        <p dir="auto" className="mt-2 line-clamp-2 max-w-[30ch] text-[14px] leading-snug text-pretty text-foreground/70">
+          {user.about}
         </p>
-        {user.about && (
-          <p dir="auto" className="mx-auto mt-2.5 line-clamp-2 max-w-[30ch] text-[14px] leading-snug text-pretty text-foreground/75">
-            {user.about}
-          </p>
-        )}
-        <button type="button" onClick={() => onSend("👋")} className="metal metal-hover mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold transition-transform duration-150 active:scale-[0.97]">
-          <span aria-hidden className="emoji-text text-[19px] leading-none">👋</span>
-          {t("meet.card.sayHi")}
+      )}
+
+      {/* The hello: one card under them, the hand to press in the middle of it. */}
+      <div className="first-hello-card mt-6 flex w-full flex-col items-center rounded-[30px] px-6 pt-7 pb-5">
+        <button type="button" onClick={wave} aria-label={t("meet.sayHi.title", { name: first })} className={cn("hello-disc group relative grid size-[104px] place-items-center rounded-full", pressed && "hello-disc-pressed")}>
+          <span aria-hidden className="hello-ring absolute inset-0 rounded-full" />
+          <span aria-hidden className="hello-ring hello-ring-2 absolute inset-0 rounded-full" />
+          <span aria-hidden className="metal relative grid size-full place-items-center rounded-full transition-transform duration-200 ease-out group-hover:scale-[1.03] group-active:scale-[0.94]">
+            <HelloHand size={50} />
+          </span>
         </button>
-        <div className="mt-3 flex justify-center gap-2.5">
+        <p dir="auto" className="mt-5 text-[16.5px] leading-tight font-semibold tracking-[-0.01em]">{t("meet.sayHi.title", { name: first })}</p>
+        <div className="mt-4 flex justify-center gap-2">
           {HELLO_FACES.map((face, i) => (
             <button
               key={face}
               type="button"
               aria-label={face}
               onClick={() => onSend(face)}
-              style={{ animationDelay: `${780 + i * 60}ms` }}
-              className="hello-face emoji-text grid size-11 place-items-center rounded-full bg-foreground/[0.05] text-[21px] leading-none transition-[transform,background-color] duration-150 hover:bg-foreground/[0.09] active:scale-[0.9]"
+              style={{ animationDelay: `${520 + i * 60}ms` }}
+              className="hello-face emoji-text grid size-11 place-items-center rounded-full bg-foreground/[0.055] text-[21px] leading-none transition-[transform,background-color] duration-150 hover:bg-foreground/[0.1] active:scale-[0.88]"
             >
               {face}
             </button>

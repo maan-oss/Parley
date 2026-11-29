@@ -69,6 +69,24 @@ function ConnectArt({ size, stroke, waves }: { size: number | string; stroke: nu
   );
 }
 
+// The same hand, drawn large for a new chat's hello (thread.tsx, FirstHello), with its own wave (globals.css, .hello-*).
+export function HelloHand({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" strokeWidth={1.9} overflow="visible" {...SHARED}>
+      <g className="hello-hand-g">
+        <g transform="translate(-0.6 0.9) rotate(-12 12 12) scale(0.95) translate(0.6 0.6)">
+          <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+          <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+          <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+          <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+        </g>
+      </g>
+      <path className="hello-swish" d="M20.3 1.5c1 .5 1.8 1.3 2.2 2.4" />
+      <path className="hello-swish hello-swish-2" d="M21.4 -0.6c1.5 .8 2.6 2 3.2 3.6" />
+    </svg>
+  );
+}
+
 export function ConnectGlyph({ size = 22 }: GlyphProps) {
   return <ConnectArt size={size} stroke={1.7} />;
 }

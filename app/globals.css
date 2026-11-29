@@ -1390,54 +1390,96 @@ body {
 .dark .chat-paper {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.92 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
-/* A new chat's first card (thread.tsx, FirstHello). It comes in as one: the card rises, the dotted line draws itself from you
-   across to them, the hand pops up where the line peaks and waves, their picture answers with a ring of light, and the four
-   faces come up in turn under the button. */
-.first-hello {
-  background: var(--surface);
+/* A new chat's hello (thread.tsx, FirstHello). It arrives as one: their picture in a soft glow of their colour, then the card
+   with the hand on its metal disc. Rings go out from the disc a few times, as a call's do, to say it is there to press; the
+   hand waves as the card comes, and again a little later; pressed, it waves hard. The faces under it come up in turn. */
+.first-hello-glow {
+  opacity: 0.55;
+  filter: blur(18px);
+}
+.first-hello-card {
+  background: color-mix(in oklab, var(--surface) 82%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  backdrop-filter: blur(20px) saturate(1.4);
   box-shadow:
     0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent),
-    0 26px 56px -32px rgb(0 0 0 / 0.55);
+    0 1px 0 rgb(255 255 255 / 0.5) inset,
+    0 24px 50px -30px rgb(0 0 0 / 0.5);
 }
-.first-hello-wash {
-  opacity: 0.7;
-  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent);
-  mask-image: linear-gradient(to bottom, #000 20%, transparent);
+.dark .first-hello-card {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 24px 50px -30px rgb(0 0 0 / 0.7);
 }
-.hello-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: hello-draw 720ms 260ms cubic-bezier(0.45, 0, 0.2, 1) forwards;
+.hello-disc .metal {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 18px 34px -14px rgb(0 0 0 / 0.55);
 }
-@keyframes hello-draw {
-  to { stroke-dashoffset: 0; }
+.hello-ring {
+  border: 2px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  opacity: 0;
+  animation: hello-ring 2.6s 900ms cubic-bezier(0.2, 0.6, 0.3, 1) 3;
 }
-.hello-pop {
-  animation: hello-pop 520ms 560ms cubic-bezier(0.34, 1.5, 0.5, 1) both;
+.hello-ring-2 {
+  animation-delay: 2.2s;
 }
-@keyframes hello-pop {
-  from { opacity: 0; scale: 0.4; }
-  to { opacity: 1; scale: 1; }
+@keyframes hello-ring {
+  0% { opacity: 0.9; scale: 1; }
+  70% { opacity: 0; scale: 1.55; }
+  100% { opacity: 0; scale: 1.55; }
 }
-.hello-hand {
-  display: inline-block;
-  transform-origin: 72% 80%;
-  animation: hello-wave 1.6s 900ms ease-in-out 1 both;
+.hello-hand-g {
+  transform-box: fill-box;
+  transform-origin: 40% 100%;
+  animation: hello-wave 4.2s 380ms both 2;
+}
+.hello-swish {
+  opacity: 0;
+  animation: hello-swish 4.2s 380ms both 2;
+}
+.hello-swish-2 {
+  animation-delay: 460ms;
 }
 @keyframes hello-wave {
-  0%, 60%, 100% { transform: rotate(0deg); }
-  10% { transform: rotate(16deg); }
-  20% { transform: rotate(-9deg); }
-  30% { transform: rotate(14deg); }
-  40% { transform: rotate(-5deg); }
-  50% { transform: rotate(9deg); }
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  6% { transform: rotate(18deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  12% { transform: rotate(-8deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  18% { transform: rotate(13deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  24% { transform: rotate(-3deg); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  30%, 100% { transform: rotate(0deg); }
 }
-.hello-them {
-  animation: hello-them 900ms 900ms ease-out both;
+@keyframes hello-swish {
+  0% { opacity: 0; }
+  6%, 18% { opacity: 1; }
+  12% { opacity: 0.35; }
+  32%, 100% { opacity: 0; }
 }
-@keyframes hello-them {
-  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--foreground) 22%, transparent); }
-  100% { box-shadow: 0 0 0 14px transparent; }
+/* Pressed: one hard wave, and the disc gives and springs back. */
+.hello-disc-pressed .hello-hand-g {
+  animation: hello-wave-hard 520ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+.hello-disc-pressed .hello-swish {
+  animation: hello-swish-hard 520ms both;
+}
+.hello-disc-pressed .metal {
+  animation: hello-press 420ms cubic-bezier(0.34, 1.5, 0.5, 1) both;
+}
+@keyframes hello-wave-hard {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(26deg); }
+  55% { transform: rotate(-14deg); }
+  80% { transform: rotate(10deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes hello-swish-hard {
+  0%, 100% { opacity: 0; }
+  20%, 70% { opacity: 1; }
+}
+@keyframes hello-press {
+  0% { scale: 0.9; }
+  100% { scale: 1; }
 }
 .hello-face {
   animation: hello-face 420ms cubic-bezier(0.34, 1.4, 0.5, 1) both;
@@ -1446,14 +1488,12 @@ body {
   from { opacity: 0; translate: 0 8px; scale: 0.7; }
   to { opacity: 1; translate: 0 0; scale: 1; }
 }
-.first-hello-still :is(.hello-draw, .hello-pop, .hello-hand, .hello-them, .hello-face) {
-  animation: none;
-  stroke-dashoffset: 0;
+.first-hello-still :is(.hello-ring, .hello-hand-g, .hello-swish, .hello-face, .metal) {
+  animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.hello-draw, .hello-pop, .hello-hand, .hello-them, .hello-face) {
-    animation: none;
-    stroke-dashoffset: 0;
+  :is(.hello-ring, .hello-hand-g, .hello-swish, .hello-face) {
+    animation: none !important;
   }
 }
 /* The chat preview at the top of Appearance takes the chat's soft depth. */
