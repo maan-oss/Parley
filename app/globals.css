@@ -1390,9 +1390,8 @@ body {
 .dark .chat-paper {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.97 0 0 0 0 0.92 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
 }
-/* A new chat's hello (thread.tsx, FirstHello), after NameDrop: the light gathers at the top, a wave of it runs down the page
-   lifting and softening what it passes, and the card grows out of it from a point, blurred at first and sharp as it lands,
-   with a ring of colour round it that fades once it is there. Its words and buttons come up just after it. */
+/* A new chat's hello (thread.tsx, FirstHello), after NameDrop: the card grows down from a point at the top, blurred at first
+   and sharp as it lands, with a rainbow round it that fades once it is there. Its words and buttons come up just after it. */
 :root {
   --poster-sat: 30%;
   --poster-hi: 62%;
@@ -1421,28 +1420,15 @@ body {
 @keyframes hello-focus {
   0% {
     opacity: 0;
-    filter: blur(14px) brightness(1.22);
+    filter: blur(14px);
   }
   30% {
     opacity: 1;
   }
   100% {
     opacity: 1;
-    filter: blur(0px) brightness(1);
+    filter: blur(0px);
   }
-}
-/* A soft light just inside the card's edge as it lands, as NameDrop's card glows round its rim. */
-.hello-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow:
-    inset 0 0 0 1.5px rgb(255 255 255 / 0.5),
-    inset 0 0 24px 4px rgb(255 255 255 / 0.32);
-  opacity: 0;
-  animation: hello-rim 1300ms 420ms ease-out both;
 }
 @keyframes hello-rim {
   0% {
@@ -1455,15 +1441,18 @@ body {
     opacity: 0;
   }
 }
-/* The colour round it: a pale iridescence, turning slowly as it shows, both as a fine line on the card's edge and as a halo
-   just outside it. They light as the card lands and fade once it is there. */
+/* The colour round it, and nothing white: one rainbow, its hues running evenly into each other all the way round (mixed in
+   OKLCH, so no band is muddier or brighter than the next), turning slowly as it shows, as a fine line on the card's edge and
+   a soft glow just outside it. The two turn together (the angle is set on the stage and they take it from there), light as
+   the card lands, and fade gently once it is there. */
 @property --hello-turn {
   syntax: "<angle>";
-  inherits: false;
+  inherits: true;
   initial-value: 0deg;
 }
 .hello-stage {
   isolation: isolate;
+  animation: hello-turn 2600ms 300ms linear both;
 }
 .hello-stage::before,
 .hello-stage::after {
@@ -1471,16 +1460,15 @@ body {
   position: absolute;
   pointer-events: none;
   background: conic-gradient(from var(--hello-turn), #ff9f7a, #ffd76e, #86e3b6, #74c4ff, #b597ff, #ff8fc8, #ff9f7a);
+  background: conic-gradient(in oklch longer hue from var(--hello-turn), oklch(0.8 0.125 25), oklch(0.8 0.125 25));
 }
 .hello-stage::before {
-  inset: -5px;
+  inset: -8px;
   z-index: -1;
-  border-radius: 39px;
-  filter: blur(18px);
+  border-radius: 42px;
+  filter: blur(24px);
   opacity: 0;
-  animation:
-    hello-aura 1700ms 380ms cubic-bezier(0.3, 0, 0.2, 1) both,
-    hello-turn 1700ms 380ms linear both;
+  animation: hello-aura 2400ms 380ms both;
 }
 .hello-stage::after {
   inset: 0;
@@ -1495,18 +1483,23 @@ body {
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
   opacity: 0;
-  animation:
-    hello-ring 1500ms 460ms cubic-bezier(0.3, 0, 0.2, 1) both,
-    hello-turn 1500ms 460ms linear both;
+  animation: hello-ring 2200ms 460ms both;
 }
 @keyframes hello-aura {
   0% {
     opacity: 0;
     transform: scale(0.97);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.3, 1);
   }
-  22% {
-    opacity: 0.9;
+  30% {
+    opacity: 1;
     transform: scale(1.015);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  55% {
+    opacity: 0.82;
+    transform: scale(1.02);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
   100% {
     opacity: 0;
@@ -1516,9 +1509,15 @@ body {
 @keyframes hello-ring {
   0% {
     opacity: 0;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.3, 1);
   }
-  18% {
-    opacity: 0.95;
+  25% {
+    opacity: 0.9;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  55% {
+    opacity: 0.75;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
   100% {
     opacity: 0;
@@ -1529,56 +1528,7 @@ body {
     --hello-turn: 0deg;
   }
   to {
-    --hello-turn: 200deg;
-  }
-}
-/* The light gathering above the card, under the top of the chat. */
-.hello-bloom {
-  background: radial-gradient(50% 50% at 50% 30%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 45%, transparent 72%);
-  opacity: 0;
-  animation: hello-bloom 900ms ease-out both;
-}
-.dark .hello-bloom {
-  background: radial-gradient(50% 50% at 50% 30%, rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.12) 45%, transparent 72%);
-}
-@keyframes hello-bloom {
-  0% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  30% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.25);
-  }
-}
-/* The wave: a band of light that softens what is under it, as a lens passing would, running down over the card as it
-   lands. Light only, no colour of its own, so on any card it reads as a sheen, never a stripe. */
-.hello-wave {
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  background: linear-gradient(to bottom, transparent, rgb(255 255 255 / 0.16) 50%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 40%, #000 60%, transparent);
-  opacity: 0;
-  animation: hello-wave-run 820ms 180ms cubic-bezier(0.45, 0, 0.25, 1) both;
-}
-@keyframes hello-wave-run {
-  0% {
-    opacity: 0;
-    translate: 0 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    translate: 0 560px;
+    --hello-turn: 240deg;
   }
 }
 /* What is on the card comes up as it sharpens. */
@@ -1606,22 +1556,18 @@ body {
   0% { scale: 0.8; }
   100% { scale: 1.18; }
 }
-.hello-still :is(.hello-card, .hello-card::after, .hello-bloom, .hello-wave, .hello-in, .hello-hand-wave, .hello-face-sent),
+.hello-still :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent),
+.hello-still,
 .hello-still::before,
 .hello-still::after {
   animation: none !important;
 }
-.hello-still :is(.hello-bloom, .hello-wave) {
-  display: none;
-}
 @media (prefers-reduced-motion: reduce) {
-  :is(.hello-card, .hello-card::after, .hello-bloom, .hello-wave, .hello-in, .hello-hand-wave, .hello-face-sent),
+  :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent),
+  .hello-stage,
   .hello-stage::before,
   .hello-stage::after {
     animation: none !important;
-  }
-  :is(.hello-bloom, .hello-wave) {
-    display: none;
   }
 }
 /* The chat preview at the top of Appearance takes the chat's soft depth. */

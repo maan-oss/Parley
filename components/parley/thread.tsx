@@ -2690,12 +2690,11 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
   );
 }
 
-// The first thing in a chat with someone new, made the way an iPhone's NameDrop brings a contact up: light gathers at the top
-// of the chat, a wave of it runs down the page (blurring and lifting what it passes over, as a lens would), and the person's
-// card grows out of that light, soft at first and coming sharp as it reaches its size, with a glow of colour round its edge
-// that fades once it has landed. The card is their poster: their colour, their picture large, their name big over two lines,
-// their username, and a white "Say hi" with four faces under it. Pressed, the hand waves, the line at the top says it went,
-// and the card folds back up into the light as the hello lands in the chat.
+// The first thing in a chat with someone new, made the way an iPhone's NameDrop brings a contact up: the person's card grows
+// down from the top, soft at first and coming sharp as it reaches its size, and a rainbow lights round it as it lands (a fine
+// line on its edge and a soft glow just outside), turning slowly, then fades once it is there. The card is their poster: their
+// colour, their picture large, their name big over two lines, their username, and a white "Say hi" with four faces under it.
+// Pressed, the hand waves, the line at the top says it went, and the card folds away as the hello lands in the chat.
 const HELLO_FACES = ["😊", "🙌", "☕", "🎉"];
 function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => void }) {
   const { t } = useI18n();
@@ -2718,9 +2717,6 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
       exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, transform: "scale(0.86)", filter: "blur(10px)", transition: { duration: 0.42, ease: [0.32, 0.72, 0, 1] } }}
       className={cn("hello-stage relative mx-auto my-6 w-full max-w-[330px] origin-top", reduce && "hello-still")}
     >
-      {/* The light: it gathers above the card, and a wave of it runs down the page. */}
-      <span aria-hidden className="hello-bloom pointer-events-none absolute start-1/2 -top-16 -z-10 h-40 w-[140%] -translate-x-1/2 rtl:translate-x-1/2" />
-      <span aria-hidden className="hello-wave pointer-events-none absolute -inset-x-10 -top-20 z-10 h-24" />
       <div className="hello-card relative isolate overflow-hidden rounded-[34px] px-6 pt-5 pb-5 text-center text-white" style={{ background: posterTone(user.hue) }}>
         <p className="hello-in relative h-5 text-[13px] font-medium text-white/80" style={{ animationDelay: "380ms" }}>
           <AnimatePresence initial={false} mode="popLayout">
