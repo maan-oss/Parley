@@ -3,9 +3,9 @@
 import * as motion from "motion/react-m";
 import { useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
-import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, Phone, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
+import { AlarmClock, ArrowDownLeft, ArrowUpRight, CalendarClock, Copy, Ellipsis, Info, Link2, Link2Off, MessageSquareText, PhoneIncoming, PhoneMissed, Star, StarOff, Trash2, Plus, X, type LucideIcon } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
-import { VideoGlyph as Video } from "./call-glyphs";
+import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallLog, CallMedia, ScheduledCall, User } from "@/lib/types";
 import { callableUser, openDirect, revokeCallLink } from "@/app/actions";

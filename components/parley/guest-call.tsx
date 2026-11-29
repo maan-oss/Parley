@@ -2,7 +2,8 @@
 
 import { MotionConfig } from "motion/react";
 import { useMemo, useSyncExternalStore } from "react";
-import { CircleCheck, Phone } from "lucide-react";
+import { CircleCheck } from "lucide-react";
+import { PhoneGlyph as Phone } from "./call-glyphs";
 import { leaveAsGuest } from "@/app/actions";
 import type { CallLinkRoomInfo } from "@/lib/server/calls";
 import { CallLinkRoom } from "./call-link-room";

@@ -4,10 +4,10 @@ import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AlarmClock, CalendarClock, CalendarDays, Clock3, Download, ExternalLink, Link2, Link2Off, Phone, ShieldCheck } from "lucide-react";
+import { AlarmClock, CalendarClock, CalendarDays, Clock3, Download, ExternalLink, Link2, Link2Off, ShieldCheck } from "lucide-react";
 import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
-import { VideoGlyph as Video } from "./call-glyphs";
+import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { sameDay } from "@/lib/format";
 import { EVENT_LENGTH_MS, EVENT_REMINDERS, beforeLabel, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";

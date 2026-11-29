@@ -4,9 +4,9 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AudioLines, CalendarClock, Check, CircleCheck, Link2, Phone, X } from "lucide-react";
+import { AudioLines, CalendarClock, Check, CircleCheck, Link2, X } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
-import { VideoGlyph as Video } from "./call-glyphs";
+import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id } from "@/lib/types";
 import { groupCallHref } from "./call-href";

@@ -3,9 +3,9 @@
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CalendarClock, CalendarDays, Download, Link2Off, Lock, LockKeyhole, Phone } from "lucide-react";
+import { CalendarClock, CalendarDays, Download, Link2Off, Lock, LockKeyhole } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
-import { VideoGlyph as Video } from "./call-glyphs";
+import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { sameDay } from "@/lib/format";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import type { Translate } from "@/lib/i18n";

@@ -4,7 +4,7 @@ import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload }
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic, tuned } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, openMicOn, reopenMic, tuned } from "./call-media";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
@@ -326,30 +326,18 @@ export class CallController {
     // Answered: the ring stops and the call screen says it's connecting at once, while the camera and microphone open
     // (a second or more on a phone), rather than leaving the ring up as though the tap hadn't landed.
     this.set({ phase: "connecting" });
-    // Still this call: connecting, or already connected (the connection can come up before the microphone is open).
-    const still = () => (this.nowPhase() === "connecting" || this.nowPhase() === "active") && this.view.callId === callId;
-    // The microphone (and camera) open while the connection is made and the answer goes back: the caller's offer can come and
-    // the connection come up in the meantime, and the sound joins it the moment the microphone is open.
-    const capture = captureForCall(options.camera === false ? "voice" : media, true);
-    const letGo = () => void capture.then(({ stream }) => stream?.getTracks().forEach((t) => t.stop()));
-    let pc: RTCPeerConnection;
-    try {
-      pc = await this.createPeer(callId, false);
-    } catch {
-      letGo();
-      return this.failCall(callId);
-    }
-    // The caller gave up while the connection was being prepared: nothing more is sent.
-    if (!still()) return letGo();
-    this.offerer = false;
-    const answered = this.api.answerCall(callId, true, TAB);
-    const { stream: local, problem } = await capture;
+    const still = () => this.nowPhase() === "connecting" && this.view.callId === callId;
+    // The microphone (and camera) open first: an iPhone plays the other person's voice only once this page is using the
+    // microphone, and it changes how the sound is played as the microphone opens, so their voice must come after it. The
+    // relay's credentials were fetched while it rang, so making the connection then takes only a moment.
+    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media, true);
+    // The caller gave up while the devices were being opened: they are let go.
     if (!still()) {
       local?.getTracks().forEach((t) => t.stop());
       return;
     }
     if (!local) {
-      await this.api.hangUp(callId).catch(() => {});
+      await this.api.answerCall(callId, false);
       return this.finish("permission", problem ?? undefined);
     }
     const sent = await this.withEffects(local);
@@ -361,11 +349,16 @@ export class CallController {
     // A mute pressed while the devices were opening holds.
     sent.getAudioTracks().forEach((t) => (t.enabled = !this.view.muted && !this.view.held));
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
-    // The offer may have been answered already, with nothing to send yet: the microphone and camera go on it now.
-    if (this.pc === pc && pc.getTransceivers().length > 0) await this.sendOn(pc).catch(() => {});
-    if (this.view.cameraOn && pc.connectionState === "connected") this.announceVideo();
-    const res = await answered;
-    if (!res.ok && this.view.callId === callId && this.nowPhase() !== "ended") this.finish("failed", res);
+    try {
+      await this.createPeer(callId, false);
+    } catch {
+      return this.failCall(callId);
+    }
+    // The call ended while the connection was being prepared (the other person hung up): nothing more is sent.
+    if (this.nowPhase() !== "connecting") return;
+    this.offerer = false;
+    const res = await this.api.answerCall(callId, true, TAB);
+    if (!res.ok) this.finish("failed", res);
   }
 
   // Moves the call this person is in on another tab or device to this one. That one leaves the call quietly; the other person
@@ -550,6 +543,14 @@ export class CallController {
     const track = await reopenMic();
     if (track) await this.replaceMic(track);
   }
+
+  // The speaker key in Chrome on an Android phone: the call's sound moves with the microphone (call-devices.ts), so the
+  // microphone for that place is opened for this call, without becoming the person's choice for the next.
+  routeMic = async (deviceId: string): Promise<void> => {
+    if (this.view.phase === "idle" || this.view.phase === "ended") return;
+    const track = await openMicOn(deviceId);
+    if (track) await this.replaceMic(track);
+  };
 
   // Another camera, picked on a computer. While the camera is off or a screen is shared, it's used from the next time.
   async switchCamera(deviceId: string): Promise<void> {

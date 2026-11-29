@@ -4,12 +4,12 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
-import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react";
-import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, Phone, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
+import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
 import { onRingBeat, startRing, type RingKind } from "./tones";
-import { motionReduced } from "./spring-css";
+import { motionReduced, springCss } from "./spring-css";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
-import { VideoGlyph as Video } from "./call-glyphs";
+import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Id, User } from "@/lib/types";
 import { callableUser, openDirect, type Result } from "@/app/actions";
@@ -17,7 +17,7 @@ import type { Failure } from "@/lib/i18n/errors";
 import { END_KEY, type CallReaction } from "./call-controller";
 import { CALL_REACTIONS } from "@/lib/protocol";
 import { DEVICE_FIX, problemDevice } from "./call-media";
-import { applySpeaker, canPickSpeaker, setDeviceChoice, useCallSpeaker, useDeviceChoice, useDeviceLists, type CallQuality } from "./call-devices";
+import { applySpeaker, canPickSpeaker, setDeviceChoice, useCallSink, useCallSpeaker, useDeviceChoice, useDeviceLists, type CallQuality } from "./call-devices";
 import { useEffectsSupported } from "./camera-effects";
 import { EffectsIcon, EffectsLayer, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
@@ -54,9 +54,27 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
     else el.removeAttribute("poster");
     el.srcObject = stream;
   }, [stream]);
+  // The speaker key in a phone's browser picks a speaker for the call (call-devices.ts); otherwise the one picked on a computer.
+  const sink = useCallSink();
   useEffect(() => {
-    if (!muted) applySpeaker(ref.current, speaker);
-  }, [speaker, muted, stream]);
+    if (!muted) applySpeaker(ref.current, sink ?? speaker);
+  }, [speaker, sink, muted, stream]);
+  // The voice must play. A browser can hold it back (an iPhone, before the microphone is on, or when the phone takes its
+  // sound away for a moment): it is asked again each second while the call shows, and at once on the next tap.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || muted || !stream) return;
+    const kick = () => {
+      if (el.paused && el.srcObject) void el.play().catch(() => {});
+    };
+    kick();
+    const timer = window.setInterval(kick, 1000);
+    window.addEventListener("pointerdown", kick, true);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("pointerdown", kick, true);
+    };
+  }, [stream, muted]);
   return (
     <video
       ref={(el) => {
@@ -66,6 +84,7 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
       autoPlay
       playsInline
       muted={muted}
+      data-call-sound={muted ? undefined : ""}
       onPlaying={(e) => e.currentTarget.removeAttribute("poster")}
       onResize={(e) => {
         const { videoWidth: w, videoHeight: h } = e.currentTarget;
@@ -1017,10 +1036,39 @@ const MARGIN = 16;
 
 // The small picture in a corner of a video call: your own, or the other person's after a tap swaps the two, as WhatsApp
 // does. Drag it anywhere; let go and it settles into the nearest corner.
-function SelfView({ stage, stream, mirror, contain, label, top, bottom, onTap }: { stage: React.RefObject<HTMLDivElement | null>; stream: MediaStream | null; mirror: boolean; contain: boolean; label: string; top: number; bottom: string; onTap?: () => void }) {
+// This person's own picture: one element that fills the screen while the other person's picture isn't on (a video call
+// ringing, or the camera just turned on in a voice call), as FaceTime and WhatsApp show it, and sits in the corner once
+// theirs comes. Going from one to the other it doesn't fade and pop up again: the same picture, still playing, shrinks into
+// the corner (or grows back out of it), its corners rounding as it goes and its picture cropped to whatever shape it has
+// on the way, over theirs, which is already showing underneath. Size and place are moved, not scaled, so the picture is
+// never stretched.
+const SHRINK = springCss(0.46, 0.08);
+function SelfView({ stage, full, stream, mirror, contain, label, top, bottom, onTap }: { stage: React.RefObject<HTMLDivElement | null>; full: boolean; stream: MediaStream | null; mirror: boolean; contain: boolean; label: string; top: number; bottom: string; onTap?: () => void }) {
   const el = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
+  // Full, it shows once its first frame is drawn (a camera opening shows nothing for a moment), fading up over the stage
+  // rather than as a black screen first.
+  const videoEl = useCallback(() => el.current?.querySelector("video") ?? null, []);
+  const drawn = useFirstFrame(true, videoEl);
+  // Where it was on screen before it changed between full and the corner, relative to the stage.
+  const was = useRef<{ full: boolean; rect: DOMRect | null; box: DOMRect | null }>({ full, rect: null, box: null });
+  useLayoutEffect(() => {
+    const me = el.current;
+    // The stage it sits in is its own parent (its ref may not be set yet on the first draw, which runs before the stage's).
+    const box = (me?.parentElement ?? stage.current)?.getBoundingClientRect() ?? null;
+    if (!me || !box) return;
+    const before = was.current;
+    const rect = me.getBoundingClientRect();
+    was.current = { full, rect, box };
+    if (before.full === full || !before.rect || !before.box || motionReduced()) return;
+    // From the old place to the new, in the stage's own pixels (left and top, with the end and the foot set free).
+    x.set(0);
+    y.set(0);
+    const at = (r: DOMRect, round: number) => ({ left: `${r.left - box.left}px`, top: `${r.top - box.top}px`, width: `${r.width}px`, height: `${r.height}px`, right: "auto", bottom: "auto", borderRadius: `${round}px` });
+    const run = me.animate([at(before.rect, before.full ? 0 : 14), at(rect, full ? 0 : 14)], { duration: SHRINK.duration, easing: SHRINK.easing });
+    return () => run.cancel();
+  }, [full, stage, x, y]);
   const snap = () => {
     const box = stage.current?.getBoundingClientRect();
     const me = el.current?.getBoundingClientRect();
@@ -1045,28 +1093,35 @@ function SelfView({ stage, stream, mirror, contain, label, top, bottom, onTap }:
   return (
     <motion.div
       ref={el}
-      drag
+      drag={!full}
       dragMomentum={false}
       dragConstraints={stage}
       dragElastic={0.08}
       onDragEnd={snap}
-      onTap={onTap}
-      style={{ x, y, bottom }}
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={spring}
+      onTap={full ? undefined : onTap}
+      style={{ x, y, bottom: full ? 0 : bottom }}
+      initial={full ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
+      animate={{ opacity: full && !drawn ? 0 : 1, scale: 1 }}
+      exit={{ opacity: 0, transition: fade }}
+      transition={full ? fade : spring}
       onClick={(e) => e.stopPropagation()}
-      className="absolute end-3 z-10 h-[164px] w-[108px] cursor-grab touch-none overflow-hidden rounded-[14px] bg-black shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/15 active:cursor-grabbing md:end-6 md:h-[160px] md:w-[240px]"
-      aria-label={label}
+      className={cn(
+        "absolute overflow-hidden",
+        full
+          ? "pointer-events-none inset-0"
+          : "end-3 z-10 h-[164px] w-[108px] cursor-grab touch-none rounded-[14px] bg-black shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/15 active:cursor-grabbing md:end-6 md:h-[160px] md:w-[240px]",
+      )}
+      aria-label={full ? undefined : label}
+      aria-hidden={full || undefined}
     >
-      <SmallPicture stream={stream} mirror={mirror} contain={contain} />
+      <SmallPicture stream={stream} mirror={mirror} contain={contain} clear={full} />
     </motion.div>
   );
 }
 
 // The small picture's video. When it changes to another stream (the two pictures swapped), the one it showed stays until the
 // new one has a frame to draw, which then fades up over it: never a black square between them.
-function SmallPicture({ stream, mirror, contain }: { stream: MediaStream | null; mirror: boolean; contain: boolean }) {
+function SmallPicture({ stream, mirror, contain, clear = false }: { stream: MediaStream | null; mirror: boolean; contain: boolean; clear?: boolean }) {
   const [shown, setShown] = useState<{ stream: MediaStream | null; mirror: boolean; poster?: string | null }[]>([{ stream, mirror }]);
   const latest = shown[shown.length - 1];
   // A new picture starts from a still of that stream as the big picture shows it now (a swap), so the same face isn't
@@ -1099,7 +1154,7 @@ function SmallPicture({ stream, mirror, contain }: { stream: MediaStream | null;
               fit={contain ? "contain" : "cover"}
               mirror={layer.mirror}
               elementRef={last ? (el) => (top.current = el) : undefined}
-              className={cn("pointer-events-none absolute inset-0 size-full", last && changing && !drawn && "opacity-0")}
+              className={cn("pointer-events-none absolute inset-0 size-full", clear && "bg-transparent", last && changing && !drawn && "opacity-0")}
             />
           </Fragment>
         );
@@ -1196,7 +1251,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const swap = swapped && pictured && selfVideoOn;
   const swapVideoEl = useRef<HTMLVideoElement | null>(null);
   // The speaker key of the phone apps: at the ear for a voice call, on the loudspeaker once there's video.
-  const speaker = useCallSpeaker(live && call.phase !== "incoming", onThisCall && (call.cameraOn || remoteVideoOn));
+  const routeMic = useCallback((id: string) => void controller.routeMic(id), [controller]);
+  const speaker = useCallSpeaker(live && call.phase !== "incoming" && !!call.localStream, onThisCall && (call.cameraOn || remoteVideoOn), { micLabel: call.localStream?.getAudioTracks()[0]?.label, routeMic });
   // Video effects: the wand chip while the camera is on, which opens the effects tray over the call.
   const effectsOk = useEffectsSupported() && state.settings.allowCameraEffects !== false;
   const [effects, setEffects] = useState(false);
@@ -1235,7 +1291,16 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const idle = (pictured || selfVideoOn) && lastMove > 0 && !!now && now - lastMove > 3500;
   const chrome = !idle;
 
-  const elapsed = call.startedAt && now ? Math.max(0, Math.floor(((call.phase === "ended" && call.endedAt ? call.endedAt : now) - call.startedAt) / 1000)) : 0;
+  // The call's clock starts the moment it is answered (the connection comes up a moment after, while the person already
+  // sees the call on and can start talking), so the screen never says "Connecting…" over an answered call.
+  const [answer, setAnswer] = useState<{ phase: string; at: number | null }>({ phase: call.phase, at: null });
+  if (answer.phase !== call.phase) setAnswer({ phase: call.phase, at: call.phase === "connecting" ? (now ?? null) : call.phase === "active" ? answer.at : null });
+  // Answered on the ring, which then opened this screen: the clock starts as it opens.
+  else if (call.phase === "connecting" && answer.at === null && now) setAnswer({ phase: call.phase, at: now });
+  const since = call.startedAt && answer.at ? Math.min(call.startedAt, answer.at) : (call.startedAt ?? (call.phase === "connecting" ? answer.at : null));
+  const elapsed = since && now ? Math.max(0, Math.floor(((call.phase === "ended" && call.endedAt ? call.endedAt : now) - since) / 1000)) : 0;
+  // The clock as it reads: 0:00 in its first second too (the duration alone says nothing for nothing).
+  const clock = format.callDuration(elapsed) || `${format.number(0)}:${format.number(0)}${format.number(0)}`;
   const ended = call.phase === "ended" || (!onThisCall && call.phase !== "idle");
   const endedHere = onThisCall && call.phase === "ended";
   // A refused or missing microphone ends the call before it starts. That gets its own explanation.
@@ -1260,7 +1325,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         return t("calls.status.connecting");
       case "active":
         if (call.reconnecting) return t("calls.status.reconnecting");
-        return call.held ? t("calls.status.onHold") : format.callDuration(elapsed);
+        return call.held ? t("calls.status.onHold") : clock;
       case "ended":
         // A refusal from the server says what happened better than "the connection dropped".
         if (call.error && !problemDevice(call.error)) return errorText(call.error);
@@ -1422,7 +1487,9 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       )}
       {/* Their camera's "on" comes a moment before its first frame (a second or two on a slow network). Until a frame is
           drawn the stage stays as it was, their picture and colour, and then the picture comes up through it. */}
-      {remoteVideoOn && !swap && <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-(--call-stage) transition-opacity duration-300", pictured && "opacity-0")} />}
+      {/* With this person's own picture filling the screen meanwhile, theirs simply comes in under it, ready for the moment
+          their first frame is drawn and the own picture goes to the corner: nothing dark shows between the two. */}
+      {remoteVideoOn && !swap && !selfVideoOn && <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-(--call-stage) transition-opacity duration-300", pictured && "opacity-0")} />}
       {poster && remoteVideoOn && !swap && (
         // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, shown until the video draws
         <img src={poster} alt="" aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", call.remoteScreen || remoteFit === "contain" ? "object-contain" : "object-cover object-[50%_30%]")} />
@@ -1430,11 +1497,23 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {/* With no picture on the stage, it takes the person's colour as a soft light behind them. It fades as their picture
           comes in, and dims once the call is over. */}
       <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap || selfFull ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
+      {/* This person's own picture: full while theirs isn't on, in the corner once it is, moving between the two (SelfView). */}
+      {/* Swapped, the corner shows theirs instead, the same element changing picture (SmallPicture holds the old one until the
+          new one draws). */}
       <AnimatePresence>
-        {selfFull && (
-          <motion.div key="self-full" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="pointer-events-none absolute inset-0">
-            <StreamView stream={ownPicture} muted fit={call.sharing ? "contain" : "cover"} mirror={ownMirror} className="size-full bg-transparent" />
-          </motion.div>
+        {selfVideoOn && !ended && (
+          <SelfView
+            key="self"
+            stage={stage}
+            full={selfFull}
+            stream={swap ? call.remoteStream : ownPicture}
+            mirror={swap ? false : ownMirror}
+            contain={swap ? call.remoteScreen : call.sharing}
+            label={swap ? t("calls.control.theirVideo", { name: firstName }) : t("calls.control.yourVideo")}
+            top={76}
+            bottom={selfBottom}
+            onTap={pictured ? () => setSwapped((s) => !s) : undefined}
+          />
         )}
       </AnimatePresence>
       {/* Swapped: this person's own picture large, coming up over the other's, which stays under it. */}
@@ -1452,18 +1531,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         </>
       )}
 
-      {selfVideoOn && !selfFull && (
-        <SelfView
-          stage={stage}
-          stream={swap ? call.remoteStream : ownPicture}
-          mirror={swap ? false : ownMirror}
-          contain={swap ? call.remoteScreen : call.sharing}
-          label={swap ? t("calls.control.theirVideo", { name: firstName }) : t("calls.control.yourVideo")}
-          top={76}
-          bottom={selfBottom}
-          onTap={pictured ? () => setSwapped((s) => !s) : undefined}
-        />
-      )}
+
 
       {/* The top, as WhatsApp lays it out: the minimise chip, the name with the call's status (the lock and "End-to-end
           encrypted" while it connects), and chips down the end side: message, and flip camera while the camera is on. Once
@@ -1504,7 +1572,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
             call.phase === "connecting" ? (
               <>
                 <Lock size={12} strokeWidth={2.5} className="shrink-0" aria-hidden />
-                <CallStatusLine className="truncate" text={t("calls.screen.encrypted")} running={false} />
+                <CallStatusLine className="truncate tabular-nums" text={answer.at ? clock : t("calls.screen.encrypted")} running={!!answer.at} />
               </>
             ) : (
               <>

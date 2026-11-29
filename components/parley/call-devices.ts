@@ -176,16 +176,60 @@ export function judgeQuality(now: QualitySample, before: QualitySample | null): 
   return "good";
 }
 
+// Where a call's sound plays in a phone's browser, once the person taps the speaker key (useCallSpeaker): a speaker picked
+// for this call only. Each element playing a call's sound (marked data-call-sound) takes it at once, inside the tap, as
+// Safari asks; one that comes later takes it as it starts.
+let callSink: string | null = null;
+const sinkListeners = new Set<() => void>();
+export function useCallSink(): string | null {
+  return useSyncExternalStore(
+    (fn) => {
+      sinkListeners.add(fn);
+      return () => sinkListeners.delete(fn);
+    },
+    () => callSink,
+    () => null,
+  );
+}
+function setCallSink(id: string | null) {
+  callSink = id;
+  if (id !== null) for (const el of document.querySelectorAll<HTMLMediaElement>("[data-call-sound]")) applySpeaker(el, id);
+  for (const fn of sinkListeners) fn();
+}
+
+// What a phone's browser offers for moving the sound between the earpiece and the loudspeaker. Safari on an iPhone (18.4 on)
+// lists its "Receiver" and "Speaker" as outputs once the microphone is on, and plays to the one a page picks. Chrome on Android
+// lists them as microphones instead ("Headset earpiece", "Speakerphone"): the sound goes where the microphone in use is.
+type WebRoute = { by: "sink" | "mic"; loud: string; ear: string };
+async function webRoute(): Promise<WebRoute | null> {
+  if (typeof navigator === "undefined" || !navigator.mediaDevices?.enumerateDevices) return null;
+  if (!window.matchMedia("(pointer: coarse)").matches) return null;
+  try {
+    const list = await navigator.mediaDevices.enumerateDevices();
+    const find = (kind: MediaDeviceKind, re: RegExp) => list.find((d) => d.kind === kind && re.test(d.label))?.deviceId;
+    const loudOut = find("audiooutput", /speaker/i);
+    const earOut = find("audiooutput", /receiver|earpiece/i);
+    if (canPickSpeaker() && loudOut && earOut) return { by: "sink", loud: loudOut, ear: earOut };
+    const loudIn = find("audioinput", /speakerphone/i);
+    const earIn = find("audioinput", /earpiece/i);
+    if (loudIn && earIn) return { by: "mic", loud: loudIn, ear: earIn };
+  } catch {
+    // The list can't be read: no key.
+  }
+  return null;
+}
+
 // The speaker key of the phone apps, as WhatsApp's works: a video call starts on the loudspeaker and a voice call at the
 // ear, a call that turns to video moves to the loudspeaker, and the key switches between the two. While a voice call plays
 // at the ear, the screen goes dark against it. When the phone moves the sound itself (Android: a Bluetooth headset or a
-// car taking the call), the key follows. In a browser the key isn't offered (available stays false), since the system
-// decides where the sound goes there.
+// car taking the call), the key follows. In a phone's browser the key is offered too where the browser lets the page move
+// the sound (webRoute): it starts where the browser put the sound (an iPhone plays a call aloud), and the tap moves it.
 // The native audio routing (Android), loaded when a call first asks.
 const loadAudio = () => import("@/lib/native/audio");
 
-export function useCallSpeaker(active: boolean, video: boolean) {
-  const [available, setAvailable] = useState(false);
+export function useCallSpeaker(active: boolean, video: boolean, web?: { micLabel?: string; routeMic?: (deviceId: string) => void }) {
+  const [native, setNative] = useState(false);
+  const [route, setRoute] = useState<WebRoute | null>(null);
   const [on, setOn] = useState(video);
   const [wasVideo, setWasVideo] = useState(video);
   if (wasVideo !== video) {
@@ -195,31 +239,73 @@ export function useCallSpeaker(active: boolean, video: boolean) {
   useEffect(() => {
     let live = true;
     void loadAudio().then(({ canRouteAudio }) => canRouteAudio()).then((ok) => {
-      if (live) setAvailable(ok);
+      if (live) setNative(ok);
     });
     return () => {
       live = false;
     };
   }, []);
+  // In a browser: what it offers, read once the call has its microphone (the names show only then), and again when a
+  // headset comes or goes.
+  const routeMic = web?.routeMic;
+  const micLabel = web?.micLabel;
   useEffect(() => {
-    if (!available || !active) return;
+    if (native || !active) return;
+    let live = true;
+    const read = () =>
+      void webRoute().then((r) => {
+        if (!live) return;
+        const usable = r && (r.by === "sink" || routeMic) ? r : null;
+        setRoute(usable);
+        if (!usable) return;
+        // Where the sound is now: an iPhone plays a call aloud unless the page picks the earpiece; on Android the microphone
+        // in use says.
+        if (usable.by === "sink") setOn(callSink === null ? true : callSink === usable.loud);
+        else if (micLabel) setOn(/speakerphone/i.test(micLabel) ? true : /earpiece/i.test(micLabel) ? false : video);
+      });
+    read();
+    navigator.mediaDevices?.addEventListener?.("devicechange", read);
+    return () => {
+      live = false;
+      navigator.mediaDevices?.removeEventListener?.("devicechange", read);
+    };
+    // micLabel and video are read when the list is read, not watched.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [native, active, routeMic]);
+  // A call over: the page's pick of speaker is let go, so the next plays where the browser puts it.
+  useEffect(() => {
+    if (!active) return;
+    return () => {
+      if (callSink !== null) setCallSink(null);
+    };
+  }, [active]);
+  useEffect(() => {
+    if (!native || !active) return;
     void loadAudio().then(({ routeCallAudio }) => routeCallAudio(on, !video));
-  }, [available, active, on, video]);
+  }, [native, active, on, video]);
   useEffect(() => {
-    if (!available || !active) return;
+    if (!native || !active) return;
     return () => void loadAudio().then(({ resetCallAudio }) => resetCallAudio());
-  }, [available, active]);
+  }, [native, active]);
   useEffect(() => {
-    if (!available || !active) return;
+    if (!native || !active) return;
     let stop: (() => void) | null = null;
     let live = true;
     void loadAudio().then(({ onAudioRoute }) => {
-      if (live) stop = onAudioRoute((route) => setOn(route.speaker));
+      if (live) stop = onAudioRoute((r) => setOn(r.speaker));
     });
     return () => {
       live = false;
       stop?.();
     };
-  }, [available, active]);
-  return { available, on, toggle: () => setOn((x) => !x) };
+  }, [native, active]);
+  const toggle = () => {
+    const next = !on;
+    setOn(next);
+    if (native || !route) return;
+    // Inside the tap itself: Safari moves the sound only when a tap asks.
+    if (route.by === "sink") setCallSink(next ? route.loud : route.ear);
+    else routeMic?.(next ? route.loud : route.ear);
+  };
+  return { available: native || !!route, on, toggle };
 }

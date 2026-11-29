@@ -16,10 +16,10 @@
 
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { Mic, MicOff, Phone } from "lucide-react";
+import { Mic, MicOff } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { hasNativePlugin, inPhoneApp } from "@/lib/native/plugin";
-import { VideoGlyph as Video } from "./call-glyphs";
+import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { callGlow } from "./call-light";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";

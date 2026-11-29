@@ -126,6 +126,18 @@ export async function reopenMic(): Promise<MediaStreamTrack | null> {
   }
 }
 
+// Opens one particular microphone for this call only, not kept as the person's choice: in Chrome on an Android phone the
+// microphone chosen also says where the call's sound plays ("Speakerphone" or "Headset earpiece"), so the speaker key opens
+// the matching one. Null when it can't be opened.
+export async function openMicOn(deviceId: string): Promise<MediaStreamTrack | null> {
+  try {
+    const stream = await speech(await navigator.mediaDevices.getUserMedia({ audio: { ...micAudio(), deviceId: { exact: deviceId } } }));
+    return stream.getAudioTracks()[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
 // Opens a camera by its id. Null when it can't be opened.
 export async function openCamera(deviceId: string, one = false): Promise<MediaStreamTrack | null> {
   try {
