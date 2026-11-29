@@ -264,7 +264,7 @@ function Match({ me, them, onSave, onLater }: { me: User; them: User; onSave: ()
         </div>
       </div>
       <span aria-hidden className="bump-edge pointer-events-none absolute inset-0 z-20" />
-      <span aria-hidden className="bump-bloom pointer-events-none absolute start-1/2 -top-[18cqw] z-20 h-[80cqw] w-[140cqw] -translate-x-1/2 rtl:translate-x-1/2" />
+      <span aria-hidden className="bump-bloom pointer-events-none absolute start-1/2 -top-[22cqw] z-20 h-[60cqw] w-[110cqw] -translate-x-1/2 rtl:translate-x-1/2" />
       <span aria-hidden className="bump-wave pointer-events-none absolute inset-x-0 top-0 z-20 h-[30cqh]" />
       <ContactCard person={them} />
       <div className="bump-in relative z-10 mt-3 flex flex-col items-center gap-1 px-1" style={{ animationDelay: "560ms" }}>
