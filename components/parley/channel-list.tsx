@@ -212,11 +212,14 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             {followingEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.followingEmpty")}</p>}
 
             <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
-            <div className="flex flex-col gap-0.5">
-              {discover.map((c) => (
-                <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={c.id === selectedId} />
-              ))}
-            </div>
+            {/* Channels to find sit on one card, as they do under Updates and as Communities' do. */}
+            {discover.length > 0 && (
+              <div className="inset-rows mx-2 overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+                {discover.map((c) => (
+                  <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={c.id === selectedId} />
+                ))}
+              </div>
+            )}
             {discoverEmpty && <p className="px-4 pb-2 text-[14px] text-muted-foreground">{t("channels.discoverEmpty")}</p>}
             {nothingMatches && <p className="px-4 pt-2 text-[14px] text-muted-foreground">{t("channels.noMatch", { query: query.trim() })}</p>}
             </div>

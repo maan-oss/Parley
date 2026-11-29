@@ -1096,4 +1096,6 @@ export const pa: Translation<typeof en> = {
   "install.stepsPhone": "ਸਾਂਝਾ ਕਰੋ 'ਤੇ ਟੈਪ ਕਰੋ, ਫਿਰ ਹੋਮ ਸਕ੍ਰੀਨ 'ਤੇ ਜੋੜੋ।",
   "install.stepsMac": "ਮੀਨੂ ਬਾਰ ਵਿੱਚ ਫ਼ਾਈਲ ਚੁਣੋ, ਫਿਰ Dock ਵਿੱਚ ਜੋੜੋ।",
   "install.done": "Parley ਇੰਸਟਾਲ ਹੋ ਗਿਆ",
+  "appearance.previewIn": "ਸ਼ਨੀਵਾਰ ਦਾ ਪ੍ਰੋਗਰਾਮ ਅਜੇ ਵੀ ਪੱਕਾ ਹੈ?",
+  "appearance.previewOut": "ਹਾਂ! ਨੌਂ ਵਜੇ ਮਿਲਦੇ ਹਾਂ ☕",
 };

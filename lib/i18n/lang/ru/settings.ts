@@ -1146,4 +1146,6 @@ export const ru: Translation<typeof en> = {
   "install.stepsPhone": "Нажмите «Поделиться», затем «На экран „Домой“».",
   "install.stepsMac": "В строке меню выберите «Файл», затем «Добавить в Dock».",
   "install.done": "Parley установлен",
+  "appearance.previewIn": "В субботу всё в силе?",
+  "appearance.previewOut": "Да! Увидимся в девять ☕",
 };

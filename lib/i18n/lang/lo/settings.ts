@@ -1096,4 +1096,6 @@ export const lo: Translation<typeof en> = {
   "install.stepsPhone": "ແຕະແບ່ງປັນ, ແລ້ວເພີ່ມໃສ່ໜ້າຈໍຫຼັກ.",
   "install.stepsMac": "ໃນແຖບເມນູ, ເລືອກ ໄຟລ໌, ແລ້ວ ເພີ່ມໃສ່ Dock.",
   "install.done": "ຕິດຕັ້ງ Parley ແລ້ວ",
+  "appearance.previewIn": "ວັນເສົາຍັງນັດກັນຢູ່ບໍ່?",
+  "appearance.previewOut": "ແມ່ນແລ້ວ! ພົບກັນຕອນເກົ້າໂມງ ☕",
 };

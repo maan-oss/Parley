@@ -1096,4 +1096,6 @@ export const kn: Translation<typeof en> = {
   "install.stepsPhone": "ಹಂಚಿಕೊಳ್ಳಿ ಟ್ಯಾಪ್ ಮಾಡಿ, ನಂತರ ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ಗೆ ಸೇರಿಸಿ.",
   "install.stepsMac": "ಮೆನು ಬಾರ್‌ನಲ್ಲಿ ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ Dock‌ಗೆ ಸೇರಿಸಿ.",
   "install.done": "Parley ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ",
+  "appearance.previewIn": "ಶನಿವಾರದ ಪ್ಲಾನ್ ಇನ್ನೂ ಇದೆಯಾ?",
+  "appearance.previewOut": "ಹೌದು! ಒಂಬತ್ತಕ್ಕೆ ಸಿಗೋಣ ☕",
 };

@@ -1121,4 +1121,6 @@ export const sr: Translation<typeof en> = {
   "install.stepsPhone": "Додирните Дели, затим Додај на почетни екран.",
   "install.stepsMac": "На траци менија изаберите Датотека, затим Додај у Dock.",
   "install.done": "Parley је инсталиран",
+  "appearance.previewIn": "Да ли субота још важи?",
+  "appearance.previewOut": "Да! Видимо се у девет ☕",
 };

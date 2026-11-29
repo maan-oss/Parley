@@ -1138,4 +1138,6 @@ export const lt: Translation<typeof en> = {
   "install.stepsPhone": "Bakstelėkite Bendrinti, tada Pridėti prie pradžios ekrano.",
   "install.stepsMac": "Meniu juostoje pasirinkite Failas, tada Pridėti prie Dock.",
   "install.done": "Parley įdiegta",
+  "appearance.previewIn": "Ar šeštadienis vis dar galioja?",
+  "appearance.previewOut": "Taip! Iki devintos ☕",
 };

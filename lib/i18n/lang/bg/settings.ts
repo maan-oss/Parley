@@ -1096,4 +1096,6 @@ export const bg: Translation<typeof en> = {
   "install.stepsPhone": "Докоснете „Споделяне“, после „Към началния екран“.",
   "install.stepsMac": "В лентата с менюта изберете „Файл“, после „Добави в Dock“.",
   "install.done": "Parley е инсталирано",
+  "appearance.previewIn": "Още ли е в сила за събота?",
+  "appearance.previewOut": "Да! Ще се видим в девет ☕",
 };

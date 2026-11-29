@@ -1121,4 +1121,6 @@ export const ro: Translation<typeof en> = {
   "install.stepsPhone": "Atinge Partajează, apoi Adaugă pe ecranul principal.",
   "install.stepsMac": "În bara de meniu, alege Fișier, apoi Adaugă în Dock.",
   "install.done": "Parley este instalat",
+  "appearance.previewIn": "Rămâne valabil pentru sâmbătă?",
+  "appearance.previewOut": "Da! Ne vedem la nouă ☕",
 };

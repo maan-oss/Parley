@@ -1108,4 +1108,6 @@ export const pt: Translation<typeof en> = {
   "install.stepsPhone": "Toque em Compartilhar e depois em Adicionar à Tela de Início.",
   "install.stepsMac": "Na barra de menus, escolha Arquivo e depois Adicionar ao Dock.",
   "install.done": "O Parley foi instalado",
+  "appearance.previewIn": "Ainda está de pé o sábado?",
+  "appearance.previewOut": "Sim! Te vejo às nove ☕",
 };

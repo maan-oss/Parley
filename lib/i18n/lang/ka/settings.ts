@@ -1103,4 +1103,6 @@ export const ka: Translation<typeof en> = {
   "install.stepsPhone": "შეეხეთ „გაზიარებას“, შემდეგ „მთავარ ეკრანზე დამატებას“.",
   "install.stepsMac": "მენიუს ზოლში აირჩიეთ „ფაილი“, შემდეგ „Dock-ში დამატება“.",
   "install.done": "Parley დაინსტალირდა",
+  "appearance.previewIn": "შაბათის გეგმა ისევ ძალაშია?",
+  "appearance.previewOut": "კი! ცხრაზე შევხვდეთ ☕",
 };

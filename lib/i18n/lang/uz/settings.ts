@@ -1096,4 +1096,6 @@ export const uz: Translation<typeof en> = {
   "install.stepsPhone": "Ulashish, so‘ng Bosh ekranga qo‘shish tugmasini bosing.",
   "install.stepsMac": "Menyu satrida Fayl, so‘ng Dock’ka qo‘shish bandini tanlang.",
   "install.done": "Parley o‘rnatildi",
+  "appearance.previewIn": "Shanba kungi reja hali ham kuchdami?",
+  "appearance.previewOut": "Ha! Soat to‘qqizda ko‘rishamiz ☕",
 };

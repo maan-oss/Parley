@@ -1113,4 +1113,6 @@ export const ca: Translation<typeof en> = {
   "install.stepsPhone": "Toca Comparteix i després Afegeix a la pantalla d'inici.",
   "install.stepsMac": "A la barra de menús, tria Fitxer i després Afegeix al Dock.",
   "install.done": "Parley s'ha instal·lat",
+  "appearance.previewIn": "Encara quedem dissabte?",
+  "appearance.previewOut": "Sí! Ens veiem a les nou ☕",
 };

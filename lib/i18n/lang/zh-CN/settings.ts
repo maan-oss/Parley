@@ -1096,4 +1096,6 @@ export const zhCN: Translation<typeof en> = {
   "install.stepsPhone": "轻点“分享”，然后轻点“添加到主屏幕”。",
   "install.stepsMac": "在菜单栏中选取“文件”，然后选取“添加到程序坞”。",
   "install.done": "Parley 已安装",
+  "appearance.previewIn": "周六的约还算数吗？",
+  "appearance.previewOut": "算数！九点见 ☕",
 };

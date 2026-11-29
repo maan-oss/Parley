@@ -1096,4 +1096,6 @@ export const ko: Translation<typeof en> = {
   "install.stepsPhone": "공유를 탭한 다음 '홈 화면에 추가'를 탭하세요.",
   "install.stepsMac": "메뉴 막대에서 파일을 선택한 다음 'Dock에 추가'를 선택하세요.",
   "install.done": "Parley가 설치되었습니다",
+  "appearance.previewIn": "토요일 약속 그대로지?",
+  "appearance.previewOut": "응! 9시에 보자 ☕",
 };

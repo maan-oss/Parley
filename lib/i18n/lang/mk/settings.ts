@@ -1096,4 +1096,6 @@ export const mk: Translation<typeof en> = {
   "install.stepsPhone": "Допрете Сподели, па Додај на почетниот екран.",
   "install.stepsMac": "Во лентата со менија изберете Датотека, па Додај во Dock.",
   "install.done": "Parley е инсталирана",
+  "appearance.previewIn": "Сѐ уште важи за сабота?",
+  "appearance.previewOut": "Да! Се гледаме во девет ☕",
 };

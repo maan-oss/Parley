@@ -1096,4 +1096,6 @@ export const ms: Translation<typeof en> = {
   "install.stepsPhone": "Ketik Kongsi, kemudian Tambah ke Skrin Utama.",
   "install.stepsMac": "Dalam bar menu, pilih Fail, kemudian Tambah ke Dock.",
   "install.done": "Parley telah dipasang",
+  "appearance.previewIn": "Jadi lagi hari Sabtu?",
+  "appearance.previewOut": "Jadi! Jumpa pukul sembilan ☕",
 };

@@ -1096,4 +1096,6 @@ export const ur: Translation<typeof en> = {
   "install.stepsPhone": "شیئر پر ٹیپ کریں، پھر ہوم اسکرین پر شامل کریں۔",
   "install.stepsMac": "مینو بار میں فائل منتخب کریں، پھر Dock میں شامل کریں۔",
   "install.done": "Parley انسٹال ہو گئی",
+  "appearance.previewIn": "کیا ہفتے کا پروگرام ابھی بھی پکا ہے؟",
+  "appearance.previewOut": "ہاں! نو بجے ملتے ہیں ☕",
 };

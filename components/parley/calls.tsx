@@ -215,8 +215,9 @@ export function CallsScreen() {
             phone numbers, so there is no keypad: people are called by who they are. */}
         {/* The row has room above and below its circles, so a hover ring or shadow is never cut off by the scroll box. */}
         <div role="group" aria-label={t("calls.shortcuts.label")} className="no-scrollbar mt-2 -mb-3 flex justify-between gap-2 overflow-x-auto px-4 pt-3 pb-4 md:justify-start md:gap-4 md:px-6">
-          <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} />
-          <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />
+          {/* On a computer, calling and scheduling are the big tiles beside the log (CallsHome): here they would say it twice. */}
+          {!split && <Shortcut icon={Phone} label={t("calls.shortcuts.call")} onClick={startCall} />}
+          {!split && <Shortcut icon={CalendarClock} label={t("calls.shortcuts.schedule")} onClick={() => setScheduling({ open: true, call: null })} />}
           {/* A favourite added or taken off grows in or shrinks away where it is, and the ones after it slide along. A right-click
               (or a long press) on one offers calling them by video, or taking them off. */}
           <AnimatePresence initial={false} mode="popLayout">
@@ -247,7 +248,7 @@ export function CallsScreen() {
           </AnimatePresence>
         </div>
 
-        <NewCallLinkRow onClick={() => setLinkSheet({ open: true, id: null })} />
+        {!split && <NewCallLinkRow onClick={() => setLinkSheet({ open: true, id: null })} />}
 
         {ongoing.length > 0 && (
           <>

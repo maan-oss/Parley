@@ -1096,4 +1096,6 @@ export const et: Translation<typeof en> = {
   "install.stepsPhone": "Puuduta Jaga, siis Lisa avakuvale.",
   "install.stepsMac": "Vali menüüribalt Fail, siis Lisa Docki.",
   "install.done": "Parley on installitud",
+  "appearance.previewIn": "Kas laupäev jääb kehtima?",
+  "appearance.previewOut": "Jah! Näeme kell üheksa ☕",
 };

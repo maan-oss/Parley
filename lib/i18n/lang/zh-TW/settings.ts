@@ -1096,4 +1096,6 @@ export const zhTW: Translation<typeof en> = {
   "install.stepsPhone": "點一下「分享」，再點「加入主畫面」。",
   "install.stepsMac": "在選單列中選擇「檔案」，再選擇「加入 Dock」。",
   "install.done": "已安裝 Parley",
+  "appearance.previewIn": "週六的約還算數嗎？",
+  "appearance.previewOut": "算數！九點見 ☕",
 };

@@ -1096,4 +1096,6 @@ export const az: Translation<typeof en> = {
   "install.stepsPhone": "Paylaş düyməsinə, sonra Əsas ekrana əlavə et düyməsinə toxun.",
   "install.stepsMac": "Menyu zolağında Fayl, sonra Dock-a əlavə et seçin.",
   "install.done": "Parley quraşdırıldı",
+  "appearance.previewIn": "Şənbə görüşümüz qüvvədədir?",
+  "appearance.previewOut": "Bəli! Saat doqquzda görüşərik ☕",
 };

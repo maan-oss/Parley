@@ -1153,4 +1153,6 @@ export const sl: Translation<typeof en> = {
   "install.stepsPhone": "Tapnite Deli in nato Dodaj na začetni zaslon.",
   "install.stepsMac": "V menijski vrstici izberite Datoteka in nato Dodaj v Dock.",
   "install.done": "Parley je nameščen",
+  "appearance.previewIn": "Ali sobota še velja?",
+  "appearance.previewOut": "Ja! Se vidiva ob devetih ☕",
 };

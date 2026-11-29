@@ -1117,4 +1117,6 @@ export const lv: Translation<typeof en> = {
   "install.stepsPhone": "Pieskarieties Kopīgot, tad Pievienot sākuma ekrānam.",
   "install.stepsMac": "Izvēļņu joslā izvēlieties Fails, tad Pievienot Dock joslai.",
   "install.done": "Parley ir instalēta",
+  "appearance.previewIn": "Vai sestdiena joprojām ir spēkā?",
+  "appearance.previewOut": "Jā! Tiekamies deviņos ☕",
 };

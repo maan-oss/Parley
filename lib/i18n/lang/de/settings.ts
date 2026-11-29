@@ -1096,4 +1096,6 @@ export const de: Translation<typeof en> = {
   "install.stepsPhone": "Tippe auf Teilen, dann auf Zum Home-Bildschirm.",
   "install.stepsMac": "Wähle in der Menüleiste Ablage, dann Zum Dock hinzufügen.",
   "install.done": "Parley ist installiert",
+  "appearance.previewIn": "Bleibt es bei Samstag?",
+  "appearance.previewOut": "Ja! Bis um neun ☕",
 };

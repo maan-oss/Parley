@@ -1096,4 +1096,6 @@ export const nb: Translation<typeof en> = {
   "install.stepsPhone": "Trykk på Del, og så Legg til på Hjem-skjerm.",
   "install.stepsMac": "Velg Arkiv i menylinjen, og så Legg til i Dock.",
   "install.done": "Parley er installert",
+  "appearance.previewIn": "Blir det fortsatt lørdag?",
+  "appearance.previewOut": "Ja! Vi ses klokka ni ☕",
 };

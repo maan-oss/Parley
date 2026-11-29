@@ -1097,4 +1097,6 @@ export const gu: Translation<typeof en> = {
   "install.stepsPhone": "શેર પર ટૅપ કરો, પછી હોમ સ્ક્રીન પર ઉમેરો.",
   "install.stepsMac": "મેનૂ બારમાં ફાઇલ પસંદ કરો, પછી Dockમાં ઉમેરો.",
   "install.done": "Parley ઇન્સ્ટૉલ થઈ ગયું",
+  "appearance.previewIn": "શનિવારનો પ્લાન હજી પાકો છે?",
+  "appearance.previewOut": "હા! નવ વાગ્યે મળીએ ☕",
 };

@@ -1096,4 +1096,6 @@ export const rw: Translation<typeof en> = {
   "install.stepsPhone": "Kanda Sangiza, hanyuma Shyira kuri ecran y'ibanze.",
   "install.stepsMac": "Mu murongo wa menu, hitamo Dosiye, hanyuma Shyira muri Dock.",
   "install.done": "Parley yashyizwemo",
+  "appearance.previewIn": "Turacyahura ku wa Gatandatu?",
+  "appearance.previewOut": "Yego! Tuzahura saa tatu ☕",
 };

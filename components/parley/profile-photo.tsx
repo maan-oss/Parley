@@ -238,7 +238,7 @@ export function EditablePhoto({
             onClick={openMenu}
             aria-label={t(words.change)}
             title={t(words.change)}
-            className="metal hit-area absolute end-0 bottom-0 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast metal-hover active:scale-[0.92]"
+            className="metal hit-area absolute -end-1.5 -bottom-1.5 grid size-9 place-items-center rounded-full ring-4 ring-background transition-transform duration-fast metal-hover active:scale-[0.92]"
           >
             <Camera size={16} strokeWidth={2} />
           </button>

@@ -1096,4 +1096,6 @@ export const te: Translation<typeof en> = {
   "install.stepsPhone": "షేర్ నొక్కండి, ఆపై హోమ్ స్క్రీన్‌కు జోడించండి.",
   "install.stepsMac": "మెనూ బార్‌లో ఫైల్, ఆపై Dockకు జోడించండి ఎంచుకోండి.",
   "install.done": "Parley ఇన్‌స్టాల్ అయింది",
+  "appearance.previewIn": "శనివారం ప్లాన్ ఇంకా ఉందా?",
+  "appearance.previewOut": "ఉంది! తొమ్మిదికి కలుద్దాం ☕",
 };

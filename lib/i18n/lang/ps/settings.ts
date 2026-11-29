@@ -1096,4 +1096,6 @@ export const ps: Translation<typeof en> = {
   "install.stepsPhone": "شریکول کېکاږئ، بیا کور پردې ته ورزیاتول.",
   "install.stepsMac": "د مینو په پټۍ کې فایل وټاکئ، بیا Dock ته ورزیاتول.",
   "install.done": "Parley نصب شو",
+  "appearance.previewIn": "ایا د شنبې پلان لا هم پر ځای دی؟",
+  "appearance.previewOut": "هو! په نهو بجو به سره وینو ☕",
 };

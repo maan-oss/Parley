@@ -1096,4 +1096,6 @@ export const af: Translation<typeof en> = {
   "install.stepsPhone": "Tik Deel, dan Voeg by tuisskerm.",
   "install.stepsMac": "Kies in die kieslysbalk Lêer, dan Voeg by Dock.",
   "install.done": "Parley is geïnstalleer",
+  "appearance.previewIn": "Gaan ons nog Saterdag?",
+  "appearance.previewOut": "Ja! Sien jou om nege ☕",
 };

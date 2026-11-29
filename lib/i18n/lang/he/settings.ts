@@ -1113,4 +1113,6 @@ export const he: Translation<typeof en> = {
   "install.stepsPhone": "יש להקיש על 'שיתוף' ואז על 'הוספה למסך הבית'.",
   "install.stepsMac": "בשורת התפריטים יש לבחור 'קובץ' ואז 'הוספה ל-Dock'.",
   "install.done": "Parley הותקן",
+  "appearance.previewIn": "אנחנו עדיין בשבת?",
+  "appearance.previewOut": "כן! נתראה בתשע ☕",
 };

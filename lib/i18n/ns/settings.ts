@@ -1110,4 +1110,6 @@ export const en = {
   "install.stepsPhone": "Tap Share, then Add to Home Screen.",
   "install.stepsMac": "In the menu bar, choose File, then Add to Dock.",
   "install.done": "Parley is installed",
+  "appearance.previewIn": "Are we still on for Saturday?",
+  "appearance.previewOut": "Yes! See you at nine ☕",
 } satisfies Messages;

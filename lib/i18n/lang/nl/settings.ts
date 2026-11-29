@@ -1096,4 +1096,6 @@ export const nl: Translation<typeof en> = {
   "install.stepsPhone": "Tik op Deel en dan op Zet op beginscherm.",
   "install.stepsMac": "Kies in de menubalk Archief en dan Voeg toe aan Dock.",
   "install.done": "Parley is geïnstalleerd",
+  "appearance.previewIn": "Gaat zaterdag nog door?",
+  "appearance.previewOut": "Ja! Tot negen uur ☕",
 };

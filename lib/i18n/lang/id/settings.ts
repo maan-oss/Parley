@@ -1096,4 +1096,6 @@ export const id: Translation<typeof en> = {
   "install.stepsPhone": "Ketuk Bagikan, lalu Tambah ke Layar Utama.",
   "install.stepsMac": "Di bar menu, pilih File, lalu Tambahkan ke Dock.",
   "install.done": "Parley sudah terinstal",
+  "appearance.previewIn": "Jadi ketemu hari Sabtu?",
+  "appearance.previewOut": "Jadi! Sampai jumpa jam sembilan ☕",
 };

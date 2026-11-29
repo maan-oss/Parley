@@ -1096,4 +1096,6 @@ export const fi: Translation<typeof en> = {
   "install.stepsPhone": "Napauta Jaa ja sitten Lisää Koti-valikkoon.",
   "install.stepsMac": "Valitse valikkoriviltä Arkisto ja sitten Lisää Dockiin.",
   "install.done": "Parley on asennettu",
+  "appearance.previewIn": "Onko lauantai vielä voimassa?",
+  "appearance.previewOut": "On! Nähdään yhdeksältä ☕",
 };

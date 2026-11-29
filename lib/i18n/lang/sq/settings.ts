@@ -1096,4 +1096,6 @@ export const sq: Translation<typeof en> = {
   "install.stepsPhone": "Trokit Ndaj, pastaj Shto në ekranin bazë.",
   "install.stepsMac": "Në shiritin e menysë, zgjidh Skedar, pastaj Shto në Dock.",
   "install.done": "Parley u instalua",
+  "appearance.previewIn": "A mbetet ende e shtuna?",
+  "appearance.previewOut": "Po! Shihemi në nëntë ☕",
 };

@@ -1096,4 +1096,6 @@ export const vi: Translation<typeof en> = {
   "install.stepsPhone": "Chạm vào Chia sẻ, rồi Thêm vào MH chính.",
   "install.stepsMac": "Trên thanh menu, chọn Tệp, rồi Thêm vào Dock.",
   "install.done": "Đã cài đặt Parley",
+  "appearance.previewIn": "Thứ Bảy vẫn hẹn chứ?",
+  "appearance.previewOut": "Vẫn hẹn! Gặp nhau lúc chín giờ nhé ☕",
 };

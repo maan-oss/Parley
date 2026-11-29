@@ -1096,4 +1096,6 @@ export const si: Translation<typeof en> = {
   "install.stepsPhone": "බෙදාගන්න තට්ටු කර, පසුව මුල් තිරයට එක් කරන්න.",
   "install.stepsMac": "මෙනු තීරුවේ ගොනුව තෝරා, පසුව Dock වෙත එක් කරන්න.",
   "install.done": "Parley ස්ථාපනය විය",
+  "appearance.previewIn": "සෙනසුරාදා සැලැස්ම තවමත් තියෙනවද?",
+  "appearance.previewOut": "ඔව්! නවයට හමුවෙමු ☕",
 };

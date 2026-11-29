@@ -1096,4 +1096,6 @@ export const ha: Translation<typeof en> = {
   "install.stepsPhone": "Taɓa Raba, sannan Ƙara zuwa allon gida.",
   "install.stepsMac": "A sandar menu, zaɓi Fayil, sannan Ƙara zuwa Dock.",
   "install.done": "An saka Parley",
+  "appearance.previewIn": "Har yanzu muna nan don Asabar?",
+  "appearance.previewOut": "Eh! Sai mun haɗu ƙarfe tara ☕",
 };

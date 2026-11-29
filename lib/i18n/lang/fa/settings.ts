@@ -1096,4 +1096,6 @@ export const fa: Translation<typeof en> = {
   "install.stepsPhone": "روی اشتراک‌گذاری بزنید، سپس «افزودن به صفحهٔ اصلی».",
   "install.stepsMac": "در نوار منو، «فایل» و سپس «افزودن به Dock» را انتخاب کنید.",
   "install.done": "Parley نصب شد",
+  "appearance.previewIn": "هنوز برای شنبه قرارمان سر جایش است؟",
+  "appearance.previewOut": "آره! ساعت نه می‌بینمت ☕",
 };

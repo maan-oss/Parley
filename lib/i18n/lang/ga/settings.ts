@@ -1159,4 +1159,6 @@ export const ga: Translation<typeof en> = {
   "install.stepsPhone": "Tapáil Comhroinn, ansin Cuir leis an Scáileán Baile.",
   "install.stepsMac": "Sa bharra roghchláir, roghnaigh Comhad, ansin Cuir leis an Dock.",
   "install.done": "Tá Parley suiteáilte",
+  "appearance.previewIn": "An bhfuil Dé Sathairn fós ar siúl?",
+  "appearance.previewOut": "Tá! Feicfidh mé ag a naoi thú ☕",
 };

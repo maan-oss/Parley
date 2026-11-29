@@ -1096,4 +1096,6 @@ export const ta: Translation<typeof en> = {
   "install.stepsPhone": "பகிர் என்பதைத் தட்டி, பிறகு முகப்புத் திரையில் சேர் என்பதைத் தட்டவும்.",
   "install.stepsMac": "மெனு பட்டியில் கோப்பு, பிறகு Dock-இல் சேர் என்பதைத் தேர்ந்தெடுக்கவும்.",
   "install.done": "Parley நிறுவப்பட்டது",
+  "appearance.previewIn": "சனிக்கிழமை திட்டம் இன்னும் இருக்கா?",
+  "appearance.previewOut": "ஆமா! ஒன்பது மணிக்கு சந்திப்போம் ☕",
 };

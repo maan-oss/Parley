@@ -1096,4 +1096,6 @@ export const sw: Translation<typeof en> = {
   "install.stepsPhone": "Gusa Shiriki, kisha Ongeza kwenye Skrini ya Kwanza.",
   "install.stepsMac": "Kwenye upau wa menyu, chagua Faili, kisha Ongeza kwenye Dock.",
   "install.done": "Parley imesakinishwa",
+  "appearance.previewIn": "Bado tuko sawa kwa Jumamosi?",
+  "appearance.previewOut": "Ndiyo! Tuonane saa tatu ☕",
 };

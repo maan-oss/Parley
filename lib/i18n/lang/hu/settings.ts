@@ -1096,4 +1096,6 @@ export const hu: Translation<typeof en> = {
   "install.stepsPhone": "Koppints a Megosztás, majd a Főképernyőhöz adás gombra.",
   "install.stepsMac": "A menüsorban válaszd a Fájl, majd a Hozzáadás a Dockhoz lehetőséget.",
   "install.done": "A Parley telepítve",
+  "appearance.previewIn": "Áll még a szombat?",
+  "appearance.previewOut": "Igen! Kilenckor találkozunk ☕",
 };

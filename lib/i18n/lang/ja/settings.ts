@@ -1096,4 +1096,6 @@ export const ja: Translation<typeof en> = {
   "install.stepsPhone": "共有をタップし、「ホーム画面に追加」を選びます。",
   "install.stepsMac": "メニューバーで「ファイル」、「Dockに追加」の順に選びます。",
   "install.done": "Parleyをインストールしました",
+  "appearance.previewIn": "土曜日の予定、変わりない？",
+  "appearance.previewOut": "うん！9時に会おうね ☕",
 };

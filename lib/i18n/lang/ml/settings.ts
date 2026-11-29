@@ -1096,4 +1096,6 @@ export const ml: Translation<typeof en> = {
   "install.stepsPhone": "പങ്കിടുക ടാപ്പ് ചെയ്യുക, തുടർന്ന് ഹോം സ്ക്രീനിലേക്ക് ചേർക്കുക.",
   "install.stepsMac": "മെനു ബാറിൽ ഫയൽ തിരഞ്ഞെടുക്കുക, തുടർന്ന് Dock-ലേക്ക് ചേർക്കുക.",
   "install.done": "Parley ഇൻസ്റ്റാൾ ചെയ്തു",
+  "appearance.previewIn": "ശനിയാഴ്ചത്തെ പ്ലാൻ ഇപ്പോഴും ഉണ്ടോ?",
+  "appearance.previewOut": "ഉണ്ട്! ഒമ്പതിന് കാണാം ☕",
 };

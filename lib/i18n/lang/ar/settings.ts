@@ -1166,4 +1166,6 @@ export const ar: Translation<typeof en> = {
   "install.stepsPhone": "اضغط مشاركة، ثم إضافة إلى الشاشة الرئيسية.",
   "install.stepsMac": "من شريط القوائم، اختر ملف، ثم إضافة إلى Dock.",
   "install.done": "تم تثبيت Parley",
+  "appearance.previewIn": "هل ما زال موعدنا يوم السبت؟",
+  "appearance.previewOut": "نعم! أراك في التاسعة ☕",
 };

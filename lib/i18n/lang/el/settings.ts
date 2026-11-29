@@ -1096,4 +1096,6 @@ export const el: Translation<typeof en> = {
   "install.stepsPhone": "Πατήστε Κοινοποίηση και μετά Προσθήκη στην οθόνη Αφετηρίας.",
   "install.stepsMac": "Στη γραμμή μενού επιλέξτε Αρχείο και μετά Προσθήκη στο Dock.",
   "install.done": "Το Parley εγκαταστάθηκε",
+  "appearance.previewIn": "Ισχύει ακόμα το Σάββατο;",
+  "appearance.previewOut": "Ναι! Τα λέμε στις εννιά ☕",
 };

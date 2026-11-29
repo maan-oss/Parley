@@ -51,11 +51,12 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
+import { type RowTile, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
 import { PickerSheet, WallpaperSheet, wallpaperName } from "./pickers";
+import { AppearancePreview, ThemeCards } from "./appearance-parts";
 import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-controls";
 import { AppLockSettings, AppLockSetup } from "./app-lock";
 import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus } from "./account-security";
@@ -194,8 +195,10 @@ function SettingsHome({ selected }: { selected?: string }) {
     await signOutHere();
   };
 
+  // Each part of the app on its own colour (ui.tsx, ROW_TILES).
+  const TILES: Record<string, RowTile> = { account: "blue", plus: "gold", privacy: "indigo", safety: "green", meet: "orange", family: "teal", business: "purple", chats: "mint", notifications: "red", storage: "slate", appearance: "pink", help: "sky", devices: "graphite" };
   const row = (section: string, icon: LucideIcon, subtitle?: ReactNode) => (
-    <Row icon={icon} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={(selected && SECTION_PARENTS[selected]) === section || selected === section} />
+    <Row icon={icon} tile={TILES[section]} title={t(SECTION_TITLES[section])} subtitle={subtitle} href={`/settings/${section}`} active={(selected && SECTION_PARENTS[selected]) === section || selected === section} />
   );
 
   return (
@@ -246,7 +249,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           <Group>
             {row("help", CircleHelp)}
             {row("devices", Smartphone)}
-            <Row icon={UserPlus} title={t("settings.home.invite")} chevron={false} onClick={() => void inviteFriend(toast, t)} />
+            <Row icon={UserPlus} tile="green" title={t("settings.home.invite")} chevron={false} onClick={() => void inviteFriend(toast, t)} />
           </Group>
           <Group>
             <Row
@@ -2197,17 +2200,15 @@ function AppearanceSection() {
   const clockOf = (minutes: number) => format.clock(new Date(2026, 0, 1, Math.floor(minutes / 60), minutes % 60).getTime());
   return (
     <Pad>
+      {/* A chat as it will look, with everything on this page in it: the theme, the chat theme, the bubbles, the text size. */}
+      <div className="mb-6">
+        <AppearancePreview />
+      </div>
       <Group title={t("settings.appearance.theme")} plain>
-        <Segmented
-          id="app-theme"
-          label={t("settings.appearance.theme")}
-          options={[
-            { value: "light", label: t("settings.appearance.themeLight") },
-            { value: "dark", label: t("settings.appearance.themeDark") },
-            { value: "auto", label: t("settings.appearance.themeAuto") },
-          ]}
+        <ThemeCards
           value={s.theme === "schedule" ? "auto" : s.theme}
           onChange={(v) => set({ theme: v })}
+          labels={{ light: t("settings.appearance.themeLight"), dark: t("settings.appearance.themeDark"), auto: t("settings.appearance.themeAuto") }}
         />
       </Group>
       {/* One card under the choice, always there, so choosing never splits, merges or drops a card: the chat theme and pure

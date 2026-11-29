@@ -1096,4 +1096,6 @@ export const th: Translation<typeof en> = {
   "install.stepsPhone": "แตะแชร์ แล้วแตะเพิ่มไปยังหน้าจอโฮม",
   "install.stepsMac": "ในแถบเมนู เลือกไฟล์ แล้วเลือกเพิ่มไปยัง Dock",
   "install.done": "ติดตั้ง Parley แล้ว",
+  "appearance.previewIn": "วันเสาร์ยังนัดกันอยู่ไหม",
+  "appearance.previewOut": "ใช่! เจอกันเก้าโมงนะ ☕",
 };

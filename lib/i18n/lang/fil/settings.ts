@@ -1096,4 +1096,6 @@ export const fil: Translation<typeof en> = {
   "install.stepsPhone": "I-tap ang Share, tapos Add to Home Screen.",
   "install.stepsMac": "Sa menu bar, piliin ang File, tapos Add to Dock.",
   "install.done": "Naka-install na ang Parley",
+  "appearance.previewIn": "Tuloy pa ba tayo sa Sabado?",
+  "appearance.previewOut": "Oo! Kita tayo ng alas-nuwebe ☕",
 };

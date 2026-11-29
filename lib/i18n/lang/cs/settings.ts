@@ -1138,4 +1138,6 @@ export const cs: Translation<typeof en> = {
   "install.stepsPhone": "Klepněte na Sdílet a pak na Přidat na plochu.",
   "install.stepsMac": "Na řádku nabídek zvolte Soubor a pak Přidat do Docku.",
   "install.done": "Parley je nainstalovaný",
+  "appearance.previewIn": "Platí to pořád na sobotu?",
+  "appearance.previewOut": "Jo! Uvidíme se v devět ☕",
 };

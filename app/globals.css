@@ -1359,6 +1359,38 @@ body {
 .inset-rows > *:has([data-row-icon]) + *:has([data-row-icon])::before {
   inset-inline-start: calc(1rem + 1.5rem + 0.875rem);
 }
+/* Appearance's three themes (appearance-parts.tsx): a small screen each, ringed by a hairline at rest and by the ink when
+   picked, with a gap of the page between, as the picked wallpaper on an iPhone is ringed. */
+.theme-card {
+  --card-ring: color-mix(in oklab, var(--foreground) 12%, transparent);
+  box-shadow:
+    0 0 0 1px var(--card-ring),
+    0 10px 24px -14px rgb(0 0 0 / 0.35);
+}
+.theme-card-on {
+  box-shadow:
+    0 0 0 2.5px var(--background),
+    0 0 0 4.5px var(--foreground),
+    0 14px 28px -14px rgb(0 0 0 / 0.4);
+}
+/* The chat preview at the top of Appearance takes the chat's soft depth. */
+.appearance-preview {
+  box-shadow: 0 18px 40px -24px var(--glass-shadow);
+}
+/* A row's icon on its own coloured tile (Settings): lit from the top, as a glass key is, with a fine edge that keeps it crisp
+   on the dark page as on the light one. */
+.row-tile {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 55%),
+    var(--tile);
+  box-shadow:
+    inset 0 0.5px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.12),
+    0 1px 2px rgb(0 0 0 / 0.12);
+}
+.inset-rows > *:has([data-row-tile]) + *:has([data-row-tile])::before {
+  inset-inline-start: calc(1rem + 30px + 0.875rem);
+}
 /* Rows led by a picture (people, groups) start their rule where their names start. */
 .inset-rows > *:has([data-row-avatar]) + *:has([data-row-avatar])::before {
   inset-inline-start: calc(1rem + 42px + 0.875rem);

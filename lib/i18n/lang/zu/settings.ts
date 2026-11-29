@@ -1096,4 +1096,6 @@ export const zu: Translation<typeof en> = {
   "install.stepsPhone": "Thepha okuthi Yabelana, bese okuthi Engeza Esikrinini Sasekhaya.",
   "install.stepsMac": "Kubha yemenyu, khetha Ifayela, bese okuthi Engeza ku-Dock.",
   "install.done": "I-Parley ifakiwe",
+  "appearance.previewIn": "Ingabe sisahlelile ngoMgqibelo?",
+  "appearance.previewOut": "Yebo! Sizobonana ngehora lesishiyagalolunye ☕",
 };

@@ -1096,4 +1096,6 @@ export const ky: Translation<typeof en> = {
   "install.stepsPhone": "«Бөлүшүү», андан соң «Башкы экранга кошуу» дегенди таптаңыз.",
   "install.stepsMac": "Меню тилкесинен «Файл», андан соң «Dock'ко кошуу» тандаңыз.",
   "install.done": "Parley орнотулду",
+  "appearance.previewIn": "Ишемби күнкү жолугушуу күчүндөбү?",
+  "appearance.previewOut": "Ооба! Саат тогузда көрүшөбүз ☕",
 };
