@@ -14,7 +14,7 @@ import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSo
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { markOpened, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
-import { finishUpdate, startUpdate } from "./updating";
+import { finishUpdate, startUpdate, updateMissedLately } from "./updating";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
 import { CREATE_CHANNEL_EVENT } from "./channel-context";
@@ -128,6 +128,9 @@ function isActive(pathname: string, href: string) {
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
+  // The page loaded for an update lets the update screen go once it is drawn, whichever screen it opened on (a call's
+  // screen and setup have no tab bar or Update runner of their own).
+  useEffect(() => finishUpdate(), []);
   // While a chat list's select bar is up on a phone, the tab bar steps aside for it (chat-select.tsx).
   const selectUp = useSelectBarUp();
   const pathname = usePathname();
@@ -600,11 +603,9 @@ function UpdateRunner() {
   const reopened = useReopened();
   const lockUp = useLockUp();
   const go = useEffectEvent((awayAt: number | null) => {
-    if (!ready || busy || sending || lockUp) return;
+    if (!ready || busy || sending || lockUp || updateMissedLately()) return;
     startUpdate({ title: t("chats.update.updating"), sub: t("chats.update.wait") }, awayAt);
   });
-  // The page loaded for an update lets the update screen go once it is drawn.
-  useEffect(() => finishUpdate(), []);
   // Unlocked: as good as just opened.
   const wasLocked = useRef(lockUp);
   useEffect(() => {

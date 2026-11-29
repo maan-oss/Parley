@@ -45,7 +45,10 @@ const WINDOWS = SPANS.map((_, i) => {
 // Shows the screen if the page before this one is updating into it (a minute at most, so an old note never shows it).
 // Hidden, its drawing is held still: the browser runs an SVG's own animation even when nothing of it is drawn, and this one,
 // looping in the page for its whole life, kept a phone's processor busy for nothing (updating.ts starts it when it shows).
-const SHOW = `(function(){try{var el=document.getElementById("parley-updating");if(!el)return;var n=JSON.parse(sessionStorage.getItem(${JSON.stringify(NOTE)})||"null");if(!n||Date.now()-n.at>60000){var sv=el.querySelector("svg");if(sv&&sv.pauseAnimations)sv.pauseAnimations();return}var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;el.setAttribute("data-state","still");el.hidden=false}catch(e){}})();`;
+// Shown, the drawing carries on from where the page before had it (it started when the note was written), so nothing is
+// undrawn and drawn again across the reload. And it never outstays the app: if nothing lets it go (updating.ts,
+// finishUpdate) within a few seconds of the app's code arriving, it goes by itself.
+const SHOW = `(function(){try{var el=document.getElementById("parley-updating");if(!el)return;var sv=el.querySelector("svg");var n=JSON.parse(sessionStorage.getItem(${JSON.stringify(NOTE)})||"null");if(!n||Date.now()-n.at>60000){if(sv&&sv.pauseAnimations)sv.pauseAnimations();return}var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;try{if(sv&&sv.setCurrentTime)sv.setCurrentTime(Math.max(0,(Date.now()-n.at)/1000))}catch(e){}el.setAttribute("data-state","still");el.hidden=false;var go=function(){if(el.hidden||el.getAttribute("data-state")!=="still")return;try{sessionStorage.removeItem(${JSON.stringify(NOTE)})}catch(e){}el.setAttribute("data-state","out");setTimeout(function(){el.hidden=true;el.removeAttribute("data-state");if(sv&&sv.pauseAnimations)sv.pauseAnimations()},460)};var later=function(){setTimeout(go,6000)};if(document.readyState==="complete")later();else addEventListener("load",later,{once:true});setTimeout(go,15000)}catch(e){}})();`;
 
 export function UpdatingCover() {
   return (

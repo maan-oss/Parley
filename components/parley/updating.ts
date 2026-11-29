@@ -8,7 +8,19 @@ import { applyUpdate } from "@/lib/sw-client";
 import { UPDATE_DRAWN, UPDATE_LOOP } from "./updating-cover";
 
 const NOTE = "parley.restart";
-export type RestartNote = { at: number; title: string; sub: string; awayAt: number | null };
+// `from`: the build the page before ran, so the page after can tell an update that didn't take (the same build again).
+export type RestartNote = { at: number; title: string; sub: string; awayAt: number | null; from?: string | null };
+// When an update last didn't take: Parley doesn't try again by itself for a while, so it never goes round and round.
+const MISSED = "parley.update-missed";
+const MISSED_PAUSE_MS = 3 * 60_000;
+const pageBuild = () => document.getElementById("parley-build")?.getAttribute("data-build") || null;
+export function updateMissedLately(): boolean {
+  try {
+    return Date.now() - Number(sessionStorage.getItem(MISSED) ?? 0) < MISSED_PAUSE_MS;
+  } catch {
+    return false;
+  }
+}
 
 let read = false;
 let note: RestartNote | null = null;
@@ -32,7 +44,7 @@ export function startUpdate(words: { title: string; sub: string }, awayAt: numbe
   if (going) return;
   going = true;
   try {
-    sessionStorage.setItem(NOTE, JSON.stringify({ at: Date.now(), ...words, awayAt } satisfies RestartNote));
+    sessionStorage.setItem(NOTE, JSON.stringify({ at: Date.now(), ...words, awayAt, from: pageBuild() } satisfies RestartNote));
   } catch {
     // Without the note the update still happens; the next page just opens as any page does.
   }
@@ -53,10 +65,12 @@ export function startUpdate(words: { title: string; sub: string }, awayAt: numbe
     el.setAttribute("data-state", awayAt === null ? "in" : "still");
     el.hidden = false;
   }
-  // A beat for the screen to come up over the app before the page goes.
-  window.setTimeout(applyUpdate, awayAt === null ? 360 : 0);
-  // A worker that never takes over (it shouldn't happen) still gets the new build on a plain reload.
-  window.setTimeout(() => window.location.reload(), 8000);
+  // The screen comes up over the app and settles before the page goes (its rise is over by then, so the page after, which
+  // shows it at rest, takes over with nothing moving).
+  window.setTimeout(applyUpdate, awayAt === null ? 480 : 0);
+  // A worker that never takes over (it shouldn't happen) still gets the new build on a plain reload, soon: the screen can't
+  // be used while it is up.
+  window.setTimeout(() => window.location.reload(), 4500);
 }
 
 // The app is drawn under the screen: it goes, the app showing through as it fades, but only once the mark has been drawn in
@@ -64,10 +78,16 @@ export function startUpdate(words: { title: string; sub: string }, awayAt: numbe
 // Caught while it is still being laid, it waits for the last piece; caught resting, a beat; caught fading, it waits for the
 // next drawing to finish. The drawing is held still as the screen fades, so it never starts over on the way out.
 const UPDATE_REST = 0.8;
+let finished = false;
 export function finishUpdate(): void {
+  if (finished) return;
+  finished = true;
   const el = cover();
+  const n = restartNote();
   try {
     sessionStorage.removeItem(NOTE);
+    // Loaded again on the same build: the update didn't take. The app goes on as it is, and Parley waits before trying again.
+    if (n?.from && n.from === pageBuild()) sessionStorage.setItem(MISSED, String(Date.now()));
   } catch {
     // Nothing to clear.
   }
