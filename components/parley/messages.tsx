@@ -881,7 +881,7 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
         // flow-root: the bubble holds its floated time, so a time that drops to its own line stays inside the bubble.
         "relative flow-root min-w-0 rounded-(--bubble-radius) [backdrop-filter:var(--bubble-backdrop)]",
         mine
-          ? "bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]"
+          ? "bg-(--bubble-out) [background-image:var(--bubble-out-sheen,none)] text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)]"
           : "bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)]",
         // One shape for every bubble: round all the way round. Only the first of a run, which carries the tail, has its
         // top corner on the sender's side square (--bubble-corner), so the tail runs straight out of it. Logical, so it

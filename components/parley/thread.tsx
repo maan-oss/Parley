@@ -1150,7 +1150,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       <div
         ref={stageRef}
         data-chat-bubble={bubbleShape(bubbleChoice)}
-        className="relative flex min-h-0 flex-1 flex-col"
+        className="chat-paper relative flex min-h-0 flex-1 flex-col"
         style={{
           // "Match theme": the outgoing bubbles take the theme's tint. A picked colour sets them instead.
           ...(bubbleChoice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(bubbleChoice)),
@@ -1424,6 +1424,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 );
               })()}
             </div>
+            {/* A new chat with someone, nothing said yet: who they are, and a wave to start with. */}
+            {chat.kind === "direct" && partner && !selfChat && search === null && !blocked && canReply && !request && visible.length === 0 && !partnerBusiness && (
+              <FirstHello user={partner} onWave={() => send(chat.id, { kind: "text", body: "👋" })} />
+            )}
             {/* The history with this person brought in from another app, once it has been linked to them (imports.tsx). */}
             {chat.kind === "direct" && partner && !selfChat && search === null && <ImportedEarlier userId={partner.id} />}
             {/* A business's greeting, at the top of a chat it hasn't written in yet. The customer's own app draws it from the
@@ -2676,5 +2680,31 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
         )}
       </div>
     </Sheet>
+  );
+}
+
+// The first thing in a chat with someone new: their picture, name and username on a card, and one press to say hello with a
+// wave. The hand waves as the card arrives, as Connect's does as its tab opens. It goes once anything is said.
+function FirstHello({ user, onWave }: { user: User; onWave: () => void }) {
+  const { t } = useI18n();
+  const reduce = usePrefersReducedMotion();
+  return (
+    <motion.div
+      data-first-hello
+      initial={reduce ? false : { opacity: 0, transform: "translateY(12px) scale(0.98)" }}
+      animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
+      transition={settleSpring}
+      className="first-hello mx-auto my-6 flex w-full max-w-[300px] flex-col items-center rounded-[30px] px-6 pt-7 pb-6 text-center"
+    >
+      <Avatar name={user.name} hue={user.hue} photo={user.photo} size={84} />
+      <p dir="auto" className="mt-3.5 max-w-full truncate text-[19px] leading-tight font-semibold tracking-[-0.01em]">{user.name}</p>
+      <p className="mt-1 text-[13.5px] text-muted-foreground">
+        <bdi dir="ltr">@{user.handle}</bdi>
+      </p>
+      <button type="button" onClick={onWave} className="metal metal-hover mt-5 inline-flex h-11 items-center gap-2 rounded-full ps-4 pe-5 text-[15px] font-semibold transition-transform duration-150 active:scale-[0.96]">
+        <span aria-hidden className="hello-hand emoji-text text-[19px] leading-none">👋</span>
+        {t("meet.card.sayHi")}
+      </button>
+    </motion.div>
   );
 }
