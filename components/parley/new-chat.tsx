@@ -434,6 +434,7 @@ function NewChat() {
   const fold = useSearchFold();
   const looking = typing || fold.on;
   const list = useRef<HTMLDivElement>(null);
+  const head = useRef<HTMLElement>(null);
   // Lifting the search: the ways to start something (and the people talked to most) lift out of the list where they are,
   // fading, and the contacts come up into their room on the field's own curve and length, so the field, Cancel and the
   // list all arrive together. Put down, the same in reverse: the contacts slide down to make room as the field comes down,
@@ -522,15 +523,28 @@ function NewChat() {
 
   return (
     <>
-      {/* On a phone: the title in the middle on its pill, the close on its own round glass at the end. Scrolled down, the title
-          tucks away and the field rises into its place, drawing in at its end for the close, which stays where it is; back at
-          the top, they come back. Lifting the search, the title and the close go together with everything else, on one curve. */}
+      {/* On a phone: at the top, "New chat" big and plain at the start, the close on its own round glass at the end. As the
+          list scrolls, the big name goes up with it and fades; once it has gone, the name comes in small at the top in the
+          middle on its pill, rising and growing into place; back at the top, the big name returns and the pill goes. Lifting
+          the search, the title and the close go together with everything else, on one curve. */}
       <FoldTitle fold={fold}>
         {split ? (
           header(t("chats.newChat"), t("common.back"), close)
         ) : (
-          <header className={cn("relative flex shrink-0 items-center justify-center px-14 transition-[height] duration-[340ms] ease-[cubic-bezier(0.32,0.72,0,1)]", tucked ? "h-2" : "h-[52px]")}>
-            <h1 className={cn(SHEET_TITLE_PILL, "transition-[opacity,scale,translate] duration-[340ms] ease-[cubic-bezier(0.32,0.72,0,1)]", tucked && "-translate-y-3 scale-90 opacity-0")}>{t("chats.newChat")}</h1>
+          <header ref={head} className="relative flex h-[52px] shrink-0 items-center ps-5 pe-16">
+            <h1 className="min-w-0 truncate text-[26px] leading-8 font-bold tracking-[-0.02em] will-change-transform" style={{ transform: "translateY(calc(var(--lift, 0) * -1px))", opacity: "calc(1 - var(--lift, 0) / 34)" }}>
+              {t("chats.newChat")}
+            </h1>
+            <span
+              aria-hidden
+              className={cn(
+                SHEET_TITLE_PILL,
+                "pointer-events-none absolute start-1/2 top-2 -translate-x-1/2 transition-[opacity,scale,translate] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] rtl:translate-x-1/2",
+                tucked ? "opacity-100" : "translate-y-2.5 scale-[0.86] opacity-0",
+              )}
+            >
+              {t("chats.newChat")}
+            </span>
           </header>
         )}
       </FoldTitle>
@@ -539,10 +553,10 @@ function NewChat() {
           round
           label={t("common.close")}
           onClick={close}
-          className={cn("absolute end-3 top-2 z-[3] transition-[opacity,translate] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]", looking ? "pointer-events-none opacity-0" : "opacity-100", tucked && "translate-y-1")}
+          className={cn("absolute end-3 top-2 z-[3] transition-opacity duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]", looking ? "pointer-events-none opacity-0" : "opacity-100")}
         />
       )}
-      <SearchBar fold={fold} liftPad="pt-1" reserve={tucked ? 48 : 0} className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
+      <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
       {/* The list runs up under the search field (its room is the list's own padding), so what scrolls up passes beneath the
           field and fades at the top, with no band behind the field: only the field and the close have backgrounds. */}
       <div data-search-moves className="relative isolate -mt-14 flex min-h-0 flex-1 flex-col">
@@ -550,7 +564,9 @@ function NewChat() {
           ref={list}
           onScroll={(e) => {
             const top = e.currentTarget.scrollTop;
-            setTucked((was) => (was ? top > 2 : top > 16));
+            // The big name moves up with the list, one for one, for as far as it takes to leave.
+            head.current?.style.setProperty("--lift", String(Math.min(Math.max(top, 0), 40)));
+            setTucked((was) => (was ? top > 18 : top > 30));
           }}
           className="edge-top relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto overscroll-contain [overflow-anchor:none] pt-14 pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10"
         >

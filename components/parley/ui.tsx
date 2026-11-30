@@ -1891,12 +1891,34 @@ function SheetPanel({
   // A titled sheet's title and close float over its content (below); the content starts under them and scrolls up beneath.
   const over = !!title && !bare;
   // Words under the title scroll with the content: over it, with nothing behind them, they couldn't be read.
-  const lede =
-    over && description ? (
-      <p id={`${titleId}-d`} className="mx-auto max-w-[34ch] px-8 pb-3 text-center text-[14px] leading-snug text-muted-foreground">
-        {description}
-      </p>
-    ) : null;
+  const lede = over ? (
+    <>
+      <h2 id={titleId} className="ps-5 pe-16 pt-3.5 pb-3 text-[26px] leading-8 font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">
+        {title}
+      </h2>
+      {description && (
+        <p id={`${titleId}-d`} className="max-w-[40ch] ps-5 pe-8 pb-3 text-[14px] leading-snug text-muted-foreground">
+          {description}
+        </p>
+      )}
+    </>
+  ) : null;
+  // Whether the big name has scrolled away, set straight on the panel as the body scrolls (no drawing again for it).
+  useEffect(() => {
+    const el = body.current;
+    const p = panel.current;
+    if (!over || !el || !p) return;
+    let was = false;
+    const look = () => {
+      const now = el.scrollTop > 30;
+      if (now === was) return;
+      was = now;
+      p.toggleAttribute("data-collapsed", now);
+    };
+    look();
+    el.addEventListener("scroll", look, { passive: true });
+    return () => el.removeEventListener("scroll", look);
+  }, [over]);
 
   return (
     <div className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
@@ -1942,14 +1964,16 @@ function SheetPanel({
             still comes down with a finger. A sheet without a title row keeps a little room at the top and draws its own
             header, if it has one (the new chat sheet's has its X; a person's card goes with a pull or a tap outside). */}
         {over ? (
-          // The title on its pill and the close on its round glass float over the top of the sheet, with no band behind
-          // them: what is in the sheet scrolls up under them (softly fading at the very top), as an iPhone's sheets do, and
-          // nothing but the two has a background. The pill is where a finger takes the sheet down.
+          // At the top of the sheet its name is big and plain, at the start, beside the close (the first thing in its content,
+          // below). Scrolled until that name has gone up under the top, the name comes in small at the top in the middle on
+          // its own pill, rising and growing into place; back at the top, the pill goes and the big name is there again. The
+          // pill and the close float over the content with no band behind them, and the pill is where a finger takes the
+          // sheet down.
           <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-3 pb-2.5">
             <div className="relative flex min-h-9 items-center justify-center px-12">
-              <h2 id={titleId} onPointerDown={grab} className={cn(SHEET_TITLE_PILL, "pointer-events-auto", !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
+              <span aria-hidden data-sheet-pill onPointerDown={grab} className={cn(SHEET_TITLE_PILL, !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
                 {title}
-              </h2>
+              </span>
               <CloseX round label={t("common.close")} onClick={onClose} className="pointer-events-auto absolute end-0 top-0" />
             </div>
           </div>
@@ -1967,13 +1991,13 @@ function SheetPanel({
               className="scroll-edge sheet-scroll min-h-0 shrink overflow-y-auto overscroll-contain [overflow-anchor:none] md:[scrollbar-gutter:stable_both-edges]"
               style={sized ? { height: bodyH } : undefined}
             >
-              <div ref={inner} data-sheet-body className={bodyClassName} style={over ? { paddingTop: SHEET_HEAD } : undefined}>
+              <div ref={inner} data-sheet-body className={bodyClassName}>
                 {lede}
                 {children}
               </div>
             </motion.div>
           ) : (
-            <div ref={body} data-sheet-body className={cn("scroll-edge sheet-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)} style={over ? { paddingTop: SHEET_HEAD } : undefined}>
+            <div ref={body} data-sheet-body className={cn("scroll-edge sheet-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)}>
               {lede}
               {children}
             </div>

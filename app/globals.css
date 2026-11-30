@@ -1745,6 +1745,18 @@ body {
   [data-float] > .sub-header .float-title {
     border-radius: 9999px;
   }
+  /* A page with its name big at its top (ScrollPage): the small title in the header waits out of sight, just below and a
+     touch smaller, until the big name has gone up under the header; then it rises and grows into place as its glass comes. */
+  [data-float][data-big] > .sub-header h1 {
+    transition:
+      opacity 260ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  [data-float][data-big]:not([data-scrolled]) > .sub-header h1 {
+    opacity: 0;
+    transform: translateY(14px) scale(0.86);
+    pointer-events: none;
+  }
   [data-float][data-scrolled] > .sub-header > button,
   [data-float][data-scrolled] > .sub-header .float-title {
     background-color: var(--glass-strong);
@@ -3332,4 +3344,26 @@ html[data-reduce-motion="true"] :is(.list-drop, .rows-drop > *) { animation: non
   background-color: var(--glass-strong);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   backdrop-filter: blur(20px) saturate(1.5);
+}
+
+/* A titled sheet's name in small, on its pill at the top in the middle (ui.tsx, SheetPanel): out of sight while the big name
+   is at the top of the sheet; once that has scrolled away, it rises and grows into place. */
+[data-sheet-pill] {
+  display: block;
+  opacity: 0;
+  transform: translateY(10px) scale(0.86);
+  pointer-events: none;
+  transition:
+    opacity 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+[role="dialog"][data-collapsed] > div > div > [data-sheet-pill] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-sheet-pill] {
+    transform: none;
+  }
 }
