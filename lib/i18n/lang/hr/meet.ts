@@ -118,7 +118,7 @@ export const hr: Translation<typeof en> = {
   "transparency.why": "Zašto je osoba predložena",
   "transparency.whyText": "Koristi se samo ono što je na ovoj stranici: u blizini, zajednički jezici, zajednički interesi i zajednički prijatelji. Svaki prijedlog kaže po čemu se podudara.",
   "transparency.export": "Preuzmi moje podatke za upoznavanje ljudi",
-  "section.title": "Upoznavanje ljudi",
+  "section.title": "Poveži se",
   "section.languages": "Jezici",
   "section.interests": "Interesi",
   "section.area": "Vaše područje",

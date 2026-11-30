@@ -43,7 +43,7 @@ export function PhoneContactsSheet({
                   onClick={() => toggle(c.id)}
                   className="flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-start transition-colors duration-base hover:bg-foreground/[0.03]"
                 >
-                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-colors duration-base", on ? "metal" : "ring-2 ring-foreground/25 ring-inset")}>
+                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-[background-color] duration-base", on ? "metal" : "ring-2 ring-foreground/25 ring-inset")}>
                     <Tick on={on} size={13} strokeWidth={2.6} />
                   </span>
                   <span className="min-w-0 flex-1">

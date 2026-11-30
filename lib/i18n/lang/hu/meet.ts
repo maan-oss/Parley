@@ -117,7 +117,7 @@ export const hu: Translation<typeof en> = {
   "transparency.why": "Miért javasolnak valakit",
   "transparency.whyText": "Csak az van felhasználva, ami ezen az oldalon látható: a közelség, a közös nyelvek, a közös érdeklődési körök és a közös ismerősök. Minden javaslat megmondja, melyik alapján illeszkedik.",
   "transparency.export": "Meet-adataim letöltése",
-  "section.title": "Emberek keresése",
+  "section.title": "Kapcsolódás",
   "section.languages": "Nyelvek",
   "section.interests": "Érdeklődési körök",
   "section.area": "Az Ön környéke",

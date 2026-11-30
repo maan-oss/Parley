@@ -65,7 +65,8 @@ export function useSearchFold(): SearchFold {
     const head = title.current?.firstElementChild as HTMLElement | null;
     if (head) {
       head.animate(on ? [{ transform: "translateY(0px)" }, { transform: `translateY(${-shift}px)` }] : [{ transform: `translateY(${shift}px)` }, { transform: "translateY(0px)" }], { duration: LONG, easing: CURVE });
-      head.animate(on ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1 }], { duration: on ? 200 : LONG, easing: on ? "cubic-bezier(0.4, 0, 1, 1)" : "ease-out" });
+      // Faded over the same time and curve as everything else that moves (the field, Cancel, the list), so nothing arrives early.
+      head.animate(on ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1 }], { duration: LONG, easing: CURVE });
     }
   }, [on]);
   return { on, enter, leave, bar, title };
@@ -95,6 +96,8 @@ type BarProps = {
   autoFocus?: boolean;
   // The room above the lifted field: the status bar's on a screen, a little in a sheet.
   liftPad?: string;
+  // Room kept at the field's end while it isn't lifted (a sheet's close beside it, once its title has tucked away).
+  reserve?: number;
 };
 export function SearchBar({ fold, ...rest }: BarProps & { fold: SearchFold }) {
   return <SearchBarView {...rest} on={fold.on} onLift={fold.enter} onDrop={fold.leave} rowRef={fold.bar} />;
@@ -113,6 +116,7 @@ function SearchBarView({
   className,
   autoFocus,
   liftPad = "pt-[calc(env(safe-area-inset-top)+8px)]",
+  reserve = 0,
 }: BarProps & { on: boolean; onLift: () => void; onDrop: () => void; rowRef: RefObject<HTMLDivElement | null> }) {
   const { t } = useI18n();
   const own = useRef<HTMLInputElement>(null);
@@ -144,7 +148,7 @@ function SearchBarView({
         <label
           data-search-field
           className="search-field flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full px-4 transition-[margin] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]"
-          style={{ marginInlineEnd: on ? room : 0 }}
+          style={{ marginInlineEnd: on ? room : reserve }}
         >
           <Search size={17} className="shrink-0 text-muted-foreground" />
           <input
@@ -198,10 +202,13 @@ function SearchBarView({
           aria-hidden={!on || undefined}
           onPointerDown={(e) => e.preventDefault()}
           onClick={stop}
+          // It slides in on the field's own curve as the field draws in to make room, and its words come up only as that room
+          // opens (a beat later, never over the field's end); going, they fade at once, before the field grows back over them.
           className={cn(
             "absolute end-0 h-11 px-0.5 text-[16px] font-medium whitespace-nowrap text-foreground transition-[opacity,translate] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] split:hidden",
             on ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-4 opacity-0 rtl:-translate-x-4",
           )}
+          style={{ transitionDuration: on ? "300ms, 380ms" : "140ms, 380ms", transitionDelay: on ? "110ms, 0ms" : "0ms, 0ms" }}
         >
           {t("common.cancel")}
         </button>

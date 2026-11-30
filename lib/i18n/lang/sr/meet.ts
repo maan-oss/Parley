@@ -118,7 +118,7 @@ export const sr: Translation<typeof en> = {
   "transparency.why": "Zašto je neko predložen",
   "transparency.whyText": "Koristi se samo ono što je na ovoj stranici: blizina, zajednički jezici, zajednička interesovanja i zajednički prijatelji. Svaki predlog kaže po čemu se podudara.",
   "transparency.export": "Preuzmite moje Meet podatke",
-  "section.title": "Upoznajte ljude",
+  "section.title": "Poveži se",
   "section.languages": "Jezici",
   "section.interests": "Interesovanja",
   "section.area": "Vaše područje",

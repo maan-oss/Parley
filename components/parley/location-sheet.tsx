@@ -601,7 +601,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                     role="radio"
                     aria-checked={length === d.ms}
                     onClick={() => setLength(d.ms)}
-                    className={cn("h-10 rounded-full text-[13.5px] font-medium transition-colors", length === d.ms ? "metal" : "bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1]")}
+                    className={cn("h-10 rounded-full text-[13.5px] font-medium transition-[background-color]", length === d.ms ? "metal" : "bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1]")}
                   >
                     {liveLength(d.ms, locale)}
                   </button>
@@ -611,7 +611,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                   role="radio"
                   aria-checked={length === "arrive"}
                   onClick={() => setLength("arrive")}
-                  className={cn("col-span-3 inline-flex h-10 items-center justify-center gap-2 rounded-full text-[13.5px] font-medium transition-colors", length === "arrive" ? "metal" : "bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1]")}
+                  className={cn("col-span-3 inline-flex h-10 items-center justify-center gap-2 rounded-full text-[13.5px] font-medium transition-[background-color]", length === "arrive" ? "metal" : "bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1]")}
                 >
                   <Flag size={14} strokeWidth={2} aria-hidden />
                   {t("thread.location.untilArrive")}

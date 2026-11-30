@@ -117,7 +117,7 @@ export const el: Translation<typeof en> = {
   "transparency.why": "Γιατί προτείνεται κάποιος",
   "transparency.whyText": "Χρησιμοποιείται μόνο ό,τι υπάρχει σε αυτή τη σελίδα: η απόσταση, οι κοινές γλώσσες, τα κοινά ενδιαφέροντα και οι κοινοί φίλοι. Κάθε πρόταση λέει με ποιο από αυτά ταιριάζει.",
   "transparency.export": "Λήψη των δεδομένων μου στο Meet",
-  "section.title": "Γνωρίστε ανθρώπους",
+  "section.title": "Σύνδεση",
   "section.languages": "Γλώσσες",
   "section.interests": "Ενδιαφέροντα",
   "section.area": "Η περιοχή σας",

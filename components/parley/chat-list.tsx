@@ -1747,7 +1747,7 @@ function ChatRowView({
                 transition={spring}
                 className="flex shrink-0 justify-center"
               >
-                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", select.picked ? "metal border-transparent text-(--metal-text)" : "border-foreground/30")}>
+                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-150", select.picked ? "metal border-transparent text-(--metal-text)" : "border-foreground/30")}>
                   <Tick on={select.picked} size={13} strokeWidth={2.6} />
                 </span>
               </motion.span>

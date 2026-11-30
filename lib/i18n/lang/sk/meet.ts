@@ -118,7 +118,7 @@ export const sk: Translation<typeof en> = {
   "transparency.why": "Prečo je niekto navrhnutý",
   "transparency.whyText": "Používa sa iba to, čo je na tejto stránke: blízkosť, spoločné jazyky, spoločné záujmy a spoloční priatelia. Každý návrh uvádza, podľa čoho sa zhoduje.",
   "transparency.export": "Stiahnuť moje údaje o spoznávaní ľudí",
-  "section.title": "Spoznávanie ľudí",
+  "section.title": "Prepojiť",
   "section.languages": "Jazyky",
   "section.interests": "Záujmy",
   "section.area": "Vaša oblasť",

@@ -117,7 +117,7 @@ export const ka: Translation<typeof en> = {
   "transparency.why": "რატომ არის ადამიანი შემოთავაზებული",
   "transparency.whyText": "გამოიყენება მხოლოდ ამ გვერდზე არსებული მონაცემები: სიახლოვე, საერთო ენები, საერთო ინტერესები და საერთო მეგობრები. ყველა შემოთავაზება გეუბნებათ, რით ემთხვევა.",
   "transparency.export": "ჩემი Meet-მონაცემების ჩამოტვირთვა",
-  "section.title": "ადამიანების გაცნობა",
+  "section.title": "დაკავშირება",
   "section.languages": "ენები",
   "section.interests": "ინტერესები",
   "section.area": "თქვენი ტერიტორია",

@@ -117,7 +117,7 @@ export const zu: Translation<typeof en> = {
   "transparency.why": "Kungani umuntu ephakanyiswa",
   "transparency.whyText": "Kusetshenziswa okusekhasini lalo kuphela: okuseduze, izilimi ezabelanwayo, izintandokazi ezabelanwayo nabangane abafanayo. Isiphakamiso ngasinye sikhombisa ukuthi sihambisana nalokhu okungaphezulu.",
   "transparency.export": "Landa idatha yami ye-Meet",
-  "section.title": "Hlangana nabantu",
+  "section.title": "Xhuma",
   "section.languages": "Izilimi",
   "section.interests": "Izintandokazi",
   "section.area": "Indawo yakho",

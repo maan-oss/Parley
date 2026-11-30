@@ -127,7 +127,7 @@ export function VideoSend({
               title={gif ? t("media.videoSend.gifOn") : t("media.videoSend.gif")}
               onClick={toggleGif}
               data-video-gif
-              className={cn("hit-area relative flex h-8 items-center rounded-full px-3 text-[12px] font-bold tracking-[0.06em] transition-[background-color,color,transform] active:scale-[0.96] focus-light", gif ? "metal-bright" : "glass-dark text-white/85")}
+              className={cn("hit-area relative flex h-8 items-center rounded-full px-3 text-[12px] font-bold tracking-[0.06em] transition-[background-color,transform] active:scale-[0.96] focus-light", gif ? "metal-bright" : "glass-dark text-white/85")}
             >
               {t("thread.preview.gif")}
             </button>
@@ -178,7 +178,7 @@ export function VideoSend({
                 aria-pressed={viewOnce}
                 title={viewOnce ? t("media.editor.viewOnceOn") : t("media.viewOnce.title")}
                 onClick={toggleOnce}
-                className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-colors", viewOnce ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
+                className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-[background-color]", viewOnce ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
               >
                 <ViewOnceIcon size={20} strokeWidth={viewOnce ? 2.1 : 1.8} />
               </button>

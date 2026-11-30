@@ -117,7 +117,7 @@ export const ur: Translation<typeof en> = {
   "transparency.why": "کسی کو کیوں تجویز کیا گیا",
   "transparency.whyText": "صرف وہی استعمال ہوتا ہے جو اس صفحے پر ہے: قریب کے لوگ، مشترک زبانیں، مشترک دلچسپیاں اور مشترک دوست۔ ہر تجویز بتاتی ہے کہ وہ ان میں سے کس بنیاد پر ملی۔",
   "transparency.export": "میرا Meet ڈیٹا ڈاؤن لوڈ کریں",
-  "section.title": "لوگوں سے ملیں",
+  "section.title": "جڑیں",
   "section.languages": "زبانیں",
   "section.interests": "دلچسپیاں",
   "section.area": "آپ کا علاقہ",

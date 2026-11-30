@@ -117,7 +117,7 @@ export const id: Translation<typeof en> = {
   "transparency.why": "Mengapa seseorang disarankan",
   "transparency.whyText": "Hanya yang ada di halaman ini yang dipakai: dekat, bahasa yang sama, minat yang sama, dan teman bersama. Setiap saran menyebutkan dari mana kecocokannya.",
   "transparency.export": "Unduh data Temui orang saya",
-  "section.title": "Temui orang",
+  "section.title": "Terhubung",
   "section.languages": "Bahasa",
   "section.interests": "Minat",
   "section.area": "Wilayah Anda",

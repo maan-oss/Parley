@@ -117,7 +117,7 @@ export const ptPT: Translation<typeof en> = {
   "transparency.why": "Porque é sugerida uma pessoa",
   "transparency.whyText": "Só é usado o que está nesta página: proximidade, idiomas em comum, interesses em comum e amigos em comum. Cada sugestão indica em qual destes critérios se baseou.",
   "transparency.export": "Transferir os meus dados de Conhecer pessoas",
-  "section.title": "Conhecer pessoas",
+  "section.title": "Ligar",
   "section.languages": "Idiomas",
   "section.interests": "Interesses",
   "section.area": "A sua zona",

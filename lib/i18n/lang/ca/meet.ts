@@ -117,7 +117,7 @@ export const ca: Translation<typeof en> = {
   "transparency.why": "Per què es suggereix una persona",
   "transparency.whyText": "Només s’utilitza el que hi ha en aquesta pàgina: la proximitat, els idiomes en comú, els interessos en comú i els amics en comú. Cada suggeriment indica en quin d’aquests punts coincideix.",
   "transparency.export": "Descarregar les meves dades de Conèixer persones",
-  "section.title": "Conèixer persones",
+  "section.title": "Connecta",
   "section.languages": "Idiomes",
   "section.interests": "Interessos",
   "section.area": "La seva zona",

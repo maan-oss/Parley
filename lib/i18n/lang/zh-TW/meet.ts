@@ -117,7 +117,7 @@ export const zhTW: Translation<typeof en> = {
   "transparency.why": "為什麼會推薦某人",
   "transparency.whyText": "只使用本頁的內容：附近、共同語言、共同興趣，以及共同朋友。每則推薦都會標示它符合的依據。",
   "transparency.export": "下載我的「認識新朋友」資料",
-  "section.title": "認識新朋友",
+  "section.title": "連結",
   "section.languages": "語言",
   "section.interests": "興趣",
   "section.area": "你的地區",

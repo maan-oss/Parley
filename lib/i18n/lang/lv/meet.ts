@@ -118,7 +118,7 @@ export const lv: Translation<typeof en> = {
   "transparency.why": "Kāpēc cilvēks tiek ieteikts",
   "transparency.whyText": "Tiek izmantots tikai tas, kas ir šajā lapā: tuvums, kopīgas valodas, kopīgas intereses un kopīgi draugi. Katrā ieteikumā ir norādīts, pēc kā tas atbilst.",
   "transparency.export": "Lejupielādēt manus datus no sadaļas „Satikt cilvēkus“",
-  "section.title": "Satikt cilvēkus",
+  "section.title": "Savienoties",
   "section.languages": "Valodas",
   "section.interests": "Intereses",
   "section.area": "Jūsu apvidus",

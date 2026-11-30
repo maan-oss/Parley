@@ -95,7 +95,7 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
     { value: "weekly", label: t("thread.event.repeat.weekly") },
     { value: "monthly", label: t("thread.event.repeat.monthly") },
   ];
-  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
+  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-3 px-5 pb-4 md:px-6">

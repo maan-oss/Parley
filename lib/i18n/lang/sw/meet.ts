@@ -117,7 +117,7 @@ export const sw: Translation<typeof en> = {
   "transparency.why": "Kwa nini mtu anapendekezwa",
   "transparency.whyText": "Ni yale tu yaliyo kwenye ukurasa huu yanayotumika: ukaribu, lugha zinazofanana, mambo yanayofanana na marafiki wa pamoja. Kila pendekezo linaonyesha lililoendana nalo.",
   "transparency.export": "Pakua data yangu ya Meet",
-  "section.title": "Kutana na watu",
+  "section.title": "Unganisha",
   "section.languages": "Lugha",
   "section.interests": "Mambo unayopenda",
   "section.area": "Eneo lako",

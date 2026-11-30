@@ -147,7 +147,7 @@ export function PickerSheet({ open, onClose, title, children, footer, layer }: {
   return (
     <Sheet open={open} onClose={onClose} title={title} bodyClassName="flex flex-col" layer={layer}>
       <div className="flex-1 px-5 pb-5">{children}</div>
-      {footer && <div className="border-t border-foreground/[0.08] px-5 py-3">{footer}</div>}
+      {footer && <div className="px-5 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
     </Sheet>
   );
 }
@@ -205,6 +205,12 @@ export function ContactSheet({
   const { state } = useApp();
   const { t } = useI18n();
   const [q, setQ] = useState("");
+  // Each opening starts with an empty search: a name typed last time isn't kept.
+  const [seen, setSeen] = useState(open);
+  if (open !== seen) {
+    setSeen(open);
+    if (open) setQ("");
+  }
   const { results, searching } = useDirectory(q);
   const needle = q.trim().toLowerCase();
   const contacts = Object.values(state.users).filter((u) => !u.isMe && !exclude.includes(u.id) && (!needle || u.name.toLowerCase().includes(needle) || u.handle.includes(needle)));
@@ -250,7 +256,7 @@ export function SearchField({ value, onChange, placeholder }: { value: string; o
   return (
     <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
       <Search size={17} className="text-muted-foreground" />
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" aria-label={placeholder} />
+      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} autoComplete="off" enterKeyHint="search" className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" aria-label={placeholder} />
     </label>
   );
 }
@@ -642,7 +648,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                       </span>
                     )}
                   </span>
-                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
+                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-[background-color] duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
                     <Tick on={on} size={13} strokeWidth={3} />
                   </span>
                 </button>
@@ -1348,7 +1354,7 @@ function ThemeTile({
               initial={{ transform: "scale(0.4)", opacity: 0 }}
               animate={{ transform: "scale(1)", opacity: 1 }}
               transition={popSpring}
-              className={cn("absolute end-2 top-2 grid size-5 place-items-center rounded-full border-2 transition-colors duration-base", picked ? "metal border-transparent text-(--metal-text)" : "border-white bg-black/25")}
+              className={cn("absolute end-2 top-2 grid size-5 place-items-center rounded-full border-2 transition-[background-color] duration-base", picked ? "metal border-transparent text-(--metal-text)" : "border-white bg-black/25")}
             >
               {picked && <Check size={12} strokeWidth={2.8} />}
             </motion.span>

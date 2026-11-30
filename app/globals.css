@@ -112,10 +112,13 @@
   /* Down through the phone's own bar at the foot of the screen, in the sheet's colour, so the sheet meets the edge of the
      screen with no band beneath its buttons. */
   padding: 0.875rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
-  /* Twice over, so what scrolls under the buttons doesn't show through them. */
-  background:
-    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem),
-    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
+  /* Only the buttons: no band of the sheet's colour behind them. Each has its own background, and what scrolls passes under
+     them, as under an iPhone's floating buttons. */
+  pointer-events: none;
+  & > *,
+  & :is(button, a) {
+    pointer-events: auto;
+  }
   @media (width >= 48rem) {
     margin-inline: -1.5rem;
     padding-inline: 1.5rem;
@@ -128,9 +131,11 @@
   z-index: 2;
   margin-top: auto;
   padding: 0.875rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
-  background:
-    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem),
-    linear-gradient(to bottom, transparent, var(--glass-strong) 0.875rem);
+  pointer-events: none;
+  & > *,
+  & :is(button, a, input, textarea) {
+    pointer-events: auto;
+  }
   @media (width >= 48rem) {
     padding-inline: 1.5rem;
   }
@@ -3286,3 +3291,55 @@ html[data-boot-again] [data-boot] > * {
 .rows-drop > :nth-child(n + 13) { animation-delay: 264ms; }
 @media (prefers-reduced-motion: reduce) { .list-drop, .rows-drop > * { animation: none; } }
 html[data-reduce-motion="true"] :is(.list-drop, .rows-drop > *) { animation: none; }
+
+/* No scroll bars anywhere: every list, page and sheet still scrolls (a finger, a wheel, a trackpad, the keys), without a line
+   coming and going down its side as it moves or changes size. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+/* Something folding open or shut (FOLD, Folding) is clipped only while it moves, and even then lets what it holds cast its
+   shadow a little past its edge (where that is supported); come to rest (its height back to auto), nothing in it is
+   clipped, so a card's glow under it is never cut off. */
+.reveal-clip:not([style*="height: auto"]) {
+  overflow: clip;
+}
+.fold-clip:not([style*="height: auto"]) {
+  overflow: clip;
+  overflow-clip-margin: 20px;
+}
+/* A list whose title tucks away as it scrolls has no line drawn across its top. */
+.no-edge-line::before {
+  display: none !important;
+}
+
+/* Where the next digit of a PIN goes: a caret blinking as a text field's does. */
+.pin-caret {
+  animation: pin-caret 1.1s steps(1, end) infinite;
+}
+@keyframes pin-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-caret {
+    animation: none;
+  }
+}
+
+/* Words at a sheet's foot (what its button will do, why it can't yet) sit on a small pill of their own, as the buttons have
+   theirs, so they read over whatever has scrolled under them now that the foot has no band behind it. */
+:is(.sheet-foot, .sheet-bar) > p {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background-color: var(--glass-strong);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+}

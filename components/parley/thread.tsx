@@ -2452,7 +2452,7 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
                 className="focus-inset flex h-[52px] items-center gap-3 border-b border-foreground/[0.07] px-4 text-start text-[15px] transition-colors last:border-b-0 hover:bg-foreground/[0.04] disabled:opacity-45"
               >
                 <span className="min-w-0 flex-1">{t(`thread.pinSheet.${choice}`)}</span>
-                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", on ? "metal border-transparent" : "border-foreground/30")}>
+                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-150", on ? "metal border-transparent" : "border-foreground/30")}>
                   <AnimatePresence initial={false}>
                     {on && (
                       <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">

@@ -85,7 +85,7 @@ function PersonPick({ u, on, disabled, onToggle }: { u: User; on: boolean; disab
           <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
           <span className="block truncate text-[13px] text-muted-foreground">{u.about || <bdi dir="ltr">@{u.handle}</bdi>}</span>
         </span>
-        <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-colors duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
+        <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-[background-color] duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
           <Tick on={on} size={13} strokeWidth={3} />
         </span>
       </button>

@@ -117,7 +117,7 @@ export const az: Translation<typeof en> = {
   "transparency.why": "Niyə kiminsə təklif edilir",
   "transparency.whyText": "Yalnız bu səhifədəki məlumatlar istifadə olunur: yaxınlıq, ortaq dillər, ortaq maraqlar və ortaq dostlar. Hər təklif bunlardan hansına uyğun gəldiyini göstərir.",
   "transparency.export": "Meet məlumatlarımı yükləyin",
-  "section.title": "İnsanlarla tanış olun",
+  "section.title": "Əlaqə",
   "section.languages": "Dillər",
   "section.interests": "Maraqlar",
   "section.area": "Əraziniz",

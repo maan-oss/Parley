@@ -117,7 +117,7 @@ export const lo: Translation<typeof en> = {
   "transparency.why": "ເປັນຫຍັງຈຶ່ງແນະນຳຄົນນີ້",
   "transparency.whyText": "ໃຊ້ພຽງແຕ່ສິ່ງທີ່ຢູ່ໃນໜ້ານີ້ເທົ່ານັ້ນ: ໃກ້ຄຽງ, ພາສາຮ່ວມກັນ, ຄວາມສົນໃຈຮ່ວມກັນ ແລະ ເພື່ອນຮ່ວມກັນ. ທຸກຄຳແນະນຳຈະບອກວ່າກົງກັບອັນໃດໃນນີ້.",
   "transparency.export": "ດາວໂຫຼດຂໍ້ມູນ Meet ຂອງຂ້ອຍ",
-  "section.title": "ພົບຄົນ",
+  "section.title": "ເຊື່ອມຕໍ່",
   "section.languages": "ພາສາ",
   "section.interests": "ຄວາມສົນໃຈ",
   "section.area": "ພື້ນທີ່ຂອງທ່ານ",

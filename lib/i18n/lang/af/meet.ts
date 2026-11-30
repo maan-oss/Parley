@@ -117,7 +117,7 @@ export const af: Translation<typeof en> = {
   "transparency.why": "Waarom iemand voorgestel word",
   "transparency.whyText": "Net wat op hierdie bladsy staan, word gebruik: naby, gedeelde tale, gedeelde belangstellings en vriende in gemeen. Elke voorstel sê op watter van hierdie dinge dit pas.",
   "transparency.export": "Laai my Ontmoet-data af",
-  "section.title": "Ontmoet mense",
+  "section.title": "Verbind",
   "section.languages": "Tale",
   "section.interests": "Belangstellings",
   "section.area": "U area",

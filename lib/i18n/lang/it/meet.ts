@@ -122,7 +122,7 @@ export const it: Translation<typeof en> = {
   "transparency.why": "Perché viene suggerita una persona",
   "transparency.whyText": "Si usa solo ciò che è in questa pagina: vicinanza, lingue in comune, interessi in comune e amici in comune. Ogni suggerimento indica su quale di questi punti si basa.",
   "transparency.export": "Scarica i miei dati di Conosci persone",
-  "section.title": "Conosci persone",
+  "section.title": "Connetti",
   "section.languages": "Lingue",
   "section.interests": "Interessi",
   "section.area": "La sua zona",

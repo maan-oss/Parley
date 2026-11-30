@@ -117,7 +117,7 @@ export const ja: Translation<typeof en> = {
   "transparency.why": "おすすめに表示される理由",
   "transparency.whyText": "使われるのはこのページの情報だけです：近さ、共通の言語、共通の興味、共通の友だち。どのおすすめにも、一致した理由が表示されます。",
   "transparency.export": "人を探すデータをダウンロード",
-  "section.title": "人を探す",
+  "section.title": "つながる",
   "section.languages": "言語",
   "section.interests": "興味",
   "section.area": "お住まいの地域",

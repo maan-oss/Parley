@@ -850,7 +850,7 @@ function TextTools({ text, page, inputRef, onChange, onRemove }: { text: Sticker
               title={t(`media.editor.font.${f.key}`)}
               onClick={() => onChange({ ...text, font: f.key })}
               data-sticker-font={f.key}
-              className={cn("hit-area relative grid h-10 place-items-center rounded-xl text-[17px] transition-colors", on ? "metal" : "bg-foreground/[0.05] text-foreground/80 hover:bg-foreground/[0.09]")}
+              className={cn("hit-area relative grid h-10 place-items-center rounded-xl text-[17px] transition-[background-color]", on ? "metal" : "bg-foreground/[0.05] text-foreground/80 hover:bg-foreground/[0.09]")}
               style={{ fontFamily: familyOf(f.key, page), fontWeight: f.weight }}
             >
               Aa

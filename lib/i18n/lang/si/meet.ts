@@ -117,7 +117,7 @@ export const si: Translation<typeof en> = {
   "transparency.why": "යමෙකු යෝජනා වන්නේ ඇයි",
   "transparency.whyText": "මෙම පිටුවේ ඇති දේ පමණක් භාවිත වේ: ආසන්නය, බෙදාගත් භාෂා, බෙදාගත් රුචිකත්ව සහ පොදු මිතුරන්. සෑම යෝජනාවක්ම ගැළපුණු ක්‍රමය පවසයි.",
   "transparency.export": "මගේ Meet දත්ත බාගන්න",
-  "section.title": "මිනිසුන් හමුවන්න",
+  "section.title": "සම්බන්ධ වන්න",
   "section.languages": "භාෂා",
   "section.interests": "රුචිකත්ව",
   "section.area": "ඔබේ ප්‍රදේශය",

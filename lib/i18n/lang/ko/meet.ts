@@ -117,7 +117,7 @@ export const ko: Translation<typeof en> = {
   "transparency.why": "추천되는 이유",
   "transparency.whyText": "이 페이지에 있는 정보만 사용해요: 가까운 거리, 공통 언어, 공통 관심사, 공통 친구. 각 추천에는 어떤 기준으로 맞았는지 표시돼요.",
   "transparency.export": "사람 찾기 데이터 내려받기",
-  "section.title": "사람 찾기",
+  "section.title": "연결",
   "section.languages": "언어",
   "section.interests": "관심사",
   "section.area": "내 지역",

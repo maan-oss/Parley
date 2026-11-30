@@ -118,7 +118,7 @@ export const ro: Translation<typeof en> = {
   "transparency.why": "De ce este sugerată o persoană",
   "transparency.whyText": "Se folosește doar ce este pe această pagină: apropierea, limbile comune, interesele comune și prietenii comuni. Fiecare sugestie spune pe ce criteriu se potrivește.",
   "transparency.export": "Descărcați datele mele din Meet",
-  "section.title": "Cunoașteți persoane",
+  "section.title": "Conectează-te",
   "section.languages": "Limbi",
   "section.interests": "Interese",
   "section.area": "Zona dumneavoastră",

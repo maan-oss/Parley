@@ -117,7 +117,7 @@ export const ps: Translation<typeof en> = {
   "transparency.why": "ولې څوک وړاندیز کېږي",
   "transparency.whyText": "یوازې هغه څه کارول کېږي چې پدې پاڼه کې دي: نږدې والی، ګډې ژبې، ګډې علاقې او ګډې اړیکې. هر وړاندیز ښيي چې د کومو یوه سره سمون لري.",
   "transparency.export": "زما د Meet معلومات ډاونلوډ کړئ",
-  "section.title": "خلک وپیژنئ",
+  "section.title": "اړیکه",
   "section.languages": "ژبې",
   "section.interests": "علاقې",
   "section.area": "ستاسو سیمه",

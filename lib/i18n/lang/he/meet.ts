@@ -117,7 +117,7 @@ export const he: Translation<typeof en> = {
   "transparency.why": "למה מישהו מוצע",
   "transparency.whyText": "נעשה שימוש רק במה שמופיע בדף הזה: קרבה, שפות משותפות, תחומי עניין משותפים וחברים משותפים. לכל הצעה מצוין לפי מה היא התאימה.",
   "transparency.export": "הורד את נתוני הכר אנשים שלי",
-  "section.title": "הכר אנשים",
+  "section.title": "התחברות",
   "section.languages": "שפות",
   "section.interests": "תחומי עניין",
   "section.area": "האזור שלך",

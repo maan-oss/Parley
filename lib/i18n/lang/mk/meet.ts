@@ -117,7 +117,7 @@ export const mk: Translation<typeof en> = {
   "transparency.why": "Зошто некој е предложен",
   "transparency.whyText": "Се користи само она што е на оваа страница: блискост, заеднички јазици, заеднички интереси и заеднички познаници. Секој предлог кажува по што се совпаѓа.",
   "transparency.export": "Преземи ги моите податоци од Запознај луѓе",
-  "section.title": "Запознај луѓе",
+  "section.title": "Поврзи се",
   "section.languages": "Јазици",
   "section.interests": "Интереси",
   "section.area": "Вашата област",

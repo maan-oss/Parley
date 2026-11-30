@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { motionReduced } from "./spring-css";
@@ -90,7 +90,7 @@ function Person({ u, trailing, onClick, sub }: { u: User; trailing?: ReactNode; 
     </>
   );
   return (
-    <motion.li data-flip={u.id} variants={FOLD} initial="hidden" animate="shown" exit="gone" className="overflow-clip">
+    <motion.li data-flip={u.id} variants={FOLD} initial="hidden" animate="shown" exit="gone" className="fold-clip">
       {onClick ? (
         <button type="button" onClick={onClick} className={ROW}>
           {body}
@@ -440,6 +440,9 @@ function NewChat() {
   // and the ways to start something fade back in over it. Each moves on the compositor (the new places are laid out at once
   // and the list glides from where it was), so nothing is laid out again frame after frame. A list scrolled far down while
   // searching is put back at its top with a short fade instead of a long slide.
+  // Scrolled down on a phone, the title tucks away and the field takes its place (above). Lifting the search does that anyway.
+  const [scrolledDown, setTucked] = useState(false);
+  const tucked = scrolledDown && !looking && !split;
   const startRef = useRef<HTMLDivElement>(null);
   const rest = useRef<HTMLDivElement>(null);
   const lookedBefore = useRef(looking);
@@ -518,19 +521,36 @@ function NewChat() {
 
   return (
     <>
+      {/* On a phone: the title in the middle on its pill, the close on its own round glass at the end. Scrolled down, the title
+          tucks away and the field rises into its place, drawing in at its end for the close, which stays where it is; back at
+          the top, they come back. Lifting the search, the title and the close go together with everything else, on one curve. */}
       <FoldTitle fold={fold}>
         {split ? (
           header(t("chats.newChat"), t("common.back"), close)
         ) : (
-          <header className="relative flex h-[50px] shrink-0 items-center justify-center px-14">
-            <h1 className="truncate text-[17px] font-semibold tracking-[-0.012em]">{t("chats.newChat")}</h1>
-            <CloseX label={t("common.close")} onClick={close} className="absolute end-3 top-1/2 -translate-y-1/2" />
+          <header className={cn("relative flex shrink-0 items-center justify-center px-14 transition-[height] duration-[340ms] ease-[cubic-bezier(0.32,0.72,0,1)]", tucked ? "h-2" : "h-[52px]")}>
+            <h1 className={cn(SHEET_TITLE_PILL, "transition-[opacity,scale,translate] duration-[340ms] ease-[cubic-bezier(0.32,0.72,0,1)]", tucked && "-translate-y-3 scale-90 opacity-0")}>{t("chats.newChat")}</h1>
           </header>
         )}
       </FoldTitle>
-      <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
+      {!split && (
+        <CloseX
+          round
+          label={t("common.close")}
+          onClick={close}
+          className={cn("absolute end-3 top-2 z-[3] transition-[opacity,translate] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)]", looking ? "pointer-events-none opacity-0" : "opacity-100", tucked && "translate-y-1")}
+        />
+      )}
+      <SearchBar fold={fold} liftPad="pt-1" reserve={tucked ? 48 : 0} className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
       <div data-search-moves className="relative flex min-h-0 flex-1 flex-col">
-        <div ref={list} className="edge-top relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10">
+        <div
+          ref={list}
+          onScroll={(e) => {
+            const top = e.currentTarget.scrollTop;
+            setTucked((was) => (was ? top > 2 : top > 16));
+          }}
+          className="edge-top no-edge-line relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10"
+        >
           {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top.
               They leave the list's flow at once (popLayout) and fade where they are, while the rest glides up (above). */}
           <AnimatePresence initial={false} mode="popLayout">
@@ -539,8 +559,8 @@ function NewChat() {
             key="start"
             ref={startRef}
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { duration: 0.26, delay: 0.1, ease: "easeOut" } }}
-            exit={{ opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
+            animate={{ opacity: 1, transition: { duration: 0.38, ease: [0.32, 0.72, 0, 1] } }}
+            exit={{ opacity: 0, transition: { duration: 0.38, ease: [0.32, 0.72, 0, 1] } }}
             // Its room above the card is padding, not the card's margin, so the height measured (startRef) is all the room it takes.
             className="relative z-[1] pt-1"
           >
@@ -593,7 +613,7 @@ function NewChat() {
               </Folding>
               <AnimatePresence initial={false} custom={bulk}>
                 {sections.map((sec) => (
-                  <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="overflow-clip pb-3">
+                  <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="fold-clip pb-3">
                     <h4 className={cn("sticky top-0 z-[1] px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground backdrop-blur-md md:px-10", split ? "bg-surface/90" : "bg-background/90")}>{sec.letter}</h4>
                     <PeopleCard people={sec.people} bulk={bulk} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
                   </motion.div>
@@ -635,7 +655,7 @@ function NewChat() {
         </div>
         <AnimatePresence initial={false}>
           {!split && !looking && contacts.length >= 2 && (
-            <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2, ease: "easeOut" }}>
+            <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }}>
               <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>
           )}
@@ -841,7 +861,7 @@ function Pick({ u, on, onToggle }: { u: User; on: boolean; onToggle: () => void 
           <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
           <span className="block truncate text-[13px] text-muted-foreground">{u.about || `@${u.handle}`}</span>
         </span>
-        <span className={cn("grid size-6 place-items-center rounded-full border-2 transition-colors duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
+        <span className={cn("grid size-6 place-items-center rounded-full border-2 transition-[background-color] duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
           <Tick on={on} size={13} strokeWidth={3} />
         </span>
       </button>

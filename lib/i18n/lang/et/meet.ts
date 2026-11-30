@@ -117,7 +117,7 @@ export const et: Translation<typeof en> = {
   "transparency.why": "Miks kedagi soovitatakse",
   "transparency.whyText": "Kasutatakse ainult seda, mis on sellel lehel: lähedus, ühised keeled, ühised huvid ja ühised sõbrad. Iga soovitus ütleb, mille alusel see sobis.",
   "transparency.export": "Laadi alla minu andmed jaotisest Kohtu inimestega",
-  "section.title": "Kohtu inimestega",
+  "section.title": "Ühenda",
   "section.languages": "Keeled",
   "section.interests": "Huvid",
   "section.area": "Teie piirkond",

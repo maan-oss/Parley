@@ -117,7 +117,7 @@ export const ky: Translation<typeof en> = {
   "transparency.why": "Эмне үчүн адам сунушталат",
   "transparency.whyText": "Ушул бетте көрсөтүлгөн нерселер гана колдонулат: жакын жерде жашоо, жалпы тилдер, жалпы кызыкчылыктар жана жалпы достор. Ар бир сунуш кайсынысы боюнча дал келгенин көрсөтөт.",
   "transparency.export": "Таанышуу маалыматтарымды жүктөө",
-  "section.title": "Адамдар менен таанышуу",
+  "section.title": "Байланыш",
   "section.languages": "Тилдер",
   "section.interests": "Кызыкчылыктар",
   "section.area": "Сиздин аймагыңыз",

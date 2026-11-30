@@ -117,7 +117,7 @@ export const ha: Translation<typeof en> = {
   "transparency.why": "Dalilin da ya sa ake ba da shawarar wani",
   "transparency.whyText": "Ana amfani da abin da ke wannan shafin kawai: kusa, harsuna iri ɗaya, abubuwan da kuke so iri ɗaya da abokai na gama-gari. Kowace shawara tana nuna abin da ta dace da shi.",
   "transparency.export": "Zazzage bayanaina na Meet",
-  "section.title": "Haɗu da mutane",
+  "section.title": "Haɗa",
   "section.languages": "Harsuna",
   "section.interests": "Abubuwan da kuke so",
   "section.area": "Yankinku",

@@ -137,7 +137,7 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
                 >
                   <Avatar name={u?.name ?? t("common.someone")} hue={u?.hue ?? 200} photo={u?.photo} size={40} />
                   <span className="min-w-0 flex-1 truncate text-[15.5px]">{u?.name ?? t("common.someone")}</span>
-                  <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-colors", on ? "metal" : "ring-2 ring-foreground/25 ring-inset")}>
+                  <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-[background-color]", on ? "metal" : "ring-2 ring-foreground/25 ring-inset")}>
                     {on && <Check size={15} strokeWidth={3} />}
                   </span>
                 </button>

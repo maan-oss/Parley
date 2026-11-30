@@ -691,7 +691,8 @@ export function IconButton({ label, icon: Icon, tone = "glass", size = "md", ico
 
 // The close mark of a sheet, a dialog or a panel: the X alone, with no circle behind it, 32 px tall so it centres on a
 // title's first line. It darkens a little under a pointer, and shrinks a touch when pressed.
-export function CloseX({ label, onClick, className, icon: Icon = X }: { label: string; onClick: () => void; className?: string; icon?: LucideIcon }) {
+// `round`: on its own round glass, as a sheet's close sits beside its title pill (SheetPanel), each with its own background.
+export function CloseX({ label, onClick, className, icon: Icon = X, round = false }: { label: string; onClick: () => void; className?: string; icon?: LucideIcon; round?: boolean }) {
   return (
     <button
       type="button"
@@ -699,14 +700,20 @@ export function CloseX({ label, onClick, className, icon: Icon = X }: { label: s
       title={label}
       onClick={onClick}
       className={cn(
-        "hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]",
+        round
+          ? "glass hit-area relative inline-flex size-9 shrink-0 items-center justify-center rounded-full text-foreground/70 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]"
+          : "hit-area relative inline-flex size-8 shrink-0 items-center justify-center text-foreground/55 transition-[color,scale] duration-base hover:text-foreground active:scale-[0.92]",
         className,
       )}
     >
-      <Icon size={22} strokeWidth={1.9} />
+      <Icon size={round ? 18 : 22} strokeWidth={round ? 2.1 : 1.9} />
     </button>
   );
 }
+
+// A sheet's title as its header shows it: in the middle, on a pill of its own, the way a button has its own background, with
+// nothing drawn across the top of the sheet behind it.
+export const SHEET_TITLE_PILL = "glass max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
 
 export function Button({
   variant = "metal",
@@ -1342,7 +1349,7 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
           onAnimationStart={() => mark(true)}
           onAnimationComplete={() => mark(false)}
           ref={box}
-          className={cn("overflow-clip", className)}
+          className={cn("fold-clip", className)}
         >
           {children}
         </motion.div>
@@ -1405,25 +1412,27 @@ export function AutoHeight({ children, className }: { children: ReactNode; class
 // A field, panel or note that comes and goes: it opens to its height and fades in, and folds away. It clips only
 // while it's moving: at rest a field's focus halo and a card's shadow show in full instead of being cut at its edge.
 export function Reveal({ children }: { children: ReactNode }) {
-  // Clipped from its first frame to its last (set with the height, not a frame later), on a spring that never overshoots,
-  // and marked while it moves (data-growing): the sheet around it then follows its height exactly, frame by frame, however
-  // big each step, rather than gliding after it.
+  // On the same curve and length as a row folding in a list (FOLD), ending exactly where it stops (a spring's last fraction of
+  // a pixel landed at once, and what was under it moved by it). Clipped only while its height isn't its own (reveal-clip): a
+  // clip, not a scroll box, so nothing inside it is drawn again as it settles. Marked while it moves (data-growing): the sheet
+  // around it then follows its height exactly, frame by frame, rather than gliding after it.
   const ref = useRef<HTMLDivElement>(null);
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, height: 0, overflow: "hidden" }}
-      animate={{ opacity: 1, height: "auto", overflow: "hidden", transitionEnd: { overflow: "visible" } }}
-      exit={{ opacity: 0, height: 0, overflow: "hidden" }}
-      transition={REVEAL}
+      custom={false}
+      variants={FOLD}
+      initial="hidden"
+      animate="shown"
+      exit="gone"
       onAnimationStart={() => ref.current?.setAttribute("data-growing", "")}
       onAnimationComplete={() => ref.current?.removeAttribute("data-growing")}
+      className="reveal-clip"
     >
       {children}
     </motion.div>
   );
 }
-const REVEAL = { type: "spring", visualDuration: 0.32, bounce: 0 } as const;
 
 // A closed sheet draws nothing, so while it stays closed it isn't drawn again with the screen around it. Opening and
 // closing change `open`, so those still draw, and AnimatePresence plays the way out on its own.
@@ -1572,8 +1581,7 @@ function SheetPanel({
   // happens, so the sheet's edge moves with the content and never trails it. A big step (a tab or a mode switched, a list
   // filled) glides there on a spring with no bounce, and any change while it glides only turns the glide towards the newest
   // height, keeping its speed: the sheet is never sent one way by a glide and snapped back the other by a step, which is what
-  // made it shake. Gliding clips the content directly on the element, without drawing the sheet again. A sheet given its own
-  // height (className h-…) keeps it.
+  // made it shake. A sheet given its own height (className h-…) keeps it.
   const fits = !/(^|\s)(md:)?h-\[/.test(className ?? "");
   const body = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
@@ -1584,28 +1592,17 @@ function SheetPanel({
     if (!fits || !el) return;
     let first = true;
     let target = 0;
+    let lastAt = 0;
+    let glideAt = 0;
     let glide: { stop: () => void } | null = null;
     let run = 0;
-    const clip = (on: boolean) => {
-      const b = body.current;
-      if (!b) return;
-      b.style.overflowY = on ? "hidden" : "";
-    };
     // The height is set here, in the same frame the content changed, as well as through the motion value (which writes it a
-    // frame later): a body a frame behind its content would show a scroll bar for that frame.
-    // The exact height, fractions and all (rounded, what is under an opening row moved by a part of a pixel each frame, and
-    // was left that part out at the end). While something inside is opening or folding the body doesn't scroll (a body a
-    // fraction shorter than its content for a frame flashed a phone's scroll bar); it can again a moment after it stops.
-    let unclip = 0;
-    const follow = (h: number, moving = false) => {
+    // frame later): a body a frame behind its content would be a frame short of it. The body is never switched between
+    // clipping and scrolling while it moves: each switch made the phone draw the whole sheet again (a blink as a list finished
+    // opening) and showed its scroll bar for a moment; no scroll bar is drawn anywhere now, so there is nothing to hide.
+    const follow = (h: number) => {
       bodyH.jump(h);
       if (body.current) body.current.style.height = `${h}px`;
-      if (!moving) return;
-      clip(true);
-      window.clearTimeout(unclip);
-      unclip = window.setTimeout(() => {
-        if (!glide) clip(false);
-      }, 160);
     };
     // The exact height, fractions and all: a whole-pixel height (offsetHeight) rounds a different way from one frame to the
     // next while a row inside eases open, and everything under that row shook by a pixel.
@@ -1630,26 +1627,32 @@ function SheetPanel({
       // movement, opening and closing alike, never the content first and the sheet catching up after it (that left an empty
       // band in the card as a question folded away, and a flash of scroll bar as one opened). A glide still under way gives
       // way to it. Any other small step is followed exactly too, unless a glide is under way, which turns towards it instead.
+      // A change on its own, after a quiet moment (search results arriving, a list filling, a mode switched), glides however
+      // small, so the sheet never jumps to a new size one time and eases there the next: only something already moving frame
+      // after frame (a change within a frame or two of the last) is followed step for step.
+      const now = performance.now();
+      const continuing = now - lastAt < 40;
+      lastAt = now;
       const growing = !!el.querySelector("[data-growing]");
-      if (growing || (!glide && step <= 48)) {
+      // A glide begun a frame or two ago by what turns out to be something easing open frame after frame hands over to it.
+      const handOver = !!glide && continuing && step <= 48 && now - glideAt < 90;
+      if (growing || handOver || (!glide && continuing && step <= 48)) {
         if (glide) {
           run++;
           glide.stop();
           glide = null;
-          clip(false);
         }
-        follow(h, true);
+        follow(h);
         return;
       }
       // A glide, or one under way turned towards the new height (animate carries the speed it has on).
       const id = ++run;
-      clip(true);
-      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.24, bounce: 0, restDelta: 0.01, restSpeed: 0.05 });
+      if (!glide) glideAt = now;
+      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.28, bounce: 0, restDelta: 0.01, restSpeed: 0.05 });
       glide = controls;
       void controls.then(() => {
         if (id !== run) return;
         glide = null;
-        clip(false);
       });
     };
     // The observer's first call, straight after layout and before the first paint, gives the first height, fractions and all.
@@ -1659,7 +1662,6 @@ function SheetPanel({
       ro.disconnect();
       run++;
       glide?.stop();
-      window.clearTimeout(unclip);
     };
   }, [fits, still, bodyH]);
   // On a computer the dialog is placed once, in the middle, and then holds its top edge: a change inside it grows or shrinks
@@ -1928,21 +1930,21 @@ function SheetPanel({
             still comes down with a finger. A sheet without a title row keeps a little room at the top and draws its own
             header, if it has one (the new chat sheet's has its X; a person's card goes with a pull or a tap outside). */}
         <div onPointerDown={grab} className={cn("shrink-0", !desktop && "cursor-grab touch-none active:cursor-grabbing", (!title || bare) && "h-4 md:h-3")}>
-          {/* The title sits up at the top start, larger than the body, and the close X is a bare mark on the same line as
-              it, centred on the title's first line, with no circle behind it. */}
+          {/* The title in the middle on a pill of its own, and the close on its own round glass at the end: no bar across the
+              top, only the two, each with its own background, as the buttons at the foot have theirs. */}
           {title && !bare && (
-            <div className="flex items-start gap-3 ps-5 pe-3 pt-4 pb-3">
-              <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="text-[21px] leading-[32px] font-bold tracking-[-0.015em]">
+            <div className="px-3 pt-3 pb-2.5">
+              <div className="relative flex min-h-9 items-center justify-center px-12">
+                <h2 id={titleId} className={SHEET_TITLE_PILL}>
                   {title}
                 </h2>
-                {description && (
-                  <p id={`${titleId}-d`} className="mt-0.5 text-[14px] leading-snug text-muted-foreground">
-                    {description}
-                  </p>
-                )}
+                <CloseX round label={t("common.close")} onClick={onClose} className="absolute end-0 top-0" />
               </div>
-              <CloseX label={t("common.close")} onClick={onClose} />
+              {description && (
+                <p id={`${titleId}-d`} className="mx-auto mt-2 max-w-[34ch] px-4 text-center text-[14px] leading-snug text-muted-foreground">
+                  {description}
+                </p>
+              )}
             </div>
           )}
         </div>

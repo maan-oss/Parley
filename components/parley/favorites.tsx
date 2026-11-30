@@ -124,7 +124,7 @@ function FavoritesEditor() {
           <motion.section key="add" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={spring} aria-label={t("chats.favorites.addTitle")} className="flex flex-col gap-2.5">
             <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
               <Search size={16} className="shrink-0 text-muted-foreground" aria-hidden />
-              <input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+              <input autoFocus autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
             </label>
             <ul role="list" className="glass no-scrollbar max-h-[42vh] divide-y divide-foreground/[0.07] overflow-y-auto overscroll-contain rounded-[22px]">
               {candidates.map((c) => (

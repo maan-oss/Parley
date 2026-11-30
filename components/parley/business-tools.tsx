@@ -491,7 +491,7 @@ function CategorySheet({ open, value, onClose, onPick }: { open: boolean; value:
                 }}
                 className="focus-inset flex min-h-[52px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07]"
               >
-                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
                   <Tick on={on} size={13} strokeWidth={2.6} />
                 </span>
                 <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium">{categoryName(t, c)}</span>

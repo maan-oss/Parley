@@ -117,7 +117,7 @@ export const mr: Translation<typeof en> = {
   "transparency.why": "एखादी व्यक्ती का सुचवली जाते",
   "transparency.whyText": "या पानावरील गोष्टीच वापरल्या जातात: जवळपास, समान भाषा, समान आवडी आणि समान मित्र. प्रत्येक सूचना सांगते की ती कोणत्या गोष्टीशी जुळली.",
   "transparency.export": "माझा Meet डेटा डाउनलोड करा",
-  "section.title": "लोकांना भेटा",
+  "section.title": "जोडा",
   "section.languages": "भाषा",
   "section.interests": "आवडी",
   "section.area": "तुमचा भाग",

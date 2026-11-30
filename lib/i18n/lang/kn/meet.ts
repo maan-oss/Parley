@@ -117,7 +117,7 @@ export const kn: Translation<typeof en> = {
   "transparency.why": "ಒಬ್ಬರನ್ನು ಏಕೆ ಸೂಚಿಸಲಾಗಿದೆ",
   "transparency.whyText": "ಈ ಪುಟದಲ್ಲಿರುವ ಮಾಹಿತಿ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ: ಹತ್ತಿರ, ಹಂಚಿಕೊಂಡ ಭಾಷೆಗಳು, ಹಂಚಿಕೊಂಡ ಆಸಕ್ತಿಗಳು ಮತ್ತು ಸಾಮಾನ್ಯ ಸ್ನೇಹಿತರು. ಪ್ರತಿ ಸೂಚನೆಯೂ ತಾನು ಯಾವುದರ ಆಧಾರದ ಮೇಲೆ ಹೊಂದಿದೆ ಎಂದು ಹೇಳುತ್ತದೆ.",
   "transparency.export": "ನನ್ನ Meet ಡೇಟಾ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-  "section.title": "ಜನರನ್ನು ಭೇಟಿಯಾಗಿ",
+  "section.title": "ಸಂಪರ್ಕಿಸಿ",
   "section.languages": "ಭಾಷೆಗಳು",
   "section.interests": "ಆಸಕ್ತಿಗಳು",
   "section.area": "ನಿಮ್ಮ ಪ್ರದೇಶ",

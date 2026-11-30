@@ -1083,7 +1083,7 @@ export function MentionSheet({ open, onClose, people, taken, onPick }: { open: b
     <PickerSheet open={open} onClose={onClose} title={t("status.mention.add")} layer="z-[80]">
       <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
         <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+        <input autoComplete="off" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
       </label>
       <ul className="no-scrollbar -mx-2 mt-3 max-h-[min(52dvh,420px)] overflow-y-auto overscroll-contain" aria-label={t("status.mention.list")}>
         {list.map((u) => (

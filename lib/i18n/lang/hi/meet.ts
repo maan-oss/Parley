@@ -117,7 +117,7 @@ export const hi: Translation<typeof en> = {
   "transparency.why": "किसी को सुझाया क्यों जाता है",
   "transparency.whyText": "सिर्फ़ इसी पेज पर दी गई जानकारी इस्तेमाल होती है: पास का इलाका, मिलती भाषाएँ, मिलती दिलचस्पियाँ और साझा दोस्त। हर सुझाव बताता है कि वह किस आधार पर दिखाया गया है।",
   "transparency.export": "मेरा Meet डेटा डाउनलोड करें",
-  "section.title": "लोगों से मिलें",
+  "section.title": "जुड़ें",
   "section.languages": "भाषाएँ",
   "section.interests": "दिलचस्पियाँ",
   "section.area": "आपका इलाका",

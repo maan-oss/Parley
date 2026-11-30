@@ -90,7 +90,7 @@ export const en = {
   "settings.languageUnavailable": "That language isn't available.",
   "settings.setByParent": "Your parent or carer set this in Family, so it can’t be changed here.",
   // Family supervision (lib/server/family.ts).
-  "family.meetOff": "Meet people is turned off for your account in Family.",
+  "family.meetOff": "Connect is turned off for your account in Family.",
   "family.channelsOff": "Channels are turned off for your account in Family.",
   "family.teenCantSupervise": "A supervised account can’t supervise another one.",
   "family.codeWrong": "That code isn’t right, or it has run out. Ask for a new one.",

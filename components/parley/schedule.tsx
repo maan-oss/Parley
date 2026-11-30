@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Moon, PenLine, Sunrise, Trash2, Users, Wifi, type LucideIcon } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Moon, PenLine, Search, Sunrise, Trash2, Users, Wifi, type LucideIcon } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
@@ -226,6 +226,12 @@ export function ScheduleForm({ initial, presetUserId, onDone }: { initial: Sched
   const people = useMemo(() => orderedPeople(state), [state]);
   const [userId, setUserId] = useState<Id>(initial?.userId ?? presetUserId ?? people[0]?.id ?? "");
   const [choosing, setChoosing] = useState(false);
+  // With many people, the list opens with a search over it, as WhatsApp's pickers have: scrolling a long list in a sheet
+  // that scrolls too is no way to find one name. It starts empty each time the list opens.
+  const [find, setFind] = useState("");
+  const many = people.length > 7;
+  const needle = find.trim().toLowerCase();
+  const listed = needle ? people.filter((p) => p.name.toLowerCase().includes(needle) || p.handle.toLowerCase().includes(needle.replace(/^@/, ""))) : people;
   const whenMarks = useId();
   const [media, setMedia] = useState<CallMedia>(initial?.media ?? "voice");
   const [note, setNote] = useState(initial?.note ?? "");
@@ -284,11 +290,19 @@ export function ScheduleForm({ initial, presetUserId, onDone }: { initial: Sched
           </p>
         ) : (
           <>
-            <button type="button" aria-expanded={choosing} onClick={() => setChoosing((c) => !c)} className={row}>
+            <button
+              type="button"
+              aria-expanded={choosing}
+              onClick={() => {
+                setFind("");
+                setChoosing((c) => !c);
+              }}
+              className={row}
+            >
               <Users size={17} strokeWidth={1.8} aria-hidden className={icon} />
               <span className="flex-1">{t("calls.schedule.with")}</span>
               {person && (
-                <span className={cn("flex min-w-0 items-center gap-2 rounded-full py-1 ps-1 pe-3 transition-colors", choosing ? "metal" : "bg-foreground/[0.06]")}>
+                <span className={cn("flex min-w-0 items-center gap-2 rounded-full py-1 ps-1 pe-3 transition-[background-color]", choosing ? "metal" : "bg-foreground/[0.06]")}>
                   <Avatar name={person.name} hue={person.hue} photo={person.photo} size={26} />
                   <span className="max-w-[150px] truncate text-[14.5px] font-semibold" dir="auto">{person.name}</span>
                 </span>
@@ -298,8 +312,25 @@ export function ScheduleForm({ initial, presetUserId, onDone }: { initial: Sched
             <AnimatePresence initial={false}>
               {choosing && (
                 <Reveal key="people">
-                  <ul role="listbox" aria-label={t("calls.schedule.with")} className="no-scrollbar max-h-[min(300px,38dvh)] overflow-y-auto overscroll-contain border-t border-foreground/[0.07] py-1">
-                    {people.map((p) => {
+                  {many && (
+                    <div className="border-t border-foreground/[0.07] px-3 pt-2.5 pb-1">
+                      <label data-search-field className="search-field flex h-10 items-center gap-2 rounded-full px-3.5">
+                        <Search size={16} aria-hidden className="shrink-0 text-muted-foreground" />
+                        <input
+                          value={find}
+                          onChange={(e) => setFind(e.target.value)}
+                          placeholder={t("common.search")}
+                          aria-label={t("common.search")}
+                          autoComplete="off"
+                          enterKeyHint="search"
+                          className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground"
+                        />
+                      </label>
+                    </div>
+                  )}
+                  {listed.length === 0 && <p className="px-4 py-4 text-center text-[14px] text-muted-foreground">{t("thread.contactSheet.noMatch")}</p>}
+                  <ul role="listbox" aria-label={t("calls.schedule.with")} className={cn("max-h-[min(320px,40dvh)] overflow-y-auto overscroll-contain py-1", !many && "border-t border-foreground/[0.07]")}>
+                    {listed.map((p) => {
                       const on = p.id === userId;
                       return (
                         <li key={p.id} role="option" aria-selected={on}>
@@ -308,6 +339,7 @@ export function ScheduleForm({ initial, presetUserId, onDone }: { initial: Sched
                             onClick={() => {
                               setUserId(p.id);
                               setChoosing(false);
+                              (document.activeElement as HTMLElement | null)?.blur?.();
                             }}
                             className="focus-inset flex w-full items-center gap-3 px-4 py-2 text-start transition-colors duration-150 hover:bg-foreground/[0.035] active:bg-foreground/[0.06]"
                           >
@@ -316,7 +348,7 @@ export function ScheduleForm({ initial, presetUserId, onDone }: { initial: Sched
                               <span className="block truncate text-[15px] font-medium" dir="auto">{p.name}</span>
                               <span className="block truncate text-[12.5px] text-muted-foreground"><bdi dir="ltr">@{p.handle}</bdi></span>
                             </span>
-                            <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+                            <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
                               <Tick on={on} size={13} strokeWidth={2.6} />
                             </span>
                           </button>
@@ -610,7 +642,7 @@ function ScheduleMessageForm({
                         aria-pressed={repeat === r}
                         onClick={() => setRepeat(r)}
                         data-repeat={r ?? "never"}
-                        className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", repeat === r ? "metal" : "glass hover:bg-foreground/[0.05]")}
+                        className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", repeat === r ? "metal" : "glass hover:bg-foreground/[0.05]")}
                       >
                         {r ? t(REPEAT_KEY[r]) : t("thread.schedule.repeatNever")}
                       </button>
@@ -760,7 +792,7 @@ function PickerRow({ label, value, open, onToggle }: { label: string; value: str
   return (
     <button type="button" aria-expanded={open} onClick={onToggle} className="focus-inset flex h-[52px] w-full items-center gap-3 px-4 text-start transition-colors hover:bg-foreground/[0.03]">
       <span className="min-w-0 flex-1 text-[15px]">{label}</span>
-      <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-colors", open ? "metal" : "bg-foreground/[0.06]")}>
+      <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-[background-color]", open ? "metal" : "bg-foreground/[0.06]")}>
         {value}
       </span>
       <ChevronDown size={18} strokeWidth={1.8} aria-hidden className={cn("shrink-0 text-muted-foreground transition-transform duration-200", open && "rotate-180")} />
@@ -824,7 +856,7 @@ function MonthCalendar({ value, min, max, onPick, allowed, today: ringed }: { va
                 aria-label={longDay.format(d)}
                 onClick={() => onPick(d)}
                 className={cn(
-                  "relative grid size-10 place-items-center rounded-full text-[14.5px] tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.92] disabled:pointer-events-none",
+                  "relative grid size-10 place-items-center rounded-full text-[14.5px] tabular-nums transition-[background-color,transform] duration-150 active:scale-[0.92] disabled:pointer-events-none",
                   on ? "metal font-semibold" : off ? "text-muted-foreground/40" : "hover:bg-foreground/[0.06]",
                   isToday && !on && "font-semibold ring-1 ring-foreground/25 ring-inset",
                 )}

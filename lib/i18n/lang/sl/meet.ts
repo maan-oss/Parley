@@ -119,7 +119,7 @@ export const sl: Translation<typeof en> = {
   "transparency.why": "Zakaj je oseba predlagana",
   "transparency.whyText": "Uporabi se samo to, kar je na tej strani: bližina, skupni jeziki, skupni interesi in skupni prijatelji. Vsak predlog pove, po čem se ujema.",
   "transparency.export": "Prenesi moje podatke o spoznavanju ljudi",
-  "section.title": "Spoznavanje ljudi",
+  "section.title": "Poveži se",
   "section.languages": "Jeziki",
   "section.interests": "Interesi",
   "section.area": "Vaše območje",

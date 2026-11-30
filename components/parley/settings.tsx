@@ -1129,7 +1129,7 @@ function StrictCard({ on, onChange, twoStep }: { on: boolean; onChange: (v: bool
     <section className="mb-6">
       <div className="glass overflow-hidden rounded-[22px]">
         <div className="flex min-h-[64px] items-center gap-2.5 ps-2.5 pe-3.5 py-3">
-          <span aria-hidden className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px] transition-colors duration-200", on ? "metal" : "bg-foreground/[0.06] text-foreground")}>
+          <span aria-hidden className={cn("grid size-[38px] shrink-0 place-items-center rounded-[12px] transition-[background-color] duration-200", on ? "metal" : "bg-foreground/[0.06] text-foreground")}>
             <StrictShield size={20} strokeWidth={1.9} />
           </span>
           <span className="min-w-0 flex-1">
@@ -1892,7 +1892,7 @@ function NotificationsSection() {
                   }}
                   className="flex min-w-0 flex-1 items-center gap-3.5 py-3 ps-4 text-start md:py-2.5"
                 >
-                  <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+                  <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
                     <Tick on={on} size={13} strokeWidth={2.6} />
                   </span>
                   <span className="min-w-0">
@@ -2157,7 +2157,7 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] leading-snug font-medium">{name}</span>
               </span>
-              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
                 <Tick on={on} size={13} strokeWidth={2.6} />
               </span>
             </button>

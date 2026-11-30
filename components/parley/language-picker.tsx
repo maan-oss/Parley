@@ -60,7 +60,7 @@ function LanguageRow({ code, native, here, locale, on, onPick }: { code: Lang; n
       onClick={() => onPick(code)}
       className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] md:py-2.5"
     >
-      <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+      <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
         <Tick on={on} size={13} strokeWidth={2.6} />
       </span>
       <span className="min-w-0 flex-1">

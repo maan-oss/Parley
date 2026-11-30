@@ -117,7 +117,7 @@ export const nl: Translation<typeof en> = {
   "transparency.why": "Waarom iemand wordt voorgesteld",
   "transparency.whyText": "Alleen wat op deze pagina staat wordt gebruikt: in de buurt, gedeelde talen, gedeelde interesses en gemeenschappelijke vrienden. Elk voorstel zegt op welke daarvan het past.",
   "transparency.export": "Mijn Meet-gegevens downloaden",
-  "section.title": "Mensen ontmoeten",
+  "section.title": "Verbinden",
   "section.languages": "Talen",
   "section.interests": "Interesses",
   "section.area": "Uw gebied",

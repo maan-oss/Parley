@@ -159,7 +159,10 @@ export function AccountsHost() {
 
 // ----- The sheet -----
 
-const ROW = "focus-inset flex w-full items-center gap-3.5 text-start transition-[background-color,transform] duration-fast hover:bg-foreground/[0.04] active:scale-[0.98] active:bg-foreground/[0.07]";
+// A row's light, held or under the pointer, fills the whole row from edge to edge of the card: the row doesn't shrink as it is
+// pressed (a smaller row left its light short of the card's edges, and drew it in as the finger held).
+const ROW_BASE = "focus-inset flex w-full items-center gap-3.5 text-start";
+const ROW = `${ROW_BASE} transition-[background-color] duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]`;
 const COUNT = "grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full bg-(--badge) px-1.5 text-[11.5px] font-bold text-(--badge-text) tabular-nums";
 
 function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: () => void }) {
@@ -304,7 +307,8 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                 const actionsOpen = opened === a.id;
                 return (
                   <motion.li key={a.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="relative flex flex-col">
-                    <div className="flex items-center">
+                    {/* The light is the whole row's, the arrow's end included, as one row; the arrow keeps its own round light. */}
+                    <div className="flex items-center transition-[background-color] duration-fast hover:bg-foreground/[0.04] has-[>button[data-account-row]:active]:bg-foreground/[0.07]">
                       <button
                         type="button"
                         data-account-row={a.id}
@@ -316,7 +320,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                           e.preventDefault();
                           setOpened(a.id);
                         }}
-                        className={cn(ROW, "min-h-[64px] min-w-0 flex-1 py-2.5 ps-4")}
+                        className={cn(ROW_BASE, "min-h-[64px] min-w-0 flex-1 py-2.5 ps-4")}
                       >
                         <span className="relative">
                           <Avatar name={a.name} hue={a.hue} photo={a.photo} size={44} />

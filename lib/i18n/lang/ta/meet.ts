@@ -117,7 +117,7 @@ export const ta: Translation<typeof en> = {
   "transparency.why": "ஒருவர் ஏன் பரிந்துரைக்கப்படுகிறார்",
   "transparency.whyText": "இந்தப் பக்கத்தில் உள்ளவை மட்டுமே பயன்படுத்தப்படும்: அருகில் இருப்பது, பகிரப்பட்ட மொழிகள், பகிரப்பட்ட ஆர்வங்கள் மற்றும் பொதுவான நண்பர்கள். ஒவ்வொரு பரிந்துரையும் எதனுடன் பொருந்தியது என்பதைச் சொல்லும்.",
   "transparency.export": "என் Meet தரவைப் பதிவிறக்கு",
-  "section.title": "நபர்களைச் சந்தி",
+  "section.title": "இணை",
   "section.languages": "மொழிகள்",
   "section.interests": "ஆர்வங்கள்",
   "section.area": "உங்கள் பகுதி",

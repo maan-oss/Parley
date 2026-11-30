@@ -117,7 +117,7 @@ export const fi: Translation<typeof en> = {
   "transparency.why": "Miksi henkilö ehdotetaan",
   "transparency.whyText": "Käytetään vain tällä sivulla olevia tietoja: lähellä asumista, yhteisiä kieliä, yhteisiä kiinnostuksia ja yhteisiä tuttuja. Jokainen ehdotus kertoo, mihin se perustuu.",
   "transparency.export": "Lataa Tapaa ihmisiä -tietoni",
-  "section.title": "Tapaa ihmisiä",
+  "section.title": "Yhdistä",
   "section.languages": "Kielet",
   "section.interests": "Kiinnostukset",
   "section.area": "Alueenne",

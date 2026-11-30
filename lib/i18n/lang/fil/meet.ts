@@ -117,7 +117,7 @@ export const fil: Translation<typeof en> = {
   "transparency.why": "Bakit iminumungkahi ang isang tao",
   "transparency.whyText": "Ang nasa pahinang ito lang ang ginagamit: malapit, mga kaparehong wika, mga kaparehong hilig at mga kaibigang pareho. Sinasabi ng bawat mungkahi kung alin dito ang tugma.",
   "transparency.export": "I-download ang aking datos sa Meet",
-  "section.title": "Makipagkilala sa mga tao",
+  "section.title": "Kumonekta",
   "section.languages": "Mga wika",
   "section.interests": "Mga hilig",
   "section.area": "Iyong lugar",

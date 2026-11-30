@@ -14,7 +14,9 @@
 //
 // The keys and the field rise together from the first frame: the keyboard's height is remembered from the last time it was
 // up, and when a field is tapped the app starts fitting itself to it at once, instead of waiting for the browser to say how
-// tall the keys are. The first time on an iPhone, before any keyboard has been measured, a usual keyboard's height stands in.
+// tall the keys are. That holds for a field tapped again after its keys were put away (Android's back leaves the field
+// focused, so no focus comes to say the keys are on their way), and going, the app starts down in the frame the field is
+// left, with the keys, rather than a beat after them. The first time on an iPhone, before any keyboard has been measured, a usual keyboard's height stands in.
 // The browser's own numbers take over as they come; a guess not borne out within a moment (a hardware keyboard) is let go.
 // Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone. A
 // search field is never scrolled into view: it lifts itself to the top as it is tapped (search-fold.tsx), and being scrolled
@@ -41,6 +43,8 @@ function s(){if(!r)r=requestAnimationFrame(a)}
 v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);
 if(vk)vk.addEventListener("geometrychange",a);
 function ty(){if(typing())d.setAttribute("data-typing","");else d.removeAttribute("data-typing")}
-document.addEventListener("focusin",function(){ty();var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}s()});
-document.addEventListener("focusout",function(){setTimeout(function(){ty();s()},60)});
+function guess(){var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}}
+document.addEventListener("focusin",function(){ty();guess();s()});
+document.addEventListener("click",function(e){var f=document.activeElement,n=e.target,l=f&&f.closest&&f.closest("label");if(f&&n&&typing()&&(n===f||(f.contains&&f.contains(n))||(l&&l.contains(n))))guess()},true);
+document.addEventListener("focusout",function(){requestAnimationFrame(function(){if(!typing()&&d.hasAttribute("data-keyboard"))off()});setTimeout(function(){ty();s()},60)});
 a()})();`;

@@ -259,7 +259,7 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
     onMade({ linkId: res.linkId, media: res.media, expiresAt: res.expiresAt, approval, ...(res.startsAt ? { startsAt: res.startsAt } : {}) });
   };
 
-  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
+  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   const lastsChoices: { value: Lasts; label: string }[] = [
     { value: "day", label: t("calls.link.lastsDay") },
     { value: "week", label: t("calls.link.lastsWeek") },
@@ -528,7 +528,7 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
     toast(t("thread.event.remind.done", { when: beforeLabel(before, t) }));
   };
   const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
-  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
+  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
   const picked = current?.content.before ?? null;
   return (

@@ -741,7 +741,7 @@ function ListRow({ item, on, where, onToggle }: { item: Item; on: boolean; where
         </span>
       </span>
       <span className="shrink-0 text-[13.5px] font-semibold tabular-nums">{f.bytes(item.bytes)}</span>
-      <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors", on ? "metal border-transparent" : "border-foreground/30")}>
+      <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
         <Tick on={on} size={12} strokeWidth={2.8} />
       </span>
     </button>

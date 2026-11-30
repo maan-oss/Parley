@@ -119,7 +119,7 @@ export const pl: Translation<typeof en> = {
   "transparency.why": "Dlaczego ktoś jest proponowany",
   "transparency.whyText": "Używane jest tylko to, co jest na tej stronie: bliskość, wspólne języki, wspólne zainteresowania i wspólni znajomi. Każda propozycja mówi, na podstawie którego z nich się pojawiła.",
   "transparency.export": "Pobierz moje dane z Poznawania ludzi",
-  "section.title": "Poznawanie ludzi",
+  "section.title": "Połącz",
   "section.languages": "Języki",
   "section.interests": "Zainteresowania",
   "section.area": "Twoja okolica",

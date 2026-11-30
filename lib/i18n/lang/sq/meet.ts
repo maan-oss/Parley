@@ -117,7 +117,7 @@ export const sq: Translation<typeof en> = {
   "transparency.why": "Pse sugjerohet dikush",
   "transparency.whyText": "Përdoret vetëm ajo që është në këtë faqe: afërsia, gjuhët e përbashkëta, pëlqimet e përbashkëta dhe miqtë e përbashkët. Çdo sugjerim thotë me cilën prej këtyre përputhet.",
   "transparency.export": "Shkarko të dhënat e mia të “Takoni persona”",
-  "section.title": "Takoni persona",
+  "section.title": "Lidhu",
   "section.languages": "Gjuhët",
   "section.interests": "Pëlqimet",
   "section.area": "Zona juaj",

@@ -125,7 +125,8 @@ interface PinStep {
   confirms?: string;
 }
 
-// The six cells a PIN is typed into: four needed, two more allowed (dashed). The real field sits on top,
+// The six cells a PIN is typed into, all six alike (four are needed, two more allowed); where the next digit goes, a caret
+// blinks, as in a phone's own code fields. The real field sits on top,
 // invisible, so typing, pasting and the phone's number pad all work, and screen readers hear a normal password
 // field. Each digit shows for a moment as it is typed, then turns into a dot, as a phone's passcode does. A step
 // that repeats a PIN (`reveal` off) shows only dots.
@@ -166,12 +167,9 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, 
           <span
             key={i}
             aria-hidden
-            className={cn(
-              "relative grid h-[52px] w-[clamp(36px,11vw,44px)] place-items-center rounded-[15px] border transition-[border-color,background-color,box-shadow] duration-fast",
-              filled ? "border-foreground/20 bg-foreground/[0.07]" : i < 4 ? "border-foreground/15 bg-foreground/[0.025]" : "border-dashed border-foreground/20",
-              next && "border-foreground/50 shadow-[0_0_0_4px_color-mix(in_oklab,var(--foreground)_8%,transparent)]",
-            )}
+            className="relative grid h-[52px] w-[clamp(36px,11vw,44px)] place-items-center rounded-[15px] border border-foreground/15 bg-foreground/[0.05]"
           >
+            {next && !filled && <span className="pin-caret h-6 w-[2px] rounded-full bg-foreground" />}
             <AnimatePresence initial={false} mode="popLayout">
               {shown ? (
                 <motion.span key="digit" initial={{ opacity: 0, transform: "translateY(6px) scale(1)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} exit={{ opacity: 0, transform: "translateY(0px) scale(0.4)" }} transition={fadeFast} className="text-[22px] leading-none font-semibold tabular-nums">
@@ -857,7 +855,7 @@ function ChoiceForm({ title, intro, choices, onClose }: { title: string; intro?:
                 <span className={cn("block text-[15px] leading-snug font-medium", c.danger && "text-(--danger)")}>{c.title}</span>
                 <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{c.text}</span>
               </span>
-              <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-fast", on ? "metal border-transparent" : "border-foreground/25")}>
+              <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-fast", on ? "metal border-transparent" : "border-foreground/25")}>
                 <Tick on={on} size={12} strokeWidth={3} />
               </span>
             </button>
@@ -1012,7 +1010,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
             onClick={() => toggle(o.k)}
             className="glass focus-inset flex min-h-[48px] w-full items-center gap-3 rounded-[16px] px-4 text-start text-[14.5px] font-medium transition-transform duration-base active:scale-[0.98]"
           >
-            <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border transition-colors duration-200", parts[o.k] ? "metal border-transparent" : "border-foreground/25")}>
+            <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border transition-[background-color] duration-200", parts[o.k] ? "metal border-transparent" : "border-foreground/25")}>
               <Tick on={parts[o.k]} size={14} strokeWidth={2.4} />
             </span>
             <span className="min-w-0 flex-1">{o.label}</span>

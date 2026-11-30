@@ -117,7 +117,7 @@ export const bn: Translation<typeof en> = {
   "transparency.why": "কেন কাউকে পরামর্শ দেওয়া হচ্ছে",
   "transparency.whyText": "এই পাতার তথ্যই ব্যবহার করা হয়: কাছাকাছি থাকা, মেলা ভাষা, মেলা আগ্রহ ও কমন বন্ধু। প্রতিটি পরামর্শে লেখা থাকে এর কোনটির সাথে মিলেছে।",
   "transparency.export": "আমার Meet ডেটা ডাউনলোড করুন",
-  "section.title": "মানুষ খুঁজুন",
+  "section.title": "সংযোগ",
   "section.languages": "ভাষা",
   "section.interests": "আগ্রহ",
   "section.area": "আপনার এলাকা",

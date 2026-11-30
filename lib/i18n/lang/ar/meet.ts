@@ -120,7 +120,7 @@ export const ar: Translation<typeof en> = {
   "transparency.why": "لماذا يُقترح شخص ما",
   "transparency.whyText": "يُستخدم فقط ما في هذه الصفحة: القرب، واللغات المشتركة، والاهتمامات المشتركة، والأصدقاء المشتركون. يذكر كل اقتراح ما بُني عليه.",
   "transparency.export": "تنزيل بياناتي من الأشخاص",
-  "section.title": "التعرّف على أشخاص",
+  "section.title": "تواصل",
   "section.languages": "اللغات",
   "section.interests": "الاهتمامات",
   "section.area": "منطقتك",

@@ -117,7 +117,7 @@ export const ms: Translation<typeof en> = {
   "transparency.why": "Sebab seseorang dicadangkan",
   "transparency.whyText": "Hanya apa yang ada pada halaman ini digunakan: berdekatan, bahasa yang dikongsi, minat yang dikongsi dan kawan bersama. Setiap cadangan menyatakan padanan yang mana.",
   "transparency.export": "Muat turun data Meet saya",
-  "section.title": "Temui orang",
+  "section.title": "Sambung",
   "section.languages": "Bahasa",
   "section.interests": "Minat",
   "section.area": "Kawasan anda",

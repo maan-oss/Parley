@@ -117,7 +117,7 @@ export const uz: Translation<typeof en> = {
   "transparency.why": "Nega biror kishi taklif qilinadi",
   "transparency.whyText": "Faqat shu sahifadagi ma’lumotlar ishlatiladi: yaqinlik, umumiy tillar, umumiy qiziqishlar va umumiy do‘stlar. Har bir taklif qaysi biriga mos kelganini ko‘rsatadi.",
   "transparency.export": "Meet ma’lumotlarimni yuklab olish",
-  "section.title": "Odamlar bilan tanishish",
+  "section.title": "Bog‘lanish",
   "section.languages": "Tillar",
   "section.interests": "Qiziqishlar",
   "section.area": "Sizning hududingiz",

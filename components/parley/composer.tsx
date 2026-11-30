@@ -2617,7 +2617,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
               <bdi dir="ltr">@{u.handle}</bdi>
             </span>
           </span>
-          <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
+          <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
             <AnimatePresence initial={false}>
               {on && (
                 <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">

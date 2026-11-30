@@ -662,7 +662,7 @@ export function VisibilityChoice({ id, value, onChange }: { id: string; value: V
               i > 0 && "border-t border-foreground/[0.07]",
             )}
           >
-            <span aria-hidden className={cn("mt-px grid size-[22px] shrink-0 place-items-center rounded-full transition-colors duration-base", on ? "metal" : "border-[1.5px] border-foreground/25")}>
+            <span aria-hidden className={cn("mt-px grid size-[22px] shrink-0 place-items-center rounded-full transition-[background-color] duration-base", on ? "metal" : "border-[1.5px] border-foreground/25")}>
               {on && <motion.span initial={{ transform: "scale(0.3)" }} animate={{ transform: "scale(1)" }} transition={popSpring} className="size-2 rounded-full bg-(--metal-text)" />}
             </span>
             <span className="min-w-0 flex-1">

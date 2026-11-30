@@ -117,7 +117,7 @@ export const rw: Translation<typeof en> = {
   "transparency.why": "Impamvu umuntu yasabwe",
   "transparency.whyText": "Hakoreshwa gusa ibiri kuri iyi paje: hafi, indimi basangiye, inyungu basangiye n’inshuti zihuriye. Buri gitekerezo kigaragaza icyo cyahuye na cyo.",
   "transparency.export": "Manura amakuru yanjye ya Meet",
-  "section.title": "Hura n’abantu",
+  "section.title": "Huza",
   "section.languages": "Indimi",
   "section.interests": "Inyungu",
   "section.area": "Agace utuyemo",

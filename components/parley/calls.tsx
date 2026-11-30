@@ -546,7 +546,7 @@ function Shortcut({ icon: Icon, label, onClick, on = false }: { icon: typeof Pho
   return (
     <button type="button" onClick={onClick} aria-pressed={on || undefined} className="group flex w-[76px] shrink-0 flex-col items-center gap-1.5">
       {/* A soft filled circle with no outline, as the title bar's buttons are; in metal while what it opens is beside the log. */}
-      <span className={cn("grid size-[60px] place-items-center rounded-full transition-[transform,background-color,color] duration-200 group-active:scale-[0.96]", on ? "metal" : "bg-foreground/[0.065] text-foreground group-hover:bg-foreground/[0.1] group-active:bg-foreground/[0.13]")}>
+      <span className={cn("grid size-[60px] place-items-center rounded-full transition-[transform,background-color] duration-200 group-active:scale-[0.96]", on ? "metal" : "bg-foreground/[0.065] text-foreground group-hover:bg-foreground/[0.1] group-active:bg-foreground/[0.13]")}>
         <Icon size={23} strokeWidth={1.9} aria-hidden />
       </span>
       <FitText min={0.72} className="w-full text-center text-[12.5px] font-medium">{label}</FitText>

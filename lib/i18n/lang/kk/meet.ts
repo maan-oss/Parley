@@ -117,7 +117,7 @@ export const kk: Translation<typeof en> = {
   "transparency.why": "Адам неге ұсынылады",
   "transparency.whyText": "Тек осы бетте көрсетілгендер пайдаланылады: жақындық, ортақ тілдер, ортақ қызығушылықтар және ортақ достар. Әр ұсыныс осылардың қайсысына сәйкес келгенін көрсетеді.",
   "transparency.export": "Meet деректерімді жүктеу",
-  "section.title": "Адамдармен танысу",
+  "section.title": "Байланыс",
   "section.languages": "Тілдер",
   "section.interests": "Қызығушылықтар",
   "section.area": "Сіздің ауданыңыз",

@@ -119,7 +119,7 @@ export const uk: Translation<typeof en> = {
   "transparency.why": "Чому людину пропонують вам",
   "transparency.whyText": "Використовується лише те, що є на цій сторінці: близькість, спільні мови, спільні інтереси та спільні друзі. Кожна пропозиція вказує, за чим її підібрано.",
   "transparency.export": "Завантажити мої дані зі знайомств",
-  "section.title": "Знайомства",
+  "section.title": "Зв’язатися",
   "section.languages": "Мови",
   "section.interests": "Інтереси",
   "section.area": "Ваш район",

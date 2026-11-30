@@ -156,7 +156,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
               <div className="glass overflow-hidden rounded-2xl">
                 <button type="button" aria-expanded={calendar} onClick={() => { setCalendar((c) => !c); setClock(false); }} className="focus-inset flex h-12 w-full items-center justify-between gap-3 px-4 text-start">
                   <span className="text-[15px]">{t("calls.callback.date")}</span>
-                  <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-colors", calendar ? "metal" : "bg-foreground/[0.06]")}>
+                  <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-[background-color]", calendar ? "metal" : "bg-foreground/[0.06]")}>
                     {date ? new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short" }).format(new Date(`${date}T12:00`)) : "—"}
                   </span>
                 </button>
@@ -181,7 +181,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
               <div className="glass overflow-hidden rounded-2xl">
                 <button type="button" aria-expanded={clock} onClick={() => setClock((c) => !c)} className="focus-inset flex h-12 w-full items-center justify-between gap-3 px-4 text-start">
                   <span className="text-[15px]">{t("calls.callback.time")}</span>
-                  <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-colors", clock ? "metal" : "bg-foreground/[0.06]")}>
+                  <span suppressHydrationWarning className={cn("rounded-full px-3 py-1 text-[14.5px] font-semibold tabular-nums transition-[background-color]", clock ? "metal" : "bg-foreground/[0.06]")}>
                     {date && time ? format.clock(new Date(`${date}T${time}`).getTime()) : "—"}
                   </span>
                 </button>

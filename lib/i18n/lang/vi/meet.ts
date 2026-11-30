@@ -117,7 +117,7 @@ export const vi: Translation<typeof en> = {
   "transparency.why": "Vì sao gợi ý người này",
   "transparency.whyText": "Chỉ dùng những gì có trên trang này: khoảng cách gần, ngôn ngữ chung, sở thích chung và bạn chung. Mỗi gợi ý ghi rõ nó khớp theo điều nào.",
   "transparency.export": "Tải xuống dữ liệu Kết nối của tôi",
-  "section.title": "Kết nối với mọi người",
+  "section.title": "Kết nối",
   "section.languages": "Ngôn ngữ",
   "section.interests": "Sở thích",
   "section.area": "Khu vực của bạn",

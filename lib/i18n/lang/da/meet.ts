@@ -117,7 +117,7 @@ export const da: Translation<typeof en> = {
   "transparency.why": "Hvorfor en person foreslås",
   "transparency.whyText": "Kun det, der står på denne side, bruges: nærhed, fælles sprog, fælles interesser og fælles venner. Hvert forslag siger, hvilke af disse det matcher på.",
   "transparency.export": "Hent mine data fra Mød mennesker",
-  "section.title": "Mød mennesker",
+  "section.title": "Forbind",
   "section.languages": "Sprog",
   "section.interests": "Interesser",
   "section.area": "Dit område",

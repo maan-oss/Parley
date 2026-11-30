@@ -92,7 +92,7 @@ function SelectList({ value, options, onPick }: { value: string; options: Select
         // The same search field as the other pickers' (pickers.tsx, SearchField), drawn here so this doesn't load them.
         <label data-search-field className="search-field flex h-11 shrink-0 items-center gap-2.5 rounded-full px-4">
           <Search size={17} className="text-muted-foreground" aria-hidden />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+          <input autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("common.search")} aria-label={t("common.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
         </label>
       )}
       <div ref={list} role="listbox" className={cn("flex flex-col gap-0.5", searchable && "no-scrollbar h-[min(52dvh,420px)] overflow-y-auto overscroll-contain")}>

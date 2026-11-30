@@ -117,7 +117,7 @@ export const pa: Translation<typeof en> = {
   "transparency.why": "ਕਿਸੇ ਨੂੰ ਸੁਝਾਇਆ ਕਿਉਂ ਜਾਂਦਾ ਹੈ",
   "transparency.whyText": "ਸਿਰਫ਼ ਉਹੀ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਜੋ ਇਸ ਪੰਨੇ 'ਤੇ ਹੈ: ਨੇੜਤਾ, ਸਾਂਝੀਆਂ ਭਾਸ਼ਾਵਾਂ, ਸਾਂਝੀਆਂ ਦਿਲਚਸਪੀਆਂ ਅਤੇ ਸਾਂਝੇ ਦੋਸਤ। ਹਰ ਸੁਝਾਅ ਦੱਸਦਾ ਹੈ ਕਿ ਉਹ ਕਿਸ ਦੇ ਆਧਾਰ 'ਤੇ ਮਿਲਿਆ।",
   "transparency.export": "ਮੇਰਾ Meet ਡਾਟਾ ਡਾਊਨਲੋਡ ਕਰੋ",
-  "section.title": "ਲੋਕਾਂ ਨੂੰ ਮਿਲੋ",
+  "section.title": "ਜੁੜੋ",
   "section.languages": "ਭਾਸ਼ਾਵਾਂ",
   "section.interests": "ਦਿਲਚਸਪੀਆਂ",
   "section.area": "ਤੁਹਾਡਾ ਇਲਾਕਾ",

@@ -124,7 +124,7 @@ export const be: Translation<typeof en> = {
   "transparency.why": "Чаму прапануюць гэтага чалавека",
   "transparency.whyText": "Выкарыстоўваецца толькі тое, што ёсць на гэтай старонцы: блізкасць, агульныя мовы, агульныя інтарэсы і агульныя сябры. Кожная прапанова кажа, па чым яна супала.",
   "transparency.export": "Спампаваць мае даныя знаёмстваў",
-  "section.title": "Знаёмства з людзьмі",
+  "section.title": "Звязацца",
   "section.languages": "Мовы",
   "section.interests": "Інтарэсы",
   "section.area": "Ваш раён",

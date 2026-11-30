@@ -118,7 +118,7 @@ export const lt: Translation<typeof en> = {
   "transparency.why": "Kodėl kas nors siūlomas",
   "transparency.whyText": "Naudojama tik tai, kas yra šiame puslapyje: artumas, bendros kalbos, bendri pomėgiai ir bendri draugai. Kiekvienas pasiūlymas nurodo, pagal ką jis atitiko.",
   "transparency.export": "Atsisiųsti mano susipažinimo duomenis",
-  "section.title": "Susipažinti su žmonėmis",
+  "section.title": "Susisiekti",
   "section.languages": "Kalbos",
   "section.interests": "Pomėgiai",
   "section.area": "Jūsų rajonas",

@@ -4,7 +4,6 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import type { MeetProfile } from "@/lib/meet";
-import { cn } from "@/lib/cn";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Button, Sheet, StepDots, useReduceMotion } from "./ui";
@@ -72,12 +71,23 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
           </motion.div>
         </AnimatePresence>
       </div>
-      {/* Back keeps its place on the first step too (out of sight there), so Next is one size on every step. */}
-      <div data-sheet-pinned className="grid shrink-0 grid-cols-[auto_1fr] gap-2.5 border-t border-foreground/[0.06] px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
-        <Button variant="glass" className={cn("px-6", step === 0 && "invisible")} aria-hidden={step === 0 || undefined} tabIndex={step === 0 ? -1 : undefined} onClick={() => go(step - 1)}>
-          {t("common.back")}
+      {/* Only the buttons at the foot, no band behind them. On the first step Next is the whole width; from the second, Back
+          opens out at the start as Next gives it the room, the two moving as one, and folds away again going back. */}
+      <div data-sheet-pinned className="flex shrink-0 px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
+        <motion.div
+          aria-hidden={step === 0 || undefined}
+          initial={false}
+          animate={{ width: step === 0 ? 0 : "auto", marginInlineEnd: step === 0 ? 0 : 10, opacity: step === 0 ? 0 : 1 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.34, ease: [0.32, 0.72, 0, 1], opacity: { duration: 0.24, ease: "easeOut" } }}
+          className="shrink-0 overflow-hidden"
+        >
+          <Button variant="glass" className="px-6 whitespace-nowrap" tabIndex={step === 0 ? -1 : undefined} onClick={() => go(step - 1)}>
+            {t("common.back")}
+          </Button>
+        </motion.div>
+        <Button className="min-w-0 flex-1" onClick={() => (last ? onClose() : go(step + 1))}>
+          {last ? t("common.done") : t("common.next")}
         </Button>
-        <Button onClick={() => (last ? onClose() : go(step + 1))}>{last ? t("common.done") : t("common.next")}</Button>
       </div>
     </Sheet>
   );

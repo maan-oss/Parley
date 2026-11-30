@@ -117,7 +117,7 @@ export const te: Translation<typeof en> = {
   "transparency.why": "ఒకరిని ఎందుకు సూచిస్తున్నారు",
   "transparency.whyText": "ఈ పేజీలో ఉన్నది మాత్రమే ఉపయోగిస్తారు: దగ్గరగా ఉండటం, పంచుకున్న భాషలు, పంచుకున్న ఆసక్తులు మరియు ఉమ్మడి స్నేహితులు. ప్రతి సూచన వీటిలో దేనితో సరిపోలిందో చెబుతుంది.",
   "transparency.export": "నా Meet డేటా డౌన్‌లోడ్ చేయండి",
-  "section.title": "వ్యక్తులను కలవండి",
+  "section.title": "కనెక్ట్",
   "section.languages": "భాషలు",
   "section.interests": "ఆసక్తులు",
   "section.area": "మీ ప్రాంతం",

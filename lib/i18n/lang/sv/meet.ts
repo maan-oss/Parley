@@ -117,7 +117,7 @@ export const sv: Translation<typeof en> = {
   "transparency.why": "Varför någon föreslås",
   "transparency.whyText": "Bara det som finns på den här sidan används: närhet, gemensamma språk, gemensamma intressen och gemensamma vänner. Varje förslag anger vilket av dessa det matchar på.",
   "transparency.export": "Hämta mina Meet-uppgifter",
-  "section.title": "Träffa personer",
+  "section.title": "Koppla",
   "section.languages": "Språk",
   "section.interests": "Intressen",
   "section.area": "Ert område",

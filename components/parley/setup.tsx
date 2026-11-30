@@ -690,7 +690,7 @@ function AlertToggle({ icon: Icon, text, on, onChange }: { icon: LucideIcon; tex
       >
         <Icon size={22} strokeWidth={1.8} aria-hidden className={cn("shrink-0 transition-colors duration-base", on ? "text-(--metal-mid)" : "text-muted-foreground/60")} />
         <span className={cn("min-w-0 flex-1 text-[14.5px] leading-snug transition-colors duration-base", !on && "text-muted-foreground")}>{text}</span>
-        <span aria-hidden className={cn("relative h-[30px] w-[50px] shrink-0 rounded-full transition-colors duration-slow", on ? "metal" : "bg-foreground/15 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]")}>
+        <span aria-hidden className={cn("relative h-[30px] w-[50px] shrink-0 rounded-full transition-[background-color] duration-slow", on ? "metal" : "bg-foreground/15 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]")}>
           <span className={cn("absolute start-[3px] top-[3px] block h-6 w-6 rounded-full bg-white shadow-[0_2px_6px_rgb(0_0_0/0.25),0_0_0_0.5px_rgb(0_0_0/0.04)] transition-transform duration-slow ease-[cubic-bezier(0.22,1,0.36,1)]", on && "translate-x-5 rtl:-translate-x-5 dark:bg-(--metal-text)")} />
         </span>
       </button>

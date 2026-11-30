@@ -117,7 +117,7 @@ export const fa: Translation<typeof en> = {
   "transparency.why": "چرا کسی پیشنهاد می‌شود",
   "transparency.whyText": "فقط آنچه در این صفحه است استفاده می‌شود: نزدیکی، زبان‌های مشترک، علاقه‌های مشترک و دوستان مشترک. هر پیشنهاد می‌گوید بر اساس کدام یک با شما هماهنگ است.",
   "transparency.export": "دانلود داده‌های Meet من",
-  "section.title": "آشنایی با افراد",
+  "section.title": "ارتباط",
   "section.languages": "زبان‌ها",
   "section.interests": "علاقه‌ها",
   "section.area": "منطقه شما",

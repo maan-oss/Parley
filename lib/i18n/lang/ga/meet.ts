@@ -120,7 +120,7 @@ export const ga: Translation<typeof en> = {
   "transparency.why": "Cén fáth a molfar duine",
   "transparency.whyText": "Úsáidtear na rudaí atá ar an leathanach seo amháin: gar, teangacha roinnte, spéiseanna roinnte agus cairde coiteanna. Luann gach moladh cén ceann a mheaitseáil sé.",
   "transparency.export": "Íoslódáil mo shonraí Meet",
-  "section.title": "Buail le daoine",
+  "section.title": "Ceangail",
   "section.languages": "Teangacha",
   "section.interests": "Spéiseanna",
   "section.area": "Do limistéar",

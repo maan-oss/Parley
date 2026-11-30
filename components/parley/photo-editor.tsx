@@ -2096,7 +2096,7 @@ export function PhotoEditor({
                     aria-pressed={original}
                     title={original ? t("media.sendOriginalOn") : t("media.sendOriginal")}
                     onClick={() => setOriginal((v) => !v)}
-                    className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-colors", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
+                    className={cn("hit-area relative grid size-9 shrink-0 place-items-center rounded-full transition-[background-color]", original ? "metal-bright" : "text-white/75 hover:bg-white/10 hover:text-white")}
                   >
                     {/* The file itself, as it is: a picture with a folded corner, not a "full screen" mark. */}
                     <FileImage size={20} strokeWidth={original ? 2.1 : 1.8} />
