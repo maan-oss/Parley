@@ -514,7 +514,8 @@ function NewChat() {
     const from = order.indexOf(letter);
     const target = [...order.slice(from), ...order.slice(0, from).reverse()].find((l) => filed.has(l));
     const at = target ? box.querySelector<HTMLElement>(`[data-letter="${CSS.escape(target)}"]`) : null;
-    if (at) box.scrollTop = at.offsetTop - 4;
+    // Just under the field, which floats over the top of the list.
+    if (at) box.scrollTop = at.offsetTop - 60;
   };
   const opener = (u: User) => (opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null);
   const close = () => goBack(router, "/chats");
@@ -542,14 +543,16 @@ function NewChat() {
         />
       )}
       <SearchBar fold={fold} liftPad="pt-1" reserve={tucked ? 48 : 0} className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.new.search")} />
-      <div data-search-moves className="relative flex min-h-0 flex-1 flex-col">
+      {/* The list runs up under the search field (its room is the list's own padding), so what scrolls up passes beneath the
+          field and fades at the top, with no band behind the field: only the field and the close have backgrounds. */}
+      <div data-search-moves className="relative isolate -mt-14 flex min-h-0 flex-1 flex-col">
         <div
           ref={list}
           onScroll={(e) => {
             const top = e.currentTarget.scrollTop;
             setTucked((was) => (was ? top > 2 : top > 16));
           }}
-          className="edge-top no-edge-line relative min-h-0 flex-1 overflow-y-auto overscroll-contain [overflow-anchor:none] pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10"
+          className="edge-top relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto overscroll-contain [overflow-anchor:none] pt-14 pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10"
         >
           {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top.
               They leave the list's flow at once (popLayout) and fade where they are, while the rest glides up (above). */}
@@ -614,7 +617,7 @@ function NewChat() {
               <AnimatePresence initial={false} custom={bulk}>
                 {sections.map((sec) => (
                   <motion.div key={sec.letter} data-letter={sec.letter} custom={bulk} variants={FOLD} initial={bulk ? false : "hidden"} animate="shown" exit="gone" className="fold-clip pb-3">
-                    <h4 className={cn("sticky top-0 z-[1] px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground backdrop-blur-md md:px-10", split ? "bg-surface/90" : "bg-background/90")}>{sec.letter}</h4>
+                    <h4 className="px-8 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground md:px-10">{sec.letter}</h4>
                     <PeopleCard people={sec.people} bulk={bulk} row={(u) => <Person key={u.id} u={u} onClick={() => open(u.id)} trailing={opener(u)} />} />
                   </motion.div>
                 ))}
@@ -655,7 +658,7 @@ function NewChat() {
         </div>
         <AnimatePresence initial={false}>
           {!split && !looking && contacts.length >= 2 && (
-            <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }}>
+            <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }} className="pointer-events-none absolute inset-x-0 top-14 bottom-0 z-[2]">
               <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>
           )}

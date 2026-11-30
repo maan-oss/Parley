@@ -1411,7 +1411,7 @@ function MembersSheet({ open, onClose, members, row }: { open: boolean; onClose:
   };
   return (
     <PickerSheet open={open} onClose={close} title={t("info.members", { count: members.length })}>
-      <div className="sticky top-0 z-10 -mx-5 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] px-5 pb-3 backdrop-blur-xl">
+      <div className="sticky top-[var(--sheet-head,0px)] z-10 pb-3">
         <SearchField
           value={q}
           onChange={(v) => {

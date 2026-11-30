@@ -588,15 +588,20 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
       }
     >
       <div className="flex flex-col gap-3">
-        {/* The note, the search and the chosen chats stay in view while the list scrolls under them. */}
-        <div className="sticky top-0 z-10 flex flex-col gap-3 bg-[color-mix(in_oklab,var(--card)_88%,transparent)] px-5 pb-1 backdrop-blur-xl">
+        {/* The search stays in view while the list scrolls under it, on its own glass with nothing behind it; the note and the
+            chosen chats scroll with the list. */}
         {limit.reason && (
+          <div className="px-5">
           <p data-forward-limit={limit.reason} className="flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">
             {limit.reason === "many" ? <ForwardedManyIcon size={15} className="mt-0.5 shrink-0 rtl:-scale-x-100" /> : <Forward size={15} aria-hidden className="mt-0.5 shrink-0 rtl:-scale-x-100" />}
             {limit.reason === "many" ? t("thread.forward.manyNote") : t("thread.forward.forwardedNote")}
           </p>
+          </div>
         )}
-        <SearchField value={q} onChange={setQ} placeholder={t("thread.forward.search")} />
+        <div className="sticky top-[var(--sheet-head,0px)] z-10 px-5">
+          <SearchField value={q} onChange={setQ} placeholder={t("thread.forward.search")} />
+        </div>
+        <div className="px-5 empty:hidden">
         <AnimatePresence initial={false}>
           {pickedChats.length > 0 && limit.chats > 1 && (
             <motion.ul

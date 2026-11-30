@@ -713,6 +713,9 @@ export function CloseX({ label, onClick, className, icon: Icon = X, round = fals
 
 // A sheet's title as its header shows it: in the middle, on a pill of its own, the way a button has its own background, with
 // nothing drawn across the top of the sheet behind it.
+// The room a titled sheet's floating title and close take at its top: 12 above, 36 for the pill, 10 under it. Content that
+// stays put as the sheet scrolls (a search field) sits below it: top-[var(--sheet-head)].
+export const SHEET_HEAD = 58;
 export const SHEET_TITLE_PILL = "glass max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
 
 export function Button({
@@ -1881,10 +1884,19 @@ function SheetPanel({
   }, [desktop, y]);
 
   // Only the handle and the title start a drag, so the sheet's own lists still scroll with a finger.
-  const grab = (e: ReactPointerEvent<HTMLDivElement>) => {
+  const grab = (e: ReactPointerEvent<HTMLElement>) => {
     if (desktop || (e.target as HTMLElement).closest("button, a, input")) return;
     drag.start(e);
   };
+  // A titled sheet's title and close float over its content (below); the content starts under them and scrolls up beneath.
+  const over = !!title && !bare;
+  // Words under the title scroll with the content: over it, with nothing behind them, they couldn't be read.
+  const lede =
+    over && description ? (
+      <p id={`${titleId}-d`} className="mx-auto max-w-[34ch] px-8 pb-3 text-center text-[14px] leading-snug text-muted-foreground">
+        {description}
+      </p>
+    ) : null;
 
   return (
     <div className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
@@ -1912,7 +1924,7 @@ function SheetPanel({
           "glass-strong relative flex max-h-[calc(100dvh-max(10px,env(safe-area-inset-top)))] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! outline-none! md:max-h-[min(86vh,calc(100dvh-48px))] md:max-w-[520px] md:rounded-[28px] md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
-        style={desktop && placed ? { y, marginTop: top } : { y }}
+        style={{ ...(desktop && placed ? { y, marginTop: top } : { y }), ["--sheet-head" as string]: over ? `${SHEET_HEAD}px` : "0px" }}
         drag={desktop ? false : "y"}
         dragControls={drag}
         dragListener={false}
@@ -1929,25 +1941,21 @@ function SheetPanel({
         {/* No handle across the top: the title and its X say what this is and how to put it away, and the whole sheet
             still comes down with a finger. A sheet without a title row keeps a little room at the top and draws its own
             header, if it has one (the new chat sheet's has its X; a person's card goes with a pull or a tap outside). */}
-        <div onPointerDown={grab} className={cn("shrink-0", !desktop && "cursor-grab touch-none active:cursor-grabbing", (!title || bare) && "h-4 md:h-3")}>
-          {/* The title in the middle on a pill of its own, and the close on its own round glass at the end: no bar across the
-              top, only the two, each with its own background, as the buttons at the foot have theirs. */}
-          {title && !bare && (
-            <div className="px-3 pt-3 pb-2.5">
-              <div className="relative flex min-h-9 items-center justify-center px-12">
-                <h2 id={titleId} className={SHEET_TITLE_PILL}>
-                  {title}
-                </h2>
-                <CloseX round label={t("common.close")} onClick={onClose} className="absolute end-0 top-0" />
-              </div>
-              {description && (
-                <p id={`${titleId}-d`} className="mx-auto mt-2 max-w-[34ch] px-4 text-center text-[14px] leading-snug text-muted-foreground">
-                  {description}
-                </p>
-              )}
+        {over ? (
+          // The title on its pill and the close on its round glass float over the top of the sheet, with no band behind
+          // them: what is in the sheet scrolls up under them (softly fading at the very top), as an iPhone's sheets do, and
+          // nothing but the two has a background. The pill is where a finger takes the sheet down.
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-3 pb-2.5">
+            <div className="relative flex min-h-9 items-center justify-center px-12">
+              <h2 id={titleId} onPointerDown={grab} className={cn(SHEET_TITLE_PILL, "pointer-events-auto", !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
+                {title}
+              </h2>
+              <CloseX round label={t("common.close")} onClick={onClose} className="pointer-events-auto absolute end-0 top-0" />
             </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <div onPointerDown={grab} className={cn("h-4 shrink-0 md:h-3", !desktop && "cursor-grab touch-none active:cursor-grabbing")} />
+        )}
         {/* Its own layout group for each opening: a sliding highlight inside (a chosen tab, a picked colour) starts where
             it is, rather than flying in from where it was when this sheet last closed. */}
         <LayoutGroup id={titleId}>
@@ -1956,15 +1964,17 @@ function SheetPanel({
               ref={body}
               // The room for a scroll bar is kept whether or not one shows (a computer's takes width), so the content never
               // narrows and widens as the sheet grows past its height and back: that shook it side to side.
-              className="scroll-edge min-h-0 shrink overflow-y-auto overscroll-contain [overflow-anchor:none] md:[scrollbar-gutter:stable_both-edges]"
+              className="scroll-edge sheet-scroll min-h-0 shrink overflow-y-auto overscroll-contain [overflow-anchor:none] md:[scrollbar-gutter:stable_both-edges]"
               style={sized ? { height: bodyH } : undefined}
             >
-              <div ref={inner} data-sheet-body className={bodyClassName}>
+              <div ref={inner} data-sheet-body className={bodyClassName} style={over ? { paddingTop: SHEET_HEAD } : undefined}>
+                {lede}
                 {children}
               </div>
             </motion.div>
           ) : (
-            <div ref={body} data-sheet-body className={cn("scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)}>
+            <div ref={body} data-sheet-body className={cn("scroll-edge sheet-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)} style={over ? { paddingTop: SHEET_HEAD } : undefined}>
+              {lede}
               {children}
             </div>
           )}

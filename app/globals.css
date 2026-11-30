@@ -1395,10 +1395,6 @@ body {
 .inset-rows > *:has([data-row-icon]) + *:has([data-row-icon])::before {
   inset-inline-start: calc(1rem + 1.5rem + 0.875rem);
 }
-/* A form beside the Calls log on a computer (calls.tsx, PaneForm): its button bar at the foot fades into the page, not a sheet. */
-[data-calls-pane] :is(.sheet-foot, .sheet-bar) {
-  background: linear-gradient(to bottom, transparent, var(--background) 0.875rem);
-}
 /* A chat's page is paper, not a flat fill: a fine grain under the messages (and under a chat theme that lets it through),
    still while they scroll over it, so it costs nothing to keep. */
 .chat-paper {
@@ -1670,20 +1666,14 @@ body {
   :is(.edge-top, .scroll-edge):has(.sticky) {
     isolation: isolate;
   }
-  :is(.edge-top, .scroll-edge):has(.sticky)::before {
-    content: "";
-    position: sticky;
-    top: 0;
-    z-index: 30;
-    display: block;
-    height: 1px;
-    margin-bottom: -1px;
-    background: color-mix(in oklab, var(--foreground) 9%, transparent);
-    opacity: 0;
-    pointer-events: none;
-    animation: edge-in linear both;
-    animation-timeline: scroll(nearest block);
-    animation-range: 0 20px;
+  /* A sheet's content fades at the very top as it scrolls up under the floating title, even with a search field held in
+     view: the field stays below the fade (top: var(--sheet-head)), so only what passes under the title fades. */
+  .sheet-scroll:has(.sticky) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
+    mask-image: linear-gradient(to bottom, transparent, #000 var(--scroll-edge));
+    animation: scroll-edge-in linear both;
+    animation-timeline: scroll(self block);
+    animation-range: 0 28px;
   }
 }
 @keyframes scroll-edge-in {
