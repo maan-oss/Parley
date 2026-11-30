@@ -3257,9 +3257,36 @@ export const SUB_HEADER =
 export const SUB_TITLE = "min-w-0 flex-1 truncate text-[17px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px] md:leading-[1.25] md:font-bold md:tracking-[-0.01em]";
 
 export function PageTitle({ title, trailing, className }: { title: string; trailing?: ReactNode; className?: string }) {
+  // On a phone, the tab's name is big at the start of its row while its list is at the top; scrolled down, the big name
+  // shrinks away and the name comes in small at the top in the middle on its pill, rising and growing into place, the
+  // buttons staying where they are; back at the top, the big name returns. Nothing moves the row's height, so the list
+  // under it never shifts (globals.css, .page-big and .page-mini). It follows its own column's list, whichever that is.
+  const head = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = head.current;
+    if (!el) return;
+    let col: HTMLElement | null = el.parentElement;
+    for (let i = 0; col && i < 3 && !col.querySelector("[data-scroll-page], [data-page-scroll]"); i++) col = col.parentElement;
+    if (!col) return;
+    let was = false;
+    const look = (e: Event) => {
+      const box = e.target;
+      if (!(box instanceof HTMLElement) || !col.contains(box) || el.contains(box) || box.scrollHeight <= box.clientHeight + 1) return;
+      if (!box.matches("[data-scroll-page], [data-page-scroll]")) return;
+      const now = was ? box.scrollTop > 8 : box.scrollTop > 24;
+      if (now === was) return;
+      was = now;
+      el.toggleAttribute("data-collapsed", now);
+    };
+    document.addEventListener("scroll", look, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", look, { capture: true });
+  }, []);
   return (
-    <header className={cn("flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
-      <h1 className="min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
+    <header ref={head} className={cn("relative flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
+      <h1 className="page-big min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
+      <span aria-hidden className={cn(SHEET_TITLE_PILL, "page-mini pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+16px)] mx-auto w-fit max-w-[calc(100%-13rem)] md:hidden")}>
+        {title}
+      </span>
       <div className="flex h-10 shrink-0 items-center gap-2">{trailing}</div>
     </header>
   );

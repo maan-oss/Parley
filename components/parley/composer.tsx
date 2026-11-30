@@ -114,31 +114,13 @@ interface AttachItem {
 // The document scanner, loaded only when it is opened (components/parley/doc-scanner.tsx).
 const DocScanner = dynamic(() => import("./doc-scanner").then((m) => m.DocScanner), { ssr: false });
 
-// Each attach item's colour. Its tile is a soft round tint of it with the icon drawn in it, as in WhatsApp's attach sheet:
-// one calm shape for all of them, told apart by colour and icon.
-const ATTACH_TONES: Record<string, string> = {
-  gallery: "#2f6feb",
-  camera: "#e0366f",
-  videoNote: "#b4308f",
-  location: "#1d9a57",
-  contact: "#0a8fc2",
-  document: "#6e52e0",
-  scan: "#3f5bd8",
-  audio: "#e5602a",
-  poll: "#b98300",
-  event: "#e0434a",
-  payment: "#0e8a62",
-  catalogue: "#c2541d",
-  schedule: "#0f8577",
-};
-
+// Each attach item's mark: a round, quiet tile in Parley's own ink, as the Calls tab's Call and Schedule and New chat's ways
+// to start something are; told apart by icon and name, not by colour (bright tiles in a row of colours aren't Parley's look).
 function AttachIcon({ item, large }: { item: AttachItem; large: boolean }) {
-  const tone = ATTACH_TONES[item.key] ?? "var(--foreground)";
   return (
     <span
       aria-hidden
-      className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-[0.92]", large ? "size-[54px]" : "size-8")}
-      style={{ background: `color-mix(in oklab, ${tone} 13%, transparent)`, color: `color-mix(in oklab, ${tone} 92%, var(--foreground))` }}
+      className={cn("grid shrink-0 place-items-center rounded-full bg-foreground/[0.065] text-foreground transition-transform duration-150 group-active:scale-[0.92]", large ? "size-[54px]" : "size-8")}
     >
       <item.icon size={large ? 23 : 16} strokeWidth={large ? 1.85 : 2} />
     </span>
@@ -1501,7 +1483,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // document scanner, beside it) and audio,
   // then a poll and (in a group) an event; scheduling the words in the box comes last. View once is the "1" on a photo or
   // video before it goes, and a code block is Ctrl+Shift+M (⌘ on a Mac) on the lines picked, so neither is listed here.
-  // Each item's colour tints its round tile and colours its icon (ATTACH_TONES).
   const allItems: AttachItem[] = [
     { key: "gallery", label: t("media.attach.gallery"), icon: Images, run: () => gallery.open() },
     { key: "camera", label: t("media.attach.camera"), icon: Camera, run: () => camera.open() },

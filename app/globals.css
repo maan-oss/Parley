@@ -3367,3 +3367,43 @@ html[data-reduce-motion="true"] :is(.list-drop, .rows-drop > *) { animation: non
     transform: none;
   }
 }
+
+/* A tab's title (ui.tsx, PageTitle) on a phone: big at the start of its row with the list at the top; scrolled, the big name
+   shrinks away towards the middle and the small one rises into place on its pill there, the row keeping its height. */
+.page-big {
+  transform-origin: 0% 60%;
+  transition:
+    opacity 220ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.page-mini {
+  opacity: 0;
+  transform: translateY(10px) scale(0.86);
+  transition:
+    opacity 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media not all and (width >= 48rem) {
+  [data-collapsed] > .page-big {
+    opacity: 0;
+    transform: translate(18px, -6px) scale(0.6);
+  }
+  [data-collapsed] > .page-mini {
+    opacity: 1;
+    transform: none;
+  }
+}
+[dir="rtl"] .page-big {
+  transform-origin: 100% 60%;
+}
+@media not all and (width >= 48rem) {
+  [dir="rtl"] [data-collapsed] > .page-big {
+    transform: translate(-18px, -6px) scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-big,
+  .page-mini {
+    transform: none !important;
+  }
+}

@@ -33,7 +33,7 @@ import { useToggleFavorite } from "./favorite-toggle";
 import { plainMarks } from "@/lib/format-text";
 import { isMuted, muteLeftShort } from "@/lib/mute";
 import type { CallLog, Chat, ChatFolder, Id, Message, State, User } from "@/lib/types";
-import { callMessage, lastCallIn, lastCalls, type LastCalls } from "@/lib/call-rows";
+import { callMessage, lastCallIn, lastCalls } from "@/lib/call-rows";
 import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import { isGif, isStickerPack } from "@/lib/gifs";
 import type { TypingKind } from "@/lib/protocol";
@@ -806,6 +806,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         data-search-moves
         onKeyDown={onListKey}
         onScroll={() => swiped && setSwiped(null)}
+        data-page-scroll
         className="edge-top min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-10"
       >
         {/* Shortcuts: message requests, locked chats, imported chats, Communities, Channels (on a phone; a computer has them in
