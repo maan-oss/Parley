@@ -192,6 +192,8 @@
   /* Metallic glass. Glass is a warm tint over the cream, metal is ink with a bright top edge. */
   --sheen: #fffdf7;
   --glass: rgb(251 248 242 / 0.7);
+  /* A field's face: the glass's colour, solid, so a field reads the same whatever passes under it and in every state. */
+  --field: rgb(249 246 239);
   --glass-edge: rgb(255 255 255 / 0.85);
   --glass-line: rgb(31 29 26 / 0.1);
   --glass-shadow: rgb(31 29 26 / 0.22);
@@ -245,6 +247,7 @@
   --sidebar-ring: #958e80;
   --sheen: #1d1b17;
   --glass: rgb(38 36 32 / 0.72);
+  --field: rgb(33 31 28);
   --glass-edge: rgb(255 248 235 / 0.07);
   --glass-line: rgb(242 237 227 / 0.09);
   --glass-shadow: rgb(0 0 0 / 0.65);
@@ -275,6 +278,7 @@
   --sidebar-border: #1f1f1f;
   --sheen: #0b0b0b;
   --glass: rgb(26 26 26 / 0.74);
+  --field: rgb(19 19 19);
   --glass-shadow: rgb(0 0 0 / 0.8);
   --chrome-fill: #0b0b0b;
   --surface: #121212;
@@ -718,7 +722,7 @@ html[data-input="pointer"] :focus-visible {
    Being typed in, it lights up: the face turns the plain surface colour and the line darkens a little. Nothing goes round
    it, no halo and no ring, so it never touches what sits above or below it. */
 @utility search-field {
-  background-color: var(--glass);
+  background-color: var(--field);
   border: 1px solid var(--glass-line);
   box-shadow: none;
   transition:
@@ -983,7 +987,7 @@ html[data-contrast="high"].dark {
    the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
    data-invalid="true" turns the edge to the error colour. */
 @utility field {
-  background-color: var(--glass);
+  background-color: var(--field);
   border: 1px solid var(--glass-line);
   box-shadow:
     inset 0 1px 0 var(--glass-edge),
@@ -3334,121 +3338,63 @@ html[data-reduce-motion="true"] :is(.list-drop, .rows-drop > *) { animation: non
   backdrop-filter: blur(20px) saturate(1.5);
 }
 
-/* A titled sheet's name in small, on its pill at the top in the middle (ui.tsx, SheetPanel): out of sight while the big name
-   is at the top of the sheet; once that has scrolled away, it rises and grows into place. */
-[data-sheet-pill] {
-  display: block;
+/* Fields drawn in glass (a name, a description) have the same solid face as every other field, in every state: nothing shows
+   through them and they don't change as things move behind them. */
+:is(input, textarea).glass,
+label.glass:has(> input, > textarea) {
+  background-color: var(--field);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* A title that turns from big into small and back (ui.tsx, morphTitle): which one shows at rest. The travel between them is
+   drawn by morphTitle itself; here they only swap, so a resting page never shows both. */
+[data-morph="big"][data-morph-off],
+[data-morph="small"]:not([data-morph-on]) {
   opacity: 0;
-  transform: translateY(10px) scale(0.86);
+}
+[data-morph="small"]:not([data-morph-on]) {
   pointer-events: none;
-  transition:
-    opacity 240ms cubic-bezier(0.32, 0.72, 0, 1),
-    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-[role="dialog"][data-collapsed] > div > div > [data-sheet-pill] {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-sheet-pill] {
-    transform: none;
-  }
 }
 
-/* A tab's title (ui.tsx, PageTitle) on a phone: big at the start of its row with the list at the top; scrolled, the big name
-   shrinks away towards the middle and the small one rises into place on its pill there, the row keeping its height. */
-.page-big {
-  transform-origin: 0% 60%;
-  transition:
-    opacity 220ms cubic-bezier(0.32, 0.72, 0, 1),
-    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+/* A step-in screen's header on a phone (shell.tsx, titleMorph): the big name beside the back arrow, in the same row. */
+.sub-header > .big-title {
+  position: absolute;
+  inset-inline-start: 52px;
+  inset-inline-end: 7.5rem;
+  top: calc(env(safe-area-inset-top) + 10px);
+  height: 40px;
+  line-height: 40px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  pointer-events: none !important;
 }
-.page-mini {
-  opacity: 0;
-  transform: translateY(10px) scale(0.86);
-  transition:
-    opacity 240ms cubic-bezier(0.32, 0.72, 0, 1),
-    transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+/* With nothing at the row's end, the big name may run on to near the edge. */
+.sub-header:has(> h1 + .big-title:last-child) > .big-title {
+  inset-inline-end: 1rem;
 }
+/* A small title without a capsule of its own (a page whose title isn't the tap-to-top button) takes one once it is shown
+   over the page, so it reads over the rows passing under it. */
 @media not all and (width >= 48rem) {
-  [data-collapsed] > .page-big {
-    opacity: 0;
-    transform: translate(18px, -6px) scale(0.6);
+  [data-float] > .sub-header h1[data-morph="small"]:not(:has(.float-title)) {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    transition-property: background-color, border-color, box-shadow;
+    transition-duration: 320ms;
+    transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
-  [data-collapsed] > .page-mini {
-    opacity: 1;
-    transform: none;
-  }
-}
-[dir="rtl"] .page-big {
-  transform-origin: 100% 60%;
-}
-@media not all and (width >= 48rem) {
-  [dir="rtl"] [data-collapsed] > .page-big {
-    transform: translate(-18px, -6px) scale(0.6);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-big,
-  .page-mini {
-    transform: none !important;
-  }
-}
-
-/* A step-in screen's header on a phone (shell.tsx, titleMorph): at the top of its list, the name big and plain right beside
-   the back arrow, in the same row; scrolled, the big name shrinks away towards the middle and the small one rises into place
-   in the middle on its glass. The big name is drawn from the header's own title, so it is never read out twice. */
-@media not all and (width >= 48rem) {
-  .sub-header[data-big-title]::after {
-    content: attr(data-big-title);
-    content: attr(data-big-title) / "";
-    position: absolute;
-    inset-inline-start: 52px;
-    inset-inline-end: 7.5rem;
-    top: calc(env(safe-area-inset-top) + 10px);
-    height: 40px;
-    line-height: 40px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    pointer-events: none;
-    transform-origin: 0% 60%;
-    transition:
-      opacity 220ms cubic-bezier(0.32, 0.72, 0, 1),
-      transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  /* With nothing at the row's end, the big name may run on to near the edge. */
-  .sub-header[data-big-title]:has(> h1:last-child)::after {
-    inset-inline-end: 1rem;
-  }
-  [dir="rtl"] .sub-header[data-big-title]::after {
-    transform-origin: 100% 60%;
-  }
-  .sub-header[data-big-title][data-morphed]::after {
-    opacity: 0;
-    transform: translate(24px, -4px) scale(0.6);
-  }
-  [dir="rtl"] .sub-header[data-big-title][data-morphed]::after {
-    transform: translate(-24px, -4px) scale(0.6);
-  }
-  .sub-header[data-big-title] h1 {
-    transition:
-      opacity 260ms cubic-bezier(0.32, 0.72, 0, 1),
-      transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
-  }
-  .sub-header[data-big-title]:not([data-morphed]) h1 {
-    opacity: 0;
-    transform: translateY(10px) scale(0.86);
-    pointer-events: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sub-header[data-big-title]::after,
-  .sub-header[data-big-title] h1 {
-    transform: none !important;
+  [data-float][data-scrolled] > .sub-header h1[data-morph="small"]:not(:has(.float-title)) {
+    background-color: var(--glass-strong);
+    border-color: var(--glass-line);
+    -webkit-backdrop-filter: blur(24px) saturate(1.6);
+    backdrop-filter: blur(24px) saturate(1.6);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.06),
+      0 10px 26px -14px var(--glass-shadow);
   }
 }

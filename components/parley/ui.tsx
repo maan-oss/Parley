@@ -718,6 +718,47 @@ export function CloseX({ label, onClick, className, icon: Icon = X, round = fals
 export const SHEET_HEAD = 58;
 export const SHEET_TITLE_PILL = "glass max-w-full truncate rounded-full px-4 py-1.5 text-center text-[15.5px] leading-[24px] font-semibold tracking-[-0.01em]";
 
+// A title that turns from big into small and back (a tab's name, a step-in page's, a sheet's), as one piece of type: the big
+// name glides and shrinks onto where the small one sits while the small one grows out of where the big one was, the two
+// crossing over midway, so the eye sees one name travel and settle rather than one vanish and another appear. Which of the
+// two shows at rest is set here too: data-morph="big" fades out with data-morph-off, data-morph="small" shows with
+// data-morph-on (globals.css). `big` and `small` must both be laid out (hidden only by opacity).
+const MORPH_MS = 440;
+const MORPH_CURVE = "cubic-bezier(0.32, 0.72, 0, 1)";
+function wordsRect(el: HTMLElement) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const r = range.getBoundingClientRect();
+  return r.width && r.height ? r : el.getBoundingClientRect();
+}
+export function morphTitle(big: HTMLElement, small: HTMLElement, toSmall: boolean, animate = true) {
+  const was = small.hasAttribute("data-morph-on");
+  big.toggleAttribute("data-morph-off", toSmall);
+  small.toggleAttribute("data-morph-on", toSmall);
+  if (!animate || was === toSmall || motionReduced()) return;
+  for (const el of [big, small]) for (const a of el.getAnimations()) if (a.id === "morph") a.cancel();
+  const a = wordsRect(big);
+  const b = wordsRect(small);
+  if (!a.height || !b.height) return;
+  const rtl = getComputedStyle(big).direction === "rtl";
+  const ax = rtl ? a.right : a.left;
+  const bx = rtl ? b.right : b.left;
+  const ay = a.top + a.height / 2;
+  const by = b.top + b.height / 2;
+  const s = b.height / a.height;
+  const bigBox = big.getBoundingClientRect();
+  const smallBox = small.getBoundingClientRect();
+  big.style.transformOrigin = `${ax - bigBox.left}px ${ay - bigBox.top}px`;
+  small.style.transformOrigin = `${bx - smallBox.left}px ${by - smallBox.top}px`;
+  const onto = `translate(${bx - ax}px, ${by - ay}px) scale(${s})`;
+  const from = `translate(${ax - bx}px, ${ay - by}px) scale(${1 / s})`;
+  const leave = (at: string): Keyframe[] => [{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.12 }, { opacity: 0, offset: 0.5 }, { transform: at, opacity: 0 }];
+  const come = (at: string): Keyframe[] => [{ transform: at, opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.68 }, { transform: "none", opacity: 1 }];
+  const opts: KeyframeAnimationOptions = { duration: MORPH_MS, easing: MORPH_CURVE, id: "morph" };
+  big.animate(toSmall ? leave(onto) : come(onto), opts);
+  small.animate(toSmall ? come(from) : leave(from), opts);
+}
+
 export function Button({
   variant = "metal",
   size = "md",
@@ -1890,11 +1931,16 @@ function SheetPanel({
   };
   // A titled sheet's title and close float over its content (below); the content starts under them and scrolls up beneath.
   const over = !!title && !bare;
+  // The big name in the content and the small one on the pill, which one turns into the other (below).
+  const pill = useRef<HTMLSpanElement>(null);
+  const bigName = useRef<HTMLSpanElement>(null);
   // Words under the title scroll with the content: over it, with nothing behind them, they couldn't be read.
   const lede = over ? (
     <>
       <h2 id={titleId} className="ps-5 pe-16 pt-3.5 pb-3 text-[26px] leading-8 font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">
-        {title}
+        <span ref={bigName} data-morph="big" className="inline-block max-w-full">
+          {title}
+        </span>
       </h2>
       {description && (
         <p id={`${titleId}-d`} className="max-w-[40ch] ps-5 pe-8 pb-3 text-[14px] leading-snug text-muted-foreground">
@@ -1903,19 +1949,18 @@ function SheetPanel({
       )}
     </>
   ) : null;
-  // Whether the big name has scrolled away, set straight on the panel as the body scrolls (no drawing again for it).
+  // Once the big name has gone up under the top, it travels into the pill in the middle and back (morphTitle), set straight
+  // on the two as the body scrolls (nothing is drawn again for it).
   useEffect(() => {
     const el = body.current;
-    const p = panel.current;
-    if (!over || !el || !p) return;
+    if (!over || !el) return;
     let was = false;
     const look = () => {
-      const now = el.scrollTop > 30;
-      if (now === was) return;
+      const now = was ? el.scrollTop > 14 : el.scrollTop > 30;
+      if (now === was || !pill.current || !bigName.current) return;
       was = now;
-      p.toggleAttribute("data-collapsed", now);
+      morphTitle(bigName.current, pill.current, now);
     };
-    look();
     el.addEventListener("scroll", look, { passive: true });
     return () => el.removeEventListener("scroll", look);
   }, [over]);
@@ -1971,7 +2016,7 @@ function SheetPanel({
           // sheet down.
           <div className="pointer-events-none absolute inset-x-0 top-0 z-20 px-3 pt-3 pb-2.5">
             <div className="relative flex min-h-9 items-center justify-center px-12">
-              <span aria-hidden data-sheet-pill onPointerDown={grab} className={cn(SHEET_TITLE_PILL, !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
+              <span ref={pill} aria-hidden data-sheet-pill data-morph="small" onPointerDown={grab} className={cn(SHEET_TITLE_PILL, !desktop && "cursor-grab touch-none active:cursor-grabbing")}>
                 {title}
               </span>
               <CloseX round label={t("common.close")} onClick={onClose} className="pointer-events-auto absolute end-0 top-0" />
@@ -3257,34 +3302,95 @@ export const SUB_HEADER =
 export const SUB_TITLE = "min-w-0 flex-1 truncate text-[17px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px] md:leading-[1.25] md:font-bold md:tracking-[-0.01em]";
 
 export function PageTitle({ title, trailing, className }: { title: string; trailing?: ReactNode; className?: string }) {
-  // On a phone, the tab's name is big at the start of its row while its list is at the top; scrolled down, the big name
-  // shrinks away and the name comes in small at the top in the middle on its pill, rising and growing into place, the
-  // buttons staying where they are; back at the top, the big name returns. Nothing moves the row's height, so the list
-  // under it never shifts (globals.css, .page-big and .page-mini). It follows its own column's list, whichever that is.
+  // On a phone, the tab's name is big at the start of its row while its list is at the top; scrolled down, it travels to the
+  // middle of the row as it shrinks into the small name on its pill (morphTitle), the buttons staying where they are, and
+  // back at the top it travels back. The list runs up under the title and the search (their room is the list's own padding),
+  // so what scrolls up passes beneath them with nothing behind them but the glass of each: no band across the top.
   const head = useRef<HTMLElement>(null);
+  const big = useRef<HTMLHeadingElement>(null);
+  const mini = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = head.current;
-    if (!el) return;
+    if (!el || !big.current || !mini.current) return;
+    const bigEl = big.current;
+    const miniEl = mini.current;
     let col: HTMLElement | null = el.parentElement;
     for (let i = 0; col && i < 3 && !col.querySelector("[data-scroll-page], [data-page-scroll]"); i++) col = col.parentElement;
-    if (!col) return;
+    const box = col?.querySelector<HTMLElement>("[data-scroll-page], [data-page-scroll]");
+    if (!col || !box) return;
+    let top: HTMLElement | null = box;
+    while (top && top.parentElement !== col) top = top.parentElement;
+    if (!top) return;
+    const outer = top;
+    const phone = matchMedia("(width < 48rem)");
+    // What sits above the list in the column, in the flow (the title row, the search): the list starts that far up.
+    const above = () => {
+      const kids = [...col.children] as HTMLElement[];
+      return kids.slice(0, kids.indexOf(outer)).filter((k) => !/absolute|fixed/.test(getComputedStyle(k).position));
+    };
+    const basePad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    let room = -1;
+    const lifted: HTMLElement[] = [];
+    const place = () => {
+      const list = above();
+      if (!phone.matches || !list.length) {
+        if (room !== -1) {
+          outer.style.marginTop = "";
+          outer.style.isolation = "";
+          box.style.paddingTop = "";
+          box.style.scrollPaddingTop = "";
+          room = -1;
+        }
+        return;
+      }
+      const h = list[list.length - 1].offsetTop + list[list.length - 1].offsetHeight - list[0].offsetTop;
+      if (h === room) return;
+      room = h;
+      outer.style.marginTop = `${-h}px`;
+      outer.style.isolation = "isolate";
+      box.style.paddingTop = `${basePad + h}px`;
+      box.style.scrollPaddingTop = `${h}px`;
+      for (const k of list) {
+        if (lifted.includes(k)) continue;
+        lifted.push(k);
+        if (getComputedStyle(k).position === "static") k.style.position = "relative";
+        k.style.zIndex = "2";
+      }
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    for (const k of above()) ro.observe(k);
     let was = false;
-    const look = (e: Event) => {
-      const box = e.target;
-      if (!(box instanceof HTMLElement) || !col.contains(box) || el.contains(box) || box.scrollHeight <= box.clientHeight + 1) return;
-      if (!box.matches("[data-scroll-page], [data-page-scroll]")) return;
-      const now = was ? box.scrollTop > 8 : box.scrollTop > 24;
+    const look = () => {
+      const now = phone.matches && (was ? box.scrollTop > 8 : box.scrollTop > 24);
       if (now === was) return;
       was = now;
-      el.toggleAttribute("data-collapsed", now);
+      morphTitle(bigEl, miniEl, now);
     };
-    document.addEventListener("scroll", look, { capture: true, passive: true });
-    return () => document.removeEventListener("scroll", look, { capture: true });
+    const media = () => {
+      place();
+      look();
+    };
+    box.addEventListener("scroll", look, { passive: true });
+    phone.addEventListener("change", media);
+    return () => {
+      ro.disconnect();
+      box.removeEventListener("scroll", look);
+      phone.removeEventListener("change", media);
+      outer.style.marginTop = "";
+      outer.style.isolation = "";
+      box.style.paddingTop = "";
+      box.style.scrollPaddingTop = "";
+      for (const k of lifted) {
+        k.style.position = "";
+        k.style.zIndex = "";
+      }
+    };
   }, []);
   return (
     <header ref={head} className={cn("relative flex min-h-[calc(env(safe-area-inset-top)+66px)] items-center justify-between gap-3 px-4 pt-[calc(env(safe-area-inset-top)+14px)] pb-3 md:min-h-[80px] md:px-6 md:pt-6 md:pb-4", className)}>
-      <h1 className="page-big min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
-      <span aria-hidden className={cn(SHEET_TITLE_PILL, "page-mini pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+16px)] mx-auto w-fit max-w-[calc(100%-13rem)] md:hidden")}>
+      <h1 ref={big} data-morph="big" className="min-w-0 truncate text-[34px] leading-none font-bold tracking-[-0.022em] md:text-[26px] md:tracking-[-0.02em]">{title}</h1>
+      <span ref={mini} aria-hidden data-morph="small" className={cn(SHEET_TITLE_PILL, "absolute inset-x-0 top-[calc(env(safe-area-inset-top)+16px)] mx-auto w-fit max-w-[calc(100%-13rem)] md:hidden")}>
         {title}
       </span>
       <div className="flex h-10 shrink-0 items-center gap-2">{trailing}</div>

@@ -24,7 +24,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop } from "./ui";
+import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -1461,34 +1461,63 @@ export function ScrollPage({ children, className, edge = true, drop }: { childre
 }
 
 // A step-in screen's header on a phone, as one row: at the top of its list, the name big and plain right beside the back
-// arrow; scrolled down, the big name shrinks away and the name rises in small in the middle of the row (globals.css,
-// .sub-header[data-big-title]). The row keeps its height, so nothing under it moves. Back at the top, the big name returns.
+// arrow; scrolled down, the big name travels to the middle of the row as it shrinks into the small one (morphTitle), and back
+// at the top it travels back. The row keeps its height, so nothing under it moves. The big name is a copy of the header's own
+// title, hidden from screen readers so it is never read twice. On a computer the header is left as it is.
 // `head` is the sub-header, `list` what scrolls under it; returns the way to stop.
 export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on: boolean) => void) {
   const title = head.querySelector("h1");
-  const read = () => {
-    const text = title?.textContent?.trim();
-    if (text) head.setAttribute("data-big-title", text);
-    else head.removeAttribute("data-big-title");
-  };
-  read();
-  const mo = title ? new MutationObserver(read) : null;
-  if (title) mo?.observe(title, { subtree: true, childList: true, characterData: true });
+  if (!title) return () => {};
+  const phone = matchMedia("(width < 48rem)");
+  let big: HTMLSpanElement | null = null;
   let was = false;
-  const look = () => {
+  const read = () => {
+    if (big) big.textContent = title.textContent?.trim() ?? "";
+  };
+  const mo = new MutationObserver(read);
+  mo.observe(title, { subtree: true, childList: true, characterData: true });
+  const set = () => {
+    if (phone.matches && !big) {
+      big = document.createElement("span");
+      big.className = "big-title";
+      big.setAttribute("aria-hidden", "true");
+      big.setAttribute("data-morph", "big");
+      head.appendChild(big);
+      read();
+      title.setAttribute("data-morph", "small");
+      head.setAttribute("data-big-title", "");
+      was = false;
+      look(false);
+    } else if (!phone.matches && big) {
+      big.remove();
+      big = null;
+      title.removeAttribute("data-morph");
+      title.removeAttribute("data-morph-on");
+      head.removeAttribute("data-big-title");
+      if (was) onChange?.(false);
+      was = false;
+    }
+  };
+  const look = (animate = true) => {
+    if (!big) return;
     const now = was ? list.scrollTop > 8 : list.scrollTop > 24;
-    if (now === was) return;
+    if (now === was && animate) return;
     was = now;
-    head.toggleAttribute("data-morphed", now);
+    morphTitle(big, title, now, animate);
     onChange?.(now);
   };
-  look();
-  list.addEventListener("scroll", look, { passive: true });
+  const onScroll = () => look();
+  set();
+  list.addEventListener("scroll", onScroll, { passive: true });
+  phone.addEventListener("change", set);
   return () => {
-    mo?.disconnect();
-    list.removeEventListener("scroll", look);
+    mo.disconnect();
+    list.removeEventListener("scroll", onScroll);
+    phone.removeEventListener("change", set);
+    big?.remove();
+    title.removeAttribute("data-morph");
+    title.removeAttribute("data-morph-on");
     head.removeAttribute("data-big-title");
-    head.removeAttribute("data-morphed");
   };
 }
 

@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, morphTitle, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { motionReduced } from "./spring-css";
@@ -435,7 +435,9 @@ function NewChat() {
   const fold = useSearchFold();
   const looking = typing || fold.on;
   const list = useRef<HTMLDivElement>(null);
-  const head = useRef<HTMLElement>(null);
+  // The big name and the small one on its pill: scrolled, the one travels into the other (morphTitle).
+  const bigName = useRef<HTMLHeadingElement>(null);
+  const pillName = useRef<HTMLSpanElement>(null);
   // Lifting the search: the ways to start something (and the people talked to most) lift out of the list where they are,
   // fading, and the contacts come up into their room on the field's own curve and length, so the field, Cancel and the
   // list all arrive together. Put down, the same in reverse: the contacts slide down to make room as the field comes down,
@@ -445,6 +447,9 @@ function NewChat() {
   // Scrolled down on a phone, the title tucks away and the field takes its place (above). Lifting the search does that anyway.
   const [scrolledDown, setTucked] = useState(false);
   const tucked = scrolledDown && !looking && !split;
+  useLayoutEffect(() => {
+    if (bigName.current && pillName.current) morphTitle(bigName.current, pillName.current, tucked);
+  }, [tucked]);
   const startRef = useRef<HTMLDivElement>(null);
   const rest = useRef<HTMLDivElement>(null);
   const lookedBefore = useRef(looking);
@@ -532,18 +537,11 @@ function NewChat() {
         {split ? (
           header(t("chats.newChat"), t("common.back"), close)
         ) : (
-          <header ref={head} className="relative flex h-[52px] shrink-0 items-center ps-5 pe-16">
-            <h1 className="min-w-0 truncate text-[26px] leading-8 font-bold tracking-[-0.02em] will-change-transform" style={{ transform: "translateY(calc(var(--lift, 0) * -1px))", opacity: "calc(1 - var(--lift, 0) / 34)" }}>
+          <header className="relative flex h-[52px] shrink-0 items-center ps-5 pe-16">
+            <h1 ref={bigName} data-morph="big" className="min-w-0 truncate text-[26px] leading-8 font-bold tracking-[-0.02em]">
               {t("chats.newChat")}
             </h1>
-            <span
-              aria-hidden
-              className={cn(
-                SHEET_TITLE_PILL,
-                "pointer-events-none absolute start-1/2 top-2 -translate-x-1/2 transition-[opacity,scale,translate] duration-[380ms] ease-[cubic-bezier(0.32,0.72,0,1)] rtl:translate-x-1/2",
-                tucked ? "opacity-100" : "translate-y-2.5 scale-[0.86] opacity-0",
-              )}
-            >
+            <span ref={pillName} aria-hidden data-morph="small" className={cn(SHEET_TITLE_PILL, "pointer-events-none absolute inset-x-0 top-2 mx-auto w-fit")}>
               {t("chats.newChat")}
             </span>
           </header>
@@ -565,8 +563,6 @@ function NewChat() {
           ref={list}
           onScroll={(e) => {
             const top = e.currentTarget.scrollTop;
-            // The big name moves up with the list, one for one, for as far as it takes to leave.
-            head.current?.style.setProperty("--lift", String(Math.min(Math.max(top, 0), 40)));
             setTucked((was) => (was ? top > 18 : top > 30));
           }}
           className="edge-top relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto overscroll-contain [overflow-anchor:none] pt-14 pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10"
