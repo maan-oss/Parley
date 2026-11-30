@@ -29,6 +29,7 @@ import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { goBack } from "./app-nav";
+import { titleMorph } from "./shell";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
   return (
@@ -692,6 +693,15 @@ function NewGroup() {
   const communityId = params.get("community");
   const community = communityId ? state.communities.find((c) => c.id === communityId && c.joined) : undefined;
   const [step, setStep] = useState<1 | 2>(1);
+  // Picking people: the name big beside the back arrow at the top, small in the middle once the list scrolls (titleMorph).
+  const pickWrap = useRef<HTMLDivElement>(null);
+  const pickList = useRef<HTMLUListElement>(null);
+  useLayoutEffect(() => {
+    const head = pickWrap.current?.querySelector<HTMLElement>(".sub-header");
+    const list = pickList.current;
+    if (step !== 1 || !head || !list) return;
+    return titleMorph(head, list);
+  }, [step]);
   // "Create group with Ben" (a contact's info screen) starts with that person picked.
   const [picked, setPicked] = useState<Record<string, User>>(() => {
     const start = params.get("with");
@@ -773,10 +783,10 @@ function NewGroup() {
   const unpickedContacts = contacts.filter((u) => !picked[u.id]);
   const unpickedOthers = others.filter((u) => !picked[u.id]);
   const stepOne = (
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div ref={pickWrap} className="flex min-h-0 flex-1 flex-col">
       <FoldTitle fold={fold}>{header(t("chats.menu.newGroup"), t("common.back"), () => goBack(router, community ? `/communities/${community.id}` : "/chats"), null)}</FoldTitle>
       <SearchBar fold={fold} liftPad="pt-1" className="px-4 pb-3 md:px-6" value={q} onValue={setQ} placeholder={t("chats.group.search")} />
-      <ul role="list" data-search-moves className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">
+      <ul ref={pickList} role="list" data-search-moves className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain pb-4">
         {pickedList.length > 0 && (
           <li className="px-4 pb-2 text-[12.5px] font-semibold text-muted-foreground md:px-6">{t("chats.group.selected")}</li>
         )}

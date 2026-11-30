@@ -1432,12 +1432,6 @@ export function useWide(query: string) {
 export function ScrollPage({ children, className, edge = true, drop }: { children: ReactNode; className?: string; edge?: boolean; drop?: string }) {
   const firstShow = useFirstDrop(drop ? `page-${drop}` : "");
   const ref = useRef<HTMLDivElement>(null);
-  // On a phone, a step-in page opens with its name big and plain at the top of the page, as an iPhone's large title: the
-  // small title in the header waits out of sight. Scrolled until the big name has gone up under the header, the small one
-  // comes in at the top in the middle on its glass, rising and growing into place as the big one leaves; back at the top,
-  // the big one is there again and the small one goes.
-  const big = useRef<HTMLParagraphElement>(null);
-  const [name, setName] = useState<string | null>(null);
   useLayoutEffect(() => {
     const el = ref.current;
     const box = el?.parentElement;
@@ -1448,45 +1442,54 @@ export function ScrollPage({ children, className, edge = true, drop }: { childre
     size();
     const ro = new ResizeObserver(size);
     ro.observe(head);
-    const title = head.querySelector("h1");
-    const read = () => {
-      const text = title?.textContent?.trim() || null;
-      setName(text);
-      box.toggleAttribute("data-big", !!text);
-    };
-    read();
-    const mo = title ? new MutationObserver(read) : null;
-    mo?.observe(title!, { subtree: true, childList: true, characterData: true });
-    let up = false;
-    const onScroll = () => {
-      const tall = big.current?.offsetHeight ?? 0;
-      const now = el.scrollTop > (tall ? tall - 10 : 4);
-      if (now === up) return;
-      up = now;
-      box.toggleAttribute("data-scrolled", now);
-    };
-    onScroll();
-    el.addEventListener("scroll", onScroll, { passive: true });
+    // The page's name big beside the back arrow at the top, morphing to the small one in the middle once scrolled
+    // (useTitleMorph); the back arrow and the small name each take their glass at the same moment.
+    const stop = titleMorph(head, el, (on) => box.toggleAttribute("data-scrolled", on));
     return () => {
       ro.disconnect();
-      mo?.disconnect();
-      el.removeEventListener("scroll", onScroll);
+      stop();
       box.removeAttribute("data-float");
       box.removeAttribute("data-scrolled");
-      box.removeAttribute("data-big");
       box.style.removeProperty("--float-h");
     };
   }, []);
   return (
     <div ref={ref} data-scroll-page data-own-foot={/\bpb-/.test(className ?? "") || undefined} className={cn(edge && "edge-top", "min-h-0 flex-1 overflow-y-auto overscroll-contain pb-28 md:pb-12", !!drop && firstShow && "list-drop", className)}>
-      {name && (
-        <p ref={big} aria-hidden className="truncate px-5 pt-0.5 pb-3 text-[32px] leading-[1.15] font-bold tracking-[-0.022em] md:hidden">
-          {name}
-        </p>
-      )}
       {children}
     </div>
   );
+}
+
+// A step-in screen's header on a phone, as one row: at the top of its list, the name big and plain right beside the back
+// arrow; scrolled down, the big name shrinks away and the name rises in small in the middle of the row (globals.css,
+// .sub-header[data-big-title]). The row keeps its height, so nothing under it moves. Back at the top, the big name returns.
+// `head` is the sub-header, `list` what scrolls under it; returns the way to stop.
+export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on: boolean) => void) {
+  const title = head.querySelector("h1");
+  const read = () => {
+    const text = title?.textContent?.trim();
+    if (text) head.setAttribute("data-big-title", text);
+    else head.removeAttribute("data-big-title");
+  };
+  read();
+  const mo = title ? new MutationObserver(read) : null;
+  if (title) mo?.observe(title, { subtree: true, childList: true, characterData: true });
+  let was = false;
+  const look = () => {
+    const now = was ? list.scrollTop > 8 : list.scrollTop > 24;
+    if (now === was) return;
+    was = now;
+    head.toggleAttribute("data-morphed", now);
+    onChange?.(now);
+  };
+  look();
+  list.addEventListener("scroll", look, { passive: true });
+  return () => {
+    mo?.disconnect();
+    list.removeEventListener("scroll", look);
+    head.removeAttribute("data-big-title");
+    head.removeAttribute("data-morphed");
+  };
 }
 
 // What a page's title in a floating header does when tapped: takes the page back to its top, as tapping an iPhone's bar does.
