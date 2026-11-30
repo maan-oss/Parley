@@ -122,15 +122,18 @@ function letterOf(name: string): string {
   return c && c.toLocaleLowerCase() !== c ? c : "#";
 }
 
-// The letters down the sheet's edge. A touch on one, or a slide along them, jumps the list to that letter, with a tick for
-// each new one. While held, the letters round the finger swell and bow out from the edge in a curve, the one under it the
-// largest, and make room for each other as they grow (the ones above move up, the ones below down), so no two ever touch. A
-// round bubble beside the finger shows the letter big, and a soft blur comes up behind the curve so it reads over the list.
-// The curve follows the finger on a spring, drawn straight onto the letters each frame (nothing is laid out again), and
-// let go, it eases back into the edge.
-const BOW_PX = 34;
-const SWELL = 0.85;
+// The letters down the sheet's edge, held and pulled as Niagara's are. A touch on one, or a slide along them, jumps the list
+// to that letter, with a tick for each new one. Held, the column bends out from the edge in one long, smooth curve towards
+// the finger, so nothing is left under the thumb: the letter under it comes out in a round bubble at the top of the curve,
+// just clear of the thumb, and the letters either side of it make room for the bubble and run back along the curve to the
+// edge. Pulling the finger in from the edge pulls the curve further out with it, up to a point, not far. The curve follows
+// the finger on springs, drawn straight onto the letters each frame (nothing is laid out again), and let go, it eases back
+// into the edge.
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+// How far the curve stands out from the edge as soon as it is held (enough to leave the thumb's place empty), and how much
+// further a pull towards the middle can take it.
+const BOW_REST_PX = 46;
+const BOW_PULL_PX = 64;
 // The search lifting and coming down: an iPhone's keyboard curve and length, the same as the field's (search-fold.tsx).
 const LIFT_CURVE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const LIFT_MS = 380;
@@ -142,11 +145,10 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
   const marks = useRef<(HTMLSpanElement | null)[]>([]);
   const bubble = useRef<HTMLDivElement>(null);
   const veil = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState<number | null>(null);
   const [shown, setShown] = useState(0);
-  // The finger (`target`, in letters down the column), where the curve is (`pos`, following it on a spring) and how far the
-  // letters are out (`amount`, 0 at rest to 1 held), with their speeds.
-  const run = useRef({ target: 0, pos: 0, v: 0, amount: 0, av: 0, held: false, raf: 0, last: 0, picked: -1 });
+  // The finger (`target`, in letters down the column; `reach`, the pull in from the edge, 0 to 1), where the curve is (`pos`
+  // and `pull`, following them on springs) and how far it is out (`amount`, 0 at rest to 1 held), with their speeds.
+  const run = useRef({ target: 0, pos: 0, v: 0, reach: 0, pull: 0, pv: 0, amount: 0, av: 0, held: false, raf: 0, last: 0, picked: -1, startX: 0 });
   const geo = useRef({ boxTop: 0, top: 0, slot: 15 });
   const n = letters.length;
   const out = dir === "rtl" ? 1 : -1;
@@ -155,34 +157,36 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const r = run.current;
     const { slot, top } = geo.current;
     const a = r.amount;
-    const near: number[] = [];
-    const extra: number[] = [];
+    const bow = (BOW_REST_PX + BOW_PULL_PX * r.pull) * a;
+    const at = Math.min(n - 1, Math.max(0, Math.floor(r.pos)));
+    // Each letter's place along the curve: out from the edge on a wide bell round the finger, and, close to it, apart from
+    // its neighbours, so the bubble has room and no two letters ever touch.
+    const curve: number[] = [];
+    const room: number[] = [];
     let before = 0;
     for (let i = 0; i < n; i++) {
       const d = r.pos - (i + 0.5);
-      const g = still ? 0 : Math.exp(-(d * d) / 3.4) * a;
-      near.push(g);
-      // How much taller this letter is drawn than its place, and so how much room it takes from its neighbours.
-      extra.push(SWELL * g * slot);
-      before += extra[i] * Math.min(1, Math.max(0, r.pos - i));
+      curve.push(still ? 0 : Math.exp(-(d * d) / 18));
+      room.push(still ? 0 : 1.6 * slot * Math.exp(-(d * d) / 2.2) * a);
+      before += room[i] * Math.min(1, Math.max(0, r.pos - i));
     }
     let above = 0;
     for (let i = 0; i < n; i++) {
       const el = marks.current[i];
-      const dy = above + extra[i] / 2 - before;
-      above += extra[i];
+      const dy = above + room[i] / 2 - before;
+      above += room[i];
       if (!el) continue;
-      el.style.transform = `translate3d(${out * BOW_PX * near[i]}px, ${dy.toFixed(2)}px, 0) scale(${(1 + SWELL * near[i]).toFixed(3)})`;
-      // The rest of the column steps back a little while the curve is out, so the letters by the finger stand forward.
-      el.style.opacity = String(1 - 0.45 * a * (1 - near[i] / Math.max(0.001, a)));
+      el.style.transform = `translate3d(${(out * bow * curve[i]).toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+      // The letter in the bubble isn't drawn on the curve as well.
+      el.style.opacity = String(i === at ? 1 - Math.min(1, a * 1.6) : 1);
     }
     const y = top + r.pos * slot;
     if (bubble.current) {
-      bubble.current.style.transform = `translate3d(0, ${(y - 28).toFixed(2)}px, 0) scale(${(0.55 + 0.45 * a).toFixed(3)})`;
-      bubble.current.style.opacity = String(Math.min(1, a * 1.25));
+      bubble.current.style.transform = `translate3d(${(out * bow).toFixed(2)}px, ${(y - 24).toFixed(2)}px, 0) scale(${(0.6 + 0.4 * a).toFixed(3)})`;
+      bubble.current.style.opacity = String(Math.min(1, a * 1.4));
     }
     if (veil.current) {
-      veil.current.style.transform = `translate3d(0, ${(y - 150).toFixed(2)}px, 0)`;
+      veil.current.style.transform = `translate3d(0, ${(y - 160).toFixed(2)}px, 0)`;
       veil.current.style.opacity = String(a);
     }
   };
@@ -190,17 +194,23 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const r = run.current;
     const dt = Math.min(0.032, Math.max(0.001, (now - r.last) / 1000));
     r.last = now;
-    // Two springs with no bounce: the curve after the finger (quick), the letters coming out and going back (softer going).
+    // Springs with no bounce: the curve after the finger down the column (quick) and in from the edge, and the letters coming
+    // out and going back (softer going).
     const k = 900;
     r.v += ((r.target - r.pos) * k - 2 * Math.sqrt(k) * r.v) * dt;
     r.pos += r.v * dt;
+    const kp = 500;
+    r.pv += ((r.reach - r.pull) * kp - 2 * Math.sqrt(kp) * r.pv) * dt;
+    r.pull += r.pv * dt;
     const goal = r.held ? 1 : 0;
     const ka = r.held ? 520 : 240;
     r.av += ((goal - r.amount) * ka - 2 * Math.sqrt(ka) * r.av) * dt;
     r.amount += r.av * dt;
-    const done = Math.abs(r.target - r.pos) < 0.002 && Math.abs(r.v) < 0.01 && Math.abs(goal - r.amount) < 0.002 && Math.abs(r.av) < 0.01;
+    const done =
+      Math.abs(r.target - r.pos) < 0.002 && Math.abs(r.v) < 0.01 && Math.abs(r.reach - r.pull) < 0.002 && Math.abs(r.pv) < 0.01 && Math.abs(goal - r.amount) < 0.002 && Math.abs(r.av) < 0.01;
     if (done) {
       r.pos = r.target;
+      r.pull = r.reach;
       r.amount = goal;
     }
     draw();
@@ -219,16 +229,17 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     const top = root.current?.getBoundingClientRect().top ?? 0;
     if (b) geo.current = { boxTop: b.top, top: b.top - top, slot: b.height / Math.max(1, n) };
   };
-  const follow = (clientY: number) => {
+  const follow = (clientX: number, clientY: number) => {
     const r = run.current;
     const { boxTop, slot } = geo.current;
     r.target = Math.min(n - 0.001, Math.max(0, (clientY - boxTop) / slot));
+    // In from the edge: how far the finger has been pulled towards the middle since it came down, up to the pull's reach.
+    r.reach = Math.min(1, Math.max(0, (out * (clientX - r.startX)) / BOW_PULL_PX));
     const at = Math.floor(r.target);
     if (at !== r.picked) {
       r.picked = at;
       haptic("selection");
       onPick(letters[at]);
-      setActive(at);
       setShown(at);
     }
     kick();
@@ -238,7 +249,7 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     if (!r.held) return;
     r.held = false;
     r.picked = -1;
-    setActive(null);
+    r.reach = 0;
     kick();
   };
 
@@ -247,11 +258,11 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
       {/* The blur behind the curve, round the finger, fading out into the list. */}
       <div
         ref={veil}
-        className="absolute end-0 top-0 h-[300px] w-[160px] opacity-0 backdrop-blur-[12px]"
+        className="absolute end-0 top-0 h-[320px] w-[210px] opacity-0 backdrop-blur-[12px]"
         style={{
           background: "color-mix(in oklab, var(--background) 55%, transparent)",
-          WebkitMaskImage: `radial-gradient(160px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
-          maskImage: `radial-gradient(160px 150px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
+          WebkitMaskImage: `radial-gradient(210px 160px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
+          maskImage: `radial-gradient(210px 160px at ${dir === "rtl" ? "0%" : "100%"} 50%, #000 30%, transparent)`,
         }}
       />
       <div
@@ -261,16 +272,19 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
           e.currentTarget.setPointerCapture(e.pointerId);
           measure();
           const r = run.current;
-          // From rest the curve starts under the finger rather than running down to it from wherever it last was.
+          r.startX = e.clientX;
+          r.reach = 0;
+          // From rest the curve starts at the finger rather than running down to it from wherever it last was.
           if (r.amount < 0.05) {
             r.target = r.pos = Math.min(n - 0.001, Math.max(0, (e.clientY - geo.current.boxTop) / geo.current.slot));
             r.v = 0;
+            r.pull = r.pv = 0;
           }
           r.held = true;
-          follow(e.clientY);
+          follow(e.clientX, e.clientY);
         }}
         onPointerMove={(e) => {
-          if (e.currentTarget.hasPointerCapture(e.pointerId)) follow(e.clientY);
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) follow(e.clientX, e.clientY);
         }}
         onPointerUp={release}
         onPointerCancel={release}
@@ -284,17 +298,18 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
             ref={(el) => {
               marks.current[i] = el;
             }}
-            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold will-change-transform transition-colors duration-150", active === i ? "text-foreground" : have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55")}
+            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold will-change-transform", have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55")}
           >
             {l}
           </span>
         ))}
       </div>
-      {/* The letter under the finger, big, in a round bubble beside it. */}
+      {/* The letter under the finger, big, in a round bubble at the top of the curve. Its middle sits where the column's
+          middle is, moved out with the curve. */}
       <div
         ref={bubble}
-        className="absolute end-[70px] top-0 grid size-14 place-items-center rounded-full text-[26px] font-semibold text-foreground opacity-0 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45),inset_0_1px_0_var(--glass-edge)]"
-        style={{ background: "color-mix(in oklab, var(--card) 72%, transparent)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", backdropFilter: "blur(18px) saturate(1.4)" }}
+        className="absolute end-[calc(0.25rem+11px-24px)] top-0 grid size-12 place-items-center rounded-full text-[22px] font-semibold text-foreground opacity-0 shadow-[0_10px_30px_-12px_rgb(0_0_0/0.45),inset_0_1px_0_var(--glass-edge)]"
+        style={{ background: "color-mix(in oklab, var(--card) 78%, transparent)", WebkitBackdropFilter: "blur(18px) saturate(1.4)", backdropFilter: "blur(18px) saturate(1.4)" }}
       >
         {letters[shown]}
       </div>

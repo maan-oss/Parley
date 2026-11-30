@@ -380,14 +380,41 @@ function PeopleView() {
   // Before Meet people is set up there is nothing to filter, so the chips wait until then. The interests' own row opens
   // and closes in its own space rather than pushing what's under it in one jump. The bottom padding is room for the chips'
   // shadows, which the scroll row would otherwise cut off; the margin takes it back.
+  // The filters take their room, or give it back, at once, and what is under them (the cards, a request, a picture) glides
+  // from where it was to its new place on the compositor (below), while the chips fade in or out where they are: no height
+  // eased frame by frame on the page's own thread, which stuttered (and kinked near the end) whenever For you's cards were
+  // being drawn at the same time. The same for the interests' own row under the chips.
+  const showFilters = forYou && hasProfile;
+  const showInterests = showFilters && filter === "interests";
+  const filtersBox = useRef<HTMLDivElement>(null);
+  const interestsBox = useRef<HTMLDivElement>(null);
+  const under = useRef<HTMLDivElement>(null);
+  const folded = useRef({ filters: showFilters, interests: showInterests });
+  useLayoutEffect(() => {
+    const was = folded.current;
+    folded.current = { filters: showFilters, interests: showInterests };
+    const box = under.current;
+    if (!box || still) return;
+    // The room an element takes in the page: its height and its margins (the margin gives back the room for the chips' glow).
+    const roomOf = (el: HTMLElement | null) => {
+      if (!el) return 0;
+      const st = getComputedStyle(el);
+      return el.offsetHeight + parseFloat(st.marginTop) + parseFloat(st.marginBottom);
+    };
+    let room = 0;
+    if (was.filters !== showFilters) room = (showFilters ? 1 : -1) * roomOf(filtersBox.current);
+    else if (was.interests !== showInterests) room = (showInterests ? 1 : -1) * roomOf(interestsBox.current);
+    if (!room) return;
+    box.animate([{ transform: `translateY(${-room}px)` }, { transform: "translateY(0px)" }], { duration: 360, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  }, [showFilters, showInterests, still]);
+  const chipsIn = { opacity: 1, transition: { duration: 0.26, delay: 0.06, ease: "easeOut" } } as const;
+  const chipsOut = { opacity: 0, transition: { duration: 0.16, ease: "easeOut" } } as const;
   const filtersNode = (
-    <AnimatePresence initial={false}>
-      {forYou && hasProfile && (
-      // The chips fold away with Requests and unfold with For you, rather than the page under them jumping. Each row's room for
-      // its chips' glow (the padding under them) is inside the folding box, and the margin that takes that room back folds
-      // with it, so the box can clip what it holds the whole way without ever cutting the chosen chip's glow, and nothing
-      // changes when it comes to rest.
-      <motion.div key="filters" className="overflow-hidden" initial={{ height: 0, opacity: 0, marginBottom: 0 }} animate={{ height: "auto", opacity: 1, marginBottom: -20 }} exit={{ height: 0, opacity: 0, marginBottom: 0 }} transition={spring}>
+    <AnimatePresence initial={false} mode="popLayout">
+      {showFilters && (
+      // The chips appear and go with For you. Each row's room for its chips' glow (the padding under them) is inside the box,
+      // and the margin under it takes that room back.
+      <motion.div key="filters" ref={filtersBox} className="-mb-5" initial={{ opacity: 0 }} animate={chipsIn} exit={chipsOut}>
       <div className="pt-4">
         <ChipRow chosen={filter} label={t("meet.people.filter")} className="gap-2 px-4 pt-2 pb-7 md:px-6">
           {filters.map((f) => (
@@ -396,9 +423,9 @@ function PeopleView() {
             </Chip>
           ))}
         </ChipRow>
-        <AnimatePresence initial={false}>
-          {filter === "interests" && (
-            <motion.div key="interests" className="overflow-hidden" initial={{ height: 0, opacity: 0, marginTop: 0 }} animate={{ height: "auto", opacity: 1, marginTop: -20 }} exit={{ height: 0, opacity: 0, marginTop: 0 }} transition={spring}>
+        <AnimatePresence initial={false} mode="popLayout">
+          {showInterests && (
+            <motion.div key="interests" ref={interestsBox} className="-mt-5" initial={{ opacity: 0 }} animate={chipsIn} exit={chipsOut}>
               <InterestRows label={t("meet.people.interestPick")} picked={interest} onPick={(k) => setInterest(interest === k ? null : k)} t={t} />
             </motion.div>
           )}
@@ -455,7 +482,7 @@ function PeopleView() {
             <ScrollPage drop="people-side">
               {segmented}
               {filtersNode}
-              <div className="relative mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
+              <div ref={under} className="relative mt-4 min-h-[min(60dvh,480px)]">{fade(`side|${shownKey}`, status)}</div>
             </ScrollPage>
           </div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
@@ -474,7 +501,7 @@ function PeopleView() {
           <ScrollPage drop="people">
             {segmented}
             {filtersNode}
-            <div className={cn("relative mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>
+            <div ref={under} className={cn("relative mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>
           </ScrollPage>
         </>
       )}

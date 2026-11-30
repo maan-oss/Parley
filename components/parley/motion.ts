@@ -19,21 +19,25 @@ export const EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 // Everything that moves into place: sheets, menus, banners, pickers, list rows, pills, the tab bar. Quick, with the
 // faintest give.
 // A height or width opening up has no give, so what's under it doesn't wobble.
+// Every spring runs all the way in (restDelta, restSpeed): by default one stops within half a pixel of where it is going and
+// jumps the rest, and that last jump, at the very end of a move, read as a judder.
+const REST = { restDelta: 0.01, restSpeed: 0.05 } as const;
 export const spring: Transition = {
   type: "spring",
   visualDuration: 0.28,
   // No give: even a faint overshoot read as a judder on anything that moved far (a list sliding, a card moving up).
   bounce: 0,
-  height: { type: "spring", visualDuration: 0.3, bounce: 0 },
-  width: { type: "spring", visualDuration: 0.3, bounce: 0 },
+  ...REST,
+  height: { type: "spring", visualDuration: 0.3, bounce: 0, ...REST },
+  width: { type: "spring", visualDuration: 0.3, bounce: 0, ...REST },
 };
 // Small things that pop: a reaction, a tick, a count appearing, a tile in a menu. Quicker, with a little more life.
 export const popSpring: Transition = { type: "spring", visualDuration: 0.26, bounce: 0.25 };
 // A pane changing width (the chat list folding away or being dragged), and a sheet going away: smooth, no bounce.
-export const paneSpring: Transition = { type: "spring", visualDuration: 0.32, bounce: 0 };
-export const settleSpring: Transition = { type: "spring", visualDuration: 0.26, bounce: 0 };
+export const paneSpring: Transition = { type: "spring", visualDuration: 0.32, bounce: 0, ...REST };
+export const settleSpring: Transition = { type: "spring", visualDuration: 0.26, bounce: 0, ...REST };
 // A sheet rising from the foot of the screen: no give, or it would lift clear of the edge and show a gap under it.
-export const sheetSpring: Transition = { type: "spring", visualDuration: 0.34, bounce: 0 };
+export const sheetSpring: Transition = { type: "spring", visualDuration: 0.34, bounce: 0, ...REST };
 // Fades and colour changes, and the quicker exit that goes with them.
 export const fade: Transition = { duration: DUR.base, ease: EASE };
 export const fadeFast: Transition = { duration: DUR.fast, ease: EASE };

@@ -1593,12 +1593,19 @@ function SheetPanel({
     };
     // The height is set here, in the same frame the content changed, as well as through the motion value (which writes it a
     // frame later): a body a frame behind its content would show a scroll bar for that frame.
-    // Rounded up to the next whole pixel (always up, so it never flips between two): a body a fraction shorter than what is in
-    // it could be scrolled by that fraction, and a phone flashed its scroll bar as a row opened.
-    const follow = (exact: number) => {
-      const h = Math.ceil(exact - 0.01);
+    // The exact height, fractions and all (rounded, what is under an opening row moved by a part of a pixel each frame, and
+    // was left that part out at the end). While something inside is opening or folding the body doesn't scroll (a body a
+    // fraction shorter than its content for a frame flashed a phone's scroll bar); it can again a moment after it stops.
+    let unclip = 0;
+    const follow = (h: number, moving = false) => {
       bodyH.jump(h);
       if (body.current) body.current.style.height = `${h}px`;
+      if (!moving) return;
+      clip(true);
+      window.clearTimeout(unclip);
+      unclip = window.setTimeout(() => {
+        if (!glide) clip(false);
+      }, 160);
     };
     // The exact height, fractions and all: a whole-pixel height (offsetHeight) rounds a different way from one frame to the
     // next while a row inside eases open, and everything under that row shook by a pixel.
@@ -1611,7 +1618,10 @@ function SheetPanel({
         setSized(true);
         return;
       }
-      if (Math.abs(h - target) < 0.5) return;
+      // Any change at all is followed, fractions included: a change under half a pixel left alone (as a fold came to rest and
+      // its last fraction of a pixel arrived) left the body that much off its content, and everything under the fold moved by
+      // it once, at the very end.
+      if (Math.abs(h - target) < 0.01) return;
       // How far the content moved since the last frame it was measured: a small step is something inside easing its height.
       const step = Math.abs(h - target);
       target = h;
@@ -1628,13 +1638,13 @@ function SheetPanel({
           glide = null;
           clip(false);
         }
-        follow(h);
+        follow(h, true);
         return;
       }
       // A glide, or one under way turned towards the new height (animate carries the speed it has on).
       const id = ++run;
       clip(true);
-      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.24, bounce: 0 });
+      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.24, bounce: 0, restDelta: 0.01, restSpeed: 0.05 });
       glide = controls;
       void controls.then(() => {
         if (id !== run) return;
@@ -1649,6 +1659,7 @@ function SheetPanel({
       ro.disconnect();
       run++;
       glide?.stop();
+      window.clearTimeout(unclip);
     };
   }, [fits, still, bodyH]);
   // On a computer the dialog is placed once, in the middle, and then holds its top edge: a change inside it grows or shrinks

@@ -220,8 +220,9 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
                   // Its words and buttons fade over the same time it takes to open or fold, so what is in it and the room it
                   // takes come and go as one, rather than the buttons vanishing first and an empty band closing after them.
                   initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1, transition: { height: { type: "spring", visualDuration: 0.3, bounce: 0 }, opacity: { duration: 0.26, ease: "easeOut" } } }}
-                  exit={{ height: 0, opacity: 0, transition: { height: { type: "spring", visualDuration: 0.28, bounce: 0 }, opacity: { duration: 0.24, ease: "easeIn" } } }}
+                  // On a curve that lands exactly (a spring stops short and jumps its last half pixel, a judder at the very end).
+                  animate={{ height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: [0.32, 0.72, 0, 1] }, opacity: { duration: 0.28, delay: 0.03, ease: "easeOut" } } }}
+                  exit={{ height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: [0.32, 0.72, 0, 1] }, opacity: { duration: 0.24, ease: [0.4, 0, 1, 1] } } }}
                   onAnimationStart={() => askRef.current?.setAttribute("data-growing", "")}
                   onAnimationComplete={() => askRef.current?.removeAttribute("data-growing")}
                   ref={askRef}
