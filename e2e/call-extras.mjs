@@ -111,6 +111,14 @@ try {
   await A.getByPlaceholder("Group name").fill(GROUP);
   await A.getByRole("button", { name: "Create group" }).click();
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  // Ada isn't the others' contact, so the group opens on its safety card for each and stays quiet (no ring) until they
+  // choose Stay.
+  const groupUrl = A.url();
+  for (const p of [B, C, D]) {
+    await p.goto(groupUrl);
+    await p.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+    await p.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+  }
 
   // Ada starts a voice call with Select people: everyone starts picked, she unpicks Dee. Ben and Cy are rung and join;
   // Dee isn't rung.

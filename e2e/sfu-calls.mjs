@@ -120,6 +120,15 @@ try {
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = new URL(A.url()).pathname.split("/").pop();
   log(true, "Ada makes a group of seven");
+  // Ada isn't the others' contact, so the group opens on its safety card for each and stays quiet (no ring) until they
+  // choose Stay.
+  await Promise.all(
+    pages.slice(1).map(async (page) => {
+      await page.goto(`${BASE}/chats/${chatId}`);
+      await page.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+      await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+    }),
+  );
 
   // Part 1: Ada starts a voice call. The other six accept the ring and join.
   await A.goto(`${BASE}/chats/${chatId}`);

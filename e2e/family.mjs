@@ -241,7 +241,7 @@ try {
   await S.getByRole("button", { name: "Next", exact: true }).click();
   await S.getByPlaceholder("Group name").fill(`Sid's group ${R}`);
   await S.getByRole("button", { name: "Create group" }).click();
-  await check("Sid is told Tee couldn't be added, as for anyone's privacy", S.getByText(`Couldn’t add ${TEE.name.split(" ")[0]}`).waitFor({ timeout: T }));
+  await check("Sid is told Tee couldn't be added, as for anyone's privacy", S.getByText(`Couldn’t add ${TEE.name.split(" ")[0]}`).first().waitFor({ timeout: T }));
   const sidGroup = await withDb(async (db) => (await db.one("SELECT m.chat_id FROM chat_members m JOIN chats c ON c.id = m.chat_id WHERE m.user_id = ? AND c.kind = 'group' ORDER BY m.joined_at DESC LIMIT 1", sidId))?.chat_id);
   log(!!sidGroup && (await memberRow(sidGroup, teeId)) === undefined, "Sid's group is made without Tee: the add is refused");
   log(!!sidGroup && (await memberRow(sidGroup, await userId(KIT.handle))) !== undefined, "and Kit, whom nothing holds back, is in it");

@@ -74,6 +74,12 @@ try {
   const chatId = new URL(A.url()).pathname.split("/").pop();
   log(true, "Ada makes a group with Ben and Cy");
 
+  // Ada isn't Ben's or Cy's contact, so the group opens on its safety card for each and stays quiet until they choose Stay.
+  // Ben chooses Stay; Cy hasn't yet.
+  await B.goto(`${BASE}/chats/${chatId}`);
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+  await B.locator("[data-safety-card]").waitFor({ state: "detached", timeout: T });
+
   // Ada starts a video call from the group. It rings.
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
@@ -94,6 +100,7 @@ try {
   await picture(A, "Ben");
   await picture(B, "Ada");
   log(true, "Ben joins from the ring, and each of them gets the other's picture");
+  log((await C.getByRole("dialog", { name: "Incoming group call" }).count()) === 0, "it doesn't ring for Cy, whose group is still on its safety card");
 
   // Cy opens the group and joins from the banner. Ada isn't his contact, so the group first opens on its safety card for
   // him, and he chooses Stay.
@@ -147,8 +154,6 @@ try {
 
   // The banner clears for Ben, and the call shows in Ada's call log under the group's name.
   await B.goto(`${BASE}/chats/${chatId}`);
-  // Ben joined the call from its ring, but hasn't chosen Stay on the group's safety card yet.
-  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
   await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await B.waitForTimeout(600);
   const leftover = await B.locator("button").filter({ hasText: "Group call in progress" }).count();

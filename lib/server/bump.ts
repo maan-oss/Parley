@@ -42,10 +42,14 @@ interface Match {
   until: number;
 }
 
-const listeners = new Map<Id, Listener>();
+// On globalThis, as the calls in progress are (lib/server/calls.ts): each of Next's server bundles has its own copy of this
+// module, and two phones bumping must meet in the same lists whichever page each sent from.
+type BumpGlobals = typeof globalThis & { __parleyBump?: { listeners: Map<Id, Listener>; onChannel: Map<number, Set<Id>>; matches: Map<string, Match> } };
+const bumpState = ((globalThis as BumpGlobals).__parleyBump ??= { listeners: new Map(), onChannel: new Map(), matches: new Map() });
+const listeners = bumpState.listeners;
 // Who is listening on each channel. Normally one phone; two only when every channel is already taken.
-const onChannel = new Map<number, Set<Id>>();
-const matches = new Map<string, Match>();
+const onChannel = bumpState.onChannel;
+const matches = bumpState.matches;
 
 function seat(userId: Id, channel: number) {
   let owners = onChannel.get(channel);

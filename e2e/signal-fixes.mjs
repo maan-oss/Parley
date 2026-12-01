@@ -370,23 +370,28 @@ try {
     if (!(await field.inputValue()).replace(/\D/g, "").endsWith(PHONE_2.replace(/\D/g, "").slice(2))) throw new Error(`the number went anyway: "${await field.inputValue()}"`);
   })());
   // ===== 7. A group call to someone whose Parley is closed rings for them when they open it =====
-  // Ada's 1:1 call ends first (she is busy until it does). Dan's Parley is then closed, and the group call rings for him.
+  // Ada makes a group with Ben and Dan. Ada isn't Dan's contact, so it opens on its safety card for him and stays quiet
+  // until he chooses Stay; he does. Ada's 1:1 call ends first (she is busy until it does). Dan's Parley is then closed, and
+  // the group call rings for him when he opens it.
+  const GROUP = `Signal crew ${R}`;
+  await A.goto(`${BASE}/new/group`);
+  for (const who of [BEN, DAN]) {
+    await A.getByPlaceholder("Search people").fill(who.handle);
+    await A.getByText(who.name, { exact: false }).first().click();
+  }
+  await clickReady(A.getByRole("button", { name: "Next", exact: true }));
+  await A.getByPlaceholder("Group name").fill(GROUP);
+  await clickReady(A.getByRole("button", { name: "Create group" }));
+  await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  const groupChat = new URL(A.url()).pathname.split("/").pop();
+  await D.goto(`${BASE}/chats/${groupChat}`);
+  const card = D.locator("[data-safety-card]");
+  if (await card.waitFor({ timeout: 8000 }).then(() => true, () => false)) await card.getByRole("button", { name: "Stay", exact: true }).click();
+  await D.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await D.close();
   await check("a group call to someone with Parley closed rings for them when they open it", (async () => {
     // A failure says where Ada was, which tells a missed navigation from a refused call.
     try {
-      const GROUP = `Signal crew ${R}`;
-      void GROUP;
-      await A.goto(`${BASE}/new/group`);
-      for (const who of [BEN, DAN]) {
-        await A.getByPlaceholder("Search people").fill(who.handle);
-        await A.getByText(who.name, { exact: false }).first().click();
-      }
-      await clickReady(A.getByRole("button", { name: "Next", exact: true }));
-      await A.getByPlaceholder("Group name").fill(GROUP);
-      await clickReady(A.getByRole("button", { name: "Create group" }));
-      await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
-      const groupChat = new URL(A.url()).pathname.split("/").pop();
       await A.goto(`${BASE}/chats/${groupChat}`);
       await clickReady(A.getByRole("button", { name: "Call", exact: true }));
       await A.getByRole("button", { name: "Video call", exact: true }).click();
@@ -397,8 +402,7 @@ try {
       await signIn(D2, DAN);
       const ring = D2.getByRole("dialog", { name: "Incoming group call" });
       await ring.waitFor({ timeout: T });
-      // The ring names who started it and offers Accept. The group's name shows once Dan holds its key, which he doesn't
-      // until he has opened the group, so a group he has never opened reads as "Group" here (the end-to-end design).
+      // The ring names who started it and offers Accept.
       const text = await ring.innerText();
       if (!text.includes(ADA.name)) throw new Error(`the ring does not say who started the call: ${text.slice(0, 160)}`);
       await ring.getByRole("button", { name: "Join", exact: true }).waitFor({ timeout: T });

@@ -137,6 +137,11 @@ try {
   await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const chatId = new URL(A.url()).pathname.split("/").pop();
 
+  // Ada isn't Ben's contact, so the group stays quiet for him (no ring) until he chooses Stay on its safety card.
+  await B.goto(`${BASE}/chats/${chatId}`);
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+  await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+
   // Ada starts a video call, Ben accepts, and Cy joins from the banner.
   await A.goto(`${BASE}/chats/${chatId}`);
   await A.getByRole("button", { name: "Call", exact: true }).click();
@@ -253,6 +258,9 @@ try {
   await D.getByRole("button", { name: "Create group" }).click();
   await D.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   const deeChat = new URL(D.url()).pathname.split("/").pop();
+  await B.goto(`${BASE}/chats/${deeChat}`);
+  await B.locator("[data-safety-card]").getByRole("button", { name: "Stay", exact: true }).click();
+  await B.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
   await D.goto(`${BASE}/chats/${deeChat}`);
   await D.getByRole("button", { name: "Call", exact: true }).click();
   await D.getByRole("button", { name: "Video call", exact: true }).click();

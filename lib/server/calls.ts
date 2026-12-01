@@ -18,6 +18,7 @@ import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
 import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, layerChanges, producersOf, produce, routerCapabilities, setLayer, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
+import { takeTurn } from "./security";
 
 // Live calls live in memory on the server: who is ringing whom, and whether it has been answered.
 // Audio and video travel directly between the two browsers (WebRTC); the server only relays setup messages.
@@ -38,7 +39,14 @@ interface LiveCall {
   tabs?: Record<string, string | undefined>;
 }
 
-type Globals = typeof globalThis & { __parleyLiveCalls?: Map<string, LiveCall> };
+// Kept on globalThis, as every list of calls in progress here is: a call is placed through its own route (app/api/call) and
+// carried on by server actions, which Next bundles apart, each with its own copy of this module.
+type Globals = typeof globalThis & {
+  __parleyLiveCalls?: Map<string, LiveCall>;
+  __parleyScreening?: Map<string, ScreenedCall>;
+  __parleySilenced?: Map<string, SilencedCall>;
+  __parleyRungAt?: WeakMap<LiveGroup, Map<string, number>>;
+};
 const g = globalThis as Globals;
 const live: Map<string, LiveCall> = (g.__parleyLiveCalls ??= new Map());
 
@@ -81,7 +89,7 @@ interface ScreenedCall {
   ringingAt: number;
   timer: ReturnType<typeof setTimeout> | null;
 }
-const screening = new Map<string, ScreenedCall>();
+const screening: Map<string, ScreenedCall> = (g.__parleyScreening ??= new Map());
 const SCREEN_MS = 60_000;
 // The longest sealed reason the server passes on (a few hundred characters of text, sealed for each of the devices).
 const MAX_REASON_CHARS = 60_000;
@@ -104,7 +112,7 @@ interface SilencedCall {
   ringingAt: number;
   timer: ReturnType<typeof setTimeout> | null;
 }
-const silenced = new Map<string, SilencedCall>();
+const silenced: Map<string, SilencedCall> = (g.__parleySilenced ??= new Map());
 
 // A supervised teen (lib/family.ts): calls from people who aren't their contacts never ring, whatever their own call filtering
 // says, and in their quiet hours only their parent's calls ring. The caller hears an unanswered call, as with anyone silenced.
@@ -206,6 +214,9 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia, 
   if (media !== "voice" && media !== "video") return failure("calls.pickMedia");
   if ((await isBlocked(callee, caller)) || (await isBlocked(caller, callee))) return failure("calls.blocked");
   if (busy(caller)) return failure("calls.busy");
+  // Ringing someone over and over, or ringing many people, has a limit: a few tries at one person in ten minutes, and some
+  // dozens of calls an hour.
+  if (!takeTurn(`call-to:${caller}:${callee}`, 8, 600_000) || !takeTurn(`call-from:${caller}`, 60, 3_600_000)) return failure("channels.tooMany");
 
   // Screened: the caller is asked why they're calling; nothing rings until they say (screenReason).
   if (await screensCallFrom(callee, caller)) {
@@ -222,9 +233,9 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia, 
     return { ok: true, callId: quiet.id, status: "ringing" };
   }
 
-  // A call makes the two people contacts (README: "people you've called" are contacts), so each can see the other's
-  // contacts-only details from now on. The person being called learns who is calling.
-  await makeContact(callee, caller, "call");
+  // Calling someone makes them the caller's contact (README: "people you've called" are contacts), so the person called can
+  // see who is calling. The other way round waits for an answer: a call nobody picked up doesn't make a stranger the
+  // contact of the person they rang (who would otherwise be shown their updates and contacts-only details).
   await makeContact(caller, callee, "call");
   // The contacts writes above wait on the database, so the caller is checked again before the call is recorded.
   if (busy(caller)) return failure("calls.busy");
@@ -267,11 +278,9 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean,
     callEvent(call.callerId, { kind: "accepted", callId });
     // Each person's other tabs and devices: the ring stops there, and they can move the call to themselves.
     await announceLive(call);
-    // A screened call: answering it is what makes the two contacts, as an ordinary call does when it's placed.
-    if (call.reason !== undefined) {
-      await makeContact(callee, call.callerId, "call");
-      await makeContact(call.callerId, callee, "call");
-    }
+    // Answering is what makes the caller the contact of the person called (and, for a screened call, the other way too).
+    await makeContact(callee, call.callerId, "call");
+    if (call.reason !== undefined) await makeContact(call.callerId, callee, "call");
     // Answering also says yes to a message request the caller had sent, as replying does (lib/server/screening.ts).
     await acceptRequestFrom(callee, call.callerId);
     return { ok: true, callId };
@@ -646,6 +655,8 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
   }
   if (busy(caller)) return failure("calls.busy");
   if (groupsByChat.has(chatId)) return failure("calls.groupBusy");
+  // Starting a group's call over and over rings everyone in it each time: a few starts a group in ten minutes, some an hour.
+  if (!takeTurn(`group-call:${caller}:${chatId}`, 6, 600_000) || !takeTurn(`group-calls:${caller}`, 30, 3_600_000)) return failure("channels.tooMany");
 
   const grp: LiveGroup = {
     id: randomUUID(),
@@ -687,6 +698,9 @@ async function startGroupCall$impl(caller: string, chatId: string, media: CallMe
     // Someone in another group call can't take this one; someone on a one-to-one call hears it as call waiting.
     if (m === caller || inGroupCall(m)) continue;
     if (picked && !picked.has(m)) continue;
+    // Not rung: someone who hasn't said Stay to the group yet (it stays quiet until then, lib/server/screening.ts), or a
+    // supervised teen whose calls are silenced now (quiet hours). They still see the call in the chat and can join.
+    if ((await screenKindOf(chatId, m)) || (await familySilences(m, caller))) continue;
     const from = await userFor(m, caller);
     if (!from) continue;
     // An encrypted group's name reads as "Group" here (lib/server/engine.ts labelFor).
@@ -1267,7 +1281,7 @@ function setGroupState$impl(actor: string, callId: string, video: boolean, scree
 }
 
 // When each person in a group was last rung mid-call, so one person can't be rung over and over (ringGroupMember).
-const rungAt = new WeakMap<LiveGroup, Map<string, number>>();
+const rungAt: WeakMap<LiveGroup, Map<string, number>> = (g.__parleyRungAt ??= new WeakMap());
 // How soon the same person can be rung again.
 const RING_AGAIN_MS = 15_000;
 
@@ -1283,6 +1297,9 @@ async function ringGroupMember$impl(actor: string, callId: string, userId: strin
   const times = rungAt.get(grp) ?? new Map<string, number>();
   rungAt.set(grp, times);
   if (Date.now() - (times.get(userId) ?? 0) < RING_AGAIN_MS) return { ok: true, callId };
+  // Quiet for them, as when the call started (startGroupCall): the ringer isn't told, as with a call silenced one-to-one.
+  if ((await screenKindOf(grp.chatId, userId)) || (await familySilences(userId, actor))) return { ok: true, callId };
+  if (!takeTurn(`call-from:${actor}`, 60, 3_600_000)) return failure("channels.tooMany");
   times.set(userId, Date.now());
   const chat = await chatRow(grp.chatId);
   const from = await userFor(userId, actor);
@@ -1561,10 +1578,16 @@ async function addToCall$impl(actor: string, callId: string, invitees: unknown):
   if (!other) return failure("calls.notYours");
   const ids = Array.isArray(invitees) ? [...new Set(invitees.filter((x): x is string => typeof x === "string" && x !== actor && x !== other))].slice(0, callMax() - 2) : [];
   if (ids.length === 0) return failure("calls.notYours");
+  // Someone whose call filtering would screen or silence the actor's call (or a supervised teen's, lib/family.ts) is added but
+  // not rung: they find a missed call link in Calls, as a silenced one-to-one call leaves a missed call.
+  const quiet = new Set<string>();
   for (const id of ids) {
     if (!(await userRow(id))) return failure("calls.notOnParley");
     if ((await isBlocked(id, actor)) || (await isBlocked(actor, id))) return failure("calls.blocked");
+    if ((await screensCallFrom(id, actor)) || (await silencesCallFrom(id, actor))) quiet.add(id);
   }
+  // Adding people rings them, so it counts as calling them (startCall's limits).
+  for (const id of ids) if (!takeTurn(`call-to:${actor}:${id}`, 8, 600_000) || !takeTurn(`call-from:${actor}`, 60, 3_600_000)) return failure("channels.tooMany");
   // The checks above waited on the database: the call may have ended meanwhile.
   if (live.get(callId) !== call) return failure("calls.ended");
   const now = Date.now();
@@ -1588,7 +1611,7 @@ async function addToCall$impl(actor: string, callId: string, invitees: unknown):
   await tx(() => logCall(call, "answered", Math.round((now - (call.answeredAt ?? now)) / 1000)));
   callEvent(other, { kind: "upgrade", callId: call.id, linkId: row.id });
   for (const id of ids) {
-    if (inGroupCall(id)) continue;
+    if (inGroupCall(id) || quiet.has(id)) continue;
     const from = await userFor(id, actor);
     if (!from) continue;
     grp.invited.add(id);

@@ -1,5 +1,6 @@
 // Calling someone found by search who isn't a contact yet. Fay finds Gus on the Calls screen and calls him: Gus's
-// phone rings, and the call makes them contacts both ways. Hal silences unknown callers, so Fay's call to him doesn't
+// phone rings and Gus becomes Fay's contact; Fay becomes his only if he answers, so an unanswered stranger's call shows
+// her nothing more of him. Hal silences unknown callers, so Fay's call to him doesn't
 // ring (Fay hears it ring, and can cancel). Ida has blocked Fay, so the call screen says so instead of waiting.
 // Needs PARLEY_URL and DATABASE_URL to read and change the stored documents.
 import { chromium } from "playwright-core";
@@ -92,7 +93,7 @@ try {
   const halId = await userIdOf(HAL.handle);
   const idaId = await userIdOf(IDA.handle);
 
-  // ----- 1. A stranger found by search can be called; the call rings them and makes them contacts -----
+  // ----- 1. A stranger found by search can be called; the call rings them -----
   await G.goto(`${BASE}/chats`);
   await dialFromCalls(F, GUS);
   await F.waitForURL(new RegExp(`/call/${gusId}`), { timeout: T });
@@ -102,7 +103,7 @@ try {
     "Fay's call screen doesn't refuse the stranger",
   );
   await F.getByRole("button", { name: "Cancel call", exact: true }).waitFor({ timeout: T });
-  log((await contactRow(gusId, fayId)) && (await contactRow(fayId, gusId)), "the call makes Fay and Gus contacts both ways");
+  log((await contactRow(fayId, gusId)) && !(await contactRow(gusId, fayId)), "ringing makes Gus Fay's contact, not the other way until he answers");
   await shot(G, "1-g-ringing.png");
   await G.getByRole("button", { name: "Decline", exact: true }).click();
   await G.getByRole("dialog", { name: "Incoming call" }).waitFor({ state: "detached", timeout: T });
