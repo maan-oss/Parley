@@ -1,9 +1,11 @@
+import { createHash } from "node:crypto";
 import { all, one, run, tx } from "./pg";
+import { takeTurn } from "./security";
 import { emit } from "./bus";
 import { applyOps, readDoc } from "./docs";
 import { userFor, usersFor } from "./accounts";
 import { removeMedia, mediaUnusable } from "./uploads";
-import { listedBy, contactListOf } from "./contacts";
+import { statusContactsOf } from "./contacts";
 import { isViewOnceMedia } from "./view-once";
 import { checkEnvelope, envelopeFor } from "./e2e";
 import { audienceOf, circleOf, isContactCircle, scopeOf, statusOwnersVisibleTo, statusReach, statusRule, statusVisibleTo, type Reach, type StatusRule, type UpdateCircle } from "./status-audience";
@@ -39,6 +41,8 @@ interface StatusRow {
   meta: string;
   media: string | null;
   poster: string | null;
+  // The music that plays with the update (its own file), kept so it goes when the update goes.
+  music: string | null;
   created_at: number;
   // The sealed content of an encrypted update (null for one sent in the clear).
   cipher: string | null;
@@ -71,6 +75,21 @@ async function liveRowsOf(owner: string, now = Date.now()): Promise<StatusRow[]>
 
 const rowLive = (row: StatusRow, now = Date.now()) => isLive({ createdAt: row.created_at }, now);
 const circle = (row: Pick<StatusRow, "audience" | "scope_id">): UpdateCircle => circleOf(row.audience, row.scope_id);
+
+// A channel's update is the channel speaking, as its posts are: its followers aren't handed the profile of whichever admin
+// shared it, and the admin isn't told which followers viewed, reacted or voted, only how many. A follower in the admin's copy
+// is a stand-in id, the same for one person across that update (so a changed reaction or vote replaces their earlier one) and
+// different on every update, so nothing can be pieced together across them.
+const forChannel = (row: Pick<StatusRow, "audience">) => row.audience === "channel";
+const standIn = (statusId: string, userId: string) => `~${createHash("sha256").update(`${statusId}:${userId}`).digest("base64url").slice(0, 22)}`;
+const shownAs = (row: Pick<StatusRow, "id" | "audience">, userId: string) => (forChannel(row) ? standIn(row.id, userId) : userId);
+
+// Whether this person has read receipts on (on unless they turned them off). As on WhatsApp, with them off the people whose
+// updates they view aren't told, and they in turn don't see who viewed theirs.
+async function receiptsOn(userId: string): Promise<boolean> {
+  const row = await one<{ r: string | null }>("SELECT json::json->'settings'->>'readReceipts' AS r FROM docs WHERE user_id = ?", [userId]);
+  return row?.r !== "false";
+}
 
 function parseMeta(raw: string): StatusMeta | undefined {
   try {
@@ -131,14 +150,19 @@ async function extrasFor(viewer: string, rows: StatusRow[]): Promise<Extras> {
     for (const v of await inChunks<{ status_id: string; self: string }>((m) => `SELECT status_id, self FROM status_votes WHERE user_id = ? AND status_id IN (${m})`, others, [viewer])) x.myVotes.set(v.status_id, v.self);
   }
   if (own.length) {
-    for (const v of await inChunks<{ status_id: string; viewer_id: string; at: number }>((m) => `SELECT status_id, viewer_id, at FROM status_views WHERE status_id IN (${m}) ORDER BY at`, own)) {
-      pushTo(x.views, v.status_id, { id: v.viewer_id, at: v.at });
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const as = (statusId: string, userId: string) => shownAs(byId.get(statusId) ?? { id: statusId, audience: "rule" }, userId);
+    // Views kept quiet (the viewer's read receipts were off) aren't shown, and with the owner's own off, none are.
+    if (await receiptsOn(viewer)) {
+      for (const v of await inChunks<{ status_id: string; viewer_id: string; at: number }>((m) => `SELECT status_id, viewer_id, at FROM status_views WHERE status_id IN (${m}) AND NOT quiet ORDER BY at`, own)) {
+        pushTo(x.views, v.status_id, { id: as(v.status_id, v.viewer_id), at: v.at });
+      }
     }
     for (const r of await inChunks<{ status_id: string; user_id: string; emoji: string; at: number }>((m) => `SELECT status_id, user_id, emoji, at FROM status_reactions WHERE status_id IN (${m}) ORDER BY at`, own)) {
-      pushTo(x.reactions, r.status_id, { id: r.user_id, emoji: r.emoji, at: r.at });
+      pushTo(x.reactions, r.status_id, { id: as(r.status_id, r.user_id), emoji: r.emoji, at: r.at });
     }
     for (const v of await inChunks<{ status_id: string; user_id: string; cipher: string; at: number }>((m) => `SELECT status_id, user_id, cipher, at FROM status_votes WHERE status_id IN (${m}) ORDER BY at`, own)) {
-      pushTo(x.votes, v.status_id, { id: v.user_id, cipher: v.cipher, at: v.at });
+      pushTo(x.votes, v.status_id, { id: as(v.status_id, v.user_id), cipher: v.cipher, at: v.at });
     }
   }
   return x;
@@ -201,7 +225,7 @@ async function deliverable(viewer: string, row: StatusRow, known?: Extras): Prom
 async function groupAndChannelUpdatesFor(viewer: string, now: number): Promise<StatusRow[]> {
   const rows = await all<StatusRow>(
     `SELECT * FROM statuses WHERE created_at > ? AND (
-       (audience = 'group' AND scope_id IN (SELECT chat_id FROM chat_members WHERE user_id = ?))
+       (audience = 'group' AND scope_id IN (SELECT chat_id FROM chat_members WHERE user_id = ? AND screen IS NULL))
        OR (audience = 'channel' AND scope_id IN (SELECT channel_id FROM channel_follows WHERE user_id = ?))
      ) ORDER BY created_at`,
     [now - STATUS_TTL, viewer, viewer],
@@ -222,13 +246,13 @@ async function groupAndChannelUpdatesFor(viewer: string, now: number): Promise<S
 // together (extrasFor), so the work stays a handful of statements however many people have updates.
 export async function statusesFor(viewer: string): Promise<Status[]> {
   const now = Date.now();
-  const owners = [...new Set([viewer, ...(await listedBy(viewer))])];
+  const owners = [...new Set([viewer, ...(await statusContactsOf(viewer))])];
   const rows = await all<StatusRow>("SELECT * FROM statuses WHERE user_id = ANY(?::text[]) AND audience IN ('rule', 'close') AND created_at > ? ORDER BY created_at", [owners, now - STATUS_TTL]);
   const byOwner = new Map<string, StatusRow[]>();
   for (const row of rows) byOwner.set(row.user_id, [...(byOwner.get(row.user_id) ?? []), row]);
   const posting = owners.filter((o) => byOwner.has(o));
-  // Everyone in `owners` lists the viewer as a contact, which is the first half of statusVisibleTo. Each update is then kept
-  // by its own circle: a close friends update only where the viewer is on the owner's list.
+  // Everyone in `owners` is the viewer's contact for status updates both ways, which is the first half of statusVisibleTo. Each
+  // update is then kept by its own circle: a close friends update only where the viewer is on the owner's list.
   const allowed = await statusOwnersVisibleTo(posting, viewer);
   const kept = posting.flatMap((o) =>
     byOwner.get(o)!.filter((row) => {
@@ -246,9 +270,9 @@ export async function statusesFor(viewer: string): Promise<Status[]> {
   return out.sort((a, b) => b.createdAt - a.createdAt);
 }
 
-// The people this person can pick for "My contacts except…" and "Only share with…": their contact list.
+// The people this person can pick for "My contacts except…" and "Only share with…": their contacts for status updates.
 export async function statusContactsFor(viewer: string): Promise<User[]> {
-  const users = await usersFor(viewer, await contactListOf(viewer));
+  const users = await usersFor(viewer, await statusContactsOf(viewer));
   return users.sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -263,8 +287,10 @@ const MAX_STATUS_CIPHER_CHARS = 200_000;
 async function ownedFile(actor: string, src: unknown): Promise<string | null> {
   const id = typeof src === "string" ? MEDIA_SRC.exec(src)?.[1] : undefined;
   if (!id) return null;
-  const row = await one<{ owner_id: string }>("SELECT owner_id FROM media WHERE id = ?", [id]);
-  if (!row || row.owner_id !== actor) return null;
+  const row = await one<{ owner_id: string; purpose: string | null }>("SELECT owner_id, purpose FROM media WHERE id = ?", [id]);
+  // A file sent in a chat stays the chat's: an update that borrowed it would take it away when the update ends, and keep
+  // it from the people in the chat who aren't in the update's audience while it lasts.
+  if (!row || row.owner_id !== actor || row.purpose === "message") return null;
   if (await isViewOnceMedia(id)) return null;
   return (await mediaUnusable(id, false)) ? null : id;
 }
@@ -288,6 +314,7 @@ type Checked = {
   cipher: string;
   media: string | null;
   poster: string | null;
+  music: string | null;
   audience: "rule" | "close" | "group" | "channel";
   scope: string | null;
   circle: UpdateCircle;
@@ -299,15 +326,24 @@ const SCOPE_ID = /^[A-Za-z0-9_-]{1,80}$/;
 // is at most MAX_ENVELOPE_CHARS, so a bigger audience couldn't be sealed at all: it is refused here with a message instead.
 export const MAX_SCOPE_DEVICES = 1000;
 
-// Whether this person may post an update to a group they are in, or to a channel they own or run.
-// Whether this person may post an update to a group they are in, or a channel they own or run.
+// How much one person may share and react: updates an hour and live at once, reactions and poll votes a minute.
+const POSTS_PER_HOUR = 30;
+const LIVE_MAX = 100;
+const REACTS_PER_MINUTE = 60;
+const VOTES_PER_MINUTE = 30;
+
+// Whether this person may post an update to a group they are in (and have said yes to), or a channel they own or run.
 export async function mayPostTo(actor: string, kind: "group" | "channel", id: string): Promise<boolean> {
   if (kind === "group") {
-    return (await one("SELECT 1 FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE c.id = ? AND c.kind = 'group' AND m.user_id = ?", [id, actor])) !== undefined;
+    return (await one("SELECT 1 FROM chats c JOIN chat_members m ON m.chat_id = c.id WHERE c.id = ? AND c.kind = 'group' AND m.user_id = ? AND m.screen IS NULL", [id, actor])) !== undefined;
   }
+  // An admin only while they follow the channel, as everywhere else (lib/server/channels.ts, placeIn).
   return (
-    (await one("SELECT 1 FROM channels c WHERE c.id = ? AND (c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?))", [id, actor, actor])) !==
-    undefined
+    (await one(
+      `SELECT 1 FROM channels c WHERE c.id = ? AND (c.owner_id = ? OR EXISTS (
+         SELECT 1 FROM channel_admins a JOIN channel_follows f ON f.channel_id = a.channel_id AND f.user_id = a.user_id WHERE a.channel_id = c.id AND a.user_id = ?))`,
+      [id, actor, actor],
+    )) !== undefined
   );
 }
 
@@ -350,8 +386,14 @@ export async function checkSealedStatus(actor: string, s: Status): Promise<Check
     poster = await ownedFile(actor, s.meta?.poster);
     if (!poster) return failure("media.posterNotUploaded");
   }
+  // Music with the update is a file of its own: the poster's, finished, and kept with the update so it goes when it goes.
+  let music: string | null = null;
+  if (s.meta?.musicSrc !== undefined) {
+    music = await ownedFile(actor, s.meta.musicSrc);
+    if (!music) return failure("media.uploadFailed");
+  }
   const audience = scoped ? (s.audience as "group" | "channel") : s.audience === "close" ? "close" : "rule";
-  return { ok: true, sent, cipher: s.cipher, media, poster, audience, scope, circle: circleOf(audience, scope) };
+  return { ok: true, sent, cipher: s.cipher, media, poster, music, audience, scope, circle: circleOf(audience, scope) };
 }
 
 async function hasDevice(userId: string): Promise<boolean> {
@@ -366,21 +408,27 @@ async function hasDevice(userId: string): Promise<boolean> {
 // someone who has joined its audience since has no entry for it: the owner's browser is asked for their copy (keyless), as
 // for someone let in after an update was shared.
 export async function postStatus(actor: string, s: Status, clientId: string, late = false): Promise<Result> {
+  // Sharing has a limit, as a channel's posting does: a few dozen an hour, and no more than LIVE_MAX live at once. A booked
+  // update going out at its time was counted when it was booked.
+  if (!late && typeof s?.id === "string" && !(await statusRow(s.id)) && !takeTurn(`status-post:${actor}`, POSTS_PER_HOUR, 3_600_000)) return failure("channels.tooMany");
   const checked = await checkSealedStatus(actor, s);
   if (!checked.ok) return checked;
-  const { sent, cipher, media, poster, audience, scope, circle: to } = checked;
+  const { sent, cipher, media, poster, music, audience, scope, circle: to } = checked;
   // The check for an update with this id, and the insert, are one write, so a repeated post can't insert twice.
   return tx<Result>(async () => {
     const existing = await statusRow(s.id);
     if (existing) return existing.user_id === actor ? ok : failure("status.cantShare");
+    const live = await one<{ n: number | string }>("SELECT COUNT(*) AS n FROM statuses WHERE user_id = ? AND created_at > ?", [actor, Date.now() - STATUS_TTL]);
+    if (Number(live?.n ?? 0) >= LIVE_MAX) return failure("channels.tooMany");
     const members = await audienceOf(actor, to);
     if (scope && (await deviceCountOf(members)) > MAX_SCOPE_DEVICES) return failure("status.audienceTooLarge");
-    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, created_at, cipher, audience, scope_id) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?, ?, ?)", [
+    await run("INSERT INTO statuses (id, user_id, kind, body, bg, meta, media, poster, music, created_at, cipher, audience, scope_id) VALUES (?, ?, ?, '', '', '{}', ?, ?, ?, ?, ?, ?, ?)", [
       s.id,
       actor,
       s.kind,
       media,
       poster,
+      music,
       Date.now(),
       cipher,
       audience,
@@ -399,7 +447,7 @@ export async function postStatus(actor: string, s: Status, clientId: string, lat
     await deliver(actor, [{ type: "addStatus", status: keyless.length ? { ...own, keyless } : own }], clientId);
     for (const { userId, copy } of copies) {
       await storeKey(s.id, userId, copy);
-      await deliver(userId, [...(await profileOps(userId, actor)), { type: "addStatus", status: await toStatus(userId, row) }]);
+      await deliver(userId, [...(forChannel(row) ? [] : await profileOps(userId, actor)), { type: "addStatus", status: await toStatus(userId, row) }]);
     }
     return ok;
   });
@@ -420,7 +468,7 @@ export async function grantStatusKey(actor: string, statusId: string, userId: st
     const copy = envelopeFor(sent.envelope, sent.owners, userId);
     if (!hasEntries(copy)) return failure("e2e.noDevices");
     await storeKey(row.id, userId, copy);
-    await deliver(userId, [...(await profileOps(userId, actor)), { type: "addStatus", status: await toStatus(userId, row) }]);
+    await deliver(userId, [...(forChannel(row) ? [] : await profileOps(userId, actor)), { type: "addStatus", status: await toStatus(userId, row) }]);
     // The owner's other tabs get the update without its list of people waiting for a key.
     await deliver(actor, [{ type: "addStatus", status: await toStatus(actor, row) }], clientId);
     return ok;
@@ -431,12 +479,15 @@ export async function grantStatusKey(actor: string, statusId: string, userId: st
 
 // A gone update's photo, clip and still frame go too, unless something else still shows them (an update booked for later
 // among them). Also used for a booked update that is cancelled (lib/server/scheduled-statuses.ts), once its row is gone.
-export async function dropMedia(row: { media: string | null; poster: string | null }) {
-  for (const id of [row.media, row.poster]) {
+export async function dropMedia(row: { media: string | null; poster: string | null; music?: string | null }) {
+  for (const id of [row.media, row.poster, row.music ?? null]) {
     if (!id) continue;
     const used = await one(
-      "SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM statuses WHERE media = ? OR poster = ? UNION ALL SELECT 1 FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1",
-      [id, id, id, id, id, id, id, id],
+      `SELECT 1 FROM users WHERE photo = ? OR banner = ? UNION ALL SELECT 1 FROM chats WHERE photo = ? OR banner = ?
+       UNION ALL SELECT 1 FROM statuses WHERE media = ? OR poster = ? OR music = ?
+       UNION ALL SELECT 1 FROM scheduled_statuses WHERE media = ? OR poster = ? OR music = ?
+       UNION ALL SELECT 1 FROM media WHERE id = ? AND purpose = 'message' LIMIT 1`,
+      [id, id, id, id, id, id, id, id, id, id, id],
     );
     if (!used) await removeMedia(id);
   }
@@ -478,11 +529,15 @@ export async function sweepStatuses(now = Date.now()) {
 // ----- Views and reactions -----
 
 // Records that the actor has seen an update, once. Returns the ops that tell the owner.
+// A viewer with read receipts off is recorded quietly (so their own devices know they've seen it) and the owner isn't told; an
+// owner with them off isn't told either. A channel's admin is told only that someone viewed, by a stand-in id.
 async function recordView(actor: string, row: StatusRow): Promise<Op[]> {
   const at = Date.now();
+  const quiet = !(await receiptsOn(actor));
   // One statement: the view is inserted only the first time, and `changes` says whether it was.
-  const res = await run("INSERT INTO status_views (status_id, viewer_id, at) VALUES (?, ?, ?) ON CONFLICT (status_id, viewer_id) DO NOTHING", [row.id, actor, at]);
-  if (Number(res.changes) === 0) return [];
+  const res = await run("INSERT INTO status_views (status_id, viewer_id, at, quiet) VALUES (?, ?, ?, ?) ON CONFLICT (status_id, viewer_id) DO NOTHING", [row.id, actor, at, quiet]);
+  if (Number(res.changes) === 0 || quiet || !(await receiptsOn(row.user_id))) return [];
+  if (forChannel(row)) return [{ type: "statusView", statusId: row.id, viewer: standIn(row.id, actor), at }];
   return [...(await profileOps(row.user_id, actor)), { type: "statusView", statusId: row.id, viewer: actor, at }];
 }
 
@@ -501,6 +556,7 @@ export async function viewStatus(actor: string, id: string, clientId: string): P
 // An empty emoji takes the reaction back (a second tap on the heart).
 export async function reactToStatus(actor: string, statusId: string, emoji: string, clientId: string): Promise<Result> {
   if (typeof emoji !== "string" || emoji.length > 32 || (emoji !== "" && !SINGLE_EMOJI.test(emoji))) return failure("status.pickEmoji");
+  if (!takeTurn(`status-react:${actor}`, REACTS_PER_MINUTE, 60_000)) return failure("channels.tooMany");
   // Checking that the update is still there and may be reacted to, and recording the reaction, are one write.
   return tx<Result>(async () => {
     const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
@@ -511,7 +567,7 @@ export async function reactToStatus(actor: string, statusId: string, emoji: stri
     else await run("INSERT INTO status_reactions (status_id, user_id, emoji, at) VALUES (?, ?, ?, ?) ON CONFLICT(status_id, user_id) DO UPDATE SET emoji = excluded.emoji, at = excluded.at", [row.id, actor, emoji, at]);
     const op: Op = { type: "statusReact", statusId: row.id, userId: actor, emoji, at };
     await deliver(actor, [op], clientId);
-    await deliver(row.user_id, [...(await recordView(actor, row)), op]);
+    await deliver(row.user_id, [...(await recordView(actor, row)), forChannel(row) ? { ...op, userId: standIn(row.id, actor) } : op]);
     return ok;
   });
 }
@@ -528,6 +584,7 @@ const SEALED_SELF = /^[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]{20,400}$/;
 // small and fixed shape, while the update lasts.
 export async function voteOnStatus(actor: string, statusId: string, cipher: string, self: string, clientId: string): Promise<Result> {
   if (typeof cipher !== "string" || !SEALED_VOTE.test(cipher) || typeof self !== "string" || !SEALED_SELF.test(self)) return failure("e2e.badEnvelope");
+  if (!takeTurn(`status-vote:${actor}`, VOTES_PER_MINUTE, 60_000)) return failure("channels.tooMany");
   return tx<Result>(async () => {
     const row = typeof statusId === "string" ? await statusRow(statusId) : undefined;
     if (!row || !rowLive(row) || !(await statusVisibleTo(row.user_id, actor, undefined, circle(row)))) return failure("status.gone");
@@ -538,7 +595,7 @@ export async function voteOnStatus(actor: string, statusId: string, cipher: stri
       [row.id, actor, cipher, self, at],
     );
     await deliver(actor, [{ type: "statusVote", statusId: row.id, userId: actor, self, at }], clientId);
-    await deliver(row.user_id, [...(await recordView(actor, row)), { type: "statusVote", statusId: row.id, userId: actor, cipher, at }]);
+    await deliver(row.user_id, [...(await recordView(actor, row)), { type: "statusVote", statusId: row.id, userId: shownAs(row, actor), cipher, at }]);
     return ok;
   });
 }
@@ -593,7 +650,7 @@ async function resync(owner: string, viewer: string, was: Reach, now: Reach) {
 export async function statusAudienceChanged(owner: string, before: StatusRule) {
   if ((await liveRowsOf(owner)).length === 0) return;
   const after = await statusRule(owner);
-  for (const c of await contactListOf(owner)) {
+  for (const c of await statusContactsOf(owner)) {
     const was = await statusReach(owner, c, before);
     await resync(owner, c, was, await statusReach(owner, c, after));
   }
@@ -617,11 +674,11 @@ export async function statusPairChanged(a: string, b: string, before: { ab: Reac
 // owner's alone until it is shared.
 export async function statusMediaAllowed(viewer: string, mediaId: string): Promise<boolean | null> {
   const row = await one<{ user_id: string; created_at: number; audience: string; scope_id: string | null }>(
-    "SELECT user_id, created_at, audience, scope_id FROM statuses WHERE media = ? OR poster = ? LIMIT 1",
-    [mediaId, mediaId],
+    "SELECT user_id, created_at, audience, scope_id FROM statuses WHERE media = ? OR poster = ? OR music = ? LIMIT 1",
+    [mediaId, mediaId, mediaId],
   );
   if (!row) {
-    const booked = await one<{ user_id: string }>("SELECT user_id FROM scheduled_statuses WHERE media = ? OR poster = ? LIMIT 1", [mediaId, mediaId]);
+    const booked = await one<{ user_id: string }>("SELECT user_id FROM scheduled_statuses WHERE media = ? OR poster = ? OR music = ? LIMIT 1", [mediaId, mediaId, mediaId]);
     return booked ? booked.user_id === viewer : null;
   }
   if (row.user_id === viewer) return true;

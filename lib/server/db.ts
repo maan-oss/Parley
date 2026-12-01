@@ -418,6 +418,11 @@ export const SCHEMA = `
   ALTER TABLE statuses ADD COLUMN IF NOT EXISTS audience TEXT NOT NULL DEFAULT 'rule';
   ALTER TABLE statuses ADD COLUMN IF NOT EXISTS scope_id TEXT;
   CREATE INDEX IF NOT EXISTS statuses_scope ON statuses(scope_id) WHERE scope_id IS NOT NULL;
+  -- The file of the music that plays with an update, kept with it so it goes when the update goes (lib/server/statuses.ts).
+  ALTER TABLE statuses ADD COLUMN IF NOT EXISTS music TEXT;
+  CREATE INDEX IF NOT EXISTS statuses_music ON statuses(music) WHERE music IS NOT NULL;
+  -- A view kept quiet: the viewer's read receipts were off, so the owner isn't shown it.
+  ALTER TABLE status_views ADD COLUMN IF NOT EXISTS quiet BOOLEAN NOT NULL DEFAULT false;
 
   -- Status updates booked to be shared later (lib/server/scheduled-statuses.ts). The update is sealed by the browser when it is
   -- booked: status holds its sealed content and the envelope of its key, never its words. own_envelope is the owner's own
@@ -442,6 +447,7 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS scheduled_statuses_due ON scheduled_statuses(send_at);
   CREATE INDEX IF NOT EXISTS scheduled_statuses_user ON scheduled_statuses(user_id, send_at);
   CREATE INDEX IF NOT EXISTS scheduled_statuses_media ON scheduled_statuses(media) WHERE media IS NOT NULL;
+  ALTER TABLE scheduled_statuses ADD COLUMN IF NOT EXISTS music TEXT;
 
   -- View once photos and videos (lib/server/view-once.ts): which file belongs to which message, and who has opened it.
   CREATE TABLE IF NOT EXISTS view_once (

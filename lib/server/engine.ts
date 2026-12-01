@@ -2389,6 +2389,8 @@ export async function endScreen(actor: string, chatId: string): Promise<boolean>
   await clearScreen(chatId, actor);
   await send(actor, [{ type: "screen", chatId, screen: null }]);
   for (const m of others) if ((await readDoc(m))?.users[actor]) await send(m, await usersOp(m, [actor]));
+  // Choosing Stay is when the group's status updates start reaching them: the posters' browsers are asked for their keys.
+  await scopeMembersChanged("group", chatId, [actor], []);
   return true;
 }
 

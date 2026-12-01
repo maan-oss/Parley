@@ -197,8 +197,13 @@ try {
   await check("Ben signs up on another device", signUp(B, BEN));
   await check("Ada's browser registers its keys with the server", waitForDevice(ADA, A));
   await check("Ben's browser registers its keys with the server", waitForDevice(BEN, B));
-  // Sharing a chat makes them contacts, so Ben may see Ada's updates.
-  await openChatWith(A, BEN);
+  // A chat both have said yes to makes them contacts for updates, so Ben may see Ada's.
+  const adaBen = await openChatWith(A, BEN);
+  for (const [page, url] of [[B, adaBen]]) {
+    await page.goto(url);
+    await page.getByRole("button", { name: "Accept", exact: true }).click();
+    await page.getByRole("button", { name: "Accept", exact: true }).waitFor({ state: "detached", timeout: T });
+  }
   await check("Ben's Updates screen is open before Ada posts", B.goto(`${BASE}/updates`));
 
   // ===== Ada posts a text update; Ben's screen takes it live =====

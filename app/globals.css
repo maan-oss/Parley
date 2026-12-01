@@ -1735,13 +1735,10 @@ body {
       animation-range: calc(100% - 28px) 100%;
     }
   }
-  /* The blur is there at rest too, over the plain top of the page where it changes nothing, so only the glass's colour, edge
-     and shadow ease in as the page scrolls: a blur switched on and off as part of the change flickered as it began. */
+  /* Once the page has scrolled, the back arrow and the title take a solid face (as every button has), easing in. */
   [data-float] > .sub-header > button,
   [data-float] > .sub-header .float-title {
     border: 1px solid transparent;
-    -webkit-backdrop-filter: blur(24px) saturate(1.6);
-    backdrop-filter: blur(24px) saturate(1.6);
     transition-property: transform, background-color, border-color, box-shadow, color;
     transition-duration: 320ms;
     transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
@@ -1751,7 +1748,7 @@ body {
   }
   [data-float][data-scrolled] > .sub-header > button,
   [data-float][data-scrolled] > .sub-header .float-title {
-    background-color: var(--glass-strong);
+    background-color: var(--field);
     border-color: var(--glass-line);
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.06),
@@ -2879,15 +2876,17 @@ html[data-boot-again] [data-boot] > * {
 /* The round button of a title bar (IconButton tone="bar"): a soft filled circle, no outline and no shadow, so a row of
    them reads as one set on every page. It darkens a touch under a pointer and while pressed. */
 @utility bar-button {
-  background-color: color-mix(in oklab, var(--foreground) 6.5%, transparent);
+  /* Solid in every state: the same tints as before, mixed into the page's colour, so nothing shows through a button as the
+     page scrolls under it. */
+  background-color: color-mix(in srgb, var(--foreground) 6.5%, var(--background));
   color: var(--foreground);
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+      background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
     }
   }
   &:active {
-    background-color: color-mix(in oklab, var(--foreground) 13%, transparent);
+    background-color: color-mix(in srgb, var(--foreground) 13%, var(--background));
   }
 }
 
@@ -3389,12 +3388,28 @@ label.glass:has(> input, > textarea) {
     transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
   }
   [data-float][data-scrolled] > .sub-header h1[data-morph="small"]:not(:has(.float-title)) {
-    background-color: var(--glass-strong);
+    background-color: var(--field);
     border-color: var(--glass-line);
-    -webkit-backdrop-filter: blur(24px) saturate(1.6);
-    backdrop-filter: blur(24px) saturate(1.6);
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.06),
       0 10px 26px -14px var(--glass-shadow);
   }
+}
+
+/* Buttons and the pills a title sits on have a solid face in every state, as fields do: at rest, under the pointer and held,
+   nothing shows through them as a list scrolls under them. Held or hovered, the face darkens a touch, still solid. */
+:is(button, a, [role="button"]).glass,
+:is(button, a, [role="button"]).glass-strong,
+.solid-face {
+  background-color: var(--field);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--foreground) 5%, var(--field));
+  }
+}
+:is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled):active {
+  background-color: color-mix(in srgb, var(--foreground) 9%, var(--field));
 }

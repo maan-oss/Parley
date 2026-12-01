@@ -49,6 +49,18 @@ const check = (label, promise) =>
   );
 const shot = (page, name) => page.screenshot({ path: path.join(OUT, name) }).catch(() => {});
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Asks again until it answers true, or fails with its last answer.
+async function until(ask, ms = 20_000) {
+  const end = Date.now() + ms;
+  let last = "";
+  while (Date.now() < end) {
+    const got = await ask();
+    if (got === true) return;
+    last = String(got);
+    await sleep(400);
+  }
+  throw new Error(last || "timed out");
+}
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
 const desk = { viewport: { width: 1280, height: 820 } };
@@ -112,6 +124,7 @@ async function openChatWith(page, who) {
   await page.locator(`button:has-text("${who.name}")`).first().click();
   await page.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
   await page.getByLabel("Message", { exact: true }).waitFor({ timeout: T });
+  return page.url();
 }
 
 // Makes a group with the people given, the way the New group screen does. Returns its chat id.
@@ -185,7 +198,16 @@ try {
   await check("Ada, Ben and Cy sign up", Promise.all([signUp(A, ADA), signUp(B, BEN), signUp(C, CY)]));
   await check("each browser registers its keys with the server", Promise.all([waitForDevice(ADA, A), waitForDevice(BEN, B), waitForDevice(CY, C)]));
   // Sharing a chat makes Ada and Ben contacts. Cy shares no chat with either of them.
-  await check("Ada and Ben share a chat, so they are contacts", openChatWith(A, BEN));
+  let adaBen = "";
+  await check("Ada and Ben share a chat, so they are contacts", (async () => {
+    adaBen = await openChatWith(A, BEN);
+  })());
+  // Ben says yes to it, so a group Ada adds him to isn't held on its safety card (whose updates wait until he chooses Stay).
+  await check("Ben accepts Ada's chat", (async () => {
+    await B.goto(adaBen);
+    await B.getByRole("button", { name: "Accept", exact: true }).click();
+    await B.getByRole("button", { name: "Accept", exact: true }).waitFor({ state: "detached", timeout: T });
+  })());
   const benId = await userIdOf(BEN.handle);
   const adaId = await userIdOf(ADA.handle);
   let groupId = "";
@@ -289,6 +311,22 @@ try {
   await check("Cy reads the channel update", (async () => {
     await rowFor(C, CHANNEL, CHANNEL_TEXT).click();
     await viewer(C).getByText(CHANNEL_TEXT, { exact: false }).first().waitFor({ timeout: T });
+  })());
+  await check("the channel speaks as itself: Cy is never handed the profile of the admin who shared it", (async () => {
+    const html = await (await C.request.get(`${BASE}/updates`)).text();
+    if (html.includes(ADA.handle)) throw new Error("Ada's username is in the page Cy is sent");
+  })());
+  await check("and Ada's own copy counts Cy's view without naming Cy", (async () => {
+    const row = await newestUpdate(ADA.handle);
+    await until(async () => (await withDb((db) => db.one("SELECT 1 FROM status_views WHERE status_id = ?", row.id))) ? true : "no view yet");
+    const cyId = await userIdOf(CY.handle);
+    // Ada's saved copy, as every device of hers is given it.
+    await until(async () => {
+      const doc = await withDb((db) => db.one("SELECT json FROM docs WHERE user_id = (SELECT id FROM users WHERE handle = ?)", ADA.handle));
+      const viewers = (JSON.parse(doc.json).statuses ?? []).find((x) => x.id === row.id)?.viewers ?? [];
+      if (viewers.some((v) => v.id === cyId)) throw new Error("Cy's id is in Ada's viewers");
+      return viewers.some((v) => v.id.startsWith("~")) ? true : `viewers: ${JSON.stringify(viewers)}`;
+    });
   })());
   await check("Ben, who does not follow the channel, never sees its update", (async () => {
     await sleep(4000);

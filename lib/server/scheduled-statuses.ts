@@ -50,6 +50,7 @@ interface Row {
   notes: string;
   media: string | null;
   poster: string | null;
+  music: string | null;
   failed: string | null;
 }
 
@@ -58,14 +59,15 @@ interface Kept {
   kind: Status["kind"];
   cipher: string;
   envelope: string;
-  meta?: { src?: string; poster?: string };
+  meta?: { src?: string; poster?: string; musicSrc?: string };
 }
 
 function keptOf(s: Status): Kept {
   const meta: Kept["meta"] = {};
   if (typeof s.meta?.src === "string") meta.src = s.meta.src;
   if (typeof s.meta?.poster === "string") meta.poster = s.meta.poster;
-  return { kind: s.kind, cipher: s.cipher ?? "", envelope: s.envelope ?? "", ...(meta.src || meta.poster ? { meta } : {}) };
+  if (typeof s.meta?.musicSrc === "string") meta.musicSrc = s.meta.musicSrc;
+  return { kind: s.kind, cipher: s.cipher ?? "", envelope: s.envelope ?? "", ...(meta.src || meta.poster || meta.musicSrc ? { meta } : {}) };
 }
 
 function notesOf(row: Pick<Row, "notes">): string[] {
@@ -105,8 +107,8 @@ export async function scheduleStatus(actor: string, s: Status, sendAt: number, n
     const own = wanted.length ? (await all<{ id: string }>("SELECT id FROM scheduled_messages WHERE user_id = ? AND id = ANY(?::text[])", [actor, wanted])).map((r) => r.id) : [];
     const id = randomUUID();
     await run(
-      "INSERT INTO scheduled_statuses (id, user_id, status_id, send_at, audience, status, own_envelope, notes, media, poster, failed, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)",
-      [id, actor, s.id, sendAt, circleOf(s.audience), JSON.stringify(keptOf(s)), envelopeFor(checked.sent.envelope, checked.sent.owners, actor), JSON.stringify(own), checked.media, checked.poster, now],
+      "INSERT INTO scheduled_statuses (id, user_id, status_id, send_at, audience, status, own_envelope, notes, media, poster, music, failed, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)",
+      [id, actor, s.id, sendAt, circleOf(s.audience), JSON.stringify(keptOf(s)), envelopeFor(checked.sent.envelope, checked.sent.owners, actor), JSON.stringify(own), checked.media, checked.poster, checked.music, now],
     );
     return { ok: true as const, id };
   });

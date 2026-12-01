@@ -425,9 +425,19 @@ async function sealStatus(s: Status, ownerId: string): Promise<Op | SealFailure>
     envelope,
     ...(close ? { audience: "close" as const } : {}),
     ...(scoped ? { audience: s.audience, scope: scoped } : {}),
-    ...(s.kind === "text" ? {} : { meta: { src: s.body, ...(s.meta?.poster ? { poster: s.meta.poster } : {}) } }),
+    ...statusWireMeta(s),
   };
   return sealedWith({ type: "addStatus", status: wire }, () => forgetPlain(s.id));
+}
+
+// What the server is told of a sealed update's files, as /media/ paths and nothing else: the photo, clip or voice, a clip's still
+// frame, and the music's file, so it can let each go when the update goes.
+function statusWireMeta(s: Status): { meta?: StatusMeta } {
+  const meta: StatusMeta = {};
+  if (s.kind !== "text") meta.src = s.body;
+  if (s.kind !== "text" && s.meta?.poster) meta.poster = s.meta.poster;
+  if (typeof s.meta?.music?.src === "string") meta.musicSrc = s.meta.music.src;
+  return Object.keys(meta).length ? { meta } : {};
 }
 
 // Whether a chat is the sender's own alone (message yourself): nobody else is in it.

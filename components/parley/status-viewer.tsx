@@ -561,9 +561,11 @@ function Story({
     progressRef.current = 0;
   }, [current.id]);
 
+  // Seen once it can be seen: an update still waiting for its key (nothing of it on screen) isn't counted as viewed, here or
+  // for its owner, until it has opened.
   useEffect(() => {
-    if (!current.viewed) act({ type: "viewStatus", id: current.id });
-  }, [current.id, current.viewed, act]);
+    if (!current.viewed && !waiting) act({ type: "viewStatus", id: current.id });
+  }, [current.id, current.viewed, waiting, act]);
 
   // The timer and a clip's end call the latest goNext.
   const nextRef = useRef(goNext);
@@ -679,7 +681,14 @@ function Story({
   // The bars along the top count this person's updates in the run.
   const group = ids.filter((id) => present.get(id)?.userId === current.userId);
   const mineInGroup = group.indexOf(current.id);
-  const mutedPerson = (state.mutedUpdates ?? []).includes(current.userId);
+  // What muting mutes: the row this update sits in (the person's own, or the group's or channel's), as muting from the list does.
+  const rowKey = storyKeyOf(current);
+  const mutedPerson = (state.mutedUpdates ?? []).includes(rowKey);
+  // A group's update is answered in the group, and a channel's isn't answered at all: a channel speaks as itself, and the
+  // admin who shared it isn't someone its followers can message from it.
+  const scopeKind = current.audience === "group" || current.audience === "channel" ? current.audience : null;
+  const groupChat = scopeKind === "group" ? state.chats.find((c) => c.id === current.scope && c.kind === "group") : undefined;
+  const canReply = scopeKind !== "channel" && (scopeKind !== "group" || !!groupChat);
 
   const react = (emoji: string) => {
     act({ type: "statusReact", statusId: current.id, userId: meId, emoji, at: Date.now() });
@@ -703,7 +712,8 @@ function Story({
   const sendReply = async (text: string, question?: string): Promise<boolean> => {
     const quote = quoteOf(current);
     if (question) quote.question = question;
-    let chatId = directChat();
+    if (!canReply) return false;
+    let chatId = groupChat?.id ?? directChat();
     if (!chatId) {
       const res = await directChatWith({ chat, sync }, current.userId);
       if (!res.ok) {
@@ -732,6 +742,7 @@ function Story({
   const mentionsMe = !own && (current.meta?.mentions ?? []).some((m) => m.id === meId);
 
   const message = async () => {
+    if (groupChat) return router.push(`/chats/${groupChat.id}`);
     let chatId = directChat();
     if (!chatId) {
       const res = await answered(() => openDirect(current.userId));
@@ -1277,7 +1288,9 @@ function Story({
                   >
                     {current.myReaction ? <span className="text-[20px] leading-none">{current.myReaction}</span> : <Smile size={21} strokeWidth={1.8} />}
                   </button>
-                  {replying ? (
+                  {!canReply ? (
+                    <span className="min-w-0 flex-1" aria-hidden />
+                  ) : replying ? (
                     <form
                       className="glass-dark flex h-12 min-w-0 flex-1 items-center gap-1 rounded-full ps-4 pe-1.5"
                       onSubmit={(e) => {
@@ -1360,7 +1373,7 @@ function Story({
                         label: t("status.unmute"),
                         icon: Bell,
                         onSelect: () => {
-                          act({ type: "muteUpdates", userId: current.userId, value: false });
+                          act({ type: "muteUpdates", userId: rowKey, value: false });
                           toast(t("status.unmutedToast", { name: first }));
                         },
                       }
@@ -1369,11 +1382,11 @@ function Story({
                         label: t("status.mute"),
                         icon: BellOff,
                         onSelect: () => {
-                          act({ type: "muteUpdates", userId: current.userId, value: true });
+                          act({ type: "muteUpdates", userId: rowKey, value: true });
                           toast(t("status.mutedToast", { name: first }));
                         },
                       },
-                  { key: "message", label: t("status.story.message", { name: first }), icon: MessageCircle, onSelect: () => void message() },
+                  ...(canReply ? [{ key: "message", label: t("status.story.message", { name: first }), icon: MessageCircle, onSelect: () => void message() }] : []),
                 ]
           }
         />

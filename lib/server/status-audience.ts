@@ -1,5 +1,5 @@
 import { all, one } from "./pg";
-import { contactListOf, isContact } from "./contacts";
+import { isStatusContact, statusContactsOf } from "./contacts";
 import { supervisionOf, supervisionsOf } from "./family-rules";
 import type { StatusAudience, Settings } from "../types";
 
@@ -9,7 +9,8 @@ import type { StatusAudience, Settings } from "../types";
 //
 // Each update is for one of four circles, picked as it is shared:
 // - "rule": the owner's status privacy (all contacts, all but some, or only some), read as it is at the moment it is asked.
-//   The viewer must be on the owner's contact list.
+//   The two must be each other's contacts for status updates (lib/server/contacts.ts, isStatusContact: a one-to-one chat both
+//   have said yes to, or added each other; a shared group alone doesn't count).
 // - "close": the owner's close friends list, whatever the privacy choice says. The viewer must be on that list and a contact.
 // - "group:<chat id>": the members of a group. Nobody has to be a contact: being in the group is what lets them see it.
 // - "channel:<channel id>": the followers of a channel. The same: following is what lets them see it.
@@ -91,11 +92,12 @@ async function blockedEitherWay(a: string, b: string): Promise<boolean> {
 }
 
 // Whether this viewer is in a group or follows a channel: the only thing a group or channel update asks of them, apart from
-// blocks. One lookup, so a member's check costs the same as a contact's.
+// blocks. One lookup, so a member's check costs the same as a contact's. A group someone added them to that is still on its
+// safety card (lib/server/screening.ts) doesn't count until they choose Stay: until then nobody in it reaches them this way.
 async function inScope(scope: UpdateScope, person: string): Promise<boolean> {
   const row =
     scope.kind === "group"
-      ? await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ?", [scope.id, person])
+      ? await one("SELECT 1 FROM chat_members WHERE chat_id = ? AND user_id = ? AND screen IS NULL", [scope.id, person])
       : await one("SELECT 1 FROM channel_follows WHERE channel_id = ? AND user_id = ?", [scope.id, person]);
   return row !== undefined;
 }
@@ -110,7 +112,7 @@ export async function statusVisibleTo(owner: string, viewer: string, known?: Sta
   const rule = known ?? (await statusRule(owner));
   if (!ruleAllows(rule, viewer, circle as "rule" | "close")) return false;
   if (await blockedEitherWay(owner, viewer)) return false;
-  return await isContact(owner, viewer);
+  return await isStatusContact(owner, viewer);
 }
 
 // Both circles for one viewer at once, with the contact and block checks asked once.
@@ -120,7 +122,7 @@ export async function statusReach(owner: string, viewer: string, known?: StatusR
   const reach: Reach = { rule: ruleAllows(rule, viewer, "rule"), close: ruleAllows(rule, viewer, "close") };
   if (!reach.rule && !reach.close) return NONE;
   if (await blockedEitherWay(owner, viewer)) return NONE;
-  return (await isContact(owner, viewer)) ? reach : NONE;
+  return (await isStatusContact(owner, viewer)) ? reach : NONE;
 }
 
 // Of these owners, the ones who let this viewer see their updates, for owners who already have the viewer on their contact list
@@ -162,7 +164,7 @@ export async function audienceOf(owner: string, circle: UpdateCircle = "rule"): 
   const scope = scopeOf(circle);
   if (scope) {
     const rows = await all<{ user_id: string }>(
-      scope.kind === "group" ? "SELECT user_id FROM chat_members WHERE chat_id = ?" : "SELECT user_id FROM channel_follows WHERE channel_id = ?",
+      scope.kind === "group" ? "SELECT user_id FROM chat_members WHERE chat_id = ? AND screen IS NULL" : "SELECT user_id FROM channel_follows WHERE channel_id = ?",
       [scope.id],
     );
     const ids = rows.map((r) => r.user_id).filter((id) => id !== owner);
@@ -176,7 +178,7 @@ export async function audienceOf(owner: string, circle: UpdateCircle = "rule"): 
   }
   const rule = await statusRule(owner);
   // A close friends update can only reach people on the list, so only they are checked.
-  const candidates = circle === "close" ? (await contactListOf(owner)).filter((c) => rule.close.has(c)) : await contactListOf(owner);
+  const candidates = circle === "close" ? (await statusContactsOf(owner)).filter((c) => rule.close.has(c)) : await statusContactsOf(owner);
   const out: string[] = [];
   for (const c of candidates) if (await statusVisibleTo(owner, c, rule, circle)) out.push(c);
   return out;
@@ -186,7 +188,9 @@ export async function audienceOf(owner: string, circle: UpdateCircle = "rule"): 
 // follower who isn't anyone's contact still needs the poster's devices, and the poster the follower's.
 async function sharesChannel(a: string, b: string): Promise<boolean> {
   if (await blockedEitherWay(a, b)) return false;
-  const runs = "(c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins x WHERE x.channel_id = c.id AND x.user_id = ?))";
+  // An admin counts only while they follow the channel, as everywhere else (lib/server/channels.ts, placeIn).
+  const runs =
+    "(c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins x JOIN channel_follows y ON y.channel_id = x.channel_id AND y.user_id = x.user_id WHERE x.channel_id = c.id AND x.user_id = ?))";
   const row = await one(
     `SELECT 1 FROM channel_follows f JOIN channels c ON c.id = f.channel_id
       WHERE (f.user_id = ? AND ${runs}) OR (f.user_id = ? AND ${runs})

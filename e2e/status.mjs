@@ -117,9 +117,14 @@ try {
   await signUp(A, ADA);
   await signUp(B, BEN);
   await signUp(C, CY);
-  // Sharing a chat makes them Ada's contacts.
+  // A chat each has said yes to makes them contacts for each other's updates (a request left waiting doesn't).
   const adaBen = await openChatWith(A, BEN);
-  await openChatWith(A, CY);
+  const adaCy = await openChatWith(A, CY);
+  for (const [page, url] of [[B, adaBen], [C, adaCy]]) {
+    await page.goto(url);
+    await page.getByRole("button", { name: "Accept", exact: true }).click();
+    await page.getByRole("button", { name: "Accept", exact: true }).waitFor({ state: "detached", timeout: T });
+  }
 
   // 1. Ada shares a text update and a video update.
   await A.goto(`${BASE}/updates`);

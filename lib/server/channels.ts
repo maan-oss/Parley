@@ -455,7 +455,7 @@ export async function viewFor(viewer: string, channelId: string): Promise<Channe
 // The channels this person owns or runs: the ones they may share a status update with, to their followers.
 export async function postingChannelsFor(viewer: string): Promise<{ id: string; name: string; hue: number }[]> {
   const rows = await all<{ id: string; name: string; hue: number | string }>(
-    "SELECT c.id, c.name, c.hue FROM channels c WHERE c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a WHERE a.channel_id = c.id AND a.user_id = ?) ORDER BY c.name",
+    "SELECT c.id, c.name, c.hue FROM channels c WHERE c.owner_id = ? OR EXISTS (SELECT 1 FROM channel_admins a JOIN channel_follows f ON f.channel_id = a.channel_id AND f.user_id = a.user_id WHERE a.channel_id = c.id AND a.user_id = ?) ORDER BY c.name",
     [viewer, viewer],
   );
   return rows.map((r) => ({ id: r.id, name: r.name, hue: Number(r.hue) }));

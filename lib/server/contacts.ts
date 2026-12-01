@@ -101,6 +101,61 @@ export async function listedByAmong(person: string, among: string[]): Promise<st
   return rows.map((r) => r.id);
 }
 
+// Status updates' "My contacts" is narrower than the rule above, as WhatsApp's is: two people see each other's updates only when
+// each has the other as a contact of their own (a one-to-one chat they have each said yes to, or someone they added, a call
+// included), and only when neither has deleted the other. Sharing a group isn't enough: joining a big group by its link would
+// otherwise put a stranger in front of every member's updates. And someone whose message request is still waiting doesn't get
+// the updates of the person they wrote to, nor push their own onto them, until it is accepted.
+const DIRECT_LIST = `SELECT b.user_id AS id FROM chat_members a
+       JOIN chat_members b ON b.chat_id = a.chat_id
+       JOIN chats c ON c.id = a.chat_id
+       WHERE a.user_id = ? AND b.user_id != ? AND c.kind = 'direct' AND a.screen IS NULL
+       UNION
+       SELECT contact_id AS id FROM contacts WHERE user_id = ?
+       EXCEPT
+       SELECT contact_id AS id FROM contact_removals WHERE user_id = ?`;
+
+// Whether `owner` has `other` as a contact of their own, by a one-to-one chat or by adding them (not by a group).
+async function directContact(owner: string, other: string): Promise<boolean> {
+  if (await isRemoved(owner, other)) return false;
+  const chat = await one(
+    `SELECT 1 FROM chat_members a
+       JOIN chat_members b ON b.chat_id = a.chat_id
+       JOIN chats c ON c.id = a.chat_id
+       WHERE a.user_id = ? AND b.user_id = ? AND c.kind = 'direct' AND a.screen IS NULL
+       LIMIT 1`,
+    [owner, other],
+  );
+  if (chat) return true;
+  return (await one("SELECT 1 FROM contacts WHERE user_id = ? AND contact_id = ?", [owner, other])) !== undefined;
+}
+
+// Whether two people count as contacts for each other's status updates (both ways, as above).
+export async function isStatusContact(a: string, b: string): Promise<boolean> {
+  if (a === b) return true;
+  return (await directContact(a, b)) && (await directContact(b, a));
+}
+
+// Everyone who counts as this person's contact for status updates: those they list as their own and who list them back.
+// The same both ways, so it is also everyone whose updates this person may be shown.
+export async function statusContactsOf(person: string): Promise<string[]> {
+  const mine = await all<{ id: string }>(DIRECT_LIST, [person, person, person, person]);
+  if (mine.length === 0) return [];
+  const ids = mine.map((r) => r.id);
+  const back = await all<{ id: string }>(
+    `SELECT a.user_id AS id FROM chat_members a
+       JOIN chat_members b ON b.chat_id = a.chat_id
+       JOIN chats c ON c.id = a.chat_id
+       WHERE b.user_id = ? AND a.user_id = ANY(?::text[]) AND c.kind = 'direct' AND a.screen IS NULL
+       UNION
+       SELECT user_id AS id FROM contacts WHERE contact_id = ? AND user_id = ANY(?::text[])
+       EXCEPT
+       SELECT user_id AS id FROM contact_removals WHERE contact_id = ?`,
+    [person, ids, person, ids, person],
+  );
+  return back.map((r) => r.id);
+}
+
 // `via` says how: "call" when a call made them contacts (lib/server/calls.ts). A contact who was already there keeps how
 // they were first made.
 export async function addToContacts(owner: string, other: string, via: "call" | null = null) {
