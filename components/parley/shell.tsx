@@ -1476,6 +1476,25 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
   };
   const mo = new MutationObserver(read);
   mo.observe(title, { subtree: true, childList: true, characterData: true });
+  // The big name runs on to whatever sits at the row's end (a button or two), measured, so a page with nothing there gives
+  // it the whole row rather than cutting it short ("Starred me…").
+  const fit = () => {
+    if (!big) return;
+    const box = head.getBoundingClientRect();
+    const rtl = getComputedStyle(head).direction === "rtl";
+    let end = 16;
+    for (const el of head.querySelectorAll<HTMLElement>("button, a, [role=button], [data-head-end]")) {
+      if (title.contains(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height || getComputedStyle(el).visibility === "hidden") continue;
+      // Only what sits past the middle, at the row's end: the back arrow is at its start.
+      const fromEnd = rtl ? r.right - box.left : box.right - r.left;
+      if (fromEnd < box.width / 2) end = Math.max(end, fromEnd + 10);
+    }
+    big.style.insetInlineEnd = `${Math.round(end)}px`;
+  };
+  const ro = new ResizeObserver(fit);
+  ro.observe(head);
   const set = () => {
     if (phone.matches && !big) {
       big = document.createElement("span");
@@ -1484,6 +1503,7 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
       big.setAttribute("data-morph", "big");
       head.appendChild(big);
       read();
+      fit();
       title.setAttribute("data-morph", "small");
       head.setAttribute("data-big-title", "");
       was = false;
@@ -1512,6 +1532,7 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
   phone.addEventListener("change", set);
   return () => {
     mo.disconnect();
+    ro.disconnect();
     list.removeEventListener("scroll", onScroll);
     phone.removeEventListener("change", set);
     big?.remove();

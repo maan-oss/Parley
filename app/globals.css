@@ -1679,6 +1679,23 @@ body {
     animation-timeline: scroll(self block);
     animation-range: 0 28px;
   }
+  /* A tab's list running up under its header (ui.tsx, PageTitle): once scrolled, what passes up beside the small title and
+     the buttons at the top is gone by their middle, and comes in over the rest of that row's height. */
+  :is(.edge-top, .scroll-edge)[data-over-page]:not(:has(.sticky, .sheet-foot, [data-sheet-pinned])) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + var(--scroll-edge)), #000 calc(env(safe-area-inset-top) + var(--scroll-edge) * 2.1), #000 calc(100% - var(--scroll-more)), transparent);
+    mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + var(--scroll-edge)), #000 calc(env(safe-area-inset-top) + var(--scroll-edge) * 2.1), #000 calc(100% - var(--scroll-more)), transparent);
+  }
+  /* A sheet whose title and close float over its content: what scrolls up beside the title's pill is gone by the pill's
+     middle, not still half there next to it, and comes in over the next few rows (iOS's scroll edge under floating
+     controls). Nothing is faded with the sheet at its top. */
+  .scroll-edge.sheet-scroll[data-over]:has(.sheet-foot, [data-sheet-pinned]):not(:has(.sticky)) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2));
+    mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2));
+  }
+  .scroll-edge.sheet-scroll[data-over]:not(:has(.sticky, .sheet-foot, [data-sheet-pinned])) {
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2), #000 calc(100% - var(--scroll-more)), transparent);
+    mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2), #000 calc(100% - var(--scroll-more)), transparent);
+  }
 }
 @keyframes scroll-edge-in {
   from {
@@ -1720,16 +1737,18 @@ body {
   [data-float] > .sub-header > * {
     pointer-events: auto;
   }
+  /* What passes up beside the floating title and the back arrow is gone by their middle, not still half there beside them,
+     and comes in over the last of the header's height. */
   [data-float] > [data-scroll-page] {
     padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
     scroll-padding-top: var(--float-h, calc(env(safe-area-inset-top) + 62px));
-    -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px));
-    mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px));
+    -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px));
+    mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px));
   }
   @supports (animation-timeline: scroll()) {
     [data-float] > [data-scroll-page].edge-top {
-      -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px), #000 calc(100% - var(--scroll-more)), transparent);
-      mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 2px), #000 calc(var(--float-h, 62px) - 6px), #000 calc(100% - var(--scroll-more)), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px), #000 calc(100% - var(--scroll-more)), transparent);
+      mask-image: linear-gradient(to bottom, transparent calc(env(safe-area-inset-top) + 30px), #000 calc(var(--float-h, 62px) - 2px), #000 calc(100% - var(--scroll-more)), transparent);
       animation: scroll-more-out linear both;
       animation-timeline: scroll(self block);
       animation-range: calc(100% - 28px) 100%;

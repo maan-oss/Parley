@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig } from "motion/react";
+import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
@@ -1389,6 +1389,20 @@ export function HoldButton({ onConfirm, holdMs = 1000, className, children }: { 
 const FOLD_EASE = [0.32, 0.72, 0, 1] as const;
 // What is in a fold fades over most of the time its room takes to open or close, so the two read as one movement: never
 // the buttons gone and an empty band closing after them, or the room open and the buttons arriving late.
+// Folding and Reveal split the fold in two: the box's height on the outside (clipped, which costs nothing to change), and the
+// fade on what is inside it, which keeps its own size the whole time. Fading the box whose height was moving made a phone
+// draw it all again on every frame, and on a slow one parts of a sheet showed blank for a moment as a fold ran.
+const FOLD_BOX: Variants = {
+  hidden: { height: 0 },
+  shown: { height: "auto", transition: { height: { duration: 0.34, ease: [0.32, 0.72, 0, 1] } } },
+  gone: (bulk: boolean) => (bulk ? { height: 0, transition: { duration: 0 } } : { height: 0, transition: { height: { duration: 0.32, ease: [0.32, 0.72, 0, 1] } } }),
+};
+const FOLD_FACE: Variants = {
+  hidden: { opacity: 0 },
+  shown: { opacity: 1, transition: { duration: 0.28, delay: 0.03, ease: "easeOut" } },
+  gone: (bulk: boolean) => (bulk ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, transition: { duration: 0.24, ease: [0.4, 0, 1, 1] } }),
+};
+
 export const FOLD = {
   hidden: { height: 0, opacity: 0 },
   shown: { height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: FOLD_EASE }, opacity: { duration: 0.28, delay: 0.03, ease: "easeOut" } } },
@@ -1438,7 +1452,7 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
         <motion.div
           key={id}
           custom={bulk}
-          variants={FOLD}
+          variants={FOLD_BOX}
           initial={bulk ? false : "hidden"}
           animate="shown"
           exit="gone"
@@ -1449,9 +1463,11 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
           }}
           onAnimationComplete={() => mark(false)}
           ref={box}
-          className={cn("fold-clip", className)}
+          className="fold-clip"
         >
-          {children}
+          <motion.div custom={bulk} variants={FOLD_FACE} className={className}>
+            {children}
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -1521,7 +1537,7 @@ export function Reveal({ children }: { children: ReactNode }) {
     <motion.div
       ref={ref}
       custom={false}
-      variants={FOLD}
+      variants={FOLD_BOX}
       initial="hidden"
       animate="shown"
       exit="gone"
@@ -1532,7 +1548,9 @@ export function Reveal({ children }: { children: ReactNode }) {
       onAnimationComplete={() => ref.current?.removeAttribute("data-growing")}
       className="reveal-clip"
     >
-      {children}
+      <motion.div custom={false} variants={FOLD_FACE}>
+        {children}
+      </motion.div>
     </motion.div>
   );
 }
@@ -2173,6 +2191,7 @@ function SheetPanel({
               ref={body}
               // The room for a scroll bar is kept whether or not one shows (a computer's takes width), so the content never
               // narrows and widens as the sheet grows past its height and back: that shook it side to side.
+              data-over={over || undefined}
               className="scroll-edge sheet-scroll min-h-0 shrink overflow-y-auto overscroll-contain [overflow-anchor:none] md:[scrollbar-gutter:stable_both-edges]"
               style={sized ? { height: bodyH } : undefined}
             >
@@ -2182,7 +2201,7 @@ function SheetPanel({
               </div>
             </motion.div>
           ) : (
-            <div ref={body} data-sheet-body className={cn("scroll-edge sheet-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)}>
+            <div ref={body} data-sheet-body data-over={over || undefined} className={cn("scroll-edge sheet-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain md:[scrollbar-gutter:stable_both-edges]", bodyClassName)}>
               {lede}
               {children}
             </div>
@@ -3527,6 +3546,7 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
           outer.style.isolation = "";
           box.style.paddingTop = "";
           box.style.scrollPaddingTop = "";
+          box.removeAttribute("data-over-page");
           room = -1;
         }
         return;
@@ -3538,6 +3558,8 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       outer.style.isolation = "isolate";
       box.style.paddingTop = `${basePad + h}px`;
       box.style.scrollPaddingTop = `${h}px`;
+      // What scrolls up beside the small title and the buttons at the top is gone by their middle (globals.css).
+      box.setAttribute("data-over-page", "");
       for (const k of list) {
         if (lifted.includes(k)) continue;
         lifted.push(k);
@@ -3569,6 +3591,7 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       outer.style.isolation = "";
       box.style.paddingTop = "";
       box.style.scrollPaddingTop = "";
+      box.removeAttribute("data-over-page");
       for (const k of lifted) {
         k.style.position = "";
         k.style.zIndex = "";
