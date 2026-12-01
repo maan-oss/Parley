@@ -2499,7 +2499,16 @@ function MenuLayer({
       ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
       : mode === "sheet"
         ? el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
-        : el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(0.88)" }], { duration: 230, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+        : // A card folds back into the corner it hangs from, gone before the screen behind it has cleared, so it never lingers
+          // as a ghost over the messages coming back into view.
+          el.animate(
+            [
+              { opacity: 1, transform: "none", offset: 0 },
+              { opacity: 0, offset: 0.7 },
+              { opacity: 0, transform: "scale(0.5)", offset: 1 },
+            ],
+            { duration: 210, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" },
+          );
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
   }, [present, safeToRemove, mode]);
   // Moved while open (what it hangs from rose to make room for a row opening in it): it glides to its new place on the

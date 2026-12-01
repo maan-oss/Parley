@@ -41,6 +41,7 @@ import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
+import { motionReduced, springCss } from "./spring-css";
 import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
@@ -1926,6 +1927,9 @@ const LIFT = {
     instant ? { opacity: 0, transition: { duration: 0 } } : gone ? { opacity: 0, scale: 0.94, transition: { duration: 0.18 } } : { y: land, scale: 1, transition: settleSpring },
 };
 
+// The room a message's reactions take under its foot (messages.tsx, ReactionChip: 26px tall, 4px below the bubble).
+const CHIP_ROOM = 30;
+
 // The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
 const BAR_W = 7 * 40 + 6 * 2 + 12;
 const BAR_H = 52;
@@ -1934,7 +1938,9 @@ const BAR_H = 52;
 // lifted above the dimmed chat (a copy of the bubble, moved up when the sheet would cover it) with the reaction
 // row right over it. On a computer the row sits above the bubble (below it when there's no room) and the menu
 // opens where you clicked.
-function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number) {
+// `below`: room kept under the bubble for its reactions, which hang off its foot (messages.tsx, ReactionChip), so the menu
+// card opens under them rather than over them.
+function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number, below = 0) {
   const vw = window.innerWidth;
   // The part of the screen that shows: above a keyboard that is up, not the whole window behind it.
   const vv = window.visualViewport;
@@ -1944,7 +1950,7 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
   let shift = 0;
   const lifted = !desktop && focus.showMenu;
   if (lifted) {
-    const limit = vh - menuH - 12;
+    const limit = vh - menuH - 12 - below;
     // Over a held sheet the reaction row has gone, so the message may sit higher.
     const ceiling = top + (focus.held ? 0 : BAR_H) + 8;
     if (r.bottom > limit) shift = limit - r.bottom;
@@ -1955,7 +1961,7 @@ function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean
   const left = Math.max(12, Math.min(atRight ? r.right - BAR_W : r.left, vw - BAR_W - 12));
   let barTop = r.top + shift - BAR_H - 8;
   if (barTop < top - 12) barTop = desktop ? Math.min(r.bottom + 8, vh - BAR_H - 12) : top - 12;
-  const room = lifted ? Math.max(64, vh - menuH - 12 - (r.top + shift)) : null;
+  const room = lifted ? Math.max(64, vh - menuH - 12 - below - (r.top + shift)) : null;
   return { r, shift, left, barTop, room };
 }
 
@@ -1986,6 +1992,8 @@ function FocusLayer({
   // The message in the chat while its lifted copy is up: hidden, so there is only ever one of it on screen. It shows
   // again once the copy has landed back on it.
   const hiddenRef = useRef<HTMLElement | null>(null);
+  // The reactions the copy last showed, so one picked while the message is up can pop onto it.
+  const copyFaces = useRef<{ id: string; faces: string[] } | null>(null);
   // The height of a sheet held under the lifted message (pin, remind, delete), measured once it is up.
   const [heldH, setHeldH] = useState<number | null>(null);
   // The last message that was lifted, kept through the copy's way out: a deleted one fades where it is instead of going back.
@@ -2073,14 +2081,16 @@ function FocusLayer({
   const [grow, setGrow] = useState<{ key: string; h: number } | null>(null);
   const extra = grow && grow.key === cardKey ? grow.h : 0;
   const menuH = focus?.held && heldH ? heldH : listH + extra;
-  const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH) : null;
+  // The message's reactions hang 30px under its foot: they rise with it, whole, and the card opens under them.
+  const below = live && Object.values(live.reactions).some((users) => users.length) ? CHIP_ROOM : 0;
+  const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH, below) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
   // Where the card hangs: under the lifted message, lined up with its outer edge (the right for your own messages in English).
   // On a computer the menu opens where it was asked for (the chevron, or the pointer for a right-click).
   const menuAt = !focus
     ? null
     : lifted && place
-      ? { x: mine !== (dir === "rtl") ? place.r.right - 264 : place.r.left - 264 + 254, y: place.r.top + place.shift + Math.min(place.r.height, place.room ?? Infinity) + 10 }
+      ? { x: mine !== (dir === "rtl") ? place.r.right - 264 : place.r.left - 264 + 254, y: place.r.top + place.shift + Math.min(place.r.height, place.room ?? Infinity) + below + 10 }
       : { x: focus.x, y: focus.y };
 
   // The lifted copy of the bubble: the same markup, without ids or test hooks, and inert.
@@ -2089,8 +2099,27 @@ function FocusLayer({
     const bubble = focus?.bubble;
     if (!host || !bubble || !lifted) return;
     const copy = bubble.cloneNode(true) as HTMLElement;
+    // The reactions as they will settle, not caught mid-animation: one just picked is still growing in on the message (hidden
+    // under the copy), and one just replaced is still going (motion keeps it, absolutely placed, until it has).
+    for (const el of copy.querySelectorAll<HTMLElement>("[data-motion-pop-id]")) el.remove();
+    const chip = copy.querySelector<HTMLElement>("[data-reactions]");
+    const faces = chip ? [...chip.querySelectorAll<HTMLElement>(".emoji-text")] : [];
+    for (const el of chip ? [chip, ...chip.querySelectorAll<HTMLElement>("*")] : []) {
+      el.style.opacity = "";
+      el.style.transform = "";
+    }
     for (const el of [copy, ...copy.querySelectorAll<HTMLElement>("*")]) {
       for (const a of [...el.attributes]) if (a.name === "id" || a.name.startsWith("data-")) el.removeAttribute(a.name);
+    }
+    // A reaction picked while the message is up lands on the copy with the message's own pop: the chip grows in if it is new,
+    // or just the new face in it.
+    const now = faces.map((f) => f.textContent ?? "");
+    const before = copyFaces.current;
+    copyFaces.current = { id: focus?.message.id ?? "", faces: now };
+    if (before && before.id === focus?.message.id && !motionReduced()) {
+      const pop = springCss(0.32, 0.3);
+      if (chip && before.faces.length === 0) chip.animate([{ opacity: 0, transform: "scale(0.4)" }, { opacity: 1, transform: "none" }], { duration: pop.duration, easing: pop.easing });
+      else for (const f of faces) if (!before.faces.includes(f.textContent ?? "")) f.animate([{ opacity: 0, transform: "scale(0.3)" }, { opacity: 1, transform: "none" }], { duration: pop.duration, easing: pop.easing });
     }
     copy.style.visibility = "";
     copy.style.transform = "none";
@@ -2160,6 +2189,7 @@ function FocusLayer({
         onExitComplete={() => {
           showInPlace(hiddenRef.current, true);
           hiddenRef.current = null;
+          copyFaces.current = null;
           onExited?.();
         }}
       >
@@ -2173,11 +2203,12 @@ function FocusLayer({
                   left: place.r.left,
                   top: place.r.top,
                   width: place.r.width,
-                  maxHeight: place.room ?? undefined,
+                  maxHeight: place.room !== null ? place.room + below : undefined,
                   justifyContent: "flex-start",
                   // A tall message fades out above the menu rather than running under it.
                   maskImage: place.room !== null && place.r.height > place.room ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
-                  paddingBottom: 18,
+                  // Room for the shadow, and for the reactions under its foot, inside the box, so neither is cut.
+                  paddingBottom: 18 + below,
                 }}
                 // Lifted on a spring with a little give, and set back down exactly on its place, where the message itself
                 // takes over (no fade, so there is never a second copy). A deleted one fades out where it is instead.
