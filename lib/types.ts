@@ -392,6 +392,8 @@ export interface Chat {
   memberCount?: number;
   // Who can post in an announcement channel, and who manages a group. Set when the chat is created.
   admins: Id[];
+  // Who made a group, while they are still in it: other admins can't remove them or dismiss them as admin. Absent otherwise.
+  createdBy?: Id;
   communityId: Id | null;
   pinned: boolean;
   archived: boolean;

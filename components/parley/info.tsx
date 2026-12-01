@@ -354,7 +354,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       items.push({ key: "tag", label: tags[id] ? t("groups.tags.edit") : t("groups.tags.set"), icon: Tag, onSelect: () => setTagFor(id) });
       if (tags[id]) items.push({ key: "untag", label: t("groups.tags.clear"), icon: Eraser, onSelect: () => void saveTag(id, "") });
     }
-    if (amAdmin && chat.kind === "group") {
+    // The group's maker is left alone by other admins: no dismissing or removing them (the server holds to it too).
+    if (amAdmin && chat.kind === "group" && !(chat.createdBy === id && id !== state.me.id)) {
       items.push(
         isAdmin
           ? {

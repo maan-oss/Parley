@@ -67,6 +67,7 @@ import { isAppIcon, isAppTheme, isPlusWallpaper, isPremiumAppIcon, isPremiumAppT
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
 import { mark } from "./timing";
+import { takeTurn } from "./security";
 
 // Family supervision's requests, holds and alerts (lib/server/family.ts). That module writes with this one's `send`, so it
 // is loaded when first needed rather than imported, and the two don't import each other.
@@ -383,6 +384,7 @@ async function chatView(viewer: string, row: ChatRow, members: string[], lastAt:
     description: row.description,
     memberIds: members,
     admins: await adminsOf(row.id),
+    ...(row.kind === "group" && row.created_by && members.includes(row.created_by) ? { createdBy: row.created_by } : {}),
     communityId: row.community_id,
     pinned: false,
     archived: false,
@@ -1502,6 +1504,8 @@ async function commitPermissions(actor: string, op: Extract<Op, { type: "groupPe
   }
   if (changes.length === 0) return { ok: true };
   for (const c of changes) await run(`UPDATE chats SET ${columns[c.action]} = ? WHERE id = ?`, [c.value, row.id]);
+  // "Only admins add people" also stops the link a member may already have shared: it is reset, and an admin makes a new one.
+  if (changes.some((c) => c.action === "addMembers" && c.value === "admins")) await run("DELETE FROM invites WHERE chat_id = ?", [row.id]);
   const who = await nameOf(actor);
   const line = (c: (typeof changes)[number]) => (you: boolean): Line => ({ key: permissionNotice(c.action, c.value, you), ...(you ? {} : { vars: { who } }) });
   const lines = changes.map((c) => systemMessage(row.id, actor, line(c)(false)));
@@ -1564,6 +1568,9 @@ async function commitAdmin(actor: string, op: Extract<Op, { type: "admin" }>): P
   if (role === null) return failure("groups.personNotMember");
   const value = op.value === true;
   if (value === (role === "admin")) return { ok: true };
+  // The person who made the group can't be dismissed by another admin, so a group can't be taken from them (they can step
+  // down themselves).
+  if (!value && op.userId === row.created_by && actor !== row.created_by) return failure("groups.adminsAdminsOnly");
   if (!value && (await adminsOf(row.id)).length <= 1) return failure("groups.lastAdmin");
   await run("UPDATE chat_members SET role = ? WHERE chat_id = ? AND user_id = ?", [value ? "admin" : "member", row.id, op.userId]);
   const who = await nameOf(actor);
@@ -1580,6 +1587,8 @@ async function commitRemoveMember(actor: string, op: Extract<Op, { type: "remove
   if (!row || row.kind !== "group") return failure("groups.removeGroupsOnly");
   if ((await roleOf(row.id, actor)) !== "admin") return failure("groups.removeAdminsOnly");
   if (op.userId === actor) return failure("groups.removeSelf");
+  // Nor removed by one: the maker of a group stays in it unless they leave.
+  if (op.userId === row.created_by) return failure("groups.removeAdminsOnly");
   if (!(await isMember(row.id, op.userId))) return { ok: true };
   await run("DELETE FROM chat_members WHERE chat_id = ? AND user_id = ?", [row.id, op.userId]);
   await scopeMembersChanged("group", row.id, [], [op.userId]);
@@ -2433,12 +2442,15 @@ export type Refused = { id: string; name: string }[];
 // Splits the people someone wants in a group into those who may be added and those whose privacy refuses it. `held` are
 // supervised teens whose parent says yes or no to each group first (lib/server/family.ts): they are among the refused too, so
 // the person adding them is told only what they would be told of anyone their privacy keeps out.
+const STRANGER_ADDS_PER_DAY = 200;
 async function screenAdds(actor: string, ids: string[]): Promise<{ allowed: string[]; refused: Refused; held: string[] }> {
   const allowed: string[] = [];
   const refused: Refused = [];
   const held: string[] = [];
   for (const id of ids) {
-    if (await mayAddToGroups(id, actor)) {
+    // Adding people who don't know you (the group opens on its safety card for them) has a daily limit, so groups can't be
+    // used to reach strangers in bulk; past it they are left out as anyone refused is.
+    if ((await mayAddToGroups(id, actor)) && (!(await startsScreened(id, actor)) || takeTurn(`group-stranger:${actor}`, STRANGER_ADDS_PER_DAY, 86_400_000))) {
       allowed.push(id);
       continue;
     }
@@ -2804,6 +2816,8 @@ export async function inviteTargets(actor: string, chatId: string, ids: string[]
     if (!row || row.kind !== "group") return failure("invite.groupsOnly");
     if (!(await isMember(chatId, actor))) return failure("groups.notMember");
     if (!(await allowedIn(row, actor, "addMembers"))) return failure("invite.adminsOnly");
+    // Each invite opens a chat with someone, so sending invites out has a limit, as any messaging of strangers does.
+    if (!takeTurn(`invite-send:${actor}`, 10, 3_600_000)) return failure("channels.tooMany");
     const targets: { userId: string; chatId: string }[] = [];
     for (const id of Array.from(new Set(ids)).slice(0, 64)) {
       if (id === actor || !(await userRow(id)) || (await isMember(chatId, id)) || (await isBlocked(id, actor)) || (await isBlocked(actor, id))) continue;
@@ -2872,6 +2886,8 @@ export async function joinByInvite(actor: string, token: string, keyEnvelope?: s
     for (const m of await memberIds(chatId)) if (await isBlocked(m, actor)) return failure("invite.blocked");
     // A group that approves new members keeps this person out until an admin lets them in.
     if (preview.approval) {
+      // Asking to join, again and again after being turned away, has a limit, so admins aren't flooded.
+      if (!preview.requested && !takeTurn(`join-ask:${actor}`, 20, 3_600_000)) return failure("channels.tooMany");
       await run("INSERT INTO join_requests (chat_id, user_id, requested_at) VALUES (?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING", [chatId, actor, Date.now()]);
       return { ok: true, chatId, pending: true };
     }
@@ -2979,7 +2995,9 @@ export async function leaveChat(actor: string, chatId: string): Promise<Result> 
   if (row.kind === "group") await scopeMembersChanged("group", chatId, [], [actor]);
   const remaining = await memberIds(chatId);
   // The last admin leaving hands the group to whoever has been in it longest, as WhatsApp does.
-  const heir = row.kind === "group" && remaining.length > 0 && (await adminsOf(chatId)).length === 0 ? remaining[0] : null;
+  // Someone still on the group's safety card (who hasn't said yes to it) isn't handed it while anyone else could be.
+  const settled = row.kind === "group" ? await one<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND screen IS NULL ORDER BY joined_at, seq LIMIT 1", [chatId]) : undefined;
+  const heir = row.kind === "group" && remaining.length > 0 && (await adminsOf(chatId)).length === 0 ? (settled?.user_id ?? remaining[0]) : null;
   if (heir) await run("UPDATE chat_members SET role = 'admin' WHERE chat_id = ? AND user_id = ?", [chatId, heir]);
   const sys = systemMessage(chatId, actor, { key: "left", vars: { who: await nameOf(actor) } });
   const crowned = heir ? systemMessage(chatId, heir, { key: "nowAdmin" }) : null;
