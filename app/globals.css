@@ -22,7 +22,7 @@
 /* `touch` is a screen worked with a finger (a phone, or a tablet such as an iPad), and `pc` a wide screen worked with a mouse
    or a trackpad. A tablet has a computer's panes (md, split) and a phone's ways: TOUCH_QUERY and useIsComputer in ui.tsx. */
 @custom-variant touch (@media (pointer: coarse));
-@custom-variant pc (@media (width >= 48rem) and (pointer: fine), (width >= 48rem) and (pointer: none));
+@custom-variant pc (@media (width >= 48rem) and (pointer: fine));
 
 @theme inline {
   --color-background: var(--background);
