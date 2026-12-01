@@ -22,7 +22,10 @@ const NAME2 = "Ada Lovelace";
 const TOTAL = 4; // name (and photo), your people (your link), chats (optional import), alerts
 const NAME_Q = "What should people call you?";
 // A first run has just been asked the name, so its first screen greets by it and asks for the photo instead.
+// The first setup screen greets by the name just given, over its heading: the profile, to be made now.
 const HELLO = (first) => `Nice to meet you, ${first}.`;
+const PROFILE = "Your profile";
+const greeted = (page, first) => page.getByText(HELLO(first), { exact: true }).waitFor({ timeout: T });
 const PEOPLE_Q = "Bring your people over";
 const CHATS_Q = "Bring in your chats?";
 const ALERTS_Q = "Get alerts?";
@@ -148,7 +151,8 @@ try {
   // 1. A new account lands on the setup after the recovery code, not on Chats. Its first screen asks for a name.
   await createAccount(A, ADA);
   await A.waitForURL("**/setup", { timeout: T });
-  await atStep(A, 1, HELLO("Ada"));
+  await atStep(A, 1, PROFILE);
+  await greeted(A, "Ada");
   log(true, "after the recovery code, a new account opens on the setup's first screen, which greets by the name just given");
   log((await A.getByText("Add a photo, so people know it’s you.", { exact: true }).count()) === 1, "and asks for a photo");
   await shot(A, "1-desktop-name.png");
@@ -156,7 +160,8 @@ try {
   // 2. Ben skips everything on his phone and lands on Chats, with nothing changed.
   await createAccount(B, BEN);
   await B.waitForURL("**/setup", { timeout: T });
-  await atStep(B, 1, HELLO("Ben"));
+  await atStep(B, 1, PROFILE);
+  await greeted(B, "Ben");
   await shot(B, "2-phone-name.png");
   await button(B, "Skip setup").click();
   await check("Skip setup on the first screen lands on Chats", B.waitForURL("**/chats", { timeout: T }));
@@ -232,7 +237,8 @@ try {
   // 7. Cy leaves partway. The next visit opens the setup again, with what was saved kept.
   await createAccount(C, CY);
   await C.waitForURL("**/setup", { timeout: T });
-  await atStep(C, 1, HELLO("Cy"));
+  await atStep(C, 1, PROFILE);
+  await greeted(C, "Cy");
   // An empty name isn't saved. The field shakes and says why, and Next stays pressable.
   await C.getByLabel("Name", { exact: true }).fill("");
   await button(C, "Next").click();
@@ -251,7 +257,8 @@ try {
   watch("C", C);
   await C.goto(`${BASE}/chats`);
   await check("leaving partway brings the setup back on the next visit", C.waitForURL("**/setup", { timeout: T }));
-  await atStep(C, 1, HELLO("Cy"));
+  await atStep(C, 1, PROFILE);
+  await greeted(C, "Cy");
   log((await C.getByLabel("Name", { exact: true }).inputValue()) === "Cy Partway", "the setup starts again with the name saved before leaving");
 
   // 8. Skip on the import screen keeps nothing from it, and goes on to alerts.

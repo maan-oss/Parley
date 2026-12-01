@@ -309,6 +309,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const finePointer = useFinePointer();
   const split = useIsSplit();
   const recordSwitch = desktop && split && finePointer && !broadcast;
+  // Keys and a mouse, not just a wide screen: on an iPad (wide, but a finger and the keyboard on the glass) the box acts as on
+  // a phone, so an emoji picked, a message sent with the emoji panel up, or the panel closing never brings the keyboard up
+  // over what the person was doing. The panel's place and shape still follow the screen's width (`desktop`).
+  const keys = desktop && finePointer;
   const guard = useSendGuard(chat);
   const [text, setText] = useState(chat.draft);
   // The saved copy is opened after the first render (lib/e2e/flow.ts), so a draft can arrive after the box opened, and a draft
@@ -338,7 +342,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   }, [panel]);
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
-  const emojiTip = useTooltip(panel === "emoji" && !desktop ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
+  const emojiTip = useTooltip(panel === "emoji" && !keys ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
   const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue" | "translate">(null);
   // A catalogue item the person is asking about (business-view.tsx): it waits over the box, as a reply's quote does, and goes
   // with the next words, sealed in the message.
@@ -493,7 +497,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       e.preventDefault();
       e.stopImmediatePropagation();
       setPanel(null);
-      if (desktop) taRef.current?.focus({ preventScroll: true });
+      if (keys) taRef.current?.focus({ preventScroll: true });
     };
     const onDown = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setPanel(null);
@@ -504,7 +508,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       window.removeEventListener("keydown", onKey, true);
       document.removeEventListener("pointerdown", onDown, true);
     };
-  }, [panel, desktop]);
+  }, [panel, keys]);
 
   const showHint = (words: string) => {
     window.clearTimeout(hintTimer.current);
@@ -838,9 +842,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     if (at === null || !ta) return;
     caretAfter.current = null;
     // On a phone with the emoji panel up, the caret moves without bringing the keyboard back over it.
-    if (desktop || panel !== "emoji") ta.focus();
+    if (keys || panel !== "emoji") ta.focus();
     ta.setSelectionRange(at, at);
-  }, [text, desktop, panel]);
+  }, [text, keys, panel]);
 
   const onTextChange = (value: string, detect = true) => {
     typedHere.current = true;
@@ -932,7 +936,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     }
     setMention(null);
     // The emoji panel stays up on a phone after sending, as the emoji keyboard does in WhatsApp.
-    if (desktop || panel !== "emoji") taRef.current?.focus();
+    if (keys || panel !== "emoji") taRef.current?.focus();
   };
 
   // Books the box's words to go at sendAt, then clears the box. Resolves to whether the server took the message.
@@ -1004,8 +1008,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       taRef.current?.focus();
       return;
     }
-    // On a phone the emoji panel takes the keyboard's place.
-    if (!desktop) taRef.current?.blur();
+    // On a phone or a tablet the emoji panel takes the keyboard's place.
+    if (!keys) taRef.current?.blur();
     setPanel("emoji");
   };
 
@@ -1571,7 +1575,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const reviewing = recState.phase === "review";
   const voiceBusy = recording || reviewing || noteOn;
   const emojiOpen = panel === "emoji";
-  const keyboardIcon = emojiOpen && !desktop;
+  const keyboardIcon = emojiOpen && !keys;
 
   return (
     // The composer floats over the foot of the chat (thread.tsx): only its own pieces take touches, so the messages
@@ -1968,7 +1972,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   aria-expanded={emojiOpen}
                   data-emoji-button
                   {...emojiTip.props}
-                  onMouseDown={(e) => desktop && e.preventDefault()}
+                  onMouseDown={(e) => keys && e.preventDefault()}
                   onClick={toggleEmoji}
                   className={cn(
                     "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]",
@@ -1987,7 +1991,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   onSelect={(e) => detectMention(e.currentTarget.value, e.currentTarget.selectionStart)}
                   onBlur={() => setMention(null)}
                   onFocus={() => {
-                    if (!desktop && panel) setPanel(null);
+                    if (!keys && panel) setPanel(null);
                   }}
                   aria-autocomplete={isGroup || state.me.business ? "list" : undefined}
                   aria-controls={mentionOpen ? `mentions-${chat.id}` : quickOpen ? `quick-${chat.id}` : undefined}

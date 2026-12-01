@@ -38,10 +38,14 @@ type Problem = Pick<Failure, "error" | "code" | "vars">;
 // The call stage's light (call-light.ts), here too for the screens that already take it from this file.
 export { callBackdrop, callGlow };
 
-// A stream in a video element. Its audio plays through the same element, so each stream is played once, through the
-// speaker the person picked on a computer (call-devices.ts). The picture's shape is noted for picture in picture.
+// A stream in a video element, its sound in an audio element beside it (unless `muted`). The picture's element never plays
+// sound: an iPhone or an iPad won't play a video element that isn't on show (a voice call's, kept out of sight), so a voice
+// call there was silent while a video call wasn't. An audio element plays whether or not anything shows. Each stream's
+// sound is played once, through the speaker the person picked on a computer (call-devices.ts). The picture's shape is
+// noted for picture in picture.
 export function StreamView({ stream, muted, fit = "cover", mirror, className, elementRef, onAspect }: { stream: MediaStream | null; muted?: boolean; fit?: "cover" | "contain"; mirror?: boolean; className?: string; elementRef?: (el: HTMLVideoElement | null) => void; onAspect?: (aspect: number) => void }) {
   const ref = useRef<HTMLVideoElement | null>(null);
+  const sound = useRef<HTMLAudioElement | null>(null);
   const { speaker } = useDeviceChoice();
   // A new stream for the same picture (effects turned on or off, the microphone changed, the camera turned) restarts the
   // element, which shows black until the new stream's first frame. The last frame is held as the element's poster for
@@ -54,18 +58,22 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
     else el.removeAttribute("poster");
     el.srcObject = stream;
   }, [stream]);
+  useEffect(() => {
+    const el = sound.current;
+    if (el && el.srcObject !== stream) el.srcObject = stream;
+  }, [stream, muted]);
   // The speaker key in a phone's browser picks a speaker for the call (call-devices.ts); otherwise the one picked on a computer.
   const sink = useCallSink();
   useEffect(() => {
-    if (!muted) applySpeaker(ref.current, sink ?? speaker);
+    if (!muted) applySpeaker(sound.current, sink ?? speaker);
   }, [speaker, sink, muted, stream]);
-  // The voice must play. A browser can hold it back (an iPhone, before the microphone is on, or when the phone takes its
-  // sound away for a moment): it is asked again each second while the call shows, and at once on the next tap.
+  // The voice must play, and the picture with it. A browser can hold either back (an iPhone, before the microphone is on, or
+  // when the phone takes its sound away for a moment): each is asked again each second while the call shows, and at once on
+  // the next tap.
   useEffect(() => {
-    const el = ref.current;
-    if (!el || muted || !stream) return;
+    if (!stream) return;
     const kick = () => {
-      if (el.paused && el.srcObject) void el.play().catch(() => {});
+      for (const el of [ref.current, muted ? null : sound.current]) if (el && el.paused && el.srcObject) void el.play().catch(() => {});
     };
     kick();
     const timer = window.setInterval(kick, 1000);
@@ -76,25 +84,29 @@ export function StreamView({ stream, muted, fit = "cover", mirror, className, el
     };
   }, [stream, muted]);
   return (
-    <video
-      ref={(el) => {
-        ref.current = el;
-        elementRef?.(el);
-      }}
-      autoPlay
-      playsInline
-      muted={muted}
-      data-call-sound={muted ? undefined : ""}
-      onPlaying={(e) => e.currentTarget.removeAttribute("poster")}
-      onResize={(e) => {
-        const { videoWidth: w, videoHeight: h } = e.currentTarget;
-        noteAspect(stream, w, h);
-        if (w && h) onAspect?.(w / h);
-      }}
-      // Cropped to fill, a picture keeps its upper middle, where a face is: an upright phone's picture in a wide tile shows the
-      // face rather than a band across the chest.
-      className={cn("bg-black", fit === "contain" ? "object-contain" : "object-cover object-[50%_30%]", mirror && "-scale-x-100", className)}
-    />
+    <>
+      <video
+        ref={(el) => {
+          ref.current = el;
+          elementRef?.(el);
+        }}
+        autoPlay
+        playsInline
+        muted
+        // Someone else's picture (its sound in the audio element beside it), told apart from this person's own.
+        data-call-picture={muted ? undefined : ""}
+        onPlaying={(e) => e.currentTarget.removeAttribute("poster")}
+        onResize={(e) => {
+          const { videoWidth: w, videoHeight: h } = e.currentTarget;
+          noteAspect(stream, w, h);
+          if (w && h) onAspect?.(w / h);
+        }}
+        // Cropped to fill, a picture keeps its upper middle, where a face is: an upright phone's picture in a wide tile shows the
+        // face rather than a band across the chest.
+        className={cn("bg-black", fit === "contain" ? "object-contain" : "object-cover object-[50%_30%]", mirror && "-scale-x-100", className)}
+      />
+      {!muted && <audio ref={sound} autoPlay playsInline data-call-sound="" className="hidden" />}
+    </>
   );
 }
 

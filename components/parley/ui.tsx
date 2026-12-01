@@ -162,9 +162,18 @@ export function useLayer(open: boolean, onClose: () => void, ref?: RefObject<HTM
       // Focus goes back to what opened it, unless what was chosen moved it somewhere on purpose.
       const now = document.activeElement;
       const unclaimed = !now || now === document.body || root.contains(now);
-      if (unclaimed && before && before !== document.body && document.contains(before)) before.focus({ preventScroll: true });
+      if (unclaimed) giveFocusBack(before);
     };
   }, [open, ref]);
+}
+
+// Gives focus back to what had it before something opened over it (a menu, a card, a sheet). On a touch screen a text field
+// is left alone: focus there brings the keyboard up over what was just done, as closing a calendar on an iPad did.
+function giveFocusBack(el: HTMLElement | null) {
+  if (!el || el === document.body || !document.contains(el)) return;
+  const typing = el instanceof HTMLTextAreaElement || el.isContentEditable || (el instanceof HTMLInputElement && !/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(el.type));
+  if (typing && matchMedia("(pointer: coarse)").matches) return;
+  el.focus({ preventScroll: true });
 }
 
 // Matches Tailwind's md breakpoint. Server render assumes mobile; the client corrects after hydration.
@@ -2346,7 +2355,7 @@ function ActionMenuView({
       // Unless what was chosen moved focus somewhere itself (Reply puts it in the message box).
       const now = document.activeElement;
       const unclaimed = !now || now === document.body || !!menu?.contains(now);
-      if (unclaimed && before && document.contains(before)) before.focus({ preventScroll: true });
+      if (unclaimed) giveFocusBack(before);
     };
   }, [open, desktop]);
 

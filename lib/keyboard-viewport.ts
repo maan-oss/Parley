@@ -17,7 +17,9 @@
 // tall the keys are. That holds for a field tapped again after its keys were put away (Android's back leaves the field
 // focused, so no focus comes to say the keys are on their way), and going, the app starts down in the frame the field is
 // left, with the keys, rather than a beat after them. The first time on an iPhone, before any keyboard has been measured, a usual keyboard's height stands in.
-// The browser's own numbers take over as they come; a guess not borne out within a moment (a hardware keyboard) is let go.
+// The browser's own numbers take over as they come; a guess not borne out within a moment (a hardware keyboard: an iPad on
+// its keyboard case) is let go, and no more guesses are made until the keys have shown on the glass again, so typing on a
+// keyboard case doesn't lift the box for a moment at every tap into a field.
 // Each change is told around itself ("parley:kb", detail "before" then "after"), so a sheet can measure where it was and
 // where it now goes, and travel between the two on the keyboard's curve (components/parley/ui.tsx, SheetPanel).
 // Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone. A
@@ -25,7 +27,7 @@
 // as well moved the sheet or page it is in.
 export const KEYBOARD_SCRIPT = `(function(){
 var v=window.visualViewport;if(!v)return;
-var d=document.documentElement,r=0,soon=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
+var d=document.documentElement,r=0,soon=0,nog=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
 try{mem=+localStorage.getItem("parley.kb")||0;memR=+localStorage.getItem("parley.kbr")||0}catch(e){}
 var ua=navigator.userAgent,ios=/iP(hone|od|ad)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 if(ios){var vm=document.querySelector('meta[name="viewport"]');if(vm&&!/maximum-scale/.test(vm.content))vm.content+=", maximum-scale=1"}
@@ -39,14 +41,14 @@ function tell(w){try{document.dispatchEvent(new CustomEvent("parley:kb",{detail:
 function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t)),nh=Math.round(h)+"px",nt=Math.round(t)+"px",was=d.hasAttribute("data-keyboard");if(was&&d.style.getPropertyValue("--vvh")===nh&&d.style.getPropertyValue("--vvt")===nt&&d.style.getPropertyValue("--kb")===kb+"px")return;tell("before");d.style.setProperty("--vvh",nh);d.style.setProperty("--vvt",nt);d.style.setProperty("--kb",kb+"px");if(!was){move("up");d.setAttribute("data-keyboard","");into()}tell("after")}
 function off(){if(d.hasAttribute("data-keyboard")){tell("before");move("down");d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt");d.style.removeProperty("--kb");tell("after")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
 function a(){r=0;var ih=window.innerHeight,t=typing();
-if(vk){var kh=Math.round(vk.boundingRect.height);if(kh>80&&t){soon=0;on(ih-kh,0);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else off();return}
+if(vk){var kh=Math.round(vk.boundingRect.height);if(kh>80&&t){soon=0;nog=0;on(ih-kh,0);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else{if(soon){soon=0;nog=1}off()}return}
 if(!t||ih>full)full=ih;else if(ih<full-80&&Math.abs(full-ih-memR)>8){memR=full-ih;keep("parley.kbr",memR)}
-var kb=ih-v.height-v.offsetTop;if(kb>80&&v.scale<1.01&&t){soon=0;on(v.height,v.offsetTop);if(Math.abs(kb-mem)>8){mem=kb;keep("parley.kb",kb)}}else if(soon&&t&&Date.now()-soon<900){}else off()}
+var kb=ih-v.height-v.offsetTop;if(kb>80&&v.scale<1.01&&t){soon=0;nog=0;on(v.height,v.offsetTop);if(Math.abs(kb-mem)>8){mem=kb;keep("parley.kb",kb)}}else if(soon&&t&&Date.now()-soon<900){}else{if(soon){soon=0;nog=1}off()}}
 function s(){if(!r)r=requestAnimationFrame(a)}
 v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);
 if(vk)vk.addEventListener("geometrychange",a);
 function ty(){if(typing())d.setAttribute("data-typing","");else d.removeAttribute("data-typing")}
-function guess(){var ih=window.innerHeight;if(!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}}
+function guess(){var ih=window.innerHeight;if(!nog&&!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}}
 document.addEventListener("focusin",function(){ty();guess();s()});
 document.addEventListener("click",function(e){var f=document.activeElement,n=e.target,l=f&&f.closest&&f.closest("label");if(f&&n&&typing()&&(n===f||(f.contains&&f.contains(n))||(l&&l.contains(n))))guess()},true);
 document.addEventListener("focusout",function(){requestAnimationFrame(function(){if(!typing()&&d.hasAttribute("data-keyboard"))off()});setTimeout(function(){ty();s()},60)});

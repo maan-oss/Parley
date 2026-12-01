@@ -117,7 +117,7 @@ try {
     }
   });
   // Ben's picture is playing on Ada's screen before it is floated.
-  await A.waitForFunction(() => [...document.querySelectorAll("video")].some((v) => v.videoWidth > 0 && !v.muted), null, { timeout: T });
+  await A.waitForFunction(() => [...document.querySelectorAll("video")].some((v) => v.videoWidth > 0 && v.hasAttribute("data-call-picture")), null, { timeout: T });
 
   await wake();
   await key("Picture in picture").click();

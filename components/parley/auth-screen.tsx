@@ -1242,7 +1242,11 @@ function BirthDateField({ id, label, pickLabel, value, onChange, onBlur, error, 
           const picked = partsOf(iso);
           if (!picked.year) return;
           give(picked);
-          boxes.current[order[2]]?.focus({ preventScroll: true });
+          // With keys at hand the last part takes the focus, to carry on typing or press Enter. On a phone or a tablet a date
+          // picked on the calendar is done: focus goes back to the calendar's button, so the keyboard doesn't come up over
+          // the date just picked.
+          if (matchMedia("(pointer: coarse)").matches) pickerButton.current?.focus({ preventScroll: true });
+          else boxes.current[order[2]]?.focus({ preventScroll: true });
         }}
       />
       {error && (

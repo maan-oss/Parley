@@ -14,7 +14,7 @@ import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
 import { Sheet, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
-import { Column, PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
+import { Column, PanelIn, paneEnter, useWide } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
@@ -154,25 +154,20 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const paneChat = selectedId ?? (push.both ? lastChat : keptChat);
   const onInfo = !!selectedId && /^\/chats\/[^/]+\/info\/?$/.test(pathname);
 
-  // Beside the list, the chat pane moves on its own while the list stays put: a chat's info slides in over the
-  // conversation and back out, and another chat swaps in with a quick fade. On the widest windows the info is a
-  // third pane that joins by itself (PanelIn). Phones move the whole screen instead (AppShell).
+  // Beside the list, the chat pane moves on its own while the list stays put: another chat swaps in with a quick fade. A
+  // chat's info comes in by itself (ChatPane). Phones move the whole screen instead (AppShell).
   useLayoutEffect(() => {
     const prev = shownPath.current;
     shownPath.current = pathname;
     if (prev === pathname || !split) return;
     const chatOf = (p: string) => /^\/chats\/([^/]+)/.exec(p)?.[1];
-    const infoOf = (p: string) => /^\/chats\/[^/]+\/info$/.test(p);
     const from = chatOf(prev);
     const to = chatOf(pathname);
     // Closing a side panel leaves the chat beside it as it was.
     if (!to || DRAWER_PATH.test(prev)) return;
-    if (from === to) {
-      if (trio) return;
-      const move: ScreenMove = infoOf(pathname) ? "forward" : "back";
-      screenEnter(paneRef.current, move, dir === "rtl", reduce);
-      return;
-    }
+    // The chat's info comes and goes by itself beside the list (ChatPane: a third pane, or over the conversation), so the
+    // pane stays where it is.
+    if (from === to) return;
     // Another chat, or the first one opened: the pane moves as every pane beside a list does (paneEnter).
     paneEnter(paneRef.current, from ? "swap" : "open", dir === "rtl", reduce);
   }, [pathname, split, trio, reduce, dir]);
@@ -494,32 +489,67 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
   // as it was. Beside the list, moving from one chat to another fades the new one in, so it reads as a change rather
   // than a jump (only opacity moves, so the thread's own layout and its fixed sheets are left alone). On a phone the
   // push carries it instead.
-  // A chat's info: on a wide window (the `trio` breakpoint) a third pane beside the conversation; narrower, it takes the
-  // conversation's place, with the chat list still beside it from `split` up.
+  // A chat's info: on a wide window (the `trio` breakpoint) a third pane beside the conversation. Between that and a
+  // phone (a tablet, a narrower window) it comes in from the end side over the conversation, which stays in view under it,
+  // dimmed; a tap there closes it. On a phone it takes the conversation's place (the push above).
+  const over = split && !trio;
+  const close = () => goBack(chatsRouter, `/chats/${chatId}`);
+  const side = dir === "rtl" ? "-100%" : "100%";
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1">
+    <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden">
       <motion.div
         key={chatId}
         ref={threadRef}
         initial={split ? { opacity: 0.55 } : false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-        className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both && !covered ? "hidden trio:flex" : "flex")}
+        className={cn("min-h-0 min-w-0 flex-1 flex-col", info && !push.both && !covered && !split ? "hidden" : "flex")}
       >
         {list ? <BroadcastThread key={chatId} listId={chatId} className="flex-1" /> : <ThreadScreen key={chatId} chatId={chatId} className="flex-1" covered={covered} />}
       </motion.div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
       <AnimatePresence initial={false}>
+        {over && showInfo && (
+          <motion.div
+            key="info-dim"
+            aria-hidden
+            onClick={close}
+            className="absolute inset-0 z-20 bg-black/[0.16]"
+            initial={still ? false : { opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.24 } }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+          />
+        )}
+      </AnimatePresence>
+      <AnimatePresence initial={false}>
         {showInfo && (
           <motion.div
-            key="info"
+            key={over ? "info-over" : "info"}
             ref={infoRef}
-            className={cn("relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:overflow-hidden trio:border-s trio:border-foreground/[0.07]", push.both && PUSHED)}
+            className={cn(
+              over
+                ? "absolute inset-y-0 end-0 z-30 flex w-[min(400px,100%)] flex-col overflow-hidden border-s border-foreground/[0.07] bg-background shadow-[0_0_60px_-12px_rgb(0_0_0/0.35)]"
+                : "relative flex min-h-0 w-full flex-1 flex-col trio:w-[400px] trio:flex-none trio:overflow-hidden trio:border-s trio:border-foreground/[0.07]",
+              push.both && PUSHED,
+            )}
             // As a third pane it opens as it closes: it widens from nothing while the conversation narrows to make room, so
-            // the messages ease over rather than jumping across in one frame.
-            initial={trio && !still ? { width: 0 } : false}
-            animate={trio ? { width: 400, transition: still ? { duration: 0 } : { duration: 0.3, ease: [0.32, 0.72, 0, 1] } } : { width: "100%", transition: { duration: 0 } }}
-            exit={trio && !still ? { width: 0, opacity: 0, transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] } } : { opacity: 1, transition: { duration: 0 } }}
+            // the messages ease over rather than jumping across in one frame. Over the conversation, it slides in from the
+            // end side and back out.
+            initial={over ? (still ? false : { x: side }) : trio && !still ? { width: 0 } : false}
+            animate={
+              over
+                ? { x: 0, transition: still ? { duration: 0 } : { type: "spring", visualDuration: 0.34, bounce: 0 } }
+                : trio
+                  ? { width: 400, transition: still ? { duration: 0 } : { duration: 0.3, ease: [0.32, 0.72, 0, 1] } }
+                  : { width: "100%", transition: { duration: 0 } }
+            }
+            exit={
+              over
+                ? { x: side, transition: still ? { duration: 0 } : { duration: 0.26, ease: [0.32, 0.72, 0, 1] } }
+                : trio && !still
+                  ? { width: 0, opacity: 0, transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] } }
+                  : { opacity: 1, transition: { duration: 0 } }
+            }
           >
             <PanelIn className="min-h-0 flex-1 trio:w-[400px] trio:shrink-0">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>
             <PullEdge push={push} />

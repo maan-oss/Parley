@@ -83,11 +83,14 @@ export function EditablePhoto({
   onSave,
   still,
   seal = false,
+  pickRef,
 }: {
   name: string;
   hue: number;
   photo: string;
   size: number;
+  // Lets a control outside the photo (setup's "Add a photo" button) open the same choices its camera badge does.
+  pickRef?: RefObject<(() => void) | null>;
   online?: boolean;
   // The picture stays put when it's pressed (the contact info screen), instead of pressing in.
   still?: boolean;
@@ -169,6 +172,17 @@ export function EditablePhoto({
     const r = badge.current?.getBoundingClientRect();
     setMenu(r ? { x: r.left - 8, y: r.bottom + 8 } : { x: 0, y: 0 });
   };
+  const openRef = useRef(openMenu);
+  useEffect(() => {
+    openRef.current = openMenu;
+  });
+  useEffect(() => {
+    if (!pickRef) return;
+    pickRef.current = () => openRef.current();
+    return () => {
+      pickRef.current = null;
+    };
+  }, [pickRef]);
 
   const items: MenuItem[] = [
     ...(desktop

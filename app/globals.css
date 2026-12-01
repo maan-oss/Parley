@@ -2784,6 +2784,24 @@ html[data-keyboard]:not([data-kb-overlay][data-sheet-up]) [data-shell-ready] {
 html[data-keyboard] [data-composer-root] {
   padding-bottom: 8px !important;
 }
+/* A tablet (wide, with the keys on the glass): the app keeps its height and its place, so the rail, the list and the
+   header stay where they are, the keys simply covering their foot, as an iPad's own apps do. Only the conversation's box
+   rises to sit on the keys (the padding under it is the keys' height, plus however far the browser scrolled the page to
+   show the field), on the keys' own curve. */
+@media (min-width: 768px) {
+  html[data-keyboard]:not([data-kb-overlay][data-sheet-up]) [data-shell-ready] {
+    height: 100dvh !important;
+  }
+  html[data-keyboard] [data-composer-root] {
+    padding-bottom: calc(var(--kb, 0px) + var(--vvt, 0px) + 8px) !important;
+  }
+  html[data-keyboard-move] [data-composer-root] {
+    transition: padding-bottom 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  html[data-kb-overlay][data-keyboard-move] [data-composer-root] {
+    transition: padding-bottom 285ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
 /* As the keys come up or go down, the app follows them on the keyboard's own curve rather than jumping after them. */
 html[data-keyboard-move] [data-shell-ready] {
   transition:

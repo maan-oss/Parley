@@ -93,6 +93,15 @@ try {
   await B.waitForURL(/\/call\//, { timeout: T });
   await B.waitForTimeout(3000);
   log(true, "Ben accepts and the call connects");
+  // A voice call's sound plays through an audio element on each side (a hidden video element stays silent on an iPhone
+  // or an iPad), carrying the other person's live voice.
+  const voice = (page) =>
+    page.waitForFunction(() => {
+      const a = document.querySelector("audio[data-call-sound]");
+      const s = a?.srcObject;
+      return !!a && !a.paused && !a.muted && !!s && s.getAudioTracks().some((t) => t.readyState === "live");
+    }, null, { timeout: T }).then(() => true, () => false);
+  log((await voice(A)) && (await voice(B)), "a voice call's sound plays through an audio element on both sides");
   await shot(A, "3-a-connected");
   await shot(B, "4-b-connected");
 

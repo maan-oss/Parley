@@ -88,10 +88,10 @@ const TEST_CAMERA = () => {
 
 // What Ben's picture of Ada is like: average red, green and blue, how colourful it is (the average spread between a
 // pixel's channels, 0 for black and white), its brightness and its detail (the root mean square step between
-// neighbouring pixels: a blur spreads each edge over more pixels, which lowers it). Read from the playing video that carries sound (the remote one; your own is muted).
+// neighbouring pixels: a blur spreads each edge over more pixels, which lowers it). Read from the other person's playing picture (data-call-picture).
 const look = (page) =>
   page.evaluate(() => {
-    const v = [...document.querySelectorAll("video")].find((x) => !x.muted && x.videoWidth > 0);
+    const v = [...document.querySelectorAll("video")].find((x) => x.hasAttribute("data-call-picture") && x.videoWidth > 0);
     if (!v) return null;
     const w = 160;
     const h = 90;

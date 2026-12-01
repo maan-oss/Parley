@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, type Variants } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from "react";
-import { Bell, BellOff, CalendarClock, Check, ChevronLeft, CircleAlert, MessageCircle, Minus, TriangleAlert, X, type LucideIcon } from "lucide-react";
+import { Bell, BellOff, CalendarClock, Camera, Check, ChevronLeft, CircleAlert, ImagePlus, MessageCircle, Minus, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { PhoneGlyph as Phone } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { Settings } from "@/lib/types";
@@ -430,17 +430,22 @@ function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: {
   const t = useT();
   const showError = nameMissing && tries > 0;
   const field = useShake<HTMLDivElement>(tries, "field", showError);
+  const photoPick = useRef<(() => void) | null>(null);
+  const shown = name.trim() || state.me.name;
   return (
     <>
-      {/* A first run has just been asked the name: this screen greets by it and asks for the photo. A replay asks the name. */}
-      {greet ? <StepHead title={t("setup.name.greet", { name: greet })} reason={t("setup.name.photoReason")} focus={focus} /> : <StepHead title={t("setup.name.title")} focus={focus} />}
-      {/* Portrait: the profile as it will show, the banner with the photo over its lower edge, then the name. A short
-          window: the photo beside the name, and no banner. */}
-      <div className="[@media(max-height:560px)]:grid [@media(max-height:560px)]:grid-cols-[auto_minmax(0,1fr)] [@media(max-height:560px)]:items-start [@media(max-height:560px)]:gap-x-5">
-        <div className="flex flex-col items-center pb-7 [@media(max-height:560px)]:gap-2.5 [@media(max-height:560px)]:pb-0">
+      {/* A first run greets by the name just given, then says plainly what this screen is: the profile, to be made now.
+          A replay asks the name. Everything on the card below can be changed, and says so in words, not only with a
+          camera mark: a child setting up took the first version for a welcome page. */}
+      {greet && <p className="mb-1.5 text-[15px] font-medium text-muted-foreground md:text-[17px]">{t("setup.name.greet", { name: greet })}</p>}
+      <StepHead title={greet ? t("chats.nav.profile") : t("setup.name.title")} reason={t("setup.name.photoReason")} focus={focus} />
+      {/* Portrait: the profile as it will show, on a card: the banner with the photo over its lower edge, the photo's own
+          button, then the name. A short window: the photo beside the name, and no banner. */}
+      <div className="glass rounded-[30px] p-2.5 pb-5 [@media(max-height:560px)]:grid [@media(max-height:560px)]:grid-cols-[auto_minmax(0,1fr)] [@media(max-height:560px)]:items-start [@media(max-height:560px)]:gap-x-5 [@media(max-height:560px)]:p-4">
+        <div className="flex flex-col items-center pb-5 [@media(max-height:560px)]:gap-2.5 [@media(max-height:560px)]:pb-0">
           <div className="w-full [@media(max-height:560px)]:hidden">
             <EditableBanner
-              name={name.trim() || state.me.name}
+              name={shown}
               hue={state.me.hue}
               banner={state.me.banner}
               seal={!!state.me.sealed}
@@ -448,26 +453,36 @@ function NameStep({ focus, greet, name, nameMissing, tries, onName, onEnter }: {
                 act({ type: "banner", src });
                 toast(src ? t("settings.profile.bannerUpdated") : t("settings.profile.bannerRemoved"));
               }}
-            />
+            >
+              {/* What a tap on the banner does, in words (the banner itself is the button). */}
+              <span aria-hidden className="solid-face pointer-events-none absolute start-3 top-3 flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold shadow-[0_6px_16px_-8px_rgb(0_0_0/0.35)]">
+                <ImagePlus size={15} strokeWidth={2} />
+                {state.me.banner ? t("media.banner.change") : t("media.banner.add")}
+              </span>
+            </EditableBanner>
           </div>
-          <div className="relative z-10 -mt-12 flex flex-col items-center gap-2.5 [@media(max-height:560px)]:mt-0">
+          <div className="relative z-10 -mt-12 flex flex-col items-center gap-3 [@media(max-height:560px)]:mt-0">
             <EditablePhoto
-              name={name.trim() || state.me.name}
+              name={shown}
               hue={state.me.hue}
               photo={state.me.photo}
-              size={96}
+              size={104}
               canEdit
               subject="profile"
               seal={!!state.me.sealed}
+              pickRef={photoPick}
               onSave={(src) => {
                 act({ type: "photo", src });
                 toast(src ? t("settings.account.photoUpdated") : t("settings.account.photoRemoved"));
               }}
             />
-            <p className="text-[13px] text-muted-foreground">{state.me.photo ? t("setup.name.changePhoto") : t("setup.name.addPhoto")}</p>
+            <Button variant="glass" size="sm" onClick={() => photoPick.current?.()} className="gap-1.5">
+              <Camera size={15} strokeWidth={2} aria-hidden />
+              {state.me.photo ? t("setup.name.changePhoto") : t("setup.name.addPhoto")}
+            </Button>
           </div>
         </div>
-        <div ref={field} className="min-w-0">
+        <div ref={field} className="min-w-0 px-2.5 [@media(max-height:560px)]:px-0">
           <TextField
             id="setup-name"
             label={t("settings.account.name")}
