@@ -42,7 +42,7 @@ import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh } from "./ui";
+import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -148,6 +148,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const { t, lang, locale, dir, format, errorText } = useI18n();
   const router = useAppRouter();
   const desktop = useIsDesktop();
+  // A message is touched and held for its menu, lifted over the chat with the reactions above it, and swiped to reply, on any
+  // touch screen: a tablet's wide pane too, which is otherwise laid out as a computer's. With a mouse it has its hover tools
+  // and a right-click.
+  const touch = useTouchScreen();
+  const pc = desktop && !touch;
   const calm = useCalmMotion();
   const reduceMotion = usePrefersReducedMotion() || calm;
   const chat = state.chats.find((c) => c.id === chatId);
@@ -1004,10 +1009,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     // On a phone the menu goes down and the chosen sheet comes up under the same lifted message (the menu's own close runs
     // first, so this keeps the focus it would have cleared).
     const hold = () => {
-      if (!desktop) setFocus({ ...f, held: true });
+      if (!pc) setFocus({ ...f, held: true });
     };
     const toSheet = (open: () => void) => () => {
-      if (!desktop) setDropLift(true);
+      if (!pc) setDropLift(true);
       open();
     };
     const askDelete = () => {
@@ -1028,7 +1033,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         label: t("thread.react.open"),
         icon: Smile,
         onSelect: () => {
-          if (desktop) return setFocus({ ...f, showMenu: false });
+          if (pc) return setFocus({ ...f, showMenu: false });
           // The message stays lifted over the emoji sheet, so it's clear what the reaction is for.
           hold();
           setMoreFor(m.id);
@@ -1114,7 +1119,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const tiles = items.filter((i) => STRIP.includes(i.key)).map((i) => ({ ...i, strip: true, divider: false }));
     const folded = items.filter((i) => FOLD.has(i.key)).map((i) => ({ ...i, divider: false }));
     // Folded into More on a phone only: a computer's menu lists them all.
-    const fold = !desktop && folded.length > 1;
+    const fold = !pc && folded.length > 1;
     const main = items.filter((i) => !STRIP.includes(i.key) && i.key !== "delete" && (!fold || !FOLD.has(i.key))).map((i) => ({ ...i, divider: false }));
     const del = items.filter((i) => i.key === "delete").map((i) => ({ ...i, divider: true }));
     return [...tiles, ...main, ...(fold ? [{ key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: main.length > 0, children: folded }] : []), ...del];
@@ -1514,7 +1519,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           isGroup={isGroup}
                           groupPrev={groupPrev}
                           groupNext={groupNext}
-                          desktop={desktop}
+                          desktop={pc}
                           flash={flashId === m.id}
                           fresh={m.createdAt > nowAtMount}
                           // Only the last messages slide when the ones under them change size: measuring every bubble of a long
@@ -1644,7 +1649,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
       <FocusLayer
         focus={focus}
-        desktop={desktop}
+        desktop={pc}
         instant={dropLift}
         onExited={() => setDropLift(false)}
         onClose={() => setFocus(null)}
@@ -1658,7 +1663,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           if (!focus) return;
           setMoreFor(focus.message.id);
           // On a phone the message stays lifted, now over the emoji sheet, so it's clear what the reaction is for.
-          setFocus(desktop ? null : { ...focus, held: true, showMenu: true });
+          setFocus(pc ? null : { ...focus, held: true, showMenu: true });
         }}
         canReact={!chat.exited && !(focus && outbox[focus.message.id])}
         items={focus ? messageItems(focus) : []}

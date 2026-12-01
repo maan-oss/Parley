@@ -47,7 +47,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
+import { BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -681,7 +681,7 @@ function AccountSection() {
           whose button sits under it on a phone. */}
       <div className="scroll-recede mb-8 flex flex-col gap-5">
         <ProfileCard person={state.me} editable />
-        <div className="md:hidden">
+        <div className="pc:hidden">
           <BumpButton />
         </div>
       </div>
@@ -1532,8 +1532,8 @@ function ChatsSection() {
       : speech === "soon"
         ? t("settings.chats.voiceTranscriptsNoteSoon", { language: languageInfo(s.language).native })
         : t("settings.chats.voiceTranscriptsNoteService");
-  // Enter sending is a choice for a computer's keyboard; on a phone the keyboard's own key adds a line.
-  const desktop = useIsDesktop();
+  // Enter sending is a choice for a computer's keyboard; on a phone or a tablet the keyboard's own key adds a line.
+  const desktop = useIsComputer();
   const [timer, setTimer] = useState(false);
   const [callLog, setCallLog] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
@@ -1749,8 +1749,9 @@ function readPermission(): NotificationPermission | "unsupported" {
 }
 
 function NotificationsSection() {
-  // A phone's alerts are its own, not a desktop's.
+  // A phone's alerts are its own, not a desktop's, and a tablet's are its own too.
   const desktop = useIsDesktop();
+  const touch = useTouchScreen();
   const { s, set, toast } = useSettings();
   const t = useT();
   const { errorText, locale } = useI18n();
@@ -1775,7 +1776,7 @@ function NotificationsSection() {
   const allow = async () => {
     const result = await Notification.requestPermission();
     bump((n) => n + 1);
-    toast(result === "granted" ? t("settings.notify.desktopOn") : t("settings.notify.stayOff"));
+    toast(result === "granted" ? t(desktop && !touch ? "settings.notify.desktopOn" : "settings.notify.pushOn") : t("settings.notify.stayOff"));
   };
   const togglePush = async (on: boolean) => {
     setPushBusy(true);
@@ -1840,7 +1841,7 @@ function NotificationsSection() {
       <Group note={note}>
         <Row
           icon={Bell}
-          title={desktop ? t("settings.notify.desktop") : t("settings.notify.phone")}
+          title={!desktop ? t("settings.notify.phone") : touch ? t("settings.notify.tablet") : t("settings.notify.desktop")}
           subtitle={permText}
           chevron={false}
           onClick={perm === "default" ? allow : undefined}
@@ -2289,8 +2290,8 @@ const FAQS: [Key, Key][] = [
 
 function HelpSection() {
   const t = useT();
-  // Keyboard shortcuts are for a computer's keyboard; a phone doesn't list them.
-  const desktop = useIsDesktop();
+  // Keyboard shortcuts are for a computer's keyboard; a phone or a tablet doesn't list them.
+  const desktop = useIsComputer();
   const [open, setOpen] = useState<number | null>(0);
   const [keys, setKeys] = useState(false);
   const [feedback, setFeedback] = useState(false);

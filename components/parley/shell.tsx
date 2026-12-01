@@ -741,12 +741,16 @@ function screenTitle(pathname: string, state: State, t: Translate): string | nul
 }
 
 // Every item the rail shows, by key. The chats list's "..." menu reads this on a computer and leaves these out, so a
-// computer never shows the same item in both places. Keep it in step with the rail below.
+// computer never shows the same item in both places. Keep it in step with the rail below. A tablet's rail has no Report a
+// bug or search (TOUCH_RAIL_ITEMS), so its menu keeps Report a bug.
 export const SIDEBAR_ITEMS: readonly string[] = ["profile", "chats", "people", "calls", "feedback", "search"];
+export const TOUCH_RAIL_ITEMS: readonly string[] = ["profile", "chats", "people", "calls"];
 
 // The rail beside every screen on a computer. At the top, you (your photo and first name, to your profile) and the
 // tabs; at the foot, Report a bug and search. Every item is the same size, an icon
 // over its name, so the column reads as one. It scrolls on a window too short for all of it, so nothing is cut off.
+// On a tablet it is the phone's tab bar stood on its side: a floating column of glass clear of the screen's edges, as an
+// iPad's own sidebar floats, with only you and the tabs on it.
 const RAIL_ITEM =
   "group relative flex h-[54px] w-[68px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]";
 // A name always sits inside its item, with a little room each side, so the hover and the picked item's pill hold it whole: a
@@ -859,7 +863,7 @@ const RailView = memo(function RailView({
   const press = useAccountsPress();
 
   return (
-    <nav ref={railRef} aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex">
+    <nav ref={railRef} aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex touch:my-2.5 touch:ms-2.5 touch:rounded-[28px] touch:border-e-0 touch:glass-strong touch:py-2 touch:shadow-[0_14px_36px_-18px_rgb(0_0_0/0.45)]">
       <span ref={pillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-[18px] bg-foreground/[0.08] opacity-0" />
       <Tooltip text={me.name} side="end">
       <Link scroll={false} href="/settings/account" data-rail-profile data-rail-tab={meActive ? "on" : ""} aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
@@ -904,7 +908,9 @@ const RailView = memo(function RailView({
           </Tooltip>
         );
       })}
-      <div className="mt-auto flex shrink-0 flex-col items-center gap-1 pt-3">
+      {/* Report a bug and the search palette are a computer's: on a tablet the first is in the Chats list's menu, as on a phone,
+          and the list's own search field is the way to search. */}
+      <div className="mt-auto flex shrink-0 flex-col items-center gap-1 pt-3 touch:hidden">
         <Tooltip text={t("chats.feedback.title")} side="end">
           <button type="button" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} className={RAIL_ITEM}>
             <Bug size={NAV_ICON} strokeWidth={1.7} aria-hidden />

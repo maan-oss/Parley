@@ -12,7 +12,7 @@ import { forgetDevice } from "@/lib/e2e/client";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import { rootScreen, useApp, useCallView, useGroupView } from "./provider";
-import { Avatar, Folding, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, usePrefersReducedMotion } from "./ui";
+import { Avatar, Folding, IconButton, PopBadge, Sheet, sheetSpring, settleSpring, fade, useIsDesktop, useTouchScreen, usePrefersReducedMotion } from "./ui";
 import { SwitchVeil } from "./switch-veil";
 import { disablePush, joinBrowserAlerts } from "./push";
 import { useI18n } from "./i18n";
@@ -172,6 +172,9 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
   const call = useCallView();
   const group = useGroupView();
   const desktop = useIsDesktop();
+  // Where the switch is kept: your photo in a computer's sidebar (a right-click) or a tablet's (touched and held), or the
+  // phone's Settings tab.
+  const touch = useTouchScreen();
   const me = state.me;
   // One sheet, never one over another: a row's ⋯ opens its actions under it, and a removal is asked inside the sheet, which
   // turns to the question and back.
@@ -393,7 +396,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                 </button>
               </li>
             </ul>
-            <p className="px-4 pt-2.5 text-[13px] leading-snug text-muted-foreground">{t(desktop ? "settings.accounts.holdDesktop" : "settings.accounts.holdPhone")}</p>
+            <p className="px-4 pt-2.5 text-[13px] leading-snug text-muted-foreground">{t(!desktop ? "settings.accounts.holdPhone" : touch ? "settings.accounts.holdTablet" : "settings.accounts.holdDesktop")}</p>
             {many && (
               <div className="glass mt-5 overflow-hidden rounded-[22px]">
                 <button

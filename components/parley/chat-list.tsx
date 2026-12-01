@@ -40,7 +40,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -52,7 +52,7 @@ import { LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
 import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
 import { useLatch, whenIdle } from "./lazy";
-import { SIDEBAR_ITEMS } from "./shell";
+import { SIDEBAR_ITEMS, TOUCH_RAIL_ITEMS } from "./shell";
 import { useChipRow } from "./chip-row";
 
 type PreviewIcon = ComponentType<{ size?: number; className?: string }>;
@@ -258,6 +258,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");
   const desktop = useIsDesktop();
+  // A tablet: a computer's panes, a phone's ways (rows swipe, the menu keeps no keyboard shortcuts).
+  const touch = useTouchScreen();
+  const computer = desktop && !touch;
   const now = useNow(30_000);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<string>(state.settings.listFilter);
@@ -570,7 +573,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     { key: "keys", label: t("chats.menu.keyboard"), icon: Keyboard, section: 3, phone: false, onSelect: () => setShortcutsOpen(true) },
   ];
   // A computer's menu leaves out what the sidebar shows. A phone's keeps only what it can't reach another way.
-  const shown = menuEntries.filter((e) => (desktop ? !SIDEBAR_ITEMS.includes(e.key) : e.phone !== false));
+  // A tablet's menu is a computer's less Keyboard shortcuts, and keeps Report a bug, which its rail doesn't show.
+  const shown = menuEntries.filter((e) => (desktop ? !(computer ? SIDEBAR_ITEMS : TOUCH_RAIL_ITEMS).includes(e.key) && (computer || e.key !== "keys") : e.phone !== false));
   const headerItems: MenuItem[] = shown.map((e, i) => ({
     key: e.key,
     label: e.label,
@@ -706,6 +710,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       markRead: fns.markRead,
       selected: selectedId === chat.id,
       desktop,
+      touch,
       now,
       query: q,
       open: swiped === chat.id,
@@ -1360,7 +1365,8 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
             const r = e.currentTarget.getBoundingClientRect();
             onMenu(sign === 1 ? r.right - 264 : r.left, r.bottom + 4);
           }}
-          className="hit-area absolute end-4 top-[7px] grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
+          // Shown only under a pointer: a finger touches and holds the row instead, and an unseen button there would catch taps.
+          className="touch:hidden hit-area absolute end-4 top-[7px] grid size-7 place-items-center rounded-full text-muted-foreground opacity-0 transition-[opacity,background-color,color] duration-150 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-foreground/[0.08] hover:text-foreground focus-visible:opacity-100"
         >
           <ChevronDown size={17} />
         </button>
@@ -1445,6 +1451,7 @@ const ChatRow = memo(ChatRowView, (a, b) =>
   a.users === b.users &&
   a.selected === b.selected &&
   a.desktop === b.desktop &&
+  a.touch === b.touch &&
   a.now === b.now &&
   a.query === b.query &&
   a.open === b.open &&
@@ -1468,6 +1475,7 @@ function ChatRowView({
   markRead,
   selected,
   desktop,
+  touch,
   now,
   query,
   open,
@@ -1494,6 +1502,8 @@ function ChatRowView({
   markRead: (chatId: Id) => void;
   selected: boolean;
   desktop: boolean;
+  // A finger's screen: on a tablet's wide list the rows swipe for their actions, as on a phone.
+  touch: boolean;
   // Null until mounted; a mute then shows without its time left.
   now: number | null;
   query: string;
@@ -1541,6 +1551,8 @@ function ChatRowView({
     springTo(sink, on ? 0.985 : 1, { duration: on ? 0.42 : 0.18, ease: "easeOut" });
   };
   const selecting = !!select;
+  // A finger swipes a row aside for its actions: on a phone, and on a tablet's wide list too. A mouse has the row's chevron.
+  const swipes = !desktop || touch;
 
   // What this screen is still sending here (a photo going up, or a message that didn't go) shows as the
   // chat's latest, with a clock or a red mark, until it's sent.
@@ -1644,7 +1656,7 @@ function ChatRowView({
 
   return (
     <div className="scroll-rise relative overflow-hidden md:overflow-visible">
-      {!desktop && (
+      {swipes && (
         <>
           <motion.div className="absolute inset-y-0 start-0 flex" style={{ width: startW, visibility: startVisible }} aria-hidden={!open}>
             <SwipeButton tone="read" icon={chat.unread ? Eye : EyeOff} label={chat.unread ? t("chats.swipe.read") : t("chats.swipe.unread")} onClick={run(actions.read)} />
@@ -1662,8 +1674,8 @@ function ChatRowView({
         </>
       )}
       <motion.div
-        style={{ x: desktop ? 0 : x, scale: sink, backgroundColor: desktop ? undefined : rowBg }}
-        drag={desktop || selecting ? false : "x"}
+        style={{ x: swipes ? x : 0, scale: sink, backgroundColor: swipes ? rowBg : undefined }}
+        drag={!swipes || selecting ? false : "x"}
         dragConstraints={sign === 1 ? { left: -endW, right: startW } : { left: -startW, right: endW }}
         dragElastic={0.08}
         dragDirectionLock
@@ -1852,7 +1864,7 @@ function ChatRowView({
             </span>
           </span>
         </Link>
-        {desktop && !selecting && (
+        {desktop && !touch && !selecting && (
           <button
             type="button"
             aria-label={t("chats.row.options", { name: chat.name })}

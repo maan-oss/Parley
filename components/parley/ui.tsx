@@ -227,6 +227,33 @@ export function useFinePointer() {
   return useMedia("(hover: hover) and (pointer: fine)", SPLIT_QUERY);
 }
 
+// A screen worked with a finger: a phone, or a tablet such as an iPad. The server, which knows only the width, takes a narrow
+// window for a phone's and a wide one for a computer's; the client corrects after hydration. The `touch` variant in
+// globals.css is the same query.
+export const TOUCH_QUERY = "(pointer: coarse)";
+export function useTouchScreen() {
+  const { width } = useServerHint();
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(TOUCH_QUERY);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(TOUCH_QUERY).matches,
+    () => !matchesAtWidth("(min-width: 768px)", width),
+  );
+}
+
+// A computer: wide, and worked with a mouse or a trackpad. A tablet is as wide as a computer, so it gets a computer's panes
+// side by side (useIsDesktop), but everything a finger does there is done as on a phone: a message is touched and held for
+// its menu, a chat is swiped for its actions, a PIN has its keypad, a bump shares your card, and nothing speaks of a mouse,
+// a desktop or a computer. The `pc` variant in globals.css is the same.
+export function useIsComputer() {
+  const wide = useIsDesktop();
+  const touch = useTouchScreen();
+  return wide && !touch;
+}
+
 // One screen sliding over another, as on a phone: the new screen comes in from the end of the line (from the
 // start when going back), quick, on the app's curve. Skipped when motion is reduced. Started before paint, so
 // the first frame drawn is already the start of the slide.

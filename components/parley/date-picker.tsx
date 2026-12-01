@@ -7,7 +7,7 @@ import * as motion from "motion/react-m";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { IconButton, Sheet, useIsDesktop, useLayer, useMounted, usePrefersReducedMotion } from "./ui";
+import { IconButton, Sheet, useIsDesktop, useIsComputer, useLayer, useMounted, usePrefersReducedMotion } from "./ui";
 import { settleSpring, spring } from "./motion";
 
 // Parley's own date picker, drawn the same in every browser. A phone gets it as a sheet from the bottom of the screen; a
@@ -61,7 +61,8 @@ export function Calendar({
   className?: string;
 }) {
   const { t, locale, format, dir } = useI18n();
-  const desktop = useIsDesktop();
+  // A finger (a phone's or a tablet's) turns the month with a swipe; a mouse has the arrows.
+  const desktop = useIsComputer();
   const still = usePrefersReducedMotion();
   const chosen = dateOf(value);
   const lo = dateOf(min);
@@ -188,7 +189,7 @@ export function Calendar({
                     role="grid"
                     aria-label={fmt.title.format(shown)}
                     onKeyDown={onGridKey}
-                    // A phone turns the month with a swipe across the days.
+                    // A finger turns the month with a swipe across the days.
                     drag={desktop ? false : "x"}
                     dragConstraints={{ left: 0, right: 0 }}
                     dragElastic={0.3}

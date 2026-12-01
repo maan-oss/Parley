@@ -5,7 +5,7 @@ import * as motion from "motion/react-m";
 import { Camera, CameraOff, Mic, MicOff, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { Button, Sheet, spring, useIsDesktop, useShake } from "./ui";
+import { Button, Sheet, spring, useShake, useIsComputer } from "./ui";
 import { deviceState, settle, sheetShown, usePermissionAsk, type Device } from "./permission-store";
 
 // The sheet that asks for the microphone or the camera (permission-store.ts): what it is for, before the browser's own
@@ -28,7 +28,8 @@ export function PermissionSheet() {
 
 function Body({ device, blocked }: { device: Device; blocked: boolean }) {
   const { t } = useI18n();
-  const desktop = useIsDesktop();
+  // How to allow it: a computer's address bar, or (a phone's or a tablet's) the icon beside the address and the settings.
+  const desktop = useIsComputer();
   const [shake, setShake] = useState(0);
   const again = useShake<HTMLDivElement>(shake, "small");
   const mic = device === "mic";

@@ -2052,7 +2052,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                     }
                     // Enter sends when "Enter sends" is on; Ctrl+Enter (⌘+Enter on a Mac) always sends.
                     // Never while an input method is still composing a word (Hindi, Arabic and other keyboards use Enter to pick it).
-                    const sendKey = e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && ((desktop && state.settings.enterToSend) || e.ctrlKey || e.metaKey);
+                    const sendKey = e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && ((keys && state.settings.enterToSend) || e.ctrlKey || e.metaKey);
                     if (sendKey) {
                       e.preventDefault();
                       submit();
@@ -2148,7 +2148,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   type="button"
                   data-record={recordMode}
                   aria-label={recordMode === "video" ? t("thread.videoNote.record") : t("thread.voice.record")}
-                  title={desktop ? (recordMode === "video" ? t("thread.videoNote.record") : t("thread.voice.record")) : recordMode === "video" ? t("thread.videoNote.holdHint") : t("thread.voice.holdHint")}
+                  title={keys ? (recordMode === "video" ? t("thread.videoNote.record") : t("thread.voice.record")) : recordMode === "video" ? t("thread.videoNote.holdHint") : t("thread.voice.holdHint")}
                   onPointerDown={micDown}
                   onPointerMove={micMove}
                   onPointerUp={micUp}

@@ -19,6 +19,10 @@
    script reads too: 900px and wider, or a tall window of an iPad or an unfolded iPhone (744px and up, 600px tall and up). */
 @custom-variant split (@media all and ((width >= 56.25rem) or ((width >= 46.5rem) and (min-height: 37.5rem))));
 @custom-variant max-split (@media not ((width >= 56.25rem) or ((width >= 46.5rem) and (min-height: 37.5rem))));
+/* `touch` is a screen worked with a finger (a phone, or a tablet such as an iPad), and `pc` a wide screen worked with a mouse
+   or a trackpad. A tablet has a computer's panes (md, split) and a phone's ways: TOUCH_QUERY and useIsComputer in ui.tsx. */
+@custom-variant touch (@media (pointer: coarse));
+@custom-variant pc (@media (width >= 48rem) and (pointer: fine), (width >= 48rem) and (pointer: none));
 
 @theme inline {
   --color-background: var(--background);

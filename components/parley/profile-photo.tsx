@@ -12,7 +12,7 @@ import { initials } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
-import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
+import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useIsComputer, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
 import { MotionMaker } from "./motion-maker";
 import { MOTION_MIME, isMotionPath, photoPath } from "@/lib/photo-path";
 import { dataUrlToBlob, uploadBlob } from "./upload";
@@ -107,7 +107,8 @@ export function EditablePhoto({
   const { t, format, errorText } = useI18n();
   const words = SUBJECT[subject];
   useEffect(() => whenIdle(loadViewer, 3000), []);
-  const desktop = useIsDesktop();
+  // A tablet has a camera too: Take photo and Choose photo, as on a phone. A computer goes to its files.
+  const desktop = useIsComputer();
   const gallery = useRef<HTMLInputElement>(null);
   const camera = useRef<HTMLInputElement>(null);
   const badge = useRef<HTMLButtonElement>(null);
@@ -340,7 +341,8 @@ export function EditableBanner({
   const { toast } = useApp();
   useEffect(() => whenIdle(loadViewer, 3000), []);
   const { t, format, errorText } = useI18n();
-  const desktop = useIsDesktop();
+  // A tablet has a camera too: Take photo and Choose photo, as on a phone. A computer goes to its files.
+  const desktop = useIsComputer();
   const gallery = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!pickRef) return;

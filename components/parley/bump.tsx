@@ -19,7 +19,7 @@ import type { User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { cancelBump, notNow, saveMatch, set, startBump, usePhase } from "./bump-store";
-import { Avatar, Button, EASE, settleSpring, sheetSpring, useIsDesktop, useLayer, useMounted } from "./ui";
+import { Avatar, Button, EASE, settleSpring, sheetSpring, useIsComputer, useLayer, useMounted } from "./ui";
 import { posterTone } from "./banner-tone";
 import { RainbowEdge } from "./rainbow-edge";
 import { cn } from "@/lib/cn";
@@ -27,11 +27,11 @@ import { cn } from "@/lib/cn";
 // A picture or a screen settling into place.
 const glide: Transition = { type: "spring", stiffness: 180, damping: 28, mass: 1 };
 
-// The button on the account page, on a phone only: bump to share is not offered on a computer. The sheet opens over whatever
-// screen is showing.
+// The button on the account page, on a phone or a tablet: bump to share is not offered on a computer. The sheet opens over
+// whatever screen is showing (on a tablet, a card in the middle of the screen).
 export function BumpButton() {
   const { t } = useI18n();
-  const desktop = useIsDesktop();
+  const desktop = useIsComputer();
   if (desktop) return null;
   return (
     <Button variant="glass" className="w-full" onClick={() => void startBump()}>
@@ -40,13 +40,13 @@ export function BumpButton() {
   );
 }
 
-// The sheet. Mounted once, so a match reaches the phone wherever it is. Never shown on a computer.
+// The sheet. Mounted once, so a match reaches the phone wherever it is. Never shown on a computer; a tablet is shown it.
 export function BumpSheet() {
   const p = usePhase();
   const { state } = useApp();
   const { t, errorText } = useI18n();
   const mounted = useMounted();
-  const desktop = useIsDesktop();
+  const desktop = useIsComputer();
   const panel = useRef<HTMLDivElement>(null);
   const open = p.kind !== "off" && !desktop;
   const close = () => (p.kind === "matched" ? notNow() : cancelBump());
@@ -60,7 +60,7 @@ export function BumpSheet() {
     return () => window.clearTimeout(id);
   }, [p]);
 
-  // A window grown to a computer's width while a phone listens stops listening (the microphone and the tone with it).
+  // A window grown to a computer's width (on a computer) while a phone listens stops listening (the microphone and the tone with it).
   useEffect(() => {
     if (desktop && p.kind !== "off") cancelBump();
   }, [desktop, p.kind]);

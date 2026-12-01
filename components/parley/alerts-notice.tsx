@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { Button, IconButton, useIsDesktop } from "./ui";
+import { Button, IconButton, useIsComputer } from "./ui";
 
 // A thin line under the Chats header while browser alerts are off: a way to turn them on, and a way to hide the line.
 // Hiding it is remembered on this browser. Settings → Notifications has the same permission in full.
@@ -31,8 +31,8 @@ function rememberHidden() {
 
 export function AlertsNotice() {
   const { t } = useI18n();
-  // A phone's browser has no desktop: there the line speaks of this browser.
-  const desktop = useIsDesktop();
+  // A phone's or a tablet's browser has no desktop: there the line speaks of message alerts.
+  const desktop = useIsComputer();
   const perm = useSyncExternalStore(noopStore, readPermission, serverPermission);
   const [hidden, setHidden] = useState(wasHidden);
   const [, bump] = useState(0);

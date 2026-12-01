@@ -10,7 +10,7 @@ import { askDeviceLock, deviceLockKind, makePasskeyLock, type PasskeyLock } from
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { FaceGlyph } from "./face-glyph";
-import { Button, FloatField, Group, Reveal, Row, Sheet, Spinner, Switch, useIsDesktop } from "./ui";
+import { Button, FloatField, Group, Reveal, Row, Sheet, Spinner, Switch, useIsComputer } from "./ui";
 import { checkMyPassword } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { PinFlow, PinSheet } from "./chat-sheets";
@@ -64,7 +64,8 @@ const TICK_MS = 680;
 
 function PinLock({ onUnlock }: { onUnlock: () => void }) {
   const t = useT();
-  const desktop = useIsDesktop();
+  // The PIN's own keypad on any touch screen (a tablet too); a computer types it.
+  const desktop = useIsComputer();
   const [biometric, setBiometric] = useState(false);
   const reason = t("settings.appLock.biometricReason");
   // In the apps the phone is asked; in a browser, the passkey that stands for Face ID or Touch ID here.
@@ -121,7 +122,8 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
 // It asks by itself once; a cancel leaves the button to ask again, and the PIN where the lock has one.
 function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: (tick: boolean) => void }) {
   const t = useT();
-  const desktop = useIsDesktop();
+  // The PIN's own keypad on any touch screen (a tablet too); a computer types it.
+  const desktop = useIsComputer();
   const [state, setState] = useState<"asking" | "missed" | "ok">("asking");
   const [pin, setPin] = useState(false);
   const check = async () => {

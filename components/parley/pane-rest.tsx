@@ -7,7 +7,7 @@ import { HANDOFF_TARGET } from "@/lib/first-run";
 import { useI18n } from "./i18n";
 import { DESK_PICTURE, deskSeen, markSeen } from "./empty-art";
 
-// The space beside the list on a computer when nothing is open, the same in every tab (Chats, Updates, Connect, Channels,
+// The space beside the list on a computer or a tablet when nothing is open, the same in every tab (Chats, Updates, Connect, Channels,
 // Communities, Calls), as WhatsApp's is: one wide hand-inked desk scene, what Parley on a computer is for, and that it is
 // end-to-end encrypted at the foot. The list beside it keeps its own empty screen and its own picture. `handoff`: the first
 // run's mark lands on the scene (Chats only, components/parley/first-run.tsx).
@@ -48,8 +48,11 @@ export function PaneRest({ handoff = false }: { handoff?: boolean }) {
           {...(handoff ? { [HANDOFF_TARGET]: "art" } : {})}
           className="block h-auto w-[min(440px,78%)] select-none dark:[filter:invert(0.93)_sepia(0.12)]"
         />
-        <h2 className="mt-8 text-[26px] leading-tight font-semibold tracking-[-0.02em] text-balance">{t("chats.desktop.title")}</h2>
-        <p className="mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-pretty text-muted-foreground">{t("chats.desktop.text")}</p>
+        {/* A computer's words speak of the computer; a tablet's (the same panes, worked with a finger) of Parley itself. */}
+        <h2 className="mt-8 text-[26px] leading-tight font-semibold tracking-[-0.02em] text-balance touch:hidden">{t("chats.desktop.title")}</h2>
+        <p className="mt-2.5 max-w-[42ch] text-[15px] leading-relaxed text-pretty text-muted-foreground touch:hidden">{t("chats.desktop.text")}</p>
+        <h2 className="mt-8 hidden text-[28px] leading-tight font-semibold tracking-[-0.02em] text-balance touch:block">Parley</h2>
+        <p className="mt-2.5 hidden max-w-[36ch] text-[16px] leading-relaxed text-pretty text-muted-foreground touch:block">{t("auth.welcome.tagline")}</p>
       </div>
       <p className="flex shrink-0 items-center gap-1.5 pt-4 pb-7 text-[13px] text-muted-foreground">
         <Lock size={13} strokeWidth={2} aria-hidden />

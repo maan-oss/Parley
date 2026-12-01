@@ -15,7 +15,7 @@ import { openDirect } from "@/app/actions";
 import { plainFor } from "@/lib/e2e/client";
 import { sealOwnVote, sealPollVote } from "@/lib/e2e/status-poll";
 import { useApp } from "./provider";
-import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useLayer, useNow, usePrefersReducedMotion, revealWhenLoaded } from "./ui";
+import { fadeSlow, fade, ActionMenu, Avatar, Button, Sheet, spring, useIsDesktop, useIsComputer, useLayer, useNow, usePrefersReducedMotion, revealWhenLoaded } from "./ui";
 import { EmojiPanel } from "./emoji-panel";
 import { MentionOpen, MentionWords, directChatWith, quoteOf } from "./status-mentions";
 import { PersonSheet } from "./person-sheet";
@@ -89,6 +89,8 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const { state } = useApp();
   const { dir, t } = useI18n();
   const desktop = useIsDesktop();
+  // A finger pulls the card down to close it and sideways to the next person, on a tablet's card too.
+  const pc = useIsComputer();
   const reduce = usePrefersReducedMotion();
   const ids = useMemo(() => withArrivals(opened, state.statuses), [opened, state.statuses]);
   // Only the updates of the run still here: one deleted, expired or hidden from you while open drops out.
@@ -252,7 +254,7 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
   const fromTop = useRef(false);
   const grab = (e: ReactPointerEvent) => {
     dragged.current = false;
-    if (desktop || e.pointerType === "mouse") return;
+    if (pc || e.pointerType === "mouse") return;
     fromTop.current = e.clientY - (frameRef.current?.getBoundingClientRect().top ?? 0) < TOP_PULL;
     drag.start(e);
   };
@@ -323,7 +325,7 @@ export function StatusViewer({ ids: opened, start, origin, onClose, onReshare }:
         data-story-frame
         className="relative h-dvh w-full md:h-[86vh] md:w-[calc(86vh*9/16)]"
         style={{ x: dragX, y: dragY, scale: dragScale, opacity: swipeFade }}
-        drag={desktop ? false : true}
+        drag={pc ? false : true}
         dragDirectionLock
         dragControls={drag}
         dragListener={false}
@@ -449,7 +451,8 @@ function Story({
   const { state, act, send, toast, sync, chat } = useApp();
   const { t, format: f, dir, errorText } = useI18n();
   const router = useRouter();
-  const desktop = useIsDesktop();
+  // A finger taps the card's outer quarters to step, as on a phone, on a tablet's card too.
+  const desktop = useIsComputer();
   const reduce = usePrefersReducedMotion();
   const now = useNow(30_000);
   const when = useStatusTime();

@@ -12,7 +12,7 @@ import { groupCallHref } from "./call-href";
 import { useI18n } from "./i18n";
 import { useGroupView } from "./provider";
 import { Tail } from "./bubble-tail";
-import { useIsDesktop, useNow } from "./ui";
+import { useNow, useIsComputer } from "./ui";
 import { RemindSheet, reminderWhen, useCallReminder } from "./call-reminders";
 
 // Calls in a chat, as WhatsApp shows them among the messages: each call this person had with the other person (or in the
@@ -39,7 +39,8 @@ export function lengthOf(seconds: number, t: ReturnType<typeof useI18n>["t"]): s
 export function CallBubble({ message, onRecord }: { message: Message; onRecord: (kind: "voice" | "video") => void }) {
   const { t, format } = useI18n();
   const router = useRouter();
-  const desktop = useIsDesktop();
+  // Click with a mouse, tap with a finger (a tablet's too).
+  const desktop = useIsComputer();
   const [reminding, setReminding] = useState(false);
   const reminder = useCallReminder(message.meta.callLog?.id);
   const now = useNow(60_000);
@@ -138,7 +139,8 @@ export function GroupCallLine({ message, chatId }: { message: Message; chatId: I
   const { t } = useI18n();
   const router = useRouter();
   const group = useGroupView();
-  const desktop = useIsDesktop();
+  // Click with a mouse, tap with a finger (a tablet's too).
+  const desktop = useIsComputer();
   const call = message.meta.callLog;
   if (!call) return null;
   // A voice chat that has ended: how long it went on, and how many joined. It rang no one, so nobody missed it.
