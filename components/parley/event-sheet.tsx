@@ -5,9 +5,8 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Clock3, MapPin, Repeat2, UserPlus } from "lucide-react";
 import { Send } from "./glyphs";
-import { cn } from "@/lib/cn";
 import type { Meta } from "@/lib/types";
-import { Button, Sheet, Spinner, Switch, spring } from "./ui";
+import { Button, ChoiceRow, choiceChip, Sheet, Spinner, Switch, spring } from "./ui";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { newCallLink } from "@/app/actions";
 import { linkUrl } from "./call-link-store";
@@ -95,7 +94,6 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
     { value: "weekly", label: t("thread.event.repeat.weekly") },
     { value: "monthly", label: t("thread.event.repeat.monthly") },
   ];
-  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-col gap-3 px-5 pb-4 md:px-6">
@@ -151,13 +149,13 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             <Repeat2 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("thread.event.repeat.label")}
           </p>
-          <div role="radiogroup" aria-labelledby="event-repeat" className="mt-2.5 flex flex-wrap gap-2">
+          <ChoiceRow chosen={String(repeat)} labelledBy="event-repeat" className="mt-2.5">
             {repeats.map((c) => (
-              <button key={String(c.value)} type="button" role="radio" aria-checked={repeat === c.value} onClick={() => setRepeat(c.value)} className={chip(repeat === c.value)}>
+              <button key={String(c.value)} type="button" role="radio" aria-checked={repeat === c.value} data-pill-on={repeat === c.value ? "" : undefined} onClick={() => setRepeat(c.value)} className={choiceChip(repeat === c.value)}>
                 {c.label}
               </button>
             ))}
-          </div>
+          </ChoiceRow>
         </div>
         {/* A reminder for everyone going: a row of choices, the picked one in metal. */}
         <div className="glass rounded-[22px] px-4 pt-3 pb-3.5">
@@ -165,13 +163,13 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
             <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("thread.event.remind.form")}
           </p>
-          <div role="radiogroup" aria-labelledby="event-remind" className="mt-2.5 flex flex-wrap gap-2">
+          <ChoiceRow chosen={String(remind)} labelledBy="event-remind" className="mt-2.5">
             {choices.map((c) => (
-              <button key={String(c.value)} type="button" role="radio" aria-checked={remind === c.value} onClick={() => setRemind(c.value)} className={chip(remind === c.value)}>
+              <button key={String(c.value)} type="button" role="radio" aria-checked={remind === c.value} data-pill-on={remind === c.value ? "" : undefined} onClick={() => setRemind(c.value)} className={choiceChip(remind === c.value)}>
                 {c.label}
               </button>
             ))}
-          </div>
+          </ChoiceRow>
         </div>
         <div className="glass flex flex-col rounded-[22px]">
           <div className="flex items-center justify-between gap-3 border-b border-foreground/[0.07] px-4 py-3">

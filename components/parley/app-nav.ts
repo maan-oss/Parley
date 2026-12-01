@@ -11,7 +11,9 @@ import { useEffect, useMemo } from "react";
 // router as usual. Without a network, a tab's screen opens as a fresh page instead, which the service worker serves from
 // this device (public/sw-core.js), since the router would wait for the network.
 
-const CHATS = /^\/chats(?:[/?#]|$)/;
+// New chat, New group and New broadcast list are drawn by the same frame from the address (ChatsFrame), so they open at the
+// tap too, rather than after the server has sent a page for them.
+const CHATS = /^\/(?:chats|new\/(?:chat|group|broadcast))(?:[/?#]|$)/;
 // Settings is drawn the same way (SettingsFrame reads its section from the address), so a section opens in place too, at the
 // tap, instead of after a round trip to the server for a page that is empty anyway.
 const SETTINGS = /^\/settings(?:[/?#]|$)/;

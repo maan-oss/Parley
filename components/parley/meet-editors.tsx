@@ -406,6 +406,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
     onChange(area);
   };
 
+  // A place found keeps the distance already chosen: it is never changed for the person.
   const choose = (place: Place) => {
     save({ label: place.label, lat: place.lat, lng: place.lng, range: value?.range ?? want ?? kept?.range ?? DEFAULT_RANGE });
     setWant(null);
@@ -450,7 +451,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
       void lookUpPlace(q).then((res) => {
         if (live) landed(res, q);
       });
-    }, 150);
+    }, 260);
     return () => {
       live = false;
       window.clearTimeout(timer);
@@ -515,112 +516,113 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
     { value: "any", title: t("meet.range.any"), text: t("meet.range.anyText") },
   ];
 
+  // Anywhere needs no place, so nothing about a place shows: how far to look comes first, and a distance that needs a place
+  // opens the place finder under it (your location, or a town typed in), which folds away again for Anywhere.
+  const needsPlace = reach !== "any";
   return (
     <div>
-      {value && !editing ? (
-        <div className="glass flex items-center gap-3 rounded-[22px] p-3 ps-3.5">
-          <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px]">
-            <MapPin size={19} strokeWidth={1.9} aria-hidden />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[12.5px] font-medium text-muted-foreground">{t("meet.nearby.yourArea")}</span>
-            <span dir="auto" className="block truncate text-[16px] font-semibold">
-              {value.label}
-            </span>
-          </span>
-          <Button variant="glass" size="sm" onClick={() => setEditing(true)}>
-            {t("meet.nearby.change")}
-          </Button>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          <Button variant="glass" onClick={locate} disabled={!!busy} className="h-12 w-full">
-            <LocateFixed size={17} strokeWidth={1.9} aria-hidden />
-            {busy === "locate" ? t("meet.nearby.locating") : t("meet.nearby.useLocation")}
-          </Button>
-          {/* Enter has nothing to submit: the places are already showing. */}
-          <form role="search" onSubmit={(e) => e.preventDefault()}>
-            <SearchBox
-              value={query}
-              onChange={changeQuery}
-              placeholder={t("meet.nearby.placeholder")}
-              trailing={
-                searching ? (
-                  <span role="status" className="grid size-9 shrink-0 place-items-center text-muted-foreground">
-                    <Spinner size={16} />
-                    <span className="sr-only">{t("meet.nearby.searching")}</span>
-                  </span>
-                ) : undefined
-              }
-            />
-          </form>
-          <p role="status" aria-live="polite" className={notice ? "px-1 text-[13px] leading-relaxed text-muted-foreground" : "sr-only"}>
-            {notice}
-          </p>
-          {places && places.length > 0 && (
-            <ul role="list" className="glass relative overflow-hidden rounded-[20px]">
-              <AnimatePresence mode="popLayout">
-                {places.map((p, i) => (
-                  <motion.li key={`${p.label}-${p.lat}-${p.lng}`} layout="position" {...rise(i, sign)} className="border-t border-foreground/[0.07] first:border-t-0">
-                    <button type="button" onClick={() => choose(p)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
-                      <MapPin size={16} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
-                      <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">
-                        {p.label}
-                      </span>
-                    </button>
-                  </motion.li>
-                ))}
-              </AnimatePresence>
-            </ul>
-          )}
-          {editing && (
-            <div className="flex justify-end">
-              <Button variant="ghost" size="sm" onClick={stopEditing}>
-                {t("common.cancel")}
+      <PartLabel id={titleId}>{t("meet.nearby.range")}</PartLabel>
+      <div role="radiogroup" aria-labelledby={titleId} onKeyDown={(e) => radioKeys(e, reaches.map((r) => r.value), reach, pickReach, dir === "rtl")} className="grid grid-cols-2 gap-2.5">
+        {reaches.map((r) => {
+          const on = r.value === reach;
+          return (
+            <button
+              key={r.value}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              tabIndex={on ? 0 : -1}
+              onClick={() => pickReach(r.value)}
+              className={cn(
+                "flex min-h-[78px] flex-col items-start justify-start rounded-[20px] ps-4 pe-3 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
+                on ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]",
+              )}
+            >
+              <span className="flex w-full items-start gap-2">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[17px] leading-tight font-semibold tracking-[-0.01em]">{r.title}</span>
+                  <span className={cn("mt-1 block text-[12.5px] leading-snug", on ? "opacity-75" : "text-muted-foreground")}>{r.text}</span>
+                </span>
+                <ReachMark reach={r.value} on={on} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <Folding show={needsPlace} id="area-place">
+        <div className="pt-7">
+          <PartLabel>{t("meet.nearby.yourArea")}</PartLabel>
+          {value && !editing ? (
+            <div className="glass flex items-center gap-3 rounded-[22px] p-3 ps-3.5">
+              <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px]">
+                <MapPin size={19} strokeWidth={1.9} aria-hidden />
+              </span>
+              <span dir="auto" className="min-w-0 flex-1 truncate text-[16px] font-semibold">
+                {value.label}
+              </span>
+              <Button variant="glass" size="sm" onClick={() => setEditing(true)}>
+                {t("meet.nearby.change")}
               </Button>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {want !== null && !value && (
+                <p className="flex items-center gap-1.5 px-1 text-[13px] text-muted-foreground">
+                  <MapPin size={14} strokeWidth={1.9} aria-hidden className="shrink-0" />
+                  {t("meet.nearby.needPlace")}
+                </p>
+              )}
+              <Button variant="glass" onClick={locate} disabled={!!busy} className="h-12 w-full">
+                <LocateFixed size={17} strokeWidth={1.9} aria-hidden />
+                {busy === "locate" ? t("meet.nearby.locating") : t("meet.nearby.useLocation")}
+              </Button>
+              {/* Enter has nothing to submit: the places are already showing. */}
+              <form role="search" onSubmit={(e) => e.preventDefault()}>
+                <SearchBox
+                  value={query}
+                  onChange={changeQuery}
+                  placeholder={t("meet.nearby.placeholder")}
+                  trailing={
+                    searching ? (
+                      <span role="status" className="grid size-9 shrink-0 place-items-center text-muted-foreground">
+                        <Spinner size={16} />
+                        <span className="sr-only">{t("meet.nearby.searching")}</span>
+                      </span>
+                    ) : undefined
+                  }
+                />
+              </form>
+              <p role="status" aria-live="polite" className={notice ? "px-1 text-[13px] leading-relaxed text-muted-foreground" : "sr-only"}>
+                {notice}
+              </p>
+              {places && places.length > 0 && (
+                <ul role="list" className="glass relative overflow-hidden rounded-[20px]">
+                  <AnimatePresence mode="popLayout">
+                    {places.map((p, i) => (
+                      <motion.li key={`${p.label}-${p.lat}-${p.lng}`} layout="position" {...rise(i, sign)} className="border-t border-foreground/[0.07] first:border-t-0">
+                        <button type="button" onClick={() => choose(p)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                          <MapPin size={16} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
+                          <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">
+                            {p.label}
+                          </span>
+                        </button>
+                      </motion.li>
+                    ))}
+                  </AnimatePresence>
+                </ul>
+              )}
+              {editing && (
+                <div className="flex justify-end">
+                  <Button variant="ghost" size="sm" onClick={stopEditing}>
+                    {t("common.cancel")}
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>
-      )}
-
-      <div className="pt-7">
-        <PartLabel id={titleId}>{t("meet.nearby.range")}</PartLabel>
-        <div role="radiogroup" aria-labelledby={titleId} onKeyDown={(e) => radioKeys(e, reaches.map((r) => r.value), reach, pickReach, dir === "rtl")} className="grid grid-cols-2 gap-2.5">
-          {reaches.map((r) => {
-            const on = r.value === reach;
-            return (
-              <button
-                key={r.value}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                tabIndex={on ? 0 : -1}
-                onClick={() => pickReach(r.value)}
-                className={cn(
-                  "flex min-h-[78px] flex-col items-start justify-start rounded-[20px] ps-4 pe-3 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
-                  on ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]",
-                )}
-              >
-                <span className="flex w-full items-start gap-2">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-[17px] leading-tight font-semibold tracking-[-0.01em]">{r.title}</span>
-                    <span className={cn("mt-1 block text-[12.5px] leading-snug", on ? "opacity-75" : "text-muted-foreground")}>{r.text}</span>
-                  </span>
-                  <ReachMark reach={r.value} on={on} />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <AnimatePresence initial={false}>
-          {want !== null && !value && (
-            <motion.p key="need" initial={{ opacity: 0, transform: "translateY(-4px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={fadeFast} className="flex items-center gap-1.5 px-1 pt-3 text-[13px] text-muted-foreground">
-              <MapPin size={14} strokeWidth={1.9} aria-hidden className="shrink-0" />
-              {t("meet.nearby.needPlace")}
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
+      </Folding>
     </div>
   );
 }

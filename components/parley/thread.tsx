@@ -1912,6 +1912,33 @@ function dissolveMessages(root: HTMLElement | null, done: () => void) {
   }, 620);
 }
 
+// Puts a still of each video and canvas in `from` in place of the same element in its clone `to` (same structure). A
+// canvas is a replaced element, so the still keeps the original's classes and styles, object-fit included. A frame that
+// can't be read (a video from elsewhere) leaves the clone as it was.
+function stillFrames(from: HTMLElement, to: HTMLElement) {
+  const sources = from.querySelectorAll<HTMLVideoElement | HTMLCanvasElement>("video, canvas");
+  if (!sources.length) return;
+  const targets = to.querySelectorAll<HTMLElement>("video, canvas");
+  sources.forEach((src, i) => {
+    const target = targets[i];
+    if (!target) return;
+    const video = src instanceof HTMLVideoElement ? src : null;
+    const w = video ? video.videoWidth : (src as HTMLCanvasElement).width;
+    const h = video ? video.videoHeight : (src as HTMLCanvasElement).height;
+    if (!w || !h || (video && video.readyState < 2)) return;
+    try {
+      const still = document.createElement("canvas");
+      still.width = w;
+      still.height = h;
+      still.getContext("2d")?.drawImage(src, 0, 0, w, h);
+      for (const a of [...target.attributes]) if (a.name === "class" || a.name === "style" || a.name === "aria-hidden") still.setAttribute(a.name, a.value);
+      target.replaceWith(still);
+    } catch {
+      // Tainted by another origin: the clone keeps its own element.
+    }
+  });
+}
+
 // A message in the chat hidden while its lifted copy stands in for it, and shown again when the copy lands.
 function showInPlace(el: HTMLElement | null, shown: boolean) {
   if (el) el.style.visibility = shown ? "" : "hidden";
@@ -2085,6 +2112,7 @@ function FocusLayer({
   const below = live && Object.values(live.reactions).some((users) => users.length) ? CHIP_ROOM : 0;
   const place = focus ? focusLayout(focus, !!mine, dir === "rtl", desktop, menuH, below) : null;
   const lifted = !!focus && !desktop && focus.showMenu && !!focus.bubble && !!place;
+  const tall = !!place && place.room !== null && place.r.height > place.room;
   // Where the card hangs: under the lifted message, lined up with its outer edge (the right for your own messages in English).
   // On a computer the menu opens where it was asked for (the chevron, or the pointer for a right-click).
   const menuAt = !focus
@@ -2099,6 +2127,9 @@ function FocusLayer({
     const bubble = focus?.bubble;
     if (!host || !bubble || !lifted) return;
     const copy = bubble.cloneNode(true) as HTMLElement;
+    // A video or a drawing doesn't come with a copy (a cloned video is blank until it loads, a cloned canvas empty): the copy
+    // shows each as a still of the frame on screen now.
+    stillFrames(bubble, copy);
     // The reactions as they will settle, not caught mid-animation: one just picked is still growing in on the message (hidden
     // under the copy), and one just replaced is still going (motion keeps it, absolutely placed, until it has).
     for (const el of copy.querySelectorAll<HTMLElement>("[data-motion-pop-id]")) el.remove();
@@ -2198,15 +2229,17 @@ function FocusLayer({
                 key="lifted"
                 aria-hidden
                 inert
-                className="pointer-events-none fixed z-[57] flex overflow-hidden"
+                className="pointer-events-none fixed z-[57] flex"
                 style={{
                   left: place.r.left,
                   top: place.r.top,
                   width: place.r.width,
                   maxHeight: place.room !== null ? place.room + below : undefined,
                   justifyContent: "flex-start",
-                  // A tall message fades out above the menu rather than running under it.
-                  maskImage: place.room !== null && place.r.height > place.room ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
+                  // Nothing at the message's sides is cut (its tail, a sender's photo, its shadow): only a message too tall
+                  // for the room above the menu is cut, at its foot, where it fades out rather than running under the menu.
+                  clipPath: tall ? "inset(-48px -48px 0 -48px)" : undefined,
+                  maskImage: tall ? "linear-gradient(to bottom, #000 calc(100% - 28px), transparent)" : undefined,
                   // Room for the shadow, and for the reactions under its foot, inside the box, so neither is cut.
                   paddingBottom: 18 + below,
                 }}
@@ -2234,7 +2267,8 @@ function FocusLayer({
                 key="bar"
                 role="toolbar"
                 aria-label={t("thread.react.bar")}
-                initial={{ opacity: 0, scale: 0.7, y: 10, top: place.barTop }}
+                // It comes up with the message: from over where the message starts, riding to its place on the message's spring.
+                initial={{ opacity: 0, scale: 0.7, y: 10, top: place.barTop - (lifted ? place.shift : 0) }}
                 animate={{ opacity: 1, scale: 1, y: 0, top: place.barTop }}
                 // Closing is a quick fade and shrink, not the slow spring it opens with, so it is gone as the choice is made.
                 exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
@@ -2286,7 +2320,7 @@ function FocusLayer({
           </>
         )}
       </AnimatePresence>
-      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={menuAt} onGrow={(h) => setGrow({ key: cardKey, h })} />
+      <ActionMenu open={!!focus && focus.showMenu && !focus.held} onClose={onClose} items={items} anchor={menuAt} under={lifted} travel={lifted && place ? place.shift : 0} onGrow={(h) => setGrow({ key: cardKey, h })} />
     </>
   );
 }

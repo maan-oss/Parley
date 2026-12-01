@@ -39,6 +39,7 @@ export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheet
 import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, fade, fadeFast } from "./motion";
 import { haptic } from "@/lib/haptics";
 import { motionReduced, springCss } from "./spring-css";
+import { useSlidingPill } from "./sliding-pill";
 import { playAppSound } from "./tones";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
@@ -731,6 +732,29 @@ function wordsRect(el: HTMLElement) {
   const r = range.getBoundingClientRect();
   return r.width && r.height ? r : el.getBoundingClientRect();
 }
+// How fast the page was scrolling as a title turned: the morph then runs at the scroll's own pace, slow under a slow drag and
+// quick under a flick, either way. Read from every scroll on the page (a listener on the document, ahead of the page's own).
+let scrollPace = { el: null as Element | null, top: 0, at: 0, speed: 0 };
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "scroll",
+    (e) => {
+      const el = e.target instanceof Element ? e.target : document.scrollingElement;
+      if (!el) return;
+      const now = performance.now();
+      const top = el.scrollTop;
+      const p = scrollPace;
+      const v = p.el === el && now - p.at < 120 ? Math.abs(top - p.top) / Math.max(4, now - p.at) : 0;
+      scrollPace = { el, top, at: now, speed: p.el === el && now - p.at < 120 ? p.speed * 0.4 + v * 0.6 : v };
+    },
+    { capture: true, passive: true },
+  );
+}
+function morphMs(): number {
+  if (performance.now() - scrollPace.at > 160) return MORPH_MS;
+  return Math.round(200 + 360 * Math.exp(-scrollPace.speed / 0.6));
+}
+
 export function morphTitle(big: HTMLElement, small: HTMLElement, toSmall: boolean, animate = true) {
   const was = small.hasAttribute("data-morph-on");
   big.toggleAttribute("data-morph-off", toSmall);
@@ -754,7 +778,7 @@ export function morphTitle(big: HTMLElement, small: HTMLElement, toSmall: boolea
   const from = `translate(${ax - bx}px, ${ay - by}px) scale(${1 / s})`;
   const leave = (at: string): Keyframe[] => [{ transform: "none", opacity: 1 }, { opacity: 1, offset: 0.12 }, { opacity: 0, offset: 0.5 }, { transform: at, opacity: 0 }];
   const come = (at: string): Keyframe[] => [{ transform: at, opacity: 0 }, { opacity: 0, offset: 0.3 }, { opacity: 1, offset: 0.68 }, { transform: "none", opacity: 1 }];
-  const opts: KeyframeAnimationOptions = { duration: MORPH_MS, easing: MORPH_CURVE, id: "morph" };
+  const opts: KeyframeAnimationOptions = { duration: morphMs(), easing: MORPH_CURVE, id: "morph" };
   big.animate(toSmall ? leave(onto) : come(onto), opts);
   small.animate(toSmall ? come(from) : leave(from), opts);
 }
@@ -1371,6 +1395,35 @@ export const FOLD = {
   gone: (bulk: boolean) =>
     bulk ? { height: 0, opacity: 0, transition: { duration: 0 } } : { height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: FOLD_EASE }, opacity: { duration: 0.24, ease: [0.4, 0, 1, 1] } } },
 } as const;
+// A fold starting says, ahead of time, how much it will change the height of what holds it (bubbling "parley:fold"): a sheet
+// at its full height then eases its own height to where it will end on the fold's own curve, from the first frame, rather
+// than sitting still while the fold runs and then dropping at the end (SheetPanel).
+function announceFold(el: HTMLElement | null, variant: unknown) {
+  if (!el || (variant !== "shown" && variant !== "gone")) return;
+  const delta = variant === "gone" ? -el.getBoundingClientRect().height : el.scrollHeight - el.getBoundingClientRect().height;
+  if (Math.abs(delta) < 1) return;
+  el.dispatchEvent(new CustomEvent("parley:fold", { bubbles: true, detail: { delta, duration: variant === "gone" ? 320 : 340 } }));
+}
+// A row of choices in a form (how long a link lasts, how often an event repeats): one metal face glides from the picked chip to
+// the next, as the chat list's filters do, rather than one chip going dark as another goes light. Each chip is a button with
+// choiceChip(on) and data-pill-on when it is the picked one; `chosen` changes as the pick does.
+export function ChoiceRow({ chosen, labelledBy, className, children }: { chosen: string; labelledBy?: string; className?: string; children: ReactNode }) {
+  const still = useReduceMotion();
+  const { row, pill } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(chosen, still);
+  return (
+    <div ref={row} role="radiogroup" aria-labelledby={labelledBy} className={cn("relative flex flex-wrap gap-2", className)}>
+      <span ref={pill} aria-hidden className="metal pointer-events-none absolute top-0 left-0 rounded-full opacity-0" />
+      {children}
+    </div>
+  );
+}
+export function choiceChip(on: boolean) {
+  return cn(
+    "relative h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color,scale] duration-200 active:scale-[0.96]",
+    on ? "bg-transparent text-(--metal-text)" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]",
+  );
+}
+
 export function Folding({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const mark = (on: boolean) => {
@@ -1390,7 +1443,10 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
           animate="shown"
           exit="gone"
           // Marked while it opens or folds, so a sheet round it moves with it frame by frame (SheetPanel).
-          onAnimationStart={() => mark(true)}
+          onAnimationStart={(v) => {
+            mark(true);
+            if (!bulk) announceFold(box.current, v);
+          }}
           onAnimationComplete={() => mark(false)}
           ref={box}
           className={cn("fold-clip", className)}
@@ -1469,7 +1525,10 @@ export function Reveal({ children }: { children: ReactNode }) {
       initial="hidden"
       animate="shown"
       exit="gone"
-      onAnimationStart={() => ref.current?.setAttribute("data-growing", "")}
+      onAnimationStart={(v) => {
+        ref.current?.setAttribute("data-growing", "");
+        announceFold(ref.current, v);
+      }}
       onAnimationComplete={() => ref.current?.removeAttribute("data-growing")}
       className="reveal-clip"
     >
@@ -1592,6 +1651,9 @@ function onSheetStack(cb: () => void) {
 // Every sheet and dialog in Parley. On a phone it rises from the bottom on a spring, with a handle; dragging the
 // handle or the title down (or flicking) closes it. On a computer it is a dialog in the middle of the window.
 // Either way the page behind dims (no blur: blurring the whole page each frame of the slide made it stutter), focus moves into it and stays there, and Escape closes it.
+// How many sheets are up on a phone (SheetPanel), so the app behind them can hold still while the keyboard moves.
+let sheetsUp = 0;
+
 function SheetPanel({
   onClose,
   title,
@@ -1738,6 +1800,83 @@ function SheetPanel({
       window.removeEventListener("resize", place);
     };
   }, [desktop, top]);
+  // A fold inside the sheet (a calendar opening, a list of people closing) when the sheet is, or will be, held at its full
+  // height: the sheet's own height travels to where it will end on the fold's curve, from the fold's first frame. Left to
+  // follow its content alone, a full-height sheet sat still while the fold ran under its foot, then dropped late and fast.
+  useEffect(() => {
+    const el = panel.current;
+    if (!fits || !el) return;
+    let run: Animation | null = null;
+    const onFold = (e: Event) => {
+      const { delta, duration } = (e as CustomEvent<{ delta: number; duration: number }>).detail;
+      const box = body.current;
+      const content = inner.current;
+      if (!box || !content || motionReduced()) return;
+      const now = el.getBoundingClientRect().height;
+      const cap = parseFloat(getComputedStyle(el).maxHeight);
+      if (!Number.isFinite(cap)) return;
+      const chrome = now - box.getBoundingClientRect().height;
+      const natural = (h: number) => Math.min(cap, chrome + h);
+      const from = natural(content.getBoundingClientRect().height);
+      const to = natural(content.getBoundingClientRect().height + delta);
+      // Only when the cap is in play at one end or the other: below it the sheet already follows its content exactly.
+      if (from < cap - 0.5 && to < cap - 0.5) return;
+      if (Math.abs(to - from) < 1) return;
+      run?.cancel();
+      run = el.animate([{ maxHeight: `${from}px` }, { maxHeight: `${to}px` }], { duration, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    };
+    el.addEventListener("parley:fold", onFold);
+    return () => {
+      el.removeEventListener("parley:fold", onFold);
+      run?.cancel();
+    };
+  }, [fits]);
+  // The keys coming up or going down (Android, where they slide over the page: lib/keyboard-viewport.ts): the sheet's foot
+  // rides on the keys and its height gives way to them, and the two travel together, on the keys' own curve, from where the
+  // sheet was to where it now goes. Before, its foot and its height each eased on their own, so a sheet shorter than the
+  // screen held its top still while the keys went, then dropped it all at once at the end, splitting from the screen behind.
+  // While a sheet is up on a phone the app behind it holds still (globals.css, data-sheet-up).
+  useEffect(() => {
+    const el = panel.current;
+    if (desktop || !el) return;
+    const root = document.documentElement;
+    sheetsUp++;
+    root.setAttribute("data-sheet-up", "");
+    let from: DOMRect | null = null;
+    let ride: Animation | null = null;
+    const onKeys = (e: Event) => {
+      if (!root.hasAttribute("data-kb-overlay")) return;
+      if ((e as CustomEvent<string>).detail === "before") {
+        from = el.getBoundingClientRect();
+        return;
+      }
+      const was = from;
+      from = null;
+      ride?.cancel();
+      ride = null;
+      if (!was || motionReduced()) return;
+      const to = el.getBoundingClientRect();
+      const dy = was.bottom - to.bottom;
+      if (Math.abs(dy) < 1 && Math.abs(was.height - to.height) < 1) return;
+      ride = el.animate(
+        [
+          { translate: `0 ${dy}px`, maxHeight: `${was.height}px` },
+          { translate: "0 0", maxHeight: `${to.height}px` },
+        ],
+        { duration: 285, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+      );
+    };
+    document.addEventListener("parley:kb", onKeys);
+    return () => {
+      document.removeEventListener("parley:kb", onKeys);
+      ride?.cancel();
+      sheetsUp--;
+      if (sheetsUp <= 0) {
+        sheetsUp = 0;
+        root.removeAttribute("data-sheet-up");
+      }
+    };
+  }, [desktop]);
   // On a phone the whole sheet can be pulled down, not just its handle: from anywhere in it, once its content is scrolled to
   // the top (a pull lower down scrolls the content, as it should). Pulled far enough, or flicked, it goes; otherwise it springs
   // back. Fields and sliders keep their own touches.
@@ -1966,7 +2105,7 @@ function SheetPanel({
   }, [over]);
 
   return (
-    <div className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
+    <div data-sheet-layer className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
       <div
         ref={shade}
         aria-hidden
@@ -1981,6 +2120,7 @@ function SheetPanel({
       />
       <motion.div
         ref={panel}
+        data-sheet-panel
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -2128,11 +2268,19 @@ function ActionMenuView({
   onPreview,
   note,
   onGrow,
+  travel = 0,
+  under = false,
 }: {
   open: boolean;
   onClose: () => void;
   items: MenuItem[];
   title?: string;
+  // The thing a card hangs from is gliding this far (px, down positive) as the card opens (a held message lifted clear of the
+  // card): the card starts where that thing starts and rides along with it on the same spring, rather than waiting at its
+  // place for it to arrive.
+  travel?: number;
+  // What the card hangs from has made room for it underneath (a held message, lifted clear): it opens downwards, always.
+  under?: boolean;
   // A row opening in place (More) makes the card this much taller, or 0 as it shuts: what the card hangs from can move up
   // to make room for it, rather than the card scrolling.
   onGrow?: (extra: number) => void;
@@ -2231,7 +2379,8 @@ function ActionMenuView({
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
   const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
   const tall = real?.key === shapeKey ? real.h : guess;
-  const up = !!at && at.y + tall > window.innerHeight - 12;
+  // A card hung under something that has already made room for it (a held message, lifted clear of it) never flips above it.
+  const up = !under && !!at && at.y + tall > window.innerHeight - 12;
   // A menu hung under a control (its point just below the control's foot) that has to open upwards opens above the control,
   // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.
   const hang = from?.rect && at && at.y >= from.rect.bottom - 2 && at.y <= from.rect.bottom + 20 ? from.rect : null;
@@ -2249,6 +2398,7 @@ function ActionMenuView({
           key="menu"
           layer={layer}
           mode={mode}
+          travel={mode === "pull" ? travel : 0}
           onClose={onClose}
           preview={preview}
           onPreview={onPreview}
@@ -2411,12 +2561,19 @@ function ActionMenuView({
 // at; on a phone the menu slides up on the smooth spring while the held thing rises with a little give, and both leave
 // quickly on iOS's curve.
 type MenuMode = "desktop" | "pull" | "context" | "sheet";
+// A card riding in with what it hangs from: from `travel` back along that thing's way, to its place, on that thing's spring.
+function rideFrom(el: HTMLElement, travel: number): Animation | null {
+  if (Math.abs(travel) < 1 || motionReduced()) return null;
+  const ride = springCss(0.34, 0.18);
+  return el.animate([{ translate: `0 ${-travel}px` }, { translate: "0 0" }], { duration: ride.duration, easing: ride.easing });
+}
 // An iPhone menu card's width.
 const CARD_W = 254;
 
 function MenuLayer({
   layer,
   mode,
+  travel = 0,
   onClose,
   preview,
   onPreview,
@@ -2427,6 +2584,7 @@ function MenuLayer({
 }: {
   layer: string;
   mode: MenuMode;
+  travel?: number;
   onClose: () => void;
   preview?: ReactNode;
   onPreview?: () => void;
@@ -2438,6 +2596,15 @@ function MenuLayer({
   const shade = useRef<HTMLDivElement>(null);
   const lifted = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
+  const born = useRef(0);
+  const ride = useRef<Animation | null>(null);
+  const travelNow = useRef(travel);
+  useLayoutEffect(() => {
+    travelNow.current = travel;
+  });
+  useLayoutEffect(() => {
+    born.current = performance.now();
+  }, []);
   const column = useRef<HTMLDivElement>(null);
   const armed = useRef(false);
   const [present, safeToRemove] = usePresence();
@@ -2468,6 +2635,8 @@ function MenuLayer({
       const pop = springCss(0.34, 0.16);
       el.animate([{ transform: "scale(0.4)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
+      // Riding along with what it hangs from, on that thing's own spring (`translate`, apart from the pop on `transform`).
+      ride.current = rideFrom(el, travel);
     } else {
       const rise = springCss(0.34, 0);
       el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
@@ -2520,6 +2689,16 @@ function MenuLayer({
     const before = wasTop.current;
     wasTop.current = atTop;
     if (!el || before === null || atTop === null || Math.abs(before - atTop) < 1 || motionReduced()) return;
+    // Placed again as it opens, before anything of it has been drawn (what it hangs from measured the card and made room for
+    // it): no glide from a place it was never seen at. A card riding in with what it hangs from starts its ride again, from
+    // that thing's start, on the newest numbers.
+    if (performance.now() - born.current < 120) {
+      if (ride.current) {
+        ride.current.cancel();
+        ride.current = rideFrom(el, travelNow.current);
+      }
+      return;
+    }
     const glide = springCss(0.34, 0.18);
     el.animate([{ translate: `0 ${before - atTop}px` }, { translate: "0 0" }], { duration: glide.duration, easing: glide.easing });
   }, [atTop]);

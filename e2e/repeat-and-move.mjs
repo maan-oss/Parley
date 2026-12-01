@@ -151,7 +151,7 @@ try {
     await A.getByRole("button", { name: "Schedule", exact: true }).first().click();
     const sheet = A.getByRole("dialog", { name: "Schedule message", exact: true });
     await sheet.locator("[data-quick=morning]").click();
-    await sheet.getByRole("group", { name: "Repeat", exact: true }).getByRole("button", { name: "Daily", exact: true }).click();
+    await sheet.getByRole("group", { name: "Repeat", exact: true }).getByRole("radio", { name: "Daily", exact: true }).click();
     await sheet.getByText("It keeps repeating as long as you open Parley on this device now and then.", { exact: true }).waitFor({ timeout: T });
     await sheet.getByRole("button", { name: /^Schedule for/ }).click();
     await sheet.waitFor({ state: "detached", timeout: T });

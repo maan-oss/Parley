@@ -158,8 +158,11 @@ async function inSheet(page, row, fn) {
 
 // Picks an area by typing it and choosing the first place found. The area is saved when the place is picked.
 async function setArea(page, query, label) {
+  // Anywhere needs no place, so the place finder opens once a distance is picked (10 km here).
+  const field = page.getByPlaceholder("Town, area or city");
+  if (!(await field.isVisible().catch(() => false))) await page.getByRole("radio", { name: /^10 km/ }).click();
   // The places come as the text is typed (there is no Search button to press).
-  await typeText(page.getByPlaceholder("Town, area or city"), query);
+  await typeText(field, query);
   await page.getByRole("button", { name: label }).waitFor({ timeout: 8000 });
   await press(
     page,
@@ -224,7 +227,7 @@ try {
   await check("People asks someone with nothing set up to finish setup", C.getByText("Find people you can talk with", { exact: true }).waitFor({ timeout: T }));
   await check(
     "the setup prompt opens Meet people's setup in place",
-    press(C, C.getByRole("button", { name: "Set up Meet people", exact: true }), () => C.getByRole("dialog").first().waitFor({ timeout: 8000 })),
+    press(C, C.getByRole("button", { name: "Set up Connect", exact: true }), () => C.getByRole("dialog").first().waitFor({ timeout: 8000 })),
   );
   await C.keyboard.press("Escape");
 
@@ -350,7 +353,7 @@ try {
     "settings say what Parley keeps, and where it stops",
     transparency.getByText("A point about 1 km wide and the neighbourhood name.", { exact: false }).waitFor({ timeout: T }),
   );
-  await check("the Meet data can be downloaded from settings", transparency.getByRole("button", { name: "Download my Meet data", exact: true }).waitFor({ timeout: T }));
+  await check("the Meet data can be downloaded from settings", transparency.getByRole("button", { name: "Download my Connect data", exact: true }).waitFor({ timeout: T }));
   await shot(A, "3-meet-settings.png");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);

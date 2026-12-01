@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { PanelGlyph } from "./panel-glyph";
 
 import dynamic from "next/dynamic";
@@ -14,7 +14,7 @@ import { usePagePane } from "./page-pane";
 import { ChatList } from "./chat-list";
 import { Sheet, useIsSplit, usePrefersReducedMotion } from "./ui";
 import { useTooltip } from "./tooltip";
-import { PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
+import { Column, PanelIn, paneEnter, screenEnter, useWide, type ScreenMove } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { whenIdle } from "./lazy";
@@ -78,6 +78,11 @@ const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBro
 
 // The addresses this frame draws (the chats, and the pages that open beside the list).
 const CHATS_AREA = /^\/(?:chats|new|starred|imports)(?:\/|$)/;
+// New chat, New group and New broadcast list, drawn here from the address (as a chat is), not from a page the server sends:
+// moving to one is a change of address in place (app-nav.ts), so the sheet is up at the tap. Its code is fetched while the
+// phone is idle, so it is there by the time it is asked for.
+const NewChatScreen = dynamic(() => import("./new-chat").then((m) => m.NewChatScreen));
+const NEW_MODE = /^\/new\/(chat|group|broadcast)\/?$/;
 
 export function ChatsFrame({ children }: { children: ReactNode }) {
   // Kept as it last was while another tab is open: the frame stays mounted (hidden) under every other tab, and following every
@@ -87,6 +92,19 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   const here = CHATS_AREA.test(address);
   if (here && kept !== address) setKept(address);
   const pathname = here ? address : kept;
+  const newMode = NEW_MODE.exec(pathname)?.[1] as "chat" | "group" | "broadcast" | undefined;
+  const page = useMemo(
+    () =>
+      newMode ? (
+        <Column>
+          <NewChatScreen mode={newMode} />
+        </Column>
+      ) : (
+        children
+      ),
+    [newMode, children],
+  );
+  useEffect(() => whenIdle(() => import("./new-chat")), []);
   const selectedId = /^\/chats\/([^/]+)/.exec(pathname)?.[1];
   const open = !!selectedId;
   const split = useIsSplit();
@@ -130,7 +148,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
   // The sheet keeps the page it last showed while it slides away.
   const newSheet = !split && NEW_PATH.test(pathname);
   const [sheetPage, setSheetPage] = useState<{ path: string; page: ReactNode } | null>(null);
-  if (newSheet && (sheetPage?.path !== pathname || sheetPage.page !== children)) setSheetPage({ path: pathname, page: children });
+  if (newSheet && (sheetPage?.path !== pathname || sheetPage.page !== page)) setSheetPage({ path: pathname, page });
   // Beside a side panel the chat that was open stays open, while it is still there.
   const keptChat = split && drawer && !importOpen && lastChat && state.chats.some((c) => c.id === decodeURIComponent(lastChat)) ? lastChat : undefined;
   const paneChat = selectedId ?? (push.both ? lastChat : keptChat);
@@ -233,7 +251,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     };
   }, [split, pageOpen, edge, rtl, viewport]);
 
-  if (drawer && !split && !newSheet) return <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">{children}</div>;
+  if (drawer && !split && !newSheet) return <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">{page}</div>;
 
   return (
     <div
@@ -286,7 +304,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
                 onAnimationComplete={() => setPanelSettled(true)}
                 className="absolute inset-0 z-20 flex min-h-0 flex-col bg-surface"
               >
-                {IMPORTS_AREA.test(pathname) ? <ImportsList /> : children}
+                {IMPORTS_AREA.test(pathname) ? <ImportsList /> : page}
               </motion.div>
             )}
           </AnimatePresence>

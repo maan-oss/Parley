@@ -15,7 +15,7 @@ import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, IconButton, RadioMark, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet, Tick } from "./ui";
+import { Avatar, Button, ChoiceRow, choiceChip, IconButton, RadioMark, Reveal, Segmented, Sheet, spring, useNow, stagger, useFirstShow, ConfirmSheet, Tick } from "./ui";
 import { Tail } from "./bubble-tail";
 import { useChatLook } from "./chat-look";
 
@@ -634,20 +634,22 @@ function ScheduleMessageForm({
                 <DateTimeCard value={at} min={now} max={now + YEAR} onChange={choose} />
                 <div role="group" aria-labelledby="schedule-repeat" className="flex flex-col gap-2">
                   <p id="schedule-repeat" className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("thread.schedule.repeat")}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <ChoiceRow chosen={repeat ?? "never"}>
                     {([null, ...REPEATS] as (Repeat | null)[]).map((r) => (
                       <button
                         key={r ?? "never"}
                         type="button"
-                        aria-pressed={repeat === r}
+                        role="radio"
+                        aria-checked={repeat === r}
                         onClick={() => setRepeat(r)}
                         data-repeat={r ?? "never"}
-                        className={cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", repeat === r ? "metal" : "glass hover:bg-foreground/[0.05]")}
+                        data-pill-on={repeat === r ? "" : undefined}
+                        className={choiceChip(repeat === r)}
                       >
                         {r ? t(REPEAT_KEY[r]) : t("thread.schedule.repeatNever")}
                       </button>
                     ))}
-                  </div>
+                  </ChoiceRow>
                   <AnimatePresence initial={false}>
                     {repeat && (
                       <Reveal key="note">

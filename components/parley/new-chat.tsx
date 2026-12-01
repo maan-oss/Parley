@@ -146,6 +146,9 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
   const marks = useRef<(HTMLSpanElement | null)[]>([]);
   const bubble = useRef<HTMLDivElement>(null);
   const veil = useRef<HTMLDivElement>(null);
+  // The column's own backing: none at rest, where the letters sit on the list as plain type; it comes in under them as a
+  // finger takes the column, and goes with it.
+  const pad = useRef<HTMLSpanElement>(null);
   const [shown, setShown] = useState(0);
   // The finger (`target`, in letters down the column; `reach`, the pull in from the edge, 0 to 1), where the curve is (`pos`
   // and `pull`, following them on springs) and how far it is out (`amount`, 0 at rest to 1 held), with their speeds.
@@ -189,6 +192,9 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
     if (veil.current) {
       veil.current.style.transform = `translate3d(0, ${(y - 160).toFixed(2)}px, 0)`;
       veil.current.style.opacity = String(a);
+    }
+    if (pad.current) {
+      pad.current.style.opacity = String(Math.min(1, a * 1.5));
     }
   };
   const frame = (now: number) => {
@@ -290,9 +296,14 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
         onPointerUp={release}
         onPointerCancel={release}
         onLostPointerCapture={release}
-        className="pointer-events-auto absolute end-1 top-1/2 flex -translate-y-1/2 touch-none flex-col items-center rounded-full px-1 py-1.5 select-none"
-        style={{ background: "color-mix(in oklab, var(--background) 62%, transparent)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)" }}
+        className="pointer-events-auto absolute end-1 top-1/2 isolate flex -translate-y-1/2 touch-none flex-col items-center rounded-full px-1 py-1.5 select-none"
       >
+        <span
+          ref={pad}
+          aria-hidden
+          className="absolute inset-0 -z-10 rounded-full opacity-0"
+          style={{ background: "color-mix(in oklab, var(--background) 62%, transparent)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)" }}
+        />
         {letters.map((l, i) => (
           <span
             key={l}

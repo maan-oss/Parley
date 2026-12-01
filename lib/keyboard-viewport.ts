@@ -18,6 +18,8 @@
 // focused, so no focus comes to say the keys are on their way), and going, the app starts down in the frame the field is
 // left, with the keys, rather than a beat after them. The first time on an iPhone, before any keyboard has been measured, a usual keyboard's height stands in.
 // The browser's own numbers take over as they come; a guess not borne out within a moment (a hardware keyboard) is let go.
+// Each change is told around itself ("parley:kb", detail "before" then "after"), so a sheet can measure where it was and
+// where it now goes, and travel between the two on the keyboard's curve (components/parley/ui.tsx, SheetPanel).
 // Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone. A
 // search field is never scrolled into view: it lifts itself to the top as it is tapped (search-fold.tsx), and being scrolled
 // as well moved the sheet or page it is in.
@@ -33,8 +35,9 @@ function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}
 function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA"||f.isContentEditable||(f.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(f.type)))}
 function move(way){d.setAttribute("data-keyboard-move",way);clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}
 function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
-function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t));d.style.setProperty("--vvh",Math.round(h)+"px");d.style.setProperty("--vvt",Math.round(t)+"px");d.style.setProperty("--kb",kb+"px");if(!d.hasAttribute("data-keyboard")){move("up");d.setAttribute("data-keyboard","");into()}}
-function off(){if(d.hasAttribute("data-keyboard")){move("down");d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt");d.style.removeProperty("--kb")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
+function tell(w){try{document.dispatchEvent(new CustomEvent("parley:kb",{detail:w}))}catch(e){}}
+function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t)),nh=Math.round(h)+"px",nt=Math.round(t)+"px",was=d.hasAttribute("data-keyboard");if(was&&d.style.getPropertyValue("--vvh")===nh&&d.style.getPropertyValue("--vvt")===nt&&d.style.getPropertyValue("--kb")===kb+"px")return;tell("before");d.style.setProperty("--vvh",nh);d.style.setProperty("--vvt",nt);d.style.setProperty("--kb",kb+"px");if(!was){move("up");d.setAttribute("data-keyboard","");into()}tell("after")}
+function off(){if(d.hasAttribute("data-keyboard")){tell("before");move("down");d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt");d.style.removeProperty("--kb");tell("after")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
 function a(){r=0;var ih=window.innerHeight,t=typing();
 if(vk){var kh=Math.round(vk.boundingRect.height);if(kh>80&&t){soon=0;on(ih-kh,0);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else off();return}
 if(!t||ih>full)full=ih;else if(ih<full-80&&Math.abs(full-ih-memR)>8){memR=full-ih;keep("parley.kbr",memR)}

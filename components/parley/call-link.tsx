@@ -15,7 +15,7 @@ import type { CallLinkInfo, CallLog, CallMedia, Id } from "@/lib/types";
 import { newCallLink, revokeCallLink, setLinkApproval } from "@/app/actions";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Button, Reveal, RowCard, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
+import { Button, ChoiceRow, choiceChip, Reveal, RowCard, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
 import { ForwardSheet } from "./pickers";
 import { ShareLinkPanel } from "./invite";
 import { DateTimeCard } from "./schedule";
@@ -259,7 +259,6 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
     onMade({ linkId: res.linkId, media: res.media, expiresAt: res.expiresAt, approval, ...(res.startsAt ? { startsAt: res.startsAt } : {}) });
   };
 
-  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   const lastsChoices: { value: Lasts; label: string }[] = [
     { value: "day", label: t("calls.link.lastsDay") },
     { value: "week", label: t("calls.link.lastsWeek") },
@@ -287,13 +286,13 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
             <Clock3 size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
             {t("calls.link.lasts")}
           </p>
-          <div role="radiogroup" aria-labelledby="call-link-lasts" className="mt-2.5 flex flex-wrap gap-2">
+          <ChoiceRow chosen={String(lasts)} labelledBy="call-link-lasts" className="mt-2.5">
             {lastsChoices.map((c) => (
-              <button key={c.value} type="button" role="radio" aria-checked={lasts === c.value} onClick={() => setLasts(c.value)} className={chip(lasts === c.value)}>
+              <button key={c.value} type="button" role="radio" aria-checked={lasts === c.value} data-pill-on={lasts === c.value ? "" : undefined} onClick={() => setLasts(c.value)} className={choiceChip(lasts === c.value)}>
                 {c.label}
               </button>
             ))}
-          </div>
+          </ChoiceRow>
           <AnimatePresence initial={false}>
             {lasts === "until" && (
               <motion.div key="until" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="-mx-2 overflow-hidden">
@@ -326,13 +325,13 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
                     <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
                     {t("calls.link.remindLabel")}
                   </p>
-                  <div role="radiogroup" aria-labelledby="call-link-remind" className="mt-2.5 flex flex-wrap gap-2">
+                  <ChoiceRow chosen={String(before)} labelledBy="call-link-remind" className="mt-2.5">
                     {reminders.map((c) => (
-                      <button key={String(c.value)} type="button" role="radio" aria-checked={before === c.value} onClick={() => setBefore(c.value)} className={chip(before === c.value)}>
+                      <button key={String(c.value)} type="button" role="radio" aria-checked={before === c.value} data-pill-on={before === c.value ? "" : undefined} onClick={() => setBefore(c.value)} className={choiceChip(before === c.value)}>
                         {c.label}
                       </button>
                     ))}
-                  </div>
+                  </ChoiceRow>
                 </div>
               </motion.div>
             )}
@@ -528,7 +527,6 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
     toast(t("thread.event.remind.done", { when: beforeLabel(before, t) }));
   };
   const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
-  const chip = (on: boolean) => cn("h-9 shrink-0 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color] duration-150", on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]");
   const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
   const picked = current?.content.before ?? null;
   return (
@@ -573,16 +571,16 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
               <AlarmClock size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
               {t("calls.link.remindLabel")}
             </p>
-            <div role="radiogroup" aria-labelledby={`remind-${info.id}`} className="mt-2.5 flex flex-wrap gap-2">
+            <ChoiceRow chosen={String(picked)} labelledBy={`remind-${info.id}`} className="mt-2.5">
               {choices.map((c) => {
                 const past = c.value !== null && info.startsAt - c.value * 60_000 < now + 30_000;
                 return (
-                  <button key={String(c.value)} type="button" role="radio" aria-checked={picked === c.value} disabled={past} onClick={() => void pick(c.value)} className={cn(chip(picked === c.value), "disabled:opacity-40")}>
+                  <button key={String(c.value)} type="button" role="radio" aria-checked={picked === c.value} data-pill-on={picked === c.value ? "" : undefined} disabled={past} onClick={() => void pick(c.value)} className={cn(choiceChip(picked === c.value), "disabled:opacity-40")}>
                     {c.label}
                   </button>
                 );
               })}
-            </div>
+            </ChoiceRow>
           </div>
         )}
         <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.calendarPrivacy")}</p>

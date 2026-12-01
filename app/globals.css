@@ -2756,10 +2756,12 @@ html[data-reduce-motion="true"] [data-tab-on] :is(.connect-hand, .connect-swish)
 
 /* A keyboard over the page (lib/keyboard-viewport.ts): the app fits the part of the window left visible, so the message box
    sits just above the keys, and the room kept for the phone's own bar at the foot isn't needed while the keys are up. */
-html[data-keyboard] [data-shell-ready] {
+html[data-keyboard]:not([data-kb-overlay][data-sheet-up]) [data-shell-ready] {
   height: var(--vvh) !important;
   transform: translateY(var(--vvt, 0px));
 }
+/* Under a sheet with the keys sliding over the page (Android), the app behind holds still: resizing all of it frame by frame
+   as the keys came and went, behind a sheet that hides it, was what made the screen behind the sheet split and shake. */
 html[data-keyboard] [data-composer-root] {
   padding-bottom: 8px !important;
 }
@@ -2783,7 +2785,7 @@ html[data-kb-overlay][data-keyboard-move] [data-shell-ready] {
 html[data-kb-overlay][data-keyboard] .fixed.inset-0:not([data-launch]) {
   bottom: var(--kb, 0px);
 }
-:where(html[data-kb-overlay] .fixed.inset-0:not([data-launch])) {
+:where(html[data-kb-overlay] .fixed.inset-0:not([data-launch], [data-sheet-layer])) {
   transition: bottom 285ms cubic-bezier(0.2, 0, 0, 1);
 }
 html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen) {
@@ -2792,20 +2794,25 @@ html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen) {
 html[data-kb-overlay][data-keyboard] .min-h-dvh {
   min-height: var(--vvh) !important;
 }
-html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong {
+html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong:not([data-sheet-panel]) {
   max-height: calc(var(--vvh) - var(--sheet-top, max(10px, env(safe-area-inset-top)))) !important;
+}
+/* A sheet's own panel (ui.tsx, SheetPanel) is held to the same height, without !important, so the sheet's own glide between
+   where it was and where the keys leave it (on their curve, top and foot together) can run over it. */
+html[data-kb-overlay][data-keyboard] [role="dialog"].glass-strong[data-sheet-panel] {
+  max-height: calc(var(--vvh) - var(--sheet-top, max(10px, env(safe-area-inset-top))));
 }
 /* A sheet held to what is left above the keys shrinks on the same curve as its foot rises, so its top stays where it was
    rather than dropping by the keys' height and climbing back. A tall sheet names where its top is (--sheet-top). */
-:where(html[data-kb-overlay] [role="dialog"].glass-strong) {
+:where(html[data-kb-overlay] [role="dialog"].glass-strong:not([data-sheet-panel])) {
   transition: max-height 285ms cubic-bezier(0.2, 0, 0, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   html[data-keyboard-move] [data-shell-ready] {
     transition: none;
   }
-  :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch])),
-  :where(html[data-kb-overlay] [role="dialog"].glass-strong) {
+  :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch], [data-sheet-layer])),
+  :where(html[data-kb-overlay] [role="dialog"].glass-strong:not([data-sheet-panel])) {
     transition: none;
   }
 }
