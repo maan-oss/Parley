@@ -576,7 +576,12 @@ function NewChat() {
             const top = e.currentTarget.scrollTop;
             setTucked((was) => (was ? top > 18 : top > 30));
           }}
-          className="edge-top relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto overscroll-contain [overflow-anchor:none] pt-14 pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10"
+          // With the A to Z column at the end (a phone with contacts to file), the cards stop short of it, so its letters sit
+          // in the margin and never on a card's edge. Kept while searching too, so the cards don't widen and narrow as it goes.
+          className={cn(
+            "edge-top relative min-h-0 flex-1 scroll-pt-14 overflow-y-auto overscroll-contain [overflow-anchor:none] pt-14 pb-[calc(env(safe-area-inset-bottom)+28px)] md:pb-10",
+            !split && contacts.length >= 2 && "pe-3.5",
+          )}
         >
           {/* While searching, the ways to start something and the people talked to most step aside, so who it finds is at the top.
               They leave the list's flow at once (popLayout) and fade where they are, while the rest glides up (above). */}
