@@ -239,9 +239,9 @@ try {
   await A.waitForURL("**/calls", { timeout: T });
   await A.getByRole("button", { name: "Options du journal d’appels", exact: true }).click();
   await A.getByRole("menuitem", { name: "Programmer un appel", exact: true }).click();
-  const sheetA = A.getByRole("dialog", { name: "Programmer un appel" });
+  const sheetA = A.getByRole("dialog", { name: "Programmer un appel" }).or(A.getByRole("region", { name: "Programmer un appel" }));
   await check("Sofia's schedule sheet is in French", sheetA.waitFor({ timeout: T }));
-  // The Calls tab's sheet (schedule.tsx): the person, the call type, the quick times, and any day and time under them.
+  // The Calls tab's sheet on a phone, its pane on a computer (calls.tsx PaneForm), schedule.tsx either way: the person, the call type, the quick times, and any day and time under them.
   await check("schedule label “Avec”", sheetA.getByText("Avec", { exact: true }).waitFor({ timeout: T }));
   await check("the times are labelled “Heure”", sheetA.getByRole("radiogroup", { name: "Heure", exact: true }).waitFor({ timeout: T }));
   await check("the call type reads Vocal / Vidéo", sheetA.getByRole("tablist", { name: "Type d’appel" }).getByRole("tab", { name: "Vocal" }).waitFor({ timeout: T }));
@@ -261,7 +261,7 @@ try {
   await B.waitForURL("**/calls", { timeout: T });
   await B.getByRole("button", { name: "خيارات سجل المكالمات", exact: true }).click();
   await B.getByRole("menuitem", { name: "جدولة مكالمة", exact: true }).click();
-  const sheetB = B.getByRole("dialog", { name: "جدولة مكالمة" });
+  const sheetB = B.getByRole("dialog", { name: "جدولة مكالمة" }).or(B.getByRole("region", { name: "جدولة مكالمة" }));
   await check("Layla's schedule sheet is in Arabic", sheetB.waitFor({ timeout: T }));
   await check("schedule label “مع”", sheetB.getByText("مع", { exact: true }).waitFor({ timeout: T }));
   await check("the times are labelled “الوقت”", sheetB.getByRole("radiogroup", { name: "الوقت", exact: true }).waitFor({ timeout: T }));
@@ -307,7 +307,8 @@ try {
   const title = await box(B.getByRole("heading", { name: "المكالمات", exact: true }));
   const plus = await box(B.getByRole("button", { name: "مكالمة جديدة", exact: true }));
   log(title.x > plus.x, "the Calls title is on the right, the new call button on the left", `title x=${Math.round(title.x)}, + x=${Math.round(plus.x)}`);
-  const avatar = await box(outB.locator("div").first().locator(":scope > *").first());
+  // The row's avatar: Sofia's initials on her picture.
+  const avatar = await box(outB.getByText(SOFIA.name.split(" ").map((w) => w[0]).join(""), { exact: true }).first());
   const callBtn = await box(outB.getByRole("button", { name: `مكالمة فيديو مع ${SOFIA.name}`, exact: true }));
   log(avatar.x > callBtn.x, "a log row runs right to left: avatar right, call button left", `avatar x=${Math.round(avatar.x)}, button x=${Math.round(callBtn.x)}`);
   await B.waitForTimeout(400);

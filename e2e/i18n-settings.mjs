@@ -343,7 +343,8 @@ async function postStatus(page, lang, prefix) {
   await page.keyboard.press(" ");
   await shot(page, `${prefix}-status.png`);
   await noEnglish(page, lang, "the status viewer");
-  await viewer.getByRole("button", { name: u.close, exact: true }).click();
+  // The controls step aside a couple of seconds after they show (status-viewer.tsx); Escape closes it then.
+  await viewer.getByRole("button", { name: u.close, exact: true }).click({ timeout: 5000 }).catch(() => page.keyboard.press("Escape"));
   await viewer.waitFor({ state: "hidden", timeout: T });
 }
 
@@ -372,7 +373,10 @@ async function broadcast(page, lang, other) {
   await page.getByRole("button", { name: b.create, exact: true }).click();
   await page.waitForURL(/\/chats\/bl_[^/?]+$/, { timeout: T });
   await check(`${lang}: the new list's thread says nothing is sent yet`, page.getByText(b.empty, { exact: true }).waitFor({ timeout: T }));
-  await page.goto(`${page.url()}/info`);
+  // Into its info from the thread's header, as a person goes: a reload here could come before the new list has reached the
+  // server (it is sealed and sent after the screen shows it).
+  await page.getByRole("button", { name: b.info, exact: true }).first().click();
+  await page.waitForURL(/\/chats\/bl_[^/?]+\/info$/, { timeout: T });
   await check(`${lang}: the list's info page`, page.getByRole("heading", { name: b.info, exact: true }).waitFor({ timeout: T }));
   await check(`${lang}: one recipient`, page.getByText(b.subtitle, { exact: true }).waitFor({ timeout: T }));
   await noEnglish(page, lang, "Broadcast list info");
