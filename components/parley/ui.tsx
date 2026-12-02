@@ -217,6 +217,11 @@ export function useAreaPathname(area: RegExp): string {
   return here ? address : kept;
 }
 
+// Whether the window is at least this wide.
+export function useMinWidth(px: number) {
+  return useMedia(`(min-width: ${px}px)`);
+}
+
 export function useIsSplit() {
   return useMedia(SPLIT_QUERY);
 }
