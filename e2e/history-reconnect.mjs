@@ -32,7 +32,8 @@ C.on("pageerror", (e) => errors.push(`C: ${e.message}`));
 
 const composer = (page) => page.getByLabel("Message", { exact: true });
 const thread = (page) => page.locator("section[aria-label^='Chat with']").first();
-const asked = (page) => page.getByText(ASK, { exact: true });
+// The sheet's big title; the small copy on its pill (aria-hidden) says the same.
+const asked = (page) => page.getByRole("heading", { name: ASK, exact: true });
 
 async function waitRegistered(page, who) {
   for (let i = 0; i < 150; i++) {
