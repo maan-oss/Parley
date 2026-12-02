@@ -262,6 +262,22 @@ const CANCEL_AT = 110;
 const LOCK_AT = 80;
 // How long a finger rests on the camera button before the camera turns on: longer than a tap, too short to notice.
 const NOTE_HOLD_DELAY = 180;
+// How tall the emoji panel stands on a touch screen, where it is a keyboard: the keyboard's own height, as it is now if the
+// keys are up, or as it was the last time they were (lib/keyboard-viewport.ts keeps it), or a usual keyboard's for the
+// screen until the keys have once been seen.
+function dockHeight() {
+  const d = document.documentElement;
+  const ih = window.innerHeight;
+  const live = parseFloat(d.style.getPropertyValue("--kb")) || 0;
+  let kept = 0;
+  try {
+    kept = Number(localStorage.getItem("parley.kb")) || Number(localStorage.getItem("parley.kbr")) || 0;
+  } catch {}
+  const usual = window.innerWidth < 768 ? ih * 0.4 : ih > window.innerWidth ? ih * 0.28 : ih * 0.45;
+  const h = d.hasAttribute("data-keyboard") && live > 120 ? live : kept > 120 ? kept : usual;
+  return Math.round(Math.min(Math.max(h, 220), ih * 0.6));
+}
+
 // The look of the + menu's card and the emoji panel's: plain and solid (globals.css, menu-surface).
 const PANEL_CARD = "menu-surface";
 // The + turns into a × as its menu opens, on a spring with a little life.
@@ -400,6 +416,68 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const attachRef = useRef<HTMLDivElement | null>(null);
   const [emojiBuilt, setEmojiBuilt] = useState(false);
   if (panel === "emoji" && !emojiBuilt) setEmojiBuilt(true);
+  // On a touch screen (a phone, or a tablet such as an iPad) the emoji panel is a keyboard, as in WhatsApp: it stands where
+  // the keys stand, at their height, along the foot of the chat, and the box sits on it as it sits on the keys. Switched
+  // from the keys (the emoji button with the keys up) it is there as they go down, and the box doesn't move; switched back
+  // (the keyboard button), the keys come up over it as it holds its place under them. Opened or closed on its own, it
+  // rises and falls on the keys' curve with the box riding it. The rules are in globals.css (data-emoji-kb).
+  const docked = !keys;
+  // Whether the panel's next coming or going is a swap with the keys (at once, nothing moving) rather than a rise or a fall.
+  const swapNext = useRef(false);
+  const dockTimer = useRef<number | undefined>(undefined);
+  const placeDock = useCallback(() => {
+    const d = document.documentElement;
+    const r = rootRef.current?.getBoundingClientRect();
+    d.style.setProperty("--ekb", `${dockHeight()}px`);
+    // Along the foot of the chat it is in: the whole width on a phone, the conversation's pane on a tablet.
+    if (r) {
+      d.style.setProperty("--ekb-x", `${Math.round(r.left)}px`);
+      d.style.setProperty("--ekb-w", `${Math.round(r.width)}px`);
+    }
+  }, []);
+  useLayoutEffect(() => {
+    if (!docked) return;
+    const d = document.documentElement;
+    const open = panel === "emoji";
+    if (open === d.hasAttribute("data-emoji-kb")) return;
+    const swap = swapNext.current;
+    swapNext.current = false;
+    const dock = emojiRef.current;
+    window.clearTimeout(dockTimer.current);
+    d.removeAttribute("data-emoji-swap");
+    d.removeAttribute("data-emoji-move");
+    // Its resting place drawn first, so a panel just built still rises rather than appearing.
+    void dock?.offsetHeight;
+    d.setAttribute(swap ? "data-emoji-swap" : "data-emoji-move", "");
+    if (open) {
+      placeDock();
+      d.setAttribute("data-emoji-kb", "");
+    } else {
+      // A search field in it with the keys up for it goes down with it.
+      if (dock?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
+      if (swap) dock?.setAttribute("data-leaving", "");
+      d.removeAttribute("data-emoji-kb");
+    }
+    dockTimer.current = window.setTimeout(() => {
+      d.removeAttribute("data-emoji-swap");
+      d.removeAttribute("data-emoji-move");
+      emojiRef.current?.removeAttribute("data-leaving");
+    }, 480);
+  }, [panel, docked, placeDock]);
+  // Turned or resized while up, it keeps to the chat's foot; and it goes with the chat.
+  useEffect(() => {
+    if (!docked || panel !== "emoji") return;
+    window.addEventListener("resize", placeDock);
+    return () => window.removeEventListener("resize", placeDock);
+  }, [docked, panel, placeDock]);
+  useEffect(
+    () => () => {
+      window.clearTimeout(dockTimer.current);
+      const d = document.documentElement;
+      for (const a of ["data-emoji-kb", "data-emoji-swap", "data-emoji-move"]) d.removeAttribute(a);
+    },
+    [],
+  );
   // Built ahead, hidden, once the chat has settled, so even the first opening is only the move and not the build (which
   // made the first one stutter). Sooner in a visit where it has been used already.
   useEffect(() => {
@@ -409,7 +487,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     let id = 0;
     // As a transition, so React builds it in small slices between frames and drops them for anything the person does (a
     // move back to the list, a tap): built in one go, it landed in the middle of those moves and stalled them on a phone.
-    const wait = window.setTimeout(() => (id = idle(() => startTransition(() => setEmojiBuilt(true)), { timeout: 4000 })), emojiUsed ? 300 : 2500);
+    const wait = window.setTimeout(() => (id = idle(() => startTransition(() => setEmojiBuilt(true)), { timeout: 3000 })), emojiUsed ? 300 : 1200);
     return () => {
       window.clearTimeout(wait);
       if (id) cancel(id);
@@ -500,7 +578,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       if (keys) taRef.current?.focus({ preventScroll: true });
     };
     const onDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setPanel(null);
+      // The emoji panel standing as a keyboard is outside the composer (along the screen's foot), and counts as in it.
+      if (!rootRef.current?.contains(e.target as Node) && !emojiRef.current?.contains(e.target as Node)) setPanel(null);
     };
     window.addEventListener("keydown", onKey, true);
     document.addEventListener("pointerdown", onDown, true);
@@ -1004,12 +1083,18 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   const toggleEmoji = () => {
     if (panel === "emoji") {
+      // Back to the keys: they come up over the panel, which holds its place under them until they are up.
+      if (docked) swapNext.current = true;
       setPanel(null);
       taRef.current?.focus();
       return;
     }
-    // On a phone or a tablet the emoji panel takes the keyboard's place.
-    if (!keys) taRef.current?.blur();
+    // On a phone or a tablet the emoji panel takes the keyboard's place: with the keys up, straight into it, as they go.
+    if (docked) {
+      const ta = taRef.current;
+      swapNext.current = !!ta && document.activeElement === ta && document.documentElement.hasAttribute("data-keyboard");
+      ta?.blur();
+    }
     setPanel("emoji");
   };
 
@@ -1542,6 +1627,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     () => (
       <EmojiPanel
         surface={false}
+        fill={docked}
         onPick={(e) => panelActs.current.insertEmoji(e)}
         onSticker={broadcast ? undefined : (pick) => panelActs.current.sendSticker(pick)}
         // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
@@ -1559,7 +1645,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         onMakeGif={() => gifInput.current?.click()}
       />
     ),
-    [broadcast],
+    [broadcast, docked],
   );
   if (disabled) {
     return (
@@ -1760,7 +1846,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
           )}
           {/* On a phone the chat dims a little under an open panel, and a tap on it closes the panel. Lighter under the
               emoji panel, which is open while writing. */}
-          {(panel === "attach" || emojiOpen) && !desktop && (
+          {(panel === "attach" || (emojiOpen && !docked)) && !desktop && (
             <motion.div
               key="panel-scrim"
               aria-hidden
@@ -1841,7 +1927,22 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             </motion.div>
           )}
         </AnimatePresence>
-        {emojiBuilt && (
+        {emojiBuilt &&
+          docked &&
+          createPortal(
+            // The keyboard-high dock (above): solid, along the foot of the screen, square at the top as a keyboard is.
+            <div
+              ref={emojiRef}
+              data-emoji-dock
+              aria-hidden={!emojiOpen || undefined}
+              inert={!emojiOpen || undefined}
+              className="flex flex-col border-t border-(--glass-line) bg-surface pb-[env(safe-area-inset-bottom)]"
+            >
+              {emojiPanel}
+            </div>,
+            document.body,
+          )}
+        {emojiBuilt && !docked && (
           // Out of the emoji button, the same way the + menu comes out of the +, floating over the chat (which stays
           // where it is). It stays built once opened, so opening it again is only the move, on the compositor.
           <MorphPanel
@@ -1972,7 +2073,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   aria-expanded={emojiOpen}
                   data-emoji-button
                   {...emojiTip.props}
-                  onMouseDown={(e) => keys && e.preventDefault()}
+                  // The box keeps the focus through the press (so the keys, if up, are still up when the panel is asked for,
+                  // and the two swap in place).
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={toggleEmoji}
                   className={cn(
                     "hit-area relative grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-150 hover:bg-foreground/[0.07] hover:text-foreground active:scale-[0.92]",
@@ -1991,6 +2094,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   onSelect={(e) => detectMention(e.currentTarget.value, e.currentTarget.selectionStart)}
                   onBlur={() => setMention(null)}
                   onFocus={() => {
+                    // A tap in the box with the emoji panel up brings the keys up in its place, as the keyboard button does.
+                    if (!keys && panel === "emoji") swapNext.current = true;
                     if (!keys && panel) setPanel(null);
                   }}
                   aria-autocomplete={isGroup || state.me.business ? "list" : undefined}

@@ -2806,6 +2806,66 @@ html[data-keyboard] [data-composer-root] {
     transition: padding-bottom 285ms cubic-bezier(0.2, 0, 0, 1);
   }
 }
+/* On a touch screen the emoji panel is a keyboard (composer.tsx, the dock): it stands along the foot of the chat at the
+   keyboard's height (--ekb), and the box sits on it as on the keys. Swapped with the keys (data-emoji-swap) nothing moves:
+   the app and the box take their new places in the frame the keys start to go or come, the panel already there under
+   them. Opened or closed on its own (data-emoji-move), it rises and falls on the keys' curve, the box riding it. With
+   the keys up for a search in it, it stands on the keys, a little lower, the box above it. */
+html {
+  --ekb-s: min(var(--ekb, 300px), 252px);
+}
+html[data-emoji-kb]:not([data-keyboard]) [data-composer-root] {
+  padding-bottom: calc(var(--ekb, 300px) + 8px) !important;
+}
+html[data-emoji-kb][data-keyboard] [data-composer-root] {
+  padding-bottom: calc(var(--ekb-s) + 8px) !important;
+}
+@media (min-width: 768px) {
+  html[data-emoji-kb][data-keyboard] [data-composer-root] {
+    padding-bottom: calc(var(--kb, 0px) + var(--vvt, 0px) + var(--ekb-s) + 8px) !important;
+  }
+}
+html[data-emoji-move] [data-composer-root] {
+  transition: padding-bottom 320ms cubic-bezier(0.32, 0.72, 0, 1) !important;
+}
+html[data-emoji-swap] :is([data-shell-ready], [data-composer-root]) {
+  transition: none !important;
+}
+[data-emoji-dock] {
+  position: fixed;
+  z-index: 35;
+  bottom: 0;
+  left: var(--ekb-x, 0px);
+  width: var(--ekb-w, 100%);
+  height: var(--ekb, 300px);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition:
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s linear 320ms;
+}
+html[data-emoji-kb] [data-emoji-dock],
+[data-emoji-dock][data-leaving] {
+  transform: none;
+  visibility: visible;
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+html[data-emoji-kb][data-keyboard] [data-emoji-dock] {
+  top: calc(var(--vvt, 0px) + var(--vvh, 100dvh) - var(--ekb-s));
+  bottom: auto;
+  height: var(--ekb-s);
+  padding-bottom: 0;
+}
+html[data-emoji-swap] [data-emoji-dock] {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-emoji-move] [data-composer-root],
+  [data-emoji-dock] {
+    transition: none !important;
+  }
+}
+
 /* As the keys come up or go down, the app follows them on the keyboard's own curve rather than jumping after them. */
 html[data-keyboard-move] [data-shell-ready] {
   transition:

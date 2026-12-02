@@ -140,6 +140,7 @@ export function EmojiPanel({
   onCreateSticker,
   onSharePack,
   surface = true,
+  fill = false,
 }: {
   onPick: (emoji: string) => void;
   onGif?: (gif: GifSend) => void;
@@ -150,6 +151,9 @@ export function EmojiPanel({
   onSharePack?: () => void;
   // Off where the panel sits on a card of its own (the composer's, which grows out of the emoji button).
   surface?: boolean;
+  // Filling whatever holds it (on a touch screen the composer's keyboard-high dock), square-cornered, rather than at the
+  // card's own height.
+  fill?: boolean;
 }) {
   const { t, dir } = useI18n();
   const { giphy } = useFeatures();
@@ -195,7 +199,8 @@ export function EmojiPanel({
     // Plain and solid (menu-surface), so nothing behind it shows through; no blur, which is what made it slow to open.
     <div
       className={cn(
-        "flex flex-col overflow-hidden rounded-[22px]",
+        "flex flex-col overflow-hidden",
+        fill ? "h-full" : "rounded-[22px]",
         surface && "menu-surface",
       )}
       data-emoji-panel
@@ -220,7 +225,7 @@ export function EmojiPanel({
         </div>
       )}
       {/* A little taller where stickers can be picked, so a pack shows more than two rows. */}
-      <div className={cn("overflow-hidden", onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]")}>
+      <div className={cn("overflow-hidden", fill ? "min-h-0 flex-1" : onSticker ? "h-[320px] md:h-[340px]" : "h-[296px] md:h-[312px]")}>
         <motion.div
           className="flex h-full"
           initial={false}

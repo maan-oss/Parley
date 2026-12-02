@@ -127,9 +127,13 @@ export function UpdatesScreen() {
   const [compose, setCompose] = useState<Compose>(null);
   const [viewing, setViewing] = useState<Viewing | null>(null);
   const [snap, setSnap] = useState<Snapshot | null>(null);
-  // The archive's page is fetched ahead too, so it opens at the tap rather than after a trip to the server (which on a slow
-  // connection is a wait): the page itself carries nothing but the screen, everything on it being read from this device.
-  useEffect(() => whenIdle(() => Promise.all([loadViewer(), warmComposers(), Promise.resolve(router.prefetch("/updates/archive"))]), 1200), [router]);
+  // The archive's page is fetched ahead as soon as Updates opens, and its code soon after, so it opens at the tap rather than
+  // after trips to the server (each a wait on a slow connection): the page carries nothing but the screen, everything on it
+  // being read from this device.
+  useEffect(() => {
+    router.prefetch("/updates/archive");
+  }, [router]);
+  useEffect(() => whenIdle(() => Promise.all([loadViewer(), warmComposers(), import("./status-archive")]), 900), []);
   const [menu, setMenu] = useState<{ person: Person; anchor: { x: number; y: number } | null } | null>(null);
   const [showMuted, setShowMuted] = useState(false);
   // The phone's viewed list folds away, as WhatsApp's does; it starts open.

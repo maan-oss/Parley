@@ -174,7 +174,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   // The tabs' screens are ready before their first tap: their code is in and set up once Parley has settled, one at a time
   // and never during a touch or a move (lazy.tsx), so the first visit to a tab answers as quickly as the second.
   useEffect(() => {
-    const stops = [() => import("./updates"), () => import("./calls"), () => import("./people"), () => import("./settings")].map((load, i) => whenIdle(load, 3500 + i * 400));
+    const stops = [() => import("./updates"), () => import("./calls"), () => import("./people"), () => import("./settings")].map((load, i) => whenIdle(load, 1800 + i * 350));
     return () => stops.forEach((stop) => stop());
   }, []);
   // A new account goes through the first-run setup before anything else. Calls still get through. Drawn from this device's
