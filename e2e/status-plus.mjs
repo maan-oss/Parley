@@ -300,7 +300,7 @@ try {
   await waitForDevice(BEN, B);
   await waitForDevice(CY, C);
   const adaBen = await openChatWith(A, BEN);
-  await openChatWith(A, CY);
+  const adaCy = await openChatWith(A, CY);
   const benAda = adaBen.replace(BASE, "");
   const adaId = await userId(ADA);
   const benId = await userId(BEN);
@@ -309,6 +309,10 @@ try {
   await B.goto(`${BASE}${benAda}`);
   await B.getByRole("button", { name: "Accept", exact: true }).click();
   await B.getByRole("button", { name: "Accept", exact: true }).waitFor({ state: "detached", timeout: T });
+  // Cy accepts Ada's too: a chat both have said yes to makes them contacts (Cy votes on her poll below).
+  await C.goto(adaCy);
+  await C.getByRole("button", { name: "Accept", exact: true }).click();
+  await C.getByRole("button", { name: "Accept", exact: true }).waitFor({ state: "detached", timeout: T });
 
   // ===== 1. Mentions =====
   if (on("mention")) {

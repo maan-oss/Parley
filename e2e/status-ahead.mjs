@@ -263,7 +263,7 @@ try {
     await B.goto(`${BASE}/updates`);
     const benCard = tile(B, ADA).first();
     await check("Ben's card for Ada says it's for close friends", B.getByRole("button", { name: new RegExp(`^${ADA.name}: .*for close friends$`) }).waitFor({ timeout: T }));
-    await check("and carries the green mark", B.locator("[data-close-friends]").first().waitFor({ timeout: T }));
+    await check("and carries the green mark", B.locator("[data-close-friends], [data-ring-close]").first().waitFor({ timeout: T }));
     await B.waitForTimeout(400);
     await shot(B, "05-ben-close-card-phone.png");
     await benCard.click();
@@ -300,7 +300,8 @@ try {
     await B.reload();
     await check(
       "Ben, a close friend but not on Only share with, keeps the close friends update alone",
-      B.getByRole("button", { name: `${ADA.name}: ${CLOSE_TEXT}, for close friends`, exact: true }).waitFor({ timeout: T }),
+      // Once seen, a row drops the "for close friends" it says while it is new (updates.tsx), as its ring goes grey.
+      B.getByRole("button", { name: new RegExp(`^${ADA.name}: ${CLOSE_TEXT}(, for close friends)?$`) }).waitFor({ timeout: T }),
     );
     log(!(await withDb((db) => db.one("SELECT 1 FROM status_envelopes WHERE status_id = ? AND user_id = ?", close.id, cyId))), "no copy of its key was ever kept for Cy");
 
@@ -338,6 +339,26 @@ try {
     await check(
       "the server drops the expired photo",
       waitFor(async () => !(await withDb((db) => db.one("SELECT 1 FROM statuses WHERE id = ?", photo.id))), "the sweep never ran", 90_000),
+    );
+    // The copy kept here carries the time it was shared, and only an update that has ended shows in the archive; set it back
+    // the day the server's was set back.
+    await A.evaluate(
+      ({ id, back }) =>
+        new Promise((resolve) => {
+          const req = indexedDB.open("parley-status-archive", 1);
+          req.onerror = () => resolve(null);
+          req.onsuccess = () => {
+            const tx = req.result.transaction("updates", "readwrite");
+            const store = tx.objectStore("updates");
+            const got = store.get(id);
+            got.onsuccess = () => {
+              if (got.result) store.put({ ...got.result, createdAt: got.result.createdAt - back });
+            };
+            tx.oncomplete = () => resolve(null);
+            tx.onerror = () => resolve(null);
+          };
+        }),
+      { id: photo.id, back: 25 * HOUR },
     );
     await A.goto(`${BASE}/updates`);
     const row = A.locator("[data-archive-row]");
