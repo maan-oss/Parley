@@ -650,6 +650,9 @@ export function VideoLockedBar({
 }
 
 // The composer's record button's face: a microphone or the video message mark, turning into each other.
+// The microphone and the camera turn into each other quickly, with a touch of give, as a switch does.
+const FLIP = { type: "spring", visualDuration: 0.22, bounce: 0.18 } as const;
+
 export function RecordFace({ mode }: { mode: RecordMode }) {
   return (
     <AnimatePresence initial={false} mode="popLayout">
@@ -659,7 +662,7 @@ export function RecordFace({ mode }: { mode: RecordMode }) {
         initial={{ opacity: 0, transform: `scale(0.5) rotate(${mode === "video" ? -90 : 90}deg)` }}
         animate={{ opacity: 1, transform: "scale(1) rotate(0deg)" }}
         exit={{ opacity: 0, transform: `scale(0.5) rotate(${mode === "video" ? 90 : -90}deg)` }}
-        transition={spring}
+        transition={FLIP}
       >
         {mode === "video" ? <VideoNoteIcon size={20} strokeWidth={1.9} /> : <Mic size={20} strokeWidth={1.9} />}
       </motion.span>

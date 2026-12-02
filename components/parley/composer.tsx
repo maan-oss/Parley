@@ -279,7 +279,7 @@ interface Props {
 const CANCEL_AT = 110;
 const LOCK_AT = 80;
 // How long a finger rests on the camera button before the camera turns on: longer than a tap, too short to notice.
-const NOTE_HOLD_DELAY = 180;
+const NOTE_HOLD_DELAY = 200;
 // How tall the emoji panel stands on a touch screen, where it is a keyboard: the keyboard's own height, as it is now if the
 // keys are up, or as it was the last time they were (lib/keyboard-viewport.ts keeps it), or a usual keyboard's for the
 // screen until the keys have once been seen.
@@ -756,7 +756,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const dragY = useMotionValue(0);
   const sign = dir === "rtl" ? -1 : 1;
   const micX = useTransform(dragX, (v) => v * sign);
-  // `started`: a video message's camera was asked for (it waits NOTE_HOLD_DELAY after the finger lands).
+  // `started`: the recording was asked for, the microphone or the camera (it waits NOTE_HOLD_DELAY after the finger lands).
   const gesture = useRef<{ id: number; x0: number; y0: number; t0: number; done: boolean; mode: "voice" | "video"; timer: number; started: boolean } | null>(null);
   // When a finger last came off the button: the click the browser sends after it is the same tap.
   // (Never, to begin with: a click in the page's first moments is a real click, not a tap's echo.)
@@ -800,15 +800,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     gesture.current = g;
     setHint(null);
     setFocusSend(false);
-    if (g.mode === "voice") {
-      void voice.start("hold");
-      return;
-    }
-    // The camera waits a moment: a tap that only switches the button never turns it on.
+    // Nothing starts until the press has lasted a moment, the microphone no more than the camera: a tap only switches the
+    // button between voice and video, at once, with nothing turned on, drawn or swollen in between (which made the
+    // switch a flicker of a recording starting and stopping).
     g.timer = window.setTimeout(() => {
       if (gesture.current !== g || g.done) return;
       g.started = true;
-      beginNote("hold");
+      if (g.mode === "voice") void voice.start("hold");
+      else beginNote("hold");
     }, NOTE_HOLD_DELAY);
   };
   const micMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -835,9 +834,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       g.done = true;
       window.clearTimeout(g.timer);
       haptic("selection");
-      // A slide up before the camera was asked for starts it locked.
-      if (g.mode === "video" && !g.started) beginNote("locked");
-      else if (g.mode === "video") note.lock();
+      // A slide up before anything started starts it locked.
+      if (!g.started) {
+        if (g.mode === "video") beginNote("locked");
+        else void voice.start("locked");
+      } else if (g.mode === "video") note.lock();
       else voice.lock();
       settleMic();
     }
@@ -851,10 +852,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     settleMic();
     if (g.done) return;
     const held = performance.now() - g.t0;
-    if (held < 450) {
+    if (!g.started || held < 450) {
       // A tap: recording needs a hold. The tap switches the button between voice and video messages, as WhatsApp's
       // does, and says how to record with it. (A broadcast list, voice only, just says how.)
-      stopFor(g.mode, "cancel");
+      if (g.started) stopFor(g.mode, "cancel");
       if (broadcast) showHint(t("thread.voice.holdHint"));
       else switchMode(true);
       return;
