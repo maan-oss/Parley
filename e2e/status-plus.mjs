@@ -238,7 +238,8 @@ async function countUpdates(page, n, timeout = 120_000) {
   throw new Error(`${who.name}'s update didn't reach the server`);
 }
 async function closeViewer(page) {
-  await page.getByRole("button", { name: "Close updates" }).click();
+  // The controls step aside a couple of seconds after they show (status-viewer.tsx); Escape closes it then.
+  await page.getByRole("button", { name: "Close updates" }).click({ timeout: 5000 }).catch(() => page.keyboard.press("Escape"));
   await viewer(page).waitFor({ state: "detached", timeout: T });
 }
 // Opens someone's updates and steps forward until `match` is on screen. Then, unless `play` (a voice update or a clip, which

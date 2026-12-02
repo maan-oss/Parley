@@ -1,5 +1,6 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState } from "react";
 import { BarChart3, MessageCircleQuestion, Mic, Play, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { fitStatusText, isLightStatus, isStatusInk, statusBackground, statusTextStyle } from "@/lib/look";
@@ -25,6 +26,17 @@ export function useStatusTime() {
   };
 }
 
+// The card's text area, for fitting words to it (lib/look.ts, fitStatusText): the card's width less the side margins, and a
+// height in proportion, so the words break the same way in the composer, the viewer and on every phone of that width.
+// On a short screen the words also fit the height there is (`room`). The composer and the viewer fit the words on a card
+// 360 wide (textBox(360, …)) and draw them grown to the card they are on (`grow`), with the margins grown the same, so the
+// words break alike and keep their size to what is placed beside them on a phone and on a computer.
+export const STATUS_TEXT_INSET = 56;
+export function textBox(cardWidth: number, room = Infinity) {
+  const w = Math.max(120, cardWidth - STATUS_TEXT_INSET * 2);
+  return { w, h: Math.max(120, Math.min(Math.round(w * 1.55), room)) };
+}
+
 // A text update's words, in its face, at its size: fitted to the card's text area when `box` is given (the viewer), otherwise
 // stepped by length and scaled (the small pictures in the list). Mentions are picked out.
 // `box` is the space the words are fitted to, on a card 360 wide (textBox), and `grow` how much bigger the card they are drawn
@@ -45,6 +57,37 @@ export function StatusWords({ status, scale = 1, box, grow = 1, className }: { s
   );
 }
 
+// A text update's words in a small picture: the card itself, made small, so the words break where they do on it ("Sunday
+// market haul", never "Sunda / y") and sit at the same size to the card, whatever the frame (a ring, a tile, a grid card).
+function MiniWords({ status }: { status: Pick<Status, "body" | "bg" | "meta"> }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [frame, setFrame] = useState({ w: 0, h: 0 });
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const read = () => setFrame((f) => (f.w === el.clientWidth && f.h === el.clientHeight ? f : { w: el.clientWidth, h: el.clientHeight }));
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const light = isLightStatus(status.bg);
+  // The card the words are laid out on: 360 wide, as tall as the frame is in proportion.
+  const cardH = frame.w > 0 ? Math.round((360 * frame.h) / frame.w) : 0;
+  return (
+    <span ref={ref} className="absolute inset-0 overflow-hidden">
+      {cardH > 0 && (
+        <span
+          className="absolute top-1/2 left-1/2 flex items-center justify-center"
+          style={{ width: 360, height: cardH, paddingInline: STATUS_TEXT_INSET, transform: `translate(-50%, -50%) scale(${frame.w / 360})` }}
+        >
+          <StatusWords status={status} box={textBox(360, Math.max(120, cardH - 112))} className={cn("w-full", !light && "drop-shadow-[0_2px_16px_rgb(0_0_0/0.28)]")} />
+        </span>
+      )}
+    </span>
+  );
+}
+
 // An update as a picture that fills its frame: the words on their background, the photo, a video's still frame, or a voice
 // update's waveform on its colour. `image`: the picture to show instead of the update's own path (the archive's copy kept on
 // this device, lib/status-archive.ts). `play`: a small play mark on a video, for a grid of them.
@@ -58,9 +101,7 @@ export function UpdateThumb({ status, size, image, play = false }: { status: Pic
     return (
       <span className="absolute inset-0 grid place-items-center overflow-hidden" style={{ background: statusBackground(status.bg) }}>
         {status.body ? (
-          <span className="line-clamp-4 px-[14%]">
-            <StatusWords status={status} scale={size / 300} />
-          </span>
+          <MiniWords status={status} />
         ) : sticker ? (
           <span className={light ? "text-[#1d1b18]" : "text-white"}>{sticker.kind === "poll" ? <BarChart3 size={size * 0.4} strokeWidth={2} /> : <MessageCircleQuestion size={size * 0.4} strokeWidth={2} />}</span>
         ) : emoji ? (

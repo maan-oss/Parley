@@ -28,7 +28,7 @@ import type { EditedVideo } from "./status-video-editor";
 import { CloseFriendsSheet, StatusPrivacy, closeFriendsLabel } from "./status-privacy";
 import { SCHEDULED_EVENT, useScheduleWhen, useShareChoice } from "./status-share";
 import { ScheduleStatusSheet, bookStatus } from "./status-schedule";
-import { CloseMark } from "./status-bits";
+import { CloseMark, textBox } from "./status-bits";
 import { videoPoster } from "./composer";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 
@@ -616,11 +616,8 @@ export function ModeBar({ light, onPhoto, onVideo }: { light: boolean; onPhoto: 
 // On a short screen the words also fit the height there is (`room`). The composer and the viewer fit the words on a card
 // 360 wide (textBox(360, …)) and draw them grown to the card they are on (`grow`), with the margins grown the same, so the
 // words break alike and keep their size to what is placed beside them on a phone and on a computer.
-export const STATUS_TEXT_INSET = 56;
-export function textBox(cardWidth: number, room = Infinity) {
-  const w = Math.max(120, cardWidth - STATUS_TEXT_INSET * 2);
-  return { w, h: Math.max(120, Math.min(Math.round(w * 1.55), room)) };
-}
+// (Kept in status-bits.tsx, which the Updates list's small pictures share, so the list doesn't load the composer for them.)
+export { STATUS_TEXT_INSET, textBox } from "./status-bits";
 
 // The size of an element, and how far down its positioned parent it starts, kept up to date. Fitted text is measured again
 // once a face has loaded too.
