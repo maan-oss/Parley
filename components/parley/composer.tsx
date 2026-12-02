@@ -448,6 +448,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   if ((panel === "emoji" || panel === "attach") && panel !== dockKind) setDockKind(panel);
   // Whether the panel's next coming or going is a swap with the keys (at once, nothing moving) rather than a rise or a fall.
   const swapNext = useRef(false);
+  // Whether its next going is at once, gone in the frame (the chat itself is being left).
+  const goneNext = useRef(false);
   const dockTimer = useRef<number | undefined>(undefined);
   const placeDock = useCallback(() => {
     const d = document.documentElement;
@@ -464,7 +466,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     const d = document.documentElement;
     const open = dockOpen;
     if (open === d.hasAttribute("data-emoji-kb")) return;
-    const swap = swapNext.current;
+    const gone = goneNext.current;
+    goneNext.current = false;
+    const swap = swapNext.current || gone;
     swapNext.current = false;
     const dock = emojiRef.current;
     window.clearTimeout(dockTimer.current);
@@ -479,7 +483,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     } else {
       // A search field in it with the keys up for it goes down with it.
       if (dock?.contains(document.activeElement)) (document.activeElement as HTMLElement).blur();
-      if (swap) dock?.setAttribute("data-leaving", "");
+      if (swap && !gone) dock?.setAttribute("data-leaving", "");
       d.removeAttribute("data-emoji-kb");
     }
     dockTimer.current = window.setTimeout(() => {
@@ -494,6 +498,22 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     window.addEventListener("resize", placeDock);
     return () => window.removeEventListener("resize", placeDock);
   }, [dockOpen, placeDock]);
+  // Back closes it first, as it does the keys (back-button.tsx, through the layer stack).
+  useLayer(dockOpen, () => setPanel(null));
+  // Leaving the chat (back, a browser's back on a phone, a link): the panel, and the keys with the box's focus, go in the
+  // frame the chat starts to go, rather than staying over the screen it goes back to until the chat has slid away.
+  useEffect(() => {
+    if (keys) return;
+    const leave = () => {
+      if (document.activeElement === taRef.current) taRef.current?.blur();
+      setPanel((p) => {
+        if (p === "emoji" || p === "attach") goneNext.current = true;
+        return null;
+      });
+    };
+    window.addEventListener("popstate", leave);
+    return () => window.removeEventListener("popstate", leave);
+  }, [keys]);
   useEffect(
     () => () => {
       window.clearTimeout(dockTimer.current);

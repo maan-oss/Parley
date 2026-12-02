@@ -134,6 +134,18 @@ function onLayerKey(e: KeyboardEvent) {
   }
 }
 
+// Back (Android's back button in the app, or a browser's back on a phone, back-button.tsx) closes what is on top first: a
+// sheet, a menu, a card, the emoji panel or the + menu, as the keys go down before a screen is left. True when it closed one.
+export function closeTopLayer(): boolean {
+  const top = layers[layers.length - 1];
+  if (!top) return false;
+  top.close();
+  return true;
+}
+export function anyLayerOpen(): boolean {
+  return layers.length > 0;
+}
+
 // Puts an overlay on the stack while `open`. With `ref`, focus moves into it when it opens (unless something
 // inside already took it), stays inside it, and goes back where it was when it closes.
 export function useLayer(open: boolean, onClose: () => void, ref?: RefObject<HTMLElement | null>) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -40,7 +41,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -311,6 +312,12 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
     if (view === "requests" && hadRequests.current && requestCount === 0) setListView("chats");
     hadRequests.current = requestCount > 0;
   }, [view, requestCount, setListView]);
+  // On a phone or an iPad, back (Android's back button, or the browser's) steps out of what the list is showing before it leaves
+  // Chats: a search first, then Requests, Archived or Locked chats, as their own back arrow does (back-button.tsx).
+  // Only while the list is the screen: the list stays mounted, hidden, under a chat and under the other tabs (chats-frame.tsx).
+  const onList = usePathname() === "/chats";
+  useLayer(touch && onList && view !== "chats", () => setListView("chats"));
+  useLayer(touch && onList && searching, () => setQuery(""));
   // Filters belong to Chats; Archived and Locked chats show everything in them.
   // A folder that was deleted, or a filter that doesn't exist, falls back to All.
   const folder = folderOf(filter, state.folders);

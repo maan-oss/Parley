@@ -10,6 +10,7 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
+import com.getcapacitor.util.PermissionHelper;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
@@ -85,6 +86,9 @@ public class ParleyLocationPlugin extends Plugin {
 
     private PermissionState background() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return getPermissionState("location");
+        // A build without location all the time in its manifest (the Play build) never asks for it: the page then shares
+        // without the step that explains it.
+        if (!PermissionHelper.hasDefinedPermission(getContext(), Manifest.permission.ACCESS_BACKGROUND_LOCATION)) return PermissionState.DENIED;
         return getPermissionState("background");
     }
 

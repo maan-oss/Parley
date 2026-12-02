@@ -176,11 +176,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
     <uses-permission android:name="android.permission.MANAGE_OWN_CALLS" />
     <!-- Live location keeps going in the background (ParleyLocationService.java): the location type of foreground service,
-         and location all the time, which the app asks for only before a long share (8 hours, or until arriving), after
-         saying why. Without it a share still runs in the background; it only can't pick up again by itself if Android
-         closes Parley. -->
+         started while Parley is on screen, which Android lets go on sharing with Parley in the background or the screen
+         off. Location all the time (ACCESS_BACKGROUND_LOCATION) is left out: Google Play reviews it as a special case, and
+         all it added was a long share picking up again by itself if Android closed Parley. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>

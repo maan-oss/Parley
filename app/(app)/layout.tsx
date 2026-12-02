@@ -15,6 +15,7 @@ import { LiveLocationHost } from "@/components/parley/live-location-host";
 import { NativePush } from "@/components/parley/native-push";
 import { RepeatKeeper } from "@/components/parley/repeat-keeper";
 import { AppLinks } from "@/components/parley/app-links";
+import { BackButton } from "@/components/parley/back-button";
 import { IncomingFiles } from "@/components/parley/incoming-files";
 import { AppLockGate } from "@/components/parley/app-lock-gate";
 import { SimGate } from "@/components/parley/sim-gate";
@@ -74,6 +75,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         <NativePush />
         <RepeatKeeper />
         <AppLinks />
+        <BackButton />
         <IncomingFiles />
         <ReminderHosts />
       </AppProvider>

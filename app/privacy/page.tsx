@@ -15,6 +15,7 @@ const sections = [
   { id: "sim", label: "Phone numbers and SIM" },
   { id: "cookies", label: "Cookies and storage" },
   { id: "data", label: "Your data" },
+  { id: "delete", label: "Deleting your account" },
 ];
 
 const heading = "text-[22px] leading-[1.2] font-bold tracking-[-0.015em] text-balance";
@@ -170,6 +171,27 @@ export default function PrivacyRoute() {
               <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
                 Settings, then Account, then Download my data gives you a ZIP of your profile, chats, media and settings. Encrypted text comes without its words,
                 since the server can&apos;t read it. Your own copy of those words is on your device.
+              </p>
+            </section>
+
+            <section id="delete" className="mt-12 scroll-mt-20">
+              <h2 className={heading}>Deleting your account</h2>
+              <p className="mt-5 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
+                In Parley, on the web or in the Android app: Settings, then Account, then Delete account, and your password to confirm. It happens at once and
+                can&apos;t be undone.
+              </p>
+              <p className="mt-4 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
+                What goes: your account, profile, photo and username, your devices and their keys, your messages, media and updates, your call history, your
+                backups kept with Parley, and your place in every group, community and channel. The people you talked with see &ldquo;Deleted account&rdquo;
+                where you were. What stays for a while: the server&apos;s own encrypted database backups, which roll over and hold nothing of yours after three
+                weeks.
+              </p>
+              <p className="mt-4 max-w-[40rem] text-[15.5px] leading-relaxed text-muted-foreground">
+                Can&apos;t sign in any more? Email{" "}
+                <a href="mailto:support.parley@gmail.com?subject=Delete%20my%20Parley%20account" className="font-medium text-foreground underline underline-offset-4">
+                  support.parley@gmail.com
+                </a>{" "}
+                with your username, and we&apos;ll delete it once we&apos;ve confirmed it is yours, within 30 days.
               </p>
             </section>
           </div>
