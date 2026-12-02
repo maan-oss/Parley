@@ -416,12 +416,18 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const attachRef = useRef<HTMLDivElement | null>(null);
   const [emojiBuilt, setEmojiBuilt] = useState(false);
   if (panel === "emoji" && !emojiBuilt) setEmojiBuilt(true);
-  // On a touch screen (a phone, or a tablet such as an iPad) the emoji panel is a keyboard, as in WhatsApp: it stands where
-  // the keys stand, at their height, along the foot of the chat, and the box sits on it as it sits on the keys. Switched
-  // from the keys (the emoji button with the keys up) it is there as they go down, and the box doesn't move; switched back
-  // (the keyboard button), the keys come up over it as it holds its place under them. Opened or closed on its own, it
-  // rises and falls on the keys' curve with the box riding it. The rules are in globals.css (data-emoji-kb).
+  // On a touch screen (a phone, or a tablet such as an iPad) the emoji panel and the + menu are keyboards, as in WhatsApp:
+  // each stands where the keys stand, at their height, along the foot of the chat, and the box sits on it as it sits on the
+  // keys. Switched from the keys (the emoji button or the + with the keys up) it is there as they go down, and the box
+  // doesn't move; switched back (the keyboard button, or a tap in the box), the keys come up over it as it holds its place
+  // under them. From one to the other, only what is in it changes. Opened or closed on its own, it rises and falls on the
+  // keys' curve with the box riding it. A computer keeps the cards that grow out of their buttons. The rules are in
+  // globals.css (data-emoji-kb).
   const docked = !keys;
+  const dockOpen = docked && (panel === "emoji" || panel === "attach");
+  // What the dock shows: the last of the two asked for, kept while it falls away.
+  const [dockKind, setDockKind] = useState<"emoji" | "attach">("emoji");
+  if ((panel === "emoji" || panel === "attach") && panel !== dockKind) setDockKind(panel);
   // Whether the panel's next coming or going is a swap with the keys (at once, nothing moving) rather than a rise or a fall.
   const swapNext = useRef(false);
   const dockTimer = useRef<number | undefined>(undefined);
@@ -438,7 +444,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   useLayoutEffect(() => {
     if (!docked) return;
     const d = document.documentElement;
-    const open = panel === "emoji";
+    const open = dockOpen;
     if (open === d.hasAttribute("data-emoji-kb")) return;
     const swap = swapNext.current;
     swapNext.current = false;
@@ -463,13 +469,13 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       d.removeAttribute("data-emoji-move");
       emojiRef.current?.removeAttribute("data-leaving");
     }, 480);
-  }, [panel, docked, placeDock]);
+  }, [dockOpen, docked, placeDock]);
   // Turned or resized while up, it keeps to the chat's foot; and it goes with the chat.
   useEffect(() => {
-    if (!docked || panel !== "emoji") return;
+    if (!dockOpen) return;
     window.addEventListener("resize", placeDock);
     return () => window.removeEventListener("resize", placeDock);
-  }, [docked, panel, placeDock]);
+  }, [dockOpen, placeDock]);
   useEffect(
     () => () => {
       window.clearTimeout(dockTimer.current);
@@ -1081,6 +1087,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     placeCaret(caretAfter, start + emoji.length);
   };
 
+  // On a phone or a tablet a panel takes the keyboard's place: with the keys up, straight into it, as they go. From the
+  // other panel, only what the dock shows changes.
+  const intoDock = () => {
+    if (!docked || dockOpen) return;
+    const ta = taRef.current;
+    swapNext.current = !!ta && document.activeElement === ta && document.documentElement.hasAttribute("data-keyboard");
+    ta?.blur();
+  };
   const toggleEmoji = () => {
     if (panel === "emoji") {
       // Back to the keys: they come up over the panel, which holds its place under them until they are up.
@@ -1089,13 +1103,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       taRef.current?.focus();
       return;
     }
-    // On a phone or a tablet the emoji panel takes the keyboard's place: with the keys up, straight into it, as they go.
-    if (docked) {
-      const ta = taRef.current;
-      swapNext.current = !!ta && document.activeElement === ta && document.documentElement.hasAttribute("data-keyboard");
-      ta?.blur();
-    }
+    intoDock();
     setPanel("emoji");
+  };
+  // The + with its menu up closes it (the × it has turned into); with the keys up, the menu takes their place.
+  const toggleAttach = () => {
+    if (panel === "attach") return setPanel(null);
+    intoDock();
+    setPanel("attach");
   };
 
   // The gallery, as in WhatsApp: photos and videos together. The photos go on as below; each video opens VideoSend (a
@@ -1844,21 +1859,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
               onManage={() => router.push("/settings/business")}
             />
           )}
-          {/* On a phone the chat dims a little under an open panel, and a tap on it closes the panel. Lighter under the
-              emoji panel, which is open while writing. */}
-          {(panel === "attach" || (emojiOpen && !docked)) && !desktop && (
-            <motion.div
-              key="panel-scrim"
-              aria-hidden
-              className={cn("fixed inset-0 z-10 transition-[background-color,backdrop-filter] duration-200", panel === "attach" ? "bg-black/20 backdrop-blur-[1.5px]" : "bg-black/[0.08]")}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              onClick={() => setPanel(null)}
-            />
-          )}
-          {panel === "attach" && (
+          {panel === "attach" && !docked && (
             // Out of the +: the menu scales up from the button with its tiles rising in just behind (morph-panel.tsx);
             // closing shrinks it back towards the button.
             <MorphPanel
@@ -1927,18 +1928,37 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             </motion.div>
           )}
         </AnimatePresence>
-        {emojiBuilt &&
-          docked &&
+        {docked &&
+          (emojiBuilt || panel !== null || dockKind === "attach") &&
           createPortal(
             // The keyboard-high dock (above): solid, along the foot of the screen, square at the top as a keyboard is.
             <div
               ref={emojiRef}
               data-emoji-dock
-              aria-hidden={!emojiOpen || undefined}
-              inert={!emojiOpen || undefined}
+              aria-hidden={!dockOpen || undefined}
+              inert={!dockOpen || undefined}
               className="flex flex-col border-t border-(--glass-line) bg-surface pb-[env(safe-area-inset-bottom)]"
             >
-              {emojiPanel}
+              {emojiBuilt && <div className={cn("min-h-0 flex-1 flex-col", dockKind === "emoji" ? "flex" : "hidden")}>{emojiPanel}</div>}
+              {dockKind === "attach" && (
+                // The + menu's tiles, as on a phone's: a few across, their names under them.
+                <div ref={attachRef} role="group" aria-label={t("thread.composer.attach")} className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
+                  <div className="mx-auto grid w-full max-w-[560px] gap-x-1 gap-y-5 px-3 pt-6 pb-4" style={{ gridTemplateColumns: `repeat(${attachCols}, minmax(0, 1fr))` }}>
+                    {attachItems.map((item) => (
+                      <button
+                        key={item.key}
+                        type="button"
+                        onClick={() => runAttach(item)}
+                        data-attach={item.key}
+                        className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.92]"
+                      >
+                        <AttachIcon item={item} large />
+                        <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>,
             document.body,
           )}
@@ -1969,7 +1989,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 aria-expanded={panel === "attach"}
                 data-attach-button
                 {...attachTip.props}
-                onClick={() => setPanel((p) => (p === "attach" ? null : "attach"))}
+                // The box keeps the focus through the press, as with the emoji button, so the menu can swap with the keys.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={toggleAttach}
                 initial={{ opacity: 0, scale: 0.6 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.6 }}
@@ -2094,8 +2116,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   onSelect={(e) => detectMention(e.currentTarget.value, e.currentTarget.selectionStart)}
                   onBlur={() => setMention(null)}
                   onFocus={() => {
-                    // A tap in the box with the emoji panel up brings the keys up in its place, as the keyboard button does.
-                    if (!keys && panel === "emoji") swapNext.current = true;
+                    // A tap in the box with the emoji panel or the + menu up brings the keys up in its place, as the keyboard
+                    // button does.
+                    if (!keys && (panel === "emoji" || panel === "attach")) swapNext.current = true;
                     if (!keys && panel) setPanel(null);
                   }}
                   aria-autocomplete={isGroup || state.me.business ? "list" : undefined}
