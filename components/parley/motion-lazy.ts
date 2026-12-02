@@ -20,3 +20,11 @@ export function springTo(value: MotionValue<number>, to: number, transition: Tra
   }
   value.set(to);
 }
+
+// The same, giving back the running animation (to stop it, or to wait for it to settle), such as a sheet gliding to its
+// new height. Before the engine has loaded the value just goes there, and there is no animation: null.
+export function glideTo(value: MotionValue<number>, to: number, transition: Transition) {
+  if (engine) return engine.animate(value, to, transition);
+  value.set(to);
+  return null;
+}

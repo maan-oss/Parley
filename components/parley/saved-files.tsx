@@ -67,6 +67,17 @@ async function sizeOf(m: Message): Promise<number | null> {
   return total;
 }
 
+// Sizes already worked out, by message, so the list doesn't open every file again each time the chat changes (a message
+// coming in, a tick turning blue). Only a size that is known is kept: one not known yet is tried again next time.
+const knownSizes = new Map<Id, number>();
+async function sizeOfKept(m: Message): Promise<number | null> {
+  const kept = knownSizes.get(m.id);
+  if (kept !== undefined) return kept;
+  const size = await sizeOf(m);
+  if (size !== null) knownSizes.set(m.id, size);
+  return size;
+}
+
 async function fetchedSize(id: string): Promise<number | undefined> {
   try {
     const res = await fetch(`/media/${id}`, { credentials: "same-origin" });
@@ -231,14 +242,17 @@ function FilesBody({ chatId, onDelete }: { chatId: Id; onDelete: (m: Message) =>
   );
   // Uploads still going from "Add file" here: shown with their progress until they are in the list.
   const pending = Object.values(outbox).filter((o) => o.message.chatId === chatId && isFileMessage(o.message) && !o.error);
-  const [sizes, setSizes] = useState<Record<Id, number | null>>({});
+  const [sizes, setSizes] = useState<Record<Id, number | null>>(() => Object.fromEntries(saved.flatMap((m) => (knownSizes.has(m.id) ? [[m.id, knownSizes.get(m.id)!]] : []))));
   const [menu, setMenu] = useState<{ m: Message; x: number; y: number } | null>(null);
 
   useEffect(() => {
     let live = true;
-    void Promise.all(saved.map(async (m) => [m.id, await sizeOf(m)] as const)).then((rows) => {
-      if (live) setSizes(Object.fromEntries(rows));
-    });
+    // Each size is shown as soon as it is known, rather than all of them waiting for the slowest.
+    for (const m of saved) {
+      void sizeOfKept(m).then((size) => {
+        if (live) setSizes((all) => (all[m.id] === size ? all : { ...all, [m.id]: size }));
+      });
+    }
     return () => {
       live = false;
     };

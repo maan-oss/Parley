@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, animate, useDragControls, useMotionValue, usePresence, useReducedMotionConfig, type Variants } from "motion/react";
+import { AnimatePresence, LayoutGroup, useDragControls, useMotionValue, usePresence, useReducedMotionConfig, type Variants } from "motion/react";
+import { glideTo, springTo } from "./motion-lazy";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
 import { Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
@@ -1825,7 +1826,12 @@ function SheetPanel({
       // A glide, or one under way turned towards the new height (animate carries the speed it has on).
       const id = ++run;
       if (!glide) glideAt = now;
-      const controls = animate(bodyH, h, { type: "spring", visualDuration: 0.28, bounce: 0, restDelta: 0.01, restSpeed: 0.05 });
+      // The motion engine loads once the page is up (motion-lazy.ts); a sheet resized before then goes straight to its height.
+      const controls = glideTo(bodyH, h, { type: "spring", visualDuration: 0.28, bounce: 0, restDelta: 0.01, restSpeed: 0.05 });
+      if (!controls) {
+        follow(h);
+        return;
+      }
       glide = controls;
       void controls.then(() => {
         if (id !== run) return;
@@ -2014,7 +2020,7 @@ function SheetPanel({
       // A flick closes it only once it has really moved: a tap whose finger slips a few pixels as it lifts is quick, and
       // read as a flick, it closed the sheet when a row was meant.
       if (y.get() > 110 || (speed > 650 && y.get() > 36)) onClose();
-      else void animate(y, 0, still ? { duration: 0.15 } : settleSpring);
+      else springTo(y, 0, still ? { duration: 0.15 } : settleSpring);
     };
     el.addEventListener("touchstart", onStart, { passive: true });
     el.addEventListener("touchmove", onMove, { passive: false });

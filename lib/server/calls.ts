@@ -152,7 +152,10 @@ async function logCall(call: Pick<LiveCall, "callerId" | "calleeId" | "media" | 
     duration,
   });
   await send(call.callerId, [{ type: "addCall", call: entry(call.callerId, call.calleeId, "out") }]);
-  await send(call.calleeId, [{ type: "addCall", call: entry(call.calleeId, call.callerId, "in") }]);
+  // The person called learns who called, as their privacy shows them, so a missed call from someone new has a row in Calls
+  // (an unanswered call doesn't make the caller their contact, startCall).
+  const caller = await userFor(call.calleeId, call.callerId);
+  await send(call.calleeId, [...(caller ? [{ type: "upsertUsers" as const, users: [caller] }] : []), { type: "addCall", call: entry(call.calleeId, call.callerId, "in") }]);
 }
 
 async function finish(call: LiveCall, reason: "hangup" | "missed" | "timeout" | "declined") {
