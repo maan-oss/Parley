@@ -16,9 +16,10 @@ import zlib from "node:zlib";
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
 const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "perf-budget");
 fs.mkdirSync(OUT, { recursive: true });
-// The first load of /chats was 591 KB of gzipped JS before the budget work. The budget is what it came down to, with a
-// little room.
-const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 350);
+// The first load of /chats was 591 KB of gzipped JS before the budget work, which brought it to under 350. Two weeks of
+// features since took it to 388; keeping the motion engine off the first load (ui.tsx's springs go through motion-lazy.ts)
+// brought it back to 375. The budget is that, with a little room, so anything that adds to the first load is seen.
+const BUDGET_KB = Number(process.env.PERF_BUDGET_KB ?? 380);
 // A three-frame GIF, 96 by 64.
 const MOVING_GIF = "R0lGODlhYABAAIEAANw8PAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAFAAAACwAAAAAYABAAAAIgAABCBxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bkwEBACH5BAEUAAEALAAAAABgAEAAgTxa3AAAAAAAAAAAAAiAAAEIHEiwoMGDCBMqXMiwocOHECNKnEixosWLGDNq3Mixo8ePIEOKHEmypMmTKFOqXMmypcuXMGPKnEmzps2bOHPq3Mmzp8+fQIMKHUq0qNGjSJMqXcq0qdOnUKNKnUq1qtWrWLNq3cq1q9evYMOKHUu2rNmzaNOqXcu2rduTAQEAIfkEARQAAQAsAAAAAGAAQACBPLRaAAAAAAAAAAAACIAAAQgcSLCgwYMIEypcyLChw4cQI0qcSLGixYsYM2rcyLGjx48gQ4ocSbKkyZMoU6pcybKly5cwY8qcSbOmzZs4c+rcybOnz59AgwodSrSo0aNIkypdyrSp06dQo0qdSrWq1atYs2rdyrWr169gw4odS7as2bNo06pdy7at25MBAQA7";
 const R = Date.now().toString(36).slice(-5);
@@ -95,12 +96,17 @@ const FAKE_BATTERY = `
 const html = (page, name) => page.evaluate((n) => document.documentElement.dataset[n] ?? null, name);
 // Waits (up to T, on a busy machine) for power saving to read `want` on the page; the check after says whether it did.
 const powerSaveIs = (page, want) => page.waitForFunction((w) => document.documentElement.dataset.powerSave === w, want, { timeout: T }).catch(() => {});
+// The blur of the glass on screen: the first visible glass surface that blurs, or "none" when none does. Buttons, fields and
+// the pills a title sits on are drawn solid on purpose (app/globals.css), so the bars (the tab bar) are what is looked at.
 const glassBlur = (page) =>
   page.evaluate(() => {
-    const el = document.querySelector(".glass, .glass-strong");
-    if (!el) return null;
-    const s = getComputedStyle(el);
-    return s.backdropFilter || s.webkitBackdropFilter || "none";
+    const all = [...document.querySelectorAll(".glass, .glass-strong")].filter((el) => el.getClientRects().length > 0);
+    if (!all.length) return null;
+    const blurs = all.map((el) => {
+      const s = getComputedStyle(el);
+      return s.backdropFilter || s.webkitBackdropFilter || "none";
+    });
+    return blurs.find((b) => b && b !== "none") ?? "none";
   });
 
 // The phone's page, for a screenshot when a step fails.

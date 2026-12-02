@@ -35,11 +35,12 @@ const B = await ctxB.newPage();
 A.on("pageerror", (e) => errors.push(`Ada: ${e.message}`));
 B.on("pageerror", (e) => errors.push(`Ben: ${e.message}`));
 
-// Every server action request a page makes, with its body, from before the call starts.
+// Every server action request a page makes, with its body, from before the call starts, and every step of a call sent straight
+// to the server (app/api/call: the offer, the answer and the candidates, components/parley/call-route.ts).
 const bodies = [];
 for (const page of [A, B]) {
   page.on("request", (req) => {
-    if (req.headers()["next-action"]) bodies.push(req.postData() ?? "");
+    if (req.headers()["next-action"] || new URL(req.url()).pathname === "/api/call") bodies.push(req.postData() ?? "");
   });
 }
 

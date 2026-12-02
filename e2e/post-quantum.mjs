@@ -120,7 +120,9 @@ try {
   const benDevice = await deviceOf(ben);
   const first = await copyNumber(ben, chatId, ann, 1);
   const f1 = fieldsOf(first.envelope.c[benDevice.id]?.b ?? "");
-  log(f1.parts === 8 && f1.prefix === "pq1" && f1.seq === "1" && f1.n === "0", "the stored entry for Ben's device is the layer's, epoch 1, number 0");
+  // Its number counts every envelope sealed to Ben's device on the epoch, so it is past 0 when Ann's browser has already sealed
+  // something else to him (her profile key, for one, lib/e2e/profile.ts).
+  log(f1.parts === 8 && f1.prefix === "pq1" && f1.seq === "1" && /^\d+$/.test(f1.n), "the stored entry for Ben's device is the layer's, epoch 1", `number ${f1.n}`);
   log(f1.kid === benDevice.kem_id && Buffer.from(f1.ct, "base64").length === 1568, "it names Ben's key and carries a 1568-byte ML-KEM ciphertext");
   log(first.body === "" && !JSON.stringify(first.envelope).includes(`first ${tag}`), "the server's copy holds no text");
   log((Buffer.from(f1.data, "base64").length - 28) % 256 === 0, "what is sealed is padded to a multiple of 256 bytes", `${Buffer.from(f1.data, "base64").length - 28}`);

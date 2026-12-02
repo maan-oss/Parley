@@ -52,8 +52,8 @@ print("ok")
 const fixture = path.join(OUT, "WhatsApp Chat - Ben Test.zip");
 execFileSync("python3", ["-c", PY, fixture], { stdio: "pipe" });
 
-// The picker of the import (its input accepts the export's .zip). Only the import has one with that accept.
-const picker = (page) => page.locator('input[type=file][accept*=".zip"]');
+// The Imported chats page has a picker for each app and one for any file; the first that takes a .zip will do.
+const picker = (page) => page.locator('input[type=file][accept*=".zip"]').first();
 
 // The number of chats in this browser's import store, read straight from IndexedDB.
 const storedChats = (page) =>
@@ -154,9 +154,11 @@ try {
   await chatList.getByText("Imported chats", { exact: true }).click();
   await A.waitForURL("**/imports", { timeout: T });
   const row = A.getByRole("link", { name: /Ben Test/ });
-  await check("the list names the chat and its size", row.waitFor({ timeout: T }).then(() => row.getByText("6 messages · WhatsApp", { exact: false }).waitFor({ timeout: T })));
+  // The row reads as a chat's does (its name, where it came from, its last message); the chat's own header says its size.
+  await check("the list names the chat and where it came from", row.waitFor({ timeout: T }).then(() => row.getByText("WhatsApp", { exact: true }).waitFor({ timeout: T })));
   await row.click();
   await A.waitForURL(/\/imports\/[^/]+$/, { timeout: T });
+  await check("the chat's header says where it came from and its size", A.getByText("WhatsApp · 6 messages", { exact: true }).waitFor({ timeout: T }));
 
   // The chat reads as it was.
   await check("the chat's messages are shown", A.getByText("Hello there", { exact: true }).waitFor({ timeout: T }));
@@ -172,7 +174,9 @@ try {
   ));
 
   // Clear the chat's media: its pictures go from every device, its messages stay, and the file message says so.
-  await A.getByRole("button", { name: "Clear media", exact: true }).click();
+  // Clear media and Remove chat are in the chat's … menu.
+  await A.getByRole("button", { name: "More", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Clear media", exact: true }).click();
   const sheet = A.getByRole("dialog");
   await sheet.getByRole("button", { name: "Clear media", exact: true }).click();
   await check("a cleared file says so", A.getByText("Media cleared", { exact: true }).first().waitFor({ timeout: T }));
@@ -185,7 +189,8 @@ try {
   await check("a cleared file is still cleared after a reload", A.getByText("Media cleared", { exact: true }).first().waitFor({ timeout: T }));
 
   // Remove it. Its file goes too, and the list is empty.
-  await A.getByRole("button", { name: "Remove chat", exact: true }).click();
+  await A.getByRole("button", { name: "More", exact: true }).click();
+  await A.getByRole("menuitem", { name: "Remove chat", exact: true }).click();
   await A.getByRole("button", { name: "Remove", exact: true }).click();
   await A.waitForURL("**/imports", { timeout: T });
   // The chat page and the list both say so for a moment while the page changes.
@@ -195,7 +200,8 @@ try {
   // Import again, from the Imported chats page this time.
   await picker(A).setInputFiles(fixture);
   await check("the page says the chat is imported", A.getByText("Chats imported", { exact: true }).waitFor({ timeout: T }));
-  await check("the list shows the chat again", A.getByRole("link", { name: /Ben Test/ }).waitFor({ timeout: T }));
+  // (For a moment, as the page's notice gives way to the list, the row can be on the page twice.)
+  await check("the list shows the chat again", A.getByRole("link", { name: /Ben Test/ }).first().waitFor({ timeout: T }));
 
   // A contacts file: its number is checked once, and it isn't on Parley, so the page says so.
   const vcard = path.join(OUT, "contacts.vcf");

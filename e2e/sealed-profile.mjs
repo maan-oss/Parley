@@ -147,7 +147,7 @@ function waitAvatar(page, selector, kind) {
     ({ sel, kind }) => {
       const el = !sel.startsWith("text:")
         ? document.querySelector(sel + " [data-avatar]")
-        : ([...document.querySelectorAll("[data-avatar]")].find((a) => a.parentElement?.textContent?.includes(sel.slice(5))) ?? null);
+        : ([...document.querySelectorAll("[data-avatar]")].find((a) => (a.closest("button, a, li") ?? a.parentElement)?.textContent?.includes(sel.slice(5))) ?? null);
       if (!el || el.getAttribute("data-avatar") !== kind) return false;
       if (kind === "initials") return true;
       const img = el.querySelector("img");

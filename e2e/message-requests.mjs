@@ -460,7 +460,13 @@ try {
     stillIn = await isMemberRow(idOf(club), RAE.handle);
   }
   log(!stillIn, "Rae is out of the group on the server");
-  log((await chatRow(Rp, club).count()) === 0, "and it is gone from her chats");
+  // The row folds away as it goes, so it is checked until it has (a moment on a busy box).
+  let rowLeft = false;
+  for (let i = 0; i < 20 && !rowLeft; i++) {
+    rowLeft = (await chatRow(Rp, club).count()) === 0;
+    if (!rowLeft) await sleep(250);
+  }
+  log(rowLeft, "and it is gone from her chats");
   await check("Wes sees that Rae left", W.getByText(`${RAE.name.split(" ")[0]} left`, { exact: true }).first().waitFor({ timeout: T }));
 
   // A group in a community says which.

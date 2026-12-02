@@ -116,7 +116,10 @@ try {
     await A.goto(`${BASE}/updates`);
     await A.getByRole("button", { name: "Add to my updates" }).click();
     await A.getByRole("textbox", { name: "Update text", exact: true }).fill(TEXT);
-    await A.getByRole("button", { name: "Add music", exact: true }).click();
+    // Music is in the Stickers tray, with the question, the poll and the voice note.
+    const stickers = A.getByRole("button", { name: "Stickers", exact: true }).first();
+    await stickers.click({ timeout: 4000 }).catch(() => stickers.dispatchEvent("click"));
+    await A.locator('[data-sticker-tray] [data-tray="music"]').click();
     const sheet = A.getByRole("dialog", { name: "Music" });
     await sheet.locator("input[type=file]").setInputFiles(SONG);
     await sheet.locator("[data-music-title]").filter({ hasText: "Harbour Lights" }).waitFor({ timeout: T });
@@ -134,7 +137,8 @@ try {
     await sheet.getByRole("button", { name: "Stop", exact: true }).waitFor({ timeout: T });
     await sheet.getByRole("button", { name: "Stop", exact: true }).click();
     await sheet.getByRole("button", { name: "Add music", exact: true }).click();
-    await A.locator("[data-music-chip]").filter({ hasText: "Harbour Lights" }).waitFor({ timeout: T });
+    // On a text update the song sits on the card as its record (a chip below when it's set not to show).
+    await A.locator("[data-music-record], [data-music-chip]").filter({ hasText: "Harbour Lights" }).first().waitFor({ timeout: T });
   })());
   await shot(A, "music-composer.png");
   await check("Ada shares it, and it goes up with its music", (async () => {
