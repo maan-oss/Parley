@@ -233,7 +233,7 @@ try {
     await waitForDevices(ANN, 2, B);
   })());
   await check("the first device is asked to share earlier messages, and declines", (async () => {
-    await A.getByText("Share earlier messages with this device?", { exact: true }).waitFor({ timeout: T });
+    await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ timeout: T });
     await A.getByRole("button", { name: "Not now", exact: true }).click();
   })());
 

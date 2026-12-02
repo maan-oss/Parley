@@ -104,9 +104,9 @@ try {
   })());
   await waitRegistered(B, "Ann's second device");
   // The first device is asked to share earlier messages with the new one. Ann declines: there are none yet.
-  await check("the first device is asked to share earlier messages", A.getByText("Share earlier messages with this device?", { exact: true }).waitFor({ timeout: T }));
+  await check("the first device is asked to share earlier messages", A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ timeout: T }));
   await A.getByRole("button", { name: "Not now", exact: true }).click();
-  await A.getByText("Share earlier messages with this device?", { exact: true }).waitFor({ state: "detached", timeout: T }).then(
+  await A.getByRole("heading", { name: "Share earlier messages with this device?", exact: true }).waitFor({ state: "detached", timeout: T }).then(
     () => log(true, "declining closes the question"),
     () => log(false, "declining closes the question", "still open"),
   );
