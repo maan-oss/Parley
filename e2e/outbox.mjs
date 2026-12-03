@@ -1,5 +1,6 @@
 // A text sent while offline is kept across a reload: after the reload it goes out by itself, once. The other person reads it,
-// and it appears once in the chat after another reload. Needs PARLEY_URL only.
+// and it appears once in the chat after another reload. A change to Ann's own things (a message starred) whose answer from
+// the server never came before a reload is sent again after it, and holds. Needs PARLEY_URL only.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
 import os from "node:os";
@@ -81,6 +82,38 @@ try {
   await thread(A).getByText(`${WORD} one`, { exact: false }).first().waitFor({ timeout: T });
   const count = await thread(A).getByText(`${WORD} one`, { exact: false }).count();
   log(count === 1 && (await A.getByRole("button", { name: "Retry", exact: true }).count()) === 0, "after another reload it appears once, with no Retry", `${count} copies`);
+  // A message starred, its request on its way but no answer yet, then a reload: the star is sent again after the reload
+  // (lib/outbox.ts, sentAgainAfterReload) and is still there after another.
+  const held = [];
+  const hold = (route) => {
+    const r = route.request();
+    if (r.method() === "POST" && r.headers()["next-action"] && (r.postData() ?? "").includes('"star"')) {
+      held.push(route);
+      return;
+    }
+    return route.fallback();
+  };
+  await A.route("**/*", hold);
+  await thread(A).getByText(`${WORD} one`, { exact: false }).first().click({ button: "right" });
+  await A.getByRole("menuitem", { name: "Star", exact: true }).or(A.getByRole("button", { name: "Star", exact: true })).first().click();
+  for (let i = 0; i < 40 && !held.length; i++) await A.waitForTimeout(250);
+  log(held.length > 0, "the star's request is on its way, with no answer yet");
+  await A.unroute("**/*", hold);
+  await A.reload();
+  await thread(A).getByText(`${WORD} one`, { exact: false }).first().waitFor({ timeout: T });
+  await A.waitForTimeout(3000);
+  await A.reload();
+  await A.goto(`${BASE}/chats`);
+  await A.getByRole("button", { name: "More", exact: true }).first().click();
+  await A.getByText("Starred messages", { exact: true }).click();
+  await A.getByRole("heading", { name: "Starred messages" }).waitFor({ timeout: T });
+  let starred = 0;
+  for (let i = 0; i < 20 && !starred; i++) {
+    starred = await A.locator("a[href*='#m-']").count();
+    if (!starred) await A.waitForTimeout(250);
+  }
+  log(starred === 1, "the star made just before the reload is kept, and the server has it", `${starred} starred`);
+
   log(errors.length === 0, "no page errors", errors.slice(0, 2).join(" | ").slice(0, 300));
 } catch (err) {
   log(false, "stopped", String(err.message).split("\n")[0].slice(0, 300));

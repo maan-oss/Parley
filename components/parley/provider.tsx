@@ -54,7 +54,7 @@ import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
-import { forgetPending, forgetPendingSetting, forgetPendingUpload, keepPending, keepPendingSetting, keepPendingUpload, keepsAcrossReload, markPendingFailed, markPendingUploadPaused, pendingSends, pendingSettings, pendingUploads } from "@/lib/outbox";
+import { forgetPending, forgetPendingOp, forgetPendingSetting, forgetPendingUpload, keepPending, keepPendingOp, keepPendingSetting, keepPendingUpload, keepsAcrossReload, markPendingFailed, markPendingUploadPaused, pendingOps, pendingSends, pendingSettings, pendingUploads, sentAgainAfterReload } from "@/lib/outbox";
 import { askFileAccess, forgetSend, holdSendLock, keepFileCopy, keepSend, markSendPaused, noteSendPart, openKeptFile, savedHandle, savedSends, type SavedSend } from "@/lib/outgoing-files";
 import { rateMeter } from "@/lib/transfer-rate";
 import { plainPartBytes, partCount } from "@/lib/e2e/chunks";
@@ -1054,12 +1054,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       // Kept the moment it is queued, not when the queue reaches it: a send queued behind a request that is cut off
       // (going offline) would otherwise be lost on a reload (lib/outbox.ts).
       if (kept && op.type === "insert") void keepPending(op);
-      // A settings change is kept the same way until the server has it, and is sent again after a reload (lib/outbox.ts).
-      const settingKey = op.type === "settings" ? (resumeKey ?? uid()) : undefined;
-      if (op.type === "settings" && settingKey && !resumeKey) void keepPendingSetting(settingKey, op);
+      // A settings change is kept the same way until the server has it, and is sent again after a reload; so is a change to
+      // this person's own things that sending twice can't harm (a chat archived, a folder, a broadcast list: lib/outbox.ts).
+      const again = op.type !== "settings" && sentAgainAfterReload(op);
+      const settingKey = op.type === "settings" || again ? (resumeKey ?? uid()) : undefined;
+      if (settingKey && !resumeKey) void (op.type === "settings" ? keepPendingSetting(settingKey, op) : keepPendingOp(settingKey, op));
       const settled = () => {
         if (op.type === "settings") unsettled.current = unsettled.current.filter((patch) => patch !== op.patch);
-        return settingKey ? forgetPendingSetting(settingKey) : undefined;
+        if (!settingKey) return undefined;
+        return again ? forgetPendingOp(settingKey) : forgetPendingSetting(settingKey);
       };
       // A text that fails is marked, so it waits for a Retry after a reload (lib/outbox.ts).
       const failedHere = async () => {
@@ -1083,7 +1086,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           ctime("sealed", op.type === "insert" ? op.message.id : undefined, opKind);
           if ("ok" in sealed) {
             // Only a draft can fail to seal here (no connection, or no device to seal it for). It is saved with the next change.
-            if (op.type === "chat") return;
+            if (op.type === "chat") {
+              await settled();
+              return;
+            }
             // Nobody to seal it for yet (they haven't opened Parley on a device since signing up, or are signed out everywhere):
             // the message isn't refused. It waits in the chat with its clock, as one does with no connection, and is sealed
             // again now and then, so it goes as soon as they have a device. It is kept for a reload meanwhile (lib/outbox.ts).
@@ -1840,10 +1846,15 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  // Settings the server hadn't taken when the page was left (a reload straight after a change): sent again, and shown at once.
+  // Settings, and the other changes kept for a reload (lib/outbox.ts), that the server hadn't taken when the page was left (a
+  // reload straight after a change): sent again, in the order they were made, and shown at once.
   useEffect(() => {
     queueInbound(async () => {
       for (const { key, op } of await pendingSettings()) {
+        dispatch(op);
+        persistRef.current(op, key);
+      }
+      for (const { key, op } of await pendingOps()) {
         dispatch(op);
         persistRef.current(op, key);
       }

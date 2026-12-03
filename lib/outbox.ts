@@ -1,10 +1,12 @@
 // Changes that haven't reached the server yet, kept on this browser so a reload doesn't lose them. Text messages stay
 // until the server has them: one that was refused, or couldn't be sent, is marked failed and waits for a Retry after a
 // reload rather than going again by itself. Settings changes (the language, the theme and the like) stay until the
-// server has them, and are sent again after a reload. A photo, video, voice message or file sent without a network waits
-// the same way: its files sealed and kept on this device (components/parley/upload.ts), and the message, as it will go,
-// in a third list until its files are on the server and it has joined the text list. All three lists are part of this
-// browser's encryption store, so sign-out clears them too.
+// server has them, and are sent again after a reload; so do the other changes to this person's own things that say what
+// they become rather than what to do (a chat archived, a folder or a broadcast list as it now is, a call taken off the
+// log, a reminder), as sending one twice does no harm (sentAgainAfterReload). A photo, video, voice message or file sent
+// without a network waits the same way: its files sealed and kept on this device (components/parley/upload.ts), and the
+// message, as it will go, in a list of its own until its files are on the server and it has joined the text list. All the
+// lists are part of this browser's encryption store, so sign-out clears them too.
 import { getItem, setItem } from "@/lib/e2e/store";
 import type { Op } from "@/lib/ops";
 import type { Message } from "@/lib/types";
@@ -23,6 +25,7 @@ interface PendingSetting {
 const KEY = "pending";
 const SETTINGS_KEY = "pendingSettings";
 const UPLOADS_KEY = "pendingUploads";
+const OPS_KEY = "pendingOps";
 let chain: Promise<unknown> = Promise.resolve();
 
 // Writes are queued one after another, for both lists, so a change never overwrites another that is still being saved.
@@ -96,4 +99,34 @@ export function forgetPendingUpload(id: string): Promise<void> {
 export async function pendingUploads(): Promise<PendingUpload[]> {
   await chain;
   return (await getItem<PendingUpload[]>("kv", UPLOADS_KEY)) ?? [];
+}
+
+// ----- Other changes, sent again after a reload -----
+
+// Changes the server keeps on this person's own copy alone and that set a thing to how it now is, so the server taking one
+// twice comes to the same (it may have had it when the page went, without the answer coming back). Left out: anything the
+// server passes on to someone else (a pinned message, a scheduled call, a block), and a chat's draft, kept on its own.
+const AGAIN = new Set<Op["type"]>(["chat", "chatTone", "star", "folders", "labels", "favorite", "favorites", "shortcut", "broadcastList", "removeBroadcast", "muteUpdates", "removeCall", "clearCalls", "remind", "unremind", "remindCall", "unremindCall"]);
+
+export function sentAgainAfterReload(op: Op): boolean {
+  if (!AGAIN.has(op.type)) return false;
+  return op.type !== "chat" || (op.patch.draft === undefined && op.patch.draftCipher === undefined);
+}
+
+interface PendingOp {
+  key: string;
+  op: Op;
+}
+
+export function keepPendingOp(key: string, op: Op): Promise<void> {
+  return change<PendingOp>(OPS_KEY, (list) => [...list, { key, op }]);
+}
+
+export function forgetPendingOp(key: string): Promise<void> {
+  return change<PendingOp>(OPS_KEY, (list) => list.filter((p) => p.key !== key));
+}
+
+export async function pendingOps(): Promise<PendingOp[]> {
+  await chain;
+  return (await getItem<PendingOp[]>("kv", OPS_KEY)) ?? [];
 }
