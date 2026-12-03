@@ -87,7 +87,9 @@ try {
   const held = [];
   const hold = (route) => {
     const r = route.request();
-    if (r.method() === "POST" && r.headers()["next-action"] && (r.postData() ?? "").includes('"star"')) {
+    // A change goes to app/api/commit (components/parley/commit-route.ts), or as the commit action on an older server.
+    const change = r.headers()["next-action"] || new URL(r.url()).pathname === "/api/commit";
+    if (r.method() === "POST" && change && (r.postData() ?? "").includes('"star"')) {
       held.push(route);
       return;
     }

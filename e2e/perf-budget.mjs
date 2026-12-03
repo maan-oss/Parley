@@ -142,7 +142,12 @@ try {
   await powerSaveIs(A, "true");
   log((await html(A, "powerSave")) === "true", "On turns power saving on");
   log((await html(A, "reduceMotion")) === "true", "power saving turns motion down");
-  const blurOn = await glassBlur(A);
+  // Read until it settles: the bars ease their blur in and out, so straight after the switch it can still be on its way.
+  let blurOn = await glassBlur(A);
+  for (let i = 0; i < 20 && blurOn !== "none"; i++) {
+    await A.waitForTimeout(150);
+    blurOn = await glassBlur(A);
+  }
   log(blurOn === "none", "power saving draws the glass without a blur", String(blurOn));
   await shot(A, "2-storage-on.png");
 
@@ -200,7 +205,11 @@ try {
   await powerSaveIs(A, "false");
   log((await html(A, "powerSave")) === "false", "Off turns it off again");
   log((await html(A, "reduceMotion")) === "false", "motion comes back with it off");
-  const blurOff = await glassBlur(A);
+  let blurOff = await glassBlur(A);
+  for (let i = 0; i < 20 && (!blurOff || blurOff === "none"); i++) {
+    await A.waitForTimeout(150);
+    blurOff = await glassBlur(A);
+  }
   log(!!blurOff && blurOff !== "none", "the blur comes back", String(blurOff));
   await A.goto(selfChat);
   const gifOff = A.locator("[data-photo] img").last();
