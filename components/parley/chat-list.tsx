@@ -499,7 +499,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // The filter row and the shortcut row scroll sideways: a mouse wheel and a mouse drag both move them.
   const filterRowRef = useChipRow();
   const still = useReduceMotion();
-  const { row: filterRowElRef, pill: filterPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(liveFilter, still);
+  // Keyed by the view as well: the row is drawn afresh on coming back from Requests, Archived or Locked chats, and its new
+  // highlight has to be placed under the chosen filter again (it would stay hidden, leaving "All" pale on the background).
+  const { row: filterRowElRef, pill: filterPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(`${view}:${liveFilter}`, still);
   const filterRow = useCallback(
     (el: HTMLDivElement | null) => {
       filterRowRef(el);
