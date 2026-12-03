@@ -55,10 +55,16 @@ export function cameraVideo(one = false): MediaTrackConstraints {
 // The size and rate a call's camera is asked for (see cameraVideo).
 // A phone held upright asks for an upright picture: asked for a wide one, a phone's camera starts wide and turns upright a
 // moment later, and the face in the picture jumps in size as it does.
+// On a phone the browser is also told not to cut the camera's picture down to the asked shape (resizeMode "none"): Chrome
+// otherwise crops a camera that only gives wide pictures to an upright band, which is the picture zoomed three times. The
+// nearest size the camera really gives is taken whole, and a picture that comes the other way round is shown whole on
+// the other phone (call-screen.tsx, turnedOtherWay).
 function cameraSize(one = false): MediaTrackConstraints {
-  if (!(one || frameCryptoSupported())) return {};
-  const upright = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches && window.innerHeight > window.innerWidth;
-  return upright ? { width: { ideal: 720 }, height: { ideal: 1280 }, frameRate: { ideal: 30 } } : { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 } };
+  const phone = typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches;
+  const whole = phone ? ({ resizeMode: "none" } as MediaTrackConstraints) : {};
+  if (!(one || frameCryptoSupported())) return whole;
+  const upright = phone && window.innerHeight > window.innerWidth;
+  return { ...(upright ? { width: { ideal: 720 }, height: { ideal: 1280 } } : { width: { ideal: 1280 }, height: { ideal: 720 } }), frameRate: { ideal: 30 }, ...whole };
 }
 
 // A call's microphone: marked as speech, so the browser tunes its processing and encoding for a voice, and with noise

@@ -31,7 +31,7 @@ import { useScreenShareGuard } from "./screen-share-guard";
 import { useCallPip, useOnePip } from "./call-pip";
 import { callBackdrop, callGlow } from "./call-light";
 import { DARK_TOP, TopLight, useTopTone, type TopTone } from "./call-tone";
-import { noteAspect } from "./stream-aspect";
+import { aspectOf, noteAspect, onAspect as onStreamAspect } from "./stream-aspect";
 
 type Problem = Pick<Failure, "error" | "code" | "vars">;
 
@@ -171,6 +171,36 @@ function useStageWide(): boolean {
     },
     () => window.innerWidth > window.innerHeight * 1.15,
     () => false,
+  );
+}
+
+// The screen held upright (a phone, a tablet stood up).
+function useStageUpright(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("resize", cb);
+      return () => window.removeEventListener("resize", cb);
+    },
+    () => window.innerHeight > window.innerWidth * 1.15,
+    () => false,
+  );
+}
+
+// Whether a picture of this shape (width over height) is the other way round from the screen: an upright phone's picture on
+// a wide window, or a wide one (a computer's camera, a phone turned on its side) on an upright phone. Filled, it would be a
+// band across the middle magnified two to four times, so it is shown whole instead, over a soft copy of itself, as WhatsApp
+// and FaceTime show a picture turned the other way.
+function turnedOtherWay(aspect: number | undefined, wide: boolean, upright: boolean): boolean {
+  if (!aspect) return false;
+  return (wide && aspect < 0.85) || (upright && aspect > 1.15);
+}
+
+// The shape of a call picture as its video element last saw it (stream-aspect.ts).
+function useStreamAspect(stream: MediaStream | null | undefined): number | undefined {
+  return useSyncExternalStore(
+    onStreamAspect,
+    () => aspectOf(stream),
+    () => undefined,
   );
 }
 
@@ -1055,7 +1085,9 @@ const MARGIN = 16;
 // on the way, over theirs, which is already showing underneath. Size and place are moved, not scaled, so the picture is
 // never stretched.
 const SHRINK = springCss(0.46, 0.08);
-function SelfView({ stage, full, stream, mirror, contain, label, top, bottom, onTap }: { stage: React.RefObject<HTMLDivElement | null>; full: boolean; stream: MediaStream | null; mirror: boolean; contain: boolean; label: string; top: number; bottom: string; onTap?: () => void }) {
+// `wide`: the picture in the corner is a wide one on an upright phone, so the corner turns wide with it rather than cropping
+// it to an upright strip (its middle magnified).
+function SelfView({ stage, full, stream, mirror, contain, wide = false, label, top, bottom, onTap }: { stage: React.RefObject<HTMLDivElement | null>; full: boolean; stream: MediaStream | null; mirror: boolean; contain: boolean; wide?: boolean; label: string; top: number; bottom: string; onTap?: () => void }) {
   const el = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -1121,7 +1153,7 @@ function SelfView({ stage, full, stream, mirror, contain, label, top, bottom, on
         "absolute overflow-hidden",
         full
           ? "pointer-events-none inset-0"
-          : "end-3 z-10 h-[164px] w-[108px] cursor-grab touch-none rounded-[14px] bg-black shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/15 active:cursor-grabbing md:end-6 md:h-[160px] md:w-[240px]",
+          : cn("end-3 z-10 cursor-grab touch-none rounded-[14px] bg-black shadow-[0_18px_40px_-12px_rgb(0_0_0/0.7)] ring-1 ring-white/15 active:cursor-grabbing md:end-6 md:h-[160px] md:w-[240px]", wide ? "h-[108px] w-[164px]" : "h-[164px] w-[108px]"),
       )}
       aria-label={full ? undefined : label}
       aria-hidden={full || undefined}
@@ -1240,12 +1272,15 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const [poster, setPoster] = useState(() => (remoteVideoOn ? frameOf(call.remoteStream, 960) : null));
   if (poster && (drawnFrame || !remoteVideoOn)) setPoster(null);
   const pictured = drawnFrame || (!!poster && remoteVideoOn);
-  // The other person's picture fills the screen, except an upright phone's picture on a computer's wide window: filled, that
-  // would be a band across their face, magnified, so it is shown whole, as a computer's video apps show one. (A wide
-  // picture on a phone fills it, as WhatsApp's does: its middle, where the face is, is what's kept.)
+  // The other person's picture fills the screen, except one turned the other way round from it (turnedOtherWay): an upright
+  // phone's picture on a computer's wide window, or a computer's wide picture (or a phone held on its side) on an upright
+  // phone, is shown whole.
   const [remoteAspect, setRemoteAspect] = useState(0);
   const stageWide = useStageWide();
-  const remoteFit: "cover" | "contain" = stageWide && remoteAspect > 0 && remoteAspect < 0.85 ? "contain" : "cover";
+  const stageUpright = useStageUpright();
+  const remoteFit: "cover" | "contain" = turnedOtherWay(remoteAspect, stageWide, stageUpright) ? "contain" : "cover";
+  // This person's own picture filling the screen is shown whole too when the camera gives it the other way round.
+  const ownAspect = useStreamAspect(call.sharing ? call.screenStream : call.localStream);
   const selfVideoOn = onThisCall && (call.cameraOn || call.sharing) && !!call.localStream;
   const hasCamera = onThisCall && !!call.localStream?.getVideoTracks().length;
   const cameras = useCameraCount(onThisCall && call.cameraOn);
@@ -1520,7 +1555,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
             full={selfFull}
             stream={swap ? call.remoteStream : ownPicture}
             mirror={swap ? false : ownMirror}
-            contain={swap ? call.remoteScreen : call.sharing}
+            contain={swap ? call.remoteScreen : call.sharing || (selfFull && turnedOtherWay(ownAspect, stageWide, stageUpright))}
+            wide={!selfFull && stageUpright && ((swap ? remoteAspect : ownAspect) ?? 0) > 1.15}
             label={swap ? t("calls.control.theirVideo", { name: firstName }) : t("calls.control.yourVideo")}
             top={76}
             bottom={selfBottom}
