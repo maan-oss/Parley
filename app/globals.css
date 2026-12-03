@@ -3527,3 +3527,23 @@ label.glass:has(> input, > textarea) {
 :is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled):active {
   background-color: color-mix(in srgb, var(--foreground) 9%, var(--field));
 }
+
+/* Searching in a drawer on a phone (SheetPanel): the title is out of the way, and the field stands in its row, beside the
+   close. */
+[data-sheet-searching] [data-sheet-body] > [data-sheet-lede] {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-sheet-body] [data-search-field] {
+  transition: margin-inline-end 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-sheet-searching] [data-sheet-body] [data-search-field] {
+  margin-top: 8px;
+  margin-inline-end: 44px;
+}
+[data-sheet-searching] [data-sheet-body] {
+  position: relative;
+}

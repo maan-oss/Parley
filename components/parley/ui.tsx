@@ -1711,6 +1711,22 @@ function SheetView({
 // is up, and comes back as it closes, so two drawers are never seen stacked.
 const sheetStack: string[] = [];
 const sheetListeners = new Set<() => void>();
+// Each sheet's panel while it is on the page, and the sheet that last left the stack: on a phone a drawer opened from
+// another takes over its place in one movement (the drawer's top glides to the new height as what is in it changes), and
+// gives it back the same way, so each needs to know where the other stands.
+const sheetPanels = new Map<string, HTMLElement>();
+let sheetLeft: string | null = null;
+const SHEET_ROUND = "round 28px 28px 0 0";
+const SHEET_MORPH = { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" } as const;
+const sheetClip = (top: number) => `inset(${Math.max(0, Math.round(top))}px 0 0 0 ${SHEET_ROUND})`;
+// What is in a panel (not the panel's own ground) fading out or in.
+function fadeSheetKids(el: HTMLElement, show: boolean): Animation[] {
+  return Array.from(el.children).map((kid) =>
+    show
+      ? kid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 190, delay: 40, easing: "ease-out", fill: "backwards" })
+      : kid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease-out", fill: "both" }),
+  );
+}
 function stackChanged() {
   for (const l of sheetListeners) l();
 }
@@ -2076,9 +2092,18 @@ function SheetPanel({
     return () => {
       const i = sheetStack.indexOf(titleId);
       if (i >= 0) sheetStack.splice(i, 1);
+      sheetLeft = titleId;
       stackChanged();
     };
   }, [present, titleId]);
+  useLayoutEffect(() => {
+    const el = panel.current;
+    if (!el) return;
+    sheetPanels.set(titleId, el);
+    return () => {
+      sheetPanels.delete(titleId);
+    };
+  }, [titleId]);
   const covered = useSyncExternalStore(
     onSheetStack,
     () => sheetStack.includes(titleId) && sheetStack[sheetStack.length - 1] !== titleId,
@@ -2094,21 +2119,41 @@ function SheetPanel({
       bg.style.pointerEvents = "none";
       const quiet = motionReduced();
       const iosOut = "cubic-bezier(0.32, 0.72, 0, 1)";
-      away.current = [
-        quiet || desktop
-          ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 160, easing: iosOut, fill: "both" })
-          : el.animate([{ transform: `translateY(${y.get()}px)` }, { transform: "translateY(100%)" }], { duration: 300, easing: iosOut, fill: "both" }),
-        bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "both" }),
-      ];
+      const shadeOut = bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "both" });
+      if (quiet || desktop) {
+        away.current = [el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.97)" }], { duration: 160, easing: iosOut, fill: "both" }), shadeOut];
+        return;
+      }
+      // A phone: the new drawer stands where this one does (SheetPanel's opening, below), so this one doesn't slide off to
+      // let it slide on. What is in it fades first, then the drawer itself: under the new one that is out of sight, and
+      // any of it that stands above a shorter new one simply fades away.
+      away.current = [el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "ease-out", fill: "both" }), ...fadeSheetKids(el, false), shadeOut];
     } else if (away.current.length) {
       el.style.pointerEvents = "";
       bg.style.pointerEvents = "";
       const runs = away.current;
       away.current = [];
-      for (const a of runs) {
-        a.onfinish = () => a.cancel();
-        a.reverse();
+      if (desktop || motionReduced()) {
+        for (const a of runs) {
+          a.onfinish = () => a.cancel();
+          a.reverse();
+        }
+        return;
       }
+      // Back from under a drawer that is closing: here again behind it, where it stood, as what is in it comes back. (The old way ran its going-away backwards, so it crept out from the foot of the screen
+      // and arrived at full speed.) If the other drawer was pulled away by a finger, this one rises as a sheet opens.
+      for (const a of runs) a.cancel();
+      const gone = sheetLeft ? sheetPanels.get(sheetLeft) : undefined;
+      const pulled = gone ? new DOMMatrixReadOnly(getComputedStyle(gone).transform === "none" ? undefined : getComputedStyle(gone).transform).m42 > 8 : true;
+      bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: "ease-out" });
+      if (!gone || pulled) {
+        const rise = springCss(0.36, 0);
+        el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
+        return;
+      }
+      // Whole again behind the drawer that is leaving before that one starts to fade (its exit, below).
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 110, easing: "ease-out" });
+      fadeSheetKids(el, true);
     }
   }, [covered, present, desktop, y]);
   useLayoutEffect(() => {
@@ -2129,6 +2174,15 @@ function SheetPanel({
       el.animate([{ transform: "translateY(12px) scale(0.96)" }, { transform: "none" }], { duration: settle.duration, easing: settle.easing });
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
     } else {
+      // Opened from another drawer, it takes that one's place where it stands: its ground is there at once, its top grows
+      // from the other's top if it is the taller, and what is in it fades in.
+      const under = sheetStack[sheetStack.length - 1] === titleId && sheetStack.length > 1 ? sheetPanels.get(sheetStack[sheetStack.length - 2]) : undefined;
+      if (under) {
+        const lift = under.getBoundingClientRect().top - el.getBoundingClientRect().top;
+        if (lift > 1) el.animate([{ clipPath: sheetClip(lift) }, { clipPath: sheetClip(0) }], SHEET_MORPH);
+        fadeSheetKids(el, true);
+        return;
+      }
       const rise = springCss(0.36, 0);
       el.animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: rise.duration, easing: rise.easing });
     }
@@ -2149,11 +2203,22 @@ function SheetPanel({
     const now = getComputedStyle(el);
     const atY = new DOMMatrixReadOnly(now.transform === "none" ? undefined : now.transform).m42;
     bg.animate([{ opacity: getComputedStyle(bg).opacity }, { opacity: 0 }], { duration: quiet ? 120 : 220, easing: "ease-out", fill: "forwards" });
-    const run = quiet
-      ? el.animate([{ opacity: now.opacity }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
-      : desktop
-        ? el.animate([{ transform: now.transform, opacity: now.opacity }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
-        : el.animate([{ transform: `translateY(${atY}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
+    // A phone's drawer that was opened from another gives the place back where it stands (unless a finger has pulled it
+      // away): what is in it fades, its top comes down to the other's if it was the taller, and it fades off the other,
+      // which is already there behind it.
+    const under = !quiet && !desktop && atY < 8 && sheetStack.length > 0 ? sheetPanels.get(sheetStack[sheetStack.length - 1]) : undefined;
+    let run: Animation;
+    if (under && under !== el) {
+      const lift = under.getBoundingClientRect().top - el.getBoundingClientRect().top;
+      fadeSheetKids(el, false);
+      if (lift > 1) el.animate([{ clipPath: sheetClip(0) }, { clipPath: sheetClip(lift) }], { ...SHEET_MORPH, fill: "forwards" });
+      run = el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0, offset: 0.85 }, { opacity: 0 }], { duration: SHEET_MORPH.duration, fill: "forwards" });
+    } else
+      run = quiet
+        ? el.animate([{ opacity: now.opacity }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" })
+        : desktop
+          ? el.animate([{ transform: now.transform, opacity: now.opacity }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
+          : el.animate([{ transform: `translateY(${atY}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
     void run.finished.catch(() => {}).then(() => safeToRemove?.());
   }, [present, safeToRemove, desktop, y]);
 
@@ -2180,13 +2245,13 @@ function SheetPanel({
   // Words under the title scroll with the content: over it, with nothing behind them, they couldn't be read.
   const lede = over ? (
     <>
-      <h2 id={titleId} className="ps-5 pe-16 pt-3.5 pb-3 text-[26px] leading-8 font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">
+      <h2 id={titleId} data-sheet-lede className="ps-5 pe-16 pt-3.5 pb-3 text-[26px] leading-8 font-bold tracking-[-0.02em] [overflow-wrap:anywhere]">
         <span ref={bigName} data-morph="big" className="inline-block max-w-full">
           {title}
         </span>
       </h2>
       {description && (
-        <p id={`${titleId}-d`} className="max-w-[40ch] ps-5 pe-8 pb-3 text-[14px] leading-snug text-muted-foreground">
+        <p id={`${titleId}-d`} data-sheet-lede className="max-w-[40ch] ps-5 pe-8 pb-3 text-[14px] leading-snug text-muted-foreground">
           {description}
         </p>
       )}
@@ -2207,6 +2272,45 @@ function SheetPanel({
     el.addEventListener("scroll", look, { passive: true });
     return () => el.removeEventListener("scroll", look);
   }, [over]);
+
+  // Searching in a drawer on a phone: tapping the field under the title sends the title away and brings the field up
+  // beside the close, with the list under it, in one glide (laid out once, then moved on the compositor); leaving the
+  // field empty puts the title back. Only for a field that is the first thing under the title.
+  useEffect(() => {
+    const el = panel.current;
+    if (!el || desktop || !over) return;
+    const glide = { duration: 380, easing: "cubic-bezier(0.32, 0.72, 0, 1)" };
+    const lift = (on: boolean) => {
+      if (el.hasAttribute("data-sheet-searching") === on) return;
+      const content = el.querySelector<HTMLElement>("[data-sheet-body]");
+      const field = content?.querySelector<HTMLElement>("[data-search-field]");
+      const ledes = content ? Array.from(content.querySelectorAll<HTMLElement>(":scope > [data-sheet-lede]")) : [];
+      if (!content || !field || !ledes.length) return;
+      const was = field.getBoundingClientRect();
+      if (on && was.top - ledes[ledes.length - 1].getBoundingClientRect().bottom > 28) return;
+      el.toggleAttribute("data-sheet-searching", on);
+      const dy = was.top - field.getBoundingClientRect().top;
+      if (Math.abs(dy) < 1 || motionReduced()) return;
+      content.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], glide);
+      // The title goes up with what rises, fading; coming back, it fades in where it stands.
+      for (const l of ledes)
+        if (on) l.animate([{ opacity: 1, transform: `translateY(${-dy}px)` }, { opacity: 0, transform: `translateY(${-dy}px)` }], { duration: 150, easing: "ease-out" });
+        else l.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, delay: 90, easing: "ease-out", fill: "backwards" });
+    };
+    const inField = (e: Event) => (e.target as HTMLElement | null)?.closest?.("[data-sheet-body] [data-search-field]");
+    const onIn = (e: FocusEvent) => {
+      if (inField(e)) lift(true);
+    };
+    const onOut = (e: FocusEvent) => {
+      if (inField(e) && !(e.target as HTMLInputElement).value) lift(false);
+    };
+    el.addEventListener("focusin", onIn);
+    el.addEventListener("focusout", onOut);
+    return () => {
+      el.removeEventListener("focusin", onIn);
+      el.removeEventListener("focusout", onOut);
+    };
+  }, [desktop, over]);
 
   return (
     <div data-sheet-layer className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
@@ -2232,7 +2336,11 @@ function SheetPanel({
         aria-describedby={title && description && !bare ? `${titleId}-d` : undefined}
         tabIndex={-1}
         className={cn(
-          "glass-strong relative flex max-h-[calc(100dvh-max(10px,env(safe-area-inset-top)))] w-full flex-col overflow-hidden rounded-t-[28px] border-transparent! outline-none! md:max-h-[min(86vh,calc(100dvh-48px))] md:max-w-[520px] md:rounded-[28px] md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
+          // A titled drawer stops well short of the top of a phone, the page it came from still showing above it; one that
+          // draws its own header (New chat) may take the whole height.
+          "glass-strong relative flex w-full flex-col",
+          over ? "max-h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))]" : "max-h-[calc(100dvh-max(10px,env(safe-area-inset-top)))]",
+          " overflow-hidden rounded-t-[28px] border-transparent! outline-none! md:max-h-[min(86vh,calc(100dvh-48px))] md:max-w-[520px] md:rounded-[28px] md:shadow-[inset_0_1px_0_var(--glass-edge),0_40px_80px_-32px_rgb(0_0_0/0.45)]",
           className,
         )}
         style={{ ...(desktop && placed ? { y, marginTop: top } : { y }), ["--sheet-head" as string]: over ? `${SHEET_HEAD}px` : "0px" }}

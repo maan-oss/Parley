@@ -3,13 +3,13 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { Archive, Check, ChevronRight, Trash2, X } from "lucide-react";
+import { Archive, Check, ChevronRight, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
 import { archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { AutoHeight, Avatar, Button, RadioMark, Row, SectionLabel, spring, Loading, Switch } from "./ui";
+import { Avatar, Button, RadioMark, Row, SectionLabel, spring, Loading, Switch } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { CloseMark } from "./status-bits";
 import { useI18n } from "./i18n";
@@ -42,6 +42,13 @@ export function closeFriendsLabel(s: Settings, users: Record<Id, User>, t: Trans
   return s.statusClose.length ? who(s.statusClose, users, t, locale) : t("status.close.empty");
 }
 
+// The contacts that can be picked, as last fetched in this visit: taken as the privacy choices come up, so a picker opened
+// from them has its list from its first frame.
+let contactsSeen: { me: Id; list: User[] } | null = null;
+function fetchContacts(me: Id): Promise<User[]> {
+  return statusContacts().then((list) => (contactsSeen = { me, list }).list);
+}
+
 // `inSheet`: shown in a sheet (Settings → Privacy → Status, or over the status composer), which has its own title, so the heading is left out
 // and the people picker opens above the sheet (`layer`). `archive`: also the switch for the archive on this device (Settings only).
 export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inSheet?: boolean; layer?: string; archive?: boolean } = {}) {
@@ -51,6 +58,9 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
   const [picking, setPicking] = useState<null | "except" | "only">(null);
   const [closeOpen, setCloseOpen] = useState(false);
   const idBase = useId();
+  useEffect(() => {
+    void fetchContacts(state.me.id).catch(() => {});
+  }, [state.me.id]);
   const named = (ids: Id[]) => who(ids, state.users, t, locale);
   const card = inSheet ? "rounded-[20px] border border-foreground/[0.07] bg-foreground/[0.035]" : "glass rounded-[22px]";
   const note = cn("pt-2.5 text-[13px] leading-relaxed text-muted-foreground", inSheet ? "px-1 pt-3" : "px-4");
@@ -274,7 +284,10 @@ function StatusPeopleSheet({
   onDone: (mode: PeopleMode, ids: Id[]) => void;
 }) {
   const { t } = useI18n();
-  const [people, setPeople] = useState<User[] | null>(null);
+  // The list as last fetched, shown at once (the drawer opens at its full size, not small and then growing as the list
+  // arrives) and refreshed behind.
+  const me = useApp().state.me.id;
+  const [people, setPeople] = useState<User[] | null>(() => (contactsSeen?.me === me ? contactsSeen.list : null));
   const [picked, setPicked] = useState<Set<Id>>(() => new Set(initial));
   const [q, setQ] = useState("");
   // Each opening starts from the saved list.
@@ -284,29 +297,25 @@ function StatusPeopleSheet({
     if (mode) {
       setPicked(new Set(initial));
       setQ("");
+      if (!people && contactsSeen?.me === me) setPeople(contactsSeen.list);
     }
   }
 
   useEffect(() => {
     if (!mode) return;
     let alive = true;
-    void statusContacts().then((list) => {
+    void fetchContacts(me).then((list) => {
       if (alive) setPeople(list);
     });
     return () => {
       alive = false;
     };
-  }, [mode]);
+  }, [mode, me]);
 
   const shown = mode ?? openFor;
   const needle = q.trim().toLowerCase();
   const list = (people ?? []).filter((u) => !needle || u.name.toLowerCase().includes(needle) || u.handle.includes(needle));
   const count = picked.size;
-  const { state } = useApp();
-  // Picked people as they were picked (a Set keeps that order), found among the contacts or, while they load, among the people known.
-  const pickedList = Array.from(picked)
-    .map((id) => people?.find((u) => u.id === id) ?? state.users[id])
-    .filter((u): u is User => !!u);
   const toggle = (id: Id) =>
     setPicked((prev) => {
       const next = new Set(prev);
@@ -350,33 +359,9 @@ function StatusPeopleSheet({
         </div>
       }
     >
-      {/* The people picked so far, in the order they were picked: each comes in as it is picked and goes as it is taken off. */}
-      <AutoHeight>
-        {pickedList.length > 0 && (
-          <ul role="list" aria-label={summary} className="-mx-1 flex gap-1 overflow-x-auto overscroll-x-contain px-1 pt-1 pb-3 [scrollbar-width:none]" data-picked-strip>
-            <AnimatePresence initial={false} mode="popLayout">
-              {pickedList.map((u) => (
-                <motion.li key={u.id} layout initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }} transition={spring} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => toggle(u.id)}
-                    aria-label={t("status.privacy.unpick", { name: u.name })}
-                    className="group flex w-[64px] flex-col items-center gap-1 rounded-2xl py-1 transition-transform active:scale-[0.96]"
-                  >
-                    <span className="relative">
-                      <Avatar name={u.name} hue={u.hue} photo={u.photo} size={46} />
-                      <span aria-hidden className="absolute -end-0.5 -bottom-0.5 grid size-[18px] place-items-center rounded-full bg-foreground/60 text-background ring-2 ring-(--sheet-bg,var(--background)) transition-colors group-hover:bg-foreground/80">
-                        <X size={11} strokeWidth={2.8} />
-                      </span>
-                    </span>
-                    <span dir="auto" className="w-full truncate text-center text-[11.5px] text-muted-foreground">{u.name.split(" ")[0]}</span>
-                  </button>
-                </motion.li>
-              ))}
-            </AnimatePresence>
-          </ul>
-        )}
-      </AutoHeight>
+      {/* The list alone, as it stands: each row carries its own mark and the line at the foot keeps the count. (A strip of
+          the people picked used to open above the field at the first pick: the drawer grew and everything in it moved
+          under the finger.) */}
       <SearchField value={q} onChange={setQ} placeholder={t("status.privacy.search")} />
       {people === null && <Loading label={t("status.privacy.loading")} className="pt-6 pb-2" />}
       {people && people.length === 0 && (

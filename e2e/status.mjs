@@ -99,8 +99,6 @@ async function setAudience(page, option, person) {
   await sheet.waitFor({ timeout: T });
   await sheet.locator("button[aria-pressed]").filter({ hasText: person.name }).click();
   await sheet.locator("button[aria-pressed=true]").filter({ hasText: person.name }).waitFor({ timeout: T });
-  // And it joins the row of people picked at the top of the sheet.
-  await sheet.locator("[data-picked-strip]").getByRole("button", { name: `Take ${person.name} off`, exact: true }).waitFor({ timeout: T });
   return sheet;
 }
 
