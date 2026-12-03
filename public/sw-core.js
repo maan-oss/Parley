@@ -237,6 +237,18 @@ async function keptShell(path, suffix) {
 // app then asks the server only for what changed. Without one, or for any other page, the network as usual, falling back to a
 // kept screen when there is no network. The active account is read afresh for every page opened: a switch writes it just
 // before the page loads.
+// A screen opened from here needs no network, so nothing reaches the server until the page's code has started and asks what
+// changed (a quarter to half a second on a phone). By then the connection to the server has to be opened first: on a mobile
+// network and far from the server, two or three round trips before the first answer. It is opened here instead, as the kept
+// screen is handed over, so it is ready (the page and this worker share it) by the time the page asks. At most once in a while.
+let warmedAt = 0;
+function warmConnection() {
+  const now = Date.now();
+  if (now - warmedAt < 20_000) return;
+  warmedAt = now;
+  void fetch("/api/health", { cache: "no-store", priority: "high" }).catch(() => undefined);
+}
+
 async function navigate(request, url) {
   const path = url.pathname;
   const { suffix } = await readSpace();
@@ -246,7 +258,10 @@ async function navigate(request, url) {
   const shell = shellFor(path);
   if (copy && shell) {
     const hit = await keptShell(shell, suffix);
-    if (hit) return hit;
+    if (hit) {
+      warmConnection();
+      return hit;
+    }
   }
   try {
     return await fetch(request);

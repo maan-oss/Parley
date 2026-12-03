@@ -2723,10 +2723,15 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
   const [picked, setPicked] = useState<User[]>([]);
   const { results, searching } = useDirectory(q);
   const needle = q.trim().toLowerCase();
-  const collator = new Intl.Collator(locale, { sensitivity: "base" });
-  const people = Object.values(state.users)
-    .filter((u) => !u.isMe && !state.blocked.includes(u.id))
-    .sort((a, b) => collator.compare(a.name, b.name));
+  // Sorted only while the sheet is open: closed, it is drawn with the composer on every message, and its sliding away keeps the
+  // list it last showed.
+  const people = useMemo(() => {
+    if (!open) return [];
+    const collator = new Intl.Collator(locale, { sensitivity: "base" });
+    return Object.values(state.users)
+      .filter((u) => !u.isMe && !state.blocked.includes(u.id))
+      .sort((a, b) => collator.compare(a.name, b.name));
+  }, [open, state.users, state.blocked, locale]);
   const contacts = needle ? people.filter((u) => u.name.toLowerCase().includes(needle) || u.handle.toLowerCase().includes(needle) || (!!u.phone && u.phone.replace(/\D/g, "").includes(needle.replace(/\D/g, "") || "\u0000"))) : people;
   const others = results.filter((u) => !u.isMe && !state.users[u.id]);
   const nothing = contacts.length === 0 && others.length === 0;

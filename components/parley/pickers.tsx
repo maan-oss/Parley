@@ -31,9 +31,14 @@ import { uploadBlob } from "./upload";
 import { PhotoCropper, readPicked, type Picked } from "./profile-photo";
 
 // How long disappearing messages last, in the language's own words: "24 hours", "7 days" (or "24h", "7d").
+// The formatters are kept: one is costly to make, and the chat's header says this with every redraw.
+const lengthFormats = new Map<string, Intl.NumberFormat>();
 export function disappearingLength(value: Exclude<Chat["disappearing"], "off">, locale: string, display: "long" | "narrow" = "long"): string {
   const [n, unit] = value === "24h" ? [24, "hour"] : value === "7d" ? [7, "day"] : [90, "day"];
-  return new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: display }).format(n);
+  const key = `${locale}|${unit}|${display}`;
+  let format = lengthFormats.get(key);
+  if (!format) lengthFormats.set(key, (format = new Intl.NumberFormat(locale, { style: "unit", unit, unitDisplay: display })));
+  return format.format(n);
 }
 
 // The themes' names. The artwork and the live pictures are offered; doodles and the colours offered before are still named

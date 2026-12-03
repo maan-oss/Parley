@@ -54,6 +54,7 @@ import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
 import { answerAskedAgain, takeAnswer } from "@/lib/e2e/resend";
+import { fastCommit } from "./commit-route";
 import { forgetPending, forgetPendingOp, forgetPendingSetting, forgetPendingUpload, keepPending, keepPendingOp, keepPendingSetting, keepPendingUpload, keepsAcrossReload, markPendingFailed, markPendingUploadPaused, pendingOps, pendingSends, pendingSettings, pendingUploads, sentAgainAfterReload } from "@/lib/outbox";
 import { askFileAccess, forgetSend, holdSendLock, keepFileCopy, keepSend, markSendPaused, noteSendPart, openKeptFile, savedHandle, savedSends, type SavedSend } from "@/lib/outgoing-files";
 import { rateMeter } from "@/lib/transfer-rate";
@@ -1122,7 +1123,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
             for (;;) {
               try {
                 ctime("commit-sent", op.type === "insert" ? op.message.id : undefined, opKind);
-                res = await commit(wire, clientId);
+                res = await fastCommit(wire, clientId);
                 ctime("commit-acked", op.type === "insert" ? op.message.id : undefined, opKind);
                 break;
               } catch (err) {

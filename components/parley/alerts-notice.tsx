@@ -9,9 +9,37 @@ import { Button, IconButton, useIsComputer } from "./ui";
 // A thin line under the Chats header while browser alerts are off: a way to turn them on, and a way to hide the line.
 // Hiding it is remembered on this browser. Settings → Notifications has the same permission in full.
 const KEY = "parley.alertsNotice.hidden";
-const noopStore = () => () => {};
-const readPermission = (): NotificationPermission | "unsupported" => ("Notification" in window ? Notification.permission : "unsupported");
+// The browser's alerts permission, read once and kept: reading it asks the browser each time (a few milliseconds), and the
+// line is drawn with the chat list, which draws again with every message. Read again when it can have changed: the browser
+// says so (the permission's change event), the page comes back into view, or the line's own Allow was answered.
+type Permission = NotificationPermission | "unsupported";
+let known: Permission | null = null;
+const readFresh = (): Permission => ("Notification" in window ? Notification.permission : "unsupported");
+const readPermission = (): Permission => (known ??= readFresh());
 const serverPermission = () => "unsupported" as const;
+function watchPermission(changed: () => void) {
+  const check = () => {
+    const now = readFresh();
+    if (now === known) return;
+    known = now;
+    changed();
+  };
+  let status: PermissionStatus | null = null;
+  void navigator.permissions
+    ?.query({ name: "notifications" })
+    .then((s) => {
+      status = s;
+      s.addEventListener("change", check);
+    })
+    .catch(() => undefined);
+  window.addEventListener("focus", check);
+  document.addEventListener("visibilitychange", check);
+  return () => {
+    status?.removeEventListener("change", check);
+    window.removeEventListener("focus", check);
+    document.removeEventListener("visibilitychange", check);
+  };
+}
 
 function wasHidden(): boolean {
   try {
@@ -33,7 +61,7 @@ export function AlertsNotice() {
   const { t } = useI18n();
   // A phone's or a tablet's browser has no desktop: there the line speaks of message alerts.
   const desktop = useIsComputer();
-  const perm = useSyncExternalStore(noopStore, readPermission, serverPermission);
+  const perm = useSyncExternalStore(watchPermission, readPermission, serverPermission);
   const [hidden, setHidden] = useState(wasHidden);
   const [, bump] = useState(0);
   // The line waits for the first touch, key or scroll. Drawn at load it would push the chat list down as the page settles.
@@ -68,6 +96,7 @@ export function AlertsNotice() {
 
   const allow = async () => {
     await Notification.requestPermission();
+    known = readFresh();
     bump((n) => n + 1);
   };
 
