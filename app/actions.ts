@@ -1843,10 +1843,11 @@ export async function envelopesOpened(ids: string[]): Promise<Result<{ cleared: 
 // ----- Earlier messages for a new device (lib/server/history.ts; the browser side is lib/e2e/history.ts) -----
 
 // On a new device, once its keys are registered: asks the account's other devices for the messages from before it.
-export async function requestHistory(): Promise<Result<{ requested: boolean }>> {
+// `again`: asked for by the person (Ask again in a chat), so the other devices are asked afresh.
+export async function requestHistory(again = false): Promise<Result<{ requested: boolean }>> {
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
-  const out = await requestEarlier(session.userId, session.sessionId);
+  const out = await requestEarlier(session.userId, session.sessionId, again === true);
   return out.ok ? { ok: true, requested: out.requested } : out;
 }
 

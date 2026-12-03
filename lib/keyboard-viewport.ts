@@ -1,3 +1,5 @@
+import { PAGE_VARS, PAGE_VARS_SELECTOR } from "./page-vars";
+
 // A phone's keyboard and the app moving with it, as a phone's own apps do: the keys and the message box (or whatever field
 // is being typed in) rise together, at the keyboard's own speed and on its own curve, with nothing showing between them.
 // Runs in <head>, before anything is drawn (app/layout.tsx); the rules are in app/globals.css (data-keyboard).
@@ -34,9 +36,18 @@
 // Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone. A
 // search field is never scrolled into view: it lifts itself to the top as it is tapped (search-fold.tsx), and being scrolled
 // as well moved the sheet or page it is in.
+//
+// The numbers the rules need (--kb, --vvh, --vvt, and the others in lib/page-vars.ts) are handed straight to the few parts
+// that use them, through one rule of their own, and are not passed down (registered, inherits: false). Set on <html> as they
+// were, each change made the browser work out the style of every element on the page again before the next frame: on a
+// phone that was the stutter at the very start of the keys' rise, and again at each line the message box grew.
 export const KEYBOARD_SCRIPT = `(function(){
+var d=document.documentElement,pv={},pr=null,pn=${JSON.stringify(PAGE_VARS)};
+try{var ps=new CSSStyleSheet();ps.replaceSync(${JSON.stringify(PAGE_VARS_SELECTOR)}+"{}");document.adoptedStyleSheets=document.adoptedStyleSheets.concat([ps]);pr=ps.cssRules[0].style;for(var pi=0;pi<pn.length;pi++)try{CSS.registerProperty({name:pn[pi],syntax:"*",inherits:false})}catch(e){}}catch(e){pr=null}
+function pset(k,x){if(x==null){if(!(k in pv))return;delete pv[k];(pr||d.style).removeProperty(k)}else{x=String(x);if(pv[k]===x)return;pv[k]=x;(pr||d.style).setProperty(k,x)}}
+window.__pageVar=pset;window.__pageVars=pv;
 var v=window.visualViewport;if(!v)return;
-var d=document.documentElement,r=0,soon=0,nog=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
+var r=0,soon=0,nog=0,moveT=0,mem=0,memR=0,full=window.innerHeight;
 try{mem=+localStorage.getItem("parley.kb")||0;memR=+localStorage.getItem("parley.kbr")||0}catch(e){}
 var ua=navigator.userAgent,ios=/iP(hone|od|ad)/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 if(ios){var vm=document.querySelector('meta[name="viewport"]');if(vm&&!/maximum-scale/.test(vm.content))vm.content+=", maximum-scale=1"}
@@ -50,8 +61,8 @@ function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA
 function move(way){d.setAttribute("data-keyboard-move",way);clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}
 function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
 function tell(w){try{document.dispatchEvent(new CustomEvent("parley:kb",{detail:w}))}catch(e){}}
-function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t)),nh=Math.round(h)+"px",nt=Math.round(t)+"px",was=d.hasAttribute("data-keyboard");if(was&&d.style.getPropertyValue("--vvh")===nh&&d.style.getPropertyValue("--vvt")===nt&&d.style.getPropertyValue("--kb")===kb+"px")return;tell("before");d.style.setProperty("--vvh",nh);d.style.setProperty("--vvt",nt);d.style.setProperty("--kb",kb+"px");if(!was){move("up");d.setAttribute("data-keyboard","");into()}tell("after")}
-function off(){if(d.hasAttribute("data-keyboard")){tell("before");move("down");d.removeAttribute("data-keyboard");d.style.removeProperty("--vvh");d.style.removeProperty("--vvt");d.style.removeProperty("--kb");tell("after")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
+function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t)),nh=Math.round(h)+"px",nt=Math.round(t)+"px",was=d.hasAttribute("data-keyboard");if(was&&pv["--vvh"]===nh&&pv["--vvt"]===nt&&pv["--kb"]===kb+"px")return;tell("before");pset("--vvh",nh);pset("--vvt",nt);pset("--kb",kb+"px");if(!was){move("up");d.setAttribute("data-keyboard","");into()}tell("after")}
+function off(){if(d.hasAttribute("data-keyboard")){tell("before");move("down");d.removeAttribute("data-keyboard");pset("--vvh",null);pset("--vvt",null);pset("--kb",null);tell("after")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
 function a(){r=0;var ih=window.innerHeight,t=typing();
 if(vk){var kh=Math.round(vk.boundingRect.height);if(kh>80&&t){soon=0;nog=0;on(ih-kh,0);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else{if(soon){soon=0;nog=1}off()}return}
 if(!t||ih>full)full=ih;else if(ih<full-80&&Math.abs(full-ih-memR)>8){memR=full-ih;keep("parley.kbr",memR)}

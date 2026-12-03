@@ -850,4 +850,6 @@ export const fa: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}، از {when}.",
   "schedule.skip": "رد شدن",
   "schedule.stop": "توقف",
+  "earlier.note": "پیام‌های پیش از ورود شما به اینجا روی دستگاه‌های دیگرتان هستند. Parley را روی یکی از آن‌ها باز کنید و «اشتراک‌گذاری» را بزنید تا اینجا خوانده شوند.",
+  "earlier.asked": "درخواست شد. Parley را روی دستگاه دیگرتان باز کنید و «اشتراک‌گذاری» را بزنید.",
 };

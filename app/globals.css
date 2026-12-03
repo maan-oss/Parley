@@ -2815,7 +2815,8 @@ html[data-keyboard] [data-composer-root] {
    the app and the box take their new places in the frame the keys start to go or come, the panel already there under
    them. Opened or closed on its own (data-emoji-move), it rises and falls on the keys' curve, the box riding it. With
    the keys up for a search in it, it stands on the keys, a little lower, the box above it. */
-html {
+[data-composer-root],
+[data-emoji-dock] {
   --ekb-s: min(var(--ekb, 300px), 252px);
 }
 html[data-emoji-kb]:not([data-keyboard]) [data-composer-root] {
@@ -2893,7 +2894,8 @@ html[data-kb-overlay][data-keyboard] .fixed.inset-0:not([data-launch]) {
 :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch], [data-sheet-layer])) {
   transition: bottom 285ms cubic-bezier(0.2, 0, 0, 1);
 }
-html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen) {
+/* (The app's own frame is left to its rule above, which holds it still under a sheet.) */
+html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen):not([data-shell-ready]) {
   height: var(--vvh) !important;
 }
 html[data-kb-overlay][data-keyboard] .min-h-dvh {

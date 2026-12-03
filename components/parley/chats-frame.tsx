@@ -8,6 +8,7 @@ import { PanelGlyph } from "./panel-glyph";
 
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
+import { setPageVar } from "@/lib/page-vars";
 import { isBroadcastId } from "@/lib/groups";
 import { setPageTheme } from "@/lib/theme";
 import { usePagePane } from "./page-pane";
@@ -240,9 +241,9 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     const box = frame.getBoundingClientRect();
     // Measured from the side the notices do not sit on: the list's side of the window.
     const reach = rtl ? window.innerWidth - (box.right - edge) : box.left + edge;
-    document.documentElement.style.setProperty("--list-reserve", `${Math.round(reach + PULL_ROOM)}px`);
+    setPageVar("--list-reserve", `${Math.round(reach + PULL_ROOM)}px`);
     return () => {
-      document.documentElement.style.removeProperty("--list-reserve");
+      setPageVar("--list-reserve", null);
     };
   }, [split, pageOpen, edge, rtl, viewport]);
 
@@ -336,6 +337,7 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
               box, mirrored for right-to-left, so the pocket always opens into the chat. It is there only with a chat
               open: it comes in on a slide and a fade when one opens, and goes the same way when none is open. */}
           <div
+            data-page-vars
             className={cn(
               // It sits just above the message box and rises with it as the box grows (a long message, a reply above it), so
               // the two never meet.

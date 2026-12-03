@@ -858,4 +858,6 @@ export const en = {
   "schedule.bookedRepeat": "{rule}, starting {when}.",
   "schedule.skip": "Skip",
   "schedule.stop": "Stop",
+  "earlier.note": "Messages from before you signed in here are on your other devices. Open Parley on one of them and tap Share to read them here.",
+  "earlier.asked": "Asked. Open Parley on your other device and tap Share.",
 } satisfies Messages;

@@ -850,4 +850,6 @@ export const af: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, vanaf {when}.",
   "schedule.skip": "Slaan oor",
   "schedule.stop": "Stop",
+  "earlier.note": "Boodskappe van voor jy hier aangemeld het, is op jou ander toestelle. Maak Parley op een van hulle oop en tik Deel om hulle hier te lees.",
+  "earlier.asked": "Gevra. Maak Parley op jou ander toestel oop en tik Deel.",
 };

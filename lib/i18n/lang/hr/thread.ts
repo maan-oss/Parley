@@ -882,4 +882,6 @@ export const hr: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, od {when}.",
   "schedule.skip": "Preskoči",
   "schedule.stop": "Zaustavi",
+  "earlier.note": "Poruke od prije prijave ovdje nalaze se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite Podijeli da biste ih čitali ovdje.",
+  "earlier.asked": "Zatraženo. Otvorite Parley na drugom uređaju i dodirnite Podijeli.",
 };

@@ -888,4 +888,6 @@ export const lt: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, nuo {when}.",
   "schedule.skip": "Praleisti",
   "schedule.stop": "Sustabdyti",
+  "earlier.note": "Žinutės, gautos iki prisijungiant čia, yra kituose jūsų įrenginiuose. Atidarykite Parley viename iš jų ir palieskite „Bendrinti“, kad galėtumėte jas skaityti čia.",
+  "earlier.asked": "Paprašyta. Atidarykite Parley kitame įrenginyje ir palieskite „Bendrinti“.",
 };

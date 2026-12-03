@@ -862,4 +862,6 @@ export const ca: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, a partir de {when}.",
   "schedule.skip": "Omet",
   "schedule.stop": "Atura",
+  "earlier.note": "Els missatges d’abans que iniciessis la sessió aquí són als teus altres dispositius. Obre Parley en un d’ells i toca Compartir per llegir-los aquí.",
+  "earlier.asked": "Demanat. Obre Parley a l’altre dispositiu i toca Compartir.",
 };

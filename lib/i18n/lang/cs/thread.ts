@@ -892,4 +892,6 @@ export const cs: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, od {when}.",
   "schedule.skip": "Přeskočit",
   "schedule.stop": "Zastavit",
+  "earlier.note": "Zprávy z doby před přihlášením zde jsou na vašich dalších zařízeních. Otevřete Parley na jednom z nich a klepněte na Sdílet, abyste je mohli číst i tady.",
+  "earlier.asked": "Požádáno. Otevřete Parley na svém druhém zařízení a klepněte na Sdílet.",
 };

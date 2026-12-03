@@ -850,4 +850,6 @@ export const ja: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}、{when} から。",
   "schedule.skip": "スキップ",
   "schedule.stop": "停止",
+  "earlier.note": "ここでサインインする前のメッセージは、ほかのデバイスにあります。そのいずれかでParleyを開き、「共有」をタップすると、ここでも読めるようになります。",
+  "earlier.asked": "リクエストしました。ほかのデバイスでParleyを開き、「共有」をタップしてください。",
 };

@@ -880,4 +880,6 @@ export const sr: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, od {when}.",
   "schedule.skip": "Preskoči",
   "schedule.stop": "Zaustavi",
+  "earlier.note": "Poruke od pre prijave ovde nalaze se na vašim drugim uređajima. Otvorite Parley na jednom od njih i dodirnite „Podelite“ da biste ih čitali ovde.",
+  "earlier.asked": "Zatraženo. Otvorite Parley na drugom uređaju i dodirnite „Podelite“.",
 };

@@ -850,4 +850,6 @@ export const sw: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, kuanzia {when}.",
   "schedule.skip": "Ruka",
   "schedule.stop": "Simamisha",
+  "earlier.note": "Ujumbe wa kabla hujaingia hapa uko kwenye vifaa vyako vingine. Fungua Parley kwenye kimojawapo kisha uguse Shiriki ili kuusoma hapa.",
+  "earlier.asked": "Imeombwa. Fungua Parley kwenye kifaa chako kingine kisha uguse Shiriki.",
 };

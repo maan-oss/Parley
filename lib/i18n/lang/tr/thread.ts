@@ -850,4 +850,6 @@ export const tr: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} itibarıyla.",
   "schedule.skip": "Atla",
   "schedule.stop": "Durdur",
+  "earlier.note": "Burada oturum açmadan önceki mesajlar diğer cihazlarınızda. Bunlardan birinde Parley’i açın ve burada okumak için Paylaş’a dokunun.",
+  "earlier.asked": "İstendi. Diğer cihazınızda Parley’i açın ve Paylaş’a dokunun.",
 };

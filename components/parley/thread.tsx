@@ -44,7 +44,7 @@ import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./p
 import { motionReduced, springCss } from "./spring-css";
 import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Loading, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
 import { ScheduleSheet } from "./schedule";
-import { openDirect } from "@/app/actions";
+import { openDirect, requestHistory } from "@/app/actions";
 import { Composer } from "./composer";
 import { PhoneGlyph as Phone, VideoGlyph } from "./call-glyphs";
 import { DisappearingSheet, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
@@ -141,6 +141,41 @@ export function partnerOf(chat: Chat, meId: Id): Id {
 // the server's next word brings. So the server is asked first, and the chat is called gone only if it still isn't there
 // once it has answered (the screen is drawn again with the chat the moment it arrives). Said at once, it told someone who
 // had just scanned a friend's code that their chat "isn't here anymore", over the very chat that was about to open.
+// A sealed message older than this when the chat is opened is one from before this device, not one whose key is on its way.
+const SEALED_AFTER = 10 * 60_000;
+
+// In place of the messages from before this device was added: where they are, and a way to ask for them again (the
+// account's other devices are asked once as this one signs in, and the question lasts a while; lib/server/history.ts).
+function EarlierSealed() {
+  const { t } = useI18n();
+  const [asked, setAsked] = useState<"no" | "asking" | "yes">("no");
+  return (
+    <div data-earlier-sealed className="my-3 flex justify-center">
+      <div className="flex max-w-[320px] flex-col items-center gap-2 rounded-[20px] bg-surface px-4 py-3 text-center shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]">
+        <p dir="auto" className="text-[13px] leading-snug text-muted-foreground">
+          {asked === "yes" ? t("thread.earlier.asked") : t("thread.earlier.note")}
+        </p>
+        {asked !== "yes" && (
+          <button
+            type="button"
+            disabled={asked === "asking"}
+            onClick={() => {
+              setAsked("asking");
+              requestHistory(true).then(
+                (res) => setAsked(res.ok && res.requested ? "yes" : "no"),
+                () => setAsked("no"),
+              );
+            }}
+            className="focus-ring rounded-full px-3 py-1 text-[13px] font-semibold text-primary transition-opacity active:opacity-60 disabled:opacity-60"
+          >
+            {t("thread.askAgain")}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function MissingChat() {
   const { sync } = useApp();
   const { t } = useI18n();
@@ -411,12 +446,21 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // Voice notes written down on this device are read in once a search opens; `heardWords` changes when they arrive (or a
   // note is written down), so the search runs again.
   const heardWords = useLocalTranscripts(search !== null);
+  // On a device added to the account later, the messages from before it stay sealed until another device shares them
+  // (lib/e2e/history.ts). They aren't drawn one by one, each a bubble saying only that it is waiting: one note at the top
+  // of the chat says where they are and asks for them (EarlierSealed, below). A message just sent whose key is still on
+  // its way keeps its own bubble.
+  const readable = useMemo(() => {
+    const before = nowAtMount - SEALED_AFTER;
+    return messages.some((m) => m.meta.undecryptable && !m.deleted && m.createdAt < before) ? messages.filter((m) => !(m.meta.undecryptable && !m.deleted && m.createdAt < before)) : messages;
+  }, [messages, nowAtMount]);
+  const sealedEarlier = messages.length - readable.length;
   const visible = useMemo(() => {
-    if (search === null || heardWords < 0) return messages;
+    if (search === null || heardWords < 0) return readable;
     const q = search.trim().toLowerCase();
-    if (!q && searchKind === "all") return messages;
+    if (!q && searchKind === "all") return readable;
     return messages.filter((m) => !m.deleted && m.kind !== "system" && !m.meta.callLog && !m.meta.undecryptable && kindMatches(m, searchKind) && (!q || searchableWords(m).toLowerCase().includes(q)));
-  }, [messages, search, searchKind, heardWords]);
+  }, [messages, readable, search, searchKind, heardWords]);
   // A row that wasn't drawn again keeps the callbacks of the render that drew it, so what they read must hold good later:
   // jumping finds a message in the list as it is now.
   const visibleRef = useRef(visible);
@@ -1476,6 +1520,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             </AnimatePresence>
             {/* The history with this person brought in from another app, once it has been linked to them (imports.tsx). */}
             {chat.kind === "direct" && partner && !selfChat && search === null && <ImportedEarlier userId={partner.id} />}
+            {search === null && sealedEarlier > 0 && <EarlierSealed />}
             {/* A business's greeting, at the top of a chat it hasn't written in yet. The customer's own app draws it from the
                 business's public profile (business-view.tsx), so nothing is added to the sealed chat. */}
             {partnerBusiness && partner && !blocked && search === null && !messages.some((m) => m.senderId === partner.id && m.kind !== "system" && !m.meta.callLog) && <GreetingCard user={partner} />}

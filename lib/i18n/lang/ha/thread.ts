@@ -850,4 +850,6 @@ export const ha: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, daga {when}.",
   "schedule.skip": "Tsallake",
   "schedule.stop": "Tsayar",
+  "earlier.note": "Saƙonnin kafin ka shiga nan suna kan sauran na’urorinka. Buɗe Parley a ɗaya daga cikinsu ka taɓa Raba domin karanta su a nan.",
+  "earlier.asked": "An nema. Buɗe Parley a ɗayan na’urarka ka taɓa Raba.",
 };

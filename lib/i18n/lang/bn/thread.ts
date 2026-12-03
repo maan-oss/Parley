@@ -850,4 +850,6 @@ export const bn: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} থেকে শুরু।",
   "schedule.skip": "এড়িয়ে যান",
   "schedule.stop": "বন্ধ করুন",
+  "earlier.note": "এখানে সাইন ইন করার আগের মেসেজগুলো আপনার অন্য ডিভাইসে আছে। সেগুলোর একটিতে Parley খুলে “শেয়ার করুন”-এ ট্যাপ করুন, তাহলে এখানে পড়তে পারবেন।",
+  "earlier.asked": "অনুরোধ করা হয়েছে। আপনার অন্য ডিভাইসে Parley খুলে “শেয়ার করুন”-এ ট্যাপ করুন।",
 };

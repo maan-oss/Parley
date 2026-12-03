@@ -11,7 +11,9 @@ import { failure, type Failure } from "../i18n/errors";
 // approves. The approving device seals batches of the messages it can read to the new device alone, and the server only
 // relays them. The new device fetches each batch, stores what it reads, and then deletes the batch from here.
 
-const HISTORY_MS = 15 * 60_000;
+// How long a request stays open for another device to answer. Long enough to go and find the other device and open the
+// app on it; a quarter of an hour was often over before that. Nothing is shared until someone approves it there.
+const HISTORY_MS = 2 * 3_600_000;
 // A request and its batches are forgotten a day after it was made, fetched or not.
 const KEEP_MS = 24 * 3_600_000;
 const MAX_SEQ = 100_000;
@@ -50,7 +52,10 @@ async function expireDue(now: number): Promise<void> {
 
 // Asks the account's other devices to share their earlier messages with this one. Does nothing when the account has no
 // other device with keys.
-export async function requestEarlier(userId: string, sessionId: string): Promise<{ ok: true; requested: boolean } | Failure> {
+// With `again` (the person on the new device tapped Ask again), a request still open is put away and a new one made, so a
+// device where it was turned down, or closed without a look, asks once more. One made in the last moments is left as it is.
+const AGAIN_AFTER_MS = 5_000;
+export async function requestEarlier(userId: string, sessionId: string, again = false): Promise<{ ok: true; requested: boolean } | Failure> {
   const device = await deviceOf(userId, sessionId);
   if (!device) return failure("e2e.notRegistered");
   // The checks and the new request are one transaction, so two tabs of one device can't both open a request.
@@ -59,7 +64,13 @@ export async function requestEarlier(userId: string, sessionId: string): Promise
     await expireDue(now);
     const others = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM e2e_devices WHERE user_id = ? AND id <> ?", [userId, device]))?.n ?? 0;
     if (others === 0) return { ok: true, requested: false };
-    if (await one("SELECT 1 FROM history_requests WHERE device_id = ? AND state = 'open'", [device])) return { ok: true, requested: true };
+    const open = await one<{ id: string; created_at: number }>("SELECT id, created_at FROM history_requests WHERE device_id = ? AND state = 'open'", [device]);
+    if (open) {
+      if (!again || now - open.created_at < AGAIN_AFTER_MS) return { ok: true, requested: true };
+      await run("UPDATE history_requests SET state = 'closed' WHERE id = ? AND state = 'open'", [open.id]);
+      const gone = open.id;
+      afterCommit(() => tell(userId, { kind: "closed", id: gone, reason: "expired" }));
+    }
     // The browser's name ("Chrome on Linux") is shown to the other devices. One that couldn't be named is sent as "" and
     // shown as "a new device".
     const session = await one<{ device: string }>("SELECT device FROM sessions WHERE id = ?", [sessionId]);

@@ -850,4 +850,6 @@ export const zhTW: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}，從 {when} 開始。",
   "schedule.skip": "略過",
   "schedule.stop": "停止",
+  "earlier.note": "你在此登入之前的訊息保存在你的其他裝置上。在其中一部裝置上開啟 Parley 並點一下「分享」，即可在這裡閱讀。",
+  "earlier.asked": "已要求。請在你的另一部裝置上開啟 Parley 並點一下「分享」。",
 };

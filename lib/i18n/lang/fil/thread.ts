@@ -850,4 +850,6 @@ export const fil: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, simula {when}.",
   "schedule.skip": "Laktawan",
   "schedule.stop": "Itigil",
+  "earlier.note": "Nasa iba mong mga device ang mga mensahe bago ka nag-sign in dito. Buksan ang Parley sa isa sa mga iyon at i-tap ang Ibahagi para mabasa ang mga ito rito.",
+  "earlier.asked": "Nahiling na. Buksan ang Parley sa iba mong device at i-tap ang Ibahagi.",
 };

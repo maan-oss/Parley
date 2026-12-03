@@ -850,4 +850,6 @@ export const nl: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, vanaf {when}.",
   "schedule.skip": "Overslaan",
   "schedule.stop": "Stoppen",
+  "earlier.note": "Berichten van voordat je hier inlogde, staan op je andere apparaten. Open Parley op een daarvan en tik op Delen om ze hier te lezen.",
+  "earlier.asked": "Gevraagd. Open Parley op je andere apparaat en tik op Delen.",
 };

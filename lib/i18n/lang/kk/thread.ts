@@ -850,4 +850,6 @@ export const kk: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} бастап.",
   "schedule.skip": "Өткізу",
   "schedule.stop": "Тоқтату",
+  "earlier.note": "Осында кіргенге дейінгі хабарлар басқа құрылғыларыңызда сақталған. Олардың бірінде Parley-ді ашып, осында оқу үшін «Бөлісу» түймесін түртіңіз.",
+  "earlier.asked": "Сұралды. Басқа құрылғыңызда Parley-ді ашып, «Бөлісу» түймесін түртіңіз.",
 };

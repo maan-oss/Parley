@@ -861,4 +861,6 @@ export const pt: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, a partir de {when}.",
   "schedule.skip": "Pular",
   "schedule.stop": "Parar",
+  "earlier.note": "As mensagens de antes de você entrar aqui estão nos seus outros dispositivos. Abra o Parley em um deles e toque em Compartilhar para lê-las aqui.",
+  "earlier.asked": "Solicitado. Abra o Parley no seu outro dispositivo e toque em Compartilhar.",
 };

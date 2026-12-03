@@ -850,4 +850,6 @@ export const el: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, από {when}.",
   "schedule.skip": "Παράλειψη",
   "schedule.stop": "Διακοπή",
+  "earlier.note": "Τα μηνύματα πριν συνδεθείτε εδώ βρίσκονται στις άλλες συσκευές σας. Ανοίξτε το Parley σε μία από αυτές και πατήστε «Κοινοποίηση» για να τα διαβάσετε εδώ.",
+  "earlier.asked": "Ζητήθηκε. Ανοίξτε το Parley στην άλλη συσκευή σας και πατήστε «Κοινοποίηση».",
 };

@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { setPageVar } from "@/lib/page-vars";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -1934,14 +1935,37 @@ function SheetPanel({
       if (!was || motionReduced()) return;
       const to = el.getBoundingClientRect();
       const dy = was.bottom - to.bottom;
-      if (Math.abs(dy) < 1 && Math.abs(was.height - to.height) < 1) return;
-      ride = el.animate(
-        [
-          { translate: `0 ${dy}px`, maxHeight: `${was.height}px` },
-          { translate: "0 0", maxHeight: `${to.height}px` },
-        ],
-        { duration: 285, easing: "cubic-bezier(0.2, 0, 0, 1)" },
-      );
+      const less = was.height - to.height;
+      if (Math.abs(dy) < 1 && Math.abs(less) < 1) return;
+      const timing = { duration: 285, easing: "cubic-bezier(0.2, 0, 0, 1)" };
+      // Buttons pinned along the sheet's foot ride up on the keys, so the sheet's height has to follow them, frame by frame.
+      if (Math.abs(less) >= 1 && el.querySelector(".sheet-foot, .sheet-bar, [data-sheet-pinned]")) {
+        ride = el.animate(
+          [
+            { translate: `0 ${dy}px`, maxHeight: `${was.height}px` },
+            { translate: "0 0", maxHeight: `${to.height}px` },
+          ],
+          timing,
+        );
+        return;
+      }
+      // Otherwise nothing in the sheet is laid out again while the keys move: they slide over its foot, as a phone's own
+      // keyboard slides over a list. Coming up, the sheet keeps the height it had until the keys have covered what they
+      // take (its top gliding up if it stood lower than the room now left), and is cut to fit only then, out of sight.
+      // Going down, it has its full height back at once, under the keys, and they uncover it. Laid out again at every
+      // frame of the keys' move, a long list in a sheet (New chat, with its search) dropped frames all the way.
+      ride =
+        less >= 1
+          ? el.animate(
+              [
+                { translate: `0 ${dy}px`, maxHeight: `${was.height}px` },
+                { translate: `0 ${less}px`, maxHeight: `${was.height}px` },
+              ],
+              timing,
+            )
+          : Math.abs(was.top - to.top) >= 1
+            ? el.animate([{ translate: `0 ${was.top - to.top}px` }, { translate: "0 0" }], timing)
+            : null;
     };
     document.addEventListener("parley:kb", onKeys);
     return () => {
@@ -3436,7 +3460,7 @@ export function Toasts() {
           if (r.top - 6 < top) top = r.top - 6;
         }
       }
-      document.documentElement.style.setProperty("--toast-lift", `${Math.round(vh - top)}px`);
+      setPageVar("--toast-lift", `${Math.round(vh - top)}px`);
     };
     // The first notice is placed where it belongs at once; the place only glides when it moves while one is showing.
     const el = box.current;
@@ -3487,6 +3511,7 @@ export function Toasts() {
       role="status"
       aria-live="polite"
       aria-relevant="additions text"
+      data-page-vars
       // A phone's at the foot, in the middle; a computer's in the bottom corner on the end side, as a desktop app's are,
       // clear of the conversation. Over everything, a composer or the photo editor included, so a notice about them shows.
       className="pointer-events-none fixed inset-x-0 bottom-[calc(max(var(--toast-lift,0px),env(safe-area-inset-bottom))+12px)] z-[100] flex flex-col items-center gap-2 px-4 transition-[bottom] duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] md:bottom-[calc(var(--toast-lift,0px)+24px)] md:items-end md:px-6"
@@ -3524,6 +3549,7 @@ function ToastPill({ id, text, ms, done, closeLabel, onDismiss }: { id: string; 
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      data-page-vars
       // Solid white, like the menus: it reads the same over any chat or page. One line when it fits, two or more when
       // it doesn't, never cut off.
       className={cn("menu-surface pointer-events-auto flex max-w-[min(420px,calc(100vw-var(--list-reserve,0px)-32px))] items-center gap-1 rounded-[20px] py-1.5 pe-1.5 text-[14px] font-medium", done ? "ps-2" : "ps-4")}

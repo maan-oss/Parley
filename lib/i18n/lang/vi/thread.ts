@@ -850,4 +850,6 @@ export const vi: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, bắt đầu {when}.",
   "schedule.skip": "Bỏ qua",
   "schedule.stop": "Dừng",
+  "earlier.note": "Các tin nhắn từ trước khi bạn đăng nhập ở đây nằm trên những thiết bị khác của bạn. Hãy mở Parley trên một trong số đó và nhấn Chia sẻ để đọc chúng tại đây.",
+  "earlier.asked": "Đã yêu cầu. Hãy mở Parley trên thiết bị khác của bạn và nhấn Chia sẻ.",
 };

@@ -877,4 +877,6 @@ export const lv: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, sākot no {when}.",
   "schedule.skip": "Izlaist",
   "schedule.stop": "Apturēt",
+  "earlier.note": "Ziņas, kas saņemtas pirms pierakstīšanās šeit, ir jūsu citās ierīcēs. Atveriet Parley vienā no tām un pieskarieties “Kopīgot”, lai lasītu tās šeit.",
+  "earlier.asked": "Pieprasīts. Atveriet Parley savā otrā ierīcē un pieskarieties “Kopīgot”.",
 };

@@ -850,4 +850,6 @@ export const si: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} සිට.",
   "schedule.skip": "මඟ හරින්න",
   "schedule.stop": "නවත්වන්න",
+  "earlier.note": "ඔබ මෙහි පුරනය වීමට පෙර පණිවිඩ ඔබගේ අනෙක් උපාංගවල ඇත. ඒවායින් එකක Parley විවෘත කර, මෙහි කියවීමට බෙදාගන්න තට්ටු කරන්න.",
+  "earlier.asked": "ඉල්ලා ඇත. ඔබගේ අනෙක් උපාංගයේ Parley විවෘත කර බෙදාගන්න තට්ටු කරන්න.",
 };

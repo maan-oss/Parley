@@ -502,7 +502,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             data-info-banner={banner ? "photo" : "tone"}
           >
             {banner && (
-              <button type="button" onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
+              <button type="button" data-photo={`banner-${banner}`} onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} />
               </button>

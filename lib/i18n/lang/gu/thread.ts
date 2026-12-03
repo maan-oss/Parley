@@ -850,4 +850,6 @@ export const gu: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} થી શરૂ.",
   "schedule.skip": "છોડો",
   "schedule.stop": "બંધ કરો",
+  "earlier.note": "તમે અહીં સાઇન ઇન કર્યું તે પહેલાંના સંદેશા તમારા અન્ય ડિવાઇસ પર છે. તેમાંથી એક પર Parley ખોલો અને અહીં વાંચવા માટે શેર કરો પર ટૅપ કરો.",
+  "earlier.asked": "વિનંતી કરી. તમારા બીજા ડિવાઇસ પર Parley ખોલો અને શેર કરો પર ટૅપ કરો.",
 };

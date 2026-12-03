@@ -914,4 +914,6 @@ export const sl: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, od {when}.",
   "schedule.skip": "Preskoči",
   "schedule.stop": "Ustavi",
+  "earlier.note": "Sporočila izpred prijave tukaj so v vaših drugih napravah. Odprite Parley v eni od njih in tapnite Deli, da jih boste lahko brali tukaj.",
+  "earlier.asked": "Zahtevano. Odprite Parley v drugi napravi in tapnite Deli.",
 };

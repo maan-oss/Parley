@@ -850,4 +850,6 @@ export const pa: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} ਤੋਂ ਸ਼ੁਰੂ।",
   "schedule.skip": "ਛੱਡੋ",
   "schedule.stop": "ਰੋਕੋ",
+  "earlier.note": "ਤੁਹਾਡੇ ਇੱਥੇ ਸਾਈਨ ਇਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੇ ਸੁਨੇਹੇ ਤੁਹਾਡੇ ਹੋਰ ਡਿਵਾਈਸਾਂ ’ਤੇ ਹਨ। ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਇੱਕ ’ਤੇ Parley ਖੋਲ੍ਹੋ ਅਤੇ ਇੱਥੇ ਪੜ੍ਹਨ ਲਈ ਸਾਂਝਾ ਕਰੋ ’ਤੇ ਟੈਪ ਕਰੋ।",
+  "earlier.asked": "ਬੇਨਤੀ ਕੀਤੀ ਗਈ। ਆਪਣੇ ਦੂਜੇ ਡਿਵਾਈਸ ’ਤੇ Parley ਖੋਲ੍ਹੋ ਅਤੇ ਸਾਂਝਾ ਕਰੋ ’ਤੇ ਟੈਪ ਕਰੋ।",
 };

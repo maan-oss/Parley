@@ -850,4 +850,6 @@ export const ur: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}، {when} سے شروع۔",
   "schedule.skip": "چھوڑیں",
   "schedule.stop": "روکیں",
+  "earlier.note": "یہاں سائن اِن کرنے سے پہلے کے پیغامات آپ کے دوسرے آلات پر ہیں۔ ان میں سے کسی ایک پر Parley کھولیں اور یہاں پڑھنے کے لیے «شیئر کریں» پر ٹیپ کریں۔",
+  "earlier.asked": "درخواست بھیج دی گئی۔ اپنے دوسرے آلے پر Parley کھولیں اور «شیئر کریں» پر ٹیپ کریں۔",
 };

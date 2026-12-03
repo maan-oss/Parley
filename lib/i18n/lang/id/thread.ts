@@ -850,4 +850,6 @@ export const id: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, mulai {when}.",
   "schedule.skip": "Lewati",
   "schedule.stop": "Hentikan",
+  "earlier.note": "Pesan dari sebelum Anda masuk di sini ada di perangkat Anda yang lain. Buka Parley di salah satunya dan ketuk Bagikan untuk membacanya di sini.",
+  "earlier.asked": "Sudah diminta. Buka Parley di perangkat Anda yang lain dan ketuk Bagikan.",
 };

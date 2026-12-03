@@ -850,4 +850,6 @@ export const da: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, fra {when}.",
   "schedule.skip": "Spring over",
   "schedule.stop": "Stop",
+  "earlier.note": "Beskeder fra før du loggede ind her, ligger på dine andre enheder. Åbn Parley på en af dem, og tryk på Del for at læse dem her.",
+  "earlier.asked": "Anmodet. Åbn Parley på din anden enhed, og tryk på Del.",
 };

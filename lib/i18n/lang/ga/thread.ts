@@ -922,4 +922,6 @@ export const ga: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, ag tosú {when}.",
   "schedule.skip": "Scipeáil",
   "schedule.stop": "Stop",
+  "earlier.note": "Tá na teachtaireachtaí ó sular shínigh tú isteach anseo ar do ghléasanna eile. Oscail Parley ar cheann acu agus tapáil Roinn chun iad a léamh anseo.",
+  "earlier.asked": "Iarrtha. Oscail Parley ar do ghléas eile agus tapáil Roinn.",
 };

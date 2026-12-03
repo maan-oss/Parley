@@ -850,4 +850,6 @@ export const bg: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, от {when}.",
   "schedule.skip": "Пропускане",
   "schedule.stop": "Спиране",
+  "earlier.note": "Съобщенията отпреди да влезете тук са на другите ви устройства. Отворете Parley на едно от тях и докоснете „Сподели“, за да ги четете тук.",
+  "earlier.asked": "Заявено. Отворете Parley на другото си устройство и докоснете „Сподели“.",
 };

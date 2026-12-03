@@ -850,4 +850,6 @@ export const zhCN: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}，从 {when} 开始。",
   "schedule.skip": "跳过",
   "schedule.stop": "停止",
+  "earlier.note": "你在此登录之前的消息保存在你的其他设备上。在其中一台设备上打开 Parley 并轻点“共享”，即可在这里阅读。",
+  "earlier.asked": "已请求。请在你的另一台设备上打开 Parley 并轻点“共享”。",
 };

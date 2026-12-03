@@ -880,4 +880,6 @@ export const ro: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, începând cu {when}.",
   "schedule.skip": "Omite",
   "schedule.stop": "Oprește",
+  "earlier.note": "Mesajele dinainte să te conectezi aici sunt pe celelalte dispozitive ale tale. Deschide Parley pe unul dintre ele și atinge „Partajați” ca să le citești aici.",
+  "earlier.asked": "Solicitat. Deschide Parley pe celălalt dispozitiv și atinge „Partajați”.",
 };

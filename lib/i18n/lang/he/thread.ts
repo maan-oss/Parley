@@ -862,4 +862,6 @@ export const he: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, החל מ־{when}.",
   "schedule.skip": "דילוג",
   "schedule.stop": "הפסקה",
+  "earlier.note": "ההודעות שלפני שהתחברת כאן נמצאות במכשירים האחרים שלך. יש לפתוח את Parley באחד מהם ולהקיש על ״שיתוף״ כדי לקרוא אותן כאן.",
+  "earlier.asked": "הבקשה נשלחה. יש לפתוח את Parley במכשיר האחר ולהקיש על ״שיתוף״.",
 };

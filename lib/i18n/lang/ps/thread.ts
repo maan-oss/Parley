@@ -850,4 +850,6 @@ export const ps: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}، له {when} څخه.",
   "schedule.skip": "پرېږدئ",
   "schedule.stop": "ودروئ",
+  "earlier.note": "دلته له ننوتلو مخکې پیغامونه ستاسو په نورو وسیلو کې دي. په یوه کې یې Parley پرانیزئ او د دلته لوستلو لپاره «شریک کړئ» ټک کړئ.",
+  "earlier.asked": "غوښتنه وشوه. په خپله بله وسیله کې Parley پرانیزئ او «شریک کړئ» ټک کړئ.",
 };

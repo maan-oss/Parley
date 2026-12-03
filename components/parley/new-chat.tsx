@@ -525,6 +525,19 @@ function NewChat() {
     const extra = sections.map((x) => x.letter).filter((l) => l !== "#" && !ALPHABET.includes(l));
     return [...ALPHABET, ...extra, "#"];
   }, [sections]);
+  // The letters are there only while the list is longer than its room: with a handful of people all in view, a finger run
+  // down them had nothing to move, and they looked broken.
+  const [scrolls, setScrolls] = useState(false);
+  useEffect(() => {
+    const box = list.current;
+    if (!box) return;
+    const look = () => setScrolls(box.scrollHeight > box.clientHeight + 48);
+    look();
+    const ro = new ResizeObserver(look);
+    ro.observe(box);
+    for (const child of Array.from(box.children)) ro.observe(child);
+    return () => ro.disconnect();
+  }, [contacts.length]);
   const jump = (letter: string) => {
     const box = list.current;
     if (!box) return;
@@ -532,8 +545,9 @@ function NewChat() {
     const from = order.indexOf(letter);
     const target = [...order.slice(from), ...order.slice(0, from).reverse()].find((l) => filed.has(l));
     const at = target ? box.querySelector<HTMLElement>(`[data-letter="${CSS.escape(target)}"]`) : null;
-    // Just under the field, which floats over the top of the list.
-    if (at) box.scrollTop = at.offsetTop - 60;
+    // Just under the field, which floats over the top of the list. Measured on the screen, from where the list now is:
+    // a section's own offset is counted from whatever frame it sits in, which is not always the list.
+    if (at) box.scrollTop += at.getBoundingClientRect().top - box.getBoundingClientRect().top - 60;
   };
   const opener = (u: User) => (opening === u.id ? <span className="text-[13px] text-muted-foreground">{t("chats.new.opening")}</span> : null);
   const close = () => goBack(router, "/chats");
@@ -686,7 +700,7 @@ function NewChat() {
           </div>
         </div>
         <AnimatePresence initial={false}>
-          {!split && !looking && contacts.length >= 2 && (
+          {!split && !looking && scrolls && (
             <motion.div key="index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.38, ease: [0.32, 0.72, 0, 1] }} className="pointer-events-none absolute inset-x-0 top-14 bottom-0 z-[2]">
               <LetterIndex letters={indexLetters} have={filed} onPick={jump} />
             </motion.div>

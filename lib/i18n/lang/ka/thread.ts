@@ -854,4 +854,6 @@ export const ka: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when}-დან.",
   "schedule.skip": "გამოტოვება",
   "schedule.stop": "შეწყვეტა",
+  "earlier.note": "აქ შესვლამდე მიღებული შეტყობინებები თქვენს სხვა მოწყობილობებზეა. გახსენით Parley ერთ-ერთ მათგანზე და შეეხეთ „გაზიარებას“, რომ აქ წაიკითხოთ.",
+  "earlier.asked": "მოთხოვნილია. გახსენით Parley თქვენს სხვა მოწყობილობაზე და შეეხეთ „გაზიარებას“.",
 };

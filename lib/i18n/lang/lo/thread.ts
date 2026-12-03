@@ -850,4 +850,6 @@ export const lo: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, ເລີ່ມ {when}.",
   "schedule.skip": "ຂ້າມ",
   "schedule.stop": "ຢຸດ",
+  "earlier.note": "ຂໍ້ຄວາມກ່ອນທີ່ທ່ານຈະເຂົ້າສູ່ລະບົບຢູ່ບ່ອນນີ້ ຢູ່ໃນອຸປະກອນອື່ນຂອງທ່ານ. ເປີດ Parley ໃນອຸປະກອນໃດໜຶ່ງ ແລ້ວແຕະ ແບ່ງປັນ ເພື່ອອ່ານຢູ່ບ່ອນນີ້.",
+  "earlier.asked": "ຂໍແລ້ວ. ເປີດ Parley ໃນອຸປະກອນອື່ນຂອງທ່ານ ແລ້ວແຕະ ແບ່ງປັນ.",
 };

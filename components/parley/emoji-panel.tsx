@@ -141,6 +141,7 @@ export function EmojiPanel({
   onSharePack,
   surface = true,
   fill = false,
+  ahead = false,
 }: {
   onPick: (emoji: string) => void;
   onGif?: (gif: GifSend) => void;
@@ -154,6 +155,10 @@ export function EmojiPanel({
   // Filling whatever holds it (on a touch screen the composer's keyboard-high dock), square-cornered, rather than at the
   // card's own height.
   fill?: boolean;
+  // Built ahead, out of sight, before it has ever been opened (the composer does, so its first opening is only a move).
+  // Until it is really opened it fetches nothing: the GIF list with its pictures and the sticker packs, fetched as the
+  // first chat of a visit opened, were a dozen downloads and a build landing in the chat's first seconds.
+  ahead?: boolean;
 }) {
   const { t, dir } = useI18n();
   const { giphy } = useFeatures();
@@ -178,18 +183,18 @@ export function EmojiPanel({
   // The GIF tab's code and its first list are fetched as the panel opens, so the first slide over to it finds them ready.
   const hasGifs = !!onGif;
   useEffect(() => {
-    if (!hasGifs) return;
+    if (!hasGifs || ahead) return;
     const id = window.setTimeout(() => void import("./gif-panel").then((m) => m.prefetchGifs(!!giphy)).catch(() => {}), 250);
     return () => window.clearTimeout(id);
-  }, [hasGifs, giphy]);
+  }, [hasGifs, giphy, ahead]);
   // Stickers are built a moment after the panel opens, so the first slide over to them doesn't wait on building them.
   const hasStickers = !!onSticker;
   useEffect(() => {
-    if (!hasStickers) return;
+    if (!hasStickers || ahead) return;
     void loadStickers().catch(() => {});
     const id = window.setTimeout(() => startTransition(() => setOpened((o) => (o.has("stickers") ? o : new Set(o).add("stickers")))), 700);
     return () => window.clearTimeout(id);
-  }, [hasStickers]);
+  }, [hasStickers, ahead]);
   const index = Math.max(0, tabs.indexOf(tab));
   // The highlights under the tabs and the categories slide on the compositor (sliding-pill.ts): the category one follows the
   // grid as it scrolls, where a measured, script-run glide would stutter.

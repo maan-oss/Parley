@@ -850,4 +850,6 @@ export const hi: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} से शुरू।",
   "schedule.skip": "छोड़ें",
   "schedule.stop": "बंद करें",
+  "earlier.note": "यहाँ साइन इन करने से पहले के संदेश आपके दूसरे डिवाइस पर हैं। उनमें से किसी एक पर Parley खोलें और यहाँ पढ़ने के लिए “साझा करें” पर टैप करें।",
+  "earlier.asked": "अनुरोध भेजा गया। अपने दूसरे डिवाइस पर Parley खोलें और “साझा करें” पर टैप करें।",
 };

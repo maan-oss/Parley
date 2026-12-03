@@ -910,4 +910,6 @@ export const pl: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, od {when}.",
   "schedule.skip": "Pomiń",
   "schedule.stop": "Zatrzymaj",
+  "earlier.note": "Wiadomości sprzed zalogowania się tutaj są na Twoich innych urządzeniach. Otwórz Parley na jednym z nich i stuknij Udostępnij, aby czytać je tutaj.",
+  "earlier.asked": "Poproszono. Otwórz Parley na drugim urządzeniu i stuknij Udostępnij.",
 };

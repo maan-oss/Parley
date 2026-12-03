@@ -850,4 +850,6 @@ export const de: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, ab {when}.",
   "schedule.skip": "Überspringen",
   "schedule.stop": "Beenden",
+  "earlier.note": "Nachrichten aus der Zeit vor deiner Anmeldung hier liegen auf deinen anderen Geräten. Öffne Parley auf einem davon und tippe auf „Teilen“, um sie hier zu lesen.",
+  "earlier.asked": "Angefragt. Öffne Parley auf deinem anderen Gerät und tippe auf „Teilen“.",
 };

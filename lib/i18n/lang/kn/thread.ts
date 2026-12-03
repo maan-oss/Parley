@@ -850,4 +850,6 @@ export const kn: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} ರಿಂದ.",
   "schedule.skip": "ಬಿಟ್ಟುಬಿಡಿ",
   "schedule.stop": "ನಿಲ್ಲಿಸಿ",
+  "earlier.note": "ನೀವು ಇಲ್ಲಿ ಸೈನ್ ಇನ್ ಮಾಡುವ ಮೊದಲಿನ ಸಂದೇಶಗಳು ನಿಮ್ಮ ಇತರ ಸಾಧನಗಳಲ್ಲಿವೆ. ಅವುಗಳಲ್ಲಿ ಒಂದರಲ್ಲಿ Parley ತೆರೆದು, ಇಲ್ಲಿ ಓದಲು ಹಂಚಿಕೊಳ್ಳಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
+  "earlier.asked": "ಕೇಳಲಾಗಿದೆ. ನಿಮ್ಮ ಇನ್ನೊಂದು ಸಾಧನದಲ್ಲಿ Parley ತೆರೆದು ಹಂಚಿಕೊಳ್ಳಿ ಟ್ಯಾಪ್ ಮಾಡಿ.",
 };

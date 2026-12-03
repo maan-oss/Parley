@@ -41,6 +41,7 @@ import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
 import { EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname } from "./ui";
+import { useLatch } from "./lazy";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
@@ -66,6 +67,7 @@ import { armNext, armText, placeOrigin, textOrigin } from "@/lib/send-flight";
 import { addOwnSticker, noteStickerSent, pictureBlob, pictureRef, stickerFlags } from "@/lib/sticker-store";
 import { STICKER_SIDE } from "@/lib/stickers";
 import { GIF_MAX_SECONDS } from "@/lib/gifs";
+import { pageVar, setPageVar } from "@/lib/page-vars";
 import { addOwnGif, noteGifSent } from "@/lib/gif-store";
 
 // The sticker maker, Make a GIF and the pack sheet load when they first open, so the composer doesn't carry them.
@@ -286,7 +288,7 @@ const NOTE_HOLD_DELAY = 200;
 function dockHeight() {
   const d = document.documentElement;
   const ih = window.innerHeight;
-  const live = parseFloat(d.style.getPropertyValue("--kb")) || 0;
+  const live = parseFloat(pageVar("--kb")) || 0;
   let kept = 0;
   try {
     kept = Number(localStorage.getItem("parley.kb")) || Number(localStorage.getItem("parley.kbr")) || 0;
@@ -421,12 +423,11 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
-    const root = document.documentElement;
-    const ro = new ResizeObserver(() => root.style.setProperty("--composer-h", `${Math.round(el.offsetHeight)}px`));
+    const ro = new ResizeObserver(() => setPageVar("--composer-h", `${Math.round(el.offsetHeight)}px`));
     ro.observe(el);
     return () => {
       ro.disconnect();
-      root.style.removeProperty("--composer-h");
+      setPageVar("--composer-h", null);
     };
   }, []);
   // The emoji panel stays built once it has been opened (it is heavy to build), and shows and hides in place.
@@ -434,6 +435,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const attachRef = useRef<HTMLDivElement | null>(null);
   const [emojiBuilt, setEmojiBuilt] = useState(false);
   if (panel === "emoji" && !emojiBuilt) setEmojiBuilt(true);
+  // Whether it has really been opened in this chat, not only built ahead (it fetches its GIFs and stickers only then).
+  const emojiSeen = useLatch(panel === "emoji");
   // On a touch screen (a phone, or a tablet such as an iPad) the emoji panel and the + menu are keyboards, as in WhatsApp:
   // each stands where the keys stand, at their height, along the foot of the chat, and the box sits on it as it sits on the
   // keys. Switched from the keys (the emoji button or the + with the keys up) it is there as they go down, and the box
@@ -452,13 +455,12 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   const goneNext = useRef(false);
   const dockTimer = useRef<number | undefined>(undefined);
   const placeDock = useCallback(() => {
-    const d = document.documentElement;
     const r = rootRef.current?.getBoundingClientRect();
-    d.style.setProperty("--ekb", `${dockHeight()}px`);
+    setPageVar("--ekb", `${dockHeight()}px`);
     // Along the foot of the chat it is in: the whole width on a phone, the conversation's pane on a tablet.
     if (r) {
-      d.style.setProperty("--ekb-x", `${Math.round(r.left)}px`);
-      d.style.setProperty("--ekb-w", `${Math.round(r.width)}px`);
+      setPageVar("--ekb-x", `${Math.round(r.left)}px`);
+      setPageVar("--ekb-w", `${Math.round(r.width)}px`);
     }
   }, []);
   useLayoutEffect(() => {
@@ -531,7 +533,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     let id = 0;
     // As a transition, so React builds it in small slices between frames and drops them for anything the person does (a
     // move back to the list, a tap): built in one go, it landed in the middle of those moves and stalled them on a phone.
-    const wait = window.setTimeout(() => (id = idle(() => startTransition(() => setEmojiBuilt(true)), { timeout: 3000 })), emojiUsed ? 300 : 1200);
+    const wait = window.setTimeout(() => (id = idle(() => startTransition(() => setEmojiBuilt(true)), { timeout: 3000 })), emojiUsed ? 300 : 2500);
     return () => {
       window.clearTimeout(wait);
       if (id) cancel(id);
@@ -1684,6 +1686,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       <EmojiPanel
         surface={false}
         fill={docked}
+        ahead={!emojiSeen}
         onPick={(e) => panelActs.current.insertEmoji(e)}
         onSticker={broadcast ? undefined : (pick) => panelActs.current.sendSticker(pick)}
         // The panel stays while a photo or video is picked, and goes once one is: a picker closed without one
@@ -1701,7 +1704,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         onMakeGif={() => gifInput.current?.click()}
       />
     ),
-    [broadcast, docked],
+    [broadcast, docked, emojiSeen],
   );
   if (disabled) {
     return (

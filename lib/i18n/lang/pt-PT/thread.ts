@@ -862,4 +862,6 @@ export const ptPT: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, a partir de {when}.",
   "schedule.skip": "Saltar",
   "schedule.stop": "Parar",
+  "earlier.note": "As mensagens anteriores ao início de sessão aqui estão nos seus outros dispositivos. Abra o Parley num deles e toque em Partilhar para as ler aqui.",
+  "earlier.asked": "Pedido feito. Abra o Parley no seu outro dispositivo e toque em Partilhar.",
 };

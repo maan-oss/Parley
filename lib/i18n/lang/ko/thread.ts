@@ -850,4 +850,6 @@ export const ko: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when}부터.",
   "schedule.skip": "건너뛰기",
   "schedule.stop": "중지",
+  "earlier.note": "여기에 로그인하기 전의 메시지는 다른 기기에 있어요. 그중 하나에서 Parley를 열고 ‘공유’를 탭하면 여기에서도 읽을 수 있어요.",
+  "earlier.asked": "요청했어요. 다른 기기에서 Parley를 열고 ‘공유’를 탭하세요.",
 };

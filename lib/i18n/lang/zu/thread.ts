@@ -850,4 +850,6 @@ export const zu: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, kuqala ngo-{when}.",
   "schedule.skip": "Yeqa",
   "schedule.stop": "Misa",
+  "earlier.note": "Imilayezo yangaphambi kokuthi ungene lapha isemadivayisini akho amanye. Vula i-Parley kwelinye lawo bese uthepha okuthi Yabelana ukuze uyifunde lapha.",
+  "earlier.asked": "Kuceliwe. Vula i-Parley kwenye idivayisi yakho bese uthepha okuthi Yabelana.",
 };

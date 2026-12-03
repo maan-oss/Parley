@@ -850,4 +850,6 @@ export const te: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} నుండి.",
   "schedule.skip": "దాటవేయి",
   "schedule.stop": "ఆపు",
+  "earlier.note": "మీరు ఇక్కడ సైన్ ఇన్ చేయడానికి ముందు సందేశాలు మీ ఇతర పరికరాల్లో ఉన్నాయి. వాటిలో ఒకదానిలో Parley తెరిచి, ఇక్కడ చదవడానికి “షేర్ చేయండి” నొక్కండి.",
+  "earlier.asked": "అభ్యర్థించబడింది. మీ మరో పరికరంలో Parley తెరిచి “షేర్ చేయండి” నొక్కండి.",
 };

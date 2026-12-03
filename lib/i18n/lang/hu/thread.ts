@@ -850,4 +850,6 @@ export const hu: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} kezdettel.",
   "schedule.skip": "Kihagyás",
   "schedule.stop": "Leállítás",
+  "earlier.note": "Az itteni bejelentkezésed előtti üzenetek a többi eszközödön vannak. Nyisd meg a Parley-t az egyiken, és koppints a Megosztás gombra, hogy itt is olvashasd őket.",
+  "earlier.asked": "Elkérve. Nyisd meg a Parley-t a másik eszközödön, és koppints a Megosztás gombra.",
 };

@@ -850,4 +850,6 @@ export const ms: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, bermula {when}.",
   "schedule.skip": "Langkau",
   "schedule.stop": "Henti",
+  "earlier.note": "Mesej sebelum anda log masuk di sini ada pada peranti anda yang lain. Buka Parley pada salah satu daripadanya dan ketik Kongsi untuk membacanya di sini.",
+  "earlier.asked": "Telah diminta. Buka Parley pada peranti anda yang lain dan ketik Kongsi.",
 };

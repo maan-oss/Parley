@@ -850,4 +850,6 @@ export const sq: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, duke filluar {when}.",
   "schedule.skip": "Kapërce",
   "schedule.stop": "Ndalo",
+  "earlier.note": "Mesazhet e para se të identifikoheshe këtu janë në pajisjet e tua të tjera. Hap Parley në njërën prej tyre dhe prek Ndaj për t’i lexuar këtu.",
+  "earlier.asked": "U kërkua. Hap Parley në pajisjen tjetër dhe prek Ndaj.",
 };

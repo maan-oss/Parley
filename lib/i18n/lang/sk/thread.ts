@@ -889,4 +889,6 @@ export const sk: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, od {when}.",
   "schedule.skip": "Preskočiť",
   "schedule.stop": "Zastaviť",
+  "earlier.note": "Správy spred prihlásenia sa tu sú na vašich ďalších zariadeniach. Otvorte Parley na jednom z nich a ťuknite na Zdieľať, aby ste ich mohli čítať aj tu.",
+  "earlier.asked": "Vyžiadané. Otvorte Parley na svojom druhom zariadení a ťuknite na Zdieľať.",
 };

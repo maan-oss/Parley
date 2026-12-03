@@ -850,4 +850,6 @@ export const mk: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, од {when}.",
   "schedule.skip": "Прескокни",
   "schedule.stop": "Запри",
+  "earlier.note": "Пораките од пред да се најавите овде се на вашите други уреди. Отворете го Parley на еден од нив и допрете „Сподели“ за да ги читате овде.",
+  "earlier.asked": "Побарано. Отворете го Parley на другиот уред и допрете „Сподели“.",
 };

@@ -949,4 +949,6 @@ export const ar: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}، بدءًا من {when}.",
   "schedule.skip": "تخطٍّ",
   "schedule.stop": "إيقاف",
+  "earlier.note": "الرسائل السابقة لتسجيل دخولك هنا موجودة على أجهزتك الأخرى. افتح Parley على أحدها واضغط «مشاركة» لقراءتها هنا.",
+  "earlier.asked": "تم الطلب. افتح Parley على جهازك الآخر واضغط «مشاركة».",
 };

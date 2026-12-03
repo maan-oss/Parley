@@ -850,4 +850,6 @@ export const fi: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, alkaen {when}.",
   "schedule.skip": "Ohita",
   "schedule.stop": "Lopeta",
+  "earlier.note": "Viestit ajalta ennen kuin kirjauduit tänne ovat muilla laitteillasi. Avaa Parley jollakin niistä ja napauta Jaa, niin voit lukea ne täällä.",
+  "earlier.asked": "Pyydetty. Avaa Parley toisella laitteellasi ja napauta Jaa.",
 };

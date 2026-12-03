@@ -850,4 +850,6 @@ export const uz: Translation<typeof en> = {
   "schedule.bookedRepeat": "{rule}, {when} dan boshlab.",
   "schedule.skip": "O‘tkazib yuborish",
   "schedule.stop": "To‘xtatish",
+  "earlier.note": "Bu yerga kirishingizdan oldingi xabarlar boshqa qurilmalaringizda. Ulardan birida Parley’ni oching va shu yerda o‘qish uchun Ulashish tugmasini bosing.",
+  "earlier.asked": "So‘raldi. Boshqa qurilmangizda Parley’ni oching va Ulashish tugmasini bosing.",
 };

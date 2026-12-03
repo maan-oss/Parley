@@ -255,6 +255,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const importedCount = useImportedCount();
   usePreloadChatSheets();
   useEffect(() => whenIdle(loadThread, 800), []);
+  // And what a chat fetches in its first seconds (its info page, the sticker and GIF tabs' code), while the list is at rest:
+  // left to the first chat opened, a few hundred kilobytes of code arrived and ran just as the person began to use it.
+  useEffect(() => whenIdle(() => Promise.all([import("./info"), import("./gif-panel"), import("./sticker-panel")]), 3200), []);
   useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect()]), 2500), []);
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");

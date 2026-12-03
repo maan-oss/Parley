@@ -12,7 +12,7 @@ import { initials } from "@/lib/format";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, uid } from "./provider";
-import { fade, ActionMenu, Avatar, Button, IconButton, spring, settleSpring, sheetSpring, useIsDesktop, useIsComputer, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
+import { fade, ActionMenu, Avatar, Button, IconButton, revealWhenLoaded, spring, settleSpring, sheetSpring, useIsDesktop, useIsComputer, useLayer, useMounted, useReduceMotion, type MenuItem, ConfirmSheet } from "./ui";
 import { MotionMaker } from "./motion-maker";
 import { MOTION_MIME, isMotionPath, photoPath } from "@/lib/photo-path";
 import { dataUrlToBlob, uploadBlob } from "./upload";
@@ -84,11 +84,15 @@ export function EditablePhoto({
   still,
   seal = false,
   pickRef,
+  over = false,
 }: {
   name: string;
   hue: number;
   photo: string;
   size: number;
+  // The opened photo is drawn over the whole page rather than where the picture sits: for a picture inside a sheet, which
+  // would otherwise hold the opened photo within itself.
+  over?: boolean;
   // Lets a control outside the photo (setup's "Add a photo" button) open the same choices its camera badge does.
   pickRef?: RefObject<(() => void) | null>;
   online?: boolean;
@@ -227,6 +231,14 @@ export function EditablePhoto({
     else openMenu();
   };
 
+  const opened = (
+    <AnimatePresence>
+      {viewing && photo && (
+        <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name, kind: isMotionPath(photo) ? "video" : "image", gif: isMotionPath(photo) }]} onClose={() => setViewing(false)} />
+      )}
+    </AnimatePresence>
+  );
+
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <button
@@ -299,11 +311,7 @@ export function EditablePhoto({
           <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
         </>
       )}
-      <AnimatePresence>
-        {viewing && photo && (
-          <PhotoViewer key={viewKey} items={[{ key: viewKey, src: photo, w: PHOTO_SIDE, h: PHOTO_SIDE, caption: name, kind: isMotionPath(photo) ? "video" : "image", gif: isMotionPath(photo) }]} onClose={() => setViewing(false)} />
-        )}
-      </AnimatePresence>
+      {over && typeof document !== "undefined" ? createPortal(opened, document.body) : opened}
     </div>
   );
 }
@@ -833,5 +841,30 @@ export function PhotoCropper({
       )}
     </AnimatePresence>,
     document.body,
+  );
+}
+
+// Someone else's banner, where it can't be changed: tap it to see it whole. Without one, the plain band in their colour.
+export function ViewableBanner({ name, banner, hue, className }: { name: string; banner?: string; hue: number; className?: string }) {
+  const { t } = useI18n();
+  const [viewing, setViewing] = useState(false);
+  useEffect(() => (banner ? whenIdle(loadViewer, 3000) : undefined), [banner]);
+  const key = `banner-of-${name}-${banner}`;
+  return (
+    <div className={cn("relative aspect-[3/1] w-full overflow-hidden", className)} style={banner ? undefined : { background: bannerTone(hue) }}>
+      {banner && (
+        <button type="button" data-photo={key} onClick={() => setViewing(true)} aria-label={t("info.bannerView", { name })} className="focus-inset block size-full">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} />
+        </button>
+      )}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {viewing && banner && <PhotoViewer key={key} items={[{ key, src: banner, w: BANNER_WIDTH, h: BANNER_WIDTH / BANNER_ASPECT, caption: name }]} onClose={() => setViewing(false)} canSave={false} />}
+          </AnimatePresence>,
+          document.body,
+        )}
+    </div>
   );
 }

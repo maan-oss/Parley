@@ -9,8 +9,8 @@ import type { Id, User } from "@/lib/types";
 import { profileOf } from "@/app/actions";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { bannerTone } from "./profile-photo";
-import { Avatar, Button, Sheet, revealWhenLoaded } from "./ui";
+import { EditablePhoto, ViewableBanner } from "./profile-photo";
+import { Button, Sheet } from "./ui";
 
 export function PersonSheet({ person, onClose, onMessage, layer }: { person: { id: Id; name: string } | null; onClose: () => void; onMessage: (id: Id) => void; layer?: string }) {
   const { state } = useApp();
@@ -36,15 +36,11 @@ export function PersonSheet({ person, onClose, onMessage, layer }: { person: { i
   return (
     <Sheet open={!!person} onClose={onClose} title={name} bare layer={layer}>
       <div data-person-sheet className="flex flex-col px-4 pb-5">
-        <div className="relative aspect-[3/1] w-full overflow-hidden rounded-[22px]" style={{ background: user?.banner ? undefined : bannerTone(user?.hue ?? 210) }}>
-          {user?.banner && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img ref={revealWhenLoaded} src={user.banner} alt="" className="size-full object-cover" />
-          )}
-        </div>
+        {/* The banner and the photo each open whole when tapped, as on the person's own page. */}
+        <ViewableBanner name={name} banner={user?.banner} hue={user?.hue ?? 210} className="rounded-[22px]" />
         <div className="-mt-[46px] flex flex-col items-center gap-1 px-2 text-center">
           <div className="rounded-full ring-[5px] ring-(--sheet-bg,var(--background))">
-            <Avatar name={name} hue={user?.hue ?? 210} photo={user?.photo} size={92} />
+            <EditablePhoto still over name={name} hue={user?.hue ?? 210} photo={user?.photo ?? ""} size={92} canEdit={false} subject="profile" onSave={() => {}} />
           </div>
           <h2 dir="auto" className="mt-2 max-w-full truncate text-[23px] leading-tight font-bold tracking-[-0.02em]">
             {name}
