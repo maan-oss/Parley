@@ -650,6 +650,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Whether this create-account screen's answer is ready to go on with. Next is quiet until it is (it can still be pressed:
   // that is how an answer that isn't right gets told what is wrong with it).
   const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : true;
+  // How a screen's own parts come in after a move: all together (data-step-in takes the stagger's wait off them).
+  const stepIn = moved === 1 ? "[animation:step-in-end_420ms_var(--ease-out)_both]" : moved === -1 ? "[animation:step-in-start_420ms_var(--ease-out)_both]" : undefined;
   return (
     <Shell
       intro={intro}
@@ -687,23 +689,24 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         ) : null
       }
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {mode === "recover" ? (
-          <motion.div key="recover" initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={fadeFast} className="flex flex-col items-center gap-4 text-center">
-            <Logo size={56} className="drop-shadow-[0_16px_22px_rgb(0_0_0/0.22)]" />
-            <div>
-              <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
-            </div>
-          </motion.div>
-        ) : intro || asked ? null : (
-          // Over the app (adding an account) the mark and the name head sign in only; a create-account question is its own
-          // heading under Back and the progress.
-          <motion.div key="brand" initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(-4px)" }} transition={fadeFast} className="flex flex-col items-center gap-3 text-center">
-            <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
-            <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* The screen's heading. A plain element, not one that fades out first: the screen under it changes shape in the same
+          frame (sign in sits in the middle, a create-account question starts at the top), so a heading still leaving would
+          jump with it. It comes in together with the form, as one screen. */}
+      {mode === "recover" ? (
+        <div key="recover" data-step-in={moved ? "" : undefined} className={cn("flex flex-col items-center gap-4 text-center", stepIn)}>
+          <Logo size={56} className="drop-shadow-[0_16px_22px_rgb(0_0_0/0.22)]" />
+          <div>
+            <h1 className="text-[26px] leading-tight font-bold tracking-[-0.02em]">{t("auth.recover.title")}</h1>
+          </div>
+        </div>
+      ) : intro || asked ? null : (
+        // Over the app (adding an account) the mark and the name head sign in only; a create-account question is its own
+        // heading under Back and the progress.
+        <div key="brand" data-auth-brand data-step-in={moved ? "" : undefined} className={cn("flex flex-col items-center gap-3 text-center", stepIn)}>
+          <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
+          <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
+        </div>
+      )}
 
       {endedNote && mode === "in" && (
         <p role="status" className="mt-4 rounded-2xl border border-border px-4 py-3 text-[14px] leading-relaxed text-muted-foreground">
@@ -723,13 +726,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         onKeyDownCapture={() => window.setTimeout(filled, 0)}
         noValidate
         data-step-in={moved ? "" : undefined}
-        className={cn(
-          "flex flex-col",
-          asked ? "flex-1" : "-mb-2",
-          moved === 1 && "[animation:step-in-end_420ms_var(--ease-out)_both]",
-          moved === -1 && "[animation:step-in-start_420ms_var(--ease-out)_both]",
-          !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]",
-        )}
+        className={cn("flex flex-col", asked ? "flex-1" : "-mb-2", stepIn, !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]")}
       >
         {asked && (
           <div className="mb-7 text-start md:mb-9">
@@ -909,9 +906,10 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           )}
         </AnimatePresence>
 
+        {/* The bot check, under the fields, there only while Cloudflare wants its box ticked (bot-check.ts). */}
+        {botOn && <div ref={setBotBox} data-bot-box={botAsking ? "asking" : "quiet"} className={botAsking ? "mb-3" : "h-0 overflow-hidden"} />}
         {/* A create-account screen's button is at the foot of the screen, above the keyboard on a phone. */}
         {asked && <div className="min-h-8 flex-1" />}
-        {botOn && <div ref={setBotBox} className={botAsking ? "mt-3" : undefined} />}
         <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, asked ? "h-14 text-[17px]" : "mt-1 mb-2")}>
           {busy && <Spinner size={17} />}
           {busy

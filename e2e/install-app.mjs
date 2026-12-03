@@ -44,7 +44,9 @@ try {
   await check("the manifest is one Chrome can install, with its id and start", async () => {
     await page.goto(`${BASE}/welcome`);
     const cdp = await desk.newCDPSession(page);
-    const { errors: installErrors } = await cdp.send("Page.getInstallabilityErrors");
+    // Chrome has named this list both ways.
+    const answer = await cdp.send("Page.getInstallabilityErrors");
+    const installErrors = answer.installabilityErrors ?? answer.errors ?? [];
     const blocking = installErrors.filter((e) => e.errorId !== "in-incognito");
     if (blocking.length) throw new Error(blocking.map((e) => e.errorId).join(", "));
     const res = await page.request.get(`${BASE}/manifest.webmanifest`);

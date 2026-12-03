@@ -506,6 +506,12 @@ function ConnectionBar() {
   const [listOpen, setListOpen] = useState(false);
   const listMounted = useLatch(listOpen);
   const waiting = useWaitingToSend(shown !== null || listOpen);
+  // The list of what is waiting is wanted when there is no network to fetch its code over, so the code is taken at a quiet
+  // moment after the app opens (it was a tap that did nothing, offline, on a device that hadn't kept that file yet).
+  useEffect(() => {
+    const id = window.setTimeout(() => void import("./waiting-sheet").catch(() => undefined), 3000);
+    return () => window.clearTimeout(id);
+  }, []);
   // For a moment after the bar goes, screen readers hear that the connection is back.
   const [back, setBack] = useState(false);
   const wasShown = useRef(false);

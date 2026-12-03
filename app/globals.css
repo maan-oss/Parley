@@ -1874,6 +1874,10 @@ html[data-reduce-motion="true"] .scroll-recede {
 .enter-stagger > :nth-child(n + 5) {
   animation-delay: 280ms;
 }
+/* A screen coming in from the side after a move (auth-screen.tsx, step-in) comes in whole: no part of it waits its turn. */
+.enter-stagger > [data-step-in] {
+  animation-delay: 0ms;
+}
 
 @keyframes call-ring {
   0% {

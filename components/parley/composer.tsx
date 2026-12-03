@@ -1012,7 +1012,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // ----- Quick replies: a business's saved answers, listed by "/" at the start of the box -----
 
   const quickOptions: QuickReply[] = state.me.business && !editing ? quickMatches(state.settings.quickReplies ?? [], text) : [];
-  const quickOpen = quickOptions.length > 0 && quickClosed !== text && !mentionOpen;
+  // Not while the + menu is open: it opens in the same place, and the list lay over it, taking its taps (a kept draft that
+  // starts with "/" brings the list back whenever the chat opens).
+  const quickOpen = quickOptions.length > 0 && quickClosed !== text && !mentionOpen && panel !== "attach";
   const activeQuick = quickOpen ? quickOptions[Math.min(quickIndex, quickOptions.length - 1)] : null;
   // The reply's words take the place of the "/": they go when the person sends them, sealed like anything typed.
   const chooseQuick = (r: QuickReply) => {

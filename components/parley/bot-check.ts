@@ -5,7 +5,8 @@ import { botCheckSiteKey } from "@/app/actions";
 
 // The bot check (Cloudflare Turnstile) on signing up, signing in, account recovery and joining a call as a guest. It runs
 // only when the server has it set up (botCheckSiteKey), and nobody sees it unless Cloudflare wants them to tick it: most
-// people pass without a sign of it, and the box shows only for the few Cloudflare isn't sure about.
+// people pass without a sign of it, and the box shows only for the few Cloudflare isn't sure about, and only until they
+// have ticked it (a passed box that stays, saying "Success!", is noise on the screen).
 
 const SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 // How long sending waits for a check that hasn't finished yet. Cloudflare usually answers within a second or two.
@@ -36,7 +37,8 @@ function loadTurnstile(): Promise<void> {
 }
 
 export type BotCheck = {
-  // The ref callback for the element the check is drawn into. Render that element only when `on` is true.
+  // The ref callback for the element the check is drawn into. Render that element only when `on` is true, and keep it
+  // closed (no height, cut off) unless `asking`: Cloudflare leaves its passed box up.
   setBox: (el: HTMLDivElement | null) => void;
   // Whether the check is set up on this server, so the element is there at all.
   on: boolean;
@@ -81,10 +83,12 @@ export function useBotCheck(enabled = true): BotCheck {
         callback: (value: string) => {
           token.current = value;
           for (const answer of waiting.current.splice(0)) answer(value);
+          setAsking(false);
         },
         "expired-callback": () => { token.current = undefined; },
         "error-callback": () => { token.current = undefined; },
         "before-interactive-callback": () => setAsking(true),
+        "after-interactive-callback": () => setAsking(false),
       });
     };
     if (turnstileApi()) draw();

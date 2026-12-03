@@ -237,7 +237,7 @@ export function CallLinkLobby({ token, preview, signedOut = false }: { token: st
                 <Lock size={13} strokeWidth={2.4} className="mt-[3px] shrink-0" aria-hidden />
                 {t("calls.guest.note")}
               </p>
-              {botOn && <div ref={setBotBox} className={botAsking ? "mt-3" : undefined} />}
+              {botOn && <div ref={setBotBox} className={botAsking ? "mt-3" : "h-0 overflow-hidden"} />}
             </form>
           )}
 
