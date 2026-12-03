@@ -2092,7 +2092,10 @@ function SheetPanel({
     const bg = shade.current;
     if (!el || !bg) return;
     const quiet = motionReduced();
-    bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: quiet ? 120 : 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    // The shade comes down gently, at an even pace, over the sheet's own rise. On a curve that did most of its darkening at
+    // the start, a phone that took a frame or two to draw the sheet showed the screen already dark in its first frame: a
+    // flash, not a dimming.
+    bg.animate([{ opacity: 0 }, { opacity: 1 }], quiet ? { duration: 120, easing: "ease-out" } : desktop ? { duration: 220, easing: "cubic-bezier(0.22, 1, 0.36, 1)" } : { duration: 320, easing: "cubic-bezier(0.4, 0, 0.6, 1)" });
     if (quiet) {
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
       return;

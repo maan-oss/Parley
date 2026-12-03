@@ -1,10 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import * as motion from "motion/react-m";
-import { Copy, Ellipsis, Image as ImageIcon, RotateCw, ScanQrCode, Share2 } from "lucide-react";
-import { myContactLink } from "@/app/actions";
+import { Copy, Ellipsis, Image as ImageIcon, MessageCircle, RotateCw, ScanQrCode, Share2 } from "lucide-react";
+import { contactCard, myContactLink, openContactLink } from "@/app/actions";
+import type { ContactLinkCard } from "@/lib/server/contact-links";
+import { useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
@@ -56,8 +57,10 @@ function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
   const { t, dir } = useI18n();
   const [tab, setTab] = useState<QrTab>(first);
   const still = usePrefersReducedMotion();
-  // Both stay in place, one over the other, so the sheet keeps its size and a switch is only a quick slide and fade: no
-  // waiting for one to go before the other comes, and My code doesn't load again. The camera runs only while Scan shows.
+  // Both stay built, so a switch is only a quick slide and fade: no waiting for one to go before the other comes, and My
+  // code doesn't load again. The one showing gives the sheet its height (the other lies over it, out of the flow, as it
+  // fades), so the sheet fits My code and fits Scan, gliding between the two, rather than keeping the taller one's height
+  // and leaving a band of nothing under the shorter. The camera runs only while Scan shows.
   const side = (k: QrTab) => (k === tab ? 0 : (k === "mine" ? -1 : 1) * (dir === "rtl" ? -1 : 1) * 28);
   const panel = (k: QrTab, body: ReactNode) => (
     <motion.div
@@ -66,7 +69,7 @@ function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
       aria-label={t(k === "mine" ? "settings.qr.mine" : "settings.qr.scan")}
       aria-hidden={k !== tab || undefined}
       inert={k !== tab || undefined}
-      className={cn("col-start-1 row-start-1 flex min-w-0 flex-col", k !== tab && "pointer-events-none")}
+      className={cn("flex min-w-0 flex-col", k !== tab && "pointer-events-none absolute inset-x-0 top-0")}
       initial={false}
       animate={{ opacity: k === tab ? 1 : 0, transform: `translateX(${still ? 0 : side(k)}px)` }}
       transition={{ type: "spring", visualDuration: 0.24, bounce: 0 }}
@@ -86,7 +89,7 @@ function QrBody({ first, onClose }: { first: QrTab; onClose: () => void }) {
           { value: "scan", label: t("settings.qr.scan") },
         ]}
       />
-      <div className="grid overflow-hidden">
+      <div className="relative overflow-x-clip">
         {panel("mine", <MyCode />)}
         {panel("scan", <ScanCode active={tab === "scan"} onOpen={onClose} />)}
       </div>
@@ -191,9 +194,15 @@ function MyCode() {
 }
 
 function ScanCode({ active, onOpen }: { active: boolean; onOpen: () => void }) {
-  const router = useRouter();
+  const router = useAppRouter();
+  const { sync } = useApp();
   const { t, errorText } = useI18n();
   const [camera, setCamera] = useState(true);
+  // Someone's code, read: their card shows here in the scanner's place, with Message. The app isn't left for the link's own
+  // page (/add/<token>), which is drawn outside it: going there and back built the whole app again around the new chat,
+  // and for a moment the chat it had just made wasn't on the device.
+  const [hit, setHit] = useState<{ token: string; card: ContactLinkCard } | null>(null);
+  const [opening, setOpening] = useState(false);
   // A new scanner each time it starts again, so the camera is asked for afresh.
   const [round, setRound] = useState(0);
   const [problem, setProblem] = useState<Problem | null>(null);
@@ -208,8 +217,35 @@ function ScanCode({ active, onOpen }: { active: boolean; onOpen: () => void }) {
       setProblem(failure("qr.notParley"));
       return;
     }
+    const contact = /^\/add\/([A-Za-z0-9_-]{20,64})$/.exec(path);
+    if (contact) {
+      setCamera(false);
+      setProblem(null);
+      setReading(true);
+      void answered(() => contactCard(contact[1])).then((res) => {
+        setReading(false);
+        if (!res.ok) return setProblem(res);
+        setHit({ token: contact[1], card: res.card });
+      });
+      return;
+    }
     onOpen();
     router.push(path);
+  };
+
+  // Message: the chat with them, made if it isn't there yet, and on this device before it opens.
+  const message = async () => {
+    if (!hit) return;
+    setOpening(true);
+    setProblem(null);
+    const res = await answered(() => openContactLink(hit.token));
+    if (!res.ok) {
+      setOpening(false);
+      return setProblem(res);
+    }
+    await sync().catch(() => {});
+    onOpen();
+    router.push(`/chats/${res.chatId}`);
   };
 
   const fromPhoto = async (picked: File | undefined) => {
@@ -230,14 +266,53 @@ function ScanCode({ active, onOpen }: { active: boolean; onOpen: () => void }) {
 
   const again = () => {
     setProblem(null);
+    setHit(null);
     setCamera(true);
     setRound((n) => n + 1);
   };
 
+  const who = hit?.card.user;
+  const first = who?.name.split(" ")[0] ?? "";
+  // Why there is no Message button, in the words the server would refuse with (as the link's own page says it).
+  const why =
+    hit?.card.state === "self"
+      ? t("chats.contactLink.self")
+      : hit?.card.state === "youBlocked"
+        ? t("errors.contacts.youBlocked")
+        : hit?.card.state === "unreachable"
+          ? t("errors.contacts.unreachable")
+          : hit?.card.state === "refused"
+            ? t("errors.contacts.messagesRefused", { name: first })
+            : null;
+
   return (
     <div className="flex flex-1 flex-col gap-3.5">
       <div className="mx-auto w-full max-w-[360px]">
-        {camera && active ? (
+        {hit && who ? (
+          <div data-scanned-card className="glass flex flex-col items-center rounded-[26px] px-6 pt-7 pb-5 text-center">
+            <Avatar name={who.name} hue={who.hue} photo={who.photo} size={84} />
+            <p className="mt-4 max-w-full text-[21px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere]" dir="auto">
+              {who.name}
+            </p>
+            <p className="mt-1 text-[13.5px] text-muted-foreground">
+              <bdi dir="ltr">@{who.handle}</bdi>
+            </p>
+            {who.about && (
+              <p className="mt-3 max-w-full text-[14.5px] leading-relaxed text-foreground/85 [overflow-wrap:anywhere]" dir="auto">
+                {who.about}
+              </p>
+            )}
+            {why && <p className="mt-3.5 text-[14px] leading-relaxed text-muted-foreground">{why}</p>}
+            {hit.card.state === "open" && (
+              <Button className="mt-6 w-full" disabled={opening} onClick={() => void message()}>
+                <MessageCircle size={17} aria-hidden /> {opening ? t("chats.contactLink.opening") : t("chats.contactLink.message")}
+              </Button>
+            )}
+            <Button variant="ghost" className="mt-1.5 w-full" disabled={opening} onClick={again}>
+              {t("settings.qr.scanAgain")}
+            </Button>
+          </div>
+        ) : camera && active ? (
           <QrScanner
             key={round}
             hint={t("settings.qr.pointCamera")}

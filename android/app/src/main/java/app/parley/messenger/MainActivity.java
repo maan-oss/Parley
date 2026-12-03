@@ -4,17 +4,25 @@ import android.app.PendingIntent;
 import android.app.PictureInPictureParams;
 import android.app.RemoteAction;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.res.Configuration;
 import android.graphics.drawable.Icon;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Rational;
+import android.webkit.JavascriptInterface;
+import android.webkit.WebView;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.IntentCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.JSObject;
+import com.getcapacitor.WebViewListener;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,6 +52,86 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         open = this;
         updatePip();
+        keyboardOverPage();
+    }
+
+    // ----- The keyboard -----
+    // The keys slide up over the page, and the page is told how tall they will be the moment they start, so the web app
+    // moves its message box (or whatever is being typed in) up with them on the keyboard's own curve
+    // (lib/keyboard-viewport.ts, as it does in Chrome). Left to Android, the web view was cut to its new height the instant
+    // the keys started to rise: a blank strip stood between the page and the rising keys, and the emoji panel, which stands
+    // where the keys stand, was thrown up the screen each time the two were swapped.
+    // From Android 11, where the keyboard's insets are reported as they change. Before that the page is resized as it
+    // always was (the page finds no ParleyIme and keeps to that).
+    private volatile int keysDp;
+    private int keysTold = -1;
+
+    private final class Ime {
+        // How tall the keys are now, in CSS pixels: asked by a page as it loads, in case they are already up.
+        @JavascriptInterface
+        public int height() {
+            return keysDp;
+        }
+    }
+
+    private void keyboardOverPage() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || getBridge() == null) return;
+        final WebView web = getBridge().getWebView();
+        if (web == null) return;
+        web.addJavascriptInterface(new Ime(), "ParleyIme");
+        // The page draws to the screen's edges on every Android (it keeps clear of the bars itself, env(safe-area-inset-*)).
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        final int webView = webViewMajor();
+        final float density = getResources().getDisplayMetrics().density;
+        final int bars = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+        // In place of Capacitor's own listener (SystemBars), which made room for the keys by shortening the page.
+        ViewCompat.setOnApplyWindowInsetsListener(getWindow().getDecorView(), (v, insets) -> {
+            Insets edge = insets.getInsets(bars);
+            boolean up = insets.isVisible(WindowInsetsCompat.Type.ime());
+            int ime = up ? insets.getInsets(WindowInsetsCompat.Type.ime()).bottom : 0;
+            // A web view that reads the bars' insets itself (140 on) draws under them; an older one is kept inside them.
+            boolean through = webView >= 140;
+            WindowInsetsCompat.Builder next = new WindowInsetsCompat.Builder(insets)
+                .setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE)
+                .setVisible(WindowInsetsCompat.Type.ime(), false);
+            if (through) {
+                v.setPadding(0, 0, 0, 0);
+                // Before 144 the web view's bottom inset was wrong while the keys were up; the keys cover the bar then anyway.
+                if (up && webView < 144) next.setInsets(bars, Insets.of(edge.left, edge.top, edge.right, 0));
+            } else {
+                v.setPadding(edge.left, edge.top, edge.right, edge.bottom);
+                next.setInsets(bars, Insets.NONE);
+            }
+            tellKeys(Math.round(Math.max(0, ime - (through ? 0 : edge.bottom)) / density));
+            return next.build();
+        });
+        getWindow().getDecorView().requestApplyInsets();
+        // Each page is told where the keys are once it has loaded: a page drawn before ParleyIme was there learns from this
+        // that the keys slide over it, and one loaded with the keys up learns their height.
+        getBridge().addWebViewListener(new WebViewListener() {
+            @Override
+            public void onPageLoaded(WebView view) {
+                keysTold = -1;
+                tellKeys(keysDp);
+            }
+        });
+    }
+
+    private void tellKeys(int dp) {
+        keysDp = dp;
+        if (dp == keysTold || getBridge() == null || getBridge().getWebView() == null) return;
+        keysTold = dp;
+        getBridge().getWebView().evaluateJavascript("window.__parleyIme&&window.__parleyIme(" + dp + ")", null);
+    }
+
+    private int webViewMajor() {
+        try {
+            PackageInfo info = WebView.getCurrentWebViewPackage();
+            if (info != null && info.versionName != null) return Integer.parseInt(info.versionName.split("\\.")[0]);
+        } catch (Exception e) {
+            // Not a number: treated as an old one.
+        }
+        return 0;
     }
 
     @Override

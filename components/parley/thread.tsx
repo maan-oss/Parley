@@ -42,7 +42,7 @@ import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
+import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Loading, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { Composer } from "./composer";
@@ -135,6 +135,48 @@ type Deleting = { messages: Message[]; everyone: boolean; fromPick: boolean };
 // The other person in a one-to-one chat; "" for a chat with yourself, so no call or block is offered against yourself.
 export function partnerOf(chat: Chat, meId: Id): Id {
   return chat.memberIds.find((id) => id !== meId) ?? "";
+}
+
+// A chat this device has no copy of. It may only be new: one just made from a scanned code, a link or another device, which
+// the server's next word brings. So the server is asked first, and the chat is called gone only if it still isn't there
+// once it has answered (the screen is drawn again with the chat the moment it arrives). Said at once, it told someone who
+// had just scanned a friend's code that their chat "isn't here anymore", over the very chat that was about to open.
+function MissingChat() {
+  const { sync } = useApp();
+  const { t } = useI18n();
+  const [asked, setAsked] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const done = () => {
+      if (live) setAsked(true);
+    };
+    void sync().then(done, done);
+    // Without a network the question has no answer: the screen says so after a moment rather than spinning on.
+    const id = window.setTimeout(done, 6000);
+    return () => {
+      live = false;
+      window.clearTimeout(id);
+    };
+  }, [sync]);
+  if (!asked) {
+    return (
+      <div className="grid min-h-0 flex-1 place-items-center" data-chat-coming>
+        <Loading />
+      </div>
+    );
+  }
+  return (
+    <StatusScreen
+      icon={MessageCircleX}
+      art="chats"
+      title={t("thread.gone")}
+      actions={
+        <StatusAction href="/chats" primary>
+          {t("chats.backToChats")}
+        </StatusAction>
+      }
+    />
+  );
 }
 
 // `covered`: a browser page is open over or beside this chat, so the header's subtitle holds still rather than marqueeing under it.
@@ -753,20 +795,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
   // Translate is offered only where something here can do it (translation.tsx).
   const translates = useTranslates();
-  if (!chat) {
-    return (
-      <StatusScreen
-        icon={MessageCircleX}
-        art="chats"
-        title={t("thread.gone")}
-        actions={
-          <StatusAction href="/chats" primary>
-            {t("chats.backToChats")}
-          </StatusAction>
-        }
-      />
-    );
-  }
+  if (!chat) return <MissingChat key={chatId} />;
 
   if (gated) {
     return (

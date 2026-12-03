@@ -61,6 +61,7 @@ import { cookies, headers } from "next/headers";
 import { I18nProvider } from "@/components/parley/i18n";
 import { isTimeZone, TZ_COOKIE } from "@/lib/i18n/format";
 import { RootMotion } from "@/components/parley/root-motion";
+import { NativeBars } from "@/components/parley/native-bars";
 import { TitleTips } from "@/components/parley/tooltip";
 import { ViewportHint } from "@/components/parley/viewport";
 import "./globals.css";
@@ -282,6 +283,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {children}
               <TitleTips />
             </RootMotion>
+            <NativeBars />
             {/* Lifts an account switch's veil once the page has drawn under it, whatever it draws first (the PIN screen of a
                 locked account, the chats, or a page outside the app). */}
             <SwitchArrival />

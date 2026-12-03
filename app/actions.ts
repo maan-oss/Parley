@@ -148,7 +148,7 @@ import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
-import { contactLinkFor, openByContactLink } from "@/lib/server/contact-links";
+import { contactLinkCard, contactLinkFor, openByContactLink, type ContactLinkCard } from "@/lib/server/contact-links";
 
 // A refusal has English text in `error`, and a `code` (with `vars`) when the errors namespace has words for it,
 // so a converted screen can show it in the person's language (lib/i18n/errors.ts).
@@ -922,6 +922,16 @@ export async function myContactLink(reset = false): Promise<Result<{ token: stri
 
 // Message, on the card a contact link opens: the one-to-one chat with the link's owner. Allowed under their "My contacts"
 // choice, since they shared the link; never under "Nobody" or a block (lib/server/contact-links.ts).
+// The card behind a contact link, for the QR sheet, which shows it in place when a code is scanned (qr-code.tsx): whose it
+// is and whether they can be messaged, as the link's own page shows (/add/<token>).
+export async function contactCard(token: string): Promise<Result<{ card: ContactLinkCard }>> {
+  const userId = await requireUser();
+  if (!userId) return failure("session.signInAgain");
+  if (typeof token !== "string") return failure("qr.invalid");
+  const card = await contactLinkCard(userId, token);
+  return card ? { ok: true, card } : failure("qr.invalid");
+}
+
 export async function openContactLink(token: string): Promise<Result<{ chatId: string }>> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");

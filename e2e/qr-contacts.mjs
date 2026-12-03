@@ -252,8 +252,10 @@ try {
   await check("a QR code from another site is refused", cSheet.getByRole("alert").filter({ hasText: "That QR code isn’t a Parley code." }).waitFor({ timeout: T }));
   await shot(C, "7-c-scan-not-parley.png");
   await cSheet.locator("input[data-qr-photo]").setInputFiles(path.join(OUT, "ada-code.png"));
-  await C.waitForURL(`**/add/${token}`, { timeout: T });
-  await check("Scan from a photo of Ada's code opens her card", card(C).getByRole("heading", { name: ADA.name }).waitFor({ timeout: T }));
+  // Her card shows in the sheet, in the scanner's place: the app isn't left for the link's own page.
+  await check("Scan from a photo of Ada's code shows her card in the sheet", cSheet.locator("[data-scanned-card]").getByText(ADA.name, { exact: true }).waitFor({ timeout: T }));
+  log(!new URL(C.url()).pathname.startsWith("/add/"), "and the app stays where it was");
+  await shot(C, "7b-c-scanned-card.png");
 
   await B.goto(`${BASE}/new/chat`);
   await B.getByRole("button", { name: /Scan QR code/ }).click();

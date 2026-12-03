@@ -2,7 +2,7 @@
 
 import { AnimatePresence, Reorder, useDragControls } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from "react";
 import { GripVertical, Heart, Minus, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { MAX_FAVORITES, canFavorite, chatOfFavorite, isFavorite, withFavorite } from "@/lib/favorites";
@@ -10,7 +10,7 @@ import { isRequest } from "@/lib/requests";
 import type { Chat, Id } from "@/lib/types";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Empty, Sheet, spring } from "./ui";
+import { Avatar, Button, Empty, Sheet, spring, useIsComputer } from "./ui";
 
 // Edit favourites, where the list is put in order, added to and trimmed. It loads when the chat list first needs it; adding a
 // chat from its menu or its info screen is favorite-toggle.ts. The rules are in lib/favorites.ts.
@@ -39,6 +39,11 @@ function FavoritesEditor() {
   const { t } = useI18n();
   const [adding, setAdding] = useState(false);
   const [query, setQuery] = useState("");
+  // The search takes the cursor by itself only where there are keys to type on. On a touch screen that brought the phone's
+  // keyboard up over the list the moment Add was pressed, before anything was asked for: there, the list simply opens and
+  // a tap in the search brings the keys.
+  const keys = useIsComputer();
+  const list = useRef<HTMLUListElement>(null);
   // The order while it is being dragged; the saved list otherwise.
   const [order, setOrder] = useState<Id[]>(state.favorites);
   const [dragging, setDragging] = useState(false);
@@ -90,6 +95,7 @@ function FavoritesEditor() {
     <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
       {entries.length > 0 ? (
         <Reorder.Group
+          ref={list}
           axis="y"
           values={order}
           onReorder={setOrder}
@@ -104,6 +110,7 @@ function FavoritesEditor() {
               entry={e}
               first={i === 0}
               last={i === entries.length - 1}
+              within={list}
               onMove={(step) => move(e.id, step)}
               onRemove={() => remove(e.id)}
               onDragStart={() => setDragging(true)}
@@ -124,7 +131,7 @@ function FavoritesEditor() {
           <motion.section key="add" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transform: "translateY(0px)" }} transition={spring} aria-label={t("chats.favorites.addTitle")} className="flex flex-col gap-2.5">
             <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
               <Search size={16} className="shrink-0 text-muted-foreground" aria-hidden />
-              <input autoFocus autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+              <input autoFocus={keys} autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
             </label>
             <ul role="list" className="glass no-scrollbar max-h-[42vh] divide-y divide-foreground/[0.07] overflow-y-auto overscroll-contain rounded-[22px]">
               {candidates.map((c) => (
@@ -157,7 +164,9 @@ function FavoritesEditor() {
 }
 
 // One favourite in Edit favourites: drag it by its handle (or press ↑ and ↓ on the handle) to move it, and − to take it out.
-function FavoriteRow({ entry, first, last, onMove, onRemove, onDragStart, onDragEnd }: { entry: Entry; first: boolean; last: boolean; onMove: (step: number) => void; onRemove: () => void; onDragStart: () => void; onDragEnd: () => void }) {
+// A dragged row stays inside the list (`within`), giving only a little at its top and foot: free, it could be pulled right out
+// of the card, where the card's edge cut it off and it vanished.
+function FavoriteRow({ entry, first, last, within, onMove, onRemove, onDragStart, onDragEnd }: { entry: Entry; first: boolean; last: boolean; within: RefObject<HTMLUListElement | null>; onMove: (step: number) => void; onRemove: () => void; onDragStart: () => void; onDragEnd: () => void }) {
   const { t } = useI18n();
   const controls = useDragControls();
   const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
@@ -174,6 +183,8 @@ function FavoriteRow({ entry, first, last, onMove, onRemove, onDragStart, onDrag
       value={entry.id}
       dragListener={false}
       dragControls={controls}
+      dragConstraints={within}
+      dragElastic={0.06}
       onDragStart={onDragStart}
       onDragEnd={onDragEnd}
       data-favorite={entry.id}

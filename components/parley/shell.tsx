@@ -1008,6 +1008,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     return Math.min(tabs.length - 1, Math.max(0, Math.floor(from / cell)));
   };
   const dragged = useRef(false);
+  // Where the lens is resting during a drag, and the tab the drag last opened.
+  const follow = useRef<{ over: number; timer: number; href: string | null }>({ over: -1, timer: 0, href: null });
   const lensEl = useRef<HTMLSpanElement>(null);
   // The lens's ink: the tabs again in full colour, seen only through a window the lens's size and place, over the bar's own
   // tabs. Wherever the lens covers a tab's icon or name, even an edge of it, that part reads dark, as through glass; the
@@ -1194,6 +1196,15 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     window.addEventListener("pointercancel", end, true);
   };
 
+  // The tab the dragged lens has come to rest on opens under it (onPointerMove).
+  const openWhileDragging = (at: number) => {
+    const tab = tabs[at];
+    if (!tab || !gesture.current?.on || tab.href === (follow.current.href ?? tabs[openAt.current]?.href)) return;
+    follow.current.href = tab.href;
+    noteBarMove(tab.href);
+    router.push(tab.href);
+  };
+
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const g = gesture.current;
     if (!g || g.id !== e.pointerId || !cell) return;
@@ -1202,6 +1213,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       // Only a sideways move takes the lens; a tap, or a scroll up the page, is left to the browser.
       if (Math.abs(dx) < BAR_DRAG || Math.abs(dx) < Math.abs(e.clientY - g.y)) return;
       g.on = true;
+      follow.current.over = g.tab;
+      follow.current.href = null;
       // From here the finger moves the lens itself (and a hold on Settings for the accounts is off).
       stopLens();
       press.onPointerCancel();
@@ -1222,6 +1235,14 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const v = Math.min(hi, Math.max(lo, g.at + dx));
     j.over = 0;
     lens.set(v);
+    // The screen follows the lens as it is dragged: the tab it is over opens once the lens has rested on it for a moment (a
+    // tab only crossed on the way to another is passed over), instead of nothing changing until the finger lifts.
+    const over = Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * v) / cell)));
+    if (over !== follow.current.over) {
+      follow.current.over = over;
+      window.clearTimeout(follow.current.timer);
+      follow.current.timer = window.setTimeout(() => openWhileDragging(over), 70);
+    }
   };
 
   // The lens back on the open tab, when a press didn't open the one it went to.
@@ -1260,15 +1281,22 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       return;
     }
     dragged.current = true;
+    // The tab open now: the one the drag last opened as it went (above), or the one it started on.
+    window.clearTimeout(follow.current.timer);
+    const openHref = follow.current.href ?? pathname;
+    follow.current.over = -1;
+    follow.current.href = null;
+    const open = Math.max(0, tabs.findIndex((tab) => tab.href === openHref));
     // Where it lands: the tab it is over, or, flicked, the next one the way it was going (as a page flicked on an iPhone goes
     // on to the next rather than back), and it carries the finger's speed into the landing.
     const speed = cancelled ? 0 : jelly.current.v * 1000;
     const projected = lens.get() + (Math.abs(speed) > 450 ? speed * 0.12 : 0);
-    const at = cancelled ? index : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * projected) / cell)));
+    const at = cancelled ? open : Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * projected) / cell)));
     const to = sign.current * at * cell;
     if (still) lens.set(to);
     else glideLens(to, LENS_SETTLE, speed);
-    if (!cancelled && at !== index) {
+    if (!cancelled && tabs[at].href !== openHref) {
+      setTapped(tabs[at].href);
       noteBarMove(tabs[at].href);
       router.push(tabs[at].href);
     }

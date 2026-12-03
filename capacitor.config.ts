@@ -49,6 +49,9 @@ const config: CapacitorConfig = {
   // browser's session ends after six hours, the app keeps its own.
   android: { appendUserAgent: " ParleyApp" },
   ios: { appendUserAgent: " ParleyApp" },
+  // Android's bars and keyboard are the app's own to fit round (MainActivity.keyboardOverPage): Capacitor's own handling made
+  // room for the keys by shortening the page, which is what the app now avoids.
+  plugins: { SystemBars: { insetsHandling: "disable" } },
 };
 
 export default config;

@@ -48,6 +48,26 @@ export async function deviceState(device: Device): Promise<State> {
   }
 }
 
+// The sheet that says what a device is for is shown once. A browser that remembers the answer says "granted" from then on;
+// the phone app's web view never does (it reports "prompt" every time, though the phone itself has the permission), and a
+// browser allowed "this time only" forgets. Either way the person has read it and said yes once: after that the device is
+// asked for straight away, with the browser's own question if it still has one.
+const SAID_YES = "parley.device-ok.";
+function saidYes(device: Device): boolean {
+  try {
+    return localStorage.getItem(SAID_YES + device) === "1";
+  } catch {
+    return false;
+  }
+}
+function noteYes(device: Device) {
+  try {
+    localStorage.setItem(SAID_YES + device, "1");
+  } catch {
+    // Storage blocked: the sheet shows again next time.
+  }
+}
+
 // The sheet has to be on screen to be answered. If nothing has shown it within a moment (the page that asked has no sheet,
 // or its code couldn't load), the ask answers yes, and the browser's own question takes its place, so nothing waits on it.
 let shownAt = 0;
@@ -87,8 +107,11 @@ export async function ensureDevice(device: Device, opts: { again?: boolean } = {
     void showBlocked(device);
     return false;
   }
+  // Said yes to the sheet before: straight on, and the caller's own request brings the browser's question if there is one.
+  if (saidYes(device)) return true;
   const yes = await askWithSheet(device);
   if (!yes) return false;
+  noteYes(device);
   // Continue: the browser's own question, then the stream it opened is closed again at once.
   try {
     const stream = await navigator.mediaDevices.getUserMedia(device === "mic" ? { audio: true } : { video: true });
@@ -126,7 +149,9 @@ export async function ensureDevices(devices: Device[]): Promise<boolean> {
     void showBlocked(blocked);
     return false;
   }
-  const unasked = devices.filter((_, i) => states[i] === "prompt");
+  const unasked = devices.filter((d, i) => states[i] === "prompt" && !saidYes(d));
   if (!unasked.length) return true;
-  return askWithSheet(unasked.includes("camera") ? "camera" : unasked[0]);
+  const yes = await askWithSheet(unasked.includes("camera") ? "camera" : unasked[0]);
+  if (yes) unasked.forEach(noteYes);
+  return yes;
 }
