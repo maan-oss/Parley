@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { planFile, saveImport, type ImportPlan, type SaveResult } from "@/lib/import/plan";
 import { syncVault } from "@/lib/import/vault";
 import { useApp, useCalmMotion } from "./provider";
-import { Button, Spinner, spring, popSpring, fade, fadeFast, useReduceMotion } from "./ui";
+import { Unfold, Button, Spinner, spring, popSpring, fade, fadeFast, useReduceMotion } from "./ui";
 import { PartLabel } from "./meet-editors";
 import { SourceGlyph } from "./source-marks";
 import { useI18n, useT } from "./i18n";
@@ -329,9 +329,9 @@ export function HowToExport({ open: always = false }: { open?: boolean }) {
       </button>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div key="how" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={reduce ? { duration: 0 } : spring} className="overflow-hidden">
+          <Unfold key="how" className="overflow-hidden">
             <div className="pt-3">{list}</div>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
     </div>

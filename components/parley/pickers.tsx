@@ -476,16 +476,12 @@ export function PollSwitch({ label, note, checked, disabled, onChange, children 
       {/* A note opens under its switch (and closes again), and a note that changes its words fades from one to the next. */}
       <AnimatePresence initial={false} mode="popLayout">
         {note && (
-          <motion.p
+          <Unfold as="p"
             key={note}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={spring}
             className="overflow-hidden pe-12 text-[12.5px] leading-snug text-muted-foreground"
           >
             <span className="block pt-1">{note}</span>
-          </motion.p>
+          </Unfold>
         )}
       </AnimatePresence>
       {children}
@@ -609,12 +605,8 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
         <div className="px-5 empty:hidden">
         <AnimatePresence initial={false}>
           {pickedChats.length > 0 && limit.chats > 1 && (
-            <motion.ul
+            <Unfold as="ul"
               key="chips"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={spring}
               aria-label={t("thread.forward.picked")}
               className="no-scrollbar -mx-1 flex shrink-0 gap-3 overflow-x-auto px-1"
             >
@@ -631,7 +623,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                   </button>
                 </motion.li>
               ))}
-            </motion.ul>
+            </Unfold>
           )}
         </AnimatePresence>
         </div>

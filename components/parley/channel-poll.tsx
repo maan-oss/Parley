@@ -18,7 +18,7 @@ import {
   type ChannelPollDuration,
 } from "@/lib/channel";
 import { useI18n } from "./i18n";
-import { Button, Sheet, progressSpring, spring, useNow } from "./ui";
+import { Unfold, Button, Sheet, progressSpring, spring, useNow } from "./ui";
 import { PollSwitch } from "./pickers";
 
 // A poll in a channel post, drawn as the chat's poll is (messages.tsx Poll): the question, whether one or several answers
@@ -156,12 +156,8 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
         />
         <AnimatePresence initial={false}>
           {options.map((o, i) => (
-            <motion.div
+            <Unfold
               key={o.key}
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={spring}
               className="overflow-hidden"
             >
               <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-2">
@@ -185,7 +181,7 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
                   </button>
                 )}
               </div>
-            </motion.div>
+            </Unfold>
           ))}
         </AnimatePresence>
         {options.length < CHANNEL_POLL_OPTIONS_MAX && (

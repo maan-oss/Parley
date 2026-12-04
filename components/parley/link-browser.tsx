@@ -28,7 +28,7 @@ import { copyText } from "./call-link-store";
 import { useApp } from "./provider";
 import { trackFrame, type FrameHistory } from "./frame-history";
 import { useTooltip } from "./tooltip";
-import { ActionMenu, BackChevron, Button, IconButton, revealWhenLoaded, Sheet, SheetActions, usePrefersReducedMotion, type MenuItem } from "./ui";
+import { Unfold, ActionMenu, BackChevron, Button, IconButton, revealWhenLoaded, Sheet, SheetActions, usePrefersReducedMotion, type MenuItem } from "./ui";
 
 type T = ReturnType<typeof useI18n>["t"];
 
@@ -672,9 +672,9 @@ function ScanSheet({
         </ol>
         <AnimatePresence initial={false}>
           {finished && (level === "caution" || level === "danger") && shownReasons(signals).length > 0 && (
-            <motion.div key="why" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} transition={spring} className="w-full overflow-hidden">
+            <Unfold key="why" className="w-full overflow-hidden">
               <Reasons signals={signals} className="pt-4" />
-            </motion.div>
+            </Unfold>
           )}
         </AnimatePresence>
         <div className="mt-6 w-full">

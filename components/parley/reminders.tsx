@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence } from "motion/react";
-import * as motion from "motion/react-m";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AlarmClock, BellOff, CalendarClock, CalendarDays, Clock3, Moon, Sunrise, Trash2 } from "lucide-react";
 import { sameDay } from "@/lib/format";
@@ -16,7 +15,7 @@ import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
 import { DateTimeCard } from "./schedule";
 import { uid, useApp } from "./provider";
-import { Button, useNow } from "./ui";
+import { Unfold, Button, useNow } from "./ui";
 import { openedContent, reminderOf, subscribeReminders, type OpenedReminder, type ReminderContent } from "./reminder-store";
 
 export type { OpenedReminder, ReminderContent };
@@ -190,11 +189,11 @@ export function RemindMessageSheet({ message, onClose }: { message: Message | nu
       </ul>
       <AnimatePresence initial={false}>
         {picking && openedAt > 0 && (
-          <motion.div key="pick" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+          <Unfold key="pick" className="overflow-hidden">
             <div className="pt-3">
               <DateTimeCard value={at} min={openedAt} max={openedAt + 365 * DAY} onChange={setAt} />
             </div>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       {current && (

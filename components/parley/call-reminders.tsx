@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence } from "motion/react";
-import * as motion from "motion/react-m";
 import { useEffect, useState } from "react";
 import { AlarmClock, CalendarClock, Clock3, Moon, Sunrise, Trash2 } from "lucide-react";
 import { sameDay } from "@/lib/format";
@@ -11,7 +10,7 @@ import type { CallLog, CallReminder } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
 import { uid, useApp } from "./provider";
-import { Button, useNow } from "./ui";
+import { Unfold, Button, useNow } from "./ui";
 import { Calendar } from "./date-picker";
 import { TimeWheels } from "./schedule";
 import { cn } from "@/lib/cn";
@@ -150,7 +149,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
       </ul>
       <AnimatePresence initial={false}>
         {picking && (
-          <motion.div key="pick" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+          <Unfold key="pick" className="overflow-hidden">
             <div className="flex flex-col gap-2.5 pt-3">
               {/* The day on Parley's own calendar, opened under its row: this is a sheet already, so no second one over it. */}
               <div className="glass overflow-hidden rounded-2xl">
@@ -162,7 +161,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
                 </button>
                 <AnimatePresence initial={false}>
                   {calendar && (
-                    <motion.div key="cal" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+                    <Unfold key="cal" className="overflow-hidden">
                       <Calendar
                         className="px-2 pb-2"
                         value={date}
@@ -173,7 +172,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
                           setCalendar(false);
                         }}
                       />
-                    </motion.div>
+                    </Unfold>
                   )}
                 </AnimatePresence>
               </div>
@@ -187,7 +186,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
                 </button>
                 <AnimatePresence initial={false}>
                   {clock && date && time && (
-                    <motion.div key="clock" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+                    <Unfold key="clock" className="overflow-hidden">
                       <div className="pt-1">
                         <TimeWheels
                           value={new Date(`${date}T${time}`).getTime()}
@@ -197,7 +196,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
                           }}
                         />
                       </div>
-                    </motion.div>
+                    </Unfold>
                   )}
                 </AnimatePresence>
               </div>
@@ -207,7 +206,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
                 </p>
               )}
             </div>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       {current && (

@@ -16,7 +16,7 @@ import type { BroadcastList, Chat, Id, Message, State, User } from "@/lib/types"
 import { broadcastContacts, openDirect } from "@/app/actions";
 import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
+import { Unfold, BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SearchField } from "./pickers";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
@@ -108,12 +108,8 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
     <div className="flex min-h-0 flex-1 flex-col">
       <AnimatePresence initial={false}>
         {pickedUsers.length > 0 && (
-          <motion.ul
+          <Unfold as="ul"
             key="chips"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={spring}
             aria-label={t("groups.broadcast.chosen")}
             className="no-scrollbar flex shrink-0 gap-3 overflow-x-auto px-1 pt-1 pb-3"
           >
@@ -130,7 +126,7 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
                 </button>
               </motion.li>
             ))}
-          </motion.ul>
+          </Unfold>
         )}
       </AnimatePresence>
       <SearchField value={q} onChange={setQ} placeholder={t("groups.broadcast.search")} />

@@ -10,7 +10,7 @@ import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
 import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, useNow, SUB_HEADER, revealWhenLoaded } from "./ui";
+import { Unfold, BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, useNow, SUB_HEADER, revealWhenLoaded } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
 import { ClosePill, CloseMark, StatusWords, UpdateThumb, WaveBars } from "./status-bits";
 import { STATUS_TEXT_INSET, textBox, useFontsTick, useSize } from "./status-composer";
@@ -123,7 +123,7 @@ export function StatusArchiveScreen() {
         <div ref={grid} className="mx-auto w-full max-w-[640px] px-3 md:px-6 split:max-w-none split:px-8">
           <AnimatePresence initial={false}>
           {!on && (
-            <motion.div key="off" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden" role="note">
+            <Unfold key="off" className="overflow-hidden" role="note">
             <div className="glass mb-4 flex items-start gap-3 rounded-[20px] px-4 py-3.5">
               <Archive size={20} strokeWidth={1.8} aria-hidden className="mt-0.5 shrink-0 text-muted-foreground" />
               <div className="min-w-0 flex-1">
@@ -134,7 +134,7 @@ export function StatusArchiveScreen() {
                 </Button>
               </div>
             </div>
-            </motion.div>
+            </Unfold>
           )}
           </AnimatePresence>
           {loaded && items.length === 0 ? (

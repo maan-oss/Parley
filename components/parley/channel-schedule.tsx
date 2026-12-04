@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { failure } from "@/lib/i18n/errors";
 import { CHANNEL_POST_MAX, CHANNEL_SCHEDULE_AHEAD_MS, CHANNEL_SCHEDULE_LEAD_MS, type ChannelRole, type ScheduledChannelPost } from "@/lib/channel";
 import { useI18n } from "./i18n";
-import { ActionMenu, Button, CharCount, ConfirmSheet, Sheet, fade, spring, useNow, type MenuItem, revealWhenLoaded } from "./ui";
+import { Unfold, ActionMenu, Button, CharCount, ConfirmSheet, Sheet, fade, spring, useNow, type MenuItem, revealWhenLoaded } from "./ui";
 import { DateTimeCard, QuickTimes, quickAt } from "./schedule";
 
 const MIN = 60_000;

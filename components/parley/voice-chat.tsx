@@ -14,7 +14,7 @@ import type { Translate } from "@/lib/i18n";
 import type { Chat, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Avatar, Group, Row, Sheet, spring, usePrefersReducedMotion, useNow } from "./ui";
+import { Unfold, Avatar, Group, Row, Sheet, spring, usePrefersReducedMotion, useNow } from "./ui";
 import { canHearHere, getOnDeviceSpeech, onDeviceSpeech, SPEECH_LANG } from "./transcript";
 import type { CaptionLine, LiveCaptions } from "./voice-captions";
 
@@ -323,7 +323,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
 
       <AnimatePresence initial={false}>
         {here && (
-          <motion.div key="in" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.7, 0.3, 1] }} className="overflow-hidden">
+          <Unfold key="in" className="overflow-hidden">
             <AnimatePresence initial={false}>
               {asker && (
                 <SpeakAsk key="ask" name={firstName(asker.name)} onAnswer={(yes) => controller.answerSpeak(yes)} />
@@ -427,7 +427,7 @@ export function VoiceChatDock({ chat }: { chat: Chat }) {
                 {t("group-call.voiceChat.leave")}
               </button>
             </div>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       <PersonSheet chat={chat} peerId={here ? person : null} place={person ? place(person) : 0} onClose={() => setPerson(null)} />

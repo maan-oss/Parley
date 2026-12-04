@@ -24,7 +24,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle } from "./ui";
+import { Unfold, Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -542,13 +542,9 @@ function ConnectionBar() {
       {back && !shown && <span className="sr-only">{t("chats.connection.back")}</span>}
       <AnimatePresence initial={false}>
         {shown && (
-          <motion.div
+          <Unfold
             key="connection"
             data-connection={shown}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={spring}
             className="overflow-hidden"
           >
             <button
@@ -578,7 +574,7 @@ function ConnectionBar() {
                 )}
               </AnimatePresence>
             </button>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       {listMounted && <WaitingSheet open={listOpen} onClose={() => setListOpen(false)} list={waiting} />}

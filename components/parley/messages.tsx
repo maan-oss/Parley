@@ -2754,17 +2754,14 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
       </div>
       <AnimatePresence initial={false}>
         {quiz?.explain && (answered || closed) && (
-          <motion.p
+          <Unfold as="p"
             key="why"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            transition={spring}
             dir="auto"
             className="mt-3 overflow-hidden rounded-xl bg-current/[0.08] px-3 py-2 text-start text-[13.5px] leading-snug"
           >
             <span className="font-semibold">{t("thread.poll.why")} </span>
             {quiz.explain}
-          </motion.p>
+          </Unfold>
         )}
       </AnimatePresence>
       <div className="mt-2.5 flex items-center justify-between gap-2">

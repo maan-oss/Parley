@@ -12,7 +12,7 @@ import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
+import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
@@ -216,12 +216,8 @@ export function CallsScreen() {
         {/* While searching, only what is found: the shortcuts, links and booked calls step aside. */}
         <AnimatePresence initial={false}>
           {!(fold.on || looking) && (
-            <motion.div
+            <Unfold
               key="extras"
-              initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-              animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-              exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-              transition={{ duration: 0.34, ease: [0.32, 0.72, 0, 1] }}
             >
         {/* The row of shortcuts: call someone, schedule a call, then the favourites, then a way to pick them. Parley has no
             phone numbers, so there is no keypad: people are called by who they are. */}
@@ -292,7 +288,7 @@ export function CallsScreen() {
         )}
 
         <UpcomingCalls onEdit={openSchedule} />
-            </motion.div>
+            </Unfold>
           )}
         </AnimatePresence>
 

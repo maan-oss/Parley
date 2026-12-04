@@ -778,19 +778,15 @@ function UsernameForm() {
         </label>
         <AnimatePresence initial={false}>
           {(until || problem) && (
-            <motion.p
+            <Unfold as="p"
               key="rules"
               id="username-rules"
               suppressHydrationWarning
               role={problem && !until ? "alert" : undefined}
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={spring}
               className={cn("overflow-hidden px-4 text-[13px] leading-relaxed", problem && !until ? "text-(--danger)" : "text-muted-foreground")}
             >
               <span className="block pb-3">{until ? t("settings.username.wait", { date: until }) : problem}</span>
-            </motion.p>
+            </Unfold>
           )}
         </AnimatePresence>
         <SaveReveal show={busy || (dirty && !wait)}>

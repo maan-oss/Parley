@@ -9,7 +9,7 @@ import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
 import { archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { Avatar, Button, RadioMark, Row, SectionLabel, spring, Loading, Switch } from "./ui";
+import { Unfold, Avatar, Button, RadioMark, Row, SectionLabel, spring, Loading, Switch } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { CloseMark } from "./status-bits";
 import { useI18n } from "./i18n";
@@ -225,17 +225,8 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
               {asking && (
                 // Marked while it opens or folds (data-growing): the drawer and the card round it then follow its height
                 // frame by frame, rather than each gliding after it on a spring of its own, which shook.
-                <motion.div
+                <Unfold
                   key="ask"
-                  // Its words and buttons fade over the same time it takes to open or fold, so what is in it and the room it
-                  // takes come and go as one, rather than the buttons vanishing first and an empty band closing after them.
-                  initial={{ height: 0, opacity: 0 }}
-                  // On a curve that lands exactly (a spring stops short and jumps its last half pixel, a judder at the very end).
-                  animate={{ height: "auto", opacity: 1, transition: { height: { duration: 0.34, ease: [0.32, 0.72, 0, 1] }, opacity: { duration: 0.28, delay: 0.03, ease: "easeOut" } } }}
-                  exit={{ height: 0, opacity: 0, transition: { height: { duration: 0.32, ease: [0.32, 0.72, 0, 1] }, opacity: { duration: 0.24, ease: [0.4, 0, 1, 1] } } }}
-                  onAnimationStart={() => askRef.current?.setAttribute("data-growing", "")}
-                  onAnimationComplete={() => askRef.current?.removeAttribute("data-growing")}
-                  ref={askRef}
                   className="overflow-hidden"
                 >
                   <div className="flex flex-col gap-3 px-4 pt-0.5 pb-4">
@@ -255,7 +246,7 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
                       </Button>
                     </div>
                   </div>
-                </motion.div>
+                </Unfold>
               )}
             </AnimatePresence>
           </div>

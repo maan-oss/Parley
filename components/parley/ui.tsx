@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, PresenceContext, useDragControls, useMoti
 import { glideTo, springTo } from "./motion-lazy";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useContext, Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject } from "react";
+import { useContext, Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { setPageVar } from "@/lib/page-vars";
@@ -1493,8 +1493,8 @@ export function choiceChip(on: boolean) {
   );
 }
 
-// On a phone a fold is not eased by its height, which lays the page out again at every frame (on a fast screen that is a
-// stutter, and the row half drawn at the fold's edge is what reads as clipping). The block takes its whole height at once
+// A fold is not eased by its height, which lays the page out again at every frame (on a fast screen or a slow device that
+// is a stutter, and the row half drawn at the fold's edge is what reads as clipping). The block takes its whole height at once
 // and three things then only move pictures already drawn, together, on one curve: what is under it starts where it was and
 // slides down to make room (each piece, up to the list or sheet that holds them); the block shows from its top edge down,
 // behind what is under it; and a sheet round it slides up by what it gained (SheetPanel, "parley:flip"). Closing is the
@@ -1502,9 +1502,12 @@ export function choiceChip(on: boolean) {
 const FLIP_SPRING = springCss(0.3, 0);
 // What stands under a block, in two kinds: what moves with the page (`flow`), and what is pinned to the foot of what
 // scrolls it (`pinned`: a sheet's buttons), which stays where it is on the screen whatever opens above it.
-function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[] } {
+function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[]; cards: HTMLElement[] } {
   const flow: HTMLElement[] = [];
   const pinned: HTMLElement[] = [];
+  // The boxes the block stands in that are drawn (a card's ground, its edge, its shadow): each grew with it, so each is
+  // shown only as far as its foot has travelled.
+  const cards: HTMLElement[] = [];
   let node: HTMLElement = box;
   for (let depth = 0; depth < 12 && node.parentElement; depth++) {
     const parent: HTMLElement = node.parentElement;
@@ -1517,10 +1520,22 @@ function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[]
       else if (s.getBoundingClientRect().top >= edge - 2) flow.push(s);
     }
     // No further than what scrolls them, or the sheet or screen they are in.
-    if (/(auto|scroll)/.test(getComputedStyle(parent).overflowY) || parent.matches("[data-sheet-panel], [data-shell-ready], body")) break;
+    const ps = getComputedStyle(parent);
+    if (/(auto|scroll)/.test(ps.overflowY) || parent.matches("[data-sheet-panel], [data-sheet-body], [data-shell-ready], body")) break;
+    const ground = ps.backgroundColor;
+    const drawn = (ground !== "transparent" && !/rgba?\([^)]*,\s*0\)$/.test(ground)) || ps.boxShadow !== "none" || parseFloat(ps.borderBottomWidth) > 0 || ps.backgroundImage !== "none";
+    if (drawn) cards.push(parent);
     node = parent;
   }
-  return { flow, pinned };
+  return { flow, pinned, cards };
+}
+// A box shown down to `cut` px above its foot, its lower corners still round and its top and sides (shadow and all) whole.
+function footClip(el: HTMLElement, cut: number): string {
+  const w = el.offsetWidth;
+  const y = Math.max(0, el.offsetHeight - cut);
+  const r = Math.min(parseFloat(getComputedStyle(el).borderBottomLeftRadius) || 0, y, w / 2);
+  const m = 48;
+  return `path("M ${-m} ${-m} H ${w + m} V ${y - r} H ${w} A ${r} ${r} 0 0 1 ${w - r} ${y} H ${r} A ${r} ${r} 0 0 1 0 ${y - r} H ${-m} Z")`;
 }
 type FoldRun = { stop: () => void; shut: () => number };
 // `from`: how far shut it is as this starts (1 shut, 0 open), so one turned round mid-way goes on from where it is.
@@ -1537,8 +1552,10 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   const detail = { opening, height: H * Math.abs(from - to), travel: 0 };
   box.dispatchEvent(new CustomEvent("parley:flip", { bubbles: true, detail }));
   const timing = { duration: FLIP_SPRING.duration, easing: FLIP_SPRING.easing, fill: (opening ? "none" : "forwards") as FillMode };
-  const lead = box.animate([{ clipPath: `inset(0 0 ${H * from}px 0)` }, { clipPath: `inset(0 0 ${H * to}px 0)` }], timing);
+  // (Open at the sides: a shadow or a row's halo reaching past the block's edge isn't cut while it moves.)
+  const lead = box.animate([{ clipPath: `inset(0 -48px ${H * from}px -48px)` }, { clipPath: `inset(0 -48px ${H * to}px -48px)` }], timing);
   const all: Animation[] = [lead, ...below.flow.map((s) => s.animate([{ translate: `0 ${-H * from}px` }, { translate: `0 ${-H * to}px` }], { ...timing, composite: "add" }))];
+  for (const card of below.cards) all.push(card.animate([{ clipPath: footClip(card, H * from) }, { clipPath: footClip(card, H * to) }], timing));
   if (detail.travel > 0.5)
     for (const s of below.pinned)
       all.push(s.animate(opening ? [{ translate: `0 ${-detail.travel}px` }, { translate: "0 0" }] : [{ translate: "0 0" }, { translate: `0 ${-detail.travel}px` }], { ...timing, composite: "add" }));
@@ -1557,23 +1574,26 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
     shut: () => from + (to - from) * (lead.effect?.getComputedTiming().progress ?? 1),
   };
 }
-// A block that comes and goes under AnimatePresence (a note, a few rows, a picker's extra fields): on a phone it folds as
-// above; on a computer its height eases. `className` is the block's own (its clip and its margins).
-export function Unfold({ className, children }: { className?: string; children: ReactNode }) {
-  const desktop = useIsDesktop();
-  if (!desktop)
+// A block that comes and goes under AnimatePresence (a note, a few rows, a picker's extra fields), folding as above.
+// `className` is the block's own (its clip and its margins); `as` when it is a list or a paragraph, which then stands
+// inside the fold.
+export function Unfold({ as, className, children, ...rest }: { as?: "ul" | "p"; className?: string; children: ReactNode } & Omit<HTMLAttributes<HTMLElement>, "className" | "children">) {
+  if (!as)
     return (
-      <FlipFold boxClassName={className}>
+      <FlipFold boxClassName={className} boxProps={rest}>
         {children}
       </FlipFold>
     );
+  const Tag = as;
   return (
-    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className={className}>
-      {children}
-    </motion.div>
+    <FlipFold>
+      <Tag {...(rest as HTMLAttributes<HTMLElement>)} className={className}>
+        {children}
+      </Tag>
+    </FlipFold>
   );
 }
-function FlipFold({ bulk = false, className, boxClassName, children }: { bulk?: boolean; className?: string; boxClassName?: string; children: ReactNode }) {
+function FlipFold({ bulk = false, className, boxClassName, boxProps, children }: { bulk?: boolean; className?: string; boxClassName?: string; boxProps?: HTMLAttributes<HTMLElement>; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const [present, safeToRemove] = usePresence();
@@ -1590,9 +1610,20 @@ function FlipFold({ bulk = false, className, boxClassName, children }: { bulk?: 
       run.current = null;
     };
   }, []);
+  const leaving = useRef(false);
   useLayoutEffect(() => {
-    if (present) return;
     const el = box.current;
+    if (present) {
+      // Brought back while it was folding away (or after: what holds it kept it): it opens again from where it had got to,
+      // and nothing of the folding is left on it (a clip held at its end would hide it, and what is in it couldn't be pressed).
+      if (!leaving.current) return;
+      leaving.current = false;
+      const from = run.current ? run.current.shut() : 1;
+      run.current?.stop();
+      run.current = el && !bulk && !motionReduced() ? flipFold(el, face.current, true, from) : null;
+      return;
+    }
+    leaving.current = true;
     if (!el || bulk || motionReduced()) {
       safeToRemove?.();
       return;
@@ -1602,7 +1633,7 @@ function FlipFold({ bulk = false, className, boxClassName, children }: { bulk?: 
     run.current = flipFold(el, face.current, false, from, () => safeToRemove?.());
   }, [present, safeToRemove, bulk]);
   return (
-    <div ref={box} data-fold className={boxClassName}>
+    <div {...boxProps} ref={box} data-fold className={boxClassName}>
       <div ref={face} className={className}>
         {children}
       </div>
@@ -1611,55 +1642,12 @@ function FlipFold({ bulk = false, className, boxClassName, children }: { bulk?: 
 }
 
 export function Folding({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
-  const desktop = useIsDesktop();
-  if (!desktop)
-    return (
-      <AnimatePresence initial={false} custom={bulk}>
-        {show && (
-          <FlipFold key={id} bulk={bulk} className={className}>
-            {children}
-          </FlipFold>
-        )}
-      </AnimatePresence>
-    );
-  return (
-    <FoldingEased show={show} id={id} bulk={bulk} className={className}>
-      {children}
-    </FoldingEased>
-  );
-}
-// A computer's: the height eased (the dialog there holds its top and grows from its foot, frame by frame).
-function FoldingEased({ show, id, bulk = false, className, children }: { show: boolean; id: string; bulk?: boolean; className?: string; children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
-  const mark = (on: boolean) => {
-    const el = box.current;
-    if (!el) return;
-    if (on) el.setAttribute("data-growing", "");
-    else el.removeAttribute("data-growing");
-  };
   return (
     <AnimatePresence initial={false} custom={bulk}>
       {show && (
-        <motion.div
-          key={id}
-          custom={bulk}
-          variants={FOLD_BOX}
-          initial={bulk ? false : "hidden"}
-          animate="shown"
-          exit="gone"
-          // Marked while it opens or folds, so a sheet round it moves with it frame by frame (SheetPanel).
-          onAnimationStart={(v) => {
-            mark(true);
-            if (!bulk) announceFold(box.current, v);
-          }}
-          onAnimationComplete={() => mark(false)}
-          ref={box}
-          className="fold-clip"
-        >
-          <motion.div custom={bulk} variants={FOLD_FACE} className={className}>
-            {children}
-          </motion.div>
-        </motion.div>
+        <FlipFold key={id} bulk={bulk} className={className}>
+          {children}
+        </FlipFold>
       )}
     </AnimatePresence>
   );
@@ -1721,8 +1709,7 @@ export function AutoHeight({ children, className }: { children: ReactNode; class
 // `eased`: the height eased everywhere, for a screen that centres what is in it (the sign-in and lock screens), where
 // what stands above the block moves as well as what stands under it.
 export function Reveal({ eased = false, children }: { eased?: boolean; children: ReactNode }) {
-  const desktop = useIsDesktop();
-  if (!desktop && !eased) return <FlipFold>{children}</FlipFold>;
+  if (!eased) return <FlipFold>{children}</FlipFold>;
   return <RevealEased>{children}</RevealEased>;
 }
 function RevealEased({ children }: { children: ReactNode }) {
@@ -2105,8 +2092,17 @@ function SheetPanel({
     // A block folding open or away inside the sheet on a phone (FlipFold): it has taken, or still holds, its whole height,
     // and asks the sheet to slide with it, starting in the same frame and on the same curve.
     let folding = 0;
+    // A computer's or tablet's dialog holds its top and grows from its foot, so there the body's own height travels (one
+    // box changing size, with nothing inside it laid out again), on the fold's curve; `tall` is that travel while it runs.
+    let tall: Animation | null = null;
+    const endTall = () => {
+      if (!tall) return;
+      tall.onfinish = null;
+      tall.cancel();
+      tall = null;
+    };
     const onFlip = (e: Event) => {
-      if (desktop || first) return;
+      if (first) return;
       const detail = (e as CustomEvent<{ opening: boolean; height: number; travel: number }>).detail;
       const b = body.current;
       const p = panel.current;
@@ -2115,6 +2111,32 @@ function SheetPanel({
         run++;
         glide.stop();
         glide = null;
+      }
+      if (desktop) {
+        const was = b.getBoundingClientRect().height;
+        const timing = { duration: FLIP_SPRING.duration, easing: FLIP_SPRING.easing };
+        if (detail.opening) {
+          const h = el.getBoundingClientRect().height;
+          endTall();
+          target = h;
+          lastAt = performance.now();
+          follow(h);
+          const now = b.getBoundingClientRect().height;
+          if (Math.abs(now - was) < 0.5) return;
+          const a = b.animate([{ height: `${was}px` }, { height: `${now}px` }], timing);
+          tall = a;
+          a.onfinish = () => {
+            if (tall === a) tall = null;
+          };
+        } else {
+          // Folding away: the block is still in the page, so the body is drawn shorter by it until the page closes up.
+          folding += detail.height;
+          const to = Math.min(was, Math.max(0, el.getBoundingClientRect().height - folding));
+          endTall();
+          if (Math.abs(to - was) < 0.5) return;
+          tall = b.animate([{ height: `${was}px` }, { height: `${to}px` }], { ...timing, fill: "forwards" });
+        }
+        return;
       }
       const offset = () => {
         const tf = getComputedStyle(p).transform;
@@ -2140,8 +2162,18 @@ function SheetPanel({
     host?.addEventListener("parley:flip", onFlip);
     // The observer's first call, straight after layout and before the first paint, gives the first height, fractions and all.
     const ro = new ResizeObserver((entries) => {
+      const h = entries[0]?.borderBoxSize?.[0]?.blockSize;
+      if (desktop && folding > 0 && tall && typeof h === "number") {
+        // The block that folded away is out of the page: the body takes the height it was already drawn at.
+        folding = 0;
+        endTall();
+        target = h;
+        lastAt = performance.now();
+        follow(h);
+        return;
+      }
       folding = 0;
-      measure(entries[0]?.borderBoxSize?.[0]?.blockSize);
+      measure(h);
     });
     ro.observe(el);
     return () => {
@@ -2150,6 +2182,7 @@ function SheetPanel({
       run++;
       glide?.stop();
       endSlide();
+      endTall();
     };
   }, [fits, still, bodyH, desktop, y]);
   // On a computer the dialog is placed once, in the middle, and then holds its top edge: a change inside it grows or shrinks

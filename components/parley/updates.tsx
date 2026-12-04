@@ -551,13 +551,13 @@ export function UpdatesScreen() {
           </button>
           <AnimatePresence initial={false}>
             {showMuted && (
-              <motion.ul key="muted" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className={card}>
+              <Unfold as="ul" key="muted" role="list" className={card}>
                 <AnimatePresence initial={false}>
                   {quiet.map((p) => (
                     <PersonRow key={p.user.id} section="quiet" person={p} pieces={piecesOf(p)} now={now} onOpen={open} onMenu={openMenu} />
                   ))}
                 </AnimatePresence>
-              </motion.ul>
+              </Unfold>
             )}
           </AnimatePresence>
         </section>

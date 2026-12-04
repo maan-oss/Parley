@@ -15,7 +15,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { deviceName } from "./device-name";
 import { QrPlate } from "./qr-plate";
-import { Button, ConfirmSheet, FloatField, Sheet, Spinner, spring, useIsDesktop } from "./ui";
+import { Unfold, Button, ConfirmSheet, FloatField, Sheet, Spinner, spring, useIsDesktop } from "./ui";
 
 // Two-step verification, passkeys and the recovery code. Each is a row on Settings → Account that opens its own sheet, where
 // it is set up or changed, and the security check-up on Settings → Safety opens the same sheets in place, so setting one up
@@ -90,9 +90,9 @@ function ErrorLine({ text }: { text: string | null }) {
   return (
     <AnimatePresence initial={false}>
       {text && (
-        <motion.p key="error" role="alert" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden px-1 text-[13.5px] text-(--danger)">
+        <Unfold as="p" key="error" role="alert" className="overflow-hidden px-1 text-[13.5px] text-(--danger)">
           {text}
-        </motion.p>
+        </Unfold>
       )}
     </AnimatePresence>
   );
@@ -339,7 +339,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
         <SheetIntro icon={Fingerprint} text={t("settings.passkeys.about")} />
         <AnimatePresence initial={false}>
           {list && list.length > 0 && (
-            <motion.ul key="list" role="list" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="glass overflow-hidden rounded-[22px]">
+            <Unfold as="ul" key="list" role="list" className="glass overflow-hidden rounded-[22px]">
               <AnimatePresence initial={false}>
                 {list.map((p) => (
                   <motion.li key={p.id} layout="position" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden border-t border-foreground/[0.07] first:border-t-0">
@@ -362,7 +362,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
                   </motion.li>
                 ))}
               </AnimatePresence>
-            </motion.ul>
+            </Unfold>
           )}
         </AnimatePresence>
         {!supported ? (
