@@ -22,6 +22,50 @@ function context(): AudioContext | null {
   return ctx;
 }
 
+// The audio, kept awake for as long as something is meant to be sounding (a ring, a call's tones): asked for at every beat
+// of a loop, not once at its start. A phone can put the page's audio to sleep under a call (the microphone opening changes
+// how the phone plays sound; the app's own call handling takes the phone's attention for sound), and audio woken only once
+// stayed asleep: the first call rang without a sound, and the next one, made with the audio by then awake, rang. So: asleep,
+// it is woken again at each beat; still asleep after a moment on a page that has been tapped, or "awake" with its clock
+// standing still, it is made afresh.
+let asleepSince = 0;
+let clock: { c: AudioContext | null; t: number; wall: number } = { c: null, t: 0, wall: 0 };
+let remadeAt = -Infinity;
+function remake(): AudioContext | null {
+  const now = performance.now();
+  if (now - remadeAt < 3000) return ctx;
+  remadeAt = now;
+  const old = ctx;
+  ctx = null;
+  asleepSince = 0;
+  clock = { c: null, t: 0, wall: 0 };
+  try {
+    void old?.close().catch(() => {});
+  } catch {
+    // Already gone.
+  }
+  return context();
+}
+function awake(): AudioContext | null {
+  const c = context();
+  if (!c) return null;
+  const now = performance.now();
+  if (c.state === "closed") return remake();
+  if (c.state !== "running") {
+    void c.resume().catch(() => {});
+    if (!asleepSince) asleepSince = now;
+    else if (now - asleepSince > 1200 && (navigator.userActivation?.hasBeenActive ?? true)) return remake();
+    return c;
+  }
+  asleepSince = 0;
+  if (clock.c !== c || now - clock.wall > 1000) clock = { c, t: c.currentTime, wall: now };
+  else if (now - clock.wall >= 300) {
+    if (c.currentTime - clock.t < 0.02) return remake();
+    clock = { c, t: c.currentTime, wall: now };
+  }
+  return c;
+}
+
 // Browsers only start sound after someone has tapped or typed on the page. The first tap or key press
 // wakes the audio, so a message arriving later can play its tone. Returns a cleanup function.
 // Making the audio costs the page a moment (on some computers a long one: it opens the sound device), so where the browser
@@ -45,12 +89,20 @@ export function primeAudio(): () => void {
     const c = context();
     if (c && c.state === "suspended") void c.resume().catch(() => {});
   };
+  // Back on the page (from another app, a permission prompt, the lock screen): audio the phone put to sleep is woken.
+  const back = () => {
+    if (document.visibilityState === "visible" && ctx && ctx.state !== "running" && ctx.state !== "closed") void ctx.resume().catch(() => {});
+  };
   const opts = { capture: true } as const;
   window.addEventListener("pointerdown", wake, opts);
   window.addEventListener("keydown", wake, opts);
+  document.addEventListener("visibilitychange", back);
+  window.addEventListener("focus", back);
   return () => {
     window.removeEventListener("pointerdown", wake, opts);
     window.removeEventListener("keydown", wake, opts);
+    document.removeEventListener("visibilitychange", back);
+    window.removeEventListener("focus", back);
   };
 }
 
@@ -153,21 +205,34 @@ function playRing(c: AudioContext, out: AudioNode, kind: RingKind, t: number) {
 // it can sound without a tap of its own; a page never tapped yet stays quiet (the browser's rule), and the phone vibrates.
 // Each ring is put on the audio clock a little ahead (never by a timer firing late), so the rhythm never drifts.
 export function startRing(kind: RingKind): () => void {
-  const c = context();
-  if (c && c.state !== "running") void c.resume().catch(() => {});
-  const out = c?.createGain() ?? null;
-  if (c && out) {
-    // (The ringing tone a caller hears was a good deal quieter than the ring: on a phone held away it was easy to miss.)
-    out.gain.value = kind === "incoming" ? 0.9 : 1;
-    out.connect(c.destination);
-  }
+  let c: AudioContext | null = null;
+  let out: GainNode | null = null;
   const { period, beats } = RING[kind];
   const AHEAD = 0.35;
   // When the next ring starts: on the audio clock while there is sound, on the page's clock while there isn't.
-  let next = c && c.state === "running" ? c.currentTime + 0.03 : -1;
+  let next = -1;
   let wallNext = performance.now() + 30;
+  // The audio as it is now (awake): woken if it sleeps, and the ring moved onto a new one if it had to be made afresh.
+  const bind = () => {
+    const live = awake();
+    if (live === c) return;
+    try {
+      out?.disconnect();
+    } catch {
+      // Its audio is gone.
+    }
+    c = live;
+    out = null;
+    next = -1;
+    if (!c) return;
+    out = c.createGain();
+    // (The ringing tone a caller hears was a good deal quieter than the ring: on a phone held away it was easy to miss.)
+    out.gain.value = kind === "incoming" ? 0.9 : 1;
+    out.connect(c.destination);
+  };
   const announce = (inMs: number) => beats.forEach((b, i) => ringBeats.forEach((fn) => fn(kind, Math.max(0, inMs + b * 1000), i === 0)));
   const tick = () => {
+    bind();
     if (c && out && c.state === "running") {
       // The sound has just woken (or the page was away): the ring carries on from where the page's clock had it.
       if (next < c.currentTime) next = c.currentTime + Math.max(0.03, (wallNext - performance.now()) / 1000);
@@ -190,14 +255,21 @@ export function startRing(kind: RingKind): () => void {
   const timer = window.setInterval(tick, 100);
   return () => {
     window.clearInterval(timer);
-    if (!c || !out) return;
+    const gone = out;
+    if (!c || !gone) return;
     // A short fade rather than a cut, so a ring answered mid-note doesn't click.
     try {
-      out.gain.setTargetAtTime(0, c.currentTime, 0.03);
+      gone.gain.setTargetAtTime(0, c.currentTime, 0.03);
     } catch {
       // The context is gone.
     }
-    window.setTimeout(() => out.disconnect(), 200);
+    window.setTimeout(() => {
+      try {
+        gone.disconnect();
+      } catch {
+        // Already let go.
+      }
+    }, 200);
   };
 }
 
@@ -239,17 +311,29 @@ const LOOPS: Record<CallLoop, { period: number; play: (c: AudioContext, out: Aud
   },
 };
 export function startCallLoop(kind: CallLoop): () => void {
-  const c = context();
-  if (!c) return () => {};
-  if (c.state !== "running") void c.resume().catch(() => {});
-  const out = c.createGain();
-  out.gain.value = 1.5;
-  out.connect(c.destination);
+  let c: AudioContext | null = null;
+  let out: GainNode | null = null;
   const { period, play } = LOOPS[kind];
   // On the audio clock, a little ahead, as the ring is: a timer firing late never bends the rhythm.
   let next = -1;
   const tick = () => {
-    if (c.state !== "running") return;
+    const live = awake();
+    if (live !== c) {
+      try {
+        out?.disconnect();
+      } catch {
+        // Its audio is gone.
+      }
+      c = live;
+      out = null;
+      next = -1;
+      if (c) {
+        out = c.createGain();
+        out.gain.value = 1.5;
+        out.connect(c.destination);
+      }
+    }
+    if (!c || !out || c.state !== "running") return;
     if (next < c.currentTime) next = c.currentTime + 0.05;
     while (next < c.currentTime + 0.35) {
       play(c, out, next);
@@ -260,18 +344,37 @@ export function startCallLoop(kind: CallLoop): () => void {
   const timer = window.setInterval(tick, 100);
   return () => {
     window.clearInterval(timer);
+    const gone = out;
+    if (!c || !gone) return;
     try {
-      out.gain.setTargetAtTime(0, c.currentTime, 0.03);
+      gone.gain.setTargetAtTime(0, c.currentTime, 0.03);
     } catch {
       // The context is gone.
     }
-    window.setTimeout(() => out.disconnect(), 200);
+    window.setTimeout(() => {
+      try {
+        gone.disconnect();
+      } catch {
+        // Already let go.
+      }
+    }, 200);
   };
 }
 export function playCallCue(name: CallCue): void {
-  const c = context();
-  if (!c) return;
-  if (c.state !== "running") void c.resume().catch(() => {});
+  const first = awake();
+  if (!first) return;
+  if (first.state === "running") return soundCue(first, name);
+  // Asleep: it is woken, and the cue sounds as soon as it is (within a second and a half, or it would come too late to mean
+  // anything). Set on a sleeping clock, it would sound whenever the audio next woke.
+  const since = performance.now();
+  const wait = () => {
+    const live = awake();
+    if (live && live.state === "running") return soundCue(live, name);
+    if (performance.now() - since < 1500) window.setTimeout(wait, 80);
+  };
+  window.setTimeout(wait, 80);
+}
+function soundCue(c: AudioContext, name: CallCue): void {
   const out = c.createGain();
   out.gain.value = 1.6;
   out.connect(c.destination);

@@ -25,6 +25,14 @@ function after(el: HTMLElement): HTMLElement[] {
   for (let n = el.nextElementSibling; n; n = n.nextElementSibling) if (n instanceof HTMLElement) out.push(n);
   return out;
 }
+// How far the bar's coming moved this part of the page: the bar's own height for the bar, and for the screen under it that
+// less the room it gives back (on a phone the screen is drawn up under the bar by the status bar's height: globals.css,
+// data-call-bar).
+function roomFor(n: HTMLElement, bar: HTMLElement, h: number): number {
+  if (n === bar) return h;
+  const up = parseFloat(getComputedStyle(n).marginTop);
+  return Math.max(0, h + (up < 0 ? up : 0));
+}
 function BarIn({ children, landed }: { children: ReactNode; landed: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [present, safeToRemove] = usePresence();
@@ -38,7 +46,7 @@ function BarIn({ children, landed }: { children: ReactNode; landed: boolean }) {
     const h = el?.offsetHeight ?? 0;
     if (el && h && !landed && !motionReduced()) {
       const { duration, easing } = springCss(0.34, 0);
-      moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: `translateY(${-h}px)` }, { transform: "translateY(0px)" }], { duration, easing }));
+      moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: `translateY(${-roomFor(n, el, h)}px)` }, { transform: "translateY(0px)" }], { duration, easing }));
     }
     return stop;
     // Only as it arrives.
@@ -51,14 +59,14 @@ function BarIn({ children, landed }: { children: ReactNode; landed: boolean }) {
     stop();
     if (!el || !h || motionReduced()) return void safeToRemove?.();
     const timing: KeyframeAnimationOptions = { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" };
-    moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: "translateY(0px)" }, { transform: `translateY(${-h}px)` }], timing));
+    moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: "translateY(0px)" }, { transform: `translateY(${-roomFor(n, el, h)}px)` }], timing));
     // The room goes in the same frame the slide is let go (the bar's unmount cancels it), so nothing jumps.
     void Promise.all(moving.current.map((a) => a.finished))
       .catch(() => undefined)
       .then(() => safeToRemove?.());
   }, [present, safeToRemove]);
   return (
-    <div ref={ref} className="relative z-[45] flow-root shrink-0">
+    <div ref={ref} data-call-bar className="relative z-[45] flow-root shrink-0">
       {children}
     </div>
   );

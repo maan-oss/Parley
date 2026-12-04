@@ -2122,6 +2122,16 @@ html[data-reduce-motion="true"] .call-wave[data-on] > span {
   }
 }
 
+/* A phone's call bar stands in the page, under the status bar, and the screen under it starts below the bar. But every
+   screen's own top keeps room for the status bar as well, which with the bar there was an empty band, as tall as the
+   status bar, between the bar and the screen's first line. The screen is drawn up by that much, so its top is right
+   under the bar. */
+@media (max-width: 767.98px) {
+  [data-call-bar] ~ :not([data-call-bar], .absolute, .fixed) {
+    margin-top: calc(-1 * env(safe-area-inset-top));
+  }
+}
+
 /* A pointer on anything that acts. In the base layer, so a utility (cursor-default, disabled:cursor-default) still wins
    over these generic rules, and the rules below stay out of a control's own class. */
 @layer base {
