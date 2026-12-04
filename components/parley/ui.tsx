@@ -1578,6 +1578,55 @@ function footRing(card: HTMLElement): { el: HTMLElement; show: string } | null {
   // From where the card's corners begin to round, down through its shadow.
   return { el, show: `inset(${Math.max(0, card.offsetHeight - r)}px -48px -64px -48px)` };
 }
+// In a phone's sheet a card that grew isn't cut at all (a cut is drawn again at every frame): a strip of the sheet's own
+// flat colour lies over the part of it that isn't due yet and slides away, and the card's foot (its ground, round corners,
+// edge and shadow, on a box of its own) travels along the strip's top. Nothing is drawn while they move. `hide`: how much of
+// the card's foot is ever out of sight. Left out, as the ring is, if putting them in the page moves anything.
+function footCover(card: HTMLElement, hide: number): { cover: HTMLElement; foot: HTMLElement } | null {
+  const cs = getComputedStyle(card);
+  const parent = card.parentElement;
+  if (!parent) return null;
+  const was = card.getBoundingClientRect();
+  const room = parent.getBoundingClientRect().height;
+  const w = card.offsetWidth;
+  const h = card.offsetHeight;
+  const r = Math.min(parseFloat(cs.borderBottomLeftRadius) || 0, h / 2);
+  const shadow = cs.boxShadow === "none" ? "" : cs.boxShadow.split(/,(?![^(]*\))/).filter((part) => !/inset/.test(part)).join(",").trim();
+  const edge = parseFloat(cs.borderBottomWidth) || 0;
+  const make = (style: Partial<CSSStyleDeclaration>) => {
+    const el = document.createElement("div");
+    el.setAttribute("aria-hidden", "true");
+    el.setAttribute("data-fold-foot", "");
+    Object.assign(el.style, { position: "absolute", left: "0px", top: "0px", margin: "0", boxSizing: "border-box", pointerEvents: "none", willChange: "transform" }, style);
+    return el;
+  };
+  const cover = make({ width: `${w + 96}px`, height: `${hide + r + 64}px`, background: "var(--sheet-solid)" });
+  const foot = make({
+    width: `${w}px`,
+    height: `${h}px`,
+    backgroundColor: cs.backgroundColor,
+    backgroundImage: cs.backgroundImage,
+    borderRadius: cs.borderRadius,
+    border: edge > 0 ? `${cs.borderBottomWidth} ${cs.borderBottomStyle} ${cs.borderBottomColor}` : "none",
+    boxShadow: shadow || "none",
+    // Only from where its corners begin to round, down through its shadow.
+    clipPath: `inset(${Math.max(0, h - r)}px -48px -64px -48px)`,
+  });
+  card.after(cover, foot);
+  const now = card.getBoundingClientRect();
+  if (Math.abs(now.top - was.top) > 0.5 || Math.abs(now.height - was.height) > 0.5 || Math.abs(parent.getBoundingClientRect().height - room) > 0.5) {
+    cover.remove();
+    foot.remove();
+    return null;
+  }
+  const c = cover.getBoundingClientRect();
+  cover.style.left = `${was.left - 48 - c.left}px`;
+  cover.style.top = `${was.bottom - hide - r - c.top}px`;
+  const f = foot.getBoundingClientRect();
+  foot.style.left = `${was.left - f.left}px`;
+  foot.style.top = `${was.top - f.top}px`;
+  return { cover, foot };
+}
 type FoldRun = { stop: () => void; shut: () => number };
 // `from`: how far shut it is as this starts (1 shut, 0 open), so one turned round mid-way goes on from where it is.
 function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, from: number, done?: () => void): FoldRun {
@@ -1594,10 +1643,66 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   box.dispatchEvent(new CustomEvent("parley:flip", { bubbles: true, detail }));
   const timing = { duration: FLIP_SPRING.duration, easing: FLIP_SPRING.easing, fill: (opening ? "none" : "forwards") as FillMode };
   // (Open at the sides: a shadow or a row's halo reaching past the block's edge isn't cut while it moves.)
-  const lead = box.animate([{ clipPath: `inset(0 -48px ${H * from}px -48px)` }, { clipPath: `inset(0 -48px ${H * to}px -48px)` }], timing);
-  const all: Animation[] = [lead, ...below.flow.map((s) => s.animate([{ translate: `0 ${-H * from}px` }, { translate: `0 ${-H * to}px` }], { ...timing, composite: "add" }))];
+  // In a phone's sheet, what a fold moves is made a picture of its own once and kept one for as long as the sheet is up:
+  // made for each fold and folded back into the sheet after it, every card under the fold was drawn twice over each time.
+  // (Only there: a sheet is short-lived and holds a handful of blocks; a long page would gather pictures without end.)
+  const inSheet = !!box.closest("[data-sheet-panel]") && window.matchMedia("(width < 48rem)").matches;
+  if (inSheet) for (const el of [...below.flow, ...below.pinned, ...below.cards]) el.style.willChange = "transform";
+  // The block is uncovered from its top edge down. A plain block (nothing drawn of its own: no ground, edge or shadow) is
+  // moved up by what is still hidden, cut at its own foot, while what is in it is moved down by as much and so stands
+  // still: two moves of pictures already drawn, and nothing drawn again. A block with something of its own drawn, which
+  // must not travel, is cut where it stands instead (drawn at each frame).
+  const bs = getComputedStyle(box);
+  const plain =
+    !!face &&
+    bs.transform === "none" &&
+    getComputedStyle(face).transform === "none" &&
+    bs.boxShadow === "none" &&
+    bs.backgroundImage === "none" &&
+    (bs.backgroundColor === "transparent" || /rgba?\([^)]*,\s*0\)$/.test(bs.backgroundColor)) &&
+    [bs.borderTopWidth, bs.borderBottomWidth, bs.borderLeftWidth, bs.borderRightWidth].every((v) => parseFloat(v) === 0);
+  let unset = () => {};
+  let lead: Animation;
+  const all: Animation[] = [];
+  if (plain && face) {
+    const kept = { clip: box.style.overflowY, hit: box.style.pointerEvents, faceHit: face.style.pointerEvents };
+    box.style.overflowY = "clip";
+    // (Moved up, the empty block lies over what is above it: it takes no touches itself, what is in it still does.)
+    box.style.pointerEvents = "none";
+    face.style.pointerEvents = "auto";
+    unset = () => {
+      box.style.overflowY = kept.clip;
+      box.style.pointerEvents = kept.hit;
+      face.style.pointerEvents = kept.faceHit;
+    };
+    lead = box.animate([{ transform: `translateY(${-H * from}px)` }, { transform: `translateY(${-H * to}px)` }], timing);
+    all.push(lead, face.animate([{ transform: `translateY(${H * from}px)` }, { transform: `translateY(${H * to}px)` }], timing));
+  } else {
+    lead = box.animate([{ clipPath: `inset(0 -48px ${H * from}px -48px)` }, { clipPath: `inset(0 -48px ${H * to}px -48px)` }], timing);
+    all.push(lead);
+  }
+  // What is under it moves as plain pictures where it can (the phone itself runs such a move, in step with the block's),
+  // and added to a move of its own where it has one (another fold above it still running).
+  const still = (el: HTMLElement) => {
+    const cs = getComputedStyle(el);
+    return cs.transform === "none" && cs.translate === "none";
+  };
+  all.push(
+    ...below.flow.map((s) =>
+      still(s)
+        ? s.animate([{ transform: `translateY(${-H * from}px)` }, { transform: `translateY(${-H * to}px)` }], timing)
+        : s.animate([{ translate: `0 ${-H * from}px` }, { translate: `0 ${-H * to}px` }], { ...timing, composite: "add" }),
+    ),
+  );
   const rings: HTMLElement[] = [];
   for (const card of below.cards) {
+    const strip = inSheet ? footCover(card, H) : null;
+    if (strip) {
+      rings.push(strip.cover, strip.foot);
+      all.push(strip.cover.animate([{ transform: `translateY(${H * (1 - from)}px)` }, { transform: `translateY(${H * (1 - to)}px)` }], timing));
+      all.push(strip.foot.animate([{ transform: `translateY(${-H * from}px)` }, { transform: `translateY(${-H * to}px)` }], timing));
+      continue;
+    }
     all.push(card.animate([{ clipPath: footClip(card, H * from) }, { clipPath: footClip(card, H * to) }], timing));
     const ring = footRing(card);
     if (!ring) continue;
@@ -1610,13 +1715,20 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   };
   if (detail.travel > 0.5)
     for (const s of below.pinned)
-      all.push(s.animate(opening ? [{ translate: `0 ${-detail.travel}px` }, { translate: "0 0" }] : [{ translate: "0 0" }, { translate: `0 ${-detail.travel}px` }], { ...timing, composite: "add" }));
+      all.push(
+        still(s)
+          ? s.animate(opening ? [{ transform: `translateY(${-detail.travel}px)` }, { transform: "translateY(0px)" }] : [{ transform: "translateY(0px)" }, { transform: `translateY(${-detail.travel}px)` }], timing)
+          : s.animate(opening ? [{ translate: `0 ${-detail.travel}px` }, { translate: "0 0" }] : [{ translate: "0 0" }, { translate: `0 ${-detail.travel}px` }], { ...timing, composite: "add" }),
+      );
   // (What is in the block doesn't fade as well: it is uncovered and covered by the block's own edge. A fade made it one
   // more picture for the phone to make and throw away at each fold, and opening, an empty box with its rows arriving late.)
   void face;
   lead.onfinish = () => {
     // Open: the card's own foot is where the stand-in was. (Folded away, it stays until the block is out of the page.)
-    if (opening) clear();
+    if (opening) {
+      clear();
+      unset();
+    }
     done?.();
   };
   return {
@@ -1624,6 +1736,7 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
       lead.onfinish = null;
       for (const a of all) a.cancel();
       clear();
+      unset();
     },
     shut: () => from + (to - from) * (lead.effect?.getComputedTiming().progress ?? 1),
   };
@@ -1631,10 +1744,11 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
 // A block that comes and goes under AnimatePresence (a note, a few rows, a picker's extra fields), folding as above.
 // `className` is the block's own (its clip and its margins); `as` when it is a list or a paragraph, which then stands
 // inside the fold.
-export function Unfold({ as, className, children, ...rest }: { as?: "ul" | "p"; className?: string; children: ReactNode } & Omit<HTMLAttributes<HTMLElement>, "className" | "children">) {
-  if (!as)
+export function Unfold({ as, className, children, ...rest }: { as?: "ul" | "p" | "li"; className?: string; children: ReactNode } & Omit<HTMLAttributes<HTMLElement>, "className" | "children">) {
+  // A row of a list is the block itself (a list holds nothing but its rows).
+  if (!as || as === "li")
     return (
-      <FlipFold boxClassName={className} boxProps={rest}>
+      <FlipFold tag={as} boxClassName={className} boxProps={rest}>
         {children}
       </FlipFold>
     );
@@ -1647,8 +1761,81 @@ export function Unfold({ as, className, children, ...rest }: { as?: "ul" | "p"; 
     </FlipFold>
   );
 }
-function FlipFold({ bulk = false, className, boxClassName, boxProps, children }: { bulk?: boolean; className?: string; boxClassName?: string; boxProps?: HTMLAttributes<HTMLElement>; children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
+// A block whose height has just changed by `delta` (it is laid out at its new size already): the same moves as a fold's,
+// for the part gained or lost.
+function flipResize(box: HTMLElement, face: HTMLElement, delta: number): { stop: () => void } {
+  const grow = delta > 0;
+  const D = Math.abs(delta);
+  const below = belowOf(box);
+  const detail = { opening: grow, resize: true, height: D, travel: 0 };
+  box.dispatchEvent(new CustomEvent("parley:flip", { bubbles: true, detail }));
+  const timing = { duration: FLIP_SPRING.duration, easing: FLIP_SPRING.easing };
+  const inSheet = !!box.closest("[data-sheet-panel]") && window.matchMedia("(width < 48rem)").matches;
+  if (inSheet) for (const el of [...below.flow, ...below.pinned, ...below.cards]) el.style.willChange = "transform";
+  const still = (el: HTMLElement) => {
+    const cs = getComputedStyle(el);
+    return cs.transform === "none" && cs.translate === "none";
+  };
+  const all: Animation[] = [];
+  let unset = () => {};
+  const extras: HTMLElement[] = [];
+  if (grow) {
+    const bs = getComputedStyle(box);
+    const plain =
+      still(box) &&
+      still(face) &&
+      bs.boxShadow === "none" &&
+      bs.backgroundImage === "none" &&
+      (bs.backgroundColor === "transparent" || /rgba?\([^)]*,\s*0\)$/.test(bs.backgroundColor)) &&
+      [bs.borderTopWidth, bs.borderBottomWidth, bs.borderLeftWidth, bs.borderRightWidth].every((v) => parseFloat(v) === 0);
+    if (plain) {
+      const kept = { clip: box.style.overflowY, hit: box.style.pointerEvents, faceHit: face.style.pointerEvents };
+      box.style.overflowY = "clip";
+      box.style.pointerEvents = "none";
+      face.style.pointerEvents = "auto";
+      unset = () => {
+        box.style.overflowY = kept.clip;
+        box.style.pointerEvents = kept.hit;
+        face.style.pointerEvents = kept.faceHit;
+      };
+      all.push(box.animate([{ transform: `translateY(${-D}px)` }, { transform: "translateY(0px)" }], timing), face.animate([{ transform: `translateY(${D}px)` }, { transform: "translateY(0px)" }], timing));
+    } else all.push(box.animate([{ clipPath: `inset(0 -48px ${D}px -48px)` }, { clipPath: "inset(0 -48px 0px -48px)" }], timing));
+    for (const card of below.cards) {
+      const strip = inSheet ? footCover(card, D) : null;
+      if (strip) {
+        extras.push(strip.cover, strip.foot);
+        all.push(strip.cover.animate([{ transform: "translateY(0px)" }, { transform: `translateY(${D}px)` }], timing), strip.foot.animate([{ transform: `translateY(${-D}px)` }, { transform: "translateY(0px)" }], timing));
+      } else all.push(card.animate([{ clipPath: footClip(card, D) }, { clipPath: footClip(card, 0) }], timing));
+    }
+  } else {
+    // What it lost (something leaving it may still be fading there) is covered from the old foot up to the new one.
+    all.push(box.animate([{ clipPath: `inset(0 -48px ${-D}px -48px)` }, { clipPath: "inset(0 -48px 0px -48px)" }], timing));
+  }
+  const start = grow ? -D : D;
+  for (const el of below.flow)
+    all.push(still(el) ? el.animate([{ transform: `translateY(${start}px)` }, { transform: "translateY(0px)" }], timing) : el.animate([{ translate: `0 ${start}px` }, { translate: "0 0" }], { ...timing, composite: "add" }));
+  if (detail.travel > 0.5)
+    for (const el of below.pinned) {
+      const frames = grow ? [`translateY(${-detail.travel}px)`, "translateY(0px)"] : ["translateY(0px)", `translateY(${-detail.travel}px)`];
+      all.push(still(el) ? el.animate([{ transform: frames[0] }, { transform: frames[1] }], timing) : el.animate([{ translate: `0 ${grow ? -detail.travel : 0}px` }, { translate: `0 ${grow ? 0 : -detail.travel}px` }], { ...timing, composite: "add" }));
+    }
+  const end = () => {
+    for (const el of extras.splice(0)) el.remove();
+    unset();
+  };
+  const lead = all[0];
+  if (lead) lead.onfinish = end;
+  else end();
+  return {
+    stop: () => {
+      if (lead) lead.onfinish = null;
+      for (const a of all) a.cancel();
+      end();
+    },
+  };
+}
+function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, children }: { bulk?: boolean; className?: string; boxClassName?: string; boxProps?: HTMLAttributes<HTMLElement>; tag?: "li"; children: ReactNode }) {
+  const box = useRef<HTMLElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const [present, safeToRemove] = usePresence();
   // Not as its list first appears with it already in place (AnimatePresence initial={false}), nor in a change of many.
@@ -1686,12 +1873,13 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, children }:
     run.current?.stop();
     run.current = flipFold(el, face.current, false, from, () => safeToRemove?.());
   }, [present, safeToRemove, bulk]);
+  const Box = (tag ?? "div") as "div";
   return (
-    <div {...boxProps} ref={box} data-fold className={boxClassName}>
+    <Box {...boxProps} ref={box as RefObject<HTMLDivElement | null>} data-fold className={boxClassName}>
       <div ref={face} className={className}>
         {children}
       </div>
-    </div>
+    </Box>
   );
 }
 
@@ -1716,7 +1904,44 @@ export function RowCard({ on = false, className }: { on?: boolean; className?: s
 
 // A block whose contents change (one form for another, a row added): it eases to its new height rather than jumping. It
 // clips only while it moves, so a focused field's halo shows in full at rest.
-export function AutoHeight({ children, className }: { children: ReactNode; className?: string }) {
+export function AutoHeight({ children, className, eased = false }: { children: ReactNode; className?: string; eased?: boolean }) {
+  // `eased`: the height itself eased, for a block that stands at the foot of what holds it, where a change of its height
+  // moves what is above it (a call's keys).
+  if (eased) return <AutoHeightEased className={className}>{children}</AutoHeightEased>;
+  return <AutoHeightFlip className={className}>{children}</AutoHeightFlip>;
+}
+// What is in it changing size: the block has its new height at once, what is under it slides from where it stood, a gain is
+// uncovered from the old foot down and a loss is covered up to the new one, and a sheet round it slides with them (flipResize).
+function AutoHeightFlip({ children, className }: { children: ReactNode; className?: string }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = inner.current;
+    const box = outer.current;
+    if (!el || !box) return;
+    let last: number | null = null;
+    let run: { stop: () => void } | null = null;
+    const ro = new ResizeObserver((entries) => {
+      const next = entries[0]?.borderBoxSize?.[0]?.blockSize ?? el.offsetHeight;
+      const was = last;
+      last = next;
+      if (was === null || Math.abs(next - was) < 0.5 || motionReduced()) return;
+      run?.stop();
+      run = flipResize(box, el, next - was);
+    });
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      run?.stop();
+    };
+  }, []);
+  return (
+    <div ref={outer} className={className}>
+      <div ref={inner}>{children}</div>
+    </div>
+  );
+}
+function AutoHeightEased({ children, className }: { children: ReactNode; className?: string }) {
   const outer = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [h, setH] = useState<number | "auto">("auto");
@@ -2157,7 +2382,7 @@ function SheetPanel({
     };
     const onFlip = (e: Event) => {
       if (first) return;
-      const detail = (e as CustomEvent<{ opening: boolean; height: number; travel: number }>).detail;
+      const detail = (e as CustomEvent<{ opening: boolean; height: number; travel: number; resize?: boolean }>).detail;
       const b = body.current;
       const p = panel.current;
       if (!b || !p) return;
@@ -2169,7 +2394,7 @@ function SheetPanel({
       if (desktop) {
         const was = b.getBoundingClientRect().height;
         const timing = { duration: FLIP_SPRING.duration, easing: FLIP_SPRING.easing };
-        if (detail.opening) {
+        if (detail.opening || detail.resize) {
           const h = el.getBoundingClientRect().height;
           endTall();
           target = h;
@@ -2203,6 +2428,15 @@ function SheetPanel({
         lastAt = performance.now();
         if (!slide(h)) follow(h);
         detail.travel = Math.max(0, b.getBoundingClientRect().height - was);
+      } else if (detail.resize) {
+        // A block that has already given up some height (it is out of the page): the sheet slides down by what it loses.
+        const before = offset();
+        const was = b.getBoundingClientRect().height;
+        const h = el.getBoundingClientRect().height;
+        target = h;
+        lastAt = performance.now();
+        if (slide(h)) detail.travel = Math.max(0, was - Math.min(h, was) - before);
+        else follow(h);
       } else {
         const before = offset();
         folding += detail.height;

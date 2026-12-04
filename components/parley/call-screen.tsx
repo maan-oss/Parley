@@ -1734,7 +1734,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
           are in WhatsApp's order: more, camera, mute, then hang up. A computer picks devices from the camera and microphone
           keys, has the reactions, screen sharing and picture in picture on the island, and a hairline before the red key.
           Raise hand is in More on every size. */}
-      <AutoHeight className="relative z-20 shrink-0">
+      <AutoHeight eased className="relative z-20 shrink-0">
         {/* As tall as the keys after a call (and the ring's), so the person's picture above stays where it is from the ring
             to the end. */}
         <div data-call-keys className="flex min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)] flex-col justify-end">

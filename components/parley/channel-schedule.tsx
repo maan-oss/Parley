@@ -77,15 +77,7 @@ export function ScheduledStrip({
           {shown.map((item) => {
             const mine = role === "owner" || item.byMe;
             return (
-              <motion.li
-                key={item.id}
-                data-scheduled-row
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: "auto" }}
-                exit={{ opacity: 0, height: 0 }}
-                transition={spring}
-                className="overflow-hidden"
-              >
+              <Unfold as="li" key={item.id} data-scheduled-row>
                 <div className={cn("flex min-h-[56px] items-center gap-3 border-t border-foreground/[0.06] py-2", busy === item.id && "opacity-50")}>
                   {item.media ? (
                     // The picture is served to the owner and admins only until the post goes out (by the media route, so not
@@ -126,7 +118,7 @@ export function ScheduledStrip({
                     </button>
                   )}
                 </div>
-              </motion.li>
+              </Unfold>
             );
           })}
         </AnimatePresence>

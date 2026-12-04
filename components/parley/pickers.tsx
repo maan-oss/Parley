@@ -152,7 +152,8 @@ export function PickerSheet({ open, onClose, title, children, footer, layer }: {
   return (
     <Sheet open={open} onClose={onClose} title={title} bodyClassName="flex flex-col" layer={layer}>
       <div className="flex-1 px-5 pb-5">{children}</div>
-      {footer && <div className="px-5 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]">{footer}</div>}
+      {/* Pinned at the sheet's foot, so with a phone's keyboard up (searching the list) the button rides above the keys. */}
+      {footer && <div className="sheet-bar">{footer}</div>}
     </Sheet>
   );
 }

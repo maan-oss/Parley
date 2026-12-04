@@ -957,18 +957,27 @@ html[data-reduce-motion="true"] *::after {
 :root.dark.black {
   --sheet-glass: color-mix(in srgb, rgb(26 26 26) 74%, var(--sheet-solid));
 }
-@media (width < 48rem) {
-  html:not([data-power-save="true"]) [role="dialog"].glass-strong {
-    --glass: var(--sheet-glass);
-    --glass-strong: var(--sheet-glass-strong);
-  }
-  [role="dialog"].glass-strong *,
-  [role="dialog"].glass-strong *::before,
-  [role="dialog"].glass-strong *::after {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
+/* (Set on what is in the sheet, not on the sheet: a computer's dialog takes its own ground from --glass-strong.) */
+html:not([data-power-save="true"]) [role="dialog"].glass-strong > * {
+  --glass: var(--sheet-glass);
+  --glass-strong: var(--sheet-glass-strong);
 }
+[role="dialog"].glass-strong *,
+[role="dialog"].glass-strong *::before,
+[role="dialog"].glass-strong *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+/* Glass that stops blurring keeps its place in the order things are drawn in. A blur made it a layer of its own, drawn
+   with what is placed by hand (over plain neighbours, in step with placed ones); simply losing the blur would drop it
+   under a placed neighbour it used to share that order with. */
+[role="dialog"].glass-strong :is(.glass, .glass-strong, .glass-dark, [class*="backdrop-blur"], [style*="backdrop-filter"]),
+[role="dialog"].glass-strong :is(.sheet-foot, .sheet-bar) > p,
+[role="dialog"].glass-strong .banner-band::before {
+  isolation: isolate;
+}
+/* (On a tablet or computer too: there the dialog itself is still glass over the page, and what is in it lies on that
+   glass's even ground, so it is drawn solid in the same way. An iPad paid for each blur as a phone did.) */
 /* And for glass that scrolls with a page on a phone (a card in a list, a badge on a row, a field): it lies on the page's own
    flat ground, so it is drawn solid in the colour it shows there, with nothing blurred behind it. Calls was forty-odd
    pictures for this reason, a blur worked out again for each on any frame that touched the whole screen (a sheet's shade
@@ -997,6 +1006,16 @@ html[data-reduce-motion="true"] *::after {
   .overflow-y-auto :is(.glass, .glass-strong) {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+    isolation: isolate;
+  }
+}
+/* A tablet or computer: the same glass keeps its own see-through colour (the columns there stand on grounds of their own),
+   and only stops blurring, unless it is pinned over what scrolls under it. */
+@media (width >= 48rem) {
+  .overflow-y-auto :is(.glass, .glass-strong):not(.sticky, .sticky *, .fixed, .fixed *) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    isolation: isolate;
   }
 }
 /* A phone's sheet is one picture of its own for as long as it is up. It slides whenever its size changes (and rises, is

@@ -110,7 +110,9 @@ export function EditablePhoto({
   const { toast } = useApp();
   const { t, format, errorText } = useI18n();
   const words = SUBJECT[subject];
-  useEffect(() => whenIdle(loadViewer, 3000), []);
+  // The viewer's code is fetched as soon as there is a photo to open and the page is quiet, and at the latest as a finger
+  // lands on the picture: a first tap that had to fetch it stood still for a third of a second before the photo moved.
+  useEffect(() => whenIdle(loadViewer, photo ? 400 : 3000), [photo]);
   // A tablet has a camera too: Take photo and Choose photo, as on a phone. A computer goes to its files.
   const desktop = useIsComputer();
   const gallery = useRef<HTMLInputElement>(null);
@@ -244,6 +246,7 @@ export function EditablePhoto({
       <button
         type="button"
         onClick={onAvatar}
+        onPointerDown={photo ? () => void loadViewer() : undefined}
         disabled={!photo && !canEdit}
         aria-label={photo ? t(words.view) : canEdit ? `${initials(name)}, ${t(words.add)}` : name}
         data-photo={viewKey}
@@ -848,12 +851,12 @@ export function PhotoCropper({
 export function ViewableBanner({ name, banner, hue, className }: { name: string; banner?: string; hue: number; className?: string }) {
   const { t } = useI18n();
   const [viewing, setViewing] = useState(false);
-  useEffect(() => (banner ? whenIdle(loadViewer, 3000) : undefined), [banner]);
+  useEffect(() => (banner ? whenIdle(loadViewer, 400) : undefined), [banner]);
   const key = `banner-of-${name}-${banner}`;
   return (
     <div className={cn("relative aspect-[3/1] w-full overflow-hidden", className)} style={banner ? undefined : { background: bannerTone(hue) }}>
       {banner && (
-        <button type="button" data-photo={key} onClick={() => setViewing(true)} aria-label={t("info.bannerView", { name })} className="focus-inset block size-full">
+        <button type="button" data-photo={key} onPointerDown={() => void loadViewer()} onClick={() => setViewing(true)} aria-label={t("info.bannerView", { name })} className="focus-inset block size-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} />
         </button>

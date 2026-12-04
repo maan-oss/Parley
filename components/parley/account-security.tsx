@@ -342,7 +342,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
             <Unfold as="ul" key="list" role="list" className="glass overflow-hidden rounded-[22px]">
               <AnimatePresence initial={false}>
                 {list.map((p) => (
-                  <motion.li key={p.id} layout="position" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden border-t border-foreground/[0.07] first:border-t-0">
+                  <Unfold as="li" key={p.id} className="border-t border-foreground/[0.07] first:border-t-0">
                     <div className="flex items-center gap-3.5 px-4 py-3">
                       <KeyRound size={20} strokeWidth={1.8} className="shrink-0 text-muted-foreground" aria-hidden />
                       <div className="min-w-0 flex-1">
@@ -359,7 +359,7 @@ export function PasskeysSheet({ open, onClose, list, onList }: { open: boolean; 
                         {t("settings.passkeys.remove")}
                       </Button>
                     </div>
-                  </motion.li>
+                  </Unfold>
                 ))}
               </AnimatePresence>
             </Unfold>

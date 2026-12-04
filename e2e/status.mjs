@@ -175,7 +175,11 @@ try {
   });
   log(!!playing && playing.t > 0.3 && !playing.paused && playing.w > 0, "the video update plays in the viewer", JSON.stringify(playing && { t: playing.t, paused: playing.paused, w: playing.w }));
   await B.screenshot({ path: path.join(OUT, "4-ben-video-playing.png") });
-  await B.getByRole("button", { name: "Mute", exact: true }).click();
+  // Two seconds into a playing video the viewer puts its controls away (status-viewer.tsx); a tap on the picture brings
+  // them back. Whether that has happened yet depends on how long the screenshot above took, so both are allowed for.
+  const mute = B.getByRole("button", { name: "Mute", exact: true });
+  if (!(await mute.click({ trial: true, timeout: 700 }).then(() => true, () => false))) await B.locator("[data-story-reveal]").click();
+  await mute.click();
   const mutedNow = await B.evaluate(() => document.querySelector("[role=dialog] video")?.muted ?? null);
   log(mutedNow === true, "the mute button mutes the video", `muted ${mutedNow}`);
   const videoSrc = playing?.src;

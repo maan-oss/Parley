@@ -139,8 +139,8 @@ function playRing(c: AudioContext, out: AudioNode, kind: RingKind, t: number) {
       osc.type = "sine";
       osc.frequency.value = f;
       gain.gain.setValueAtTime(0.0001, t + start);
-      gain.gain.exponentialRampToValueAtTime(0.05, t + start + 0.03);
-      gain.gain.setValueAtTime(0.05, t + start + 0.37);
+      gain.gain.exponentialRampToValueAtTime(0.08, t + start + 0.03);
+      gain.gain.setValueAtTime(0.08, t + start + 0.37);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + start + 0.42);
       osc.connect(gain).connect(out);
       osc.start(t + start);
@@ -157,7 +157,8 @@ export function startRing(kind: RingKind): () => void {
   if (c && c.state !== "running") void c.resume().catch(() => {});
   const out = c?.createGain() ?? null;
   if (c && out) {
-    out.gain.value = kind === "incoming" ? 0.9 : 0.55;
+    // (The ringing tone a caller hears was a good deal quieter than the ring: on a phone held away it was easy to miss.)
+    out.gain.value = kind === "incoming" ? 0.9 : 1;
     out.connect(c.destination);
   }
   const { period, beats } = RING[kind];
@@ -242,7 +243,7 @@ export function startCallLoop(kind: CallLoop): () => void {
   if (!c) return () => {};
   if (c.state !== "running") void c.resume().catch(() => {});
   const out = c.createGain();
-  out.gain.value = 0.8;
+  out.gain.value = 1.5;
   out.connect(c.destination);
   const { period, play } = LOOPS[kind];
   // On the audio clock, a little ahead, as the ring is: a timer firing late never bends the rhythm.
@@ -272,7 +273,7 @@ export function playCallCue(name: CallCue): void {
   if (!c) return;
   if (c.state !== "running") void c.resume().catch(() => {});
   const out = c.createGain();
-  out.gain.value = 0.8;
+  out.gain.value = 1.6;
   out.connect(c.destination);
   const t = c.currentTime + 0.03;
   const tone = (at: number, from: number, length: number, peak = 0.11, type: OscillatorType = "sine") => note(c, out, t + at, { type, from, peak, length });
