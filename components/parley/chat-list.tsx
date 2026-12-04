@@ -41,7 +41,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -833,7 +833,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             others into place. */}
         <AnimatePresence initial={false}>
           {shelfOpen && shortcuts.length > 0 && (
-            <motion.div key="shelf" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-clip [overflow-clip-margin:28px]">
+            <Unfold key="shelf" className="overflow-clip [overflow-clip-margin:28px]">
               {/* Clipped while it folds open or shut, but not so tight that the tiles' shadows are cut flat under them. */}
               {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
                   to a row when there are two or four, and five as three and two. */}
@@ -871,7 +871,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                   </AnimatePresence>
                 </FlipList>
               </div>
-            </motion.div>
+            </Unfold>
           )}
         </AnimatePresence>
 

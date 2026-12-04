@@ -736,7 +736,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         )}
         <AnimatePresence initial={false}>
           {asked === "name" && (
-            <Reveal key="name">
+            <Reveal eased key="name">
               <TextField
                 id="auth-name"
                 big
@@ -773,7 +773,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         )}
         <AnimatePresence initial={false}>
           {mode === "recover" && (
-            <Reveal key="recovery">
+            <Reveal eased key="recovery">
               <TextField
                 id="auth-recovery"
                 label={t("auth.field.recoveryCode")}
@@ -833,7 +833,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         {/* Needed to make an account. Checked here and on the server, and not kept (lib/age.ts). */}
         <AnimatePresence initial={false}>
           {asked === "birthDate" && (
-            <Reveal key="birth">
+            <Reveal eased key="birth">
               <BirthDateField
                 id="auth-birthDate"
                 label={t("auth.field.birthDate")}
@@ -850,7 +850,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         {/* Optional, so it comes after everything that's needed. */}
         <AnimatePresence initial={false}>
           {asked === "phone" && (
-            <Reveal key="phone">
+            <Reveal eased key="phone">
               <TextField id="auth-phone" big label={inBrowser ? t("auth.field.phoneIndia") : t("auth.field.phone")} value={phone} onChange={edit("phone", setPhone)} inputMode="tel" autoComplete="tel" error={words(problems.phone)} shake={tries.phone} />
               {simAsked && simRead && (
                 <div className="mt-3 rounded-2xl border border-border p-4">
@@ -875,7 +875,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
             </Reveal>
           )}
           {mode === "in" && needsCode && (
-            <Reveal key="code">
+            <Reveal eased key="code">
               <TextField
                 id="auth-code"
                 label={t("auth.field.twoStep")}
@@ -897,7 +897,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
 
         <AnimatePresence initial={false}>
           {problems.form && (
-            <Reveal key="form-problem">
+            <Reveal eased key="form-problem">
               <p role="alert" className="mb-3 flex items-start gap-2 rounded-2xl bg-destructive/10 px-4 py-3 text-[14px] leading-snug text-destructive">
                 <CircleAlert size={16} className="mt-px shrink-0" />
                 {words(problems.form)}

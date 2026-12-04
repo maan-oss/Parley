@@ -42,7 +42,7 @@ import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Loading, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
+import { Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Loading, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect, requestHistory } from "@/app/actions";
 import { Composer } from "./composer";
@@ -1355,7 +1355,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
           <AnimatePresence initial={false}>
             {search !== null && (
-              <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+              <Unfold className="overflow-hidden">
                 <div data-chat-search className="glass-strong border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_95%,transparent)]! px-3 pt-2 pb-2.5">
                   <div className="flex items-center gap-1.5">
                     <Search size={16} className="ms-1 shrink-0 text-muted-foreground" />
@@ -1409,7 +1409,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     })}
                   </div>
                 </div>
-              </motion.div>
+              </Unfold>
             )}
           </AnimatePresence>
         </div>

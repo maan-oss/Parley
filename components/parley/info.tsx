@@ -30,7 +30,7 @@ import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups"
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp, useGroupView } from "./provider";
 import { groupCallHref } from "./call-href";
-import { BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
+import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
 import { openChatWithFlight } from "./chat-morph";
 import { StarredList } from "./starred";
@@ -752,9 +752,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             {/* Eases in and out, so the rows below move smoothly when it appears or goes. */}
             <AnimatePresence initial={false}>
               {canExport && (
-                <motion.div key="export" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
+                <Unfold key="export" className="overflow-hidden">
                   <Row icon={Share} title={t("info.export")} onClick={() => decisions.exportChat(chat)} />
-                </motion.div>
+                </Unfold>
               )}
             </AnimatePresence>
           </Group>

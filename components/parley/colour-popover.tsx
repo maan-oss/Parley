@@ -4,7 +4,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { spring, useLayer, useThumbSlide } from "./ui";
+import { Unfold, spring, useLayer, useThumbSlide } from "./ui";
 import { useI18n } from "./i18n";
 
 // Every colour choice in the app is made the same way (ColourPicker): the ready colours as round swatches, each a 44px target on
@@ -408,7 +408,7 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
       ) : (
       <AnimatePresence initial={false}>
         {alpha && (
-          <motion.div key="alpha" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-1 overflow-hidden px-1 pb-1">
+          <Unfold key="alpha" className="-mx-1 overflow-hidden px-1 pb-1">
             <ColourSlider
               label={t("media.editor.transparency")}
               value={1 - mix.a}
@@ -419,7 +419,7 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
               rtl={rtl}
               light={light}
             />
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       )}

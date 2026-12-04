@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
-import * as motion from "motion/react-m";
 import { AlarmClock, CalendarClock, CalendarDays, Clock3, Download, ExternalLink, Link2, Link2Off, ShieldCheck } from "lucide-react";
 import { Send } from "./glyphs";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
@@ -15,7 +14,7 @@ import type { CallLinkInfo, CallLog, CallMedia, Id } from "@/lib/types";
 import { newCallLink, revokeCallLink, setLinkApproval } from "@/app/actions";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Button, ChoiceRow, choiceChip, Reveal, RowCard, Segmented, Sheet, SHEET_CARD, Switch, spring, useNow, ConfirmSheet } from "./ui";
+import { Unfold, Button, ChoiceRow, choiceChip, Reveal, RowCard, Segmented, Sheet, SHEET_CARD, Switch, useNow, ConfirmSheet } from "./ui";
 import { ForwardSheet } from "./pickers";
 import { ShareLinkPanel } from "./invite";
 import { DateTimeCard } from "./schedule";
@@ -295,11 +294,11 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
           </ChoiceRow>
           <AnimatePresence initial={false}>
             {lasts === "until" && (
-              <motion.div key="until" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="-mx-2 overflow-hidden">
+              <Unfold key="until" className="-mx-2 overflow-hidden">
                 <div className="pt-3">
                   <DateTimeCard value={until} min={opened + HOUR} max={opened + AHEAD} onChange={setUntil} />
                 </div>
-              </motion.div>
+              </Unfold>
             )}
           </AnimatePresence>
         </div>
@@ -316,7 +315,7 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
           </div>
           <AnimatePresence initial={false}>
             {scheduled && (
-              <motion.div key="when" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+              <Unfold key="when" className="overflow-hidden">
                 <div className="px-2 pb-2">
                   <DateTimeCard value={startsAt} min={opened} max={opened + AHEAD} onChange={setStartsAt} />
                 </div>
@@ -333,7 +332,7 @@ function NewLinkForm({ onMade }: { onMade: (made: { linkId: Id; media: CallMedia
                     ))}
                   </ChoiceRow>
                 </div>
-              </motion.div>
+              </Unfold>
             )}
           </AnimatePresence>
         </div>

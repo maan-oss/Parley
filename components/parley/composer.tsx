@@ -40,7 +40,7 @@ import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname } from "./ui";
+import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname } from "./ui";
 import { useLatch } from "./lazy";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
@@ -2801,7 +2801,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
           <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
           <AnimatePresence initial={false}>
             {picked.length > 0 && (
-              <motion.div key="picked" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="overflow-hidden">
+              <Unfold key="picked" className="overflow-hidden">
                 <ul role="list" className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pt-3">
                   {picked.map((u) => (
                     <li key={u.id} className="shrink-0">
@@ -2817,7 +2817,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </Unfold>
             )}
           </AnimatePresence>
         </div>

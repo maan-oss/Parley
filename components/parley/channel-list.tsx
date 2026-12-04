@@ -12,7 +12,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname } from "./ui";
+import { Unfold, BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -236,9 +236,9 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 // A row of the shelf: it opens to its height as it comes and closes as it goes, the rows under it gliding with it.
 function ShelfRow({ children }: { children: ReactNode }) {
   return (
-    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+    <Unfold className="overflow-hidden">
       {children}
-    </motion.div>
+    </Unfold>
   );
 }
 

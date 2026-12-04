@@ -35,7 +35,7 @@ import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
+import { Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
 import { TypingDots } from "./activity";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
@@ -2363,7 +2363,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
       {/* Guests, for someone going to an event that allows them: how many they bring. */}
       <AnimatePresence initial={false}>
         {allowsGuests && mineChoice === "yes" && (
-          <motion.div key="guests" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+          <Unfold key="guests" className="overflow-hidden">
             <div className="mt-2 flex items-center justify-between gap-2 rounded-2xl bg-current/[0.07] py-1 ps-3 pe-1">
               <span className="text-[12.5px] font-semibold">{t("thread.event.guests", { count: myGuests })}</span>
               <span className="flex items-center gap-1">
@@ -2375,7 +2375,7 @@ function EventCard({ m, state, stamp }: { m: Message; state: State; stamp: React
                 </button>
               </span>
             </div>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       {going.length > 0 && (

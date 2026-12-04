@@ -14,7 +14,7 @@ import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { findPeople } from "@/app/actions";
 import { useApp } from "./provider";
-import { Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
+import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
 
 import { nameList } from "./activity";
 import { warmWallpaper } from "./wallpaper-ready";
@@ -425,11 +425,11 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
           }}>
             <AnimatePresence initial={false}>
               {quiz && (
-                <motion.div key="why" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+                <Unfold key="why" className="overflow-hidden">
                   <div className="pt-2.5">
                     <input value={explain} onChange={(e) => setExplain(e.target.value)} maxLength={200} placeholder={t("thread.poll.explain")} aria-label={t("thread.poll.explain")} className="h-10 w-full rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground" />
                   </div>
-                </motion.div>
+                </Unfold>
               )}
             </AnimatePresence>
           </PollSwitch>

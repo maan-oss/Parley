@@ -262,7 +262,7 @@ export function AppLockSettings({ onChange, offAsk = 0 }: { onChange?: () => voi
         trailing={<Switch checked={lock !== null} onChange={(v) => (v ? turnOn() : void turnOff())} label={t("settings.appLock.title")} />}
       />
       {lock && (
-        <Reveal>
+        <Reveal eased>
           <Row
             icon={ScanFace}
             title={t("settings.appLock.faceTitle")}
@@ -272,12 +272,12 @@ export function AppLockSettings({ onChange, offAsk = 0 }: { onChange?: () => voi
         </Reveal>
       )}
       {lock && lock.hash !== "" && (
-        <Reveal>
+        <Reveal eased>
           <Row icon={KeyRound} title={t("settings.appLock.change")} chevron={false} onClick={() => setAsk("change")} />
         </Reveal>
       )}
       {lock && lock.method === "pin" && canBiometric && (
-        <Reveal>
+        <Reveal eased>
           <Row
             icon={Fingerprint}
             title={t("settings.appLock.biometric")}
@@ -309,7 +309,7 @@ export function AppLockSettings({ onChange, offAsk = 0 }: { onChange?: () => voi
         </Reveal>
       )}
       {lock && (
-        <Reveal>
+        <Reveal eased>
           <Row icon={Timer} title={t("settings.appLock.after")} subtitle={after(lock.lockAfter)} chevron={false} onClick={cycle} />
         </Reveal>
       )}

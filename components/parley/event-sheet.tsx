@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { AnimatePresence } from "motion/react";
-import * as motion from "motion/react-m";
 import { Clock3, MapPin, Repeat2, UserPlus } from "lucide-react";
 import { Send } from "./glyphs";
 import type { Meta } from "@/lib/types";
-import { Button, ChoiceRow, choiceChip, Sheet, Spinner, Switch, spring } from "./ui";
+import { Unfold, Button, ChoiceRow, choiceChip, Sheet, Spinner, Switch } from "./ui";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { newCallLink } from "@/app/actions";
 import { linkUrl } from "./call-link-store";
@@ -125,11 +124,11 @@ function EventForm({ onSend }: { onSend: (meta: Meta) => void }) {
           </div>
           <AnimatePresence initial={false}>
             {hasEnd && (
-              <motion.div key="end" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+              <Unfold key="end" className="overflow-hidden">
                 <div className="px-2 pb-2">
                   <DateTimeCard value={endsAt} min={at + 5 * 60_000} max={at + 14 * 24 * HOUR} onChange={(end) => setLength(Math.max(5 * 60_000, end - at))} />
                 </div>
-              </motion.div>
+              </Unfold>
             )}
           </AnimatePresence>
         </div>

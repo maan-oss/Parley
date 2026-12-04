@@ -7,7 +7,7 @@ import { flushSync } from "react-dom";
 import { Clock3, Hand, Heart, Leaf, Lightbulb, Pizza, Plane, Search, Smile, Trophy, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { EMOJI, EMOJI_CATEGORIES, SKIN_TONES, searchEmoji, withTone, type EmojiCategory } from "@/lib/emoji";
-import { spring, useReduceMotion } from "./ui";
+import { Unfold, useReduceMotion } from "./ui";
 import { useSlidingPill } from "./sliding-pill";
 import type { StickerPick } from "./sticker-panel";
 import { useI18n } from "./i18n";
@@ -437,7 +437,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       </div>
       <AnimatePresence initial={false}>
         {toneOpen && (
-          <motion.div key="tones" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={spring} className="overflow-hidden">
+          <Unfold key="tones" className="overflow-hidden">
             <div role="radiogroup" aria-label={t("thread.emoji.skinTone")} className="flex justify-between gap-1 px-3 pt-2">
               {SKIN_TONES.map((_, n) => (
                 <button
@@ -454,7 +454,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </Unfold>
         )}
       </AnimatePresence>
       {!results && (

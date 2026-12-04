@@ -16,7 +16,7 @@ import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type 
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp } from "./provider";
-import { Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useMinWidth, useNow, revealWhenLoaded } from "./ui";
+import { Unfold, Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useMinWidth, useNow, revealWhenLoaded } from "./ui";
 import { ScrollPage } from "./shell";
 import { PaneRest } from "./pane-rest";
 // The updates booked for later, under My status. Part of the page itself rather than loaded after it, so opening Updates is
@@ -485,13 +485,13 @@ export function UpdatesScreen() {
             {fold("updates-viewed", t("status.viewed"), seen.length, showSeen, () => setShowSeen((v) => !v))}
             <AnimatePresence initial={false}>
               {showSeen && (
-                <motion.div key="seen" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
+                <Unfold key="seen" className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
                   <ul ref={seenRef} role="list" aria-labelledby="updates-viewed" className={card}>
                     <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
                       {rows(seen, "seen")}
                     </FlipList>
                   </ul>
-                </motion.div>
+                </Unfold>
               )}
             </AnimatePresence>
           </section>
@@ -502,11 +502,11 @@ export function UpdatesScreen() {
             {fold("updates-muted", t("status.muted"), quiet.length, showMuted, () => setShowMuted((v) => !v))}
             <AnimatePresence initial={false}>
               {showMuted && (
-                <motion.div key="muted" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={spring} className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
+                <Unfold key="muted" className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
                   <ul role="list" aria-labelledby="updates-muted" className={card}>
                     {rows(quiet, "quiet")}
                   </ul>
-                </motion.div>
+                </Unfold>
               )}
             </AnimatePresence>
           </section>
