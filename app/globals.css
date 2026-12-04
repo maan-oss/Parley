@@ -940,6 +940,20 @@ html[data-reduce-motion="true"] *::after {
     backdrop-filter: none;
   }
 }
+/* What scrolls under a phone sheet's pinned buttons fades into the sheet as it reaches them and is gone behind them: a row
+   doesn't run through the line above the button or show again beneath it. It is the sheet's own colour on the sheet, so
+   with nothing under the buttons there is nothing to see: no band. (A tablet's or computer's dialog is glass, where the
+   same colour laid twice would show.) */
+@media (width < 48rem) {
+  [role="dialog"].glass-strong :is(.sheet-foot, .sheet-bar)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, transparent, var(--sheet-solid) 30px);
+  }
+}
 
 /* Power saving (components/parley/power.tsx): the glass is drawn solid, in the colour it shows over the page, and nothing
    blurs what is behind it. A blur repaints on every frame that something moves under it, which is what costs a phone's
