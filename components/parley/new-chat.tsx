@@ -310,7 +310,7 @@ function LetterIndex({ letters, have, onPick }: { letters: string[]; have: Reado
             ref={(el) => {
               marks.current[i] = el;
             }}
-            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold will-change-transform", have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55")}
+            className={cn("block h-[15px] w-3.5 text-center text-[11px] leading-[15px] font-semibold", have.has(l) ? "text-(--fresh-ink)" : "text-muted-foreground/55")}
           >
             {l}
           </span>

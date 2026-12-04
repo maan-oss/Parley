@@ -1611,14 +1611,9 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   if (detail.travel > 0.5)
     for (const s of below.pinned)
       all.push(s.animate(opening ? [{ translate: `0 ${-detail.travel}px` }, { translate: "0 0" }] : [{ translate: "0 0" }, { translate: `0 ${-detail.travel}px` }], { ...timing, composite: "add" }));
-  if (face)
-    all.push(
-      opening
-        ? // There from the first frame, so what opens is never an empty box with its rows arriving after it.
-          face.animate([{ opacity: from > 0.5 ? 0.35 : 1 }, { opacity: 1 }], { duration: 140, easing: "ease-out", fill: "backwards" })
-        : // Going, they stay until the block has nearly closed over them.
-          face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" }),
-    );
+  // (What is in the block doesn't fade as well: it is uncovered and covered by the block's own edge. A fade made it one
+  // more picture for the phone to make and throw away at each fold, and opening, an empty box with its rows arriving late.)
+  void face;
   lead.onfinish = () => {
     // Open: the card's own foot is where the stand-in was. (Folded away, it stays until the block is out of the page.)
     if (opening) clear();

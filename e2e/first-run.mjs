@@ -82,8 +82,20 @@ try {
   log(!!box && box.y + box.height > 844 * 0.8 && box.width > 300, "on a phone the two ways in are at the foot, full width", JSON.stringify(box));
   await create.tap();
   await first.page.waitForTimeout(200);
-  const both = await first.page.evaluate((c) => { const a = document.querySelector(`${c} [data-launch-mark]`)?.getBoundingClientRect(); const b = document.querySelector("[data-intro-mark]")?.getBoundingClientRect(); return a && b ? [Math.abs(a.left - b.left), Math.abs(a.top - b.top), Math.abs(a.width - b.width)].map((v) => Math.round(v)) : null; }, COVER);
-  log(!!both && both.every((v) => v <= 3), "as the lights come up the film's mark and the form's move as one mark", JSON.stringify(both));
+  // A light first screen: the mark's light grows from where the mark stands until it is the whole screen (no grey half-way
+  // with two marks fading through each other), and the first screen's own mark is in its place under it.
+  const flood = await first.page.evaluate((c) => {
+    const d = document.querySelector(`${c} > .rounded-full.bg-background`);
+    if (!d) return null;
+    const r = d.getBoundingClientRect();
+    const moving = d.getAnimations().length;
+    const fading = document.querySelector(`${c} [data-launch-mark]`)?.parentElement?.getAnimations().length ?? 0;
+    return { covers: r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight, moving, follows: fading };
+  }, COVER);
+  log(!!flood && flood.moving === 1 && flood.follows === 0, "as a way in is chosen the mark's light fills the screen, and the film's mark stays where it is", JSON.stringify(flood));
+  await first.page.waitForTimeout(260);
+  const flooded = await first.page.evaluate((c) => { const r = document.querySelector(`${c} > .rounded-full.bg-background`)?.getBoundingClientRect(); return !!r && r.left <= 0 && r.top <= 0 && r.right >= innerWidth && r.bottom >= innerHeight; }, COVER);
+  log(flooded, "the light reaches every edge before the layer clears");
   await cover.waitFor({ state: "detached", timeout: 2500 });
   log(await onCreate(first.page), "Create account brings the lights up on the first create-account question");
   const small = await first.page.locator("[data-intro-mark]").boundingBox();

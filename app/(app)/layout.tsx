@@ -11,6 +11,7 @@ import { DEVICE_COPY_SCRIPT } from "@/lib/device-copy-script";
 import { AppProvider } from "@/components/parley/provider";
 import { AppShell } from "@/components/parley/shell";
 import { IncomingCall, IncomingGroupCall, NativeCalls } from "@/components/parley/call-gates";
+import { CallSounds } from "@/components/parley/call-sounds";
 import { LiveLocationHost } from "@/components/parley/live-location-host";
 import { NativePush } from "@/components/parley/native-push";
 import { RepeatKeeper } from "@/components/parley/repeat-keeper";
@@ -69,6 +70,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         </FeaturesProvider>
         <FirstRunHandoff />
         <IncomingCall />
+        <CallSounds />
         <IncomingGroupCall />
         <NativeCalls />
         <LiveLocationHost />

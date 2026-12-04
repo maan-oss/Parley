@@ -940,6 +940,73 @@ html[data-reduce-motion="true"] *::after {
     backdrop-filter: none;
   }
 }
+/* The same for everything in a phone's sheet: its cards, fields and pills are drawn solid, in the colour their glass shows
+   over the sheet, and nothing in it blurs what is behind (the sheet behind them is one flat colour, so there was nothing to
+   blur). Each piece of blurring glass is a picture of its own to the phone, and so is everything drawn over or after it: a
+   sheet of a few cards was fifty-odd pictures, and every change in it (a list opening, a row picked, the search lifting)
+   made and threw away a dozen of them, most the size of the screen, drawing the sheet again each time. That was the flicker
+   on every change. */
+:root {
+  --sheet-glass: color-mix(in srgb, rgb(251 248 242) 70%, var(--sheet-solid));
+  --sheet-glass-strong: color-mix(in srgb, rgb(251 248 242) 88%, var(--sheet-solid));
+}
+:root.dark {
+  --sheet-glass: color-mix(in srgb, rgb(38 36 32) 72%, var(--sheet-solid));
+  --sheet-glass-strong: color-mix(in srgb, rgb(36 34 30) 90%, var(--sheet-solid));
+}
+:root.dark.black {
+  --sheet-glass: color-mix(in srgb, rgb(26 26 26) 74%, var(--sheet-solid));
+}
+@media (width < 48rem) {
+  html:not([data-power-save="true"]) [role="dialog"].glass-strong {
+    --glass: var(--sheet-glass);
+    --glass-strong: var(--sheet-glass-strong);
+  }
+  [role="dialog"].glass-strong *,
+  [role="dialog"].glass-strong *::before,
+  [role="dialog"].glass-strong *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+/* And for glass that scrolls with a page on a phone (a card in a list, a badge on a row, a field): it lies on the page's own
+   flat ground, so it is drawn solid in the colour it shows there, with nothing blurred behind it. Calls was forty-odd
+   pictures for this reason, a blur worked out again for each on any frame that touched the whole screen (a sheet's shade
+   coming down, a tab changing). Glass that floats over what scrolls (the tab bar, a chat's header and message box, menus)
+   is outside the scrolling box and keeps its blur. */
+:root {
+  --page-glass: color-mix(in srgb, rgb(251 248 242) 70%, var(--background));
+  --page-glass-strong: color-mix(in srgb, rgb(251 248 242) 88%, var(--background));
+}
+:root.dark {
+  --page-glass: color-mix(in srgb, rgb(38 36 32) 72%, var(--background));
+  --page-glass-strong: color-mix(in srgb, rgb(36 34 30) 90%, var(--background));
+}
+:root.dark.black {
+  --page-glass: color-mix(in srgb, rgb(26 26 26) 74%, var(--background));
+}
+@media (width < 48rem) {
+  html:not([data-power-save="true"]) .overflow-y-auto {
+    --glass: var(--page-glass);
+    --glass-strong: var(--page-glass-strong);
+  }
+  html:not([data-power-save="true"]) [role="dialog"].glass-strong .overflow-y-auto {
+    --glass: var(--sheet-glass);
+    --glass-strong: var(--sheet-glass-strong);
+  }
+  .overflow-y-auto :is(.glass, .glass-strong) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* A phone's sheet is one picture of its own for as long as it is up. It slides whenever its size changes (and rises, is
+   pulled, is put away); left to the browser, it was made into a picture as each slide began and folded back into the page
+   as it ended, the whole sheet drawn again both times. */
+@media (width < 48rem) {
+  [data-sheet-panel] {
+    will-change: transform;
+  }
+}
 /* What scrolls under a phone sheet's pinned buttons fades into the sheet as it reaches them and is gone behind them: a row
    doesn't run through the line above the button or show again beneath it. It is the sheet's own colour on the sheet, so
    with nothing under the buttons there is nothing to see: no band. (A tablet's or computer's dialog is glass, where the

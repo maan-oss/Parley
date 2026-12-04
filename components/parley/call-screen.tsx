@@ -6,7 +6,7 @@ import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentType, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Check, ChevronUp, Ellipsis, Hand, Lock, MessageSquareText, Mic, MicOff, Minimize2, MonitorOff, MonitorUp, PictureInPicture2, RotateCw, Smile, SwitchCamera, UserPlus, VideoOff, Volume2, X } from "lucide-react";
-import { onRingBeat, startRing, type RingKind } from "./tones";
+import { onRingBeat, type RingKind } from "./tones";
 import { motionReduced, springCss } from "./spring-css";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
@@ -1459,12 +1459,9 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     router.replace(`/chats/${r.chatId}?record=${kind}`);
   };
   const recordKind = (onThisCall ? call.media : media) === "video" ? "video" : "voice";
-  // The caller hears the other phone ring (once their Parley is ringing), until it's answered, declined or given up.
+  // Their Parley is ringing (the picture's rings keep its time). The ringing tone itself, and every other sound of a call,
+  // is made in call-sounds.tsx, which is there whether or not this screen is.
   const ringingThem = onThisCall && call.phase === "outgoing" && !!call.callId && call.screening !== "screen" && !call.calleeBusy;
-  useEffect(() => {
-    if (!ringingThem) return;
-    return startRing("outgoing");
-  }, [ringingThem]);
   // The top chips turn dark over a light picture (call-tone.ts): whichever picture fills the stage.
   const swapMirror = !call.sharing && call.facing === "user";
   const fullVideo = useCallback(() => (swap ? swapVideoEl.current : remoteVideoEl.current), [swap]);

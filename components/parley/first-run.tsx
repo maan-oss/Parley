@@ -47,6 +47,10 @@ const STEM_WIDTH = 0.42;
 const RISE_MS = 720;
 // The lights coming up at the end: how long the dark takes to clear.
 export const LIGHTS_UP_MS = 620;
+// Of that, how long the mark's light takes to fill the screen (a light first screen).
+const BURST_MS = 430;
+// When that light has reached every corner (it grows fast and settles slowly), and the layer can start to clear.
+const FLOODED_MS = 250;
 // The film's own colours, the same in every theme: Parley's own dark (the dark theme's canvas), flat, with nothing on it but the
 // mark, in the dark theme's own paper. No glow, no gradient, no grain: the motion is the whole show.
 const DARK = "#141311";
@@ -92,6 +96,7 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
   const give = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLDivElement>(null);
+  const burst = useRef<HTMLDivElement>(null);
   const choose = useRef<(way: Way) => void>(() => {});
   const after = useRef(onDone);
   useEffect(() => {
@@ -195,14 +200,31 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
       window.clearTimeout(timer);
       if (el.title) el.title.inert = true;
       el.title?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease-out", fill: "forwards" });
-      // The mark stays on screen. The first screen's own mark is under the dark, in ink; this one, in light, moves with it
-      // to its place (markFollows) and fades exactly as the dark clears, so one mark is seen to go from light to ink.
-      const lift = [{ opacity: 1 }, { opacity: 1, offset: 0.12 }, { opacity: 0 }];
-      const timing: KeyframeAnimationOptions = { duration: LIGHTS_UP_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" };
-      el.give?.animate(lift, timing);
-      el.stage?.animate(lift, timing);
       const at = el.box?.getBoundingClientRect();
-      following = el.camera && at ? { view: el.camera, place: atRest(titlePlace), at } : null;
+      const flood = burst.current;
+      const layer = el.stage?.parentElement;
+      if (flood && layer && at && at.width > 0 && !document.documentElement.classList.contains("dark")) {
+        // On to a light first screen: the mark's light swells from where it stands until it is the whole screen, and the
+        // screen is there under it, its own mark (in ink) just arriving at its place. The dark was faded off the first
+        // screen before, with the light mark fading over the ink one: half way, mark and ground were the same grey, so the
+        // mark went faint, showed its folds the wrong way round and came back dark: a flicker of the one thing on screen.
+        const cx = at.left + at.width / 2;
+        const cy = at.top + at.height / 2;
+        const R = Math.hypot(Math.max(cx, window.innerWidth - cx), Math.max(cy, window.innerHeight - cy)) + 24;
+        Object.assign(flood.style, { display: "block", left: `${cx - R}px`, top: `${cy - R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
+        flood.animate([{ transform: "scale(0.03)" }, { transform: "scale(1)" }], { duration: BURST_MS, easing: "cubic-bezier(0.5, 0, 0.15, 1)", fill: "forwards" });
+        // The layer, all light by then, clears off the first screen.
+        layer.animate([{ opacity: 1 }, { opacity: 1, offset: FLOODED_MS / LIGHTS_UP_MS }, { opacity: 0, offset: (FLOODED_MS + 220) / LIGHTS_UP_MS }, { opacity: 0 }], { duration: LIGHTS_UP_MS, easing: "linear", fill: "forwards" });
+        following = null;
+      } else {
+        // On to a dark first screen, whose mark is light too: this mark stays on screen and moves with the first screen's
+        // to its place (markFollows), fading as the film's own dark gives way to the screen's.
+        const lift = [{ opacity: 1 }, { opacity: 1, offset: 0.12 }, { opacity: 0 }];
+        const timing: KeyframeAnimationOptions = { duration: LIGHTS_UP_MS, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" };
+        el.give?.animate(lift, timing);
+        el.stage?.animate(lift, timing);
+        following = el.camera && at ? { view: el.camera, place: atRest(titlePlace), at } : null;
+      }
       // The phone's bars go back to the page's colour half way through, as the dark is half gone.
       window.setTimeout(() => barsDark(false), LIGHTS_UP_MS / 2);
       after.current(way, true);
@@ -334,6 +356,9 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
           </button>
         </div>
       </div>
+      {/* The light that fills the screen as a way in is chosen (above): the first screen's own ground colour, round, grown
+          from the mark. Placed and sized when it is needed. */}
+      <div ref={burst} aria-hidden className="pointer-events-none absolute hidden rounded-full bg-background will-change-transform" />
     </>
   );
 }

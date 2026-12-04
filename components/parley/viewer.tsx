@@ -4,6 +4,7 @@ import { AnimatePresence, animate, useIsPresent, useMotionValue, useMotionValueE
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Volume2, VolumeX, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -1109,7 +1110,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   const by = useSentBy(item);
   const label = video ? t("media.viewer.video") : t("media.viewer.photo", { index: index + 1 });
 
-  return (
+  // Drawn over the whole page, wherever it was opened from: inside a page or a sheet that moves, clips or is its own
+  // picture, a box "fixed to the screen" is held to that page instead, and the opened photo was cut off by its edges.
+  return createPortal(
     <motion.div
       ref={rootRef}
       role="dialog"
@@ -1312,7 +1315,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
           )}
         </div>
       </Chrome>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
