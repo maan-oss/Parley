@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { CalendarClock, ChevronDown, ChevronLeft, ChevronRight, Clock3, Moon, PenLine, Search, Sunrise, Trash2, Users, Wifi, type LucideIcon } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
-import { hueGradient } from "@/lib/hues";
 import { isWhenOnline, WHEN_ONLINE } from "@/lib/when-online";
 import { REPEATS, type Repeat } from "@/lib/repeat";
 import { playAppSound } from "./tones";
@@ -67,7 +66,10 @@ function callLabel(t: Translate, media: CallMedia) {
   return media === "video" ? t("calls.videoCall") : t("calls.voiceCall");
 }
 
-/** Horizontal row of tickets, one per scheduled call. Lives at the top of the Calls screen. */
+/** The calls ahead, one card each, at the top of the Calls screen. A card is the app's own glass with the time as its one
+    large thing and a breath of the person's colour in its corner (their avatar carries the rest); pressing it changes the
+    call, and the round button starts it now. A phone shows one card across, or a row of them to swipe when there are more;
+    a tablet or computer stacks them, side by side only where each still has the room it needs. */
 export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => void }) {
   const firstShow = useFirstShow("upcoming-calls");
   const { state, act, toast } = useApp();
@@ -77,6 +79,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
   if (now === null) return null;
   const upcoming = state.scheduled.filter((s) => s.at > now - 5 * MIN && state.users[s.userId]);
   if (upcoming.length === 0) return null;
+  const several = upcoming.length > 1;
 
   const start = (s: ScheduledCall) => {
     act({ type: "unschedule", id: s.id });
@@ -90,62 +93,74 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
         <h3 className="text-[12.5px] font-semibold text-muted-foreground">{t("calls.schedule.upcoming")}</h3>
         <span className="text-[12.5px] text-muted-foreground">{t("calls.schedule.count", { count: upcoming.length })}</span>
       </div>
-      <div className="no-scrollbar flex snap-x snap-mandatory scroll-px-5 gap-3.5 overflow-x-auto px-5 pt-1 pb-3 md:grid md:snap-none md:grid-cols-2 md:gap-4 md:overflow-visible md:px-6">
+      <div
+        className={cn(
+          "px-5 pt-1 pb-3 md:grid md:grid-cols-[repeat(auto-fill,minmax(15.5rem,1fr))] md:gap-3 md:overflow-visible md:px-6",
+          // (Room under a row that scrolls sideways for the cards' shadows, which it would otherwise cut, taken back below it.)
+          several ? "no-scrollbar flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto max-md:-mb-7 max-md:pb-10" : "flex",
+        )}
+      >
         {upcoming.map((s, i) => {
           const u = state.users[s.userId];
-          const soon = s.at - now < 10 * MIN;
+          const left = s.at - now;
+          const soon = left < 10 * MIN && left > -2 * MIN;
+          const passed = left <= -2 * MIN;
           return (
             <motion.article
               key={s.id}
               initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : false}
               animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
               transition={{ ...spring, delay: stagger(i, 0.05) }}
-              className="group relative w-[276px] shrink-0 snap-start overflow-visible rounded-[28px] shadow-[0_24px_40px_-26px_rgb(0_0_0/0.55)] transition-shadow duration-300 md:w-auto"
+              className={cn("glass group relative min-w-0 overflow-hidden rounded-[26px] md:w-auto", several ? "w-[min(19rem,86%)] shrink-0 snap-start" : "w-full")}
             >
-              <div className="relative overflow-hidden rounded-t-[28px]" style={{ background: hueGradient(u.hue) }}>
-                <div aria-hidden className="pointer-events-none absolute -end-10 -top-16 size-44 rounded-full bg-white/15 blur-2xl" />
-                <button
-                  onClick={() => onEdit(s)}
-                  className="focus-light focus-inset relative block w-full px-5 pt-5 pb-5 text-start text-white"
-                  aria-label={t("calls.schedule.edit", { name: u.name })}
-                >
-                  <span className="flex items-center justify-between text-[11.5px] font-semibold opacity-90">
-                    <span suppressHydrationWarning>{scheduleDay(t, locale, s.at, now)}</span>
-                    {s.media === "video" ? <Video size={15} /> : <Phone size={15} />}
-                  </span>
-                  <span className="mt-3 block text-[42px] leading-none font-semibold tracking-[-0.035em] tabular-nums md:text-[36px]" suppressHydrationWarning>
-                    {format.clock(s.at)}
+              {/* The person's colour, faintly, from the corner the time sits under. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rtl:-scale-x-100"
+                style={{ background: `radial-gradient(120% 130% at 100% 0%, hsl(${u.hue} 72% 52% / 0.2), hsl(${(u.hue + 40) % 360} 65% 50% / 0.07) 45%, transparent 72%)` }}
+              />
+              <button
+                onClick={() => onEdit(s)}
+                className="focus-inset relative block w-full px-[18px] pt-4 pb-3.5 text-start transition-colors duration-150 hover:bg-foreground/[0.025] active:bg-foreground/[0.05]"
+                aria-label={t("calls.schedule.edit", { name: u.name })}
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="flex min-w-0 items-center gap-1.5 text-[12.5px] font-semibold text-muted-foreground">
+                    <span className="truncate" suppressHydrationWarning>
+                      {scheduleDay(t, locale, s.at, now)}
+                    </span>
+                    <PenLine size={12} strokeWidth={2} aria-hidden className="shrink-0 opacity-0 transition-opacity duration-150 group-hover:opacity-70 group-focus-within:opacity-70" />
                   </span>
                   <span
                     className={cn(
-                      "mt-4 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium backdrop-blur-md",
-                      soon ? "bg-white text-[#1d1b18]" : "bg-white/20",
+                      "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium tabular-nums",
+                      soon ? "metal" : passed ? "bg-foreground/[0.05] text-muted-foreground" : "bg-foreground/[0.06] text-foreground/85",
                     )}
                     suppressHydrationWarning
                   >
-                    {soon && <span className="size-1.5 animate-pulse rounded-full bg-(--fresh)" />}
+                    {soon && <span className="size-1.5 animate-pulse rounded-full bg-current" />}
                     {countdown(t, s.at, now)}
                   </span>
-                </button>
-              </div>
+                </span>
+                <span className={cn("mt-2.5 block truncate text-[34px] leading-[1.05] font-semibold tracking-[-0.035em] tabular-nums", passed && "text-muted-foreground")} suppressHydrationWarning>
+                  {format.clock(s.at)}
+                </span>
+              </button>
 
-              {/* A dashed line between the two halves of the card. */}
-              <div aria-hidden className="relative h-0">
-                <span className="absolute inset-x-4 top-[-1px] border-t border-dashed border-foreground/20" />
-              </div>
+              <div aria-hidden className="mx-[18px] border-t border-foreground/[0.07]" />
 
-              <div className="glass-strong flex items-center gap-3 rounded-b-[28px] px-4 py-3.5">
-                <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
+              <div className="relative flex items-center gap-3 py-3 ps-[18px] pe-3.5">
+                <Avatar name={u.name} hue={u.hue} photo={u.photo} size={40} online={u.online} />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[14.5px] font-semibold">{u.name}</p>
-                  <p className="truncate text-[12.5px] text-muted-foreground">{s.note || callLabel(t, s.media)}</p>
+                  <p className="truncate text-[14.5px] leading-tight font-semibold">{u.name}</p>
+                  <p className="mt-0.5 truncate text-[12.5px] text-muted-foreground">{s.note || callLabel(t, s.media)}</p>
                 </div>
                 <button
                   onClick={() => start(s)}
                   aria-label={t("calls.schedule.startNow", { name: u.name })}
                   className={cn(
-                    "grid size-11 shrink-0 place-items-center rounded-full transition-transform duration-200 active:scale-[0.92] hover:scale-105",
-                    soon ? "metal shadow-[0_12px_22px_-12px_rgb(0_0_0/0.7)]" : "glass",
+                    "grid size-11 shrink-0 place-items-center rounded-full transition-[scale,background-color] duration-200 hover:scale-105 active:scale-[0.92]",
+                    soon ? "metal shadow-[0_12px_22px_-12px_rgb(0_0_0/0.7)]" : "bg-foreground/[0.065] text-foreground hover:bg-foreground/[0.1]",
                   )}
                 >
                   {s.media === "video" ? <Video size={18} /> : <Phone size={18} />}
