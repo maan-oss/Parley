@@ -60,12 +60,31 @@ if (typeof window !== "undefined") {
   );
 }
 
+// A call bar as the fold needs it: where it is, where the person's picture stands in it (its tile, data-call-tile), and how
+// round its corners are.
+interface Bar {
+  box: Box;
+  tile: Box | null;
+  round: number;
+  // The person's face in the tile (data-call-tile-face), kept out of sight while the screen's own is carried to its place.
+  face: HTMLElement | null;
+}
+const boxOf = (r: DOMRect): Box => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+function barOf(el: Element): Bar {
+  const tile = el.querySelector("[data-call-tile]")?.getBoundingClientRect();
+  return {
+    box: boxOf(el.getBoundingClientRect()),
+    tile: tile && tile.width > 0 ? boxOf(tile) : null,
+    round: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 22,
+    face: el.querySelector<HTMLElement>("[data-call-tile-face]"),
+  };
+}
+
 // The call bar that was tapped to come back to the call (call-mini.tsx).
-let bar: { box: Box; at: number } | null = null;
+let bar: { bar: Bar; at: number } | null = null;
 export function openFromBar(el: Element | null) {
   if (!el) return;
-  const r = el.getBoundingClientRect();
-  bar = { box: { left: r.left, top: r.top, right: r.right, bottom: r.bottom }, at: performance.now() };
+  bar = { bar: barOf(el), at: performance.now() };
   holdPage();
 }
 
@@ -76,7 +95,7 @@ const WHOLE = "inset(0px 0px 0px 0px round 0px)";
 export function enterCall(el: HTMLElement, still: boolean) {
   const r = el.getBoundingClientRect();
   const now = performance.now();
-  const from = bar && now - bar.at < 1500 ? bar.box : null;
+  const from = bar && now - bar.at < 1500 ? bar.bar : null;
   const at = tap && now - tap.at < 1500 ? tap : null;
   const page = held && now - held.at < 2500 ? held.ghost : null;
   bar = null;
@@ -99,12 +118,17 @@ export function enterCall(el: HTMLElement, still: boolean) {
   if (still) return opened(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: EASE_CSS }));
   if (from) {
     // Out of the call bar: a copy of the screen opens from the bar's place and shape (windowMove), the screen itself
-    // kept out of sight under it until it is whole.
+    // kept out of sight under it until it is whole. The copy then clears off the screen (a picture that has come up on
+    // the screen meanwhile, which the copy doesn't have, comes in with that and not at a stroke).
     const copy = ghostOf(el, 82, false);
     if (copy) {
       el.style.visibility = "hidden";
-      const run = windowMove(copy.ghost, copy.r, from, true, 420);
+      // The bar it opens out of is on the copy of the page by now.
+      const run = windowMove(copy.ghost, copy.r, { ...from, face: page?.querySelector<HTMLElement>("[data-call-tile-face]") ?? null }, true, 420);
+      let shown = false;
       const show = () => {
+        if (shown) return;
+        shown = true;
         el.style.visibility = "";
       };
       run.addEventListener("finish", show);
@@ -112,7 +136,7 @@ export function enterCall(el: HTMLElement, still: boolean) {
       window.setTimeout(show, 1100);
       return opened(run);
     }
-    return opened(el.animate([{ clipPath: inset(from, r, 22) }, { clipPath: WHOLE }], { duration: 440, easing: FOLD }));
+    return opened(el.animate([{ clipPath: inset(from.box, r, from.round) }, { clipPath: WHOLE }], { duration: 440, easing: FOLD }));
   }
   if (at && at.x >= r.left && at.x <= r.right && at.y >= r.top && at.y <= r.bottom) {
     const x = at.x - r.left;
@@ -148,6 +172,7 @@ function stillOf(v: HTMLVideoElement): HTMLCanvasElement | null {
   canvas.className = v.className;
   canvas.style.cssText = v.style.cssText;
   canvas.setAttribute("aria-hidden", "true");
+  canvas.setAttribute("data-call-still", "");
   return canvas;
 }
 
@@ -205,87 +230,158 @@ function ghostOf(el: HTMLElement | null, z = 80, hold = true): { ghost: HTMLElem
   return { ghost, r };
 }
 
-// The fold's curve, worked out here: the two halves of the fold below are set frame by frame (one is the other's inverse,
-// which no single curve on both gives).
-function curve(x1: number, y1: number, x2: number, y2: number) {
-  return (x: number) => {
-    let lo = 0;
-    let hi = 1;
-    let t = x;
-    for (let i = 0; i < 24; i++) {
-      t = (lo + hi) / 2;
-      const at = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
-      if (at < x) lo = t;
-      else hi = t;
-    }
-    return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
-  };
-}
-const foldCurve = curve(0.32, 0.72, 0, 1);
+// The screen as a window that closes down to the call bar, or opens out of it.
+//
+// The window is four boxes, one in the next, each the screen's size with the bar's round corners and each cutting off what
+// is outside it. Folding, each slides until one of its corners is on the same corner of the bar: what all four still show is
+// then exactly the bar, round at every corner, and on the way a window that closes in from every side.
+//
+// What is carried from the screen to the bar is the person: their face leaves its place on the screen and lands on their
+// face in the bar's tile, the same size, and is the bar's own from then on (the bar's is kept out of sight until it has
+// landed; nothing fades into anything). The rest of the screen draws back about the face as it goes, and the stage's light
+// stays where it is, the window closing over it. A video call's whole picture goes to the tile it fills, the same way.
+//
+// Every part is a slide, a scale or a fade of pictures already drawn, which the phone itself runs: nothing is drawn again,
+// and a page loading underneath at the same time can't hold it up. (Before, the copy was cut to shape again at every
+// frame, in step with whatever else the page was doing: it stuttered whenever the next screen took a moment to arrive,
+// which was every time.)
+function windowMove(ghost: HTMLElement, r: DOMRect, to: Bar, opening: boolean, duration: number): Animation {
+  const W = r.width;
+  const H = r.height;
+  // The bar's edges, measured from the screen's corner.
+  const L = to.box.left - r.left;
+  const T = to.box.top - r.top;
+  const R = to.box.right - r.left;
+  const B = to.box.bottom - r.top;
+  const z = Number(ghost.style.zIndex) || 80;
 
-// The screen as a window that closes down to the call bar, or opens out of it. The copy of the screen stands in a box that
-// is moved and scaled from the whole screen to the bar's place and shape, while the copy inside is moved and scaled the
-// opposite way: so the box cuts the screen down to the bar without squashing what is in it, the part of the screen where
-// the person's picture is travels to the bar's middle, and the whole draws back a little as it goes. Both are moves of
-// pictures already drawn, which the phone itself runs: nothing is drawn again, and a page loading underneath at the same
-// time can't hold it up. (Before, the copy was cut to shape again at every frame, in step with whatever else the page was
-// doing: it stuttered whenever the next screen took a moment to arrive, which was every time.)
-function windowMove(ghost: HTMLElement, r: DOMRect, box: Box, opening: boolean, duration: number): Animation {
-  const bw = box.right - box.left;
-  const bh = box.bottom - box.top;
-  const endX = bw / r.width;
-  const endY = bh / r.height;
-  const win = document.createElement("div");
-  win.setAttribute("aria-hidden", "true");
-  Object.assign(win.style, {
-    position: "fixed",
-    left: `${r.left}px`,
-    top: `${r.top}px`,
-    width: `${r.width}px`,
-    height: `${r.height}px`,
-    overflow: "hidden",
-    // The bar's round corners once it is the bar's size (they are scaled with the box, so set that much larger here).
-    borderRadius: `${22 / endX}px / ${Math.min(22 / endY, 140)}px`,
-    zIndex: ghost.style.zIndex || "80",
-    pointerEvents: "none",
-    transformOrigin: "0 0",
-    willChange: "transform, opacity",
-  });
-  Object.assign(ghost.style, { position: "absolute", left: "0px", top: "0px", zIndex: "", transformOrigin: "0 0", willChange: "transform" });
-  win.appendChild(ghost);
-  document.body.appendChild(win);
-  // The point of the screen that goes to the bar's middle: where the person's picture stands.
-  const fx = r.width / 2;
-  const fy = r.height * 0.36;
-  const bx = (box.left + box.right) / 2 - r.left;
-  const by = (box.top + box.bottom) / 2 - r.top;
-  const outer: Keyframe[] = [];
-  const inner: Keyframe[] = [];
-  const steps = 30;
-  for (let k = 0; k <= steps; k++) {
-    const at = k / steps;
-    // How far folded: 0 the whole screen, 1 the bar.
-    const f = opening ? 1 - foldCurve(at) : foldCurve(at);
-    const left = (box.left - r.left) * f;
-    const top = (box.top - r.top) * f;
-    const sx = 1 + (endX - 1) * f;
-    const sy = 1 + (endY - 1) * f;
-    const c = 1 - 0.42 * f;
-    const x = fx * (1 - c) + (bx - fx) * f - left;
-    const y = fy * (1 - c) + (by - fy) * f - top;
-    outer.push({ offset: at, transform: `translate(${left.toFixed(2)}px, ${top.toFixed(2)}px) scale(${sx.toFixed(5)}, ${sy.toFixed(5)})` });
-    inner.push({ offset: at, transform: `scale(${(1 / sx).toFixed(5)}, ${(1 / sy).toFixed(5)}) translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${c.toFixed(5)})` });
+  // What is carried, and where it lands. The copy still stands where the screen stood, so its parts can be measured.
+  const picture = [...ghost.querySelectorAll<HTMLElement>("[data-call-still]")].map((el) => el.getBoundingClientRect()).find((b) => b.width * b.height > W * H * 0.6);
+  const faceEl = picture ? null : ghost.querySelector<HTMLElement>("[data-call-face]");
+  const faceBox = faceEl?.getBoundingClientRect();
+  const face = faceEl && faceBox && faceBox.width > 8 && faceBox.height > 8 ? { el: faceEl, box: faceBox } : null;
+  const tile = to.tile;
+  let fx = W / 2;
+  let fy = H * 0.36;
+  let tx = (L + R) / 2;
+  let ty = (T + B) / 2;
+  let small = 0.58;
+  if (tile && (picture || face)) {
+    const tw = tile.right - tile.left;
+    const th = tile.bottom - tile.top;
+    tx = (tile.left + tile.right) / 2 - r.left;
+    ty = (tile.top + tile.bottom) / 2 - r.top;
+    if (picture) {
+      // The whole picture, down to the tile it fills.
+      fx = picture.left + picture.width / 2 - r.left;
+      fy = picture.top + picture.height / 2 - r.top;
+      small = Math.max(tw / picture.width, th / picture.height);
+    } else if (face) {
+      // Their face, down to the size it has in the tile.
+      fx = face.box.left + face.box.width / 2 - r.left;
+      fy = face.box.top + face.box.height / 2 - r.top;
+      small = (Math.min(tw, th) * 0.71) / Math.max(face.box.width, face.box.height);
+    }
   }
-  const timing: KeyframeAnimationOptions = { duration, easing: "linear", fill: "both" };
-  const run = win.animate(outer, timing);
-  ghost.animate(inner, timing);
-  // Closing, it stays the screen until it is most of the way there, then clears off the bar that is waiting under it;
-  // opening, it is there almost at once.
-  win.animate(opening ? [{ opacity: 0 }, { opacity: 1, offset: 0.22 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], timing);
-  const drop = () => win.remove();
-  run.addEventListener("finish", drop);
-  run.addEventListener("cancel", drop);
-  window.setTimeout(drop, duration + 600);
+
+  const ground = getComputedStyle(ghost).backgroundColor;
+  const stage = !ground || ground === "transparent" || ground === "rgba(0, 0, 0, 0)" ? "var(--call-stage, #121110)" : ground;
+  const layer = (first: boolean) => {
+    const el = document.createElement("div");
+    Object.assign(el.style, { position: first ? "fixed" : "absolute", left: first ? `${r.left}px` : "0px", top: first ? `${r.top}px` : "0px", width: `${W}px`, height: `${H}px`, pointerEvents: "none", willChange: "transform" });
+    return el;
+  };
+  const pane = (first: boolean) => {
+    const el = layer(first);
+    Object.assign(el.style, { overflow: "hidden", borderRadius: `${to.round}px` });
+    return el;
+  };
+  const panes = [pane(true), pane(false), pane(false), pane(false)];
+  const win = panes[0];
+  win.setAttribute("aria-hidden", "true");
+  win.inert = true;
+  win.style.zIndex = String(z);
+  win.style.willChange = "transform, opacity";
+  panes[3].style.background = stage;
+  panes[0].appendChild(panes[1]);
+  panes[1].appendChild(panes[2]);
+  panes[2].appendChild(panes[3]);
+  // The stage's light, out of the copy and under it: it keeps its place and size (drawn back with the rest, its edge
+  // would show against the window's ground).
+  const lights = [...ghost.querySelectorAll<HTMLElement>("[data-call-light]")];
+  const back = lights.length ? layer(false) : null;
+  if (back) {
+    for (const light of lights) back.appendChild(light);
+    panes[3].appendChild(back);
+  }
+  Object.assign(ghost.style, { position: "absolute", left: "0px", top: "0px", zIndex: "", background: "transparent", transformOrigin: "0 0", willChange: "transform" });
+  panes[3].appendChild(ghost);
+  document.body.appendChild(win);
+
+  // Folded, each box has slid until its own corner is the bar's: the first its top start corner, then top end, bottom
+  // start, bottom end. Each is moved from where the one round it stands.
+  const slides: [number, number][] = [
+    [L, T],
+    [R - W - L, 0],
+    [L - R + W, B - H - T],
+    [R - W - L, 0],
+  ];
+  const timing: KeyframeAnimationOptions = { duration, easing: FOLD, fill: "both" };
+  const ends = <K extends Keyframe>(whole: K, folded: K) => (opening ? [folded, whole] : [whole, folded]);
+  const slide = (x: number, y: number) => ends({ transform: "translate(0px, 0px)" }, { transform: `translate(${x}px, ${y}px)` });
+  const runs = panes.map((el, i) => el.animate(slide(slides[i][0], slides[i][1]), timing));
+  // What stands in the last box is kept where it was against that box's slide: the light as it is, the copy drawing
+  // back about what is carried.
+  back?.animate(slide(W - R, H - B), timing);
+  ghost.animate(ends({ transform: "translate(0px, 0px) scale(1)" }, { transform: `translate(${tx - small * fx - (R - W)}px, ${ty - small * fy - (B - H)}px) scale(${small})` }), timing);
+
+  // Their face, on its own over the window, from its place on the screen to its place in the tile.
+  let carried: HTMLElement | null = null;
+  if (face && tile) {
+    carried = face.el.cloneNode(true) as HTMLElement;
+    carried.removeAttribute("data-call-face");
+    carried.setAttribute("aria-hidden", "true");
+    carried.inert = true;
+    Object.assign(carried.style, { position: "fixed", left: `${face.box.left}px`, top: `${face.box.top}px`, width: `${face.box.width}px`, height: `${face.box.height}px`, margin: "0", zIndex: String(z + 1), pointerEvents: "none", transformOrigin: "50% 50%", willChange: "transform" });
+    face.el.style.visibility = "hidden";
+    if (to.face) to.face.style.visibility = "hidden";
+    document.body.appendChild(carried);
+    carried.animate(ends({ transform: "translate(0px, 0px) scale(1)" }, { transform: `translate(${tx - fx}px, ${ty - fy}px) scale(${small})` }), timing);
+  }
+  // Landed: the face is the bar's own again (closing), or the screen's (opening: the copy's, until the copy has cleared).
+  let landed = false;
+  const land = () => {
+    if (landed) return;
+    landed = true;
+    carried?.remove();
+    if (to.face) to.face.style.visibility = "";
+    if (face) face.el.style.visibility = "";
+  };
+
+  const run = runs[0];
+  const drop = () => {
+    land();
+    win.remove();
+  };
+  if (opening) {
+    // It is there almost at once; whole, it clears off the screen that is now under it.
+    win.animate([{ opacity: 0 }, { opacity: 1, offset: 0.22 }, { opacity: 1 }], { duration, fill: "both" });
+    const clear = () => {
+      land();
+      const off = win.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: "ease-out", fill: "both" });
+      off.addEventListener("finish", drop);
+      off.addEventListener("cancel", drop);
+    };
+    run.addEventListener("finish", clear);
+    run.addEventListener("cancel", drop);
+    window.setTimeout(drop, duration + 900);
+  } else {
+    // It stays the screen until it is most of the way there, then clears off the bar that is waiting under it.
+    win.animate([{ opacity: 1 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration, fill: "both" });
+    run.addEventListener("finish", drop);
+    run.addEventListener("cancel", drop);
+    window.setTimeout(drop, duration + 600);
+  }
   return run;
 }
 
@@ -327,15 +423,18 @@ function safeTop() {
 
 // Where the call bar will be once the screen is left (call-mini.tsx): across the top of a phone, under its status bar; a card
 // at the foot of the chat list on a computer, beside the rail.
-function barBox(r: DOMRect): Box {
+function barBox(r: DOMRect): Bar {
+  const rtl = document.documentElement.dir === "rtl";
   if (window.matchMedia("(min-width: 768px)").matches) {
-    const rtl = document.documentElement.dir === "rtl";
     const width = Math.min(336, r.width - 104);
     const left = rtl ? r.right - 88 - width : r.left + 88;
-    return { left, right: left + width, top: r.bottom - 20 - 64, bottom: r.bottom - 20 };
+    return { box: { left, right: left + width, top: r.bottom - 20 - 64, bottom: r.bottom - 20 }, tile: null, round: 22, face: null };
   }
   const top = r.top + safeTop() + 6;
-  return { left: r.left + 12, right: r.right - 12, top, bottom: top + 64 };
+  const box = { left: r.left + 12, right: r.right - 12, top, bottom: top + 64 };
+  // The picture's tile: 56 by 48, 8 in from the bar's start.
+  const tileLeft = rtl ? box.right - 8 - 56 : box.left + 8;
+  return { box, tile: { left: tileLeft, right: tileLeft + 56, top: top + 8, bottom: top + 56 }, round: 22, face: null };
 }
 
 // When a call screen last folded into its bar: the bar it lands on is in place from the first frame (justFolded), so the
@@ -361,9 +460,8 @@ export function foldIntoBar(el: HTMLElement | null, still: boolean) {
     waiting--;
     foldedAt = performance.now();
     // Where the bar really is, if it is in the page by now; else where it will be.
-    const there = document.querySelector("[data-call-mini], [data-group-call-mini]")?.getBoundingClientRect();
-    const box = there && there.width > 0 ? { left: there.left, top: there.top, right: there.right, bottom: there.bottom } : barBox(r);
-    windowMove(ghost, r, box, false, 430);
+    const there = [...document.querySelectorAll("[data-call-mini], [data-group-call-mini]")].find((el) => !el.closest("[inert]") && el.getBoundingClientRect().width > 0);
+    windowMove(ghost, r, there ? barOf(there) : barBox(r), false, 430);
   };
   requestAnimationFrame(check);
 }

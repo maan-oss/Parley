@@ -133,8 +133,10 @@ export function CallMini() {
               listHidden ? "md:bottom-[92px]" : "md:bottom-5",
             )}
           >
-            <span className="grid h-12 w-14 shrink-0 place-items-center overflow-hidden rounded-[15px] text-white" style={{ background: callBackdrop(away.other.hue) }}>
-              <Avatar name={away.other.name} hue={away.other.hue} photo={state.users[away.other.id]?.photo ?? away.other.photo} size={34} />
+            <span data-call-tile className="grid h-12 w-14 shrink-0 place-items-center overflow-hidden rounded-[15px] text-white" style={{ background: callBackdrop(away.other.hue) }}>
+              <span data-call-tile-face className="grid place-items-center">
+                <Avatar name={away.other.name} hue={away.other.hue} photo={state.users[away.other.id]?.photo ?? away.other.photo} size={34} />
+              </span>
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[14px] font-semibold">{away.other.name}</span>
@@ -178,11 +180,17 @@ export function CallMini() {
               type="button"
               onClick={returnToCall}
               aria-label={t("calls.mini.return", { name: person.name })}
+              data-call-tile
               className="group relative grid h-12 w-14 shrink-0 place-items-center overflow-hidden rounded-[15px] text-white"
               style={{ background: callBackdrop(person.hue) }}
             >
               {/* Their picture comes up over their photo once it has a frame to show, not as a black square first. */}
-              {!thumbDrawn && <Avatar name={person.name} hue={person.hue} photo={state.users[person.id]?.photo ?? person.photo} size={34} />}
+              {/* data-call-tile-face: where the call screen's own picture of them lands as it folds into this bar (call-motion.ts). */}
+              {!thumbDrawn && (
+                <span data-call-tile-face className="grid place-items-center">
+                  <Avatar name={person.name} hue={person.hue} photo={state.users[person.id]?.photo ?? person.photo} size={34} />
+                </span>
+              )}
               {pictured && <StreamView stream={call.remoteStream} muted elementRef={(el) => (thumb.current = el)} className={cn("absolute inset-0 size-full transition-opacity duration-300", !thumbDrawn && "opacity-0")} />}
               <span className="absolute inset-0 grid place-items-center bg-black/0 transition-colors group-hover:bg-black/30">
                 <Maximize2 size={16} className="opacity-0 transition-opacity group-hover:opacity-100" />
@@ -272,6 +280,7 @@ export function GroupCallMini() {
                 type="button"
                 onClick={back}
                 aria-label={linkRoom ? t("calls.mini.linkReturn", { name: chat.name }) : t("group-call.mini.return", { name: chat.name })}
+                data-call-tile
                 className="group relative grid h-12 w-14 shrink-0 place-items-center overflow-hidden rounded-[15px] text-white"
                 style={{ background: callBackdrop(chat.hue) }}
               >

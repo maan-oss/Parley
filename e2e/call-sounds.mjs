@@ -2,7 +2,8 @@
 // call is placed and then the ringing tone; Ben hears his ring. Ben accepts: both hear the two notes of connecting. Ada hangs
 // up: both hear the two notes of the end. Ada calls again and Ben declines: Ada hears "declined". There is nothing to hear
 // in a test, so each page's oscillators are recorded with their pitch (the sounds are made with the Web Audio API) and each
-// sound is known by its pitches. Needs PARLEY_URL only.
+// sound is known by its pitches. Then the same with the caller's audio left asleep, and left stalled, before the call: the
+// ringing tone must come all the same. Needs PARLEY_URL only.
 import { chromium } from "playwright-core";
 
 const BASE = process.env.PARLEY_URL ?? "http://localhost:3100";
@@ -16,15 +17,23 @@ const log = (ok, label, extra = "") => {
   console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
 };
 
-// Every oscillator the page starts, with its first pitch and when it was made.
+// Every oscillator the page starts, with its first pitch, when it was made, and which of the page's audio contexts it is on
+// (they are kept in the order they were made).
 const SPY = () => {
   window.__tones = [];
+  window.__audio = [];
   const AC = window.AudioContext;
   if (!AC) return;
+  window.AudioContext = class extends AC {
+    constructor(...args) {
+      super(...args);
+      window.__audio.push(this);
+    }
+  };
   const make = AC.prototype.createOscillator;
   AC.prototype.createOscillator = function () {
     const osc = make.call(this);
-    const entry = { f: 0, at: performance.now() };
+    const entry = { f: 0, at: performance.now(), on: window.__audio.indexOf(this) };
     window.__tones.push(entry);
     const set = osc.frequency.setValueAtTime.bind(osc.frequency);
     osc.frequency.setValueAtTime = (v, t) => {
@@ -53,6 +62,35 @@ async function hears(page, from, pitches, ms = 8000) {
   return { ok: false, got };
 }
 const check = (label, r) => log(r.ok, label, r.ok ? "" : `heard ${[...new Set(r.got)].join(", ") || "nothing"}`);
+// The page's audio as a phone can leave it under a call. "asleep": suspended, and asking it to wake does nothing.
+// "stalled": it says it is running, but it is suspended and its clock stands still. Returns how many contexts the page
+// has made so far: a sound on one made after that is a sound that can be heard.
+const stick = (page, how) =>
+  page.evaluate(async (how) => {
+    for (const c of window.__audio) {
+      if (c.__stuck || c.state === "closed") continue;
+      c.__stuck = true;
+      await c.suspend().catch(() => {});
+      c.resume = () => Promise.resolve();
+      if (how === "stalled") {
+        const at = c.currentTime;
+        Object.defineProperty(c, "state", { get: () => "running" });
+        Object.defineProperty(c, "currentTime", { get: () => at });
+      }
+    }
+    return window.__audio.length;
+  }, how);
+// Waits until the page has made every one of these pitches, since `from`, on audio made after the first `stuck` contexts.
+async function hearsAfresh(page, from, stuck, pitches, ms = 9000) {
+  const until = Date.now() + ms;
+  let got = [];
+  while (Date.now() < until) {
+    got = await page.evaluate(([n, stuck]) => window.__tones.slice(n).filter((t) => t.on >= stuck).map((t) => t.f), [from, stuck]);
+    if (pitches.every((p) => got.includes(p))) return { ok: true, got };
+    await page.waitForTimeout(150);
+  }
+  return { ok: false, got };
+}
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium", args: ARGS });
 const ctxA = await browser.newContext({ viewport: { width: 1000, height: 700 } });
@@ -141,6 +179,30 @@ try {
   a0 = await mark(A);
   await again.getByRole("button", { name: "Decline", exact: true }).click();
   check("the caller hears the call turned down", await hears(A, a0, [440, 330]));
+
+  // 5 and 6. The first call on a phone sometimes rang without a sound: the page's audio was left asleep, or awake in name
+  // only, when the call began. Ada's audio is put in each of those states before she calls; the ringing tone must still
+  // come, on audio the page makes afresh (tones.ts, awake).
+  for (const how of ["asleep", "stalled"]) {
+    await A.goto(`${BASE}/chats/${chatId}`);
+    await B.goto(`${BASE}/chats`);
+    await B.locator("body").click({ position: { x: 500, y: 350 } });
+    // A tap, so the page has its audio before the call (it is made at the first quiet moment after a tap).
+    await A.locator("body").click({ position: { x: 500, y: 350 } });
+    await A.waitForFunction(() => window.__audio.length > 0, null, { timeout: 8000 }).catch(() => {});
+    const stuck = await stick(A, how);
+    a0 = await mark(A);
+    await A.getByRole("button", { name: "Voice call", exact: true }).click({ timeout: T });
+    await A.waitForURL(/\/call\//, { timeout: T });
+    const ringing = B.getByRole("dialog", { name: "Incoming call", exact: true });
+    await ringing.waitFor({ timeout: T });
+    const r = await hearsAfresh(A, a0, stuck, [400, 450]);
+    log(stuck > 0 && r.ok, `with the page's audio ${how} before the call, the caller still hears the ringing tone`, stuck === 0 ? "the page had no audio to put to sleep" : r.ok ? "" : `on fresh audio: ${[...new Set(r.got)].join(", ") || "nothing"}`);
+    a0 = await mark(A);
+    await ringing.getByRole("button", { name: "Decline", exact: true }).click();
+    const d = await hearsAfresh(A, a0, stuck, [440, 330]);
+    log(d.ok, `and, ${how}, the call turned down`, d.ok ? "" : `on fresh audio: ${[...new Set(d.got)].join(", ") || "nothing"}`);
+  }
 
   log(errors.length === 0, "no page errors", errors.join(" | "));
 } catch (err) {

@@ -129,7 +129,7 @@ try {
   await C.waitForTimeout(700);
   await C.screenshot({ path: path.join(OUT, "2b-cy-minimised.png") });
   await mini.getByRole("button", { name: /Return to group call/ }).click();
-  await C.locator('[data-peer="Ben"]').waitFor({ timeout: T });
+  await C.locator('[data-peer="Ben"]:not([inert] *)').waitFor({ timeout: T });
   await picture(C, "Ada");
   log(true, "a minimised group call stays in a bar, and tapping it returns to the call");
 

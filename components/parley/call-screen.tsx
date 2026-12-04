@@ -905,7 +905,8 @@ export function CallHalo({ name, hue, photo, size, ringing = false, calling = nu
         />
       )}
       {calling === "placing" && <span aria-hidden className="call-orbit pointer-events-none absolute -inset-[7px] rounded-full" />}
-      <span ref={face} className="grid place-items-center">
+      {/* data-call-face: what the fold into the call bar carries to the bar's picture (call-motion.ts). */}
+      <span ref={face} data-call-face className="grid place-items-center">
         <Avatar name={name} hue={hue} photo={photo} size={size} />
       </span>
       {children && <div className="absolute top-full left-1/2 mt-6 flex w-[min(360px,calc(100vw-48px))] -translate-x-1/2 flex-col items-center gap-3">{children}</div>}
@@ -1540,7 +1541,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       )}
       {/* With no picture on the stage, it takes the person's colour as a soft light behind them. It fades as their picture
           comes in, and dims once the call is over. */}
-      <div aria-hidden className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap || selfFull ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
+      <div aria-hidden data-call-light className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap || selfFull ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
       {/* This person's own picture: full while theirs isn't on, in the corner once it is, moving between the two (SelfView). */}
       {/* Swapped, the corner shows theirs instead, the same element changing picture (SmallPicture holds the old one until the
           new one draws). */}
