@@ -1537,6 +1537,47 @@ function footClip(el: HTMLElement, cut: number): string {
   const m = 48;
   return `path("M ${-m} ${-m} H ${w + m} V ${y - r} H ${w} A ${r} ${r} 0 0 1 ${w - r} ${y} H ${r} A ${r} ${r} 0 0 1 0 ${y - r} H ${-m} Z")`;
 }
+// A card cut short has no edge or shadow where it is cut (they are drawn at its real foot, out of sight), so its foot would
+// look torn while it travels. This stands in for them: the card's own edge line and shadow on an empty box of its size,
+// shown only round its foot, laid over the card and moved with the cut. Left out if putting it in the page moves anything.
+function footRing(card: HTMLElement): { el: HTMLElement; show: string } | null {
+  const cs = getComputedStyle(card);
+  const shadow = cs.boxShadow === "none" ? "" : cs.boxShadow.split(/,(?![^(]*\))/).filter((part) => !/inset/.test(part)).join(",").trim();
+  const edge = parseFloat(cs.borderBottomWidth) || 0;
+  const parent = card.parentElement;
+  if (!parent || (!shadow && edge === 0)) return null;
+  const was = card.getBoundingClientRect();
+  const room = parent.getBoundingClientRect().height;
+  const el = document.createElement("div");
+  el.setAttribute("aria-hidden", "true");
+  el.setAttribute("data-fold-foot", "");
+  Object.assign(el.style, {
+    position: "absolute",
+    left: "0px",
+    top: "0px",
+    width: `${card.offsetWidth}px`,
+    height: `${card.offsetHeight}px`,
+    margin: "0",
+    boxSizing: "border-box",
+    pointerEvents: "none",
+    background: "none",
+    borderRadius: cs.borderRadius,
+    border: edge > 0 ? `${cs.borderBottomWidth} ${cs.borderBottomStyle} ${cs.borderBottomColor}` : "none",
+    boxShadow: shadow || "none",
+  });
+  card.after(el);
+  const now = card.getBoundingClientRect();
+  if (Math.abs(now.top - was.top) > 0.5 || Math.abs(now.height - was.height) > 0.5 || Math.abs(parent.getBoundingClientRect().height - room) > 0.5) {
+    el.remove();
+    return null;
+  }
+  const at = el.getBoundingClientRect();
+  el.style.left = `${was.left - at.left}px`;
+  el.style.top = `${was.top - at.top}px`;
+  const r = Math.min(parseFloat(cs.borderBottomLeftRadius) || 0, card.offsetHeight / 2);
+  // From where the card's corners begin to round, down through its shadow.
+  return { el, show: `inset(${Math.max(0, card.offsetHeight - r)}px -48px -64px -48px)` };
+}
 type FoldRun = { stop: () => void; shut: () => number };
 // `from`: how far shut it is as this starts (1 shut, 0 open), so one turned round mid-way goes on from where it is.
 function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, from: number, done?: () => void): FoldRun {
@@ -1555,21 +1596,39 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   // (Open at the sides: a shadow or a row's halo reaching past the block's edge isn't cut while it moves.)
   const lead = box.animate([{ clipPath: `inset(0 -48px ${H * from}px -48px)` }, { clipPath: `inset(0 -48px ${H * to}px -48px)` }], timing);
   const all: Animation[] = [lead, ...below.flow.map((s) => s.animate([{ translate: `0 ${-H * from}px` }, { translate: `0 ${-H * to}px` }], { ...timing, composite: "add" }))];
-  for (const card of below.cards) all.push(card.animate([{ clipPath: footClip(card, H * from) }, { clipPath: footClip(card, H * to) }], timing));
+  const rings: HTMLElement[] = [];
+  for (const card of below.cards) {
+    all.push(card.animate([{ clipPath: footClip(card, H * from) }, { clipPath: footClip(card, H * to) }], timing));
+    const ring = footRing(card);
+    if (!ring) continue;
+    rings.push(ring.el);
+    ring.el.style.clipPath = ring.show;
+    all.push(ring.el.animate([{ translate: `0 ${-H * from}px` }, { translate: `0 ${-H * to}px` }], timing));
+  }
+  const clear = () => {
+    for (const ring of rings.splice(0)) ring.remove();
+  };
   if (detail.travel > 0.5)
     for (const s of below.pinned)
       all.push(s.animate(opening ? [{ translate: `0 ${-detail.travel}px` }, { translate: "0 0" }] : [{ translate: "0 0" }, { translate: `0 ${-detail.travel}px` }], { ...timing, composite: "add" }));
   if (face)
     all.push(
       opening
-        ? face.animate([{ opacity: from > 0.5 ? 0 : 1 }, { opacity: 1 }], { duration: 220, delay: 50, easing: "ease-out", fill: "backwards" })
-        : face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, easing: "ease-in", fill: "forwards" }),
+        ? // There from the first frame, so what opens is never an empty box with its rows arriving after it.
+          face.animate([{ opacity: from > 0.5 ? 0.35 : 1 }, { opacity: 1 }], { duration: 140, easing: "ease-out", fill: "backwards" })
+        : // Going, they stay until the block has nearly closed over them.
+          face.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: "ease-in", fill: "forwards" }),
     );
-  lead.onfinish = () => done?.();
+  lead.onfinish = () => {
+    // Open: the card's own foot is where the stand-in was. (Folded away, it stays until the block is out of the page.)
+    if (opening) clear();
+    done?.();
+  };
   return {
     stop: () => {
       lead.onfinish = null;
       for (const a of all) a.cancel();
+      clear();
     },
     shut: () => from + (to - from) * (lead.effect?.getComputedTiming().progress ?? 1),
   };
