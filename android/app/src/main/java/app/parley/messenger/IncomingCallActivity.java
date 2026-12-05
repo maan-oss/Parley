@@ -26,6 +26,23 @@ public class IncomingCallActivity extends ComponentActivity {
     private String title = "Parley";
     private String body = "";
     private boolean answered;
+    // The ring's screen that is up now, so a call that ends elsewhere can close it (close).
+    private static java.lang.ref.WeakReference<IncomingCallActivity> shown = new java.lang.ref.WeakReference<>(null);
+
+    // The call this screen rings for is over elsewhere (CallRing.over): the screen goes, unless it was answered here already.
+    // On the main thread.
+    static void close(String tag) {
+        IncomingCallActivity screen = shown.get();
+        if (screen == null || screen.answered || !screen.tag.equals(tag) || screen.isFinishing()) return;
+        screen.answered = true;
+        screen.finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (shown.get() == this) shown = new java.lang.ref.WeakReference<>(null);
+        super.onDestroy();
+    }
 
     @Override
     protected void onCreate(Bundle state) {
@@ -53,6 +70,7 @@ public class IncomingCallActivity extends ComponentActivity {
         tag = text(in, CallRing.EXTRA_TAG, "");
         url = text(in, CallRing.EXTRA_URL, "/calls");
         String choice = text(in, CallRing.EXTRA_CHOICE, CallRing.CHOICE_SHOW);
+        shown = new java.lang.ref.WeakReference<>(this);
 
         // The notification's own buttons answer without showing this screen.
         if (CallRing.CHOICE_ACCEPT.equals(choice)) {

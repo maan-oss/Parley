@@ -48,6 +48,9 @@ final class CallRing {
     private static MediaPlayer player;
     private static Vibrator vibrator;
     private static String shownTag;
+    // The call a push said is over (over), and when: a ring for it that turns up after that word is not shown.
+    private static String overTag;
+    private static long overAt;
 
     private CallRing() {}
 
@@ -62,6 +65,11 @@ final class CallRing {
         String decline = value(data, "decline", "Decline");
         NotificationManager manager = (NotificationManager) app.getSystemService(Context.NOTIFICATION_SERVICE);
         if (manager == null) return;
+        // The call ended before its ring got here (the word that it is over came first).
+        if (tag.equals(overTag) && System.currentTimeMillis() - overAt < RING_MS) {
+            HANDLER.post(() -> ParleyTelecom.missed(tag));
+            return;
+        }
         ensureChannel(app, manager);
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
@@ -121,6 +129,25 @@ final class CallRing {
             if (manager != null && which != null) manager.cancel(which, NOTIFICATION_ID);
         }
         shownTag = null;
+    }
+
+    // The call this phone rings for is over somewhere else: its caller gave up, or it was answered or declined on another
+    // of the person's devices (a push with "ring" = "0", lib/server/native-push.ts, stopRing). The ring for that call stops
+    // and its screen closes; another call's ring is left alone. From the push service's thread.
+    static void over(Context context, String tag) {
+        if (tag == null || tag.isEmpty()) return;
+        Context app = context.getApplicationContext();
+        synchronized (CallRing.class) {
+            overTag = tag;
+            overAt = System.currentTimeMillis();
+        }
+        HANDLER.post(() -> {
+            synchronized (CallRing.class) {
+                if (tag.equals(shownTag)) stop(app, tag);
+            }
+            ParleyTelecom.missed(tag);
+            IncomingCallActivity.close(tag);
+        });
     }
 
     // The full-screen screen for one call, with what it should do: show the buttons, or answer, or decline.

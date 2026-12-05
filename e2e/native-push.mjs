@@ -133,7 +133,8 @@ await listenOn(front, PORT);
 
 // ----- the browser -----
 // Stands in for the Capacitor bridge. The push plugin's calls land here, and "registration" fires after register().
-function nativeShell({ platform, token }) {
+// `level`: what the app's build says it does with a push (ParleyPushPlugin.level); left out, it is an app from before.
+function nativeShell({ platform, token, level }) {
   const listeners = {};
   if (platform === "android") window.androidBridge = {};
   else window.webkit = { messageHandlers: { bridge: {} } };
@@ -148,6 +149,7 @@ function nativeShell({ platform, token }) {
     ["addListener", "callback"],
     ["removeListener", "promise"],
     ["setSealKey", "promise"],
+    ...(level ? [["level", "promise"]] : []),
   ].map(([name, rtype]) => ({ name, rtype }));
   window.Capacitor = {
     isNativePlatform: () => true,
@@ -159,6 +161,7 @@ function nativeShell({ platform, token }) {
     },
     nativePromise(plugin, method) {
       if (method === "requestPermissions") return Promise.resolve({ receive: "granted" });
+      if (method === "level") return Promise.resolve({ level });
       if (method === "register") setTimeout(() => (listeners.registration ?? []).forEach((cb) => cb({ value: token })), 50);
       return Promise.resolve();
     },
@@ -278,7 +281,8 @@ try {
   // its own belief that an app is open, which is out of date for up to two minutes when an app is frozen or cut off
   // (lib/server/push.ts, pushNow). Put in the background, it says so as it goes (away=1), and the next message is pushed too.
   const ctxBg = await browser.newContext();
-  await ctxBg.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN });
+  // This one is today's build of the app: it says it can stop a ring from afar (level 2), which the ring's end uses below.
+  await ctxBg.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN, level: 2 });
   const benBg = await ctxBg.newPage();
   const bgSaved = savedToken(benBg, ANDROID_TOKEN);
   await signIn(benBg, BEN);
@@ -336,6 +340,17 @@ try {
   // For the phone's call system (ParleyTelecom.java): who is calling, as a car or a watch shows it, that it's a voice call,
   // and the server's switch (on unless PARLEY_ANDROID_TELECOM=0).
   check("the ring names Ada for the phone's call system, says voice, and has the switch on", ringWords.name === ADA.name && ringWords.video === "0" && ringWords.telecom === (process.env.PARLEY_ANDROID_TELECOM === "0" ? "0" : "1"), JSON.stringify(ringWords));
+
+  // Ada gives up before Ben answers: his phone is told the call is over, so it stops ringing now and not when its minute
+  // is up (CallRing.over). Sealed, data only, for the same call.
+  const isStop = (s) => s.accepted && s.body.message?.token === ANDROID_TOKEN && opened(s.body.message?.data?.s)?.ring === "0";
+  check("no word that the call is over while it still rings", !seen.fcm.some(isStop));
+  await ada.getByRole("button", { name: "Cancel call", exact: true }).click({ timeout: T });
+  await until("the word that the call is over", () => seen.fcm.some(isStop));
+  const stop = seen.fcm.filter(isStop);
+  const stopWords = opened(stop[0]?.body.message?.data?.s) ?? {};
+  check("when Ada gives up, Ben's phone is told once that the call is over, for the same call", stop.length === 1 && stopWords.tag === ringWords.tag && Object.keys(stopWords).sort().join() === "ring,tag", JSON.stringify(stopWords));
+  check("that word is sealed, data only, high priority and short-lived", stop[0]?.body.message?.notification === undefined && Object.keys(stop[0]?.body.message?.data ?? {}).join() === "s" && stop[0]?.body.message?.android?.priority === "high" && stop[0]?.body.message?.android?.ttl === "60s", JSON.stringify(stop[0]?.body.message?.android));
 } catch (err) {
   check("native push scenario", false, err.message);
 } finally {

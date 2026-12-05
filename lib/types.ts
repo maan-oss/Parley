@@ -759,6 +759,9 @@ export interface Settings {
     groups: boolean;
     calls: boolean;
     previews: boolean;
+    // The person has set "Show previews" themselves. Until then it follows the default (lib/defaults.ts), which went from
+    // off to on: an "off" saved before that was the old default, not anyone's choice.
+    previewsChosen?: boolean;
     sounds: boolean;
     // Short sounds for the app's own moments (taps, sheets, sending, recording, errors). Needs `sounds` on too.
     appSounds: boolean;

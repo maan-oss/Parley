@@ -168,15 +168,24 @@ try {
   await signUp(A, ADA);
   await signUp(B, BEN);
 
-  // ===== 1. Alerts show no words by default, and reactions are a separate switch =====
-  await check("alerts show no words by default: Show previews is off", (async () => {
+  // ===== 1. Alerts show the words by default, a choice to hide them is kept, and reactions are a separate switch =====
+  // (Previews were off by default until December 2026. An "off" nobody chose is not kept, lib/defaults.ts previewsChosen;
+  // one the person sets is.)
+  await check("alerts show the words by default, and Show previews switched off stays off", (async () => {
     await A.goto(`${BASE}/settings/notifications`);
     const previews = A.getByRole("switch", { name: "Show previews", exact: true });
     await previews.waitFor({ timeout: T });
-    if ((await previews.getAttribute("aria-checked")) !== "false") throw new Error("Show previews starts on");
+    if ((await previews.getAttribute("aria-checked")) !== "true") throw new Error("Show previews starts off");
     const reactions = A.getByRole("switch", { name: "Reactions", exact: true });
     await reactions.waitFor({ timeout: T });
     if ((await reactions.getAttribute("aria-checked")) !== "false") throw new Error("Reactions alerts start on");
+    await previews.click();
+    await A.waitForTimeout(1500);
+    await A.reload();
+    await previews.waitFor({ timeout: T });
+    if ((await previews.getAttribute("aria-checked")) !== "false") throw new Error("Show previews came back on after it was switched off");
+    await previews.click();
+    await A.waitForTimeout(1200);
   })());
 
   // ===== 2. App lock with its own PIN =====

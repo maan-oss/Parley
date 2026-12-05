@@ -30,8 +30,10 @@ export function defaultSettings(): Settings {
     textScale: 1,
     reduceMotion: false,
     highContrast: false,
-    // Alerts show "New message", not the words, until someone turns previews on. Reactions alert only when asked for.
-    notifications: { messages: true, groups: true, calls: true, previews: false, sounds: true, appSounds: true, reactions: false, reminders: true, status: true, outgoingSound: false },
+    // Alerts show who wrote and what, as WhatsApp's, Signal's and Telegram's do, unless someone turns previews off. On a
+    // phone the words are opened on the phone itself (lib/alert-view.ts); the server never has them. Reactions alert only
+    // when asked for.
+    notifications: { messages: true, groups: true, calls: true, previews: true, sounds: true, appSounds: true, reactions: false, reminders: true, status: true, outgoingSound: false },
     listFilter: "all",
     tone: "glass",
     defaultDisappearing: "7d",
@@ -72,6 +74,9 @@ export function normaliseState(s: State): State {
   const settings: Settings = { ...base, ...s.settings, notifications: { ...base.notifications, ...s.settings?.notifications } };
   if (!isLang(settings.language)) settings.language = base.language;
   if (!isThemeMode(settings.theme)) settings.theme = base.theme;
+  // "Show previews" follows the default until the person sets it (Settings, Notifications): it was off for everyone to
+  // begin with, so an "off" nobody chose is not kept.
+  if (!settings.notifications.previewsChosen) settings.notifications.previews = base.notifications.previews;
   // Bubble styles and chat-theme photos came later: a copy without them, or with one this build does not know, takes the defaults.
   if (!isBubbleChoice(settings.bubbleDefault)) settings.bubbleDefault = base.bubbleDefault;
   // Plus's colours and browser icon: an id this build doesn't know (or none) takes the default, so nothing unknown styles the page.

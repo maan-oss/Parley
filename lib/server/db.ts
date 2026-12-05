@@ -735,6 +735,8 @@ export const SCHEMA = `
   CREATE INDEX IF NOT EXISTS native_push_user ON native_push(user_id);
   -- The install's own key, which its alerts' words are sealed with (lib/server/native-push.ts). Null for an install from before.
   ALTER TABLE native_push ADD COLUMN IF NOT EXISTS seal_key TEXT;
+  -- What the install's build of the app can do with a push (lib/server/native-push.ts, stopRing): 0 for one from before.
+  ALTER TABLE native_push ADD COLUMN IF NOT EXISTS level INTEGER NOT NULL DEFAULT 0;
 
   -- push_subscriptions and native_push made keyed by the endpoint (or token) alone move to the key above, keeping every row.
   -- Checked again under the table's lock, so two servers starting at once move it once.

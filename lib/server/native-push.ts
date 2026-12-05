@@ -85,15 +85,20 @@ const state: State = (g.__parleyNative ??= { warned: new Set<string>() });
 // account's row is never taken over.
 const SEAL_KEY = /^[A-Za-z0-9+/]{43}=$/;
 
-export function saveNativeToken(userId: string, sessionId: string, platform: string, token: string, sealKey?: string | null): Promise<boolean> {
+// `level`: what the install's build of the app does with a push, as the app says it (ParleyPushPlugin.level). 2 and up stops a
+// ring when told its call is over (stopRing). An app from before says nothing: 0.
+export const RING_STOP_LEVEL = 2;
+
+export function saveNativeToken(userId: string, sessionId: string, platform: string, token: string, sealKey?: string | null, level?: number | null): Promise<boolean> {
   if ((platform !== "android" && platform !== "ios") || !TOKEN.test(token)) return Promise.resolve(false);
   const key = typeof sealKey === "string" && SEAL_KEY.test(sealKey) ? sealKey : null;
+  const can = typeof level === "number" && Number.isInteger(level) && level >= 0 && level <= 1000 ? level : 0;
   // The save and the trim to the newest installs are one write.
   return tx(async () => {
     const out = await run(
-      `INSERT INTO native_push (token, user_id, session_id, platform, created_at, seal_key) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(token, user_id) DO UPDATE SET session_id = excluded.session_id, platform = excluded.platform, created_at = excluded.created_at, seal_key = excluded.seal_key`,
-      [token, userId, sessionId, platform, Date.now(), key],
+      `INSERT INTO native_push (token, user_id, session_id, platform, created_at, seal_key, level) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(token, user_id) DO UPDATE SET session_id = excluded.session_id, platform = excluded.platform, created_at = excluded.created_at, seal_key = excluded.seal_key, level = excluded.level`,
+      [token, userId, sessionId, platform, Date.now(), key, can],
     );
     if (Number(out.changes) === 0) return false;
     // Keep only the newest installs for one account.
@@ -137,6 +142,36 @@ export async function sendNative(userId: string, payload: NativePayload, onScree
     );
   } catch (err) {
     console.error("native push", (err as Error).message ?? err);
+  }
+}
+
+// A call that rang this person's phones is over before any of them answered it here: its caller gave up, it ran out, or it
+// was answered or turned down on another of their devices. A phone that is ringing for it stops now, not when its minute is
+// up (CallRing.over). Only to Android apps that know the message (level): an older one would draw it as an empty alert. Sealed
+// like every push, data only, and kept no longer than a ring lasts. Never throws.
+export async function stopRing(userId: string, callId: string): Promise<void> {
+  try {
+    const rows = await all<{ token: string; seal_key: string | null }>("SELECT token, seal_key FROM native_push WHERE user_id = ? AND platform = 'android' AND level >= ? AND seal_key IS NOT NULL", [
+      userId,
+      RING_STOP_LEVEL,
+    ]);
+    if (rows.length === 0) return;
+    const cfg = fcmConfig();
+    if (!cfg) return;
+    const access = await accessToken(cfg);
+    await Promise.all(
+      rows.map(async (row) => {
+        const res = await fetch(`${cfg.base}/v1/projects/${encodeURIComponent(cfg.projectId)}/messages:send`, {
+          method: "POST",
+          headers: { authorization: `Bearer ${access}`, "content-type": "application/json" },
+          body: JSON.stringify({ message: { token: row.token, data: { s: sealForInstall(row.seal_key!, { ring: "0", tag: `call-${callId}` }) }, android: { priority: "high", ttl: "60s" } } }),
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        if (res.status === 404 && (await res.text().catch(() => "")).includes("UNREGISTERED")) await dropToken(row.token);
+      }),
+    );
+  } catch (err) {
+    console.error("native push (ring stop) failed", (err as Error).message ?? err);
   }
 }
 

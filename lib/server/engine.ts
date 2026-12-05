@@ -742,7 +742,11 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   // An encrypted group's name is not known to the server, so its alerts say "Group" (in the reader's language).
   const label = chat.nameCipher !== undefined ? t(lang, "chats.palette.group") : chat.name;
   const sender = doc.users[message.senderId]?.name.split(" ")[0] ?? label;
-  const text = doc.settings.notifications.previews ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
+  // The words of a sealed text are not the server's to show: its alert says "New message", and a phone's app puts the
+  // words in once it has opened the message itself (lib/alert-view.ts). What kind of message it is (a photo, a voice
+  // message) is said when previews are on.
+  const sealedText = message.kind === "text" && !message.body.trim();
+  const text = doc.settings.notifications.previews && !sealedText ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
   // The chat's own sound and vibration: quiet when it is set to Silent (lib/chat-sound.ts).
   const feel = alertFeel(chat);
   if (mention) {

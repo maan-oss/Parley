@@ -9,7 +9,8 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 // The web app's side of sealed alerts (components/parley/native-push.tsx): setSealKey keeps the key this install's alerts are
-// sealed with (PushSeal), and "open" says an alert the app drew itself (MessageNotice) was tapped, with the page it names.
+// sealed with (PushSeal), level says what this build does with a push, and "open" says an alert the app drew itself
+// (MessageNotice) was tapped, with the page it names.
 // Kept until the web app listens, so a tap that started Parley isn't lost.
 @CapacitorPlugin(name = "ParleyPush")
 public class ParleyPushPlugin extends Plugin {
@@ -32,6 +33,15 @@ public class ParleyPushPlugin extends Plugin {
         }
         PushSeal.setKey(getContext(), key);
         call.resolve();
+    }
+
+    // What this build of the app can do with a push, for the server (lib/server/native-push.ts): 2 = it stops a ring when
+    // told the call is over ("ring" = "0", CallRing.over), which an older build would show as an empty alert.
+    @PluginMethod
+    public void level(PluginCall call) {
+        JSObject out = new JSObject();
+        out.put("level", 2);
+        call.resolve(out);
     }
 
     private void take(@Nullable Intent intent) {

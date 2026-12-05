@@ -1800,7 +1800,7 @@ function NotificationsSection() {
     unsupported: t("settings.notify.closedUnsupported"),
   };
   // Each kind of alert, and how alerts look: a name, one line, a switch.
-  type Item = { key: keyof Settings["notifications"]; icon: LucideIcon; title: string; sub?: string };
+  type Item = { key: Exclude<keyof Settings["notifications"], "previewsChosen">; icon: LucideIcon; title: string; sub?: string };
   const kinds: Item[] = [
     { key: "messages", icon: MessageCircle, title: t("settings.notify.messages") },
     { key: "groups", icon: Users, title: t("settings.notify.groups") },
@@ -1821,7 +1821,8 @@ function NotificationsSection() {
       title={i.title}
       subtitle={i.sub}
       chevron={false}
-      trailing={<Switch checked={s.notifications[i.key]} onChange={(v) => set({ notifications: { ...s.notifications, [i.key]: v } })} label={i.title} />}
+      // Setting previews is a choice from then on (lib/defaults.ts, previewsChosen).
+      trailing={<Switch checked={s.notifications[i.key]} onChange={(v) => set({ notifications: { ...s.notifications, [i.key]: v, ...(i.key === "previews" ? { previewsChosen: true } : {}) } })} label={i.title} />}
     />
   );
   const permText =

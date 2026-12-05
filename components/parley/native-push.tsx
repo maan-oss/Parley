@@ -21,6 +21,8 @@ function nativeGlobal(): NativeGlobal | undefined {
 // the install, whichever accounts are signed in on it.
 type PushPlugin = {
   setSealKey(options: { key: string }): Promise<void>;
+  // What this build of the app does with a push (ParleyPushPlugin.level); a build from before has no such call.
+  level(): Promise<{ level?: number }>;
   addListener(event: "open", listener: (data: { url?: string }) => void): Promise<{ remove: () => Promise<void> }>;
 };
 const pushPlugin = nativePlugin<PushPlugin>("ParleyPush");
@@ -88,10 +90,18 @@ export function NativePush() {
           sealKey = null;
         }
       }
+      // What this build of the app does with a push, for the server (a ring it can stop from afar, native-push.ts stopRing).
+      const level =
+        platform === "android" && hasNativePlugin("ParleyPush", "android")
+          ? await (await pushPlugin()).plugin.level().then(
+              (r) => (typeof r?.level === "number" ? r.level : 0),
+              () => 0,
+            )
+          : 0;
       // Listeners go first, so the token of a fresh registration can't be missed.
       const handles = await Promise.all([
         PushNotifications.addListener("registration", (token) => {
-          void registerNativePush(platform, token.value, sealKey ?? undefined).catch(() => {});
+          void registerNativePush(platform, token.value, sealKey ?? undefined, level).catch(() => {});
         }),
         PushNotifications.addListener("pushNotificationActionPerformed", (action) => {
           const path = appPath((action.notification.data as Record<string, unknown> | undefined)?.url);

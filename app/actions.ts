@@ -1597,10 +1597,10 @@ export async function hasPushSubscription(endpoint: string): Promise<boolean> {
 // Native apps (Capacitor): this app install's push token, for alerts while the app is closed (lib/server/native-push.ts).
 // `sealKey`: the install's own key (32 bytes, base64), which the words of its alerts are sealed with on their way through Google
 // or Apple (lib/server/native-push.ts).
-export async function registerNativePush(platform: string, token: string, sealKey?: string): Promise<Result> {
+export async function registerNativePush(platform: string, token: string, sealKey?: string, level?: number): Promise<Result> {
   const session = await currentSession();
   if (!session || isGuestId(session.userId)) return failure("session.signInAgain");
-  if (!(await saveNativeToken(session.userId, session.sessionId, typeof platform === "string" ? platform : "", typeof token === "string" ? token : "", typeof sealKey === "string" ? sealKey : null))) {
+  if (!(await saveNativeToken(session.userId, session.sessionId, typeof platform === "string" ? platform : "", typeof token === "string" ? token : "", typeof sealKey === "string" ? sealKey : null, typeof level === "number" ? level : null))) {
     return failure("push.failed");
   }
   return { ok: true };

@@ -10,6 +10,7 @@ import { acceptRequestFrom, chatRow, commitOp, isBlocked, isMember, labelFor, ma
 import { one, tx } from "./pg";
 import { docPrivacy, readDoc } from "./docs";
 import { pushToUser } from "./push";
+import { stopRing } from "./native-push";
 import { addGuest, audience, checkedStart, endLink, hasAccess, insertLink, linkById, linkByToken, linkState, logEntry, setApproval, type CallLinkRow, type LinkState } from "./call-links";
 import { isGuestId } from "./guests";
 import type { CallLog, CallMedia, CallResult, User } from "../types";
@@ -164,6 +165,8 @@ async function finish(call: LiveCall, reason: "hangup" | "missed" | "timeout" | 
   live.delete(call.id);
   const duration = call.answeredAt ? Math.round((Date.now() - call.answeredAt) / 1000) : 0;
   const result: CallResult = call.answeredAt ? "answered" : reason === "declined" ? "declined" : "missed";
+  // Never answered: a phone of the callee's that is ringing for it stops now (lib/server/native-push.ts).
+  if (!call.answeredAt) void stopRing(call.calleeId, call.id);
   await tx(() => logCall(call, result, duration));
   if (reason === "declined") {
     callEvent(call.callerId, { kind: "declined", callId: call.id });
@@ -279,6 +282,8 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean,
     call.timer = null;
     call.tabs = { ...call.tabs, [callee]: tabOf(tab) };
     callEvent(call.callerId, { kind: "accepted", callId });
+    // A phone of theirs still ringing for it by push (its app closed) stops too. The one that answered has stopped already.
+    void stopRing(callee, callId);
     // Each person's other tabs and devices: the ring stops there, and they can move the call to themselves.
     await announceLive(call);
     // Answering is what makes the caller the contact of the person called (and, for a screened call, the other way too).
