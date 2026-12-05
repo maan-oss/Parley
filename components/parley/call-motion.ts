@@ -172,7 +172,8 @@ function stillOf(v: HTMLVideoElement): HTMLCanvasElement | null {
   canvas.className = v.className;
   canvas.style.cssText = v.style.cssText;
   canvas.setAttribute("aria-hidden", "true");
-  canvas.setAttribute("data-call-still", "");
+  // Theirs is told apart from this person's own and from the soft copy behind a picture shown whole.
+  canvas.setAttribute("data-call-still", v.hasAttribute("data-call-picture") ? "theirs" : "");
   return canvas;
 }
 
@@ -230,6 +231,16 @@ function ghostOf(el: HTMLElement | null, z = 80, hold = true): { ghost: HTMLElem
   return { ghost, r };
 }
 
+// Whether an element can be seen: not hidden, and not faded out by anything it stands in.
+function onShow(el: HTMLElement): boolean {
+  if (typeof el.checkVisibility === "function") return el.checkVisibility({ opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true });
+  for (let n: HTMLElement | null = el; n; n = n.parentElement) {
+    const style = getComputedStyle(n);
+    if (style.visibility === "hidden" || style.display === "none" || Number(style.opacity) === 0) return false;
+  }
+  return true;
+}
+
 // The screen as a window that closes down to the call bar, or opens out of it.
 //
 // The window is four boxes, one in the next, each the screen's size with the bar's round corners and each cutting off what
@@ -256,10 +267,15 @@ function windowMove(ghost: HTMLElement, r: DOMRect, to: Bar, opening: boolean, d
   const z = Number(ghost.style.zIndex) || 80;
 
   // What is carried, and where it lands. The copy still stands where the screen stood, so its parts can be measured.
-  const picture = [...ghost.querySelectorAll<HTMLElement>("[data-call-still]")].map((el) => el.getBoundingClientRect()).find((b) => b.width * b.height > W * H * 0.6);
+  // The other person's picture, where it is drawn (the whole screen, or its card on a wide window); failing that, any
+  // picture that fills most of the screen.
+  const stills = [...ghost.querySelectorAll<HTMLElement>("[data-call-still]")];
+  const theirs = stills.find((el) => el.getAttribute("data-call-still") === "theirs")?.getBoundingClientRect();
+  const picture = theirs && theirs.width > 120 && theirs.height > 120 ? theirs : stills.map((el) => el.getBoundingClientRect()).find((b) => b.width * b.height > W * H * 0.6);
+  // Their face is carried only where it is on show: under a picture it is still in the page, faded out.
   const faceEl = picture ? null : ghost.querySelector<HTMLElement>("[data-call-face]");
   const faceBox = faceEl?.getBoundingClientRect();
-  const face = faceEl && faceBox && faceBox.width > 8 && faceBox.height > 8 ? { el: faceEl, box: faceBox } : null;
+  const face = faceEl && faceBox && faceBox.width > 8 && faceBox.height > 8 && onShow(faceEl) ? { el: faceEl, box: faceBox } : null;
   const tile = to.tile;
   let fx = W / 2;
   let fy = H * 0.36;

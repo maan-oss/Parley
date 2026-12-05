@@ -174,6 +174,19 @@ function useStageWide(): boolean {
   );
 }
 
+// A wide window tall enough to stand a phone's upright picture in it as a card of its own (a computer, a tablet on its
+// side), not a phone turned on its side.
+function useStageRoomy(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      window.addEventListener("resize", cb);
+      return () => window.removeEventListener("resize", cb);
+    },
+    () => window.innerHeight >= 600,
+    () => false,
+  );
+}
+
 // The screen held upright (a phone, a tablet stood up).
 function useStageUpright(): boolean {
   return useSyncExternalStore(
@@ -1276,10 +1289,19 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   // The other person's picture fills the screen, except one turned the other way round from it (turnedOtherWay): an upright
   // phone's picture on a computer's wide window, or a computer's wide picture (or a phone held on its side) on an upright
   // phone, is shown whole.
-  const [remoteAspect, setRemoteAspect] = useState(0);
+  // Its shape is known from the first moment when the picture has been showing anywhere (the call bar's small picture,
+  // this screen before it was folded away): coming back to the call, the picture stands as it will, not filled first.
+  const [seenAspect, setRemoteAspect] = useState(0);
+  const notedAspect = useStreamAspect(call.remoteStream);
+  const remoteAspect = seenAspect || notedAspect || 0;
   const stageWide = useStageWide();
   const stageUpright = useStageUpright();
   const remoteFit: "cover" | "contain" = turnedOtherWay(remoteAspect, stageWide, stageUpright) ? "contain" : "cover";
+  // An upright phone's picture on a computer's wide window stands in it as it does on a phone: a card of the picture's own
+  // shape and about a phone's size, between the name and the keys, over a soft copy of itself. (Made as tall as the window
+  // it was a face a metre high on a big screen, soft from being stretched, and cut off dead at the top and the foot.)
+  const stageRoomy = useStageRoomy();
+  const framed = remoteVideoOn && remoteFit === "contain" && stageWide && stageRoomy && !call.remoteScreen;
   // This person's own picture filling the screen is shown whole too when the camera gives it the other way round.
   const ownAspect = useStreamAspect(call.sharing ? call.screenStream : call.localStream);
   const selfVideoOn = onThisCall && (call.cameraOn || call.sharing) && !!call.localStream;
@@ -1517,28 +1539,39 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       {/* A picture whose shape is the other way round from the screen's (a phone held upright, on a computer) is shown whole,
           over a soft, dim copy of itself, rather than cropped to a band across the middle of a face. */}
       {remoteVideoOn && !swap && remoteFit === "contain" && !call.remoteScreen && (
-        <StreamView stream={call.remoteStream} muted className="pointer-events-none absolute inset-0 size-full scale-110 opacity-45 blur-2xl" />
+        <StreamView stream={call.remoteStream} muted className={cn("pointer-events-none absolute inset-0 size-full", framed ? "scale-125 opacity-35 blur-3xl" : "scale-110 opacity-45 blur-2xl")} />
       )}
       {/* One element carries the other person's picture and voice. Hidden when there is no picture; while the pictures are
-          swapped it stays under this person's own (and the small one shows it too, muted). */}
+          swapped it stays under this person's own (and the small one shows it too, muted). It stands in two boxes that are
+          always there, so it is never taken out and put back (its sound would break): the room it has, and its frame. They
+          are the whole stage, except for an upright picture on a wide window (framed): then the room is what is between
+          the name and the keys, and the frame a card in the middle of it, the picture's shape and at most a phone's height. */}
       {onThisCall && call.remoteStream && (
-        <StreamView
-          stream={call.remoteStream}
-          elementRef={(el) => (remoteVideoEl.current = el)}
-          onAspect={setRemoteAspect}
-          fit={call.remoteScreen ? "contain" : remoteFit}
-          className={remoteVideoOn ? cn("absolute inset-0 size-full", remoteFit === "contain" && "bg-transparent") : "pointer-events-none absolute size-px opacity-0"}
-        />
+        <div className={cn("absolute", framed ? "pointer-events-none inset-x-0 top-20 bottom-[124px] grid place-items-center" : "inset-0")}>
+          <div
+            data-call-frame={framed ? "" : undefined}
+            className={framed ? "relative h-full max-h-[720px] max-w-full overflow-hidden rounded-[32px] bg-black shadow-[0_0_0_1px_rgb(255_255_255/0.1),0_36px_90px_-24px_rgb(0_0_0/0.8),0_10px_28px_-10px_rgb(0_0_0/0.5)]" : "absolute inset-0"}
+            style={framed ? { aspectRatio: String(Math.max(0.42, remoteAspect)) } : undefined}
+          >
+            <StreamView
+              stream={call.remoteStream}
+              elementRef={(el) => (remoteVideoEl.current = el)}
+              onAspect={setRemoteAspect}
+              fit={call.remoteScreen ? "contain" : framed ? "cover" : remoteFit}
+              className={remoteVideoOn ? cn("absolute inset-0 size-full", remoteFit === "contain" && !framed && "bg-transparent") : "pointer-events-none absolute size-px opacity-0"}
+            />
+            {poster && remoteVideoOn && !swap && (
+              // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, shown until the video draws
+              <img src={poster} alt="" aria-hidden data-call-still="theirs" className={cn("pointer-events-none absolute inset-0 size-full", framed ? "object-cover" : call.remoteScreen || remoteFit === "contain" ? "object-contain" : "object-cover object-[50%_30%]")} />
+            )}
+          </div>
+        </div>
       )}
       {/* Their camera's "on" comes a moment before its first frame (a second or two on a slow network). Until a frame is
           drawn the stage stays as it was, their picture and colour, and then the picture comes up through it. */}
       {/* With this person's own picture filling the screen meanwhile, theirs simply comes in under it, ready for the moment
           their first frame is drawn and the own picture goes to the corner: nothing dark shows between the two. */}
       {remoteVideoOn && !swap && !selfVideoOn && <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-(--call-stage) transition-opacity duration-300", pictured && "opacity-0")} />}
-      {poster && remoteVideoOn && !swap && (
-        // eslint-disable-next-line @next/next/no-img-element -- a still drawn on this device, shown until the video draws
-        <img src={poster} alt="" aria-hidden className={cn("pointer-events-none absolute inset-0 size-full", call.remoteScreen || remoteFit === "contain" ? "object-contain" : "object-cover object-[50%_30%]")} />
-      )}
       {/* With no picture on the stage, it takes the person's colour as a soft light behind them. It fades as their picture
           comes in, and dims once the call is over. */}
       <div aria-hidden data-call-light className={cn("pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out", pictured || swap || selfFull ? "opacity-0" : ended ? "opacity-40" : "opacity-100")} style={{ background: callGlow(hue) }} />
@@ -1572,8 +1605,10 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
       </AnimatePresence>
       {(pictured || selfFull) && (
         <>
-          <div className={cn("pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent transition-opacity duration-300", (!chrome || (topTone.start && topTone.end)) && "opacity-0")} aria-hidden />
-          <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent transition-opacity duration-300", !chrome && "opacity-0")} aria-hidden />
+          {/* (Not over a framed picture: the name and the keys are clear of it, on the dim copy, and these would shade the
+              card's head and foot.) */}
+          <div className={cn("pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/55 to-transparent transition-opacity duration-300", (!chrome || (framed && !swap) || (topTone.start && topTone.end)) && "opacity-0")} aria-hidden />
+          <div className={cn("pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent transition-opacity duration-300", (!chrome || (framed && !swap)) && "opacity-0")} aria-hidden />
         </>
       )}
 
