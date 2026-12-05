@@ -9,7 +9,7 @@ import { Mic, SwitchCamera, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { fade, fadeFast, spring, useReduceMotion, VideoNoteIcon, ViewOnceIcon } from "./ui";
+import { fade, spring, useReduceMotion, VideoNoteIcon, ViewOnceIcon } from "./ui";
 import { useI18n } from "./i18n";
 import { VIEW_ONCE_MAX_BYTES } from "./upload";
 
@@ -484,7 +484,7 @@ export function VideoNoteStage({
   canFlip: boolean;
   onFlip: () => void;
 }) {
-  const { t, format } = useI18n();
+  const { t, format, dir } = useI18n();
   const still = useReduceMotion();
   // The chat's stage is the composer's dock's parent (thread.tsx): found from a mark in the composer.
   const [anchor, setAnchor] = useState<HTMLSpanElement | null>(null);
@@ -499,18 +499,21 @@ export function VideoNoteStage({
       className="pointer-events-none absolute inset-0 z-[25] flex flex-col items-center justify-center gap-5 px-6 pt-[calc(env(safe-area-inset-top)+12px)] pb-[calc(env(safe-area-inset-bottom)+112px)] md:pb-32"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: fadeFast }}
+      // Long enough for the circle to be seen going back into the button.
+      exit={{ opacity: 0, transition: { duration: 0.24, ease: [0.4, 0, 0.6, 1] } }}
       transition={fade}
     >
       {/* The chat goes dark and soft behind the camera, warm rather than grey, so the round picture is all that's lit. It
           also takes the taps meant for the chat under it, which is out of reach while recording. */}
-      <span aria-hidden className="pointer-events-auto absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_42%,rgb(28_25_21/0.66),rgb(12_11_9/0.86))] backdrop-blur-[18px] backdrop-saturate-[1.1]" />
+      {/* On a phone the dark is deeper and has no blur: a blur of the whole chat fading in was what made the stage stutter as
+          it opened and closed. */}
+      <span aria-hidden className="pointer-events-auto absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_42%,rgb(28_25_21/0.8),rgb(12_11_9/0.94))] md:bg-[radial-gradient(120%_80%_at_50%_42%,rgb(28_25_21/0.66),rgb(12_11_9/0.86))] md:backdrop-blur-[18px] md:backdrop-saturate-[1.1]" />
+      {/* The circle grows out of the record button at the composer's end and goes back into it. */}
       <motion.div
         className="relative size-[min(76vw,340px,50vh)] shrink-0"
-        initial={still ? false : { transform: "translateY(24px) scale(0.86)" }}
-        animate={{ transform: "translateY(0px) scale(1)" }}
-        exit={still ? undefined : { transform: "translateY(12px) scale(0.92)", transition: fadeFast }}
-        transition={spring}
+        initial={still ? false : { opacity: 0, transform: `translate(${dir === "rtl" ? -34 : 34}%, 62%) scale(0.22)` }}
+        animate={{ opacity: 1, transform: "translate(0%, 0%) scale(1)", transition: { type: "spring", visualDuration: 0.34, bounce: 0.14, opacity: { duration: 0.14, ease: "easeOut" } } }}
+        exit={still ? undefined : { opacity: 0, transform: `translate(${dir === "rtl" ? -34 : 34}%, 62%) scale(0.22)`, transition: { type: "spring", visualDuration: 0.26, bounce: 0, opacity: { duration: 0.2, delay: 0.06 } } }}
       >
         {/* A soft light under the circle, so it sits on the dimmed chat rather than in a hole. */}
         <span aria-hidden className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.14),transparent)]" />

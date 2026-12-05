@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { IconButton, Sheet, useIsDesktop, useIsComputer, useLayer, useMounted, usePrefersReducedMotion } from "./ui";
+import { IconButton, Sheet, SheetLive, useIsDesktop, useIsComputer, useLayer, useMounted, usePrefersReducedMotion } from "./ui";
 import { settleSpring, spring } from "./motion";
 
 // Parley's own date picker, drawn the same in every browser. A phone gets it as a sheet from the bottom of the screen; a
@@ -372,12 +372,24 @@ export function DatePicker({
 
 // A card under its button (above it, where there is no room below), at its end edge, as a computer's own pickers open. Also
 // the time picker's card (time-field.tsx), on a phone too: it is small, and often opens from inside a sheet.
+// It floats over everything, the sheet it was opened from included. Only one is ever open: opening one closes any other, and a
+// press on another picker's button (data-popover-anchor) while one is open goes straight to that one. It closes as the sheet
+// it was opened from starts to go.
+let openCard: { close: () => void } | null = null;
 export function Popover({ open, onClose, anchor, title, width, height, children }: { open: boolean; onClose: () => void; anchor: RefObject<HTMLElement | null>; title: string; width: number; height: number; children: ReactNode }) {
   const mounted = useMounted();
+  const live = useContext(SheetLive);
+  const close = useRef(onClose);
+  useEffect(() => {
+    close.current = onClose;
+  });
+  useEffect(() => {
+    if (open && !live) close.current();
+  }, [open, live]);
   if (!mounted) return null;
   return createPortal(
     <AnimatePresence>
-      {open && (
+      {open && live && (
         <PopoverCard key="card" onClose={onClose} anchor={anchor} title={title} width={width} height={height}>
           {children}
         </PopoverCard>
@@ -394,17 +406,46 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
   const card = useRef<HTMLDivElement>(null);
   const { dir } = useI18n();
   useLayer(true, onClose, card);
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
+  // The one open card: another one still up closes as this one opens.
+  useEffect(() => {
+    const me = { close: () => closeRef.current() };
+    const other = openCard;
+    openCard = me;
+    if (other) other.close();
+    return () => {
+      if (openCard === me) openCard = null;
+    };
+  }, []);
+  // A press outside closes it; on another picker's button, that one opens in its place in the same press.
+  const outside = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    const shade = e.currentTarget;
+    const under = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el !== shade && !shade.contains(el));
+    const next = under instanceof HTMLElement ? under.closest<HTMLElement>("[data-popover-anchor]") : null;
+    onClose();
+    if (next && next !== anchor.current && !next.matches(":disabled")) {
+      e.preventDefault();
+      requestAnimationFrame(() => next.click());
+    }
+  };
   const [at] = useState(() => {
     const r = anchor.current?.getBoundingClientRect();
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    if (!r) return { left: Math.max(12, (vw - CARD_W) / 2), top: Math.max(12, (vh - CARD_H) / 2), up: false };
+    if (!r) return { left: Math.max(12, (vw - CARD_W) / 2), top: Math.max(12, (vh - CARD_H) / 2), up: false, ox: CARD_W / 2 };
     const up = r.bottom + 8 + CARD_H > vh - 12 && r.top - 8 - CARD_H > 12;
     const edge = dir === "rtl" ? r.left : r.right - CARD_W;
-    return { left: Math.max(12, Math.min(vw - CARD_W - 12, edge)), top: up ? r.top - 8 - CARD_H : Math.min(vh - CARD_H - 12, r.bottom + 8), up };
+    const left = Math.max(12, Math.min(vw - CARD_W - 12, edge));
+    // It grows out of its button: from the button's middle, on the side the button is.
+    const ox = Math.max(16, Math.min(Math.min(CARD_W, vw - 24) - 16, r.left + r.width / 2 - left));
+    return { left, top: up ? r.top - 8 - CARD_H : Math.min(vh - CARD_H - 12, r.bottom + 8), up, ox };
   });
   return (
-    <div className="fixed inset-0 z-[70]" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-[300]" onPointerDown={outside}>
       <motion.div
         ref={card}
         role="dialog"
@@ -412,11 +453,10 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
         aria-label={title}
         tabIndex={-1}
         data-date-picker
-        initial={{ opacity: 0, transform: `translateY(${at.up ? 8 : -8}px) scale(0.94)` }}
-        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-        exit={{ opacity: 0, transform: `translateY(${at.up ? 4 : -4}px) scale(0.97)`, transition: { duration: 0.14 } }}
-        transition={spring}
-        style={{ left: at.left, top: at.top, width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${dir === "rtl" ? "left" : "right"} ${at.up ? "bottom" : "top"}` }}
+        initial={{ opacity: 0, transform: `translateY(${at.up ? 10 : -10}px) scale(0.9)` }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transition: { type: "spring", visualDuration: 0.3, bounce: 0.12, opacity: { duration: 0.16, ease: "easeOut" } } }}
+        exit={{ opacity: 0, transform: `translateY(${at.up ? 6 : -6}px) scale(0.94)`, transition: { duration: 0.16, ease: [0.32, 0.72, 0, 1] } }}
+        style={{ left: at.left, top: at.top, width: Math.min(CARD_W, window.innerWidth - 24), transformOrigin: `${at.ox}px ${at.up ? "bottom" : "top"}` }}
         className="glass-strong absolute rounded-[26px] p-3 outline-none shadow-[inset_0_1px_0_var(--glass-edge),0_30px_70px_-24px_rgb(0_0_0/0.5)]"
       >
         {children}

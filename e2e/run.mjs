@@ -286,13 +286,20 @@ try {
   await setUp.scrollIntoViewIfNeeded();
   await B.waitForTimeout(500);
   await setUp.click();
-  await B.waitForTimeout(800);
-  const shown = (await B.locator("code").first().innerText()).replace(/\s/g, "");
+  // A page at a time: what it does, the key, then the code.
+  const twoStep = B.getByRole("dialog", { name: "Two-step verification", exact: true });
+  await twoStep.getByRole("button", { name: "Next", exact: true }).click();
+  await twoStep.locator("code").first().waitFor({ timeout: T });
+  await B.waitForTimeout(400);
+  const shown = (await twoStep.locator("code").first().innerText()).replace(/\s/g, "");
   const secret = /^[A-Z2-7]{16,}$/.test(shown) ? shown : null;
   if (!secret) throw new Error("setup key not shown");
-  await B.getByLabel("Code from your app", { exact: true }).fill(totp(secret));
-  await B.getByRole("button", { name: "Turn on", exact: true }).click();
+  await twoStep.getByRole("button", { name: "Next", exact: true }).click();
+  await twoStep.getByLabel("Code from your app", { exact: true }).fill(totp(secret));
+  await twoStep.getByRole("button", { name: "Turn on", exact: true }).click();
   await see(B, "Two-step verification is on");
+  await twoStep.getByRole("button", { name: "Done", exact: true }).click();
+  await twoStep.waitFor({ state: "detached", timeout: T });
   ok("two-step verification turned on with a real TOTP code");
 
   step = "two-step sign-in on a new device";

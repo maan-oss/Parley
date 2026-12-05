@@ -162,6 +162,7 @@ const MAX_SHORTCUTS = 6;
 // can animate away.
 // The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
 const AlertsNotice = dynamic(() => import("./alerts-notice").then((m) => m.AlertsNotice), { ssr: false });
+const EarlierNotice = dynamic(() => import("./history-share").then((m) => m.EarlierNotice), { ssr: false });
 const LazyEditFavorites = dynamic(() => import("./favorites").then((m) => m.EditFavoritesSheet), { ssr: false });
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
 const loadFolders = () => import("./folders");
@@ -264,6 +265,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect(), loadPeek()]), 2500), []);
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");
+  // The first time Chats shows in a visit, its shortcuts and filters come down into place with the rows under them (rows-drop),
+  // all as one, rather than the rows dropping past them.
+  const headDrop = useFirstDrop("chat-head");
   const desktop = useIsDesktop();
   // A tablet: a computer's panes, a phone's ways (rows swipe, the menu keeps no keyboard shortcuts).
   const touch = useTouchScreen();
@@ -793,7 +797,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         // so the click would land on the row above and do nothing.
         // It rides just above the tab bar, and follows it: when the bar steps down for the keyboard the line glides down
         // into its place, and back up with it (globals.css, data-rides-tab-bar).
-        <div data-rides-tab-bar className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex justify-center px-4 md:bottom-5 md:px-5">
+        <div data-rides-tab-bar className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6rem)] z-30 flex flex-col items-center gap-2 px-4 md:bottom-5 md:px-5">
+          {/* A new device's note about its earlier messages, while the other device is asked (history-share.tsx). */}
+          <EarlierNotice />
           <AlertsNotice />
         </div>
       )}
@@ -840,7 +846,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
               {/* Clipped while it folds open or shut, but not so tight that the tiles' shadows are cut flat under them. */}
               {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
                   to a row when there are two or four, and five as three and two. */}
-              <div ref={shelfRef} data-shortcuts className="grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6">
+              <div ref={shelfRef} data-shortcuts className={cn("grid grid-cols-6 gap-2 px-4 pt-1.5 pb-0.5 md:px-6", headDrop && "list-drop")}>
                 <FlipList box={shelfRef} order={shortcuts.map((s) => s.key).join(",")}>
                   <AnimatePresence initial={false} mode="popLayout">
                     {shortcuts.map((s, i) => (
@@ -882,7 +888,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
           <div
             ref={filterRow}
             data-chat-filters
-            className="no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-7 -mb-2 md:cursor-grab md:px-6 md:pe-8"
+            className={cn("no-scrollbar edge-fade relative flex gap-2 overflow-x-auto px-4 pe-8 pt-3 pb-7 -mb-2 md:cursor-grab md:px-6 md:pe-8", headDrop && "list-drop")}
             role="tablist"
             aria-label={t("chats.filter.label")}
             // One stop in the tab order; the arrow keys move between the filters, as in any tab list.

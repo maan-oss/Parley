@@ -21,7 +21,7 @@ import {
 } from "@/lib/meet";
 import type { Visibility } from "@/lib/types";
 import { findPlace, placeAtSpot } from "@/app/actions";
-import { AutoHeight, Button, Folding, Group, Row, Sheet, Spinner, fadeFast, popSpring, spring, stagger, useDragScroll, useReduceMotion } from "./ui";
+import { AutoHeight, Button, Folding, Group, Row, Sheet, Spinner, Unfold, fadeFast, popSpring, spring, stagger, useDragScroll, useReduceMotion } from "./ui";
 import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
 import { useI18n } from "./i18n";
 import { answered } from "@/lib/i18n/errors";
@@ -77,9 +77,50 @@ export function interestLabel(t: Translate, key: string): string {
   return t(`meet.interest.${key}` as Key);
 }
 
-function matchesLanguage(query: string, code: string, english: string, native: string): boolean {
+// Searching a picker: letters compared without their accents and case ("espanol" finds Español), and a name ranked by how it
+// matches: a word of it starting with what was typed first, then anywhere in it, then a near miss (one letter wrong, missing or
+// extra, for a word of four letters or more), so a slip of the thumb still finds it. 0 is no match.
+function plain(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
+}
+function nearMiss(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  let j = 0;
+  let slips = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) {
+      i++;
+      j++;
+      continue;
+    }
+    if (++slips > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else {
+      i++;
+      j++;
+    }
+  }
+  return slips + (a.length - i) + (b.length - j) <= 1;
+}
+export function matchRank(query: string, ...names: string[]): number {
+  const q = plain(query.trim());
+  if (!q) return 1;
+  let best = 0;
+  for (const name of names) {
+    const n = plain(name);
+    if (n === q) return 4;
+    const words = n.split(/[\s,()/-]+/).filter(Boolean);
+    if (n.startsWith(q) || words.some((w) => w.startsWith(q))) best = Math.max(best, 3);
+    else if (n.includes(q)) best = Math.max(best, 2);
+    else if (q.length >= 4 && words.some((w) => nearMiss(w.slice(0, q.length + 1), q) || nearMiss(w, q))) best = Math.max(best, 1);
+  }
+  return best;
+}
+function matchesLanguage(query: string, code: string, english: string, native: string): number {
   const q = query.trim().toLowerCase();
-  return code === q || english.toLowerCase().includes(q) || native.toLowerCase().includes(q);
+  return code === q ? 4 : matchRank(q, english, native);
 }
 
 // How a row of results rises in, the same as the chat list's search results: up a little and in, a short step
@@ -155,11 +196,20 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
     onChange(value.filter((c) => c !== code));
   };
   const q = query.trim();
-  // Every language is in the list from the start, the common ones first; the search narrows it in place.
-  const rows = LANGUAGE_ORDER.filter((code) => !taken.has(code) && (!q || matchesLanguage(q, code, englishName(code), nativeName(code))));
+  // Every language is in the list from the start, the common ones first; the search narrows it in place, the best matches
+  // first (a name starting with what was typed before one that only has it inside, and a near miss last).
+  const rows = q
+    ? LANGUAGE_ORDER.map((code, i) => ({ code, i, rank: taken.has(code) ? 0 : matchesLanguage(q, code, englishName(code), nativeName(code)) }))
+        .filter((r) => r.rank > 0)
+        .sort((a, b) => b.rank - a.rank || a.i - b.i)
+        .map((r) => r.code)
+    : LANGUAGE_ORDER.filter((code) => !taken.has(code));
 
   return (
     <div>
+      {/* The languages picked: the block grows and shrinks with them (a chip starting a new line, the last one going), so what
+          is under it moves down and back up with them rather than jumping. */}
+      <AutoHeight>
       <ul role="list" aria-label={value.length ? t("meet.speak.yours") : undefined} className={cn("relative flex flex-wrap gap-2", value.length > 0 && "pb-5")}>
         <AnimatePresence mode="popLayout" initial={false}>
           {value.map((code, i) => (
@@ -178,6 +228,7 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
           ))}
         </AnimatePresence>
       </ul>
+      </AutoHeight>
 
       {full ? (
         <p className="px-1 text-[13px] leading-relaxed text-muted-foreground">{t("meet.speak.limit", { max: MAX_LANGUAGES })}</p>
@@ -187,9 +238,12 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
           <div className="pt-4">
             {rows.length > 0 ? (
               // The whole list, in the page's own scroll: a short box scrolling inside the page left the rest of the sheet empty.
-              <ul role="list" className="glass overflow-hidden rounded-[20px]">
+              // A language added folds out of the list as its chip rises in above, and one taken off folds back in where it
+              // belongs; a new search swaps the whole list at once (the list is keyed by it), with nothing folding.
+              <ul key={q} role="list" className="glass overflow-hidden rounded-[20px]">
+                <AnimatePresence initial={false}>
                 {rows.map((code) => (
-                  <li key={code} className="border-t border-foreground/[0.07] first:border-t-0">
+                  <Unfold as="li" key={code} className="border-t border-foreground/[0.07] first:border-t-0">
                     <button type="button" onClick={() => add(code)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
                       <span className="min-w-0 flex-1">
                         <span dir="auto" className="block truncate text-[15px] font-medium">{nativeName(code)}</span>
@@ -199,8 +253,9 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
                         <Plus size={16} strokeWidth={2} aria-hidden />
                       </span>
                     </button>
-                  </li>
+                  </Unfold>
                 ))}
+                </AnimatePresence>
               </ul>
             ) : (
               <p className="px-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.noMatch", { query: q })}</p>
@@ -302,13 +357,29 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
     else if (!full) onChange([...value, key]);
   };
   const q = query.trim().toLocaleLowerCase();
-  const matches = (key: string) => interestLabel(t, key).toLocaleLowerCase().includes(q) || key.toLowerCase().includes(q);
-  const found = q ? INTEREST_ORDER.filter(matches) : null;
-  const shown = found ?? THEMES[theme]?.items ?? [];
+  // A search finds an interest by its name (accents and case aside, a slip of the thumb forgiven), and every interest of a
+  // theme whose name it matches ("sport" finds them all), the closest matches first. With nothing found, the themes stay so
+  // there is still something to pick from.
+  const found = q
+    ? (() => {
+        const ranked = new Map<string, number>();
+        INTEREST_ORDER.forEach((key) => {
+          const r = matchRank(q, interestLabel(t, key), key);
+          if (r) ranked.set(key, r * 10);
+        });
+        for (const th of THEMES) {
+          const r = matchRank(q, t(th.label));
+          if (r >= 2) for (const key of th.items) if (!ranked.has(key)) ranked.set(key, r);
+        }
+        return [...ranked].sort((a, b) => b[1] - a[1] || INTEREST_ORDER.indexOf(a[0]) - INTEREST_ORDER.indexOf(b[0])).map(([key]) => key);
+      })()
+    : null;
+  const shown = found?.length ? found : (THEMES[theme]?.items ?? []);
   // A theme picked comes in from its side, as a filter's list does (sliding-pill.ts); a search's matches only fade.
-  const showing = found ? `q:${q}` : `t:${theme}`;
+  const searching = !!found?.length;
+  const showing = searching ? `q:${q}` : `t:${theme}`;
   const [seen, setSeen] = useState({ showing, theme, dx: 0, n: 0 });
-  if (seen.showing !== showing) setSeen({ showing, theme, dx: found || seen.showing.startsWith("q:") ? 0 : swapShift(seen.theme, theme, dir === "rtl"), n: seen.n + 1 });
+  if (seen.showing !== showing) setSeen({ showing, theme, dx: searching || seen.showing.startsWith("q:") ? 0 : swapShift(seen.theme, theme, dir === "rtl"), n: seen.n + 1 });
   const block = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     if (seen.n) swapIn(block.current, seen.dx);
@@ -316,7 +387,7 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
   return (
     <div>
       <SearchBox value={query} onChange={setQuery} placeholder={t("meet.speak.interests.search")} clearLabel={t("meet.speak.clear")} />
-      <Folding show={!found} id="interest-themes">
+      <Folding show={!searching} id="interest-themes">
         <div className="-mx-1 flex items-center gap-2 pt-3">
           <ChipRow chosen={String(theme)} label={t("meet.section.interests")} pill="glass" className="min-w-0 flex-1 gap-0.5 px-1">
             {THEMES.map((x, i) => {
@@ -344,10 +415,11 @@ export function InterestsEditor({ value, onChange }: { value: string[]; onChange
           {value.length > 0 ? t("meet.speak.interests.count", { count: value.length, max: MAX_INTERESTS }) : "\u00a0"}
         </span>
       </div>
+      <Folding show={!!found && !found.length} id="interest-none">
+        <p className="px-1 pt-1 pb-2 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
+      </Folding>
       <AutoHeight>
-        {shown.length === 0 ? (
-          <p className="px-1 pt-1 pb-1 text-[13.5px] leading-relaxed text-muted-foreground">{t("meet.speak.interests.noMatch", { query: query.trim() })}</p>
-        ) : (
+        {shown.length === 0 ? null : (
           <div ref={block} key={showing} className="flex flex-wrap gap-2 pt-1 pb-1">
             {shown.map((key) => {
               const on = value.includes(key);
@@ -764,7 +836,7 @@ export function MeetSettings({ value, onChange, onDownload }: { value: MeetProfi
             </Button>
           </Sheet>
         ) : (
-          <Sheet key={r.key} open={open === r.key} onClose={close} title={r.title} className="h-[min(88dvh,740px)] md:h-[min(660px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
+          <Sheet key={r.key} open={open === r.key} onClose={close} title={r.title} className="foot-off-searching h-[min(88dvh,740px)] md:h-[min(660px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
             <div className="scroll-edge min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-3.5 pb-5">{editors[r.key]}</div>
             <div data-sheet-pinned className="shrink-0 border-t border-foreground/[0.06] px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:pb-6">
               <Button className="w-full" onClick={close}>

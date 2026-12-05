@@ -22,6 +22,7 @@ export function TimeField({ minutes, onChange, label, className, ...data }: { mi
       <button
         ref={button}
         type="button"
+        data-popover-anchor
         aria-label={`${label}: ${format.clock(at)}`}
         aria-haspopup="dialog"
         aria-expanded={open}

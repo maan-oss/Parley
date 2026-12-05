@@ -9,4 +9,9 @@ export const az: Translation<typeof en> = {
   "share": "Paylaşın",
   "notNow": "İndi yox",
   "sharing": "Əvvəlki mesajlar paylaşılır…",
+  "waitFrom": "Əvvəlki mesajlarınızı bura gətirmək üçün {device} cihazında Parley-i açın və Paylaşın düyməsinə toxunun.",
+  "waitAny": "Əvvəlki mesajlarınızı bura gətirmək üçün digər cihazınızda Parley-i açın və Paylaşın düyməsinə toxunun.",
+  "arriving": "Əvvəlki mesajlarınız gətirilir…",
+  "arrived": "Əvvəlki mesajlarınız buradadır",
+  "missed": "Digər cihazınız cavab vermədi.",
 };

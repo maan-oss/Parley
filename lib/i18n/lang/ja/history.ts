@@ -9,4 +9,9 @@ export const ja: Translation<typeof en> = {
   "share": "共有",
   "notNow": "今はしない",
   "sharing": "以前のメッセージを共有しています…",
+  "waitFrom": "以前のメッセージをここに移すには、{device} で Parley を開いて［共有］をタップしてください。",
+  "waitAny": "以前のメッセージをここに移すには、もう一方のデバイスで Parley を開いて［共有］をタップしてください。",
+  "arriving": "以前のメッセージを移しています…",
+  "arrived": "以前のメッセージが届きました",
+  "missed": "もう一方のデバイスから応答がありませんでした。",
 };

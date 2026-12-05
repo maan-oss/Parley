@@ -9,4 +9,9 @@ export const nb: Translation<typeof en> = {
   "share": "Del",
   "notNow": "Ikke nå",
   "sharing": "Deler tidligere meldinger…",
+  "waitFrom": "Åpne Parley på {device} og trykk på Del for å hente de tidligere meldingene dine hit.",
+  "waitAny": "Åpne Parley på den andre enheten din og trykk på Del for å hente de tidligere meldingene dine hit.",
+  "arriving": "Henter de tidligere meldingene dine…",
+  "arrived": "De tidligere meldingene dine er her",
+  "missed": "Den andre enheten din svarte ikke.",
 };

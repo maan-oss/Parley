@@ -47,7 +47,7 @@ export function MeetSetupSheet({ open, onClose }: { open: boolean; onClose: () =
   // slides in whole from the side while the one before slides out the other way, side by side, on one easing: nothing fades,
   // and nothing around the pages (the dots, Back and Next) moves or resizes between them.
   return (
-    <Sheet open={open} onClose={onClose} title={t("meet.people.setupButton")} className="h-[min(92dvh,760px)] md:h-[min(680px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
+    <Sheet open={open} onClose={onClose} title={t("meet.people.setupButton")} className="foot-off-searching h-[min(92dvh,760px)] md:h-[min(680px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
       {/* Where you are in the four, as creating an account shows it. */}
       <StepDots count={steps.length} at={step} label={t("setup.progress", { step: step + 1, total: steps.length })} name={t("meet.people.setupButton")} className="shrink-0 pt-1 pb-3" />
       <div className="relative min-h-0 flex-1 overflow-hidden">

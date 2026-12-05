@@ -9,4 +9,9 @@ export const rw: Translation<typeof en> = {
   "share": "Sangiza",
   "notNow": "Ntabwo ubu",
   "sharing": "Birimo gusangizwa ubutumwa bwa kera…",
+  "waitFrom": "Fungura Parley kuri {device} ukande kuri Sangiza kugira ngo ubutumwa bwawe bwa mbere buze hano.",
+  "waitAny": "Fungura Parley ku kindi gikoresho cyawe ukande kuri Sangiza kugira ngo ubutumwa bwawe bwa mbere buze hano.",
+  "arriving": "Ubutumwa bwawe bwa mbere buri kuzanwa…",
+  "arrived": "Ubutumwa bwawe bwa mbere bwageze hano",
+  "missed": "Ikindi gikoresho cyawe nticyasubije.",
 };

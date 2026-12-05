@@ -9,4 +9,9 @@ export const es: Translation<typeof en> = {
   "share": "Compartir",
   "notNow": "Ahora no",
   "sharing": "Compartiendo mensajes anteriores…",
+  "waitFrom": "Abre Parley en {device} y toca Compartir para traer aquí tus mensajes anteriores.",
+  "waitAny": "Abre Parley en tu otro dispositivo y toca Compartir para traer aquí tus mensajes anteriores.",
+  "arriving": "Trayendo tus mensajes anteriores…",
+  "arrived": "Tus mensajes anteriores ya están aquí",
+  "missed": "Tu otro dispositivo no respondió.",
 };

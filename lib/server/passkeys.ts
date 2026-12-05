@@ -27,20 +27,33 @@ export interface PasskeyInfo {
   lastUsedAt: number | null;
 }
 
-// Where this server is, as a passkey sees it: the host the browser is on, and the origin it must match. The address set
-// for the server (PARLEY_PUBLIC_URL) is used when there is one, as invitation links use it, so no request header changes it.
-async function relyingParty(): Promise<{ rpID: string; origin: string }> {
+// The Parley app's own origin as Android names it to a passkey ("android:apk-key-hash:" and the signing certificate's
+// SHA-256), one for each key the app is signed with (PARLEY_ANDROID_CERT_SHA256, as /.well-known/assetlinks.json lists
+// them). The app's web view asks Android for the passkey as the app, so a passkey made or used there can carry this origin
+// rather than the site's.
+function appOrigins(): string[] {
+  return (process.env.PARLEY_ANDROID_CERT_SHA256 ?? "")
+    .split(",")
+    .map((p) => p.trim().toUpperCase())
+    .filter((p) => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(p))
+    .map((p) => `android:apk-key-hash:${Buffer.from(p.replace(/:/g, ""), "hex").toString("base64url")}`);
+}
+
+// Where this server is, as a passkey sees it: the host the browser is on, and the origins it may come from (the site's,
+// and the Android app's). The address set for the server (PARLEY_PUBLIC_URL) is used when there is one, as invitation
+// links use it, so no request header changes it.
+async function relyingParty(): Promise<{ rpID: string; origin: string[] }> {
   const configured = process.env.PARLEY_PUBLIC_URL?.trim().replace(/\/+$/, "");
   if (configured && /^https?:\/\/[A-Za-z0-9.\-:[\]]+$/.test(configured)) {
     const url = new URL(configured);
-    return { rpID: url.hostname, origin: url.origin };
+    return { rpID: url.hostname, origin: [url.origin, ...appOrigins()] };
   }
   const h = await headers();
   const raw = (h.get("x-forwarded-host") ?? h.get("host") ?? "localhost").split(",")[0].trim();
   const host = /^[A-Za-z0-9.\-:[\]]+$/.test(raw) ? raw : "localhost";
   const local = /^(localhost|127\.|\[::1\])/.test(host);
   const proto = (h.get("x-forwarded-proto") ?? (local ? "http" : "https")).split(",")[0].trim() === "http" ? "http" : "https";
-  return { rpID: host.replace(/:\d+$/, ""), origin: `${proto}://${host}` };
+  return { rpID: host.replace(/:\d+$/, ""), origin: [`${proto}://${host}`, ...appOrigins()] };
 }
 
 async function issueChallenge(challenge: string, purpose: "register" | "login", userId: string | null): Promise<void> {

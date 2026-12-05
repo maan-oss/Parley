@@ -31,6 +31,8 @@ export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(cho
       const h = item.offsetHeight;
       const x = item.offsetLeft;
       const y = item.offsetTop;
+      // Not drawn just now (its screen is out of sight): nothing to measure, and the shape keeps where it was.
+      if (!w && !h) return;
       const t = `${GLIDE.duration}ms ${GLIDE.easing}`;
       shape.style.transition = glide && !still ? `transform ${t}, width ${t}, height ${t}, opacity 120ms ease-out` : "none";
       shape.style.width = `${w}px`;
@@ -41,8 +43,11 @@ export function useSlidingPill<R extends HTMLElement, P extends HTMLElement>(cho
     // Placed where the page has just been laid out anyway: a ResizeObserver's first call comes after layout and before the
     // paint, so reading where the chosen one sits costs nothing. Read straight away here, it made the browser lay the whole
     // list out an extra time, in the middle of drawing it (on every return to the chats).
-    const glideIn = shape.dataset.placed === "1";
+    // It slides only to a choice other than the one it last sat under: a row shown again (its screen coming back) has it
+    // where it was, with no slide from wherever it was last measured.
+    const glideIn = shape.dataset.placed === "1" && shape.dataset.on !== String(chosen);
     shape.dataset.placed = "1";
+    shape.dataset.on = String(chosen);
     let first = true;
     const ro = new ResizeObserver(() => {
       place(first && glideIn);

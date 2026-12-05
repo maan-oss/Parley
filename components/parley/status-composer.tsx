@@ -20,7 +20,7 @@ import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, MediaQuality, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
 import { useApp } from "./provider";
 import { shareInBackground } from "./status-pending";
-import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
+import { AutoHeight, DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { ColourButtonFace, ColourPanel, ColourPicker, PanelSwitch } from "./colour-popover";
 import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
@@ -395,11 +395,12 @@ export function StatusColours({ open, onClose, bg, onBg, ink, onInk, light }: { 
         ) : undefined
       }
     >
-      {words ? (
-        <ColourPicker hex={ink ?? (light ? "#1d1b18" : "#ffffff")} onMix={(hex) => onInk?.(hex)} alpha reserve light={light} />
-      ) : (
-        <ColourPicker hex={statusColourHex(bg)} onMix={onBg} reserve={!!onInk} light={light} />
-      )}
+      {/* The words can be made see-through and the background can't: going to the words, the panel grows as their third
+          slider opens out, and shrinks back going to the background, rather than keeping an empty space for it. The sliders
+          the two share glide to the other's colour. */}
+      <AutoHeight eased>
+        <ColourPicker hex={words ? (ink ?? (light ? "#1d1b18" : "#ffffff")) : statusColourHex(bg)} onMix={(hex) => (words ? onInk?.(hex) : onBg(hex))} alpha={words} light={light} />
+      </AutoHeight>
     </ColourPanel>
   );
 }
@@ -494,6 +495,7 @@ export function Stage({ label, background, onClose, children, stageRef }: { labe
       aria-modal="true"
       aria-label={label}
       tabIndex={-1}
+      data-no-scroll-into
       className="fixed inset-0 z-[60] flex items-center justify-center outline-none md:p-6"
       initial={handover ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}

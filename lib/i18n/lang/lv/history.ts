@@ -9,4 +9,9 @@ export const lv: Translation<typeof en> = {
   "share": "Kopīgot",
   "notNow": "Ne tagad",
   "sharing": "Kopīgo agrākās ziņas…",
+  "waitFrom": "Atveriet Parley ierīcē {device} un pieskarieties “Kopīgot”, lai iepriekšējās ziņas pārnestu šeit.",
+  "waitAny": "Atveriet Parley savā otrā ierīcē un pieskarieties “Kopīgot”, lai iepriekšējās ziņas pārnestu šeit.",
+  "arriving": "Tiek pārnestas iepriekšējās ziņas…",
+  "arrived": "Iepriekšējās ziņas ir šeit",
+  "missed": "Jūsu otrā ierīce neatbildēja.",
 };

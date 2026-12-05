@@ -9,4 +9,9 @@ export const sr: Translation<typeof en> = {
   "share": "Podelite",
   "notNow": "Ne sada",
   "sharing": "Delimo ranije poruke…",
+  "waitFrom": "Otvorite Parley na uređaju {device} i dodirnite Podelite da biste ovde preneli ranije poruke.",
+  "waitAny": "Otvorite Parley na svom drugom uređaju i dodirnite Podelite da biste ovde preneli ranije poruke.",
+  "arriving": "Prenose se ranije poruke…",
+  "arrived": "Ranije poruke su ovde",
+  "missed": "Drugi uređaj nije odgovorio.",
 };

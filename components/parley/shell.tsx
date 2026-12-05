@@ -461,6 +461,12 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     // A new chat, group or broadcast list is a sheet over the chats (chats-frame.tsx), which carries its own coming and going.
     const inChats = (p: string) => /^\/(?:chats|new)(?:\/|$)/.test(p);
     if ((prev.startsWith("/new/") || pathname.startsWith("/new/")) && inChats(prev) && inChats(pathname)) return;
+    // A tab tapped in the bar is simply there, whatever was open before it (Channels or a community opened from Chats, a
+    // settings section): it was shown at the tap (tab-reveal.ts), and sliding it in after left it standing off to one side.
+    if (cameFromBar(pathname)) {
+      screenEnter(mainRef.current, "tab-forward", dir === "rtl", reduce);
+      return;
+    }
     // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
     const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : tabs ? "forward" : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
@@ -497,6 +503,15 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
       {children}
     </div>
   );
+}
+
+// When Parley was last brought back into view (or opened).
+let lastShownAt = 0;
+if (typeof document !== "undefined") {
+  lastShownAt = performance.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") lastShownAt = performance.now();
+  });
 }
 
 // The slim bar across the top while Parley can't reach the server, as in WhatsApp: "Connecting…", or
@@ -537,8 +552,10 @@ function ConnectionBar() {
         window.clearTimeout(off);
       };
     }
-    // Offline is certain at once; a dropped stream gets a second to come back before it's mentioned.
-    const id = window.setTimeout(() => setShown(link), link === "offline" ? 150 : 1200);
+    // Offline is certain at once; a dropped stream gets a second to come back before it's mentioned, and a few seconds just
+    // after Parley is brought back (a phone that slept reconnects then, as a matter of course).
+    const resumed = performance.now() - lastShownAt < 4000;
+    const id = window.setTimeout(() => setShown(link), link === "offline" ? 150 : resumed ? 3200 : 1200);
     return () => window.clearTimeout(id);
   }, [link]);
   return (
@@ -1135,10 +1152,21 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // The lens's swell, on its own layer (its glide is on the outer one), started from wherever it is now; the ink swells with it,
   // so what is under the glass is seen magnified, and the glass itself shows over the bar while it is held.
   const swellRun = useRef<Animation[]>([]);
-  const swell = (on: boolean) => {
+  // `after`: a tap's lens sinks back this many milliseconds from now. Set off at once with that delay, it is the phone's own
+  // drawing that starts it on time, from wherever the lift has got to (an animation with no first frame of its own carries on
+  // from what is under it), rather than a timer the page's own work could hold up while the tapped screen draws, which left
+  // the lens swollen far too long now and then.
+  const swell = (on: boolean, after = 0) => {
     if (still) return;
     if (on) placeLens(lens.get());
     const timing = on ? LENS_SWELL : LENS_SETTLE;
+    if (!on && after > 0) {
+      const layers = [lensSwell.current, glassSwell.current, inkSwell.current];
+      for (const el of layers) if (el) swellRun.current.push(el.animate([{ scale: "1" }], { duration: timing.duration, easing: timing.easing, delay: after, fill: "forwards" }));
+      const glass = glassEl.current;
+      if (glass) swellRun.current.push(glass.animate([{ opacity: 0 }], { duration: Math.round(timing.duration * 0.55), easing: "cubic-bezier(0.3, 0, 0.2, 1)", delay: after, fill: "forwards" }));
+      return;
+    }
     const layers = [
       [lensSwell.current, SWOLLEN],
       [glassSwell.current, SWOLLEN],
@@ -1228,15 +1256,6 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     window.addEventListener("pointercancel", end, true);
   };
 
-  // The tab the dragged lens has come to rest on opens under it (onPointerMove).
-  const openWhileDragging = (at: number) => {
-    const tab = tabs[at];
-    if (!tab || !gesture.current?.on || tab.href === (follow.current.href ?? tabs[openAt.current]?.href)) return;
-    follow.current.href = tab.href;
-    noteBarMove(tab.href);
-    openTab(tab.href);
-  };
-
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
     const g = gesture.current;
     if (!g || g.id !== e.pointerId || !cell) return;
@@ -1267,14 +1286,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const v = Math.min(hi, Math.max(lo, g.at + dx));
     j.over = 0;
     lens.set(v);
-    // The screen follows the lens as it is dragged: the tab it is over opens once the lens has rested on it for a moment (a
-    // tab only crossed on the way to another is passed over), instead of nothing changing until the finger lifts.
-    const over = Math.min(tabs.length - 1, Math.max(0, Math.round((sign.current * v) / cell)));
-    if (over !== follow.current.over) {
-      follow.current.over = over;
-      window.clearTimeout(follow.current.timer);
-      follow.current.timer = window.setTimeout(() => openWhileDragging(over), 70);
-    }
+    // The screen stays as it is while the finger moves the lens along: the tab it is let go over opens then (settle), as an
+    // iPhone's tab bar does, rather than each tab passed over opening on the way.
   };
 
   // The lens back on the open tab, when a press didn't open the one it went to.
@@ -1296,9 +1309,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       const lifted = performance.now() - g.t;
       const arriving = lensRun.current?.some((a) => a.playState === "running") ? glideAt.current + TAP_SINK_AFTER - performance.now() : 0;
       window.clearTimeout(sinkTimer.current);
-      sinkTimer.current = window.setTimeout(() => {
-        if (!gesture.current) swell(false);
-      }, Math.max(TAP_LIFT_MIN - lifted, arriving, 0));
+      const after = Math.max(TAP_LIFT_MIN - lifted, arriving, 0);
+      swell(false, after);
     } else swell(false);
     if (jelly.current.frame || g.on) jellyEnd();
     if (!g.on) {

@@ -9,4 +9,9 @@ export const de: Translation<typeof en> = {
   "share": "Teilen",
   "notNow": "Nicht jetzt",
   "sharing": "Frühere Nachrichten werden geteilt…",
+  "waitFrom": "Öffne Parley auf {device} und tippe auf „Teilen“, um deine früheren Nachrichten hierher zu holen.",
+  "waitAny": "Öffne Parley auf deinem anderen Gerät und tippe auf „Teilen“, um deine früheren Nachrichten hierher zu holen.",
+  "arriving": "Deine früheren Nachrichten werden übertragen…",
+  "arrived": "Deine früheren Nachrichten sind da",
+  "missed": "Dein anderes Gerät hat nicht geantwortet.",
 };

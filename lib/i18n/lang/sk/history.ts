@@ -9,4 +9,9 @@ export const sk: Translation<typeof en> = {
   "share": "Zdieľať",
   "notNow": "Teraz nie",
   "sharing": "Zdieľajú sa staršie správy…",
+  "waitFrom": "Otvorte Parley v zariadení {device} a ťuknite na Zdieľať, aby ste sem preniesli staršie správy.",
+  "waitAny": "Otvorte Parley vo svojom druhom zariadení a ťuknite na Zdieľať, aby ste sem preniesli staršie správy.",
+  "arriving": "Prenášajú sa staršie správy…",
+  "arrived": "Staršie správy sú tu",
+  "missed": "Druhé zariadenie neodpovedalo.",
 };

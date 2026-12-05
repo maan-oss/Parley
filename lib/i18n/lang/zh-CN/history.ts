@@ -9,4 +9,9 @@ export const zhCN: Translation<typeof en> = {
   "share": "共享",
   "notNow": "暂不",
   "sharing": "正在共享较早的消息…",
+  "waitFrom": "在 {device} 上打开 Parley 并点按“共享”，即可将以前的消息传到这里。",
+  "waitAny": "在你的另一台设备上打开 Parley 并点按“共享”，即可将以前的消息传到这里。",
+  "arriving": "正在传输以前的消息…",
+  "arrived": "以前的消息已传到这里",
+  "missed": "你的另一台设备没有回应。",
 };

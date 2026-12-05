@@ -9,4 +9,9 @@ export const id: Translation<typeof en> = {
   "share": "Bagikan",
   "notNow": "Nanti saja",
   "sharing": "Membagikan pesan sebelumnya…",
+  "waitFrom": "Buka Parley di {device} lalu ketuk Bagikan untuk membawa pesan-pesan lama Anda ke sini.",
+  "waitAny": "Buka Parley di perangkat Anda yang lain lalu ketuk Bagikan untuk membawa pesan-pesan lama Anda ke sini.",
+  "arriving": "Membawa pesan-pesan lama Anda…",
+  "arrived": "Pesan-pesan lama Anda sudah di sini",
+  "missed": "Perangkat Anda yang lain tidak menjawab.",
 };

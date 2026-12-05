@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Check, Copy, ExternalLink, Fingerprint, KeyRound, LifeBuoy, LockKeyhole, type LucideIcon } from "lucide-react";
+import { Check, Copy, ExternalLink, Fingerprint, KeyRound, LifeBuoy, LockKeyhole, ShieldCheck, type LucideIcon } from "lucide-react";
 import { browserSupportsWebAuthn, startRegistration } from "@simplewebauthn/browser";
 import { confirmTwoStep, disableTwoStep, getDevices, passkeyRegisterFinish, passkeyRegisterOptions, passkeyRemove, passkeysList, regenerateRecoveryCode, securityStatus, setupTwoStep } from "@/app/actions";
 import type { PasskeyInfo } from "@/lib/server/passkeys";
@@ -15,7 +15,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { deviceName } from "./device-name";
 import { QrPlate } from "./qr-plate";
-import { Unfold, Button, ConfirmSheet, FloatField, Sheet, Spinner, spring, useIsDesktop } from "./ui";
+import { Unfold, Button, ConfirmSheet, FloatField, Sheet, Spinner, StepDots, spring, useIsDesktop, useReduceMotion } from "./ui";
 
 // Two-step verification, passkeys and the recovery code. Each is a row on Settings → Account that opens its own sheet, where
 // it is set up or changed, and the security check-up on Settings → Safety opens the same sheets in place, so setting one up
@@ -131,28 +131,59 @@ function CopyButton({ text, idle, done, className }: { text: string; idle: strin
 
 // ----- Two-step verification -----
 
-// Off: opening it starts the setup at once, the code to scan (on a computer) or the authenticator app to open (on a phone),
-// the key to copy, and the six digits it then shows. On: turning it off asks for the password.
+// A step's page sliding across, as the Meet set-up's do (meet-setup.tsx).
+const PAGE = { type: "tween", duration: 0.36, ease: [0.32, 0.72, 0, 1] } as const;
+
+// Off: opening it walks through turning it on, a page at a time. On: turning it off asks for the password. Which of the two
+// it is gets settled as the sheet opens, so the page that says it is now on stays put rather than becoming the form that
+// turns it off.
 export function TwoStepSheet({ open, onClose, on, onChanged }: { open: boolean; onClose: () => void; on: boolean | null; onChanged: (on: boolean) => void }) {
   const { t } = useI18n();
+  const [turningOff, setTurningOff] = useState(!!on);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setTurningOff(!!on);
+  }
+  if (!turningOff) return <TwoStepSetup open={open} onClose={onClose} onChanged={onChanged} />;
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.twoStep.title")}>
-      <div className="flex flex-col gap-4 px-5 pt-1 pb-6">{on ? <TwoStepOff onClose={onClose} onChanged={onChanged} /> : <TwoStepSetup onClose={onClose} onChanged={onChanged} />}</div>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+        <TwoStepOff onClose={onClose} onChanged={onChanged} />
+      </div>
     </Sheet>
   );
 }
 
-function TwoStepSetup({ onClose, onChanged }: { onClose: () => void; onChanged: (on: boolean) => void }) {
-  const { toast } = useApp();
-  const { t, errorText } = useI18n();
+// Turning it on, in three pages and an end, as a phone's own set-up goes: what it does; the key, to scan (on a computer) or
+// open in the authenticator app (on a phone), with the key itself to copy; the six digits the app then shows; and a page
+// saying it's on. Back and Next stay at the foot the whole way, and the sheet keeps one size from the first page to the last.
+function TwoStepSetup({ open, onClose, onChanged }: { open: boolean; onClose: () => void; onChanged: (on: boolean) => void }) {
+  const { t, dir, errorText } = useI18n();
   const desktop = useIsDesktop();
+  const reduce = useReduceMotion();
+  const [step, setStep] = useState(0);
+  const [way, setWay] = useState<1 | -1>(1);
   const [setup, setSetup] = useState<{ secret: string; uri: string } | null>(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Parameters<typeof errorText>[0] | null>(null);
+  const codeRef = useRef<HTMLInputElement>(null);
 
-  // The key is made as the sheet opens, so it is there to scan straight away.
+  // Each opening starts again from the first page with a new key, made as the sheet opens so it's there by the second.
+  const [wasOpen, setWasOpen] = useState(false);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setStep(0);
+      setWay(1);
+      setSetup(null);
+      setCode("");
+      setError(null);
+    }
+  }
   useEffect(() => {
+    if (!open) return;
     let alive = true;
     void answered(() => setupTwoStep()).then((res) => {
       if (!alive) return;
@@ -162,11 +193,16 @@ function TwoStepSetup({ onClose, onChanged }: { onClose: () => void; onChanged: 
     return () => {
       alive = false;
     };
-  }, []);
+  }, [open]);
 
+  const go = (to: number) => {
+    setWay(to > step ? 1 : -1);
+    setStep(to);
+    setError(null);
+  };
   const digits = code.replace(/\s/g, "");
-  const confirm = async (e: FormEvent) => {
-    e.preventDefault();
+  const confirm = async (e?: FormEvent) => {
+    e?.preventDefault();
     if (digits.length < 6 || busy) return;
     setBusy(true);
     setError(null);
@@ -174,44 +210,77 @@ function TwoStepSetup({ onClose, onChanged }: { onClose: () => void; onChanged: 
     setBusy(false);
     if (!res.ok) return setError(res);
     onChanged(true);
-    toast(t("settings.twoStep.turnedOn"));
-    onClose();
+    go(3);
   };
 
-  return (
-    <form onSubmit={confirm} className="flex flex-col gap-4">
-      <SheetIntro icon={LockKeyhole} text={t("settings.twoStep.about")} />
-      <div className="glass flex flex-col items-center gap-3.5 rounded-[22px] p-4">
-        {setup ? (
-          <>
-            {desktop ? (
-              <>
-                <div className="w-[176px] overflow-hidden rounded-[14px]">
-                  <QrPlate value={setup.uri} label={t("settings.twoStep.title")} />
-                </div>
-                <p className="max-w-[300px] text-center text-[13.5px] leading-snug text-muted-foreground">{t("settings.twoStep.scan")}</p>
-              </>
-            ) : (
-              <>
-                <p className="max-w-[300px] text-center text-[13.5px] leading-snug text-muted-foreground">{t("settings.twoStep.setupText")}</p>
-                <a href={setup.uri} className="metal-sheen metal-hover inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold">
-                  <ExternalLink size={16} strokeWidth={2} aria-hidden />
-                  {t("settings.twoStep.openApp")}
-                </a>
-              </>
-            )}
-            <div className="flex w-full items-center gap-2 rounded-2xl bg-foreground/[0.05] py-1.5 ps-3.5 pe-1.5">
-              <code dir="ltr" className="min-w-0 flex-1 truncate font-mono text-[13.5px] tracking-wider select-all">
-                {setup.secret}
-              </code>
-              <CopyButton text={setup.secret} idle={t("common.copy")} done={t("common.copied")} />
-            </div>
-          </>
-        ) : (
-          <div className="grid h-[120px] place-items-center">{!error && <Spinner size={22} />}</div>
-        )}
+  const sign = (dir === "rtl" ? -1 : 1) * way;
+  const done = step === 3;
+  const primary =
+    step === 0 ? (
+      <Button className="min-w-0 flex-1" onClick={() => go(1)}>
+        {t("common.next")}
+      </Button>
+    ) : step === 1 ? (
+      <Button className="min-w-0 flex-1" disabled={!setup} onClick={() => go(2)}>
+        {t("common.next")}
+      </Button>
+    ) : step === 2 ? (
+      <Button type="submit" form="two-step-code" className="min-w-0 flex-1" disabled={digits.length < 6 || busy}>
+        {busy ? <Spinner size={16} /> : t("settings.twoStep.turnOn")}
+      </Button>
+    ) : (
+      <Button className="min-w-0 flex-1" onClick={onClose}>
+        {t("common.done")}
+      </Button>
+    );
+
+  const pages = [
+    <div key="about" className="flex flex-col items-center gap-4 text-center">
+      <span className="metal grid size-[72px] place-items-center rounded-[22px]">
+        <LockKeyhole size={32} strokeWidth={1.6} aria-hidden />
+      </span>
+      <p className="max-w-[320px] text-[16px] leading-relaxed text-muted-foreground">{t("settings.twoStep.about")}</p>
+    </div>,
+    <div key="key" className="flex flex-col items-center gap-4">
+      {setup ? (
+        <>
+          {desktop ? (
+            <>
+              <div className="w-[168px] overflow-hidden rounded-[16px]">
+                <QrPlate value={setup.uri} label={t("settings.twoStep.title")} />
+              </div>
+              <p className="max-w-[300px] text-center text-[14px] leading-snug text-muted-foreground">{t("settings.twoStep.scan")}</p>
+            </>
+          ) : (
+            <>
+              <p className="max-w-[300px] text-center text-[15px] leading-snug text-muted-foreground">{t("settings.twoStep.setupText")}</p>
+              <a href={setup.uri} className="metal-sheen metal-hover inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 text-[15.5px] font-semibold">
+                <ExternalLink size={17} strokeWidth={2} aria-hidden />
+                {t("settings.twoStep.openApp")}
+              </a>
+            </>
+          )}
+          <div className="glass flex w-full items-center gap-2 rounded-2xl py-1.5 ps-3.5 pe-1.5">
+            <code dir="ltr" className="min-w-0 flex-1 truncate font-mono text-[13.5px] tracking-wider select-all">
+              {setup.secret}
+            </code>
+            <CopyButton text={setup.secret} idle={t("common.copy")} done={t("common.copied")} />
+          </div>
+        </>
+      ) : (
+        <div className="grid h-[120px] place-items-center">{!error && <Spinner size={22} />}</div>
+      )}
+      <div className="w-full">
+        <ErrorLine text={error && errorText(error)} />
       </div>
+    </div>,
+    <form key="code" id="two-step-code" onSubmit={confirm} className="flex flex-col gap-4">
+      <label htmlFor="two-step-code-field" className="text-center text-[20px] leading-tight font-bold tracking-[-0.012em]">
+        {t("settings.twoStep.codeLabel")}
+      </label>
       <input
+        ref={codeRef}
+        id="two-step-code-field"
         inputMode="numeric"
         autoComplete="one-time-code"
         dir="ltr"
@@ -222,14 +291,67 @@ function TwoStepSetup({ onClose, onChanged }: { onClose: () => void; onChanged: 
         }}
         placeholder={t("settings.twoStep.codePlaceholder")}
         aria-label={t("settings.twoStep.codeLabel")}
-        disabled={!setup}
-        className="field h-14 rounded-2xl px-4 text-center font-mono text-[22px] tracking-[0.35em] outline-none placeholder:font-sans placeholder:text-[15.5px] placeholder:tracking-normal placeholder:text-muted-foreground disabled:opacity-60"
+        className="field h-14 rounded-2xl px-4 text-center font-mono text-[22px] tracking-[0.35em] outline-none placeholder:font-sans placeholder:text-[15.5px] placeholder:tracking-normal placeholder:text-muted-foreground"
       />
       <ErrorLine text={error && errorText(error)} />
-      <Button type="submit" disabled={!setup || digits.length < 6 || busy}>
-        {busy ? <Spinner size={16} /> : t("settings.twoStep.turnOn")}
-      </Button>
-    </form>
+    </form>,
+    <div key="on" className="flex flex-col items-center gap-4 text-center">
+      <motion.span
+        initial={reduce ? false : { transform: "scale(0.5)", opacity: 0 }}
+        animate={{ transform: "scale(1)", opacity: 1 }}
+        transition={reduce ? { duration: 0 } : { ...spring, delay: 0.18 }}
+        className="metal grid size-[72px] place-items-center rounded-full"
+      >
+        <ShieldCheck size={34} strokeWidth={1.8} aria-hidden />
+      </motion.span>
+      <p className="text-[20px] leading-tight font-bold tracking-[-0.012em]">{t("settings.twoStep.turnedOn")}</p>
+    </div>,
+  ];
+
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.twoStep.title")} className="h-[min(78dvh,520px)] md:h-[min(540px,calc(100dvh-48px))]" bodyClassName="flex flex-col overflow-hidden">
+      <motion.div initial={false} animate={{ opacity: done ? 0 : 1 }} transition={{ duration: 0.2 }} className="shrink-0">
+        <StepDots count={3} at={Math.min(step, 2)} label={t("setup.progress", { step: Math.min(step, 2) + 1, total: 3 })} name={t("settings.twoStep.title")} className="pt-1 pb-3" />
+      </motion.div>
+      <div className="relative min-h-0 flex-1 overflow-hidden">
+        <AnimatePresence initial={false} custom={sign}>
+          <motion.div
+            key={step}
+            custom={sign}
+            variants={{
+              enter: (s: number) => ({ x: `${100 * s}%` }),
+              center: { x: "0%" },
+              leave: (s: number) => ({ x: `${-100 * s}%` }),
+            }}
+            initial="enter"
+            animate="center"
+            exit="leave"
+            transition={reduce ? { duration: 0 } : PAGE}
+            // The code's page puts the keys up once it has slid in, not while it's moving.
+            onAnimationComplete={(name) => {
+              if (name === "center" && step === 2) codeRef.current?.focus({ preventScroll: true });
+            }}
+            className="scroll-edge absolute inset-0 flex flex-col overflow-y-auto overscroll-contain px-5 pb-4 md:px-6"
+          >
+            <div className="my-auto w-full py-2">{pages[step]}</div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <div data-sheet-pinned className="flex shrink-0 px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-6 md:pb-6">
+        <motion.div
+          aria-hidden={step === 0 || done || undefined}
+          initial={false}
+          animate={{ width: step === 0 || done ? 0 : "auto", marginInlineEnd: step === 0 || done ? 0 : 10, opacity: step === 0 || done ? 0 : 1 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.34, ease: [0.32, 0.72, 0, 1], opacity: { duration: 0.24, ease: "easeOut" } }}
+          className="shrink-0 overflow-hidden"
+        >
+          <Button variant="glass" className="px-6 whitespace-nowrap" tabIndex={step === 0 || done ? -1 : undefined} onClick={() => go(step - 1)}>
+            {t("common.back")}
+          </Button>
+        </motion.div>
+        {primary}
+      </div>
+    </Sheet>
   );
 }
 

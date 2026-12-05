@@ -9,4 +9,9 @@ export const sw: Translation<typeof en> = {
   "share": "Shiriki",
   "notNow": "Sio sasa",
   "sharing": "Inashiriki ujumbe wa awali…",
+  "waitFrom": "Fungua Parley kwenye {device} kisha gusa Shiriki ili kuleta jumbe zako za awali hapa.",
+  "waitAny": "Fungua Parley kwenye kifaa chako kingine kisha gusa Shiriki ili kuleta jumbe zako za awali hapa.",
+  "arriving": "Inaleta jumbe zako za awali…",
+  "arrived": "Jumbe zako za awali zimefika",
+  "missed": "Kifaa chako kingine hakikujibu.",
 };

@@ -9,4 +9,9 @@ export const hu: Translation<typeof en> = {
   "share": "Megosztás",
   "notNow": "Most nem",
   "sharing": "Korábbi üzenetek megosztása…",
+  "waitFrom": "Nyisd meg a Parley-t ezen: {device}, és koppints a Megosztás gombra, hogy idehozd a korábbi üzeneteidet.",
+  "waitAny": "Nyisd meg a Parley-t a másik eszközödön, és koppints a Megosztás gombra, hogy idehozd a korábbi üzeneteidet.",
+  "arriving": "Korábbi üzeneteid áthozása…",
+  "arrived": "Korábbi üzeneteid itt vannak",
+  "missed": "A másik eszközöd nem válaszolt.",
 };

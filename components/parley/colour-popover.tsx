@@ -221,6 +221,8 @@ const DARKEST = 0.04;
 const darknessOf = (l: number) => clamp01((LIGHTEST - l) / (LIGHTEST - DARKEST));
 const lightnessAt = (d: number) => LIGHTEST - d * (LIGHTEST - DARKEST);
 // The faint checks that show through a colour that can be seen through.
+// The most see-through a colour can be made: the end of the slider, so the slider runs its whole length and never stops short.
+const MOST_CLEAR = 0.9;
 const CHECKS = "repeating-conic-gradient(rgb(0 0 0 / 0.16) 0 25%, rgb(255 255 255 / 0.9) 0 50%) 0 0 / 10px 10px";
 
 // One of the three sliders: a track the height of a fingertip drawn in what it changes, and a round thumb filled with the colour
@@ -257,7 +259,6 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between px-1 text-[12.5px] font-semibold">
         <span className="opacity-85">{label}</span>
-        {valueText && <span className="tabular-nums opacity-55">{valueText}</span>}
       </div>
       <div
         ref={ref}
@@ -278,10 +279,12 @@ function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, li
         data-colour-slider
       >
         <span aria-hidden className={cn("pointer-events-none absolute inset-0 rounded-full", light ? "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1),inset_0_1px_3px_rgb(0_0_0/0.18)]" : "shadow-[inset_0_0_0_1px_rgb(255_255_255/0.14),inset_0_1px_3px_rgb(0_0_0/0.35)]")} />
+        {/* Under the finger it follows at once; moved from outside (the colour of something else picked, the words after the
+            background), it glides to its place rather than jumping there. */}
         <motion.span
           aria-hidden
           className="pointer-events-none absolute top-[1px] grid size-[30px] place-items-center overflow-hidden rounded-full border-[3px] border-white shadow-[0_4px_14px_-3px_rgb(0_0_0/0.55),0_0_0_0.5px_rgb(0_0_0/0.25)]"
-          style={{ left: `calc(1px + (100% - 32px) * ${f})`, background: thumb }}
+          style={{ left: `calc(1px + (100% - 32px) * ${f})`, background: thumb, transition: held ? "none" : "left 320ms cubic-bezier(0.32, 0.72, 0, 1), background 200ms ease-out" }}
           animate={{ scale: held ? 1.16 : 1 }}
           transition={spring}
         />
@@ -396,10 +399,10 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
         <div aria-hidden={!alpha || undefined} inert={!alpha || undefined} className={cn("-mx-1 px-1 pb-1 transition-opacity duration-200", !alpha && "invisible opacity-0")}>
           <ColourSlider
             label={t("media.editor.transparency")}
-            value={1 - mix.a}
+            value={clamp01((1 - mix.a) / MOST_CLEAR)}
             valueText={`${Math.round((1 - mix.a) * 100)}%`}
-            onChange={(v) => change({ ...mix, a: Math.max(0.1, 1 - v) })}
-            track={`linear-gradient(to ${side}, ${css(mix, 1)}, ${css(mix, 0.05)}), ${CHECKS}`}
+            onChange={(v) => change({ ...mix, a: 1 - v * MOST_CLEAR })}
+            track={`linear-gradient(to ${side}, ${css(mix, 1)}, ${css(mix, 1 - MOST_CLEAR)}), ${CHECKS}`}
             thumb={`linear-gradient(${css(mix, mix.a)}, ${css(mix, mix.a)}), ${CHECKS}`}
             rtl={rtl}
             light={light}
@@ -411,10 +414,10 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
           <Unfold key="alpha" className="-mx-1 overflow-hidden px-1 pb-1">
             <ColourSlider
               label={t("media.editor.transparency")}
-              value={1 - mix.a}
+              value={clamp01((1 - mix.a) / MOST_CLEAR)}
               valueText={`${Math.round((1 - mix.a) * 100)}%`}
-              onChange={(v) => change({ ...mix, a: Math.max(0.1, 1 - v) })}
-              track={`linear-gradient(to ${side}, ${css(mix, 1)}, ${css(mix, 0.05)}), ${CHECKS}`}
+              onChange={(v) => change({ ...mix, a: 1 - v * MOST_CLEAR })}
+              track={`linear-gradient(to ${side}, ${css(mix, 1)}, ${css(mix, 1 - MOST_CLEAR)}), ${CHECKS}`}
               thumb={`linear-gradient(${css(mix, mix.a)}, ${css(mix, mix.a)}), ${CHECKS}`}
               rtl={rtl}
               light={light}

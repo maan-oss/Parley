@@ -62,7 +62,7 @@ import { plainPartBytes, partCount } from "@/lib/e2e/chunks";
 // The upload code loads when something is first sent (or a kept send carries on), so opening the app doesn't carry it.
 import type { Report, SendFile, SendSpec, UploadOutcome } from "./upload";
 const uploadCode = () => import("./upload");
-import { HISTORY_EVENT, HistoryShare } from "./history-share";
+import { EARLIER_STORED, HISTORY_EVENT, HistoryShare } from "./history-share";
 import { BackupBoot } from "./backup-boot";
 import { StatusArchiveKeeper } from "./status-archive-keeper";
 import { DirectoryWatch } from "./key-directory";
@@ -1486,12 +1486,31 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     // Out of sight where it can't alert by itself (the app in the background, a phone's browser put away, or alerts not
     // allowed), it says it is away, so the server alerts the devices instead of counting on this tab (lib/server/bus.ts).
     // Sent as it goes, kept alive past the page being put away.
+    // Opened again at once, rather than left to the browser's own retry (seconds later): a phone that slept dropped the
+    // stream, and coming back to Parley it showed "Connecting…" while the browser waited to try again, or (the stream still
+    // looking open here) heard nothing new at all.
+    let restarted = false;
+    const restart = () => {
+      if (restarted || signingOut()) return;
+      restarted = true;
+      es.close();
+      setStreamTry((n) => n + 1);
+    };
     const checkIn = () => {
       const away = document.visibilityState === "hidden" && !canAlertHidden();
-      void fetch(`/api/events/alive?client=${encodeURIComponent(clientId)}${away ? "&away=1" : ""}`, { cache: "no-store", keepalive: away }).catch(() => {});
+      // (A stream closed for good is the error handler's to deal with: a session over, or another account now.)
+      if (!away && es.readyState === EventSource.CONNECTING && navigator.onLine) return restart();
+      void fetch(`/api/events/alive?client=${encodeURIComponent(clientId)}${away ? "&away=1" : ""}`, { cache: "no-store", keepalive: away }).then(
+        // The server no longer has this tab's stream open (dropped while the phone slept, though it looks open here).
+        (res) => {
+          if (res.status === 404 && document.visibilityState === "visible") restart();
+        },
+        () => {},
+      );
     };
     const pinger = setInterval(checkIn, 20_000);
     document.addEventListener("visibilitychange", checkIn);
+    window.addEventListener("online", checkIn);
     es.onopen = () => {
       setStreamUp(true);
       setLinkUp(true);
@@ -1643,9 +1662,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         case "history": {
           const e = event.event;
           if (e.kind === "batch") {
-            // A sealed batch for this device (only the device it is for takes it).
+            // A sealed batch for this device (only the device it is for takes it). The note that waits for them
+            // (history-share.tsx, EarlierNotice) hears of each, and of the last once it is stored.
+            window.dispatchEvent(new CustomEvent(HISTORY_EVENT, { detail: e }));
             void takeEarlierFor(e.to, stateRef.current.me.id).then(
-              afterKept,
+              (kept) => {
+                afterKept(kept);
+                if (e.last) window.dispatchEvent(new CustomEvent(EARLIER_STORED, { detail: e.to }));
+              },
               (err) => {
                 // Signing out ends the connection, so an interrupted fetch is expected then, not a fault; so is a dropped
                 // connection, after which the batch waits on the server for the stream's next connect (takeEarlier).
@@ -1712,6 +1736,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       es.close();
       clearInterval(pinger);
       document.removeEventListener("visibilitychange", checkIn);
+      window.removeEventListener("online", checkIn);
       for (const t of timers.values()) clearTimeout(t);
     };
   }, [clientId, controller, dropTyper, groupController, notifyIncoming, queueInbound, noteOp, refreshRequests, reopenWaiting, afterKept, router, showAlert, setLinkUp, syncDelta, resync, toast, streamTry]);

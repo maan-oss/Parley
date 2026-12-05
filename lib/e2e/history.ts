@@ -10,6 +10,7 @@ import { ENVELOPE_VERSION, type HistoryBatch } from "./envelope";
 import { groupKeyOf, isEncryptedGroup } from "./group";
 import { E2EError, openHistoryBatch, plainFor, sealHistoryBatch, takeNewRegistration, thisDeviceId } from "./client";
 import { SERVER_META } from "./flow";
+import { spaced } from "../account-space";
 
 type Item = HistoryBatch["messages"][number];
 
@@ -125,16 +126,80 @@ async function storeWaiting(userId: string): Promise<number> {
   }
 }
 
+// What this new device has asked its other devices for, while it waits: the request, and the other device it names
+// (components/parley/history-share.tsx, EarlierNotice, which shows it). Kept for the tab (sessionStorage), since a page
+// that has just signed in can load again before the answer comes, and only while a request can still be answered.
+export interface EarlierAsk {
+  id: string;
+  from: string;
+}
+const ASKED_KEY = "parley.earlierAsked";
+const ASK_LASTS_MS = 2 * 3_600_000;
+// A device's last batch of earlier messages is stored (the event's detail is that device's id).
+export const EARLIER_STORED = "parley:earlier-stored";
+let asked: EarlierAsk | null | undefined;
+const askedListeners = new Set<() => void>();
+function readAsked(): EarlierAsk | null {
+  try {
+    const v: unknown = JSON.parse(sessionStorage.getItem(spaced(ASKED_KEY)) ?? "null");
+    if (!v || typeof v !== "object") return null;
+    const { id, from, at } = v as Record<string, unknown>;
+    if (typeof id !== "string" || typeof from !== "string" || typeof at !== "number" || Date.now() - at > ASK_LASTS_MS) return null;
+    return { id, from };
+  } catch {
+    return null;
+  }
+}
+export function earlierAsked(): EarlierAsk | null {
+  if (asked === undefined) asked = typeof window === "undefined" ? null : readAsked();
+  return asked;
+}
+export function onEarlierAsked(listener: () => void): () => void {
+  askedListeners.add(listener);
+  return () => askedListeners.delete(listener);
+}
+// The note is done with (put away, or the messages are here): a later load doesn't bring it back.
+export function forgetEarlierAsk() {
+  try {
+    sessionStorage.removeItem(spaced(ASKED_KEY));
+  } catch {
+    // Storage is blocked: nothing was kept.
+  }
+}
+// Asks the other devices (again, with `again`), and says so to the note.
+export async function askForEarlier(again = false): Promise<boolean> {
+  const res = await requestHistory(again);
+  if (!res.ok) {
+    console.error("[e2e] earlier messages could not be asked for:", res.error);
+    return false;
+  }
+  if (res.requested && res.id) {
+    asked = { id: res.id, from: res.from };
+    try {
+      sessionStorage.setItem(spaced(ASKED_KEY), JSON.stringify({ ...asked, at: Date.now() }));
+    } catch {
+      // Storage is blocked: the note lasts this load only.
+    }
+    for (const l of askedListeners) l();
+  }
+  return res.requested;
+}
+
 // On start: asks for the earlier messages if this browser has just registered its keys, then stores whatever is waiting.
 export async function earlierOnStart(userId: string): Promise<number> {
   if (takeNewRegistration()) {
-    const res = await requestHistory().catch((err) => {
+    await askForEarlier().catch((err) => {
       console.error("[e2e] earlier messages could not be asked for:", err);
-      return null;
+      return false;
     });
-    if (res && !res.ok) console.error("[e2e] earlier messages could not be asked for:", res.error);
   }
-  return takeEarlier(userId);
+  const stored = await takeEarlier(userId);
+  // Batches that came while the page was loading again: the note hears that they're here.
+  if (stored > 0 && earlierAsked()) {
+    const me = await thisDeviceId();
+    if (me) window.dispatchEvent(new CustomEvent(EARLIER_STORED, { detail: me }));
+  }
+  return stored;
 }
 
 // The server says a batch is waiting for the device `to`: only that device takes it.

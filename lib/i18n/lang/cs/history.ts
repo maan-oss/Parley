@@ -9,4 +9,9 @@ export const cs: Translation<typeof en> = {
   "share": "Sdílet",
   "notNow": "Teď ne",
   "sharing": "Sdílení starších zpráv…",
+  "waitFrom": "Otevřete Parley na zařízení {device} a klepněte na Sdílet, abyste sem přenesli starší zprávy.",
+  "waitAny": "Otevřete Parley na svém druhém zařízení a klepněte na Sdílet, abyste sem přenesli starší zprávy.",
+  "arriving": "Přenášejí se starší zprávy…",
+  "arrived": "Starší zprávy jsou tady",
+  "missed": "Druhé zařízení neodpovědělo.",
 };

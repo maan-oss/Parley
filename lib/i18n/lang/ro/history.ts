@@ -9,4 +9,9 @@ export const ro: Translation<typeof en> = {
   "share": "Partajați",
   "notNow": "Nu acum",
   "sharing": "Se partajează mesajele anterioare…",
+  "waitFrom": "Deschideți Parley pe {device} și atingeți Partajați pentru a aduce aici mesajele anterioare.",
+  "waitAny": "Deschideți Parley pe celălalt dispozitiv și atingeți Partajați pentru a aduce aici mesajele anterioare.",
+  "arriving": "Se aduc mesajele anterioare…",
+  "arrived": "Mesajele anterioare sunt aici",
+  "missed": "Celălalt dispozitiv nu a răspuns.",
 };

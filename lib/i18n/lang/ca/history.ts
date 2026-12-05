@@ -9,4 +9,9 @@ export const ca: Translation<typeof en> = {
   "share": "Compartir",
   "notNow": "Ara no",
   "sharing": "Compartint els missatges anteriors…",
+  "waitFrom": "Obre Parley a {device} i toca Compartir per portar aquí els missatges anteriors.",
+  "waitAny": "Obre Parley a l’altre dispositiu i toca Compartir per portar aquí els missatges anteriors.",
+  "arriving": "S’estan portant els missatges anteriors…",
+  "arrived": "Els missatges anteriors ja són aquí",
+  "missed": "L’altre dispositiu no ha respost.",
 };

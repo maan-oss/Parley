@@ -9,4 +9,9 @@ export const sq: Translation<typeof en> = {
   "share": "Ndaj",
   "notNow": "Jo tani",
   "sharing": "Duke ndarë mesazhet e mëparshme…",
+  "waitFrom": "Hap Parley në {device} dhe prek Ndaj për të sjellë këtu mesazhet e mëparshme.",
+  "waitAny": "Hap Parley në pajisjen tënde tjetër dhe prek Ndaj për të sjellë këtu mesazhet e mëparshme.",
+  "arriving": "Po sillen mesazhet e mëparshme…",
+  "arrived": "Mesazhet e mëparshme janë këtu",
+  "missed": "Pajisja jote tjetër nuk u përgjigj.",
 };

@@ -7,7 +7,7 @@ import { Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useIsSplit } from "./ui";
-import { motionReduced } from "./spring-css";
+import { motionReduced, springCss } from "./spring-css";
 
 // Searching on a phone, as an iPhone's search bar does it: tapping the field lifts it to the top of the screen while the title
 // above slides up and fades, the list under it rising with it on the same curve as the keyboard comes up, and Cancel slides in
@@ -15,9 +15,11 @@ import { motionReduced } from "./spring-css";
 // Everything that moves is moved on the compositor: the new places are laid out at once, and each part glides from where it
 // was (FLIP), so nothing below is laid out again frame after frame. On a computer the field just takes the typing.
 
-// The curve and length of an iPhone's keyboard and search bar.
-const CURVE = "cubic-bezier(0.32, 0.72, 0, 1)";
-const LONG = 380;
+// The curve and length of the lift: the same spring the blocks that fold away for it run on (ui.tsx, flipFold), so the field,
+// the list under it and the shortcuts folding out of its way all land together, with nothing settling after the rest.
+const LIFT = springCss(0.3, 0);
+const CURVE = LIFT.easing;
+const LONG = LIFT.duration;
 
 // The field itself, not its row: the row gains the status bar's room as it lifts, and the field is what the eye follows.
 const fieldOf = (row: HTMLElement | null) => row?.querySelector<HTMLElement>("[data-search-field]") ?? row;

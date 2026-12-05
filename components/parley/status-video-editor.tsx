@@ -14,6 +14,7 @@ import type { Id, MediaQuality, StatusDecor, StatusPlace, User } from "@/lib/typ
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { HdIcon, spring, useLayer, useReduceMotion } from "./ui";
+import { springCss } from "./spring-css";
 import { ClipTrimmer, type Stretch } from "./clip-trimmer";
 import { HdButton } from "./media-quality";
 import { EmojiArt, MentionSheet, NameTag, PLACE_SCALE, PlaceLayer, STATUS_TEXT_DECOR_MAX, StickerTray, TextArt, type PlacedItem, type TrayPick } from "./status-place";
@@ -31,7 +32,9 @@ import { ShareButton, Stage, StageButton, useSize, type PickedVideo } from "./st
 
 const FRAMES = 10;
 const MOVE_MS = 420;
-const EASE_CSS = "cubic-bezier(0.32, 0.72, 0, 1)";
+// The picture and the crop frame glide on a spring with no bounce: they slow into place as a thing let go does, rather than
+// on an easing that stops a touch abruptly.
+const EASE_CSS = springCss(MOVE_MS / 1000, 0).easing;
 // The room the crop tool's bars take at the top and the foot, around the picture.
 const CROP_TOP = 76;
 const CROP_FOOT = 176;
@@ -930,7 +933,7 @@ function CropFrame({
       >
         <span
           className={cn(
-            "absolute size-[22px] border-white",
+            "crop-corner absolute size-[22px] border-white",
             west ? "left-[19px] border-l-[3px]" : "right-[19px] border-r-[3px]",
             north ? "top-[19px] border-t-[3px]" : "bottom-[19px] border-b-[3px]",
             north && west && "rounded-tl-[3px]",
@@ -954,7 +957,7 @@ function CropFrame({
       onPointerCancel={onUp}
       onKeyDown={onKey}
       onClick={(e) => e.stopPropagation()}
-      className="absolute cursor-move touch-none rounded-[2px] outline-none [--focus-offset:4px] focus-visible:ring-2 focus-visible:ring-white/70"
+      className={cn("absolute cursor-move touch-none rounded-[2px] outline-none [--focus-offset:4px] focus-visible:ring-2 focus-visible:ring-white/70", !still && "crop-in")}
       style={{
         ...rect,
         boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.58), inset 0 0 0 1px rgb(255 255 255 / 0.9)",

@@ -9,4 +9,9 @@ export const af: Translation<typeof en> = {
   "share": "Deel",
   "notNow": "Nie nou nie",
   "sharing": "Vroeëre boodskappe word gedeel…",
+  "waitFrom": "Maak Parley oop op {device} en tik op Deel om jou vorige boodskappe hierheen te bring.",
+  "waitAny": "Maak Parley oop op jou ander toestel en tik op Deel om jou vorige boodskappe hierheen te bring.",
+  "arriving": "Jou vorige boodskappe word oorgebring…",
+  "arrived": "Jou vorige boodskappe is hier",
+  "missed": "Jou ander toestel het nie geantwoord nie.",
 };

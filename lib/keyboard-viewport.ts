@@ -35,7 +35,9 @@ import { PAGE_VARS, PAGE_VARS_SELECTOR } from "./page-vars";
 // where it now goes, and travel between the two on the keyboard's curve (components/parley/ui.tsx, SheetPanel).
 // Once the keys are down, the page is put back at the top if the browser left it pushed up. A pinch zoom is left alone. A
 // search field is never scrolled into view: it lifts itself to the top as it is tapped (search-fold.tsx), and being scrolled
-// as well moved the sheet or page it is in.
+// as well moved the sheet or page it is in. Nor is a field in a screen that places its own fields above the keys
+// (data-no-scroll-into: the photo, video and text update editors): scrolled into view as well, the whole editor was pushed up
+// off the top of the screen.
 //
 // The numbers the rules need (--kb, --vvh, --vvt, and the others in lib/page-vars.ts) are handed straight to the few parts
 // that use them, through one rule of their own, and are not passed down (registered, inherits: false). Set on <html> as they
@@ -59,7 +61,7 @@ if(!nat&&!ios&&!/; wv\\)/.test(ua)&&navigator.virtualKeyboard&&matchMedia("(poin
 function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}
 function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA"||f.isContentEditable||(f.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(f.type)))}
 function move(way){d.setAttribute("data-keyboard-move",way);clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}
-function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
+function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field],[data-no-scroll-into]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
 function tell(w){try{document.dispatchEvent(new CustomEvent("parley:kb",{detail:w}))}catch(e){}}
 function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t)),nh=Math.round(h)+"px",nt=Math.round(t)+"px",was=d.hasAttribute("data-keyboard");if(was&&pv["--vvh"]===nh&&pv["--vvt"]===nt&&pv["--kb"]===kb+"px")return;tell("before");pset("--vvh",nh);pset("--vvt",nt);pset("--kb",kb+"px");if(!was){move("up");d.setAttribute("data-keyboard","");into()}tell("after")}
 function off(){if(d.hasAttribute("data-keyboard")){tell("before");move("down");d.removeAttribute("data-keyboard");pset("--vvh",null);pset("--vvt",null);pset("--kb",null);tell("after")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}

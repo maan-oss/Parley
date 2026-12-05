@@ -9,4 +9,9 @@ export const ko: Translation<typeof en> = {
   "share": "공유",
   "notNow": "나중에",
   "sharing": "이전 메시지를 공유하는 중…",
+  "waitFrom": "이전 메시지를 여기로 가져오려면 {device}에서 Parley를 열고 공유를 탭하세요.",
+  "waitAny": "이전 메시지를 여기로 가져오려면 다른 기기에서 Parley를 열고 공유를 탭하세요.",
+  "arriving": "이전 메시지를 가져오는 중…",
+  "arrived": "이전 메시지를 가져왔습니다",
+  "missed": "다른 기기에서 응답이 없습니다.",
 };

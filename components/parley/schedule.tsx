@@ -390,20 +390,21 @@ export function ScheduleForm({ initial, presetUserId, onDone, pane = false }: { 
         <button
           ref={typeButton}
           type="button"
+          data-popover-anchor
           aria-haspopup="menu"
           aria-expanded={typeOpen}
           onClick={() => setTypeOpen(true)}
           className={cn(ROW, "focus-inset text-start transition-colors duration-150 hover:bg-foreground/[0.035] active:bg-foreground/[0.06]")}
         >
           <span className="min-w-0 flex-1 truncate">{t("calls.callType")}</span>
-          <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground">
-            <MediaIcon size={16} aria-hidden />
-            <span className="text-[15px]">{media === "video" ? t("calls.video") : t("calls.voice")}</span>
-            <ChevronsUpDown size={15} strokeWidth={2} aria-hidden />
+          <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
+            <MediaIcon size={19} strokeWidth={1.9} aria-hidden />
+            <span className="text-[16.5px] font-medium">{media === "video" ? t("calls.video") : t("calls.voice")}</span>
+            <ChevronsUpDown size={17} strokeWidth={2} aria-hidden />
           </span>
         </button>
       </section>
-      <Popover open={typeOpen} onClose={() => setTypeOpen(false)} anchor={typeButton} title={t("calls.callType")} width={232} height={124}>
+      <Popover open={typeOpen} onClose={() => setTypeOpen(false)} anchor={typeButton} title={t("calls.callType")} width={250} height={136}>
         <div role="menu" aria-label={t("calls.callType")} className="flex flex-col">
           {(["voice", "video"] as const).map((m) => {
             const Icon = m === "video" ? Video : Phone;
@@ -418,11 +419,11 @@ export function ScheduleForm({ initial, presetUserId, onDone, pane = false }: { 
                   setMedia(m);
                   setTypeOpen(false);
                 }}
-                className="focus-inset flex h-12 items-center gap-3 rounded-[16px] px-3 text-start text-[15.5px] transition-colors duration-150 hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
+                className="focus-inset flex h-[54px] items-center gap-3.5 rounded-[17px] px-3.5 text-start text-[17px] font-medium transition-colors duration-150 hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
               >
-                <Icon size={17} aria-hidden className="shrink-0 text-muted-foreground" />
+                <Icon size={21} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1 truncate">{m === "video" ? t("calls.video") : t("calls.voice")}</span>
-                <Tick on={on} size={15} strokeWidth={2.4} />
+                <Tick on={on} size={17} strokeWidth={2.4} />
               </button>
             );
           })}
@@ -475,10 +476,10 @@ function WhenRow({ label, value, min, max, onChange }: { label: string; value: n
     <div className={ROW}>
       <span className="min-w-0 flex-1 truncate">{label}</span>
       <span className="ms-auto flex shrink-0 items-center gap-2">
-        <button ref={dayButton} type="button" aria-haspopup="dialog" aria-expanded={open === "day"} aria-label={`${label}: ${longDay}`} onClick={() => setOpen("day")} className={pill(open === "day")} suppressHydrationWarning>
+        <button ref={dayButton} type="button" data-popover-anchor aria-haspopup="dialog" aria-expanded={open === "day"} aria-label={`${label}: ${longDay}`} onClick={() => setOpen("day")} className={pill(open === "day")} suppressHydrationWarning>
           {day}
         </button>
-        <button ref={timeButton} type="button" aria-haspopup="dialog" aria-expanded={open === "time"} aria-label={`${label}: ${format.clock(value)}`} onClick={() => setOpen("time")} className={pill(open === "time")} suppressHydrationWarning>
+        <button ref={timeButton} type="button" data-popover-anchor aria-haspopup="dialog" aria-expanded={open === "time"} aria-label={`${label}: ${format.clock(value)}`} onClick={() => setOpen("time")} className={pill(open === "time")} suppressHydrationWarning>
           {format.clock(value)}
         </button>
       </span>
@@ -846,7 +847,7 @@ function PillRow({ label, value, width, height, children }: { label: string; val
   return (
     <div className="flex min-h-[52px] flex-wrap items-center gap-x-3 gap-y-1.5 px-4 py-2">
       <span className="min-w-0 flex-1 text-[15px]">{label}</span>
-      <button ref={pill} type="button" aria-haspopup="dialog" aria-expanded={open} aria-label={`${label}: ${value}`} onClick={() => setOpen(true)} className={cn(pillClass(open), "ms-auto")} suppressHydrationWarning>
+      <button ref={pill} type="button" data-popover-anchor aria-haspopup="dialog" aria-expanded={open} aria-label={`${label}: ${value}`} onClick={() => setOpen(true)} className={cn(pillClass(open), "ms-auto")} suppressHydrationWarning>
         {value}
       </button>
       <Popover open={open} onClose={() => setOpen(false)} anchor={pill} title={label} width={width} height={height}>

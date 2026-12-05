@@ -293,9 +293,30 @@ function strokeStyle(ctx: CanvasRenderingContext2D, s: Stroke) {
   ctx.fillStyle = s.color;
   // Set on every stroke, so a highlighter's see-through never leaks into the next thing drawn.
   ctx.globalAlpha = s.tool === "highlighter" ? HIGHLIGHT_ALPHA : 1;
-  ctx.lineWidth = s.width;
+  ctx.lineWidth = s.tool === "marker" ? Math.max(1, s.width * NIB_THICK) : s.width;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
+}
+
+// The marker is not a bigger pen: it has a felt marker's flat chisel tip, held at a slant, so its line is broad going one
+// way and fine going the other, and a word written with it has a hand-lettered thick and thin. The pen is a fine round tip,
+// the same width whichever way it goes.
+const NIB_ANGLE = -Math.PI / 4.5;
+const NIB_THICK = 0.16;
+function nibOf(s: Stroke): Point {
+  const half = s.width / 2;
+  return { x: Math.cos(NIB_ANGLE) * half, y: Math.sin(NIB_ANGLE) * half };
+}
+// The tip dragged from a to b: the band it sweeps, filled, and edged with the tip's own thickness.
+function chisel(ctx: CanvasRenderingContext2D, a: Point, b: Point, n: Point) {
+  ctx.beginPath();
+  ctx.moveTo(a.x + n.x, a.y + n.y);
+  ctx.lineTo(b.x + n.x, b.y + n.y);
+  ctx.lineTo(b.x - n.x, b.y - n.y);
+  ctx.lineTo(a.x - n.x, a.y - n.y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 }
 
 // A stroke, smoothed: straight to the middle of its first two points, then a curve through each point to the middle of
@@ -304,6 +325,12 @@ function strokeStyle(ctx: CanvasRenderingContext2D, s: Stroke) {
 function paintStroke(ctx: CanvasRenderingContext2D, s: Stroke) {
   const p = s.points;
   strokeStyle(ctx, s);
+  if (s.tool === "marker") {
+    const n = nibOf(s);
+    if (p.length === 1) chisel(ctx, p[0], p[0], n);
+    for (let i = 1; i < p.length; i++) chisel(ctx, p[i - 1], p[i], n);
+    return;
+  }
   if (p.length === 1) {
     ctx.beginPath();
     ctx.arc(p[0].x, p[0].y, s.width / 2, 0, Math.PI * 2);
@@ -327,6 +354,13 @@ function paintStroke(ctx: CanvasRenderingContext2D, s: Stroke) {
 function paintPiece(ctx: CanvasRenderingContext2D, s: Stroke, k: number, end = false) {
   const p = s.points;
   strokeStyle(ctx, s);
+  if (s.tool === "marker") {
+    // Straight from the last point to this one, as the whole stroke is drawn (paintStroke).
+    const n = nibOf(s);
+    if (k === 0) chisel(ctx, p[0], p[0], n);
+    else if (!end) chisel(ctx, p[k - 1], p[k], n);
+    return;
+  }
   ctx.beginPath();
   if (k === 0) {
     ctx.arc(p[0].x, p[0].y, s.width / 2, 0, Math.PI * 2);
@@ -602,6 +636,8 @@ export function PhotoEditor({
   const [textLook, setTextLook] = useState<{ color: string; style: TextStyle; font: TextFont }>({ color: "#ffffff", style: "plain", font: "sans" });
   // A text being moved, and whether it is over the bin.
   const [dragging, setDragging] = useState<{ id: string; over: boolean } | null>(null);
+  // A text let go over the bin, for the moment it takes to drop into it (drawn over the stage as it goes).
+  const [binned, setBinned] = useState<TextMark | null>(null);
   // The font text is set in (the page's), once it has loaded, and a tick to draw again when more of it loads.
   const [family, setFamily] = useState("");
   const [fontTick, setFontTick] = useState(0);
@@ -810,8 +846,10 @@ export function PhotoEditor({
   const scale = box.width ? box.width / (region.w * rw) : 1;
 
   // Repaint whenever the picture, the turn, the region, the space, the drawings or the text change.
-  const hidden = typing?.id ?? null;
-  const faded = dragging?.over ? dragging.id : null;
+  // A text being written is left off the picture (the writer shows it), and so is one being moved: it is drawn over the stage
+  // while it moves (below), so it stays in sight when it is taken past the picture's edge.
+  const hidden = typing?.id ?? dragging?.id ?? null;
+  const faded = null;
   // Drawn before the screen is painted, so a new shape (a turn, cropping starting or ending) never shows the last picture
   // stretched to it for a frame.
   useLayoutEffect(() => {
@@ -1443,6 +1481,8 @@ export function PhotoEditor({
     remember(g.before);
     if (g.over) {
       haptic("light");
+      setBinned(g.now);
+      window.setTimeout(() => setBinned((b) => (b?.id === g.id ? null : b)), 260);
       removeText(g.id);
     }
   };
@@ -1686,9 +1726,9 @@ export function PhotoEditor({
   // brightening on its own as it becomes usable and sliding over as the bars narrow to the photo.
   const settled = !!bmp && box.width > 0;
   const bars = cn("transition-[opacity,translate] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]", (quiet || !settled) && "pointer-events-none opacity-0");
-  // The bars take the picture's width, so their edges line up with the picture's.
-  // A picture as wide as the screen gives the bars the screen's width, with their own room at the sides.
-  const barWidth = bmp && box.width > 0 && box.width < stage.w - 24 ? { width: box.width, maxWidth: "100%" } : undefined;
+  // The bars keep the screen's width whatever the picture does: taking the picture's width, they narrowed and widened as it
+  // was turned or cropped, and the caption, the buttons and who it goes to shook and changed size with it.
+  const barWidth: { width: number; maxWidth: string } | undefined = undefined;
   const showHandles = !cropping && !drawing && !typing;
 
   // The picked strokes' box, on screen (its corners, in the box's own pixels).
@@ -1706,6 +1746,7 @@ export function PhotoEditor({
       aria-modal="true"
       aria-label={t("media.editor.label")}
       tabIndex={-1}
+      data-no-scroll-into
       className="focus-light fixed inset-0 z-[70] flex flex-col bg-[#0d0d0c] text-white outline-none"
       initial={instant ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -1729,9 +1770,6 @@ export function PhotoEditor({
                 </motion.button>
               )}
             </AnimatePresence>
-            <button type="button" aria-label={t("media.editor.rotate")} title={t("media.editor.rotate")} onClick={rotate} disabled={!bmp} className={tool}>
-              <RotateCw size={20} strokeWidth={1.8} />
-            </button>
           </motion.div>
         ) : drawing ? (
           <motion.div key="draw" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
@@ -1915,6 +1953,45 @@ export function PhotoEditor({
             {drawing && pickedRect && (
               <div aria-hidden className="pointer-events-none absolute rounded-[6px] border border-dashed border-white/85" style={{ left: pickedRect.left, top: pickedRect.top, width: pickedRect.width, height: pickedRect.height }} />
             )}
+            {/* The text being moved, drawn over the stage rather than on the picture, so it isn't cut off at the picture's edge;
+                over the bin it dims and shrinks a little, as it will go if let go there. */}
+            {(dragging || binned) &&
+              (() => {
+                const m = binned ?? marks.texts.find((x) => x.id === dragging?.id);
+                if (!m) return null;
+                const over = !!binned || !!dragging?.over;
+                const L = layoutText(m, family);
+                const c = inBox(m);
+                const pad = m.style === "box" ? BOX_PAD : PLAIN_PAD;
+                return (
+                  <div
+                    aria-hidden
+                    key={binned ? `bin-${m.id}` : m.id}
+                    data-text-moving
+                    className={cn("pointer-events-none absolute z-[3] transition-opacity duration-150", binned && "text-binned")}
+                    style={{ left: c.x, top: c.y, opacity: over ? 0.45 : 1, transform: `translate(-50%, -50%) rotate(${m.angle + (rotation * Math.PI) / 180}rad) scale(${over ? 0.86 : 1})` }}
+                  >
+                    <div
+                      style={{
+                        fontSize: m.size * scale,
+                        lineHeight: LINE_EM,
+                        fontFamily: fontFamilyOf(m.font, family),
+                        fontWeight: TEXT_WEIGHT,
+                        color: inkOf(m),
+                        background: m.style === "box" ? m.color : undefined,
+                        padding: `${pad.y}em ${pad.x}em`,
+                        borderRadius: `${BOX_PAD.radius}em`,
+                        whiteSpace: "pre",
+                        textAlign: "center",
+                        textShadow: m.style === "plain" && m.color !== INK ? "0 0.03em 0.18em rgb(0 0 0 / 0.35)" : undefined,
+                        ...(m.style === "outline" ? { WebkitTextStroke: `${m.size * scale * OUTLINE_EM}px ${contrastOf(m.color)}`, paintOrder: "stroke fill" } : {}),
+                      }}
+                    >
+                      {L.lines.join("\n")}
+                    </div>
+                  </div>
+                );
+              })()}
             {/* Each text has a handle over where it's drawn: drag it, pinch it, tap it to write in it again, or use the keys. */}
             {showHandles && handles.length > 0 && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[4px]">
@@ -1983,7 +2060,7 @@ export function PhotoEditor({
                   and the one in hand lifts straight up. The wheel opens the colour popover above the capsule. */}
               <div className="relative w-full">
                 <div className="flex h-[104px] w-full items-start gap-2 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-3 pt-5 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[124px]">
-                  <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-full min-w-0 flex-1 items-start justify-evenly">
+                  <div role="radiogroup" aria-label={t("media.editor.tools")} className="tools-rise flex h-full min-w-0 flex-1 items-start justify-evenly">
                     {DRAW_TOOLS.map((id) => {
                       const on = brush === id;
                       return (
@@ -1997,7 +2074,7 @@ export function PhotoEditor({
                           onClick={() => chooseBrush(id)}
                           className="focus-light grid h-full w-[46px] shrink-0 items-start justify-items-center rounded-[16px] transition-colors hover:bg-black/[0.04] md:w-[58px]"
                         >
-                          <span className={cn("block transition-transform duration-200 ease-out motion-reduce:transition-none", on ? "-translate-y-3" : "translate-y-0")}>
+                          <span className={cn("block transition-transform duration-[380ms] ease-[cubic-bezier(0.34,1.4,0.5,1)] motion-reduce:transition-none", on ? "-translate-y-3" : "translate-y-0")}>
                             <DrawToolArt kind={id} ink={pen.color} on={on} />
                           </span>
                         </button>

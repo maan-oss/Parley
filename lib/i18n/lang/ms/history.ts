@@ -9,4 +9,9 @@ export const ms: Translation<typeof en> = {
   "share": "Kongsi",
   "notNow": "Bukan sekarang",
   "sharing": "Sedang berkongsi mesej terdahulu…",
+  "waitFrom": "Buka Parley pada {device} dan ketik Kongsi untuk membawa mesej terdahulu anda ke sini.",
+  "waitAny": "Buka Parley pada peranti anda yang lain dan ketik Kongsi untuk membawa mesej terdahulu anda ke sini.",
+  "arriving": "Membawa mesej terdahulu anda…",
+  "arrived": "Mesej terdahulu anda sudah ada di sini",
+  "missed": "Peranti anda yang lain tidak menjawab.",
 };

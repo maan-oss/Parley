@@ -12,4 +12,11 @@ export const en = {
   share: "Share",
   notNow: "Not now",
   sharing: "Sharing earlier messages…",
+  // On the new device, while it waits for the earlier messages (history-share.tsx, EarlierNotice). {device} is the other
+  // device's name ("Chrome on Windows"); "Share" is the button the other device shows (share, above).
+  waitFrom: "Open Parley on {device} and tap Share to bring your earlier messages here.",
+  waitAny: "Open Parley on your other device and tap Share to bring your earlier messages here.",
+  arriving: "Bringing over your earlier messages…",
+  arrived: "Your earlier messages are here",
+  missed: "Your other device didn’t answer.",
 } satisfies Messages;

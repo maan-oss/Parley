@@ -9,4 +9,9 @@ export const lt: Translation<typeof en> = {
   "share": "Bendrinti",
   "notNow": "Ne dabar",
   "sharing": "Bendrinamos ankstesnės žinutės…",
+  "waitFrom": "Atidarykite Parley įrenginyje {device} ir palieskite „Bendrinti“, kad ankstesnės žinutės atsirastų čia.",
+  "waitAny": "Atidarykite Parley kitame savo įrenginyje ir palieskite „Bendrinti“, kad ankstesnės žinutės atsirastų čia.",
+  "arriving": "Perkeliamos ankstesnės žinutės…",
+  "arrived": "Ankstesnės žinutės jau čia",
+  "missed": "Kitas jūsų įrenginys neatsakė.",
 };

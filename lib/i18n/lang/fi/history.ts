@@ -9,4 +9,9 @@ export const fi: Translation<typeof en> = {
   "share": "Jaa",
   "notNow": "Ei nyt",
   "sharing": "Jaetaan aiempia viestejä…",
+  "waitFrom": "Avaa Parley laitteella {device} ja napauta Jaa, niin aiemmat viestisi siirtyvät tänne.",
+  "waitAny": "Avaa Parley toisella laitteellasi ja napauta Jaa, niin aiemmat viestisi siirtyvät tänne.",
+  "arriving": "Aiempia viestejäsi siirretään…",
+  "arrived": "Aiemmat viestisi ovat täällä",
+  "missed": "Toinen laitteesi ei vastannut.",
 };

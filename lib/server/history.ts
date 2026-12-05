@@ -5,6 +5,9 @@ import { checkEnvelope } from "./e2e";
 import { MAX_HISTORY_CHARS } from "../e2e/envelope";
 import type { HistoryEvent } from "../protocol";
 import { failure, type Failure } from "../i18n/errors";
+import { t } from "../i18n";
+import { accountLanguage } from "./language";
+import { pushToUser } from "./push";
 
 // Earlier messages for a new device (the browser side is lib/e2e/history.ts). A browser that has just registered its
 // keys asks the account's other devices for the messages from before it, and nothing is shared until one of them
@@ -55,18 +58,25 @@ async function expireDue(now: number): Promise<void> {
 // With `again` (the person on the new device tapped Ask again), a request still open is put away and a new one made, so a
 // device where it was turned down, or closed without a look, asks once more. One made in the last moments is left as it is.
 const AGAIN_AFTER_MS = 5_000;
-export async function requestEarlier(userId: string, sessionId: string, again = false): Promise<{ ok: true; requested: boolean } | Failure> {
+// What the new device is told: whether the other devices were asked, the request's id, and the name of the other device
+// used most recently ("Parley on Android"), which the new device names in its note (history-share.tsx, EarlierNotice).
+export type EarlierAsked = { ok: true; requested: boolean; id?: string; from?: string };
+export async function requestEarlier(userId: string, sessionId: string, again = false): Promise<EarlierAsked | Failure> {
   const device = await deviceOf(userId, sessionId);
   if (!device) return failure("e2e.notRegistered");
   // The checks and the new request are one transaction, so two tabs of one device can't both open a request.
-  return tx<{ ok: true; requested: boolean } | Failure>(async () => {
+  return tx<EarlierAsked | Failure>(async () => {
     const now = Date.now();
     await expireDue(now);
-    const others = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM e2e_devices WHERE user_id = ? AND id <> ?", [userId, device]))?.n ?? 0;
-    if (others === 0) return { ok: true, requested: false };
+    const other = await one<{ device: string }>(
+      "SELECT s.device FROM e2e_devices d JOIN sessions s ON s.id = d.session_id WHERE d.user_id = ? AND d.id <> ? ORDER BY s.last_seen DESC LIMIT 1",
+      [userId, device],
+    );
+    if (!other) return { ok: true, requested: false };
+    const from = other.device.startsWith("Browser on") ? "" : other.device;
     const open = await one<{ id: string; created_at: number }>("SELECT id, created_at FROM history_requests WHERE device_id = ? AND state = 'open'", [device]);
     if (open) {
-      if (!again || now - open.created_at < AGAIN_AFTER_MS) return { ok: true, requested: true };
+      if (!again || now - open.created_at < AGAIN_AFTER_MS) return { ok: true, requested: true, id: open.id, from };
       await run("UPDATE history_requests SET state = 'closed' WHERE id = ? AND state = 'open'", [open.id]);
       const gone = open.id;
       afterCommit(() => tell(userId, { kind: "closed", id: gone, reason: "expired" }));
@@ -80,7 +90,15 @@ export async function requestEarlier(userId: string, sessionId: string, again = 
     // The request ends at its time even if no device is listening; the checks above catch anything this misses.
     setTimeout(() => void expireDue(Date.now()), HISTORY_MS + 1000).unref();
     tell(userId, { kind: "request", id, device: label, at: now, requester: device });
-    return { ok: true, requested: true };
+    // The person's other devices are alerted too: a phone with Parley put away hears nothing on the stream, and the new device
+    // waited for an answer that only came once the phone happened to be opened. Opening the alert opens Parley, where the
+    // request is waiting (openRequestsFor).
+    afterCommit(() => {
+      void accountLanguage(userId).then((lang) =>
+        pushToUser(userId, { title: t(lang, "history.title"), body: label || t(lang, "history.newDevice"), tag: `history-${id}`, url: "/chats" }),
+      ).catch(() => {});
+    });
+    return { ok: true, requested: true, id, from };
   });
 }
 

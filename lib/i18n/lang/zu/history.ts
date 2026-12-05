@@ -9,4 +9,9 @@ export const zu: Translation<typeof en> = {
   "share": "Yabelana",
   "notNow": "Hhayi manje",
   "sharing": "Iyabelana ngemilayezo yangaphambilini…",
+  "waitFrom": "Vula i-Parley ku-{device} bese uthepha okuthi Yabelana ukuze ulethe imilayezo yakho yangaphambilini lapha.",
+  "waitAny": "Vula i-Parley kwenye idivayisi yakho bese uthepha okuthi Yabelana ukuze ulethe imilayezo yakho yangaphambilini lapha.",
+  "arriving": "Kulethwa imilayezo yakho yangaphambilini…",
+  "arrived": "Imilayezo yakho yangaphambilini ilapha",
+  "missed": "Enye idivayisi yakho ayiphendulanga.",
 };

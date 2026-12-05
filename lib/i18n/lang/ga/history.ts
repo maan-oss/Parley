@@ -9,4 +9,9 @@ export const ga: Translation<typeof en> = {
   "share": "Roinn",
   "notNow": "Ní anois",
   "sharing": "Teachtaireachtaí níos luaithe á roinnt…",
+  "waitFrom": "Oscail Parley ar {device} agus tapáil Roinn chun do theachtaireachtaí roimhe seo a thabhairt anseo.",
+  "waitAny": "Oscail Parley ar do ghléas eile agus tapáil Roinn chun do theachtaireachtaí roimhe seo a thabhairt anseo.",
+  "arriving": "Do theachtaireachtaí roimhe seo á dtabhairt anall…",
+  "arrived": "Tá do theachtaireachtaí roimhe seo anseo",
+  "missed": "Níor fhreagair do ghléas eile.",
 };

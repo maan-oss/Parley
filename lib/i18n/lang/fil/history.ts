@@ -9,4 +9,9 @@ export const fil: Translation<typeof en> = {
   "share": "Ibahagi",
   "notNow": "Hindi muna",
   "sharing": "Ibinabahagi ang mga naunang mensahe…",
+  "waitFrom": "Buksan ang Parley sa {device} at i-tap ang Ibahagi para mailipat dito ang mga nauna mong mensahe.",
+  "waitAny": "Buksan ang Parley sa iba mong device at i-tap ang Ibahagi para mailipat dito ang mga nauna mong mensahe.",
+  "arriving": "Inililipat ang mga nauna mong mensahe…",
+  "arrived": "Nandito na ang mga nauna mong mensahe",
+  "missed": "Hindi sumagot ang iba mong device.",
 };

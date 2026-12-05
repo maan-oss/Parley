@@ -58,6 +58,8 @@ dependencies {
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     // Links open in a sheet of the phone's own browser (ParleyBrowserPlugin.java).
     implementation "androidx.browser:browser:1.8.0"
+    // Passkeys in the app's web view (MainActivity.passkeysInApp).
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
     // Messages translated on the phone (ParleyTranslatePlugin.java): ML Kit's translator, whose language models are
     // downloaded when first needed rather than shipped in the app, and its language identifier, which ships its small
     // model inside the app.

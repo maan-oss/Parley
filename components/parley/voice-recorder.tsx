@@ -327,8 +327,9 @@ function clockOf(sec: number, number: (n: number) => string) {
 // The last few seconds of sound as bars that scroll in from the end, newest last.
 function LiveWave({ levels, className }: { levels: number[]; className?: string }) {
   const { t } = useI18n();
-  const shown = levels.slice(-36);
-  const pad = Array.from({ length: Math.max(0, 36 - shown.length) }, () => 0);
+  // Enough bars to fill the longest track (what doesn't fit is cut at the start, the oldest).
+  const shown = levels.slice(-60);
+  const pad = Array.from({ length: Math.max(0, 60 - shown.length) }, () => 0);
   return (
     <div aria-hidden title={t("thread.voice.level")} className={cn("flex h-7 min-w-0 flex-1 items-center justify-end gap-[2px] overflow-hidden", className)} data-live-wave>
       {[...pad, ...shown].map((v, i) => (
@@ -394,19 +395,23 @@ export function LockPill({ dragY }: { dragY: MotionValue<number> }) {
 export function LockedBar({ elapsed, levels, onDelete, onStop }: { elapsed: number; levels: number[]; onDelete: () => void; onStop: () => void }) {
   const { t, format } = useI18n();
   return (
-    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-1 pe-1">
-      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
+    // Delete close beside the recording, and the recording itself one long track (the time, then its sound filling the rest),
+    // so the room goes to what is being recorded rather than to space between the buttons.
+    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1">
+      <button type="button" aria-label={t("thread.voice.cancel")} title={t("thread.voice.cancel")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <RedDot />
-      <span className="w-11 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
-      <LiveWave levels={levels} className="text-foreground/70" />
-      <span className="sr-only" role="status">{t("thread.voice.locked")}</span>
-      <button type="button" aria-label={t("thread.voice.stop")} title={t("thread.voice.stop")} onClick={onStop} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-(--call-end) transition-[background-color,transform] hover:bg-(--call-end)/10 active:scale-[0.92]">
-        <span className="grid size-[22px] place-items-center rounded-full ring-2 ring-current">
-          <Square size={9} fill="currentColor" strokeWidth={0} />
-        </span>
-      </button>
+      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full bg-foreground/[0.055] ps-3 pe-1">
+        <RedDot />
+        <span className="w-10 shrink-0 text-[15px] font-medium tabular-nums" dir="ltr" role="timer" aria-label={t("thread.voice.recording")}>{clockOf(elapsed, format.number)}</span>
+        <LiveWave levels={levels} className="h-8 text-foreground/70" />
+        <span className="sr-only" role="status">{t("thread.voice.locked")}</span>
+        <button type="button" aria-label={t("thread.voice.stop")} title={t("thread.voice.stop")} onClick={onStop} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full text-(--call-end) transition-[background-color,transform] hover:bg-(--call-end)/10 active:scale-[0.92]">
+          <span className="grid size-[22px] place-items-center rounded-full ring-2 ring-current">
+            <Square size={9} fill="currentColor" strokeWidth={0} />
+          </span>
+        </button>
+      </div>
     </div>
   );
 }
@@ -457,23 +462,26 @@ export function ReviewBar({ url, duration, wave, onDelete }: { url: string; dura
   };
   const shown = playing || progress > 0 ? Math.round(progress * duration) : duration;
   return (
-    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-2 ps-1 pe-1" data-voice-review>
-      <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
+    // As while recording: Delete close beside it, and the recording one long track to play it back from, its sound filling it.
+    <div className="flex min-h-11 min-w-0 flex-1 items-center gap-1 ps-0.5 pe-1" data-voice-review>
+      <button type="button" aria-label={t("thread.voice.delete")} title={t("thread.voice.delete")} onClick={onDelete} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color,transform] hover:bg-foreground/[0.07] hover:text-(--danger) active:scale-[0.92]">
         <Trash2 size={19} strokeWidth={1.8} />
       </button>
-      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.08] transition-[background-color,transform] hover:bg-foreground/[0.12] active:scale-[0.92]">
+      <div className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full bg-foreground/[0.055] ps-1 pe-3">
+      <button type="button" aria-label={playing ? t("thread.voice.pauseRecording") : t("thread.voice.playRecording")} onClick={toggle} className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full bg-foreground/[0.09] transition-[background-color,transform] hover:bg-foreground/[0.13] active:scale-[0.92]">
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={playing ? "pause" : "play"} initial={{ transform: "scale(0.5)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0.5)", opacity: 0 }} transition={spring} className="grid place-items-center">
             {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ms-0.5" />}
           </motion.span>
         </AnimatePresence>
       </button>
-      <div aria-hidden className="flex h-7 min-w-0 flex-1 items-center justify-between gap-[2px]">
+      <div aria-hidden className="flex h-8 min-w-0 flex-1 items-center justify-between gap-[2px]">
         {wave.map((v, i) => (
           <span key={i} className={cn("w-[3px] shrink-0 rounded-full transition-colors duration-150", (i + 0.5) / wave.length <= progress ? "bg-foreground" : "bg-foreground/30")} style={{ height: `${Math.max(14, v * 100)}%` }} />
         ))}
       </div>
-      <span className="w-10 shrink-0 text-end text-[13px] tabular-nums text-muted-foreground" dir="ltr">{clockOf(shown, format.number)}</span>
+      <span className="w-9 shrink-0 text-end text-[13px] tabular-nums text-muted-foreground" dir="ltr">{clockOf(shown, format.number)}</span>
+      </div>
     </div>
   );
 }

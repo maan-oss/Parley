@@ -3768,7 +3768,59 @@ label.glass:has(> input, > textarea) {
   position: relative;
 }
 
-/* A kept screen covered by hand while the router catches up with a tab just tapped (components/parley/tab-reveal.ts). */
+/* A kept screen covered by hand while the router catches up with a tab just tapped (components/parley/tab-reveal.ts). It stays
+   laid out where it was, out of sight and out of the way, rather than taken out of the page: React still has it running
+   until the router has drawn the change, and what in it measures itself (a chosen chip's highlight, a header's height) read
+   nothing while it was gone, and then grew back from nothing when it was shown again. */
 main[data-screens] > [data-screen-covered] {
-  display: none !important;
+  position: absolute !important;
+  inset: 0;
+  z-index: -1;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Connect's pickers (meet-setup.tsx, meet-editors.tsx): while their search is being typed in on a phone, the button at the
+   foot (Next, Done) stays down under the keys rather than riding up over the list on top of them; it is back as the keys go. */
+@media (pointer: coarse) {
+  .foot-off-searching:has([data-search-field] input:focus) [data-sheet-pinned] {
+    display: none;
+  }
+}
+
+/* The drawing tools (photo-editor.tsx) rise out of their capsule one after another as it opens, as Markup's do. */
+@keyframes tool-rise {
+  from { transform: translateY(46px); }
+}
+.tools-rise > * { animation: tool-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.tools-rise > :nth-child(2) { animation-delay: 30ms; }
+.tools-rise > :nth-child(3) { animation-delay: 60ms; }
+.tools-rise > :nth-child(4) { animation-delay: 90ms; }
+.tools-rise > :nth-child(5) { animation-delay: 120ms; }
+.tools-rise > :nth-child(6) { animation-delay: 150ms; }
+@media (prefers-reduced-motion: reduce) { .tools-rise > * { animation: none; } }
+html[data-reduce-motion="true"] .tools-rise > * { animation: none; }
+
+/* The video crop tool's frame (status-video-editor.tsx): the dim round the frame and the frame come up as the picture opens
+   out to its whole, and the corners grow into place from their own point, rather than all being there at once. */
+@keyframes crop-in {
+  from { opacity: 0; }
+}
+@keyframes crop-corner-in {
+  from { opacity: 0; transform: scale(0.4); }
+}
+.crop-in { animation: crop-in 280ms cubic-bezier(0.22, 1, 0.36, 1) 120ms backwards; }
+.crop-in .crop-corner { animation: crop-corner-in 380ms cubic-bezier(0.34, 1.4, 0.5, 1) 200ms backwards; }
+
+/* A text let go over the editor's bin drops into it (photo-editor.tsx). */
+@keyframes text-bin {
+  to { opacity: 0; scale: 0.25; }
+}
+.text-binned { animation: text-bin 240ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+@media (prefers-reduced-motion: reduce) { .text-binned { animation: none; opacity: 0; } }
+
+/* The new device's note about its earlier messages (history-share.tsx, EarlierNotice): each new line fades in where the last
+   one stood. */
+@keyframes earlier-text-in {
+  from { opacity: 0; }
 }

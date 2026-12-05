@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, LayoutGroup, PresenceContext, useDragControls, useMotionValue, usePresence, useReducedMotionConfig, type Variants } from "motion/react";
+import { AnimatePresence, LayoutGroup, PresenceContext, useDragControls, useIsPresent, useMotionValue, usePresence, useReducedMotionConfig, type Variants } from "motion/react";
 import { glideTo, springTo } from "./motion-lazy";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { useContext, Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
+import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { setPageVar } from "@/lib/page-vars";
@@ -78,7 +78,12 @@ export function useFirstDrop(key: string): boolean {
     if (key) droppedLists.add(key);
     if (!first) return;
     const id = window.setTimeout(() => setFirst(false), 1600);
-    return () => window.clearTimeout(id);
+    return () => {
+      window.clearTimeout(id);
+      // Its screen put away before the drop was over (a tab tapped straight after): it is over all the same, so the drop
+      // doesn't play again when the screen is shown again (a CSS animation starts over each time its element is shown).
+      setFirst(false);
+    };
   }, [key, first]);
   return first;
 }
@@ -1706,13 +1711,17 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   let lead: Animation;
   const all: Animation[] = [];
   if (plain && face) {
-    const kept = { clip: box.style.overflowY, hit: box.style.pointerEvents, faceHit: face.style.pointerEvents };
+    const kept = { clip: box.style.overflowY, margin: box.style.overflowClipMargin, hit: box.style.pointerEvents, faceHit: face.style.pointerEvents };
     box.style.overflowY = "clip";
+    // Cut right at its foot while it moves, whatever room it leaves its shadows at rest: what is under it comes up to that
+    // edge, never over what is still showing of it.
+    box.style.overflowClipMargin = "0px";
     // (Moved up, the empty block lies over what is above it: it takes no touches itself, what is in it still does.)
     box.style.pointerEvents = "none";
     face.style.pointerEvents = "auto";
     unset = () => {
       box.style.overflowY = kept.clip;
+      box.style.overflowClipMargin = kept.margin;
       box.style.pointerEvents = kept.hit;
       face.style.pointerEvents = kept.faceHit;
     };
@@ -1938,6 +1947,9 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
   useLayoutEffect(() => {
     const el = box.current;
     if (el && !skip.current && !motionReduced()) run.current = flipFold(el, face.current, true, 1);
+    // Only as it first comes: React runs this again each time a kept screen is shown again, and a block that had come in
+    // earlier then opened again from nothing, the screen under it sliding down after it (Chats' shortcuts, on every return).
+    skip.current = true;
     // Taken out: what was moved for it is let go in the same frame the page closes up.
     return () => {
       run.current?.stop();
@@ -2237,6 +2249,10 @@ export function useOnFresh(open: boolean, close: () => void) {
     return () => window.removeEventListener(FRESH_EVENT, onFresh);
   }, [open]);
 }
+
+// Whether the sheet something sits in is staying (false from the moment it starts to go): a picker's card opened from it,
+// which floats over everything (date-picker.tsx, Popover), closes with it rather than standing on after it.
+export const SheetLive = createContext(true);
 
 function SheetView({
   open,
@@ -2818,15 +2834,17 @@ function SheetPanel({
       speed = ((cy - lastY) / Math.max(1, now - lastT)) * 1000;
       lastY = cy;
       lastT = now;
+      // It takes the finger after a few pixels down (fewer than the browser needs before it starts a scroll of its own, so the
+      // pull is never lost to one), from where the finger is then, so the sheet doesn't jump to catch up.
       if (!start.on) {
-        if (dy > 10 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
-        else if (Math.abs(dy) > 10) {
+        if (dy > 6 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
+        else if (Math.abs(dy) > 6) {
           start = null;
           return;
         } else return;
       }
       e.preventDefault();
-      const pull = dy - 10;
+      const pull = dy - 6;
       // Up past where it sits, it gives a little and no more.
       y.set(pull >= 0 ? pull : pull * 0.2);
     };
@@ -3089,7 +3107,9 @@ function SheetPanel({
     };
   }, [desktop, over]);
 
+  const live = useIsPresent();
   return (
+    <SheetLive.Provider value={live}>
     <div data-sheet-layer className={cn("fixed inset-0 flex items-end justify-center md:px-6", desktop && placed ? "md:items-start" : "md:items-center md:py-6", layer)}>
       <div
         ref={shade}
@@ -3180,6 +3200,7 @@ function SheetPanel({
         </LayoutGroup>
       </motion.div>
     </div>
+    </SheetLive.Provider>
   );
 }
 

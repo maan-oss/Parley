@@ -9,4 +9,9 @@ export const et: Translation<typeof en> = {
   "share": "Jaga",
   "notNow": "Mitte praegu",
   "sharing": "Varasemaid sõnumeid jagatakse…",
+  "waitFrom": "Ava Parley seadmes {device} ja puuduta „Jaga“, et varasemad sõnumid siia tuua.",
+  "waitAny": "Ava Parley oma teises seadmes ja puuduta „Jaga“, et varasemad sõnumid siia tuua.",
+  "arriving": "Varasemaid sõnumeid tuuakse üle…",
+  "arrived": "Varasemad sõnumid on siin",
+  "missed": "Sinu teine seade ei vastanud.",
 };

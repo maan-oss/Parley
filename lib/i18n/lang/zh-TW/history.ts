@@ -9,4 +9,9 @@ export const zhTW: Translation<typeof en> = {
   "share": "分享",
   "notNow": "暫時不要",
   "sharing": "正在分享較早的訊息…",
+  "waitFrom": "在 {device} 上開啟 Parley 並點選「分享」，即可將先前的訊息傳到這裡。",
+  "waitAny": "在你的另一台裝置上開啟 Parley 並點選「分享」，即可將先前的訊息傳到這裡。",
+  "arriving": "正在傳送先前的訊息…",
+  "arrived": "先前的訊息已傳到這裡",
+  "missed": "你的另一台裝置沒有回應。",
 };

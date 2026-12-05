@@ -1,5 +1,6 @@
 package app.parley.messenger;
 
+import android.annotation.SuppressLint;
 import android.app.PendingIntent;
 import android.app.PictureInPictureParams;
 import android.app.RemoteAction;
@@ -20,6 +21,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.webkit.WebSettingsCompat;
+import androidx.webkit.WebViewFeature;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.WebViewListener;
@@ -53,6 +56,20 @@ public class MainActivity extends BridgeActivity {
         open = this;
         updatePip();
         keyboardOverPage();
+        passkeysInApp();
+    }
+
+    // ----- Passkeys -----
+    // Parley's passkeys work in the app as they do in Chrome: the web view hands a passkey request to Android's own
+    // credential manager, as the app, and Android lets the app use Parley's passkeys because the site names the app
+    // (/.well-known/assetlinks.json, delegate_permission/common.get_login_creds). A web view too old for it leaves passkeys
+    // out, and Settings says this device can't use them.
+    @SuppressLint({"UnsafeOptInUsageError", "RequiresFeature"})
+    private void passkeysInApp() {
+        if (getBridge() == null) return;
+        final WebView web = getBridge().getWebView();
+        if (web == null || !WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) return;
+        WebSettingsCompat.setWebAuthenticationSupport(web.getSettings(), WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_APP);
     }
 
     // ----- The keyboard -----

@@ -9,4 +9,9 @@ export const sl: Translation<typeof en> = {
   "share": "Deli",
   "notNow": "Ne zdaj",
   "sharing": "Deljenje starejših sporočil…",
+  "waitFrom": "Odprite Parley v napravi {device} in tapnite Deli, da sem prenesete prejšnja sporočila.",
+  "waitAny": "Odprite Parley v svoji drugi napravi in tapnite Deli, da sem prenesete prejšnja sporočila.",
+  "arriving": "Prenašanje prejšnjih sporočil …",
+  "arrived": "Prejšnja sporočila so tukaj",
+  "missed": "Druga naprava se ni odzvala.",
 };

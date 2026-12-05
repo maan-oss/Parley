@@ -1844,11 +1844,11 @@ export async function envelopesOpened(ids: string[]): Promise<Result<{ cleared: 
 
 // On a new device, once its keys are registered: asks the account's other devices for the messages from before it.
 // `again`: asked for by the person (Ask again in a chat), so the other devices are asked afresh.
-export async function requestHistory(again = false): Promise<Result<{ requested: boolean }>> {
+export async function requestHistory(again = false): Promise<Result<{ requested: boolean; id: string | null; from: string }>> {
   const session = await currentSession();
   if (!session) return failure("session.signInAgain");
   const out = await requestEarlier(session.userId, session.sessionId, again === true);
-  return out.ok ? { ok: true, requested: out.requested } : out;
+  return out.ok ? { ok: true, requested: out.requested, id: out.id ?? null, from: out.from ?? "" } : out;
 }
 
 // On a device that approved a request: one sealed batch of earlier messages, for the device that asked.

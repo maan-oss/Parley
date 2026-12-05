@@ -9,4 +9,9 @@ export const sv: Translation<typeof en> = {
   "share": "Dela",
   "notNow": "Inte nu",
   "sharing": "Delar tidigare meddelanden…",
+  "waitFrom": "Öppna Parley på {device} och tryck på Dela för att hämta hit dina tidigare meddelanden.",
+  "waitAny": "Öppna Parley på din andra enhet och tryck på Dela för att hämta hit dina tidigare meddelanden.",
+  "arriving": "Hämtar dina tidigare meddelanden…",
+  "arrived": "Dina tidigare meddelanden är här",
+  "missed": "Din andra enhet svarade inte.",
 };

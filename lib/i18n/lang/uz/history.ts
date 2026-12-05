@@ -9,4 +9,9 @@ export const uz: Translation<typeof en> = {
   "share": "Ulashish",
   "notNow": "Hozir emas",
   "sharing": "Oldingi xabarlar ulashilmoqda…",
+  "waitFrom": "Oldingi xabarlaringizni bu yerga olib kelish uchun {device} qurilmasida Parley’ni oching va Ulashish tugmasini bosing.",
+  "waitAny": "Oldingi xabarlaringizni bu yerga olib kelish uchun boshqa qurilmangizda Parley’ni oching va Ulashish tugmasini bosing.",
+  "arriving": "Oldingi xabarlaringiz olib kelinmoqda…",
+  "arrived": "Oldingi xabarlaringiz shu yerda",
+  "missed": "Boshqa qurilmangiz javob bermadi.",
 };

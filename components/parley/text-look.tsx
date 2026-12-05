@@ -4,12 +4,14 @@
 // (plain, on a box of colour, or outlined; six faces; any colour), and the screen they are written on: the picture dims, the
 // words are written large in the middle, and their size, look, face and colour sit above the keyboard.
 
-import { useLayoutEffect, useId, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type Ref, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref, type RefObject } from "react";
+import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
+import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { fade, spring, useReduceMotion } from "./ui";
-import { COLOUR_HEX, ColourPopover, MixSwatch, SWATCHES, Swatches as SwatchRow, colourLightness } from "./colour-popover";
+import { fade, spring, useLayer, useReduceMotion } from "./ui";
+import { COLOUR_HEX, ColourPicker, MixSwatch, SWATCHES, Swatches as SwatchRow, colourLightness } from "./colour-popover";
 
 // Plain letters, letters on a box of colour, or letters outlined in a colour that shows on the photo.
 export type TextStyle = "plain" | "box" | "outline";
@@ -104,6 +106,9 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
   const reduce = useReduceMotion();
   const rtl = dir === "rtl";
   const visible = useVisibleArea();
+  // Where the keys slide over the page (Chrome on Android, the Android app), the part left visible isn't told by the browser:
+  // the screen is held above the keys by the app's own rule for what covers it (globals.css, .fixed.inset-0, --kb).
+  const [overKeys] = useState(() => typeof document !== "undefined" && document.documentElement.hasAttribute("data-kb-overlay"));
   const pad = typing.style === "box" ? BOX_PAD : PLAIN_PAD;
   useLayoutEffect(() => {
     const el = fieldRef.current;
@@ -121,8 +126,9 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
     <motion.div
       key="typing"
       data-editor-typing
-      className="fixed inset-x-0 z-10 flex flex-col bg-black/60"
-      style={visible ? { top: visible.top, height: visible.height } : { top: 0, bottom: 0 }}
+      data-no-scroll-into
+      className={cn("fixed z-10 flex flex-col bg-black/60", overKeys ? "inset-0" : "inset-x-0")}
+      style={overKeys ? undefined : visible ? { top: visible.top, height: visible.height } : { top: 0, bottom: 0 }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={fade}
@@ -193,7 +199,11 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...spring, delay: 0.04 }}
       >
-      <Dock>
+      {/* A press on a button here leaves the words' focus where it is: the keyboard stays as it was (up, or put away), rather
+          than going down at the press and being brought back up after it. The sliders still take their touches. */}
+      <Dock onPointerDown={(e: ReactPointerEvent<HTMLDivElement>) => {
+        if ((e.target as HTMLElement).closest("button")) e.preventDefault();
+      }}>
         <SizeSlider
           label={t("media.editor.textSize")}
           value={typing.px}
@@ -243,16 +253,7 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
           })}
           </div>
         </div>
-        <Swatches
-          label={t("media.editor.colour")}
-          value={typing.color}
-          rtl={rtl}
-          onChange={(color, keep) => {
-            onChange({ color });
-            if (!keep) fieldRef.current?.focus({ preventScroll: true });
-          }}
-          onDone={() => fieldRef.current?.focus({ preventScroll: true })}
-        />
+        <Swatches label={t("media.editor.colour")} value={typing.color} rtl={rtl} onChange={(color) => onChange({ color })} />
       </Dock>
       </motion.div>
     </motion.div>
@@ -266,10 +267,11 @@ export const RANGE = cn(
   "[&::-moz-range-thumb]:size-[22px] [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-[linear-gradient(180deg,#ffffff,#ececec_55%,#bdbdbd)]",
 );
 
-// The panel the drawing and the text tools sit in, at the bottom: the same on a phone and on a wide screen.
-export function Dock({ children }: { children: ReactNode }) {
+// The panel the drawing and the text tools sit in, at the bottom: the same on a phone and on a wide screen. What opens over
+// it (the text's colours) covers it from edge to edge.
+export function Dock({ children, onPointerDown }: { children: ReactNode; onPointerDown?: (e: ReactPointerEvent<HTMLDivElement>) => void }) {
   return (
-    <div className="mx-auto flex w-full max-w-[480px] flex-col items-center gap-3.5 rounded-[26px] bg-[rgb(22_22_20/0.8)] px-4 pt-4 pb-3.5 shadow-[0_20px_44px_-22px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.08)] ring-1 ring-inset ring-white/[0.09] backdrop-blur-xl">
+    <div data-tool-dock onPointerDown={onPointerDown} className="relative mx-auto flex w-full max-w-[480px] flex-col items-center gap-3.5 rounded-[26px] bg-[rgb(22_22_20/0.8)] px-4 pt-4 pb-3.5 shadow-[0_20px_44px_-22px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.08)] ring-1 ring-inset ring-white/[0.09] backdrop-blur-xl">
       {children}
     </div>
   );
@@ -350,29 +352,78 @@ export function StyleGlyph({ style }: { style: TextStyle }) {
 
 // The colours to pick from, one tap each, as every colour choice is made (colour-popover.tsx), and at the end of the row the
 // whole picker, for any colour at all and how see-through it is. Arrow keys move along them, following the reading direction.
-// `onChange(colour, keep)`: keep is set while the picker is open, so the words don't take the focus back from its sliders.
-export function Swatches({ label, value, rtl, onChange, onDone, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string, keep?: boolean) => void; onDone?: () => void; ref?: Ref<HTMLDivElement> }) {
+// The whole picker grows out of its button over the rest of the panel (Dock), as a circle opening from the button, and the
+// button stays on top of it as its way out, an X while it is open; it closes back into the button the same way.
+export function Swatches({ label, value, rtl, onChange, ref }: { label: string; value: string; rtl: boolean; onChange: (color: string) => void; ref?: Ref<HTMLDivElement> }) {
   const { t } = useI18n();
+  const reduce = useReduceMotion();
   const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLSpanElement>(null);
+  const cover = useRef<HTMLDivElement>(null);
+  // Where the button sits in the panel: the circle opens from there.
+  const [from, setFrom] = useState("50% 100%");
   const swatches = SWATCHES.map((s) => ({ key: s.value, label: t(`media.editor.color.${s.key}`), fill: s.value, light: s.key === "white" }));
   const custom = !SWATCHES.some((s) => s.value.toLowerCase() === value.toLowerCase());
+  const show = () => {
+    const b = toggle.current?.getBoundingClientRect();
+    const dock = toggle.current?.closest<HTMLElement>("[data-tool-dock]")?.getBoundingClientRect();
+    if (b && dock) setFrom(`${Math.round(b.left + b.width / 2 - dock.left)}px ${Math.round(b.top + b.height / 2 - dock.top)}px`);
+    setOpen(true);
+  };
+  useLayer(open, () => setOpen(false), cover);
+  // A press outside the panel puts the picker away (the button itself toggles it).
+  useEffect(() => {
+    if (!open) return;
+    const onPress = (e: globalThis.PointerEvent) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (cover.current?.contains(target) || toggle.current?.contains(target)) return;
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPress);
+    return () => document.removeEventListener("pointerdown", onPress);
+  }, [open]);
+  const shut = `circle(0px at ${from})`;
   return (
-    <div ref={ref} className="relative flex items-center justify-center gap-[clamp(0px,0.8vw,6px)]">
+    <div ref={ref} className="flex items-center justify-center gap-[clamp(0px,0.8vw,6px)]">
       <SwatchRow swatches={swatches} value={value} rtl={rtl} label={label} onPick={(c) => onChange(c)} size="sm" className="flex-nowrap gap-[clamp(0px,0.8vw,6px)]" />
-      <MixSwatch value={value} custom={custom} open={open} onClick={() => setOpen((o) => !o)} label={t("thread.wallpaper.customColour")} />
-      {open && (
-        <ColourPopover
-          value={value}
-          labels={{ dialog: label }}
-          rtl={rtl}
-          placement="bottom-full end-0 mb-3"
-          onPick={(c) => onChange(c, true)}
-          onClose={() => {
-            setOpen(false);
-            onDone?.();
-          }}
-        />
-      )}
+      <span ref={toggle} className="relative z-30 grid place-items-center">
+        <MixSwatch value={value} custom={custom} open={open} onClick={() => (open ? setOpen(false) : show())} label={open ? t("common.close") : t("thread.wallpaper.customColour")} />
+        <AnimatePresence initial={false}>
+          {open && (
+            <motion.span
+              key="x"
+              aria-hidden
+              className="pointer-events-none absolute inset-0 m-auto grid size-[28px] place-items-center rounded-full bg-white text-[#1b1a18]"
+              initial={{ opacity: 0, transform: "scale(0.4) rotate(-90deg)" }}
+              animate={{ opacity: 1, transform: "scale(1) rotate(0deg)" }}
+              exit={{ opacity: 0, transform: "scale(0.4) rotate(-90deg)" }}
+              transition={spring}
+            >
+              <X size={16} strokeWidth={2.6} />
+            </motion.span>
+          )}
+        </AnimatePresence>
+      </span>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            ref={cover}
+            key="picker"
+            role="dialog"
+            aria-label={label}
+            data-pen-colours
+            className="absolute inset-0 z-20 flex flex-col justify-start overflow-hidden rounded-[26px] bg-[#1b1a18] px-4 pt-4 pb-16 text-white select-none"
+            initial={reduce ? { opacity: 0 } : { clipPath: shut }}
+            animate={reduce ? { opacity: 1 } : { clipPath: `circle(150% at ${from})` }}
+            exit={reduce ? { opacity: 0 } : { clipPath: shut, transition: { duration: 0.3, ease: [0.4, 0, 0.6, 1] } }}
+            transition={{ duration: 0.42, ease: [0.32, 0.72, 0, 1] }}
+          >
+            <motion.div initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)" }} transition={{ ...spring, delay: 0.08 }}>
+              <ColourPicker hex={value} onMix={onChange} alpha light={false} />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -18,7 +18,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ os:
       .map((p) => p.trim().toUpperCase())
       .filter((p) => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(p));
     if (prints.length === 0) return new Response(null, { status: 404 });
-    return json([{ relation: ["delegate_permission/common.handle_all_urls"], target: { namespace: "android_app", package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: prints } }]);
+    // Opening Parley's links, and using the site's passkeys and saved sign-ins inside the app.
+    return json([{ relation: ["delegate_permission/common.handle_all_urls", "delegate_permission/common.get_login_creds"], target: { namespace: "android_app", package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: prints } }]);
   }
   if (os === "apple") {
     const app = (process.env.PARLEY_IOS_APP_ID ?? "").trim();

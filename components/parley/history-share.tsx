@@ -1,18 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Check, X } from "lucide-react";
 import type { HistoryEvent } from "@/lib/protocol";
 import type { Failure } from "@/lib/i18n/errors";
 import type { State } from "@/lib/types";
-import { shareEarlier } from "@/lib/e2e/history";
+import { EARLIER_STORED, askForEarlier, earlierAsked, forgetEarlierAsk, onEarlierAsked, shareEarlier } from "@/lib/e2e/history";
 import { thisDeviceId } from "@/lib/e2e/client";
 import { spaced } from "@/lib/account-space";
 import { useI18n } from "./i18n";
 import { DeviceIcon, deviceName } from "./device-name";
-import { Button, Loading, Sheet } from "./ui";
+import { Button, IconButton, Loading, Sheet, Spinner } from "./ui";
 
-// The provider passes the stream's history events here (HistoryEvent in lib/protocol.ts): a request, or the end of one.
+// The provider passes the stream's history events here (HistoryEvent in lib/protocol.ts): a request, the end of one, or a
+// batch on its way to a device.
 export const HISTORY_EVENT = "parley:history";
+export { EARLIER_STORED };
 
 // Requests dismissed on this browser, so a request that was turned down doesn't come back when the stream reconnects.
 const DISMISSED = "parley.historyDismissed";
@@ -133,5 +136,123 @@ export function HistoryShare({ state }: { state: State }) {
         </div>
       )}
     </Sheet>
+  );
+}
+
+// On the new device, while its earlier messages are asked for: a note over the foot of the chat list saying what to do on
+// the other device (open Parley there and tap Share), then that they're coming, then that they're here. A request nobody
+// answered in time can be made again from it. It never covers the list: the list stays usable the whole time, and the note
+// can be put away.
+type Wait = "waiting" | "arriving" | "arrived" | "missed";
+
+export function EarlierNotice() {
+  const { t } = useI18n();
+  const ask = useSyncExternalStore(onEarlierAsked, earlierAsked, () => null);
+  // The note for the latest ask: a new ask starts it again, waiting. `id` follows the request when it is made again.
+  type Note = { ask: string; id: string; wait: Wait; hidden: boolean };
+  const [note, setNote] = useState<Note | null>(null);
+  const [asking, setAsking] = useState(false);
+  const askRef = useRef(ask);
+  useEffect(() => {
+    askRef.current = ask;
+  });
+  const update = useCallback((f: (n: Note) => Note) => {
+    setNote((n) => {
+      const a = askRef.current;
+      if (!a) return n;
+      return f(n?.ask === a.id ? n : { ask: a.id, id: a.id, wait: "waiting", hidden: false });
+    });
+  }, []);
+  const cur: Note | null = ask ? (note?.ask === ask.id ? note : { ask: ask.id, id: ask.id, wait: "waiting", hidden: false }) : null;
+  const me = useRef<string | null>(null);
+  useEffect(() => {
+    void thisDeviceId().then((id) => (me.current = id));
+  }, [ask]);
+
+  useEffect(() => {
+    const onEvent = (e: Event) => {
+      const event = (e as CustomEvent<HistoryEvent>).detail;
+      update((n) => {
+        // Asked again on its own after this device was away a moment: the same wait, under the new request.
+        if (event.kind === "request" && event.requester === me.current && n.wait !== "arrived") return { ...n, id: event.id, wait: n.wait === "missed" ? "waiting" : n.wait };
+        if (event.kind === "batch" && event.to === me.current && n.wait !== "arrived") return { ...n, wait: "arriving" };
+        if (event.kind === "closed" && event.id === n.id) {
+          if (event.reason === "answered") return { ...n, wait: "arriving" };
+          if (event.reason === "expired" && n.wait === "waiting") return { ...n, wait: "missed" };
+        }
+        return n;
+      });
+    };
+    const onStored = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== me.current) return;
+      update((n) => ({ ...n, wait: "arrived", hidden: false }));
+    };
+    window.addEventListener(HISTORY_EVENT, onEvent);
+    window.addEventListener(EARLIER_STORED, onStored);
+    return () => {
+      window.removeEventListener(HISTORY_EVENT, onEvent);
+      window.removeEventListener(EARLIER_STORED, onStored);
+    };
+  }, [update]);
+
+  // "Here" stays a few seconds, then goes by itself.
+  const wait = cur?.wait;
+  useEffect(() => {
+    if (wait !== "arrived") return;
+    forgetEarlierAsk();
+    const id = window.setTimeout(() => update((n) => ({ ...n, hidden: true })), 4000);
+    return () => window.clearTimeout(id);
+  }, [wait, update]);
+
+  if (!cur || !ask || cur.hidden) return null;
+  const phase = cur;
+  const device = ask.from ? deviceName(ask.from, t) : "";
+  const text =
+    phase.wait === "waiting"
+      ? device
+        ? t("history.waitFrom", { device })
+        : t("history.waitAny")
+      : phase.wait === "arriving"
+        ? t("history.arriving")
+        : phase.wait === "arrived"
+          ? t("history.arrived")
+          : t("history.missed");
+  const again = () => {
+    setAsking(true);
+    void askForEarlier(true)
+      .catch(() => false)
+      .then(() => setAsking(false));
+  };
+  return (
+    <div
+      role="status"
+      data-earlier-notice={phase.wait}
+      className="pointer-events-auto menu-surface flex w-full max-w-[420px] items-center gap-3 rounded-[22px] py-2 ps-2.5 pe-1.5 text-[13.5px] leading-snug font-medium [animation:enter-rise_320ms_var(--ease-out)_both]"
+    >
+      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]">
+        {phase.wait === "arriving" ? <Spinner size={17} /> : phase.wait === "arrived" ? <Check size={18} strokeWidth={2.2} aria-hidden /> : <DeviceIcon device={ask.from} size={18} />}
+      </span>
+      <span key={phase.wait} dir="auto" className="min-w-0 flex-1 py-0.5 [animation:earlier-text-in_240ms_var(--ease-out)_both]">
+        {text}
+      </span>
+      {phase.wait === "missed" && (
+        <Button size="sm" variant="glass" disabled={asking} onClick={again}>
+          {t("thread.askAgain")}
+        </Button>
+      )}
+      {phase.wait !== "arriving" && (
+        <IconButton
+          label={t("common.close")}
+          icon={X}
+          size="sm"
+          tone="ghost"
+          iconSize={15}
+          onClick={() => {
+            forgetEarlierAsk();
+            update((n) => ({ ...n, hidden: true }));
+          }}
+        />
+      )}
+    </div>
   );
 }

@@ -9,4 +9,9 @@ export const vi: Translation<typeof en> = {
   "share": "Chia sẻ",
   "notNow": "Để sau",
   "sharing": "Đang chia sẻ tin nhắn trước đó…",
+  "waitFrom": "Mở Parley trên {device} rồi nhấn Chia sẻ để chuyển các tin nhắn trước đây của bạn sang đây.",
+  "waitAny": "Mở Parley trên thiết bị khác của bạn rồi nhấn Chia sẻ để chuyển các tin nhắn trước đây của bạn sang đây.",
+  "arriving": "Đang chuyển các tin nhắn trước đây…",
+  "arrived": "Các tin nhắn trước đây của bạn đã có ở đây",
+  "missed": "Thiết bị khác của bạn không phản hồi.",
 };

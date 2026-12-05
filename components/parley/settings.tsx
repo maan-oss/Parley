@@ -276,6 +276,18 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
   const router = useRouter();
   const { dir } = useI18n();
   useEffect(() => whenIdle(preloadSettingsParts), []);
+  // Your own banner fetched while Settings rests, so Account opens with it already there rather than it coming in after the
+  // rest of the card.
+  const myBanner = useApp().state.me.banner;
+  useEffect(() => {
+    if (!myBanner) return;
+    return whenIdle(() => {
+      const img = new Image();
+      img.decoding = "async";
+      img.src = myBanner;
+      return img.decode().catch(() => undefined);
+    }, 600);
+  }, [myBanner]);
   const section = /^\/settings\/([^/?#]+)/.exec(pathname)?.[1];
   const open = !!section;
   // Two panes from `split` (900px) up. Narrower, a section is pushed over the list (screen-push.tsx): the list stays on

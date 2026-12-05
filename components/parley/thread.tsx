@@ -44,7 +44,8 @@ import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./p
 import { motionReduced, springCss } from "./spring-css";
 import { Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Loading, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
 import { ScheduleSheet } from "./schedule";
-import { openDirect, requestHistory } from "@/app/actions";
+import { openDirect } from "@/app/actions";
+import { askForEarlier } from "@/lib/e2e/history";
 import { Composer } from "./composer";
 import { PhoneGlyph as Phone, VideoGlyph } from "./call-glyphs";
 import { DisappearingSheet, ForwardMessagesSheet, WallpaperSheet, disappearingLength } from "./pickers";
@@ -161,8 +162,8 @@ function EarlierSealed() {
             disabled={asked === "asking"}
             onClick={() => {
               setAsked("asking");
-              requestHistory(true).then(
-                (res) => setAsked(res.ok && res.requested ? "yes" : "no"),
+              askForEarlier(true).then(
+                (requested) => setAsked(requested ? "yes" : "no"),
                 () => setAsked("no"),
               );
             }}
@@ -1880,21 +1881,25 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // a change is a soft blend rather than a jump.
 // A picture picked for the first time is drawn from its small copy until the full one is ready, which then fades in over it
 // (wallpaper-ready.ts), so the change shows at once rather than after the download.
+// On a phone the picture is laid out as tall as the whole screen, whatever the keyboard leaves of the chat, and cut to the
+// chat: sized to the chat itself, it was scaled to the smaller box each time the keyboard came up and back as it went, so
+// the picture seemed to zoom.
 function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: boolean }) {
   const shown = useReadyWallpaper(css);
   return (
-    <AnimatePresence initial={false}>
-      <motion.div
-        key={shown.full ? id : `${id}:small`}
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: shown.css }}
-        initial={reduce ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.36, ease: [0.22, 0.7, 0.2, 1] }}
-      />
-    </AnimatePresence>
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={shown.full ? id : `${id}:small`}
+          className="absolute inset-x-0 top-0 h-[max(100%,100lvh)] md:h-full"
+          style={{ background: shown.css }}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.36, ease: [0.22, 0.7, 0.2, 1] }}
+        />
+      </AnimatePresence>
+    </div>
   );
 }
 

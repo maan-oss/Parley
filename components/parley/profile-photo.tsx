@@ -447,7 +447,7 @@ export function EditableBanner({
       >
         {banner && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={banner} alt="" className="size-full object-cover" />
+          <img ref={revealWhenLoaded} src={banner} alt="" decoding="async" className="size-full object-cover" />
         )}
       </button>
       {children}
