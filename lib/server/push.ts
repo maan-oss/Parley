@@ -1,6 +1,6 @@
 import webpush from "web-push";
 import { afterCommit, all, inTx, one, run, tx } from "./pg";
-import { isAttentive } from "./bus";
+import { attentiveSessions, isAttentive } from "./bus";
 import { sendNative } from "./native-push";
 import { quietNow } from "./family-rules";
 import { forAccount, sharesDevice } from "./wallet";
@@ -118,9 +118,16 @@ export async function hasSubscription(userId: string, endpoint: string): Promise
   return !!(await one("SELECT 1 FROM push_subscriptions WHERE endpoint = ? AND user_id = ?", [endpoint, userId]));
 }
 
-// Sends to every saved device of one person. Skips people who have Parley open where it can alert them itself (on screen, or a
-// computer's browser tab in the background), since they see it in the app; a tab that is only connected, the app in the
-// background, doesn't count (lib/server/bus.ts, isAttentive).
+// Sends an alert to one person's devices: each device that can't show it by itself right now.
+// - A browser is skipped while it has Parley open where it can alert by itself (on screen, or a computer's tab in the
+//   background): the person sees it there. A tab that is only connected, the app in the background, doesn't count
+//   (lib/server/bus.ts, attentiveSessions). Their other browsers still get it.
+// - An Android app always gets it, and keeps quiet by itself while it is on screen (CallMessagingService.java). The server
+//   can't know that as surely: an app frozen or cut off without a word still looks open for up to two minutes, and an alert
+//   held back then is never sent again. (Before, any open tab anywhere held back every device: a computer left on with Parley
+//   open meant a silent phone.)
+// - A call's ring keeps the old rule, the whole person at once: it goes only when nothing of theirs can show the call, since
+//   a phone that has begun to ring can't yet be told from afar that the call was answered elsewhere.
 // The same alert goes to the person's Capacitor apps (lib/server/native-push.ts), when they have one.
 // Inside a transaction the alert waits for the commit (a retried transaction must not alert twice), and the online check
 // then is the one that holds at send time.
@@ -133,12 +140,26 @@ export function pushToUser(userId: string, payload: PushPayload): Promise<void> 
 }
 
 async function pushNow(userId: string, payload: PushPayload): Promise<void> {
-  if (await isAttentive(userId)) return;
+  if (payload.ring) {
+    if (await isAttentive(userId)) return;
+    void sendNative(userId, payload);
+    await sendWeb(userId, payload);
+    return;
+  }
   // A supervised teen's quiet hours (lib/family.ts): no alerts on their devices. A call's ring is the exception, since only
   // their parent's calls ring then (lib/server/calls.ts).
-  if (!payload.ring && (await quietNow(userId))) return;
-  void sendNative(userId, payload);
-  await sendWeb(userId, payload);
+  if (await quietNow(userId)) return;
+  const onScreen = await attentiveSessions(userId);
+  void sendNative(userId, payload, onScreen);
+  await sendWeb(userId, payload, onScreen);
+}
+
+// Whether an alert for this person would reach anything now: false only when every device they have set up for alerts is
+// showing Parley itself. Lets a caller skip the work of wording an alert nobody would be sent (lib/server/engine.ts).
+export async function alertHasSomewhere(userId: string, hasApp: boolean, browserSessions: readonly string[]): Promise<boolean> {
+  if (hasApp) return true;
+  const onScreen = await attentiveSessions(userId);
+  return onScreen.size === 0 || browserSessions.some((s) => !onScreen.has(s));
 }
 
 // An alert that matters even with Parley open (a sign-in on a new device): to every device of the person, now.
@@ -159,12 +180,16 @@ export async function sendTestPush(userId: string, payload: PushPayload): Promis
   return devices;
 }
 
-async function sendWeb(userId: string, payload: PushPayload): Promise<void> {
-  const subs = await all<{
-    endpoint: string;
-    p256dh: string;
-    auth: string;
-  }>("SELECT endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ?", [userId]);
+// `onScreen`: sessions whose browser is showing Parley itself, which are left out.
+async function sendWeb(userId: string, payload: PushPayload, onScreen?: ReadonlySet<string>): Promise<void> {
+  const subs = (
+    await all<{
+      endpoint: string;
+      p256dh: string;
+      auth: string;
+      session_id: string;
+    }>("SELECT endpoint, p256dh, auth, session_id FROM push_subscriptions WHERE user_id = ?", [userId])
+  ).filter((s) => !onScreen?.has(s.session_id));
   if (subs.length === 0) return;
   await configure();
   // Every alert names the account it is for, and the service worker knows whose store to open for a sealed one (sw-core.js).

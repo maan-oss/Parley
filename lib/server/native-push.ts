@@ -107,13 +107,19 @@ export function saveNativeToken(userId: string, sessionId: string, platform: str
 }
 
 // Sends to every saved app install of one person. Never throws: a failed or unconfigured provider costs only its own alert.
-export async function sendNative(userId: string, payload: NativePayload): Promise<void> {
+// `onScreen` (lib/server/push.ts): the sessions showing Parley themselves. An Android app is sent the alert all the same and
+// keeps quiet while it is on screen (CallMessagingService.java). An iPhone would show it over the open app, so there the
+// session is left out.
+export async function sendNative(userId: string, payload: NativePayload, onScreen?: ReadonlySet<string>): Promise<void> {
   try {
-    const rows = await all<{
-      token: string;
-      platform: NativePlatform;
-      seal_key: string | null;
-    }>("SELECT token, platform, seal_key FROM native_push WHERE user_id = ?", [userId]);
+    const rows = (
+      await all<{
+        token: string;
+        platform: NativePlatform;
+        seal_key: string | null;
+        session_id: string;
+      }>("SELECT token, platform, seal_key, session_id FROM native_push WHERE user_id = ?", [userId])
+    ).filter((row) => row.platform === "android" || !onScreen?.has(row.session_id));
     if (rows.length === 0) return;
     // An install where another account is signed in too gets the alert with the account named, opening in that account
     // (lib/server/push.ts, forAccount).

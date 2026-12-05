@@ -173,7 +173,7 @@ async function finish(call: LiveCall, reason: "hangup" | "missed" | "timeout" | 
   const endReason = reason === "timeout" ? "timeout" : reason === "missed" ? "missed" : "hangup";
   callEvent(call.callerId, { kind: "ended", callId: call.id, reason: endReason });
   callEvent(call.calleeId, { kind: "ended", callId: call.id, reason: endReason });
-  // Nobody picked up: the callee hears of it afterwards (a person with a tab open is not sent this, pushNow checks).
+  // Nobody picked up: the callee hears of it afterwards (not sent to a browser of theirs that is showing Parley, pushNow checks).
   if (!call.answeredAt && reason === "missed") void alertMissed(call.calleeId, call.callerId, call.media, call.id);
 }
 

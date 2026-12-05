@@ -3,7 +3,7 @@ import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { isLang, languageInfo, parseLang, type Lang } from "../i18n/languages";
 import { t } from "../i18n";
 import { all, one, run, tx } from "./pg";
-import { emit, isAttentive, isOnline } from "./bus";
+import { emit, isOnline } from "./bus";
 import { saveMeet } from "./meet-profile";
 import { applyOps, applyOpsAt, applyOpsWhen, readDoc, thawMessages, type RevSpan } from "./docs";
 import { archivedMessage, messageIdsOf } from "./archive";
@@ -25,7 +25,7 @@ import {
   voteOnStatus,
 } from "./statuses";
 import { statusRule } from "./status-audience";
-import { pushToUser } from "./push";
+import { alertHasSomewhere, pushToUser } from "./push";
 import { clearScreen, screenColumns, screenFor, screenKindOf, startsScreened } from "./screening";
 import { checkEnvelope, copyOrNull, envelopeFor, ownersOf } from "./e2e";
 import { clearMeta, encryptsKind, isGroupCipher, type Envelope, type GroupEnvelope } from "../e2e/envelope";
@@ -645,7 +645,7 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
   // What the alerts need to know about everyone, asked once for the whole chat rather than once for each member: who has an
   // alert to send to at all (a browser or phone set up for alerts), whose chat is on a safety card or is a request, and who
   // has blocked the sender or been blocked by them.
-  const [pushable, screened, blocked] = quiet ? [new Set<string>(), new Set<string>(), new Set<string>()] : await alertFacts(chatId, actor, others);
+  const [pushable, screened, blocked, apps, browsers] = quiet ? NO_ALERT_FACTS : await alertFacts(chatId, actor, others);
   mark("facts", message.id);
   // Each member's copy is written to their own store, so several go at once: a big group's message reaches its last member in
   // about the time a small group's does, not one member after another. FAN_OUT stays under the database pool (lib/server/pg.ts).
@@ -671,9 +671,10 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
     // A tab on another machine got it too (announce counts this machine's), so being online anywhere counts as delivered.
     const here = tabs > 0 || online || (saved === "skipped" && (await isOnline(m)));
     if (here) reached = true;
-    // The alert goes unless one of their tabs can show it itself. A tab still connected but away (the app in the background,
-    // where it can't) doesn't stop it, or the message would arrive and nobody would be told.
-    if (!quiet && pushable.has(m) && !screened.has(m) && !blocked.has(m) && !(here && (await isAttentive(m)))) await alertWhileClosed(m, chatId, sent);
+    // The alert goes to each of their devices that can't show it itself (lib/server/push.ts, pushNow): a phone's app always,
+    // a browser unless Parley is open in it. It is only left unworded when it would go nowhere: no app, and every browser
+    // set up for alerts is showing Parley. A tab still connected but away (the app in the background) never counts as showing.
+    if (!quiet && pushable.has(m) && !screened.has(m) && !blocked.has(m) && (!here || (await alertHasSomewhere(m, apps.has(m), browsers.get(m) ?? [])))) await alertWhileClosed(m, chatId, sent);
   });
   mark("delivered", message.id);
   // "Delivered" means at least one other person's open tab received it.
@@ -682,10 +683,14 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
 
 // For deliverToMembers: of these people, who has somewhere for an alert to go, whose copy of the chat is a request or on its
 // safety card, and who is blocked either way with the sender. alertWhileClosed asks the same of each one again before alerting.
-async function alertFacts(chatId: string, sender: string, people: string[]): Promise<[Set<string>, Set<string>, Set<string>]> {
-  if (people.length === 0) return [new Set(), new Set(), new Set()];
+type AlertFacts = [pushable: Set<string>, screened: Set<string>, blocked: Set<string>, apps: Set<string>, browsers: Map<string, string[]>];
+const NO_ALERT_FACTS: AlertFacts = [new Set(), new Set(), new Set(), new Set(), new Map()];
+
+// Also: who has a phone app (it is always sent the alert), and the sessions of each person's browsers set up for alerts.
+async function alertFacts(chatId: string, sender: string, people: string[]): Promise<AlertFacts> {
+  if (people.length === 0) return NO_ALERT_FACTS;
   const [web, native, screens, blocks] = await Promise.all([
-    all<{ user_id: string }>("SELECT DISTINCT user_id FROM push_subscriptions WHERE user_id = ANY(?::text[])", [people]),
+    all<{ user_id: string; session_id: string }>("SELECT DISTINCT user_id, session_id FROM push_subscriptions WHERE user_id = ANY(?::text[])", [people]),
     all<{ user_id: string }>("SELECT DISTINCT user_id FROM native_push WHERE user_id = ANY(?::text[])", [people]),
     all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND screen IN ('request', 'group')", [chatId]),
     all<{ user_id: string; blocked_id: string }>("SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))", [
@@ -695,10 +700,14 @@ async function alertFacts(chatId: string, sender: string, people: string[]): Pro
       people,
     ]),
   ]);
+  const browsers = new Map<string, string[]>();
+  for (const r of web) browsers.set(r.user_id, [...(browsers.get(r.user_id) ?? []), r.session_id]);
   return [
     new Set([...web, ...native].map((r) => r.user_id)),
     new Set(screens.map((r) => r.user_id)),
     new Set(blocks.map((r) => (r.user_id === sender ? r.blocked_id : r.user_id))),
+    new Set(native.map((r) => r.user_id)),
+    browsers,
   ];
 }
 

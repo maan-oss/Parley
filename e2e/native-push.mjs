@@ -273,9 +273,10 @@ try {
   const iosWords = opened(req?.body.s) ?? {};
   check("Apple reads only Parley and New message: no name, chat or text", req?.body.aps?.alert?.title === "Parley" && req.body.aps.alert.body === "New message" && req.body.aps["mutable-content"] === 1 && Object.keys(req.body).sort().join() === "aps,s" && !/Ada|chat-|\/chats\//.test(JSON.stringify(req.body.aps)), JSON.stringify(req?.body));
   check("opened with the app's key, the iPhone's alert names Ada and the chat, never the text", /Ada/.test(iosWords.title ?? "") && String(iosWords.url).startsWith("/chats/") && !JSON.stringify(iosWords).includes(SECOND), JSON.stringify(iosWords));
-  // Ben's Android app open: on screen, it plays the message itself and nothing is pushed. Put in the background (where its
-  // page is paused and can't alert), it says so as it goes (away=1), and the next message is pushed though it is still
-  // connected (lib/server/bus.ts, isAttentive).
+  // Ben's Android app open and on screen: it plays the message itself, and the alert is sent to it all the same. The real
+  // app shows nothing for it while it is on screen (CallMessagingService.java); the server doesn't hold an alert back on
+  // its own belief that an app is open, which is out of date for up to two minutes when an app is frozen or cut off
+  // (lib/server/push.ts, pushNow). Put in the background, it says so as it goes (away=1), and the next message is pushed too.
   const ctxBg = await browser.newContext();
   await ctxBg.addInitScript(nativeShell, { platform: "android", token: ANDROID_TOKEN });
   const benBg = await ctxBg.newPage();
@@ -288,7 +289,7 @@ try {
   const onScreen = fcmFor();
   await send(ada, `${SECOND} on screen`);
   await sleep(2500);
-  check("with the app on screen, the message isn't pushed", fcmFor() === onScreen, `${fcmFor() - onScreen} sent`);
+  check("with the app on screen, the alert is still sent to it once (the app keeps quiet by itself)", fcmFor() === onScreen + 1, `${fcmFor() - onScreen} sent`);
   const away = benBg.waitForRequest((r) => r.url().includes("/api/events/alive") && r.url().includes("away=1"), { timeout: T });
   await benBg.evaluate(() => {
     Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
@@ -302,6 +303,19 @@ try {
   await until("the push for the app in the background", () => fcmFor() > inBackground);
   check("with the app in the background (still connected), the message is pushed", fcmFor() === inBackground + 1, `${fcmFor() - inBackground} sent`);
   await ctxBg.close();
+
+  // Ben has Parley open on a computer, on screen, and his phone's app closed. His phone is alerted all the same: a
+  // computer left on with Parley open used to keep every other device of his quiet.
+  const ctxDesk = await browser.newContext();
+  const benDesk = await ctxDesk.newPage();
+  await signIn(benDesk, BEN);
+  await sleep(3000);
+  const withComputer = fcmFor();
+  await send(ada, `${SECOND} with his computer open`);
+  await until("the push for the phone while his computer shows Parley", () => fcmFor() > withComputer);
+  await sleep(800);
+  check("with Parley open on his computer, his phone's app is still alerted, once", fcmFor() === withComputer + 1, `${fcmFor() - withComputer} sent`);
+  await ctxDesk.close();
 
   // A call to Ben while his app is closed. His Android phone gets a data-only ring: its own service rings and shows the
   // full-screen alert (CallRing.java), so the message carries no notification of its own, which the system would show as

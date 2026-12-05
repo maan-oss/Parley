@@ -313,6 +313,25 @@ export async function isAttentive(userId: string): Promise<boolean> {
   }
 }
 
+// The person's signed-in sessions (one per browser or app they are signed in on) that have a tab which can show them an
+// alert itself. An alert still goes to their other devices (lib/server/push.ts): a computer left on with Parley open is
+// no reason for a phone to stay quiet.
+export async function attentiveSessions(userId: string): Promise<Set<string>> {
+  const out = new Set<string>();
+  for (const c of byUser.get(userId) ?? []) if (!c.away) out.add(c.sessionId);
+  const n = net();
+  if (!n) return out;
+  try {
+    const entries = (await freshEntries(n.pub, userKey(userId))).filter(([, e]) => !e.a && e.n !== NODE);
+    if (entries.length === 0) return out;
+    const up = await aliveNodes(n.pub, entries.map(([, e]) => e.n));
+    for (const [, e] of entries) if (up.has(e.n)) out.add(e.s);
+  } catch (err) {
+    console.error("bus: attention check failed", err instanceof Error ? err.message : err);
+  }
+  return out;
+}
+
 // Whether a signed-in session has a tab open anywhere.
 export async function sessionOnline(sessionId: string): Promise<boolean> {
   if ((bySession.get(sessionId)?.size ?? 0) > 0) return true;
