@@ -114,13 +114,16 @@ try {
   await A.getByPlaceholder("Event name").fill(TITLE);
   await sheet.getByRole("button", { name: /^Date/ }).click();
   const dayName = await A.evaluate(() => new Intl.DateTimeFormat(document.documentElement.lang || "en", { weekday: "long", day: "numeric", month: "long" }).format(new Date(Date.now() + 86_400_000)));
-  const day = sheet.getByRole("button", { name: dayName, exact: true });
-  if (!(await day.isVisible().catch(() => false))) await sheet.getByRole("button", { name: "Next month", exact: true }).click();
+  // The month and the wheels open in a card over the sheet (schedule.tsx, DateTimeCard).
+  const picker = A.locator("[data-date-picker]");
+  const day = picker.getByRole("button", { name: dayName, exact: true });
+  if (!(await day.isVisible().catch(() => false))) await picker.getByRole("button", { name: "Next month", exact: true }).click();
   await day.click();
+  await picker.waitFor({ state: "detached", timeout: T });
   await sheet.getByRole("button", { name: /^Time/ }).click();
   // Each wheel steps with the arrow keys (down goes on through its values), to 6, 30 and PM.
   const turn = async (name, index, want) => {
-    const wheel = sheet.getByRole("spinbutton", { name, exact: true });
+    const wheel = picker.getByRole("spinbutton", { name, exact: true });
     for (let i = 0; i < 70; i++) {
       const now = Number(await wheel.getAttribute("aria-valuenow"));
       if (now === want) {
@@ -139,6 +142,8 @@ try {
   await turn("AM or PM", (p) => p, 1);
   const timeRow = await sheet.getByRole("button", { name: /^Time/ }).innerText();
   log(/6:30\s*PM/i.test(timeRow), "the Time row reads 6:30 PM, in the device's own clock", timeRow.replace(/\s+/g, " "));
+  await A.keyboard.press("Escape");
+  await picker.waitFor({ state: "detached", timeout: T });
   await A.getByPlaceholder("Place (optional)").fill(PLACE);
   await A.waitForTimeout(300);
   await A.screenshot({ path: path.join(OUT, "1-a-event-sheet.png") });

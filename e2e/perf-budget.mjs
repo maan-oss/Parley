@@ -205,6 +205,9 @@ try {
   await powerSaveIs(A, "false");
   log((await html(A, "powerSave")) === "false", "Off turns it off again");
   log((await html(A, "reduceMotion")) === "false", "motion comes back with it off");
+  // Looked at on Chats, as before it was turned on: a settings page's glass scrolls with it and is drawn solid anyway.
+  await A.goto(`${BASE}/chats`);
+  await A.locator("[data-tab-bar]").waitFor({ timeout: T }).catch(() => {});
   let blurOff = await glassBlur(A);
   for (let i = 0; i < 20 && (!blurOff || blurOff === "none"); i++) {
     await A.waitForTimeout(150);

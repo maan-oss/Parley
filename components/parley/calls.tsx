@@ -412,7 +412,7 @@ export function CallsScreen() {
   return (
     <>
       {split ? (
-        <div className="flex min-h-0 min-w-0 flex-1">
+        <div data-screen="calls" className="flex min-h-0 min-w-0 flex-1">
           <div className="flex min-h-0 w-(--pane-w,360px) shrink-0 flex-col border-e border-foreground/[0.07] bg-surface">{log}</div>
           <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
             <AnimatePresence mode="popLayout" initial={false}>
@@ -430,7 +430,7 @@ export function CallsScreen() {
                   <CallLinkPane linkId={pane.id} onClose={() => setPane(null)} frame={(title, body) => <PaneForm title={title} onClose={() => setPane(null)}>{body}</PaneForm>} />
                 ) : pane?.kind === "schedule" ? (
                   <PaneForm title={pane.call ? t("calls.schedule.editTitle") : t("calls.schedule.title")} onClose={() => setPane(null)}>
-                    <ScheduleForm initial={pane.call} onDone={() => setPane(null)} />
+                    <ScheduleForm initial={pane.call} onDone={() => setPane(null)} pane />
                   </PaneForm>
                 ) : (
                   <CallPad onDial={(id, media) => void dial(id, media)} />
@@ -440,7 +440,7 @@ export function CallsScreen() {
           </div>
         </div>
       ) : (
-        <Column>{log}</Column>
+        <Column screen="calls">{log}</Column>
       )}
 
       <ContactSheet

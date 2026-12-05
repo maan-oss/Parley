@@ -683,6 +683,8 @@ export interface ScheduledCall {
   userId: Id;
   media: CallMedia;
   at: number;
+  // When it ends, if it was given an end (after `at`, within a day of it).
+  until?: number;
   // The note, as this browser shows it. A sealed note (noteCipher) has "" here on the server, and the browser opens it.
   note: string;
   // The note sealed to the two people's devices, as a message is (lib/e2e/flow.ts), and who sealed it. Missing for no note,

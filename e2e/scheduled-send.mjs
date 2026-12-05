@@ -101,9 +101,12 @@ async function book(page, text, at) {
   const target = new Date(at);
   // The sheet opens an hour out, which can be the next day: pick the target's day in the month calendar first.
   await sheet.getByRole("button", { name: /^Date/ }).click();
-  await sheet.getByRole("group", { name: /\d{4}/ }).getByRole("button", { name: new RegExp(`\\b${target.getDate()}\\b`) }).click();
+  // The month and the wheels open in a card over the sheet (schedule.tsx, DateTimeCard).
+  const picker = page.locator("[data-date-picker]");
+  await picker.getByRole("group", { name: /\d{4}/ }).getByRole("button", { name: new RegExp(`\\b${target.getDate()}\\b`) }).click();
+  await picker.waitFor({ state: "detached", timeout: T });
   await sheet.getByRole("button", { name: /^Time/ }).click();
-  const wheels = sheet.getByRole("spinbutton");
+  const wheels = picker.getByRole("spinbutton");
   await wheels.first().waitFor({ timeout: T });
   const twelve = (await wheels.count()) === 3;
   // Hour, minute, then AM/PM (12-hour clocks only). The hour wheel in a 12-hour clock lists 12 first, so its index is hour % 12.
@@ -119,6 +122,8 @@ async function book(page, text, at) {
       await page.waitForFunction(([idx, prev]) => document.querySelectorAll('[role="dialog"] [role="spinbutton"]')[idx]?.getAttribute("aria-valuenow") !== String(prev), [i, cur]);
     }
   }
+  await page.keyboard.press("Escape");
+  await picker.waitFor({ state: "detached", timeout: T });
   await sheet.getByRole("button", { name: /^Schedule for/ }).click();
   await sheet.waitFor({ state: "detached", timeout: T });
   await row(page, text).waitFor({ timeout: T });

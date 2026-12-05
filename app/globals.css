@@ -3734,3 +3734,8 @@ label.glass:has(> input, > textarea) {
 [data-sheet-searching] [data-sheet-body] {
   position: relative;
 }
+
+/* A kept screen covered by hand while the router catches up with a tab just tapped (components/parley/tab-reveal.ts). */
+main[data-screens] > [data-screen-covered] {
+  display: none !important;
+}

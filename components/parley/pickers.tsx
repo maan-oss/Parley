@@ -148,9 +148,12 @@ export const STATUS_BACKGROUND_NAMES: Record<StatusBackground, Key> = {
 };
 
 // A bottom sheet on phones, a dialog on desktop. Every picker in the thread uses it.
-export function PickerSheet({ open, onClose, title, children, footer, layer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; layer?: string }) {
+// `tall`: a list to search, standing at its full height from the start, as an iPhone's pickers do, so the sheet doesn't grow
+// and shrink as the search narrows the list or the keyboard comes and goes.
+export const TALL_SHEET = "h-[calc(100dvh-max(76px,env(safe-area-inset-top)_+_56px))] md:h-[min(640px,calc(100dvh-48px))]";
+export function PickerSheet({ open, onClose, title, children, footer, layer, tall = false }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; layer?: string; tall?: boolean }) {
   return (
-    <Sheet open={open} onClose={onClose} title={title} bodyClassName="flex flex-col" layer={layer}>
+    <Sheet open={open} onClose={onClose} title={title} bodyClassName="flex flex-col" layer={layer} className={tall ? TALL_SHEET : undefined}>
       <div className="flex-1 px-5 pb-5">{children}</div>
       {/* Pinned at the sheet's foot, so with a phone's keyboard up (searching the list) the button rides above the keys. */}
       {footer && <div className="sheet-bar">{footer}</div>}
@@ -224,7 +227,7 @@ export function ContactSheet({
   const others = results.filter((u) => !u.isMe && !exclude.includes(u.id) && !contactIds.has(u.id));
   const nothing = contacts.length === 0 && others.length === 0;
   return (
-    <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.contactSheet.title")}>
+    <PickerSheet open={open} onClose={onClose} title={title ?? t("thread.contactSheet.title")} tall>
       <SearchField value={q} onChange={setQ} placeholder={t("thread.contactSheet.search")} />
       {contacts.length > 0 && <h4 className="mt-4 mb-1 text-[12px] font-semibold text-muted-foreground">{t("thread.contactSheet.contacts")}</h4>}
       <ul role="list" className="-mx-2 flex flex-col">

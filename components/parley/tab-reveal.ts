@@ -1,0 +1,140 @@
+// A tab's screen shown the moment it is tapped, before the router has caught up.
+//
+// Every tab's screen is kept on the page once visited, hidden (React's <Activity>, which Next uses for the screens it keeps:
+// scripts/keep-screens.mjs), as the children of the app's <main>. Switching tabs through the router means waiting for it to
+// draw the change and run every effect of the screen coming back before anything shows: a beat on a computer, a fifth of a
+// second or more on a phone, and taps in quick succession landed one after another, late, the bar ahead of the screen. As on a
+// phone's own tab bar, the tapped screen is now simply shown at the tap: the kept screen is uncovered and the open one covered,
+// and the router follows. Once it has (or once it plainly isn't going to), every screen is handed back as React has it.
+//
+// Each screen's root carries data-screen (its area, below); React's word on which one is showing is always the area of the
+// address it last drew, so handing back never has to guess. A screen is uncovered only if it was last showing the very address
+// tapped (Chats left on a chat, or Settings on a section, would show that for a moment before the router brought the list).
+// The open screen is covered by an attribute (globals.css, data-screen-covered), not by touching the style React keeps on it.
+
+const HOLD_MS = 1600;
+
+// The area an address is drawn in, as data-screen names it, or null for one not kept this way.
+export function screenArea(pathname: string): string | null {
+  if (/^\/(chats|imports|new|starred)(\/|$)/.test(pathname)) return "chats";
+  if (/^\/settings(\/|$)/.test(pathname)) return "settings";
+  if (/^\/channels(\/|$)/.test(pathname)) return "channels";
+  if (/^\/communities(\/|$)/.test(pathname)) return "communities";
+  if (pathname === "/calls" || pathname === "/people" || pathname === "/updates") return pathname.slice(1);
+  return null;
+}
+
+// The address each area last showed, as the router drew it.
+const lastIn = new Map<string, string>();
+let drawn = "";
+let pending: { href: string; at: number; el: HTMLElement } | null = null;
+// The screens uncovered by hand (React has them hidden until it catches up), and the timer that hands back if it never does.
+const uncovered = new Set<HTMLElement>();
+let giveUp = 0;
+
+// Each screen's lists, scrolled where they were when it was covered, and the address it showed then. A screen hidden is
+// laid out no more, and the browser forgets how far its lists were scrolled; as on a phone's own tabs, coming back to one finds
+// them where they were left.
+const SCROLLERS = ".edge-top, [data-scroll-page]";
+const scrolled = new WeakMap<HTMLElement, { path: string; tops: number[] }>();
+function keepScroll(screen: HTMLElement, path: string) {
+  const tops = Array.from(screen.querySelectorAll<HTMLElement>(SCROLLERS), (el) => el.scrollTop);
+  if (tops.some((top) => top > 0)) scrolled.set(screen, { path, tops });
+  else scrolled.delete(screen);
+}
+function giveScroll(screen: HTMLElement, path: string) {
+  const kept = scrolled.get(screen);
+  if (!kept) return;
+  scrolled.delete(screen);
+  if (kept.path !== path) return;
+  const els = screen.querySelectorAll<HTMLElement>(SCROLLERS);
+  kept.tops.forEach((top, i) => {
+    const el = els[i];
+    if (el && top > 0 && Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
+  });
+}
+
+const mainEl = () => document.querySelector<HTMLElement>("main[data-screens]");
+const screensIn = (main: HTMLElement) => Array.from(main.children).filter((c): c is HTMLElement => c instanceof HTMLElement && c.hasAttribute("data-screen"));
+
+function cover(main: HTMLElement, target: HTMLElement, path: string) {
+  for (const el of Array.from(main.children)) {
+    if (!(el instanceof HTMLElement) || el.matches("[data-call-bar]")) continue;
+    el.toggleAttribute("data-screen-covered", el !== target);
+  }
+  if (target.style.getPropertyValue("display") === "none") {
+    target.style.removeProperty("display");
+    uncovered.add(target);
+  }
+  giveScroll(target, path);
+}
+
+// React hides a hidden screen's top again whenever it draws something inside it (a clock ticking, a list refreshed), as it
+// keeps what it adds there hidden too. While the screen tapped is up ahead of the router, that is undone as it happens (a
+// mutation observer runs before the frame is drawn), so the screen never blinks out.
+let guard: MutationObserver | null = null;
+function guardShown(el: HTMLElement) {
+  guard ??= new MutationObserver(() => {
+    const p = pending;
+    if (p && p.el.style.getPropertyValue("display") === "none" && performance.now() - p.at < HOLD_MS) {
+      p.el.style.removeProperty("display");
+      uncovered.add(p.el);
+    }
+  });
+  guard.disconnect();
+  guard.observe(el, { attributes: true, attributeFilter: ["style"] });
+}
+
+// Every screen as React has it: the one for the address it last drew showing, every other hidden.
+function release(main: HTMLElement | null) {
+  window.clearTimeout(giveUp);
+  guard?.disconnect();
+  pending = null;
+  if (!main) return;
+  for (const el of Array.from(main.querySelectorAll<HTMLElement>(":scope > [data-screen-covered]"))) el.removeAttribute("data-screen-covered");
+  const showing = screenArea(drawn);
+  for (const el of uncovered) if (el.isConnected && el.getAttribute("data-screen") !== showing) el.style.setProperty("display", "none", "important");
+  uncovered.clear();
+}
+
+// The tab at `href` shown now, if its screen is kept showing that very address. Returns whether it was.
+export function revealTab(href: string): boolean {
+  const main = mainEl();
+  if (!main) return false;
+  // The screen being left keeps how far its lists were scrolled, whether or not the next one can be shown at once.
+  const leaving = screensIn(main).find((el) => el.style.getPropertyValue("display") !== "none" && !el.hasAttribute("data-screen-covered"));
+  const leavingArea = leaving?.getAttribute("data-screen");
+  if (leaving && leavingArea) keepScroll(leaving, pending?.el === leaving ? pending.href : (lastIn.get(leavingArea) ?? drawn));
+  const area = screenArea(href);
+  if (!area || lastIn.get(area) !== href) return false;
+  const target = screensIn(main).find((el) => el.getAttribute("data-screen") === area);
+  if (!target) return false;
+  // Already what React shows, with nothing covered: nothing to do.
+  if (screenArea(drawn) === area && !pending) return false;
+  cover(main, target, href);
+  pending = { href, at: performance.now(), el: target };
+  guardShown(target);
+  window.clearTimeout(giveUp);
+  // Should the router never come (a tap it dropped), the page is handed back to it as it stands.
+  giveUp = window.setTimeout(() => release(mainEl()), HOLD_MS);
+  return true;
+}
+
+// The router has drawn `pathname` (AppShell, in the same commit, before it is painted).
+export function screensDrawn(pathname: string) {
+  drawn = pathname;
+  const area = screenArea(pathname);
+  if (area) lastIn.set(area, pathname);
+  const main = mainEl();
+  if (pending && pending.href !== pathname && performance.now() - pending.at < HOLD_MS && pending.el.isConnected && main) {
+    // An earlier tap landing while a later one is on its way: the later one's screen stays up, over whatever React just showed.
+    cover(main, pending.el, pending.href);
+    return;
+  }
+  release(main);
+  // A screen the router itself brought back (one not shown at the tap) finds its lists where they were too.
+  if (area && main) {
+    const shown = screensIn(main).find((el) => el.getAttribute("data-screen") === area && el.style.getPropertyValue("display") !== "none");
+    if (shown) giveScroll(shown, pathname);
+  }
+}

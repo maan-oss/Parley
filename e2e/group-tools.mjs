@@ -277,9 +277,11 @@ try {
   await eventSheet.getByRole("button", { name: /^Date/ }).click();
   // Two days on, not tomorrow: the event starts at midnight, so its hour-before reminder is still ahead at any time of day.
   const dayName = await A.evaluate(() => new Intl.DateTimeFormat(document.documentElement.lang || "en", { weekday: "long", day: "numeric", month: "long" }).format(new Date(Date.now() + 2 * 86_400_000)));
-  const day = eventSheet.getByRole("button", { name: dayName, exact: true });
-  if (!(await day.isVisible().catch(() => false))) await eventSheet.getByRole("button", { name: "Next month", exact: true }).click();
+  const picker = A.locator("[data-date-picker]");
+  const day = picker.getByRole("button", { name: dayName, exact: true });
+  if (!(await day.isVisible().catch(() => false))) await picker.getByRole("button", { name: "Next month", exact: true }).click();
   await day.click();
+  await picker.waitFor({ state: "detached", timeout: T });
   log((await eventSheet.getByRole("radio", { name: "1 hour before", checked: true }).count()) === 1, "the event reminds those going an hour before, by default");
   await settle(A, 300);
   await shot(A, "2-a-event-sheet.png");
@@ -507,8 +509,9 @@ try {
   annDoc = await docOf(annId);
   const helloReminder = (annDoc.reminders ?? []).find((r) => !before.has(r.id));
   const shown = await pushToA({ title: "Reminder", body: "You asked to be reminded about a message", tag: `rem-${helloReminder?.id}`, url: `/chats?reminder=${helloReminder?.id}`, sealed: helloReminder?.cipher });
+  // Previews are on unless Ann chose otherwise, so the alert carries the message's words (reminders.tsx messageAlert).
   log(
-    !!shown?.length && shown[0].title === "Reminder" && shown[0].body === `Your message in ${GROUP}` && shown[0].url === `/chats/${groupId}#m-${helloId}`,
+    !!shown?.length && shown[0].title === "Reminder" && shown[0].body === `You in ${GROUP}: ${HELLO}` && shown[0].url === `/chats/${groupId}#m-${helloId}`,
     "the service worker opens the sealed alert: its own words, and the message it opens",
     JSON.stringify(shown).slice(0, 160),
   );

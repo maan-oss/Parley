@@ -198,7 +198,7 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
     paneEnter(el, !shown ? "close" : prev ? "swap" : "open", dir === "rtl", reduce);
   }, [shown, split, reduce, dir]);
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1">
+    <div data-screen="communities" className="relative flex min-h-0 min-w-0 flex-1">
       <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-(--pane-w,360px) md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07]", id && !push.both ? "hidden" : "flex flex-1")}>
         <CommunitiesScreen selectedId={id ? decodeURIComponent(id) : undefined} compact={split} />
       </div>

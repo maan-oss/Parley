@@ -241,17 +241,20 @@ try {
   await A.getByRole("menuitem", { name: "Programmer un appel", exact: true }).click();
   const sheetA = A.getByRole("dialog", { name: "Programmer un appel" }).or(A.getByRole("region", { name: "Programmer un appel" }));
   await check("Sofia's schedule sheet is in French", sheetA.waitFor({ timeout: T }));
-  // The Calls tab's sheet on a phone, its pane on a computer (calls.tsx PaneForm), schedule.tsx either way: the person, the call type, the quick times, and any day and time under them.
+  // The Calls tab's sheet on a phone, its pane on a computer (calls.tsx PaneForm), schedule.tsx either way: the person, when it
+  // starts (a day and a time, each in a pill), and the call type in a small menu.
   await check("schedule label “Avec”", sheetA.getByText("Avec", { exact: true }).waitFor({ timeout: T }));
-  await check("the times are labelled “Heure”", sheetA.getByRole("radiogroup", { name: "Heure", exact: true }).waitFor({ timeout: T }));
-  await check("the call type reads Vocal / Vidéo", sheetA.getByRole("tablist", { name: "Type d’appel" }).getByRole("tab", { name: "Vocal" }).waitFor({ timeout: T }));
-  // Any day and time: its Date row opens the month calendar, whose days are named by their weekday and long date in the
-  // language (schedule.tsx longDay). The calendar opens on the month of the time picked: late on a month's last day that is
-  // tomorrow, in the next month, so the day looked for is today or tomorrow.
-  await sheetA.getByRole("radio", { name: /^Choisir une date et une heure/ }).click();
-  await sheetA.getByRole("button", { name: /^Date/ }).click();
+  await check("the times are labelled “Heure”", sheetA.getByRole("region", { name: "Heure", exact: true }).waitFor({ timeout: T }));
+  await check("the start reads “Début”", sheetA.getByText("Début", { exact: true }).waitFor({ timeout: T }));
+  await check("the call type reads Type d’appel, Vocal", sheetA.getByRole("button", { name: /^Type d’appel/ }).filter({ hasText: "Vocal" }).waitFor({ timeout: T }));
+  // Its day opens the month calendar over the form, whose days are named by their weekday and long date in the language
+  // (schedule.tsx longDay). The calendar opens on the month of the time picked: late on a month's last day that is tomorrow,
+  // in the next month, so the day looked for is today or tomorrow.
+  await sheetA.getByRole("button", { name: /^Début: / }).first().click();
   const daysFr = await A.evaluate(() => [0, 1].map((n) => new Intl.DateTimeFormat("fr", { weekday: "long", day: "numeric", month: "long" }).format(Date.now() + n * 86_400_000)));
-  await check("today's day is named in French on the calendar", sheetA.getByRole("button", { name: new RegExp(`^(${daysFr.join("|")})`) }).first().waitFor({ timeout: T }));
+  await check("today's day is named in French on the calendar", A.locator("[data-date-picker]").getByRole("button", { name: new RegExp(`^(${daysFr.join("|")})`) }).first().waitFor({ timeout: T }));
+  await A.keyboard.press("Escape");
+  await A.locator("[data-date-picker]").waitFor({ state: "detached", timeout: T });
   await shot(A, "06-spanish-schedule.png");
   await sheetA.getByRole("button", { name: "Programmer l’appel", exact: true }).click();
   const upcomingA = A.getByRole("region", { name: "Appels à venir" });
@@ -264,18 +267,19 @@ try {
   const sheetB = B.getByRole("dialog", { name: "جدولة مكالمة" }).or(B.getByRole("region", { name: "جدولة مكالمة" }));
   await check("Layla's schedule sheet is in Arabic", sheetB.waitFor({ timeout: T }));
   await check("schedule label “مع”", sheetB.getByText("مع", { exact: true }).waitFor({ timeout: T }));
-  await check("the times are labelled “الوقت”", sheetB.getByRole("radiogroup", { name: "الوقت", exact: true }).waitFor({ timeout: T }));
-  await sheetB.getByRole("radio", { name: /^اختيار تاريخ ووقت/ }).click();
-  await sheetB.getByRole("button", { name: /^التاريخ/ }).click();
+  await check("the times are labelled “الوقت”", sheetB.getByRole("region", { name: "الوقت", exact: true }).waitFor({ timeout: T }));
+  await sheetB.getByRole("button", { name: /^يبدأ: / }).first().click();
+  const pickerB = B.locator("[data-date-picker]");
   const daysAr = await B.evaluate(() => [0, 1].map((n) => new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long" }).format(Date.now() + n * 86_400_000)));
-  await check("today's day is named in Arabic on the calendar", sheetB.getByRole("button", { name: new RegExp(`^(${daysAr.join("|")})`) }).first().waitFor({ timeout: T }));
+  await check("today's day is named in Arabic on the calendar", pickerB.getByRole("button", { name: new RegExp(`^(${daysAr.join("|")})`) }).first().waitFor({ timeout: T }));
   // The calendar's weekday headings run right to left: the first one is on the right.
-  const weekdays = sheetB.locator("div.grid.grid-cols-7").first().locator("span");
+  const weekdays = pickerB.locator("div.grid.grid-cols-7").first().locator("span");
   const firstWeekday = await box(weekdays.first());
   const lastWeekday = await box(weekdays.last());
   log(firstWeekday.x > lastWeekday.x, "the calendar runs right to left: its first weekday is on the right", `first x=${Math.round(firstWeekday.x)}, last x=${Math.round(lastWeekday.x)}`);
-  // Sofia's call is in Layla's diary too, so its time is taken; she books tomorrow morning.
-  await sheetB.getByRole("radio", { name: /^صباح الغد/ }).click();
+  await B.keyboard.press("Escape");
+  await pickerB.waitFor({ state: "detached", timeout: T });
+  // Sofia's call is in Layla's diary too, so its time is taken: hers opens on the next free half hour.
   await sheetB.getByRole("button", { name: "جدولة المكالمة", exact: true }).scrollIntoViewIfNeeded();
   await shot(B, "07-arabic-schedule.png");
   left = await englishLeft(sheetB, names);

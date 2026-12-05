@@ -4,7 +4,7 @@ import { UpdatesScreen } from "@/components/parley/updates";
 // (components/parley/updates.tsx).
 export default function UpdatesPage() {
   return (
-    <div className="relative mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:mx-0 split:max-w-none">
+    <div data-screen="updates" className="relative mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col split:mx-0 split:max-w-none">
       <UpdatesScreen />
     </div>
   );

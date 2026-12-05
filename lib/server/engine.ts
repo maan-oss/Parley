@@ -1988,7 +1988,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       return voteOnStatus(actor, op.statusId, op.cipher ?? "", op.self ?? "", clientId);
 
     case "schedule": {
-      const call = op.call;
+      const call = withEnd(op.call);
       const partner = call.userId;
       if (partner === actor || !(await userRow(partner))) return failure("calls.pickPerson");
       if ((await isBlocked(partner, actor)) || (await isBlocked(actor, partner))) return failure("calls.blocked");
@@ -2010,10 +2010,12 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       const mine = (await readDoc(actor))?.scheduled.find((s) => s.id === op.call.id);
       if (!mine) return failure("calls.scheduledGone");
       const partner = mine.userId;
-      const notes = await callNotes(actor, partner, op.call);
+      if (!Number.isFinite(op.call.at)) return failure("calls.pickTime");
+      const call = withEnd(op.call);
+      const notes = await callNotes(actor, partner, call);
       if ("error" in notes) return notes;
-      await send(actor, [{ type: "reschedule", call: { ...op.call, userId: partner, ...notes.mine } }]);
-      await send(partner, [{ type: "reschedule", call: { ...op.call, userId: actor, ...notes.theirs } }]);
+      await send(actor, [{ type: "reschedule", call: { ...call, userId: partner, ...notes.mine } }]);
+      await send(partner, [{ type: "reschedule", call: { ...call, userId: actor, ...notes.theirs } }]);
       return { ok: true };
     }
 
@@ -2193,6 +2195,12 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (LOCAL_OPS.has(op.type)) return { ok: true };
       return failure("sync.notAllowed");
   }
+}
+
+// A scheduled call's end, kept only when it is a time after its start and within a day of it; anything else goes.
+function withEnd(call: ScheduledCall): ScheduledCall {
+  const { until, ...rest } = call;
+  return typeof until === "number" && Number.isFinite(until) && until > call.at && until - call.at <= 86_400_000 ? { ...rest, until } : rest;
 }
 
 // A scheduled call's note as each of the two people keeps it. A sealed note (noteCipher, lib/e2e/flow.ts) is an envelope from

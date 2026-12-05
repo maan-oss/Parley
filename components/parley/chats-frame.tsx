@@ -247,11 +247,12 @@ export function ChatsFrame({ children }: { children: ReactNode }) {
     };
   }, [split, pageOpen, edge, rtl, viewport]);
 
-  if (drawer && !split && !newSheet) return <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">{page}</div>;
+  if (drawer && !split && !newSheet) return <div data-screen="chats" className="relative flex min-h-0 min-w-0 flex-1 flex-col">{page}</div>;
 
   return (
     <div
       ref={frameRef}
+      data-screen="chats"
       className="relative flex min-h-0 min-w-0 flex-1"
       style={
         {

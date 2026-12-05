@@ -292,7 +292,7 @@ export function SettingsFrame({ children }: { children: ReactNode }) {
   const shown = section ?? (push.both ? lastSection : undefined);
 
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1">
+    <div data-screen="settings" className="relative flex min-h-0 min-w-0 flex-1">
       <div
         ref={listRef}
         className={cn("flex min-h-0 w-full flex-col split:w-(--pane-w,360px) split:shrink-0 split:border-e split:border-foreground/[0.07]", open && !push.both && "max-split:hidden")}

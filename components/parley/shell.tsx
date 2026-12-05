@@ -41,6 +41,7 @@ import { useSelectBarUp } from "./select-bars";
 import { pushedOnPhone } from "./screen-push";
 import { AccountGlyph, OthersDot, useAccountsPress, useOtherAccounts } from "./accounts-store";
 import { LinkBrowserHost } from "./link-browser-host";
+import { revealTab, screensDrawn } from "./tab-reveal";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
@@ -184,6 +185,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   const paneWidth = useListWidth();
   usePageTransition(pathname, mainRef);
+  // The screen a tab tap showed ahead of the router handed back to it once it has drawn the same (tab-reveal.ts).
+  useLayoutEffect(() => screensDrawn(pathname), [pathname]);
   // Links inside the chats area move in place; without a network, a tab opens from this device (app-nav.ts).
   useInPlaceLinks();
   useFreshAfterAway(router);
@@ -266,7 +269,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Rail pathname={pathname} onSearch={openPalette} />
           {/* Every area's list on a computer (chats, calls, channels, communities, settings) is the chat list's width, so the
               list's edge and its title stay in one place from tab to tab. */}
-          <main ref={mainRef} className="relative flex min-h-0 min-w-0 flex-1 flex-col" style={{ "--pane-w": `${paneWidth}px` } as CSSProperties}>
+          <main ref={mainRef} data-screens className="relative flex min-h-0 min-w-0 flex-1 flex-col" style={{ "--pane-w": `${paneWidth}px` } as CSSProperties}>
             <CallMini />
             <GroupCallMini />
             {children}
@@ -447,7 +450,8 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
       // The list stays beside the chat (and the settings list beside a section), so only a change of area fades. A page of
       // one column (Updates, Connect) has no list beside it, so a page opened from it (the archive) slides in as on a phone,
       // and going back slides the first one back in.
-      if (area(prev) !== area(pathname)) screenEnter(mainRef.current, "fade", dir === "rtl", reduce);
+      // An area opened from the rail is simply there, as a tab is (it may already have been shown at the click: tab-reveal.ts).
+      if (area(prev) !== area(pathname) && !cameFromBar(pathname)) screenEnter(mainRef.current, "fade", dir === "rtl", reduce);
       else if ((area(pathname) === "updates" || area(pathname) === "people") && depth(pathname) !== depth(prev)) screenEnter(mainRef.current, depth(pathname) > depth(prev) ? "forward" : "back", dir === "rtl", reduce);
       return;
     }
@@ -775,6 +779,12 @@ const SETTLE_DUR = 0.42;
 const SETTLE_BOUNCE = 0;
 const LENS_SETTLE = springCss(SETTLE_DUR, SETTLE_BOUNCE);
 const SWOLLEN = "1.2 1.36";
+// A tapped lens: lifted for this long at least, and sinking back this long after its glide set off (about two thirds of the
+// way there on LENS), so it lands as it settles.
+const TAP_LIFT_MIN = 150;
+const TAP_SINK_AFTER = 190;
+// How long the router waits after a tab shown at the tap, for a quicker tap after it (TabBarView, openTab).
+const PUSH_AFTER = 110;
 // What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
 // this much.
 const UNSWELL = `${1.14 / 1.2} ${1.14 / 1.36}`;
@@ -807,7 +817,7 @@ const RailView = memo(function RailView({
   const [tappedFrom, setTappedFrom] = useState(pathname);
   if (tappedFrom !== pathname) {
     setTappedFrom(pathname);
-    if (tapped) setTapped(null);
+    if (tapped && isActive(pathname, tapped)) setTapped(null);
   }
   useEffect(() => {
     if (!tapped) return;
@@ -895,9 +905,10 @@ const RailView = memo(function RailView({
             aria-current={isActive(pathname, tab.href) ? "page" : undefined}
             className={RAIL_ITEM}
             onClick={(e) => {
-              if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(pathname, tab.href)) {
+              if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(here, tab.href)) {
                 setTapped(tab.href);
                 noteBarMove(tab.href);
+                revealTab(tab.href);
               }
             }}
           >
@@ -952,6 +963,16 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const requests = useRequests();
   const { t, format } = useI18n();
   const router = useAppRouter();
+  // A tab whose screen was shown at the tap (tab-reveal.ts) is handed to the router a moment later, and only the last of taps
+  // in quick succession is: each drawing of a screen by the router is a long task on a phone, and taps between them waited
+  // behind it. One that couldn't be shown at once goes to the router straight away.
+  const pushTimer = useRef(0);
+  const openTab = (href: string) => {
+    window.clearTimeout(pushTimer.current);
+    if (revealTab(href)) pushTimer.current = window.setTimeout(() => router.push(href), PUSH_AFTER);
+    else router.push(href);
+  };
+  useEffect(() => () => window.clearTimeout(pushTimer.current), []);
   // Touch and hold Settings to switch accounts (accounts-store.tsx). With more than one account here, the tab shows whose this is.
   const press = useAccountsPress();
   const several = useOtherAccounts(me.id).count > 1;
@@ -962,11 +983,13 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   const still = reduce || calm;
   // The tab just tapped is the open one at once: the lens and the icon move on the tap, not when the next screen has loaded,
   // so the bar never seems to wait. Once the address has caught up (or the move came to nothing) the address leads again.
+  // Taps in quick succession: the address catching up with an earlier tap doesn't take the bar back to that tab while a later
+  // one is still on its way; only the tab tapped last arriving (or the wait running out) hands the bar back to the address.
   const [tapped, setTapped] = useState<string | null>(null);
   const [tappedFrom, setTappedFrom] = useState(pathname);
   if (tappedFrom !== pathname) {
     setTappedFrom(pathname);
-    if (tapped) setTapped(null);
+    if (tapped && isActive(pathname, tapped)) setTapped(null);
   }
   useEffect(() => {
     if (!tapped) return;
@@ -974,6 +997,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     return () => window.clearTimeout(id);
   }, [tapped]);
   const here = tapped ?? pathname;
+  // What the bar shows as open, for the handlers: a tap on the tab that shows as open goes back to its top, a tap on any other
+  // opens it, even while the router is still on its way to (or back from) it.
+  const hereRef = useRef(here);
+  useLayoutEffect(() => {
+    hereRef.current = here;
+  }, [here]);
   // A page with no tab of its own on a phone (Channels, opened from Updates' Discover or from the Chats list) keeps the tab
   // it was opened from lit; arriving there first, it's Updates, where Discover lives.
   const found = tabs.findIndex((tab) => isActive(here, tab.href));
@@ -1054,6 +1083,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // even while the tab it opens is drawing. Each starts from where the lens is on screen, so a glide cut short by another
   // tap, or by a finger, carries on from there.
   const lensRun = useRef<Animation[] | null>(null);
+  // When the last glide set off, and the sinking back of a tapped lens waiting for it to arrive (settle, below).
+  const glideAt = useRef(0);
+  const sinkTimer = useRef(0);
   const stopLens = () => {
     for (const a of lensRun.current ?? []) a.cancel();
     lensRun.current = null;
@@ -1078,6 +1110,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     // overshoots only when it starts faster than that).
     const run = velocity ? springFrom(SETTLE_DUR, SETTLE_BOUNCE, Math.min(velocity / (to - from), (2 * Math.PI) / (SETTLE_DUR * 1.2) - 0.5)) : spring;
     const timing = { duration: run.duration, easing: run.easing };
+    glideAt.current = performance.now();
     const along = [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }];
     lensRun.current = [el.animate(along, timing)];
     if (inkEl.current) lensRun.current.push(inkEl.current.animate(along, timing));
@@ -1173,6 +1206,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (!e.isPrimary) return;
     dragged.current = false;
     window.clearTimeout(backTimer.current);
+    window.clearTimeout(sinkTimer.current);
     swell(true);
     // The lens goes to the tab under the finger, carrying on from where it is (a second tap mid-glide doesn't stop it).
     const at = tabAt(e.clientX);
@@ -1200,7 +1234,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (!tab || !gesture.current?.on || tab.href === (follow.current.href ?? tabs[openAt.current]?.href)) return;
     follow.current.href = tab.href;
     noteBarMove(tab.href);
-    router.push(tab.href);
+    openTab(tab.href);
   };
 
   const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -1254,7 +1288,18 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const g = gesture.current;
     if (!g || g.id !== pointerId) return;
     gesture.current = null;
-    swell(false);
+    // A tap's lens stays lifted into its drop of glass while it travels, and sinks back into the pill as it arrives, as iOS 26's
+    // tab bar does: lifting a moment at least (a quick tap's lift barely shows otherwise), then sinking from the last third of
+    // its glide, so the sinking and the landing are one movement. A drag's lens sinks as the finger lets go.
+    const tap = !g.on && !cancelled;
+    if (tap && !still) {
+      const lifted = performance.now() - g.t;
+      const arriving = lensRun.current?.some((a) => a.playState === "running") ? glideAt.current + TAP_SINK_AFTER - performance.now() : 0;
+      window.clearTimeout(sinkTimer.current);
+      sinkTimer.current = window.setTimeout(() => {
+        if (!gesture.current) swell(false);
+      }, Math.max(TAP_LIFT_MIN - lifted, arriving, 0));
+    } else swell(false);
     if (jelly.current.frame || g.on) jellyEnd();
     if (!g.on) {
       // A finger's tap opens its tab here, on the lift, rather than waiting for the browser's click: a finger that rolled a
@@ -1265,11 +1310,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       if (!cancelled && g.touch && tab && !held) {
         tapped$.current = true;
         window.setTimeout(() => (tapped$.current = false), 600);
-        if (pathname === tab.href) backToTop(still);
+        if (hereRef.current === tab.href) backToTop(still);
         else {
           setTapped(tab.href);
           noteBarMove(tab.href);
-          router.push(tab.href);
+          openTab(tab.href);
         }
         return;
       }
@@ -1281,7 +1326,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     dragged.current = true;
     // The tab open now: the one the drag last opened as it went (above), or the one it started on.
     window.clearTimeout(follow.current.timer);
-    const openHref = follow.current.href ?? pathname;
+    const openHref = follow.current.href ?? hereRef.current;
     follow.current.over = -1;
     follow.current.href = null;
     const open = Math.max(0, tabs.findIndex((tab) => tab.href === openHref));
@@ -1296,7 +1341,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     if (!cancelled && tabs[at].href !== openHref) {
       setTapped(tabs[at].href);
       noteBarMove(tabs[at].href);
-      router.push(tabs[at].href);
+      openTab(tabs[at].href);
     }
   };
 
@@ -1361,10 +1406,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
               {...(settings ? press : {})}
               onClick={(e) => {
                 // Tapping the tab you're already on takes its list back to the top, as a phone's tab bar does.
-                if (pathname !== tab.href) {
+                if (hereRef.current !== tab.href) {
                   if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey) {
                     setTapped(tab.href);
                     noteBarMove(tab.href);
+                    revealTab(tab.href);
                   }
                   return;
                 }
@@ -1588,8 +1634,12 @@ export function scrollPageTop(from: Element) {
 }
 
 
-export function Column({ children }: { children: ReactNode }) {
-  return <div className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col">{children}</div>;
+export function Column({ children, screen }: { children: ReactNode; screen?: string }) {
+  return (
+    <div data-screen={screen} className="mx-auto flex min-h-0 w-full max-w-[760px] flex-1 flex-col">
+      {children}
+    </div>
+  );
 }
 
 // A page that lays itself out across a computer's window (grids of cards rather than one phone-wide column): a phone's column
