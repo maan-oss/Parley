@@ -89,6 +89,44 @@ function tileOf(key: string) {
   return found.find((el) => el.closest("[role=dialog]")) ?? found[0] ?? null;
 }
 
+// What stands over a tile on the page (a profile photo over the lower edge of a banner: data-photo-above). A photo leaving
+// its tile is drawn over everything, so such a thing would be cut off at the tile's edge the moment the photo lifted, and
+// stay cut until the viewer had gone again after the photo landed. A copy of each is drawn in the viewer, over the photo,
+// exactly where the thing itself is: it melts away as the photo lifts off, and forms again as the photo comes home.
+function standingOver(tile: HTMLElement): HTMLElement[] {
+  const t = tile.getBoundingClientRect();
+  return [...document.querySelectorAll<HTMLElement>("[data-photo-above]")].filter((el) => {
+    if (el.contains(tile)) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.left < t.right && r.right > t.left && r.top < t.bottom && r.bottom > t.top;
+  });
+}
+function copyOver(el: HTMLElement, into: HTMLElement): HTMLElement {
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const copy = el.cloneNode(true) as HTMLElement;
+  copy.removeAttribute("data-photo-above");
+  copy.removeAttribute("id");
+  copy.setAttribute("aria-hidden", "true");
+  copy.setAttribute("inert", "");
+  Object.assign(copy.style, {
+    position: "fixed",
+    left: `${r.left}px`,
+    top: `${r.top}px`,
+    width: `${r.width}px`,
+    height: `${r.height}px`,
+    margin: "0",
+    zIndex: "3",
+    pointerEvents: "none",
+    // Its ring and shadow as they are drawn where it stands (a sheet's own colour doesn't reach a copy outside the sheet).
+    boxShadow: cs.boxShadow,
+    borderRadius: cs.borderRadius,
+    willChange: "opacity, transform",
+  });
+  into.appendChild(copy);
+  return copy;
+}
+
 // How round the tile's corners are: its own, or those of the bubble that clips it (a round profile photo counts).
 function radiusOf(el: HTMLElement, r: DOMRect) {
   const most = Math.min(r.width, r.height) / 2;
@@ -898,6 +936,14 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     cy.set((box.height - from.height / k) / 2);
     cr.set(radiusOf(tile, from) / k);
     cover(tile);
+    // What stood over the tile stays in front as the photo lifts off, and melts away as it grows.
+    const root = rootRef.current;
+    if (root)
+      for (const el of standingOver(tile)) {
+        const copy = copyOver(el, root);
+        const gone = copy.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.9)" }], { duration: 200, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+        gone.onfinish = gone.oncancel = () => copy.remove();
+      }
     animate(fx, 0, FLY_MOVE);
     animate(fy, 0, FLY_MOVE);
     animate(fk, 1, FLY_GROW);
@@ -995,6 +1041,17 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     cover(tile);
     setFlying(true);
     const mine = ++trip.current;
+    // What stands over the tile forms again over the photo as it comes in, so the photo lands under it as the tile lies.
+    const root = rootRef.current;
+    const over = root ? standingOver(tile).map((el) => copyOver(el, root)) : [];
+    // (Late in the flight, when the photo is nearly on its tile: any sooner and it hangs over the photo far from home.)
+    for (const copy of over) copy.animate([{ opacity: 0, transform: "scale(0.94)" }, { opacity: 1, transform: "scale(1)" }], { duration: 200, delay: 190, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" });
+    homing.current = () => {
+      for (const copy of over) {
+        const gone = copy.animate([{ opacity: getComputedStyle(copy).opacity }, { opacity: 0 }], { duration: 120, easing: "ease-out", fill: "forwards" });
+        gone.onfinish = gone.oncancel = () => copy.remove();
+      }
+    };
     void animate(dim, 0, { duration: 0.2, ease: "easeOut" });
     const runs = [
       animate(fx, fx.get() + (to.left + to.width / 2 - (now.left + now.width / 2)) / around, { ...FLY_BACK, velocity: carry(fling.x) / around }),
@@ -1014,22 +1071,53 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     // waits for the flight itself to end, not for a clock: on a busy page the flight runs behind, and a viewer gone early
     // left the photo to snap from wherever it had got to into the tile's shape.
     let landed = false;
+    const done = () => {
+      document.removeEventListener("pointerdown", again, true);
+      homing.current = null;
+    };
     const land = () => {
       if (landed || trip.current !== mine) return;
       landed = true;
+      done();
       uncover();
       onClose();
     };
+    // Pressed again where it is landing (the tile is out of sight under it until it has landed, and takes no press itself):
+    // it comes straight back up from where it has got to.
+    const again = (e: PointerEvent) => {
+      if (landed || trip.current !== mine) return done();
+      if (e.clientX < to.left || e.clientX > to.right || e.clientY < to.top || e.clientY > to.bottom) return;
+      e.preventDefault();
+      e.stopPropagation();
+      done();
+      comeBack();
+    };
+    document.addEventListener("pointerdown", again, true);
     void Promise.all(runs.map((r) => r.finished)).then(land, land);
+    // Home as soon as it is there to the eye: a spring takes a long while to come quite to rest, and all that while the
+    // tile under it would take no press and the viewer would still be up.
+    // (The whole photo's own box, of which the tile shows the middle: as wide and as tall as it is at the tile's size.)
+    const home = { left: to.left + (to.width - box.width * k) / 2, top: to.top + (to.height - box.height * k) / 2, width: box.width * k, height: box.height * k };
+    const watch = () => {
+      if (landed || trip.current !== mine) return;
+      const at = img.getBoundingClientRect();
+      if (Math.abs(at.left - home.left) < 0.75 && Math.abs(at.top - home.top) < 0.75 && Math.abs(at.width - home.width) < 1 && Math.abs(at.height - home.height) < 1) return land();
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
     window.setTimeout(land, 900);
   };
   // Opened again while it was flying home (the same photo tapped as it landed): the same viewer is handed back, so it comes
   // back up from wherever it got to, rather than staying where it landed, over the chat, taking no touches, for good.
   const trip = useRef(0);
+  // What a flight home put up for itself (the copies over the tile), to take down if the flight is turned round.
+  const homing = useRef<(() => void) | null>(null);
   const present = useIsPresent();
-  const reopen = useEffectEvent(() => {
-    if (!flying) return;
+  // Back up from wherever it has got to on its way home.
+  const comeBack = () => {
     trip.current++;
+    homing.current?.();
+    homing.current = null;
     setFlying(false);
     const tile = tileOf(item.key);
     if (tile) cover(tile);
@@ -1044,6 +1132,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     for (const c of [ctl, ctr, cbr, cbl]) c.set(-1);
     animate(dim, 1, { duration: 0.24, ease: "easeOut" });
     animate(intro, 1, { duration: 0.24, ease: "easeOut" });
+  };
+  const reopen = useEffectEvent(() => {
+    if (flying) comeBack();
   });
   useEffect(() => {
     if (!present) return;

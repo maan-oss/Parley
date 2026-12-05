@@ -10,7 +10,7 @@ import { askDeviceLock, deviceLockKind, makePasskeyLock, type PasskeyLock } from
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import { FaceGlyph } from "./face-glyph";
-import { Button, FloatField, Group, Reveal, Row, Sheet, Spinner, Switch, useIsComputer } from "./ui";
+import { Avatar, Button, FloatField, Group, Reveal, Row, Sheet, Spinner, Switch, useIsComputer } from "./ui";
 import { checkMyPassword } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { PinFlow, PinSheet } from "./chat-sheets";
@@ -21,6 +21,7 @@ import { updateSettled } from "./updating";
 // The lock over the app while it is locked (app-lock-gate.tsx puts it there): the face, or the PIN. Once it opens, the cover
 // fades and grows a little as it goes, and the app is there underneath.
 export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
+  const t = useT();
   const [lock] = useState(() => readAppLock());
   // Opened: a green tick draws itself all the way in the middle (the face's own mark already ends on one), and only once it
   // has finished does the cover go.
@@ -42,7 +43,8 @@ export function LockScreen({ onUnlock }: { onUnlock: () => void }) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-labelledby="app-lock-title"
+      // Said, not shown: the screen's one line of words is what to do ("Enter your PIN"), large, in its middle.
+      aria-label={t("settings.appLock.lockedTitle")}
       // On a phone the PIN is typed on keys of its own (PinFlow's keypad), so no keyboard comes up as the app opens and
       // nothing slides about; it sits a little below the top, the keys within a thumb's reach. On a computer, in the middle.
       className={cn("app-lock-cover fixed inset-0 z-[400] grid justify-items-center overflow-y-auto bg-background px-6 pt-[max(8dvh,calc(env(safe-area-inset-top)+28px))] pb-[max(24px,env(safe-area-inset-bottom))] md:place-items-center md:py-10", phase === "leaving" && "app-lock-leaving")}
@@ -92,13 +94,11 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
     };
   }, []);
   return (
-    <div className="w-full max-w-[320px]">
-      <div className="metal mx-auto mb-5 grid size-14 place-items-center rounded-full">
-        <ShieldCheck size={26} aria-hidden />
-      </div>
-      <h1 id="app-lock-title" className="text-center text-[22px] font-bold tracking-[-0.01em]">{t("settings.appLock.lockedTitle")}</h1>
-      <div className="mt-6">
+    <div className="flex w-full max-w-[440px] flex-col items-center">
+      <LockFace />
+      <div className="mt-6 w-full md:mt-8">
         <PinFlow
+          big
           steps={[{ key: "pin", title: t("settings.appLock.enter") }]}
           submitLabel={t("settings.appLock.unlock")}
           onSubmit={({ pin }) => checkAppPin(pin)}
@@ -107,12 +107,25 @@ function PinLock({ onUnlock }: { onUnlock: () => void }) {
           autoFocus={desktop}
         />
         {biometric && (
-          <Button variant="ghost" onClick={() => void tryBiometric()} className="mt-3 w-full">
+          <Button variant="ghost" onClick={() => void tryBiometric()} className="app-lock-rise mx-auto mt-3 flex w-full max-w-[398px] [--i:4]">
             <Fingerprint size={17} strokeWidth={1.9} aria-hidden />
             {t("settings.appLock.useBiometric")}
           </Button>
         )}
       </div>
+    </div>
+  );
+}
+
+// Whose Parley is locked: the account's own picture over the words, as the account switch shows it on its way here (the
+// switch's picture comes to rest on this one, switch-veil.tsx: data-lock-face). Left out on a short phone, where the keys
+// need the room.
+function LockFace() {
+  const { state } = useApp();
+  const me = state.me;
+  return (
+    <div data-lock-face className="app-lock-rise app-lock-face rounded-full shadow-[0_22px_44px_-20px_rgb(0_0_0/0.45)] [--i:0] [@media(max-height:719px)]:hidden md:block!">
+      <Avatar name={me.name} hue={me.hue} photo={me.photo} size={76} />
     </div>
   );
 }
@@ -146,14 +159,13 @@ function FaceLock({ lock, onUnlock }: { lock: AppLock; onUnlock: (tick: boolean)
     return () => window.clearTimeout(id);
   }, []);
   return (
-    <div className="flex w-full max-w-[320px] flex-col items-center text-center">
+    <div className={cn("flex w-full flex-col items-center text-center", pin ? "max-w-[440px]" : "max-w-[320px]")}>
       {!pin && <FaceGlyph state={state === "ok" ? "ok" : state === "asking" ? "scan" : "fail"} size={88} />}
-      <h1 id="app-lock-title" className="mt-5 text-[22px] font-bold tracking-[-0.01em]">
-        {t("settings.appLock.lockedTitle")}
-      </h1>
+      {/* With the face asked for, the screen says what it is; typing the PIN, the PIN's own words are its heading. */}
+      {!pin && <h1 className="mt-5 text-[22px] font-bold tracking-[-0.01em]">{t("settings.appLock.lockedTitle")}</h1>}
       {pin ? (
-        <div className="mt-6 w-full">
-          <PinFlow steps={[{ key: "pin", title: t("settings.appLock.enter") }]} submitLabel={t("settings.appLock.unlock")} onSubmit={({ pin: p }) => checkAppPin(p)} onDone={() => onUnlock(true)} keypad={!desktop} autoFocus={desktop} />
+        <div className="w-full">
+          <PinFlow big steps={[{ key: "pin", title: t("settings.appLock.enter") }]} submitLabel={t("settings.appLock.unlock")} onSubmit={({ pin: p }) => checkAppPin(p)} onDone={() => onUnlock(true)} keypad={!desktop} autoFocus={desktop} />
         </div>
       ) : (
         <div className="face-step-in mt-7 flex w-full flex-col gap-2">

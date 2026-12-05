@@ -12,7 +12,7 @@ import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText } from "./ui";
+import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText, useHoverGlide } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
@@ -53,6 +53,7 @@ export function CallsScreen() {
   const [reminding, setReminding] = useState<CallLog | null>(null);
   // On a computer Calls is two panes: the log, and beside it the call picked in the log (its info), who to call, or the rest.
   const split = useIsSplit();
+  const recentList = useHoverGlide<HTMLUListElement>(0, 3);
   // On a computer the space beside the log is where calls are made: who to call (CallPad) unless a new call link, a booked
   // call or a call's info is open there in its place. Nothing opens in a window over it; on a phone each is a sheet.
   const [pane, setPane] = useState<{ kind: "link"; id: string | null; n: number } | { kind: "schedule"; call: ScheduledCall | null; n: number } | null>(null);
@@ -294,7 +295,7 @@ export function CallsScreen() {
 
         {/* No heading over nothing: with no calls the empty picture says it. */}
         {shownRows.length > 0 && <h3 className="px-4 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-6">{t("calls.recent")}</h3>}
-        <ul role="list" aria-label={t("calls.recent")} className="mx-0 md:mx-2">
+        <ul ref={recentList} data-hover-glide="card" role="list" aria-label={t("calls.recent")} className="relative mx-0 md:mx-2">
           {/* Switching between All and Missed, the calls that stay glide to their new places and the others fade out, rather
               than the list jumping. */}
           <AnimatePresence initial={false} mode="popLayout">
@@ -327,13 +328,14 @@ export function CallsScreen() {
               <motion.li key={c.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
                   className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.05] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
+                  // Under the pointer: the list's one card, which glides from row to row (useHoverGlide).
+                  data-glide-row={split && info?.[0] === c.id ? "off" : ""}
                   onContextMenu={(e) => {
                     e.preventDefault();
                     setMenu({ call: c, x: e.clientX, y: e.clientY });
                   }}
                 >
-                  {/* On a computer the open call sits on a raised card, as the open chat does, and a row under the pointer lifts
-                      onto the same card, a touch lighter. */}
+                  {/* On a computer the open call sits on a raised card, as the open chat does. */}
                   <RowCard on={split && info?.[0] === c.id} />
                   {/* The row opens the call's menu (call back, video, favourite, delete); the button at the end calls back at once. On a
                       computer it opens the call's info beside the log, and the menu is a right-click. */}

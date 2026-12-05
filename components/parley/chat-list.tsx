@@ -41,7 +41,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE } from "./ui";
+import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -1154,12 +1154,13 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
     setSeenSwap({ swap, at: swapAt });
     setSwapped({ n: (swapped?.n ?? 0) + 1, dx: swapShift(seenSwap.at, swapAt, sign === -1) });
   }
-  const list = useRef<HTMLUListElement>(null);
+  // (On a computer, one raised card under the pointer for the whole list, gliding from row to row: useHoverGlide.)
+  const list = useHoverGlide<HTMLUListElement>(12, 3);
   useLayoutEffect(() => {
     if (swapped) swapIn(list.current, swapped.dx);
-  }, [swapped]);
+  }, [swapped, list]);
   return (
-    <ul ref={list} key={swap} role="list" aria-label={label} className={cn("relative flex flex-col", firstDrop && swapped === null && "rows-drop")}>
+    <ul ref={list} key={swap} data-hover-glide="card" role="list" aria-label={label} className={cn("relative flex flex-col", firstDrop && swapped === null && "rows-drop")}>
       <FlipList box={list} order={shown.map((c) => c.id).join(",")}>
         <AnimatePresence initial={false}>
           {shown.map((chat, i) => (
@@ -1191,7 +1192,7 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
     if (selectedId === chat.id) router.replace("/chats");
   });
   const firstShow = useFirstShow("request-rows");
-  const list = useRef<HTMLUListElement>(null);
+  const list = useHoverGlide<HTMLUListElement>(12, 3);
   const items = (chat: Chat): MenuItem[] => [
     { key: "accept", label: t("chats.requests.accept"), icon: Check, onSelect: () => void actions.accept(chat) },
     { key: "delete", label: t("chats.requests.delete"), icon: Trash2, onSelect: () => actions.remove(chat) },
@@ -1200,7 +1201,7 @@ function RequestRows({ chats, selectedId, desktop, now }: { chats: Chat[]; selec
   ];
   return (
     <>
-      <ul ref={list} role="list" aria-label={t("chats.requests.title")} className="relative flex flex-col">
+      <ul ref={list} data-hover-glide="card" role="list" aria-label={t("chats.requests.title")} className="relative flex flex-col">
         <FlipList box={list} order={chats.map((c) => c.id).join(",")}>
           <AnimatePresence initial={firstShow}>
             {chats.map((chat, i) => (
@@ -1282,9 +1283,8 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
     press.current = null;
   };
   return (
-    <div className="group relative">
+    <div className="group relative" data-glide-row={desktop ? (selected ? "off" : "") : undefined}>
       {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-[3px] rounded-2xl" transition={spring} />}
-      {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-[3px] rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
       <Link scroll={false}
         href={`/chats/${chat.id}`}
         prefetch={false}
@@ -1710,11 +1710,11 @@ function ChatRowView({
         }}
         onDragEnd={onDragEnd}
         className="group relative md:bg-transparent"
+        // Under a pointer a row lifts onto the same raised card the open chat sits on, a touch lighter, rather than taking a
+        // flat tint edge to edge: the list's one card, which glides to it (ChatRows, useHoverGlide).
+        data-glide-row={desktop ? (selected ? "off" : "") : undefined}
       >
         {selected && desktop && <motion.span layoutId="row-active" className="glass absolute inset-x-3 inset-y-[3px] rounded-2xl" transition={spring} />}
-        {/* Under a pointer a row lifts onto the same raised card the open chat sits on, a touch lighter, rather than taking a flat
-            tint edge to edge. */}
-        {desktop && !selected && <span aria-hidden className="glass pointer-events-none absolute inset-x-3 inset-y-[3px] rounded-2xl opacity-0 transition-opacity duration-200 group-hover:opacity-70" />}
         <Link scroll={false}
           href={`/chats/${chat.id}`}
           prefetch={false}

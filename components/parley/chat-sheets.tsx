@@ -132,7 +132,7 @@ interface PinStep {
 // that repeats a PIN (`reveal` off) shows only dots.
 // `keypad`: the digits are typed on keys drawn under the slots, as a phone's passcode screen does, instead of the system
 // keyboard (which, put up by itself as the app opened, slid the screen about). The hidden field is then left alone.
-function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, keypad = false }: { value: string; onChange: (v: string) => void; label: string; disabled?: boolean; autoFocus?: boolean; shake: number; reveal: boolean; keypad?: boolean }) {
+function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, keypad = false, big = false }: { value: string; onChange: (v: string) => void; label: string; disabled?: boolean; autoFocus?: boolean; shake: number; reveal: boolean; keypad?: boolean; big?: boolean }) {
   const controls = useAnimationControls();
   const ref = useRef<HTMLInputElement>(null);
   const [peek, setPeek] = useState<number | null>(null);
@@ -158,7 +158,7 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, 
   };
 
   const slots = (
-    <motion.div animate={controls} className="relative mx-auto flex w-fit items-center gap-2" dir="ltr">
+    <motion.div animate={controls} className={cn("relative mx-auto flex w-fit items-center gap-2", big && "md:gap-2.5")} dir="ltr">
       {Array.from({ length: 6 }, (_, i) => {
         const filled = i < value.length;
         const shown = filled && peek === i;
@@ -167,16 +167,21 @@ function PinSlots({ value, onChange, label, disabled, autoFocus, shake, reveal, 
           <span
             key={i}
             aria-hidden
-            className="relative grid h-[52px] w-[clamp(36px,11vw,44px)] place-items-center rounded-[15px] border border-foreground/15 bg-foreground/[0.05]"
+            className={cn(
+              "relative grid place-items-center border border-foreground/15 bg-foreground/[0.05] transition-[border-color,background-color] duration-150",
+              // The lock screen's own: larger, as a phone's passcode cells are, with the cell being typed into picked out.
+              big ? "h-[56px] w-[clamp(40px,12vw,58px)] rounded-[17px] md:h-[68px] md:rounded-[20px]" : "h-[52px] w-[clamp(36px,11vw,44px)] rounded-[15px]",
+              big && next && !filled && "border-foreground/40 bg-foreground/[0.08]",
+            )}
           >
-            {next && !filled && <span className="pin-caret h-6 w-[2px] rounded-full bg-foreground" />}
+            {next && !filled && <span className={cn("pin-caret w-[2px] rounded-full bg-foreground", big ? "h-7 md:h-8" : "h-6")} />}
             <AnimatePresence initial={false} mode="popLayout">
               {shown ? (
-                <motion.span key="digit" initial={{ opacity: 0, transform: "translateY(6px) scale(1)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} exit={{ opacity: 0, transform: "translateY(0px) scale(0.4)" }} transition={fadeFast} className="text-[22px] leading-none font-semibold tabular-nums">
+                <motion.span key="digit" initial={{ opacity: 0, transform: "translateY(6px) scale(1)" }} animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }} exit={{ opacity: 0, transform: "translateY(0px) scale(0.4)" }} transition={fadeFast} className={cn("leading-none font-semibold tabular-nums", big ? "text-[26px] md:text-[30px]" : "text-[22px]")}>
                   {value[i]}
                 </motion.span>
               ) : filled ? (
-                <motion.span key="dot" initial={{ opacity: 0, transform: "scale(0.3)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} className="size-3 rounded-full bg-foreground" />
+                <motion.span key="dot" initial={{ opacity: 0, transform: "scale(0.3)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} className={cn("rounded-full bg-foreground", big ? "size-3.5 md:size-4" : "size-3")} />
               ) : null}
             </AnimatePresence>
           </span>
@@ -233,6 +238,7 @@ export function PinFlow({
   onDone,
   autoFocus = true,
   keypad = false,
+  big = false,
 }: {
   steps: PinStep[];
   submitLabel: string;
@@ -241,6 +247,9 @@ export function PinFlow({
   autoFocus?: boolean;
   // Keys on the screen instead of the system keyboard (the app lock on a phone).
   keypad?: boolean;
+  // The app lock's own screen: the words are its heading, large, and the cells are large under them, each part arriving in
+  // turn as the screen opens (app-lock-rise, globals.css).
+  big?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const [values, setValues] = useState<Record<string, string>>({});
@@ -288,9 +297,9 @@ export function PinFlow({
 
   const seconds = waiting && now !== null ? Math.ceil((retryAt - now) / 1000) : 0;
   return (
-    <form onSubmit={next} className="flex flex-col items-center gap-4 text-center">
-      {/* The lock screen (keypad) has its own mark over its title already. */}
-      {!keypad && (
+    <form onSubmit={next} className={cn("flex flex-col items-center text-center", big ? "gap-4 md:gap-5" : "gap-4")}>
+      {/* The lock screen has its own mark over its heading already. */}
+      {!keypad && !big && (
         <span className="metal grid size-14 place-items-center rounded-full shadow-[0_18px_36px_-18px_rgb(0_0_0/0.6)]">
           {step.confirms ? <ShieldCheck size={22} strokeWidth={1.8} /> : <Lock size={22} strokeWidth={1.8} />}
         </span>
@@ -311,12 +320,19 @@ export function PinFlow({
           animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
           exit={{ opacity: 0, transform: "translateX(-28px)" }}
           transition={spring}
-          className="flex w-full flex-col items-center gap-4"
+          className={cn("flex w-full flex-col items-center", big ? "gap-6 md:gap-8" : "gap-4")}
         >
-          <div>
-            <p className="text-[17px] font-semibold tracking-tight">{step.title}</p>
+          <div className={cn(big && "app-lock-rise [--i:1]")}>
+            {big ? (
+              <h1 id="app-lock-title" className="text-[30px] leading-[1.1] font-bold tracking-[-0.025em] text-balance md:text-[40px]">
+                {step.title}
+              </h1>
+            ) : (
+              <p className="text-[17px] font-semibold tracking-tight">{step.title}</p>
+            )}
             {step.hint && <p className="mx-auto mt-1 max-w-[34ch] text-[13.5px] leading-relaxed text-muted-foreground">{step.hint}</p>}
           </div>
+          <div className={cn("w-full", big && "app-lock-rise [--i:2]")}>
           <PinSlots
             value={pin}
             onChange={(v) => {
@@ -329,10 +345,12 @@ export function PinFlow({
             shake={shake}
             reveal={!step.confirms}
             keypad={keypad}
+            big={big}
           />
+          </div>
         </motion.div>
       </AnimatePresence>
-      <p role="alert" aria-live="assertive" className={cn("min-h-[20px] max-w-[36ch] text-[13.5px] leading-snug", error ? "text-(--danger)" : "text-muted-foreground")}>
+      <p role="alert" aria-live="assertive" className={cn("min-h-[20px] max-w-[36ch] leading-snug", big ? "text-[14.5px]" : "text-[13.5px]", error ? "text-(--danger)" : "text-muted-foreground")}>
         {waiting
           ? t("errors.pin.wait", { count: seconds })
           : error
@@ -341,7 +359,7 @@ export function PinFlow({
               : errorText(error.failure)
             : ""}
       </p>
-      <Button type="submit" className="w-full max-w-[320px]" disabled={busy || waiting || pin.length < 4}>
+      <Button type="submit" className={cn("w-full", big ? "app-lock-rise max-w-[398px] [--i:3] md:h-12 md:text-[16px]" : "max-w-[320px]")} disabled={busy || waiting || pin.length < 4}>
         {busy ? t("info.pin.checking") : last ? submitLabel : t("common.next")}
       </Button>
     </form>

@@ -50,7 +50,7 @@ export function ProfileCard({ person, editable = false, compact = false }: { per
       )}
 
       <div className={cn("-mt-[42px] flex flex-col items-center px-4 text-center", compact ? "gap-1" : "gap-1.5")}>
-        <div className="rounded-full ring-[5px] ring-background">
+        <div data-photo-above className="rounded-full ring-[5px] ring-background">
           {editable ? (
             <EditablePhoto
               name={person.name}

@@ -127,6 +127,8 @@ export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link
   return (
     <div
       className="group relative flex items-center gap-3.5 px-5 py-2.5 active:bg-foreground/[0.05] md:rounded-2xl md:px-3 md:active:bg-transparent"
+      // In the call log, the log's one card comes under it with the pointer (calls.tsx, useHoverGlide).
+      data-glide-row=""
       onContextMenu={(e) => {
         e.preventDefault();
         onMenu(e.clientX, e.clientY);

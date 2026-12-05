@@ -24,7 +24,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Unfold, Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle } from "./ui";
+import { Unfold, Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -754,7 +754,7 @@ export const TOUCH_RAIL_ITEMS: readonly string[] = ["profile", "chats", "people"
 // On a tablet it is the phone's tab bar stood on its side: a floating column of glass clear of the screen's edges, as an
 // iPad's own sidebar floats, with only you and the tabs on it.
 const RAIL_ITEM =
-  "group relative flex h-[54px] w-[68px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]";
+  "group relative flex h-[54px] w-[68px] shrink-0 flex-col items-center justify-center gap-[5px] rounded-[18px] text-muted-foreground transition-[color,background-color,transform] duration-base hover:text-foreground active:scale-[0.92] touch:hover:bg-foreground/[0.06]";
 // A name always sits inside its item, with a little room each side, so the hover and the picked item's pill hold it whole: a
 // long one ("Communities") is set a touch smaller to fit (FitText) rather than running out past the pill.
 const RAIL_LABEL = "relative max-w-[60px] shrink-0 text-[10.5px] leading-[1.25] font-medium tracking-[-0.01em]";
@@ -819,7 +819,8 @@ const RailView = memo(function RailView({
   // The pill behind the open item is one shape that slides from item to item (a CSS transition on the snappy spring, run by
   // the compositor), so it moves at full smoothness while the screen it opens is still being drawn. It lands without a
   // slide the first time, and follows the items without one if the rail's layout shifts.
-  const railRef = useRef<HTMLElement>(null);
+  // (Under the pointer, one soft pill for the whole rail glides from item to item: useHoverGlide.)
+  const railRef = useHoverGlide<HTMLElement>();
   const pillRef = useRef<HTMLSpanElement>(null);
   const railStill = usePrefersReducedMotion();
   // Your profile is one of the rail's places too: the same pill sits behind your photo while it is open.
@@ -850,7 +851,7 @@ const RailView = memo(function RailView({
     });
     ro.observe(nav);
     return () => ro.disconnect();
-  }, [activeTab, railStill]);
+  }, [activeTab, railStill, railRef]);
   // The opened tab's icon gives the same small pop as on the phone's bar as the pill arrives; not as the rail first shows.
   const poppedTab = useRef(activeTab);
   useEffect(() => {
@@ -858,17 +859,17 @@ const RailView = memo(function RailView({
     poppedTab.current = activeTab;
     if (railStill || !activeTab) return;
     railRef.current?.querySelector<HTMLElement>('[data-rail-tab="on"] [data-tab-icon]')?.animate([{ scale: "0.8" }, { scale: "1" }], { duration: TAB_POP.duration, easing: TAB_POP.easing });
-  }, [activeTab, railStill]);
+  }, [activeTab, railStill, railRef]);
   // The rail has no Settings item: your photo at its top is the way in, to your profile and the settings beside it.
   const tabs = railTabs(showUpdates).flatMap((tab) => (tab.href === "/settings" ? [] : tab.href === "/channels" ? [tab, RAIL_ONLY] : [tab]));
   // Pressing and holding (or right-clicking) your photo opens the Accounts sheet (accounts-store.tsx).
   const press = useAccountsPress();
 
   return (
-    <nav ref={railRef} aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex touch:my-2.5 touch:ms-2.5 touch:rounded-[28px] touch:border-e-0 touch:glass-strong touch:py-2 touch:shadow-[0_14px_36px_-18px_rgb(0_0_0/0.45)]">
+    <nav ref={railRef} data-hover-glide="rail" aria-label={t("chats.nav.label")} className="no-scrollbar relative hidden w-[76px] shrink-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain border-e border-foreground/[0.08] bg-sidebar/80 py-3 backdrop-blur-xl md:flex touch:my-2.5 touch:ms-2.5 touch:rounded-[28px] touch:border-e-0 touch:glass-strong touch:py-2 touch:shadow-[0_14px_36px_-18px_rgb(0_0_0/0.45)]">
       <span ref={pillRef} aria-hidden className="pointer-events-none absolute top-0 left-0 rounded-[18px] bg-foreground/[0.08] opacity-0" />
       <Tooltip text={me.name} side="end">
-      <Link scroll={false} href="/settings/account" data-rail-profile data-rail-tab={meActive ? "on" : ""} aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
+      <Link scroll={false} href="/settings/account" data-rail-profile data-glide-row={meActive ? "off" : ""} data-rail-tab={meActive ? "on" : ""} aria-label={t("chats.nav.profile")} aria-current={meActive ? "page" : undefined} className={cn(RAIL_ITEM, "[-webkit-touch-callout:none]")} {...press}>
         <span className="relative rounded-full">
           <Avatar name={me.name} hue={me.hue} photo={me.photo} size={28} />
           <OthersDot meId={me.id} className="-top-0.5 -end-0.5 ring-2 ring-sidebar" />
@@ -888,6 +889,7 @@ const RailView = memo(function RailView({
           <Link scroll={false}
             href={tab.href}
             prefetch
+            data-glide-row={active ? "off" : ""}
             data-rail-tab={active ? "on" : ""}
             aria-label={badge > 0 ? badgeName(t, tab.href, label, badge) : label}
             aria-current={isActive(pathname, tab.href) ? "page" : undefined}
@@ -914,13 +916,13 @@ const RailView = memo(function RailView({
           and the list's own search field is the way to search. */}
       <div className="mt-auto flex shrink-0 flex-col items-center gap-1 pt-3 touch:hidden">
         <Tooltip text={t("chats.feedback.title")} side="end">
-          <button type="button" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} className={RAIL_ITEM}>
+          <button type="button" data-glide-row="" onClick={() => setFeedback(true)} aria-label={t("chats.feedback.title")} className={RAIL_ITEM}>
             <Bug size={NAV_ICON} strokeWidth={1.7} aria-hidden />
             <span aria-hidden className="contents"><FitText className={RAIL_LABEL}>{t("chats.nav.feedback")}</FitText></span>
           </button>
         </Tooltip>
         <Tooltip text={t("chats.nav.search")} side="end">
-          <button type="button" onClick={onSearch} aria-label={t("chats.nav.search")} className={RAIL_ITEM}>
+          <button type="button" data-glide-row="" onClick={onSearch} aria-label={t("chats.nav.search")} className={RAIL_ITEM}>
             <Search size={NAV_ICON} strokeWidth={1.7} aria-hidden />
             <span aria-hidden className="contents"><FitText className={RAIL_LABEL}>{t("common.search")}</FitText></span>
           </button>

@@ -39,7 +39,7 @@ export function PersonSheet({ person, onClose, onMessage, layer }: { person: { i
         {/* The banner and the photo each open whole when tapped, as on the person's own page. */}
         <ViewableBanner name={name} banner={user?.banner} hue={user?.hue ?? 210} className="rounded-[22px]" />
         <div className="-mt-[46px] flex flex-col items-center gap-1 px-2 text-center">
-          <div className="rounded-full ring-[5px] ring-(--sheet-bg,var(--background))">
+          <div data-photo-above className="rounded-full ring-[5px] ring-(--sheet-bg,var(--background))">
             <EditablePhoto still over name={name} hue={user?.hue ?? 210} photo={user?.photo ?? ""} size={92} canEdit={false} subject="profile" onSave={() => {}} />
           </div>
           <h2 dir="auto" className="mt-2 max-w-full truncate text-[23px] leading-tight font-bold tracking-[-0.02em]">

@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { createPortal } from "react-dom";
 import { VEIL_FACE, VEIL_FACE_TOP, VEIL_NAME_TOP, clearCssVeil, takeArrival, type Arrival } from "@/lib/switch-veil";
+import { readAppLock } from "@/lib/app-lock";
 import { motionReduced, springCss } from "./spring-css";
 
 // The two halves of an account switch's movement (lib/switch-veil.ts has the whole story). SwitchVeil is the page leaving: the
@@ -122,7 +123,24 @@ function appDrawn(maxMs: number): Promise<void> {
   });
 }
 
+// The arriving account's lock screen, once it is really drawn (components/parley/app-lock.tsx; until its code has loaded a plain
+// cover stands in for it), or null if none comes in time.
+function lockDrawn(maxMs: number): Promise<HTMLElement | null> {
+  return new Promise((resolve) => {
+    const until = performance.now() + maxMs;
+    const look = () => {
+      const cover = document.querySelector<HTMLElement>(".app-lock-cover");
+      if (cover || performance.now() > until) return resolve(cover);
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+}
+
 // The page that loaded in from a switch. Drawn in the root layout, outside the app's own tree, so it lifts whatever shows first.
+// An account that opens locked (lib/app-lock.ts) is not shown at all: the veil stays until its lock screen is drawn, then lifts
+// onto that, and the photo, instead of going off to the rail, comes to rest on the lock screen's own picture just above where
+// it was. The lock screen's words and cells wait for that moment to rise in (globals.css, data-lock-arrival).
 export function SwitchArrival() {
   const [arrival, setArrival] = useState<Arrival | null>(null);
   const [done, setDone] = useState(false);
@@ -142,12 +160,44 @@ export function SwitchArrival() {
     if (!arrival) return;
     clearCssVeil();
     let live = true;
+    const root = document.documentElement;
+    // Known at once, from this device: whether the account arriving has a lock.
+    const locked = readAppLock() !== null;
+    if (locked) root.setAttribute("data-lock-arrival", "");
     void (async () => {
       await appDrawn(1600);
+      const lock = locked ? await lockDrawn(3000) : null;
       // One more frame, so the screen under the veil has painted before it shows.
       await new Promise((r) => requestAnimationFrame(() => r(null)));
       if (!live || !veil.current || !face.current || !name.current) return;
       const still = motionReduced();
+      if (lock) {
+        const slot = lock.querySelector<HTMLElement>("[data-lock-face]")?.getBoundingClientRect();
+        const rest = !still && slot && slot.width > 0 ? slot : null;
+        // The lock screen's parts start to rise as the veil goes. Its own picture stays out of sight until the photo has come
+        // to rest on it (data-lock-landing), and is then simply there in the photo's place: one picture all the way, never two.
+        root.setAttribute("data-lock-arrived", "");
+        if (rest) root.setAttribute("data-lock-landing", "");
+        root.removeAttribute("data-lock-arrival");
+        void run(name.current, still ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0, transform: "translateY(6px)" }], { duration: 160, easing: "ease-out" });
+        if (rest) {
+          // Only the veil's ground clears: the photo on it stays whole while it moves.
+          const ground = getComputedStyle(veil.current).backgroundColor;
+          await Promise.all([
+            run(veil.current, [{ backgroundColor: ground }, { backgroundColor: "transparent" }], spring(0.4, 0, 60)),
+            run(face.current, [{ transform: "none" }, { transform: onto(rest) }], spring(0.46, 0.1)),
+          ]);
+        } else {
+          await Promise.all([
+            run(veil.current, [{ opacity: 1 }, { opacity: 0 }], still ? FADE : spring(0.4, 0, 60)),
+            run(face.current, still ? [{ opacity: 1 }, { opacity: 0 }] : [{ transform: "none", opacity: 1 }, { transform: "scale(0.86)", opacity: 0 }], still ? FADE : spring(0.3)),
+          ]);
+        }
+        root.removeAttribute("data-lock-landing");
+        if (live) setDone(true);
+        return;
+      }
+      root.removeAttribute("data-lock-arrival");
       const target = still ? null : homeOfFace();
       void run(name.current, still ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 1 }, { opacity: 0, transform: "translateY(-4px)" }], { duration: 140, easing: "ease-out" });
       await Promise.all([
@@ -160,6 +210,8 @@ export function SwitchArrival() {
     })();
     return () => {
       live = false;
+      root.removeAttribute("data-lock-arrival");
+      root.removeAttribute("data-lock-landing");
     };
   }, [arrival]);
 

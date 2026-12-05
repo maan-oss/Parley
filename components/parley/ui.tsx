@@ -1529,6 +1529,45 @@ function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[]
   }
   return { flow, pinned, cards };
 }
+// What is pinned to the foot of what scrolls it is held there only while the page runs on under it. Where the page is shorter
+// than its room (a form in a pane on a computer), it stands where the page ends and goes with the page. `held`: how far above
+// its own place in the page it is held now (0: not held). `room`: how far under where it stands it could go before it was.
+function scrollerOf(el: HTMLElement): HTMLElement | null {
+  let node: HTMLElement | null = el.parentElement;
+  while (node && !/(auto|scroll)/.test(getComputedStyle(node).overflowY)) node = node.parentElement;
+  return node;
+}
+function pinOf(el: HTMLElement): { held: number; room: number } {
+  const r = el.getBoundingClientRect();
+  const kept = el.style.position;
+  el.style.position = "static";
+  const free = el.getBoundingClientRect().top;
+  el.style.position = kept;
+  const held = Math.max(0, free - r.top);
+  if (held >= 0.5) return { held, room: 0 };
+  const scroller = scrollerOf(el);
+  const foot = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+  return { held: 0, room: Math.max(0, foot - (parseFloat(getComputedStyle(el).bottom) || 0) - r.bottom) };
+}
+// Such a block's move while the page's foot above it travels from `from` px to `to` px off where the page now ends (a fold
+// above it opening or shutting, a block above it growing or shrinking). It follows the foot only past `free`: the first `free`
+// px of the foot's way leave it where it is (it is held, or is about to be). Run on the same curve as the fold's.
+function pinFrames(from: number, to: number, free: number, sign: 1 | -1): { y: number; offset: number }[] {
+  const at = (d: number) => sign * Math.max(0, d - free);
+  const frames = [{ y: at(from), offset: 0 }];
+  if (free > Math.min(from, to) && free < Math.max(from, to)) frames.push({ y: 0, offset: (free - from) / (to - from) });
+  frames.push({ y: at(to), offset: 1 });
+  return frames;
+}
+// The same for a fold, in full: the block above it goes from `h0` px hidden to `h1`, and the page, scrolled, gives `give` px
+// of its scroll back meanwhile (it will have that much less to scroll once the block is out: flipFold). `d`: how far its own
+// place in the page is under where it is held (over it, when it isn't held: minus its room). It is drawn where it would
+// stand were the block already as tall as it is shown, which is its own place until that reaches the line it is held at.
+function pinPath(d: number, h0: number, h1: number, give: number): { y: number; offset: number }[] {
+  const at = (q: number) => Math.min(d + give * q - (h0 + (h1 - h0) * q), 0) - Math.min(d + give * q, 0);
+  const knees = [(h0 - d) / (give - (h1 - h0)), give > 0 ? -d / give : -1].filter((q) => Number.isFinite(q) && q > 0.001 && q < 0.999).sort((a, b) => a - b);
+  return [0, ...knees, 1].map((q) => ({ y: at(q), offset: q }));
+}
 // A box shown down to `cut` px above its foot, its lower corners still round and its top and sides (shadow and all) whole.
 function footClip(el: HTMLElement, cut: number): string {
   const w = el.offsetWidth;
@@ -1713,7 +1752,28 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   const clear = () => {
     for (const ring of rings.splice(0)) ring.remove();
   };
-  if (detail.travel > 0.5)
+  const loose = !box.closest("[data-sheet-panel]");
+  const scroller = loose ? scrollerOf(box) : null;
+  // Folding away at the foot of a scrolled page: once the block is out of the page there is less to scroll, and the page
+  // is no longer scrolled as far as it was. Left to the end, that was a jump (everything slid up for the fold, then
+  // dropped back down the moment the block went). The page gives that scroll back in step with the fold instead (below),
+  // so what is above comes down as the block goes and nothing moves when it is taken out.
+  const scrolled = scroller && !opening ? scroller.scrollTop : 0;
+  const give = scroller && !opening ? Math.min(scrolled, Math.max(0, scrolled - (scroller.scrollHeight - scroller.clientHeight - H * (to - from)))) : 0;
+  // No sheet round it (a pane, a page): what is pinned under it goes with the page as far as the page would carry it, and
+  // stays where it is held while the page runs on under it.
+  if (loose) {
+    for (const s of below.pinned) {
+      const pin = pinOf(s);
+      const frames = pinPath(pin.held > 0 ? pin.held : -pin.room, H * from, H * to, give > 0.5 ? give : 0);
+      if (frames.every((f) => Math.abs(f.y) < 0.5)) continue;
+      all.push(
+        still(s)
+          ? s.animate(frames.map((f) => ({ transform: `translateY(${f.y}px)`, offset: f.offset })), timing)
+          : s.animate(frames.map((f) => ({ translate: `0 ${f.y}px`, offset: f.offset })), { ...timing, composite: "add" }),
+      );
+    }
+  } else if (detail.travel > 0.5)
     for (const s of below.pinned)
       all.push(
         still(s)
@@ -1723,6 +1783,16 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   // (What is in the block doesn't fade as well: it is uncovered and covered by the block's own edge. A fade made it one
   // more picture for the phone to make and throw away at each fold, and opening, an empty box with its rows arriving late.)
   void face;
+  // The scroll the page gives back as the block folds away (see `give`), frame by frame with the fold.
+  let giving = 0;
+  if (scroller && give > 0.5) {
+    const step = () => {
+      const p = lead.effect?.getComputedTiming().progress;
+      scroller.scrollTop = scrolled - give * (p ?? 1);
+      giving = p == null || p >= 1 ? 0 : requestAnimationFrame(step);
+    };
+    giving = requestAnimationFrame(step);
+  }
   lead.onfinish = () => {
     // Open: the card's own foot is where the stand-in was. (Folded away, it stays until the block is out of the page.)
     if (opening) {
@@ -1734,6 +1804,7 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   return {
     stop: () => {
       lead.onfinish = null;
+      cancelAnimationFrame(giving);
       for (const a of all) a.cancel();
       clear();
       unset();
@@ -1814,7 +1885,27 @@ function flipResize(box: HTMLElement, face: HTMLElement, delta: number): { stop:
   const start = grow ? -D : D;
   for (const el of below.flow)
     all.push(still(el) ? el.animate([{ transform: `translateY(${start}px)` }, { transform: "translateY(0px)" }], timing) : el.animate([{ translate: `0 ${start}px` }, { translate: "0 0" }], { ...timing, composite: "add" }));
-  if (detail.travel > 0.5)
+  const page = box.closest("[data-sheet-panel]") ? null : scrollerOf(box);
+  if (!box.closest("[data-sheet-panel]") && (!page || page.scrollTop < 0.5)) {
+    // No sheet round it, the page not scrolled: what is pinned under it comes from where the page stood before, as far as it
+    // stood there itself. (Grown, the page's foot was `D` higher; shrunk, `D` lower, and the block went down with it only until
+    // it was held.)
+    for (const el of below.pinned) {
+      const pin = pinOf(el);
+      const down = Math.min(D, pin.room);
+      const frames = grow
+        ? pinFrames(D, 0, pin.held, -1)
+        : down < D
+          ? [{ y: down, offset: 0 }, { y: down, offset: (D - down) / D }, { y: 0, offset: 1 }]
+          : [{ y: D, offset: 0 }, { y: 0, offset: 1 }];
+      if (frames.every((f) => f.y === 0)) continue;
+      all.push(
+        still(el)
+          ? el.animate(frames.map((f) => ({ transform: `translateY(${f.y}px)`, offset: f.offset })), timing)
+          : el.animate(frames.map((f) => ({ translate: `0 ${f.y}px`, offset: f.offset })), { ...timing, composite: "add" }),
+      );
+    }
+  } else if (detail.travel > 0.5)
     for (const el of below.pinned) {
       const frames = grow ? [`translateY(${-detail.travel}px)`, "translateY(0px)"] : ["translateY(0px)", `translateY(${-detail.travel}px)`];
       all.push(still(el) ? el.animate([{ transform: frames[0] }, { transform: frames[1] }], timing) : el.animate([{ translate: `0 ${grow ? -detail.travel : 0}px` }, { translate: `0 ${grow ? 0 : -detail.travel}px` }], { ...timing, composite: "add" }));
@@ -1894,12 +1985,87 @@ export function Folding({ show, id, bulk = false, className, children }: { show:
     </AnimatePresence>
   );
 }
-// The raised card under a row of a list on a computer: shown under the open one, and, a touch lighter, under the one the
-// pointer is on, easing in and out. The row is `group relative`; what is in it sits over the card (relative).
+// The raised card under a row of a list on a computer: shown under the open one. The row is `group relative`; what is in it
+// sits over the card (relative). The card under the row the pointer is on is the list's own, one for all its rows
+// (useHoverGlide); `lone`: a row that stands by itself, outside any such list, lights its own.
 // Each row's card stands a little inside its row, top and bottom, so a lit row and the picked one beside it are two cards
 // with a gap between them, never one card's edge pressed against the other's.
-export function RowCard({ on = false, className }: { on?: boolean; className?: string }) {
-  return <span aria-hidden className={cn("glass pointer-events-none absolute inset-x-0 inset-y-[3px] hidden rounded-2xl transition-opacity duration-200 md:block", on ? "opacity-100" : "opacity-0 group-hover:opacity-70", className)} />;
+export function RowCard({ on = false, lone = false, className }: { on?: boolean; lone?: boolean; className?: string }) {
+  return <span aria-hidden className={cn("glass pointer-events-none absolute inset-x-0 inset-y-[3px] hidden rounded-2xl transition-opacity duration-200 md:block", on ? "opacity-100" : lone ? "opacity-0 group-hover:opacity-70" : "opacity-0", className)} />;
+}
+
+// One card under the pointer for a whole list on a computer. Each row fading a card of its own in and out made a move from
+// one row to the next two cards blinking past each other; this is a single card that glides from the row left to the row
+// reached, comes up where the pointer enters the list and fades where it leaves. It is the list's own ::before (globals.css,
+// [data-hover-glide]), put in place by four numbers on the list and moved by the browser, off the page's own thread.
+// The list is `relative` and carries data-hover-glide ("card": the raised card of a list; "rail": the rail's soft pill); its
+// rows carry data-glide-row ("off" for a row that has its own card, the open one: no card comes under it).
+// `inset`: how far inside its row the card stands, across and down.
+const GLIDE = springCss(0.26, 0);
+export function useHoverGlide<T extends HTMLElement>(insetX = 0, insetY = 0): RefObject<T | null> {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    el.style.setProperty("--glide-ease", GLIDE.easing);
+    el.style.setProperty("--glide-ms", `${GLIDE.duration}ms`);
+    let on: HTMLElement | null = null;
+    let leaving = 0;
+    const hide = () => {
+      window.clearTimeout(leaving);
+      on = null;
+      el.removeAttribute("data-glide");
+    };
+    const place = (row: HTMLElement, glide: boolean) => {
+      const a = el.getBoundingClientRect();
+      const r = row.getBoundingClientRect();
+      // Shown afresh, it is simply there (it fades in where it is): only a move from one row to another is a glide.
+      if (!glide || motionReduced()) el.setAttribute("data-glide-jump", "");
+      el.style.setProperty("--glide-x", `${r.left - a.left - el.clientLeft + el.scrollLeft + insetX}px`);
+      el.style.setProperty("--glide-y", `${r.top - a.top - el.clientTop + el.scrollTop + insetY}px`);
+      el.style.setProperty("--glide-w", `${Math.max(0, r.width - 2 * insetX)}px`);
+      el.style.setProperty("--glide-h", `${Math.max(0, r.height - 2 * insetY)}px`);
+      if (el.hasAttribute("data-glide-jump")) {
+        void el.offsetWidth;
+        el.removeAttribute("data-glide-jump");
+      }
+      el.setAttribute("data-glide", "on");
+    };
+    const over = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const row = (e.target as Element | null)?.closest?.<HTMLElement>("[data-glide-row]") ?? null;
+      if (row && el.contains(row) && row.dataset.glideRow !== "off") {
+        window.clearTimeout(leaving);
+        if (row === on) return;
+        const glide = on !== null;
+        on = row;
+        place(row, glide);
+        return;
+      }
+      // Off the rows: over the open row (which has its own card) it goes at once; over a gap between two rows it waits a
+      // moment, since the pointer is most likely on its way to the next row, and then it glides there.
+      if (row) return hide();
+      window.clearTimeout(leaving);
+      leaving = window.setTimeout(hide, 90);
+    };
+    el.addEventListener("pointerover", over);
+    el.addEventListener("pointerleave", hide);
+    // The list changing under a pointer that isn't moving (a row arriving above it): the card goes with its row, or goes.
+    const ro = new ResizeObserver(() => {
+      if (!on) return;
+      if (on.isConnected && on.dataset.glideRow !== "off") place(on, false);
+      else hide();
+    });
+    ro.observe(el);
+    return () => {
+      window.clearTimeout(leaving);
+      el.removeEventListener("pointerover", over);
+      el.removeEventListener("pointerleave", hide);
+      ro.disconnect();
+      el.removeAttribute("data-glide");
+    };
+  }, [insetX, insetY]);
+  return ref;
 }
 
 // A block whose contents change (one form for another, a row added): it eases to its new height rather than jumping. It

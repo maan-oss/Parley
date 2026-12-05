@@ -475,7 +475,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
           (tap to see it whole), the chat's own colour otherwise. Whoever may edit a group's info changes its banner from the
           band, and its colour from the band's menu. */}
-      <div className="px-4 pt-1 md:px-5">
+      {/* On a computer or a tablet the band is the page's picture: nearly the pane's width, and taller than a banner's own
+          three to one, so it shows the middle of the banner large (opened, it shows whole). */}
+      <div className="px-4 pt-1 md:px-3">
         {isGroup && canEditPhoto ? (
           <motion.div initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} data-info-banner={banner ? "photo" : "tone"}>
             <EditableBanner
@@ -490,6 +492,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               }}
               extra={[{ key: "colour", label: t("info.banner.colour"), icon: Palette, onSelect: () => setToneOpen(true) }]}
               pickRef={bannerPick}
+              className="aspect-[3/1] rounded-[24px] md:aspect-[9/4] md:rounded-[28px]"
             />
           </motion.div>
         ) : (
@@ -497,7 +500,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             transition={spring}
-            className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)]"
+            className="relative aspect-[3/1] w-full overflow-hidden rounded-[24px] shadow-[inset_0_0_0_1px_var(--glass-line)] md:aspect-[9/4] md:rounded-[28px]"
             style={banner ? undefined : { background: bannerTone(bandHue) }}
             data-info-banner={banner ? "photo" : "tone"}
           >
@@ -512,8 +515,11 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         )}
       </div>
 
-      <div className="-mt-[52px] flex flex-col items-center gap-1.5 px-6 pb-6 text-center md:-mt-[56px]">
-        <div data-info-avatar={chat.id} className="relative rounded-full ring-[5px] ring-background">
+      {/* The photo over the band's lower edge, then the name and what goes with it, close under one another as one block.
+          (Only the photo takes the pointer over the band: the rest of this block's top lies across the band's foot.) */}
+      <div className="pointer-events-none -mt-[52px] flex flex-col items-center px-6 pb-6 text-center md:-mt-[56px] [&>*]:pointer-events-auto">
+        {/* data-photo-above: it stands over the band, so it stays in front as the band's picture lifts off to open (viewer.tsx). */}
+        <div data-info-avatar={chat.id} data-photo-above className="relative rounded-full ring-[5px] ring-background">
           <EditablePhoto
             still
             // Message yourself shows you, your own picture or initials, as the chat list and the chat's header do.
@@ -532,13 +538,13 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             }}
           />
         </div>
-        <div className="mt-2.5 flex max-w-full items-center justify-center gap-1.5">
+        <div className="mt-2.5 flex max-w-full items-center justify-center gap-1.5 md:mt-2">
           {/* A spacer as wide as the edit button keeps the name in the middle. */}
           {canEditText && <span aria-hidden className="size-8 shrink-0" />}
           <h2 className="min-w-0 truncate text-[24px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{chat.name}</h2>
           {canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="bar" size="sm" iconSize={14} className="text-muted-foreground" onClick={() => setEditText("name")} />}
         </div>
-        <p className="text-[14.5px] text-muted-foreground">
+        <p className="mt-0.5 text-[14.5px] leading-[1.3] text-muted-foreground">
           {isGroup
             ? chat.kind === "announcement"
               ? t("info.subtitle.channel", { count: channelCount })
@@ -547,10 +553,10 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               ? <bdi dir="ltr">@{shareUser.handle}</bdi>
               : ""}
         </p>
-        {partner && <p suppressHydrationWarning className="-mt-0.5 text-[12.5px] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
-        {partner?.business && <BusinessPill card={partner.business} />}
+        {partner && <p suppressHydrationWarning className="mt-px text-[12.5px] leading-[1.3] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
+        {partner?.business && <div className="mt-2"><BusinessPill card={partner.business} /></div>}
         {community && (
-          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-1.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]">
+          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]">
             <Users size={14} /> {t("info.partOf", { name: community.name })}
           </Link>
         )}

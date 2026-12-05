@@ -821,6 +821,50 @@ html[data-carry]::before {
     0 18px 40px -20px var(--glass-shadow);
 }
 
+/* One card under the pointer for a whole list on a computer (components/parley/ui.tsx, useHoverGlide): the list's own
+   ::before, put under the row the pointer is on by four numbers the hook sets, so going from row to row it glides there
+   (the browser moves it) where each row used to fade a card of its own. Shown afresh it is simply in place and fades in
+   (data-glide-jump); it fades where the pointer leaves the list. */
+@media (hover: hover) and (pointer: fine) {
+  [data-hover-glide]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--glide-w, 0px);
+    height: var(--glide-h, 0px);
+    translate: var(--glide-x, 0px) var(--glide-y, 0px);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      translate var(--glide-ms, 260ms) var(--glide-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+      width var(--glide-ms, 260ms) var(--glide-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+      height var(--glide-ms, 260ms) var(--glide-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+      opacity 180ms ease-out;
+  }
+  [data-hover-glide][data-glide-jump]::before {
+    transition: opacity 180ms ease-out;
+  }
+  [data-hover-glide][data-glide="on"]::before {
+    opacity: var(--glide-opacity, 1);
+  }
+  /* A list's raised card, as the open row's is, a touch lighter. */
+  [data-hover-glide="card"]::before {
+    --glide-opacity: 0.7;
+    border-radius: 16px;
+    background-color: var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 18px 40px -20px var(--glass-shadow);
+  }
+  /* The rail's: the soft pill an item lights with. */
+  [data-hover-glide="rail"]::before {
+    border-radius: 18px;
+    background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
+  }
+}
+
 /* Metal: a glossy ink (or bright, on charcoal) fill with a bevel. Used for the active and primary controls. */
 @utility metal {
   background-image: linear-gradient(180deg, var(--metal-top) 0%, var(--metal-mid) 55%, var(--metal-bottom) 100%);
@@ -2802,6 +2846,39 @@ html[data-reduce-motion="true"] [role="alert"] {
   transform: scale(1.06);
   filter: blur(6px);
   pointer-events: none;
+}
+/* The lock screen arriving: the account's picture, the words, the cells and the button each rise into place a beat after
+   the one above (--i is its turn). */
+.app-lock-rise {
+  animation: app-lock-rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 40ms);
+}
+@keyframes app-lock-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+/* Arriving from an account switch (components/parley/switch-veil.tsx): the screen waits under the switch's veil, and its
+   parts start to rise as the veil lifts. The picture doesn't rise at all: the switch's own picture comes to rest on it. */
+html[data-lock-arrival] .app-lock-rise {
+  animation-play-state: paused;
+}
+html[data-lock-arrival] .app-lock-face,
+html[data-lock-arrived] .app-lock-face {
+  animation: none;
+}
+/* (Out of sight until the switch's picture has come to rest on it, so there is one picture all the way and never two.) */
+html[data-lock-landing] .app-lock-face {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-lock-rise {
+    animation: none;
+  }
+}
+html[data-reduce-motion="true"] .app-lock-rise {
+  animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
   .face-glyph[data-state="scan"] .face-glyph-corners,

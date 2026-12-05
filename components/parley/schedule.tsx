@@ -446,9 +446,9 @@ export function ScheduleForm({ initial, presetUserId, onDone }: { initial: Sched
       {/* Pinned to the foot of the sheet, so the action stays in reach: what it books, in one line, over the button. */}
       <div className="sheet-foot flex flex-col gap-2">
         {person && (
-          <p className="truncate text-center text-[13px] text-muted-foreground" suppressHydrationWarning>
+          <p className="truncate px-3.5! py-1.5! text-center text-[14.5px] leading-snug text-muted-foreground" suppressHydrationWarning>
             <span className="font-semibold text-foreground">{summary}</span>
-            {" · "}
+            <span aria-hidden className="mx-1.5 text-foreground/35">·</span>
             {t("calls.schedule.summaryWith", { call: callLabel(t, media), name: first })}
           </p>
         )}
