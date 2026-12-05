@@ -30,7 +30,7 @@ import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups"
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp, useGroupView } from "./provider";
 import { groupCallHref } from "./call-href";
-import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
+import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
 import { openChatWithFlight } from "./chat-morph";
 import { StarredList } from "./starred";
@@ -566,7 +566,9 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {actions.map((b) => (
           <button key={b.key} onClick={b.run} aria-label={"spoken" in b ? b.spoken : undefined} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.08]">
             <b.icon size={20} strokeWidth={1.8} />
-            <span className="max-w-full truncate">{b.label}</span>
+            {/* A word too long for its button (Schedule on the narrowest phones, longer words in other languages) is set a little
+                smaller rather than cut short. */}
+            <FitText className="text-center">{b.label}</FitText>
           </button>
         ))}
       </div>

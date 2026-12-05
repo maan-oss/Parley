@@ -3673,6 +3673,39 @@ label.glass:has(> input, > textarea) {
   letter-spacing: -0.02em;
   pointer-events: none !important;
 }
+/* A title with a line under it (shell.tsx, titleMorph): at the top of the list the line sits under the big name, the row
+   taller by its height below the back arrow and the name, which stay where they always are; scrolled, it goes back under
+   the small name, in the middle. The two swap with a fade as the name morphs. */
+.sub-header[data-big-sub] {
+  min-height: calc(env(safe-area-inset-top) + 76px);
+  padding-bottom: 26px;
+}
+.sub-header > .big-sub {
+  position: absolute;
+  inset-inline-start: 53px;
+  inset-inline-end: 7.5rem;
+  top: calc(env(safe-area-inset-top) + 50px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+  pointer-events: none !important;
+}
+.sub-header > .big-sub,
+.sub-header[data-big-sub] p[data-morph="small"] {
+  transition: opacity 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sub-header > .big-sub,
+  .sub-header[data-big-sub] p[data-morph="small"] {
+    transition: none;
+  }
+}
 /* With nothing at the row's end, the big name may run on to near the edge. */
 .sub-header:has(> h1 + .big-title:last-child) > .big-title {
   inset-inline-end: 1rem;

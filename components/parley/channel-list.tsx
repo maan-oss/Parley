@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { BellOff, ChevronRight, Megaphone, Plus } from "lucide-react";
 import { FamilyOff, firstName, useSupervision } from "./family-parts";
@@ -17,6 +17,7 @@ import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
 import { rememberChannels, useOpenCreate } from "./channel-context";
+import { titleMorph } from "./shell";
 
 // The list is read again this often while the page is in view, so new posts and unread counts show without a reload.
 const LIST_POLL_MS = 30_000;
@@ -114,10 +115,19 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
   const [overview, setOverview] = useState<ChannelOverview | null>(() => lastOverview);
   const [query, setQuery] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
+  // On a phone, the name big beside the back arrow at the top of the list, small in the middle once it scrolls (titleMorph), as
+  // every page stepped into has it.
+  const headRef = useRef<HTMLElement>(null);
   // Channels off for a supervised teen (lib/family.ts): the server refuses them, so nothing is asked for, and the page says
   // who turned them off.
   const sup = useSupervision();
   const off = !!sup && !sup.rules.channels;
+  useLayoutEffect(() => {
+    const head = headRef.current;
+    const list = listRef.current;
+    if (!head || !list) return;
+    return titleMorph(head, list);
+  }, [off]);
 
   const load = useCallback(async () => {
     const res = await answered(() => channelOverview());
@@ -176,10 +186,10 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col" onKeyDown={onKeyDown}>
-      {/* On a phone Channels opens from a row in Chats, so it has the way back and the small title that Communities has, and
+      {/* On a phone Channels opens from a row in Chats, so it has the way back and the title that Communities has, and
           a new channel is the + beside it. On a computer it is one of the rail's tabs, with the same title row as Chats,
           Updates, People and Calls. */}
-      <header className={cn(SUB_HEADER, "md:hidden")}>
+      <header ref={headRef} className={cn(SUB_HEADER, "md:hidden")}>
         <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => goBack(router, "/chats")} />
         <h1 className={SUB_TITLE}>{t("channels.title")}</h1>
         {!off && !bare && <IconButton label={t("channels.create")} icon={Plus} tone="bar" onClick={openCreate} />}

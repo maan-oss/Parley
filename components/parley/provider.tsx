@@ -1300,8 +1300,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   const fromRef = useRef(from);
   useEffect(() => {
     registerWorker();
+    let stopped = false;
+    let retryIn = 1500;
     // Once the device is set up: a new device asks for its earlier messages, and any already waiting are stored (lib/e2e/history.ts).
-    void ownDevice(stateRef.current.me.id).then(
+    const setUpDevice = (): Promise<void> => ownDevice(stateRef.current.me.id).then(
       () => {
         // Recent messages of a group shared with this person as they were added (lib/e2e/member-share.ts).
         void takeShares().then(
@@ -1330,10 +1332,22 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           },
         );
       },
-      (e) => {
-        if (!signingOut()) console.error("[e2e] this browser could not set up its device:", e);
+      async (e) => {
+        if (signingOut() || stopped) return;
+        // Opened out of reach of the server (a phone in a lift, say): the device is set up once the server can be reached
+        // again, rather than at the next time Parley opens, so what waits on it (the shared and earlier messages, the chat
+        // backup) carries on in this visit.
+        if (isNetworkError(e)) {
+          await whenLinked();
+          await new Promise((r) => setTimeout(r, retryIn));
+          retryIn = Math.min(retryIn * 2, 30_000);
+          if (!stopped && !signingOut()) return setUpDevice();
+          return;
+        }
+        console.error("[e2e] this browser could not set up its device:", e);
       },
     );
+    void setUpDevice();
     queueInbound(async () => {
       if (fromRef.current === "server") {
         const opened = await openState(stateRef.current);
@@ -1350,7 +1364,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       }
       setCopyReady(true);
     });
-  }, [queueInbound, reopenWaiting, resync, afterKept]);
+    return () => {
+      stopped = true;
+    };
+  }, [queueInbound, reopenWaiting, resync, afterKept, whenLinked]);
 
   // The copy on the device follows the state: written a moment after it changes (all changes of a burst at once), and at
   // once when the app goes out of sight, since a phone may close it then.

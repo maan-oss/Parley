@@ -1519,8 +1519,13 @@ export function ScrollPage({ children, className, edge = true, drop }: { childre
   useLayoutEffect(() => {
     const el = ref.current;
     const box = el?.parentElement;
-    const head = el?.previousElementSibling;
-    if (!el || !box || !(head instanceof HTMLElement) || !head.classList.contains("sub-header") || box.firstElementChild !== head || el.querySelector(".sticky")) return;
+    // The header over the page, past anything not drawn at this size (a computer's own title row, on a phone: Communities).
+    const drawn = (n: Element) => getComputedStyle(n).display !== "none";
+    let head = el?.previousElementSibling ?? null;
+    while (head && !head.classList.contains("sub-header") && !drawn(head)) head = head.previousElementSibling;
+    let first = box?.firstElementChild ?? null;
+    while (first && first !== head && !drawn(first)) first = first.nextElementSibling;
+    if (!el || !box || !(head instanceof HTMLElement) || !head.classList.contains("sub-header") || first !== head || el.querySelector(".sticky")) return;
     box.setAttribute("data-float", "");
     const size = () => box.style.setProperty("--float-h", `${head.offsetHeight}px`);
     size();
@@ -1554,12 +1559,19 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
   if (!title) return () => {};
   const phone = matchMedia("(width < 48rem)");
   let big: HTMLSpanElement | null = null;
+  // A line under the title (the archive's "On this device only", the chat starred messages come from): at the top of the
+  // list it sits under the big name, a copy as the big name is; scrolled, the header's own goes back under the small one.
+  const block = Array.from(head.children).find((c) => c.contains(title));
+  const line = block && block !== title ? Array.from(block.querySelectorAll<HTMLElement>("p")).find((p) => !title.contains(p)) ?? null : null;
+  let sub: HTMLSpanElement | null = null;
   let was = false;
   const read = () => {
     if (big) big.textContent = title.textContent?.trim() ?? "";
+    if (sub && line) sub.replaceChildren(...Array.from(line.childNodes, (n) => n.cloneNode(true)));
   };
   const mo = new MutationObserver(read);
   mo.observe(title, { subtree: true, childList: true, characterData: true });
+  if (line) mo.observe(line, { subtree: true, childList: true, characterData: true });
   // The big name runs on to whatever sits at the row's end (a button or two), measured, so a page with nothing there gives
   // it the whole row rather than cutting it short ("Starred me…").
   const fit = () => {
@@ -1576,6 +1588,7 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
       if (fromEnd < box.width / 2) end = Math.max(end, fromEnd + 10);
     }
     big.style.insetInlineEnd = `${Math.round(end)}px`;
+    if (sub) sub.style.insetInlineEnd = big.style.insetInlineEnd;
   };
   const ro = new ResizeObserver(fit);
   ro.observe(head);
@@ -1586,6 +1599,15 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
       big.setAttribute("aria-hidden", "true");
       big.setAttribute("data-morph", "big");
       head.appendChild(big);
+      if (line) {
+        sub = document.createElement("span");
+        sub.className = "big-sub";
+        sub.setAttribute("aria-hidden", "true");
+        sub.setAttribute("data-morph", "big");
+        head.appendChild(sub);
+        line.setAttribute("data-morph", "small");
+        head.setAttribute("data-big-sub", "");
+      }
       read();
       fit();
       title.setAttribute("data-morph", "small");
@@ -1595,6 +1617,7 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
     } else if (!phone.matches && big) {
       big.remove();
       big = null;
+      dropSub();
       title.removeAttribute("data-morph");
       title.removeAttribute("data-morph-on");
       head.removeAttribute("data-big-title");
@@ -1602,12 +1625,22 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
       was = false;
     }
   };
+  const dropSub = () => {
+    sub?.remove();
+    sub = null;
+    line?.removeAttribute("data-morph");
+    line?.removeAttribute("data-morph-on");
+    head.removeAttribute("data-big-sub");
+  };
   const look = (animate = true) => {
     if (!big) return;
     const now = was ? list.scrollTop > 8 : list.scrollTop > 24;
     if (now === was && animate) return;
     was = now;
     morphTitle(big, title, now, animate);
+    // The line simply changes places with the name, fading (globals.css, .big-sub).
+    sub?.toggleAttribute("data-morph-off", now);
+    line?.toggleAttribute("data-morph-on", now);
     onChange?.(now);
   };
   const onScroll = () => look();
@@ -1620,6 +1653,7 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
     list.removeEventListener("scroll", onScroll);
     phone.removeEventListener("change", set);
     big?.remove();
+    dropSub();
     title.removeAttribute("data-morph");
     title.removeAttribute("data-morph-on");
     head.removeAttribute("data-big-title");

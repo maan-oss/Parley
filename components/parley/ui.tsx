@@ -1295,15 +1295,17 @@ export function Segmented<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              // Every option is the same width (the thumb is a share of the track), however long its words: a long one is cut.
-              "hit-area relative min-w-0 flex-1 basis-0 truncate rounded-full px-3 py-1.5 text-[13px] font-medium transition-[color,opacity] duration-base",
+              // Every option is the same width (the thumb is a share of the track), however long its words: with four or more
+              // their sides are narrower, and a word still too long is set a little smaller (FitText) before it is ever cut.
+              "hit-area relative min-w-0 flex-1 basis-0 rounded-full py-1.5 text-[13px] font-medium transition-[color,opacity] duration-base",
+              options.length >= 4 ? "px-1.5" : "px-3",
               lit(i) ? "text-(--metal-text)" : "text-muted-foreground hover:text-foreground active:opacity-55",
               // The picked one is where the thumb is grabbed: the browser leaves touches on it alone, so a slide that wobbles up
               // or down a little isn't taken as a scroll and dropped half way.
               active && "touch-none",
             )}
           >
-            {o.label}
+            <FitText>{o.label}</FitText>
           </button>
         );
       })}

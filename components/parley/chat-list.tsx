@@ -5,7 +5,6 @@ import { lastShown } from "@/lib/pins";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { haptic } from "@/lib/haptics";
-import { ChatPeek } from "./chat-peek";
 import { useAppRouter } from "./app-nav";
 import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
@@ -173,6 +172,10 @@ const LabelChatSheet = dynamic(() => import("./label-sheets").then((m) => m.Labe
 const loadSelect = () => import("./chat-select");
 // The long-press preview, and broadcast lists for the few who keep any.
 const BroadcastSection = dynamic(() => import("./broadcast-list").then((m) => m.BroadcastSection), { ssr: false });
+// A hold of a row lifts it with its last messages: the first hold is seconds after the list settles at the soonest, and the
+// code is fetched once idle (below) and again as a finger goes down, so it is always here by then.
+const loadPeek = () => import("./chat-peek");
+const ChatPeek = dynamic(() => loadPeek().then((m) => m.ChatPeek), { ssr: false });
 const SelectBar = dynamic(() => loadSelect().then((m) => m.SelectBar), { ssr: false });
 const SelectHeaderActions = dynamic(() => loadSelect().then((m) => m.SelectHeaderActions), { ssr: false });
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
@@ -258,7 +261,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // And what a chat fetches in its first seconds (its info page, the sticker and GIF tabs' code), while the list is at rest:
   // left to the first chat opened, a few hundred kilobytes of code arrived and ran just as the person began to use it.
   useEffect(() => whenIdle(() => Promise.all([import("./info"), import("./gif-panel"), import("./sticker-panel")]), 3200), []);
-  useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect()]), 2500), []);
+  useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect(), loadPeek()]), 2500), []);
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");
   const desktop = useIsDesktop();
@@ -864,7 +867,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                           <s.icon size={18} strokeWidth={1.8} />
                         </span>
                         {/* A long name takes a second line rather than losing its end; a word is only broken where it could never fit. */}
-                        <span className={cn("min-w-0 font-medium tracking-[-0.01em] wrap-break-word hyphens-auto", tileSpan(shortcuts.length, i) === 2 ? "line-clamp-1 w-full text-[12.5px] leading-[1.2]" : "line-clamp-2 flex-1 text-[14px] leading-[1.2] max-[380px]:text-[13.5px]")}>{tileSpan(shortcuts.length, i) === 2 ? (s.short ?? s.label) : s.label}</span>
+                        <span className={cn("min-w-0 font-medium tracking-[-0.01em] wrap-break-word hyphens-auto", tileSpan(shortcuts.length, i) === 2 ? "line-clamp-1 w-full text-[12.5px] leading-[1.2]" : "line-clamp-2 flex-1 text-[14px] leading-[1.2] max-[380px]:text-[13.5px] max-[340px]:text-[12.5px]")}>{tileSpan(shortcuts.length, i) === 2 ? (s.short ?? s.label) : s.label}</span>
                         {tileSpan(shortcuts.length, i) === 2 ? s.badge && <span className="absolute end-2 top-2">{s.badge}</span> : s.badge}
                       </motion.button>
                     ))}
@@ -1633,6 +1636,8 @@ function ChatRowView({
     const target = e.currentTarget as HTMLElement;
     cancelPress();
     setHolding(true);
+    // The lifted preview's code, should the idle fetch not have come yet: a hold takes longer than it does to arrive.
+    void loadPeek().catch(() => {});
     press.current = {
       x: e.clientX,
       y: e.clientY,
