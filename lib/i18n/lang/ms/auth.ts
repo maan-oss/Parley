@@ -63,4 +63,5 @@ export const ms: Translation<typeof en> = {
   "sim.missingBody": "Akaun ini hanya berfungsi selagi SIM yang dikaitkan dengannya berada dalam telefon ini. Letakkan semula SIM itu untuk teruskan.",
   "sim.check": "Semak semula",
   "session.signedOut": "Pelayar ini dilog keluar setiap enam jam. Untuk log masuk semula, pautkan pelayar ini daripada aplikasi Parley pada telefon anda.",
+  "invited": "Anda dijemput. Buat akaun, atau log masuk jika sudah ada, dan anda akan terus ke sana.",
 };

@@ -200,4 +200,6 @@ export const el: Translation<typeof en> = {
   "safety.left": "Αποχωρήσατε από την ομάδα",
   "slowMode.label": "Αργή λειτουργία",
   "slowMode.off": "Κλειστό",
+  "invite.ogTitle": "Γίνετε μέλος μιας ομάδας στο Parley",
+  "invite.ogText": "Έχετε πρόσκληση. Πατήστε για να δείτε την ομάδα και να γίνετε μέλος. Δεν χρειάζεται αριθμός τηλεφώνου.",
 };

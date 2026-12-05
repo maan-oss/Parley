@@ -344,4 +344,7 @@ export const fr: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} a mentionné tout le monde dans {chat}",
   "update.updating": "Mise à jour de Parley",
   "update.wait": "Un instant",
+  "contactLink.ogTitle": "Écrivez à {name} sur Parley",
+  "contactLink.ogText": "Touchez pour ouvrir une discussion avec {name}. Aucun numéro de téléphone requis.",
+  "contactLink.invited": "{name} vous invite sur Parley. Créez un compte pour lui écrire : cela prend une minute, sans numéro de téléphone.",
 };

@@ -343,4 +343,7 @@ export const el: Translation<typeof en> = {
   "alert.mentionedEveryone": "Ο/Η {name} ανέφερε όλους στο {chat}",
   "update.updating": "Ενημέρωση του Parley",
   "update.wait": "Μια στιγμή",
+  "contactLink.ogTitle": "Στείλτε μήνυμα στον/στην {name} στο Parley",
+  "contactLink.ogText": "Πατήστε για να ανοίξετε συνομιλία με τον/την {name}. Δεν χρειάζεται αριθμός τηλεφώνου.",
+  "contactLink.invited": "Ο/Η {name} σας προσκάλεσε στο Parley. Δημιουργήστε λογαριασμό για να στείλετε μήνυμα: παίρνει ένα λεπτό και δεν χρειάζεται αριθμός τηλεφώνου.",
 };

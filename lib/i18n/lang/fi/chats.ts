@@ -343,4 +343,7 @@ export const fi: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} mainitsi kaikki ryhmässä {chat}",
   "update.updating": "Parleyta päivitetään",
   "update.wait": "Hetki vain",
+  "contactLink.ogTitle": "Lähetä viesti käyttäjälle {name} Parleyssa",
+  "contactLink.ogText": "Avaa keskustelu käyttäjän {name} kanssa napauttamalla. Puhelinnumeroa ei tarvita.",
+  "contactLink.invited": "{name} kutsui sinut Parleyhin. Luo tili, niin voit lähettää viestin: se vie minuutin, eikä puhelinnumeroa tarvita.",
 };

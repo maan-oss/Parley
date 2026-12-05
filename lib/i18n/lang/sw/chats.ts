@@ -343,4 +343,7 @@ export const sw: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} aliwataja wote katika {chat}",
   "update.updating": "Parley inasasishwa",
   "update.wait": "Kidogo tu",
+  "contactLink.ogTitle": "Mtumie {name} ujumbe kwenye Parley",
+  "contactLink.ogText": "Gusa ili kufungua gumzo na {name}. Hakuna haja ya namba ya simu.",
+  "contactLink.invited": "{name} amekualika kwenye Parley. Fungua akaunti ili umtumie ujumbe: inachukua dakika moja, na hakuna haja ya namba ya simu.",
 };

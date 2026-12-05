@@ -225,4 +225,6 @@ export const be: Translation<typeof en> = {
   "safety.left": "Вы выйшлі з групы",
   "slowMode.label": "Павольны рэжым",
   "slowMode.off": "Выкл.",
+  "invite.ogTitle": "Далучайцеся да групы ў Parley",
+  "invite.ogText": "Вас запрасілі. Націсніце, каб убачыць групу і далучыцца. Нумар тэлефона не патрэбны.",
 };

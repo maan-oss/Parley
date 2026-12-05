@@ -372,4 +372,7 @@ export const cs: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} zmínil(a) všechny v {chat}",
   "update.updating": "Parley se aktualizuje",
   "update.wait": "Okamžik",
+  "contactLink.ogTitle": "Napište {name} na Parley",
+  "contactLink.ogText": "Klepnutím otevřete chat s {name}. Telefonní číslo není potřeba.",
+  "contactLink.invited": "{name} vás zve na Parley. Vytvořte si účet a napište: zabere to minutu a telefonní číslo není potřeba.",
 };

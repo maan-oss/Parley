@@ -63,4 +63,5 @@ export const ro: Translation<typeof en> = {
   "sim.missingBody": "Acest cont funcționează doar cât timp cartela SIM de care este legat se află în acest telefon. Puneți cartela SIM înapoi ca să continuați.",
   "sim.check": "Verificați din nou",
   "session.signedOut": "Acest browser vă deconectează la fiecare șase ore. Ca să intrați din nou, conectați-l din aplicația Parley de pe telefon.",
+  "invited": "Ești invitat. Creează un cont sau conectează-te dacă ai unul și vei ajunge direct acolo.",
 };

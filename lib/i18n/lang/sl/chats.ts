@@ -381,4 +381,7 @@ export const sl: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} je omenil(a) vse v {chat}",
   "update.updating": "Parley se posodablja",
   "update.wait": "Trenutek",
+  "contactLink.ogTitle": "Pišite {name} v Parleyju",
+  "contactLink.ogText": "Tapnite za klepet z {name}. Telefonska številka ni potrebna.",
+  "contactLink.invited": "{name} vas vabi v Parley. Ustvarite račun, da boste lahko pisali: traja minuto in telefonska številka ni potrebna.",
 };

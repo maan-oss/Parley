@@ -200,4 +200,6 @@ export const gu: Translation<typeof en> = {
   "safety.left": "તમે ગ્રુપ છોડ્યું",
   "slowMode.label": "ધીમો મોડ",
   "slowMode.off": "બંધ",
+  "invite.ogTitle": "Parley પર ગ્રૂપમાં જોડાઓ",
+  "invite.ogText": "તમને આમંત્રણ છે. ગ્રૂપ જોવા અને જોડાવા ટૅપ કરો. ફોન નંબરની જરૂર નથી.",
 };

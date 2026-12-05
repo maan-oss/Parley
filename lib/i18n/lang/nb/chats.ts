@@ -343,4 +343,7 @@ export const nb: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} nevnte alle i {chat}",
   "update.updating": "Parley oppdateres",
   "update.wait": "Et øyeblikk",
+  "contactLink.ogTitle": "Send melding til {name} på Parley",
+  "contactLink.ogText": "Trykk for å åpne en chat med {name}. Du trenger ikke telefonnummer.",
+  "contactLink.invited": "{name} har invitert deg til Parley. Opprett en konto for å sende melding: det tar et minutt, og du trenger ikke telefonnummer.",
 };

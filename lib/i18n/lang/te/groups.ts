@@ -200,4 +200,6 @@ export const te: Translation<typeof en> = {
   "safety.left": "మీరు గ్రూప్ నుండి నిష్క్రమించారు",
   "slowMode.label": "నెమ్మది మోడ్",
   "slowMode.off": "ఆఫ్",
+  "invite.ogTitle": "Parleyలో ఒక గ్రూప్‌లో చేరండి",
+  "invite.ogText": "మీకు ఆహ్వానం ఉంది. గ్రూప్ చూసి చేరడానికి నొక్కండి. ఫోన్ నంబర్ అవసరం లేదు.",
 };

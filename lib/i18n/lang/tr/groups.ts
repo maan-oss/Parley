@@ -200,4 +200,6 @@ export const tr: Translation<typeof en> = {
   "safety.left": "Gruptan çıktınız",
   "slowMode.label": "Yavaş mod",
   "slowMode.off": "Kapalı",
+  "invite.ogTitle": "Parley'de bir gruba katıl",
+  "invite.ogText": "Davet edildin. Grubu görmek ve katılmak için dokun. Telefon numarası gerekmez.",
 };

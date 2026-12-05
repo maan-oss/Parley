@@ -200,4 +200,6 @@ export const ml: Translation<typeof en> = {
   "safety.left": "നിങ്ങൾ ഗ്രൂപ്പ് വിട്ടു",
   "slowMode.label": "സ്ലോ മോഡ്",
   "slowMode.off": "ഓഫ്",
+  "invite.ogTitle": "Parley-ൽ ഒരു ഗ്രൂപ്പിൽ ചേരൂ",
+  "invite.ogText": "നിങ്ങൾക്ക് ക്ഷണമുണ്ട്. ഗ്രൂപ്പ് കാണാനും ചേരാനും ടാപ്പ് ചെയ്യൂ. ഫോൺ നമ്പർ വേണ്ട.",
 };

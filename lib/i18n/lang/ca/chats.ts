@@ -353,4 +353,7 @@ export const ca: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} ha esmentat tothom a {chat}",
   "update.updating": "S’està actualitzant Parley",
   "update.wait": "Un moment",
+  "contactLink.ogTitle": "Envia un missatge a {name} a Parley",
+  "contactLink.ogText": "Toca per obrir un xat amb {name}. No cal número de telèfon.",
+  "contactLink.invited": "{name} t’ha convidat a Parley. Crea un compte per enviar-li missatges: només cal un minut i cap número de telèfon.",
 };

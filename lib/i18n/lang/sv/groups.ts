@@ -200,4 +200,6 @@ export const sv: Translation<typeof en> = {
   "safety.left": "Ni lämnade gruppen",
   "slowMode.label": "Långsamt läge",
   "slowMode.off": "Av",
+  "invite.ogTitle": "Gå med i en grupp på Parley",
+  "invite.ogText": "Du är inbjuden. Tryck för att se gruppen och gå med. Inget telefonnummer behövs.",
 };

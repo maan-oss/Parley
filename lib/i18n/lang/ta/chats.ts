@@ -343,4 +343,7 @@ export const ta: Translation<typeof en> = {
   "alert.mentionedEveryone": "{chat}-இல் {name} அனைவரையும் குறிப்பிட்டார்",
   "update.updating": "Parley புதுப்பிக்கப்படுகிறது",
   "update.wait": "ஒரு நொடி",
+  "contactLink.ogTitle": "Parley-இல் {name}-க்கு மெசேஜ் அனுப்புங்கள்",
+  "contactLink.ogText": "{name} உடன் அரட்டையைத் திறக்கத் தட்டவும். ஃபோன் எண் தேவையில்லை.",
+  "contactLink.invited": "{name} உங்களை Parley-க்கு அழைத்துள்ளார். மெசேஜ் அனுப்பக் கணக்கை உருவாக்குங்கள்: ஒரு நிமிடம் போதும், ஃபோன் எண் தேவையில்லை.",
 };

@@ -385,4 +385,7 @@ export const ga: Translation<typeof en> = {
   "alert.mentionedEveryone": "Lua {name} gach duine i {chat}",
   "update.updating": "Parley á nuashonrú",
   "update.wait": "Nóiméad amháin",
+  "contactLink.ogTitle": "Seol teachtaireacht chuig {name} ar Parley",
+  "contactLink.ogText": "Tapáil chun comhrá a oscailt le {name}. Níl uimhir ghutháin ag teastáil.",
+  "contactLink.invited": "Thug {name} cuireadh duit chuig Parley. Déan cuntas chun teachtaireacht a sheoladh: tógann sé nóiméad, agus níl uimhir ghutháin ag teastáil.",
 };

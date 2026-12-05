@@ -188,8 +188,9 @@ export async function generateMetadata(): Promise<Metadata> {
     ...metadata,
     ...(metadataBase ? { metadataBase } : {}),
     description,
-    openGraph: { type: "website", siteName: "Parley", title: "Parley", description, images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Parley" }] },
-    twitter: { card: "summary", title: "Parley", description, images: ["/icon-512.png"] },
+    // The picture is app/opengraph-image.tsx (and a link's own, under /add and /join); X takes it from Open Graph too.
+    openGraph: { type: "website", siteName: "Parley", title: "Parley", description },
+    twitter: { card: "summary_large_image", title: "Parley", description },
   };
 }
 

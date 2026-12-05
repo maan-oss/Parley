@@ -17,6 +17,10 @@ export const en = {
   "contactLink.signedOut": "Sign in to Parley to message {name}.",
   "contactLink.invalidTitle": "This QR code isn’t valid anymore",
   "contactLink.openParley": "Open Parley",
+  // When the link is pasted into another app (its title and line under it), and the card a signed-out visitor sees.
+  "contactLink.ogTitle": "Message {name} on Parley",
+  "contactLink.ogText": "Tap to open a chat with {name}. No phone number needed.",
+  "contactLink.invited": "{name} invited you to Parley. Make an account to message them: it takes a minute, and no phone number is needed.",
   "new.fromContacts": "From your phone’s contacts",
   "new.importing": "Checking…",
   "new.importNone": "None of these numbers are on Parley.",

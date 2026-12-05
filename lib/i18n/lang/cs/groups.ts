@@ -218,4 +218,6 @@ export const cs: Translation<typeof en> = {
   "safety.left": "Opustili jste skupinu",
   "slowMode.label": "Pomalý režim",
   "slowMode.off": "Vyp.",
+  "invite.ogTitle": "Připojte se ke skupině na Parley",
+  "invite.ogText": "Jste pozváni. Klepnutím zobrazíte skupinu a připojíte se. Telefonní číslo není potřeba.",
 };

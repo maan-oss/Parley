@@ -200,4 +200,6 @@ export const ha: Translation<typeof en> = {
   "safety.left": "Kun fita daga rukunin",
   "slowMode.label": "Yanayin jinkiri",
   "slowMode.off": "A kashe",
+  "invite.ogTitle": "Shiga ƙungiya a Parley",
+  "invite.ogText": "An gayyace ka. Taɓa don ganin ƙungiyar ka shiga. Ba a buƙatar lambar waya.",
 };

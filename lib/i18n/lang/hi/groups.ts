@@ -200,4 +200,6 @@ export const hi: Translation<typeof en> = {
   "safety.left": "आपने ग्रुप छोड़ दिया",
   "slowMode.label": "धीमा मोड",
   "slowMode.off": "बंद",
+  "invite.ogTitle": "Parley पर एक ग्रुप में शामिल हों",
+  "invite.ogText": "आपको आमंत्रित किया गया है। ग्रुप देखने और शामिल होने के लिए टैप करें। फ़ोन नंबर की ज़रूरत नहीं।",
 };

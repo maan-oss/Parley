@@ -63,4 +63,5 @@ export const lv: Translation<typeof en> = {
   "sim.missingBody": "Šis konts darbojas tikai tad, kamēr ar to saistītā SIM karte ir šajā tālrunī. Ielieciet šo SIM karti atpakaļ, lai turpinātu.",
   "sim.check": "Pārbaudīt vēlreiz",
   "session.signedOut": "Šajā pārlūkā izrakstīšanās notiek ik pēc sešām stundām. Lai pierakstītos vēlreiz, savienojiet to no Parley lietotnes savā tālrunī.",
+  "invited": "Jūs esat uzaicināts. Izveidojiet kontu vai pierakstieties, ja jums tāds ir, un nokļūsiet tieši tur.",
 };

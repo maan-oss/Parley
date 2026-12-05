@@ -223,7 +223,7 @@ try {
   // ===== 5. Signed out: sign up and come back =====
   await D.goto(qr.text);
   await card(D).waitFor({ timeout: T });
-  await check("someone signed out sees whose code it is", card(D).getByText(`Sign in to Parley to message Ada.`).waitFor({ timeout: T }));
+  await check("someone signed out sees whose code it is", card(D).getByText(/^Ada invited you to Parley\./).waitFor({ timeout: T }));
   log((await card(D).locator("img").count()) === 0, "but no photo and no username");
   await D.waitForTimeout(300);
   await shot(D, "5-d-card-signed-out-phone.png");
@@ -233,10 +233,9 @@ try {
   await fillSignUp(D, DEE);
   await D.waitForURL("**/setup**", { timeout: T });
   await D.getByRole("button", { name: "Skip setup", exact: true }).click();
-  await D.waitForURL(`**/add/${token}`, { timeout: T });
-  await card(D).getByRole("button", { name: "Message", exact: true }).click();
+  // Back at the link, the chat opens by itself: they asked for it before making the account.
   await D.waitForURL(/\/chats\/d_/, { timeout: T });
-  log(await directChat(adaId, await userIdOf(DEE.handle)), "after making an account they come back to the card, and Message opens the chat");
+  log(await directChat(adaId, await userIdOf(DEE.handle)), "after making an account they come back to the link, and the chat opens by itself");
 
   // ===== 6. Scan code: from a photo, and from New chat =====
   await C.goto(`${BASE}/settings`);

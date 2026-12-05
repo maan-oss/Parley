@@ -200,4 +200,6 @@ export const nl: Translation<typeof en> = {
   "safety.left": "U heeft de groep verlaten",
   "slowMode.label": "Langzame modus",
   "slowMode.off": "Uit",
+  "invite.ogTitle": "Word lid van een groep op Parley",
+  "invite.ogText": "Je bent uitgenodigd. Tik om de groep te zien en lid te worden. Geen telefoonnummer nodig.",
 };

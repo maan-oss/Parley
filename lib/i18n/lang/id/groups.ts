@@ -200,4 +200,6 @@ export const id: Translation<typeof en> = {
   "safety.left": "Anda keluar dari grup",
   "slowMode.label": "Mode lambat",
   "slowMode.off": "Mati",
+  "invite.ogTitle": "Gabung ke grup di Parley",
+  "invite.ogText": "Anda diundang. Ketuk untuk melihat grup dan bergabung. Tidak perlu nomor telepon.",
 };

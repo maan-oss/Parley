@@ -222,4 +222,6 @@ export const ru: Translation<typeof en> = {
   "safety.left": "Вы вышли из группы",
   "slowMode.label": "Медленный режим",
   "slowMode.off": "Выкл.",
+  "invite.ogTitle": "Вступите в группу в Parley",
+  "invite.ogText": "Вас пригласили. Нажмите, чтобы увидеть группу и вступить. Номер телефона не нужен.",
 };

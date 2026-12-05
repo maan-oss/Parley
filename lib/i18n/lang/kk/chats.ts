@@ -343,4 +343,7 @@ export const kk: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} {chat} ішінде барлығын атап өтті",
   "update.updating": "Parley жаңартылуда",
   "update.wait": "Бір сәт",
+  "contactLink.ogTitle": "Parley-де {name} пайдаланушысына жазыңыз",
+  "contactLink.ogText": "{name} пайдаланушысымен чат ашу үшін түртіңіз. Телефон нөмірі керек емес.",
+  "contactLink.invited": "{name} сізді Parley-ге шақырды. Жазу үшін аккаунт ашыңыз: бір минут кетеді, телефон нөмірі керек емес.",
 };

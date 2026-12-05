@@ -343,4 +343,7 @@ export const et: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} mainis {chat}s kõiki",
   "update.updating": "Parley uueneb",
   "update.wait": "Üks hetk",
+  "contactLink.ogTitle": "Kirjuta {name} Parleys",
+  "contactLink.ogText": "Puuduta, et avada vestlus kasutajaga {name}. Telefoninumbrit pole vaja.",
+  "contactLink.invited": "{name} kutsus sind Parleysse. Loo konto, et kirjutada: see võtab minuti ja telefoninumbrit pole vaja.",
 };

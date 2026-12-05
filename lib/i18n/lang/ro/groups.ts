@@ -212,4 +212,6 @@ export const ro: Translation<typeof en> = {
   "safety.left": "Ați părăsit grupul",
   "slowMode.label": "Mod lent",
   "slowMode.off": "Dezactivat",
+  "invite.ogTitle": "Alătură-te unui grup pe Parley",
+  "invite.ogText": "Ești invitat. Atinge ca să vezi grupul și să te alături. Nu e nevoie de număr de telefon.",
 };

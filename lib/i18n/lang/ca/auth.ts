@@ -63,4 +63,5 @@ export const ca: Translation<typeof en> = {
   "sim.missingBody": "Aquest compte només funciona mentre la SIM a la qual està vinculat estigui en aquest telèfon. Torni a posar aquesta SIM per continuar.",
   "sim.check": "Tornar a comprovar",
   "session.signedOut": "Aquest navegador tanca la sessió cada sis hores. Per tornar a iniciar sessió, enllaci’l des de l’aplicació Parley del seu telèfon.",
+  "invited": "Estàs convidat. Crea un compte, o inicia la sessió si en tens un, i hi aniràs directament.",
 };

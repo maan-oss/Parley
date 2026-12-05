@@ -74,7 +74,6 @@ import { screeningMode, type CallScreening } from "@/lib/call-screening";
 import { languageInfo, type Key, type Translate } from "@/lib/i18n";
 import { SPEECH_LANG, speechHere } from "./transcript";
 import { answered } from "@/lib/i18n/errors";
-import { copyToClipboard } from "@/lib/clipboard";
 import { getServerUsage, getUsage, resetUsage, subscribeUsage } from "@/lib/usage";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
@@ -101,6 +100,8 @@ const MeetSettings = dynamic(() => loadMeet().then((m) => m.MeetSettings));
 const FamilySettings = dynamic(() => loadFamily().then((m) => m.FamilySettings));
 const LazyLinkDevice = dynamic(() => loadDeviceLink().then((m) => m.LinkDeviceSheet), { ssr: false });
 const LazyQr = dynamic(() => loadQr().then((m) => m.QrCodeSheet), { ssr: false });
+// Your own link and the apps to send it through (invite.tsx), from Invite a friend.
+const InviteSheet = dynamic(() => import("./invite").then((m) => m.InviteSheet), { ssr: false });
 function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet>) {
   return useLatch(props.open) ? <LazyLinkDevice {...props} /> : null;
 }
@@ -175,11 +176,12 @@ async function signOutHere() {
 function SettingsHome({ selected }: { selected?: string }) {
   const plusOffered = usePlusOffered();
   const plusStatus = usePlus(plusOffered).status;
-  const { state, toast } = useApp();
+  const { state } = useApp();
   const t = useT();
   const [signingOut, setSigningOut] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [qr, setQr] = useState(false);
+  const [inviting, setInviting] = useState(false);
   // On a phone the page opens on your profile, as WhatsApp's Settings does: the title is for the desktop's column.
   const desktop = useIsDesktop();
   // How many accounts are signed in on this device: signing out then moves to the next one.
@@ -217,6 +219,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           </div>
         </div>
         <QrCodeSheet open={qr} onClose={() => setQr(false)} />
+        {inviting && <InviteSheet open onClose={() => setInviting(false)} />}
 
         <div className="mt-6 flex flex-col px-4 md:px-5">
           <Group>
@@ -242,7 +245,8 @@ function SettingsHome({ selected }: { selected?: string }) {
           <Group>
             {row("help", CircleHelp)}
             {row("devices", Smartphone)}
-            <Row icon={UserPlus} title={t("settings.home.invite")} chevron={false} onClick={() => void inviteFriend(toast, t)} />
+            {/* Your own link, which opens a chat with you (and making an account first, for someone new), not just Parley's address. */}
+            <Row icon={UserPlus} title={t("settings.home.invite")} chevron={false} onClick={() => setInviting(true)} />
           </Group>
           <Group>
             <Row
@@ -946,23 +950,6 @@ async function leaveForNext(next: string | null): Promise<boolean> {
   await announceSpace(who.id, true);
   window.location.replace("/chats");
   return true;
-}
-
-// Sends the Parley address to someone: the device's share sheet where there is one, otherwise a copy of the text and link.
-async function inviteFriend(toast: (text: string) => void, t: Translate) {
-  const url = `${window.location.origin}/`;
-  const text = t("settings.home.inviteText");
-  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
-    try {
-      await navigator.share({ title: "Parley", text, url });
-      return;
-    } catch (err) {
-      // Closing the share sheet is not a failure; anything else falls through to copying.
-      if (err instanceof DOMException && err.name === "AbortError") return;
-    }
-  }
-  const ok = await copyToClipboard(`${text} ${url}`);
-  toast(t(ok ? "groups.invite.copied" : "common.copyFailed"));
 }
 
 // The server builds the ZIP and streams it as a download, so the page stays where it is. It resolves once the download has

@@ -200,4 +200,6 @@ export const kn: Translation<typeof en> = {
   "safety.left": "ನೀವು ಗುಂಪಿನಿಂದ ಹೊರಬಂದಿರಿ",
   "slowMode.label": "ನಿಧಾನ ಮೋಡ್",
   "slowMode.off": "ಆಫ್",
+  "invite.ogTitle": "Parley ನಲ್ಲಿ ಗುಂಪಿಗೆ ಸೇರಿ",
+  "invite.ogText": "ನಿಮಗೆ ಆಹ್ವಾನವಿದೆ. ಗುಂಪನ್ನು ನೋಡಲು ಮತ್ತು ಸೇರಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಫೋನ್ ಸಂಖ್ಯೆ ಬೇಕಿಲ್ಲ.",
 };

@@ -200,4 +200,6 @@ export const sq: Translation<typeof en> = {
   "safety.left": "U larguat nga grupi",
   "slowMode.label": "Modaliteti i ngadaltë",
   "slowMode.off": "Çaktivizuar",
+  "invite.ogTitle": "Bashkohu me një grup në Parley",
+  "invite.ogText": "Je i ftuar. Prek për të parë grupin dhe për t’u bashkuar. Nuk duhet numër telefoni.",
 };

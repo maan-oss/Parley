@@ -63,4 +63,5 @@ export const sv: Translation<typeof en> = {
   "sim.missingBody": "Det här kontot fungerar bara när SIM-kortet det är kopplat till sitter i den här telefonen. Sätt tillbaka det SIM-kortet för att fortsätta.",
   "sim.check": "Kontrollera igen",
   "session.signedOut": "Den här webbläsaren loggas ut var sjätte timme. Länka den från Parley-appen i telefonen för att logga in igen.",
+  "invited": "Du är inbjuden. Skapa ett konto, eller logga in om du har ett, så kommer du direkt dit.",
 };

@@ -343,4 +343,7 @@ export const bg: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} спомена всички в {chat}",
   "update.updating": "Parley се обновява",
   "update.wait": "Само момент",
+  "contactLink.ogTitle": "Пишете на {name} в Parley",
+  "contactLink.ogText": "Докоснете, за да отворите чат с {name}. Не е нужен телефонен номер.",
+  "contactLink.invited": "{name} ви покани в Parley. Създайте профил, за да пишете: отнема минута и не е нужен телефонен номер.",
 };

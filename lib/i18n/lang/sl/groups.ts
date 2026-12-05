@@ -226,4 +226,6 @@ export const sl: Translation<typeof en> = {
   "safety.left": "Zapustili ste skupino",
   "slowMode.label": "Počasni način",
   "slowMode.off": "Izklopljen",
+  "invite.ogTitle": "Pridružite se skupini v Parleyju",
+  "invite.ogText": "Povabljeni ste. Tapnite, da vidite skupino in se pridružite. Telefonska številka ni potrebna.",
 };

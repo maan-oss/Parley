@@ -200,4 +200,6 @@ export const sw: Translation<typeof en> = {
   "safety.left": "Umeondoka kwenye kikundi",
   "slowMode.label": "Hali ya polepole",
   "slowMode.off": "Imezimwa",
+  "invite.ogTitle": "Jiunge na kikundi kwenye Parley",
+  "invite.ogText": "Umealikwa. Gusa ili kuona kikundi na kujiunga. Hakuna haja ya namba ya simu.",
 };

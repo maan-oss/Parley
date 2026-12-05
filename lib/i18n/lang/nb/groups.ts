@@ -200,4 +200,6 @@ export const nb: Translation<typeof en> = {
   "safety.left": "Du forlot gruppen",
   "slowMode.label": "Sakte modus",
   "slowMode.off": "Av",
+  "invite.ogTitle": "Bli med i en gruppe på Parley",
+  "invite.ogText": "Du er invitert. Trykk for å se gruppen og bli med. Du trenger ikke telefonnummer.",
 };

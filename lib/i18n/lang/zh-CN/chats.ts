@@ -343,4 +343,7 @@ export const zhCN: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} 在 {chat} 中提到了所有人",
   "update.updating": "正在更新 Parley",
   "update.wait": "请稍候",
+  "contactLink.ogTitle": "在 Parley 上给 {name} 发消息",
+  "contactLink.ogText": "点按即可打开与 {name} 的聊天。无需手机号码。",
+  "contactLink.invited": "{name} 邀请你加入 Parley。创建账号即可发消息：只需一分钟，无需手机号码。",
 };

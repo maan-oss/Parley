@@ -200,4 +200,6 @@ export const ms: Translation<typeof en> = {
   "safety.left": "Anda telah keluar daripada kumpulan",
   "slowMode.label": "Mod perlahan",
   "slowMode.off": "Mati",
+  "invite.ogTitle": "Sertai kumpulan di Parley",
+  "invite.ogText": "Anda dijemput. Ketik untuk melihat kumpulan dan menyertainya. Tiada nombor telefon diperlukan.",
 };

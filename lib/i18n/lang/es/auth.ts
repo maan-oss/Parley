@@ -63,4 +63,5 @@ export const es: Translation<typeof en> = {
   "sim.missingBody": "Esta cuenta solo funciona mientras la SIM a la que está vinculada esté en este teléfono. Vuelve a poner esa SIM para continuar.",
   "sim.check": "Comprobar de nuevo",
   "session.signedOut": "Este navegador cierra la sesión cada seis horas. Para volver a iniciar sesión, vincúlalo desde la app de Parley en tu teléfono.",
+  "invited": "Te han invitado. Crea una cuenta, o inicia sesión si ya tienes una, e irás directo allí.",
 };

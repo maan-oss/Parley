@@ -200,4 +200,6 @@ export const ja: Translation<typeof en> = {
   "safety.left": "グループを退出しました",
   "slowMode.label": "スローモード",
   "slowMode.off": "オフ",
+  "invite.ogTitle": "Parley のグループに参加",
+  "invite.ogText": "招待されています。タップしてグループを見て参加できます。電話番号は不要です。",
 };

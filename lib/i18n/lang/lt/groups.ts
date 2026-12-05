@@ -217,4 +217,6 @@ export const lt: Translation<typeof en> = {
   "safety.left": "Išėjote iš grupės",
   "slowMode.label": "Lėtasis režimas",
   "slowMode.off": "Išjungta",
+  "invite.ogTitle": "Prisijunkite prie grupės Parley",
+  "invite.ogText": "Esate pakviesti. Palieskite, kad pamatytumėte grupę ir prisijungtumėte. Telefono numerio nereikia.",
 };

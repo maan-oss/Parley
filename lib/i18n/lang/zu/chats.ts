@@ -343,4 +343,7 @@ export const zu: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} ukhankanyé bonke ku-{chat}",
   "update.updating": "I-Parley iyabuyekezwa",
   "update.wait": "Umzuzwana nje",
+  "contactLink.ogTitle": "Thumela umlayezo ku-{name} ku-Parley",
+  "contactLink.ogText": "Thepha ukuze uvule ingxoxo no-{name}. Ayikho inombolo yocingo edingekayo.",
+  "contactLink.invited": "U-{name} ukumeme ku-Parley. Yenza i-akhawunti ukuze umthumelele umlayezo: kuthatha umzuzu, futhi ayikho inombolo yocingo edingekayo.",
 };

@@ -225,4 +225,6 @@ export const ar: Translation<typeof en> = {
   "safety.left": "غادرت المجموعة",
   "slowMode.label": "الوضع البطيء",
   "slowMode.off": "إيقاف",
+  "invite.ogTitle": "انضم إلى مجموعة على Parley",
+  "invite.ogText": "أنت مدعو. اضغط لرؤية المجموعة والانضمام إليها. لا حاجة إلى رقم هاتف.",
 };

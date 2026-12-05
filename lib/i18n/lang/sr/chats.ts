@@ -357,4 +357,7 @@ export const sr: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} je pomenuo/la sve u {chat}",
   "update.updating": "Parley се ажурира",
   "update.wait": "Само тренутак",
+  "contactLink.ogTitle": "Pošaljite poruku korisniku {name} na Parleyju",
+  "contactLink.ogText": "Dodirnite da otvorite ćaskanje sa korisnikom {name}. Broj telefona nije potreban.",
+  "contactLink.invited": "{name} vas poziva na Parley. Napravite nalog da biste poslali poruku: traje minut i broj telefona nije potreban.",
 };

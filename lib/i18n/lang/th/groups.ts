@@ -200,4 +200,6 @@ export const th: Translation<typeof en> = {
   "safety.left": "คุณออกจากกลุ่มแล้ว",
   "slowMode.label": "โหมดช้า",
   "slowMode.off": "ปิด",
+  "invite.ogTitle": "เข้าร่วมกลุ่มบน Parley",
+  "invite.ogText": "คุณได้รับคำเชิญ แตะเพื่อดูกลุ่มและเข้าร่วม ไม่ต้องใช้เบอร์โทรศัพท์",
 };

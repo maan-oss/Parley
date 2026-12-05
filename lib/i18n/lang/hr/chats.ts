@@ -362,4 +362,7 @@ export const hr: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} je spomenuo/la sve u {chat}",
   "update.updating": "Parley se ažurira",
   "update.wait": "Samo trenutak",
+  "contactLink.ogTitle": "Pošaljite poruku korisniku {name} na Parleyju",
+  "contactLink.ogText": "Dodirnite za otvaranje chata s korisnikom {name}. Broj telefona nije potreban.",
+  "contactLink.invited": "{name} vas poziva na Parley. Napravite račun da biste poslali poruku: traje minutu i broj telefona nije potreban.",
 };

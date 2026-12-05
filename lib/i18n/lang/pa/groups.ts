@@ -200,4 +200,6 @@ export const pa: Translation<typeof en> = {
   "safety.left": "ਤੁਸੀਂ ਗਰੁੱਪ ਛੱਡ ਦਿੱਤਾ",
   "slowMode.label": "ਹੌਲੀ ਮੋਡ",
   "slowMode.off": "ਬੰਦ",
+  "invite.ogTitle": "Parley 'ਤੇ ਇੱਕ ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਵੋ",
+  "invite.ogText": "ਤੁਹਾਨੂੰ ਸੱਦਾ ਹੈ। ਗਰੁੱਪ ਦੇਖਣ ਅਤੇ ਸ਼ਾਮਲ ਹੋਣ ਲਈ ਟੈਪ ਕਰੋ। ਫ਼ੋਨ ਨੰਬਰ ਦੀ ਲੋੜ ਨਹੀਂ।",
 };

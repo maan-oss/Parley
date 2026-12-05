@@ -12,7 +12,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, PhoneMissed, VideoOff } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -162,6 +162,7 @@ const MAX_SHORTCUTS = 6;
 // can animate away.
 // The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
 const AlertsNotice = dynamic(() => import("./alerts-notice").then((m) => m.AlertsNotice), { ssr: false });
+const InviteSheet = dynamic(() => import("./invite").then((m) => m.InviteSheet), { ssr: false });
 const EarlierNotice = dynamic(() => import("./history-share").then((m) => m.EarlierNotice), { ssr: false });
 const LazyEditFavorites = dynamic(() => import("./favorites").then((m) => m.EditFavoritesSheet), { ssr: false });
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
@@ -257,6 +258,8 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const { t, dir, locale, format } = useI18n();
   const router = useAppRouter();
   const importedCount = useImportedCount();
+  // Invite someone, from an empty Chats: your own link and the apps to send it through (invite.tsx).
+  const [inviting, setInviting] = useState(false);
   usePreloadChatSheets();
   useEffect(() => whenIdle(loadThread, 800), []);
   // And what a chat fetches in its first seconds (its info page, the sticker and GIF tabs' code), while the list is at rest:
@@ -1050,9 +1053,20 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             tight
             title={lockedChats.length ? t("chats.nav.newChat") : t("chats.empty.title")}
             text={t("chats.empty.text")}
-            action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
+            action={
+              // Find someone already here, or send your own link to someone who isn't yet (it opens a chat with you).
+              <div className="flex flex-col items-center gap-1.5">
+                <Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>
+                {!lockedChats.length && (
+                  <Button variant="ghost" onClick={() => setInviting(true)}>
+                    <UserPlus size={17} aria-hidden /> {t("settings.invite.someone")}
+                  </Button>
+                )}
+              </div>
+            }
           />
         )}
+        {inviting && <InviteSheet open onClose={() => setInviting(false)} />}
         {/* Every empty list here is the one empty design (Empty, ui.tsx): a line picture, a title, and one way on. */}
         {/* Nothing found rises in softly, and goes as soon as something is. */}
         <AnimatePresence initial={false}>

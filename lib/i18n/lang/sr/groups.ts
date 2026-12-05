@@ -213,4 +213,6 @@ export const sr: Translation<typeof en> = {
   "safety.left": "Napustili ste grupu",
   "slowMode.label": "Spori režim",
   "slowMode.off": "Isključen",
+  "invite.ogTitle": "Pridružite se grupi na Parleyju",
+  "invite.ogText": "Pozvani ste. Dodirnite da vidite grupu i pridružite se. Broj telefona nije potreban.",
 };

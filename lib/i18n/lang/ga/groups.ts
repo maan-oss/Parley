@@ -236,4 +236,6 @@ export const ga: Translation<typeof en> = {
   "safety.left": "D’fhág tú an grúpa",
   "slowMode.label": "Mód mall",
   "slowMode.off": "As",
+  "invite.ogTitle": "Glac páirt i ngrúpa ar Parley",
+  "invite.ogText": "Tá cuireadh agat. Tapáil chun an grúpa a fheiceáil agus dul isteach. Níl uimhir ghutháin ag teastáil.",
 };

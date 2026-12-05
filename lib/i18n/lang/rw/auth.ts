@@ -63,4 +63,5 @@ export const rw: Translation<typeof en> = {
   "sim.missingBody": "Iyi konti ikora gusa mu gihe SIM iyihujwe na yo iri muri iyi telefoni. Subizamo iyo SIM kugira ngo ukomeze.",
   "sim.check": "Ongera urebe",
   "session.signedOut": "Iyi browser ikuvana muri konti buri masaha atandatu. Kugira ngo wongere kwinjira, uyihuze ukoresheje porogaramu ya Parley iri kuri telefoni yawe.",
+  "invited": "Watumiwe. Fungura konti, cyangwa winjire niba uyifite, uhite ujyayo.",
 };

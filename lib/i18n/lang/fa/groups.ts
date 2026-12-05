@@ -200,4 +200,6 @@ export const fa: Translation<typeof en> = {
   "safety.left": "از گروه خارج شدید",
   "slowMode.label": "حالت آهسته",
   "slowMode.off": "خاموش",
+  "invite.ogTitle": "در Parley به یک گروه بپیوندید",
+  "invite.ogText": "دعوت شده‌اید. برای دیدن گروه و پیوستن بزنید. شماره تلفن لازم نیست.",
 };

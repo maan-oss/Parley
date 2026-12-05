@@ -353,4 +353,7 @@ export const ptPT: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} mencionou toda a gente em {chat}",
   "update.updating": "A atualizar o Parley",
   "update.wait": "Só um momento",
+  "contactLink.ogTitle": "Envie uma mensagem a {name} no Parley",
+  "contactLink.ogText": "Toque para abrir uma conversa com {name}. Não é preciso número de telefone.",
+  "contactLink.invited": "{name} convidou-o para o Parley. Crie uma conta para enviar mensagem: demora um minuto e não é preciso número de telefone.",
 };

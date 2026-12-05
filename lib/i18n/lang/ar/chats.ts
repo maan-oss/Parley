@@ -371,4 +371,7 @@ export const ar: Translation<typeof en> = {
   "alert.mentionedEveryone": "ذكر {name} الجميع في {chat}",
   "update.updating": "جارٍ تحديث Parley",
   "update.wait": "لحظة واحدة",
+  "contactLink.ogTitle": "راسِل {name} على Parley",
+  "contactLink.ogText": "اضغط لفتح محادثة مع {name}. لا حاجة إلى رقم هاتف.",
+  "contactLink.invited": "دعاك {name} إلى Parley. أنشئ حسابًا لمراسلته: يستغرق ذلك دقيقة، ولا حاجة إلى رقم هاتف.",
 };

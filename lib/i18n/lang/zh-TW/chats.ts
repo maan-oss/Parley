@@ -343,4 +343,7 @@ export const zhTW: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} 在 {chat} 中提及了所有人",
   "update.updating": "正在更新 Parley",
   "update.wait": "請稍候",
+  "contactLink.ogTitle": "在 Parley 上傳訊息給 {name}",
+  "contactLink.ogText": "點一下即可開啟與 {name} 的聊天。不需要手機號碼。",
+  "contactLink.invited": "{name} 邀請你加入 Parley。建立帳號即可傳訊息：只要一分鐘，不需要手機號碼。",
 };

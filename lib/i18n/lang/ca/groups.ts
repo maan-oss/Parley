@@ -205,4 +205,6 @@ export const ca: Translation<typeof en> = {
   "safety.left": "Ha sortit del grup",
   "slowMode.label": "Mode lent",
   "slowMode.off": "Desactivat",
+  "invite.ogTitle": "Uneix-te a un grup a Parley",
+  "invite.ogText": "Estàs convidat. Toca per veure el grup i unir-t’hi. No cal número de telèfon.",
 };

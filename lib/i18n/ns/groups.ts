@@ -10,6 +10,9 @@ export const en = {
   "invite.copy": "Copy link",
   "invite.copied": "Link copied",
   "invite.shareText": "Join {name} on Parley",
+  // When a group's invite link is pasted into another app (the group's name is sealed, so it isn't said).
+  "invite.ogTitle": "Join a group on Parley",
+  "invite.ogText": "You’re invited. Tap to see the group and join. No phone number needed.",
   "invite.reset": "Reset link",
   "invite.resetDone": "New link made. The old one no longer works.",
   "invite.message": "Follow this link to join my Parley group “{name}”: {url}",

@@ -200,4 +200,6 @@ export const ky: Translation<typeof en> = {
   "safety.left": "Сиз топтон чыктыңыз",
   "slowMode.label": "Жай режим",
   "slowMode.off": "Өчүк",
+  "invite.ogTitle": "Parley'деги топко кошулуңуз",
+  "invite.ogText": "Сиз чакырылдыңыз. Топту көрүп, кошулуу үчүн басыңыз. Телефон номери керек эмес.",
 };

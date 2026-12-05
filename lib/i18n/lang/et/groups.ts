@@ -200,4 +200,6 @@ export const et: Translation<typeof en> = {
   "safety.left": "Lahkusite grupist",
   "slowMode.label": "Aeglane režiim",
   "slowMode.off": "Väljas",
+  "invite.ogTitle": "Liitu Parleys grupiga",
+  "invite.ogText": "Sind on kutsutud. Puuduta, et näha gruppi ja liituda. Telefoninumbrit pole vaja.",
 };

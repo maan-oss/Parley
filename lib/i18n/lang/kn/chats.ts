@@ -343,4 +343,7 @@ export const kn: Translation<typeof en> = {
   "alert.mentionedEveryone": "{chat}ನಲ್ಲಿ {name} ಎಲ್ಲರನ್ನೂ ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ",
   "update.updating": "Parley ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತಿದೆ",
   "update.wait": "ಒಂದು ಕ್ಷಣ",
+  "contactLink.ogTitle": "Parley ನಲ್ಲಿ {name} ಅವರಿಗೆ ಸಂದೇಶ ಕಳುಹಿಸಿ",
+  "contactLink.ogText": "{name} ಅವರೊಂದಿಗೆ ಚಾಟ್ ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಫೋನ್ ಸಂಖ್ಯೆ ಬೇಕಿಲ್ಲ.",
+  "contactLink.invited": "{name} ಅವರು ನಿಮ್ಮನ್ನು Parley ಗೆ ಆಹ್ವಾನಿಸಿದ್ದಾರೆ. ಸಂದೇಶ ಕಳುಹಿಸಲು ಖಾತೆ ರಚಿಸಿ: ಒಂದು ನಿಮಿಷ ಸಾಕು, ಫೋನ್ ಸಂಖ್ಯೆ ಬೇಕಿಲ್ಲ.",
 };

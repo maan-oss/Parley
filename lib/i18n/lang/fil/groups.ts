@@ -200,4 +200,6 @@ export const fil: Translation<typeof en> = {
   "safety.left": "Umalis ka sa grupo",
   "slowMode.label": "Mabagal na mode",
   "slowMode.off": "Naka-off",
+  "invite.ogTitle": "Sumali sa isang grupo sa Parley",
+  "invite.ogText": "Inimbitahan ka. I-tap para makita ang grupo at sumali. Hindi kailangan ng numero ng telepono.",
 };

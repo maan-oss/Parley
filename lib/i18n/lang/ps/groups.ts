@@ -200,4 +200,6 @@ export const ps: Translation<typeof en> = {
   "safety.left": "تاسو له ډلې ووتئ",
   "slowMode.label": "ورو حالت",
   "slowMode.off": "بند",
+  "invite.ogTitle": "په Parley کې له یوې ډلې سره یوځای شئ",
+  "invite.ogText": "تاسو رابلل شوي یاست. د ډلې لیدو او یوځای کېدو لپاره ټک کړئ. د تلیفون شمېرې ته اړتیا نشته.",
 };

@@ -353,4 +353,7 @@ export const he: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} איזכר את כולם ב-{chat}",
   "update.updating": "Parley מתעדכנת",
   "update.wait": "רק רגע",
+  "contactLink.ogTitle": "שלחו הודעה ל{name} ב-Parley",
+  "contactLink.ogText": "הקישו כדי לפתוח צ׳אט עם {name}. אין צורך במספר טלפון.",
+  "contactLink.invited": "{name} הזמין/ה אתכם ל-Parley. צרו חשבון כדי לשלוח הודעה: זה לוקח דקה, ואין צורך במספר טלפון.",
 };

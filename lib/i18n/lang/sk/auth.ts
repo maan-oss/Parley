@@ -63,4 +63,5 @@ export const sk: Translation<typeof en> = {
   "sim.missingBody": "Tento účet funguje, len kým je SIM karta, na ktorú je viazaný, v tomto telefóne. Vložte túto SIM kartu späť a pokračujte.",
   "sim.check": "Skontrolovať znova",
   "session.signedOut": "Tento prehliadač sa odhlási každých šesť hodín. Ak sa chcete prihlásiť znova, prepojte ho v aplikácii Parley vo svojom telefóne.",
+  "invited": "Ste pozvaní. Vytvorte si účet alebo sa prihláste, ak ho máte, a dostanete sa priamo tam.",
 };

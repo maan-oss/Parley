@@ -212,4 +212,6 @@ export const lv: Translation<typeof en> = {
   "safety.left": "Jūs izgājāt no grupas",
   "slowMode.label": "Lēnais režīms",
   "slowMode.off": "Izslēgts",
+  "invite.ogTitle": "Pievienojieties grupai Parley",
+  "invite.ogText": "Jūs esat uzaicināts. Pieskarieties, lai redzētu grupu un pievienotos. Tālruņa numurs nav vajadzīgs.",
 };

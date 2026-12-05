@@ -200,4 +200,6 @@ export const si: Translation<typeof en> = {
   "safety.left": "ඔබ ග්‍රූප් එකෙන් ඉවත් වුණා",
   "slowMode.label": "මන්දගාමී මාදිලිය",
   "slowMode.off": "ක්‍රියාවිරහිත",
+  "invite.ogTitle": "Parley හි කණ්ඩායමකට එක්වන්න",
+  "invite.ogText": "ඔබට ආරාධනා කර ඇත. කණ්ඩායම බැලීමට සහ එක්වීමට තට්ටු කරන්න. දුරකථන අංකයක් අවශ්‍ය නැත.",
 };

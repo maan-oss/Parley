@@ -343,4 +343,7 @@ export const de: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} hat in {chat} alle erwähnt",
   "update.updating": "Parley wird aktualisiert",
   "update.wait": "Einen Moment",
+  "contactLink.ogTitle": "Schreib {name} auf Parley",
+  "contactLink.ogText": "Tippe, um einen Chat mit {name} zu öffnen. Keine Telefonnummer nötig.",
+  "contactLink.invited": "{name} hat dich zu Parley eingeladen. Erstelle ein Konto, um zu schreiben: Es dauert eine Minute, und du brauchst keine Telefonnummer.",
 };

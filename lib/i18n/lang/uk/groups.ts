@@ -226,4 +226,6 @@ export const uk: Translation<typeof en> = {
   "safety.left": "Ви вийшли з групи",
   "slowMode.label": "Повільний режим",
   "slowMode.off": "Вимк.",
+  "invite.ogTitle": "Приєднайтеся до групи в Parley",
+  "invite.ogText": "Вас запросили. Торкніться, щоб побачити групу й приєднатися. Номер телефону не потрібен.",
 };

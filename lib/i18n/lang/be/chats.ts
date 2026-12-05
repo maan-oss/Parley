@@ -379,4 +379,7 @@ export const be: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} згадаў(-ла) усіх у {chat}",
   "update.updating": "Parley абнаўляецца",
   "update.wait": "Хвілінку",
+  "contactLink.ogTitle": "Напішыце {name} у Parley",
+  "contactLink.ogText": "Націсніце, каб адкрыць чат з {name}. Нумар тэлефона не патрэбны.",
+  "contactLink.invited": "{name} запрашае вас у Parley. Стварыце ўліковы запіс, каб напісаць: гэта займае хвіліну, і нумар тэлефона не патрэбны.",
 };

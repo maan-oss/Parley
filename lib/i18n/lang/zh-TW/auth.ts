@@ -63,4 +63,5 @@ export const zhTW: Translation<typeof en> = {
   "sim.missingBody": "此帳號只有在所綁定的 SIM 卡裝在這支手機中時才能使用。請裝回該 SIM 卡後繼續。",
   "sim.check": "重新檢查",
   "session.signedOut": "此瀏覽器每六小時會登出一次。若要重新登入，請在手機上的 Parley 應用程式中連結此瀏覽器。",
+  "invited": "你收到了邀請。建立帳號，或已有帳號就登入，即可直接前往。",
 };

@@ -200,4 +200,6 @@ export const zhCN: Translation<typeof en> = {
   "safety.left": "你已退出群组",
   "slowMode.label": "慢速模式",
   "slowMode.off": "关闭",
+  "invite.ogTitle": "加入 Parley 上的群组",
+  "invite.ogText": "你收到了邀请。点按即可查看群组并加入。无需手机号码。",
 };

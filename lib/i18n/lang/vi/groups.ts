@@ -200,4 +200,6 @@ export const vi: Translation<typeof en> = {
   "safety.left": "Bạn đã rời nhóm",
   "slowMode.label": "Chế độ chậm",
   "slowMode.off": "Tắt",
+  "invite.ogTitle": "Tham gia một nhóm trên Parley",
+  "invite.ogText": "Bạn được mời. Nhấn để xem nhóm và tham gia. Không cần số điện thoại.",
 };

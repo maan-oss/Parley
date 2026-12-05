@@ -2,7 +2,7 @@
 
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MessageCircle, QrCode } from "lucide-react";
 import { openContactLink } from "@/app/actions";
 import type { ContactLinkCard as Card } from "@/lib/server/contact-links";
@@ -14,6 +14,9 @@ import { useI18n } from "./i18n";
 // your chat with them. Someone signed out sees only the name, and signs in or makes an account to come back here. A link
 // that is wrong or was reset says so. Whether Message is offered is the server's call (lib/server/contact-links.ts), and
 // it checks again when Message is pressed.
+
+// The link someone signed in or made an account for, so the chat opens as they come back (per tab).
+const OPEN_AFTER = "parley.openAfterSignIn";
 export function ContactLinkCard({ token, card, preview, signedOut = false }: { token: string; card?: Card | null; preview?: { name: string; hue: number } | null; signedOut?: boolean }) {
   const router = useRouter();
   const { t, errorText } = useI18n();
@@ -21,6 +24,33 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
   // The refusal itself, not its words, so it follows a change of language.
   const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
   const back = `/add/${token}`;
+  // Came back here from signing in or making an account for this link: the chat opens by itself, as the person already
+  // asked for it. Only once, and only when Message would be offered.
+  const message = async () => {
+    setBusy(true);
+    setError(null);
+    const res = await answered(() => openContactLink(token));
+    if (!res.ok) {
+      setBusy(false);
+      return setError(res);
+    }
+    router.replace(`/chats/${res.chatId}`);
+  };
+  const autoOpened = useRef(false);
+  useEffect(() => {
+    if (signedOut || card?.state !== "open" || autoOpened.current) return;
+    let asked = false;
+    try {
+      asked = sessionStorage.getItem(OPEN_AFTER) === token;
+      if (asked) sessionStorage.removeItem(OPEN_AFTER);
+    } catch {
+      // Storage is blocked: the card stays, with Message.
+    }
+    if (!asked) return;
+    autoOpened.current = true;
+    void message();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arriving (message is remade each render)
+  }, [signedOut, card?.state, token]);
 
   if (signedOut ? !preview : !card) {
     return (
@@ -41,15 +71,13 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
     );
   }
 
-  const message = async () => {
-    setBusy(true);
-    setError(null);
-    const res = await answered(() => openContactLink(token));
-    if (!res.ok) {
-      setBusy(false);
-      return setError(res);
+  const signInThen = (create: boolean) => {
+    try {
+      sessionStorage.setItem(OPEN_AFTER, token);
+    } catch {
+      // Storage is blocked: they come back to the card and press Message.
     }
-    router.replace(`/chats/${res.chatId}`);
+    router.push(`/welcome?${create ? "new=1&" : ""}next=${encodeURIComponent(back)}`);
   };
 
   const name = card?.user.name ?? preview?.name ?? "";
@@ -98,7 +126,7 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
           </p>
         )}
 
-        {signedOut && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{t("chats.contactLink.signedOut", { name: first })}</p>}
+        {signedOut && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{t("chats.contactLink.invited", { name: first })}</p>}
         {why && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{why}</p>}
         {error && (
           <p role="alert" className="mt-4 text-[13.5px] leading-relaxed text-(--danger)">
@@ -108,12 +136,13 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
 
         {signedOut ? (
           <>
-            {/* The welcome page comes back here once signed in, or once the new account is set up. */}
-            <Button className="mt-6 w-full" onClick={() => router.push(`/welcome?next=${encodeURIComponent(back)}`)}>
-              {t("auth.submit.signIn")}
-            </Button>
-            <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push(`/welcome?new=1&next=${encodeURIComponent(back)}`)}>
+            {/* Most people opening someone's link are new to Parley, so making an account comes first. The welcome page comes
+                back here once signed in, or once the new account is set up, and the chat then opens by itself. */}
+            <Button className="mt-6 w-full" onClick={() => signInThen(true)}>
               {t("auth.submit.signUp")}
+            </Button>
+            <Button variant="ghost" className="mt-1.5 w-full" onClick={() => signInThen(false)}>
+              {t("auth.submit.signIn")}
             </Button>
           </>
         ) : state === "open" ? (

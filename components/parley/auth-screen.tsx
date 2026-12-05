@@ -151,6 +151,8 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   // Whether this browser's language points at India, so the phone number is asked for (problemOf). Off on the server and
   // the first paint, so the label never disagrees with the page it hydrates into.
   const inBrowser = useSyncExternalStore(noSubscribe, () => browserRegion() === "IN", () => false);
+  // Came from someone's link or a group's invite: sign in says so, and that it goes straight there after.
+  const invited = useSyncExternalStore(noSubscribe, () => /^\/(join|add)\//.test(inviteNext() ?? ""), () => false);
   const STEPS: readonly Step[] = inBrowser ? ALL_STEPS : NO_PHONE_STEPS;
   const stepping = mode === "up";
   const asked: FieldName | null = stepping ? (STEPS[step] ?? null) : null;
@@ -706,6 +708,12 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
           <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
         </div>
+      )}
+
+      {invited && !endedNote && mode === "in" && (
+        <p role="status" data-invited-note className="mt-4 rounded-2xl border border-border px-4 py-3 text-[14px] leading-relaxed text-muted-foreground">
+          {t("auth.invited")}
+        </p>
       )}
 
       {endedNote && mode === "in" && (

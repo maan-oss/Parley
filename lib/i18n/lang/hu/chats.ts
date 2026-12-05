@@ -343,4 +343,7 @@ export const hu: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} mindenkit megemlített a(z) {chat} csoportban",
   "update.updating": "A Parley frissül",
   "update.wait": "Egy pillanat",
+  "contactLink.ogTitle": "Írj neki: {name} – Parley",
+  "contactLink.ogText": "Koppints, és csevegés nyílik vele: {name}. Telefonszám nem kell.",
+  "contactLink.invited": "{name} meghívott a Parley-re. Hozz létre fiókot, hogy írhass neki: egy perc az egész, és nem kell telefonszám.",
 };

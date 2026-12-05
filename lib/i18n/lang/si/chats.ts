@@ -343,4 +343,7 @@ export const si: Translation<typeof en> = {
   "alert.mentionedEveryone": "{chat} හි {name} සියල්ලන් සඳහන් කළා",
   "update.updating": "Parley යාවත්කාලීන වෙමින්",
   "update.wait": "මොහොතක්",
+  "contactLink.ogTitle": "Parley හි {name} ට පණිවිඩයක් යවන්න",
+  "contactLink.ogText": "{name} සමඟ කතාබහක් විවෘත කිරීමට තට්ටු කරන්න. දුරකථන අංකයක් අවශ්‍ය නැත.",
+  "contactLink.invited": "{name} ඔබට Parley වෙත ආරාධනා කළා. පණිවිඩ යැවීමට ගිණුමක් සාදන්න: මිනිත්තුවක් ගත වේ, දුරකථන අංකයක් අවශ්‍ය නැත.",
 };

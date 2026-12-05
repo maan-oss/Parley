@@ -200,4 +200,6 @@ export const ka: Translation<typeof en> = {
   "safety.left": "ჯგუფიდან გახვედით",
   "slowMode.label": "ნელი რეჟიმი",
   "slowMode.off": "გამორთული",
+  "invite.ogTitle": "შეუერთდით ჯგუფს Parley-ში",
+  "invite.ogText": "მოწვეული ხართ. შეეხეთ, რომ ნახოთ ჯგუფი და შეუერთდეთ. ტელეფონის ნომერი არ არის საჭირო.",
 };

@@ -205,4 +205,6 @@ export const he: Translation<typeof en> = {
   "safety.left": "יצאת מהקבוצה",
   "slowMode.label": "מצב איטי",
   "slowMode.off": "כבוי",
+  "invite.ogTitle": "הצטרפו לקבוצה ב-Parley",
+  "invite.ogText": "הוזמנתם. הקישו כדי לראות את הקבוצה ולהצטרף. אין צורך במספר טלפון.",
 };

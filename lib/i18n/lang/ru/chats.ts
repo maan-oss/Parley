@@ -371,4 +371,7 @@ export const ru: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} упомянул(а) всех в {chat}",
   "update.updating": "Parley обновляется",
   "update.wait": "Минутку",
+  "contactLink.ogTitle": "Напишите {name} в Parley",
+  "contactLink.ogText": "Нажмите, чтобы открыть чат с {name}. Номер телефона не нужен.",
+  "contactLink.invited": "{name} приглашает вас в Parley. Создайте аккаунт, чтобы написать: это займёт минуту, и номер телефона не нужен.",
 };

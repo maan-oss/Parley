@@ -350,4 +350,7 @@ export const it: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} ha menzionato tutti in {chat}",
   "update.updating": "Aggiornamento di Parley",
   "update.wait": "Un attimo",
+  "contactLink.ogTitle": "Scrivi a {name} su Parley",
+  "contactLink.ogText": "Tocca per aprire una chat con {name}. Nessun numero di telefono richiesto.",
+  "contactLink.invited": "{name} ti ha invitato su Parley. Crea un account per scrivergli: ci vuole un minuto e non serve un numero di telefono.",
 };

@@ -343,4 +343,7 @@ export const lo: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} ໄດ້ກ່າວເຖິງທຸກຄົນໃນ {chat}",
   "update.updating": "ກຳລັງອັບເດດ Parley",
   "update.wait": "ລໍຖ້າບຶດໜຶ່ງ",
+  "contactLink.ogTitle": "ສົ່ງຂໍ້ຄວາມຫາ {name} ໃນ Parley",
+  "contactLink.ogText": "ແຕະເພື່ອເປີດການແຊັດກັບ {name}. ບໍ່ຕ້ອງໃຊ້ເບີໂທລະສັບ.",
+  "contactLink.invited": "{name} ເຊີນທ່ານມາ Parley. ສ້າງບັນຊີເພື່ອສົ່ງຂໍ້ຄວາມ: ໃຊ້ເວລາໜຶ່ງນາທີ ແລະບໍ່ຕ້ອງໃຊ້ເບີໂທລະສັບ.",
 };

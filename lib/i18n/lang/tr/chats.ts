@@ -343,4 +343,7 @@ export const tr: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name}, {chat} içinde herkesi etiketledi",
   "update.updating": "Parley güncelleniyor",
   "update.wait": "Bir saniye",
+  "contactLink.ogTitle": "Parley'de {name} adlı kişiye mesaj gönder",
+  "contactLink.ogText": "{name} ile sohbet açmak için dokun. Telefon numarası gerekmez.",
+  "contactLink.invited": "{name} seni Parley'ye davet etti. Mesaj göndermek için hesap oluştur: bir dakika sürer ve telefon numarası gerekmez.",
 };

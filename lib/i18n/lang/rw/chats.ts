@@ -343,4 +343,7 @@ export const rw: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} yavuze abantu bose muri {chat}",
   "update.updating": "Parley iri kuvugururwa",
   "update.wait": "Akanya gato",
+  "contactLink.ogTitle": "Andikira {name} kuri Parley",
+  "contactLink.ogText": "Kanda kugira ngo ufungure ikiganiro na {name}. Nta nimero ya telefoni ikenewe.",
+  "contactLink.invited": "{name} yagutumiye kuri Parley. Fungura konti kugira ngo umwandikire: bifata umunota umwe, kandi nta nimero ya telefoni ikenewe.",
 };

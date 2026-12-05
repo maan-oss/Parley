@@ -200,4 +200,6 @@ export const rw: Translation<typeof en> = {
   "safety.left": "Wavuye mu itsinda",
   "slowMode.label": "Uburyo bwihuta buke",
   "slowMode.off": "Bifunze",
+  "invite.ogTitle": "Injira mu itsinda kuri Parley",
+  "invite.ogText": "Watumiwe. Kanda kugira ngo ubone itsinda kandi winjiremo. Nta nimero ya telefoni ikenewe.",
 };

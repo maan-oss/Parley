@@ -369,4 +369,7 @@ export const lt: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} paminėjo visus {chat}",
   "update.updating": "Parley atnaujinama",
   "update.wait": "Akimirką",
+  "contactLink.ogTitle": "Parašykite {name} per Parley",
+  "contactLink.ogText": "Palieskite ir atsidarys pokalbis su {name}. Telefono numerio nereikia.",
+  "contactLink.invited": "{name} pakvietė jus į Parley. Susikurkite paskyrą ir parašykite: tai užtruks minutę, telefono numerio nereikia.",
 };

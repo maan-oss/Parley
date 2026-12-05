@@ -200,4 +200,6 @@ export const kk: Translation<typeof en> = {
   "safety.left": "Сіз топтан шықтыңыз",
   "slowMode.label": "Баяу режим",
   "slowMode.off": "Өшірулі",
+  "invite.ogTitle": "Parley-дегі топқа қосылыңыз",
+  "invite.ogText": "Сіз шақырылдыңыз. Топты көріп, қосылу үшін түртіңіз. Телефон нөмірі керек емес.",
 };

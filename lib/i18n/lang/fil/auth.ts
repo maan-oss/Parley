@@ -63,4 +63,5 @@ export const fil: Translation<typeof en> = {
   "sim.missingBody": "Gagana lang ang account na ito habang nasa teleponong ito ang SIM na naka-link dito. Ibalik ang SIM na iyon para magpatuloy.",
   "sim.check": "Suriin ulit",
   "session.signedOut": "Nagsa-sign out ang browser na ito tuwing anim na oras. Para mag-sign in ulit, i-link ito mula sa Parley app sa iyong telepono.",
+  "invited": "Inimbitahan ka. Gumawa ng account, o mag-sign in kung mayroon ka na, at diretso ka roon.",
 };

@@ -343,4 +343,7 @@ export const ps: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} په {chat} کې ټولو ته یادونه وکړه",
   "update.updating": "Parley تازه کېږي",
   "update.wait": "یوه شېبه",
+  "contactLink.ogTitle": "په Parley کې {name} ته پیغام واستوئ",
+  "contactLink.ogText": "د {name} سره د چټ پرانیستلو لپاره ټک کړئ. د تلیفون شمېرې ته اړتیا نشته.",
+  "contactLink.invited": "{name} تاسو Parley ته رابللي یاست. د پیغام لېږلو لپاره حساب جوړ کړئ: یوه دقیقه نیسي، او د تلیفون شمېرې ته اړتیا نشته.",
 };

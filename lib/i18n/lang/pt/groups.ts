@@ -201,4 +201,6 @@ export const pt: Translation<typeof en> = {
   "safety.left": "Você saiu do grupo",
   "slowMode.label": "Modo lento",
   "slowMode.off": "Desativado",
+  "invite.ogTitle": "Entre em um grupo no Parley",
+  "invite.ogText": "Você foi convidado. Toque para ver o grupo e entrar. Não precisa de número de telefone.",
 };

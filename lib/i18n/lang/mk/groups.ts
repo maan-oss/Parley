@@ -200,4 +200,6 @@ export const mk: Translation<typeof en> = {
   "safety.left": "Излеговте од групата",
   "slowMode.label": "Бавен режим",
   "slowMode.off": "Исклучен",
+  "invite.ogTitle": "Придружете се на група на Parley",
+  "invite.ogText": "Поканети сте. Допрете за да ја видите групата и да се придружите. Не треба телефонски број.",
 };

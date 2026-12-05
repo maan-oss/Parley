@@ -200,4 +200,6 @@ export const az: Translation<typeof en> = {
   "safety.left": "Qrupdan çıxdınız",
   "slowMode.label": "Yavaş rejim",
   "slowMode.off": "Söndür",
+  "invite.ogTitle": "Parley-də qrupa qoşulun",
+  "invite.ogText": "Siz dəvətlisiniz. Qrupu görmək və qoşulmaq üçün toxunun. Telefon nömrəsi lazım deyil.",
 };

@@ -343,4 +343,7 @@ export const ka: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name}-მა {chat}-ში ყველა მოიხსენია",
   "update.updating": "Parley ახლდება",
   "update.wait": "ერთი წამით",
+  "contactLink.ogTitle": "მიწერეთ {name}-ს Parley-ში",
+  "contactLink.ogText": "შეეხეთ, რომ გახსნათ ჩატი {name}-თან. ტელეფონის ნომერი არ არის საჭირო.",
+  "contactLink.invited": "{name} გეპატიჟებათ Parley-ში. შექმენით ანგარიში, რომ მისწეროთ: ერთი წუთი სჭირდება და ტელეფონის ნომერი არ არის საჭირო.",
 };

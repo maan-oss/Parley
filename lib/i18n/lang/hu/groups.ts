@@ -200,4 +200,6 @@ export const hu: Translation<typeof en> = {
   "safety.left": "Kilépett a csoportból",
   "slowMode.label": "Lassú mód",
   "slowMode.off": "Ki",
+  "invite.ogTitle": "Csatlakozz egy csoporthoz a Parley-n",
+  "invite.ogText": "Meghívást kaptál. Koppints, hogy lásd a csoportot és csatlakozz. Telefonszám nem kell.",
 };

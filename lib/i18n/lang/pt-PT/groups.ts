@@ -205,4 +205,6 @@ export const ptPT: Translation<typeof en> = {
   "safety.left": "Saiu do grupo",
   "slowMode.label": "Modo lento",
   "slowMode.off": "Desativado",
+  "invite.ogTitle": "Junte-se a um grupo no Parley",
+  "invite.ogText": "Foi convidado. Toque para ver o grupo e juntar-se. Não é preciso número de telefone.",
 };

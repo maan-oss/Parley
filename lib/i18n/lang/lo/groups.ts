@@ -200,4 +200,6 @@ export const lo: Translation<typeof en> = {
   "safety.left": "ທ່ານອອກຈາກກຸ່ມແລ້ວ",
   "slowMode.label": "ໂໝດຊ້າ",
   "slowMode.off": "ປິດ",
+  "invite.ogTitle": "ເຂົ້າຮ່ວມກຸ່ມໃນ Parley",
+  "invite.ogText": "ທ່ານໄດ້ຮັບເຊີນ. ແຕະເພື່ອເບິ່ງກຸ່ມ ແລະເຂົ້າຮ່ວມ. ບໍ່ຕ້ອງໃຊ້ເບີໂທລະສັບ.",
 };

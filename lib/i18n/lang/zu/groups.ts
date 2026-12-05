@@ -200,4 +200,6 @@ export const zu: Translation<typeof en> = {
   "safety.left": "Ushiye iqembu",
   "slowMode.label": "Imodi yokuhamba kancane",
   "slowMode.off": "Valiwe",
+  "invite.ogTitle": "Joyina iqembu ku-Parley",
+  "invite.ogText": "Umenyiwe. Thepha ukuze ubone iqembu bese ujoyina. Ayikho inombolo yocingo edingekayo.",
 };

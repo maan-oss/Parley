@@ -359,4 +359,7 @@ export const lv: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} pieminēja visus čatā {chat}",
   "update.updating": "Parley tiek atjaunināts",
   "update.wait": "Mirkli",
+  "contactLink.ogTitle": "Rakstiet {name} Parley",
+  "contactLink.ogText": "Pieskarieties, lai atvērtu tērzēšanu ar {name}. Tālruņa numurs nav vajadzīgs.",
+  "contactLink.invited": "{name} jūs aicina uz Parley. Izveidojiet kontu, lai rakstītu: tas aizņem minūti, un tālruņa numurs nav vajadzīgs.",
 };

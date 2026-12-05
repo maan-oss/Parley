@@ -343,4 +343,7 @@ export const fa: Translation<typeof en> = {
   "alert.mentionedEveryone": "{name} در {chat} همه را نام برد",
   "update.updating": "در حال به‌روزرسانی Parley",
   "update.wait": "یک لحظه",
+  "contactLink.ogTitle": "در Parley به {name} پیام دهید",
+  "contactLink.ogText": "برای باز کردن گفتگو با {name} بزنید. شماره تلفن لازم نیست.",
+  "contactLink.invited": "{name} شما را به Parley دعوت کرده است. برای پیام دادن حساب بسازید: یک دقیقه طول می‌کشد و شماره تلفن لازم نیست.",
 };
