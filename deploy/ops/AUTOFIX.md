@@ -41,12 +41,15 @@ Remove `$HOME/k_deploy` when done.
 
 ## Deploying
 
-From the PC: send the changed files (`git diff --name-only --diff-filter=d <live commit> HEAD`, without android/ and
-ios/) as a tarball with an md5 manifest, unpack into `$HOME/src` on the PC (it mirrors the live code), check the
-md5s, then `tar czf $HOME/parley.tgz -C $HOME/src --exclude=./node_modules --exclude='./.next*' .`, scp it to
+The live commit is in `$HOME/live-commit.txt` on the PC. Pack the changed files
+(`git diff --name-only --diff-filter=d <live commit> HEAD`, without android/ and ios/; deletions listed separately)
+as `delta-<commit>.tgz` with an md5 manifest, send both with SendUserFile and write them with device_commit_files to
+`C:\Users\mahes\parley\deploy-src\`, unpack into `$HOME/src` on the PC (it mirrors the live code), check the md5s
+(`md5sum -c --quiet`), then `tar czf $HOME/parley.tgz -C $HOME/src --exclude=./node_modules --exclude='./.next*' .`, scp it to
 `/root/parley.tgz`, run `nohup bash /root/deploy-run.sh > /root/deploy.log 2>&1 < /dev/null &` and wait for
 `== DONE`. Check: `systemctl is-active parley`, NRestarts 0, 200 from `/`, `/welcome`, `/chats`, `/api/health`, a
-clean journal. Remove `/root/parley.tgz`, `$HOME/parley.tgz`, `$HOME/k_deploy`.
+clean journal. Write the new commit to `$HOME/live-commit.txt`. Remove `/root/parley.tgz`, `$HOME/parley.tgz`,
+`$HOME/k_deploy`.
 
 ## Reporting
 
