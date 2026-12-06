@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
   // other build, so the test's hook is left out of the code entirely.
   env: { NEXT_PUBLIC_PARLEY_FACE_TEST: process.env.NEXT_PUBLIC_PARLEY_FACE_TEST === "1" ? "1" : "0" },
   cacheComponents: true,
+  // Links keep prefetching the way they have (each link its own page). Partial Prefetching would fetch one shell per route
+  // instead; Parley's screens are drawn from what the device holds, so it would save little and change what is kept offline.
+  partialPrefetching: false,
   // The React Compiler memoizes the components marked "use memo": the few that are drawn again on every key or message
   // (the composer, the chat, a message row, the emoji grid, a chat's info), so a change redraws only what reads it. Only those, because compiling every component made the first download about a tenth larger for
   // little gain elsewhere. The lint rules (eslint-plugin-react-hooks) hold all the code to what it needs.

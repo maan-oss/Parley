@@ -93,11 +93,16 @@ export async function renewBrowserAlerts(): Promise<void> {
     const reg = await navigator.serviceWorker.getRegistration();
     if (!reg) return;
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) {
-      const key = await pushPublicKey().catch(() => null);
-      if (!key) return;
-      sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(key) });
+    const key = await pushPublicKey().catch(() => null);
+    if (!key) return;
+    const bytes = keyBytes(key);
+    // One made with another server key (an older one) is refused by the push service for every alert: replaced.
+    // (A browser that doesn't say which key it was made with keeps its own.)
+    if (sub?.options?.applicationServerKey && !sameKey(sub, bytes)) {
+      await Promise.all([removePushSubscription(sub.endpoint).catch(() => undefined), sub.unsubscribe()]);
+      sub = null;
     }
+    sub ??= await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes });
     const json = sub.toJSON();
     const saved = await savePushSubscription({ endpoint: sub.endpoint, p256dh: json.keys?.p256dh ?? "", auth: json.keys?.auth ?? "" }).catch(() => null);
     if (saved?.ok) localStorage.setItem(spaced(RENEWED_KEY), String(Date.now()));

@@ -277,6 +277,8 @@ export async function keepUpdates(account: string, statuses: Status[], on = true
       continue;
     }
     trying.delete(s.id);
+    // Another account was opened here meanwhile: kept on disk under its owner, but not shown in that account's archive.
+    if (owner !== account) return;
     items.set(s.id, kept);
     await trim();
     publish();
@@ -481,12 +483,13 @@ async function runSync(account: string): Promise<void> {
   const dropping = new Set(dropsOf(account));
   let changed = false;
 
-  // Taken out of the vault on another device (deleted there): out of here too.
-  for (const u of [...items.values()]) {
-    if (u.vault && !remote.has(u.vault.doc)) {
-      await forget(u.id).catch(() => {});
-      changed = true;
-    }
+  // Taken out of the vault on another device (deleted there): out of here too, and not kept again from the status while it is
+  // still up (the keeper here would put it straight back, on every device).
+  const removed = [...items.values()].filter((u) => u.vault && !remote.has(u.vault.doc));
+  if (removed.length) letGoOf(account, removed.map((u) => u.id));
+  for (const u of removed) {
+    await forget(u.id).catch(() => {});
+    changed = true;
   }
 
   // This device's own, not in the vault yet: sent, or, when another device sent it first, matched to that copy.

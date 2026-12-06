@@ -19,6 +19,7 @@
 // Screenshots of every new screen on the phone and the computer go to OUT. Needs DATABASE_URL (the server's database) and ffmpeg.
 import { chromium } from "playwright-core";
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -440,6 +441,23 @@ try {
     await check("Delete takes it out of the archive", A.locator(`[data-archive-tile="${photo.id}"]`).waitFor({ state: "detached", timeout: T }));
     log(!(await keptHere(A))[photo.id], "and out of this browser's store");
     await check("and out of Ada's second browser too", waitFor(async () => !(await keptHere(A2))[photo.id], "the second browser still has it", 60_000));
+    // Clear the archive here, with one update still up on the status (kept, though the archive screen shows it only once it is
+    // over): gone from the second browser too, which doesn't keep it again from the live status (and so put it back everywhere).
+    await check("the update shared again is kept in the second browser", waitFor(async () => !!(await keptHere(A2))[again.id], "the second browser didn't keep it", 60_000));
+    const clearing = await privacySheet(A);
+    await clearing.getByRole("button", { name: /^Clear the archive/ }).click();
+    await clearing.getByRole("button", { name: "Clear", exact: true }).click();
+    await check("Clear the archive empties it here", waitFor(async () => Object.keys(await keptHere(A)).length === 0, "this browser still keeps some"));
+    await check("and in the second browser, the live update too", waitFor(async () => !(await keptHere(A2))[again.id], "the second browser still has it", 60_000));
+    await A2.reload();
+    await A2.waitForTimeout(6000);
+    log(!(await keptHere(A2))[again.id], "and the second browser doesn't keep it again from the status");
+    const againDoc = (() => {
+      const h = createHash("sha256").update(`parley.status-archive:${again.id}`).digest("hex");
+      return `5a7a2c41-${h.slice(0, 4)}-4${h.slice(4, 7)}-8${h.slice(7, 10)}-${h.slice(10, 22)}`;
+    })();
+    const againInVault = await withDb(async (db) => Number((await db.one("SELECT COUNT(*) AS n FROM vault_chats WHERE user_id = ? AND id = ?", adaId, againDoc)).n));
+    log(againInVault === 0, "nor does it go back into the vault", String(againInVault));
     await ctxA2.close();
 
     // The archive on Ben's phone, and the switch.

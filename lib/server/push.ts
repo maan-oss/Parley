@@ -203,10 +203,14 @@ async function sendWeb(userId: string, payload: PushPayload, onScreen?: Readonly
         // see when Parley is closed. A ring lasts a minute; a message alert is kept an hour for a device that is offline.
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, shared.has(s.endpoint) ? sharedBody : body, { TTL: payload.ring ? 60 : 60 * 60, urgency: "high" });
       } catch (err) {
-        // The device has revoked permission or uninstalled: forget it.
+        // The device has revoked permission or uninstalled: forget it. A 401 or 403 is the push service refusing this server's
+        // key for it (made with another key): it never works again, so it goes too, and the browser makes a fresh one the next
+        // time Parley opens there (components/parley/push.ts, renewBrowserAlerts).
         const code = (err as { statusCode?: number }).statusCode;
-        if (code === 404 || code === 410) await run("DELETE FROM push_subscriptions WHERE endpoint = ?", [s.endpoint]);
-        else console.error("push failed", code ?? err);
+        if (code === 404 || code === 410 || code === 401 || code === 403) {
+          await run("DELETE FROM push_subscriptions WHERE endpoint = ?", [s.endpoint]);
+          if (code === 401 || code === 403) console.error("push refused, subscription dropped", code, new URL(s.endpoint).hostname);
+        } else console.error("push failed", code ?? err);
       }
     }),
   );
