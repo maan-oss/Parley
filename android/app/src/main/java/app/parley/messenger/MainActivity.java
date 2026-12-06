@@ -78,6 +78,8 @@ public class MainActivity extends BridgeActivity {
         if (web == null) return;
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         web.addJavascriptInterface(new Autoplay(), "ParleyAutoplay");
+        // No system click on every tap (Android's Touch sounds setting plays one for a web view's taps): a tap is felt, not heard.
+        web.setSoundEffectsEnabled(false);
     }
 
     // ----- Passkeys -----

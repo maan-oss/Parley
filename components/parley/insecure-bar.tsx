@@ -17,9 +17,11 @@ export function InsecureBar() {
   );
   if (!insecure) return null;
   return (
-    <div role="alert" data-insecure-address className="flex min-h-[calc(env(safe-area-inset-top)+38px)] shrink-0 items-center justify-center gap-2 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--danger)_10%,var(--card))] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-center text-[12.5px] font-medium text-(--danger) md:min-h-8 md:pt-1.5">
-      <ShieldAlert size={14} className="shrink-0" aria-hidden />
-      <span>{t("chats.connection.insecure")}</span>
+    <div role="alert" data-insecure-address className="flex min-h-[calc(env(safe-area-inset-top)+38px)] shrink-0 items-center justify-center border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--danger)_10%,var(--card))] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-center text-[12.5px] font-medium text-(--danger) md:min-h-8 md:pt-1.5">
+      <span className="text-balance">
+        <ShieldAlert size={14} className="me-1.5 inline-block align-[-2px]" aria-hidden />
+        {t("chats.connection.insecure")}
+      </span>
     </div>
   );
 }

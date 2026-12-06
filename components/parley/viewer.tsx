@@ -1560,7 +1560,7 @@ export function ViewOnceViewer({ src, kind, sub, senderId, at, round = false, on
               <VideoBar play={play} onToggle={toggleVideo} onSeek={seekVideo} onMute={muteVideo} />
             </div>
           )}
-          <p className="flex items-center justify-center gap-2 px-3 text-center text-[13px] text-white/75">
+          <p className="px-3 text-center text-[13px] text-balance text-white/75 [&>svg]:me-2 [&>svg]:inline-block [&>svg]:align-[-3px]">
             <ViewOnceIcon size={16} />
             {kind === "video" ? t("media.viewer.onceVideo") : t("media.viewer.oncePhoto")}
           </p>

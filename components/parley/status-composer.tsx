@@ -6,6 +6,7 @@ import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { CalendarClock, ChevronDown, Link2, Lock, Music, Repeat2, Sticker, X } from "lucide-react";
 import { Send } from "./glyphs";
+import { allowTyping } from "@/lib/focus-gate";
 import { cn } from "@/lib/cn";
 import { DEFAULT_STATUS_BACKGROUND, STATUS_COLOUR_HEXES, STATUS_FONT_IDS, fitStatusText, isLightStatus, refitStatusText, statusBackground, statusColourHex, statusEdges, statusFontsFor, statusTextStyle, type StatusFont } from "@/lib/look";
 import { STATUS_DECOR_MAX, STATUS_MENTIONS_MAX, STATUS_VIDEO_MAX_BYTES, STATUS_VIDEO_MAX_SECONDS, STATUS_VIDEO_SOURCE_MAX_BYTES, STATUS_VIDEO_TYPES, THUMB_MAX_CHARS } from "@/lib/status";
@@ -1104,6 +1105,8 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     const el = taRef.current;
     if (!el) return;
     setPicked(null);
+    // A tap on the card, the words or their pencil: the keys come up (lib/focus-gate.ts). Opening the composer doesn't.
+    allowTyping();
     el.focus({ preventScroll: true });
     el.setSelectionRange(el.value.length, el.value.length);
   };

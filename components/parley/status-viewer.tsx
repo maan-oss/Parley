@@ -1309,6 +1309,7 @@ function Story({
                     >
                       <input
                         autoFocus
+                        data-focus-free
                         value={reply}
                         onChange={(e) => setReply(e.target.value)}
                         onFocus={() => setTyping(true)}

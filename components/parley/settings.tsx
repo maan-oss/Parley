@@ -8,7 +8,7 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, MousePointerClick, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
+import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusPanel, usePlus, usePlusOffered } from "./plus";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
@@ -1810,7 +1810,7 @@ function NotificationsSection() {
   const style: Item[] = [
     { key: "previews", icon: Eye, title: t("settings.notify.previews") },
     { key: "sounds", icon: Volume2, title: t("settings.notify.sounds") },
-    { key: "appSounds", icon: MousePointerClick, title: t("settings.notify.appSounds") },
+    { key: "appSounds", icon: AudioLines, title: t("settings.notify.appSounds") },
     { key: "outgoingSound", icon: Send, title: t("settings.notify.outgoingSound") },
   ];
   const toggle = (i: Item) => (

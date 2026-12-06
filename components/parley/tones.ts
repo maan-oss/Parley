@@ -492,11 +492,11 @@ export async function previewTone(name: ToneName): Promise<void> {
 
 export type AppSound = "tap" | "open" | "close" | "send" | "success" | "error" | "record" | "delete";
 
-// The sound each feel (lib/haptics.ts) comes with, unless the call names one. A selection (a switch, a segment) gets none:
-// the tap on its control is its sound.
+// The sound each feel (lib/haptics.ts) comes with, unless the call names one. A selection (a switch, a segment) and a light
+// tap (a long press, a menu opening) get none: they are touches, felt, not heard.
 export const FEEL_SOUNDS: Record<"selection" | "light" | "success" | "warning" | "rigid", AppSound | null> = {
   selection: null,
-  light: "open",
+  light: null,
   success: "success",
   warning: "delete",
   rigid: "record",

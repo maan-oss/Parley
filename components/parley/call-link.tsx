@@ -399,6 +399,9 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
         }),
     });
 
+  // What is there as the card opens is simply there, all at once: each block folding in on its own at the same moment pushed
+  // the ones under it about, and the sheet's contents shuffled as they settled. Only a block that comes later folds in.
+  const [atOpen] = useState(() => ({ share: status === "open" && !!url, join: status === "open" && !inThis, revoke: status === "open" && mine }));
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
       <div className="flex items-center gap-3.5">
@@ -427,13 +430,13 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
 
       {/* The link and the six ways to send it, as Invite has them, with sending it in a Parley chat first. */}
       {status === "open" && url && (
-        <Reveal>
+        <Arrive now={atOpen.share}>
           <ShareLinkPanel
             url={url}
             message={(u) => t(info.media === "video" ? "calls.link.messageVideo" : "calls.link.messageVoice", { url: u })}
             lead={{ key: "chat", label: t("calls.link.sendInChat"), tile: "metal", mark: <Send size={26} />, run: () => setPicking(true) }}
           />
-        </Reveal>
+        </Arrive>
       )}
 
       {status === "open" && mine && (
@@ -447,7 +450,7 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
       )}
 
       {status === "open" && !inThis && (
-        <Reveal>
+        <Arrive now={atOpen.join}>
           <Button
             className="w-full"
             onClick={() => {
@@ -457,14 +460,14 @@ function LinkDetails({ info, onClose }: { info: LinkFacts; onClose: () => void }
           >
             {info.media === "video" ? <Video size={17} /> : <Phone size={17} />} {t("calls.link.joinCall")}
           </Button>
-        </Reveal>
+        </Arrive>
       )}
       {status === "open" && mine && (
-        <Reveal>
+        <Arrive now={atOpen.revoke}>
           <Button variant="danger" className="w-full" onClick={revoke}>
             <Link2Off size={16} /> {t("calls.link.revoke")}
           </Button>
-        </Reveal>
+        </Arrive>
       )}
 
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
@@ -531,7 +534,7 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
   const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
   const picked = current?.content.before ?? null;
   return (
-    <Reveal>
+    <>
       <div data-link-scheduled className="flex flex-col gap-3">
         <div className="glass flex items-center gap-3.5 rounded-[20px] px-4 py-3.5">
           <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px]" aria-hidden>
@@ -586,7 +589,7 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
         )}
         <p className="px-1 text-[12.5px] leading-snug text-muted-foreground">{t("calls.link.calendarPrivacy")}</p>
       </div>
-    </Reveal>
+    </>
   );
 }
 
@@ -607,4 +610,9 @@ export function listNames(names: string[], lang: string): string {
   } catch {
     return shown.join(", ");
   }
+}
+
+// A block that is there from the start, as it is; one that comes later folds in (Reveal).
+function Arrive({ now, children }: { now: boolean; children: ReactNode }) {
+  return now ? <>{children}</> : <Reveal>{children}</Reveal>;
 }

@@ -40,9 +40,9 @@ import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
 import { openInfoWithFlight } from "./chat-morph";
-import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
+import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { PickMark, Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
+import { PickMark, Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -231,6 +231,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // and a right-click.
   const touch = useTouchScreen();
   const pc = desktop && !touch;
+  // Whether Parley can reach the server, as the chat header says it on a phone (below).
+  const { shown: linkShown } = useShownLink();
   const calm = useCalmMotion();
   const reduceMotion = usePrefersReducedMotion() || calm;
   const chat = state.chats.find((c) => c.id === chatId);
@@ -1231,6 +1233,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     t,
     locale,
   );
+  // On a phone the chat itself says when Parley can't reach the server, in the line under the name (as Telegram's and
+  // WhatsApp's headers do), instead of a bar pushing the whole chat down and back (shell.tsx, ConnectionBar).
+  const linkLine = !pc && linkShown ? (linkShown === "offline" ? t("chats.connection.waiting") : t("chats.connection.connecting")) : null;
   // The header's buttons are the app's own icon buttons, as on every other screen: 40px, a 20px icon at the one stroke,
   // and a 44px touch area on a phone.
 
@@ -1302,21 +1307,28 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <span className="relative mt-px block h-[17px] overflow-hidden text-[12.5px] leading-[17px]">
                       <AnimatePresence initial={false} mode="popLayout">
                         <motion.span
-                          key={activity ? activity.kind : "status"}
+                          key={linkLine ? "link" : activity ? activity.kind : "status"}
                           initial={{ opacity: 0, transform: "translateY(9px)" }}
                           animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
                           exit={{ opacity: 0, transform: "translateY(-9px)" }}
                           transition={spring}
-                          data-activity={activity?.kind}
-                          className={cn("flex min-w-0 items-center gap-1.5", activity ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
+                          data-activity={linkLine ? undefined : activity?.kind}
+                          data-connection-line={linkLine ? linkShown : undefined}
+                          className={cn("flex min-w-0 items-center gap-1.5", activity && !linkLine ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
                         >
-                          {activity && activity.kind !== "typing" && <ActivityMark kind={activity.kind} className="shrink-0" />}
-                          {activity ? (
+                          {linkLine ? (
+                            <>
+                              <Spinner size={11} className="shrink-0" />
+                              <span className="truncate">{linkLine}</span>
+                            </>
+                          ) : null}
+                          {!linkLine && activity && activity.kind !== "typing" && <ActivityMark kind={activity.kind} className="shrink-0" />}
+                          {linkLine ? null : activity ? (
                             <span suppressHydrationWarning className="truncate">{activity.text}</span>
                           ) : (
                             <RevealLine text={subtitle} still={reduceMotion || covered} />
                           )}
-                          {activity && <ActivityMark kind="typing" className="shrink-0" />}
+                          {!linkLine && activity && <ActivityMark kind="typing" className="shrink-0" />}
                         </motion.span>
                       </AnimatePresence>
                     </span>
@@ -1362,6 +1374,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     <Search size={16} className="ms-1 shrink-0 text-muted-foreground" />
                     <input
                       autoFocus
+                      // Opened from the menu's Search: the keys come up with it (lib/focus-gate.ts).
+                      data-focus-free
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder={t("thread.search.placeholder")}
@@ -1563,9 +1577,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             type="button"
                             data-key-notice
                             onClick={() => setCryptoOpen(true)}
-                            className="flex max-w-[86%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
+                            // The icon runs in the first line of the words (as the encryption note's does), so a note on two lines
+                            // centres as one block with its icon beside the first line, not hung beside the middle of both.
+                            className="block max-w-[86%] rounded-[16px] bg-foreground/[0.05] px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
                           >
-                            <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
+                            <ShieldCheck size={13} strokeWidth={2} className="me-1 inline-block align-[-2px]" aria-hidden />
                             <span dir="auto">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
                           </button>
                         </div>
@@ -1585,7 +1601,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                         </div>
                       ) : m.kind === "system" ? (
                         <div className="my-2 flex justify-center">
-                          <span data-system-line dir="auto" className="rounded-full bg-foreground/[0.05] px-3 py-1 text-center text-[12.5px] text-muted-foreground">{systemText(m, lang)}</span>
+                          <span data-system-line dir="auto" className="max-w-[86%] rounded-[16px] bg-foreground/[0.05] px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-muted-foreground">{systemText(m, lang)}</span>
                         </div>
                       ) : (
                         <MessageRow
@@ -1717,8 +1733,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           <Megaphone size={15} className="me-1.5 -mt-0.5 inline" /> {t("thread.adminsOnlyChannel")}
         </div>
       ) : adminsOnly ? (
-        <div role="status" className="glass-strong flex items-center justify-center gap-2 border-x-0! border-b-0! px-5 pt-3.5 pb-[calc(env(safe-area-inset-bottom)+15px)] text-center text-[13.5px] text-muted-foreground md:pb-5">
-          <ShieldCheck size={15} className="shrink-0" /> {t("thread.adminsOnlySend")}
+        <div role="status" className="glass-strong border-x-0! border-b-0! px-5 pt-3.5 pb-[calc(env(safe-area-inset-bottom)+15px)] text-center text-[13.5px] text-balance text-muted-foreground md:pb-5">
+          <ShieldCheck size={15} className="me-1.5 inline-block align-[-3px]" aria-hidden />
+          {t("thread.adminsOnlySend")}
         </div>
       ) : null}
 

@@ -2227,6 +2227,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                 {emojiTip.node}
                 <textarea
                   ref={taRef}
+                  // Every focus the message box is given is the person's own doing (reply, edit, the keys key): lib/focus-gate.ts.
+                  data-focus-free
                   value={text}
                   rows={1}
                   onChange={(e) => onTextChange(e.target.value)}

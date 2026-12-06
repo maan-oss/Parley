@@ -22,7 +22,7 @@ import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
 import { lazyController } from "./call-lazy";
 import { whenIdle } from "./lazy";
-import { appSoundWithin, FEEL_SOUNDS, playAppSound, playTone, primeAudio, setAppSounds, type AppSound } from "./tones";
+import { FEEL_SOUNDS, playAppSound, playTone, primeAudio, setAppSounds, type AppSound } from "./tones";
 import { AccountLanguage } from "./i18n";
 import { t, type Lang } from "@/lib/i18n";
 import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
@@ -321,6 +321,48 @@ export function useOutbox(): Record<Id, Outgoing> {
 }
 export function useLink(): Link {
   return useContext(LinkCtx);
+}
+
+// When Parley was last brought back into view (or opened).
+let lastShownAt = 0;
+if (typeof document !== "undefined") {
+  lastShownAt = performance.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") lastShownAt = performance.now();
+  });
+}
+// The connection as it is said on screen ("Connecting…", "Waiting for network"): offline at once, a dropped stream after a
+// second (a blip doesn't flash it) or a few seconds just after Parley is brought back (a phone that slept reconnects then,
+// as a matter of course), and gone as soon as it is back. `back`: for a moment after it went, so screen readers hear it.
+// The bar across the top (shell.tsx) and a phone's chat header (thread.tsx) both say it from here.
+export function useShownLink(): { shown: Link | null; back: boolean } {
+  const link = useLink();
+  const [shown, setShown] = useState<Link | null>(null);
+  const [back, setBack] = useState(false);
+  const wasShown = useRef(false);
+  useEffect(() => {
+    wasShown.current = wasShown.current || shown !== null;
+  }, [shown]);
+  useEffect(() => {
+    if (link === "online") {
+      const id = window.setTimeout(() => {
+        setShown(null);
+        if (wasShown.current) {
+          wasShown.current = false;
+          setBack(true);
+        }
+      }, 0);
+      const off = window.setTimeout(() => setBack(false), 4000);
+      return () => {
+        window.clearTimeout(id);
+        window.clearTimeout(off);
+      };
+    }
+    const resumed = performance.now() - lastShownAt < 4000;
+    const id = window.setTimeout(() => setShown(link), link === "offline" ? 150 : resumed ? 3200 : 1200);
+    return () => window.clearTimeout(id);
+  }, [link]);
+  return { shown, back };
 }
 export function useRequests(): number {
   return useContext(RequestsCtx);
@@ -1857,9 +1899,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     });
   }, [confirmed, queueInbound, resumeSends]);
 
-  // Interface sounds (tones.ts): on while the Sounds setting and Sounds in the app are both on. A feel (haptic) makes its
-  // sound here, so the moments the app already marks by feel make one. A plain tap on a control makes a tap, unless a
-  // sound already played for the same moment; a control marked data-sound plays that sound instead ("off" for none).
+  // Interface sounds (tones.ts): on while the Sounds setting and Sounds in the app are both on. Only moments that mean
+  // something make one (a send, a recording starting, something done or deleted, an error); a plain tap, and a sheet opening
+  // or closing, make none: a click on every button was noise.
   const soundsOn = state.settings.notifications.sounds && state.settings.notifications.appSounds;
   useEffect(() => {
     setAppSounds(soundsOn);
@@ -1870,26 +1912,6 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       if (name) playAppSound(name as AppSound);
     });
     return () => setFeelSound(null);
-  }, []);
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (!(e.target instanceof Element)) return;
-      const marked = e.target.closest<HTMLElement>("[data-sound]");
-      if (marked) {
-        const name = marked.dataset.sound;
-        if (name && name !== "off") playAppSound(name as AppSound);
-        return;
-      }
-      const control = e.target.closest<HTMLElement>("button, [role=button], [role=switch], [role=tab], [role=radio], [role=checkbox], [role=menuitem], [role=option]");
-      if (!control || control.matches(":disabled") || control.getAttribute("aria-disabled") === "true") return;
-      // Deferred one tick: the control's own click handler runs after this capture listener, and a send or a haptic it makes
-      // is the sound of this moment, so the tap steps aside for it.
-      window.setTimeout(() => {
-        if (!appSoundWithin(300)) playAppSound("tap");
-      }, 0);
-    };
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   // Settings, and the other changes kept for a reload (lib/outbox.ts), that the server hadn't taken when the page was left (a

@@ -12,7 +12,7 @@ import { PhoneGlyph as Phone } from "./call-glyphs";
 import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
-import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
+import { useApp, useCallView, useGroupView, useShownLink, useOutbox, useRequests, useCalmMotion } from "./provider";
 import { checkWaitingNow, markOpened, serverAheadAtOpen, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
 import { dropEarlyUpdate, finishUpdate, startUpdate, updateMissedLately } from "./updating";
 import { warmTabArt } from "./empty-art";
@@ -283,7 +283,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <DocumentTitle pathname={pathname} />
       {/* data-shell-ready: the app has drawn, so an account switch's veil may lift (switch-veil.tsx). */}
       <div data-shell-ready className="app-canvas flex h-dvh w-full flex-col overflow-hidden">
-        <ConnectionBar />
+        <ConnectionBar pathname={pathname} />
         <InsecureBar />
         <UpdateRunner />
         <div className="flex min-h-0 w-full flex-1 overflow-hidden">
@@ -534,61 +534,32 @@ export function PanelIn({ children, className }: { children: ReactNode; classNam
   );
 }
 
-// When Parley was last brought back into view (or opened).
-let lastShownAt = 0;
-if (typeof document !== "undefined") {
-  lastShownAt = performance.now();
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") lastShownAt = performance.now();
-  });
-}
-
 // The slim bar across the top while Parley can't reach the server, as in WhatsApp: "Connecting…", or
 // "Waiting for network" when the device itself is offline. It shows after a moment (a blip doesn't flash it)
 // and goes as soon as the connection is back. Messages sent meanwhile wait with their clock and go by themselves; the bar
 // says how many, and a tap on it lists them (waiting-sheet.tsx).
-function ConnectionBar() {
-  const link = useLink();
+function ConnectionBar({ pathname }: { pathname: string }) {
   const { t } = useI18n();
-  const [shown, setShown] = useState<LinkState | null>(null);
+  const { shown, back } = useShownLink();
+  // A chat open on a phone says it in its own header instead (thread.tsx), where the line under the name changes in place:
+  // a bar across the top pushed the whole chat down and pulled it back up each time the connection came and went.
+  const split = useIsSplit();
+  const inChat = !split && /^\/chats\/[^/]+/.test(pathname);
+  const bar = inChat ? null : shown;
   const [listOpen, setListOpen] = useState(false);
   const listMounted = useLatch(listOpen);
-  const waiting = useWaitingToSend(shown !== null || listOpen);
-  // For a moment after the bar goes, screen readers hear that the connection is back.
-  const [back, setBack] = useState(false);
-  const wasShown = useRef(false);
-  useEffect(() => {
-    wasShown.current = wasShown.current || shown !== null;
-  }, [shown]);
-  useEffect(() => {
-    if (link === "online") {
-      const id = window.setTimeout(() => {
-        setShown(null);
-        if (wasShown.current) {
-          wasShown.current = false;
-          setBack(true);
-        }
-      }, 0);
-      const off = window.setTimeout(() => setBack(false), 4000);
-      return () => {
-        window.clearTimeout(id);
-        window.clearTimeout(off);
-      };
-    }
-    // Offline is certain at once; a dropped stream gets a second to come back before it's mentioned, and a few seconds just
-    // after Parley is brought back (a phone that slept reconnects then, as a matter of course).
-    const resumed = performance.now() - lastShownAt < 4000;
-    const id = window.setTimeout(() => setShown(link), link === "offline" ? 150 : resumed ? 3200 : 1200);
-    return () => window.clearTimeout(id);
-  }, [link]);
+  const waiting = useWaitingToSend(bar !== null || listOpen);
   return (
     <div role="status" aria-live="polite" className="shrink-0">
       {back && !shown && <span className="sr-only">{t("chats.connection.back")}</span>}
+      {/* Into a chat and back out, the bar goes and comes with the screen, at once; it folds open and shut only as the
+          connection itself changes. */}
+      {!inChat && (
       <AnimatePresence initial={false}>
-        {shown && (
+        {bar && (
           <Unfold
             key="connection"
-            data-connection={shown}
+            data-connection={bar}
             className="overflow-hidden"
           >
             <button
@@ -600,7 +571,7 @@ function ConnectionBar() {
               className="focus-inset flex min-h-[calc(env(safe-area-inset-top)+38px)] w-full items-center justify-center gap-2 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl transition-colors enabled:hover:text-foreground enabled:active:bg-foreground/[0.1] disabled:cursor-default md:min-h-8 md:pt-1.5"
             >
               <Spinner size={13} className="shrink-0" />
-              <span>{shown === "offline" ? t("chats.connection.waiting") : t("chats.connection.connecting")}</span>
+              <span>{bar === "offline" ? t("chats.connection.waiting") : t("chats.connection.connecting")}</span>
               <AnimatePresence initial={false}>
                 {waiting.length > 0 && (
                   <motion.span
@@ -621,6 +592,7 @@ function ConnectionBar() {
           </Unfold>
         )}
       </AnimatePresence>
+      )}
       {listMounted && <WaitingSheet open={listOpen} onClose={() => setListOpen(false)} list={waiting} />}
     </div>
   );

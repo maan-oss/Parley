@@ -26,6 +26,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { BackChevron, IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion, Skeleton } from "./ui";
+import { motionReduced } from "./spring-css";
 
 type Size = { w: number; h: number };
 type DocShow = "pdf" | "text" | "table" | "image" | "card";
@@ -86,17 +87,19 @@ function placeOf(origin?: Origin): Place | null {
   const round = parseFloat(getComputedStyle(el).getPropertyValue("--bubble-radius")) || 16;
   return { rect, k: rect.width / window.innerWidth, round };
 }
+// The move is one transform and one clip, each a whole CSS value, so the browser runs it (the compositor, not this page's
+// script): the document loading and drawing its first pages at the same moment no longer holds the frames up.
 function atBubble(origin?: Origin): TargetAndTransition {
   const at = placeOf(origin);
   if (!at) {
-    return { opacity: 0, x: window.innerWidth * 0.015, y: 36, scale: 0.97, clipPath: CLIP_FULL, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as const } };
+    return { opacity: 0, transform: `translate(${window.innerWidth * 0.015}px, 36px) scale(0.97)`, clipPath: CLIP_FULL, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] as const } };
   }
   const { rect, k, round } = at;
-  return { opacity: 1, x: rect.left, y: rect.top, scale: k, clipPath: `inset(0px 0px ${Math.max(0, window.innerHeight - rect.height / k)}px 0px round ${round / k}px)`, transition: CLOSE };
+  return { opacity: 1, transform: `translate(${rect.left}px, ${rect.top}px) scale(${k})`, clipPath: `inset(0px 0px ${Math.max(0, window.innerHeight - rect.height / k)}px 0px round ${round / k}px)`, transition: CLOSE };
 }
 const grow: Variants = {
   away: (origin?: Origin) => atBubble(origin),
-  here: { opacity: 1, x: 0, y: 0, scale: 1, clipPath: CLIP_FULL, transition: OPEN },
+  here: { opacity: 1, transform: "translate(0px, 0px) scale(1)", clipPath: CLIP_FULL, transition: OPEN, transitionEnd: { transform: "none", clipPath: "none" } },
 };
 // The copy of the bubble over the page: there as it starts to grow, gone by the time it's half open, and back as it
 // lands in the bubble again, so the message seems to become the page and the page to become the message.
@@ -447,6 +450,7 @@ function FindField({ value, onChange, found, onStep, inputRef, inline }: { value
       <input
         ref={inputRef}
         autoFocus
+        data-focus-free
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => {
@@ -1015,16 +1019,24 @@ function PdfBody({
   }, [zoom]);
 
   // Zooms about a point on screen (the fingers' middle, the tap, or the middle of the view), keeping that point still.
-  const pending = useRef<{ x: number; y: number; ratio: number } | null>(null);
+  // `glide`: a double tap or a key, which jumps: the pages are laid out at the new size at once, then drawn from the old
+  // size to it about the same point (a transform, on the compositor). A pinch has shown the new size under the fingers
+  // already; its own transform is held until the new size is laid out, in the same frame, so nothing flashes back between.
+  const pending = useRef<{ x: number; y: number; ratio: number; glide: boolean } | null>(null);
   const pendingAt = useRef({ px: 0, py: 0 });
-  const zoomTo = useCallback((next: number, at?: { x: number; y: number }) => {
+  const zoomTo = useCallback((next: number, at?: { x: number; y: number }, glide = true) => {
     const el = scrollRef.current;
     if (!el) return;
     const z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next));
+    if (Math.abs(z - zoomRef.current) < 0.001) {
+      const content = contentRef.current;
+      if (content) content.style.transform = "";
+      return;
+    }
     const r = el.getBoundingClientRect();
     const px = (at?.x ?? r.left + r.width / 2) - r.left;
     const py = (at?.y ?? r.top + r.height / 2) - r.top;
-    pending.current = { x: el.scrollLeft + px, y: el.scrollTop + py, ratio: z / zoomRef.current };
+    pending.current = { x: el.scrollLeft + px, y: el.scrollTop + py, ratio: z / zoomRef.current, glide };
     pendingAt.current = { px, py };
     setZoom(z);
   }, []);
@@ -1035,6 +1047,12 @@ function PdfBody({
     pending.current = null;
     el.scrollLeft = p.x * p.ratio - pendingAt.current.px;
     el.scrollTop = p.y * p.ratio - pendingAt.current.py;
+    const content = contentRef.current;
+    if (!content) return;
+    content.style.transform = "";
+    if (!p.glide || motionReduced()) return;
+    content.style.transformOrigin = `${el.scrollLeft + pendingAt.current.px}px ${el.scrollTop + pendingAt.current.py}px`;
+    content.animate([{ transform: `scale(${1 / p.ratio})` }, { transform: "scale(1)" }], { duration: 300, easing: "cubic-bezier(0.2, 0, 0, 1)" });
   }, [zoom]);
 
   // + and − zoom on a computer, except while typing (a search for "-" mustn't zoom out).
@@ -1100,8 +1118,8 @@ function PdfBody({
     if (p && pointers.current.size < 2) {
       pinch.current = null;
       const content = contentRef.current;
-      if (content) content.style.transform = "";
-      if (Math.abs(p.scale - 1) > 0.02) zoomTo(zoomRef.current * p.scale, p.mid);
+      if (Math.abs(p.scale - 1) > 0.02) zoomTo(zoomRef.current * p.scale, p.mid, false);
+      else if (content) content.style.transform = "";
       lastTap.current = null;
       press.current = null;
       return;

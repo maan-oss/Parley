@@ -2,7 +2,7 @@
 
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useIsPresent } from "motion/react";
 import * as motion from "motion/react-m";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -410,22 +410,32 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
   useEffect(() => {
     closeRef.current = onClose;
   });
-  // The one open card: another one still up closes as this one opens.
+  // The one open card: another one still up closes as this one opens. A card already on its way out (closed by a press on
+  // another picker's button, which opens that one next) is no longer the open one: closing it again would run its onClose
+  // after the next card had opened, and a form that keeps one "which is open" (Schedule a call's day and time) shut the new
+  // card with the old one's close.
+  const me = useRef({ close: () => closeRef.current() });
+  const present = useIsPresent();
   useEffect(() => {
-    const me = { close: () => closeRef.current() };
+    const mine = me.current;
+    if (!present) {
+      if (openCard === mine) openCard = null;
+      return;
+    }
     const other = openCard;
-    openCard = me;
-    if (other) other.close();
+    openCard = mine;
+    if (other && other !== mine) other.close();
     return () => {
-      if (openCard === me) openCard = null;
+      if (openCard === mine) openCard = null;
     };
-  }, []);
+  }, [present]);
   // A press outside closes it; on another picker's button, that one opens in its place in the same press.
   const outside = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
     const shade = e.currentTarget;
     const under = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el !== shade && !shade.contains(el));
     const next = under instanceof HTMLElement ? under.closest<HTMLElement>("[data-popover-anchor]") : null;
+    if (openCard === me.current) openCard = null;
     onClose();
     if (next && next !== anchor.current && !next.matches(":disabled")) {
       e.preventDefault();
@@ -445,7 +455,8 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
     return { left, top: up ? r.top - 8 - CARD_H : Math.min(vh - CARD_H - 12, r.bottom + 8), up, ox };
   });
   return (
-    <div className="fixed inset-0 z-[300]" onPointerDown={outside}>
+    // On its way out it lets presses through, so the next one lands on what is under it.
+    <div className={cn("fixed inset-0 z-[300]", !present && "pointer-events-none")} onPointerDown={outside}>
       <motion.div
         ref={card}
         role="dialog"

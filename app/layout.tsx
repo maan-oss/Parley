@@ -51,6 +51,7 @@ import { requestAccount, requestLanguage, requestTheme } from "@/lib/server/lang
 import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
 import { BOOT_AGAIN_SCRIPT } from "@/lib/boot-again";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard-viewport";
+import { FOCUS_GATE_SCRIPT } from "@/lib/focus-gate";
 import { CARRY_SCRIPT } from "@/lib/first-run";
 import { SwitchArrival } from "@/components/parley/switch-veil";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
@@ -279,6 +280,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script dangerouslySetInnerHTML={{ __html: INSTALL_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: BOOT_AGAIN_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: KEYBOARD_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: FOCUS_GATE_SCRIPT }} />
       </head>
       <body className="flex h-dvh flex-col overflow-hidden">
         <ViewportHint hint={hint}>

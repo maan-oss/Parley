@@ -42,7 +42,6 @@ import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, fade, fadeFast } 
 import { haptic } from "@/lib/haptics";
 import { motionReduced, springCss } from "./spring-css";
 import { useSlidingPill } from "./sliding-pill";
-import { playAppSound } from "./tones";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { useWorkerServes } from "@/lib/sw-client";
@@ -2420,13 +2419,6 @@ function SheetView({
 }) {
   const mounted = useMounted();
   useOnFresh(open, onClose);
-  // The close sound (tones.ts): the moment `open` turns false, before the panel's exit animation. Every way out of a sheet
-  // gets here, whether Escape, the backdrop, the close button, a drag, or the sheet's own Done button.
-  const wasOpen = useRef(open);
-  useEffect(() => {
-    if (wasOpen.current && !open) playAppSound("close");
-    wasOpen.current = open;
-  }, [open]);
   if (!mounted) return null;
   return createPortal(
     <AnimatePresence>
@@ -2933,7 +2925,7 @@ function SheetPanel({
   useEffect(() => {
     const el = body.current;
     if (desktop || !el) return;
-    let start: { y: number; on: boolean; scroller: HTMLElement } | null = null;
+    let start: { x: number; y: number; on: boolean; scroller: HTMLElement } | null = null;
     let lastY = 0;
     let lastT = 0;
     let speed = 0;
@@ -2961,7 +2953,7 @@ function SheetPanel({
       if (e.touches.length !== 1) return;
       const target = e.target as HTMLElement;
       if (target.closest("input, textarea, select, [contenteditable=true], [role=slider], [data-no-sheet-drag]") || ownsTouches(target)) return;
-      start = { y: e.touches[0].clientY, on: false, scroller: scrollerOf(target) };
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, scroller: scrollerOf(target) };
       lastY = start.y;
       lastT = performance.now();
       speed = 0;
@@ -2975,13 +2967,17 @@ function SheetPanel({
       lastY = cy;
       lastT = now;
       // It takes the finger after a few pixels down (fewer than the browser needs before it starts a scroll of its own, so the
-      // pull is never lost to one), from where the finger is then, so the sheet doesn't jump to catch up.
+      // pull is never lost to one), from where the finger is then, so the sheet doesn't jump to catch up. Only a pull that is
+      // plainly down: a sideways swipe (a row of chips scrolled left or right, Connect's interests) that drifts a little
+      // down or up leaves the sheet where it is, instead of the sheet bobbing with the finger.
       if (!start.on) {
-        if (dy > 6 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
-        else if (Math.abs(dy) > 6) {
+        const dx = Math.abs(e.touches[0].clientX - start.x);
+        if (Math.max(dx, Math.abs(dy)) <= 6) return;
+        if (dy > 6 && dy > dx * 1.5 && start.scroller.scrollTop <= 0 && el.scrollTop <= 0) start.on = true;
+        else {
           start = null;
           return;
-        } else return;
+        }
       }
       e.preventDefault();
       const pull = dy - 6;
@@ -3008,10 +3004,6 @@ function SheetPanel({
       el.removeEventListener("touchcancel", onEnd);
     };
   }, [desktop, onClose, y, still]);
-  // A sheet or dialog that opens makes its sound (tones.ts). Its close makes the close sound in SheetView, as the panel starts to leave.
-  useEffect(() => {
-    playAppSound("open");
-  }, []);
 
   // Coming and going run on the compositor (element.animate), not frame by frame in script, so a sheet whose contents take a
   // moment to draw still rises without a stutter, as on an iPhone. A phone's sheet slides up from the foot on Apple's smooth

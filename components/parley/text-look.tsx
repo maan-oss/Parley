@@ -9,6 +9,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { allowTyping } from "@/lib/focus-gate";
 import { useI18n } from "./i18n";
 import { fade, spring, useLayer, useReduceMotion } from "./ui";
 import { COLOUR_HEX, ColourPicker, MixSwatch, SWATCHES, Swatches as SwatchRow, colourLightness } from "./colour-popover";
@@ -114,6 +115,9 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
     const el = fieldRef.current;
     if (!el) return;
     el.textContent = typing.initial;
+    // Opened to write: the keys come up with it (lib/focus-gate.ts). A focus given back to it later (a colour picker closing)
+    // doesn't bring them up again.
+    allowTyping();
     el.focus({ preventScroll: true });
     const range = document.createRange();
     range.selectNodeContents(el);
@@ -147,8 +151,9 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
         </button>
       </div>
       <div data-typing-space className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6">
+        {/* A new size, look or colour eases into place rather than jumping (the slider's steps run together into one glide). */}
         <div
-          className="max-w-full font-bold"
+          className="max-w-full font-bold transition-[font-size,padding,background-color,color,border-radius] duration-200 ease-out motion-reduce:transition-none"
           style={{
             fontSize: typing.px,
             lineHeight: LINE_EM,

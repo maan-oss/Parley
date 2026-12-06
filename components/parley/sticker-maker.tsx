@@ -17,6 +17,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type RefObject, type WheelEvent as ReactWheelEvent } from "react";
 import { Type, X, ZoomIn, ZoomOut } from "lucide-react";
+import { allowTyping } from "@/lib/focus-gate";
 import { cn } from "@/lib/cn";
 import { Swatches } from "./colour-popover";
 import { ANIMATED_STICKER_FPS, ANIMATED_STICKER_SECONDS } from "@/lib/gifs";
@@ -619,6 +620,8 @@ function MakerBody({ file, onClose, onDone }: { file: File; onClose: () => void;
 
   const addText = () => {
     setText({ value: "", font: "sans", color: "#ffffff", size: 72, x: STICKER_SIDE / 2, y: STICKER_SIDE - MARGIN - OUTLINE - 64 });
+    // Adding words to the sticker: the keys come up with the field (lib/focus-gate.ts).
+    allowTyping();
     requestAnimationFrame(() => textField.current?.focus());
   };
 

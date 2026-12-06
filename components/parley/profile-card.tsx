@@ -5,6 +5,7 @@
 // and the name or the line to type a new one. Anyone else's card (a bump) is read-only.
 import { useEffect, useRef, useState } from "react";
 import { Pencil } from "lucide-react";
+import { allowTyping } from "@/lib/focus-gate";
 import { cn } from "@/lib/cn";
 import type { User } from "@/lib/types";
 import { useI18n } from "./i18n";
@@ -140,7 +141,11 @@ function EditableLine({
   const back = useRef(false);
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (editing) field.current?.focus();
+    if (editing) {
+      // Its pencil was tapped to change it: the keys come up (lib/focus-gate.ts).
+      allowTyping();
+      field.current?.focus();
+    }
   }, [editing]);
 
   const finish = (raw: string) => {

@@ -2723,6 +2723,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
             >
               <input
                 autoFocus
+                data-focus-free
                 value={draft}
                 maxLength={OPTION_TEXT_MAX}
                 onChange={(e) => setDraft(e.target.value)}
