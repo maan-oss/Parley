@@ -346,4 +346,5 @@ export const pa: Translation<typeof en> = {
   "contactLink.ogTitle": "Parley 'ਤੇ {name} ਨੂੰ ਮੈਸੇਜ ਕਰੋ",
   "contactLink.ogText": "{name} ਨਾਲ ਚੈਟ ਖੋਲ੍ਹਣ ਲਈ ਟੈਪ ਕਰੋ। ਫ਼ੋਨ ਨੰਬਰ ਦੀ ਲੋੜ ਨਹੀਂ।",
   "contactLink.invited": "{name} ਨੇ ਤੁਹਾਨੂੰ Parley 'ਤੇ ਸੱਦਿਆ ਹੈ। ਮੈਸੇਜ ਕਰਨ ਲਈ ਖਾਤਾ ਬਣਾਓ: ਇੱਕ ਮਿੰਟ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਫ਼ੋਨ ਨੰਬਰ ਦੀ ਲੋੜ ਨਹੀਂ।",
+  "contactLink.invitedShort": "{name} ਨੇ ਤੁਹਾਨੂੰ Parley 'ਤੇ ਸੱਦਿਆ ਹੈ।",
 };

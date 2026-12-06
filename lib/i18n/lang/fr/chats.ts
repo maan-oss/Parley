@@ -347,4 +347,5 @@ export const fr: Translation<typeof en> = {
   "contactLink.ogTitle": "Écrivez à {name} sur Parley",
   "contactLink.ogText": "Touchez pour ouvrir une discussion avec {name}. Aucun numéro de téléphone requis.",
   "contactLink.invited": "{name} vous invite sur Parley. Créez un compte pour lui écrire : cela prend une minute, sans numéro de téléphone.",
+  "contactLink.invitedShort": "{name} vous invite sur Parley.",
 };

@@ -346,4 +346,5 @@ export const ko: Translation<typeof en> = {
   "contactLink.ogTitle": "Parley에서 {name}님에게 메시지 보내기",
   "contactLink.ogText": "탭하여 {name}님과 채팅을 여세요. 전화번호가 필요 없습니다.",
   "contactLink.invited": "{name}님이 Parley에 초대했습니다. 메시지를 보내려면 계정을 만드세요. 1분이면 되고 전화번호는 필요 없습니다.",
+  "contactLink.invitedShort": "{name}님이 Parley에 초대했습니다.",
 };

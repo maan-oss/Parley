@@ -346,4 +346,5 @@ export const mr: Translation<typeof en> = {
   "contactLink.ogTitle": "Parley वर {name} यांना मेसेज करा",
   "contactLink.ogText": "{name} यांच्याशी चॅट उघडण्यासाठी टॅप करा. फोन नंबरची गरज नाही.",
   "contactLink.invited": "{name} यांनी तुम्हाला Parley वर आमंत्रित केले आहे. मेसेज करण्यासाठी खाते तयार करा: एक मिनिट लागतो आणि फोन नंबरची गरज नाही.",
+  "contactLink.invitedShort": "{name} यांनी तुम्हाला Parley वर आमंत्रित केले आहे.",
 };

@@ -356,4 +356,5 @@ export const he: Translation<typeof en> = {
   "contactLink.ogTitle": "שלחו הודעה ל{name} ב-Parley",
   "contactLink.ogText": "הקישו כדי לפתוח צ׳אט עם {name}. אין צורך במספר טלפון.",
   "contactLink.invited": "{name} הזמין/ה אתכם ל-Parley. צרו חשבון כדי לשלוח הודעה: זה לוקח דקה, ואין צורך במספר טלפון.",
+  "contactLink.invitedShort": "{name} הזמין/ה אתכם ל-Parley.",
 };

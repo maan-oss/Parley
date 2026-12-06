@@ -346,4 +346,5 @@ export const te: Translation<typeof en> = {
   "contactLink.ogTitle": "Parleyలో {name}కి మెసేజ్ పంపండి",
   "contactLink.ogText": "{name}తో చాట్ తెరవడానికి నొక్కండి. ఫోన్ నంబర్ అవసరం లేదు.",
   "contactLink.invited": "{name} మిమ్మల్ని Parleyకి ఆహ్వానించారు. మెసేజ్ పంపడానికి ఖాతా సృష్టించండి: ఒక నిమిషం చాలు, ఫోన్ నంబర్ అవసరం లేదు.",
+  "contactLink.invitedShort": "{name} మిమ్మల్ని Parleyకి ఆహ్వానించారు.",
 };

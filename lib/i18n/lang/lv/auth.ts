@@ -64,4 +64,5 @@ export const lv: Translation<typeof en> = {
   "sim.check": "Pārbaudīt vēlreiz",
   "session.signedOut": "Šajā pārlūkā izrakstīšanās notiek ik pēc sešām stundām. Lai pierakstītos vēlreiz, savienojiet to no Parley lietotnes savā tālrunī.",
   "invited": "Jūs esat uzaicināts. Izveidojiet kontu vai pierakstieties, ja jums tāds ir, un nokļūsiet tieši tur.",
+  "invitedShort": "Jūs esat uzaicināts.",
 };

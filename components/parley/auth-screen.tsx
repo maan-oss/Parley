@@ -4,7 +4,7 @@ import { noteSignedIn } from "@/lib/app-lock";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen } from "lucide-react";
+import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen, QrCode } from "lucide-react";
 import { recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
@@ -61,8 +61,9 @@ const STEP_TITLE = { name: "auth.step.name", handle: "auth.step.username", passw
 const submit =
   "metal inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15.5px] font-semibold select-none transition-[transform,filter,opacity] duration-200 metal-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 const textLink = "rounded-full px-3 py-1.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
-// The two links under the sign-in form sit close together, so their padding is smaller.
-const footLink = "rounded-full px-3 py-0.5 font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline";
+// The other ways in, round beside Sign in: a passkey, a code from another device.
+const otherWay =
+  "glass grid size-12 shrink-0 place-items-center rounded-full text-foreground/85 transition-[transform,background-color,color] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.94] disabled:opacity-50";
 
 // The field a refusal from the server is about, so it shows under that field rather than at the bottom.
 const FIELD_OF: Partial<Record<string, FieldName>> = {
@@ -654,6 +655,9 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
   const stepReady = asked === "name" ? !!name.trim() : asked === "handle" ? handleOk && !handleTakenNow : asked === "password" ? passwordOk : asked === "birthDate" ? ageGate(birthDate) === "ok" : true;
   // How a screen's own parts come in after a move: all together (data-step-in takes the stagger's wait off them).
   const stepIn = moved === 1 ? "[animation:step-in-end_420ms_var(--ease-out)_both]" : moved === -1 ? "[animation:step-in-start_420ms_var(--ease-out)_both]" : undefined;
+  // Sign in opened straight (not out of the first-run film, which carries the mark in itself): the mark settles from above,
+  // then the fields and the buttons rise in after it, one beat apart, as one entrance.
+  const entering = !hello && !moved && !asked && mode === "in" && !adding;
   return (
     <Shell
       intro={intro}
@@ -666,7 +670,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       foot={
         <>
           {mode === "in" && !needsCode && (
-            <button type="button" data-to="up" onClick={() => switchMode("up")} className={cn("flex h-12 w-full items-center justify-center rounded-full border border-foreground/15 text-[15.5px] font-semibold transition-[background-color,border-color,scale] duration-150 hover:border-foreground/30 active:scale-[0.98]", moved === -1 && "[animation:enter-rise_420ms_var(--ease-out)_120ms_both]")}>
+            <button type="button" data-to="up" onClick={() => switchMode("up")} className={cn("flex h-12 w-full items-center justify-center rounded-full bg-foreground/[0.055] text-[15.5px] font-semibold transition-[background-color,scale] duration-150 hover:bg-foreground/[0.09] active:scale-[0.98]", moved === -1 && "[animation:enter-rise_420ms_var(--ease-out)_120ms_both]", entering && "[animation:auth-rise_440ms_var(--ease-out)_120ms_both]")}>
               {t("auth.mode.signUp")}
             </button>
           )}
@@ -705,18 +709,18 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         // Over the app (adding an account) the mark and the name head sign in only; a create-account question is its own
         // heading under Back and the progress.
         <div key="brand" data-auth-brand data-step-in={moved ? "" : undefined} className={cn("flex flex-col items-center gap-3 text-center", stepIn)}>
-          <Logo size={76} className="mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]" />
-          <h1 className="text-[30px] leading-none font-bold tracking-[-0.025em]">Parley</h1>
+          <Logo size={76} className={cn("mb-1 drop-shadow-[0_18px_26px_rgb(0_0_0/0.24)]", entering && "[animation:auth-mark-in_620ms_var(--ease-out)_both]")} />
+          <h1 className={cn("text-[30px] leading-none font-bold tracking-[-0.025em]", entering && "[animation:auth-rise_480ms_var(--ease-out)_40ms_both]")}>Parley</h1>
         </div>
       )}
 
       {invited && !endedNote && mode === "in" && (
         // An envelope, opened: someone's link brought them here.
-        <p role="status" data-invited-note className="mt-4 flex items-start gap-3 rounded-[20px] bg-foreground/[0.045] py-3 ps-3 pe-4 text-start text-[14px] leading-relaxed text-foreground/80">
-          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.08)]">
-            <MailOpen size={16} strokeWidth={1.9} aria-hidden />
+        <p role="status" data-invited-note className={cn("mt-4 inline-flex items-center gap-2 self-center rounded-full bg-foreground/[0.05] py-1.5 ps-1.5 pe-4 text-[14px] font-medium text-foreground/80", entering && "[animation:auth-rise_480ms_var(--ease-out)_60ms_both]")}>
+          <span className="grid size-7 shrink-0 place-items-center rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.08)]">
+            <MailOpen size={14} strokeWidth={2} aria-hidden />
           </span>
-          <span className="pt-1">{t("auth.invited")}</span>
+          {t("auth.invitedShort")}
         </p>
       )}
 
@@ -738,7 +742,7 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         onKeyDownCapture={() => window.setTimeout(filled, 0)}
         noValidate
         data-step-in={moved ? "" : undefined}
-        className={cn("flex flex-col", asked ? "flex-1" : "-mb-2", stepIn, !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]")}
+        className={cn("flex flex-col", asked ? "flex-1" : "-mb-2", stepIn, !moved && asked && "[animation:enter-rise_460ms_var(--ease-out)_both]", entering && "[animation:auth-rise_480ms_var(--ease-out)_80ms_both]")}
       >
         {asked && (
           <div className="mb-7 text-start md:mb-9">
@@ -842,6 +846,14 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
           }
         />
         )}
+        {/* Forgot the password: small, under the password, where it is looked for (an iPhone's own sign-ins put it there). */}
+        {mode === "in" && !needsCode && (
+          <div className="-mt-1.5 mb-1 flex justify-end">
+            <button type="button" onClick={() => switchMode("recover")} className="rounded-full px-2.5 py-1 text-[13.5px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+              {t("auth.link.forgot")}
+            </button>
+          </div>
+        )}
         {/* Needed to make an account. Checked here and on the server, and not kept (lib/age.ts). */}
         <AnimatePresence initial={false}>
           {asked === "birthDate" && (
@@ -922,45 +934,43 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
         {botOn && <div ref={setBotBox} data-bot-box={botAsking ? "asking" : "quiet"} className={botAsking ? "mb-3" : "h-0 overflow-hidden"} />}
         {/* A create-account screen's button is at the foot of the screen, above the keyboard on a phone. */}
         {asked && <div className="min-h-8 flex-1" />}
-        <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, asked ? "h-14 text-[17px]" : "mt-1 mb-2")}>
-          {busy && <Spinner size={17} />}
-          {busy
-            ? t("common.working")
-            : mode === "in"
-              ? needsCode
-                ? t("common.confirm")
-                : t("auth.submit.signIn")
-              : mode === "up"
-                ? step < STEPS.length - 1
-                  ? t("common.next")
-                  : t("auth.submit.signUp")
-                : t("auth.submit.reset")}
-        </button>
+        <div className={cn("flex items-center gap-2.5", !asked && "mt-1 mb-2")}>
+          <button type="submit" disabled={busy || needsName} aria-busy={busy || undefined} data-ready={asked ? stepReady : undefined} className={cn(submit, "min-w-0 flex-1", asked && "h-14 text-[17px]")}>
+            {busy && <Spinner size={17} />}
+            {busy
+              ? t("common.working")
+              : mode === "in"
+                ? needsCode
+                  ? t("common.confirm")
+                  : t("auth.submit.signIn")
+                : mode === "up"
+                  ? step < STEPS.length - 1
+                    ? t("common.next")
+                    : t("auth.submit.signUp")
+                  : t("auth.submit.reset")}
+          </button>
+          {/* The other ways in, beside the button rather than as rows of their own under it: a passkey, and a code from the
+              app on another device. */}
+          {mode === "in" && !needsCode && canPasskey && (
+            <button type="button" onClick={() => void signInWithPasskey()} disabled={busy} aria-label={t("auth.passkey.signIn")} title={t("auth.passkey.signIn")} className={otherWay}>
+              <KeyRound size={19} strokeWidth={1.9} aria-hidden />
+            </button>
+          )}
+          {mode === "in" && !needsCode && (
+            <button type="button" onClick={() => switchMode("link")} disabled={busy} aria-label={t("auth.link.withCode")} title={t("auth.link.withCode")} className={otherWay}>
+              <QrCode size={19} strokeWidth={1.9} aria-hidden />
+            </button>
+          )}
+        </div>
       </form>
 
-      {mode === "in" && canPasskey && !needsCode && (
-        <button type="button" onClick={() => void signInWithPasskey()} disabled={busy} className="glass flex h-12 w-full items-center justify-center gap-2 rounded-2xl text-[15px] font-semibold transition-colors hover:bg-foreground/[0.05] disabled:opacity-60">
-          <KeyRound size={17} aria-hidden /> {t("auth.passkey.signIn")}
-        </button>
-      )}
-
-      <div className="-mt-3 flex flex-col items-center text-[14px]">
-        {mode === "in" && (
-          <>
-            <button type="button" onClick={() => switchMode("link")} className={footLink}>
-              {t("auth.link.withCode")}
-            </button>
-            <button type="button" onClick={() => switchMode("recover")} className={footLink}>
-              {t("auth.link.forgot")}
-            </button>
-          </>
-        )}
-        {mode === "recover" && (
+      {mode === "recover" && (
+        <div className="-mt-3 flex flex-col items-center text-[14px]">
           <button type="button" onClick={() => switchMode("in")} className={textLink}>
             {t("auth.link.backToSignIn")}
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
     </Shell>
   );

@@ -346,4 +346,5 @@ export const et: Translation<typeof en> = {
   "contactLink.ogTitle": "Kirjuta {name} Parleys",
   "contactLink.ogText": "Puuduta, et avada vestlus kasutajaga {name}. Telefoninumbrit pole vaja.",
   "contactLink.invited": "{name} kutsus sind Parleysse. Loo konto, et kirjutada: see võtab minuti ja telefoninumbrit pole vaja.",
+  "contactLink.invitedShort": "{name} kutsus sind Parleysse.",
 };

@@ -346,4 +346,5 @@ export const vi: Translation<typeof en> = {
   "contactLink.ogTitle": "Nhắn tin cho {name} trên Parley",
   "contactLink.ogText": "Nhấn để mở trò chuyện với {name}. Không cần số điện thoại.",
   "contactLink.invited": "{name} đã mời bạn dùng Parley. Tạo tài khoản để nhắn tin: chỉ mất một phút và không cần số điện thoại.",
+  "contactLink.invitedShort": "{name} đã mời bạn dùng Parley.",
 };

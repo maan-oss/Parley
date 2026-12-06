@@ -374,4 +374,5 @@ export const ru: Translation<typeof en> = {
   "contactLink.ogTitle": "Напишите {name} в Parley",
   "contactLink.ogText": "Нажмите, чтобы открыть чат с {name}. Номер телефона не нужен.",
   "contactLink.invited": "{name} приглашает вас в Parley. Создайте аккаунт, чтобы написать: это займёт минуту, и номер телефона не нужен.",
+  "contactLink.invitedShort": "{name} приглашает вас в Parley.",
 };

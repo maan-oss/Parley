@@ -346,4 +346,5 @@ export const zhCN: Translation<typeof en> = {
   "contactLink.ogTitle": "在 Parley 上给 {name} 发消息",
   "contactLink.ogText": "点按即可打开与 {name} 的聊天。无需手机号码。",
   "contactLink.invited": "{name} 邀请你加入 Parley。创建账号即可发消息：只需一分钟，无需手机号码。",
+  "contactLink.invitedShort": "{name} 邀请你加入 Parley。",
 };

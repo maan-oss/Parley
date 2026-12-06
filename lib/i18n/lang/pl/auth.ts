@@ -64,4 +64,5 @@ export const pl: Translation<typeof en> = {
   "sim.check": "Sprawdź ponownie",
   "session.signedOut": "Ta przeglądarka wylogowuje się co sześć godzin. Aby zalogować się ponownie, połącz ją w aplikacji Parley na telefonie.",
   "invited": "Masz zaproszenie. Załóż konto lub zaloguj się, jeśli je masz, a trafisz prosto tam.",
+  "invitedShort": "Masz zaproszenie.",
 };

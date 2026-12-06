@@ -64,4 +64,5 @@ export const sv: Translation<typeof en> = {
   "sim.check": "Kontrollera igen",
   "session.signedOut": "Den här webbläsaren loggas ut var sjätte timme. Länka den från Parley-appen i telefonen för att logga in igen.",
   "invited": "Du är inbjuden. Skapa ett konto, eller logga in om du har ett, så kommer du direkt dit.",
+  "invitedShort": "Du är inbjuden.",
 };

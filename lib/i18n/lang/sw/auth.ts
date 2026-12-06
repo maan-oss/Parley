@@ -64,4 +64,5 @@ export const sw: Translation<typeof en> = {
   "sim.check": "Angalia tena",
   "session.signedOut": "Kivinjari hiki hutoka kwenye akaunti kila baada ya saa sita. Ili kuingia tena, kiunganishe kutoka kwenye programu ya Parley kwenye simu yako.",
   "invited": "Umealikwa. Fungua akaunti, au ingia kama unayo, na utaenda moja kwa moja huko.",
+  "invitedShort": "Umealikwa.",
 };

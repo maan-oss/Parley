@@ -64,4 +64,5 @@ export const hu: Translation<typeof en> = {
   "sim.check": "Újraellenőrzés",
   "session.signedOut": "Ez a böngésző hat óránként kijelentkezik. Az újbóli bejelentkezéshez kapcsolja össze a telefonján lévő Parley alkalmazással.",
   "invited": "Meghívást kaptál. Hozz létre fiókot, vagy jelentkezz be, ha van, és egyenesen oda jutsz.",
+  "invitedShort": "Meghívást kaptál.",
 };

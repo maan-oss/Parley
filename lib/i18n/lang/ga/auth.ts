@@ -64,4 +64,5 @@ export const ga: Translation<typeof en> = {
   "sim.check": "Seiceáil arís",
   "session.signedOut": "Logálann an brabhsálaí seo amach gach sé huaire an chloig. Chun logáil isteach arís, nasc é ón aip Parley ar do ghuthán.",
   "invited": "Tá cuireadh agat. Déan cuntas, nó sínigh isteach má tá ceann agat, agus rachaidh tú díreach ann.",
+  "invitedShort": "Tá cuireadh agat.",
 };

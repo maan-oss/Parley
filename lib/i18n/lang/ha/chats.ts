@@ -346,4 +346,5 @@ export const ha: Translation<typeof en> = {
   "contactLink.ogTitle": "Tura wa {name} saƙo a Parley",
   "contactLink.ogText": "Taɓa don buɗe hira da {name}. Ba a buƙatar lambar waya.",
   "contactLink.invited": "{name} ya gayyace ka zuwa Parley. Ƙirƙiri asusu don tura masa saƙo: minti ɗaya kawai, kuma ba a buƙatar lambar waya.",
+  "contactLink.invitedShort": "{name} ya gayyace ka zuwa Parley.",
 };

@@ -64,4 +64,5 @@ export const tr: Translation<typeof en> = {
   "sim.check": "Tekrar kontrol et",
   "session.signedOut": "Bu tarayıcıdaki oturum altı saatte bir kapanır. Tekrar giriş yapmak için tarayıcıyı telefonunuzdaki Parley uygulamasından bağlayın.",
   "invited": "Davet edildin. Hesap oluştur ya da varsa giriş yap, doğrudan oraya gideceksin.",
+  "invitedShort": "Davet edildin.",
 };

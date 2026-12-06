@@ -361,4 +361,5 @@ export const ro: Translation<typeof en> = {
   "contactLink.ogTitle": "Scrie-i lui {name} pe Parley",
   "contactLink.ogText": "Atinge ca să deschizi un chat cu {name}. Nu e nevoie de număr de telefon.",
   "contactLink.invited": "{name} te-a invitat pe Parley. Creează un cont ca să-i scrii: durează un minut și nu e nevoie de număr de telefon.",
+  "contactLink.invitedShort": "{name} te-a invitat pe Parley.",
 };

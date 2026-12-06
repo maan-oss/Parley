@@ -23,6 +23,7 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
   const router = useRouter();
   const { t, errorText } = useI18n();
   const [busy, setBusy] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   // The refusal itself, not its words, so it follows a change of language.
   const [error, setError] = useState<Pick<Failure, "error" | "code" | "vars"> | null>(null);
   const back = `/add/${token}`;
@@ -79,7 +80,9 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
     } catch {
       // Storage is blocked: they come back to the card and press Message.
     }
-    router.push(`/welcome?${create ? "new=1&" : ""}next=${encodeURIComponent(back)}`);
+    // The card steps back first, then the sign-in screen comes in on its own entrance.
+    setLeaving(true);
+    window.setTimeout(() => router.push(`/welcome?${create ? "new=1&" : ""}next=${encodeURIComponent(back)}`), 200);
   };
 
   const name = card?.user.name ?? preview?.name ?? "";
@@ -104,8 +107,8 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-35" style={{ backgroundImage: litBy(hue) }} />
       <motion.main
         initial={{ opacity: 0, transform: "translateY(18px) scale(0.97)" }}
-        animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-        transition={spring}
+        animate={leaving ? { opacity: 0, transform: "translateY(-10px) scale(0.96)" } : { opacity: 1, transform: "translateY(0px) scale(1)" }}
+        transition={leaving ? { duration: 0.22, ease: [0.4, 0, 1, 1] } : spring}
         data-contact-card
         className="relative w-full max-w-[384px] overflow-hidden rounded-[32px] bg-card text-center shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_30px_70px_-34px_rgb(31_29_26/0.55),0_0_0_1px_rgb(31_29_26/0.06)] dark:shadow-[0_30px_70px_-34px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.07)]"
       >
@@ -115,10 +118,12 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
           <Logo size={88} className="absolute -end-3 -bottom-7 rotate-[-8deg] opacity-[0.16] [--logo:#fff]" />
         </div>
         <div className="flex flex-col items-center px-7 pb-7">
-          <span className="-mt-[52px] rounded-full bg-card p-[5px] shadow-[0_14px_28px_-14px_rgb(31_29_26/0.5)]">
+          {/* The card comes in as one movement: their face settles onto the band, then the name, the line and the buttons rise
+              in after it, a beat apart. */}
+          <span className="-mt-[52px] rounded-full bg-card p-[5px] shadow-[0_14px_28px_-14px_rgb(31_29_26/0.5)] [animation:card-face-in_620ms_cubic-bezier(0.34,1.4,0.64,1)_120ms_both]">
             {card ? <Avatar name={card.user.name} hue={hue} photo={card.user.photo} size={92} /> : <Avatar name={name} hue={hue} size={92} />}
           </span>
-          <h1 className="mt-3.5 max-w-full text-[24px] leading-tight font-bold tracking-[-0.022em] [overflow-wrap:anywhere]" dir="auto">
+          <h1 className="mt-3.5 max-w-full text-[24px] leading-tight font-bold tracking-[-0.022em] [overflow-wrap:anywhere] [animation:auth-rise_560ms_var(--ease-out)_200ms_both]" dir="auto">
             {name}
           </h1>
           {card && (
@@ -132,7 +137,7 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
             </p>
           )}
 
-          {signedOut && <p className="mt-3.5 max-w-[30ch] text-[15px] leading-relaxed text-pretty text-muted-foreground">{t("chats.contactLink.invited", { name: first })}</p>}
+          {signedOut && <p className="mt-2 max-w-[30ch] text-[15.5px] leading-relaxed text-pretty text-muted-foreground [animation:auth-rise_560ms_var(--ease-out)_250ms_both]">{t("chats.contactLink.invitedShort", { name: first })}</p>}
           {why && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{why}</p>}
           {error && (
             <p role="alert" className="mt-4 text-[13.5px] leading-relaxed text-(--danger)">
@@ -144,17 +149,17 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
             <>
               {/* Most people opening someone's link are new to Parley, so making an account comes first. The welcome page comes
                   back here once signed in, or once the new account is set up, and the chat then opens by itself. */}
-              <Button className="mt-6 h-[52px] w-full text-[16px]" onClick={() => signInThen(true)}>
+              <Button className="mt-6 h-[52px] w-full text-[16px] [animation:auth-rise_560ms_var(--ease-out)_300ms_both]" onClick={() => signInThen(true)}>
                 {t("auth.submit.signUp")}
                 <ArrowRight size={18} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
               </Button>
-              <Button variant="ghost" className="mt-1.5 w-full" onClick={() => signInThen(false)}>
+              <Button variant="ghost" className="mt-1.5 w-full [animation:auth-rise_560ms_var(--ease-out)_340ms_both]" onClick={() => signInThen(false)}>
                 {t("auth.submit.signIn")}
               </Button>
             </>
           ) : state === "open" ? (
             <>
-              <Button className="mt-6 h-[52px] w-full text-[16px]" disabled={busy} onClick={() => void message()}>
+              <Button className="mt-6 h-[52px] w-full text-[16px] [animation:auth-rise_560ms_var(--ease-out)_300ms_both]" disabled={busy} onClick={() => void message()}>
                 <MessageCircle size={18} aria-hidden /> {busy ? t("chats.contactLink.opening") : t("chats.contactLink.message")}
               </Button>
               <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push("/chats")}>

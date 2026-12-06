@@ -346,4 +346,5 @@ export const sv: Translation<typeof en> = {
   "contactLink.ogTitle": "Skriv till {name} på Parley",
   "contactLink.ogText": "Tryck för att öppna en chatt med {name}. Inget telefonnummer behövs.",
   "contactLink.invited": "{name} har bjudit in dig till Parley. Skapa ett konto för att skriva: det tar en minut och inget telefonnummer behövs.",
+  "contactLink.invitedShort": "{name} har bjudit in dig till Parley.",
 };

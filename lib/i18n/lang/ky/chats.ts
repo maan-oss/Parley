@@ -346,4 +346,5 @@ export const ky: Translation<typeof en> = {
   "contactLink.ogTitle": "Parley'де {name} колдонуучусуна жазыңыз",
   "contactLink.ogText": "{name} менен чат ачуу үчүн басыңыз. Телефон номери керек эмес.",
   "contactLink.invited": "{name} сизди Parley'ге чакырды. Жазуу үчүн аккаунт ачыңыз: бир мүнөт кетет, телефон номери керек эмес.",
+  "contactLink.invitedShort": "{name} сизди Parley'ге чакырды.",
 };

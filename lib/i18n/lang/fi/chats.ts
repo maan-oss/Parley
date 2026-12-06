@@ -346,4 +346,5 @@ export const fi: Translation<typeof en> = {
   "contactLink.ogTitle": "Lähetä viesti käyttäjälle {name} Parleyssa",
   "contactLink.ogText": "Avaa keskustelu käyttäjän {name} kanssa napauttamalla. Puhelinnumeroa ei tarvita.",
   "contactLink.invited": "{name} kutsui sinut Parleyhin. Luo tili, niin voit lähettää viestin: se vie minuutin, eikä puhelinnumeroa tarvita.",
+  "contactLink.invitedShort": "{name} kutsui sinut Parleyhin.",
 };

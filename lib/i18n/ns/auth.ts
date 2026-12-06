@@ -68,4 +68,5 @@ export const en = {
   "session.signedOut": "This browser signs out every six hours. To sign in again, link it from the Parley app on your phone.",
   // Over sign in when someone came from an invite link (a group's, or a person's).
   "invited": "You’re invited. Make an account, or sign in if you have one, and you’ll go straight there.",
+  "invitedShort": "You’re invited.",
 } satisfies Messages;

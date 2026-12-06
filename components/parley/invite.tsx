@@ -6,7 +6,6 @@ import { myContactLink } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
-import { hueGradient } from "@/lib/hues";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { Sheet } from "./ui";
@@ -140,64 +139,19 @@ export function ShareLinkPanel({ url, message, lead, className }: { url: string 
   );
 }
 
-// What your link looks like where you send it: the card a chat app draws for it (its picture, from
-// app/add/[token]/opengraph-image.tsx, its title and line, the address), as it will sit in their chat. The picture comes from
-// the server; until it has, your colour holds its place.
-function LinkPreview({ url }: { url: string | null }) {
-  const { state } = useApp();
-  const { t } = useI18n();
-  const me = state.me;
-  const [shown, setShown] = useState(false);
-  const first = me.name.split(" ")[0];
-  return (
-    <div data-link-preview className="overflow-hidden rounded-[22px] bg-card shadow-[0_18px_40px_-26px_rgb(31_29_26/0.55),0_0_0_1px_rgb(31_29_26/0.07)] dark:shadow-[0_18px_40px_-26px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]">
-      <div className="relative aspect-[1200/630] w-full overflow-hidden" style={{ backgroundImage: hueGradient(me.hue) }}>
-        {url && (
-          // eslint-disable-next-line @next/next/no-img-element -- drawn by the server for other apps, shown as they show it
-          <img
-            src={`${url}/opengraph-image`}
-            alt=""
-            width={1200}
-            height={630}
-            decoding="async"
-            onLoad={() => setShown(true)}
-            className={cn("absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out", shown ? "opacity-100" : "opacity-0")}
-          />
-        )}
-      </div>
-      <div className="px-4 pt-3 pb-3.5">
-        <p className="truncate text-[15px] leading-snug font-semibold tracking-[-0.01em]" dir="auto">
-          {t("chats.contactLink.ogTitle", { name: me.name })}
-        </p>
-        <p className="mt-0.5 line-clamp-2 text-[13.5px] leading-snug text-muted-foreground" dir="auto">
-          {t("chats.contactLink.ogText", { name: first })}
-        </p>
-        <p dir="ltr" className="mt-1.5 truncate text-[12.5px] text-muted-foreground/80">
-          {url ? new URL(url).host : "\u00a0"}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-// Your own link (/add/<token>), what it looks like where it's sent, and the ways to send it. `text` is the message that goes
-// with it.
+// Your own link (/add/<token>), and the ways to send it. `text` is the message that goes with it.
 export function InvitePanel({ className, text: textOf }: { className?: string; text?: (url: string) => string }) {
   const { t } = useI18n();
   const url = useMyLink();
-  return (
-    <div className={cn("flex flex-col gap-5", className)}>
-      <LinkPreview url={url} />
-      <ShareLinkPanel url={url} message={(u) => (textOf ? textOf(u) : t("settings.invite.text", { url: u }))} />
-    </div>
-  );
+  return <ShareLinkPanel url={url} className={className} message={(u) => (textOf ? textOf(u) : t("settings.invite.text", { url: u }))} />;
 }
 
 // The same, as a sheet: from the new chat screen, and for someone in an imported chat who isn't on Parley yet.
 export function InviteSheet({ open, onClose, title, text }: { open: boolean; onClose: () => void; title?: string; text?: (url: string) => string }) {
   const { t } = useI18n();
   return (
-    <Sheet open={open} onClose={onClose} title={title ?? t("settings.invite.title")} description={t("settings.invite.reason")}>
+    // The title says it: no paragraph under it.
+    <Sheet open={open} onClose={onClose} title={title ?? t("settings.invite.title")}>
       <div className="px-5 pt-1 pb-6">
         <InvitePanel text={text} />
       </div>

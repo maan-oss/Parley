@@ -362,4 +362,5 @@ export const lv: Translation<typeof en> = {
   "contactLink.ogTitle": "Rakstiet {name} Parley",
   "contactLink.ogText": "Pieskarieties, lai atvērtu tērzēšanu ar {name}. Tālruņa numurs nav vajadzīgs.",
   "contactLink.invited": "{name} jūs aicina uz Parley. Izveidojiet kontu, lai rakstītu: tas aizņem minūti, un tālruņa numurs nav vajadzīgs.",
+  "contactLink.invitedShort": "{name} jūs aicina uz Parley.",
 };

@@ -64,4 +64,5 @@ export const ja: Translation<typeof en> = {
   "sim.check": "もう一度確認",
   "session.signedOut": "このブラウザーは6時間ごとにサインアウトされます。もう一度サインインするには、お使いの電話のParleyアプリから連携してください。",
   "invited": "招待されています。アカウントを作るか、お持ちならサインインすると、そのまま移動します。",
+  "invitedShort": "招待されています。",
 };

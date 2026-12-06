@@ -21,6 +21,7 @@ export const en = {
   "contactLink.ogTitle": "Message {name} on Parley",
   "contactLink.ogText": "Tap to open a chat with {name}. No phone number needed.",
   "contactLink.invited": "{name} invited you to Parley. Make an account to message them: it takes a minute, and no phone number is needed.",
+  "contactLink.invitedShort": "{name} invited you to Parley.",
   "new.fromContacts": "From your phone’s contacts",
   "new.importing": "Checking…",
   "new.importNone": "None of these numbers are on Parley.",

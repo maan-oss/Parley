@@ -346,4 +346,5 @@ export const ps: Translation<typeof en> = {
   "contactLink.ogTitle": "په Parley کې {name} ته پیغام واستوئ",
   "contactLink.ogText": "د {name} سره د چټ پرانیستلو لپاره ټک کړئ. د تلیفون شمېرې ته اړتیا نشته.",
   "contactLink.invited": "{name} تاسو Parley ته رابللي یاست. د پیغام لېږلو لپاره حساب جوړ کړئ: یوه دقیقه نیسي، او د تلیفون شمېرې ته اړتیا نشته.",
+  "contactLink.invitedShort": "{name} تاسو Parley ته رابللي یاست.",
 };

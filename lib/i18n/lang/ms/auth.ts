@@ -64,4 +64,5 @@ export const ms: Translation<typeof en> = {
   "sim.check": "Semak semula",
   "session.signedOut": "Pelayar ini dilog keluar setiap enam jam. Untuk log masuk semula, pautkan pelayar ini daripada aplikasi Parley pada telefon anda.",
   "invited": "Anda dijemput. Buat akaun, atau log masuk jika sudah ada, dan anda akan terus ke sana.",
+  "invitedShort": "Anda dijemput.",
 };

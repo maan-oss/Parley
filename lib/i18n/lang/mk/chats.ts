@@ -346,4 +346,5 @@ export const mk: Translation<typeof en> = {
   "contactLink.ogTitle": "Пишете му на {name} на Parley",
   "contactLink.ogText": "Допрете за да отворите разговор со {name}. Не треба телефонски број.",
   "contactLink.invited": "{name} ве покани на Parley. Направете профил за да пишувате: трае една минута и не треба телефонски број.",
+  "contactLink.invitedShort": "{name} ве покани на Parley.",
 };

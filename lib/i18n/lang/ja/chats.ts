@@ -346,4 +346,5 @@ export const ja: Translation<typeof en> = {
   "contactLink.ogTitle": "Parley で {name} さんにメッセージ",
   "contactLink.ogText": "タップして {name} さんとのチャットを開きます。電話番号は不要です。",
   "contactLink.invited": "{name} さんから Parley に招待されました。アカウントを作るとメッセージを送れます。1 分で済み、電話番号は不要です。",
+  "contactLink.invitedShort": "{name} さんから Parley に招待されました。",
 };

@@ -64,4 +64,5 @@ export const sq: Translation<typeof en> = {
   "sim.check": "Kontrollo sërish",
   "session.signedOut": "Ky shfletues del nga llogaria çdo gjashtë orë. Për të hyrë përsëri, lidheni nga aplikacioni Parley në telefonin tuaj.",
   "invited": "Je i ftuar. Krijo një llogari, ose hyr nëse ke një, dhe do të shkosh drejt atje.",
+  "invitedShort": "Je i ftuar.",
 };

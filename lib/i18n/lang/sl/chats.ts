@@ -384,4 +384,5 @@ export const sl: Translation<typeof en> = {
   "contactLink.ogTitle": "Pišite {name} v Parleyju",
   "contactLink.ogText": "Tapnite za klepet z {name}. Telefonska številka ni potrebna.",
   "contactLink.invited": "{name} vas vabi v Parley. Ustvarite račun, da boste lahko pisali: traja minuto in telefonska številka ni potrebna.",
+  "contactLink.invitedShort": "{name} vas vabi v Parley.",
 };

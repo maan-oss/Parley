@@ -64,4 +64,5 @@ export const ptPT: Translation<typeof en> = {
   "sim.check": "Verificar novamente",
   "session.signedOut": "Este navegador termina a sessão de seis em seis horas. Para iniciar sessão novamente, associe-o a partir da aplicação Parley no seu telefone.",
   "invited": "Foi convidado. Crie uma conta, ou inicie sessão se já tiver uma, e irá diretamente para lá.",
+  "invitedShort": "Foi convidado.",
 };

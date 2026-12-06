@@ -346,4 +346,5 @@ export const zhTW: Translation<typeof en> = {
   "contactLink.ogTitle": "在 Parley 上傳訊息給 {name}",
   "contactLink.ogText": "點一下即可開啟與 {name} 的聊天。不需要手機號碼。",
   "contactLink.invited": "{name} 邀請你加入 Parley。建立帳號即可傳訊息：只要一分鐘，不需要手機號碼。",
+  "contactLink.invitedShort": "{name} 邀請你加入 Parley。",
 };

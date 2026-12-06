@@ -346,4 +346,5 @@ export const fil: Translation<typeof en> = {
   "contactLink.ogTitle": "I-message si {name} sa Parley",
   "contactLink.ogText": "I-tap para magbukas ng chat kay {name}. Hindi kailangan ng numero ng telepono.",
   "contactLink.invited": "Inimbitahan ka ni {name} sa Parley. Gumawa ng account para ma-message siya: isang minuto lang, at hindi kailangan ng numero ng telepono.",
+  "contactLink.invitedShort": "Inimbitahan ka ni {name} sa Parley.",
 };

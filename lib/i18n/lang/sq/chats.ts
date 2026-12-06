@@ -346,4 +346,5 @@ export const sq: Translation<typeof en> = {
   "contactLink.ogTitle": "Shkruaji {name} në Parley",
   "contactLink.ogText": "Prek për të hapur një bisedë me {name}. Nuk duhet numër telefoni.",
   "contactLink.invited": "{name} të ftoi në Parley. Krijo një llogari për t’i shkruar: zgjat një minutë dhe nuk duhet numër telefoni.",
+  "contactLink.invitedShort": "{name} të ftoi në Parley.",
 };

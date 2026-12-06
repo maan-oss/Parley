@@ -64,4 +64,5 @@ export const af: Translation<typeof en> = {
   "sim.check": "Kontroleer weer",
   "session.signedOut": "Hierdie blaaier meld elke ses uur af. Om weer aan te meld, koppel dit vanaf die Parley-app op u foon.",
   "invited": "Jy is genooi. Maak ’n rekening, of meld aan as jy een het, en jy gaan reguit soontoe.",
+  "invitedShort": "Jy is genooi.",
 };

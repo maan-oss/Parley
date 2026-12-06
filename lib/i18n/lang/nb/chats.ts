@@ -346,4 +346,5 @@ export const nb: Translation<typeof en> = {
   "contactLink.ogTitle": "Send melding til {name} på Parley",
   "contactLink.ogText": "Trykk for å åpne en chat med {name}. Du trenger ikke telefonnummer.",
   "contactLink.invited": "{name} har invitert deg til Parley. Opprett en konto for å sende melding: det tar et minutt, og du trenger ikke telefonnummer.",
+  "contactLink.invitedShort": "{name} har invitert deg til Parley.",
 };

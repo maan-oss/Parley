@@ -64,4 +64,5 @@ export const cs: Translation<typeof en> = {
   "sim.check": "Zkontrolovat znovu",
   "session.signedOut": "Tento prohlížeč se odhlašuje každých šest hodin. Pro nové přihlášení ho propojte z aplikace Parley v telefonu.",
   "invited": "Jste pozváni. Vytvořte si účet, nebo se přihlaste, pokud ho máte, a půjdete rovnou tam.",
+  "invitedShort": "Jste pozváni.",
 };

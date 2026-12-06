@@ -64,4 +64,5 @@ export const uz: Translation<typeof en> = {
   "sim.check": "Qayta tekshirish",
   "session.signedOut": "Bu brauzer har olti soatda hisobdan chiqadi. Qayta kirish uchun uni telefoningizdagi Parley ilovasidan bog‘lang.",
   "invited": "Siz taklif qilindingiz. Hisob oching yoki bo‘lsa kiring, shunda to‘g‘ri o‘sha yerga o‘tasiz.",
+  "invitedShort": "Siz taklif qilindingiz.",
 };

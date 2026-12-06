@@ -180,14 +180,18 @@ try {
   await check("holding it goes on to setup", page.waitForURL("**/setup", { timeout: T }));
   await page.mouse.up().catch(() => {});
 
-  // 7. Sign-in: both links under the form have the same weight.
+  // 7. Sign-in: Forgot your password? sits under the password; the other ways in (a code from another device) are round
+  // buttons beside Sign in, named for what they do.
   const fresh = await newPage();
   await fresh.goto(`${BASE}/welcome`);
-  const linkWeights = await fresh.evaluate(() => {
-    const links = [...document.querySelectorAll("main button")].filter((b) => /code|forgot/i.test(b.textContent ?? ""));
-    return links.map((b) => `${b.textContent}:${getComputedStyle(b).color}`);
+  const ways = await fresh.evaluate(() => {
+    const forgot = [...document.querySelectorAll("main button")].find((b) => /forgot/i.test(b.textContent ?? ""));
+    const pw = document.getElementById("auth-password")?.getBoundingClientRect();
+    const submit = document.querySelector("main form button[type=submit]")?.getBoundingClientRect();
+    const code = document.querySelector('main button[aria-label="Link with a code"]')?.getBoundingClientRect();
+    return { forgotUnder: !!forgot && !!pw && forgot.getBoundingClientRect().top >= pw.bottom - 1, codeBeside: !!code && !!submit && Math.abs(code.top + code.height / 2 - (submit.top + submit.height / 2)) < 2 && code.left > submit.left };
   });
-  log(linkWeights.length === 2 && new Set(linkWeights.map((l) => l.split(":").pop())).size === 1, "the two links under sign-in share one colour", linkWeights.join(" | "));
+  log(ways.forgotUnder && ways.codeBeside, "Forgot sits under the password, and Link with a code beside Sign in", JSON.stringify(ways));
   await shot(fresh, "4-signin.png");
 } catch (err) {
   log(false, "stopped", err.message.split("\n")[0]);

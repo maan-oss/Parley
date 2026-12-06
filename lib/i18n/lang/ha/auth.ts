@@ -64,4 +64,5 @@ export const ha: Translation<typeof en> = {
   "sim.check": "Sake dubawa",
   "session.signedOut": "Wannan browser yana fita daga asusu duk bayan awa shida. Don sake shiga, ku haɗa shi daga app ɗin Parley a wayarku.",
   "invited": "An gayyace ka. Ƙirƙiri asusu, ko shiga idan kana da shi, za ka tafi can kai tsaye.",
+  "invitedShort": "An gayyace ka.",
 };

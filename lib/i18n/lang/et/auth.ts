@@ -64,4 +64,5 @@ export const et: Translation<typeof en> = {
   "sim.check": "Kontrolli uuesti",
   "session.signedOut": "See brauser logib välja iga kuue tunni järel. Uuesti sisselogimiseks ühendage see oma telefoni Parley rakendusest.",
   "invited": "Sind on kutsutud. Loo konto või logi sisse, kui sul see on, ja jõuad otse sinna.",
+  "invitedShort": "Sind on kutsutud.",
 };

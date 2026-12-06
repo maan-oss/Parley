@@ -346,4 +346,5 @@ export const th: Translation<typeof en> = {
   "contactLink.ogTitle": "ส่งข้อความหา {name} บน Parley",
   "contactLink.ogText": "แตะเพื่อเปิดแชทกับ {name} ไม่ต้องใช้เบอร์โทรศัพท์",
   "contactLink.invited": "{name} ชวนคุณมาใช้ Parley สร้างบัญชีเพื่อส่งข้อความ ใช้เวลาแค่นาทีเดียว และไม่ต้องใช้เบอร์โทรศัพท์",
+  "contactLink.invitedShort": "{name} ชวนคุณมาใช้ Parley",
 };

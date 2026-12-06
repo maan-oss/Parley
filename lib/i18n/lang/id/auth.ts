@@ -64,4 +64,5 @@ export const id: Translation<typeof en> = {
   "sim.check": "Periksa lagi",
   "session.signedOut": "Browser ini keluar otomatis setiap enam jam. Untuk masuk lagi, tautkan dari aplikasi Parley di telepon Anda.",
   "invited": "Anda diundang. Buat akun, atau masuk jika sudah punya, dan Anda akan langsung ke sana.",
+  "invitedShort": "Anda diundang.",
 };

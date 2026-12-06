@@ -375,4 +375,5 @@ export const sk: Translation<typeof en> = {
   "contactLink.ogTitle": "Napíšte {name} na Parley",
   "contactLink.ogText": "Ťuknutím otvoríte chat s {name}. Telefónne číslo netreba.",
   "contactLink.invited": "{name} vás pozýva na Parley. Vytvorte si účet a napíšte: trvá to minútu a telefónne číslo netreba.",
+  "contactLink.invitedShort": "{name} vás pozýva na Parley.",
 };

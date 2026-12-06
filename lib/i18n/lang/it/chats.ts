@@ -353,4 +353,5 @@ export const it: Translation<typeof en> = {
   "contactLink.ogTitle": "Scrivi a {name} su Parley",
   "contactLink.ogText": "Tocca per aprire una chat con {name}. Nessun numero di telefono richiesto.",
   "contactLink.invited": "{name} ti ha invitato su Parley. Crea un account per scrivergli: ci vuole un minuto e non serve un numero di telefono.",
+  "contactLink.invitedShort": "{name} ti ha invitato su Parley.",
 };

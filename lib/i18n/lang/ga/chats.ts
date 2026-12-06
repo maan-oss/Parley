@@ -388,4 +388,5 @@ export const ga: Translation<typeof en> = {
   "contactLink.ogTitle": "Seol teachtaireacht chuig {name} ar Parley",
   "contactLink.ogText": "Tapáil chun comhrá a oscailt le {name}. Níl uimhir ghutháin ag teastáil.",
   "contactLink.invited": "Thug {name} cuireadh duit chuig Parley. Déan cuntas chun teachtaireacht a sheoladh: tógann sé nóiméad, agus níl uimhir ghutháin ag teastáil.",
+  "contactLink.invitedShort": "Thug {name} cuireadh duit chuig Parley.",
 };

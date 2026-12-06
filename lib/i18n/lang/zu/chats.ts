@@ -346,4 +346,5 @@ export const zu: Translation<typeof en> = {
   "contactLink.ogTitle": "Thumela umlayezo ku-{name} ku-Parley",
   "contactLink.ogText": "Thepha ukuze uvule ingxoxo no-{name}. Ayikho inombolo yocingo edingekayo.",
   "contactLink.invited": "U-{name} ukumeme ku-Parley. Yenza i-akhawunti ukuze umthumelele umlayezo: kuthatha umzuzu, futhi ayikho inombolo yocingo edingekayo.",
+  "contactLink.invitedShort": "U-{name} ukumeme ku-Parley.",
 };

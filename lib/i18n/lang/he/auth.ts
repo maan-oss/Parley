@@ -64,4 +64,5 @@ export const he: Translation<typeof en> = {
   "sim.check": "בדוק שוב",
   "session.signedOut": "הדפדפן הזה מתנתק כל שש שעות. כדי להיכנס שוב, קשר אותו מאפליקציית Parley בטלפון שלך.",
   "invited": "הוזמנתם. צרו חשבון, או התחברו אם יש לכם, ותגיעו ישר לשם.",
+  "invitedShort": "הוזמנתם.",
 };

@@ -64,4 +64,5 @@ export const fi: Translation<typeof en> = {
   "sim.check": "Tarkista uudelleen",
   "session.signedOut": "Tämä selain kirjaa ulos kuuden tunnin välein. Kirjautuaksenne uudelleen sisään yhdistäkää se puhelimenne Parley-sovelluksesta.",
   "invited": "Sinut on kutsuttu. Luo tili tai kirjaudu sisään, jos sinulla on tili, niin pääset suoraan perille.",
+  "invitedShort": "Sinut on kutsuttu.",
 };

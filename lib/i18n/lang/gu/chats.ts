@@ -346,4 +346,5 @@ export const gu: Translation<typeof en> = {
   "contactLink.ogTitle": "Parley પર {name}ને મેસેજ કરો",
   "contactLink.ogText": "{name} સાથે ચેટ ખોલવા ટૅપ કરો. ફોન નંબરની જરૂર નથી.",
   "contactLink.invited": "{name}એ તમને Parley પર આમંત્રણ આપ્યું છે. મેસેજ કરવા એકાઉન્ટ બનાવો: એક મિનિટ લાગે છે, અને ફોન નંબરની જરૂર નથી.",
+  "contactLink.invitedShort": "{name}એ તમને Parley પર આમંત્રણ આપ્યું છે.",
 };

@@ -360,4 +360,5 @@ export const sr: Translation<typeof en> = {
   "contactLink.ogTitle": "Pošaljite poruku korisniku {name} na Parleyju",
   "contactLink.ogText": "Dodirnite da otvorite ćaskanje sa korisnikom {name}. Broj telefona nije potreban.",
   "contactLink.invited": "{name} vas poziva na Parley. Napravite nalog da biste poslali poruku: traje minut i broj telefona nije potreban.",
+  "contactLink.invitedShort": "{name} vas poziva na Parley.",
 };

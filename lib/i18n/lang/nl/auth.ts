@@ -64,4 +64,5 @@ export const nl: Translation<typeof en> = {
   "sim.check": "Opnieuw controleren",
   "session.signedOut": "Deze browser logt elke zes uur uit. Om opnieuw in te loggen, koppelt u hem via de Parley-app op uw telefoon.",
   "invited": "Je bent uitgenodigd. Maak een account, of log in als je er een hebt, en je gaat er direct heen.",
+  "invitedShort": "Je bent uitgenodigd.",
 };

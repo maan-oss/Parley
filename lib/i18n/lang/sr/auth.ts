@@ -64,4 +64,5 @@ export const sr: Translation<typeof en> = {
   "sim.check": "Proverite ponovo",
   "session.signedOut": "Ovaj pregledač se odjavljuje na svakih šest sati. Da biste se ponovo prijavili, povežite ga iz aplikacije Parley na telefonu.",
   "invited": "Pozvani ste. Napravite nalog ili se prijavite ako ga imate i otići ćete pravo tamo.",
+  "invitedShort": "Pozvani ste.",
 };
