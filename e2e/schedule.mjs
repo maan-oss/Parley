@@ -72,9 +72,11 @@ try {
   // The day's picker floats over the form and picks a day; the form keeps its place.
   const before = await sheet.boundingBox();
   await sheet.getByRole("button", { name: /^Starts: / }).first().click();
-  await A.locator("[data-date-picker]").waitFor({ timeout: 5000 });
+  // (The Call type card picked a moment ago may still be fading out as this one comes in.)
+  const startCard = A.locator('[data-date-picker][aria-label="Starts"]');
+  await startCard.waitFor({ timeout: 5000 });
   await A.keyboard.press("Escape");
-  await A.locator("[data-date-picker]").waitFor({ state: "detached", timeout: 5000 });
+  await A.locator("[data-date-picker]").first().waitFor({ state: "detached", timeout: 5000 });
   const after = await sheet.boundingBox();
   if (Math.abs(before.y - after.y) > 1 || Math.abs(before.height - after.height) > 1) throw new Error(`the sheet moved: ${JSON.stringify(before)} -> ${JSON.stringify(after)}`);
   ok("the day's picker opens over the form, which stays where it is");
