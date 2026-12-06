@@ -65,7 +65,8 @@ var sw=navigator.serviceWorker,bt=document.getElementById("parley-build"),mine=b
 var lately=function(k){try{return Date.now()-Number(sessionStorage.getItem(k)||0)<180000}catch(e){return false}};
 var early=function(){if(!el.hidden||performance.now()>5000||lately("parley.update-missed")||lately("parley.update-dropped"))return;window.__parleyUpdateEarly=true;ctl.at(0);ctl.show("still");ctl.begin(0,1100)};
 if(sw&&sw.getRegistration&&sw.controller){var c=sw.controller;if(mine){var ch=new MessageChannel();ch.port1.onmessage=function(e){if(typeof e.data==="string"&&e.data&&e.data!==mine)early()};c.postMessage({type:"version"},[ch.port2])}
-[0,300,700,1200,1800].forEach(function(ms){setTimeout(function(){if(window.__parleyUpdateEarly)return;sw.getRegistration().then(function(r){if(r&&r.waiting&&r.active)early()}).catch(function(){})},ms)})}
+[0,300,700,1200,1800].forEach(function(ms){setTimeout(function(){if(window.__parleyUpdateEarly)return;sw.getRegistration().then(function(r){if(r&&r.waiting&&r.active)early()}).catch(function(){})},ms)});
+if(mine&&window.fetch&&!lately("parley.update-missed")){fetch("/api/build",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.build&&j.build!==mine&&!window.__parleyUpdateEarly){window.__parleyServerAhead=true;early()}}).catch(function(){})}}
 return}
 var a=el.querySelector("[data-updating-title]"),b=el.querySelector("[data-updating-sub]");if(a&&n.title)a.textContent=n.title;if(b&&n.sub)b.textContent=n.sub;
 ctl.at(typeof n.drawn==="number"?n.drawn:0.5);ctl.show("still");ctl.done(0);ctl.begin(1,1600);

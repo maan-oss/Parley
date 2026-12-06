@@ -1,4 +1,5 @@
 "use client";
+import { putKeysAway } from "@/lib/keyboard-viewport";
 
 import { blockedBy, ensureDevice } from "./permission-store";
 import { AnimatePresence, useMotionValue, useTransform, type MotionValue } from "motion/react";
@@ -148,6 +149,8 @@ export function useVideoNoteRecorder({ onSend, onProblem, onLimit }: { onSend: (
     async (mode: "hold" | "locked") => {
       // One at a time: a recording is in hand until its recorder has fully stopped.
       if (live.current.phase !== "idle" || inHand()) return;
+      // The keys go as the recording starts (WhatsApp's way): nothing is typed while it runs, and they'd cover its bar.
+      putKeysAway();
       const type = pickType();
       if (!navigator.mediaDevices?.getUserMedia || !type || typeof HTMLCanvasElement.prototype.captureStream !== "function") {
         callbacks.current.onProblem(cameraProblem({ name: "Unsupported" }));

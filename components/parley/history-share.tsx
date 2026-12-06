@@ -10,7 +10,9 @@ import { thisDeviceId } from "@/lib/e2e/client";
 import { spaced } from "@/lib/account-space";
 import { useI18n } from "./i18n";
 import { DeviceIcon, deviceName } from "./device-name";
-import { Button, IconButton, Loading, Sheet, Spinner } from "./ui";
+import { Button, IconButton, Loading, Sheet, Spinner, spring } from "./ui";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 
 // The provider passes the stream's history events here (HistoryEvent in lib/protocol.ts): a request, the end of one, or a
 // batch on its way to a device.
@@ -196,7 +198,7 @@ export function EarlierNotice() {
   }, [update]);
 
   // "Here" stays a few seconds, then goes by itself.
-  const wait = cur?.wait;
+  const wait = cur?.wait ?? "waiting";
   useEffect(() => {
     if (wait !== "arrived") return;
     forgetEarlierAsk();
@@ -204,17 +206,16 @@ export function EarlierNotice() {
     return () => window.clearTimeout(id);
   }, [wait, update]);
 
-  if (!cur || !ask || cur.hidden) return null;
-  const phase = cur;
-  const device = ask.from ? deviceName(ask.from, t) : "";
+  const shown = !!cur && !!ask && !cur.hidden;
+  const device = ask?.from ? deviceName(ask.from, t) : "";
   const text =
-    phase.wait === "waiting"
+    wait === "waiting"
       ? device
         ? t("history.waitFrom", { device })
         : t("history.waitAny")
-      : phase.wait === "arriving"
+      : wait === "arriving"
         ? t("history.arriving")
-        : phase.wait === "arrived"
+        : wait === "arrived"
           ? t("history.arrived")
           : t("history.missed");
   const again = () => {
@@ -223,36 +224,58 @@ export function EarlierNotice() {
       .catch(() => false)
       .then(() => setAsking(false));
   };
+  // It rises in from the tab bar and sinks back into it as it goes, put away or done; each new line fades in where the last
+  // one stood, and the icon turns into the next (device, turning, tick).
   return (
-    <div
-      role="status"
-      data-earlier-notice={phase.wait}
-      className="pointer-events-auto menu-surface flex w-full max-w-[420px] items-center gap-3 rounded-[22px] py-2 ps-2.5 pe-1.5 text-[13.5px] leading-snug font-medium [animation:enter-rise_320ms_var(--ease-out)_both]"
-    >
-      <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]">
-        {phase.wait === "arriving" ? <Spinner size={17} /> : phase.wait === "arrived" ? <Check size={18} strokeWidth={2.2} aria-hidden /> : <DeviceIcon device={ask.from} size={18} />}
-      </span>
-      <span key={phase.wait} dir="auto" className="min-w-0 flex-1 py-0.5 [animation:earlier-text-in_240ms_var(--ease-out)_both]">
-        {text}
-      </span>
-      {phase.wait === "missed" && (
-        <Button size="sm" variant="glass" disabled={asking} onClick={again}>
-          {t("thread.askAgain")}
-        </Button>
+    <AnimatePresence initial={false}>
+      {shown && (
+        <motion.div
+          key="earlier"
+          role="status"
+          data-earlier-notice={wait}
+          initial={{ opacity: 0, transform: "translateY(18px) scale(0.96)" }}
+          animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+          exit={{ opacity: 0, transform: "translateY(12px) scale(0.97)", transition: { duration: 0.22, ease: [0.4, 0, 1, 1] } }}
+          transition={spring}
+          className="pointer-events-auto menu-surface flex w-full max-w-[420px] items-center gap-3 rounded-[22px] py-2 ps-2.5 pe-1.5 text-[13.5px] leading-snug font-medium"
+        >
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span
+                key={wait === "arriving" ? "turn" : wait === "arrived" ? "tick" : "device"}
+                initial={{ opacity: 0, transform: "scale(0.6)" }}
+                animate={{ opacity: 1, transform: "scale(1)" }}
+                exit={{ opacity: 0, transform: "scale(0.6)" }}
+                transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
+                className="grid place-items-center"
+              >
+                {wait === "arriving" ? <Spinner size={17} /> : wait === "arrived" ? <Check size={18} strokeWidth={2.2} aria-hidden /> : <DeviceIcon device={ask?.from ?? ""} size={18} />}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          <span key={wait} dir="auto" className="min-w-0 flex-1 py-0.5 [animation:earlier-text-in_240ms_var(--ease-out)_both]">
+            {text}
+          </span>
+          {wait === "missed" && (
+            <Button size="sm" variant="glass" disabled={asking} onClick={again}>
+              {t("thread.askAgain")}
+            </Button>
+          )}
+          {wait !== "arriving" && (
+            <IconButton
+              label={t("common.close")}
+              icon={X}
+              size="sm"
+              tone="ghost"
+              iconSize={15}
+              onClick={() => {
+                forgetEarlierAsk();
+                update((n) => ({ ...n, hidden: true }));
+              }}
+            />
+          )}
+        </motion.div>
       )}
-      {phase.wait !== "arriving" && (
-        <IconButton
-          label={t("common.close")}
-          icon={X}
-          size="sm"
-          tone="ghost"
-          iconSize={15}
-          onClick={() => {
-            forgetEarlierAsk();
-            update((n) => ({ ...n, hidden: true }));
-          }}
-        />
-      )}
-    </div>
+    </AnimatePresence>
   );
 }

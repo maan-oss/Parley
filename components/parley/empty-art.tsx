@@ -108,6 +108,23 @@ const seen = new Set<string>();
 export function artSeen(variant: EmptyArtVariant): boolean {
   return seen.has(PICTURES[variant]);
 }
+
+// The pictures the tabs open on, fetched and decoded once the app has settled (shell.tsx), so a tab's empty screen comes up
+// whole at once even on a slow network, rather than with a gap where its picture will be.
+const TAB_ART: EmptyArtVariant[] = ["chats", "calls", "people", "requests", "updates", "channels", "communities", "filter", "search", "offline"];
+export function warmTabArt(): void {
+  for (const variant of TAB_ART) {
+    const src = PICTURES[variant];
+    if (seen.has(src)) continue;
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+    void img
+      .decode()
+      .then(() => seen.add(src))
+      .catch(() => undefined);
+  }
+}
 // `quiet`: the screen around it fades in as one, picture and words together, once the picture is ready (Empty), so the
 // picture doesn't come into focus on its own after the words and the button are already there.
 export function EmptyArt({ variant, className, onReady, quiet = false }: { variant: EmptyArtVariant; className?: string; onReady?: () => void; quiet?: boolean }) {

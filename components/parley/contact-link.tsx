@@ -3,12 +3,14 @@
 import * as motion from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, QrCode } from "lucide-react";
+import { ArrowRight, MessageCircle, QrCode } from "lucide-react";
 import { openContactLink } from "@/app/actions";
 import type { ContactLinkCard as Card } from "@/lib/server/contact-links";
 import { answered, type Failure } from "@/lib/i18n/errors";
 import { Avatar, Button, Empty, spring } from "./ui";
 import { useI18n } from "./i18n";
+import { Logo } from "./logo";
+import { hueGradient } from "@/lib/hues";
 
 // The page a contact link or its QR code opens (/add/<token>, Settings → QR code): whose it is, and Message, which opens
 // your chat with them. Someone signed out sees only the name, and signs in or makes an account to come back here. A link
@@ -95,71 +97,92 @@ export function ContactLinkCard({ token, card, preview, signedOut = false }: { t
             ? t("errors.contacts.messagesRefused", { name: first })
             : null;
 
+  const hue = card?.user.hue ?? preview?.hue ?? 0;
   return (
-    <div className="app-canvas flex min-h-dvh items-center justify-center p-5">
+    <div className="app-canvas relative flex min-h-dvh flex-col items-center justify-center overflow-hidden p-5">
+      {/* Lit by their colour, as the link's preview in other apps is (lib/og-card.tsx): the page is the card that was shared. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70 dark:opacity-35" style={{ backgroundImage: litBy(hue) }} />
       <motion.main
-        initial={{ opacity: 0, transform: "translateY(14px) scale(0.98)" }}
+        initial={{ opacity: 0, transform: "translateY(18px) scale(0.97)" }}
         animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
         transition={spring}
         data-contact-card
-        className="glass-strong flex w-full max-w-[380px] flex-col items-center rounded-[28px] px-7 pt-6 pb-7 text-center"
+        className="relative w-full max-w-[384px] overflow-hidden rounded-[32px] bg-card text-center shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_30px_70px_-34px_rgb(31_29_26/0.55),0_0_0_1px_rgb(31_29_26/0.06)] dark:shadow-[0_30px_70px_-34px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.07)]"
       >
-        <p className="mb-6 inline-flex items-center gap-1.5 text-[12.5px] font-medium tracking-wide text-muted-foreground">
-          <QrCode size={14} strokeWidth={2} aria-hidden /> {t("settings.qr.contact")}
-        </p>
-        {card ? (
-          <Avatar name={card.user.name} hue={card.user.hue} photo={card.user.photo} size={88} />
-        ) : (
-          <Avatar name={name} hue={preview?.hue ?? 0} size={88} />
-        )}
-        <h1 className="mt-5 max-w-full text-[22px] leading-tight font-bold tracking-[-0.02em] [overflow-wrap:anywhere]" dir="auto">
-          {name}
-        </h1>
-        {card && (
-          <p className="mt-1 text-[13.5px] text-muted-foreground">
-            <bdi dir="ltr">@{card.user.handle}</bdi>
-          </p>
-        )}
-        {card?.user.about && (
-          <p className="mt-3.5 max-w-full text-[14.5px] leading-relaxed text-foreground/85 [overflow-wrap:anywhere]" dir="auto" data-contact-about>
-            {card.user.about}
-          </p>
-        )}
+        {/* Their colour across the top, with Parley's mark pressed into it, as a calling card. */}
+        <div aria-hidden className="relative h-[104px] overflow-hidden" style={{ backgroundImage: hueGradient(hue) }}>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_0%,rgb(255_255_255/0.42),transparent_60%)]" />
+          <Logo size={88} className="absolute -end-3 -bottom-7 rotate-[-8deg] opacity-[0.16] [--logo:#fff]" />
+        </div>
+        <div className="flex flex-col items-center px-7 pb-7">
+          <span className="-mt-[52px] rounded-full bg-card p-[5px] shadow-[0_14px_28px_-14px_rgb(31_29_26/0.5)]">
+            {card ? <Avatar name={card.user.name} hue={hue} photo={card.user.photo} size={92} /> : <Avatar name={name} hue={hue} size={92} />}
+          </span>
+          <h1 className="mt-3.5 max-w-full text-[24px] leading-tight font-bold tracking-[-0.022em] [overflow-wrap:anywhere]" dir="auto">
+            {name}
+          </h1>
+          {card && (
+            <p className="mt-1 text-[14px] text-muted-foreground">
+              <bdi dir="ltr">@{card.user.handle}</bdi>
+            </p>
+          )}
+          {card?.user.about && (
+            <p className="mt-3 max-w-full text-[14.5px] leading-relaxed text-foreground/85 [overflow-wrap:anywhere]" dir="auto" data-contact-about>
+              {card.user.about}
+            </p>
+          )}
 
-        {signedOut && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{t("chats.contactLink.invited", { name: first })}</p>}
-        {why && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{why}</p>}
-        {error && (
-          <p role="alert" className="mt-4 text-[13.5px] leading-relaxed text-(--danger)">
-            {errorText(error)}
-          </p>
-        )}
+          {signedOut && <p className="mt-3.5 max-w-[30ch] text-[15px] leading-relaxed text-pretty text-muted-foreground">{t("chats.contactLink.invited", { name: first })}</p>}
+          {why && <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground">{why}</p>}
+          {error && (
+            <p role="alert" className="mt-4 text-[13.5px] leading-relaxed text-(--danger)">
+              {errorText(error)}
+            </p>
+          )}
 
-        {signedOut ? (
-          <>
-            {/* Most people opening someone's link are new to Parley, so making an account comes first. The welcome page comes
-                back here once signed in, or once the new account is set up, and the chat then opens by itself. */}
-            <Button className="mt-6 w-full" onClick={() => signInThen(true)}>
-              {t("auth.submit.signUp")}
+          {signedOut ? (
+            <>
+              {/* Most people opening someone's link are new to Parley, so making an account comes first. The welcome page comes
+                  back here once signed in, or once the new account is set up, and the chat then opens by itself. */}
+              <Button className="mt-6 h-[52px] w-full text-[16px]" onClick={() => signInThen(true)}>
+                {t("auth.submit.signUp")}
+                <ArrowRight size={18} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
+              </Button>
+              <Button variant="ghost" className="mt-1.5 w-full" onClick={() => signInThen(false)}>
+                {t("auth.submit.signIn")}
+              </Button>
+            </>
+          ) : state === "open" ? (
+            <>
+              <Button className="mt-6 h-[52px] w-full text-[16px]" disabled={busy} onClick={() => void message()}>
+                <MessageCircle size={18} aria-hidden /> {busy ? t("chats.contactLink.opening") : t("chats.contactLink.message")}
+              </Button>
+              <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push("/chats")}>
+                {t("chats.contactLink.notNow")}
+              </Button>
+            </>
+          ) : (
+            <Button variant="glass" className="mt-6 w-full" onClick={() => router.push("/chats")}>
+              {t("chats.backToChats")}
             </Button>
-            <Button variant="ghost" className="mt-1.5 w-full" onClick={() => signInThen(false)}>
-              {t("auth.submit.signIn")}
-            </Button>
-          </>
-        ) : state === "open" ? (
-          <>
-            <Button className="mt-6 w-full" disabled={busy} onClick={() => void message()}>
-              <MessageCircle size={17} aria-hidden /> {busy ? t("chats.contactLink.opening") : t("chats.contactLink.message")}
-            </Button>
-            <Button variant="ghost" className="mt-1.5 w-full" onClick={() => router.push("/chats")}>
-              {t("chats.contactLink.notNow")}
-            </Button>
-          </>
-        ) : (
-          <Button variant="glass" className="mt-6 w-full" onClick={() => router.push("/chats")}>
-            {t("chats.backToChats")}
-          </Button>
-        )}
+          )}
+        </div>
       </motion.main>
+      {/* Whose page this is: Parley's mark and name under the card. */}
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, delay: 0.18 }}
+        className="relative mt-6 inline-flex items-center gap-2 text-[15px] font-semibold tracking-[-0.01em] text-foreground/70"
+      >
+        <Logo size={18} />
+        Parley
+      </motion.p>
     </div>
   );
+}
+
+// The page's light: two soft pools of the person's colour, high on the right and low on the left.
+function litBy(hue: number) {
+  return `radial-gradient(circle at 92% 4%, hsl(${hue} 80% 66% / 0.5), transparent 46%), radial-gradient(circle at 4% 100%, hsl(${(hue + 40) % 360} 70% 52% / 0.28), transparent 44%)`;
 }

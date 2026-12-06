@@ -277,7 +277,15 @@ export function serverHasMoved(): boolean {
   return moved;
 }
 export function updateCostsNothing(): boolean {
-  return moved || (!touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000);
+  // The update screen already up as Parley opened (components/parley/updating-cover.tsx): nothing under it can be used, so
+  // whatever was pressed on it is nothing in hand.
+  const coverUp = typeof window !== "undefined" && (window as Window & { __parleyUpdateEarly?: boolean }).__parleyUpdateEarly === true;
+  return moved || coverUp || (!touched && typeof performance !== "undefined" && performance.now() - openedAt < 20_000);
+}
+// The server answered the page's first question with a newer build (updating-cover.tsx): the update screen stays up while the
+// new build is fetched and kept, longer than for one already waiting on the device.
+export function serverAheadAtOpen(): boolean {
+  return typeof window !== "undefined" && (window as Window & { __parleyServerAhead?: boolean }).__parleyServerAhead === true;
 }
 
 // The server is on a newer build than this page: it answers one of the page's calls (a server action, which each build

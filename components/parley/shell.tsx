@@ -13,8 +13,9 @@ import { InsecureBar } from "./insecure-bar";
 import { ChannelsGlyph, ChannelsGlyphSolid, CommunitiesGlyph, CommunitiesGlyphSolid, ConnectGlyph, ConnectGlyphSolid, NAV_ICON, UpdatesGlyph, UpdatesGlyphSolid, type Glyph } from "./nav-glyphs";
 import { cn } from "@/lib/cn";
 import { useApp, type Link as LinkState, useCallView, useGroupView, useLink, useOutbox, useRequests, useCalmMotion } from "./provider";
-import { checkWaitingNow, markOpened, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
+import { checkWaitingNow, markOpened, serverAheadAtOpen, updateCostsNothing, useReopened, useUpdateReady } from "@/lib/sw-client";
 import { dropEarlyUpdate, finishUpdate, startUpdate, updateMissedLately } from "./updating";
+import { warmTabArt } from "./empty-art";
 import { warmPicture } from "./wallpaper-ready";
 import { CallMini, GroupCallMini } from "./call-gates";
 import dynamic from "next/dynamic";
@@ -137,14 +138,31 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     // Once the lookups as Parley opens are over (lib/sw-client.ts, checkWaitingNow), and a beat for the update to start.
+    // When the server said, as Parley opened, that it is on a newer build (updating-cover.tsx), the new build is still being
+    // fetched and kept (public/sw-core.js, install): the screen stays for that, up to half a minute, then lets the app be used.
     void checkWaitingNow().then(() =>
-      window.setTimeout(() => {
-        if (alive) dropEarlyUpdate();
-      }, 2600),
+      window.setTimeout(
+        () => {
+          if (!alive) return;
+          if (serverAheadAtOpen()) window.setTimeout(() => alive && dropEarlyUpdate(), 28_000);
+          else dropEarlyUpdate();
+        },
+        2600,
+      ),
     );
     return () => {
       alive = false;
     };
+  }, []);
+  // The tabs' empty-screen pictures, ready before they're needed (empty-art.tsx).
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => warmTabArt(), { timeout: 5000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(warmTabArt, 2500);
+    return () => window.clearTimeout(id);
   }, []);
   // Your own banner and photo are fetched and made ready once the app has settled, so your profile opens whole, the banner
   // with the rest rather than a moment after.
@@ -1305,6 +1323,12 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     // tab bar does: lifting a moment at least (a quick tap's lift barely shows otherwise), then sinking from the last third of
     // its glide, so the sinking and the landing are one movement. A drag's lens sinks as the finger lets go.
     const tap = !g.on && !cancelled;
+    // A tap on another tab: the lens sets off for it now, in this frame, before anything of the screen it opens is touched
+    // (below, a frame later). Its glide and sink are then the phone's own drawing to run, already going when the screen's
+    // work starts, rather than set off in the same frame as that work and held up by it.
+    const tapTo = tap && g.touch ? tabs[g.tab] : undefined;
+    const goesSomewhere = !!tapTo && hereRef.current !== tapTo.href && !(tapTo.href === "/settings" && performance.now() - g.t >= 400);
+    if (goesSomewhere && !still) glideLens(sign.current * g.tab * cell);
     if (tap && !still) {
       const lifted = performance.now() - g.t;
       const arriving = lensRun.current?.some((a) => a.playState === "running") ? glideAt.current + TAP_SINK_AFTER - performance.now() : 0;
@@ -1326,7 +1350,9 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
         else {
           setTapped(tab.href);
           noteBarMove(tab.href);
-          openTab(tab.href);
+          // The screen a frame after the lens set off (above): its first frame is the lens's alone.
+          if (still) openTab(tab.href);
+          else requestAnimationFrame(() => openTab(tab.href));
         }
         return;
       }

@@ -78,3 +78,11 @@ document.addEventListener("focusin",function(){ty();guess();s()});
 document.addEventListener("click",function(e){var f=document.activeElement,n=e.target,l=f&&f.closest&&f.closest("label");if(f&&n&&typing()&&(n===f||(f.contains&&f.contains(n))||(l&&l.contains(n))))guess()},true);
 document.addEventListener("focusout",function(){requestAnimationFrame(function(){if(!typing()&&d.hasAttribute("data-keyboard"))off()});setTimeout(function(){ty();s()},60)});
 a()})();`;
+
+// Puts the keys away: the field that has them lets go. For a recording (a voice or video message): the keys would sit over
+// the bar that shows it, and there is nothing to type while it runs.
+export function putKeysAway(): void {
+  if (typeof document === "undefined") return;
+  const el = document.activeElement as HTMLElement | null;
+  if (el && (el.tagName === "TEXTAREA" || el.tagName === "INPUT" || el.isContentEditable)) el.blur();
+}

@@ -4274,9 +4274,11 @@ export function Empty({
   const [whole, setWhole] = useState(() => !art || artSeen(art));
   const [waited] = useState(() => !whole);
   const ready = useCallback(() => setWhole(true), []);
+  // Not for long: on a slow network an empty frame reads as something gone wrong, so after a beat the words come and the
+  // picture follows them in when it arrives.
   useEffect(() => {
     if (whole) return;
-    const id = window.setTimeout(() => setWhole(true), 1500);
+    const id = window.setTimeout(() => setWhole(true), 420);
     return () => clearTimeout(id);
   }, [whole]);
   return (

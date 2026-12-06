@@ -1,4 +1,5 @@
 "use client";
+import { putKeysAway } from "@/lib/keyboard-viewport";
 
 import { blockedBy, ensureDevice } from "./permission-store";
 import { AnimatePresence, type MotionValue, useIsPresent, useTransform } from "motion/react";
@@ -148,6 +149,8 @@ export function useVoiceRecorder({
   const start = useCallback(
     async (mode: "hold" | "locked") => {
       if (live.current.phase !== "idle") return;
+      // The keys go as the recording starts (WhatsApp's way): nothing is typed while it runs, and they'd cover its bar.
+      putKeysAway();
       if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
         callbacks.current.onProblem(micProblem({ name: "Unsupported" }));
         return;

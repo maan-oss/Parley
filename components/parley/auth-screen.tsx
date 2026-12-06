@@ -4,7 +4,7 @@ import { noteSignedIn } from "@/lib/app-lock";
 import { AnimatePresence, MotionConfig } from "motion/react";
 import * as motion from "motion/react-m";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type InputHTMLAttributes, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
-import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound } from "lucide-react";
+import { CalendarDays, ChevronLeft, CircleAlert, Download, KeyRound, MailOpen } from "lucide-react";
 import { recoverAccount, signIn, signUp, handleTaken, accountStatus, accountsHere, passkeySignIn, passkeySignInOptions } from "@/app/actions";
 import { announceSpace, forgetAllCopies, forgetOtherSpaces, holdForAdding } from "@/lib/account-space";
 import { cn } from "@/lib/cn";
@@ -711,8 +711,12 @@ export function AuthScreen({ linkToken = null, create = false, adding, endedNote
       )}
 
       {invited && !endedNote && mode === "in" && (
-        <p role="status" data-invited-note className="mt-4 rounded-2xl border border-border px-4 py-3 text-[14px] leading-relaxed text-muted-foreground">
-          {t("auth.invited")}
+        // An envelope, opened: someone's link brought them here.
+        <p role="status" data-invited-note className="mt-4 flex items-start gap-3 rounded-[20px] bg-foreground/[0.045] py-3 ps-3 pe-4 text-start text-[14px] leading-relaxed text-foreground/80">
+          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.08)]">
+            <MailOpen size={16} strokeWidth={1.9} aria-hidden />
+          </span>
+          <span className="pt-1">{t("auth.invited")}</span>
         </p>
       )}
 
