@@ -1,6 +1,7 @@
-// The session lengths of India's rule (lib/session-policy.ts), on the test server. A browser's session lasts six hours, and
-// the Parley app's keeps its 90 days. Each account's session is aged in the database (DATABASE_URL), then: a browser that has
-// run seven hours is signed out and told why, a browser at five hours is still in, and the app at seven hours is still in.
+// The session lengths of India's rule (lib/session-policy.ts), on the test server. A browser's session of an account tied to an
+// Indian number lasts six hours; any other browser's, and the Parley app's, keep their 90 days. Each account's session is aged
+// in the database (DATABASE_URL), then: a browser of an Indian-number account that has run seven hours is signed out and told
+// why, one at five hours is still in, another account's browser at seven hours is still in, and the app at seven hours is still in.
 // Screenshots go to OUT.
 import { chromium } from "playwright-core";
 import fs from "node:fs";
@@ -28,6 +29,12 @@ async function age(handle, hours) {
   await withDb((db) =>
     db.run("UPDATE sessions SET created_at = created_at - ? WHERE user_id = (SELECT id FROM users WHERE handle = ?)", hours * HOUR, handle),
   );
+}
+
+// Marks the account's browser sessions as those of an account tied to an Indian number (the kind createSession gives them when
+// the account's number is Indian; signing up here takes no number).
+async function indianNumber(handle) {
+  await withDb((db) => db.run("UPDATE sessions SET kind = 'web' WHERE kind = 'browser' AND user_id = (SELECT id FROM users WHERE handle = ?)", handle));
 }
 
 // The account's session rows in the database.
@@ -61,6 +68,7 @@ try {
   const WEB7 = { name: "Browser Seven", handle: `bs${R}`, pw: "session-pass-1" };
   const p7 = await web.newPage();
   await createAccount(p7, WEB7);
+  await indianNumber(WEB7.handle);
   // The signing-up tab stays open, as a person's tab does. Once the six hours run out, a request from that tab (not a page
   // visit) must leave the session in place, or the sign-in screen loses the reason (HANDOFF section 2.8).
   await age(WEB7.handle, 7);
@@ -81,11 +89,24 @@ try {
   const WEB5 = { name: "Browser Five", handle: `bf${R}`, pw: "session-pass-2" };
   const p5 = await web.newPage();
   await createAccount(p5, WEB5);
+  await indianNumber(WEB5.handle);
   await age(WEB5.handle, 5);
   await p5.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
   const u5 = new URL(p5.url());
   log(!u5.pathname.startsWith("/welcome"), "a browser's session at five hours is still signed in", u5.pathname);
   await p5.close();
+
+  // ----- A browser of an account with no Indian number: seven hours is inside its 90 days -----
+  const ANY7 = { name: "Browser Any", handle: `ba${R}`, pw: "session-pass-4" };
+  // A browser of its own (the one above is still signed in as Browser Five).
+  const other = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const pb = await other.newPage();
+  await createAccount(pb, ANY7);
+  await age(ANY7.handle, 7);
+  await pb.goto(`${BASE}/chats`, { waitUntil: "domcontentloaded" });
+  const ub = new URL(pb.url());
+  log(!ub.pathname.startsWith("/welcome"), "another account's browser at seven hours is still signed in", ub.pathname);
+  await other.close();
 
   // ----- The Parley app: seven hours is inside its 90 days -----
   const APP7 = { name: "App Seven", handle: `as${R}`, pw: "session-pass-3" };
