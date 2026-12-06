@@ -96,6 +96,9 @@ async function longPress(page, locator, ms = 700) {
   await locator.dispatchEvent("pointerdown", { pointerType: "touch", isPrimary: true, ...at });
   await page.waitForTimeout(ms);
   await locator.dispatchEvent("pointerup", { pointerType: "touch", isPrimary: true, ...at });
+  // A real finger's lift is followed by a click, which the menu swallows (lib/swallow-click.ts) so it can't pick a row; this
+  // lift has none, so the swallow waits 350 ms for one and would eat a tap made sooner.
+  await page.waitForTimeout(400);
 }
 
 // Opens the menu on the newest bubble holding `text` and picks Forward.
