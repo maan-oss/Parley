@@ -34,7 +34,7 @@ import { sendFeedback, sendReportReason, type ReportReason } from "./feedback";
 import { clearChatWithDissolve } from "./clear-chat";
 import { useApp } from "./provider";
 import { partnerIn, type Choice, type ReportThen } from "./chat-controls";
-import { Avatar, Button, CharCount, Kbd, RadioMark, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, Tick } from "./ui";
+import { Avatar, Button, CharCount, Kbd, RadioMark, SectionLabel, Sheet, Spinner, Switch, fadeFast, popSpring, spring, useNow, useShake, PickMark } from "./ui";
 import { useI18n } from "./i18n";
 import type { Key, Lang, Translate, Vars } from "@/lib/i18n";
 import { answered, type Failure } from "@/lib/i18n/errors";
@@ -92,7 +92,7 @@ export function MuteSheet({ chat, onClose }: { chat: Chat | null; onClose: () =>
                   aria-checked={on}
                   data-mute-choice={o.key}
                   onClick={() => pick(o.key)}
-                  className="focus-inset flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]"
+                  className="focus-inset flex min-h-[60px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05]"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15.5px] font-medium">{o.label}</span>
@@ -739,7 +739,7 @@ function ReportFlow({ chat, then, onClose, onSent, onGone }: { chat: Chat; then:
                     setReason(r.value);
                     setStep("details");
                   }}
-                  className={cn("focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]", reason === r.value && "bg-foreground/[0.05]")}
+                  className={cn("focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1]", reason === r.value && "bg-foreground/[0.05]")}
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07]">
                     <r.icon size={18} strokeWidth={1.8} />
@@ -864,7 +864,7 @@ function ChoiceForm({ title, intro, choices, onClose }: { title: string; intro?:
               tabIndex={on ? 0 : -1}
               data-choice={c.key}
               onClick={() => setPicked(c.key)}
-              className={cn("focus-inset flex w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04]", on && "bg-foreground/[0.05]")}
+              className={cn("focus-inset flex w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors duration-fast hover:bg-foreground/[0.065]", on && "bg-foreground/[0.05]")}
             >
               <span className={cn("grid size-9 shrink-0 place-items-center rounded-[11px]", c.danger ? "danger-tile" : "bg-foreground/[0.07]")}>
                 <c.icon size={18} strokeWidth={1.8} />
@@ -873,9 +873,7 @@ function ChoiceForm({ title, intro, choices, onClose }: { title: string; intro?:
                 <span className={cn("block text-[15px] leading-snug font-medium", c.danger && "text-(--danger)")}>{c.title}</span>
                 <span className="mt-0.5 block text-[13px] leading-snug text-muted-foreground">{c.text}</span>
               </span>
-              <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-fast", on ? "metal border-transparent" : "border-foreground/25")}>
-                <Tick on={on} size={12} strokeWidth={3} />
-              </span>
+              <PickMark on={on} />
             </button>
           );
         })}
@@ -1028,9 +1026,7 @@ function ExportBody({ chat, thenClear, onClose }: { chat: Chat; thenClear: boole
             onClick={() => toggle(o.k)}
             className="glass focus-inset flex min-h-[48px] w-full items-center gap-3 rounded-[16px] px-4 text-start text-[14.5px] font-medium transition-transform duration-base active:scale-[0.98]"
           >
-            <span className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border transition-[background-color] duration-200", parts[o.k] ? "metal border-transparent" : "border-foreground/25")}>
-              <Tick on={parts[o.k]} size={14} strokeWidth={2.4} />
-            </span>
+            <PickMark on={parts[o.k]} size={24} />
             <span className="min-w-0 flex-1">{o.label}</span>
           </button>
         ))}

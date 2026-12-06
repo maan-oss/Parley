@@ -27,7 +27,7 @@ import { openDirect } from "@/app/actions";
 import { useAppRouter } from "./app-nav";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Group, IconButton, Row, Sheet, Spinner, Reveal, spring, useNow, useReduceMotion } from "./ui";
+import { Avatar, Button, Group, IconButton, Row, Sheet, Reveal, spring, useNow, useReduceMotion, Skeleton } from "./ui";
 
 // What a customer sees of a business (lib/business.ts): its mark and category, its profile on the contact info screen with
 // the catalogue, the greeting at the top of a new chat, the away note above the box, and the item cards in a chat. All of it
@@ -281,7 +281,7 @@ function ItemBody({ item, onAsk }: { item: ShownItem; onAsk?: () => void }) {
       {(item.link || onAsk) && (
         <div className={cn("grid gap-2.5", item.link && onAsk ? "grid-cols-2" : "grid-cols-1")}>
           {item.link && (
-            <a href={item.link} target="_blank" rel="noopener noreferrer" className="glass hit-area relative inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-[transform,background-color] duration-base hover:bg-foreground/[0.05] active:scale-[0.96]">
+            <a href={item.link} target="_blank" rel="noopener noreferrer" className="glass hit-area relative inline-flex h-11 items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-[transform,background-color] duration-base hover:bg-foreground/[0.065] active:scale-[0.96]">
               <ExternalLink size={16} aria-hidden className="shrink-0" /> <span className="truncate">{t("info.business.item.openLink")}</span>
             </a>
           )}
@@ -424,7 +424,7 @@ export function BusinessDetails({ user, preview = false }: { user: User; preview
                   <Button variant="glass" size="sm" onClick={retry}>{t("common.tryAgain")}</Button>
                 </div>
               ) : (
-                <div className="flex justify-center py-8"><Spinner /></div>
+                <Skeleton kind="rows" count={3} className="py-2" />
               )
             ) : items.length === 0 ? (
               <p className="py-6 text-center text-[14px] text-muted-foreground">{t("info.business.catalogueEmpty")}</p>
@@ -591,7 +591,7 @@ function SendItemBody({ onClose, onSend }: { onClose: () => void; onSend: (card:
   }, []);
   let body: ReactNode;
   if (failed) body = <p className="py-8 text-center text-[14px] text-muted-foreground">{t("thread.business.sendFailed")}</p>;
-  else if (!items) body = <div className="flex justify-center py-10"><Spinner /></div>;
+  else if (!items) body = <Skeleton kind="rows" count={4} className="py-2" />;
   else if (items.length === 0)
     body = (
       <div className="flex flex-col items-center gap-3 py-6 text-center">

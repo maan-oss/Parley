@@ -66,7 +66,7 @@ export function CreateChannel({ open, onClose }: { open: boolean; onClose: () =>
                 role="radio"
                 aria-checked={on}
                 onClick={() => setVisibility(c.value)}
-                className={cn("flex items-start gap-3 rounded-[18px] p-3.5 text-start transition-[background-color,box-shadow] duration-base", on ? "glass-strong ring-1 ring-foreground/20" : "glass hover:bg-foreground/[0.03]")}
+                className={cn("flex items-start gap-3 rounded-[18px] p-3.5 text-start transition-[background-color,box-shadow] duration-base", on ? "glass-strong ring-1 ring-foreground/20" : "glass hover:bg-foreground/[0.065]")}
               >
                 <span aria-hidden className={cn("mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-full ring-1", on ? "bg-foreground ring-foreground" : "ring-foreground/30")}>
                   {on && <span className="size-[7px] rounded-full bg-background" />}

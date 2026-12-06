@@ -51,7 +51,7 @@ export function Chip({ selected = false, slid = false, className, children, ...r
       type="button"
       aria-pressed={selected}
       data-pill-on={slid && selected ? "" : undefined}
-      className={cn(CHIP, selected ? (slid ? "relative text-(--metal-text)" : "metal text-(--metal-text) metal-hover") : "glass text-foreground hover:bg-foreground/[0.05]", className)}
+      className={cn(CHIP, selected ? (slid ? "relative text-(--metal-text)" : "metal text-(--metal-text) metal-hover") : "glass text-foreground hover:bg-foreground/[0.065]", className)}
       {...rest}
     >
       {children}
@@ -244,7 +244,7 @@ export function LanguagesEditor({ value, onChange }: { value: string[]; onChange
                 <AnimatePresence initial={false}>
                 {rows.map((code) => (
                   <Unfold as="li" key={code} className="border-t border-foreground/[0.07] first:border-t-0">
-                    <button type="button" onClick={() => add(code)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                    <button type="button" onClick={() => add(code)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
                       <span className="min-w-0 flex-1">
                         <span dir="auto" className="block truncate text-[15px] font-medium">{nativeName(code)}</span>
                         {englishName(code) !== nativeName(code) && <span className="block truncate text-[13px] text-muted-foreground">{englishName(code)}</span>}
@@ -607,7 +607,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
               onClick={() => pickReach(r.value)}
               className={cn(
                 "flex min-h-[78px] flex-col items-start justify-start rounded-[20px] ps-4 pe-3 py-3 text-start transition-[transform,background-color,filter] duration-base active:scale-[0.98] [&:last-child:nth-child(odd)]:col-span-2",
-                on ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]",
+                on ? "metal metal-hover" : "glass hover:bg-foreground/[0.065]",
               )}
             >
               <span className="flex w-full items-start gap-2">
@@ -673,7 +673,7 @@ export function AreaEditor({ value, onChange }: { value: Area | null; onChange: 
                   <AnimatePresence mode="popLayout">
                     {places.map((p, i) => (
                       <motion.li key={`${p.label}-${p.lat}-${p.lng}`} layout="position" {...rise(i, sign)} className="border-t border-foreground/[0.07] first:border-t-0">
-                        <button type="button" onClick={() => choose(p)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                        <button type="button" onClick={() => choose(p)} className="focus-inset flex w-full items-center gap-3 px-4 py-3 text-start transition-colors duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
                           <MapPin size={16} strokeWidth={1.9} className="shrink-0 text-muted-foreground" aria-hidden />
                           <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">
                             {p.label}
@@ -732,7 +732,7 @@ export function VisibilityChoice({ id, value, onChange }: { id: string; value: V
             tabIndex={on ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
-              "focus-inset flex w-full items-start gap-3.5 px-4 py-3.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+              "focus-inset flex w-full items-start gap-3.5 px-4 py-3.5 text-start transition-colors duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1]",
               i > 0 && "border-t border-foreground/[0.07]",
             )}
           >

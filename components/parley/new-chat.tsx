@@ -16,7 +16,7 @@ import { isNativeShell } from "@/lib/native/files";
 import { phoneContacts, type PhoneContact } from "@/lib/native/contacts";
 import { rememberGroupKey, sealNewGroup } from "@/lib/e2e/group";
 import { useApp } from "./provider";
-import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, morphTitle, Tick, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE } from "./ui";
+import { BackChevron, Avatar, Button, CloseX, Empty, FlipList, FOLD, Folding, IconButton, SHEET_TITLE_PILL, morphTitle, useIsSplit, useMounted, useReduceMotion, SUB_HEADER, SUB_TITLE, PickMark } from "./ui";
 import { FoldTitle, SearchBar, useSearchFold } from "./search-fold";
 import { haptic } from "@/lib/haptics";
 import { motionReduced } from "./spring-css";
@@ -48,7 +48,7 @@ export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }
 // The ways to start something, together in one card at the top, as WhatsApp groups New group, New contact and New community:
 // each icon in a round mark the size of the people's pictures below, so icons, names and words line up down the sheet.
 const CARD = "inset-rows relative mx-4 overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] md:mx-6";
-const ROW = "group flex min-h-[58px] w-full items-center gap-3.5 px-4 py-2 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0";
+const ROW = "group flex min-h-[58px] w-full items-center gap-3.5 px-4 py-2 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0";
 const HEADING = "px-8 pt-6 pb-2 text-[13px] font-semibold text-muted-foreground md:px-10";
 function Action({ icon: Icon, title, subtitle, href, onClick }: { icon: LucideIcon; title: string; subtitle?: string; href?: string; onClick?: () => void }) {
   const body = (
@@ -910,15 +910,13 @@ function NewGroup() {
 function Pick({ u, on, onToggle }: { u: User; on: boolean; onToggle: () => void }) {
   return (
     <li>
-      <button onClick={onToggle} className="flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] md:px-6" aria-pressed={on}>
+      <button onClick={onToggle} className="flex w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] md:px-6" aria-pressed={on}>
         <Avatar name={u.name} hue={u.hue} photo={u.photo} size={46} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
           <span className="block truncate text-[13px] text-muted-foreground">{u.about || `@${u.handle}`}</span>
         </span>
-        <span className={cn("grid size-6 place-items-center rounded-full border-2 transition-[background-color] duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
-          <Tick on={on} size={13} strokeWidth={3} />
-        </span>
+        <PickMark on={on} size={24} />
       </button>
     </li>
   );

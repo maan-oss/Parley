@@ -12,7 +12,7 @@ import type { Lang, Translate } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { ScrollPage } from "./shell";
 import { CONNECTIONS_EVENT, useApp, useRequests } from "./provider";
-import { ActionMenu, Avatar, Button, EASE, Empty, IconButton, Loading, PageTitle, Segmented, Sheet, SheetActions, spring, useIsSplit, useNow, useReduceMotion } from "./ui";
+import { ActionMenu, Avatar, Button, EASE, Empty, IconButton, PageTitle, Segmented, Sheet, SheetActions, spring, useIsSplit, useNow, useReduceMotion, Skeleton } from "./ui";
 import { SWAP_FADE_MS, swapIn, swapShift } from "./sliding-pill";
 import { PaneRest } from "./pane-rest";
 import { Chip, ChipRow, INTEREST_GROUPS, INTEREST_ORDER, SideScroll, interestEmoji, interestLabel, joinNames } from "./meet-editors";
@@ -244,7 +244,7 @@ function PeopleView() {
   ) : suggestFailed ? (
     <Empty tight icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
   ) : cards === null ? (
-    <Loading label={t("meet.people.loading")} className="py-16" />
+    <Skeleton kind="cards" label={t("meet.people.loading")} className="py-2" />
   ) : cards.length === 0 ? (
     <Empty tight icon={UserRoundPlus} art="people" title={t("meet.people.emptyTitle")} action={<Button variant="glass" onClick={() => setSetupOpen(true)}>{t("meet.people.emptyButton")}</Button>} />
   ) : null;
@@ -275,7 +275,7 @@ function PeopleView() {
   const requestsStatus: ReactNode = listFailed ? (
     <Empty tight icon={Users} art="offline" title={t("meet.people.loadFailed")} action={<Button variant="glass" onClick={bump}>{t("meet.people.retry")}</Button>} />
   ) : !listed ? (
-    <Loading label={t("meet.people.loading")} className="py-16" />
+    <Skeleton kind="rows" count={4} label={t("meet.people.loading")} className="py-2" />
   ) : listed.incoming.length === 0 && listed.outgoing.length === 0 ? (
     <Empty tight icon={Clock} art="requests" title={t("meet.requests.emptyTitle")} text={t("meet.requests.emptyText")} />
   ) : null;

@@ -9,7 +9,7 @@ import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
 import { archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
 import { useApp } from "./provider";
-import { Unfold, Avatar, Button, RadioMark, Row, SectionLabel, spring, Loading, Switch } from "./ui";
+import { Unfold, Avatar, Button, RadioMark, Row, SectionLabel, spring, Switch, Skeleton } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { CloseMark } from "./status-bits";
 import { useI18n } from "./i18n";
@@ -115,7 +115,7 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
               aria-label={o.label}
               aria-describedby={o.sub ? `${idBase}-${o.value}` : undefined}
               onClick={() => choose(o.value)}
-              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] md:min-h-[56px] md:py-2.5"
             >
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{o.label}</span>
@@ -138,7 +138,7 @@ export function StatusPrivacy({ inSheet = false, layer, archive = false }: { inS
           aria-label={t("status.close.edit")}
           aria-describedby={`${idBase}-close`}
           data-close-friends-row
-          className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+          className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] md:min-h-[56px] md:py-2.5"
         >
           <CloseMark size={22} />
           <span className="min-w-0 flex-1">
@@ -354,7 +354,7 @@ function StatusPeopleSheet({
           the people picked used to open above the field at the first pick: the drawer grew and everything in it moved
           under the finger.) */}
       <SearchField value={q} onChange={setQ} placeholder={t("status.privacy.search")} />
-      {people === null && <Loading label={t("status.privacy.loading")} className="pt-6 pb-2" />}
+      {people === null && <Skeleton kind="rows" count={5} label={t("status.privacy.loading")} className="pt-2" />}
       {people && people.length === 0 && (
         <p className="px-2 pt-8 text-center text-[14px] leading-relaxed text-muted-foreground">{t("status.privacy.noContacts")}</p>
       )}
@@ -368,7 +368,7 @@ function StatusPeopleSheet({
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(u.id)}
-                className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]"
+                className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
               >
                 <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} />
                 <span className="min-w-0 flex-1">

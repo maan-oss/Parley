@@ -701,7 +701,7 @@ function AlertToggle({ icon: Icon, text, on, onChange }: { icon: LucideIcon; tex
         role="switch"
         aria-checked={on}
         onClick={() => onChange(!on)}
-        className="focus-inset flex w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors hover:bg-foreground/[0.03] active:bg-foreground/[0.05]"
+        className="focus-inset flex w-full items-center gap-3.5 px-4 py-3.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
       >
         <Icon size={22} strokeWidth={1.8} aria-hidden className={cn("shrink-0 transition-colors duration-base", on ? "text-(--metal-mid)" : "text-muted-foreground/60")} />
         <span className={cn("min-w-0 flex-1 text-[14.5px] leading-snug transition-colors duration-base", !on && "text-muted-foreground")}>{text}</span>

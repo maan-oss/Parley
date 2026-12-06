@@ -472,6 +472,106 @@ export function Loading({ label, className, size = 22 }: { label?: string; class
   );
 }
 
+// What is still loading, drawn as the shape it will take (Parley's one loading look: no spinners for content). Rows of a
+// list, people's cards, a chat's bubbles, a page of words, a picture or code, figures, or a whole screen. It shows after a
+// beat (a quick load shows nothing), breathes gently as one (a single layer's opacity, so it costs the page nothing), and
+// what loads takes its place in one go. `label`: said to screen readers, and shown under a code or picture being made.
+type SkeletonKind = "rows" | "cards" | "bubbles" | "lines" | "block" | "qr" | "stats" | "page";
+const SK = "skeleton-bar rounded-full bg-foreground/[0.075]";
+// Widths that read as real words, not a ruler: each row a little different.
+const SK_W = [62, 44, 71, 53, 66, 38, 58, 47];
+export function Skeleton({ kind = "rows", count, label, className }: { kind?: SkeletonKind; count?: number; label?: string; className?: string }) {
+  const { t } = useI18n();
+  const n = count ?? { rows: 6, cards: 3, bubbles: 7, lines: 9, block: 1, qr: 1, stats: 4, page: 5 }[kind];
+  const list = Array.from({ length: n }, (_, i) => i);
+  let body: ReactNode;
+  if (kind === "rows")
+    body = (
+      <div className="flex flex-col">
+        {list.map((i) => (
+          <div key={i} className="flex items-center gap-3.5 px-4 py-2.5">
+            <span className="skeleton-bar size-11 shrink-0 rounded-full bg-foreground/[0.075]" />
+            <span className="flex min-w-0 flex-1 flex-col gap-2">
+              <span className={cn(SK, "h-3")} style={{ width: `${SK_W[i % 8]}%` }} />
+              <span className={cn(SK, "h-2.5 opacity-70")} style={{ width: `${SK_W[(i + 3) % 8] + 14}%` }} />
+            </span>
+          </div>
+        ))}
+      </div>
+    );
+  else if (kind === "cards")
+    body = (
+      <div className="flex flex-col gap-3 px-4">
+        {list.map((i) => (
+          <div key={i} className="rounded-[24px] bg-foreground/[0.035] p-4">
+            <div className="flex items-center gap-3">
+              <span className="skeleton-bar size-12 shrink-0 rounded-full bg-foreground/[0.075]" />
+              <span className="flex min-w-0 flex-1 flex-col gap-2">
+                <span className={cn(SK, "h-3")} style={{ width: `${SK_W[i % 8]}%` }} />
+                <span className={cn(SK, "h-2.5 opacity-70")} style={{ width: `${SK_W[(i + 2) % 8]}%` }} />
+              </span>
+            </div>
+            <span className="mt-4 block h-24 rounded-[16px] bg-foreground/[0.06]" />
+          </div>
+        ))}
+      </div>
+    );
+  else if (kind === "bubbles")
+    body = (
+      <div className="flex flex-col gap-2.5 px-3 py-4">
+        {list.map((i) => (
+          <span key={i} className={cn("block h-9 rounded-[18px] bg-foreground/[0.07]", i % 3 === 1 ? "self-end" : "self-start")} style={{ width: `${SK_W[(i * 3) % 8] + 6}%` }} />
+        ))}
+      </div>
+    );
+  else if (kind === "lines")
+    body = (
+      <div className="flex flex-col gap-3 px-5 py-6">
+        {list.map((i) => (
+          <span key={i} className={cn(SK, "h-3")} style={{ width: i % 4 === 3 ? `${SK_W[i % 8]}%` : `${92 - (i % 3) * 4}%` }} />
+        ))}
+      </div>
+    );
+  else if (kind === "stats")
+    body = (
+      <div className="grid grid-cols-2 gap-3 px-4">
+        {list.map((i) => (
+          <div key={i} className="flex flex-col gap-3 rounded-[20px] bg-foreground/[0.035] p-4">
+            <span className={cn(SK, "h-2.5")} style={{ width: `${SK_W[i % 8]}%` }} />
+            <span className={cn(SK, "h-6 w-1/2")} />
+          </div>
+        ))}
+      </div>
+    );
+  else if (kind === "page")
+    body = (
+      <div className="flex w-full max-w-[560px] flex-col gap-6 px-5 pt-6">
+        <span className={cn(SK, "h-7 w-2/5")} />
+        <div className="flex flex-col gap-1 rounded-[24px] bg-foreground/[0.035] py-2">
+          {list.map((i) => (
+            <div key={i} className="flex items-center gap-3.5 px-4 py-2.5">
+              <span className="skeleton-bar size-9 shrink-0 rounded-full bg-foreground/[0.075]" />
+              <span className={cn(SK, "h-3")} style={{ width: `${SK_W[i % 8]}%` }} />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  else
+    body = (
+      <div className="flex size-full flex-col items-center justify-center gap-4">
+        <span className={cn("block rounded-[24px] bg-foreground/[0.075]", kind === "qr" ? "aspect-square w-[min(240px,70%)]" : "size-full min-h-24")} />
+        {label && kind === "qr" && <span className="text-[13.5px] text-muted-foreground">{label}</span>}
+      </div>
+    );
+  return (
+    <div role="status" aria-live="polite" aria-busy="true" data-skeleton={kind} className={cn("skeleton w-full", kind === "page" && "grid h-full justify-items-center", className)}>
+      {body}
+      <span className="sr-only">{label ?? t("common.loading")}</span>
+    </div>
+  );
+}
+
 // The view once mark: a "1" in a circle. Once opened, an empty dashed circle.
 export function ViewOnceIcon({ size = 20, opened = false, className, strokeWidth = 1.8 }: { size?: number; opened?: boolean; className?: string; strokeWidth?: number }) {
   return (
@@ -864,7 +964,7 @@ export function Button({
         "hit-area relative inline-flex items-center justify-center gap-2 rounded-full font-medium select-none transition-[transform,filter,background-color,opacity] duration-base active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40",
         size === "md" ? "h-11 px-5 text-[15px]" : "h-9 px-4 text-sm",
         variant === "metal" && "metal-sheen metal-hover",
-        variant === "glass" && "glass hover:bg-foreground/[0.05]",
+        variant === "glass" && "glass hover:bg-foreground/[0.065]",
         variant === "ghost" && "text-foreground hover:bg-foreground/[0.06]",
         variant === "danger" && "text-(--danger) hover:bg-(--danger)/10",
         variant === "destructive" && "danger-metal",
@@ -1053,28 +1153,18 @@ export function Switch({ checked, onChange, label, disabled = false }: { checked
 // The check on a picked choice. It pops in as the choice is picked and shrinks away when it is dropped, so the
 // change is seen rather than snapping. Rendered inside the choice's own marker, so the marker keeps its size.
 export function Tick({ on, size = 13, strokeWidth = 2.6, className }: { on: boolean; size?: number; strokeWidth?: number; className?: string }) {
+  // Drawn in stroke by stroke and taken back the same way (globals.css `pick-tick`), as the tick in a round mark is.
   return (
-    <AnimatePresence initial={false}>
-      {on && (
-        <motion.span
-          key="tick"
-          aria-hidden
-          className={cn("grid place-items-center", className)}
-          initial={{ transform: "scale(0.6)", opacity: 0 }}
-          animate={{ transform: "scale(1)", opacity: 1 }}
-          exit={{ transform: "scale(0.8)", opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
-          transition={MARK_IN}
-        >
-          <CheckGlyph size={size} strokeWidth={strokeWidth} />
-        </motion.span>
-      )}
-    </AnimatePresence>
+    <span aria-hidden data-pick={on ? "on" : "off"} className={cn("pick-tick-only grid shrink-0 place-items-center", className)}>
+      <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" className="pick-tick block">
+        <path d="M5.5 12.6l4.3 4.2L18.5 7.6" pathLength={1} />
+      </svg>
+    </span>
   );
 }
 
 // The tick in every round mark: drawn for the circle, so it sits in its true middle (lucide's check rides a little high and
 // to one side of its box) at a size that reads in a 22px ring.
-const MARK_IN = { type: "spring", visualDuration: 0.24, bounce: 0 } as const;
 export function CheckGlyph({ size = 13, strokeWidth = 2.6 }: { size?: number; strokeWidth?: number }) {
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden className="block">
@@ -1083,29 +1173,38 @@ export function CheckGlyph({ size = 13, strokeWidth = 2.6 }: { size?: number; st
   );
 }
 
+// The round mark of every pick in Parley (a choice, a chat or person picked from a list, a photo picked): an empty ring;
+// picked, a disc fills it from its middle and the tick is drawn into it, stroke by stroke, a beat behind; dropped, the tick
+// goes back the way it came and the disc shrinks away. All of it eases (CSS, globals.css `pick-mark`), so it never snaps
+// on and off as a switch does. The disc is plain metal without the metal's edge lines, which at this size read as a stray
+// line under the circle. `fill`: "metal", "ink" (the text's colour), "green" (a right answer), "close" (close friends), or
+// any classes. `photo`: over a picture (a white ring on a little shade).
+const PICK_FILLS: Record<string, string> = {
+  metal: "pick-metal",
+  ink: "bg-foreground text-background",
+  green: "bg-[#22A06B] text-white",
+  close: "bg-(--close) text-(--close-ink)",
+};
+export function PickMark({ on, size = 22, fill = "metal", photo = false, className }: { on: boolean; size?: number; fill?: string; photo?: boolean; className?: string }) {
+  const tick = Math.round(size * 0.66);
+  return (
+    <span aria-hidden data-pick={on ? "on" : "off"} className={cn("pick-mark relative grid shrink-0 place-items-center rounded-full", photo && "pick-photo", className)} style={{ width: size, height: size }}>
+      <span className="pick-ring absolute inset-0 rounded-full" />
+      <span className={cn("pick-disc absolute inset-0 grid place-items-center rounded-full", PICK_FILLS[fill] ?? fill)}>
+        <svg viewBox="0 0 24 24" width={tick} height={tick} fill="none" stroke="currentColor" strokeWidth={size >= 22 ? 2.7 : 2.9} strokeLinecap="round" strokeLinejoin="round" className="pick-tick block">
+          <path d="M5.5 12.6l4.3 4.2L18.5 7.6" pathLength={1} />
+        </svg>
+      </span>
+    </span>
+  );
+}
+
 // A radio's round mark: an empty ring, filled with a tick for the one picked. A new pick fills in where it is, the old one
 // clearing as it does, rather than the fill sliding across from one to the other. `fill` colours the disc (close friends has
 // its own green). `group` is kept for the callers.
 export function RadioMark({ on, group, fill = "metal", className }: { on: boolean; group: string; fill?: string; className?: string }) {
   void group;
-  return (
-    <span aria-hidden className={cn("relative grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] border-foreground/30", className)}>
-      <AnimatePresence initial={false}>
-        {on && (
-          <motion.span
-            key="on"
-            initial={{ transform: "scale(0.6)", opacity: 0 }}
-            animate={{ transform: "scale(1)", opacity: 1 }}
-            exit={{ transform: "scale(0.85)", opacity: 0, transition: { duration: 0.14, ease: "easeOut" } }}
-            transition={MARK_IN}
-            className={cn("absolute -inset-[1.5px] grid place-items-center rounded-full", fill)}
-          >
-            <CheckGlyph size={14} strokeWidth={2.8} />
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </span>
-  );
+  return <PickMark on={on} fill={fill} className={className} />;
 }
 
 // A list of choices inside a sheet: a flat card on the sheet's glass, so no shadow is cut by the sheet's edge.
@@ -1127,7 +1226,7 @@ export function Choices<T extends string>({ label, value, options, onChange }: {
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+            className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] md:min-h-[56px] md:py-2.5"
           >
             <span className="min-w-0 flex-1">
               <span className="block text-[15.5px] leading-snug font-medium">{o.label}</span>
@@ -1517,6 +1616,11 @@ function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[]
   const cards: HTMLElement[] = [];
   let node: HTMLElement = box;
   for (let depth = 0; depth < 12 && node.parentElement; depth++) {
+    // A box laid over the page (a chat's header with its search bar) grows without moving or growing anything round it, so
+    // nothing past it goes with the fold: cutting the chat it floats over took the foot of the chat, its message bar and
+    // all, away and brought it back up.
+    const pos = getComputedStyle(node).position;
+    if (pos === "absolute" || pos === "fixed") break;
     const parent: HTMLElement = node.parentElement;
     const edge = node.getBoundingClientRect().bottom;
     for (let s = node.nextElementSibling; s; s = s.nextElementSibling) {
@@ -1646,12 +1750,31 @@ function footCover(card: HTMLElement, hide: number): { cover: HTMLElement; foot:
     Object.assign(el.style, { position: "absolute", left: "0px", top: "0px", margin: "0", boxSizing: "border-box", pointerEvents: "none", willChange: "transform" }, style);
     return el;
   };
-  const cover = make({ width: `${w + 96}px`, height: `${hide + r + 64}px`, background: "var(--sheet-solid)" });
+  // The strip is the sheet's colour from the card's foot as it stood, down; in the band of its rounded corners above that,
+  // only what lies outside the corners' curves (and either side of the card) is the sheet's, so what is in the card
+  // there (its last row) still shows. (A strip and a copy of the card's ground laid over that band hid the bottom of the
+  // last row until the move was over: a switch's row in Schedule a call looked cut in half for a moment.)
+  const sheet = "var(--sheet-solid)";
+  const flat = `linear-gradient(${sheet}, ${sheet})`;
+  const cover = make({
+    width: `${w + 96}px`,
+    height: `${hide + r + 64}px`,
+    backgroundImage: [
+      flat,
+      flat,
+      flat,
+      `radial-gradient(circle at 100% 0, transparent ${Math.max(0, r - 0.5)}px, ${sheet} ${r + 0.5}px)`,
+      `radial-gradient(circle at 0 0, transparent ${Math.max(0, r - 0.5)}px, ${sheet} ${r + 0.5}px)`,
+    ].join(", "),
+    backgroundRepeat: "no-repeat",
+    backgroundPosition: `0 ${r}px, 0 0, 100% 0, 48px 0, ${48 + w - r}px 0`,
+    backgroundSize: `100% calc(100% - ${r}px), 48px ${r}px, 48px ${r}px, ${r}px ${r}px, ${r}px ${r}px`,
+  });
+  // The card's foot is only its edge and shadow (no ground of its own), so nothing in the card is covered by it.
   const foot = make({
     width: `${w}px`,
     height: `${h}px`,
-    backgroundColor: cs.backgroundColor,
-    backgroundImage: cs.backgroundImage,
+    background: "none",
     borderRadius: cs.borderRadius,
     border: edge > 0 ? `${cs.borderBottomWidth} ${cs.borderBottomStyle} ${cs.borderBottomColor}` : "none",
     boxShadow: shadow || "none",
@@ -2070,8 +2193,16 @@ export function useHoverGlide<T extends HTMLElement>(insetX = 0, insetY = 0): Re
       window.clearTimeout(leaving);
       leaving = window.setTimeout(hide, 90);
     };
+    // A click on the row under it: the row is about to be the open one, lit by its own card or the rail's halo, so the hover
+    // card goes at once rather than sitting under the halo as it arrives.
+    const press = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || !on) return;
+      const row = (e.target as Element | null)?.closest?.<HTMLElement>("[data-glide-row]") ?? null;
+      if (row === on) hide();
+    };
     el.addEventListener("pointerover", over);
     el.addEventListener("pointerleave", hide);
+    el.addEventListener("pointerdown", press);
     // The list changing under a pointer that isn't moving (a row arriving above it): the card goes with its row, or goes.
     const ro = new ResizeObserver(() => {
       if (!on) return;
@@ -2083,6 +2214,7 @@ export function useHoverGlide<T extends HTMLElement>(insetX = 0, insetY = 0): Re
       window.clearTimeout(leaving);
       el.removeEventListener("pointerover", over);
       el.removeEventListener("pointerleave", hide);
+      el.removeEventListener("pointerdown", press);
       ro.disconnect();
       el.removeAttribute("data-glide");
     };
@@ -3456,7 +3588,7 @@ function ActionMenuView({
                       item.onSelect();
                     }}
                     className={cn(
-                      "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-colors duration-fast hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.07]",
+                      "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-colors duration-fast hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.1]",
                       card ? "min-h-[62px] px-1 py-2 text-[12.5px] font-medium" : mode === "sheet" ? "rounded-2xl py-3 text-[13px] font-medium" : "rounded-xl py-2 text-[12px] font-medium",
                       card && i > 0 && "border-s border-foreground/[0.09]",
                       item.danger ? "text-(--danger)" : "text-foreground",
@@ -3472,9 +3604,9 @@ function ActionMenuView({
               const rowClass = cn(
                 "focus-inset flex w-full items-center text-start transition-colors duration-fast",
                 mode === "desktop" && "gap-3 rounded-xl px-3 py-2 text-[14px]",
-                mode === "sheet" && "gap-3 px-5 py-3.5 text-[15.5px] active:bg-foreground/[0.06]",
+                mode === "sheet" && "gap-3 px-5 py-3.5 text-[15.5px] active:bg-foreground/[0.1]",
                 // The label first and its symbol at the far end, as an iPhone's menus have them.
-                card && "min-h-[44px] gap-4 px-4 py-2 text-[16.5px] leading-[1.25] tracking-[-0.012em] active:bg-foreground/[0.07]",
+                card && "min-h-[44px] gap-4 px-4 py-2 text-[16.5px] leading-[1.25] tracking-[-0.012em] active:bg-foreground/[0.1]",
                 "focus-inset hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08]",
               );
               const first = i === 0 && !strip.length;
@@ -3862,7 +3994,7 @@ export function Row({
   const base = cn(
     // As a row of an iPhone's list: a press lights it at once (no shrinking inside its card), and letting go fades the light
     // out a little slower; a pointer over it lights it gently.
-    "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color] duration-[260ms] ease-out hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0 md:min-h-[56px] md:py-2.5",
+    "group focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-[background-color] duration-[260ms] ease-out hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0 md:min-h-[56px] md:py-2.5",
     active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]",
     className,
   );
@@ -3878,7 +4010,7 @@ export function Row({
   if (onClick && trailing) {
     // The row's action is a button of its own, beside its control, so the control is not nested inside a button.
     return (
-      <div className={cn("group flex w-full items-center pe-4 transition-colors duration-[260ms] ease-out hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0", active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]", className)}>
+      <div className={cn("group flex w-full items-center pe-4 transition-colors duration-[260ms] ease-out hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0", active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]", className)}>
         <button type="button" onClick={onClick} className="focus-inset flex min-h-[60px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start md:min-h-[56px] md:py-2.5">
           {main}
         </button>

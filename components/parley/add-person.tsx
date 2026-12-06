@@ -2,12 +2,12 @@
 
 import { useMemo, useState } from "react";
 import { History, UserPlus } from "lucide-react";
-import { cn } from "@/lib/cn";
+import {  } from "@/lib/cn";
 import { messagesInSpan, type ShareSpan } from "@/lib/e2e/member-share";
 import type { Chat, Id, User } from "@/lib/types";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Sheet } from "./ui";
+import { Avatar, Button, Sheet, PickMark } from "./ui";
 
 // Adding someone to a group from its info screen: who and where, and "Share recent messages" (as WhatsApp's recent history
 // sharing): nothing, the last day, the last seven days or the last 100 messages. What is shared goes from this device, sealed for
@@ -43,7 +43,7 @@ function AddForm({ chat, person, onClose, onAdd }: { chat: Chat; person: User; o
     await onAdd(person.id, span).finally(() => setBusy(false));
     onClose();
   };
-  const row = "focus-inset flex min-h-[54px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07] disabled:pointer-events-none disabled:opacity-45";
+  const row = "focus-inset flex min-h-[54px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] disabled:pointer-events-none disabled:opacity-45";
   return (
     <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
       <div className="flex items-center gap-3 px-1">
@@ -64,9 +64,7 @@ function AddForm({ chat, person, onClose, onAdd }: { chat: Chat; person: User; o
             return (
               <li key={s.span} role="none">
                 <button type="button" role="radio" aria-checked={on} disabled={empty} data-share-span={s.span} onClick={() => setSpan(s.span)} className={row}>
-                  <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150", on ? "border-foreground bg-foreground" : "border-foreground/30")}>
-                    {on && <span className="size-2 rounded-full bg-background" />}
-                  </span>
+                  <PickMark on={on} />
                   <span className="min-w-0 flex-1 text-[15.5px] font-medium">{t(s.label)}</span>
                   {s.span !== "none" && (
                     <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums">{empty ? t("groups.share.countNone") : t("groups.share.messages", { count: n })}</span>

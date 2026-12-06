@@ -191,7 +191,7 @@ function PollForm({ initial, onDone }: { initial: ChannelPollDraft | null; onDon
               setOptions((arr) => [...arr, { key: nextKey, text: "" }]);
               setNextKey((k) => k + 1);
             }}
-            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground"
           >
             <Plus size={16} aria-hidden /> {t("thread.poll.addOption")}
           </button>

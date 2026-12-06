@@ -396,7 +396,7 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
         light={light}
       />
       {reserve ? (
-        <div aria-hidden={!alpha || undefined} inert={!alpha || undefined} className={cn("-mx-1 px-1 pb-1 transition-opacity duration-200", !alpha && "invisible opacity-0")}>
+        <div aria-hidden={!alpha || undefined} inert={!alpha || undefined} className={cn("-mx-1 px-1 pb-1 transition-[opacity,visibility] duration-200", !alpha && "invisible opacity-0")}>
           <ColourSlider
             label={t("media.editor.transparency")}
             value={clamp01((1 - mix.a) / MOST_CLEAR)}

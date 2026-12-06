@@ -78,7 +78,7 @@ function DraftTranslateBody({ words, onClose, onUse }: { words: string; onClose:
           type="button"
           aria-pressed={yoursOn}
           onClick={() => void run(yours)}
-          className={cn("h-9 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color] duration-150", yoursOn ? "metal" : "glass hover:bg-foreground/[0.05]")}
+          className={cn("h-9 shrink-0 rounded-full px-4 text-[14px] font-medium transition-[background-color] duration-150", yoursOn ? "metal" : "glass hover:bg-foreground/[0.065]")}
         >
           {nativeName(yours)}
         </button>

@@ -35,11 +35,16 @@ let giveUp = 0;
 // Each screen's lists, scrolled where they were when it was covered, and the address it showed then. A screen hidden is
 // laid out no more, and the browser forgets how far its lists were scrolled; as on a phone's own tabs, coming back to one finds
 // them where they were left.
-const SCROLLERS = ".edge-top, [data-scroll-page]";
+// A chat left open on a computer (the rail goes back to it) comes back where it was read too, and one read to its newest
+// message comes back at its newest, with anything that came in meanwhile.
+const SCROLLERS = ".edge-top, [data-scroll-page], [data-thread-scroll]";
+const AT_END = -1;
 const scrolled = new WeakMap<HTMLElement, { path: string; tops: number[] }>();
 function keepScroll(screen: HTMLElement, path: string) {
-  const tops = Array.from(screen.querySelectorAll<HTMLElement>(SCROLLERS), (el) => el.scrollTop);
-  if (tops.some((top) => top > 0)) scrolled.set(screen, { path, tops });
+  const tops = Array.from(screen.querySelectorAll<HTMLElement>(SCROLLERS), (el) =>
+    el.matches("[data-thread-scroll]") && el.scrollTop > 0 && el.scrollHeight - el.scrollTop - el.clientHeight < 24 ? AT_END : el.scrollTop,
+  );
+  if (tops.some((top) => top !== 0)) scrolled.set(screen, { path, tops });
   else scrolled.delete(screen);
 }
 function giveScroll(screen: HTMLElement, path: string) {
@@ -50,12 +55,33 @@ function giveScroll(screen: HTMLElement, path: string) {
   const els = screen.querySelectorAll<HTMLElement>(SCROLLERS);
   kept.tops.forEach((top, i) => {
     const el = els[i];
-    if (el && top > 0 && Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
+    if (!el) return;
+    if (top === AT_END) el.scrollTop = el.scrollHeight;
+    else if (top > 0 && Math.abs(el.scrollTop - top) > 1) el.scrollTop = top;
   });
 }
 
 const mainEl = () => document.querySelector<HTMLElement>("main[data-screens]");
 const screensIn = (main: HTMLElement) => Array.from(main.children).filter((c): c is HTMLElement => c instanceof HTMLElement && c.hasAttribute("data-screen"));
+
+// A screen hidden and shown again is drawn afresh, and the browser starts every CSS animation in it over: a note rising in at
+// the foot of the list, a row's first drop. It was all there already, as it was left, so those are put straight at their end.
+// The first time a screen shows, they run as they should.
+const shownBefore = new WeakSet<HTMLElement>();
+let onScreen: HTMLElement | null = null;
+function noReplay(screen: HTMLElement) {
+  for (const a of screen.getAnimations({ subtree: true })) {
+    if (typeof CSSAnimation === "undefined" || !(a instanceof CSSAnimation)) continue;
+    const t = a.effect?.getComputedTiming();
+    if (t && Number.isFinite(Number(t.endTime)) && Number(t.localTime ?? 0) < 80) a.finish();
+  }
+}
+function arrived(screen: HTMLElement) {
+  if (screen === onScreen) return;
+  onScreen = screen;
+  if (shownBefore.has(screen)) noReplay(screen);
+  else shownBefore.add(screen);
+}
 
 function cover(main: HTMLElement, target: HTMLElement, path: string) {
   for (const el of Array.from(main.children)) {
@@ -66,6 +92,7 @@ function cover(main: HTMLElement, target: HTMLElement, path: string) {
     target.style.removeProperty("display");
     uncovered.add(target);
   }
+  arrived(target);
   giveScroll(target, path);
 }
 
@@ -79,6 +106,7 @@ function guardShown(el: HTMLElement) {
     if (p && p.el.style.getPropertyValue("display") === "none" && performance.now() - p.at < HOLD_MS) {
       p.el.style.removeProperty("display");
       uncovered.add(p.el);
+      noReplay(p.el);
     }
   });
   guard.disconnect();
@@ -135,6 +163,9 @@ export function screensDrawn(pathname: string) {
   // A screen the router itself brought back (one not shown at the tap) finds its lists where they were too.
   if (area && main) {
     const shown = screensIn(main).find((el) => el.getAttribute("data-screen") === area && el.style.getPropertyValue("display") !== "none");
-    if (shown) giveScroll(shown, pathname);
-  }
+    if (shown) {
+      arrived(shown);
+      giveScroll(shown, pathname);
+    }
+  } else onScreen = null;
 }

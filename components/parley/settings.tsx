@@ -47,7 +47,7 @@ import { useApp, useCalmMotion, usePrefs } from "./provider";
 import { useBattery } from "./power";
 import { disablePush, enablePush, pushState, type PushState } from "./push";
 import { forgetDevice } from "@/lib/e2e/client";
-import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname } from "./ui";
+import { Unfold, BackChevron, Avatar, Button, Choices, Empty, Group, IconButton, LockChip, PageTitle, Reveal, Row, SHEET_CARD, Segmented, Sheet, Spinner, Switch, spring, useIsDesktop, useIsComputer, useTouchScreen, useIsSplit, useMounted, usePrefersReducedMotion, useShake, ConfirmSheet, SUB_HEADER, SUB_TITLE, keepFieldFocus, useAreaPathname, PickMark } from "./ui";
 import { InstallCard } from "./install";
 import { Crumb, ScrollPage, paneEnter, scrollPageTop } from "./shell";
 import { SECTION_PARENTS, SECTION_TITLES } from "./settings-sections";
@@ -366,7 +366,7 @@ export function SettingsPicker() {
       art="settings"
       title={t("settings.title")}
       action={
-        <Link scroll={false} href="/settings/account" className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4 transition-colors hover:bg-foreground/[0.04]">
+        <Link scroll={false} href="/settings/account" className="glass flex items-center gap-3 rounded-full py-1.5 ps-1.5 pe-4 transition-colors hover:bg-foreground/[0.065]">
           <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={30} />
           <span className="text-[13px] text-muted-foreground">
             <bdi dir="ltr">@{state.me.handle}</bdi>
@@ -1889,9 +1889,7 @@ function NotificationsSection() {
                   }}
                   className="flex min-w-0 flex-1 items-center gap-3.5 py-3 ps-4 text-start md:py-2.5"
                 >
-                  <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
-                    <Tick on={on} size={13} strokeWidth={2.6} />
-                  </span>
+                  <PickMark on={on} />
                   <span className="min-w-0">
                     <span className="block text-[15.5px] font-medium">{name}</span>
                     <span className="mt-0.5 block text-[13px] text-muted-foreground">{t(tone.hint)}</span>
@@ -2146,7 +2144,7 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
               role="checkbox"
               aria-checked={on}
               onClick={() => toggle(kind, on)}
-              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] md:min-h-[56px] md:py-2.5"
+              className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] md:min-h-[56px] md:py-2.5"
             >
               <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07] text-foreground">
                 <Icon size={18} strokeWidth={1.8} />
@@ -2154,9 +2152,7 @@ function AutoDownloadSheet({ network, onClose }: { network: Network | null; onCl
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] leading-snug font-medium">{name}</span>
               </span>
-              <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
-                <Tick on={on} size={13} strokeWidth={2.6} />
-              </span>
+              <PickMark on={on} />
             </button>
           );
         })}

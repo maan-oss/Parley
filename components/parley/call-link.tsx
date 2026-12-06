@@ -126,7 +126,7 @@ export function CallLinkEntry({ call, onOpen, onMenu }: { call: CallLog & { link
   const from = creator?.name ?? t("calls.link.someone");
   return (
     <div
-      className="group relative flex items-center gap-3.5 px-5 py-2.5 active:bg-foreground/[0.05] md:rounded-2xl md:px-3 md:active:bg-transparent"
+      className="group relative flex items-center gap-3.5 px-5 py-2.5 active:bg-foreground/[0.1] md:rounded-2xl md:px-3 md:active:bg-transparent"
       // In the call log, the log's one card comes under it with the pointer (calls.tsx, useHoverGlide).
       data-glide-row=""
       onContextMenu={(e) => {
@@ -527,7 +527,7 @@ function ScheduledCard({ info, url }: { info: LinkFacts & { startsAt: number }; 
     if (res === "past") return toast(t("chats.reminder.badTime"));
     toast(t("thread.event.remind.done", { when: beforeLabel(before, t) }));
   };
-  const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
+  const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]";
   const choices: { value: number | null; label: string }[] = [{ value: null, label: t("thread.event.remind.none") }, ...EVENT_REMINDERS.map((m) => ({ value: m, label: beforeLabel(m, t) }))];
   const picked = current?.content.before ?? null;
   return (

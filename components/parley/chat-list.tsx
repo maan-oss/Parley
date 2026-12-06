@@ -10,7 +10,7 @@ import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
-import { swapIn, swapShift, useSlidingPill } from "./sliding-pill";
+import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
@@ -40,7 +40,7 @@ import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
-import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Tick, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide } from "./ui";
+import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
 import { SPLIT_QUERY } from "@/lib/viewport";
 import { ActivityMark, activityLine, placeLabel } from "./activity";
 import { locationPin, isDefaultPlace, usePlaceName } from "./place-name";
@@ -865,7 +865,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                         aria-label={s.ariaLabel}
                         data-shortcut={s.key}
                         className={cn(
-                          "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.03] active:scale-[0.96]",
+                          "glass relative min-w-0 rounded-[18px] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.96]",
                           tileSpan(shortcuts.length, i) === 2
                             ? "col-span-2 flex h-[76px] flex-col items-center justify-center gap-1.5 px-1.5 text-center"
                             : cn("flex h-[52px] items-center gap-2 ps-2 pe-2.5 text-start", tileSpan(shortcuts.length, i) === 3 ? "col-span-3" : "col-span-6"),
@@ -1012,7 +1012,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
                   <Link scroll={false}
                     href={`/chats/${hit.chat.id}`}
                     data-row=""
-                    className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
+                    className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
                   >
                     <Avatar name={hit.chat.name} hue={hit.chat.hue} photo={hit.chat.photo} size={desktop ? 46 : 52} />
                     <span className="min-w-0 flex-1">
@@ -1148,7 +1148,7 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
   // The first time each list shows in a visit (the page's first screen too), its rows come down into place from just above,
   // top row first, as WhatsApp's do (rows-drop, globals.css); coming back to Chats later, it is simply there. A chat that
   // arrives afterwards rises in on its own.
-  const firstDrop = useFirstDrop(`chat-rows-${listKey}`);
+  const firstDrop = useFirstDrop(listKey ? "chat-rows" : "");
   // Drawn from this device's copy as the app starts (first-draw.ts), the rows the screen can show come first and the rest
   // straight after, without holding up the first frame: on a slow phone the whole list takes seconds to draw. The later
   // rows simply appear, below the fold.
@@ -1167,23 +1167,21 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
     };
   }, [allRows]);
   const shown = allRows ? chats : chats.slice(0, firstRows);
-  // A filter chosen (Unread, a folder) is a different list, not this one rearranged: the new list comes in as a whole, a
-  // short way from the side of the filter picked as it fades up (sliding-pill.ts, swapIn: the same move as Connect's
-  // filters), rather than every row leaving, arriving and sliding at once. A chat that arrives or moves within a list still
-  // rises in and slides on its own.
-  const [seenSwap, setSeenSwap] = useState({ swap, at: swapAt });
-  const [swapped, setSwapped] = useState<{ n: number; dx: number } | null>(null);
-  if (seenSwap.swap !== swap) {
-    setSeenSwap({ swap, at: swapAt });
-    setSwapped({ n: (swapped?.n ?? 0) + 1, dx: swapShift(seenSwap.at, swapAt, sign === -1) });
+  // A filter chosen (All, Unread, Favourites, a folder) is simply the other list, there at once, as a phone's own filters
+  // are: no slide or fade (it read as motion for its own sake, above all where the two lists were the same chats). A chat
+  // that arrives or moves within a list still rises in and slides on its own.
+  const [seenSwap, setSeenSwap] = useState(swap);
+  const [swapped, setSwapped] = useState(false);
+  if (seenSwap !== swap) {
+    setSeenSwap(swap);
+    setSwapped(true);
   }
+  void swapAt;
+  void sign;
   // (On a computer, one raised card under the pointer for the whole list, gliding from row to row: useHoverGlide.)
   const list = useHoverGlide<HTMLUListElement>(12, 3);
-  useLayoutEffect(() => {
-    if (swapped) swapIn(list.current, swapped.dx);
-  }, [swapped, list]);
   return (
-    <ul ref={list} key={swap} data-hover-glide="card" role="list" aria-label={label} className={cn("relative flex flex-col", firstDrop && swapped === null && "rows-drop")}>
+    <ul ref={list} key={swap} data-hover-glide="card" role="list" aria-label={label} className={cn("relative flex flex-col", firstDrop && !swapped && "rows-drop")}>
       <FlipList box={list} order={shown.map((c) => c.id).join(",")}>
         <AnimatePresence initial={false}>
           {shown.map((chat, i) => (
@@ -1345,7 +1343,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
         }}
         className={cn(
           "focus-inset relative flex items-center gap-3.5 px-4 py-3 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:mx-3 md:rounded-2xl md:px-3 md:py-2.5",
-          "focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
+          "focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:active:bg-transparent",
         )}
       >
         <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
@@ -1423,7 +1421,7 @@ function MessageHitRow({ hit, query, desktop }: { hit: MessageHit; query: string
       href={`/chats/${chat.id}#m-${m.id}`}
       prefetch={false}
       data-row=""
-      className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
+      className="focus-inset flex items-center gap-3.5 px-4 py-3 outline-none transition-colors duration-150 hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:mx-3 md:rounded-2xl md:px-3 md:py-2.5"
     >
       <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={desktop ? 46 : 52} />
       <span className="min-w-0 flex-1">
@@ -1781,7 +1779,7 @@ function ChatRowView({
             // A row on a phone: the picture on the screen's 16px column, the words a step from it and sitting a little high
             // against it (the name near the picture's top, the last message under it), as a phone's list reads.
             "relative flex items-center gap-3 px-4 py-2.5 outline-none select-none [-webkit-touch-callout:none] transition-colors duration-150 md:gap-3.5 md:px-6 md:py-2.5",
-            "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.05] md:active:bg-transparent",
+            "focus-inset focus-visible:bg-foreground/[0.06] active:bg-foreground/[0.1] md:active:bg-transparent",
           )}
         >
           {/* Starting a selection, the circles grow in at the start of each row and the rows' contents make room for them;
@@ -1797,9 +1795,7 @@ function ChatRowView({
                 transition={spring}
                 className="flex shrink-0 justify-center"
               >
-                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-150", select.picked ? "metal border-transparent text-(--metal-text)" : "border-foreground/30")}>
-                  <Tick on={select.picked} size={13} strokeWidth={2.6} />
-                </span>
+                <PickMark on={select.picked} />
               </motion.span>
             )}
           </AnimatePresence>

@@ -32,7 +32,7 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
       data-nav
       href={`/channels/${channel.id}`}
       aria-current={selected ? "page" : undefined}
-      className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.04]", selected && "bg-foreground/[0.07]")}
+      className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07]")}
     >
       <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
       <span className="min-w-0 flex-1">
@@ -71,7 +71,7 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
   const { t } = useI18n();
   // The channel open beside the list is lit here as it is among the ones followed.
   return (
-    <div className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.04]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
+    <div className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
       <Link scroll={false} data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
         <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
         <span className="min-w-0 flex-1">

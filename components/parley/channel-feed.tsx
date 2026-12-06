@@ -26,7 +26,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_POST_MAX, canPost, reactionsWith, type ChannelPollDraft, type ChannelPost, type ChannelView, type ScheduledChannelPost } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Loading, Spinner, fade, type MenuItem } from "./ui";
+import { BackChevron, ActionMenu, Button, CharCount, ConfirmSheet, Empty, IconButton, Spinner, fade, type MenuItem, Skeleton } from "./ui";
 import { Send } from "./glyphs";
 import { PickerSheet, useFileInput } from "./pickers";
 import { EmojiPanel } from "./emoji-panel";
@@ -365,7 +365,7 @@ export function ChannelFeed({ id }: { id: string }) {
             )}
           </div>
         </header>
-        <Loading className="flex-1 py-16" />
+        <Skeleton kind="cards" className="flex-1 py-4" />
       </section>
     );
   }

@@ -256,7 +256,7 @@ export function ScheduledUpdates({ mine }: { mine: Status[] }) {
                   type="button"
                   onClick={() => setEditing(r.id)}
                   aria-label={t("status.scheduled.label", { what, when: at })}
-                  className="flex min-w-0 flex-1 items-center gap-3 rounded-[16px] px-1.5 py-1 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+                  className="flex min-w-0 flex-1 items-center gap-3 rounded-[16px] px-1.5 py-1 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
                 >
                   <span className="relative h-[60px] w-[42px] shrink-0 overflow-hidden rounded-[12px] bg-[#12110f]">
                     {!hidden && <UpdateThumb status={shown} size={42} />}

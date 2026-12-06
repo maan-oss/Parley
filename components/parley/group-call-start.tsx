@@ -133,7 +133,7 @@ function SelectPeopleSheet({ open, onClose, chat, onCall }: { open: boolean; onC
                   role="checkbox"
                   aria-checked={on}
                   onClick={() => toggle(id)}
-                  className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.04]"
+                  className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.065]"
                 >
                   <Avatar name={u?.name ?? t("common.someone")} hue={u?.hue ?? 200} photo={u?.photo} size={40} />
                   <span className="min-w-0 flex-1 truncate text-[15.5px]">{u?.name ?? t("common.someone")}</span>

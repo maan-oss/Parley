@@ -83,8 +83,16 @@ export async function grantVault(userId: string, deviceId: string, cipher: strin
     return { ok: false, status: 400, code: "e2e.badKeys" };
   }
   // This device must hold the key itself, and every target must be a device of this account.
-  const holder = await one<{ device_id: string }>("SELECT device_id FROM vault_keys WHERE user_id = ? AND device_id = ?", [userId, deviceId]);
-  if (!holder) return { ok: false, status: 403, code: "vault.notHolder" };
+  let holder = await one<{ device_id: string }>("SELECT device_id FROM vault_keys WHERE user_id = ? AND device_id = ?", [userId, deviceId]);
+  if (!holder) {
+    // The device that made the account's key holds it, even when its row here has gone: a device that registers again (its
+    // keys kept, its old row of keys dropped) took its row of the vault with it, and then could give the key to no one, so
+    // the account's other devices never got it (and with it, their own profile picture and banner as set elsewhere).
+    const root = await one<{ device_id: string | null }>("SELECT device_id FROM vault_roots WHERE user_id = ?", [userId]);
+    if (root?.device_id !== deviceId) return { ok: false, status: 403, code: "vault.notHolder" };
+    await run("INSERT INTO vault_keys (user_id, device_id, cipher, from_device, created_at) VALUES (?, ?, '', NULL, ?) ON CONFLICT (user_id, device_id) DO NOTHING", [userId, deviceId, Date.now()]);
+    holder = { device_id: deviceId };
+  }
   const owned = await all<{ id: string }>(`SELECT id FROM e2e_devices WHERE user_id = ? AND id IN (${ids.map(() => "?").join(",")})`, [userId, ...ids]);
   if (owned.length !== ids.length) return { ok: false, status: 403, code: "e2e.notAllowed" };
   const now = Date.now();

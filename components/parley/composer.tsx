@@ -40,7 +40,7 @@ import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
-import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname } from "./ui";
+import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
 import { useLatch } from "./lazy";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
@@ -189,7 +189,7 @@ function QuickList({ id, options, active, onHover, onPick, onManage }: { id: str
               onMouseDown={(e) => e.preventDefault()}
               onMouseEnter={() => onHover(i)}
               onClick={() => onPick(r)}
-              className={cn("flex min-h-11 cursor-pointer flex-col justify-center rounded-2xl px-3 py-2 transition-colors", active === r.id ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.05]")}
+              className={cn("flex min-h-11 cursor-pointer flex-col justify-center rounded-2xl px-3 py-2 transition-colors", active === r.id ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
             >
               <span dir="ltr" className="self-start font-mono text-[13.5px] leading-tight font-semibold">/{r.shortcut}</span>
               <span dir="auto" className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{r.text}</span>
@@ -480,6 +480,33 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       dock.animate([{ transform: `translateY(${next - base}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
     dockTimer.current = window.setTimeout(() => d.removeAttribute("data-emoji-move"), 480);
   }, []);
+  // Back to the keys' height while it stays up (the + menu opened from a grown emoji panel): the dock slides down into it
+  // as the box rides down with it, and is then cut to that height out of sight.
+  const shrinkDock = useCallback(() => {
+    if (!tallDock.current) return;
+    tallDock.current = false;
+    const d = document.documentElement;
+    const dock = emojiRef.current;
+    const tall = parseFloat(pageVar("--ekb")) || 0;
+    const base = dockHeight();
+    window.clearTimeout(dockTimer.current);
+    d.removeAttribute("data-emoji-swap");
+    d.setAttribute("data-emoji-move", "");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || d.dataset.reduceMotion === "true";
+    if (dock && tall - base > 1 && !still) {
+      dock.style.height = `${tall}px`;
+      const slide = dock.animate([{ transform: "none" }, { transform: `translateY(${tall - base}px)` }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
+      slide.onfinish = () => {
+        dock.style.height = "";
+        slide.cancel();
+      };
+    }
+    setPageVar("--ekb", `${base}px`);
+    dockTimer.current = window.setTimeout(() => d.removeAttribute("data-emoji-move"), 480);
+  }, []);
+  useEffect(() => {
+    shrinkDock();
+  }, [dockKind, shrinkDock]);
   const placeDock = useCallback(() => {
     const r = rootRef.current?.getBoundingClientRect();
     tallDock.current = false;
@@ -499,7 +526,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     if (open === d.hasAttribute("data-emoji-kb")) return;
     const gone = goneNext.current;
     goneNext.current = false;
-    const swap = swapNext.current || gone;
+    // A dock grown for browsing is taller than the keys, so it can't simply trade places with them (the box jumped down to the
+    // foot of the screen and back up with the keys, a flicker): it falls and the box rides down onto the rising keys.
+    const swap = (swapNext.current && !tallDock.current) || gone;
+    if (!open) tallDock.current = false;
     swapNext.current = false;
     const dock = emojiRef.current;
     window.clearTimeout(dockTimer.current);
@@ -1908,7 +1938,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                       onMouseDown={(e) => e.preventDefault()}
                       onMouseEnter={() => setMentionIndex(i)}
                       onClick={() => chooseMention(o)}
-                      className={cn("flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors", active ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.05]")}
+                      className={cn("flex cursor-pointer items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors", active ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
                     >
                       {o.user ? (
                         <Avatar name={o.user.name} hue={o.user.hue} photo={o.user.photo} size={34} />
@@ -2329,7 +2359,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   animate={{ opacity: 1, transform: "scale(1)" }}
                   exit={{ opacity: 0, transform: "scale(0.6)" }}
                   transition={spring}
-                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-[0.92] active:bg-foreground/[0.07]"
+                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-[0.92] active:bg-foreground/[0.1]"
                 >
                   <Languages size={20} strokeWidth={1.8} />
                 </motion.button>
@@ -2813,7 +2843,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
           role="checkbox"
           aria-checked={on}
           onClick={() => toggle(u)}
-          className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+          className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
         >
           <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} />
           <span className="min-w-0 flex-1">
@@ -2822,15 +2852,7 @@ function ShareContactSheet({ open, onClose, onSend }: { open: boolean; onClose: 
               <bdi dir="ltr">@{u.handle}</bdi>
             </span>
           </span>
-          <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-150", on ? "metal border-transparent" : "border-foreground/25")}>
-            <AnimatePresence initial={false}>
-              {on && (
-                <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
-                  <Check size={14} strokeWidth={2.8} />
-                </motion.span>
-              )}
-            </AnimatePresence>
-          </span>
+          <PickMark on={on} size={24} />
         </button>
       </li>
     );

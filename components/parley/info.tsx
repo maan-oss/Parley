@@ -228,7 +228,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           e.preventDefault();
           setMemberMenu({ id: u.id, x: e.clientX, y: e.clientY });
         }}
-        className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07]"
+        className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1]"
       >
         {body}
       </button>
@@ -556,7 +556,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         {partner && <p suppressHydrationWarning className="mt-px text-[12.5px] leading-[1.3] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
         {partner?.business && <div className="mt-2"><BusinessPill card={partner.business} /></div>}
         {community && (
-          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]">
+          <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.065]">
             <Users size={14} /> {t("info.partOf", { name: community.name })}
           </Link>
         )}
@@ -564,7 +564,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
       <div className={cn("grid gap-2.5 px-4 pb-5 md:px-5", actions.length === 4 ? "grid-cols-4" : actions.length === 3 ? "grid-cols-3" : actions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
         {actions.map((b) => (
-          <button key={b.key} onClick={b.run} aria-label={"spoken" in b ? b.spoken : undefined} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.08]">
+          <button key={b.key} onClick={b.run} aria-label={"spoken" in b ? b.spoken : undefined} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.08]">
             <b.icon size={20} strokeWidth={1.8} />
             {/* A word too long for its button (Schedule on the narrowest phones, longer words in other languages) is set a little
                 smaller rather than cut short. */}
@@ -618,7 +618,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <Group className="mb-0">
           {/* One block: the row and the photos under it light up together on hover, and a press between the photos opens the
               gallery as the row does, so the block never shows half lit. */}
-          <div className={cn("transition-colors duration-fast", strip.length > 0 && "hover:bg-foreground/[0.04] has-[button:active]:bg-foreground/[0.07]")} data-media-block>
+          <div className={cn("transition-colors duration-fast", strip.length > 0 && "hover:bg-foreground/[0.065] has-[button:active]:bg-foreground/[0.07]")} data-media-block>
             {/* The row opens the gallery, whose tabs split media, links, documents and audio; under it, the latest photos.
                 With nothing shared yet, the row says so, as Starred messages does. */}
             <Row
@@ -813,7 +813,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
                 key={g.id}
                 href={`/chats/${g.id}`}
                 data-common-group={g.id}
-                className="focus-inset flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+                className="focus-inset flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
               >
                 <Avatar name={g.name} hue={g.hue} photo={g.photo} size={42} lead />
                 <span className="min-w-0 flex-1">
@@ -823,7 +823,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               </Link>
             ))}
             {commonGroups.length > 4 && (
-              <button type="button" onClick={() => setAllCommon((v) => !v)} className="focus-inset flex min-h-[52px] w-full items-center justify-center gap-1.5 px-4 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.04]">
+              <button type="button" onClick={() => setAllCommon((v) => !v)} className="focus-inset flex min-h-[52px] w-full items-center justify-center gap-1.5 px-4 text-[14.5px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065]">
                 {allCommon ? t("info.common.less") : t("info.common.all", { count: commonGroups.length })}
                 <ChevronDown size={16} aria-hidden className={cn("transition-transform duration-200", allCommon && "rotate-180")} />
               </button>
@@ -1057,7 +1057,7 @@ function ShareTile({ icon: Icon, label, onClick, disabled, mirror }: { icon: Luc
       onClick={onClick}
       disabled={disabled}
       // The same tile as the info's own actions (Audio, Video, Search): the mark and its name, one size for all.
-      className="glass flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[13px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.04] active:scale-[0.96] disabled:opacity-40"
+      className="glass flex min-h-[76px] min-w-0 flex-col items-center justify-center gap-1.5 rounded-[20px] px-1.5 py-3 text-[13px] font-medium transition-[transform,background-color] duration-fast hover:bg-foreground/[0.065] active:scale-[0.96] disabled:opacity-40"
     >
       <Icon size={20} strokeWidth={1.8} className={mirror ? "rtl:-scale-x-100" : undefined} />
       <span className="line-clamp-2 max-w-full text-center leading-tight">{label}</span>
@@ -1332,7 +1332,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
             <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {newestDocs.map((m) => (
                 <li key={m.id}>
-                  <a href={m.meta.src} download={m.meta.name} className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                  <a href={m.meta.src} download={m.meta.name} className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
                     <span className="metal grid size-9 shrink-0 place-items-center rounded-[11px]"><FileText size={17} /></span>
                     <span className="min-w-0 flex-1">
                       <span dir="auto" className="block truncate text-start text-[15px] font-medium">{m.meta.name ?? t("thread.preview.document")}</span>
@@ -1372,7 +1372,7 @@ function MediaBody({ initial, photos, photoDates, docs, voices, state, links, on
             <ul role="list" className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {links.map((l) => (
                 <li key={l.key}>
-                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                  <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-h-[60px] items-center gap-3.5 px-4 py-2.5 transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
                     <span className="grid size-9 shrink-0 place-items-center rounded-[11px] bg-foreground/[0.07] text-foreground/80"><Link2 size={17} /></span>
                     <span className="min-w-0 flex-1">
                       <span dir="ltr" className="block truncate text-start text-[15px] font-medium">{l.host}</span>

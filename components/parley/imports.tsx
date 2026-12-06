@@ -12,7 +12,7 @@ import { openDirect } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { onHandedOver, takeHandedOver } from "@/lib/import/handover";
 import { discardSharedFile, sharedFileOf, type SharedFileInfo } from "@/lib/native/files";
-import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Loading, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, spring, useIsSplit, usePrefersReducedMotion } from "./ui";
+import { ActionMenu, Avatar, BackChevron, Empty, Group, IconButton, Row, Sheet, Button, SheetActions, Spinner, SUB_HEADER, SUB_TITLE, spring, useIsSplit, usePrefersReducedMotion, Skeleton } from "./ui";
 import { useApp } from "./provider";
 import { ContactSheet } from "./pickers";
 import { InviteSheet } from "./invite";
@@ -283,7 +283,7 @@ export function ImportsScreen() {
       </header>
       <ScrollPage>
         {chats === null ? (
-          <Loading className="py-12" />
+          <Skeleton kind="rows" count={4} className="py-4" />
         ) : chats.length === 0 ? (
           // Small, so what the page is for (bringing chats in, just below) is in view without scrolling.
           <Empty icon={FileUp} art="imports" title={t("settings.import.empty.title")} compact />
@@ -512,7 +512,7 @@ export function ImportedChatScreen({ id }: { id: string }) {
       <div {...look.scope} className="relative flex min-h-0 flex-1 flex-col">
         <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: look.wallpaper }} />
         <div ref={scroller} data-scroll-page className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
-          {chat === undefined && slow && <Loading className="py-12" />}
+          {chat === undefined && slow && <Skeleton kind="bubbles" />}
           {chat === null && <Empty icon={FileX} art="imports" title={t("settings.import.empty.title")} />}
           {chat && (
             <ol role="list" className="mx-auto flex w-full max-w-[860px] flex-col px-3 pt-3 pb-8 md:px-6">

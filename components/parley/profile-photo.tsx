@@ -364,6 +364,7 @@ export function EditableBanner({
   }, [pickRef]);
   const camera = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const cameraMark = useRef<HTMLSpanElement>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [viewing, setViewing] = useState(false);
@@ -430,8 +431,9 @@ export function EditableBanner({
   // Otherwise the banner's menu opens.
   const onBanner = () => {
     if (desktop && !banner && extra.length === 0) return gallery.current?.click();
-    const r = trigger.current?.getBoundingClientRect();
-    setMenu(r ? { x: r.left + 12, y: r.bottom - 12 } : { x: 0, y: 0 });
+    // From the camera button, where the person looks and clicks (it opened at the banner's far corner on a computer).
+    const r = (cameraMark.current ?? trigger.current)?.getBoundingClientRect();
+    setMenu(r ? { x: r.left + r.width / 2, y: r.bottom + 6 } : { x: 0, y: 0 });
   };
 
   return (
@@ -451,7 +453,7 @@ export function EditableBanner({
         )}
       </button>
       {children}
-      <span className="metal pointer-events-none absolute end-3 bottom-3 grid size-9 place-items-center rounded-full">
+      <span ref={cameraMark} className="metal pointer-events-none absolute end-3 bottom-3 grid size-9 place-items-center rounded-full">
         <Camera size={16} strokeWidth={2} aria-hidden />
       </span>
       <input ref={gallery} type="file" accept="image/*" className="hidden" data-banner-input="gallery" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />

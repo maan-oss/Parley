@@ -123,7 +123,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
               />
               <button
                 onClick={() => onEdit(s)}
-                className="focus-inset relative block w-full px-[18px] pt-4 pb-3.5 text-start transition-colors duration-150 hover:bg-foreground/[0.025] active:bg-foreground/[0.05]"
+                className="focus-inset relative block w-full px-[18px] pt-4 pb-3.5 text-start transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
                 aria-label={t("calls.schedule.edit", { name: u.name })}
               >
                 <span className="flex items-center justify-between gap-3">
@@ -325,7 +325,7 @@ export function ScheduleForm({ initial, presetUserId, onDone, pane = false }: { 
             aria-haspopup="dialog"
             onClick={() => setChoosing(true)}
             aria-label={person ? `${t("calls.schedule.with")}: ${person.name}` : t("calls.schedule.with")}
-            className={cn(ROW, "focus-inset text-start transition-colors duration-150 enabled:hover:bg-foreground/[0.035] enabled:active:bg-foreground/[0.06]")}
+            className={cn(ROW, "focus-inset text-start transition-colors duration-150 enabled:hover:bg-foreground/[0.065] enabled:active:bg-foreground/[0.1]")}
           >
             <span className="shrink-0 text-muted-foreground">{t("calls.schedule.with")}</span>
             {person && (
@@ -394,7 +394,7 @@ export function ScheduleForm({ initial, presetUserId, onDone, pane = false }: { 
           aria-haspopup="menu"
           aria-expanded={typeOpen}
           onClick={() => setTypeOpen(true)}
-          className={cn(ROW, "focus-inset text-start transition-colors duration-150 hover:bg-foreground/[0.035] active:bg-foreground/[0.06]")}
+          className={cn(ROW, "focus-inset text-start transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.1]")}
         >
           <span className="min-w-0 flex-1 truncate">{t("calls.callType")}</span>
           <span className="flex shrink-0 items-center gap-2 text-muted-foreground">
@@ -760,7 +760,7 @@ export function QuickTimes({ value, now, onPick, online }: { value: number; now:
             )}
           >
             <span aria-hidden className="glass absolute inset-0 rounded-[18px]" />
-            <span aria-hidden className={cn("absolute inset-0 rounded-[18px] bg-foreground/0 transition-colors duration-150", !on && "group-hover:bg-foreground/[0.045]")} />
+            <span aria-hidden className={cn("absolute inset-0 rounded-[18px] bg-foreground/0 transition-colors duration-150", !on && "group-hover:bg-foreground/[0.065]")} />
             {on && <motion.span layoutId={light} aria-hidden className="metal absolute inset-0 rounded-[18px]" transition={spring} />}
             <Icon aria-hidden size={18} strokeWidth={1.9} className={cn("relative mb-0.5 transition-colors duration-200", on ? "text-(--metal-text)/90" : "text-muted-foreground")} />
             <span className="relative w-full truncate text-[13.5px] leading-tight font-semibold">{q.title}</span>

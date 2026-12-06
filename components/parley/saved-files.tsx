@@ -203,7 +203,7 @@ function FileRow({ m, title, size, onMenu }: { m: Message; title: string; size: 
           e.preventDefault();
           fired.current = false;
         }}
-        className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-2.5 py-2.5 transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+        className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3.5 rounded-[18px] px-2.5 py-2.5 transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
       >
         <Thumb m={m} />
         <span className="min-w-0 flex-1">

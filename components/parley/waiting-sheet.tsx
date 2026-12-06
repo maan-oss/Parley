@@ -36,7 +36,7 @@ export function WaitingSheet({ open, onClose, list }: { open: boolean; onClose: 
               onClose();
               router.push(`/chats/${chat.id}#m-${m.id}`);
             }}
-            className="focus-inset flex min-h-[60px] w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]"
+            className="focus-inset flex min-h-[60px] w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
           >
             <Avatar name={chat.name} hue={chat.hue} photo={chat.photo} size={44} />
             <span className="min-w-0 flex-1">

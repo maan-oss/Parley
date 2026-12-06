@@ -41,7 +41,7 @@ import {
 import { passkeysList } from "@/app/actions";
 import { BACKUP_EVENT, useApp } from "./provider";
 import { useI18n, useT } from "./i18n";
-import { ActionButton, Button, ConfirmSheet, CopyButton, Group, Loading, Row, Sheet, Switch, Tick } from "./ui";
+import { ActionButton, Button, ConfirmSheet, CopyButton, Group, Loading, Row, Sheet, Switch, PickMark, Skeleton } from "./ui";
 import { ScrollPage } from "./shell";
 import { Choices, SHEET_CARD, SubHeader } from "./settings";
 import { PickerSheet } from "./pickers";
@@ -280,8 +280,8 @@ export function ChatBackupPage() {
                 </Button>
               </div>
             ) : (
-              <div className="glass mb-6 grid min-h-[236px] place-items-center rounded-[24px]">
-                <Loading />
+              <div className="glass mb-6 grid min-h-[236px] rounded-[24px]">
+                <Skeleton kind="lines" count={5} />
               </div>
             )
           ) : !on && !running ? (
@@ -491,7 +491,7 @@ function OptionCard({ icon: Icon, title, sub, badge, picked, disabled, onPick }:
       onClick={() => !disabled && onPick()}
       className={cn(
         "flex w-full items-start gap-3.5 rounded-[20px] border px-4 py-4 text-start transition-[background-color,border-color,transform] duration-base active:scale-[0.98]",
-        picked ? "border-foreground/70 bg-foreground/[0.05]" : "border-foreground/[0.1] hover:bg-foreground/[0.03]",
+        picked ? "border-foreground/70 bg-foreground/[0.05]" : "border-foreground/[0.1] hover:bg-foreground/[0.065]",
         disabled && "cursor-not-allowed opacity-50 active:scale-100",
       )}
     >
@@ -505,9 +505,7 @@ function OptionCard({ icon: Icon, title, sub, badge, picked, disabled, onPick }:
         </span>
         {sub && <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{sub}</span>}
       </span>
-      <span className={cn("mt-2.5 grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px]", picked ? "metal border-transparent" : "border-foreground/30")}>
-        <Tick on={picked} size={13} strokeWidth={2.6} />
-      </span>
+      <PickMark on={picked} className="mt-2.5" />
     </button>
   );
 }

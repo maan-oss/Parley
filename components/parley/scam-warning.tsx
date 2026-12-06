@@ -59,8 +59,8 @@ export type ChatRisk =
   | { kind: "copy"; from: Id; real: { id: Id; name: string } }
   | { kind: "takeover"; from: Id; since: number };
 
-const BUTTON = "rounded-full border border-foreground/[0.14] px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.04]";
-const QUIET = "rounded-full px-3.5 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.04]";
+const BUTTON = "rounded-full border border-foreground/[0.14] px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.065]";
+const QUIET = "rounded-full px-3.5 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065]";
 
 // The band shown above a chat's messages when it carries a risk. It offers what fits the risk (block and report a stranger,
 // open the real contact's chat, call the contact or check their safety number) and never sends anything itself.

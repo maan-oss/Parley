@@ -521,7 +521,7 @@ function ViewChip({ icon: Icon, label, on, onClick }: { icon: LucideIcon; label:
       onClick={onClick}
       className={cn(
         "relative inline-flex h-8 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-medium transition-colors",
-        on ? "text-(--metal-text)" : "text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
+        on ? "text-(--metal-text)" : "text-muted-foreground hover:bg-foreground/[0.065] hover:text-foreground",
       )}
     >
       {on && <motion.span layoutId="gif-view" className="metal absolute inset-0 rounded-full" transition={{ type: "tween", duration: 0.12, ease: [0.22, 1, 0.36, 1] }} />}

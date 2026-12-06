@@ -135,7 +135,7 @@ export function ContactsFilePanel({ incoming, onRead, incomingBlob, onReadBlob }
                     type="button"
                     onClick={() => void open(u.id)}
                     disabled={busy !== null}
-                    className="flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-start transition-colors duration-base hover:bg-foreground/[0.03] disabled:opacity-60"
+                    className="flex min-h-14 w-full items-center gap-3 px-4 py-2.5 text-start transition-colors duration-base hover:bg-foreground/[0.065] disabled:opacity-60"
                   >
                     <Avatar name={u.name} hue={u.hue} photo={u.photo} size={40} />
                     <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">

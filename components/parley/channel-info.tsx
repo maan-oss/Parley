@@ -7,7 +7,7 @@ import { answered } from "@/lib/i18n/errors";
 import { CHANNEL_ADMINS_MAX, canPost, type ChannelPerson, type ChannelView } from "@/lib/channel";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch } from "./ui";
+import { Avatar, ConfirmSheet, Group, IconButton, Row, Sheet, Spinner, Switch, Skeleton } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
 
@@ -108,9 +108,7 @@ function InfoBody({ channel, onCopyLink, onInsights, onCommentsChange }: { chann
       {channel.following && (
         <Group title={t("channels.info.admins")}>
           {team === null ? (
-            <div className="flex min-h-[60px] items-center justify-center">
-              <Spinner />
-            </div>
+            <Skeleton kind="rows" count={2} />
           ) : (
             <>
               {team.owner && <PersonRow person={team.owner} tag={t("channels.comments.ownerTag")} />}
@@ -229,7 +227,7 @@ function FollowerPicker({ channelId, onAdded }: { channelId: string; onAdded: (p
               type="button"
               disabled={busy !== null}
               onClick={() => void pick(p)}
-              className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07] disabled:opacity-60"
+              className="flex min-h-[56px] w-full items-center gap-3.5 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] disabled:opacity-60"
             >
               <Avatar name={p.name} hue={p.hue} photo={p.photo || undefined} size={42} />
               <span className="min-w-0 flex-1">

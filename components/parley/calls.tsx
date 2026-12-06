@@ -12,7 +12,7 @@ import { callableUser, openDirect, revokeCallLink } from "@/app/actions";
 import { lengthOf } from "./call-bubble";
 import { useI18n } from "./i18n";
 import { useApp, useGroupView } from "./provider";
-import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, Tick, useIsSplit, FitText, useHoverGlide } from "./ui";
+import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, useIsSplit, FitText, useHoverGlide, PickMark } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
@@ -327,7 +327,7 @@ export function CallsScreen() {
             return (
               <motion.li key={c.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
-                  className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.05] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
+                  className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.1] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
                   // Under the pointer: the list's one card, which glides from row to row (useHoverGlide).
                   data-glide-row={split && info?.[0] === c.id ? "off" : ""}
                   onContextMenu={(e) => {
@@ -575,7 +575,7 @@ function CallPad({ onDial, onClose }: { onDial: (id: string, media: CallMedia) =
         <h4 className="mb-1 px-2 text-[12.5px] font-semibold text-muted-foreground">{title}</h4>
         <ul role="list" className="flex flex-col">
           {people.map((u) => (
-            <li key={u.id} className="group flex items-center gap-3.5 rounded-2xl px-2 py-2 transition-colors hover:bg-foreground/[0.04]">
+            <li key={u.id} className="group flex items-center gap-3.5 rounded-2xl px-2 py-2 transition-colors hover:bg-foreground/[0.065]">
               <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} online={u.online} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
@@ -621,12 +621,10 @@ function FavoritesPicker({ open, onClose }: { open: boolean; onClose: () => void
             const on = state.favorites.includes(u.id);
             return (
               <li key={u.id}>
-                <button onClick={() => act({ type: "favorite", userId: u.id, value: !on })} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start hover:bg-foreground/[0.05]">
+                <button onClick={() => act({ type: "favorite", userId: u.id, value: !on })} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start hover:bg-foreground/[0.065]">
                   <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} />
                   <span className="flex-1 truncate text-[15.5px] font-medium">{u.name}</span>
-                  <span className={cn("grid size-6 place-items-center rounded-full border", on ? "metal border-transparent" : "border-foreground/25")}>
-                    <Tick on={on} size={12} strokeWidth={3} />
-                  </span>
+                  <PickMark on={on} size={24} />
                 </button>
               </li>
             );

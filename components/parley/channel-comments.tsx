@@ -9,7 +9,7 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { CHANNEL_COMMENT_MAX, type ChannelComment, type CommentThread } from "@/lib/channel";
 import { CHANNEL_EVENT, useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { ActionMenu, Avatar, CharCount, ConfirmSheet, Empty, IconButton, Loading, Sheet, fade, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, CharCount, ConfirmSheet, Empty, IconButton, Sheet, fade, type MenuItem, Skeleton } from "./ui";
 import { Send } from "./glyphs";
 import { LinkedText } from "./channel-parts";
 
@@ -179,7 +179,7 @@ function Thread({ postId, channelId, onCount }: { postId: string; channelId: str
       </div>
     );
   }
-  if (!thread) return <Loading className="flex-1 py-16" />;
+  if (!thread) return <Skeleton kind="rows" count={5} className="flex-1 py-4" />;
 
   return (
     <div ref={listRef} className="flex min-h-full flex-col">

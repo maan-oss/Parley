@@ -147,7 +147,7 @@ export function Calendar({
           type="button"
           aria-expanded={view !== "days"}
           onClick={() => setView((v) => (v === "days" ? "years" : "days"))}
-          className="focus-light flex min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[15.5px] font-semibold tracking-[-0.01em] transition-colors hover:bg-foreground/[0.05]"
+          className="focus-light flex min-w-0 items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[15.5px] font-semibold tracking-[-0.01em] transition-colors hover:bg-foreground/[0.065]"
         >
           <span className="truncate" aria-live="polite">
             {view === "days" ? fmt.title.format(shown) : fmt.year.format(shown.getFullYear())}

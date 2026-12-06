@@ -50,7 +50,7 @@ import { uid, useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { mediaIdFor, uploadBlob } from "./upload";
 import { useFileInput } from "./file-input";
-import { AutoHeight, Avatar, Button, ConfirmSheet, Group, Reveal, Row, Sheet, Spinner, Switch, Tick, spring, useNow } from "./ui";
+import { AutoHeight, Avatar, Button, ConfirmSheet, Group, Reveal, Row, Sheet, Spinner, Switch, spring, useNow, PickMark, Skeleton } from "./ui";
 import { SHEET_CARD } from "./settings";
 import { BusinessDetails, BusinessPill, CatalogueGrid, ItemPicture, categoryName, dayHoursText, hoursLine, weekOrder, weekdayName } from "./business-view";
 import { LabelDot, useLabels } from "./labels";
@@ -142,7 +142,7 @@ export function BusinessSettings() {
             <Button variant="glass" size="sm" onClick={() => { setFailed(null); setTries((n) => n + 1); }}>{t("common.tryAgain")}</Button>
           </>
         ) : (
-          <Spinner />
+          <Skeleton kind="rows" count={3} />
         )}
       </div>
     );
@@ -489,11 +489,9 @@ function CategorySheet({ open, value, onClose, onPick }: { open: boolean; value:
                   if (!on) onPick(c);
                   onClose();
                 }}
-                className="focus-inset flex min-h-[52px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07]"
+                className="focus-inset flex min-h-[52px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1]"
               >
-                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
-                  <Tick on={on} size={13} strokeWidth={2.6} />
-                </span>
+                <PickMark on={on} />
                 <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium">{categoryName(t, c)}</span>
               </button>
             );
@@ -672,7 +670,7 @@ function QuickRepliesSheet({ open, onClose }: { open: boolean; onClose: () => vo
             <ul role="list" className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>
               {replies.map((r) => (
                 <li key={r.id}>
-                  <button type="button" onClick={() => setEditing({ reply: r })} className="focus-inset flex w-full flex-col gap-0.5 px-4 py-3 text-start transition-colors active:bg-foreground/[0.06] md:hover:bg-foreground/[0.04]">
+                  <button type="button" onClick={() => setEditing({ reply: r })} className="focus-inset flex w-full flex-col gap-0.5 px-4 py-3 text-start transition-colors active:bg-foreground/[0.1] md:hover:bg-foreground/[0.065]">
                     <span dir="ltr" className="self-start font-mono text-[13.5px] font-semibold">/{r.shortcut}</span>
                     <span dir="auto" className="line-clamp-2 text-[14px] leading-snug text-muted-foreground">{r.text}</span>
                   </button>
@@ -778,7 +776,7 @@ function LabelsSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
             <ul role="list" className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>
               {labels.map((l) => (
                 <li key={l.id}>
-                  <button type="button" onClick={() => setEditing({ label: l })} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors active:bg-foreground/[0.06] md:hover:bg-foreground/[0.04]">
+                  <button type="button" onClick={() => setEditing({ label: l })} className="focus-inset flex min-h-[52px] w-full items-center gap-3 px-4 py-3 text-start transition-colors active:bg-foreground/[0.1] md:hover:bg-foreground/[0.065]">
                     <LabelDot color={l.color} size={12} />
                     <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">{l.name}</span>
                     <span className="shrink-0 text-[13px] text-muted-foreground tabular-nums">{t("settings.business.labels.chats", { count: l.chatIds.length })}</span>

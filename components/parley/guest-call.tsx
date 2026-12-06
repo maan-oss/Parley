@@ -80,7 +80,7 @@ export function GuestLeft() {
             <Phone size={17} aria-hidden /> {t("calls.guest.rejoin")}
           </a>
         )}
-        <a href="/welcome" className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-semibold hover:bg-foreground/[0.05]">
+        <a href="/welcome" className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-[15px] font-semibold hover:bg-foreground/[0.065]">
           <Logo size={20} /> {t("calls.guest.getParley")}
         </a>
       </main>

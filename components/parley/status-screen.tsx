@@ -67,7 +67,7 @@ const base =
 // The buttons on it: the way on in metal, the others on glass. A link when it goes somewhere; `reload` makes it
 // a full page load (from the root error page, where the app's own navigation may be what broke).
 export function StatusAction({ href, onClick, primary = false, reload = false, children }: { href?: string; onClick?: () => void; primary?: boolean; reload?: boolean; children: ReactNode }) {
-  const look = cn(base, primary ? "metal metal-hover" : "glass hover:bg-foreground/[0.05]");
+  const look = cn(base, primary ? "metal metal-hover" : "glass hover:bg-foreground/[0.065]");
   if (href && reload) {
     return (
       <a href={href} className={look}>

@@ -52,7 +52,7 @@ export function BroadcastSection({ query, selectedId, compact }: { query: string
               <Link scroll={false}
                 href={`/chats/${b.id}`}
                 aria-current={selected ? "page" : undefined}
-                className={cn("relative flex items-center gap-3.5 px-5 py-3 transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5", !selected && "md:hover:bg-foreground/[0.04]", "active:bg-foreground/[0.05]")}
+                className={cn("relative flex items-center gap-3.5 px-5 py-3 transition-colors duration-150 md:mx-2 md:rounded-2xl md:px-3 md:py-2.5", !selected && "md:hover:bg-foreground/[0.065]", "active:bg-foreground/[0.1]")}
               >
                 <BroadcastAvatar size={compact ? 52 : 46} />
                 <span className="min-w-0 flex-1">

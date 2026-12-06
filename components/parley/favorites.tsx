@@ -136,7 +136,7 @@ function FavoritesEditor() {
             <ul role="list" className="glass no-scrollbar max-h-[42vh] divide-y divide-foreground/[0.07] overflow-y-auto overscroll-contain rounded-[22px]">
               {candidates.map((c) => (
                 <li key={c.id}>
-                  <button type="button" onClick={() => add(c)} className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+                  <button type="button" onClick={() => add(c)} className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
                     <Avatar name={c.name} hue={c.hue} photo={c.photo} size={40} />
                     <span dir="auto" className="min-w-0 flex-1 truncate text-start text-[15.5px] font-medium">{c.name}</span>
                     <span className="metal grid size-8 shrink-0 place-items-center rounded-full" aria-hidden>

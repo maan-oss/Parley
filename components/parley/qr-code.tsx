@@ -11,7 +11,7 @@ import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { cn } from "@/lib/cn";
-import { ActionMenu, Avatar, Button, IconButton, Loading, Segmented, Sheet, ConfirmSheet, usePrefersReducedMotion, type MenuItem } from "./ui";
+import { ActionMenu, Avatar, Button, IconButton, Segmented, Sheet, ConfirmSheet, usePrefersReducedMotion, type MenuItem, Skeleton } from "./ui";
 import { QrPlate } from "./qr-plate";
 import { QrScanner, decodeQrImage } from "./link-with-code";
 
@@ -180,7 +180,7 @@ function MyCode() {
               {errorText(problem)}
             </p>
           ) : (
-            <Loading className="size-full py-0" />
+            <Skeleton kind="block" className="size-full" />
           )}
         </div>
       </div>

@@ -8,7 +8,7 @@ import type { LinkEvent } from "@/lib/protocol";
 import { cancelDeviceLink, decideDeviceLink, startDeviceLink } from "@/app/actions";
 import { useI18n } from "./i18n";
 import { LINK_EVENT, useApp } from "./provider";
-import { Button, Sheet, useNow, Loading } from "./ui";
+import { Button, Sheet, useNow, Skeleton } from "./ui";
 import { CodeCells } from "./link-with-code";
 import { DeviceIcon, deviceName } from "./device-name";
 
@@ -192,7 +192,7 @@ export function LinkDeviceSheet({ open, onClose, onLinked }: { open: boolean; on
   return (
     <Sheet open={open} onClose={onClose} title={t("calls.device.title")}>
       <div className="flex flex-col gap-5 px-5 pt-1 pb-6">
-        {phase.kind === "loading" && <Loading label={t("calls.device.making")} className="h-[420px]" />}
+        {phase.kind === "loading" && <Skeleton kind="qr" label={t("calls.device.making")} className="h-[420px]" />}
 
         {phase.kind === "code" && !expired && (
           <>

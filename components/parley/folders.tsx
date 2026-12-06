@@ -2,12 +2,12 @@
 
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { Trash2 } from "lucide-react";
-import { cn } from "@/lib/cn";
+import {  } from "@/lib/cn";
 import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
 import type { ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { uid, useApp } from "./provider";
-import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, Tick } from "./ui";
+import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, PickMark } from "./ui";
 
 // Making or changing a chat folder: its name and the chats in it. Deleting is asked for by the caller (onDelete),
 // which confirms first.
@@ -89,12 +89,7 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
                   >
                     <Avatar name={c.name} hue={c.hue} photo={c.photo} size={38} />
                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
-                    <span
-                      aria-hidden
-                      className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border", on ? "metal border-transparent text-(--metal-text)" : "border-foreground/25")}
-                    >
-                      <Tick on={on} size={14} strokeWidth={2.4} />
-                    </span>
+                    <PickMark on={on} size={24} />
                   </button>
                 </li>
               );
@@ -203,12 +198,7 @@ function AddToFolderForm({ chatId, onClose }: { chatId: Id; onClose: () => void 
                     className="glass flex w-full items-center gap-3 rounded-[18px] px-4 py-3 text-start transition-transform duration-base active:scale-[0.98] disabled:opacity-45"
                   >
                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium" dir="auto">{f.name}</span>
-                    <span
-                      aria-hidden
-                      className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border", on ? "metal border-transparent text-(--metal-text)" : "border-foreground/25")}
-                    >
-                      <Tick on={on} size={14} strokeWidth={2.4} />
-                    </span>
+                    <PickMark on={on} size={24} />
                   </button>
                 </li>
               );

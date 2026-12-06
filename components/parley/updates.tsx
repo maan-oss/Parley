@@ -611,12 +611,9 @@ export function UpdatesScreen() {
                 <ScrollPage>
                   <div className="flex flex-col gap-8 px-6 pt-6 pb-8">{theirs}</div>
                 </ScrollPage>
-              ) : people.length === 0 ? (
-                // Nobody's updates yet: the picture says so here, in the middle of the room it will fill, rather than squeezed
-                // into the side. The action is My updates beside it, so the picture carries no button of its own.
-                <div className="grid min-h-0 flex-1 place-items-center px-8 pb-10">{nobody}</div>
               ) : (
-                // Only muted people have updates: the side lists them, and this side rests.
+                // Nobody's updates to show (none yet, or only muted people's, which the side lists): this side rests, as every
+                // other tab's does with nothing open (Parley for desktop).
                 <PaneRest />
               )}
             </div>
@@ -858,12 +855,14 @@ function MyStatusCard({
 
   return (
     // The row is the button: its hover and press fill it edge to edge.
-    <div className="relative flex items-center rounded-[24px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+    // (The whole card lights under the pointer, its + included, in one solid shade of the card: lit only round the words, the
+    // light stopped short of the + and read as part of a button.)
+    <div className="relative flex items-center rounded-[24px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] has-[>button:active]:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]">
       <button
         type="button"
         onClick={press}
         aria-label={label}
-        className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[24px] px-3.5 py-3.5 text-start transition-colors outline-none focus-light hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+        className="flex min-w-0 flex-1 items-center gap-3.5 rounded-[24px] px-3.5 py-3.5 text-start outline-none focus-light"
       >
         {/* Green when the newest update is for close friends, as the people it went to see it. */}
         <StoryRing tone={tone} progress={going?.progress ?? 0} close={latest?.audience === "close"} segments={mine.map(() => false)} grow>
@@ -916,7 +915,7 @@ function ArchiveRow() {
       onClick={() => router.push("/updates/archive")}
       aria-label={t("status.archive.open", { count: kept.length })}
       data-archive-row
-      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_3%)] active:scale-[0.98]"
+      className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] active:scale-[0.98] active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]"
     >
       {/* The archive's own mark, as a settings row has one; what is in it is said under its name. */}
       <span aria-hidden className="grid size-[46px] shrink-0 place-items-center rounded-full bg-foreground/[0.06] text-foreground/80">
@@ -1180,7 +1179,7 @@ const PersonRow = memo(
           }}
           aria-label={label}
           data-status-thumb={user.id}
-          className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.04] hover:duration-100 active:bg-foreground/[0.08] active:duration-0"
+          className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0"
         >
           <span data-row-ring="" className={cn("shrink-0", muted && "opacity-60")}>
             <StoryRing tone={section === "recent" ? "live" : section === "seen" ? "seen" : "none"} close={close} segments={section === "quiet" ? undefined : [...pieces].map((c) => c === "1")}>

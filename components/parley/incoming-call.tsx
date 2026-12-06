@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { vibrate as vibrateNow } from "@/lib/haptics";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { Lock, MessageSquare, Pencil } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { openDirect } from "@/app/actions";
@@ -22,7 +22,9 @@ import { fade, Avatar, spring, useIsDesktop } from "./ui";
 
 // A two-tone ring made in the browser, so there is no audio file to ship. On a phone that can, it vibrates
 // in time with the ring.
-function useRingtone(active: boolean) {
+function useRingtone(active: boolean, notice?: { title: string; body: string }) {
+  // (Read when it starts ringing, not a reason to start again.)
+  const told = useEffectEvent(() => notice);
   useEffect(() => {
     if (!active || typeof window === "undefined") return;
     const vibrate = (pattern: number | number[]) => {
@@ -34,7 +36,7 @@ function useRingtone(active: boolean) {
     };
     // The ring itself, on the page's own (already woken) audio, so it sounds; a new context made here would be held
     // silent by the browser until a tap.
-    const stop = startRing("incoming");
+    const stop = startRing("incoming", told());
     vibrate([380, 180, 380]);
     const buzz = setInterval(() => vibrate([380, 180, 380]), 2600);
     return () => {
@@ -358,7 +360,8 @@ export function IncomingCall() {
   // A one-to-one call ringing while this person is in a group call is call waiting too.
   const duringGroup = ringing && group.phase === "live";
   const waiting = call.waiting;
-  useRingtone(ringing && !duringGroup);
+  const tr = useT();
+  useRingtone(ringing && !duringGroup, call.other ? { title: call.other.name, body: tr(call.media === "video" ? "calls.incoming.video" : "calls.incoming.voice") } : undefined);
   useWaitingTone(!!waiting || duringGroup);
   // The call screen is fetched while it rings, so answering opens it at once.
   const callerId = ringing ? call.other?.id : undefined;
@@ -505,7 +508,8 @@ export function IncomingGroupCall() {
   const call = useCallView();
   const ringing = group.phase === "incoming";
   const duringCall = ringing && (call.phase === "active" || call.phase === "connecting" || call.phase === "outgoing");
-  useRingtone(ringing && !duringCall);
+  const tr = useT();
+  useRingtone(ringing && !duringCall, { title: tr("calls.incoming.label"), body: group.from?.name ?? "" });
   useWaitingTone(duringCall);
   return <AnimatePresence>{ringing && group.chatId && group.from ? <GroupRing key={group.chatId} /> : null}</AnimatePresence>;
 }

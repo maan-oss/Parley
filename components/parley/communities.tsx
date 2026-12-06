@@ -17,7 +17,7 @@ import { sameDay } from "@/lib/format";
 import { eventPast, eventStart } from "@/lib/events";
 import type { Community, Id } from "@/lib/types";
 import { useApp, useCalmMotion } from "./provider";
-import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, Loading, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField, useAreaPathname } from "./ui";
+import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Group as UiGroup, stagger, useFirstShow, ConfirmSheet, useIsDesktop, usePrefersReducedMotion, Avatar, SHEET_CARD, useNow, SUB_HEADER, SUB_TITLE, PageTitle, revealWhenLoaded, FloatField, useAreaPathname, Skeleton } from "./ui";
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage, paneEnter } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -199,7 +199,7 @@ export function CommunitiesFrame({ children }: { children: ReactNode }) {
   }, [shown, split, reduce, dir]);
   return (
     <div data-screen="communities" className="relative flex min-h-0 min-w-0 flex-1">
-      <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-(--pane-w,360px) md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07]", id && !push.both ? "hidden" : "flex flex-1")}>
+      <div ref={listRef} className={cn("min-h-0 min-w-0 flex-col md:flex md:w-(--pane-w,360px) md:flex-none md:shrink-0 md:border-e md:border-foreground/[0.07] md:bg-surface", id && !push.both ? "hidden" : "flex flex-1")}>
         <CommunitiesScreen selectedId={id ? decodeURIComponent(id) : undefined} compact={split} />
       </div>
       {push.both && <div ref={shadeRef} aria-hidden className="pointer-events-none absolute inset-0 z-10 bg-black/[0.1] opacity-0" />}
@@ -294,7 +294,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
                   href={`/communities/${c.id}`}
                   aria-current={selectedId === c.id ? "page" : undefined}
                   className={cn(
-                    "group flex items-center gap-3 rounded-[16px] px-2.5 py-2 transition-colors duration-base hover:bg-foreground/[0.04] active:bg-foreground/[0.06]",
+                    "group flex items-center gap-3 rounded-[16px] px-2.5 py-2 transition-colors duration-base hover:bg-foreground/[0.065] active:bg-foreground/[0.1]",
                     selectedId === c.id && "bg-foreground/[0.07] hover:bg-foreground/[0.07]",
                   )}
                 >
@@ -321,7 +321,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
                     if (cover) leaving = { id: c.id, cover, at: performance.now() };
                   }}
                   aria-current={selectedId === c.id ? "page" : undefined}
-                  className={cn("group block rounded-[26px] p-1.5 transition-colors hover:bg-foreground/[0.03] active:bg-foreground/[0.05]", selectedId === c.id && "bg-foreground/[0.06] hover:bg-foreground/[0.06]")}
+                  className={cn("group block rounded-[26px] p-1.5 transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]", selectedId === c.id && "bg-foreground/[0.06] hover:bg-foreground/[0.06]")}
                 >
                   <Cover
                     hue={announcement?.bannerHue ?? c.hue}
@@ -365,7 +365,7 @@ function CommunitiesScreen({ selectedId, compact }: { selectedId?: string; compa
           </div>
         )}
         {/* Nothing of my own to show while the directory loads: a quiet spinner, not an empty page. */}
-        {joined.length === 0 && discover === null && <Loading className="py-16" />}
+        {joined.length === 0 && discover === null && <Skeleton kind="rows" count={5} className="py-4" />}
         {empty && (
           <Empty
             icon={Users}
@@ -551,7 +551,7 @@ function CommunityDetail({ id }: { id: string }) {
           {joinable.map((g) => (
             <Row key={g.id} icon={Plus} title={nameOf(g)} subtitle={t("groups.community.tapToJoin", { count: g.members })} chevron={false} onClick={() => join(g)} />
           ))}
-          {!announcement && groups.length === 0 && joinable.length === 0 && (info === null ? <Loading className="py-5" /> : <p className="px-4 py-5 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>)}
+          {!announcement && groups.length === 0 && joinable.length === 0 && (info === null ? <Skeleton kind="rows" count={2} className="py-2" /> : <p className="px-4 py-5 text-[14px] text-muted-foreground">{t("groups.community.noGroups")}</p>)}
           {community.joined && <Row icon={Plus} title={t("groups.community.newGroup")} href={`/new/group?community=${community.id}`} />}
           {admin && <Row icon={Layers} title={t("groups.community.manage")} onClick={() => setManaging(true)} />}
         </UiGroup>
@@ -733,7 +733,7 @@ function ManageGroups({ open, onClose, community, inIt, onChanged }: { open: boo
         <section>
           <h3 className="pb-1.5 text-[12.5px] font-semibold text-muted-foreground">{t("groups.community.yourGroups")}</h3>
           {addable === null ? (
-            <Loading className="py-5" />
+            <Skeleton kind="rows" count={2} className="py-2" />
           ) : candidates.length ? (
             <ul className={cn(SHEET_CARD, "divide-y divide-foreground/[0.07]")}>{candidates.map((id) => item({ id }, true))}</ul>
           ) : (
@@ -785,7 +785,7 @@ function CommunityEvents({ community }: { community: Community }) {
               <button
                 type="button"
                 onClick={() => openAt(router, chat.id, m.id)}
-                className="focus-inset flex min-h-[64px] w-full items-center gap-3.5 ps-3.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+                className="focus-inset flex min-h-[64px] w-full items-center gap-3.5 ps-3.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
               >
                 <span className="metal grid size-11 shrink-0 place-items-center rounded-[14px] leading-none" aria-hidden suppressHydrationWarning>
                   <span className="text-[16px] font-bold tabular-nums">{day}</span>

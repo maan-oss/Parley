@@ -19,6 +19,7 @@ import { useI18n } from "./i18n";
 import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
 import { useApp } from "./provider";
 import { spring } from "./ui";
+import { useTuck } from "./panel-tuck";
 import { OwnSticker, PackStickerImage, stickerName } from "./sticker-art";
 
 // How long a tap on the section bar holds its highlight while the list scrolls there (see jump).
@@ -69,7 +70,7 @@ function offsetIn(list: HTMLElement, el: HTMLElement): number {
   return el.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
 }
 
-export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick: StickerPick) => void; onCreate: () => void; onSharePack?: () => void }) {
+export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPick: (pick: StickerPick) => void; onCreate: () => void; onSharePack?: () => void; onBrowse?: () => void }) {
   const { t, dir } = useI18n();
   const { toast } = useApp();
   const shelf = useShelf();
@@ -78,6 +79,9 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const floating = useSectionHeading(listRef, 18);
+  // Scrolled down by hand, the search tucks away (panel-tuck.ts), as the emoji's does.
+  const tuckShelf = useTuck(onBrowse);
+  const searchRef = useRef<HTMLInputElement>(null);
   const press = useRef<{ timer: number; x: number; y: number; fired: boolean } | null>(null);
   // A tap outside an open menu only closes it: the sticker under that tap isn't sent.
   const dismissing = useRef(false);
@@ -120,10 +124,15 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
     list.scrollTo({ top: offsetIn(list, el), behavior: "smooth" });
   };
   const letGo = () => (holdUntil.current = 0);
+  const byHand = (e: { timeStamp: number }) => {
+    letGo();
+    tuckShelf.byHand(e);
+  };
 
-  const onScroll = () => {
+  const onScroll = (e: { timeStamp: number }) => {
     const list = listRef.current;
     if (!list) return;
+    tuckShelf.follow(list, e.timeStamp, !!q || !!menu || document.activeElement === searchRef.current);
     // The list moving away from under an open menu closes it (a scroll that was still arriving as it opened doesn't).
     if (menu && Math.abs(list.scrollTop - menu.scrollTop) > 6) setMenu(null);
     if (held(holdUntil)) return;
@@ -209,7 +218,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
         onPointerCancel={onPointerEnd}
         onPointerLeave={onPointerEnd}
         className={cn(
-          "group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[8%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.05] focus-visible:bg-foreground/[0.06] active:scale-[0.92]",
+          "group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[8%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:scale-[0.92]",
           menu?.cell.ref === cell.ref && "bg-foreground/[0.07]",
           className,
         )}
@@ -256,7 +265,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
       ref={rootRef}
       // While a sticker's menu is open, Escape is the menu's (composer.tsx leaves it alone).
       data-sticker-menu-open={menu ? "" : undefined}
-      className="relative flex h-full flex-col"
+      className="tuck-col relative flex flex-col"
+      data-tucked={tuckShelf.tucked || undefined}
       onPointerDown={(e) => {
         dismissing.current = false;
         if (menu && !(e.target as HTMLElement).closest("[data-sticker-menu]")) {
@@ -265,10 +275,11 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
         }
       }}
     >
-      <div className="px-2 pt-2">
+      <div inert={tuckShelf.tucked || undefined} className="tuck-row px-2 pt-2">
         <label data-search-field className="search-field flex h-9 items-center gap-2 rounded-full px-3">
           <Search size={15} className="shrink-0 text-muted-foreground" />
           <input
+            ref={searchRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
@@ -332,7 +343,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack }: { onPick: (pick:
 
       <div className="relative flex min-h-0 flex-1 flex-col">
       <SectionHeading state={floating} className="px-3 pt-2.5 pb-1.5" />
-      <div ref={listRef} onScroll={onScroll} onWheel={letGo} onTouchStart={letGo} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={floating.on ? FADE_TOP : undefined}>
+      <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="tuck-list relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5" dir={dir} style={floating.on ? FADE_TOP : undefined}>
         {results ? (
           results.length ? (
             <div className={cn(grid, "pt-2")}>{results.map((s) => cellButton({ ref: s.id, pack: s, own: false }, `q-${s.id}`))}</div>

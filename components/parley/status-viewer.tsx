@@ -1002,7 +1002,7 @@ function Story({
         {/* The music's record, emoji and name tags, where the poster put them, under the sticker. A tap goes through them. */}
         {record?.at && (
           <PlacedView key={`record-${current.id}`} place={record.at} cardW={card.w} cardH={card.h}>
-            {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} art={songArtOf(record.art)} />}
+            {record.voice ? <VoiceNoteArt wave={Array.isArray(record.wave) ? record.wave.filter((v) => typeof v === "number") : []} duration={record.dur} progress={musicMs ? progress : 1} playing={!holding} /> : <MusicRecord title={record.title} playing={!holding} audio={musicRef} art={songArtOf(record.art)} />}
           </PlacedView>
         )}
         {decor.length > 0 && (

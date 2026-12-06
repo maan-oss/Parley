@@ -14,7 +14,7 @@ import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { findPeople } from "@/app/actions";
 import { useApp } from "./provider";
-import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, Tick } from "./ui";
+import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, PickMark } from "./ui";
 
 import { nameList } from "./activity";
 import { warmWallpaper } from "./wallpaper-ready";
@@ -250,7 +250,7 @@ export function ContactSheet({
 function PersonButton({ u, onClick }: { u: User; onClick: () => void }) {
   return (
     <li>
-      <button onClick={onClick} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]">
+      <button onClick={onClick} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
         <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} />
         <span className="min-w-0">
           <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
@@ -368,15 +368,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
                           onClick={() => setAnswer(i)}
                           className="hit-area relative grid size-8 shrink-0 place-items-center rounded-full"
                         >
-                          <span className={cn("grid size-[22px] place-items-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-200", right ? "border-transparent bg-[#22A06B] text-white" : "border-foreground/30")}>
-                            <AnimatePresence initial={false}>
-                              {right && (
-                                <motion.span key="tick" initial={{ transform: "scale(0)", opacity: 0 }} animate={{ transform: "scale(1)", opacity: 1 }} exit={{ transform: "scale(0)", opacity: 0 }} transition={popSpring} className="grid place-items-center">
-                                  <Check size={13} strokeWidth={2.8} />
-                                </motion.span>
-                              )}
-                            </AnimatePresence>
-                          </span>
+                          <PickMark on={right} fill="green" />
                         </button>
                       </motion.span>
                     )}
@@ -416,7 +408,7 @@ export function PollSheet({ open, onClose, onCreate }: { open: boolean; onClose:
               setOptions((arr) => [...arr, ""]);
               setOptionKeys((arr) => [...arr, uid()]);
             }}
-            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground"
+            className="flex h-11 items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground"
           >
             <Plus size={16} /> {t("thread.poll.addOption")}
           </button>
@@ -516,7 +508,7 @@ export function ForwardSheet({ open, onClose, chatIds, onPick, title }: { open: 
       <ul role="list" className="-mx-2 flex flex-col">
         {list.map((c) => (
           <li key={c.id}>
-            <button onClick={() => onPick(c.id)} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.05] active:bg-foreground/[0.07]">
+            <button onClick={() => onPick(c.id)} className="flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
               <Avatar name={c.name} hue={c.hue} photo={c.photo} size={42} />
               <span className="min-w-0 truncate text-[15.5px] font-medium">{c.name}</span>
             </button>
@@ -643,7 +635,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                   aria-checked={on}
                   aria-disabled={off || undefined}
                   onClick={() => toggle(c)}
-                  className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-[background-color,opacity] duration-150 hover:bg-foreground/[0.05] active:bg-foreground/[0.07]", off && "opacity-45")}
+                  className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-[background-color,opacity] duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.1]", off && "opacity-45")}
                 >
                   <Avatar name={c.name} hue={c.hue} photo={c.photo} size={44} />
                   <span className="min-w-0 flex-1">
@@ -654,9 +646,7 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
                       </span>
                     )}
                   </span>
-                  <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-[background-color] duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
-                    <Tick on={on} size={13} strokeWidth={3} />
-                  </span>
+                  <PickMark on={on} size={24} />
                 </button>
               </li>
             );
@@ -1360,9 +1350,9 @@ function ThemeTile({
               initial={{ transform: "scale(0.4)", opacity: 0 }}
               animate={{ transform: "scale(1)", opacity: 1 }}
               transition={popSpring}
-              className={cn("absolute end-2 top-2 grid size-5 place-items-center rounded-full border-2 transition-[background-color] duration-base", picked ? "metal border-transparent text-(--metal-text)" : "border-white bg-black/25")}
+              className="absolute end-2 top-2 grid"
             >
-              {picked && <Check size={12} strokeWidth={2.8} />}
+              <PickMark on={picked} size={20} photo />
             </motion.span>
           </>
         )}
@@ -1409,7 +1399,7 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
                 role="radio"
                 aria-checked={on}
                 onClick={() => pick(o.value, o.label)}
-                className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04]"
+                className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.065]"
               >
                 <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium">{o.label}</span>
                 <RadioMark on={on} group={`disappearing-${chat.id}`} />

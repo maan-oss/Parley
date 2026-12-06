@@ -436,6 +436,16 @@ async function alertUrl(url) {
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
+  // A call ringing on an open page (tones.ts, the ring's own alert): back to that page as it is, the call on it.
+  if (event.notification.data && event.notification.data.ring) {
+    event.waitUntil(
+      self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windows) => {
+        const w = windows.find((c) => "focus" in c);
+        return w ? w.focus() : self.clients.openWindow("/chats");
+      }),
+    );
+    return;
+  }
   const raw = (event.notification.data && event.notification.data.url) || "/chats";
   event.waitUntil(
     Promise.all([alertUrl(raw), self.clients.matchAll({ type: "window", includeUncontrolled: true })]).then(([url, windows]) => {

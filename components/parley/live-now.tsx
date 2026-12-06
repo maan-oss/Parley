@@ -174,7 +174,7 @@ function LiveNowBody({ chatId }: { chatId: Id }) {
                   disabled={!at}
                   data-live-now-row={m.id}
                   onClick={() => setFocus(on ? null : m.id)}
-                  className={cn("flex min-h-[64px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07] disabled:opacity-60", on && "bg-foreground/[0.06]")}
+                  className={cn("flex min-h-[64px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] disabled:opacity-60", on && "bg-foreground/[0.06]")}
                 >
                   <AvatarPin user={who} size={38} ripple={on} />
                   <span className="min-w-0 flex-1">
@@ -209,7 +209,7 @@ function LiveNowBody({ chatId }: { chatId: Id }) {
           type="button"
           onClick={locate}
           disabled={here.status === "asking"}
-          className="glass inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-[14px] font-medium transition-[transform,background-color] hover:bg-foreground/[0.05] active:scale-[0.98] disabled:opacity-60"
+          className="glass inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-[14px] font-medium transition-[transform,background-color] hover:bg-foreground/[0.065] active:scale-[0.98] disabled:opacity-60"
         >
           {here.status === "asking" ? <Spinner size={15} /> : <LocateFixed size={16} strokeWidth={1.8} />}
           {here.status === "off" ? t("thread.liveNow.distanceOff") : t("thread.liveNow.showDistance")}

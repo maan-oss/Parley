@@ -164,7 +164,7 @@ export function PostCard({
           type="button"
           onClick={onComments}
           data-post-comments={post.comments}
-          className="-mx-4 mt-3 -mb-4 flex min-h-12 items-center gap-2.5 rounded-b-[22px] border-t border-foreground/[0.07] px-4 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07] md:-mx-5 md:-mb-5 md:px-5"
+          className="-mx-4 mt-3 -mb-4 flex min-h-12 items-center gap-2.5 rounded-b-[22px] border-t border-foreground/[0.07] px-4 text-start text-[14px] font-medium transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] md:-mx-5 md:-mb-5 md:px-5"
         >
           <MessageCircle size={17} strokeWidth={1.9} aria-hidden className="shrink-0 text-muted-foreground" />
           <span className="min-w-0 flex-1 truncate">{post.comments > 0 ? t("channels.post.comments", { count: post.comments }) : t("channels.post.comment")}</span>

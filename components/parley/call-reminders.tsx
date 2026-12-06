@@ -105,7 +105,7 @@ export function RemindSheet({ call, open, onClose }: { call: CallLog | null; ope
     toast(t("calls.callback.removed"));
     onClose();
   };
-  const row = "flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start text-[15.5px] transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] focus-inset";
+  const row = "flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start text-[15.5px] transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] focus-inset";
 
   return (
     <PickerSheet

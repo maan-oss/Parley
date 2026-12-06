@@ -25,7 +25,7 @@ import type { TextContent, TextItem } from "pdfjs-dist/types/src/display/api";
 import { copyToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
-import { BackChevron, IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion } from "./ui";
+import { BackChevron, IconButton, Sheet, Spinner, popSpring, spring, useIsDesktop, useLayer, useMounted, useReduceMotion, Skeleton } from "./ui";
 
 type Size = { w: number; h: number };
 type DocShow = "pdf" | "text" | "table" | "image" | "card";
@@ -322,7 +322,7 @@ function Viewer({ src, name, ext, color, details, size, onClose, origin }: Viewe
                     type="button"
                     onClick={openPages}
                     aria-haspopup="dialog"
-                    className="hit-area relative flex max-w-full min-w-0 flex-col items-center rounded-[12px] px-2 py-0.5 transition-[background-color,transform] duration-150 hover:bg-foreground/[0.05] active:scale-[0.96] active:bg-foreground/[0.07]"
+                    className="hit-area relative flex max-w-full min-w-0 flex-col items-center rounded-[12px] px-2 py-0.5 transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.96] active:bg-foreground/[0.1]"
                   >
                     <span dir="auto" className="max-w-full truncate text-[15px] leading-tight font-semibold">{name}</span>
                     <span className="flex h-4 max-w-full items-center gap-0.5 text-[12px] leading-4 text-muted-foreground tabular-nums">
@@ -495,19 +495,6 @@ function FindCount({ found }: { found: Found | null }) {
 
 // ----- What's shown -----
 
-// A sheet while the file is being read: lines of grey that shimmer, the shape of a page of writing.
-function Loading() {
-  const lines = [92, 78, 85, 60, 0, 88, 70, 82, 54, 0, 90, 66];
-  return (
-    <div className="min-h-0 flex-1 overflow-hidden p-3">
-      <div aria-hidden className="mx-auto flex aspect-[1/1.414] w-full max-w-[860px] flex-col gap-3 rounded-[6px] bg-white px-[9%] pt-[11%] shadow-[0_10px_30px_-18px_rgb(0_0_0/0.45),0_0_0_0.5px_rgb(0_0_0/0.06)]">
-        <span className="doc-shimmer mb-3 h-4 w-[46%] rounded-full" />
-        {lines.map((w, i) => (w ? <span key={i} className="doc-shimmer h-2.5 rounded-full" style={{ width: `${w}%`, animationDelay: `${i * 40}ms` }} /> : <span key={i} className="h-2" />))}
-      </div>
-    </div>
-  );
-}
-
 function Trouble({ src, name, text }: { src: string; name: string; text: string }) {
   const { t, dir } = useI18n();
   return (
@@ -549,7 +536,7 @@ function TextBody({ file, table, json }: { file: Blob | null; table: string | nu
     };
   }, [file, json, cut]);
   const rows = useMemo(() => (text !== null && table ? parseRows(text, table).slice(0, ROWS_MAX) : null), [text, table]);
-  if (text === null) return <Loading />;
+  if (text === null) return <Skeleton kind="lines" className="flex-1" />;
   return (
     <div className="min-h-0 flex-1 overflow-auto overscroll-contain p-3">
       <Paper>
@@ -622,7 +609,7 @@ function ImageBody({ file, name }: { file: Blob | null; name: string }) {
     },
     [url],
   );
-  if (!url) return <Loading />;
+  if (!url) return <Skeleton kind="block" className="min-h-0 flex-1 p-3" />;
   return (
     <div className="grid min-h-0 flex-1 place-items-center overflow-auto p-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1361,7 +1348,7 @@ function PdfBody({
         className="relative min-h-0 flex-1 touch-pan-x touch-pan-y overflow-auto overscroll-contain"
       >
         {!doc || !words || !width ? (
-          <Loading />
+          <Skeleton kind="lines" count={14} />
         ) : (
           <div ref={contentRef} style={{ width: Math.max(columnWidth + PAD * 2, 0), margin: zoom === 1 ? "0 auto" : undefined, padding: PAD } as CSSProperties} className="will-change-transform">
             <div className="flex flex-col items-center" style={{ gap: GAP }}>
@@ -1736,7 +1723,7 @@ const Thumb = memo(function Thumb({ doc, n, size, current, hits, onPick, watch }
       onClick={() => onPick(n)}
       aria-current={current ? "page" : undefined}
       aria-label={hits ? t("thread.pdf.pages.hits", { n, count: hits }) : t("thread.pdf.pages.page", { n })}
-      className="flex min-w-0 flex-col items-center gap-1.5 rounded-[14px] p-1.5 transition-[background-color,transform] duration-150 hover:bg-foreground/[0.04] active:scale-[0.96] active:bg-foreground/[0.06]"
+      className="flex min-w-0 flex-col items-center gap-1.5 rounded-[14px] p-1.5 transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.96] active:bg-foreground/[0.1]"
     >
       <span
         ref={face}

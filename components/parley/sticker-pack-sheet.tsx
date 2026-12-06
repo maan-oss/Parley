@@ -6,7 +6,6 @@
 // MAX_PACK_STICKERS at once, as in WhatsApp. Loaded only when it opens.
 
 import { useState, useSyncExternalStore } from "react";
-import { Check } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
 import { MAX_PACK_STICKERS } from "@/lib/gifs";
@@ -14,7 +13,7 @@ import { pictureBlob, serverShelf, shelfSnapshot, subscribeShelf } from "@/lib/s
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
 import { PickerSheet } from "./pickers";
-import { Button } from "./ui";
+import { Button, PickMark } from "./ui";
 import { OwnSticker } from "./sticker-art";
 
 const NAME_MAX = 60;
@@ -86,15 +85,7 @@ function PackBody({ onSend }: { onSend: (stickers: Blob[], name: string) => void
               )}
             >
               <OwnSticker src={shelf.urls[id]} clip={!!shelf.clips[id]} alt="" />
-              <span
-                aria-hidden
-                className={cn(
-                  "absolute end-1.5 top-1.5 grid size-[22px] place-items-center rounded-full border-2 transition-colors",
-                  on ? "metal border-transparent" : "border-foreground/30 bg-surface",
-                )}
-              >
-                {on && <Check size={13} strokeWidth={3} />}
-              </span>
+              <PickMark on={on} photo className="absolute end-1.5 top-1.5" />
             </button>
           );
         })}

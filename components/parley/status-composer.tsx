@@ -20,7 +20,7 @@ import type { Translate } from "@/lib/i18n";
 import type { Id, LinkPreview, MediaQuality, Settings, Status, StatusDecor, StatusMeta, StatusPlace, StatusSticker } from "@/lib/types";
 import { useApp } from "./provider";
 import { shareInBackground } from "./status-pending";
-import { AutoHeight, DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
+import { DUR, EASE, fade, RadioMark, Sheet, spring, useLayer } from "./ui";
 import { ColourButtonFace, ColourPanel, ColourPicker, PanelSwitch } from "./colour-popover";
 import { EDIT_PLACE, EmojiArt, MentionSheet, MusicRecord, NameTag, PLACE_SCALE, PlaceLayer, StickerTray, cleanPlace, keepPlace, type PlacedItem, type TrayPick } from "./status-place";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
@@ -308,7 +308,7 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
                 // The whole row is the choice, with its disc at the far end as every list of choices has it. Where the choice
                 // has its own settings (who your contacts are, who your close friends are), a small button for them sits
                 // under its line, inside the row, rather than crowding the disc.
-                <div key={o.key} className="relative flex min-h-[64px] items-center gap-3.5 ps-4 pe-4 py-3 transition-colors hover:bg-foreground/[0.04]">
+                <div key={o.key} className="relative flex min-h-[64px] items-center gap-3.5 ps-4 pe-4 py-3 transition-colors hover:bg-foreground/[0.065]">
                   <button
                     type="button"
                     role="radio"
@@ -316,7 +316,7 @@ function AudienceSheet({ open, onClose }: { open: boolean; onClose: () => void }
                     aria-label={o.sub ? `${o.label}, ${o.sub}` : o.label}
                     data-circle={o.value}
                     onClick={() => pick(o)}
-                    className="focus-inset absolute inset-0 active:bg-foreground/[0.06]"
+                    className="focus-inset absolute inset-0 active:bg-foreground/[0.1]"
                   />
                   <span aria-hidden className="pointer-events-none shrink-0">
                     {o.value === "close" ? <CloseMark size={26} /> : <span className="grid size-[26px] place-items-center rounded-full bg-foreground/[0.07]"><Lock size={13} strokeWidth={2} /></span>}
@@ -395,12 +395,10 @@ export function StatusColours({ open, onClose, bg, onBg, ink, onInk, light }: { 
         ) : undefined
       }
     >
-      {/* The words can be made see-through and the background can't: going to the words, the panel grows as their third
-          slider opens out, and shrinks back going to the background, rather than keeping an empty space for it. The sliders
-          the two share glide to the other's colour. */}
-      <AutoHeight eased>
-        <ColourPicker hex={words ? (ink ?? (light ? "#1d1b18" : "#ffffff")) : statusColourHex(bg)} onMix={(hex) => (words ? onInk?.(hex) : onBg(hex))} alpha={words} light={light} />
-      </AutoHeight>
+      {/* The words can be made see-through and the background can't. The panel keeps one size either way: the third slider's
+          room is kept, and the slider fades in and out of it, while the two the colours share glide to the other's colour. (The
+          panel growing and shrinking under the switch, a resize of the drawer each time, never moved as one smooth piece.) */}
+      <ColourPicker hex={words ? (ink ?? (light ? "#1d1b18" : "#ffffff")) : statusColourHex(bg)} onMix={(hex) => (words ? onInk?.(hex) : onBg(hex))} alpha={words} reserve light={light} />
     </ColourPanel>
   );
 }
@@ -538,7 +536,9 @@ export function StageButton({ label, onClick, pressed, light = false, children, 
       className={cn(
         "grid size-10 shrink-0 place-items-center rounded-full transition-[background-color,transform,opacity] duration-150 active:scale-[0.92] disabled:opacity-40",
         light ? "bg-[#1d1b18]/[0.08] text-[#1d1b18] hover:bg-[#1d1b18]/[0.14] [--ring:rgb(29_27_24/0.6)]" : "glass-dark hover:bg-black/55 focus-light",
-        pressed && (light ? "bg-[#1d1b18]/[0.18]" : "bg-white/25"),
+        // Pressed (its panel open) it stays lit under the pointer too: the plain hover was the unpressed look, so pointing at the
+        // open colour button made it seem to close.
+        pressed && (light ? "bg-[#1d1b18]/[0.18] hover:bg-[#1d1b18]/[0.22]" : "bg-white/25 hover:bg-white/30"),
         className,
       )}
     >

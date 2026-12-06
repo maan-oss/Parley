@@ -575,7 +575,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
               type="button"
               disabled={!pos}
               onClick={sendHere}
-              className="glass flex w-full items-center gap-3.5 rounded-[20px] px-4 py-3 text-start transition-colors hover:bg-foreground/[0.05] disabled:opacity-50"
+              className="glass flex w-full items-center gap-3.5 rounded-[20px] px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] disabled:opacity-50"
             >
               <span className="metal grid size-10 shrink-0 place-items-center rounded-full"><MapPin size={18} strokeWidth={1.8} /></span>
               <span className="min-w-0">
@@ -659,7 +659,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                                 type="button"
                                 data-dest-option
                                 onClick={() => pickDest(option)}
-                                className="flex w-full items-center gap-3 rounded-[16px] px-2.5 py-2 text-start transition-colors hover:bg-foreground/[0.05]"
+                                className="flex w-full items-center gap-3 rounded-[16px] px-2.5 py-2 text-start transition-colors hover:bg-foreground/[0.065]"
                               >
                                 <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]"><MapPin size={16} strokeWidth={1.8} /></span>
                                 <span className="min-w-0 flex-1">
@@ -701,7 +701,7 @@ function LocationBody({ onSendPin, onShareLive }: { onSendPin: (pos: { lat: numb
                       type="button"
                       aria-pressed={on}
                       onClick={() => pick(option)}
-                      className={cn("flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-start transition-colors", on ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.05]")}
+                      className={cn("flex w-full items-center gap-3 rounded-[16px] px-3 py-2.5 text-start transition-colors", on ? "bg-foreground/[0.08]" : "hover:bg-foreground/[0.065]")}
                     >
                       <span className="grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.06]"><MapPin size={16} strokeWidth={1.8} /></span>
                       <span className="min-w-0 flex-1">

@@ -71,7 +71,7 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
   ];
   const marks = useId();
   const current = chatTone(chat);
-  const row = "focus-inset flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
+  const row = "focus-inset flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]";
   return (
     <Sheet open={open} onClose={onClose} title={t("info.notify.title")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6">

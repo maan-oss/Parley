@@ -44,7 +44,7 @@ import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
 import { useApp, useCalmMotion } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, ConfirmSheet, Group, Loading, Reveal, Row, Segmented, Sheet, Switch, spring, useNow, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, ConfirmSheet, Group, Reveal, Row, Segmented, Sheet, Switch, spring, useNow, usePrefersReducedMotion, Skeleton } from "./ui";
 // Choices and the sheet card are the Privacy section's own; this module is loaded from Settings when Family opens.
 import { PickerSheet } from "./pickers";
 import { Choices, SHEET_CARD } from "./settings";
@@ -246,7 +246,7 @@ function CodeSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
             {arrived ? (
               <ConfirmPanel link={arrived} onDone={close} />
             ) : phase.kind === "loading" ? (
-              <Loading label={t("settings.family.code.making")} className="h-[420px]" />
+              <Skeleton kind="qr" label={t("settings.family.code.making")} className="h-[420px]" />
             ) : phase.kind === "error" ? (
               <Outcome icon={ShieldHouse} title={t("settings.family.code.failed")} text={errorText(phase.why)} action={<Button variant="glass" onClick={close}>{t("common.close")}</Button>} />
             ) : expired ? (

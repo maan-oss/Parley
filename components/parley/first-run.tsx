@@ -227,7 +227,9 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
       }
       // The phone's bars go back to the page's colour half way through, as the dark is half gone.
       window.setTimeout(() => barsDark(false), LIGHTS_UP_MS / 2);
-      after.current(way, true);
+      // The first screen is drawn under the light once it is on its way: drawn in the same moment as the press, the light
+      // waited on it, and the screen held still a beat before anything moved.
+      requestAnimationFrame(() => window.setTimeout(() => after.current(way, true), 0));
     };
 
     // Measured with the view at rest: the mark at its full size in the middle of the screen.
@@ -263,9 +265,12 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
     let landed = false;
     let risen = false;
     let titled = false;
+    // In a browser the film's dark is there from the first frame (data-film-dark): the lights going down over a page with
+    // nothing on it yet read as a blank page flashing to black. After the app's launch screen they go down over its mark.
+    if (!splash && el.stage) el.stage.style.opacity = "1";
     const tick = (now: number) => {
       const ms = (now - t0) / pace;
-      if (el.stage) el.stage.style.opacity = part(ms, FILM.dim).toFixed(3);
+      if (el.stage && splash) el.stage.style.opacity = part(ms, FILM.dim).toFixed(3);
 
       const k = unit((ms - FILM.stroke[0]) / (FILM.stroke[1] - FILM.stroke[0]));
       const laid = strokeProgress(glide(k));
@@ -309,7 +314,7 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
       window.removeEventListener("keydown", skip, true);
       window.removeEventListener("resize", resized);
     };
-  }, []);
+  }, [splash]);
 
   // The two ways in. The first is the one thing filled on the screen: paper on the dark, as the mark is. The second is words
   // only, as a phone's own setup puts its quieter choice. Both are the same height, so a finger finds either.
@@ -318,7 +323,7 @@ export function HelloFilm({ onDone, splash = false }: { onDone: (way?: Way, lit?
     <>
       {/* The app's launch screen left the whole mark here; it goes as the lights go down. */}
       {splash && <Logo size={LAUNCH_MARK} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />}
-      <div ref={stage} aria-hidden data-film-stage className="pointer-events-none absolute inset-0 opacity-0" style={{ background: DARK }} />
+      <div ref={stage} aria-hidden data-film-stage data-film-dark={splash ? undefined : ""} className="pointer-events-none absolute inset-0 opacity-0" style={{ background: DARK }} />
       {/* The view: everything the film looks at. Drawing back and rising to the title are this layer's own transform. */}
       <div ref={camera} aria-hidden className="pointer-events-none absolute inset-0 grid origin-center place-items-center will-change-transform">
         {/* data-launch-mark: the first screen measures this to move its own mark from here (auth-screen.tsx). */}

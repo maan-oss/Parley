@@ -205,7 +205,7 @@ export function ImportPanel({ flow, heading = true }: { flow: ChatImport; headin
                         transition={reduce ? { duration: 0 } : { ...spring, delay: 0.08 + i * 0.07 }}
                         whileTap={reduce ? undefined : { scale: 0.97 }}
                         aria-label={`${SOURCES[which].name}. ${t(`settings.import.source.${which}`)}`}
-                        className={cn("glass flex h-full w-full items-center gap-4 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.04]", !spans(i) && "@[24rem]/imp:flex-col @[24rem]/imp:items-start @[24rem]/imp:gap-3")}
+                        className={cn("glass flex h-full w-full items-center gap-4 rounded-[22px] p-4 text-start transition-colors hover:bg-foreground/[0.065]", !spans(i) && "@[24rem]/imp:flex-col @[24rem]/imp:items-start @[24rem]/imp:gap-3")}
                       >
                         <SourceMark source={which} />
                         <span className="min-w-0">

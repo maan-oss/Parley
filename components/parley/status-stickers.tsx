@@ -202,7 +202,7 @@ export function StickerSheet({ open, onClose, draft, start, onDone, onRemove }: 
                 onClick={addOption}
                 disabled={options.length >= POLL_OPTIONS_MAX}
                 tabIndex={options.length >= POLL_OPTIONS_MAX ? -1 : undefined}
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.05] hover:text-foreground disabled:pointer-events-none"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-2xl text-[14px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065] hover:text-foreground disabled:pointer-events-none"
               >
                 <Plus size={16} /> {t("thread.poll.addOption")}
               </button>

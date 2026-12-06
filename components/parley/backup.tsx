@@ -78,7 +78,7 @@ export function BackupSheet({ open, onClose }: { open: boolean; onClose: () => v
         </form>
         <form onSubmit={restore} className="glass flex flex-col gap-3 rounded-[22px] p-4">
           <BackupHead icon={Upload} title={t("settings.backup.restoreTitle")} />
-          <label className="field flex h-14 cursor-pointer items-center gap-2.5 rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.03]">
+          <label className="field flex h-14 cursor-pointer items-center gap-2.5 rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.065]">
             <FileUp size={16} className="shrink-0 text-muted-foreground" aria-hidden />
             <span className={cn("min-w-0 flex-1 truncate", !file && "text-muted-foreground")}>{file ? file.name : t("settings.backup.file")}</span>
             <input type="file" accept="application/json,.json" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />

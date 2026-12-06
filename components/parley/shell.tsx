@@ -25,7 +25,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Unfold, Avatar, DUR, EASE_CSS, Loading, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide } from "./ui";
+import { Unfold, Avatar, DUR, EASE_CSS, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide, Skeleton } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -45,7 +45,7 @@ import { useSelectBarUp } from "./select-bars";
 import { pushedOnPhone } from "./screen-push";
 import { AccountGlyph, OthersDot, useAccountsPress, useOtherAccounts } from "./accounts-store";
 import { LinkBrowserHost } from "./link-browser-host";
-import { revealTab, screensDrawn } from "./tab-reveal";
+import { revealTab, screenArea, screensDrawn } from "./tab-reveal";
 
 // Bump to share's sheet loads the first time a bump starts.
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
@@ -252,8 +252,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   // While the first-run setup is being opened, a quiet spinner rather than an empty page.
   if (needsSetup) {
     return (
-      <div className="app-canvas grid h-dvh w-full place-items-center">
-        <Loading />
+      <div className="app-canvas h-dvh w-full">
+        <Skeleton kind="page" />
       </div>
     );
   }
@@ -374,11 +374,12 @@ export function screenEnter(el: HTMLElement | null, move: ScreenMove, rtl: boole
     return;
   }
   if (move === "forward" || move === "back") {
+    // A short way, quickly, and done: a spring's long tail left the screen creeping the last few pixels for half a second.
     const s = rtl ? -1 : 1;
-    const slide = springCss(0.32, 0);
-    const dx = move === "forward" ? s * 48 : s * -32;
-    el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: slide.duration, easing: slide.easing });
-    el.animate([{ opacity: 0.75 }, { opacity: 1 }], { duration: 110, easing: EASE_CSS });
+    el.getAnimations().forEach((a) => a.cancel());
+    const dx = move === "forward" ? s * 28 : s * -20;
+    el.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    el.animate([{ opacity: 0.6 }, { opacity: 1 }], { duration: 140, easing: EASE_CSS });
   }
 }
 
@@ -491,6 +492,13 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
     const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : tabs ? "forward" : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
+    // Back to a tab (Chats from Communities or Channels, Updates from its archive): the tab is simply there again, as it was
+    // left. The screen being left can't slide away over it (it is put away at once), so the tab nudging in from the side
+    // on its own read as a stray piece sliding and creeping into place.
+    if (direction === "back" && ROOT_PATHS.has(pathname)) {
+      screenEnter(mainRef.current, "tab-back", dir === "rtl", reduce);
+      return;
+    }
     screenEnter(mainRef.current, direction, dir === "rtl", reduce);
   }, [pathname, split, reduce, dir, mainRef]);
 }
@@ -589,7 +597,7 @@ function ConnectionBar() {
               disabled={waiting.length === 0}
               onClick={() => setListOpen(true)}
               aria-haspopup="dialog"
-              className="focus-inset flex min-h-[calc(env(safe-area-inset-top)+38px)] w-full items-center justify-center gap-2 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl transition-colors enabled:hover:text-foreground enabled:active:bg-foreground/[0.04] disabled:cursor-default md:min-h-8 md:pt-1.5"
+              className="focus-inset flex min-h-[calc(env(safe-area-inset-top)+38px)] w-full items-center justify-center gap-2 border-b border-(--glass-line) bg-[color-mix(in_oklab,var(--card)_92%,transparent)] px-4 pt-[calc(env(safe-area-inset-top)+6px)] pb-1.5 text-[12.5px] font-medium text-muted-foreground backdrop-blur-xl transition-colors enabled:hover:text-foreground enabled:active:bg-foreground/[0.1] disabled:cursor-default md:min-h-8 md:pt-1.5"
             >
               <Spinner size={13} className="shrink-0" />
               <span>{shown === "offline" ? t("chats.connection.waiting") : t("chats.connection.connecting")}</span>
@@ -838,7 +846,20 @@ const UNSWELL = `${1.14 / 1.2} ${1.14 / 1.36}`;
 // message in a chat that doesn't move the badge leaves them be.
 function Rail({ pathname, onSearch }: { pathname: string; onSearch: () => void }) {
   const { state } = useApp();
-  return <RailView pathname={pathname} onSearch={onSearch} me={state.me} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} />;
+  const split = useIsSplit();
+  // On a computer each area is left as it was, as WhatsApp's own app does: a chat open in Chats is still open coming back from
+  // Calls, a channel still open in Channels. Its rail item goes back to just that, so the screen kept on the page is shown at the
+  // click (tab-reveal.ts) rather than drawn again by the router without it. On a phone a tab opens at its list, as tabs do there.
+  const [left, setLeft] = useState<Record<string, string>>({});
+  const area = screenArea(pathname);
+  if (area && left[area] !== pathname) setLeft({ ...left, [area]: pathname });
+  const chatLeft = /^\/chats\/([^/]+)(?:\/info)?\/?$/.exec(left.chats ?? "");
+  const chatThere = !!chatLeft && state.chats.some((c) => c.id === decodeURIComponent(chatLeft[1]));
+  const chats = split && chatThere ? left.chats : undefined;
+  const channels = split && left.channels?.startsWith("/channels/") ? left.channels : undefined;
+  const communities = split && left.communities?.startsWith("/communities/") ? left.communities : undefined;
+  const places = useMemo(() => ({ "/chats": chats, "/channels": channels, "/communities": communities }), [chats, channels, communities]);
+  return <RailView pathname={pathname} onSearch={onSearch} me={state.me} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} places={places} />;
 }
 
 const RailView = memo(function RailView({
@@ -847,12 +868,14 @@ const RailView = memo(function RailView({
   me,
   unread,
   showUpdates,
+  places,
 }: {
   pathname: string;
   onSearch: () => void;
   me: State["me"];
   unread: number;
   showUpdates: boolean;
+  places: Partial<Record<string, string | undefined>>;
 }) {
   const requests = useRequests();
   const { t, format } = useI18n();
@@ -939,10 +962,12 @@ const RailView = memo(function RailView({
         const active = isActive(here, tab.href);
         const badge = tab.href === "/chats" ? unread : tab.href === "/people" ? requests : 0;
         const label = t(tab.label);
+        // Where the area was left (Rail), or its list.
+        const href = places[tab.href] ?? tab.href;
         return (
           <Tooltip key={tab.href} text={label} side="end">
           <Link scroll={false}
-            href={tab.href}
+            href={href}
             prefetch
             data-glide-row={active ? "off" : ""}
             data-rail-tab={active ? "on" : ""}
@@ -952,8 +977,8 @@ const RailView = memo(function RailView({
             onClick={(e) => {
               if (!e.defaultPrevented && !e.metaKey && !e.ctrlKey && !isActive(here, tab.href)) {
                 setTapped(tab.href);
-                noteBarMove(tab.href);
-                revealTab(tab.href);
+                noteBarMove(href);
+                revealTab(href);
               }
             }}
           >

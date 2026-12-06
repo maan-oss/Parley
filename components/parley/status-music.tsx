@@ -215,7 +215,7 @@ export function MusicSheet({ open, initial, onClose, onDone, placeable = false }
             transition={spring}
             type="button"
             onClick={() => input.current?.click()}
-            className="glass flex w-full items-center gap-4 rounded-[22px] px-4 py-4 text-start transition-colors hover:bg-foreground/[0.04] active:scale-[0.99]"
+            className="glass flex w-full items-center gap-4 rounded-[22px] px-4 py-4 text-start transition-colors hover:bg-foreground/[0.065] active:scale-[0.99]"
           >
             {loading ? (
               <span aria-hidden className="grid size-12 shrink-0 place-items-center">

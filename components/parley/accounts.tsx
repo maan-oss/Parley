@@ -162,7 +162,7 @@ export function AccountsHost() {
 // A row's light, held or under the pointer, fills the whole row from edge to edge of the card: the row doesn't shrink as it is
 // pressed (a smaller row left its light short of the card's edges, and drew it in as the finger held).
 const ROW_BASE = "focus-inset flex w-full items-center gap-3.5 text-start";
-const ROW = `${ROW_BASE} transition-[background-color] duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]`;
+const ROW = `${ROW_BASE} transition-[background-color] duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1]`;
 const COUNT = "grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full bg-(--badge) px-1.5 text-[11.5px] font-bold text-(--badge-text) tabular-nums";
 
 function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: () => void }) {
@@ -311,7 +311,7 @@ function AccountsSheet({ open, onClose, onAdd }: { open: boolean; onClose: () =>
                 return (
                   <motion.li key={a.id} initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={{ ...settleSpring, delay: Math.min(i, 5) * 0.03 }} className="relative flex flex-col">
                     {/* The light is the whole row's, the arrow's end included, as one row; the arrow keeps its own round light. */}
-                    <div className="flex items-center transition-[background-color] duration-fast hover:bg-foreground/[0.04] has-[>button[data-account-row]:active]:bg-foreground/[0.07]">
+                    <div className="flex items-center transition-[background-color] duration-fast hover:bg-foreground/[0.065] has-[>button[data-account-row]:active]:bg-foreground/[0.07]">
                       <button
                         type="button"
                         data-account-row={a.id}
@@ -474,7 +474,7 @@ export function AccountsCardRow() {
   const { t, format } = useI18n();
   const { count, unread, others } = useOtherAccounts(state.me.id);
   return (
-    <button type="button" onClick={openAccounts} data-accounts-open className="focus-inset flex min-h-[52px] w-full items-center gap-3 border-t border-foreground/[0.07] px-5 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.04] active:bg-foreground/[0.07]">
+    <button type="button" onClick={openAccounts} data-accounts-open className="focus-inset flex min-h-[52px] w-full items-center gap-3 border-t border-foreground/[0.07] px-5 py-2.5 text-start transition-colors duration-fast hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
       {count > 1 ? (
         <span className="flex shrink-0 -space-x-2" aria-hidden>
           {others.slice(0, 3).map((a) => (

@@ -35,7 +35,7 @@ import { EVERYONE, isVideoNote, liveState, mentionLabels, metersBetween } from "
 import { parseMarks, splitCodeBlocks, type Inline } from "@/lib/format-text";
 import { copyToClipboard } from "@/lib/clipboard";
 import { askAgain, callableUser, openViewOnceMessage } from "@/app/actions";
-import { Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded } from "./ui";
+import { Unfold, ActionMenu, Avatar, ForwardedManyIcon, Sheet, Ticks, VideoNoteIcon, ViewOnceIcon, fadeFast, popSpring, progressSpring, spring, useMounted, useNow, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
 import { TypingDots } from "./activity";
 import { GoogleMap, MapsAnchor, shownPlace, usePlaceName } from "./google-map";
 import { MapArt, PinMark, mapSeed } from "./map-art";
@@ -416,18 +416,9 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
             animate={{ opacity: 1, transform: "translateX(0px)", transitionEnd: { transform: "none" } }}
             exit={{ opacity: 0, transform: `translateX(${-14 * sign}px)` }}
             transition={spring}
-            className={cn(
-              "grid size-[22px] shrink-0 place-items-center self-center rounded-full border-[1.5px] transition-[background-color,border-color] duration-150",
-              picked ? "metal border-transparent" : "border-foreground/35",
-            )}
+            className="grid shrink-0 place-items-center self-center"
           >
-            <AnimatePresence initial={false}>
-              {picked && (
-                <motion.span key="tick" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
-                  <Check size={13} strokeWidth={2.8} />
-                </motion.span>
-              )}
-            </AnimatePresence>
+            <PickMark on={picked} />
           </motion.span>
         )}
       </AnimatePresence>
@@ -1261,7 +1252,7 @@ function ProductMessage({ m, mine, tail, header }: { m: Message; mine: boolean; 
   const shown = shownFromCard(card);
   const action = cn(
     "flex h-11 items-center justify-center gap-1.5 text-[14px] font-semibold transition-colors",
-    mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+    mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.065] active:bg-foreground/[0.1]",
   );
   return (
     <Bubble mine={mine} tail={tail} className="w-[264px] max-w-full overflow-hidden p-[3px] pb-0">
@@ -2018,14 +2009,14 @@ function StatusMentionCard({ quote, mine, state }: { quote: StatusQuote; mine: b
       {!mine &&
         (live ? (
           <div className={cn("grid grid-cols-2 border-t", mine ? "border-(--bubble-out-wash)/12" : "border-foreground/[0.08]")}>
-            <button type="button" onClick={() => router.push(`/updates?view=${encodeURIComponent(quote.id)}`)} className="flex h-10 items-center justify-center gap-1.5 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.05]">
+            <button type="button" onClick={() => router.push(`/updates?view=${encodeURIComponent(quote.id)}`)} className="flex h-10 items-center justify-center gap-1.5 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.065]">
               <Eye size={15} aria-hidden /> {t("thread.statusMention.view")}
             </button>
             <button
               type="button"
               data-reshare
               onClick={() => router.push(`/updates?reshare=${encodeURIComponent(quote.id)}`)}
-              className="flex h-10 items-center justify-center gap-1.5 border-s border-foreground/[0.08] text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.05]"
+              className="flex h-10 items-center justify-center gap-1.5 border-s border-foreground/[0.08] text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.065]"
             >
               <Repeat2 size={15} aria-hidden /> {t("status.reshare.button")}
             </button>
@@ -2159,7 +2150,7 @@ function ContactCard({ m, state, mine, tail, header, onMessage }: { m: Message; 
   const self = c.id === state.me.id;
   const action = cn(
     "flex h-11 items-center justify-center gap-1.5 text-[14px] font-semibold transition-colors",
-    mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+    mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.065] active:bg-foreground/[0.1]",
   );
   return (
     // The action row runs to the bubble's bottom edge, so the bubble clips its corners rather than the row having its own.
@@ -2449,7 +2440,7 @@ function CalendarSheet({ message, before, onClose }: { message: Message | null; 
     toast(t("thread.event.calendar.saved"));
     onClose();
   };
-  const row = "focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]";
+  const row = "focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]";
   return (
     <Sheet open={!!event} onClose={onClose} title={t("thread.event.calendar.title")}>
       <div className="flex flex-col gap-3 px-5 pt-1 pb-6">
@@ -2777,7 +2768,7 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
             onClick={() => setResults(true)}
             className={cn(
               "-mx-3 -mb-1.5 rounded-b-[18px] py-2.5 text-center text-[14px] font-semibold transition-colors",
-              mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]",
+              mine ? "hover:bg-(--bubble-out-wash)/[0.06] active:bg-(--bubble-out-wash)/10" : "hover:bg-foreground/[0.065] active:bg-foreground/[0.1]",
             )}
           >
             {hidden ? t("thread.poll.viewResults") : t("thread.poll.viewVotes")}
@@ -2931,7 +2922,7 @@ function DocumentCard({ m, mine, className, restricted }: { m: Message; mine: bo
               setOpened(true);
               setViewing(true);
             }}
-            className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]", mine ? "hover:bg-(--bubble-out-wash)/[0.06]" : "hover:bg-foreground/[0.04]")}
+            className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[12px] p-1.5 transition-[background-color,transform] duration-150 active:scale-[0.98]", mine ? "hover:bg-(--bubble-out-wash)/[0.06]" : "hover:bg-foreground/[0.065]")}
           >
             {face}
           </a>

@@ -16,7 +16,7 @@ import type { BroadcastList, Chat, Id, Message, State, User } from "@/lib/types"
 import { broadcastContacts, openDirect } from "@/app/actions";
 import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { Unfold, BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, Loading, Tick, ConfirmSheet, SUB_HEADER, SUB_TITLE } from "./ui";
+import { Unfold, BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, ConfirmSheet, SUB_HEADER, SUB_TITLE, PickMark, Skeleton } from "./ui";
 import { SearchField } from "./pickers";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
@@ -78,16 +78,14 @@ function PersonPick({ u, on, disabled, onToggle }: { u: User; on: boolean; disab
         aria-checked={on}
         aria-disabled={disabled || undefined}
         onClick={() => !disabled && onToggle()}
-        className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05]", disabled && "opacity-45")}
+        className={cn("focus-inset flex w-full items-center gap-3.5 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05]", disabled && "opacity-45")}
       >
         <Avatar name={u.name} hue={u.hue} photo={u.photo} size={44} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15.5px] font-medium">{u.name}</span>
           <span className="block truncate text-[13px] text-muted-foreground">{u.about || <bdi dir="ltr">@{u.handle}</bdi>}</span>
         </span>
-        <span className={cn("grid size-6 shrink-0 place-items-center rounded-full border-2 transition-[background-color] duration-200", on ? "metal border-transparent" : "border-foreground/25")}>
-          <Tick on={on} size={13} strokeWidth={3} />
-        </span>
+        <PickMark on={on} size={24} />
       </button>
     </li>
   );
@@ -133,7 +131,7 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
       <ul role="list" className="scroll-edge mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2">
         {people === null && (
           <li>
-            <Loading label={t("groups.broadcast.loading")} />
+            <Skeleton kind="rows" count={4} label={t("groups.broadcast.loading")} />
           </li>
         )}
         {people !== null && shown.map((u) => <PersonPick key={u.id} u={u} on={picked.includes(u.id)} disabled={full && !picked.includes(u.id)} onToggle={() => toggle(u.id)} />)}
@@ -479,7 +477,7 @@ export function BroadcastThread({ listId, className }: { listId: Id; className?:
     <section className={cn("flex min-h-0 min-w-0 flex-1 flex-col", className)} aria-label={t("groups.broadcast.label", { name: list.name })}>
       <header className="glass-strong relative z-20 flex items-center gap-2 border-b border-foreground/[0.06] px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:gap-3 md:px-4 md:py-2.5 md:pt-2.5">
         <IconButton label={t("chats.backToChats")} icon={BackChevron} mirror tone="ghost" className="split:hidden" onClick={() => goBack(router, "/chats")} />
-        <button onClick={() => router.push(`/chats/${list.id}/info`)} className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-1.5 py-1 text-start transition-colors hover:bg-foreground/[0.04]" aria-label={t("groups.broadcast.info")}>
+        <button onClick={() => router.push(`/chats/${list.id}/info`)} className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-1.5 py-1 text-start transition-colors hover:bg-foreground/[0.065]" aria-label={t("groups.broadcast.info")}>
           <BroadcastAvatar size={desktop ? 40 : 38} />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-[15.5px] font-semibold tracking-[-0.01em]" dir="auto">{list.name}</span>
@@ -674,7 +672,7 @@ export function BroadcastInfo({ listId, className }: { listId: Id; className?: s
         <Group title={recipientsLabel(list, t)} className="mb-0">
           <Row icon={UserPlus} title={t("groups.broadcast.editRecipients")} onClick={actions.editRecipients} />
           {people.map((u) => (
-            <button key={u.id} type="button" onClick={() => void message(u.id)} aria-label={t("info.member.message", { name: u.name })} className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07]">
+            <button key={u.id} type="button" onClick={() => void message(u.id)} aria-label={t("info.member.message", { name: u.name })} className="focus-inset flex min-h-[60px] w-full items-center gap-3.5 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1]">
               <Avatar name={u.name} hue={u.hue} photo={u.photo} size={42} online={u.online} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15.5px] font-medium"><bdi>{u.name}</bdi></span>

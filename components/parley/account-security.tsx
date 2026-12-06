@@ -15,7 +15,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import { deviceName } from "./device-name";
 import { QrPlate } from "./qr-plate";
-import { Unfold, Button, ConfirmSheet, FloatField, Sheet, Spinner, StepDots, spring, useIsDesktop, useReduceMotion } from "./ui";
+import { Unfold, Button, ConfirmSheet, FloatField, Sheet, Spinner, StepDots, spring, useIsDesktop, useReduceMotion, Skeleton } from "./ui";
 
 // Two-step verification, passkeys and the recovery code. Each is a row on Settings → Account that opens its own sheet, where
 // it is set up or changed, and the security check-up on Settings → Safety opens the same sheets in place, so setting one up
@@ -268,7 +268,7 @@ function TwoStepSetup({ open, onClose, onChanged }: { open: boolean; onClose: ()
           </div>
         </>
       ) : (
-        <div className="grid h-[120px] place-items-center">{!error && <Spinner size={22} />}</div>
+        <div className="grid h-[120px]">{!error && <Skeleton kind="lines" count={4} />}</div>
       )}
       <div className="w-full">
         <ErrorLine text={error && errorText(error)} />

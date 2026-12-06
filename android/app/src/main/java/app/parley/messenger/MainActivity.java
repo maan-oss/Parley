@@ -57,6 +57,27 @@ public class MainActivity extends BridgeActivity {
         updatePip();
         keyboardOverPage();
         passkeysInApp();
+        soundWithoutTap();
+    }
+
+    // ----- Sound -----
+    // A call's ring is made by the page (tones.ts). A web view lets a page start sound only inside a tap by default, so a call
+    // arriving on a page that had just loaded (Parley opened from an alert, or just updated) rang without a sound, and so did
+    // one whose audio the phone had put to sleep under the last call. The app's own page may play sound when it needs to, as
+    // a phone app may; the page is told so (ParleyAutoplay), and then makes its audio afresh whenever it has to.
+    private static final class Autoplay {
+        @JavascriptInterface
+        public boolean free() {
+            return true;
+        }
+    }
+
+    private void soundWithoutTap() {
+        if (getBridge() == null) return;
+        final WebView web = getBridge().getWebView();
+        if (web == null) return;
+        web.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        web.addJavascriptInterface(new Autoplay(), "ParleyAutoplay");
     }
 
     // ----- Passkeys -----

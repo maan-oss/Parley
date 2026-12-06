@@ -32,7 +32,7 @@ import {
 import { findDuplicates, type DupeProgress } from "@/lib/media-dupes";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
-import { Avatar, Button, Empty, Group, Row, Segmented, Spinner, Tick, fadeFast, spring, useReduceMotion, revealWhenLoaded } from "./ui";
+import { Avatar, Button, Empty, Group, Row, Segmented, Spinner, fadeFast, spring, useReduceMotion, revealWhenLoaded, PickMark } from "./ui";
 import { ScrollPage } from "./shell";
 import { SubHeader } from "./settings";
 import { ConfirmSheet } from "./ui";
@@ -702,15 +702,7 @@ function Tile({ item, on, onToggle, choice = "checkbox", label }: { item: Item; 
         {radio && on ? t("settings.manage.keep") : f.bytes(item.bytes)}
       </span>
       <span aria-hidden className={cn("absolute inset-0 transition-colors", on && !radio ? "bg-white/25" : "group-hover/tile:bg-black/[0.04]")} />
-      <span
-        aria-hidden
-        className={cn(
-          "absolute end-1.5 top-1.5 grid size-[22px] place-items-center rounded-full border-[1.5px] transition-colors",
-          on ? "metal border-transparent" : dark ? "border-white/85 bg-black/20" : "border-foreground/35 bg-white/60",
-        )}
-      >
-        <Tick on={on} size={12} strokeWidth={2.8} />
-      </span>
+      <PickMark on={on} photo={dark} className={cn("absolute! end-1.5 top-1.5", !dark && "pick-light")} />
     </button>
   );
 }
@@ -729,7 +721,7 @@ function ListRow({ item, on, where, onToggle }: { item: Item; on: boolean; where
       onClick={onToggle}
       data-storage-item={item.key}
       data-size-bytes={item.bytes}
-      className={cn("focus-inset flex min-h-[64px] w-full items-center gap-3 px-3.5 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]", on && "bg-foreground/[0.05]")}
+      className={cn("focus-inset flex min-h-[64px] w-full items-center gap-3 px-3.5 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]", on && "bg-foreground/[0.05]")}
     >
       <span className={cn("relative size-11 shrink-0 overflow-hidden bg-foreground/[0.06]", item.round ? "rounded-full" : "rounded-[11px]")}>
         <Face item={item} compact />
@@ -741,9 +733,7 @@ function ListRow({ item, on, where, onToggle }: { item: Item; on: boolean; where
         </span>
       </span>
       <span className="shrink-0 text-[13.5px] font-semibold tabular-nums">{f.bytes(item.bytes)}</span>
-      <span aria-hidden className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
-        <Tick on={on} size={12} strokeWidth={2.8} />
-      </span>
+      <PickMark on={on} />
     </button>
   );
 }

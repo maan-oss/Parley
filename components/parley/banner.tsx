@@ -19,7 +19,7 @@ export function Band({ children, onClick, label }: { children: ReactNode; onClic
         type="button"
         onClick={onClick}
         aria-label={label}
-        className="mx-auto flex w-full max-w-[860px] items-center gap-3 px-4 pt-2.5 pb-3 text-start transition-colors duration-150 hover:bg-foreground/[0.025] active:opacity-80"
+        className="mx-auto flex w-full max-w-[860px] items-center gap-3 px-4 pt-2.5 pb-3 text-start transition-colors duration-150 hover:bg-foreground/[0.065] active:opacity-80"
       >
         {children}
       </button>

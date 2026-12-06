@@ -5,7 +5,7 @@ import { ChevronDown, Globe, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { LANGUAGES, languageInfo, type Lang } from "@/lib/i18n";
 import { useI18n } from "./i18n";
-import { Row, SectionLabel, Sheet, Tick } from "./ui";
+import { Row, SectionLabel, Sheet, PickMark } from "./ui";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 
@@ -58,11 +58,9 @@ function LanguageRow({ code, native, here, locale, on, onPick }: { code: Lang; n
       aria-checked={on}
       data-lang={code}
       onClick={() => onPick(code)}
-      className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] md:py-2.5"
+      className="focus-inset flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] md:py-2.5"
     >
-      <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color]", on ? "metal border-transparent" : "border-foreground/30")}>
-        <Tick on={on} size={13} strokeWidth={2.6} />
-      </span>
+      <PickMark on={on} />
       <span className="min-w-0 flex-1">
         <span className="block text-[15.5px] font-medium">
           <bdi lang={locale}>{native}</bdi>

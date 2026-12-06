@@ -7,7 +7,7 @@ import { LABEL_COLORS, LABEL_NAME_MAX, MAX_LABEL_CHATS, MAX_LABELS, type ChatLab
 import type { Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { uid, useApp } from "./provider";
-import { Button, Sheet, Tick } from "./ui";
+import { Button, Sheet, Tick, PickMark } from "./ui";
 import { LabelDot, useLabels } from "./labels";
 
 // The business label sheets (labels.tsx has the dots and the list's helpers), apart so the chat list loads them only when needed.
@@ -161,9 +161,7 @@ function LabelChatForm({ chatId, onClose }: { chatId: Id; onClose: () => void })
                   >
                     <LabelDot color={l.color} size={12} />
                     <span className="min-w-0 flex-1 truncate text-[15px] font-medium" dir="auto">{l.name}</span>
-                    <span aria-hidden className={cn("flex size-6 shrink-0 items-center justify-center rounded-full border", on ? "metal border-transparent text-(--metal-text)" : "border-foreground/25")}>
-                      <Tick on={on} size={14} strokeWidth={2.4} />
-                    </span>
+                    <PickMark on={on} size={24} />
                   </button>
                 </li>
               );

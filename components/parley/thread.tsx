@@ -42,7 +42,7 @@ import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Loading, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen } from "./ui";
+import { PickMark, Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -196,8 +196,8 @@ function MissingChat() {
   }, [sync]);
   if (!asked) {
     return (
-      <div className="grid min-h-0 flex-1 place-items-center" data-chat-coming>
-        <Loading />
+      <div className="min-h-0 flex-1" data-chat-coming>
+        <Skeleton kind="bubbles" />
       </div>
     );
   }
@@ -1283,7 +1283,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The info comes in beside the chat, or over it on a phone (chat-morph.ts).
                     openInfoWithFlight(e.currentTarget.querySelector<HTMLElement>("[data-chat-open-avatar]"), chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
-                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-0 pe-1.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.06] md:gap-3 md:ps-1.5"
+                  className="flex min-w-0 flex-1 items-center gap-2.5 rounded-2xl py-1 ps-0 pe-1.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1] md:gap-3 md:ps-1.5"
                 >
                   <span data-chat-open-avatar={chat.id} className="flex shrink-0" title={storyRing && partner ? t("status.story.label", { name: partner.name.split(" ")[0] }) : undefined}>
                     {/* A chat with yourself shows your picture, as its row does, so the picture that flies up from the row lands on the same one.
@@ -1664,7 +1664,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
               exit={{ opacity: 0, transform: "translateY(12px) scale(0.6)" }}
               transition={spring}
-              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.04] active:scale-[0.96] md:end-6"
+              className="absolute end-3.5 [--dock-h:inherit] bottom-[calc(var(--dock-h,0px)+10px)] z-10 grid size-11 place-items-center rounded-full bg-surface text-foreground shadow-[0_12px_28px_-14px_rgb(0_0_0/0.4)] transition-colors hover:bg-foreground/[0.065] active:scale-[0.96] md:end-6"
             >
               <ChevronDown size={22} strokeWidth={1.9} />
               {/* The count pops in and rolls up as more arrive, as the chat list's badges do. */}
@@ -2378,7 +2378,7 @@ function FocusLayer({
                     }}
                     data-react={e}
                     className={cn(
-                      "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.05] active:scale-[0.92]",
+                      "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.065] active:scale-[0.92]",
                       mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",
                       hovered === e && "-translate-y-1.5 scale-125 bg-foreground/[0.06]",
                     )}
@@ -2471,7 +2471,7 @@ function ReactionsSheet({ message, state, onRemove, onClose }: { message: Messag
                   onRemove(message, p.emoji);
                   if (total <= 1) onClose();
                 }}
-                className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-start transition-colors enabled:hover:bg-foreground/[0.04] enabled:active:bg-foreground/[0.07] disabled:cursor-default"
+                className="flex w-full items-center gap-3 rounded-2xl px-2 py-2.5 text-start transition-colors enabled:hover:bg-foreground/[0.065] enabled:active:bg-foreground/[0.1] disabled:cursor-default"
               >
                 <Avatar name={(you ? state.me.name : u?.name) ?? "?"} hue={(you ? state.me.hue : u?.hue) ?? 0} photo={you ? state.me.photo : u?.photo} size={40} />
                 <span className="min-w-0 flex-1">
@@ -2530,7 +2530,7 @@ function SelectionBar({
           onClick={a.run}
           disabled={a.disabled}
           className={cn(
-            "flex min-w-[64px] flex-col items-center gap-1 rounded-2xl px-3 py-1.5 text-[12px] font-medium transition-[background-color,transform] duration-150 hover:bg-foreground/[0.05] active:scale-[0.96] disabled:opacity-35",
+            "flex min-w-[64px] flex-col items-center gap-1 rounded-2xl px-3 py-1.5 text-[12px] font-medium transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.96] disabled:opacity-35",
             a.danger ? "text-(--danger)" : "text-foreground",
           )}
         >
@@ -2598,18 +2598,10 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
                 aria-checked={on}
                 disabled={full}
                 onClick={() => setSpan(choice)}
-                className="focus-inset flex h-[52px] items-center gap-3 border-b border-foreground/[0.07] px-4 text-start text-[15px] transition-colors last:border-b-0 hover:bg-foreground/[0.04] disabled:opacity-45"
+                className="focus-inset flex h-[52px] items-center gap-3 border-b border-foreground/[0.07] px-4 text-start text-[15px] transition-colors last:border-b-0 hover:bg-foreground/[0.065] disabled:opacity-45"
               >
                 <span className="min-w-0 flex-1">{t(`thread.pinSheet.${choice}`)}</span>
-                <span className={cn("grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-[background-color] duration-150", on ? "metal border-transparent" : "border-foreground/30")}>
-                  <AnimatePresence initial={false}>
-                    {on && (
-                      <motion.span key="on" initial={{ transform: "scale(0)" }} animate={{ transform: "scale(1)" }} exit={{ transform: "scale(0)" }} transition={spring} className="grid place-items-center">
-                        <Check size={13} strokeWidth={2.8} />
-                      </motion.span>
-                    )}
-                  </AnimatePresence>
-                </span>
+                <PickMark on={on} />
               </button>
             );
           })}
@@ -2689,7 +2681,7 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
                   if (many) setShownId(pins[(index + 1) % pins.length].id);
                 }}
                 aria-label={`${label}. ${t("thread.pinned.go")}`}
-                className="flex h-[42px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.06]"
+                className="flex h-[42px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
               >
                 {many ? (
                   <span aria-hidden className="flex h-[30px] w-[3px] shrink-0 flex-col gap-[3px]">
@@ -2779,7 +2771,7 @@ function PinsSheet({ open, pins, state, canUnpin, onClose, onJump, onUnpin }: { 
                   onClose();
                   onJump(p.id);
                 }}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-2 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
               >
                 <Avatar name={who?.name ?? "?"} hue={who?.hue ?? 0} photo={who?.photo} size={38} />
                 <span className="min-w-0 flex-1">

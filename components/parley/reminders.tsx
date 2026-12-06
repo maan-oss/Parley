@@ -15,7 +15,7 @@ import { useI18n } from "./i18n";
 import { PickerSheet } from "./pickers";
 import { DateTimeCard } from "./schedule";
 import { uid, useApp } from "./provider";
-import { Unfold, Button, useNow } from "./ui";
+import { Unfold, Button, useNow, PickMark } from "./ui";
 import { openedContent, reminderOf, subscribeReminders, type OpenedReminder, type ReminderContent } from "./reminder-store";
 
 export type { OpenedReminder, ReminderContent };
@@ -95,7 +95,7 @@ function quickTimes(now: number): { key: "inHour" | "tonight" | "tomorrow"; at: 
   ];
 }
 
-const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start text-[15.5px] transition-colors hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.07] disabled:pointer-events-none disabled:opacity-40";
+const row = "focus-inset flex min-h-[56px] w-full items-center gap-3.5 px-4 py-3 text-start text-[15.5px] transition-colors hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.05] active:bg-foreground/[0.1] disabled:pointer-events-none disabled:opacity-40";
 
 // "Remind me about this message": in an hour, tonight, tomorrow, or a day and time picked. Setting it again moves it.
 export function RemindMessageSheet({ message, onClose }: { message: Message | null; onClose: () => void }) {
@@ -324,8 +324,6 @@ function EventWhen({ at }: { at: number }) {
 
 function RadioDot({ on }: { on: boolean }) {
   return (
-    <span aria-hidden className={`grid size-[22px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-150 ${on ? "border-foreground bg-foreground" : "border-foreground/30"}`}>
-      {on && <span className="size-2 rounded-full bg-background" />}
-    </span>
+    <PickMark on={on} />
   );
 }

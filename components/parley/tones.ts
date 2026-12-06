@@ -54,13 +54,13 @@ function awake(): AudioContext | null {
   if (c.state !== "running") {
     void c.resume().catch(() => {});
     if (!asleepSince) asleepSince = now;
-    else if (now - asleepSince > 1200 && (navigator.userActivation?.hasBeenActive ?? true)) return remake();
+    else if (now - asleepSince > 1200 && (navigator.userActivation?.hasBeenActive ?? true) && freshCanSound()) return remake();
     return c;
   }
   asleepSince = 0;
   if (clock.c !== c || now - clock.wall > 1000) clock = { c, t: c.currentTime, wall: now };
   else if (now - clock.wall >= 300) {
-    if (c.currentTime - clock.t < 0.02) return remake();
+    if (c.currentTime - clock.t < 0.02 && freshCanSound()) return remake();
     clock = { c, t: c.currentTime, wall: now };
   }
   return c;
@@ -71,7 +71,14 @@ function awake(): AudioContext | null {
 // Making the audio costs the page a moment (on some computers a long one: it opens the sound device), so where the browser
 // remembers that the page was tapped (Chrome, Edge, Firefox), it is made once the first tap has been answered, at the next
 // quiet moment (nothing moving, no finger down), rather than inside it. Safari, and every browser on an iPhone, wants it during the tap itself.
-const LATER = typeof navigator !== "undefined" && !(/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
+// In Parley's Android app. Its web view, before app 1.0.3, lets sound start only inside a tap itself (a page that has been
+// tapped is not enough, as it is in Chrome), so there the audio is made during the tap, and never made afresh outside one: a
+// new one would stay silent. From 1.0.3 the app lets sound start without a tap (MainActivity, ParleyAutoplay).
+const IN_APP = typeof navigator !== "undefined" && navigator.userAgent.includes("ParleyApp");
+const appPlaysFreely = () => typeof window !== "undefined" && typeof (window as Window & { ParleyAutoplay?: unknown }).ParleyAutoplay !== "undefined";
+const LATER = typeof navigator !== "undefined" && !IN_APP && !(/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Android/.test(navigator.userAgent));
+// Whether audio made now could sound at once.
+const freshCanSound = () => !IN_APP || appPlaysFreely() || navigator.userActivation?.isActive === true;
 
 export function primeAudio(): () => void {
   let waiting = false;
@@ -201,10 +208,37 @@ function playRing(c: AudioContext, out: AudioNode, kind: RingKind, t: number) {
   }
 }
 
+// The ring as the device's own alert (above), shown or taken away. Only where alerts are allowed; nothing otherwise.
+const RING_TAG = "parley-ring";
+async function ringAlert(notice: { title: string; body: string }, on: boolean) {
+  try {
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    const reg = await navigator.serviceWorker?.getRegistration();
+    if (!reg) return;
+    if (!on) {
+      for (const n of await reg.getNotifications({ tag: RING_TAG })) n.close();
+      return;
+    }
+    await reg.showNotification(notice.title, {
+      body: notice.body,
+      tag: RING_TAG,
+      requireInteraction: true,
+      silent: false,
+      icon: "/icon-192.png",
+      data: { ring: true },
+      ...({ renotify: true, vibrate: [380, 180, 380, 180, 380] } as NotificationOptions),
+    });
+  } catch {
+    // No alert: the call is on screen all the same.
+  }
+}
+
 // Starts the ring and returns what stops it. It uses the page's one audio context (woken by the first tap, primeAudio), so
 // it can sound without a tap of its own; a page never tapped yet stays quiet (the browser's rule), and the phone vibrates.
 // Each ring is put on the audio clock a little ahead (never by a timer firing late), so the rhythm never drifts.
-export function startRing(kind: RingKind): () => void {
+// `notice`: a ring that can't sound (a page not tapped since it loaded, after an update, say: the browser's rule) is told by
+// the phone or computer itself, as an alert with its own sound, until it stops.
+export function startRing(kind: RingKind, notice?: { title: string; body: string }): () => void {
   let c: AudioContext | null = null;
   let out: GainNode | null = null;
   const { period, beats } = RING[kind];
@@ -253,8 +287,15 @@ export function startRing(kind: RingKind): () => void {
   };
   tick();
   const timer = window.setInterval(tick, 100);
+  const quietCheck = notice
+    ? window.setTimeout(() => {
+        if (!c || c.state !== "running") void ringAlert(notice, true);
+      }, 1200)
+    : 0;
   return () => {
     window.clearInterval(timer);
+    window.clearTimeout(quietCheck);
+    if (notice) void ringAlert(notice, false);
     const gone = out;
     if (!c || !gone) return;
     // A short fade rather than a cut, so a ring answered mid-note doesn't click.

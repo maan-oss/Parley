@@ -720,7 +720,7 @@ function Speaker({
   return (
     <li data-speaker={id} data-speaking={speaking ? "" : undefined} className="w-[60px] shrink-0">
       {onPress ? (
-        <button type="button" onClick={onPress} aria-label={t("group-call.voiceChat.personLabel", { name: fullName })} className="flex w-full flex-col items-center gap-1.5 rounded-[14px] pt-1 pb-0.5 transition-[transform,background-color] hover:bg-foreground/[0.04] active:scale-[0.96]">
+        <button type="button" onClick={onPress} aria-label={t("group-call.voiceChat.personLabel", { name: fullName })} className="flex w-full flex-col items-center gap-1.5 rounded-[14px] pt-1 pb-0.5 transition-[transform,background-color] hover:bg-foreground/[0.065] active:scale-[0.96]">
           {picture}
         </button>
       ) : (

@@ -8,7 +8,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { Mic, Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
@@ -148,9 +148,11 @@ export function NameTag({ name, hue, photo }: { name: string; hue?: number; phot
   );
 }
 
-// The music: the song's cover (or a sleeve in colours drawn from its name), and the name beside it over a few bars that move
-// while it plays.
-export function MusicRecord({ title, playing = true, art }: { title: string; playing?: boolean; art?: string }) {
+// The music: the song's cover (or a sleeve in colours drawn from its name), and the name beside it over a few bars. The bars
+// move only while the song is really playing (`playing`, with its `audio`), each with its own part of the sound, low to high,
+// so they rise and fall with the music's own beat; paused, held, or with nothing playing (on the composer's card), they settle
+// low and still.
+export function MusicRecord({ title, playing = false, art, audio }: { title: string; playing?: boolean; art?: string; audio?: RefObject<HTMLAudioElement | null> }) {
   const hue = songHue(title);
   return (
     <span className="flex w-[236px] items-center gap-3 rounded-[22px] bg-white p-[7px] pe-4 text-[#1d1b18] shadow-[0_18px_34px_-18px_rgb(0_0_0/0.6),0_0_0_1px_rgb(0_0_0/0.04)]" data-music-record>
@@ -159,12 +161,99 @@ export function MusicRecord({ title, playing = true, art }: { title: string; pla
         <span dir="auto" className="block truncate text-[15px] leading-tight font-bold tracking-[-0.01em]">
           {title}
         </span>
-        <span aria-hidden className={cn("music-eq mt-1.5 flex h-3 items-end gap-[3px]", playing && "music-eq-on")}>
-          {[0, 1, 2, 3, 4].map((i) => (
-            <span key={i} className="w-[3px] rounded-full" style={{ background: `hsl(${hue} 60% 45%)`, animationDelay: `${-i * 0.23}s` }} />
-          ))}
-        </span>
+        <MusicBars playing={playing} audio={audio} color={`hsl(${hue} 60% 45%)`} />
       </span>
+    </span>
+  );
+}
+
+// The sound's parts the bars show, as fractions of the analyser's bins (low to high, spaced as an ear hears them).
+const BANDS: [number, number][] = [
+  [0.0, 0.02],
+  [0.02, 0.05],
+  [0.05, 0.11],
+  [0.11, 0.22],
+  [0.22, 0.42],
+];
+const REST = 0.28;
+let listening: AudioContext | null = null;
+function MusicBars({ playing, audio, color }: { playing: boolean; audio?: RefObject<HTMLAudioElement | null>; color: string }) {
+  const bars = useRef<(HTMLSpanElement | null)[]>([]);
+  useEffect(() => {
+    const set = (i: number, v: number, eased: boolean) => {
+      const el = bars.current[i];
+      if (!el) return;
+      el.style.transition = eased ? "transform 260ms cubic-bezier(0.32, 0.72, 0, 1)" : "transform 70ms linear";
+      el.style.transform = `scaleY(${v.toFixed(3)})`;
+    };
+    const el = audio?.current ?? null;
+    if (!playing || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (let i = 0; i < BANDS.length; i++) set(i, REST + (i % 2) * 0.12, true);
+      return;
+    }
+    // The sound itself, heard beside the speaker (a copy of what the element plays), so listening changes nothing of how it
+    // plays. Where a browser can't give that copy, the bars follow the song's own clock instead, still only while it plays.
+    let analyser: AnalyserNode | null = null;
+    let source: MediaStreamAudioSourceNode | null = null;
+    try {
+      const capture = (el as HTMLAudioElement & { captureStream?: () => MediaStream }).captureStream?.();
+      if (capture && capture.getAudioTracks().length) {
+        listening ??= new AudioContext();
+        if (listening.state !== "running") void listening.resume().catch(() => {});
+        source = listening.createMediaStreamSource(capture);
+        analyser = listening.createAnalyser();
+        analyser.fftSize = 512;
+        analyser.smoothingTimeConstant = 0.72;
+        source.connect(analyser);
+      }
+    } catch {
+      analyser = null;
+    }
+    const bins = analyser ? new Uint8Array(analyser.frequencyBinCount) : null;
+    const level = BANDS.map(() => REST);
+    let raf = 0;
+    const tick = () => {
+      let heard = false;
+      if (analyser && bins && listening?.state === "running") {
+        analyser.getByteFrequencyData(bins);
+        BANDS.forEach(([a, b], i) => {
+          const from = Math.floor(a * bins.length);
+          const to = Math.max(from + 1, Math.floor(b * bins.length));
+          let sum = 0;
+          for (let k = from; k < to; k++) sum += bins[k];
+          const v = sum / (to - from) / 255;
+          if (v > 0.02) heard = true;
+          // Up at once with a beat, down more slowly, as a meter falls.
+          const target = REST + (1 - REST) * Math.min(1, v * 1.35);
+          level[i] = target > level[i] ? target : level[i] + (target - level[i]) * 0.18;
+        });
+      }
+      if (!heard) {
+        // No copy of the sound to hear: the song's own time, so the bars move with it and stop when it does.
+        const t = el.currentTime;
+        BANDS.forEach((_, i) => {
+          const v = Math.abs(Math.sin(t * (3.4 + i * 0.9) + i * 1.7)) * Math.abs(Math.sin(t * 1.9 + i));
+          level[i] = REST + (1 - REST) * v;
+        });
+      }
+      for (let i = 0; i < BANDS.length; i++) set(i, el.paused ? REST : level[i], el.paused);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(raf);
+      try {
+        source?.disconnect();
+      } catch {
+        // Already let go.
+      }
+    };
+  }, [playing, audio]);
+  return (
+    <span aria-hidden className="mt-1.5 flex h-3 items-end gap-[3px]">
+      {BANDS.map((_, i) => (
+        <span key={i} ref={(n) => void (bars.current[i] = n)} className="h-full w-[3px] origin-bottom rounded-full" style={{ background: color, transform: `scaleY(${REST + (i % 2) * 0.12})` }} />
+      ))}
     </span>
   );
 }
@@ -1088,7 +1177,7 @@ export function MentionSheet({ open, onClose, people, taken, onPick }: { open: b
       <ul className="no-scrollbar -mx-2 mt-3 max-h-[min(52dvh,420px)] overflow-y-auto overscroll-contain" aria-label={t("status.mention.list")}>
         {list.map((u) => (
           <li key={u.id}>
-            <button type="button" onClick={() => onPick(u)} className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.05]">
+            <button type="button" onClick={() => onPick(u)} className="flex w-full items-center gap-3 rounded-2xl px-2 py-2 text-start transition-colors hover:bg-foreground/[0.065]">
               <Avatar name={u.name} hue={u.hue} photo={u.photo} size={40} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[15px] font-medium">{u.name}</span>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { activeAccount, switchAccount } from "@/app/actions";
 import { announceSpace } from "@/lib/account-space";
 import { arrivalFor, keepArrival } from "@/lib/switch-veil";
-import { Loading } from "./ui";
+import { Skeleton } from "./ui";
 
 // The hop an alert for another account takes (app/switch/page.tsx): the account is made active (a server action, so no link
 // can switch accounts by itself), the service worker is told, and the alert's page opens in it under the switch's veil
@@ -24,8 +24,8 @@ export function SwitchHop({ to, next }: { to: string; next: string }) {
     })();
   }, [to, next]);
   return (
-    <main className="app-canvas grid min-h-0 flex-1 place-items-center">
-      <Loading />
+    <main className="app-canvas min-h-0 flex-1">
+      <Skeleton kind="page" />
     </main>
   );
 }

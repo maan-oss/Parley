@@ -51,7 +51,7 @@ export function SelectField({
         onClick={() => setOpen(true)}
         className={cn(
           "flex min-w-0 items-center justify-between gap-2 text-start outline-none",
-          bare ? "w-full text-[16px] leading-snug" : "field h-12 w-full rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.03]",
+          bare ? "w-full text-[16px] leading-snug" : "field h-12 w-full rounded-2xl px-4 text-[15px] transition-colors hover:bg-foreground/[0.065]",
           className,
         )}
       >
@@ -105,7 +105,7 @@ function SelectList({ value, options, onPick }: { value: string; options: Select
               role="option"
               aria-selected={on}
               onClick={() => onPick(o.value)}
-              className={cn("flex min-h-12 w-full shrink-0 items-center gap-3 rounded-2xl px-3 py-2 text-start transition-colors", on ? "bg-foreground/[0.07]" : "hover:bg-foreground/[0.04] active:bg-foreground/[0.07]")}
+              className={cn("flex min-h-12 w-full shrink-0 items-center gap-3 rounded-2xl px-3 py-2 text-start transition-colors", on ? "bg-foreground/[0.07]" : "hover:bg-foreground/[0.065] active:bg-foreground/[0.1]")}
             >
               <span className="min-w-0 flex-1">
                 <span dir="auto" className="block truncate text-[15px] font-medium">{o.label}</span>

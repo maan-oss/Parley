@@ -8,7 +8,7 @@ import { answered, type Failure } from "@/lib/i18n/errors";
 import { cn } from "@/lib/cn";
 import type { ChannelInsights } from "@/lib/channel";
 import { useI18n } from "./i18n";
-import { Loading, Segmented, Sheet, spring, useReduceMotion } from "./ui";
+import { Segmented, Sheet, spring, useReduceMotion, Skeleton } from "./ui";
 
 const DAY = 86_400_000;
 type Span = "week" | "month";
@@ -50,7 +50,7 @@ function InsightsBody({ channelId }: { channelId: string }) {
       </p>
     );
   }
-  if (!data) return <Loading className="py-16" />;
+  if (!data) return <Skeleton kind="stats" className="py-4" />;
 
   const change = data.change[span];
   const signed = change > 0 ? `+${format.number(change)}` : format.number(change);
