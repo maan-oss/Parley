@@ -170,5 +170,10 @@ ALLOWHIDDENFILE=/etc/.updated
 PKGMGR=DPKG
 WEB_CMD=""
 C
+# Security updates replace system files (util-linux, rsyslog...) and rkhunter would call each one changed at the next
+# weekly scan (11 such warnings on 7 Dec, every file matching its package). APT_AUTOGEN has apt refresh rkhunter's
+# record after every install or update, so only changes that didn't come from a package are reported.
+sed -i -E 's/^APT_AUTOGEN=.*/APT_AUTOGEN="true"/' /etc/default/rkhunter
+grep -q '^APT_AUTOGEN=' /etc/default/rkhunter || echo 'APT_AUTOGEN="true"' >> /etc/default/rkhunter
 rkhunter --propupd --nocolors >/dev/null 2>&1 || true
 echo "hardened"
