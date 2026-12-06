@@ -4,11 +4,11 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { useRouter } from "next/navigation";
-import { Archive, ChevronLeft, ChevronRight, Pause, Play, Repeat2, Settings2, Smartphone, Trash2, X } from "lucide-react";
+import { Archive, ChevronLeft, ChevronRight, Lock, Pause, Play, Repeat2, Settings2, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { isLive } from "@/lib/status";
-import { archiveSnapshot, archiveSwitchSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, subscribeArchiveSwitch, type ArchivedUpdate } from "@/lib/status-archive";
+import { archiveSnapshot, archivedPicture, fileUrl, removeArchived, serverArchive, subscribeArchive, type ArchivedUpdate } from "@/lib/status-archive";
 import { useApp } from "./provider";
 import { Unfold, BackChevron, Button, Empty, IconButton, Sheet, fade, fadeFast, spring, stagger, useFirstShow, useLayer, useNow, SUB_HEADER, revealWhenLoaded } from "./ui";
 import { Crumb, ScrollPage } from "./shell";
@@ -75,7 +75,7 @@ export function StatusArchiveScreen() {
   // they have ended: an update still up is on your status, not in the archive.
   const now = useNow(60_000);
   const items = useMemo(() => (now === null ? [] : kept.filter((u) => !isLive(u, now))), [kept, now]);
-  const on = useSyncExternalStore(subscribeArchiveSwitch, archiveSwitchSnapshot, () => true);
+  const on = state.settings.statusArchive !== false;
   const firstShow = useFirstShow("status-archive");
   const [open, setOpen] = useState<string | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -112,8 +112,8 @@ export function StatusArchiveScreen() {
             <h1 className="truncate text-[17px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px] md:leading-[1.25] md:font-bold md:tracking-[-0.01em] split:text-[26px] split:leading-none">{t("status.archive.title")}</h1>
           </div>
           <p className="flex items-center gap-1 truncate text-[13px] text-muted-foreground split:mt-1.5">
-            <Smartphone size={13} strokeWidth={2} aria-hidden className="shrink-0" />
-            <span className="truncate">{t("status.archive.onlyHere")}</span>
+            <Lock size={12} strokeWidth={2.2} aria-hidden className="shrink-0" />
+            <span className="truncate">{t("calls.screen.encrypted")}</span>
           </p>
         </div>
         {/* The archive's own switch opens over it, rather than taking the person off to Settings. */}

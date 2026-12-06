@@ -4,8 +4,8 @@ import type { Messages } from "../types";
 // a voice update (status-voice.tsx, "voice.*"), a collage (status-collage.tsx, "collage.*"), mentions and reshares
 // (status-mentions.tsx, "mention.*", "reshare.*"), question and poll stickers (status-stickers.tsx, "sticker.*"), the
 // viewer, replies, reactions and viewers (status-viewer.tsx), who sees your updates (status-privacy.tsx, under
-// "privacy.*"), close friends ("close.*", "share.*"), updates booked for later ("schedule.*", "scheduled.*") and the archive on
-// this device ("archive.*"). The tab's own name is chats.nav.updates.
+// "privacy.*"), close friends ("close.*", "share.*"), updates booked for later ("schedule.*", "scheduled.*") and the archive
+// ("archive.*"). The tab's own name is chats.nav.updates.
 
 export const en = {
   privacyButton: "Updates privacy",
@@ -25,7 +25,7 @@ export const en = {
   "empty.text": "When your contacts share an update, it shows here for a day.",
   "pane.title": "You’re all caught up",
   "pane.text": "Pick someone from the list to watch their updates again.",
-  "archive.emptyText": "Your updates are kept here on this device once their day is over.",
+  "archive.emptyText": "Your updates are kept here once their day is over.",
   mute: "Mute updates",
   unmute: "Unmute updates",
   mutedToast: "{name}’s updates muted",
@@ -294,16 +294,11 @@ export const en = {
   "scheduled.cancelConfirm": "Cancel update",
   "scheduled.cancelled": "Scheduled update cancelled",
   "scheduled.mentionNote": "Mention in your scheduled update",
-  // The archive on this device (status-archive.tsx, lib/status-archive.ts).
+  // The archive, the same on all the person's devices (status-archive.tsx, lib/status-archive.ts).
   "archive.title": "Archive",
-  "archive.open_one": "Archive, {count} update kept on this device",
-  "archive.open_other": "Archive, {count} updates kept on this device",
-  "archive.rowSub_one": "{count} update kept on this device",
-  "archive.rowSub_other": "{count} updates kept on this device",
-  "archive.onlyHere": "On this device only",
   "archive.settings": "Archive settings",
-  "archive.offTitle": "The archive is off on this device",
-  "archive.offText": "New updates aren’t kept here. Turn on “Keep my updates in the archive on this device” to keep them.",
+  "archive.offTitle": "The archive is off",
+  "archive.offText": "New updates aren’t kept. Turn on “Keep my updates in the archive” to keep them.",
   "archive.emptyTitle": "Nothing in your archive yet",
   "archive.count_one": "{count} update",
   "archive.count_other": "{count} updates",
@@ -313,14 +308,13 @@ export const en = {
   "archive.shareAgain": "Share again",
   "archive.delete": "Delete from archive",
   "archive.deleteTitle": "Delete from the archive?",
-  "archive.deleteBody": "It’s deleted from this device. If it’s still in your updates, it stays there until it expires.",
-  "archive.gone": "That update isn’t in the archive on this device any more.",
-  "archive.setting": "Keep my updates in the archive on this device",
-  "archive.settingNote": "Your updates are kept on this device only, never on Parley’s server, so you can see them and share them again after they expire. Up to your latest {max}. Signing out of this browser clears them.",
-  "archive.clear": "Clear the archive on this device",
+  "archive.deleteBody": "It’s deleted from the archive on all your devices. If it’s still in your updates, it stays there until it expires.",
+  "archive.gone": "That update isn’t in the archive any more.",
+  "archive.setting": "Keep my updates in the archive",
+  "archive.settingNote": "End-to-end encrypted and on all your devices, so you can see your updates and share them again after they expire. Up to your latest {max}.",
+  "archive.clear": "Clear the archive",
   "archive.clearTitle": "Clear the archive?",
-  "archive.clearBody_one": "{count} update kept on this device will be deleted. Your updates don’t change.",
-  "archive.clearBody_other": "{count} updates kept on this device will be deleted. Your updates don’t change.",
+  "archive.clearBody": "Everything in the archive is deleted from all your devices. Your updates don’t change.",
   "archive.clearConfirm": "Clear",
   "archive.cleared": "Archive cleared",
   "place.resize": "Resize",

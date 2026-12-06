@@ -1535,6 +1535,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           groupKeysMayWait();
           // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
+          void import("@/lib/status-archive").then((m) => m.archiveChanged(stateRef.current.me.id)).catch(() => undefined);
           // What changed while this tab was away (lib/sync.ts), once whatever waited for the connection has gone, so nothing
           // sent meanwhile is briefly missing from it.
           void queue.current.then(syncDelta, syncDelta);
@@ -1628,6 +1629,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
         // Imported chats changed on one of this person's devices, or a device needs the key to them (lib/import/vault.ts).
         case "vault":
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
+          // The status archive is in the vault too (lib/status-archive.ts): what another device kept or deleted.
+          void import("@/lib/status-archive").then((m) => m.archiveChanged(stateRef.current.me.id)).catch(() => undefined);
           return;
         case "backup":
           // The chat backup screen, if it is open, asks the server again (components/parley/chat-backup.tsx).
@@ -2567,7 +2570,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
                     {children}
                     <HistoryShare state={state} />
                     <BackupBoot userId={state.me.id} />
-                    <StatusArchiveKeeper statuses={state.statuses} me={state.me.id} />
+                    <StatusArchiveKeeper statuses={state.statuses} me={state.me.id} on={state.settings.statusArchive !== false} />
                     <DirectoryWatch userId={state.me.id} alerts={state.settings.securityAlerts !== false} toast={toast} />
                     <ProfileKeyWatch me={state.me} />
                   </AccountLanguage>

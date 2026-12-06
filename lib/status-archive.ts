@@ -1,20 +1,26 @@
-// The status archive: this person's own updates, kept on this device after they have gone from their status. An update is end
-// to end encrypted, and the server drops it and its files a day after it was shared (lib/server/statuses.ts), so the only copy
-// that can outlast that is the one this browser opened. It is kept here, in IndexedDB ("parley-status-archive"), as it was
-// shown: the words and look, and the photo, clip or sound as plain files. Nothing here leaves the device.
+// The status archive: this person's own updates, kept after they have gone from their status, the same on every device of the
+// account. An update is end to end encrypted, and the server drops it and its files a day after it was shared
+// (lib/server/statuses.ts), so the archive is made from the copies the account's own devices opened.
 //
-// - An update goes in as soon as this browser has it opened (components/parley/status-archive-keeper.tsx), so one that expires
-//   while the app is closed is already here. One deleted from the status is taken out again when this browser sees the deletion
-//   (its own Delete, or the server's removal of one deleted elsewhere); one deleted while it was away stays, to delete here.
-// - "Keep my updates in the archive on this device" (Settings → Privacy → Status) is this device's own choice, in
-//   localStorage, on unless turned off. Off, nothing new is kept; what is kept stays until it is deleted.
-// - Up to MAX_KEPT updates are kept; keeping one more drops the oldest.
-// - Signing out of this browser clears it all (lib/e2e/client.ts), as it clears the stickers.
+// - Each device keeps what it has open here, in IndexedDB ("parley-status-archive"), as it was shown: the words and look, and
+//   the photo, clip or sound as plain files (components/parley/status-archive-keeper.tsx), so one that expires while the app is
+//   closed is already kept.
+// - And each kept update is sealed into the account's vault (lib/import/vault.ts): a small document of its own
+//   (lib/status-archive-id.ts) with its file and still frame as sealed files under it, under the vault's key, which only the
+//   account's devices hold. Every device brings in what the others kept, and an update deleted on one goes from them all.
+//   The server holds only sealed bytes.
+// - One deleted from the status is taken out again when a device sees the deletion (its own Delete, or the server's removal
+//   of one deleted elsewhere), and from the vault with it.
+// - "Keep my updates in the archive" (Settings → Privacy → Status) is the account's (settings.statusArchive), on unless
+//   turned off. Off, nothing new is kept; what is kept stays until it is deleted.
+// - Up to ARCHIVE_MAX_KEPT updates are kept; keeping one more drops the oldest, everywhere.
+// - Signing out of a browser clears its own copy (lib/e2e/client.ts); the vault keeps the account's.
 //
 // The Archive screen reads it through useSyncExternalStore (subscribeArchive, archiveSnapshot).
 
 import type { Status, StatusMeta } from "./types";
 import { spaced } from "./account-space";
+import { archiveDocId } from "./status-archive-id";
 
 const DB = "parley-status-archive";
 const VERSION = 1;
@@ -38,7 +44,12 @@ export interface ArchivedUpdate {
   file?: Blob;
   poster?: Blob;
   keptAt: number;
+  // Where it is in the vault, once it is there: its document and the revision this copy matches, and its sealed files.
+  vault?: { doc: string; rev: number; file?: VaultRef; poster?: VaultRef };
 }
+
+// A sealed file in the vault, and the key that opens it.
+type VaultRef = { id: string; key: string; mime: string; size: number };
 
 export interface ArchiveSnapshot {
   // Newest first.
@@ -89,41 +100,6 @@ function finished(tx: IDBTransaction): Promise<void> {
   });
 }
 
-// ----- The switch -----
-
-const switchListeners = new Set<() => void>();
-
-function archiveOn(): boolean {
-  try {
-    return localStorage.getItem(spaced(SWITCH_KEY)) !== "off";
-  } catch {
-    return true;
-  }
-}
-
-export function setArchiveOn(on: boolean) {
-  try {
-    if (on) localStorage.removeItem(spaced(SWITCH_KEY));
-    else localStorage.setItem(spaced(SWITCH_KEY), "off");
-  } catch {
-    // Blocked storage: the choice lasts this visit only, which the snapshot below still follows.
-  }
-  switchState = on;
-  for (const fn of switchListeners) fn();
-}
-
-let switchState: boolean | null = null;
-export function subscribeArchiveSwitch(fn: () => void): () => void {
-  switchListeners.add(fn);
-  return () => {
-    switchListeners.delete(fn);
-  };
-}
-export function archiveSwitchSnapshot(): boolean {
-  switchState ??= archiveOn();
-  return switchState;
-}
-
 // ----- The snapshot the screens read -----
 
 const EMPTY: ArchiveSnapshot = { items: [], loaded: false };
@@ -156,6 +132,8 @@ function start(account: string): Promise<void> {
       }
     }
     publish();
+    // What the account's other devices kept, and this device's own that aren't in the vault yet.
+    void syncArchive(account);
   })();
   return started;
 }
@@ -258,11 +236,12 @@ const trying = new Map<string, number>();
 
 // Keeps the account's own updates that aren't kept yet, with their files. One whose file can't be fetched now (no network) is
 // tried again a minute later, while it is still on the server.
-export async function keepUpdates(account: string, statuses: Status[]): Promise<void> {
-  if (!archiveOn() || typeof indexedDB === "undefined") return;
+export async function keepUpdates(account: string, statuses: Status[], on = true): Promise<void> {
+  if (!on || typeof indexedDB === "undefined") return;
   await start(account);
   const now = Date.now();
   const gone = letGoList(account);
+  let added = false;
   for (const s of statuses) {
     if (items.has(s.id) || gone[s.id] || !keepable(s, account)) continue;
     if ((trying.get(s.id) ?? 0) > now - 60_000) continue;
@@ -301,13 +280,25 @@ export async function keepUpdates(account: string, statuses: Status[]): Promise<
     items.set(s.id, kept);
     await trim();
     publish();
+    added = true;
   }
+  if (added) void syncArchive(account);
 }
 
-// Only the newest MAX_KEPT stay.
+// Only the newest MAX_KEPT stay, here and in the vault.
 async function trim() {
   const list = [...items.values()].sort((a, b) => b.createdAt - a.createdAt);
-  for (const old of list.slice(ARCHIVE_MAX_KEPT)) await forget(old.id).catch(() => {});
+  const over = list.slice(ARCHIVE_MAX_KEPT);
+  if (over.length && owner) await dropFromVault(owner, over.map((u) => u.id));
+  for (const old of over) await forget(old.id).catch(() => {});
+}
+
+async function save(u: ArchivedUpdate) {
+  const db = await open();
+  const tx = db.transaction(STORE, "readwrite");
+  tx.objectStore(STORE).put(u);
+  await finished(tx);
+  items.set(u.id, u);
 }
 
 async function forget(id: string) {
@@ -324,6 +315,8 @@ async function forget(id: string) {
 export async function removeArchived(account: string, id: string): Promise<void> {
   await start(account);
   letGoOf(account, [id]);
+  await dropFromVault(account, [id]);
+  void syncArchive(account);
   if (!items.has(id)) return;
   await forget(id).catch(() => {});
   publish();
@@ -334,8 +327,10 @@ export async function clearAccountArchive(account: string): Promise<void> {
   await start(account);
   const ids = [...items.keys()];
   letGoOf(account, ids);
+  await dropFromVault(account, ids);
   for (const id of ids) await forget(id).catch(() => {});
   publish();
+  void syncArchive(account);
 }
 
 // Updates deleted from the archive here, by id: never kept again. One deleted while it is still up on the status was kept
@@ -372,14 +367,224 @@ export async function clearStatusArchive(): Promise<void> {
   started = null;
   owner = null;
   try {
+    // The device's own switch of before the archive was the account's.
     localStorage.removeItem(spaced(SWITCH_KEY));
   } catch {
     // Nothing kept to remove.
   }
-  switchState = null;
   if (typeof indexedDB === "undefined") return;
   const db = await open();
   const tx = db.transaction(STORE, "readwrite");
   tx.objectStore(STORE).clear();
   await finished(tx);
+}
+
+// ----- The same archive on every device (the vault) -----
+
+// What a vault document holds: the update as the archive shows it, and where its sealed files are.
+const DOC_VERSION = 1;
+type ArchiveDoc = {
+  v: typeof DOC_VERSION;
+  update: Pick<ArchivedUpdate, "id" | "kind" | "body" | "bg" | "meta" | "createdAt" | "close"> & { file?: VaultRef; poster?: VaultRef };
+};
+// The most a file may be to go into the vault (as for imported chats). A larger one stays on the device that has it.
+const FILE_MAX_BYTES = 100 * 1024 * 1024;
+
+// Documents to take out of the vault, by account, kept here until the server has taken them (offline, say).
+const DROPS_KEY = "parley.statusArchive.drops";
+function dropsOf(account: string): string[] {
+  try {
+    const all = JSON.parse(localStorage.getItem(spaced(DROPS_KEY)) ?? "{}") as Record<string, string[]>;
+    return Array.isArray(all[account]) ? all[account] : [];
+  } catch {
+    return [];
+  }
+}
+function setDrops(account: string, docs: string[]) {
+  try {
+    const all = JSON.parse(localStorage.getItem(spaced(DROPS_KEY)) ?? "{}") as Record<string, string[]>;
+    if (docs.length) all[account] = [...new Set(docs)].slice(-2000);
+    else delete all[account];
+    localStorage.setItem(spaced(DROPS_KEY), JSON.stringify(all));
+  } catch {
+    // Not remembered: what is still in the vault comes back on the next sync.
+  }
+}
+async function dropFromVault(account: string, ids: string[]) {
+  if (ids.length === 0 || typeof crypto === "undefined" || !crypto.subtle) return;
+  const docs = await Promise.all(ids.map((id) => archiveDocId(id)));
+  setDrops(account, [...dropsOf(account), ...docs]);
+}
+
+const isDoc = (doc: ArchiveDoc | null): doc is ArchiveDoc =>
+  !!doc && doc.v === DOC_VERSION && !!doc.update && typeof doc.update.id === "string" && typeof doc.update.createdAt === "number";
+
+type Vault = typeof import("./import/vault");
+type Secret = typeof import("./e2e/secret");
+
+// This device's update, sealed into the vault: the document first (its files hang off it), then the files.
+async function send(v: Vault, sealer: Secret, key: string, u: ArchivedUpdate, doc: string): Promise<void> {
+  const { encryptFile, toBase64 } = await import("./e2e/media");
+  const refs: { file?: VaultRef; poster?: VaultRef } = {};
+  const files: [VaultRef, Blob][] = [];
+  for (const part of ["file", "poster"] as const) {
+    const blob = u[part];
+    if (!blob || blob.size > FILE_MAX_BYTES) continue;
+    const { data, key: raw } = await encryptFile(blob);
+    const ref = { id: crypto.randomUUID(), key: toBase64(raw), mime: blob.type || "application/octet-stream", size: blob.size };
+    refs[part] = ref;
+    files.push([ref, data]);
+  }
+  const update: ArchiveDoc["update"] = { id: u.id, kind: u.kind, body: u.body, bg: u.bg, meta: u.meta, createdAt: u.createdAt, ...(u.close ? { close: true } : {}) };
+  // A document has to be in the vault before files can be put under it. Sent first without them (another device leaves an
+  // update whose file isn't named yet for later), then again naming them once they are all there.
+  let rev = await v.archiveParts.putDoc(doc, await sealer.sealWith(key, { v: DOC_VERSION, update } satisfies ArchiveDoc));
+  if (files.length) {
+    for (const [ref, data] of files) await v.archiveParts.putFile(doc, ref.id, data);
+    rev = await v.archiveParts.putDoc(doc, await sealer.sealWith(key, { v: DOC_VERSION, update: { ...update, ...refs } } satisfies ArchiveDoc));
+  }
+  await save({ ...u, vault: { doc, rev, ...refs } });
+}
+
+// An update that has a file, whose document doesn't name one yet: its files are still on their way (or never got there).
+const waitsForFile = (up: ArchiveDoc["update"]) => up.kind !== "text" && !up.file;
+
+async function openDoc(v: Vault, sealer: Secret, key: string, doc: string): Promise<ArchiveDoc | null> {
+  const opened = await sealer.openWith<ArchiveDoc>(key, await v.archiveParts.getDoc(doc));
+  return isDoc(opened) ? opened : null;
+}
+
+async function runSync(account: string): Promise<void> {
+  if (owner !== account || typeof indexedDB === "undefined" || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
+  const v = await import("./import/vault");
+  const sealer = await import("./e2e/secret");
+  watchKey(v, account);
+  // A vault is made for the account when this device has something to put in it; with nothing here, there is nothing to make
+  // one for (and nothing in one that doesn't exist).
+  const key = await v.accountKey(items.size > 0);
+  if (!key || owner !== account) return;
+  const remote = await v.archiveParts.docs();
+
+  // Removals waiting here.
+  const waiting = dropsOf(account);
+  const left: string[] = [];
+  for (const doc of waiting) {
+    if (!remote.has(doc)) continue;
+    try {
+      await v.archiveParts.remove(doc);
+      remote.delete(doc);
+    } catch {
+      left.push(doc);
+    }
+  }
+  if (waiting.length) setDrops(account, [...left, ...dropsOf(account).filter((d) => !waiting.includes(d))]);
+  const dropping = new Set(dropsOf(account));
+  let changed = false;
+
+  // Taken out of the vault on another device (deleted there): out of here too.
+  for (const u of [...items.values()]) {
+    if (u.vault && !remote.has(u.vault.doc)) {
+      await forget(u.id).catch(() => {});
+      changed = true;
+    }
+  }
+
+  // This device's own, not in the vault yet: sent, or, when another device sent it first, matched to that copy.
+  for (const u of [...items.values()]) {
+    if (u.vault || owner !== account) continue;
+    const doc = await archiveDocId(u.id);
+    if (dropping.has(doc)) continue;
+    const rev = remote.get(doc);
+    if (rev !== undefined) {
+      const there = await openDoc(v, sealer, key, doc);
+      // Another device's copy, whole: this one is the same update, so it is matched to it. One sent only part way (its
+      // files never got there) is sent again from here.
+      if (there && !(waitsForFile(there.update) && u.file)) {
+        await save({ ...u, vault: { doc, rev, file: there.update.file, poster: there.update.poster } });
+        continue;
+      }
+    }
+    await send(v, sealer, key, u, doc);
+    remote.set(doc, items.get(u.id)?.vault?.rev ?? 1);
+  }
+
+  // What the other devices kept, that this one doesn't have (or has an older copy of).
+  const byDoc = new Map<string, ArchivedUpdate>();
+  for (const u of items.values()) if (u.vault) byDoc.set(u.vault.doc, u);
+  const gone = letGoList(account);
+  for (const [doc, rev] of remote) {
+    if (owner !== account) return;
+    const have = byDoc.get(doc);
+    if ((have && have.vault?.rev === rev) || dropping.has(doc)) continue;
+    const there = await openDoc(v, sealer, key, doc);
+    if (!there) continue;
+    const up = there.update;
+    if (gone[up.id] || waitsForFile(up)) continue;
+    const sameFiles = have && have.vault?.file?.id === up.file?.id && have.vault?.poster?.id === up.poster?.id;
+    let file = sameFiles ? have.file : undefined;
+    let poster = sameFiles ? have.poster : undefined;
+    try {
+      if (!sameFiles && up.file) file = await v.archiveParts.openFile(up.file);
+      if (!sameFiles && up.poster) poster = await v.archiveParts.openFile(up.poster).catch(() => undefined);
+    } catch {
+      // Its file isn't there yet (the other device is still sending it): the next sync brings it.
+      continue;
+    }
+    const kept: ArchivedUpdate = {
+      id: up.id,
+      owner: account,
+      kind: up.kind,
+      body: up.body ?? "",
+      bg: up.bg,
+      meta: up.meta ?? {},
+      createdAt: up.createdAt,
+      ...(up.close ? { close: true } : {}),
+      ...(file ? { file } : {}),
+      ...(poster ? { poster } : {}),
+      keptAt: have?.keptAt ?? Date.now(),
+      vault: { doc, rev, file: up.file, poster: up.poster },
+    };
+    if (have && !sameFiles) letGo(have);
+    await save(kept);
+    changed = true;
+  }
+  if (changed) {
+    await trim();
+    publish();
+  }
+}
+
+// One sync at a time; a call while one waits to start joins it, a call during one runs another after it.
+let chain: Promise<void> = Promise.resolve();
+let queued = false;
+export function syncArchive(account: string | null): Promise<void> {
+  if (!account || typeof window === "undefined") return Promise.resolve();
+  if (queued) return chain;
+  queued = true;
+  chain = chain
+    .then(async () => {
+      queued = false;
+      if (owner === account) await runSync(account);
+    })
+    .catch(async (err: unknown) => {
+      queued = false;
+      const v = await import("./import/vault").catch(() => null);
+      // Offline, signed out or the page leaving: the next connection syncs again, quietly.
+      if (v?.archiveParts.offline(err)) return;
+      console.error("[status-archive] sync failed", err);
+    });
+  return chain;
+}
+
+// The vault's key reaching this device later (sent by another of the account's devices): what it couldn't open, it opens now.
+let keyWatched = false;
+function watchKey(v: Vault, account: string) {
+  if (keyWatched) return;
+  keyWatched = true;
+  v.onVaultKey(() => void syncArchive(owner ?? account));
+}
+
+// The account's other devices changed the vault, or this one connected again (components/parley/provider.tsx).
+export function archiveChanged(account: string): void {
+  void start(account).then(() => syncArchive(account));
 }

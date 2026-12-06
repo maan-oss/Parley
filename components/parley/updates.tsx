@@ -913,7 +913,7 @@ function ArchiveRow() {
       animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
       transition={spring}
       onClick={() => router.push("/updates/archive")}
-      aria-label={t("status.archive.open", { count: kept.length })}
+      aria-label={`${t("status.archive.title")}, ${t("status.archive.count", { count: kept.length })}`}
       data-archive-row
       className="flex min-h-[60px] w-full items-center gap-3.5 rounded-[22px] bg-card px-3 py-2 text-start text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)] transition-[background-color,transform] duration-150 outline-none focus-light hover:bg-[color-mix(in_oklab,var(--card),var(--foreground)_7%)] active:scale-[0.98] active:bg-[color-mix(in_oklab,var(--card),var(--foreground)_11%)]"
     >
@@ -923,7 +923,7 @@ function ArchiveRow() {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] leading-tight font-semibold">{t("status.archive.title")}</span>
-        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t("status.archive.rowSub", { count: kept.length })}</span>
+        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{t("status.archive.count", { count: kept.length })}</span>
       </span>
       <ChevronRight size={18} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:-scale-x-100" />
     </motion.button>

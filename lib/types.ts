@@ -789,6 +789,9 @@ export interface Settings {
   keepArchived: boolean;
   // On: the Updates row shows in the chat list. Off: it is hidden, and the Updates screen goes back to Chats.
   showUpdates: boolean;
+  // On (or not set): your own updates are kept in the status archive, sealed for your devices (lib/status-archive.ts). Off:
+  // nothing new is kept; what is kept stays until it is deleted.
+  statusArchive?: boolean;
   // When photos, voice messages, videos and documents from other people load by themselves, per kind and network.
   mediaAutoDownload: MediaAutoDownload;
   // The kinds that load by themselves while the phone is roaming (a third list, beside mobile data and Wi-Fi). None by

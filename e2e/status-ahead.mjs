@@ -8,8 +8,9 @@
 //     Taking Ben off the list takes it from his open screen. Ada's own ring is green while her newest update is for close friends.
 //  2. Archive: Ada shares a photo; this browser keeps it (IndexedDB "parley-status-archive"). Once the server has dropped it as
 //     expired, My status shows an Archive row; the archive has the month and the photo, opens it, and Share again posts it as a
-//     new update that Ben gets. Delete takes it out of the archive. With "Keep my updates in the archive on this device" off, a
-//     new update isn't kept.
+//     new update that Ben gets. The archive is the account's: the photo is sealed into its vault, and a second browser Ada
+//     signs in on brings it into its own archive. Delete takes it out of the archive, on both. With "Keep my updates in the
+//     archive" off, a new update isn't kept.
 //  3. Scheduled updates: Ada books a text update that mentions Ben for an hour from now. The server holds it sealed (its words
 //     are nowhere it stores) and nobody gets it yet; My status lists it. Edit moves it to tomorrow morning, with its note to Ben.
 //     A second one is cancelled, a third shared at once with Share now. Brought forward in the database, the first is shared at
@@ -96,6 +97,16 @@ async function signUp(page, who) {
   await page.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
   await page.waitForURL("**/setup", { timeout: T });
   await page.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await page.waitForURL("**/chats", { timeout: T });
+}
+async function signIn(page, who) {
+  await page.goto(`${BASE}/welcome`);
+  // A browser that has never opened Parley shows the opening film first, which ends on Sign in.
+  const film = page.locator("[data-launch]").getByRole("button", { name: "Sign in", exact: true });
+  if (await film.isVisible({ timeout: 2500 }).catch(() => false)) await film.click({ force: true });
+  await page.getByLabel("Username", { exact: true }).fill(who.handle);
+  await page.getByLabel("Password", { exact: true }).fill(who.pw);
+  await page.locator("form button[type=submit]").click();
   await page.waitForURL("**/chats", { timeout: T });
 }
 async function openChatWith(page, who) {
@@ -369,8 +380,35 @@ try {
     await check("the archive shows the month", A.locator("[data-archive-month]").first().waitFor({ timeout: T }));
     const kept = A.locator(`[data-archive-tile="${photo.id}"]`);
     await check("and the expired photo in it", kept.waitFor({ timeout: T }));
+    // The archive is the account's: the photo is sealed into its vault, and another browser of Ada's brings it in.
+    const adaId = await userId(ADA);
+    const archiveDocs = () => withDb(async (db) => Number((await db.one("SELECT COUNT(*) AS n FROM vault_chats WHERE user_id = ? AND id LIKE '5a7a2c41-%'", adaId)).n));
+    await check("the photo is sealed into the account's vault", waitFor(async () => (await archiveDocs()) >= 1, "no archive document in the vault"));
+    const ctxA2 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const A2 = await ctxA2.newPage();
+    A2.on("pageerror", (e) => errors.push(`A2: ${e.message}`));
+    await signIn(A2, ADA);
+    await waitFor(async () => Number((await withDb((db) => db.one("SELECT COUNT(*) AS n FROM e2e_devices WHERE user_id = ?", adaId))).n) >= 2, "the second browser did not register");
+    // Ada's first browser gives the vault's key to the new one when it next connects. (It also asks whether to share earlier
+    // messages with the new browser: put away.)
+    await A.reload();
+    const ask = A.locator("[data-sheet-layer]").first();
+    if (await ask.isVisible({ timeout: 6000 }).catch(() => false)) {
+      await A.keyboard.press("Escape");
+      await ask.waitFor({ state: "detached", timeout: T }).catch(() => {});
+    }
+    await check(
+      "Ada's second browser brings the photo into its own archive, picture and all",
+      waitFor(async () => ((await keptHere(A2))[photo.id]?.size ?? 0) > 0, "the second browser has no copy of the photo", 90_000),
+    );
     await A.waitForTimeout(500);
     await shot(A, "09-ada-archive-grid-desktop.png");
+    // A sheet that came up meanwhile (Ada's first browser asked whether to share earlier messages with the new one): put away.
+    for (let i = 0; i < 3 && (await A.locator("[data-sheet-layer]").first().isVisible().catch(() => false)); i++) {
+      log(true, "a sheet over the archive is put away", (await A.locator("[data-sheet-layer] [role=dialog]").first().getAttribute("aria-label").catch(() => null)) ?? "");
+      await A.keyboard.press("Escape");
+      await A.waitForTimeout(600);
+    }
     await kept.click();
     const stage = A.locator("[data-archive-viewer]");
     await check(
@@ -401,15 +439,17 @@ try {
     await confirm.getByRole("button", { name: "Delete", exact: true }).click();
     await check("Delete takes it out of the archive", A.locator(`[data-archive-tile="${photo.id}"]`).waitFor({ state: "detached", timeout: T }));
     log(!(await keptHere(A))[photo.id], "and out of this browser's store");
+    await check("and out of Ada's second browser too", waitFor(async () => !(await keptHere(A2))[photo.id], "the second browser still has it", 60_000));
+    await ctxA2.close();
 
     // The archive on Ben's phone, and the switch.
     await B.goto(`${BASE}/updates/archive`);
     await B.waitForTimeout(600);
     await shot(B, "11-ben-archive-empty-phone.png");
     const settings = await privacySheet(A);
-    const toggle = settings.getByRole("switch", { name: "Keep my updates in the archive on this device" });
+    const toggle = settings.getByRole("switch", { name: "Keep my updates in the archive" });
     await toggle.click();
-    await check("the switch turns the archive off on this device", settings.getByRole("switch", { name: "Keep my updates in the archive on this device", checked: false }).waitFor({ timeout: T }));
+    await check("the switch turns the archive off", settings.getByRole("switch", { name: "Keep my updates in the archive", checked: false }).waitFor({ timeout: T }));
     await shot(A, "12-ada-archive-switch-desktop.png");
     const n = await statusCount(ADA);
     await shareText(A, OFF_TEXT);
@@ -418,7 +458,7 @@ try {
     await A.waitForTimeout(3000);
     log(!(await keptHere(A))[offId], "with it off, a new update isn't kept");
     const on2 = await privacySheet(A);
-    await on2.getByRole("switch", { name: "Keep my updates in the archive on this device" }).click();
+    await on2.getByRole("switch", { name: "Keep my updates in the archive" }).click();
   }
 
   // ===== 3. Scheduled updates =====
@@ -524,7 +564,7 @@ try {
 
   log(errors.length === 0, "no uncaught errors on any page", errors.slice(0, 3).join(" | "));
 } catch (err) {
-  log(false, "stopped", String(err?.message ?? err).split("\n")[0]);
+  log(false, "stopped", String(err?.message ?? err).split("\n").slice(0, process.env.VERBOSE ? 12 : 1).join(" | "));
   await shot(A, "fail-a.png");
   await shot(B, "fail-b.png");
   await shot(C, "fail-c.png");

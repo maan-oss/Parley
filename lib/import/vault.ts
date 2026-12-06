@@ -11,6 +11,7 @@ import { openEnvelope, plainFor, rememberPlain, sealKeyFor, signingOut, whenDevi
 import { ENVELOPE_VERSION, type Payload } from "@/lib/e2e/envelope";
 import { encryptFile, toBase64 } from "@/lib/e2e/media";
 import { newKey, openWith, sealWith } from "@/lib/e2e/secret";
+import { isArchiveDoc } from "@/lib/status-archive-id";
 import { chatDetails, clearChatMedia, deleteChat, listChats, loadMessages, mediaBlob, putChat, putDetails, putMedia, putMessages, pruneMedia, type ChatDetails, type StoredMessage, type VaultFile } from "./store";
 
 // The vault key as this browser keeps it, and the removals still to be sent to the server.
@@ -315,8 +316,10 @@ async function runSync(): Promise<void> {
   state = await readState();
   const current = await listChats();
   const byId = new Map(current.map((c) => [c.id, c]));
-  const remote = new Set(state.chats.map((c) => c.id));
-  for (const c of state.chats) {
+  // The status archive's documents share the vault (lib/status-archive.ts) and are its own to sync.
+  const chats = state.chats.filter((c) => !isArchiveDoc(c.id));
+  const remote = new Set(chats.map((c) => c.id));
+  for (const c of chats) {
     const have = byId.get(c.id);
     if (have?.pending) continue;
     if (!have || have.rev !== c.rev) await pullDoc(c.id, c.rev, key);
@@ -395,6 +398,25 @@ export async function accountKey(create: boolean): Promise<string | null> {
   );
   return run.catch(() => null);
 }
+
+// ---- the status archive (lib/status-archive.ts) ----
+
+// The vault's own calls, for the archive's documents and files. Only the archive's documents are listed.
+export const archiveParts = {
+  async docs(): Promise<Map<string, number>> {
+    const state = await readState();
+    return new Map(state.chats.filter((c) => isArchiveDoc(c.id)).map((c) => [c.id, c.rev]));
+  },
+  putDoc,
+  getDoc,
+  putFile,
+  async openFile(ref: { id: string; key: string; mime: string }): Promise<Blob> {
+    return new Blob([await decryptFile(await getFile(ref.id), fromBase64(ref.key))], { type: ref.mime });
+  },
+  remove: (docId: string) => removeRemote(`/api/vault/chat/${docId}`),
+  // Whether a call failed for want of a network rather than an answer (the archive tries again later, quietly).
+  offline: (err: unknown) => (err instanceof VaultError && (err.status === 0 || err.status === 401)) || droppedConnection(err),
+};
 
 // ---- what the screens do ----
 

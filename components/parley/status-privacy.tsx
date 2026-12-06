@@ -7,7 +7,7 @@ import { Archive, Check, ChevronRight, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
-import { archiveSnapshot, archiveSwitchSnapshot, clearAccountArchive, serverArchive, setArchiveOn, subscribeArchive, subscribeArchiveSwitch } from "@/lib/status-archive";
+import { ARCHIVE_MAX_KEPT, archiveSnapshot, clearAccountArchive, serverArchive, subscribeArchive } from "@/lib/status-archive";
 import { useApp } from "./provider";
 import { Unfold, Avatar, Button, RadioMark, Row, SectionLabel, spring, Switch, Skeleton } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
@@ -199,13 +199,14 @@ export function CloseFriendsSheet({ open, onClose, onDone, layer }: { open: bool
   );
 }
 
-// "Keep my updates in the archive on this device", and a way to clear what is kept. The switch is this device's own
-// (lib/status-archive.ts), so it is read from there, not from the account's settings.
+// "Keep my updates in the archive", and a way to clear what is kept. Both are the account's: the archive is the same on every
+// device of it (lib/status-archive.ts).
 export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: string; note: string; inSheet: boolean; heading?: boolean }) {
-  const { state, toast } = useApp();
+  const { state, act, toast } = useApp();
   const { t } = useI18n();
   const me = state.me.id;
-  const on = useSyncExternalStore(subscribeArchiveSwitch, archiveSwitchSnapshot, () => true);
+  const on = state.settings.statusArchive !== false;
+  const setArchiveOn = (v: boolean) => act({ type: "settings", patch: { statusArchive: v } });
   const subscribe = useCallback((cb: () => void) => subscribeArchive(me, cb), [me]);
   const kept = useSyncExternalStore(subscribe, archiveSnapshot, serverArchive).items.length;
   const [asking, setAsking] = useState(false);
@@ -230,7 +231,7 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
                   className="overflow-hidden"
                 >
                   <div className="flex flex-col gap-3 px-4 pt-0.5 pb-4">
-                    <p className="text-[14px] leading-snug text-muted-foreground">{t("status.archive.clearBody", { count: kept })}</p>
+                    <p className="text-[14px] leading-snug text-muted-foreground">{t("status.archive.clearBody")}</p>
                     <div className="grid grid-cols-2 gap-2.5">
                       <Button variant="glass" onClick={() => setAsking(false)}>
                         {t("common.cancel")}
@@ -252,8 +253,8 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
           </div>
         )}
       </div>
-      {/* One line: where it's kept. */}
-      <p className={note}>{t("status.archive.onlyHere")}</p>
+      {/* One line: where it's kept, and who can open it. */}
+      <p className={note}>{t("status.archive.settingNote", { max: ARCHIVE_MAX_KEPT })}</p>
     </>
   );
 }
