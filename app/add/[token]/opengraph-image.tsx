@@ -14,5 +14,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
   await loadLanguage("en");
   const { token } = await params;
   const preview = /^[A-Za-z0-9_-]{8,200}$/.test(token) ? await contactLinkPreview(token).catch(() => null) : null;
-  return preview ? personCard(preview.name, preview.hue) : siteCard(t("en", "auth.welcome.tagline"));
+  if (!preview) return siteCard(t("en", "auth.welcome.tagline"));
+  const first = preview.name.split(" ")[0];
+  return personCard(preview.name, preview.hue, { button: t("en", "chats.contactLink.message"), line: t("en", "chats.contactLink.ogText", { name: first }) });
 }

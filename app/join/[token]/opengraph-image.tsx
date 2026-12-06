@@ -9,5 +9,5 @@ export const alt = "Parley";
 
 export default async function Image() {
   await loadLanguage("en");
-  return groupCard(t("en", "groups.invite.ogTitle"));
+  return groupCard({ title: t("en", "groups.invite.ogTitle"), button: t("en", "groups.join.join"), line: t("en", "groups.invite.ogText") });
 }

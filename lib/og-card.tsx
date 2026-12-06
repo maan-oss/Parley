@@ -1,121 +1,296 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LOGO_DATA_URL } from "./og-logo";
 
 // The picture a Parley link shows when it's pasted into another app (WhatsApp, Instagram, Telegram, Messages, X): Open
-// Graph's image, 1200 by 630. Drawn on the app's own paper with its own ink, so it reads as Parley before a word is read.
-// Only the bundled Latin face is there (Geist), so names in other scripts show the person glyph in place of initials, and
-// the words on it are in English: the app that fetches the picture says nothing of the language of the person sharing it.
+// Graph's image, 1200 by 630. Parley's paper and ink, lit by the person's own colour, with a small chat drawn beside them so
+// the card reads as "a conversation" before a word is read. The words on it are in English: the app that fetches the
+// picture says nothing of the language of the person sharing it. Names in Devanagari and Gujarati are drawn in Noto; other
+// scripts fall back to a glyph for the initials.
+//
+// Satori draws it (next/og): flexbox only, every box with more than one child says `display: flex`, gradients and shadows
+// but no blur.
 export const OG_SIZE = { width: 1200, height: 630 };
 const PAPER = "#f5f1e8";
 const INK = "#1f1d1a";
-const MUTED = "#77716a";
+const MUTED = "#6f6961";
 const HOST = "parleymessenger.com";
 
-// A person's colour, as their avatar draws it (lib/hues.ts).
-const gradient = (hue: number) => `linear-gradient(135deg, hsl(${hue} 70% 62%), hsl(${(hue + 40) % 360} 65% 42%))`;
+// Inter for Latin, Noto for the two Indian scripts Parley's people write in most. Read once per server.
+const FONT_FILES = [
+  { name: "Inter", file: "inter-latin-400-normal.woff", weight: 400 },
+  { name: "Inter", file: "inter-latin-500-normal.woff", weight: 500 },
+  { name: "Inter", file: "inter-latin-700-normal.woff", weight: 700 },
+  { name: "Noto Sans Devanagari", file: "noto-sans-devanagari-devanagari-600-normal.woff", weight: 700 },
+  { name: "Noto Sans Gujarati", file: "noto-sans-gujarati-gujarati-600-normal.woff", weight: 700 },
+] as const;
+let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 500 | 700; style: "normal" }[]> | null = null;
+function loadFonts() {
+  fonts ??= Promise.all(FONT_FILES.map(async (f) => ({ name: f.name, data: await readFile(join(process.cwd(), "assets/og", f.file)), weight: f.weight, style: "normal" as const })));
+  return fonts;
+}
+const FAMILY = "Inter, Noto Sans Devanagari, Noto Sans Gujarati";
 
-// Initials for a name the face can draw (Latin letters and digits); null for any other script.
+async function draw(node: React.ReactElement) {
+  return new ImageResponse(node, { ...OG_SIZE, fonts: await loadFonts() });
+}
+
+const hsl = (h: number, s: number, l: number, a = 1) => `hsla(${((h % 360) + 360) % 360}, ${s}%, ${l}%, ${a})`;
+// A person's colour, as their avatar draws it (lib/hues.ts).
+const disc = (hue: number) => `linear-gradient(135deg, ${hsl(hue, 70, 62)}, ${hsl(hue + 40, 65, 42)})`;
+
+// Initials the fonts can draw: Latin, Devanagari or Gujarati (a whole letter with its marks); null for any other script.
 function initials(name: string): string | null {
+  if (!/^[\p{Script=Latin}\p{Script=Devanagari}\p{Script=Gujarati}\d\s'’.\-]+$/u.test(name)) return null;
   const words = name.trim().split(/\s+/).filter(Boolean);
-  if (!words.length || !/^[\p{Script=Latin}\d\s'’.\-]+$/u.test(name)) return null;
-  return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)).toUpperCase();
+  if (!words.length) return null;
+  const seg = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+  const first = (w: string) => seg.segment(w)[Symbol.iterator]().next().value?.segment ?? "";
+  const latin = /^[\p{Script=Latin}\d]/u.test(words[0]);
+  // Latin takes two letters (first and last name); the Indian scripts one, which reads better on its own.
+  return latin ? (first(words[0]) + (words.length > 1 ? first(words[words.length - 1]) : "")).toUpperCase() : first(words[0]);
+}
+
+// ----- Pieces -----
+
+// A colour as rgba, for gradients (Satori reads hsla's alpha unreliably).
+function rgba(h: number, sPct: number, lPct: number, a: number) {
+  const hh = (((h % 360) + 360) % 360) / 360;
+  const sat = sPct / 100;
+  const l = lPct / 100;
+  const q = l < 0.5 ? l * (1 + sat) : l + sat - l * sat;
+  const p = 2 * l - q;
+  const ch = (t: number) => {
+    const x = t < 0 ? t + 1 : t > 1 ? t - 1 : t;
+    const v = x < 1 / 6 ? p + (q - p) * 6 * x : x < 1 / 2 ? q : x < 2 / 3 ? p + (q - p) * (2 / 3 - x) * 6 : p;
+    return Math.round(v * 255);
+  };
+  return `rgba(${ch(hh + 1 / 3)}, ${ch(hh)}, ${ch(hh - 1 / 3)}, ${a})`;
+}
+
+// The paper, lit by two soft pools of a colour: one high on the right, one low on the left.
+function Paper({ hue, children }: { hue: number; children: React.ReactNode }) {
+  const glow = `radial-gradient(circle at 92% 6%, ${rgba(hue, 80, 66, 0.55)} 0%, ${rgba(hue, 80, 66, 0)} 46%), radial-gradient(circle at 4% 100%, ${rgba(hue + 40, 70, 52, 0.3)} 0%, ${rgba(hue + 40, 70, 52, 0)} 42%)`;
+  return (
+    <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", backgroundColor: PAPER, backgroundImage: glow, fontFamily: FAMILY, color: INK, overflow: "hidden" }}>
+      {children}
+    </div>
+  );
 }
 
 function Brand() {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
       {/* eslint-disable-next-line @next/next/no-img-element -- drawn by Satori, not the browser */}
-      <img src={LOGO_DATA_URL} width={44} height={50} alt="" />
-      <span style={{ fontSize: 40, color: INK, letterSpacing: -0.8 }}>Parley</span>
+      <img src={LOGO_DATA_URL} width={38} height={43} alt="" />
+      <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: -0.8 }}>Parley</span>
     </div>
   );
 }
 
-function Frame({ children }: { children: React.ReactNode }) {
-  return (
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: PAPER, padding: "56px 72px" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <Brand />
-        <span style={{ fontSize: 28, color: MUTED }}>{HOST}</span>
-      </div>
-      <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>{children}</div>
-    </div>
-  );
-}
-
-// A person (or a group's) round mark: initials, or a glyph, on a colour.
-function Disc({ hue, text, glyph }: { hue: number; text: string | null; glyph: "person" | "group" }) {
+// A round face: the colour, the initials (or a glyph), a white ring and a gloss from the top left.
+function Face({ hue, text, size, glyph = "person", ring = 8 }: { hue: number; text: string | null; size: number; glyph?: "person" | "group"; ring?: number }) {
+  const inner = size - ring * 2;
   return (
     <div
       style={{
-        width: 220,
-        height: 220,
+        width: size,
+        height: size,
         borderRadius: 999,
-        backgroundImage: gradient(hue),
+        background: "#fff",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        boxShadow: "0 30px 60px -24px rgba(31,29,26,0.45)",
+        boxShadow: `0 ${size / 6}px ${size / 3}px -${size / 8}px ${hsl(hue, 40, 25, 0.45)}`,
       }}
     >
-      {text ? (
-        <span style={{ fontSize: 92, color: "#fff", letterSpacing: -2 }}>{text}</span>
-      ) : glyph === "person" ? (
-        <svg width="112" height="112" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 20.5c1.6-3.6 4.6-5.5 8-5.5s6.4 1.9 8 5.5" />
-        </svg>
-      ) : (
-        <svg width="124" height="124" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round">
-          <circle cx="9" cy="8.5" r="3.5" />
-          <path d="M2.5 20c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
-          <circle cx="17" cy="9.5" r="2.8" />
-          <path d="M16.5 14.6c2.3.1 4 1.5 5 4" />
-        </svg>
-      )}
+      <div style={{ width: inner, height: inner, borderRadius: 999, backgroundImage: disc(hue), display: "flex", alignItems: "center", justifyContent: "center", position: "relative" }}>
+        <div style={{ position: "absolute", top: 0, left: 0, width: inner, height: inner, borderRadius: 999, backgroundImage: "radial-gradient(circle at 30% 22%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 55%)" }} />
+        {text ? (
+          <span style={{ fontSize: inner * 0.4, fontWeight: 700, color: "#fff", letterSpacing: -inner * 0.012 }}>{text}</span>
+        ) : glyph === "person" ? (
+          <svg width={inner * 0.54} height={inner * 0.54} viewBox="0 0 24 24">
+            <circle cx="12" cy="7.6" r="4.4" fill="rgba(255,255,255,0.95)" />
+            <path d="M3.4 21.5c1.1-4.6 4.6-7.3 8.6-7.3s7.5 2.7 8.6 7.3z" fill="rgba(255,255,255,0.95)" />
+          </svg>
+        ) : (
+          <svg width={inner * 0.6} height={inner * 0.6} viewBox="0 0 24 24">
+            <circle cx="8.6" cy="8.2" r="3.6" fill="rgba(255,255,255,0.95)" />
+            <path d="M1.6 20.5c.9-3.9 3.7-6.1 7-6.1s6.1 2.2 7 6.1z" fill="rgba(255,255,255,0.95)" />
+            <circle cx="17.2" cy="9.2" r="2.9" fill="rgba(255,255,255,0.8)" />
+            <path d="M15.6 14.3c3.1-.3 5.8 1.6 6.8 5.2h-5.4c-.2-2-.6-3.6-1.4-5.2z" fill="rgba(255,255,255,0.8)" />
+          </svg>
+        )}
+      </div>
     </div>
   );
 }
 
-// Someone's link (/add/<token>): their colour, their initials, their name.
-export function personCard(name: string, hue: number) {
-  return new ImageResponse(
-    (
-      <Frame>
-        <Disc hue={hue} text={initials(name)} glyph="person" />
-        <span style={{ marginTop: 34, fontSize: 68, color: INK, letterSpacing: -1.5, maxWidth: 1000, textAlign: "center", lineHeight: 1.1 }}>{name}</span>
-      </Frame>
-    ),
-    OG_SIZE,
+// The app's own primary button: ink, a white label, an arrow.
+function Pill({ label }: { label: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 12, alignSelf: "flex-start", height: 60, padding: "0 26px 0 30px", borderRadius: 999, backgroundImage: "linear-gradient(180deg, #34302b 0%, #161412 100%)", boxShadow: "0 18px 30px -16px rgba(22,20,18,0.7)" }}>
+      <span style={{ fontSize: 25, fontWeight: 700, color: "#fff", letterSpacing: -0.3 }}>{label}</span>
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </div>
   );
 }
 
-// A group's invite link (/join/<token>): the group's name is sealed with a key the server never sees, so the picture says
-// only that it's an invitation.
-export function groupCard(line: string) {
-  return new ImageResponse(
-    (
-      <Frame>
-        <Disc hue={152} text={null} glyph="group" />
-        <span style={{ marginTop: 34, fontSize: 62, color: INK, letterSpacing: -1.4, textAlign: "center" }}>{line}</span>
-      </Frame>
-    ),
-    OG_SIZE,
-  );
-}
+// A line of words in a bubble, drawn as a soft bar.
+const Bar = ({ w, tone }: { w: number; tone: string }) => <div style={{ width: w, height: 14, borderRadius: 999, background: tone }} />;
 
-// Parley's own address: the mark, the name and the line from the welcome screen.
-export function siteCard(tagline: string) {
-  return new ImageResponse(
-    (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: PAPER }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- drawn by Satori, not the browser */}
-        <img src={LOGO_DATA_URL} width={150} height={170} alt="" />
-        <span style={{ marginTop: 36, fontSize: 104, color: INK, letterSpacing: -3 }}>Parley</span>
-        <span style={{ marginTop: 14, fontSize: 38, color: MUTED, maxWidth: 900, textAlign: "center" }}>{tagline}</span>
-        <span style={{ position: "absolute", bottom: 48, fontSize: 28, color: MUTED }}>{HOST}</span>
+// Their bubble: words as soft bars (in a group the first bar takes the writer's colour, and their face sits beside it).
+function In({ hue, group, bars }: { hue: number; group: boolean; bars: number[] }) {
+  return (
+    <div style={{ display: "flex", alignItems: "flex-end", gap: 10 }}>
+      {group && <div style={{ width: 30, height: 30, borderRadius: 999, backgroundImage: disc(hue) }} />}
+      <div style={{ display: "flex", flexDirection: "column", gap: 10, padding: "18px 20px", borderRadius: 24, borderBottomLeftRadius: 8, background: "#fff", boxShadow: "0 6px 14px -10px rgba(31,29,26,0.35)" }}>
+        {bars.map((w, i) => (
+          <Bar key={i} w={w} tone={i === 0 && group ? hsl(hue, 60, 50, 0.55) : "rgba(31,29,26,0.13)"} />
+        ))}
       </div>
-    ),
-    OG_SIZE,
+    </div>
+  );
+}
+
+// A small chat, tilted a little: who it's with at the top, a few bubbles (words as bars, someone typing), the message box.
+// `others` are the colours of the people writing (one for a chat, several for a group).
+function ChatCard({ hue, name, initialsText, others, group = false }: { hue: number; name: string | null; initialsText: string | null; others: number[]; group?: boolean }) {
+  const theirs = (k: number) => others[k % others.length];
+  return (
+    <div
+      style={{
+        position: "absolute",
+        right: 70,
+        top: 74,
+        width: 420,
+        height: 500,
+        display: "flex",
+        flexDirection: "column",
+        borderRadius: 40,
+        background: "rgba(255,255,255,0.55)",
+        border: "1.5px solid rgba(255,255,255,0.9)",
+        boxShadow: "0 40px 80px -40px rgba(31,29,26,0.55)",
+        transform: "rotate(3deg)",
+        overflow: "hidden",
+      }}
+    >
+      {/* Who it's with. */}
+      <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "22px 24px", borderBottom: "1px solid rgba(31,29,26,0.07)", background: "rgba(255,255,255,0.6)" }}>
+        <Face hue={hue} text={initialsText} size={52} ring={0} glyph={group ? "group" : "person"} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+          {name ? <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: -0.4, maxWidth: 280 }}>{name.length > 18 ? `${name.slice(0, 17)}…` : name}</span> : <Bar w={150} tone="rgba(31,29,26,0.55)" />}
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ width: 10, height: 10, borderRadius: 999, background: "#34c759" }} />
+            <Bar w={70} tone="rgba(31,29,26,0.16)" />
+          </div>
+        </div>
+      </div>
+      {/* The talk. */}
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14, padding: "22px 22px 0" }}>
+        <In hue={theirs(0)} group={group} bars={[190, 130]} />
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 10, padding: "18px 20px", borderRadius: 24, borderBottomRightRadius: 8, backgroundImage: "linear-gradient(180deg, #34302b 0%, #1b1916 100%)" }}>
+            <Bar w={170} tone="rgba(255,255,255,0.55)" />
+            <Bar w={96} tone="rgba(255,255,255,0.35)" />
+          </div>
+        </div>
+        {group && <In hue={theirs(1)} group bars={[150]} />}
+        {/* Someone typing. */}
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 10 }}>
+          {group && <div style={{ width: 30, height: 30, borderRadius: 999, backgroundImage: disc(theirs(2)) }} />}
+          <div style={{ display: "flex", gap: 8, padding: "18px 20px", borderRadius: 24, borderBottomLeftRadius: 8, background: "#fff", boxShadow: "0 6px 14px -10px rgba(31,29,26,0.35)" }}>
+            {[0.75, 0.5, 0.3].map((a, i) => (
+              <div key={i} style={{ width: 12, height: 12, borderRadius: 999, background: `rgba(31,29,26,${a})` }} />
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* The message box. */}
+      <div style={{ display: "flex", alignItems: "center", gap: 12, margin: "0 18px 20px", padding: "0 8px 0 22px", height: 60, borderRadius: 999, background: "#fff", boxShadow: "0 6px 16px -10px rgba(31,29,26,0.35)" }}>
+        <div style={{ flex: 1, display: "flex" }}>
+          <Bar w={150} tone="rgba(31,29,26,0.1)" />
+        </div>
+        <div style={{ width: 44, height: 44, borderRadius: 999, backgroundImage: disc(hue), display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The left half: the brand, then what the card is about, then the button and a line under it.
+function Story({ children, button, line }: { children: React.ReactNode; button: string; line: string }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", width: 660, height: "100%", padding: "52px 0 48px 76px" }}>
+      <Brand />
+      <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 20 }}>
+        {children}
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 6 }}>
+          <Pill label={button} />
+          <span style={{ fontSize: 22, fontWeight: 500, color: MUTED, maxWidth: 470, lineHeight: 1.35 }}>{line}</span>
+        </div>
+      </div>
+      <span style={{ fontSize: 21, fontWeight: 500, color: MUTED }}>{HOST}</span>
+    </div>
+  );
+}
+
+// ----- Cards -----
+
+// Someone's link (/add/<token>): their colour, their initials and name, Message, and that no phone number is needed.
+export async function personCard(name: string, hue: number, words: { button: string; line: string }) {
+  const short = initials(name);
+  return draw(
+    <Paper hue={hue}>
+      <Story button={words.button} line={words.line}>
+        <Face hue={hue} text={short} size={116} ring={6} />
+        <span style={{ fontSize: name.length > 24 ? 46 : name.length > 15 ? 54 : 64, fontWeight: 700, letterSpacing: -1.8, lineHeight: 1.06, maxWidth: 560 }}>{name}</span>
+      </Story>
+      <ChatCard hue={hue} name={name} initialsText={short} others={[hue]} />
+    </Paper>,
+  );
+}
+
+// A group's invite link (/join/<token>): the group's name is sealed with a key the server never sees, so the card says only
+// that it's an invitation, with a few faces of colour.
+export async function groupCard(words: { title: string; button: string; line: string }) {
+  const hues = [152, 28, 262];
+  return draw(
+    <Paper hue={168}>
+      <Story button={words.button} line={words.line}>
+        <div style={{ display: "flex" }}>
+          {hues.map((h, i) => (
+            <div key={h} style={{ display: "flex", marginLeft: i ? -28 : 0 }}>
+              <Face hue={h} text={null} size={108} ring={6} glyph="person" />
+            </div>
+          ))}
+        </div>
+        <span style={{ fontSize: 56, fontWeight: 700, letterSpacing: -1.8, lineHeight: 1.06, maxWidth: 520 }}>{words.title}</span>
+      </Story>
+      <ChatCard hue={168} name={null} initialsText={null} others={hues} group />
+    </Paper>,
+  );
+}
+
+// Parley's own address: the mark, the name, the welcome screen's line, and a chat beside them.
+export async function siteCard(tagline: string) {
+  const hue = 32;
+  return draw(
+    <Paper hue={hue}>
+      <div style={{ display: "flex", flexDirection: "column", width: 640, height: "100%", padding: "0 0 0 84px", justifyContent: "center", gap: 24 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- drawn by Satori, not the browser */}
+        <img src={LOGO_DATA_URL} width={110} height={125} alt="" />
+        <span style={{ fontSize: 104, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>Parley</span>
+        <span style={{ fontSize: 34, fontWeight: 500, color: MUTED, maxWidth: 520, lineHeight: 1.3 }}>{tagline}</span>
+        <span style={{ marginTop: 18, fontSize: 24, fontWeight: 500, color: MUTED }}>{HOST}</span>
+      </div>
+      <ChatCard hue={hue} name={null} initialsText={null} others={[hue]} />
+    </Paper>,
   );
 }
