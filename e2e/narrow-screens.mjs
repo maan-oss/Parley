@@ -1,7 +1,7 @@
 // Narrow phones and page titles: on a 320-wide phone the Chats shortcuts' names keep their words whole, a contact's
 // Schedule button and Settings → Chats' four choices show their words in full; on a phone every page stepped into shows its
 // name big beside the back arrow at the top (Channels and Communities too), and a title with a line under it (the updates
-// archive's "On this device only") keeps that line under the big name, clear of it.
+// archive's "End-to-end encrypted") keeps that line under the big name, clear of it.
 import { chromium } from "playwright-core";
 import os from "node:os";
 import fs from "node:fs";
@@ -142,7 +142,7 @@ try {
       listPad: list ? parseFloat(getComputedStyle(list).paddingTop) + list.getBoundingClientRect().top : 0,
     };
   });
-  log(arch.title === "Archive" && arch.sub === "On this device only", "the archive's big title has its line under it", `"${arch.title}" / "${arch.sub}"`);
+  log(arch.title === "Archive" && arch.sub === "End-to-end encrypted", "the archive's big title has its line under it", `"${arch.title}" / "${arch.sub}"`);
   log(!overlap(arch.titleBox, arch.subBox) && arch.subBox && arch.subBox.top >= arch.titleBox.bottom - 1, "the line sits under the big title, clear of it", JSON.stringify({ title: arch.titleBox, sub: arch.subBox }));
   log(arch.subOpacity === "1" && arch.lineOpacity === "0", "at the top only the line under the big title shows, not the bar's own", `under big ${arch.subOpacity}, bar's ${arch.lineOpacity}`);
   log(arch.subBox && arch.subBox.bottom <= arch.headBottom + 1, "the line stays within the header, above the page", `line ends ${Math.round(arch.subBox?.bottom ?? -1)}, header ${Math.round(arch.headBottom)}`);
