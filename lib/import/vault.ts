@@ -414,6 +414,7 @@ export const archiveParts = {
     return new Blob([await decryptFile(await getFile(ref.id), fromBase64(ref.key))], { type: ref.mime });
   },
   remove: (docId: string) => removeRemote(`/api/vault/chat/${docId}`),
+  removeFile: (fileId: string) => removeRemote(`/api/vault/media/${fileId}`),
   // Whether a call failed for want of a network rather than an answer (the archive tries again later, quietly).
   offline: (err: unknown) => (err instanceof VaultError && (err.status === 0 || err.status === 401)) || droppedConnection(err),
 };

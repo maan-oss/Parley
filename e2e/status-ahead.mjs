@@ -179,7 +179,13 @@ async function inAnHour(page) {
 }
 async function privacySheet(page) {
   await page.goto(`${BASE}/settings/privacy#status`);
-  const sheet = page.getByRole("dialog").first();
+  // Another browser of the account asking for its earlier messages (a sheet over everything): put away.
+  const ask = page.getByRole("dialog", { name: "Share earlier messages with this device?" });
+  if (await ask.isVisible({ timeout: 1500 }).catch(() => false)) {
+    await page.keyboard.press("Escape");
+    await ask.waitFor({ state: "detached", timeout: T }).catch(() => {});
+  }
+  const sheet = page.getByRole("dialog").filter({ has: page.getByRole("radiogroup", { name: "Who can see my updates" }) }).first();
   await sheet.getByRole("radiogroup", { name: "Who can see my updates" }).waitFor({ timeout: T });
   return sheet;
 }
@@ -447,17 +453,43 @@ try {
     const clearing = await privacySheet(A);
     await clearing.getByRole("button", { name: /^Clear the archive/ }).click();
     await clearing.getByRole("button", { name: "Clear", exact: true }).click();
+    await A.getByText("Archive cleared", { exact: true }).first().waitFor({ timeout: T }).catch(() => {});
+    if (process.env.VERBOSE) await shot(A, "debug-after-clear.png");
     await check("Clear the archive empties it here", waitFor(async () => Object.keys(await keptHere(A)).length === 0, "this browser still keeps some"));
     await check("and in the second browser, the live update too", waitFor(async () => !(await keptHere(A2))[again.id], "the second browser still has it", 60_000));
-    await A2.reload();
-    await A2.waitForTimeout(6000);
-    log(!(await keptHere(A2))[again.id], "and the second browser doesn't keep it again from the status");
     const againDoc = (() => {
       const h = createHash("sha256").update(`parley.status-archive:${again.id}`).digest("hex");
       return `5a7a2c41-${h.slice(0, 4)}-4${h.slice(4, 7)}-8${h.slice(7, 10)}-${h.slice(10, 22)}`;
     })();
-    const againInVault = await withDb(async (db) => Number((await db.one("SELECT COUNT(*) AS n FROM vault_chats WHERE user_id = ? AND id = ?", adaId, againDoc)).n));
-    log(againInVault === 0, "nor does it go back into the vault", String(againInVault));
+    const againRev = async () => Number((await withDb((db) => db.one("SELECT rev FROM vault_chats WHERE user_id = ? AND id = ?", adaId, againDoc)))?.rev ?? 0);
+    // Its document is now a marker that it was deleted (sealed: the server sees only that it changed).
+    await check("its document in the vault is marked deleted", waitFor(async () => (await againRev()) > 0, "no document for it"));
+    const marked = await againRev();
+    await A2.reload();
+    await A2.waitForTimeout(6000);
+    log(!(await keptHere(A2))[again.id], "and the second browser doesn't keep it again from the status");
+    // A browser that signs in afterwards keeps the live update at first (it can't know yet), then finds the marker once it has
+    // the vault's key, and lets it go instead of sending it back.
+    const ctxA3 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const A3 = await ctxA3.newPage();
+    A3.on("pageerror", (e) => errors.push(`A3: ${e.message}`));
+    await signIn(A3, ADA);
+    await waitFor(async () => Number((await withDb((db) => db.one("SELECT COUNT(*) AS n FROM e2e_devices WHERE user_id = ?", adaId))).n) >= 3, "the third browser did not register");
+    // (It may get the key before its keeper runs, and never keep it at all.)
+    const letGoIn = (page) => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("parley.statusArchive.letGo")).map((k) => localStorage.getItem(k)).join(" "));
+    // Ada's first browser hands the new one the vault's key when it next connects (and asks about earlier messages: put away).
+    await A.goto(`${BASE}/updates`);
+    const askA = A.getByRole("dialog", { name: "Share earlier messages with this device?" });
+    if (await askA.isVisible({ timeout: 6000 }).catch(() => false)) {
+      await A.keyboard.press("Escape");
+      await askA.waitFor({ state: "detached", timeout: T }).catch(() => {});
+    }
+    await check("a browser signed in after the clear reads the marker and lets the live update go", waitFor(async () => (await letGoIn(A3)).includes(again.id), "it never read the marker", 90_000));
+    await A3.waitForTimeout(3000);
+    log(!(await keptHere(A3))[again.id], "so it doesn't keep it");
+    const after = await againRev();
+    log(after === marked, "and doesn't send it back to the vault", `rev ${marked} → ${after}`);
+    await ctxA3.close();
     await ctxA2.close();
 
     // The archive on Ben's phone, and the switch.

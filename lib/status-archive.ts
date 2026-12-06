@@ -392,34 +392,79 @@ type ArchiveDoc = {
 // The most a file may be to go into the vault (as for imported chats). A larger one stays on the device that has it.
 const FILE_MAX_BYTES = 100 * 1024 * 1024;
 
-// Documents to take out of the vault, by account, kept here until the server has taken them (offline, say).
+// An update deleted from the archive leaves a marker in its place in the vault, saying so: a device that keeps the update later
+// from the live status (one that was away, or a new one) finds the marker and lets the update go, rather than sending it back to
+// every device. Markers go once the update can no longer be up (LET_GO_MS).
+type GoneDoc = { v: typeof DOC_VERSION; gone: { id: string; at: number } };
+
+// Updates to mark deleted in the vault, by account, kept here until the server has the markers (offline, say). An entry of an
+// older build is a bare document id, taken out of the vault as before.
+type Drop = string | { doc: string; id: string; files?: string[] };
 const DROPS_KEY = "parley.statusArchive.drops";
-function dropsOf(account: string): string[] {
+const dropDoc = (d: Drop) => (typeof d === "string" ? d : d.doc);
+function dropsOf(account: string): Drop[] {
   try {
-    const all = JSON.parse(localStorage.getItem(spaced(DROPS_KEY)) ?? "{}") as Record<string, string[]>;
-    return Array.isArray(all[account]) ? all[account] : [];
+    const all = JSON.parse(localStorage.getItem(spaced(DROPS_KEY)) ?? "{}") as Record<string, Drop[]>;
+    return Array.isArray(all[account]) ? all[account].filter((d) => typeof d === "string" || (!!d && typeof d.doc === "string" && typeof d.id === "string")) : [];
   } catch {
     return [];
   }
 }
-function setDrops(account: string, docs: string[]) {
+function setDrops(account: string, drops: Drop[]) {
   try {
-    const all = JSON.parse(localStorage.getItem(spaced(DROPS_KEY)) ?? "{}") as Record<string, string[]>;
-    if (docs.length) all[account] = [...new Set(docs)].slice(-2000);
+    const all = JSON.parse(localStorage.getItem(spaced(DROPS_KEY)) ?? "{}") as Record<string, Drop[]>;
+    const byDoc = new Map(drops.map((d) => [dropDoc(d), d]));
+    if (byDoc.size) all[account] = [...byDoc.values()].slice(-2000);
     else delete all[account];
     localStorage.setItem(spaced(DROPS_KEY), JSON.stringify(all));
   } catch {
     // Not remembered: what is still in the vault comes back on the next sync.
   }
 }
+// Called while the updates are still here, so their files in the vault can be named for removal too.
 async function dropFromVault(account: string, ids: string[]) {
   if (ids.length === 0 || typeof crypto === "undefined" || !crypto.subtle) return;
-  const docs = await Promise.all(ids.map((id) => archiveDocId(id)));
-  setDrops(account, [...dropsOf(account), ...docs]);
+  const drops = await Promise.all(
+    ids.map(async (id): Promise<Drop> => {
+      const vault = items.get(id)?.vault;
+      const files = [vault?.file?.id, vault?.poster?.id].filter((f): f is string => !!f);
+      return { doc: await archiveDocId(id), id, ...(files.length ? { files } : {}) };
+    }),
+  );
+  setDrops(account, [...dropsOf(account), ...drops]);
 }
 
-const isDoc = (doc: ArchiveDoc | null): doc is ArchiveDoc =>
-  !!doc && doc.v === DOC_VERSION && !!doc.update && typeof doc.update.id === "string" && typeof doc.update.createdAt === "number";
+// The markers this device has read (or written), by account: document → its revision and when the update was deleted, so a
+// marker is opened once, not at every sync.
+const MARKS_KEY = "parley.statusArchive.marks";
+type Marks = Record<string, { rev: number; at: number }>;
+function marksOf(account: string): Marks {
+  try {
+    const all = JSON.parse(localStorage.getItem(spaced(MARKS_KEY)) ?? "{}") as Record<string, Marks>;
+    return all[account] && typeof all[account] === "object" ? all[account] : {};
+  } catch {
+    return {};
+  }
+}
+function setMarks(account: string, marks: Marks) {
+  try {
+    const all = JSON.parse(localStorage.getItem(spaced(MARKS_KEY)) ?? "{}") as Record<string, Marks>;
+    if (Object.keys(marks).length) all[account] = marks;
+    else delete all[account];
+    localStorage.setItem(spaced(MARKS_KEY), JSON.stringify(all));
+  } catch {
+    // Not remembered: a marker is opened again at the next sync.
+  }
+}
+
+const isDoc = (doc: unknown): doc is ArchiveDoc => {
+  const d = doc as ArchiveDoc | null;
+  return !!d && d.v === DOC_VERSION && !!d.update && typeof d.update.id === "string" && typeof d.update.createdAt === "number";
+};
+const isGone = (doc: unknown): doc is GoneDoc => {
+  const d = doc as GoneDoc | null;
+  return !!d && d.v === DOC_VERSION && !!d.gone && typeof d.gone.id === "string" && typeof d.gone.at === "number";
+};
 
 type Vault = typeof import("./import/vault");
 type Secret = typeof import("./e2e/secret");
@@ -451,9 +496,9 @@ async function send(v: Vault, sealer: Secret, key: string, u: ArchivedUpdate, do
 // An update that has a file, whose document doesn't name one yet: its files are still on their way (or never got there).
 const waitsForFile = (up: ArchiveDoc["update"]) => up.kind !== "text" && !up.file;
 
-async function openDoc(v: Vault, sealer: Secret, key: string, doc: string): Promise<ArchiveDoc | null> {
-  const opened = await sealer.openWith<ArchiveDoc>(key, await v.archiveParts.getDoc(doc));
-  return isDoc(opened) ? opened : null;
+async function openDoc(v: Vault, sealer: Secret, key: string, doc: string): Promise<ArchiveDoc | GoneDoc | null> {
+  const opened = await sealer.openWith<unknown>(key, await v.archiveParts.getDoc(doc));
+  return isDoc(opened) || isGone(opened) ? opened : null;
 }
 
 async function runSync(account: string): Promise<void> {
@@ -467,39 +512,78 @@ async function runSync(account: string): Promise<void> {
   if (!key || owner !== account) return;
   const remote = await v.archiveParts.docs();
 
-  // Removals waiting here.
+  const marks = marksOf(account);
+  const now = Date.now();
+
+  // Deletions waiting here: each update's document becomes a marker that it was deleted (its files go), or, for an entry of an
+  // older build, the document goes.
   const waiting = dropsOf(account);
-  const left: string[] = [];
-  for (const doc of waiting) {
-    if (!remote.has(doc)) continue;
+  const left: Drop[] = [];
+  for (const d of waiting) {
     try {
-      await v.archiveParts.remove(doc);
-      remote.delete(doc);
+      if (typeof d === "string") {
+        if (remote.has(d)) await v.archiveParts.remove(d);
+        remote.delete(d);
+        continue;
+      }
+      const rev = await v.archiveParts.putDoc(d.doc, await sealer.sealWith(key, { v: DOC_VERSION, gone: { id: d.id, at: now } } satisfies GoneDoc));
+      for (const f of d.files ?? []) await v.archiveParts.removeFile(f).catch(() => undefined);
+      remote.set(d.doc, rev);
+      marks[d.doc] = { rev, at: now };
     } catch {
-      left.push(doc);
+      left.push(d);
     }
   }
-  if (waiting.length) setDrops(account, [...left, ...dropsOf(account).filter((d) => !waiting.includes(d))]);
-  const dropping = new Set(dropsOf(account));
+  if (waiting.length) {
+    const sent = new Set(waiting.map(dropDoc));
+    setDrops(account, [...left, ...dropsOf(account).filter((d) => !sent.has(dropDoc(d)))]);
+  }
+  const dropping = new Set(dropsOf(account).map(dropDoc));
   let changed = false;
+  // An update deleted on another device: out of here too, and not kept again from the status while it is still up (the keeper
+  // here would put it straight back, on every device).
+  const letGoHere = async (id: string) => {
+    letGoOf(account, [id]);
+    if (items.has(id)) {
+      await forget(id).catch(() => {});
+      changed = true;
+    }
+  };
 
-  // Taken out of the vault on another device (deleted there): out of here too, and not kept again from the status while it is
-  // still up (the keeper here would put it straight back, on every device).
-  const removed = [...items.values()].filter((u) => u.vault && !remote.has(u.vault.doc));
-  if (removed.length) letGoOf(account, removed.map((u) => u.id));
-  for (const u of removed) {
-    await forget(u.id).catch(() => {});
-    changed = true;
+  // Taken out of the vault on another device (by an older build, or a marker that has run its time).
+  for (const u of [...items.values()]) if (u.vault && !remote.has(u.vault.doc)) await letGoHere(u.id);
+
+  // Markers: read once each; one past its time is taken out of the vault.
+  for (const [doc, mark] of Object.entries(marks)) {
+    if (remote.get(doc) !== mark.rev) {
+      delete marks[doc];
+      continue;
+    }
+    if (now - mark.at > LET_GO_MS) {
+      await v.archiveParts.remove(doc).catch(() => undefined);
+      remote.delete(doc);
+      delete marks[doc];
+    }
   }
 
-  // This device's own, not in the vault yet: sent, or, when another device sent it first, matched to that copy.
+  // This device's own, not in the vault yet: sent, or, when another device sent it first, matched to that copy; or let go, when
+  // it was deleted on another device while this one wasn't looking.
   for (const u of [...items.values()]) {
     if (u.vault || owner !== account) continue;
     const doc = await archiveDocId(u.id);
     if (dropping.has(doc)) continue;
     const rev = remote.get(doc);
     if (rev !== undefined) {
+      if (marks[doc]?.rev === rev) {
+        await letGoHere(u.id);
+        continue;
+      }
       const there = await openDoc(v, sealer, key, doc);
+      if (isGone(there)) {
+        marks[doc] = { rev, at: there.gone.at };
+        await letGoHere(u.id);
+        continue;
+      }
       // Another device's copy, whole: this one is the same update, so it is matched to it. One sent only part way (its
       // files never got there) is sent again from here.
       if (there && !(waitsForFile(there.update) && u.file)) {
@@ -511,16 +595,21 @@ async function runSync(account: string): Promise<void> {
     remote.set(doc, items.get(u.id)?.vault?.rev ?? 1);
   }
 
-  // What the other devices kept, that this one doesn't have (or has an older copy of).
+  // What the other devices kept, that this one doesn't have (or has an older copy of), and what they deleted.
   const byDoc = new Map<string, ArchivedUpdate>();
   for (const u of items.values()) if (u.vault) byDoc.set(u.vault.doc, u);
   const gone = letGoList(account);
   for (const [doc, rev] of remote) {
     if (owner !== account) return;
     const have = byDoc.get(doc);
-    if ((have && have.vault?.rev === rev) || dropping.has(doc)) continue;
+    if ((have && have.vault?.rev === rev) || dropping.has(doc) || marks[doc]?.rev === rev) continue;
     const there = await openDoc(v, sealer, key, doc);
     if (!there) continue;
+    if (isGone(there)) {
+      marks[doc] = { rev, at: there.gone.at };
+      await letGoHere(there.gone.id);
+      continue;
+    }
     const up = there.update;
     if (gone[up.id] || waitsForFile(up)) continue;
     const sameFiles = have && have.vault?.file?.id === up.file?.id && have.vault?.poster?.id === up.poster?.id;
@@ -551,6 +640,7 @@ async function runSync(account: string): Promise<void> {
     await save(kept);
     changed = true;
   }
+  setMarks(account, marks);
   if (changed) {
     await trim();
     publish();
