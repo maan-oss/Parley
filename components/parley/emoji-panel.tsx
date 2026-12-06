@@ -142,6 +142,7 @@ export function EmojiPanel({
   surface = true,
   fill = false,
   ahead = false,
+  onBrowse,
 }: {
   onPick: (emoji: string) => void;
   onGif?: (gif: GifSend) => void;
@@ -159,6 +160,8 @@ export function EmojiPanel({
   // Until it is really opened it fetches nothing: the GIF list with its pictures and the sticker packs, fetched as the
   // first chat of a visit opened, were a dozen downloads and a build landing in the chat's first seconds.
   ahead?: boolean;
+  // Scrolled on down through the emoji: where it can, what holds the panel gives it more room (the composer's dock grows).
+  onBrowse?: () => void;
 }) {
   const { t, dir } = useI18n();
   const { giphy } = useFeatures();
@@ -244,7 +247,7 @@ export function EmojiPanel({
               <div key={k} data-picker-page={k} aria-hidden={k !== tab || undefined} inert={k !== tab || undefined} className={cn("h-full w-full shrink-0", !on && "invisible")}>
                 {opened.has(k) &&
                   (k === "emoji" ? (
-                    <EmojiGrid onPick={onPick} />
+                    <EmojiGrid onPick={onPick} onBrowse={onBrowse} />
                   ) : k === "gif" && onGif ? (
                     <Suspense fallback={null}>
                       <GifPanel giphy={giphy} onPick={onGif} onMake={() => onMakeGif?.()} />
@@ -267,7 +270,7 @@ const keep = (e: { preventDefault: () => void }) => e.preventDefault();
 // The tabs slide as pages do: quick, with no give.
 const PAGE = { type: "spring", visualDuration: 0.36, bounce: 0 } as const;
 
-function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
+function EmojiGrid({ onPick, onBrowse }: { onPick: (emoji: string) => void; onBrowse?: () => void }) {
   "use memo";
   const { t, dir } = useI18n();
   const [q, setQ] = useState("");
@@ -279,6 +282,13 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   const [recent, setRecent] = useState<string[]>(readRecent);
   const [tone, setToneState] = useState(() => Math.min(5, Math.max(0, Number(readStore(TONE_KEY)) || 0)));
   const [toneOpen, setToneOpen] = useState(false);
+  // Scrolled down through the emoji, the search tucks away above the categories and the emoji have its room; scrolled back
+  // up (or to the top), it comes back. Not while it is being used: words in it, the keys up for it, or the tones open.
+  const [tucked, setTucked] = useState(false);
+  // `user`: until when the list's scrolling is a finger's or a wheel's (a jump to a section, or the list put back where it was,
+  // moves it too, and tucks nothing away).
+  const scrolled = useRef({ top: 0, travel: 0, calm: 0, user: 0 });
+  const searchRef = useRef<HTMLInputElement>(null);
   const sections = useMemo<(EmojiCategory | "recent")[]>(() => [...(recent.length ? (["recent"] as const) : []), ...EMOJI_CATEGORIES], [recent.length]);
   const [active, setActive] = useState<EmojiCategory | "recent">(() => (memory.category && sections.includes(memory.category) ? memory.category : sections[0]));
   const { row: catRowRef, pill: catPillRef } = useSlidingPill<HTMLDivElement, HTMLSpanElement>(active, useReduceMotion());
@@ -304,6 +314,8 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
     const list = listRef.current;
     const el = list?.querySelector<HTMLElement>(`[data-section="${memory.category ?? ""}"]`);
     if (list && el) list.scrollTop = offsetIn(list, el);
+    // Put back where it was is not scrolled by anyone.
+    if (list) scrolled.current = { top: list.scrollTop, travel: 0, calm: performance.now() + 400, user: 0 };
   }, []);
 
   const pick = useCallback((e: string) => {
@@ -337,9 +349,42 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
   };
   const holdUntil = useRef(0);
   const letGo = () => (holdUntil.current = 0);
+  // A finger or a wheel on the list: its scrolling for the next moment is theirs (a flick carries on after the finger lifts).
+  const byHand = (e: { timeStamp: number }) => {
+    letGo();
+    scrolled.current.user = e.timeStamp + 900;
+  };
+  const tuck = (on: boolean, now: number) => {
+    const m = scrolled.current;
+    m.travel = 0;
+    // The list's room changes as the search goes or comes: the scroll that follows from it is not read as the finger's.
+    m.calm = now + 340;
+    setTucked(on);
+    if (on) onBrowse?.();
+  };
+  // Which way the list is going, by how far it has gone that way: a little either way (a finger's wobble) changes nothing.
+  const followScroll = (list: HTMLElement, now: number) => {
+    const m = scrolled.current;
+    const top = list.scrollTop;
+    const d = top - m.top;
+    m.top = top;
+    if (results) return;
+    if (top <= 4) {
+      m.travel = 0;
+      if (tucked) tuck(false, now);
+      return;
+    }
+    if (now < m.calm || now > m.user || !d) return;
+    // Held at the end, a list that has just grown pulls back a little: that isn't scrolling back up.
+    if (d < 0 && top + list.clientHeight >= list.scrollHeight - 2) return;
+    m.travel = Math.sign(d) === Math.sign(m.travel) ? m.travel + d : d;
+    if (!tucked && m.travel > 28 && !toneOpen && !q && document.activeElement !== searchRef.current) tuck(true, now);
+    else if (tucked && m.travel < -40) tuck(false, now);
+  };
   // Scroll events arrive far faster than the highlight needs them, so the check runs at most once a frame.
   const scrollFrame = useRef(0);
-  const onScroll = () => {
+  const onScroll = (e: { timeStamp: number }) => {
+    if (listRef.current) followScroll(listRef.current, e.timeStamp);
     if (scrollFrame.current) return;
     scrollFrame.current = requestAnimationFrame(() => {
       scrollFrame.current = 0;
@@ -400,10 +445,24 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-1.5 px-2 pt-2">
+      {/* The search's row closes up to nothing as it tucks away (its height eased, a row of 44 px in a small panel) while
+          what is in it fades and rises, and opens again the same way. */}
+      <div
+        className="grid transition-[grid-template-rows] duration-[300ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+        style={{ gridTemplateRows: tucked ? "0fr" : "1fr" }}
+      >
+      <div className="min-h-0 overflow-hidden">
+      <div
+        inert={tucked || undefined}
+        className={cn(
+          "flex items-center gap-1.5 px-2 pt-2 transition-[opacity,translate] duration-[240ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
+          tucked && "-translate-y-2 opacity-0",
+        )}
+      >
         <label data-search-field className="search-field flex h-9 min-w-0 flex-1 items-center gap-2 rounded-full px-3">
           <Search size={15} className="shrink-0 text-muted-foreground" />
           <input
+            ref={searchRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
@@ -434,6 +493,8 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
         >
           {tonedHand}
         </button>
+      </div>
+      </div>
       </div>
       <AnimatePresence initial={false}>
         {toneOpen && (
@@ -483,7 +544,7 @@ function EmojiGrid({ onPick }: { onPick: (emoji: string) => void }) {
       )}
       <div className="relative flex min-h-0 flex-1 flex-col">
         <SectionHeading state={heading} className="px-3 pt-2 pb-1" />
-        <div ref={listRef} onScroll={onScroll} onWheel={letGo} onTouchStart={letGo} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={heading.on ? FADE_TOP : undefined}>
+        <div ref={listRef} onScroll={onScroll} onWheel={byHand} onTouchStart={byHand} onTouchMove={byHand} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain px-1.5 pb-2" dir={dir} style={heading.on ? FADE_TOP : undefined}>
           {grid}
         </div>
       </div>

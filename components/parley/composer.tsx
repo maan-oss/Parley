@@ -134,13 +134,18 @@ const ATTACH_TONES: Record<string, string> = {
   schedule: "#0f8577",
 };
 
-function AttachIcon({ item, large }: { item: AttachItem; large: boolean }) {
+// `fit`: in the phone's dock, no taller than its rows leave room for (each row a tile, a gap and two lines of its name).
+function AttachIcon({ item, large, fit = false }: { item: AttachItem; large: boolean; fit?: boolean }) {
   const tone = ATTACH_TONES[item.key] ?? "var(--foreground)";
   return (
     <span
       aria-hidden
       className={cn("grid shrink-0 place-items-center rounded-full transition-transform duration-150 group-active:scale-[0.92]", large ? "size-[54px]" : "size-8")}
-      style={{ background: `color-mix(in oklab, ${tone} 13%, transparent)`, color: `color-mix(in oklab, ${tone} 92%, var(--foreground))` }}
+      style={{
+        background: `color-mix(in oklab, ${tone} 13%, transparent)`,
+        color: `color-mix(in oklab, ${tone} 92%, var(--foreground))`,
+        ...(fit ? { width: "clamp(40px, calc((100cqh - 16px) / var(--attach-rows, 3) - 44px), 54px)", height: "clamp(40px, calc((100cqh - 16px) / var(--attach-rows, 3) - 44px), 54px)" } : null),
+      }}
     >
       <item.icon size={large ? 23 : 16} strokeWidth={large ? 1.85 : 2} />
     </span>
@@ -454,8 +459,30 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // Whether its next going is at once, gone in the frame (the chat itself is being left).
   const goneNext = useRef(false);
   const dockTimer = useRef<number | undefined>(undefined);
+  // Browsed on down through the emoji, the dock grows to give them more room, about half the screen, the box riding up with it
+  // on the keys' curve; it is back at the keys' height the next time it opens.
+  const tallDock = useRef(false);
+  const growDock = useCallback(() => {
+    const d = document.documentElement;
+    if (tallDock.current || !d.hasAttribute("data-emoji-kb") || d.hasAttribute("data-keyboard")) return;
+    const ih = window.innerHeight;
+    const base = parseFloat(pageVar("--ekb")) || dockHeight();
+    const next = Math.round(Math.min(ih * 0.62, Math.max(base + 120, ih * 0.52)));
+    if (next - base < 40) return;
+    tallDock.current = true;
+    window.clearTimeout(dockTimer.current);
+    d.removeAttribute("data-emoji-swap");
+    d.setAttribute("data-emoji-move", "");
+    setPageVar("--ekb", `${next}px`);
+    // It is as tall as it will be at once, and rises into it from under the screen's edge as the box rides up.
+    const dock = emojiRef.current;
+    if (dock && !matchMedia("(prefers-reduced-motion: reduce)").matches && d.dataset.reduceMotion !== "true")
+      dock.animate([{ transform: `translateY(${next - base}px)` }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+    dockTimer.current = window.setTimeout(() => d.removeAttribute("data-emoji-move"), 480);
+  }, []);
   const placeDock = useCallback(() => {
     const r = rootRef.current?.getBoundingClientRect();
+    tallDock.current = false;
     setPageVar("--ekb", `${dockHeight()}px`);
     // Along the foot of the chat it is in: the whole width on a phone, the conversation's pane on a tablet.
     if (r) {
@@ -463,6 +490,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       setPageVar("--ekb-w", `${Math.round(r.width)}px`);
     }
   }, []);
+  // The dock as it stood after the last change was drawn (below).
+  const drawnDock = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
     if (!docked) return;
     const d = document.documentElement;
@@ -476,8 +505,10 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     window.clearTimeout(dockTimer.current);
     d.removeAttribute("data-emoji-swap");
     d.removeAttribute("data-emoji-move");
-    // Its resting place drawn first, so a panel just built still rises rather than appearing.
-    void dock?.offsetHeight;
+    // Its resting place drawn first, so a panel just built still rises rather than appearing. Only then: one already drawn
+    // at rest in an earlier frame rises from there by itself, and laying the whole chat out here first, only to lay it out
+    // again for the move, was most of the cost of opening it.
+    if (dock && drawnDock.current !== dock) void dock.offsetHeight;
     d.setAttribute(swap ? "data-emoji-swap" : "data-emoji-move", "");
     if (open) {
       placeDock();
@@ -494,6 +525,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       emojiRef.current?.removeAttribute("data-leaving");
     }, 480);
   }, [dockOpen, docked, placeDock]);
+  useEffect(() => {
+    drawnDock.current = emojiRef.current;
+  });
   // Turned or resized while up, it keeps to the chat's foot; and it goes with the chat.
   useEffect(() => {
     if (!dockOpen) return;
@@ -1677,9 +1711,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
 
   // The emoji, sticker and GIF panel is drawn once and kept: it doesn't draw again with each letter typed (its callbacks are
   // read from a ref that follows them), which made every key in the box redraw the whole panel behind it.
-  const panelActs = useRef({ insertEmoji, sendSticker, sendGif });
+  const panelActs = useRef({ insertEmoji, sendSticker, sendGif, growDock });
   useLayoutEffect(() => {
-    panelActs.current = { insertEmoji, sendSticker, sendGif };
+    panelActs.current = { insertEmoji, sendSticker, sendGif, growDock };
   });
   const emojiPanel = useMemo(
     () => (
@@ -1702,6 +1736,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
         }
         onGif={(gif) => panelActs.current.sendGif(gif)}
         onMakeGif={() => gifInput.current?.click()}
+        onBrowse={docked ? () => panelActs.current.growDock() : undefined}
       />
     ),
     [broadcast, docked, emojiSeen],
@@ -1985,18 +2020,26 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             >
               {emojiBuilt && <div className={cn("min-h-0 flex-1 flex-col", dockKind === "emoji" ? "flex" : "hidden")}>{emojiPanel}</div>}
               {dockKind === "attach" && (
-                // The + menu's tiles, as on a phone's: a few across, their names under them.
-                <div ref={attachRef} role="group" aria-label={t("thread.composer.attach")} className="no-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain">
-                  <div className="mx-auto grid w-full max-w-[560px] gap-x-1 gap-y-5 px-3 pt-6 pb-4" style={{ gridTemplateColumns: `repeat(${attachCols}, minmax(0, 1fr))` }}>
+                // The + menu's tiles, as on a phone's: a few across, their names under them. They fit the dock whatever its
+                // height (the rows spread over it, the tiles a little smaller in a short one), so it is a still panel, as a
+                // keyboard is, never a list to scroll.
+                <div
+                  ref={attachRef}
+                  role="group"
+                  aria-label={t("thread.composer.attach")}
+                  className="min-h-0 flex-1 touch-none overflow-hidden [container-type:size]"
+                  style={{ ["--attach-rows" as string]: Math.ceil(attachItems.length / attachCols) }}
+                >
+                  <div className="mx-auto grid h-full w-full max-w-[560px] content-evenly gap-x-1 px-3 py-2" style={{ gridTemplateColumns: `repeat(${attachCols}, minmax(0, 1fr))` }}>
                     {attachItems.map((item) => (
                       <button
                         key={item.key}
                         type="button"
                         onClick={() => runAttach(item)}
                         data-attach={item.key}
-                        className="group flex min-w-0 flex-col items-center gap-2 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.92]"
+                        className="group flex min-w-0 flex-col items-center gap-1.5 rounded-2xl py-0.5 transition-transform duration-150 active:scale-[0.92]"
                       >
-                        <AttachIcon item={item} large />
+                        <AttachIcon item={item} large fit />
                         <span className="line-clamp-2 max-w-full px-0.5 text-center text-[12.5px] leading-tight font-medium text-muted-foreground">{item.label}</span>
                       </button>
                     ))}

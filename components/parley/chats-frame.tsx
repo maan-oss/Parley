@@ -37,13 +37,22 @@ const PULL_ROOM = 56;
 // The divider's track is 12px wide (w-3). Half of it is pulled back so the line sits on the list's edge.
 const TRACK_HALF = 6;
 
+// The window's width as of its last resize. Read live on every draw of the frame, it made the browser lay the page out there
+// and then (a window's width waits on its layout), which going back to the list paid for in the middle of its move.
+let viewportWidth = typeof window === "undefined" ? 1280 : window.innerWidth;
 function useViewportWidth() {
   return useSyncExternalStore(
     (cb) => {
-      window.addEventListener("resize", cb);
-      return () => window.removeEventListener("resize", cb);
+      const resized = () => {
+        viewportWidth = window.innerWidth;
+        cb();
+      };
+      window.addEventListener("resize", resized);
+      // Any resize while nothing was listening.
+      viewportWidth = window.innerWidth;
+      return () => window.removeEventListener("resize", resized);
     },
-    () => window.innerWidth,
+    () => viewportWidth,
     () => 1280,
   );
 }

@@ -6,7 +6,7 @@ import { AnimatePresence, LayoutGroup, PresenceContext, useDragControls, useIsPr
 import { glideTo, springTo } from "./motion-lazy";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
-import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
+import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { setPageVar } from "@/lib/page-vars";
@@ -1957,6 +1957,14 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
     };
   }, []);
   const leaving = useRef(false);
+  // What holds it hands it a new "safe to remove" at each of its renders while it folds away: read when the fold ends, not
+  // a reason to start the fold again (a list re-drawn as someone typed began its folding block again at every key). Said
+  // once this commit is through, never inside it: the list only takes note of what is leaving in its own layout effect, after
+  // this one, and a block gone at once (nothing to fold) told it before that was never taken out.
+  const removed = useEffectEvent(() => {
+    const go = safeToRemove;
+    queueMicrotask(() => go?.());
+  });
   useLayoutEffect(() => {
     const el = box.current;
     if (present) {
@@ -1971,13 +1979,13 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
     }
     leaving.current = true;
     if (!el || bulk || motionReduced()) {
-      safeToRemove?.();
+      removed();
       return;
     }
     const from = run.current ? run.current.shut() : 0;
     run.current?.stop();
-    run.current = flipFold(el, face.current, false, from, () => safeToRemove?.());
-  }, [present, safeToRemove, bulk]);
+    run.current = flipFold(el, face.current, false, from, () => removed());
+  }, [present, bulk]);
   const Box = (tag ?? "div") as "div";
   return (
     <Box {...boxProps} ref={box as RefObject<HTMLDivElement | null>} data-fold className={boxClassName}>
@@ -2984,11 +2992,13 @@ function SheetPanel({
     // Only as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // A new "safe to remove" comes with each render while it closes: read at the end, not a reason to close again.
+  const removed = useEffectEvent(() => safeToRemove?.());
   useEffect(() => {
     if (present) return;
     const el = panel.current;
     const bg = shade.current;
-    if (!el || !bg) return void safeToRemove?.();
+    if (!el || !bg) return void removed();
     el.style.pointerEvents = "none";
     bg.style.pointerEvents = "none";
     const quiet = motionReduced();
@@ -3014,8 +3024,8 @@ function SheetPanel({
         : desktop
           ? el.animate([{ transform: now.transform, opacity: now.opacity }, { transform: "translateY(6px) scale(0.975)", opacity: 0 }], { duration: 150, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards" })
           : el.animate([{ transform: `translateY(${atY}px)` }, { transform: "translateY(100%)" }], { duration: 280, easing: iosOut, fill: "forwards" });
-    void run.finished.catch(() => {}).then(() => safeToRemove?.());
-  }, [present, safeToRemove, desktop, y]);
+    void run.finished.catch(() => {}).then(() => removed());
+  }, [present, desktop, y]);
 
   // Pulled down, the screen behind brightens as the sheet goes, as on an iPhone: the shade follows the sheet's place.
   useEffect(() => {
@@ -3660,10 +3670,12 @@ function MenuLayer({
     // Only as it opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Its holder hands it a new "safe to remove" at each render while it goes: read at the end, not a reason to go again.
+  const removed = useEffectEvent(() => safeToRemove?.());
   useEffect(() => {
     if (present) return;
     const el = menu.current;
-    if (!el) return void safeToRemove?.();
+    if (!el) return void removed();
     const quiet = motionReduced();
     for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
     shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
@@ -3671,7 +3683,7 @@ function MenuLayer({
       // Long enough to be seen going, and eased in and out, so it shrinks away rather than blinking out (a fast-out curve had
       // it at a third of its strength by the second frame).
       const out = column.current.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
-      void out.finished.catch(() => {}).then(() => safeToRemove?.());
+      void out.finished.catch(() => {}).then(() => removed());
       return;
     }
     lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
@@ -3689,8 +3701,8 @@ function MenuLayer({
             ],
             { duration: 210, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" },
           );
-    void run.finished.catch(() => {}).then(() => safeToRemove?.());
-  }, [present, safeToRemove, mode]);
+    void run.finished.catch(() => {}).then(() => removed());
+  }, [present, mode]);
   // Moved while open (what it hangs from rose to make room for a row opening in it): it glides to its new place on the
   // same spring, through `translate`, which leaves its coming and going (on `transform`) alone.
   const atTop = typeof menuStyle?.top === "number" ? menuStyle.top : null;
@@ -4131,20 +4143,25 @@ const CLOSE_UP = springCss(0.34, 0);
 export const ClosingRow = forwardRef<HTMLLIElement, ComponentProps<typeof motion.li>>(function ClosingRow({ children, ...rest }, outer) {
   const [present, safeToRemove] = usePresence();
   const own = useRef<HTMLLIElement | null>(null);
+  // Said once the commit is through (as FlipFold's): a row gone at once told its list before the list had noted it was leaving.
+  const removed = useEffectEvent(() => {
+    const go = safeToRemove;
+    queueMicrotask(() => go?.());
+  });
   useLayoutEffect(() => {
     if (present) return;
     const el = own.current;
-    if (!el || motionReduced()) return void safeToRemove?.();
+    if (!el || motionReduced()) return void removed();
     const h = el.getBoundingClientRect().height;
     el.style.overflow = "hidden";
     el.style.pointerEvents = "none";
     const face = el.firstElementChild as HTMLElement | null;
     face?.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(0.965)" }], { duration: CLOSE_UP.duration * 0.62, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" });
     const run = el.animate([{ height: `${h}px` }, { height: "0px" }], { duration: CLOSE_UP.duration, easing: CLOSE_UP.easing, fill: "forwards" });
-    const done = () => safeToRemove?.();
+    const done = () => removed();
     run.onfinish = done;
     run.oncancel = done;
-  }, [present, safeToRemove]);
+  }, [present]);
   return (
     <motion.li
       ref={(el: HTMLLIElement | null) => {

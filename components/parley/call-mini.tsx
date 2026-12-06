@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { Link2, Maximize2, Mic, MicOff } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
@@ -52,19 +52,20 @@ function BarIn({ children, landed }: { children: ReactNode; landed: boolean }) {
     // Only as it arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const removed = useEffectEvent(() => safeToRemove?.());
   useEffect(() => {
     if (present) return;
     const el = ref.current;
     const h = el?.offsetHeight ?? 0;
     stop();
-    if (!el || !h || motionReduced()) return void safeToRemove?.();
+    if (!el || !h || motionReduced()) return void removed();
     const timing: KeyframeAnimationOptions = { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" };
     moving.current = [el, ...after(el)].map((n) => n.animate([{ transform: "translateY(0px)" }, { transform: `translateY(${-roomFor(n, el, h)}px)` }], timing));
     // The room goes in the same frame the slide is let go (the bar's unmount cancels it), so nothing jumps.
     void Promise.all(moving.current.map((a) => a.finished))
       .catch(() => undefined)
-      .then(() => safeToRemove?.());
-  }, [present, safeToRemove]);
+      .then(() => removed());
+  }, [present]);
   return (
     <div ref={ref} data-call-bar className="relative z-[45] flow-root shrink-0">
       {children}

@@ -32,7 +32,10 @@ import { isQuiet } from "@/lib/requests";
 import { springCss, springFrom } from "./spring-css";
 import { setListHidden, useListWidth } from "./list-layout";
 import type { Chat, Id, State } from "@/lib/types";
-import type { WaitingMessage } from "./waiting-sheet";
+// The list of what is waiting is wanted when there is no network to fetch its code over, so it comes with the app (a couple
+// of KB): fetched ahead at a quiet moment instead, a tap on the bar did nothing whenever that moment had come offline, or
+// before the app's worker was there to keep the file.
+import { WaitingSheet, type WaitingMessage } from "./waiting-sheet";
 import type { Key, Translate } from "@/lib/i18n";
 import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
@@ -48,7 +51,7 @@ import { revealTab, screensDrawn } from "./tab-reveal";
 const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
 // The Accounts sheet, adding an account and the switch's veil (accounts.tsx) load once the app has drawn.
 const AccountsHost = dynamic(() => import("./accounts").then((m) => m.AccountsHost), { ssr: false });
-const WaitingSheet = dynamic(() => import("./waiting-sheet").then((m) => m.WaitingSheet), { ssr: false });
+
 const CreateChannel = dynamic(() => import("./channel-create").then((m) => m.CreateChannel), { ssr: false });
 const loadPalette = () => import("./palette");
 const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false });
@@ -543,12 +546,6 @@ function ConnectionBar() {
   const [listOpen, setListOpen] = useState(false);
   const listMounted = useLatch(listOpen);
   const waiting = useWaitingToSend(shown !== null || listOpen);
-  // The list of what is waiting is wanted when there is no network to fetch its code over, so the code is taken at a quiet
-  // moment after the app opens (it was a tap that did nothing, offline, on a device that hadn't kept that file yet).
-  useEffect(() => {
-    const id = window.setTimeout(() => void import("./waiting-sheet").catch(() => undefined), 3000);
-    return () => window.clearTimeout(id);
-  }, []);
   // For a moment after the bar goes, screen readers hear that the connection is back.
   const [back, setBack] = useState(false);
   const wasShown = useRef(false);
@@ -818,6 +815,19 @@ const SWOLLEN = "1.2 1.36";
 // way there on LENS), so it lands as it settles.
 const TAP_LIFT_MIN = 150;
 const TAP_SINK_AFTER = 190;
+// How far the lift (LENS_SWELL: no bounce, so critically damped) has got `t` seconds after it set off, 0 to 1.
+const LIFT_RATE = (2 * Math.PI) / (0.3 * 1.2);
+function liftAt(t: number) {
+  if (t <= 0) return 0;
+  const x = LIFT_RATE * t;
+  return Math.min(1, 1 - (1 + x) * Math.exp(-x));
+}
+// A scale as its two sizes ("1.2 1.36", or "1" for both).
+function parseScale(v: string): [number, number] {
+  const [x, y] = v.trim().split(/\s+/).map(Number);
+  const a = Number.isFinite(x) ? x : 1;
+  return [a, Number.isFinite(y) ? y : a];
+}
 // How long the router waits after a tab shown at the tap, for a quicker tap after it (TabBarView, openTab).
 const PUSH_AFTER = 110;
 // What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
@@ -1170,21 +1180,16 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   // The lens's swell, on its own layer (its glide is on the outer one), started from wherever it is now; the ink swells with it,
   // so what is under the glass is seen magnified, and the glass itself shows over the bar while it is held.
   const swellRun = useRef<Animation[]>([]);
-  // `after`: a tap's lens sinks back this many milliseconds from now. Set off at once with that delay, it is the phone's own
-  // drawing that starts it on time, from wherever the lift has got to (an animation with no first frame of its own carries on
-  // from what is under it), rather than a timer the page's own work could hold up while the tapped screen draws, which left
-  // the lens swollen far too long now and then.
+  // The lift under way: when it set off, and each layer's size then (a tap's sink works out where the lift will have got to).
+  const lift = useRef<{ at: number; from: string[] }>({ at: 0, from: [] });
+  // `after`: a tap's lens sinks back this many milliseconds from now. The lift still to come and the sink after it are one
+  // animation per layer, with its own first frame, set off now: the phone runs it by itself, on time and smooth however busy the
+  // page is drawing the tapped screen. (A sink stacked on the running lift, starting from wherever that had got to, could only
+  // be run by the page, frame by frame, and stuttered and snapped back to the pill while the new screen drew.)
   const swell = (on: boolean, after = 0) => {
     if (still) return;
     if (on) placeLens(lens.get());
     const timing = on ? LENS_SWELL : LENS_SETTLE;
-    if (!on && after > 0) {
-      const layers = [lensSwell.current, glassSwell.current, inkSwell.current];
-      for (const el of layers) if (el) swellRun.current.push(el.animate([{ scale: "1" }], { duration: timing.duration, easing: timing.easing, delay: after, fill: "forwards" }));
-      const glass = glassEl.current;
-      if (glass) swellRun.current.push(glass.animate([{ opacity: 0 }], { duration: Math.round(timing.duration * 0.55), easing: "cubic-bezier(0.3, 0, 0.2, 1)", delay: after, fill: "forwards" }));
-      return;
-    }
     const layers = [
       [lensSwell.current, SWOLLEN],
       [glassSwell.current, SWOLLEN],
@@ -1197,6 +1202,52 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     const glassFrom = glass ? getComputedStyle(glass).opacity : "0";
     for (const a of swellRun.current) a.cancel();
     swellRun.current = [];
+    const sinkFade = { duration: Math.round(LENS_SETTLE.duration * 0.55), easing: "cubic-bezier(0.3, 0, 0.2, 1)" };
+    if (!on && after >= 8) {
+      const now = performance.now();
+      const total = after + LENS_SETTLE.duration;
+      const a = after / total;
+      // The lift's own spring (critically damped, as LENS_SWELL is), from now until the sink begins, as a curve of its own.
+      const t0 = (now - lift.current.at) / 1000;
+      const t1 = t0 + after / 1000;
+      const k = liftAt(t1);
+      const k0 = liftAt(t0);
+      const steps = Math.max(2, Math.round(after / 16));
+      const rise = k - k0 < 1e-4 ? "linear" : `linear(${Array.from({ length: steps + 1 }, (_, i) => Number(((liftAt(t0 + ((t1 - t0) * i) / steps) - k0) / (k - k0)).toFixed(4))).join(", ")})`;
+      layers.forEach(([el, to], i) => {
+        if (!el) return;
+        const from = parseScale(lift.current.from[i] ?? "1");
+        const end = parseScale(to);
+        const peak = from.map((f, j) => f + (end[j] - f) * k);
+        const at = scales[i] === "none" ? "1" : scales[i];
+        swellRun.current.push(
+          el.animate(
+            [
+              { scale: at, easing: rise },
+              { scale: `${peak[0]} ${peak[1]}`, offset: a, easing: LENS_SETTLE.easing },
+              { scale: "1" },
+            ],
+            { duration: total, fill: "forwards" },
+          ),
+        );
+      });
+      if (glass) {
+        const shown = Math.min(1, Math.max(Number(glassFrom) || 0, (now + after - lift.current.at) / 140));
+        swellRun.current.push(
+          glass.animate(
+            [
+              { opacity: glassFrom, easing: "ease-out" },
+              { opacity: shown, offset: a, easing: sinkFade.easing },
+              { opacity: 0, offset: (after + sinkFade.duration) / total },
+              { opacity: 0 },
+            ],
+            { duration: total, fill: "forwards" },
+          ),
+        );
+      }
+      return;
+    }
+    if (on) lift.current = { at: performance.now(), from: scales.map((v) => (v === "none" ? "1" : v)) };
     layers.forEach(([el, to], i) => {
       if (!el) return;
       const now = scales[i];
@@ -1206,12 +1257,7 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       const from = glassFrom;
       // Going, the glass clears as the drop shrinks, from the same moment and on the same curve, gone by the time it is the
       // pill's size, so the pill under it is what lands, with no moment where both or neither show.
-      swellRun.current.push(
-        glass.animate(
-          [{ opacity: from }, { opacity: on ? 1 : 0 }],
-          on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { duration: Math.round(timing.duration * 0.55), easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" },
-        ),
-      );
+      swellRun.current.push(glass.animate([{ opacity: from }, { opacity: on ? 1 : 0 }], on ? { duration: 140, easing: "ease-out", fill: "forwards" } : { ...sinkFade, fill: "forwards" }));
     }
   };
   // Pulled along, the glass stretches in the way it is going, more the faster it goes and when pulled past either end, and
@@ -1350,9 +1396,10 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
         else {
           setTapped(tab.href);
           noteBarMove(tab.href);
-          // The screen a frame after the lens set off (above): its first frame is the lens's alone.
+          // The screen after the frame the lens set off in (above) has been drawn: that frame is the lens's alone, and from it
+          // on the phone runs the lens by itself while the screen draws.
           if (still) openTab(tab.href);
-          else requestAnimationFrame(() => openTab(tab.href));
+          else requestAnimationFrame(() => window.setTimeout(() => openTab(tab.href), 0));
         }
         return;
       }
