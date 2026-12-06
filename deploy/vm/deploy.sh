@@ -62,6 +62,12 @@ for dir in .next/static public/i18n; do
   fi
 done
 
+echo "== Let Caddy send the build's scripts and styles itself"
+# Caddy serves /_next/static from disk (Caddyfile.template). It may pass through .next (not list it) and read static/, which is
+# what every browser downloads anyway; the rest of the build stays Parley's alone.
+sudo chmod o+x /opt/parley-next/.next
+sudo chmod -R o+rX /opt/parley-next/.next/static
+
 echo "== Swap in the new build and restart"
 sudo rm -rf /opt/parley-old
 if [ -d /opt/parley ]; then sudo mv /opt/parley /opt/parley-old; fi

@@ -40,6 +40,30 @@
 		}
 	}
 
+	# The build's own scripts and stylesheets: their names change with their contents, so they are kept for a year, and they are
+	# sent straight from disk with the brotli or gzip copy made at build time (scripts/precompress.mjs), a sixth smaller than
+	# compressing them as they go. The deploy lets Caddy read that folder and nothing else of the build (deploy/vm/deploy.sh). A
+	# file not there (or not readable) is asked of Parley, as before.
+	@static path_regexp static ^/_next/static/(.+)$
+	handle @static {
+		root * /opt/parley/.next/static
+		@ondisk file /{re.static.1}
+		handle @ondisk {
+			rewrite * /{re.static.1}
+			header Cache-Control "public, max-age=31536000, immutable"
+			encode zstd gzip
+			file_server {
+				precompressed br gzip
+			}
+		}
+		handle {
+			encode zstd gzip
+			reverse_proxy 127.0.0.1:3000 {
+				header_up X-Forwarded-For {client_ip}
+			}
+		}
+	}
+
 	# Everything else is compressed: zstd where the browser takes it, gzip otherwise.
 	handle {
 		encode zstd gzip
