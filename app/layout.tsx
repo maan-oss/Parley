@@ -69,9 +69,12 @@ import "./globals.css";
 // The Latin face: San Francisco itself on Apple devices (the system font, named first in the stack below), and Inter
 // everywhere else, the open face closest to it in shape, spacing and weight. Inter's optical sizes are on, so a large title
 // takes its tighter display cut and body text its open text cut, as San Francisco's do.
+// Only the Latin set is fetched ahead with the page (`subsets` names what is preloaded): the extended Latin set (letters such
+// as ł, ő, ā, and ₹) is the larger file, 131 KB against 71, and every other set stays in the stylesheet too, so the browser
+// fetches it the moment a page has one of its letters. An Apple device never uses Inter for Latin at all.
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: "variable",
   axes: ["opsz"],
   display: "swap",

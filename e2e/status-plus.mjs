@@ -334,8 +334,8 @@ try {
   await countUpdates(A, ++adaShared);
 
   const alert = await B.waitForFunction(() => window.__alerts.find((a) => a.title.includes("mentioned you")), null, { timeout: T }).then((h) => h.jsonValue()).catch(() => null);
-  // Alerts show no words until previews are turned on (the default), so it says only that it is a status update.
-  log(!!alert && alert.title === "Ada mentioned you in their update" && alert.body === "Update", "Ben gets an alert: “Ada mentioned you in their update”", JSON.stringify(alert));
+  // Previews are on unless the person turned them off, so the alert carries the update's words.
+  log(!!alert && alert.title === "Ada mentioned you in their update" && alert.body.startsWith(MENTION_TEXT), "Ben gets an alert: “Ada mentioned you in their update”, with its words", JSON.stringify(alert));
   await B.evaluate(() => (window.__hidden = false));
   await B.goto(`${BASE}${benAda}`);
   const note = B.locator("[data-status-mention-card]").last();

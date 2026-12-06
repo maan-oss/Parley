@@ -164,9 +164,10 @@ try {
   });
 
   await check("away from the chat, Ben's bar says Voice chat and leads back to it", async () => {
-    // Inside the app (a page load would leave the voice chat, as closing Parley does).
-    await B.getByRole("link", { name: /^Chats/ }).first().click();
-    await B.waitForURL(/\/chats$/, { timeout: T });
+    // Inside the app (a page load would leave the voice chat, as closing Parley does). On a computer the rail's Chats keeps the
+    // open chat open (shell.tsx, Rail), so Calls is the way away from it.
+    await B.getByRole("link", { name: /^Calls/ }).first().click();
+    await B.waitForURL(/\/calls$/, { timeout: T });
     const bar = B.getByRole("region", { name: "Ongoing group call" });
     await bar.getByText("Voice chat", { exact: true }).waitFor({ timeout: T });
     await shot(B, "6-ben-bar");
