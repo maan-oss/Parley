@@ -1440,9 +1440,11 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
     <motion.nav
       data-tab-bar
       aria-label={t("chats.nav.label")}
-      initial={{ transform: "translateY(40px)", opacity: 0 }}
-      animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
-      exit={{ transform: "translateY(40px)", opacity: 0 }}
+      // It slides in and out whole, never faded: a glass bar part-way faded is see-through (it was, for a moment, coming back
+      // from a settings page such as Accounts).
+      initial={{ transform: "translateY(115%)" }}
+      animate={{ transform: "translateY(0%)", transitionEnd: { transform: "none" } }}
+      exit={{ transform: "translateY(115%)" }}
       transition={spring}
       className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
     >

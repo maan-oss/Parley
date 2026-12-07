@@ -29,6 +29,7 @@ import { inviteLinkOf, inviteText, isEncryptedGroup, keyEnvelopeForPeople } from
 import { GROUP_DESCRIPTION_MAX, GROUP_NAME_MAX, mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, State, User } from "@/lib/types";
 import { useApp, useGroupView } from "./provider";
+import { ScrollPage } from "./shell";
 import { groupCallHref } from "./call-href";
 import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
@@ -98,6 +99,14 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const liveShares = useLiveSharesIn(chatId);
   const [liveOpen, setLiveOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const infoRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const page = infoRef.current?.querySelector<HTMLElement>(":scope > [data-scroll-page]");
+    if (!page) return;
+    const on = () => setScrolled(page.scrollTop > 6);
+    page.addEventListener("scroll", on, { passive: true });
+    return () => page.removeEventListener("scroll", on);
+  }, [chatId, chat === undefined]);
   const [safety, setSafety] = useState(false);
   const [sharing, setSharing] = useState(false);
   // The group's invite link while its sheet is open.
@@ -442,19 +451,16 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const disappearingOn = chat.disappearing !== "off";
 
   return (
-    <section
-      onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 6)}
-      className={cn("flex min-h-0 flex-col overflow-y-auto overscroll-contain bg-background pb-[calc(env(safe-area-inset-bottom)+40px)] md:bg-transparent md:pb-10 [&_.group:active]:scale-100", className)}
-      aria-label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}
-    >
-      {/* Stays at the top while the page scrolls under it: clear over the top of the page, solid white with a hairline once
-          something is beneath it (no frosted glass: nothing shows through it, and nothing is blurred on every frame). */}
+    <section ref={infoRef} className={cn("relative flex min-h-0 flex-col bg-background md:bg-transparent", className)} aria-label={isGroup ? t("info.groupInfo") : t("info.contactInfo")}>
+      {/* On a phone the header floats over the page as every step-in page's does (shell.tsx, ScrollPage): no band; the name big
+          beside the back arrow at the top, and once scrolled the small name on its capsule in the middle, the buttons on their
+          own faces. On a computer it is a bar, solid with a hairline once something is beneath it. */}
       <header
         className={cn(
           // On a computer it is exactly as tall as the chat's header beside it, so the two lines under them meet as one.
-          "sub-header sticky top-0 z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-1.5 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:ps-2.5 md:pe-2 md:py-0",
+          "sub-header z-20 flex shrink-0 items-center gap-1 ps-1.5 pe-1.5 pt-[calc(env(safe-area-inset-top)+10px)] pb-2 transition-[background-color,box-shadow] duration-200 md:h-[68px] md:ps-2.5 md:pe-2 md:py-0",
           // Beside the chat its line is always there, carrying on the chat header's line.
-          scrolled ? "bg-(--surface) shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent trio:bg-(--surface) trio:shadow-[0_1px_0_var(--glass-line)]",
+          scrolled ? "md:bg-(--surface) md:shadow-[0_1px_0_var(--glass-line)]" : "bg-transparent trio:bg-(--surface) trio:shadow-[0_1px_0_var(--glass-line)]",
         )}
       >
         {/* Back to the chat: an arrow where the info stands in for the chat, a close where it sits beside it. */}
@@ -471,6 +477,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <h1 className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.012em] md:text-[18px] md:font-bold md:tracking-[-0.01em]">{title}</h1>
         <IconButton label={t("common.more")} icon={Ellipsis} tone="bar" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); setMore({ x: dir === "rtl" ? r.left : r.right - 264, y: r.bottom + 6 }); }} />
       </header>
+      <ScrollPage edge={false} className="pb-[calc(env(safe-area-inset-bottom)+40px)] md:pb-10 [&_.group:active]:scale-100">
 
       {/* The banner band across the top, with the photo over its lower edge: the person's banner when they have one
           (tap to see it whole), the chat's own colour otherwise. Whoever may edit a group's info changes its banner from the
@@ -1005,6 +1012,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         }}
         onDone={() => toast(t("info.lock.unlocked"))}
       />
+      </ScrollPage>
     </section>
   );
 }

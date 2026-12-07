@@ -26,8 +26,9 @@ export const LISTEN_MS = 60_000;
 // A report older than this no longer counts toward a match.
 const REPORT_MS = 2_500;
 // Two phones touched together each feel the knock at the same moment (bump-motion.ts) and say so straight away; the two
-// arrive within this much of each other, whatever the networks.
-const KNOCK_MS = 900;
+// arrive within this much of each other, whatever the networks (two phones on different networks reaching Mumbai from
+// Australia differ by more than the 900 ms first allowed).
+const KNOCK_MS = 1_500;
 
 interface Listener {
   channel: number;

@@ -358,8 +358,10 @@ export function useShownLink(): { shown: Link | null; back: boolean } {
         window.clearTimeout(off);
       };
     }
+    // A stream dropped while online comes back within a second or two by itself (the server asks for a 1 s retry): "Connecting…"
+    // shows only for a drop that lasts, not every time a phone's network blinks.
     const resumed = performance.now() - lastShownAt < 4000;
-    const id = window.setTimeout(() => setShown(link), link === "offline" ? 150 : resumed ? 3200 : 1200);
+    const id = window.setTimeout(() => setShown(link), link === "offline" ? 150 : resumed ? 3200 : 2600);
     return () => window.clearTimeout(id);
   }, [link]);
   return { shown, back };

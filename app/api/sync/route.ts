@@ -1,5 +1,6 @@
 import { gunzipSync } from "node:zlib";
 import { currentSession } from "@/lib/server/accounts";
+import { markDeliveredFor } from "@/lib/server/engine";
 import { isGuestId } from "@/lib/server/guests";
 import { takeTurn } from "@/lib/server/security";
 import { readHave, syncFor } from "@/lib/server/sync";
@@ -35,5 +36,9 @@ export async function POST(request: Request) {
   if (body.v !== SYNC_VERSION || !have) return Response.json({ v: SYNC_VERSION, cursor: "", reset: true }, { headers: { "Cache-Control": "no-store" } });
   const delta = await syncFor(session.userId, body.cursor, have);
   if (!delta) return new Response(null, { status: 401, headers: { "Cache-Control": "no-store" } });
+  // A device that synced has the messages: their senders get the second tick now, as they do when a stream opens. This is
+  // also how a phone that only woke for an alert (lib/alert-view.ts reads through here) says they arrived, so a message to
+  // someone whose app is closed no longer sits on one tick until they open it.
+  void markDeliveredFor(session.userId).catch((err: unknown) => console.error("sync: marking delivered failed", err));
   return Response.json(delta, { headers: { "Cache-Control": "no-store" } });
 }

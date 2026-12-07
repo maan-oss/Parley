@@ -3956,6 +3956,12 @@ label.glass:has(> input, > textarea) {
 [data-sheet-searching] [data-sheet-body] {
   position: relative;
 }
+/* What is found sits close under the field: the room a heading keeps above it for the rows that are gone while searching
+   (New chat's New group and the rest) isn't kept. */
+[data-sheet-searching] [data-sheet-body] .search-tight {
+  padding-top: 0.75rem;
+  transition: padding-top 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
 
 /* A kept screen covered by hand while the router catches up with a tab just tapped (components/parley/tab-reveal.ts). It stays
    laid out where it was, out of sight and out of the way, rather than taken out of the page: React still has it running

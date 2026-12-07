@@ -11,6 +11,10 @@ import type { ServerEvent } from "@/lib/protocol";
 // A tab that has not checked in (see ../alive) for this long is let go. A dropped network usually leaves the connection
 // looking open for many minutes, so this is what notices it.
 const STALE_MS = Number(process.env.PARLEY_STREAM_STALE_MS) || 120_000;
+// A stream with nothing to say still says something this often. HTTP/3 drops a connection after 30 seconds without a packet
+// (the "no recent network activity" Caddy logged for the app's streams), and phone networks forget an idle connection sooner;
+// 25 seconds, less the time each check takes, cut it too fine.
+const HEARTBEAT_MS = 15_000;
 
 const encoder = new TextEncoder();
 // One event goes to every tab of a person, so it is encoded once rather than once per tab.
@@ -80,6 +84,9 @@ export async function GET(request: Request) {
       const wasOnline = isOnlineHere(userId);
       const conn: Connection = { id: connId, userId, clientId, sessionId, send: push, end: close, seen: Date.now() };
       addConnection(conn);
+      // A dropped stream is opened again after a second, not the browser's usual three, so a short drop (a phone's network
+      // changing, an idle connection closed on the way) is over before "Connecting…" would show.
+      controller.enqueue(encoder.encode("retry: 1000\n\n"));
       push({ type: "hello", at: Date.now() });
       // What comes next is read from the database, so it runs in the background while the stream is already open.
       // If that fails, the tab is closed, so the browser reconnects and asks again.
@@ -111,7 +118,7 @@ export async function GET(request: Request) {
             if (!alive) return close();
             controller.enqueue(encoder.encode(": keep-alive\n\n"));
           })().catch((err: unknown) => console.error("events: heartbeat check failed", err));
-        }, 25_000);
+        }, HEARTBEAT_MS);
       })().catch((err: unknown) => {
         console.error("events: opening the stream failed", err);
         close();

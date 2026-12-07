@@ -262,9 +262,9 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia, 
     const from = await userFor(callee, caller);
     if (from) callEvent(callee, { kind: "ring", callId: id, from, media });
   }
-  // No tab that can ring by itself (none open, or only the app in the background): the devices ring too, and a tab that
-  // opens while it rings gets the ring (connectionBack).
-  if (!(await isAttentive(callee))) await alertIncoming(callee, caller, media, id);
+  // The devices ring too (lib/server/push.ts decides which: all of them when no screen shows Parley, else the phones that
+  // can be told the call is over), and a tab that opens while it rings gets the ring (connectionBack).
+  await alertIncoming(callee, caller, media, id);
   call.timer = setTimeout(() => {
     if (live.has(id) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
   }, RING_MS);
@@ -343,9 +343,7 @@ async function screenReason$impl(caller: string, callId: string, cipher: string)
     const from = await userFor(callee, caller);
     if (from) callEvent(callee, { kind: "ring", callId, from, media: call.media, reason: cipher });
   }
-  if (!(await isAttentive(callee))) {
-    await alertIncoming(callee, caller, call.media, callId);
-  }
+  await alertIncoming(callee, caller, call.media, callId);
   call.timer = setTimeout(() => {
     if (live.has(callId) && !call.answeredAt) finish(call, "missed").catch(logBackground("ending a call"));
   }, RING_MS);

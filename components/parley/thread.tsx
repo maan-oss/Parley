@@ -42,7 +42,7 @@ import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/
 import { openInfoWithFlight } from "./chat-morph";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { PickMark, Unfold, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
+import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
 import { ScheduleSheet } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -584,9 +584,19 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     const stage = stageRef.current;
     if (!headShown || !head || !stage) return;
     // Set only when it changes: every message reads it, so each new value restyles the whole chat.
+    // The search bar under it is left out: it slides down over the messages and back up without moving them (the chat used
+    // to jump down by its height as it opened, every message restyled at once). Only where a found message is scrolled to
+    // allows for it (--search-h, the list's scroll padding).
     let last = -1;
+    let lastSearch = -1;
     const set = () => {
-      const h = head.offsetHeight;
+      const bar = head.querySelector<HTMLElement>(":scope > [data-chat-search-wrap]");
+      const sh = bar ? bar.offsetHeight : 0;
+      const h = head.offsetHeight - sh;
+      if (sh !== lastSearch) {
+        lastSearch = sh;
+        stage.style.setProperty("--search-h", `${sh}px`);
+      }
       if (h === last) return;
       last = h;
       stage.style.setProperty("--head-h", `${h}px`);
@@ -1368,7 +1378,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
           <AnimatePresence initial={false}>
             {search !== null && (
-              <Unfold className="overflow-hidden">
+              <motion.div
+                key="chat-search"
+                data-chat-search-wrap
+                initial={{ opacity: 0, transform: "translateY(-14px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-14px)", transition: { duration: 0.18, ease: [0.32, 0.72, 0, 1] } }}
+                transition={{ duration: 0.26, ease: [0.32, 0.72, 0, 1] }}
+                className="relative -z-[1]"
+              >
                 <div data-chat-search className="glass-strong border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_95%,transparent)]! px-3 pt-2 pb-2.5">
                   <div className="flex items-center gap-1.5">
                     <Search size={16} className="ms-1 shrink-0 text-muted-foreground" />
@@ -1424,7 +1442,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     })}
                   </div>
                 </div>
-              </Unfold>
+              </motion.div>
             )}
           </AnimatePresence>
         </div>
@@ -1444,7 +1462,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           onScroll={(e) => onScroll(e.currentTarget)}
           // No scrollbar of its own (a wheel, a trackpad or a finger scrolls it), so nothing takes a strip off its edge and the
           // banners under the header, the pinned tab among them, reach the side of the window.
-          className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+8px)] md:px-[6%]"
+          className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+var(--search-h,0px)+8px)] [--search-h:inherit] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
           style={{ maskImage: DOCK_FADE, WebkitMaskImage: DOCK_FADE } as CSSProperties}

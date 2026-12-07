@@ -7,7 +7,7 @@ import { Archive, Check, ChevronRight, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { Id, Settings, StatusAudience, User } from "@/lib/types";
 import { statusContacts } from "@/app/actions";
-import { ARCHIVE_MAX_KEPT, archiveSnapshot, clearAccountArchive, serverArchive, subscribeArchive } from "@/lib/status-archive";
+import { archiveSnapshot, clearAccountArchive, serverArchive, subscribeArchive } from "@/lib/status-archive";
 import { useApp } from "./provider";
 import { Unfold, Avatar, Button, RadioMark, Row, SectionLabel, spring, Switch, Skeleton } from "./ui";
 import { PickerSheet, SearchField } from "./pickers";
@@ -253,8 +253,6 @@ export function ArchiveSetting({ card, note, inSheet, heading = true }: { card: 
           </div>
         )}
       </div>
-      {/* One line: where it's kept, and who can open it. */}
-      <p className={note}>{t("status.archive.settingNote", { max: ARCHIVE_MAX_KEPT })}</p>
     </>
   );
 }

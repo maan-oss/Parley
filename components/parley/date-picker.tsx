@@ -402,6 +402,18 @@ export function Popover({ open, onClose, anchor, title, width, height, children 
 const CARD_W = 340;
 const CARD_H = 392;
 
+// The click that ends a press which has already done its work (closed a card) on `el`, dropped. Gone after a moment either way.
+export function swallowClickOn(el: HTMLElement) {
+  const drop = (e: MouseEvent) => {
+    if (!(e.target instanceof Node) || !el.contains(e.target)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    window.removeEventListener("click", drop, true);
+  };
+  window.addEventListener("click", drop, true);
+  window.setTimeout(() => window.removeEventListener("click", drop, true), 700);
+}
+
 function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, children }: { onClose: () => void; anchor: RefObject<HTMLElement | null>; title: string; width: number; height: number; children: ReactNode }) {
   const card = useRef<HTMLDivElement>(null);
   const { dir } = useI18n();
@@ -437,6 +449,11 @@ function PopoverCard({ onClose, anchor, title, width: CARD_W, height: CARD_H, ch
     const next = under instanceof HTMLElement ? under.closest<HTMLElement>("[data-popover-anchor]") : null;
     if (openCard === me.current) openCard = null;
     onClose();
+    // A press on this card's own button closes it, and that is all: the shade lets presses through as it goes, so the tap's
+    // click would land on the button and open the card again (a second tap on Schedule a call's day closed it and it came
+    // straight back).
+    const own = anchor.current;
+    if (own && under instanceof Node && own.contains(under)) swallowClickOn(own);
     if (next && next !== anchor.current && !next.matches(":disabled")) {
       e.preventDefault();
       requestAnimationFrame(() => next.click());

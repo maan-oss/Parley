@@ -495,9 +495,21 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches || d.dataset.reduceMotion === "true";
     if (dock && tall - base > 1 && !still) {
       dock.style.height = `${tall}px`;
+      // What shows in it is laid out at the height it ends at from the first frame, along the top of the sliding dock, so
+      // the dock only slides: before, the + menu was spread over the tall dock as it slid and then closed up at the end, a
+      // second movement after the first.
+      const inner = Array.from(dock.children).find((c): c is HTMLElement => c instanceof HTMLElement && getComputedStyle(c).display !== "none");
+      if (inner) {
+        inner.style.flex = "none";
+        inner.style.height = `${Math.max(0, inner.offsetHeight - (tall - base))}px`;
+      }
       const slide = dock.animate([{ transform: "none" }, { transform: `translateY(${tall - base}px)` }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
-      slide.onfinish = () => {
+      slide.onfinish = slide.oncancel = () => {
         dock.style.height = "";
+        if (inner) {
+          inner.style.flex = "";
+          inner.style.height = "";
+        }
         slide.cancel();
       };
     }

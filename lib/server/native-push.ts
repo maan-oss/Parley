@@ -115,7 +115,9 @@ export function saveNativeToken(userId: string, sessionId: string, platform: str
 // `onScreen` (lib/server/push.ts): the sessions showing Parley themselves. An Android app is sent the alert all the same and
 // keeps quiet while it is on screen (CallMessagingService.java). An iPhone would show it over the open app, so there the
 // session is left out.
-export async function sendNative(userId: string, payload: NativePayload, onScreen?: ReadonlySet<string>): Promise<void> {
+// `stoppableOnly`: only Android apps that can be told a ring is over (stopRing), for a call that also rings on a screen
+// showing Parley, so a phone never keeps ringing for a call answered elsewhere.
+export async function sendNative(userId: string, payload: NativePayload, onScreen?: ReadonlySet<string>, opts?: { stoppableOnly?: boolean }): Promise<void> {
   try {
     const rows = (
       await all<{
@@ -123,8 +125,11 @@ export async function sendNative(userId: string, payload: NativePayload, onScree
         platform: NativePlatform;
         seal_key: string | null;
         session_id: string;
-      }>("SELECT token, platform, seal_key, session_id FROM native_push WHERE user_id = ?", [userId])
-    ).filter((row) => row.platform === "android" || !onScreen?.has(row.session_id));
+        level: number | null;
+      }>("SELECT token, platform, seal_key, session_id, level FROM native_push WHERE user_id = ?", [userId])
+    )
+      .filter((row) => row.platform === "android" || !onScreen?.has(row.session_id))
+      .filter((row) => !opts?.stoppableOnly || (row.platform === "android" && !onScreen?.has(row.session_id) && Number(row.level ?? 0) >= RING_STOP_LEVEL && !!row.seal_key));
     if (rows.length === 0) return;
     // An install where another account is signed in too gets the alert with the account named, opening in that account
     // (lib/server/push.ts, forAccount).

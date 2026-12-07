@@ -141,9 +141,15 @@ export function pushToUser(userId: string, payload: PushPayload): Promise<void> 
 
 async function pushNow(userId: string, payload: PushPayload): Promise<void> {
   if (payload.ring) {
-    if (await isAttentive(userId)) return;
-    void sendNative(userId, payload);
-    await sendWeb(userId, payload);
+    if (!(await isAttentive(userId))) {
+      void sendNative(userId, payload);
+      await sendWeb(userId, payload);
+      return;
+    }
+    // A screen showing Parley rings by itself (the stream). The person's phones ring too, unless they are that screen:
+    // a computer left open used to keep every phone quiet, so a call to someone away from their desk never rang. Only apps
+    // that hear when the call is answered or ends elsewhere (stopRing) are rung this way.
+    void sendNative(userId, payload, await attentiveSessions(userId), { stoppableOnly: true });
     return;
   }
   // A supervised teen's quiet hours (lib/family.ts): no alerts on their devices. A call's ring is the exception, since only

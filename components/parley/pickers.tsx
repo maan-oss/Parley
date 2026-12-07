@@ -661,10 +661,12 @@ export function ForwardMessagesSheet({ open, onClose, messages, except, onSend }
 // The line of colours in the Chat tab, after the default: the rainbow at its end opens a square for any other colour.
 // Twenty-two colours, each a different tone (not a basic hue): the line is three rows of eight, the default first and the
 // rainbow last, which opens the colour square for any other colour.
+// The colours people pick for their bubbles most (the messengers' own blues and greens first), in rainbow order, then the
+// quiet ones. The owner found the earlier set of muted, mixed tones random.
 const SET_COLOURS: readonly string[] = [
-  "#1d2a44", "#3d5a80", "#0f4c5c", "#1b7078", "#5f8f7a", "#6b8f71", "#4a5d3a", "#6b6a2e",
-  "#8f9e5d", "#c9a77c", "#b08a6a", "#b5573a", "#5c1a2a", "#8a2f5b", "#6b2d5c", "#d6a0a0",
-  "#8e7cc3", "#3b3f8f", "#3d2a1e", "#4a4f57", "#262626", "#4b2360",
+  "#0a84ff", "#2aabee", "#0e9f9a", "#34c759", "#1f9d55", "#2e7d32", "#1f3a68", "#5856d6",
+  "#8e44ec", "#af8cf0", "#e64a8b", "#f08db0", "#e53935", "#ff6f5e", "#f57c00", "#f2b705",
+  "#8d6e63", "#5b6b7f", "#8e8e93", "#3a3a3c", "#7b1fa2", "#00838f",
 ];
 const RAINBOW = "conic-gradient(from 90deg, #ff5f6d, #ffb347, #f7f35b, #5be39a, #4fc3f7, #8f7cff, #f06ac8, #ff5f6d)";
 // The selection ring: one element, shared by layout id, so it glides from the colour picked before to this one.
@@ -1190,6 +1192,22 @@ export function WallpaperSheet({
   const defaultOn = (chat ? bubbleActive === "default" : bubbleActive === DEFAULT_BUBBLE) || bubbleHex === DEFAULT_BUBBLE_COLOUR;
   // One line: the default, a set of colours, then the rainbow, which opens a square for any colour at all.
   const bubbles = (
+    <>
+    {/* The chat as it will look: its background, a bubble from them and one of yours in the colour picked, drawn without
+        words (so it reads the same in every language). The colours sit under it. */}
+    <div aria-hidden className="relative mb-3 flex h-[132px] flex-col justify-center gap-2 overflow-hidden rounded-[22px] px-4 shadow-[inset_0_0_0_1px_var(--glass-line)]" style={{ background: look(active) }}>
+      <span className="flex w-[58%] flex-col gap-1.5 self-start rounded-[18px] rounded-ss-[6px] bg-(--bubble-in) px-3.5 py-2.5 shadow-[0_1px_1px_rgb(31_29_26/0.07)]">
+        <span className="h-2 w-[85%] rounded-full bg-foreground/25" />
+        <span className="h-2 w-[55%] rounded-full bg-foreground/25" />
+      </span>
+      <span
+        style={bubbleColourStyle(bubbleHex ? `${DEFAULT_BUBBLE}@${bubbleHex}` : `${DEFAULT_BUBBLE}@${DEFAULT_BUBBLE_COLOUR}`)}
+        className="flex w-[50%] flex-col items-end gap-1.5 self-end rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2.5 transition-[background-color] duration-300"
+      >
+        <span className="h-2 w-[80%] rounded-full bg-(--bubble-out-text) opacity-60" />
+        <span className="h-2 w-[45%] rounded-full bg-(--bubble-out-text) opacity-60" />
+      </span>
+    </div>
     <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-1.5 pt-1.5">
       <BubbleColourTile id="default" hex={DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : DEFAULT_BUBBLE)} />
       {SET_COLOURS.map((hex) => (
@@ -1202,6 +1220,7 @@ export function WallpaperSheet({
         onPick={(hex) => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)}
       />
     </div>
+    </>
   );
 
   return (
@@ -1227,23 +1246,11 @@ export function WallpaperSheet({
           ]}
         />
       </div>
-      <div role="status" aria-live="polite" className="relative mb-1 h-5">
-        <AnimatePresence initial={false}>
-          {note && (
-            <motion.p
-              key={note.id}
-              initial={reduce ? false : { opacity: 0, transform: "translateY(5px)" }}
-              animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-              exit={reduce ? undefined : { opacity: 0, transform: "translateY(-5px)" }}
-              transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-0 top-0 flex items-center justify-center gap-1.5 text-center text-[12.5px] font-medium text-muted-foreground"
-            >
-              <Check size={13} strokeWidth={2.6} aria-hidden />
-              {note.text}
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
+      {/* What a pick did is told to screen readers only: on the screen the picked tile's own mark says it, and the tiles sit
+          right under the tabs with no line of words above them. */}
+      <p role="status" aria-live="polite" className="sr-only">
+        {note?.text ?? ""}
+      </p>
       {/* The other tab's content comes in at once, as the sheet starts to take its size: the one going fades over it rather
           than holding the change back until it has gone. */}
       <div className="relative">

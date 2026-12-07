@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/cn";
 import { useState, useSyncExternalStore } from "react";
 import * as motion from "motion/react-m";
 import { ShieldAlert, UserX } from "lucide-react";
@@ -59,8 +60,11 @@ export type ChatRisk =
   | { kind: "copy"; from: Id; real: { id: Id; name: string } }
   | { kind: "takeover"; from: Id; since: number };
 
-const BUTTON = "rounded-full border border-foreground/[0.14] px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.065]";
-const QUIET = "rounded-full px-3.5 py-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-foreground/[0.065]";
+// The way out that fits best (the real contact, a call to them) is the filled one, across the card; the rest share the row
+// under it in equal halves, every button with a solid face, so the card is laid out the same whatever the words' lengths.
+const PRIMARY = "col-span-2 min-h-10 rounded-full bg-foreground px-4 py-1.5 text-[13.5px] font-semibold text-background transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]";
+const BUTTON = "min-h-10 rounded-full bg-(--field) px-4 py-1.5 text-[13.5px] font-medium shadow-[inset_0_0_0_1px_var(--glass-line)] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.08] active:scale-[0.97]";
+const QUIET = "min-h-10 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-muted-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.97]";
 
 // The band shown above a chat's messages when it carries a risk. It offers what fits the risk (block and report a stranger,
 // open the real contact's chat, call the contact or check their safety number) and never sends anything itself.
@@ -74,8 +78,9 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
   const [reporting, setReporting] = useState(false);
   const first = name.split(" ")[0] || name;
 
-  // Someone copying a contact's name can't be trusted away: Block and Report are the only ways out.
-  if (trusted && risk.kind !== "copy") return null;
+  // Trusted on this device: the card goes. Someone with a contact's name can be trusted too (two of the person's own
+  // accounts, a namesake they do know); before, Block and Report were the only ways to be rid of the card.
+  if (trusted) return null;
 
   // The real contact's chat: the one-to-one chat with them if there is one, or a new one.
   const openReal = async (id: Id) => {
@@ -107,34 +112,36 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
   return (
     <>
       <motion.div
-        initial={{ opacity: 0, transform: "translateY(-10px)" }}
-        animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-        exit={{ opacity: 0, transform: "translateY(-10px)" }}
+        initial={{ opacity: 0, transform: "translateY(-8px) scale(0.98)" }}
+        animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
+        exit={{ opacity: 0, transform: "translateY(-8px) scale(0.98)" }}
         transition={spring}
-        className="banner-band w-full"
+        // A card of its own under the header, solid, so the chat scrolling up under it never shows through its words or
+        // its buttons (it was a see-through band, and the chat's first note sat half under its buttons).
+        className="w-full px-3 pt-2 pb-1 md:px-[calc(6%/0.88)]"
         role="note"
         aria-label={title}
         data-chat-risk={risk.kind}
       >
-        <div className="mx-auto flex w-full max-w-[860px] flex-col gap-2.5 px-4 pt-2.5 pb-3">
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-3 rounded-[22px] bg-(--surface) p-3.5 shadow-[0_0_0_1px_var(--glass-line),0_10px_30px_-16px_var(--glass-shadow)]">
           <div className="flex items-start gap-3">
-            <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
-              <Icon size={15} />
+            <span className="metal grid size-9 shrink-0 place-items-center rounded-full">
+              <Icon size={16} />
             </span>
-            <span className="min-w-0 flex-1 text-[13.5px] leading-snug">
+            <span className="min-w-0 flex-1 pt-px text-[14px] leading-snug">
               <span className="block font-semibold">{title}</span>
-              <span className="text-muted-foreground">{body}</span>
+              <span className="mt-0.5 block text-[13.5px] text-muted-foreground">{body}</span>
             </span>
           </div>
-          <div className="flex flex-wrap gap-2 ps-11">
+          <div className="grid grid-cols-2 gap-2">
             {risk.kind === "copy" && (
-              <button type="button" onClick={() => void openReal(risk.real.id)} className={BUTTON}>
+              <button type="button" onClick={() => void openReal(risk.real.id)} className={PRIMARY}>
                 {t("thread.scam.copyOpen", { name: risk.real.name.split(" ")[0] || risk.real.name })}
               </button>
             )}
             {risk.kind === "takeover" ? (
               <>
-                <button type="button" onClick={() => router.push(`/call/${risk.from}?media=voice&dir=out`)} className={BUTTON}>
+                <button type="button" onClick={() => router.push(`/call/${risk.from}?media=voice&dir=out`)} className={PRIMARY}>
                   {t("thread.scam.call", { name: first })}
                 </button>
                 {onCheckNumber && (
@@ -154,8 +161,8 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
                 <button type="button" onClick={() => setReporting(true)} className={BUTTON}>
                   {t("thread.scam.report")}
                 </button>
-                {risk.kind === "scam" && (
-                  <button type="button" onClick={() => rememberTrust(key)} className={QUIET}>
+                {(risk.kind === "scam" || risk.kind === "copy") && (
+                  <button type="button" onClick={() => rememberTrust(key)} className={cn(QUIET, "col-span-2")}>
                     {t("thread.scam.trust")}
                   </button>
                 )}

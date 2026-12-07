@@ -2783,9 +2783,20 @@ function Poll({ m, mine, state, stamp }: { m: Message; mine: boolean; state: Sta
             <p dir="auto" className="text-start text-[15.5px] leading-snug font-semibold">{m.meta.question}</p>
             {options.map((o) => (
               <section key={o.key} className="glass rounded-[20px] px-4 py-3">
-                <div className="flex items-center gap-3">
-                  {quiz && o.index === quiz.answer && <Check size={16} strokeWidth={2.6} className="shrink-0 text-[#22A06B]" aria-label={t("thread.poll.rightAnswer")} />}
-                  <span dir="auto" className="min-w-0 flex-1 text-start text-[15px] font-medium [overflow-wrap:anywhere]">{o.text}</span>
+                <div className="flex items-center gap-2.5">
+                  {/* A quiz marks every answer in the same place, right up against its words: a tick for the right one, a cross
+                      for the others, so the words of all of them line up. */}
+                  {quiz &&
+                    (o.index === quiz.answer ? (
+                      <span role="img" aria-label={t("thread.poll.rightAnswer")} className="grid size-5 shrink-0 place-items-center rounded-full bg-[#22A06B] text-white">
+                        <Check size={12} strokeWidth={3} aria-hidden />
+                      </span>
+                    ) : (
+                      <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-[#E5484D] text-white">
+                        <X size={12} strokeWidth={3} />
+                      </span>
+                    ))}
+                  <span dir="auto" className={cn("min-w-0 flex-1 text-start text-[15px] font-medium [overflow-wrap:anywhere]", quiz && o.index === quiz.answer && "font-semibold")}>{o.text}</span>
                   <span className="shrink-0 text-[13px] text-muted-foreground">{t("thread.poll.votes", { count: o.votes.length })}</span>
                 </div>
                 {hidden ? null : o.votes.length > 0 ? (

@@ -6,9 +6,12 @@
 // closest a page can come.) A phone with no motion sensor falls back to the quiet tones (bump-sound.ts).
 
 // A knock: the phone's acceleration (gravity left out) jumps past this, in m/s², and by this much from one reading to the
-// next. Walking, lifting the phone or turning it stay well under both; a tap of one phone on another goes well over.
-const KNOCK = 11;
-const JOLT = 7;
+// next. Walking, lifting the phone or turning it stay under both; a tap of one phone on another goes over. The first values
+// (11 and 7) were never felt on real phones and a gentle bump read well under them, so "Bump to share" did nothing; the
+// sensor is read about 60 times a second and a knock's peak falls between readings. A stray jolt pairs nobody: the server
+// needs a second phone, with the sheet open too, knocking at the same moment.
+const KNOCK = 6.5;
+const JOLT = 4;
 // One knock bounces for a moment after; anything in this time is the same knock.
 const SETTLE_MS = 900;
 
