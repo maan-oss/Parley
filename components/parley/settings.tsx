@@ -108,7 +108,7 @@ function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet
 function QrCodeSheet(props: ComponentProps<typeof Qr.QrCodeSheet>) {
   return useLatch(props.open) ? <LazyQr {...props} /> : null;
 }
-const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadFamily(), loadBusiness(), loadDeviceLogo()]);
+const preloadSettingsParts = () => Promise.all([loadStorage(), loadMeet(), loadDeviceLink(), loadQr(), loadFamily(), loadBusiness(), loadDeviceLogo(), import("./invite")]);
 
 // ----- Shared helpers -----
 
@@ -182,6 +182,8 @@ function SettingsHome({ selected }: { selected?: string }) {
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [qr, setQr] = useState(false);
   const [inviting, setInviting] = useState(false);
+  // Kept mounted once opened, so closing it slides it away instead of cutting it off.
+  const inviteSeen = useLatch(inviting);
   // On a phone the page opens on your profile, as WhatsApp's Settings does: the title is for the desktop's column.
   const desktop = useIsDesktop();
   // How many accounts are signed in on this device: signing out then moves to the next one.
@@ -219,7 +221,7 @@ function SettingsHome({ selected }: { selected?: string }) {
           </div>
         </div>
         <QrCodeSheet open={qr} onClose={() => setQr(false)} />
-        {inviting && <InviteSheet open onClose={() => setInviting(false)} />}
+        {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
 
         <div className="mt-6 flex flex-col px-4 md:px-5">
           <Group>

@@ -2,8 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
@@ -14,7 +13,7 @@ import { mayInGroup } from "@/lib/groups";
 import type { Chat, Id, Message, Meta, SettingsPatch, State, User } from "@/lib/types";
 import { findPeople } from "@/app/actions";
 import { useApp } from "./provider";
-import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useLayer, useReduceMotion, PickMark } from "./ui";
+import { Unfold, Avatar, Button, ForwardedManyIcon, RadioMark, Segmented, Sheet, Spinner, Switch, popSpring, spring, useReduceMotion, PickMark } from "./ui";
 
 import { nameList } from "./activity";
 import { warmWallpaper } from "./wallpaper-ready";
@@ -702,146 +701,75 @@ function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: stri
   );
 }
 
-// The colour square is this big, in CSS pixels, and keeps this far from the screen's edges and from its tile.
-const SQUARE_W = 248;
-const SQUARE_H = 304;
-const EDGE = 8;
-
-// Where the square opens from its tile. It grows from the tile's right corner: upward on a phone, where the sheet sits at
-// the bottom of the screen, and downward on a computer. Either way it takes the side that has room when the first is short.
-function squareSpot(r: DOMRect): { left: number; top: number; origin: string } {
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const roomAbove = r.top - EDGE;
-  const roomBelow = vh - r.bottom - EDGE;
-  const up = vw < 640 ? roomAbove >= SQUARE_H || roomAbove >= roomBelow : roomBelow < SQUARE_H && roomAbove > roomBelow;
-  const top = up ? r.top - EDGE - SQUARE_H : r.bottom + EDGE;
-  return {
-    left: Math.min(Math.max(r.right - SQUARE_W, EDGE), vw - SQUARE_W - EDGE),
-    top: Math.min(Math.max(top, EDGE), vh - SQUARE_H - EDGE),
-    origin: up ? "100% 100%" : "100% 0%",
-  };
-}
-
-// The rainbow tile. A press opens the colour square out of it, and the square stays until it is pressed again, pressed
-// outside, or Escape is pressed. The colour is saved when the press on the square ends, not on every move.
-function CustomColourTile({ hex, on, name, onPick }: { hex: string; on: boolean; name: string; onPick: (hex: string) => void }) {
+// The rainbow tile. A press opens the colour mixer under the colours, inside the sheet (ColourMixer), and a press again closes
+// it. The tile is ringed while the chat's colour is one of the mixer's.
+function CustomColourTile({ on, open, name, onToggle }: { on: boolean; open: boolean; name: string; onToggle: () => void }) {
   const reduce = useReduceMotion();
-  const tile = useRef<HTMLButtonElement>(null);
-  const square = useRef<HTMLDivElement>(null);
-  const [spot, setSpot] = useState<ReturnType<typeof squareSpot> | null>(null);
-  const close = useCallback(() => setSpot(null), []);
-  useLayer(spot !== null, close);
-
-  useEffect(() => {
-    if (!spot) return;
-    const outside = (e: PointerEvent) => {
-      const target = e.target as Node;
-      if (tile.current?.contains(target) || square.current?.contains(target)) return;
-      close();
-    };
-    document.addEventListener("pointerdown", outside);
-    window.addEventListener("resize", close);
-    window.addEventListener("scroll", close, true);
-    return () => {
-      document.removeEventListener("pointerdown", outside);
-      window.removeEventListener("resize", close);
-      window.removeEventListener("scroll", close, true);
-    };
-  }, [spot, close]);
-
-  const toggle = () => {
-    if (spot) return close();
-    const r = tile.current?.getBoundingClientRect();
-    if (r) setSpot(squareSpot(r));
-  };
-
   return (
-    <>
-      <button
-        ref={tile}
-        type="button"
-        aria-label={name}
-        aria-haspopup="dialog"
-        aria-expanded={spot !== null}
-        data-bubble-colour="custom"
-        onClick={toggle}
-        className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
-      >
-        <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.92]">
-          {on && (
-            <>
-              <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.92)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />
-              <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
-                <Check size={14} strokeWidth={2.8} />
-              </motion.span>
-            </>
-          )}
-        </span>
-      </button>
-      <AnimatePresence>{spot && <ColourSquarePopover key="square" ref={square} spot={spot} name={name} hex={hex} reduce={reduce} onPick={onPick} />}</AnimatePresence>
-    </>
-  );
-}
-
-// The square as a layer over the page. It grows out of its tile when it opens and shrinks back into it when it closes.
-function ColourSquarePopover({
-  ref,
-  spot,
-  name,
-  hex,
-  reduce,
-  onPick,
-}: {
-  ref: Ref<HTMLDivElement>;
-  spot: ReturnType<typeof squareSpot>;
-  name: string;
-  hex: string;
-  reduce: boolean;
-  onPick: (hex: string) => void;
-}) {
-  return createPortal(
-    <motion.div
-      ref={ref}
-      role="dialog"
+    <button
+      type="button"
       aria-label={name}
-      initial={reduce ? false : { opacity: 0, transform: "scale(0.35)" }}
-      animate={{ opacity: 1, transform: "scale(1)" }}
-      exit={reduce ? undefined : { opacity: 0, transform: "scale(0.35)", transition: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } }}
-      transition={spring}
-      style={{ position: "fixed", left: spot.left, top: spot.top, width: SQUARE_W, height: SQUARE_H, transformOrigin: spot.origin, zIndex: 60 }}
-      className="rounded-[22px] bg-background p-3 shadow-[0_10px_24px_-10px_rgb(31_29_26/0.35)] ring-1 ring-foreground/10"
+      aria-expanded={open}
+      aria-controls="colour-mixer"
+      data-bubble-colour="custom"
+      onClick={onToggle}
+      className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
     >
-      <ColourSquare hex={hex} onCommit={onPick} />
-    </motion.div>,
-    document.body,
+      <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.92]">
+        {(on || open) && (
+          <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.92)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />
+        )}
+        {on && (
+          <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
+            <Check size={14} strokeWidth={2.8} />
+          </motion.span>
+        )}
+      </span>
+    </button>
   );
 }
 
-// The square and the hue strip under it. A drag in the square sets saturation and brightness; the strip sets hue. The
-// colour is saved when the press ends, so a drag does not save a colour on every move.
-function ColourSquare({ hex, onCommit }: { hex: string; onCommit: (hex: string) => void }) {
+// The colour mixer, opened under the colours: a wide field for how strong and how light the colour is, the hue strip under it,
+// and the colour itself with its code. While a finger moves, the chat's preview above follows it (onLive); the colour is
+// saved when the press ends (onCommit), not on every move.
+function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; onLive: (hex: string | null) => void; onCommit: (hex: string) => void; onDone: () => void }) {
   const { t } = useI18n();
   const pad = useRef<HTMLDivElement>(null);
   const [hsv, setHsv] = useState(() => hexToHsv(hex));
   const current = hsvToHex(hsv.h, hsv.s, hsv.v);
+  // A colour picked from the row above while the mixer is open moves the mixer to it. A grey keeps the hue it had, so the
+  // strip's knob doesn't jump to red when the colour loses its hue.
+  const [shown, setShown] = useState(hex);
+  if (hex !== shown) {
+    setShown(hex);
+    if (hex.toLowerCase() !== current.toLowerCase()) {
+      const next = hexToHsv(hex);
+      setHsv(next.s === 0 ? { ...next, h: hsv.h } : next);
+    }
+  }
+  const move = (next: { h: number; s: number; v: number }) => {
+    setHsv(next);
+    onLive(hsvToHex(next.h, next.s, next.v));
+  };
+  const commit = () => {
+    onLive(null);
+    onCommit(current);
+  };
 
   const reach = (e: ReactPointerEvent<HTMLDivElement>) => {
     const r = pad.current?.getBoundingClientRect();
     if (!r) return;
-    const s = clamp01((e.clientX - r.left) / r.width);
-    const v = clamp01(1 - (e.clientY - r.top) / r.height);
-    setHsv((p) => ({ ...p, s, v }));
+    move({ ...hsv, s: clamp01((e.clientX - r.left) / r.width), v: clamp01(1 - (e.clientY - r.top) / r.height) });
   };
 
   return (
-    <div className="flex flex-col gap-2.5">
+    <div id="colour-mixer" className="flex flex-col gap-3.5">
       <div
         ref={pad}
         role="application"
         aria-label={t("thread.wallpaper.shade")}
         tabIndex={0}
-        className="relative aspect-square w-full cursor-crosshair touch-none rounded-[14px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="relative aspect-[2/1] w-full cursor-crosshair touch-none rounded-[18px] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))` }}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
@@ -852,38 +780,36 @@ function ColourSquare({ hex, onCommit }: { hex: string; onCommit: (hex: string) 
         }}
         onPointerUp={(e) => {
           e.currentTarget.releasePointerCapture(e.pointerId);
-          onCommit(current);
+          commit();
         }}
         // A cancelled press (the system took the pointer) still keeps the colour it reached.
-        onPointerCancel={() => onCommit(current)}
-        // The arrow keys move through the square from the keyboard, a step at a time (a larger one with Shift).
+        onPointerCancel={commit}
+        // The arrow keys move through the field from the keyboard, a step at a time (a larger one with Shift).
         onKeyDown={(e) => {
           const step = e.shiftKey ? 0.1 : 0.02;
-          const move: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
-          const m = move[e.key];
+          const by: Record<string, [number, number]> = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+          const m = by[e.key];
           if (!m) return;
           e.preventDefault();
-          setHsv((p) => ({ ...p, s: clamp01(p.s + m[0]), v: clamp01(p.v + m[1]) }));
+          move({ ...hsv, s: clamp01(hsv.s + m[0]), v: clamp01(hsv.v + m[1]) });
         }}
         onKeyUp={(e) => {
-          if (e.key.startsWith("Arrow")) onCommit(current);
+          if (e.key.startsWith("Arrow")) commit();
         }}
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_2px_6px_rgb(0_0_0/0.35)]"
+          className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]"
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
         />
       </div>
-      <HueStrip
-        hue={hsv.h}
-        label={t("thread.wallpaper.hue")}
-        onChange={(h) => setHsv((p) => ({ ...p, h }))}
-        onDone={() => onCommit(current)}
-      />
-      <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
-        <span aria-hidden className="size-4 rounded-full ring-1 ring-foreground/15" style={{ background: current }} />
-        <span className="tabular-nums">{current}</span>
+      <HueStrip hue={hsv.h} label={t("thread.wallpaper.hue")} onChange={(h) => move({ ...hsv, h })} onDone={commit} />
+      <div className="flex items-center gap-3 pt-0.5">
+        <span aria-hidden className="size-9 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]" style={{ background: current }} />
+        <span className="min-w-0 flex-1 text-[15px] font-medium tabular-nums uppercase" dir="ltr">{current}</span>
+        <Button variant="glass" size="sm" className="px-5" onClick={onDone}>
+          {t("common.done")}
+        </Button>
       </div>
     </div>
   );
@@ -897,7 +823,7 @@ function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string
   const at = (x: number) => {
     const r = strip.current?.getBoundingClientRect();
     if (!r) return;
-    onChange(Math.round(clamp01((x - r.left - 10) / Math.max(1, r.width - 20)) * 359));
+    onChange(Math.round(clamp01((x - r.left - 14) / Math.max(1, r.width - 28)) * 359));
   };
   return (
     <div
@@ -926,13 +852,13 @@ function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string
       onKeyUp={(e) => {
         if (e.key.startsWith("Arrow")) onDone();
       }}
-      className="relative h-5 w-full cursor-pointer touch-none outline-none select-none focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="relative h-7 w-full cursor-pointer touch-none outline-none select-none focus-visible:rounded-full focus-visible:ring-2 focus-visible:ring-foreground/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <span aria-hidden className="absolute inset-x-0 top-1/2 h-3.5 -translate-y-1/2 rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)]" />
+      <span aria-hidden className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" />
       <span
         aria-hidden
-        className="pointer-events-none absolute top-0 size-5 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.25),0_1px_4px_rgb(0_0_0/0.3)]"
-        style={{ left: `calc((100% - 20px) * ${hue / 359})`, background: `hsl(${hue} 100% 50%)` }}
+        className="pointer-events-none absolute top-0 size-7 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]"
+        style={{ left: `calc((100% - 28px) * ${hue / 359})`, background: `hsl(${hue} 100% 50%)` }}
       />
     </div>
   );
@@ -955,6 +881,9 @@ export function WallpaperSheet({
   const { t, format, errorText } = useI18n();
   const reduce = useReduceMotion();
   const [tab, setTab] = useState<"background" | "chat">("background");
+  // The colour mixer under the bubble colours, and the colour a finger is moving through in it.
+  const [mixing, setMixing] = useState(false);
+  const [mixLive, setMixLive] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
@@ -1190,6 +1119,9 @@ export function WallpaperSheet({
   const bubbleEffective = bubbleActive === "default" ? chatBubble(undefined, state.settings.bubbleDefault) : bubbleActive;
   const bubbleHex = bubbleColour(bubbleEffective);
   const defaultOn = (chat ? bubbleActive === "default" : bubbleActive === DEFAULT_BUBBLE) || bubbleHex === DEFAULT_BUBBLE_COLOUR;
+  const customOn = bubbleHex !== undefined && bubbleHex !== DEFAULT_BUBBLE_COLOUR && !SET_COLOURS.includes(bubbleHex);
+  // The preview shows the colour a finger is moving through in the mixer before it is saved.
+  const previewHex = mixLive ?? bubbleHex ?? DEFAULT_BUBBLE_COLOUR;
   // One line: the default, a set of colours, then the rainbow, which opens a square for any colour at all.
   const bubbles = (
     <>
@@ -1201,8 +1133,8 @@ export function WallpaperSheet({
         <span className="h-2 w-[55%] rounded-full bg-foreground/25" />
       </span>
       <span
-        style={bubbleColourStyle(bubbleHex ? `${DEFAULT_BUBBLE}@${bubbleHex}` : `${DEFAULT_BUBBLE}@${DEFAULT_BUBBLE_COLOUR}`)}
-        className="flex w-[50%] flex-col items-end gap-1.5 self-end rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2.5 transition-[background-color] duration-300"
+        style={bubbleColourStyle(`${DEFAULT_BUBBLE}@${previewHex}`)}
+        className={cn("flex w-[50%] flex-col items-end gap-1.5 self-end rounded-[18px] rounded-se-[6px] bg-(--bubble-out) px-3.5 py-2.5", !mixLive && "transition-[background-color] duration-300")}
       >
         <span className="h-2 w-[80%] rounded-full bg-(--bubble-out-text) opacity-60" />
         <span className="h-2 w-[45%] rounded-full bg-(--bubble-out-text) opacity-60" />
@@ -1213,13 +1145,17 @@ export function WallpaperSheet({
       {SET_COLOURS.map((hex) => (
         <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex} name={hex} onPick={() => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} />
       ))}
-      <CustomColourTile
-        hex={bubbleHex ?? DEFAULT_BUBBLE_COLOUR}
-        on={bubbleHex !== undefined && bubbleHex !== DEFAULT_BUBBLE_COLOUR && !SET_COLOURS.includes(bubbleHex)}
-        name={t("thread.wallpaper.customColour")}
-        onPick={(hex) => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)}
-      />
+      <CustomColourTile on={customOn} open={mixing} name={t("thread.wallpaper.customColour")} onToggle={() => setMixing((m) => !m)} />
     </div>
+    <AnimatePresence initial={false}>
+      {mixing && (
+        <Unfold key="mixer" className="overflow-hidden">
+          <div className="pt-5 pb-1">
+            <ColourMixer hex={bubbleHex ?? DEFAULT_BUBBLE_COLOUR} onLive={setMixLive} onCommit={(hex) => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} onDone={() => setMixing(false)} />
+          </div>
+        </Unfold>
+      )}
+    </AnimatePresence>
     </>
   );
 
@@ -1229,12 +1165,14 @@ export function WallpaperSheet({
       open={open}
       onClose={() => {
         stopSelecting();
+        setMixing(false);
+        setMixLive(null);
         onClose();
       }}
       title={t("thread.wallpaper.title")}
     >
       {picker.input}
-      <div className="mb-2">
+      <div className="mb-4">
         <Segmented
           id="theme-tab"
           label={t("thread.wallpaper.tabs")}

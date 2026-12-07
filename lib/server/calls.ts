@@ -1188,7 +1188,9 @@ onRoomLost((roomId) => {
 });
 
 // The media server's codecs, and everyone already sending, for someone who has just joined. Opens the room if it isn't yet.
-async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResult<{ rtpCapabilities: unknown; producers: RemoteProducer[] }>> {
+// Also asked again mid-call by a page whose event stream dropped for a moment (GroupCallController.resync): `members` are the
+// others in the call now, so it can catch up on whoever joined or left meanwhile.
+async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResult<{ rtpCapabilities: unknown; producers: RemoteProducer[]; members: { userId: string; video: boolean; screen: boolean; muted: boolean }[] }>> {
   const refused = mediaRefusal(callId, userId);
   if (refused) return failure(refused);
   try {
@@ -1196,7 +1198,8 @@ async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResu
     // The call may have ended, or moved to mesh, while its room was being made.
     const again = mediaRefusal(callId, userId);
     if (again) return failure(again);
-    return { ok: true, rtpCapabilities: routerCapabilities(callId), producers: producersOf(callId, userId) };
+    const members = [...(callOf(callId, userId)?.members.entries() ?? [])].filter(([id]) => id !== userId).map(([id, m]) => ({ userId: id, video: m.video, screen: m.screen, muted: m.muted }));
+    return { ok: true, rtpCapabilities: routerCapabilities(callId), producers: producersOf(callId, userId), members };
   } catch {
     return failure(callOf(callId, userId) ? "calls.mediaFailed" : "calls.ended");
   }

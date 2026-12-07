@@ -668,6 +668,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   }, []);
   const stateRef = useRef(state);
   const typingTimers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  // The id of the last call event the stream brought (lib/server/bus.ts, missedSince), for the next stream to start after.
+  const lastEventId = useRef("");
   const lastTypingSent = useRef(new Map<string, { kind: TypingKind | null; at: number }>());
   // The call controllers' code loads the first time a call needs it (call-lazy.ts), and once the app has been idle a while.
   const [calls] = useState(() => ({
@@ -1524,7 +1526,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     const timers = typingTimers.current;
     // `as`: the stream is only ever this page's account's (app/api/events/route.ts).
-    const es = new EventSource(`/api/events?client=${encodeURIComponent(clientId)}&as=${encodeURIComponent(stateRef.current.me.id)}`);
+    // `after`: the last call event this tab had, so a stream opened again is sent the call events it missed meanwhile (lib/server/bus.ts).
+    const after = lastEventId.current ? `&after=${encodeURIComponent(lastEventId.current)}` : "";
+    const es = new EventSource(`/api/events?client=${encodeURIComponent(clientId)}&as=${encodeURIComponent(stateRef.current.me.id)}${after}`);
     // Checks in with the server now and then, so a tab whose network dropped quietly is let go within about two minutes
     // (and reconnects by itself once it is back). Checks in at once when the tab comes back into view.
     // Out of sight where it can't alert by itself (the app in the background, a phone's browser put away, or alerts not
@@ -1560,6 +1564,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       setLinkUp(true);
     };
     es.onmessage = (raw) => {
+      if (raw.lastEventId) lastEventId.current = raw.lastEventId;
       const event = JSON.parse(raw.data) as ServerEvent;
       switch (event.type) {
         case "hello":
@@ -1577,6 +1582,9 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           setLinkUp(true);
           // Group session keys given to this device while the stream was down are taken when a message needs one.
           groupKeysMayWait();
+          // A group call going on here may have missed someone joining (and the voice they started sending) while the stream
+          // was down: it is checked against the server now.
+          groupController.resync();
           // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
           void import("@/lib/status-archive").then((m) => m.archiveChanged(stateRef.current.me.id)).catch(() => undefined);

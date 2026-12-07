@@ -10,7 +10,8 @@ export interface Connection {
   userId: string;
   clientId: string;
   sessionId: string;
-  send: (event: ServerEvent) => void;
+  // `id`: the event's number in this person's kept call events (missedSince), sent as the stream's event id.
+  send: (event: ServerEvent, id?: string) => void;
   end: () => void;
   // When the tab last checked in: when its stream opened, or its latest ping.
   seen: number;
@@ -44,6 +45,8 @@ type Globals = typeof globalThis & {
   __parleyByUser?: Index;
   __parleyBySession?: Index;
   __parleyNet?: Net;
+  __parleyKept?: Map<string, { n: number; list: Kept[] }>;
+  __parleyEpoch?: string;
 };
 const g = globalThis as Globals;
 const conns: Map<string, Connection> = (g.__parleyConns ??= new Map());
@@ -400,15 +403,82 @@ function emitNow(userId: string, event: ServerEvent, exceptClientId?: string, to
 
 function deliverHere(userId: string, event: ServerEvent, exceptClientId?: string, toExcepted?: ServerEvent): number {
   let sent = 0;
+  const id = keep(userId, event, exceptClientId, toExcepted);
   for (const c of [...(byUser.get(userId) ?? [])]) {
     const ev = c.clientId === exceptClientId ? toExcepted : event;
     if (!ev) continue;
     try {
-      c.send(ev);
+      c.send(ev, id);
       if (ev === event) sent += 1;
     } catch {
       removeConnection(c.id);
     }
   }
   return sent;
+}
+
+// ----- A call's events, kept for a moment for a tab whose stream drops -----
+// A phone's connection can drop for a second or two without the server noticing, and whatever is sent to it meanwhile is lost.
+// Most of that is fetched again when the tab is back (lib/sync.ts), but a call's moves can't be: an answer, a signal, someone
+// joining a group call, the voice they start sending, their key. So those are kept here for a short while, numbered for each
+// person, and each goes out with its number as the stream's event id. A tab that connects again says the last number it had
+// (app/api/events/route.ts), and is sent what it missed since, in order. The numbers start again when the process does, so
+// a number from before a restart (another `EPOCH`) gets nothing.
+const KEEP_MS = 45_000;
+const KEEP_MAX = 200;
+// Kept on globalThis, as the events themselves are: the stream's route and the server actions that send most call events are
+// bundled apart, and each bundle has its own copy of this module.
+const EPOCH: string = (g.__parleyEpoch ??= randomUUID().slice(0, 8));
+type Kept = { n: number; at: number; ev: ServerEvent; x: string | null; xe?: ServerEvent };
+const kept: Map<string, { n: number; list: Kept[] }> = (g.__parleyKept ??= new Map());
+// Rings and invitations aren't kept: a tab that connects is told of the calls going on anyway (liveGroupEventsFor,
+// connectionBack), and a ring sent again after it stopped would ring for nothing.
+const KEPT_CALL = new Set(["accepted", "declined", "ended", "signal", "handoff", "upgrade"]);
+const KEPT_GROUP = new Set(["joined", "left", "producer", "producerClosed", "keys", "signal", "state", "mode", "ended", "removed", "moved"]);
+let sweepIn = 500;
+
+function keepable(ev: ServerEvent | undefined): boolean {
+  if (!ev) return false;
+  if (ev.type === "call") return KEPT_CALL.has(ev.event.kind);
+  if (ev.type === "group") return KEPT_GROUP.has(ev.event.kind);
+  return false;
+}
+
+// Keeps a call event for this person and returns its id, or undefined for an event that isn't kept.
+function keep(userId: string, event: ServerEvent, exceptClientId?: string, toExcepted?: ServerEvent): string | undefined {
+  if (!keepable(event) && !keepable(toExcepted)) return undefined;
+  const now = Date.now();
+  let box = kept.get(userId);
+  if (!box) kept.set(userId, (box = { n: 0, list: [] }));
+  box.n += 1;
+  box.list.push({ n: box.n, at: now, ev: event, x: exceptClientId ?? null, ...(toExcepted ? { xe: toExcepted } : {}) });
+  while (box.list.length > KEEP_MAX || (box.list.length > 0 && now - box.list[0].at > KEEP_MS)) box.list.shift();
+  // Now and then, people whose kept events have all run out are let go.
+  if (--sweepIn <= 0) {
+    sweepIn = 500;
+    for (const [u, b] of kept) if (b.list.length === 0 || now - b.list[b.list.length - 1].at > KEEP_MS) kept.delete(u);
+  }
+  return `${EPOCH}.${box.n}`;
+}
+
+// Where this person's kept call events are up to: the id of the latest. A stream starts with it (as its hello's id), so a tab
+// that loses even the first call event sent to it can say where it was.
+export function keptPosition(userId: string): string {
+  return `${EPOCH}.${kept.get(userId)?.n ?? 0}`;
+}
+
+// The call events this person's tab (`clientId`) missed after the one numbered `after` (its stream's last event id), still
+// kept, in order, each with its id. None when `after` is missing or from before this process started.
+export function missedSince(userId: string, clientId: string, after: string | null): { event: ServerEvent; id: string }[] {
+  const m = /^([0-9a-f]{8})\.(\d{1,12})$/.exec(after ?? "");
+  if (!m || m[1] !== EPOCH) return [];
+  const last = Number(m[2]);
+  const now = Date.now();
+  const out: { event: ServerEvent; id: string }[] = [];
+  for (const k of kept.get(userId)?.list ?? []) {
+    if (k.n <= last || now - k.at > KEEP_MS) continue;
+    const ev = k.x === clientId ? k.xe : k.ev;
+    if (ev && keepable(ev)) out.push({ event: ev, id: `${EPOCH}.${k.n}` });
+  }
+  return out;
 }

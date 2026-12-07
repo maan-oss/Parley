@@ -347,8 +347,26 @@ function PeopleView() {
       </div>
     ) : null;
 
+  const forYouKeyNow = !hasProfile ? "setup" : pickingInterest ? "people-empty" : suggestFailed ? "failed" : cards === null ? "loading" : cards.length === 0 ? "people-empty" : `cards|${listKey}`;
   const forYou = tab === "for-you";
-  const status = forYou ? forYouStatus : requestsStatus;
+  // A new filter whose answer hasn't come yet, with no cards on screen to keep meanwhile (the interest picker, or a filter
+  // that found nobody): what was on screen stays for a moment rather than the last answer's empty picture flashing up before
+  // the new cards. If the answer takes longer than that, the loading cards show.
+  const answered = !!suggested && suggested.filterKey === filterKey;
+  const awaiting = forYou && hasProfile && !pickingInterest && !answered && !suggestFailed && (!cards || cards.length === 0);
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    setSlow(false);
+    if (!awaiting) return;
+    const timer = window.setTimeout(() => setSlow(true), 450);
+    return () => window.clearTimeout(timer);
+  }, [awaiting, filterKey]);
+  // What was last on screen, noted again whenever what it shows changes (the interest picker and an empty list share a key).
+  const [held, setHeld] = useState<{ key: string; sig: string; status: ReactNode } | null>(null);
+  const holding = awaiting && !slow && held !== null;
+  const sig = `${forYouKeyNow}|${pickingInterest ? "pick" : ""}`;
+  if (!holding && forYou && held?.sig !== sig) setHeld({ key: forYouKeyNow, sig, status: forYouStatus });
+  const status = forYou ? (holding ? held.status : forYouStatus) : requestsStatus;
   const cardsNode = forYou ? forYouCards : requestsCards;
   // A change of filter or tab fades what's shown over what was there. The status keeps one place in the page: its box holds
   // the height of a screen's empty picture, so moving between filters never moves the picture up and down, and on a phone it
@@ -357,7 +375,7 @@ function PeopleView() {
   // faded out and in again when that answer comes back.
   // An empty answer for one filter and the next (or the interest to pick) is the same picture with other words: one key,
   // so the words turn into the next ones in place (Empty) rather than the whole screen fading out and back.
-  const forYouKey = !hasProfile ? "setup" : pickingInterest ? "people-empty" : suggestFailed ? "failed" : cards === null ? "loading" : cards.length === 0 ? "people-empty" : `cards|${listKey}`;
+  const forYouKey = holding ? held.key : forYouKeyNow;
   const shownKey = forYou ? forYouKey : `requests|${listed ? "in" : listFailed ? "failed" : "waiting"}`;
 
   // Where the page is along its choices (the tab, then the filter, then the interest), so a change of what it shows comes
@@ -444,8 +462,9 @@ function PeopleView() {
         key={key}
         initial={still ? { opacity: 0 } : { opacity: 0, x: swap.dx }}
         animate={{ opacity: 1, x: 0, transitionEnd: { transform: "none" } }}
-        exit={{ opacity: 0, transition: { duration: 0.12, ease: "easeOut" } }}
-        transition={{ x: { type: "spring", visualDuration: 0.34, bounce: 0 }, opacity: { duration: SWAP_FADE_MS / 1000, ease: EASE } }}
+        exit={{ opacity: 0, transition: { duration: 0.1, ease: "easeOut" } }}
+        // The new screen starts to show as the last is nearly gone, so the two are never seen drawn over each other at full strength.
+        transition={{ x: { type: "spring", visualDuration: 0.34, bounce: 0 }, opacity: { duration: SWAP_FADE_MS / 1000, ease: EASE, delay: 0.05 } }}
       >
         {child}
       </motion.div>

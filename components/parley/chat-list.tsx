@@ -260,11 +260,13 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   const importedCount = useImportedCount();
   // Invite someone, from an empty Chats: your own link and the apps to send it through (invite.tsx).
   const [inviting, setInviting] = useState(false);
+  // Kept mounted once opened, so closing it slides it away instead of cutting it off.
+  const inviteSeen = useLatch(inviting);
   usePreloadChatSheets();
   useEffect(() => whenIdle(loadThread, 800), []);
   // And what a chat fetches in its first seconds (its info page, the sticker and GIF tabs' code), while the list is at rest:
   // left to the first chat opened, a few hundred kilobytes of code arrived and ran just as the person began to use it.
-  useEffect(() => whenIdle(() => Promise.all([import("./info"), import("./gif-panel"), import("./sticker-panel")]), 3200), []);
+  useEffect(() => whenIdle(() => Promise.all([import("./info"), import("./gif-panel"), import("./sticker-panel"), import("./invite")]), 3200), []);
   useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect(), loadPeek()]), 2500), []);
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");
@@ -1066,7 +1068,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             }
           />
         )}
-        {inviting && <InviteSheet open onClose={() => setInviting(false)} />}
+        {inviteSeen && <InviteSheet open={inviting} onClose={() => setInviting(false)} />}
         {/* Every empty list here is the one empty design (Empty, ui.tsx): a line picture, a title, and one way on. */}
         {/* Nothing found rises in softly, and goes as soon as something is. */}
         <AnimatePresence initial={false}>

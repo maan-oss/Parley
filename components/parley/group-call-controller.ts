@@ -184,7 +184,7 @@ interface GroupApi {
   groupState(callId: Id, video: boolean, screen: boolean, muted: boolean): Promise<Res>;
   // Rings someone in the group who isn't in the call yet.
   groupRing(callId: Id, userId: Id): Promise<Res>;
-  groupMediaRoom(callId: Id): Promise<{ ok: true; rtpCapabilities: unknown; producers: { producerId: Id; userId: Id; kind: string }[] } | Failure>;
+  groupMediaRoom(callId: Id): Promise<{ ok: true; rtpCapabilities: unknown; producers: { producerId: Id; userId: Id; kind: string }[]; members: { userId: Id; video: boolean; screen: boolean; muted: boolean }[] } | Failure>;
   groupMediaTransport(callId: Id, direction: "send" | "recv"): Promise<{ ok: true; id: Id; iceParameters: unknown; iceCandidates: unknown; dtlsParameters: unknown } | Failure>;
   groupMediaConnect(callId: Id, direction: "send" | "recv", dtlsParameters: unknown): Promise<Res>;
   groupMediaProduce(callId: Id, track: "audio" | "video", rtpParameters: unknown): Promise<{ ok: true; id: Id } | Failure>;
@@ -226,6 +226,9 @@ export const MUTE_LIMIT = 3;
 export const MUTE_AGAIN_MS = 30_000;
 // How often the connection's quality is read.
 const QUALITY_EVERY_MS = 3000;
+// How often a call on the media server is checked against the server (resync), in case an event was lost on the way: a phone's
+// connection dropping for a moment loses whatever was sent meanwhile (someone joining, the voice they started sending, a key).
+const RESYNC_EVERY_MS = 8000;
 
 // Whether this person may mute someone now (see MUTE_LIMIT and MUTE_AGAIN_MS). An admin of a group's voice chat keeps it in
 // order, so the limits don't hold them back (`admin`).
@@ -293,6 +296,9 @@ export class GroupCallController {
   private camera = new CallCamera();
   // Reads how good the connection is, while the call is live.
   private qualityTimer: ReturnType<typeof setInterval> | null = null;
+  // The check against the server every RESYNC_EVERY_MS, and whether one is on its way.
+  private syncTimer: ReturnType<typeof setInterval> | null = null;
+  private syncing = false;
   private lastSample: QualitySample | null = null;
   // The group's admins, as the voice chat's dock last said (setAdmins): only their "speak" and "lower" asks are taken.
   private admins = new Set<Id>();
@@ -852,6 +858,42 @@ export class GroupCallController {
     this.qualityTimer = setInterval(() => void read(), QUALITY_EVERY_MS);
   }
 
+  // The call checked against the server, for a page that may have missed some of its events: when its event stream comes back
+  // after a drop (the provider calls this on the stream's hello), and every few seconds while the call is on the media server.
+  // Whoever joined meanwhile is seated and sent this person's key; whoever left meanwhile goes; and anyone sending who isn't
+  // being received yet is received. Without it, a newcomer whose arrival was missed was never heard.
+  resync() {
+    const callId = this.view.callId;
+    const session = this.session;
+    if (this.view.phase !== "live" || !callId || this.mode !== "sfu" || !this.recvT || this.syncing) return;
+    this.syncing = true;
+    // Only someone seated before the question went can be taken as gone: someone whose join arrives while it is on its way
+    // may not be in the answer yet.
+    const before = new Set(this.view.peers.map((p) => p.id));
+    void this.api
+      .groupMediaRoom(callId)
+      .then((room) => {
+        if (!room.ok || !this.sfuLive(session) || this.view.callId !== callId || this.view.phase !== "live") return;
+        const here = new Set(room.members.map((m) => m.userId));
+        const arrived = room.members.filter((m) => !this.view.peers.some((p) => p.id === m.userId));
+        for (const m of arrived) this.upsertPeer(m.userId, { video: m.video, screen: m.screen, muted: m.muted === true, connected: false, failed: false });
+        if (arrived.length) this.shareKey(callId, arrived.map((m) => m.userId));
+        const gone = this.view.peers.filter((p) => before.has(p.id) && !here.has(p.id)).map((p) => p.id);
+        if (gone.length) {
+          for (const id of gone) this.dropPeer(id);
+          this.set({ peers: this.view.peers.filter((p) => !gone.includes(p.id)) });
+          // Whoever left may still hold this person's key.
+          this.rotateKey(callId);
+        }
+        const unheard = room.producers.filter((p) => !this.seen.has(p.producerId) && here.has(p.userId));
+        if (unheard.length) this.wantReceive(session, callId, unheard.map((p) => ({ producerId: p.producerId, userId: p.userId })));
+      })
+      .catch(() => {})
+      .finally(() => {
+        this.syncing = false;
+      });
+  }
+
   // Rings someone in the group who isn't in the call yet.
   async ring(userId: Id): Promise<Res> {
     const callId = this.view.callId;
@@ -1041,8 +1083,10 @@ export class GroupCallController {
         return;
       case "signal": {
         if (event.callId !== this.view.callId || this.view.phase !== "live" || !this.mesh) return;
-        // From someone in the call only: a signal that arrives late from someone who has left is ignored.
-        if (!this.view.peers.some((p) => p.id === event.from)) return;
+        // The server passes on signals only from people in the call, so one from someone not seated here is from someone whose
+        // join this page missed (its event stream dropped for a moment): they are seated, and their connection made, rather
+        // than left unheard. A signal after their leave can't come: the server sends the leave after their last signal.
+        if (!this.view.peers.some((p) => p.id === event.from)) this.upsertPeer(event.from, { connected: false, failed: false });
         void this.mesh.onSignal(event.from, event.payload);
         return;
       }
@@ -1141,6 +1185,7 @@ export class GroupCallController {
       if (audio) this.audioP = await this.produceSecure(sendT, "audio", this.screenMix?.track ?? audio);
       await this.putVideo(this.outgoingVideo());
       await this.receive(session, callId, room.producers);
+      if (this.sfuLive(session) && !this.syncTimer) this.syncTimer = setInterval(() => this.resync(), RESYNC_EVERY_MS);
     } catch {
       if (this.sfuLive(session)) this.leaveFailed(callId, failure("calls.mediaFailed"));
     }
@@ -1556,6 +1601,9 @@ export class GroupCallController {
   // Takes this person off the media server: their transports close with their producers and consumers, and the frame
   // worker and key go with them. Local tracks stay, since a mesh call still sends them.
   private leaveMediaServer() {
+    if (this.syncTimer) clearInterval(this.syncTimer);
+    this.syncTimer = null;
+    this.syncing = false;
     this.mediaReady = null;
     this.markMediaReady = null;
     this.pendingReceive = [];

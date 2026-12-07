@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { addConnection, forgetConnection, isOnline, isOnlineHere, remoteSeen, removeConnection, sessionOnline, type Connection } from "@/lib/server/bus";
+import { addConnection, forgetConnection, isOnline, isOnlineHere, keptPosition, missedSince, remoteSeen, removeConnection, sessionOnline, type Connection } from "@/lib/server/bus";
 import { currentSession, sessionAliveCached, touchLastSeen } from "@/lib/server/accounts";
 import { broadcastPresence, markDeliveredFor } from "@/lib/server/engine";
 import { releaseWhenOnline } from "@/lib/server/scheduled";
@@ -76,9 +76,11 @@ export async function GET(request: Request) {
   const stream = new ReadableStream<Uint8Array>({
     start(controller) {
       controllerRef = controller;
-      const push = (event: ServerEvent) => {
+      const push = (event: ServerEvent, id?: string) => {
         // A tab that has closed takes nothing more.
         if (closed) return;
+        // A kept call event carries its number as the event's id (lib/server/bus.ts, missedSince), in the same block as its data.
+        if (id) controller.enqueue(encoder.encode(`id: ${id}\n`));
         controller.enqueue(frame(event));
       };
       const wasOnline = isOnlineHere(userId);
@@ -87,7 +89,12 @@ export async function GET(request: Request) {
       // A dropped stream is opened again after a second, not the browser's usual three, so a short drop (a phone's network
       // changing, an idle connection closed on the way) is over before "Connecting…" would show.
       controller.enqueue(encoder.encode("retry: 1000\n\n"));
-      push({ type: "hello", at: Date.now() });
+      // A call's events this tab missed while its stream was down (a phone's connection dropping for a moment): the last one it
+      // had comes as `after` (a stream the page opened again) or as Last-Event-ID (one the browser opened again by itself).
+      for (const { event, id } of missedSince(userId, clientId, url.searchParams.get("after") ?? request.headers.get("last-event-id"))) push(event, id);
+      // Then the hello, carrying where the kept call events are up to as its id, so the next time the stream drops the tab can
+      // say where it was even if no call event has reached it yet.
+      push({ type: "hello", at: Date.now() }, keptPosition(userId));
       // What comes next is read from the database, so it runs in the background while the stream is already open.
       // If that fails, the tab is closed, so the browser reconnects and asks again.
       void (async () => {

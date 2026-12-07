@@ -171,7 +171,8 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
           </div>
         </div>
       </motion.div>
-      {reporting && <ReportSheet chat={chat} then={null} onClose={() => setReporting(false)} onGone={() => setReporting(false)} />}
+      {/* Always there, so closing it slides it away rather than cutting it off. */}
+      <ReportSheet chat={reporting ? chat : null} then={null} onClose={() => setReporting(false)} onGone={() => setReporting(false)} />
     </>
   );
 }

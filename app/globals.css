@@ -811,14 +811,21 @@ html[data-carry]::before {
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
   background-color: var(--background);
 }
+@media (width >= 48rem) {
+  html[data-carry]::before {
+    background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
+  }
+}
 
-/* The app's canvas: a soft sheen at the top over the flat background. No logo behind the content. */
+/* The app's canvas: the flat background, with a soft sheen at the top on a wide screen. Not on a phone: there the sheen
+   covered most of the screen's top and read as a white wash over the header. No logo behind the content. */
 @utility app-canvas {
-  background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
   background-color: var(--background);
+  @media (width >= 48rem) {
+    background-image: radial-gradient(900px 480px at 50% -140px, var(--sheen), transparent 72%);
+  }
 }
 
 /* Glass: a translucent surface with a blur, a fine line round it and a soft shadow. No bright line inside its top edge: on

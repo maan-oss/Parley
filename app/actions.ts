@@ -1367,7 +1367,7 @@ export async function leaveGroupCall(callId: string): Promise<Result> {
 
 // The media server for a group call or call-link room (lib/server/sfu.ts, via lib/server/calls.ts). A browser
 // connects its send and receive transports, sends its tracks as producers, and receives everyone else's.
-export async function groupMediaRoom(callId: string): Promise<Result<{ rtpCapabilities: unknown; producers: { producerId: string; userId: string; kind: string }[] }>> {
+export async function groupMediaRoom(callId: string): Promise<Result<{ rtpCapabilities: unknown; producers: { producerId: string; userId: string; kind: string }[]; members: { userId: string; video: boolean; screen: boolean; muted: boolean }[] }>> {
   const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaRoom(userId, callId);
