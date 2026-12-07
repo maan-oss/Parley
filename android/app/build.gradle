@@ -4,7 +4,14 @@ apply plugin: 'com.android.application'
 // Without it, release builds are left unsigned and debug builds use the debug key, as before.
 def releaseKeystore = System.getenv("PARLEY_KEYSTORE")
 // The server the app opens (capacitor.config.ts): its links open in the app (AndroidManifest.xml, App Links).
-def parleyAppUrl = System.getenv("PARLEY_APP_URL") ?: "http://10.0.2.2:3100"
+// Without PARLEY_APP_URL it is the address `cap sync` wrote into the app (server.url): the store builds up to 1.0.4 were
+// made without it and so claimed links on 10.0.2.2, and parleymessenger.com links opened in the browser.
+def syncedAppUrl = {
+    def synced = file("src/main/assets/capacitor.config.json")
+    if (!synced.exists()) return null
+    try { return new groovy.json.JsonSlurper().parse(synced)?.server?.url } catch (ignored) { return null }
+}
+def parleyAppUrl = System.getenv("PARLEY_APP_URL") ?: syncedAppUrl() ?: "http://10.0.2.2:3100"
 def parleyHost = new URI(parleyAppUrl).host ?: "localhost"
 
 android {
