@@ -126,6 +126,17 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
     sel?.removeAllRanges();
     sel?.addRange(range);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // A face or look can't ease from one to the next as a size or colour does, so a new one settles in: the words dip and grow
+  // back into their new shape (compositor only, on the box round the field, so the caret and what is typed stay put).
+  const lookRef = useRef<HTMLDivElement>(null);
+  const shown = useRef(`${typing.font}|${typing.style}`);
+  useEffect(() => {
+    const now = `${typing.font}|${typing.style}`;
+    if (shown.current === now) return;
+    shown.current = now;
+    if (reduce) return;
+    lookRef.current?.animate([{ opacity: 0.35, transform: "scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
+  }, [typing.font, typing.style, reduce]);
   return (
     <motion.div
       key="typing"
@@ -153,6 +164,7 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
       <div data-typing-space className="flex min-h-0 flex-1 items-center justify-center overflow-hidden px-6">
         {/* A new size, look or colour eases into place rather than jumping (the slider's steps run together into one glide). */}
         <div
+          ref={lookRef}
           className="max-w-full font-bold transition-[font-size,padding,background-color,color,border-radius] duration-200 ease-out motion-reduce:transition-none"
           style={{
             fontSize: typing.px,
