@@ -1,5 +1,5 @@
-// Interface sounds (components/parley/tones.ts): a tap on a control makes a short sound when "Sounds in the app" is on
-// (Settings → Notifications), and makes none when it is off. The page's audio is counted by wrapping createOscillator
+// Interface sounds (components/parley/tones.ts): taps and sheets are silent (no click sound, as the owner asked on 6 Dec);
+// "Sounds in the app" (Settings → Notifications) keeps the app's own moments (a send, a success, an error) and holds its choice. The page's audio is counted by wrapping createOscillator
 // before the app loads, since the sounds are made with the Web Audio API and there is nothing to hear in a test.
 // Needs PARLEY_URL.
 import { chromium } from "playwright-core";
@@ -64,22 +64,9 @@ try {
   await switchNamed("Show previews").click();
   await settle();
 
-  // On: a tap makes a sound.
-  await check("with Sounds in the app on, a tap on a control makes a sound", (async () => {
-    const before = await count();
-    await switchNamed("Show previews").click();
-    await settle();
-    const after = await count();
-    if (after <= before) throw new Error(`no sound made (count ${before} → ${after})`);
-    await switchNamed("Show previews").click();
-    await settle();
-  })());
-
-  // Off: the same tap makes none.
-  await switchNamed("Sounds in the app").click();
-  await settle();
-  await check("with Sounds in the app off, a tap on a control makes no sound", (async () => {
-    if (await switchNamed("Sounds in the app").getAttribute("aria-checked") !== "false") throw new Error("the switch did not turn off");
+  // Taps are silent (the owner asked for no click sound, 6 Dec): a switch flipped makes no sound with Sounds in the app on.
+  await check("with Sounds in the app on, a tap on a control makes no sound", (async () => {
+    if (await switchNamed("Sounds in the app").getAttribute("aria-checked") !== "true") throw new Error("Sounds in the app starts off");
     const before = await count();
     await switchNamed("Show previews").click();
     await settle();
@@ -89,18 +76,21 @@ try {
     await settle();
   })());
 
-  // Back on: the sound returns without reloading the page.
+  // Off and on again: the switch holds, and taps stay silent either way.
   await switchNamed("Sounds in the app").click();
   await settle();
-  await check("turning Sounds in the app back on brings the sound back", (async () => {
+  await check("Sounds in the app turns off, and a tap still makes no sound", (async () => {
+    if (await switchNamed("Sounds in the app").getAttribute("aria-checked") !== "false") throw new Error("the switch did not turn off");
     const before = await count();
     await switchNamed("Show previews").click();
     await settle();
     const after = await count();
-    if (after <= before) throw new Error(`no sound made (count ${before} → ${after})`);
+    if (after !== before) throw new Error(`a sound was made (count ${before} → ${after})`);
     await switchNamed("Show previews").click();
     await settle();
   })());
+  await switchNamed("Sounds in the app").click();
+  await settle();
 
   await check("the setting survives a reload", (async () => {
     await page.reload();
@@ -108,17 +98,18 @@ try {
     if (await switchNamed("Sounds in the app").getAttribute("aria-checked") !== "true") throw new Error("it reads off after reloading");
   })());
 
-  // A sheet makes its close sound as it starts to leave (ui.tsx, SheetView), so Escape on the QR code sheet is a sound too.
-  await check("closing a sheet makes the close sound", (async () => {
+  // Sheets open and close without a sound.
+  await check("opening and closing a sheet makes no sound", (async () => {
     await page.goto(`${BASE}/settings`);
+    await settle();
+    const before = await count();
     await page.getByRole("button", { name: "QR code", exact: true }).click();
     await page.getByRole("dialog", { name: "QR code", exact: true }).waitFor({ timeout: T });
     await settle();
-    const before = await count();
     await page.keyboard.press("Escape");
     await settle();
     const after = await count();
-    if (after <= before) throw new Error(`no close sound (count ${before} → ${after})`);
+    if (after !== before) throw new Error(`a sound was made (count ${before} → ${after})`);
   })());
 } catch (err) {
   log(false, "the app-sounds run", String(err?.message ?? err).split("\n")[0]);

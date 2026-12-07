@@ -230,7 +230,12 @@ try {
     await A.getByRole("switch", { name: "On a schedule", exact: true }).click();
     // The schedule's row names its hours ("Dark from 10:00 pm to 7:00 am"), and its From and To rows join the card.
     await A.getByText(/^Dark from /).first().waitFor({ timeout: T });
-    const cookie = (await ctxA.cookies()).find((c) => c.name === "parley-theme")?.value;
+    // The page takes the new theme inside a view transition (lib/theme.ts setPageTheme), a frame or so after the row shows.
+    let cookie;
+    for (let i = 0; i < 25 && cookie !== "schedule"; i++) {
+      cookie = (await ctxA.cookies()).find((c) => c.name === "parley-theme")?.value;
+      if (cookie !== "schedule") await A.waitForTimeout(200);
+    }
     if (cookie !== "schedule") throw new Error(`the theme cookie is ${cookie}`);
     await A.reload();
     await A.getByText(/^Dark from /).first().waitFor({ timeout: T });
