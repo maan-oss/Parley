@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { createPortal } from "react-dom";
 import { AnimatePresence, animate, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
@@ -23,7 +23,7 @@ import { EffectsIcon, EffectsLayer, EffectsTray } from "./call-effects";
 import type { Key } from "@/lib/i18n";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion, useCallView } from "./provider";
-import { enterCall, fadeAway, foldIntoBar, frameOf } from "./call-motion";
+import { enterCall, fadeAway, foldIfLeft, foldIntoBar, frameOf } from "./call-motion";
 import { screenBefore } from "./shell";
 import { AutoHeight, Avatar, fade, Reveal, spring, useIsDesktop, useLayer, useMounted, useNow, usePrefersReducedMotion, VideoNoteIcon } from "./ui";
 import { ScreenedWords, ScreeningPanel, ScreeningSent } from "./call-screening";
@@ -1249,6 +1249,14 @@ export function PoorConnection({ className }: { className?: string }) {
   );
 }
 
+// The call screen for the address it is on (/call/<id>?media=&dir=), read here on the device rather than on the server, so the
+// route is the same for every call and opening it needs nothing from the network: a tap on a call key shows the call at once.
+export function CallScreenHere() {
+  const { id } = useParams<{ id: string }>();
+  const query = useSearchParams();
+  return <CallScreen id={id} media={query.get("media") === "video" ? "video" : "voice"} dir={query.get("dir") === "in" ? "in" : "out"} />;
+}
+
 export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: "in" | "out" }) {
   const { state, controller, toast } = useApp();
   const call = useCallView();
@@ -1267,7 +1275,7 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
   const stage = useRef<HTMLDivElement>(null);
   const calmMotion = useCalmMotion();
   const reduceMotion = usePrefersReducedMotion() || calmMotion;
-  const now = useNow(1000);
+  const now = useNow(1000, true);
   const known = state.users[id];
   // Someone found by search isn't in this account's state yet: their card is fetched so the call can start.
   const [lookup, setLookup] = useState<Result<{ user: User }> | null>(null);
@@ -1444,6 +1452,19 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
     entered.current = true;
     if (!ringingHere) enterCall(el, reduceMotion);
   };
+
+  // Left by the phone's back gesture (or the browser's back) while the call goes on: the screen folds into the call bar, as
+  // its own key folds it (call-motion.ts foldIfLeft; a fold its key already made is not made twice).
+  const leaving = useRef({ live, reduceMotion });
+  useLayoutEffect(() => {
+    leaving.current = { live, reduceMotion };
+  });
+  useLayoutEffect(
+    () => () => {
+      if (leaving.current.live) foldIfLeft(stage.current, leaving.current.reduceMotion);
+    },
+    [],
+  );
 
   const again = () => {
     if (!person) return;

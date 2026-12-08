@@ -68,6 +68,15 @@ function noteYes(device: Device) {
   }
 }
 
+// Whether these devices will open without asking anyone: the browser says they're allowed, or, in the phone app (whose web view
+// always says "prompt"), the person has said yes to them before and the phone keeps that. A call is placed while they open
+// only then (call-controller.ts start), so nobody's phone rings for a call held up behind a question.
+export async function devicesReady(devices: Device[]): Promise<boolean> {
+  const app = typeof window !== "undefined" && !!(window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor?.isNativePlatform?.();
+  const states = await Promise.all(devices.map((d) => deviceState(d)));
+  return devices.every((d, i) => states[i] === "granted" || (app && saidYes(d)));
+}
+
 // The sheet has to be on screen to be answered. If nothing has shown it within a moment (the page that asked has no sheet,
 // or its code couldn't load), the ask answers yes, and the browser's own question takes its place, so nothing waits on it.
 let shownAt = 0;

@@ -90,10 +90,10 @@ export class MeshCall {
 
   // Sets up the connection to this person, making the offer. Gives up if the person leaves meanwhile (their connection is
   // then dropped, and a new one is made when they come back, from their side).
-  async connect(userId: Id, restart = false): Promise<void> {
+  async connect(userId: Id, restart = false, counted = true): Promise<void> {
     const link = await this.linkTo(userId);
     link.offerer = true;
-    if (restart) link.restarts++;
+    if (restart && counted) link.restarts++;
     await this.offerMedia(link);
     const pc = link.pc;
     for (let tries = 1; ; tries++) {
@@ -162,6 +162,12 @@ export class MeshCall {
     return reports.filter((r): r is RTCStatsReport => r !== null);
   }
 
+  // The network under the call changed (call-network.ts): each connection this side made looks for a fresh route now (an ICE
+  // restart), without counting against the restarts a failing connection gets. The others are restarted from their side.
+  freshRoutes() {
+    for (const [userId, link] of this.links) if (link.offerer && link.pc.connectionState !== "closed") void this.connect(userId, true, false);
+  }
+
   close() {
     this.closed = true;
     for (const link of this.links.values()) link.pc.close();
@@ -219,6 +225,12 @@ export class MeshCall {
       if (this.closed || this.links.get(userId) !== link) return;
       this.handlers.state(userId, pc.connectionState);
       if (pc.connectionState === "failed" && link.offerer && link.restarts < RESTARTS) void this.connect(userId, true);
+      // Dropped: a fresh route after a moment if it hasn't come back by itself, rather than waiting for the browser to give
+      // up on it (half a minute).
+      if (pc.connectionState === "disconnected" && link.offerer)
+        setTimeout(() => {
+          if (!this.closed && this.links.get(userId) === link && pc.connectionState === "disconnected" && link.restarts < RESTARTS) void this.connect(userId, true);
+        }, 2000);
     };
     this.links.set(userId, link);
     this.recap();

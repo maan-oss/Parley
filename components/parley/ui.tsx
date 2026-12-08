@@ -22,8 +22,11 @@ import type { Ticks } from "@/lib/types";
 
 // Current time, refreshed on an interval. Null until mounted, so server and client
 // render the same markup and countdowns never cause a hydration mismatch.
-export function useNow(every = 30_000): number | null {
-  const [now, setNow] = useState<number | null>(null);
+// `atOnce`: the time is there from the first render, for a screen only ever drawn on the device (a call's clock coming back
+// to the call reads its real time from the first frame, not 0:00 for a moment). Elsewhere it comes a moment after, so a
+// page drawn on the server and then on the device agree.
+export function useNow(every = 30_000, atOnce = false): number | null {
+  const [now, setNow] = useState<number | null>(() => (atOnce && typeof window !== "undefined" ? Date.now() : null));
   useEffect(() => {
     const tick = () => setNow(Date.now());
     const first = window.setTimeout(tick, 0);

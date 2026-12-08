@@ -91,6 +91,7 @@ import {
   joinGroupCall as joinGroup,
   leaveGroupCall as leaveGroup,
   mediaConnect,
+  mediaRestartIce,
   mediaConsume,
   mediaLayer,
   mediaProduce,
@@ -1383,6 +1384,13 @@ export async function groupMediaConnect(callId: string, direction: "send" | "rec
   const userId = await requireCaller();
   if (!userId) return failure("session.signInAgain");
   return mediaConnect(userId, callId, direction === "send" ? "send" : "recv", dtlsParameters);
+}
+
+// A fresh route for this person's send or receive transport in a group call (the network under them changed).
+export async function groupMediaRestartIce(callId: string, direction: "send" | "recv"): Promise<Result<{ iceParameters: unknown }>> {
+  const userId = await requireCaller();
+  if (!userId) return failure("session.signInAgain");
+  return mediaRestartIce(userId, callId, direction === "send" ? "send" : "recv");
 }
 
 export async function groupMediaProduce(callId: string, track: "audio" | "video", rtpParameters: unknown): Promise<Result<{ id: string }>> {

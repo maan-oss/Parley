@@ -29,6 +29,8 @@ export type SignalPayload =
   | { kind: "mic"; muted: boolean }
   | { kind: "react"; emoji: string }
   | { kind: "hand"; up: boolean }
+  // This side's network changed or its route dropped: the side that made the call is asked for a fresh route (an ICE restart).
+  | { kind: "restart" }
   // A screened call (call filtering): why the caller says they're calling, before it rings.
   | { kind: "reason"; text: string };
 

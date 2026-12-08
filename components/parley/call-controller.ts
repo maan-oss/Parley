@@ -5,9 +5,11 @@ import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
 import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, openMicOn, preferCodecs, reopenMic, tuned } from "./call-media";
+import { devicesReady } from "./permission-store";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
+import { watchNetwork } from "./call-network";
 
 // Browser side of a call: capture the microphone and camera, set up a WebRTC connection
 // with the other person, and use the server only to pass setup messages between the two.
@@ -177,6 +179,9 @@ export class CallController {
   private disconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private retryTimer: ReturnType<typeof setTimeout> | null = null;
   private qualityTimer: ReturnType<typeof setInterval> | null = null;
+  // Stops watching the network under the call (watchNetwork), and when a fresh route was last asked for (freshRoute).
+  private unwatchNetwork: (() => void) | null = null;
+  private lastFreshRoute = 0;
   private lastSample: QualitySample | null = null;
   private audioSender: RTCRtpSender | null = null;
   // The camera as the call sends it: with the person's effects on it, when they have any (camera-effects.ts).
@@ -187,6 +192,8 @@ export class CallController {
   // This side makes the offers: the caller, or the side the call was moved to. It also asks for a fresh route when the
   // connection drops (startReconnecting).
   private offerer = false;
+  // While an outgoing call's microphone and camera are opening (it was placed alongside, see start): an answer waits for it.
+  private capturing: Promise<void> | null = null;
 
   constructor(api: CallApi) {
     this.api = api;
@@ -267,23 +274,50 @@ export class CallController {
     this.set({ phase: "outgoing", other, media, direction: "out", endReason: null, error: null, remoteMuted: false, reactions: [] });
     // The relay's credentials come while the microphone opens.
     void this.freshIce().catch(() => {});
-    const { stream: local, problem } = await captureForCall(media, true);
-    // Ended while the devices were being opened (a hang-up can't reach the call before it is placed): they are let go.
-    if (this.nowPhase() !== "outgoing") {
-      local?.getTracks().forEach((t) => t.stop());
-      return;
+    // With the microphone (and camera) already allowed, the call is placed while they open, so the other phone starts ringing
+    // a few hundred milliseconds sooner. Its id is taken as soon as it comes, so an answer that beats the devices is not missed
+    // (the answer then waits for them, `capturing`). Otherwise (the first call, or a browser that will ask) it is placed once
+    // they are open, as before, so nobody's phone rings for a call held up behind a question.
+    const early = (await devicesReady(media === "video" ? ["mic", "camera"] : ["mic"])) && this.nowPhase() === "outgoing" ? this.api.placeCall(other.id, media, TAB) : null;
+    const takeBack = () =>
+      void early?.then((r) => {
+        if (r.ok && r.callId && r.status !== "unavailable" && r.status !== "busy") void this.api.hangUp(r.callId).catch(() => {});
+      });
+    void early?.then((r) => {
+      if (r.ok && r.callId && r.status !== "unavailable" && r.status !== "busy" && this.nowPhase() === "outgoing" && !this.view.callId) this.set({ callId: r.callId });
+    });
+    let devicesOpen!: () => void;
+    this.capturing = new Promise<void>((done) => (devicesOpen = done));
+    // Still going: ringing, or already answered (the call went out early and was picked up while the devices opened).
+    const going = () => this.nowPhase() === "outgoing" || (this.nowPhase() === "connecting" && !!early);
+    let sent: MediaStream;
+    try {
+      const { stream: local, problem } = await captureForCall(media, true);
+      // Ended while the devices were being opened (a hang-up can't reach the call before it is placed): they are let go.
+      if (!going()) {
+        local?.getTracks().forEach((t) => t.stop());
+        return takeBack();
+      }
+      if (!local) {
+        takeBack();
+        return this.finish("permission", problem ?? undefined);
+      }
+      sent = await this.withEffects(local);
+      if (!going()) {
+        sent.getTracks().forEach((t) => t.stop());
+        this.camera.stop();
+        return takeBack();
+      }
+      // A camera that can't be used leaves a voice call, with the reason on screen.
+      this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    } finally {
+      devicesOpen();
+      this.capturing = null;
     }
-    if (!local) return this.finish("permission", problem ?? undefined);
-    const sent = await this.withEffects(local);
+    const res = await (early ?? this.api.placeCall(other.id, media, TAB));
     if (this.nowPhase() !== "outgoing") {
-      sent.getTracks().forEach((t) => t.stop());
-      this.camera.stop();
-      return;
-    }
-    // A camera that can't be used leaves a voice call, with the reason on screen.
-    this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.placeCall(other.id, media, TAB);
-    if (this.nowPhase() !== "outgoing") {
+      // Answered already, while this side's devices were opening (the answer took it from there).
+      if (this.nowPhase() === "connecting" && res.ok && res.callId === this.view.callId) return;
       // Ended while the call was being placed: the call that went out is taken back, so the other person isn't left ringing.
       if (res.ok && res.callId && res.status !== "unavailable" && res.status !== "busy") void this.api.hangUp(res.callId).catch(() => {});
       return;
@@ -753,6 +787,14 @@ export class CallController {
       return;
     }
     const track = stream.getVideoTracks()[0];
+    // A screen is read, not watched: the browser keeps its letters sharp and drops frames on a slow line, rather than blurring it.
+    if (track) {
+      try {
+        track.contentHint = "detail";
+      } catch {
+        // Not every browser lets it be set; the screen goes as before.
+      }
+    }
     if (!track) {
       stream.getTracks().forEach((t) => t.stop());
       return;
@@ -822,8 +864,10 @@ export class CallController {
         this.offerer = true;
         this.set({ phase: "connecting" });
         const callId = event.callId;
-        const warm = this.warm;
         void (async () => {
+          // Answered before this side's microphone was open (the call went out while it opened): the offer carries it.
+          if (this.capturing) await this.capturing;
+          const warm = this.warm;
           // The offer made while it rang, with the addresses found since inside it; or, without one, made now.
           let pc = warm ? await warm.catch(() => null) : null;
           if (this.view.callId !== callId || this.nowPhase() !== "connecting") return;
@@ -945,6 +989,11 @@ export class CallController {
     }
     if (!this.pc) return;
     const pc = this.pc;
+    if (payload.kind === "restart") {
+      // The other side's network changed or its route dropped: the side that made the call makes the fresh route.
+      if (this.offerer && this.view.phase === "active") void this.restartIce(pc, callId);
+      return;
+    }
     if (payload.kind === "ice") {
       if (this.remoteDescriptionSet) await pc.addIceCandidate(payload.candidate).catch(() => {});
       else this.pendingIce.push(payload.candidate);
@@ -1009,6 +1058,7 @@ export class CallController {
         if (this.view.muted || this.view.held) this.send(callId, { kind: "mic", muted: true });
         if (this.view.hand) this.send(callId, { kind: "hand", up: true });
         this.watchQuality(pc);
+        this.unwatchNetwork ??= watchNetwork(() => this.freshRoute(callId));
       } else if (state === "disconnected" || state === "failed") {
         // Only a call that was up reconnects; one that never connected ends.
         if (this.view.phase !== "active") {
@@ -1084,21 +1134,44 @@ export class CallController {
     this.disconnectTimer ??= setTimeout(() => {
       if (this.pc === pc && pc.connectionState !== "connected") this.failCall(this.view.callId);
     }, RECONNECT_GIVE_UP_MS);
-    if (!this.offerer || this.retryTimer) return;
+    if (this.retryTimer) return;
     const restart = async () => {
       this.retryTimer = null;
       if (this.pc !== pc || pc.connectionState === "connected" || this.view.callId !== callId) return;
-      try {
-        const offer = tuned(await pc.createOffer({ iceRestart: true }));
-        await pc.setLocalDescription(offer);
-        this.send(callId, { kind: "offer", sdp: offer.sdp ?? "" });
-      } catch {
-        // The browser couldn't make a new offer just now; the next try may.
-      }
+      // The side that made the call makes the fresh route; the other side asks it to, as it may not have noticed yet (only
+      // one side's network may have changed, and the other hears silence for several seconds before it calls it a drop).
+      if (this.offerer) await this.restartIce(pc, callId, true);
+      else this.send(callId, { kind: "restart" });
       this.retryTimer = setTimeout(() => void restart(), RECONNECT_RETRY_MS);
     };
     // A short wait first: most drops (a Wi-Fi blip) come back by themselves.
     this.retryTimer = setTimeout(() => void restart(), failed ? 0 : 1500);
+  }
+
+  // The network under the call changed (call-network.ts): a fresh route now, rather than after the seconds of silence it
+  // takes the browser to call the old one lost. At most one every two seconds (a phone can report a change twice).
+  private freshRoute(callId: string) {
+    const pc = this.pc;
+    if (!pc || this.view.callId !== callId || this.view.phase !== "active") return;
+    if (Date.now() - this.lastFreshRoute < 2000) return;
+    this.lastFreshRoute = Date.now();
+    if (this.offerer) void this.restartIce(pc, callId);
+    else this.send(callId, { kind: "restart" });
+  }
+
+  // An ICE restart: a new offer with fresh credentials, so both sides look for a route again (over whatever network each is
+  // on now) while the old one, if it still works, carries the call meanwhile. Not over an offer still waiting for its
+  // answer, unless the call has already dropped (`dropped`: that answer may be the one that got lost).
+  private async restartIce(pc: RTCPeerConnection, callId: string, dropped = false) {
+    if (this.pc !== pc || this.view.callId !== callId) return;
+    if (!dropped && pc.signalingState !== "stable") return;
+    try {
+      const offer = tuned(await pc.createOffer({ iceRestart: true }));
+      await pc.setLocalDescription(offer);
+      this.send(callId, { kind: "offer", sdp: offer.sdp ?? "" });
+    } catch {
+      // The browser couldn't make a new offer just now; the next try may.
+    }
   }
 
   private stopReconnecting() {
@@ -1190,6 +1263,8 @@ export class CallController {
     if (this.disconnectTimer) clearTimeout(this.disconnectTimer);
     if (this.retryTimer) clearTimeout(this.retryTimer);
     if (this.qualityTimer) clearInterval(this.qualityTimer);
+    this.unwatchNetwork?.();
+    this.unwatchNetwork = null;
     this.disconnectTimer = null;
     this.retryTimer = null;
     this.qualityTimer = null;

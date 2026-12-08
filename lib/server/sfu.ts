@@ -248,6 +248,13 @@ export async function connectTransport(roomId: string, userId: string, direction
   await transportOf(roomId, userId, direction).connect({ dtlsParameters: dtlsParameters as DtlsParameters });
 }
 
+// A fresh route for one of this person's transports, when the network under them changed (Wi-Fi to mobile data) or the route
+// dropped: new ICE credentials, which their browser takes with restartIce and then finds a path with. The transport, and
+// every track on it, stays as it is, so nobody in the call sees them leave and come back.
+export async function restartTransportIce(roomId: string, userId: string, direction: Direction): Promise<unknown> {
+  return transportOf(roomId, userId, direction).restartIce();
+}
+
 // Starts one of this person's tracks going up to the room. Returns the producer's id.
 export async function produce(roomId: string, userId: string, kind: MediaKind, rtpParameters: unknown): Promise<string> {
   const room = roomOf(roomId);

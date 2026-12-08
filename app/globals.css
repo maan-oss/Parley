@@ -1838,7 +1838,7 @@ body {
   --rb-ring-time: 1600ms 500ms;
   --rb-turn-time: 1900ms 420ms;
 }
-:is(.hello-still, .bump-still) :is(.rainbow-glow, .rainbow-ring, .rainbow-spin) {
+:is(.hello-still, .hello-shown, .bump-still) :is(.rainbow-glow, .rainbow-ring, .rainbow-spin) {
   animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1910,6 +1910,10 @@ body {
   100% { scale: 1.18; }
 }
 .hello-still :is(.hello-card, .hello-in, .hello-hand-wave, .hello-face-sent) {
+  animation: none !important;
+}
+/* A card already seen this visit (thread.tsx FirstHello) stands there: no growing in again, no rainbow; a wave still waves. */
+.hello-shown :is(.hello-card, .hello-in) {
   animation: none !important;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4059,4 +4063,12 @@ html[data-reduce-motion="true"] .tools-rise > * { animation: none; }
   [class*="card-face-in"] {
     animation: none !important;
   }
+}
+
+/* A copy of a screen held over the page while it moves (call-motion.ts ghostOf): what it shows stays as it was, rather than
+   every entrance in it playing again from its first frame. */
+[data-motion-copy],
+[data-motion-copy] * {
+  animation: none !important;
+  transition: none !important;
 }

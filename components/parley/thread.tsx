@@ -84,6 +84,7 @@ import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety
 import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
 import { storyRingOf, storySegmentsOf } from "@/lib/status";
 import { StatusHalo } from "./status-strip";
+import { whenIdle } from "./lazy";
 
 // How many of the newest messages glide into place when the chat under them changes (messages.tsx, `settles`).
 const SETTLING = 12;
@@ -218,7 +219,7 @@ function MissingChat() {
 // `covered`: a browser page is open over or beside this chat, so the header's subtitle holds still rather than marqueeing under it.
 export function ThreadScreen({ chatId, className, covered = false }: { chatId: Id; className?: string; covered?: boolean }) {
   "use memo";
-  const { state, act, toast, markRead, send, sync, lockedOpen, retrySend, cancelSend, discardSend, setListView } = useApp();
+  const { state, act, toast, markRead, send, sync, lockedOpen, retrySend, cancelSend, discardSend, setListView, controller: callController } = useApp();
   const typing = useTyping();
   const outbox = useOutbox();
   // A voice chat going on in this group docks over the composer.
@@ -743,6 +744,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const pinnedIds = useMemo(() => new Set(pinnedList.map((m) => m.id)), [pinnedList]);
   const [editCall, setEditCall] = useState<{ open: boolean; call: ScheduledCall | null }>({ open: false, call: null });
   const partnerForCalls = chat?.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
+  // The call screen for this person is fetched ahead once the chat has settled, so a tap on a call key opens it at once.
+  const callPeer = partnerForCalls?.id;
+  useEffect(() => {
+    if (!callPeer || callPeer === state.me.id) return;
+    return whenIdle(async () => {
+      router.prefetch(`/call/${callPeer}?media=voice&dir=out`);
+      router.prefetch(`/call/${callPeer}?media=video&dir=out`);
+      await import("./call-screen");
+    }, 1500);
+  }, [callPeer, state.me.id, router]);
   const nextCall =
     partnerForCalls && now !== null
       ? state.scheduled.filter((s) => s.userId === partnerForCalls.id && s.at > now - 5 * 60_000).sort((a, b) => a.at - b.at)[0]
@@ -867,6 +878,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 
   const isGroup = chat.kind !== "direct";
   const partner = chat.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
+  // A call key places the call at once, while the call screen opens over the chat: the ring reaches the other person a few
+  // hundred milliseconds sooner than if the screen started it once it had loaded (it sees the call already going and leaves it).
+  const callNow = (person: NonNullable<typeof partner>, media: "voice" | "video") => {
+    void callController.start(person, media);
+    router.push(`/call/${person.id}?media=${media}&dir=out`);
+  };
   const selfChat = chat.kind === "direct" && chat.memberIds.every((id) => id === state.me.id);
   const blocked = !!partner && state.blocked.includes(partner.id);
   // Their story ring round the header's picture (lib/status.ts), while they have a live update. Not after a block.
@@ -1349,8 +1366,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
                     // The handset is drawn a little smaller than the camera, so the two weigh the same.
                     <div className="flex h-10 shrink-0 items-center rounded-full bg-foreground/[0.065]">
-                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=video&dir=out`)} />
-                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => router.push(`/call/${partner.id}?media=voice&dir=out`)} />
+                      <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => callNow(partner, "video")} />
+                      <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => callNow(partner, "voice")} />
                     </div>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
@@ -2879,8 +2896,15 @@ function DateJumpSheet({ open, onClose, messages, onPick }: { open: boolean; onC
 // colour, their picture large, their name big over two lines, their username, and a white "Say hi" with four faces under it.
 // Pressed, the hand waves, the line at the top says it went, and the card folds away as the hello lands in the chat.
 const HELLO_FACES = ["😊", "🙌", "☕", "🎉"];
+// The people whose card has already come in during this visit: coming back to the chat (from a call, another chat) finds the
+// card standing there, rather than growing it all over again.
+const helloSeen = new Set<Id>();
 function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => void }) {
   const { t } = useI18n();
+  const [seen] = useState(() => helloSeen.has(user.id));
+  useEffect(() => {
+    helloSeen.add(user.id);
+  }, [user.id]);
   const reduce = usePrefersReducedMotion();
   const first = user.name.split(" ")[0] || user.name;
   // The name over two lines, as a poster sets it: the first word, then the rest.
@@ -2898,7 +2922,7 @@ function FirstHello({ user, onSend }: { user: User; onSend: (body: string) => vo
       data-first-hello
       // Going, it folds back up into the light it came from, and the first message rises into its place.
       exit={{ opacity: 0, height: 0, marginTop: 0, marginBottom: 0, transform: "scale(0.86)", filter: "blur(10px)", transition: { duration: 0.42, ease: [0.32, 0.72, 0, 1] } }}
-      className={cn("hello-stage relative mx-auto my-6 w-full max-w-[330px] origin-top", reduce && "hello-still")}
+      className={cn("hello-stage relative mx-auto my-6 w-full max-w-[330px] origin-top", reduce && "hello-still", seen && "hello-shown")}
     >
       <RainbowEdge kind="hello" />
       <div className="hello-card relative isolate overflow-hidden rounded-[34px] px-6 pt-5 pb-5 text-center text-white" style={{ background: posterTone(user.hue) }}>

@@ -1,9 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useCallback, useEffect, useEffectEvent, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Check, Hand, LayoutGrid, Lock, MessageSquareText, Mic, MicOff, MonitorOff, MonitorUp, Pin, PinOff, Rows2, ShieldAlert, SwitchCamera, UserMinus, UserPlus, Users, Volume2, X, PictureInPicture2 } from "lucide-react";
 // The camera of a video call, drawn to match the chat header's call keys (call-glyphs.tsx).
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
@@ -20,7 +20,7 @@ import { canMuteNow, GROUP_END_KEY, handQueue, MUTE_LIMIT, type GroupView } from
 import { lookalikeOf, mixedScripts } from "@/lib/guest-name";
 import { useI18n } from "./i18n";
 import { useApp, useCalmMotion, useGroupView } from "./provider";
-import { enterCall, fadeAway, foldIntoBar, frameOf } from "./call-motion";
+import { enterCall, fadeAway, foldIfLeft, foldIntoBar, frameOf } from "./call-motion";
 import { Band } from "./banner";
 import { screenBefore } from "./shell";
 import { Avatar, useIsDesktop, useNow, usePrefersReducedMotion } from "./ui";
@@ -454,7 +454,7 @@ export function GroupStage({
   const group = useGroupView();
   const { t, errorText } = useI18n();
   const router = useRouter();
-  const now = useNow(1000);
+  const now = useNow(1000, true);
   const [pinned, setPinned] = useState<string | null>(null);
   const [sheet, setSheet] = useState<Tile | null>(null);
   const [adding, setAdding] = useState(false);
@@ -1140,13 +1140,32 @@ export function GroupControls({ onPeople, layout, onLayout }: { onPeople: () => 
 
 // The call screen for one group. "start" rings the group, "join" joins a call already going, and "in" is a
 // person who has just accepted (or came back to the page mid-call, which joins again to re-link).
+// The group call screen for the address it is on, read on the device (as CallScreenHere), so it opens with nothing fetched.
+// `cam=off` joins with the camera off ("Turn off your video" on the ring); `ring` lists the people picked to ring (Select
+// people), comma-separated.
+export function GroupCallScreenHere() {
+  const { id } = useParams<{ id: string }>();
+  const query = useSearchParams();
+  const dir = query.get("dir");
+  const ring = query.get("ring");
+  return (
+    <GroupCallScreen
+      chatId={id}
+      media={query.get("media") === "video" ? "video" : "voice"}
+      dir={dir === "start" ? "start" : dir === "in" ? "in" : "join"}
+      cameraOff={query.get("cam") === "off"}
+      ring={ring ? ring.split(",").filter(Boolean) : undefined}
+    />
+  );
+}
+
 export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }: { chatId: Id; media: CallMedia; dir: "start" | "join" | "in"; cameraOff?: boolean; ring?: Id[] }) {
   const { state, groupController: controller } = useApp();
   const group = useGroupView();
   const { t, format, errorText } = useI18n();
   const router = useRouter();
   const desktop = useIsDesktop();
-  const now = useNow(1000);
+  const now = useNow(1000, true);
   const started = useRef(false);
   const chat = state.chats.find((c) => c.id === chatId);
   const onThis = group.chatId === chatId;
@@ -1270,6 +1289,17 @@ export function GroupCallScreen({ chatId, media, dir, cameraOff = false, ring }:
     controller.reset();
     router.replace(`/chats/${chatId}`);
   };
+  // Left by the phone's back gesture (or the browser's back) while in the call: it folds into the call bar all the same.
+  const leaving = useRef({ inCall, reduceMotion });
+  useLayoutEffect(() => {
+    leaving.current = { inCall, reduceMotion };
+  });
+  useLayoutEffect(
+    () => () => {
+      if (leaving.current.inCall) foldIfLeft(stage.current, leaving.current.reduceMotion);
+    },
+    [],
+  );
   // Minimised, the call screen folds up into the call bar as the chat comes in under it (call-motion.ts).
   const back = () => {
     if (inCall) foldIntoBar(stage.current, reduceMotion);

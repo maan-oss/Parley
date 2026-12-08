@@ -15,7 +15,7 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
+import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupMediaRestartIce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
 import { fastAnswerCall, fastHangUp, fastPlaceCall, fastSignal } from "./call-route";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
@@ -458,6 +458,7 @@ const GROUP_API = {
   groupMediaRoom,
   groupMediaTransport,
   groupMediaConnect,
+  groupMediaRestartIce,
   groupMediaProduce,
   groupMediaConsume,
   groupMediaLayer,

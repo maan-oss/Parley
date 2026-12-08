@@ -1,15 +1,12 @@
-import { CallScreen } from "@/components/parley/call-screen";
+import { Suspense } from "react";
+import { CallScreenHere } from "@/components/parley/call-screen";
 
-export const instant = false;
-
-export default async function CallPage({
-  params,
-  searchParams,
-}: {
-  params: Promise<{ id: string }>;
-  searchParams: Promise<{ media?: string; dir?: string }>;
-}) {
-  const { id } = await params;
-  const { media, dir } = await searchParams;
-  return <CallScreen id={id} media={media === "video" ? "video" : "voice"} dir={dir === "in" ? "in" : "out"} />;
+// The call screen reads its address on the device (CallScreenHere), so this page is the same for every call: drawn ahead,
+// it opens at a tap with no trip to the server.
+export default function CallPage() {
+  return (
+    <Suspense fallback={null}>
+      <CallScreenHere />
+    </Suspense>
+  );
 }

@@ -7,6 +7,7 @@
 // (holdNextMove) and nothing waits for the motion; the copy waits for the next screen, and moves once it's there. The copy's pictures are stills: the call's sound stays with the real ones.
 import { EASE_CSS } from "./motion";
 import { holdNextMove } from "./shell";
+import { motionReduced } from "./spring-css";
 
 // The curve a sheet moves on, iOS's: quick to leave, long to settle.
 const FOLD = "cubic-bezier(0.32, 0.72, 0, 1)";
@@ -54,10 +55,46 @@ if (typeof window !== "undefined") {
   window.addEventListener(
     "click",
     (e) => {
-      if (e.target instanceof Element && e.target.closest("[data-opens-call]")) holdPage();
+      if (!(e.target instanceof Element && e.target.closest("[data-opens-call]"))) return;
+      revealAtTap(e.clientX, e.clientY);
+      holdPage();
     },
     { capture: true },
   );
+}
+
+// The call's stage starts opening out of the tap at once, on a plain layer of its colour, before the call screen has arrived
+// (its code and page take a moment, more on a phone): the tap is answered in the next frame, and when the screen comes it
+// takes the circle over from wherever it has got to (enterCall), so the opening is one movement however long it waited.
+const REVEAL_MS = 480;
+let early: { layer: HTMLElement; x: number; y: number; at: number } | null = null;
+function dropEarly(fade = false) {
+  const was = early;
+  early = null;
+  if (!was) return;
+  if (!fade) return was.layer.remove();
+  const run = was.layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: EASE_CSS, fill: "forwards" });
+  run.addEventListener("finish", () => was.layer.remove());
+  window.setTimeout(() => was.layer.remove(), 400);
+}
+function revealAtTap(x: number, y: number) {
+  dropEarly();
+  if (motionReduced() || !(x || y)) return;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+  const layer = document.createElement("div");
+  layer.setAttribute("aria-hidden", "true");
+  layer.setAttribute("data-call-opening", "");
+  Object.assign(layer.style, { position: "fixed", inset: "0", zIndex: "83", background: "var(--call-stage)", pointerEvents: "none", willChange: "clip-path" });
+  document.body.appendChild(layer);
+  layer.animate([{ clipPath: `circle(22px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: REVEAL_MS, easing: EASE_CSS, fill: "forwards" });
+  const mine = { layer, x, y, at: performance.now() };
+  early = mine;
+  // No call screen came (the call couldn't start): the stage goes again rather than standing over the page.
+  window.setTimeout(() => {
+    if (early === mine) dropEarly(true);
+  }, 3000);
 }
 
 // A call bar as the fold needs it: where it is, where the person's picture stands in it (its tile, data-call-tile), and how
@@ -138,11 +175,29 @@ export function enterCall(el: HTMLElement, still: boolean) {
     }
     return opened(el.animate([{ clipPath: inset(from.box, r, from.round) }, { clipPath: WHOLE }], { duration: 440, easing: FOLD }));
   }
+  // The stage already opening from the tap (revealAtTap): the screen goes on from where it has got to, and the plain layer
+  // under it goes. Past its end, the screen is simply there, under a layer that clears off it.
+  const opening = early && now - early.at < 3000 ? early : null;
+  if (opening) {
+    const elapsed = now - opening.at;
+    if (elapsed >= REVEAL_MS) {
+      dropEarly(true);
+      return opened();
+    }
+    early = null;
+    const x = opening.x - r.left;
+    const y = opening.y - r.top;
+    const far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+    const run = el.animate([{ clipPath: `circle(22px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: REVEAL_MS, easing: EASE_CSS, delay: -elapsed });
+    // The layer goes once the screen has drawn over it.
+    requestAnimationFrame(() => requestAnimationFrame(() => opening.layer.remove()));
+    return opened(run);
+  }
   if (at && at.x >= r.left && at.x <= r.right && at.y >= r.top && at.y <= r.bottom) {
     const x = at.x - r.left;
     const y = at.y - r.top;
     const far = Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
-    return opened(el.animate([{ clipPath: `circle(22px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: 480, easing: EASE_CSS }));
+    return opened(el.animate([{ clipPath: `circle(22px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }], { duration: REVEAL_MS, easing: EASE_CSS }));
   }
   opened(el.animate([{ opacity: 0, transform: "scale(0.985)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: EASE_CSS }));
 }
@@ -220,6 +275,9 @@ function ghostOf(el: HTMLElement | null, z = 80, hold = true): { ghost: HTMLElem
   });
   ghost.querySelectorAll("audio, canvas:not([aria-hidden])").forEach((v) => v.remove());
   ghost.removeAttribute("id");
+  // A copy's CSS animations would start again from their first frame (a card that grew in would vanish and grow again):
+  // the copy shows everything as it stands (globals.css, [data-motion-copy]).
+  ghost.setAttribute("data-motion-copy", "");
   ghost.setAttribute("aria-hidden", "true");
   ghost.inert = true;
   Object.assign(ghost.style, { position: "fixed", left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: "0", zIndex: String(z), pointerEvents: "none" });
@@ -460,6 +518,13 @@ export function justFolded() {
   return waiting > 0 || performance.now() - foldedAt < 1200;
 }
 
+// A call screen leaving while its call goes on without a key of its own having folded it (the phone's back gesture, the
+// browser's back): it folds into the bar all the same. Called as the screen goes, while it is still in the page.
+export function foldIfLeft(el: HTMLElement | null, still: boolean) {
+  if (waiting > 0 || performance.now() - foldedAt < 600 || !el?.isConnected) return;
+  foldIntoBar(el, still);
+}
+
 // Leaving a call screen while the call goes on: the screen folds up into the call bar, still the call's dark until it is
 // nearly there, and fades as the bar comes in over it.
 export function foldIntoBar(el: HTMLElement | null, still: boolean) {
@@ -472,7 +537,8 @@ export function foldIntoBar(el: HTMLElement | null, still: boolean) {
   waiting++;
   const since = performance.now();
   const check = () => {
-    if (el!.isConnected && performance.now() - since < 1500) return void requestAnimationFrame(check);
+    // Gone means out of the page, or hidden in it (a screen the router keeps for coming back to).
+    if (el!.isConnected && el!.getClientRects().length > 0 && performance.now() - since < 1500) return void requestAnimationFrame(check);
     waiting--;
     foldedAt = performance.now();
     // Where the bar really is, if it is in the page by now; else where it will be.

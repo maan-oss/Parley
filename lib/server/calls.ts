@@ -18,7 +18,7 @@ import { MAX_SIGNAL_CHARS, type CallEvent, type CallMode, type GroupEvent, type 
 import { failure, type ErrorCode, type Failure } from "../i18n/errors";
 import { parseLang, t } from "../i18n";
 import { isMuted } from "../mute";
-import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, layerChanges, producersOf, produce, routerCapabilities, setLayer, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
+import { MAX_CONSUMERS, callMax, closePeer, closeRoom, connectTransport, consume, createTransport, onRoomLost, openRoom, layerChanges, producersOf, produce, restartTransportIce, routerCapabilities, setLayer, type ConsumerParams, type RemoteProducer, type TransportParams } from "./sfu";
 import { takeTurn } from "./security";
 
 // Live calls live in memory on the server: who is ringing whom, and whether it has been answered.
@@ -1226,6 +1226,18 @@ async function mediaConnect$impl(userId: string, callId: string, direction: "sen
   }
 }
 
+// A fresh route for this person's send or receive transport (sfu.ts, restartTransportIce): asked by their browser when its
+// network changed or the route dropped, so the call carries on over the new one.
+async function mediaRestartIce$impl(userId: string, callId: string, direction: "send" | "recv"): Promise<MediaResult<{ iceParameters: unknown }>> {
+  const refused = mediaRefusal(callId, userId);
+  if (refused) return failure(refused);
+  try {
+    return { ok: true, iceParameters: await restartTransportIce(callId, userId, direction) };
+  } catch {
+    return failure("calls.mediaFailed");
+  }
+}
+
 // Starts this person's microphone, or camera or screen, going up. Everyone else in the call is told of it.
 async function mediaProduce$impl(userId: string, callId: string, track: "audio" | "video", rtpParameters: unknown): Promise<MediaResult<{ id: string }>> {
   const refused = mediaRefusal(callId, userId);
@@ -1673,6 +1685,7 @@ export const leaveGroupCall = liveFn("calls.leaveGroupCall", leaveGroupCall$impl
 export const mediaRoom = liveFn("calls.mediaRoom", mediaRoom$impl);
 export const mediaTransport = liveFn("calls.mediaTransport", mediaTransport$impl);
 export const mediaConnect = liveFn("calls.mediaConnect", mediaConnect$impl);
+export const mediaRestartIce = liveFn("calls.mediaRestartIce", mediaRestartIce$impl);
 export const mediaProduce = liveFn("calls.mediaProduce", mediaProduce$impl);
 export const mediaConsume = liveFn("calls.mediaConsume", mediaConsume$impl);
 export const mediaLayer = liveFn("calls.mediaLayer", mediaLayer$impl);

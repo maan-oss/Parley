@@ -10,6 +10,7 @@ import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, r
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { MeshCall } from "./group-call-mesh";
+import { watchNetwork } from "./call-network";
 import { frameCryptoSupported, fromBase64, newFrameKey, openCallKey, sealCallKey, sealCallKeyFor, toBase64, type CallKeyMessage } from "@/lib/call-keys";
 import { LESS_LAYER_BPS, VIDEO_LAYERS, layerFor, layerForTile, type TileSize } from "./video-layers";
 import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
@@ -187,6 +188,7 @@ interface GroupApi {
   groupMediaRoom(callId: Id): Promise<{ ok: true; rtpCapabilities: unknown; producers: { producerId: Id; userId: Id; kind: string }[]; members: { userId: Id; video: boolean; screen: boolean; muted: boolean }[] } | Failure>;
   groupMediaTransport(callId: Id, direction: "send" | "recv"): Promise<{ ok: true; id: Id; iceParameters: unknown; iceCandidates: unknown; dtlsParameters: unknown } | Failure>;
   groupMediaConnect(callId: Id, direction: "send" | "recv", dtlsParameters: unknown): Promise<Res>;
+  groupMediaRestartIce(callId: Id, direction: "send" | "recv"): Promise<{ ok: true; iceParameters: unknown } | Failure>;
   groupMediaProduce(callId: Id, track: "audio" | "video", rtpParameters: unknown): Promise<{ ok: true; id: Id } | Failure>;
   groupMediaConsume(callId: Id, producerIds: Id[], rtpCapabilities: unknown): Promise<{ ok: true; consumers: ({ id: Id; producerId: Id; kind: string; rtpParameters: unknown } | null)[] } | Failure>;
   // Chooses which simulcast layer of one incoming video is sent (0 smallest, 2 largest). See applyLayers.
@@ -229,6 +231,10 @@ const QUALITY_EVERY_MS = 3000;
 // How often a call on the media server is checked against the server (resync), in case an event was lost on the way: a phone's
 // connection dropping for a moment loses whatever was sent meanwhile (someone joining, the voice they started sending, a key).
 const RESYNC_EVERY_MS = 8000;
+// A media server transport whose route dropped asks for a fresh one (mendTransport) after this long, unless it comes back by
+// itself first (a Wi-Fi blip), and again this often while it stays down.
+const MEND_AFTER_MS = 1500;
+const MEND_EVERY_MS = 5000;
 
 // Whether this person may mute someone now (see MUTE_LIMIT and MUTE_AGAIN_MS). An admin of a group's voice chat keeps it in
 // order, so the limits don't hold them back (`admin`).
@@ -299,6 +305,11 @@ export class GroupCallController {
   // The check against the server every RESYNC_EVERY_MS, and whether one is on its way.
   private syncTimer: ReturnType<typeof setInterval> | null = null;
   private syncing = false;
+  // A fresh route being asked for each of this person's transports (mendTransport), and the watch on the network under the
+  // call (watchNetwork), with when it last asked.
+  private mending = new Map<"send" | "recv", ReturnType<typeof setTimeout>>();
+  private unwatchNetwork: (() => void) | null = null;
+  private lastFreshRoute = 0;
   private lastSample: QualitySample | null = null;
   // The group's admins, as the voice chat's dock last said (setAdmins): only their "speak" and "lower" asks are taken.
   private admins = new Set<Id>();
@@ -993,6 +1004,14 @@ export class GroupCallController {
       return;
     }
     const track = stream.getVideoTracks()[0];
+    // A screen is read, not watched: the browser keeps its letters sharp and drops frames on a slow line, rather than blurring it.
+    if (track) {
+      try {
+        track.contentHint = "detail";
+      } catch {
+        // Not every browser lets it be set; the screen goes as before.
+      }
+    }
     if (!track) {
       stream.getTracks().forEach((t) => t.stop());
       return;
@@ -1214,10 +1233,19 @@ export class GroupCallController {
     });
     transport.on("connectionstatechange", (state) => {
       if (state === "failed") this.markFailed();
-      // A dropped connection shows "Reconnecting…" until it's back.
-      const dropped = state === "disconnected";
+      // A dropped connection shows "Reconnecting…" until it's back, and asks the media server for a fresh route meanwhile.
+      const dropped = state === "disconnected" || state === "failed";
       if (dropped !== this.view.reconnecting && (dropped || state === "connected")) this.set({ reconnecting: dropped });
-      if (state === "connected") this.watchQuality();
+      if (dropped) this.mendTransport(callId, direction, transport, state === "failed");
+      if (state === "connected") {
+        const timer = this.mending.get(direction);
+        if (timer) clearTimeout(timer);
+        this.mending.delete(direction);
+        // A failed transport marked everyone failed; back on its route, the people it carries are back too.
+        if (direction === "recv") for (const p of this.view.peers) if (p.failed) this.updatePeer(p.id, { failed: false, connected: !!p.stream });
+        this.watchQuality();
+        this.unwatchNetwork ??= watchNetwork(() => this.freshRoute(callId));
+      }
     });
     if (direction === "send") {
       transport.on("produce", ({ kind, rtpParameters }, ok, fail) => {
@@ -1225,6 +1253,52 @@ export class GroupCallController {
       });
     }
     return transport;
+  }
+
+  // A transport whose route dropped: after a moment (most drops come back by themselves), and then every few seconds while it
+  // stays down, the media server is asked for fresh credentials and the browser looks for a route again with them (an ICE
+  // restart). The transport and its tracks stay, so the people in the call never see this person leave and come back.
+  private mendTransport(callId: Id, direction: "send" | "recv", transport: ms.Transport, now: boolean) {
+    if (this.mending.has(direction)) return;
+    const session = this.session;
+    // Asked fresh each time: the state moves on while the media server is being asked.
+    const settled = () => !this.sfuLive(session) || this.view.callId !== callId || transport.closed || transport.connectionState === "connected";
+    const go = async () => {
+      this.mending.delete(direction);
+      if (settled()) return;
+      await this.restartTransport(callId, direction, transport);
+      if (settled()) return;
+      this.mending.set(direction, setTimeout(() => void go(), MEND_EVERY_MS));
+    };
+    this.mending.set(direction, setTimeout(() => void go(), now ? 0 : MEND_AFTER_MS));
+  }
+
+  private async restartTransport(callId: Id, direction: "send" | "recv", transport: ms.Transport) {
+    try {
+      const fresh = await this.api.groupMediaRestartIce(callId, direction);
+      if (fresh.ok && !transport.closed) await transport.restartIce({ iceParameters: fresh.iceParameters as ms.IceParameters });
+    } catch {
+      // No fresh route this time; the next try may.
+    }
+  }
+
+  // The network under the call changed (call-network.ts): fresh routes at once, rather than after the seconds of silence it
+  // takes the browser to call the old ones lost. On the media server both transports; in a mesh call each connection this
+  // side made. At most once every two seconds.
+  private freshRoute(callId: Id) {
+    if (this.view.phase !== "live" || this.view.callId !== callId) return;
+    if (Date.now() - this.lastFreshRoute < 2000) return;
+    this.lastFreshRoute = Date.now();
+    if (this.mode === "mesh") {
+      this.mesh?.freshRoutes();
+      return;
+    }
+    for (const [direction, transport] of [
+      ["send", this.sendT],
+      ["recv", this.recvT],
+    ] as const) {
+      if (transport && !transport.closed) void this.restartTransport(callId, direction, transport);
+    }
   }
 
   // Producers to receive, asked for together. While one request is in flight, the next announcements gather here, and the
@@ -1569,7 +1643,10 @@ export class GroupCallController {
         stream: (userId, stream) => this.updatePeer(userId, { stream, connected: true, failed: false }),
         state: (userId, state) => {
           this.updatePeer(userId, { connected: state === "connected", failed: state === "failed" });
-          if (state === "connected") this.watchQuality();
+          if (state === "connected") {
+            this.watchQuality();
+            this.unwatchNetwork ??= watchNetwork(() => this.freshRoute(callId));
+          }
         },
       },
       () => this.iceFor(),
@@ -1601,6 +1678,8 @@ export class GroupCallController {
   // Takes this person off the media server: their transports close with their producers and consumers, and the frame
   // worker and key go with them. Local tracks stay, since a mesh call still sends them.
   private leaveMediaServer() {
+    for (const timer of this.mending.values()) clearTimeout(timer);
+    this.mending.clear();
     if (this.syncTimer) clearInterval(this.syncTimer);
     this.syncTimer = null;
     this.syncing = false;
@@ -1737,6 +1816,8 @@ export class GroupCallController {
   private teardown() {
     this.session++;
     this.opening = null;
+    this.unwatchNetwork?.();
+    this.unwatchNetwork = null;
     if (this.qualityTimer) clearInterval(this.qualityTimer);
     this.qualityTimer = null;
     this.lastSample = null;

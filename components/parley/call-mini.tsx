@@ -89,7 +89,7 @@ export function CallMini() {
   const { t, format } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
-  const now = useNow(1000);
+  const now = useNow(1000, true);
   const listHidden = useListHidden();
   const person = call.other;
   const onCallScreen = pathname.startsWith("/call/");
@@ -235,7 +235,7 @@ export function GroupCallMini() {
   const { t, format } = useI18n();
   const router = useRouter();
   const pathname = usePathname();
-  const now = useNow(1000);
+  const now = useNow(1000, true);
   const listHidden = useListHidden();
   const onGroupScreen = pathname.startsWith("/group-call/") || pathname.startsWith("/call-room/");
   // A call link's room belongs to no chat: it shows under its own name, with the link's mark.
