@@ -298,9 +298,6 @@ export interface PlacedItem {
   passThrough?: boolean;
   // Comes in with the rest of the card rather than popping in on its own.
   still?: boolean;
-  // A box whose sides can be pulled (the words): picked out, it has a handle on each side. Pulled, the box is made wider or
-  // narrower, taller or shorter, about its middle: `dw` and `dh` are how much, in the card's own units (360 wide).
-  frame?: { onStretch: (dw: number, dh: number, phase: "start" | "move" | "end") => void };
 }
 
 // Where the words are typed: the middle of the card, upright, at their own size.
@@ -918,72 +915,10 @@ function Placed({
             >
               <ResizeGlyph />
             </span>
-            {item.frame &&
-              (["left", "right", "top", "bottom"] as const).map((edge) => (
-                <SideHandle key={edge} edge={edge} turn={p.r} scale={scale} light={light} onStretch={item.frame!.onStretch} />
-              ))}
           </motion.div>
         )}
       </AnimatePresence>
     </motion.div>
-  );
-}
-
-// A side of a box that can be pulled: a short bar in the middle of the side, in the ring's colour. A finger (or the pointer)
-// pulls it out or in, and the box grows or shrinks about its middle, so the side follows the finger. The move is read in the
-// box's own turn and size, so a turned or enlarged box is pulled the way its side faces.
-function SideHandle({ edge, turn, scale, light, onStretch }: { edge: "left" | "right" | "top" | "bottom"; turn: number; scale: number; light: boolean; onStretch: (dw: number, dh: number, phase: "start" | "move" | "end") => void }) {
-  const start = useRef<{ id: number; x: number; y: number } | null>(null);
-  const across = edge === "left" || edge === "right";
-  const sign = edge === "right" || edge === "bottom" ? 1 : -1;
-  const pull = (e: ReactPointerEvent) => {
-    const s = start.current;
-    if (!s) return { dw: 0, dh: 0 };
-    const dx = e.clientX - s.x;
-    const dy = e.clientY - s.y;
-    const a = (-turn * Math.PI) / 180;
-    const lx = dx * Math.cos(a) - dy * Math.sin(a);
-    const ly = dx * Math.sin(a) + dy * Math.cos(a);
-    const k = Math.max(0.05, scale);
-    return across ? { dw: (2 * sign * lx) / k, dh: 0 } : { dw: 0, dh: (2 * sign * ly) / k };
-  };
-  return (
-    <span
-      aria-hidden
-      data-side={edge}
-      onPointerDown={(e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        e.stopPropagation();
-        e.preventDefault();
-        e.currentTarget.setPointerCapture(e.pointerId);
-        start.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
-        onStretch(0, 0, "start");
-      }}
-      onPointerMove={(e) => {
-        if (start.current?.id !== e.pointerId) return;
-        const { dw, dh } = pull(e);
-        onStretch(dw, dh, "move");
-      }}
-      onPointerUp={(e) => {
-        if (start.current?.id !== e.pointerId) return;
-        const { dw, dh } = pull(e);
-        start.current = null;
-        onStretch(dw, dh, "end");
-      }}
-      onPointerCancel={() => {
-        start.current = null;
-        onStretch(0, 0, "end");
-      }}
-      className={cn(
-        "hit-area pointer-events-auto absolute rounded-full shadow-[0_2px_8px_-2px_rgb(0_0_0/0.45),0_0_0_0.5px_rgb(0_0_0/0.12)] touch-none transition-transform duration-150 hover:scale-110",
-        light ? "bg-[#1d1b18]" : "bg-white",
-        across ? "top-1/2 h-[26px] w-[7px] -translate-y-1/2 cursor-ew-resize" : "left-1/2 h-[7px] w-[26px] -translate-x-1/2 cursor-ns-resize",
-        edge === "left" && "-left-[4px]",
-        edge === "right" && "-right-[4px]",
-        edge === "top" && "-top-[4px]",
-        edge === "bottom" && "-bottom-[4px]",
-      )}
-    />
   );
 }
 

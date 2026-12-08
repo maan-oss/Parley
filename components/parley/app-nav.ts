@@ -85,6 +85,7 @@ function trackBack() {
   };
   window.addEventListener("popstate", () => {
     const at = here();
+    holdLeaving(stack[stack.length - 1] ?? at, at);
     const steps = pendingSteps;
     pendingSteps = 1;
     if (steps > 1 && stack.length > steps && stack[stack.length - 1 - steps] === at) stack.length -= steps;
@@ -95,6 +96,29 @@ function trackBack() {
 }
 trackBack();
 
+// ----- Leaving an area -----
+//
+// Back from one area to another (Channels to Chats) goes through Next's router, and the screen being left stays up until the
+// next one is drawn, a moment on a phone. It takes no taps meanwhile: Channels' + sits where Chats' + does, so a tap meant
+// for Chats' + right after going back opened Create channel. Let go once the new screen is up (shell.tsx calls
+// releaseLeaving when the address changes), or after a second whatever happens.
+let leavingEl: HTMLElement | null = null;
+let leavingTimer = 0;
+export function releaseLeaving() {
+  window.clearTimeout(leavingTimer);
+  leavingEl?.style.removeProperty("pointer-events");
+  leavingEl = null;
+}
+function holdLeaving(from: string, to: string) {
+  const area = (p: string) => p.split(/[/?#]/)[1] ?? "";
+  if (typeof document === "undefined" || area(from) === area(to)) return;
+  releaseLeaving();
+  const el = Array.from(document.querySelectorAll<HTMLElement>("[data-screen]")).find((e) => !e.hasAttribute("data-screen-covered") && e.getClientRects().length > 0);
+  if (!el) return;
+  el.style.setProperty("pointer-events", "none");
+  leavingEl = el;
+  leavingTimer = window.setTimeout(releaseLeaving, 1000);
+}
 
 // When Parley's own back arrow last stepped back (screen-push.tsx reads it: that move is Parley's to play, not the browser's).
 export let appBackAt = -Infinity;
@@ -109,9 +133,11 @@ export function goBack(router: { back: () => void; replace: (href: string) => vo
   const parent = list[list.length - 1];
   if (stack.length >= 2 && stack[stack.length - 2] !== here()) {
     appBackAt = performance.now();
+    holdLeaving(here(), stack[stack.length - 2]);
     router.back();
     return;
   }
+  holdLeaving(here(), parent);
   router.replace(parent);
 }
 

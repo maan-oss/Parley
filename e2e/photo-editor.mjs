@@ -319,13 +319,29 @@ try {
   log(kb2.y < kb.y - 3, "an arrow key moves the focused text");
   await A.keyboard.press("Delete");
   await check("Delete removes the focused text", binMark.waitFor({ state: "detached", timeout: T }));
-  // Tapping a text opens it to change it; Escape keeps what's written.
+  // A tap picks a text, showing its corners (no side handles); a second tap opens it to change it; Escape keeps what's written.
+  const ring = A.locator("[data-picked-ring]");
+  await hello.click();
+  await check("a tap picks the text and shows its corners", ring.waitFor({ timeout: T }));
+  log((await ring.locator("[data-resize]").count()) === 1, "with one resize corner");
+  await A.waitForTimeout(400);
   await hello.click();
   await field.waitFor({ timeout: T });
-  log((await field.textContent()) === "Hello", "tapping a text opens it with its words");
+  log((await field.textContent()) === "Hello", "a second tap opens it with its words");
   await A.keyboard.press("Escape");
   await check("Escape leaves the text tool", field.waitFor({ state: "detached", timeout: T }));
   log((await textMarks(A).count()) === 1, "with the text still there");
+  // A sticker: any emoji, put on the picture picked, with its corners; its X takes it off again.
+  await editor.locator("[data-editor-tool=sticker]").click();
+  const stickers = A.locator("[data-photo-stickers]");
+  await check("the sticker sheet opens", stickers.waitFor({ timeout: T }));
+  await stickers.locator("button[aria-label^='Insert ']").first().click();
+  await check("the sheet closes once one is picked", stickers.waitFor({ state: "detached", timeout: T }));
+  await check("the sticker is on the picture, picked", ring.waitFor({ timeout: T }));
+  log((await textMarks(A).count()) === 2, "as a second thing on the picture");
+  await ring.getByRole("button", { name: "Remove the sticker", exact: true }).click();
+  await check("its X takes it off", ring.waitFor({ state: "detached", timeout: T }));
+  log((await textMarks(A).count()) === 1, "leaving the text alone");
   await A.waitForTimeout(200);
   await shot(A, "4-a-edited-desktop.png");
 

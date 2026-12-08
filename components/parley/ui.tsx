@@ -4417,12 +4417,16 @@ export function Empty({
   // rather than words on an empty frame with the picture after. A slow picture doesn't keep the words away for long.
   const [whole, setWhole] = useState(() => !art || artSeen(art));
   const [waited] = useState(() => !whole);
+  const [late, setLate] = useState(false);
   const ready = useCallback(() => setWhole(true), []);
   // Not for long: on a slow network an empty frame reads as something gone wrong, so after a beat the words come and the
-  // picture follows them in when it arrives.
+  // picture comes into focus in its place when it arrives.
   useEffect(() => {
     if (whole) return;
-    const id = window.setTimeout(() => setWhole(true), 420);
+    const id = window.setTimeout(() => {
+      setLate(true);
+      setWhole(true);
+    }, 420);
     return () => clearTimeout(id);
   }, [whole]);
   return (
@@ -4435,7 +4439,7 @@ export function Empty({
         className,
       )}
     >
-      {art ? <EmptyArt variant={art} quiet={waited} onReady={ready} className={compact ? "w-[152px]" : pane ? "w-[232px]" : "w-[clamp(168px,48vw,208px)]"} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
+      {art ? <EmptyArt variant={art} quiet={waited} late={late} onReady={ready} className={compact ? "w-[152px]" : pane ? "w-[232px]" : "w-[clamp(168px,48vw,208px)]"} /> : <EmptyIcon icon={Icon} size={compact ? 72 : 96} />}
       {/* A change of words in place (a filter switched) turns one line into the next, rather than the screen going and coming. */}
       <div className={cn("grid", compact ? "mt-3.5" : "mt-5")}>
         <AnimatePresence initial={false} mode="popLayout">

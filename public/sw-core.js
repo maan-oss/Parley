@@ -1043,6 +1043,13 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(faceFile(request));
     return;
   }
+  // An empty screen's picture (public/empty, its set's number in the address, components/parley/empty-art.tsx): kept once
+  // fetched and served from here from then on, so a screen's picture is there with its words from the first frame, with no
+  // trip to the server to ask whether it changed. A new set has a new address.
+  if (url.pathname.startsWith("/empty/") && url.searchParams.has("v")) {
+    event.respondWith(keptFile(request));
+    return;
+  }
   // A language's words (public/i18n, named by their contents): kept once fetched, so switching language works offline after.
   if (url.pathname.startsWith("/stickers/") || url.pathname.startsWith("/i18n/")) event.respondWith(publicFile(request));
 });
@@ -1063,6 +1070,16 @@ async function takeShare(request) {
   } catch {
     return Response.redirect("/imports", 303);
   }
+}
+
+// A file whose address changes when it does: once kept, never asked for again.
+async function keptFile(request) {
+  const cache = await caches.open(PUBLIC_CACHE);
+  const hit = await cache.match(request.url);
+  if (hit) return hit;
+  const res = await fetch(request);
+  if (res.ok) await cache.put(request.url, res.clone()).catch(() => undefined);
+  return res;
 }
 
 const FACE_CACHE = "parley-face-v1";

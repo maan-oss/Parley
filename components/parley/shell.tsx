@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
-import { useAppRouter, useInPlaceLinks } from "./app-nav";
+import { releaseLeaving, useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type CSSProperties } from "react";
@@ -161,10 +161,10 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (w.requestIdleCallback) {
-      const id = w.requestIdleCallback(() => warmTabArt(), { timeout: 5000 });
+      const id = w.requestIdleCallback(() => warmTabArt(), { timeout: 1500 });
       return () => w.cancelIdleCallback?.(id);
     }
-    const id = window.setTimeout(warmTabArt, 2500);
+    const id = window.setTimeout(warmTabArt, 1200);
     return () => window.clearTimeout(id);
   }, []);
   // Your own banner and photo are fetched and made ready once the app has settled, so your profile opens whole, the banner
@@ -450,6 +450,8 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     const stack = visited.current;
     const prev = stack[stack.length - 1];
     if (prev === pathname) return;
+    // The new screen is up: the one left on the way back takes taps again (app-nav.ts holdLeaving).
+    releaseLeaving();
     const at = stack.lastIndexOf(pathname);
     if (at >= 0) stack.length = at + 1;
     else stack.push(pathname);
@@ -1293,6 +1295,8 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
   };
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (!e.isPrimary) return;
+    // A tab about to open has its picture ready by the time it does, if the app hadn't fetched it yet.
+    warmTabArt();
     dragged.current = false;
     window.clearTimeout(backTimer.current);
     window.clearTimeout(sinkTimer.current);

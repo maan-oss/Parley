@@ -690,12 +690,13 @@ export function VideoEditor({
         <span aria-hidden className={cn("absolute inset-x-0 top-0 -z-10 h-56 bg-gradient-to-b from-black/60 via-black/25 to-transparent transition-opacity duration-300", cropping && "opacity-0")} />
         <AnimatePresence mode="popLayout" initial={false}>
           {cropping ? (
-            <motion.div key="crop" initial={barIn} animate={barRest} exit={barOut} transition={spring} className="pointer-events-auto flex items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2">
-              <button type="button" onClick={cancelCrop} className="glass-dark inline-flex h-10 items-center rounded-full px-4 text-[14.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-black/55 active:scale-[0.96] focus-light">
+            // The outer columns are the same width, so the title is in the middle of the bar, not of the room the buttons leave.
+            <motion.div key="crop" initial={barIn} animate={barRest} exit={barOut} transition={spring} className="pointer-events-auto grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 pt-[max(12px,env(safe-area-inset-top))] pb-2">
+              <button type="button" onClick={cancelCrop} className="glass-dark inline-flex h-10 items-center justify-self-start rounded-full px-4 text-[14.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-black/55 active:scale-[0.96] focus-light">
                 {t("common.cancel")}
               </button>
-              <span className="min-w-0 flex-1 text-center text-[15px] font-semibold">{t("media.editor.crop")}</span>
-              <button type="button" onClick={doneCrop} className={DONE_BUTTON}>
+              <span className="max-w-[46vw] truncate text-center text-[15px] font-semibold">{t("media.editor.crop")}</span>
+              <button type="button" onClick={doneCrop} className={cn(DONE_BUTTON, "justify-self-end")}>
                 {t("common.done")}
               </button>
             </motion.div>

@@ -15,7 +15,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
-import { Crop, FileImage, Pencil, RotateCw, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Crop, FileImage, Pencil, RotateCw, Smile, Trash2, Type, Undo2, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Send } from "./glyphs";
 import { DrawToolArt } from "./draw-tools";
 import { ColourPopover, StrokeIcon } from "./colour-popover";
@@ -31,6 +31,10 @@ import { useMentionPicker } from "./status-mentions";
 import { BOX_PAD, Dock, LINE_EM, OUTLINE_EM, PLAIN_PAD, RANGE, SizeSlider, TEXT_MAX, TEXT_MIN, TEXT_START, TEXT_WEIGHT, TextWriter, WRAP_EM, contrastOf, fontFamilyOf, inkOf, INK, type TextFont, type TextStyle, type Typing } from "./text-look";
 import { motionPhotoOf, openClip, type ClipReader } from "@/lib/media/motion-photo";
 import { MotionStrip } from "./motion-strip";
+import dynamic from "next/dynamic";
+
+// The emoji to put on the photo as stickers: its sheet's code comes the first time it is opened.
+const StickerSheet = dynamic(() => import("./photo-stickers").then((m) => m.PhotoStickerSheet), { ssr: false });
 
 // The photo editor that opens after choosing one photo to send. Crop to any shape, zoom in, turn it a quarter at a
 // time, draw on it, write on it, tap Done, add a caption or make it view once, and send. What goes is the edited
@@ -121,6 +125,8 @@ interface TextMark {
   size: number;
   angle: number;
   wrap: number;
+  // An emoji put on as a sticker: drawn as it is, with no shadow, and tapped it is picked rather than written in.
+  sticker?: true;
 }
 
 interface Marks {
@@ -477,7 +483,7 @@ function paintText(ctx: CanvasRenderingContext2D, m: TextMark, family: string, f
     ctx.beginPath();
     ctx.roundRect(-L.outerW / 2, -L.outerH / 2, L.outerW, L.outerH, BOX_PAD.radius * m.size);
     ctx.fill();
-  } else if (m.style === "plain" && m.color !== INK) {
+  } else if (m.style === "plain" && m.color !== INK && !m.sticker) {
     ctx.shadowColor = "rgb(0 0 0 / 0.35)";
     ctx.shadowBlur = m.size * 0.18 * k;
     ctx.shadowOffsetY = m.size * 0.03 * k;
@@ -635,6 +641,11 @@ export function PhotoEditor({
   const [selection, setSelection] = useState<string[]>([]);
   const [lasso, setLasso] = useState<Point[] | null>(null);
   const [typing, setTyping] = useState<Typing | null>(null);
+  // The text or sticker tapped, with its ring and corners: the × takes it off, the pencil writes in a text again, and the
+  // corner at its foot turns and sizes it as it is pulled.
+  const [chosen, setChosen] = useState<string | null>(null);
+  const [stickersOpen, setStickersOpen] = useState(false);
+  const [stickersAsked, setStickersAsked] = useState(false);
   const [typingKey, setTypingKey] = useState(0);
   // The look the next new text starts with: the last one chosen.
   const [textLook, setTextLook] = useState<{ color: string; style: TextStyle; font: TextFont }>({ color: "#ffffff", style: "plain", font: "sans" });
@@ -899,24 +910,40 @@ export function PhotoEditor({
   // ----- Turn and crop -----
 
   // A turn is seen to turn: a copy of the picture as it was turns a quarter round and settles into the new shape, and the
-  // picture, drawn turned under it, takes over as it lands.
+  // picture, drawn turned under it, takes over as it lands. Turned again before it has landed, the same copy carries on from
+  // where it is to the next quarter, quicker, rather than jumping to the end of the first turn and starting again: taps in
+  // a row are one smooth turn that keeps up with them.
   const turnGhost = useRef<HTMLCanvasElement>(null);
-  const turning = useRef<{ cx: number; cy: number; w: number; h: number } | null>(null);
+  // The copy's own place when it was taken, and how many quarters it has to turn from it.
+  const ghostFrom = useRef<{ cx: number; cy: number; w: number; h: number; turns: number } | null>(null);
+  // Set by a turn, read once the turned picture is laid out: where the copy starts this leg from.
+  const turning = useRef<{ from: string; chained: boolean } | null>(null);
   const turnRun = useRef<Animation | null>(null);
   const rotate = () => {
-    turnRun.current?.finish();
     const cv = canvasRef.current;
     const g = turnGhost.current;
     const st = stageRef.current;
     const bx = boxRef.current;
-    if (!reduce && cv && g && st && bx && cv.width) {
+    const running = turnRun.current;
+    if (!reduce && running && g && ghostFrom.current) {
+      // Mid-turn: the copy goes on from here, one quarter further.
+      const at = getComputedStyle(g).transform;
+      running.onfinish = null;
+      running.oncancel = null;
+      running.cancel();
+      turnRun.current = null;
+      ghostFrom.current.turns += 1;
+      turning.current = { from: at === "none" ? "none" : at, chained: true };
+    } else if (!reduce && cv && g && st && bx && cv.width) {
+      turnRun.current?.finish();
       const sr = st.getBoundingClientRect();
       const r = cv.getBoundingClientRect();
       g.width = cv.width;
       g.height = cv.height;
       g.getContext("2d")?.drawImage(cv, 0, 0);
       Object.assign(g.style, { display: "block", left: `${r.left - sr.left}px`, top: `${r.top - sr.top}px`, width: `${r.width}px`, height: `${r.height}px` });
-      turning.current = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height };
+      ghostFrom.current = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, h: r.height, turns: 1 };
+      turning.current = { from: "none", chained: false };
       bx.style.opacity = "0";
     }
     if (!cropping) remember(snapshot("transform"));
@@ -924,20 +951,23 @@ export function PhotoEditor({
     setFrame((f) => ({ crop: rotateRect(f.crop), view: rotateRect(f.view) }));
   };
   useLayoutEffect(() => {
-    const was = turning.current;
+    const leg = turning.current;
     turning.current = null;
+    const was = ghostFrom.current;
     const g = turnGhost.current;
     const bx = boxRef.current;
-    if (!was || !g || !bx) return;
+    if (!leg || !was || !g || !bx) return;
     const n = bx.getBoundingClientRect();
-    const k = n.width / Math.max(1, was.h);
+    // A quarter or three turned: the copy's height becomes the picture's width; a half turn: its width stays its width.
+    const k = n.width / Math.max(1, was.turns % 2 ? was.h : was.w);
     const run = g.animate(
-      [{ transform: "none" }, { transform: `translate(${n.left + n.width / 2 - was.cx}px, ${n.top + n.height / 2 - was.cy}px) rotate(90deg) scale(${k})` }],
-      { duration: 420, easing: "cubic-bezier(0.32, 0.72, 0, 1)" },
+      [{ transform: leg.from }, { transform: `translate(${n.left + n.width / 2 - was.cx}px, ${n.top + n.height / 2 - was.cy}px) rotate(${90 * was.turns}deg) scale(${k})` }],
+      { duration: leg.chained ? 260 : 420, easing: leg.chained ? "cubic-bezier(0.22, 1, 0.36, 1)" : "cubic-bezier(0.32, 0.72, 0, 1)" },
     );
     turnRun.current = run;
     const done = () => {
       if (turnRun.current === run) turnRun.current = null;
+      ghostFrom.current = null;
       g.style.display = "none";
       bx.style.opacity = "";
     };
@@ -976,9 +1006,10 @@ export function PhotoEditor({
     }
     if (Math.abs(sx - 1) < 0.002 && Math.abs(sy - 1) < 0.002 && Math.abs(tx) < 0.5 && Math.abs(ty) < 0.5) return;
     bx.animate([{ transform: `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})` }, { transform: "none" }], { duration: 440, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
-  }, [cropping, reduce]);
+  }, [cropping, drawing, reduce]);
 
   const startCrop = () => {
+    setChosen(null);
     const r = boxRef.current?.getBoundingClientRect();
     if (r) flip.current = { kind: "in", from: r };
     before.current = { rotation, frame };
@@ -1097,10 +1128,18 @@ export function PhotoEditor({
 
   // ----- Draw -----
 
+  // The picture makes room for the tools as they come and takes it back as they go, moving to its new place rather than
+  // jumping there (the flip, above), in step with the tools sliding in.
+  const flipFromHere = () => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (r) flip.current = { kind: "plain", from: r };
+  };
   const startDraw = () => {
+    setChosen(null);
     setSelection([]);
     setLasso(null);
     setColourOpen(false);
+    flipFromHere();
     setDrawing(true);
   };
   // The popover closes by Escape (and then the wheel has focus again) or by a press outside it.
@@ -1109,6 +1148,8 @@ export function PhotoEditor({
     if (viaKey) colourButton.current?.focus({ preventScroll: true });
   };
   const finishDraw = useCallback(() => {
+    const r = boxRef.current?.getBoundingClientRect();
+    if (r) flip.current = { kind: "plain", from: r };
     setDrawing(false);
     setColourOpen(false);
     setSelection([]);
@@ -1329,6 +1370,7 @@ export function PhotoEditor({
   // ----- Text: writing -----
 
   const openText = (id: string | null) => {
+    setChosen(null);
     const m = id ? marks.texts.find((x) => x.id === id) : undefined;
     const px = m ? Math.round(clamp(m.size * scale, TEXT_MIN, TEXT_MAX)) : TEXT_START;
     setTyping({ id: m?.id ?? null, initial: m?.text ?? "", color: m?.color ?? textLook.color, style: m?.style ?? textLook.style, font: m?.font ?? textLook.font, px, startPx: px, empty: !m?.text });
@@ -1413,6 +1455,8 @@ export function PhotoEditor({
     }
     const el = (e.target as Element).closest<HTMLElement>("[data-text-mark]");
     const m = el ? marks.texts.find((x) => x.id === el.dataset.textMark) : undefined;
+    // A press anywhere else lets the one picked go.
+    if (!el || !m) setChosen(null);
     if (!el || !m || (e.pointerType === "mouse" && e.button !== 0)) return;
     e.preventDefault();
     el.focus({ preventScroll: true });
@@ -1478,8 +1522,10 @@ export function PhotoEditor({
     gesture.current = null;
     setDragging(null);
     if (!g.moved) {
-      // A tap: write in it again.
-      if (e.type === "pointerup") openText(g.id);
+      // A tap picks it, showing its corners; a tap on a text already picked writes in it again.
+      if (e.type !== "pointerup") return;
+      if (chosen === g.id && !g.start.sticker) openText(g.id);
+      else setChosen(g.id);
       return;
     }
     remember(g.before);
@@ -1517,8 +1563,60 @@ export function PhotoEditor({
       e.preventDefault();
       remember(snapshot("text"));
       removeText(m.id);
+      if (chosen === m.id) setChosen(null);
       requestAnimationFrame(() => textButtonRef.current?.focus());
     }
+  };
+
+  // ----- A picked text or sticker: its corners -----
+
+  // The corner at its foot: pulled away from the middle it grows, pulled round it turns, as two fingers would.
+  const knob = useRef<{ id: number; mark: TextMark; c: Point; dist: number; angle: number; before: Snapshot } | null>(null);
+  const knobDown = (e: ReactPointerEvent<HTMLElement>, m: TextMark) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    e.stopPropagation();
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const c = onScreen(m);
+    knob.current = { id: e.pointerId, mark: m, c, dist: Math.max(10, Math.hypot(e.clientX - c.x, e.clientY - c.y)), angle: Math.atan2(e.clientY - c.y, e.clientX - c.x), before: snapshot("text") };
+    setDragging({ id: m.id, over: false });
+  };
+  const knobMove = (e: ReactPointerEvent<HTMLElement>) => {
+    const k = knob.current;
+    if (!k || k.id !== e.pointerId) return;
+    const { lo, hi } = sizeLimits(scale);
+    const size = clamp((k.mark.size * Math.hypot(e.clientX - k.c.x, e.clientY - k.c.y)) / k.dist, lo, hi);
+    const angle = k.mark.angle + Math.atan2(e.clientY - k.c.y, e.clientX - k.c.x) - k.angle;
+    setText(k.mark.id, { ...k.mark, size, angle });
+  };
+  const knobUp = (e: ReactPointerEvent<HTMLElement>) => {
+    const k = knob.current;
+    if (!k || k.id !== e.pointerId) return;
+    knob.current = null;
+    setDragging(null);
+    remember(k.before);
+  };
+  const takeOff = (m: TextMark) => {
+    remember(snapshot("text"));
+    removeText(m.id);
+    setChosen(null);
+  };
+
+  // ----- Stickers -----
+
+  // An emoji goes on in the middle of what's on screen, upright on screen, a third of the picture's shorter side across, and
+  // comes picked, so its corners are there to size and turn it.
+  const addSticker = (emoji: string) => {
+    setStickersOpen(false);
+    if (!bmp || !box.width) return;
+    remember(snapshot("text"));
+    const c = unturned(bmp, rotation, { x: crop.x + crop.w / 2, y: crop.y + crop.h / 2 });
+    const id = `t${(nextId.current += 1)}`;
+    const { lo, hi } = sizeLimits(scale);
+    const size = clamp((Math.min(box.width, box.height) * 0.3) / scale, lo, hi);
+    const mark: TextMark = { id, text: emoji, color: INK, style: "plain", x: c.x, y: c.y, size, angle: (-rotation * Math.PI) / 180, wrap: 4, sticker: true };
+    setMarks((m) => ({ ...m, texts: [...m.texts, mark] }));
+    setChosen(id);
   };
 
   // ----- The stage: cropping, drawing, or moving text -----
@@ -1738,7 +1836,7 @@ export function PhotoEditor({
 
   // On the stack of layers: Escape leaves the crop (undoing it), finishes the text or the drawing, or closes the
   // editor, and only when the editor is the top layer. Tab stays inside it.
-  useLayer(true, () => (cropping ? cancelCrop() : typing ? finishText() : drawing ? finishDraw() : onCancel()), rootRef);
+  useLayer(true, () => (cropping ? cancelCrop() : typing ? finishText() : drawing ? finishDraw() : chosen ? setChosen(null) : onCancel()), rootRef);
 
   // The handles of the texts on the photo, where they are on screen.
   const handles = useMemo(() => {
@@ -1800,18 +1898,22 @@ export function PhotoEditor({
         {/* Each mode's buttons come in as the last mode's go: a short drop and a fade, so the bar is seen to change. */}
         <AnimatePresence mode="popLayout" initial={false}>
         {cropping ? (
-          <motion.div key="crop" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
-            <button type="button" onClick={cancelCrop} className="h-10 rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
+          // Three columns, the outer two the same width, so the title sits in the middle of the bar whether Reset is there or
+          // not: Reset coming or going never moves it.
+          <motion.div key="crop" className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1" initial={barIn} animate={barRest} exit={barOut} transition={spring}>
+            <button type="button" onClick={cancelCrop} className="h-10 justify-self-start rounded-full px-4 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
               {t("common.cancel")}
             </button>
-            <p className="min-w-0 flex-1 truncate text-center text-[15px] font-semibold">{t("media.editor.cropZoom")}</p>
-            <AnimatePresence initial={false}>
-              {cropChanged && (
-                <motion.button key="reset" type="button" onClick={resetCrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="h-10 rounded-full px-3.5 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
-                  {t("media.editor.reset")}
-                </motion.button>
-              )}
-            </AnimatePresence>
+            <p className="max-w-[46vw] truncate text-center text-[15px] font-semibold">{t("media.editor.cropZoom")}</p>
+            <div className="flex min-w-0 justify-end">
+              <AnimatePresence initial={false}>
+                {cropChanged && (
+                  <motion.button key="reset" type="button" onClick={resetCrop} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={fade} className="h-10 rounded-full px-3.5 text-[14.5px] font-medium text-white/85 transition-colors hover:bg-white/10 focus-light">
+                    {t("media.editor.reset")}
+                  </motion.button>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.div>
         ) : drawing ? (
           <motion.div key="draw" className={barSet} initial={barIn} animate={barRest} exit={barOut} transition={spring}>
@@ -1868,6 +1970,21 @@ export function PhotoEditor({
             </button>
             <button ref={textButtonRef} type="button" data-editor-tool="text" aria-label={t("media.editor.addText")} title={t("media.editor.addText")} onClick={() => openText(null)} disabled={!bmp} className={tool}>
               <Type size={20} strokeWidth={1.8} />
+            </button>
+            <button
+              type="button"
+              data-editor-tool="sticker"
+              aria-label={t("thread.emoji.stickers")}
+              title={t("thread.emoji.stickers")}
+              onClick={() => {
+                setChosen(null);
+                setStickersAsked(true);
+                setStickersOpen(true);
+              }}
+              disabled={!bmp}
+              className={tool}
+            >
+              <Smile size={20} strokeWidth={1.8} />
             </button>
             <button ref={drawButtonRef} type="button" data-editor-tool="draw" aria-label={t("media.editor.draw")} title={t("media.editor.draw")} onClick={startDraw} disabled={!bmp} className={tool}>
               <Pencil size={20} strokeWidth={1.8} />
@@ -2051,7 +2168,9 @@ export function PhotoEditor({
                       aria-describedby="photo-editor-text-hint"
                       onClick={(e) => {
                         // A tap is handled as the finger lifts; this is Enter and Space.
-                        if (e.detail === 0) openText(m.id);
+                        if (e.detail !== 0) return;
+                        if (m.sticker) setChosen((p) => (p === m.id ? null : m.id));
+                        else openText(m.id);
                       }}
                       onKeyDown={(e) => onTextKey(e, m)}
                       className={cn(
@@ -2064,6 +2183,71 @@ export function PhotoEditor({
                 })}
               </div>
             )}
+            {/* The picked one's ring, with a corner each to take it off, write in it again (a text) and turn and size it, as
+                on an update. Gone while it is moved, and back when it lands. */}
+            <AnimatePresence>
+              {showHandles &&
+                (() => {
+                  const m = chosen ? handles.find((x) => x.m.id === chosen) : undefined;
+                  if (!m || dragging?.id === m.m.id) return null;
+                  const c = inBox(m.m);
+                  const w = Math.max(44, m.L.outerW * scale + 12);
+                  const h = Math.max(44, m.L.outerH * scale + 12);
+                  const corner = "pointer-events-auto absolute grid size-[26px] place-items-center rounded-full bg-white text-[#1d1b18] shadow-[0_2px_8px_-2px_rgb(0_0_0/0.5)] transition-transform duration-150 hover:scale-110 active:scale-95 focus-light";
+                  return (
+                    <motion.div
+                      key={`ring-${m.m.id}`}
+                      data-picked-ring
+                      className="pointer-events-none absolute"
+                      style={{ left: c.x - w / 2, top: c.y - h / 2, width: w, height: h, rotate: (m.m.angle * 180) / Math.PI + rotation }}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                      transition={{ duration: 0.15 }}
+                    >
+                      <span aria-hidden className="absolute inset-0 rounded-[14px] ring-[1.5px] ring-white/90 shadow-[0_0_0_1px_rgb(0_0_0/0.12)]" />
+                      <button
+                        type="button"
+                        aria-label={m.m.sticker ? t("status.sticker.remove") : t("common.delete")}
+                        title={m.m.sticker ? t("status.sticker.remove") : t("common.delete")}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={() => takeOff(m.m)}
+                        className={cn(corner, "-top-[13px] -left-[13px]")}
+                      >
+                        <X size={13} strokeWidth={2.6} />
+                      </button>
+                      {!m.m.sticker && (
+                        <button
+                          type="button"
+                          aria-label={t("channels.post.edit")}
+                          title={t("channels.post.edit")}
+                          onPointerDown={(e) => e.stopPropagation()}
+                          onClick={() => openText(m.m.id)}
+                          className={cn(corner, "-top-[13px] -right-[13px]")}
+                        >
+                          <Pencil size={12} strokeWidth={2.4} />
+                        </button>
+                      )}
+                      <span
+                        aria-hidden
+                        title={t("status.place.resize")}
+                        data-resize
+                        onPointerDown={(e) => knobDown(e, m.m)}
+                        onPointerMove={knobMove}
+                        onPointerUp={knobUp}
+                        onPointerCancel={knobUp}
+                        className={cn(corner, "-right-[13px] -bottom-[13px] cursor-nwse-resize touch-none")}
+                      >
+                        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="M4 4 12 12" />
+                          <path d="M12 7.5V12H7.5" />
+                          <path d="M4 8.5V4h4.5" />
+                        </svg>
+                      </span>
+                    </motion.div>
+                  );
+                })()}
+            </AnimatePresence>
           </div>
         )}
       </div>
@@ -2102,7 +2286,7 @@ export function PhotoEditor({
                   and the one in hand lifts straight up. The wheel opens the colour popover above the capsule. */}
               <div className="relative w-full">
                 <div className="flex h-[104px] w-full items-start gap-2 overflow-hidden rounded-[30px] bg-[rgb(243_243_245/0.94)] px-3 pt-5 shadow-[0_10px_26px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.9)] ring-1 ring-inset ring-white/70 md:h-[124px]">
-                  <div role="radiogroup" aria-label={t("media.editor.tools")} className="tools-rise flex h-full min-w-0 flex-1 items-start justify-evenly">
+                  <div role="radiogroup" aria-label={t("media.editor.tools")} className="flex h-full min-w-0 flex-1 items-start justify-evenly">
                     {DRAW_TOOLS.map((id) => {
                       const on = brush === id;
                       return (
@@ -2300,6 +2484,7 @@ export function PhotoEditor({
 
       {/* Writing: the photo dims, the words are written large in the middle, and their colours sit above the keyboard. It
           fades in, and goes at once when done, so it never stands over the photo while the next tap lands. */}
+      {stickersAsked && <StickerSheet open={stickersOpen} onClose={() => setStickersOpen(false)} onPick={addSticker} />}
       {typing && (
         <TextWriter
           key={typingKey}

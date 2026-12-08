@@ -669,10 +669,12 @@ const SET_COLOURS: readonly string[] = [
 ];
 const RAINBOW = "conic-gradient(from 90deg, #ff5f6d, #ffb347, #f7f35b, #5be39a, #4fc3f7, #8f7cff, #f06ac8, #ff5f6d)";
 // The selection ring: one element, shared by layout id, so it glides from the colour picked before to this one.
-const COLOUR_RING = "pointer-events-none absolute -inset-[4px] rounded-[calc(var(--bubble-radius)+4px)] border-[1.5px] border-foreground";
+// The picked colour's mark: a ring round the circle with a little of the sheet showing between (white on the dark theme, ink
+// on the light), and no tick over the colour.
+const COLOUR_RING = "pointer-events-none absolute -inset-[4.5px] rounded-full border-2 border-foreground";
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
-// One colour, drawn as a single bubble in it: ringed and ticked when it is the one picked.
+// One colour, a circle of it: ringed when it is the one picked.
 function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: string; on: boolean; name: string; onPick: () => void }) {
   const reduce = useReduceMotion();
   return (
@@ -682,27 +684,20 @@ function BubbleColourTile({ id, hex, on, name, onPick }: { id: string; hex: stri
       aria-pressed={on}
       data-bubble-colour={id}
       onClick={onPick}
-      className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
+      className="group grid min-w-0 place-items-center rounded-full focus-visible:outline-none"
     >
       <span
         style={bubbleColourStyle(`${DEFAULT_BUBBLE}@${hex}`)}
-        className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) bg-(--bubble-out) text-(--bubble-out-text) transition-transform duration-base group-active:scale-[0.92] dark:shadow-[inset_0_0_0_1px_rgb(255_248_235/0.1)]"
+        className="relative block aspect-square w-full max-w-11 rounded-full bg-(--bubble-out) transition-transform duration-base group-active:scale-[0.9] dark:shadow-[inset_0_0_0_1px_rgb(255_248_235/0.1)]"
       >
-        {on && (
-          <>
-            <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.92)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />
-            <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center">
-              <Check size={14} strokeWidth={2.8} />
-            </motion.span>
-          </>
-        )}
+        {on && <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.85)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />}
       </span>
     </button>
   );
 }
 
-// The rainbow tile. A press opens the colour mixer under the colours, inside the sheet (ColourMixer), and a press again closes
-// it. The tile is ringed while the chat's colour is one of the mixer's.
+// The rainbow circle. A press opens the colour mixer under the colours, inside the sheet (ColourMixer), and a press again
+// closes it. It is ringed while the mixer is open or the chat's colour is one of the mixer's.
 function CustomColourTile({ on, open, name, onToggle }: { on: boolean; open: boolean; name: string; onToggle: () => void }) {
   const reduce = useReduceMotion();
   return (
@@ -710,20 +705,14 @@ function CustomColourTile({ on, open, name, onToggle }: { on: boolean; open: boo
       type="button"
       aria-label={name}
       aria-expanded={open}
+      aria-pressed={on}
       aria-controls="colour-mixer"
       data-bubble-colour="custom"
       onClick={onToggle}
-      className="group flex min-w-0 justify-center rounded-2xl focus-visible:outline-none"
+      className="group grid min-w-0 place-items-center rounded-full focus-visible:outline-none"
     >
-      <span style={{ background: RAINBOW }} className="relative grid h-10 w-full place-items-center rounded-(--bubble-radius) transition-transform duration-base group-active:scale-[0.92]">
-        {(on || open) && (
-          <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.92)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />
-        )}
-        {on && (
-          <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.4)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={spring} aria-hidden className="relative grid place-items-center text-white drop-shadow-[0_1px_2px_rgb(0_0_0/0.45)]">
-            <Check size={14} strokeWidth={2.8} />
-          </motion.span>
-        )}
+      <span style={{ background: RAINBOW }} className="relative block aspect-square w-full max-w-11 rounded-full transition-transform duration-base group-active:scale-[0.9]">
+        {(on || open) && <motion.span initial={reduce ? false : { opacity: 0, transform: "scale(0.85)" }} animate={{ opacity: 1, transform: "scale(1)" }} transition={popSpring} aria-hidden className={COLOUR_RING} />}
       </span>
     </button>
   );
@@ -1140,7 +1129,7 @@ export function WallpaperSheet({
         <span className="h-2 w-[45%] rounded-full bg-(--bubble-out-text) opacity-60" />
       </span>
     </div>
-    <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-1.5 pt-1.5">
+    <div role="group" aria-label={t("thread.wallpaper.bubbleColours")} className="grid grid-cols-8 gap-x-2.5 gap-y-3 px-1 pt-2">
       <BubbleColourTile id="default" hex={DEFAULT_BUBBLE_COLOUR} on={defaultOn} name={t("thread.wallpaper.default")} onPick={() => pickBubble(chat ? "default" : DEFAULT_BUBBLE)} />
       {SET_COLOURS.map((hex) => (
         <BubbleColourTile key={hex} id={hex} hex={hex} on={bubbleHex === hex} name={hex} onPick={() => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} />

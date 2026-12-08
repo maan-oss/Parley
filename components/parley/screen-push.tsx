@@ -133,6 +133,11 @@ export function usePush(
     const slidAlready = move === "out" && performance.now() - popped.current < 400 && (browserSlid.current ?? iosBrowser());
     const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
     const anims = run(layers, sign, start, end, ms, EASE);
+    // The screen being left takes no taps while it moves: going back, the top screen slides off to the side and the corner
+    // it leaves last is where the screen beneath has its own buttons (Channels' + over Chats' +), so a tap meant for the
+    // screen coming back landed on the one going. The screen arriving keeps its taps (back can be tapped mid-slide).
+    const leaving = move === "out" ? layers.over : layers.under;
+    leaving?.style.setProperty("pointer-events", "none");
     let live = true;
     let done = false;
     Promise.all(anims.map((a) => a.finished)).then(
@@ -143,6 +148,7 @@ export function usePush(
       () => {},
     );
     return () => {
+      leaving?.style.removeProperty("pointer-events");
       live = false;
       from.current = done ? null : offsetOf(layers.over, sign);
       for (const a of anims) {
@@ -197,13 +203,17 @@ export function usePush(
     const ms = Math.min(340, Math.max(150, ((Math.abs(to - p) * g.w) / Math.max(Math.abs(v), 1100)) * 1000));
     settle.current = run({ over: over.current, under: under.current, shade: shade.current }, sign, p, to, ms, RELEASE_EASE);
     clearPaint();
+    // Pulled off, the top screen takes no more taps on its way (as a move back, above).
+    const leaving = go ? over.current : null;
+    leaving?.style.setProperty("pointer-events", "none");
     Promise.all(settle.current.map((a) => a.finished)).then(
       () => {
+        leaving?.style.removeProperty("pointer-events");
         if (!go) return setPull(null);
         setPull("gone");
         onBack();
       },
-      () => {},
+      () => leaving?.style.removeProperty("pointer-events"),
     );
   };
 

@@ -765,11 +765,9 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   // Measured against the fonts as they are now (useFontsTick runs this again once a face has loaded).
   void fontsTick;
   // Nothing typed yet: the hint on one line, as big as one line allows.
-  // The words' box, once its sides have been pulled (status-place.tsx, SideHandle): its width and height as shares of the
-  // card's text area. Unpulled (null), it is as wide as the words and fits the whole area. The words fit whatever box it is.
-  const [frame, setFrame] = useState<{ w: number | null; h: number | null }>({ w: null, h: null });
-  const fbox = { w: box.w * (frame.w ?? 1), h: box.h * (frame.h ?? 1) };
-  const size = width ? fitStatusText(shown, face, fbox.w, fbox.h, !body) : look.fontSize;
+  // The words fit the card's whole text area, as wide as they are. (Their box had handles on its sides to pull it narrower
+  // or shorter; the corners do all of it now, sizing and turning the words.)
+  const size = width ? fitStatusText(shown, face, box.w, box.h, !body) : look.fontSize;
   const [wordsAt, setWordsAt] = useState<StatusPlace>(EDIT_PLACE);
   // The words' own colour, when one is picked (StatusColours); null is white, or dark on a light background.
   const [wordsInk, setWordsInk] = useState<string | null>(null);
@@ -828,7 +826,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     if (!el) return;
     const fit = () => {
       if (m) {
-        const w = Math.min(fbox.w, Math.ceil(m.offsetWidth) + 6);
+        const w = Math.min(box.w, Math.ceil(m.offsetWidth) + 6);
         setLineW((v) => (v === w ? v : w));
       }
       el.style.height = "0px";
@@ -843,7 +841,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
       ro.disconnect();
       document.fonts?.removeEventListener("loadingdone", fit);
     };
-  }, [body, size, face, box.w, fbox.w]);
+  }, [body, size, face, box.w]);
   useEffect(() => {
     const id = requestAnimationFrame(() => taRef.current?.focus({ preventScroll: true }));
     // The photo editor's code, fetched now, so a photo picked from here opens in place at once, with no gap while it loads.
@@ -1045,12 +1043,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     if (decor.length) meta.decor = decor.map(withoutKey);
     // Where the words were put, when they were moved, resized or turned from the middle.
     const wp = cleanPlace(wordsAt);
-    const framed = frame.w !== null || frame.h !== null;
-    if (text && (framed || Math.abs(wp.x - 0.5) > 0.002 || Math.abs(wp.dy) > 0.002 || Math.abs(wp.s - 1) > 0.005 || Math.abs(wp.r) >= 0.5)) {
-      meta.words = keepPlace(wp);
-      if (frame.w !== null) meta.words.bw = Math.round(frame.w * 1000) / 1000;
-      if (frame.h !== null) meta.words.bh = Math.round(frame.h * 1000) / 1000;
-    }
+    if (text && (Math.abs(wp.x - 0.5) > 0.002 || Math.abs(wp.dy) > 0.002 || Math.abs(wp.s - 1) > 0.005 || Math.abs(wp.r) >= 0.5)) meta.words = keepPlace(wp);
     if (text && wordsInk) meta.ink = wordsInk;
     if (sticker) {
       meta.sticker = sticker.sticker;
@@ -1112,26 +1105,11 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   };
   const glow = !light && "drop-shadow-[0_2px_14px_rgb(0_0_0/0.22)]";
   const wordsBox = useRef<HTMLDivElement>(null);
-  const stretchFrom = useRef<{ w: number; h: number } | null>(null);
-  const stretch = (dw: number, dh: number, phase: "start" | "move" | "end") => {
-    if (phase === "start") {
-      const el = wordsBox.current;
-      stretchFrom.current = { w: frame.w !== null ? fbox.w : Math.min(box.w, el?.offsetWidth ?? lineW), h: frame.h !== null ? fbox.h : Math.min(box.h, el?.offsetHeight ?? box.h) };
-      return;
-    }
-    const from = stretchFrom.current;
-    if (!from) return;
-    setFrame((f) => ({
-      w: dw !== 0 || f.w !== null ? Math.max(0.45, Math.min(1, (from.w + dw) / box.w)) : null,
-      h: dh !== 0 || f.h !== null ? Math.max(0.12, Math.min(1, (from.h + dh) / box.h)) : null,
-    }));
-    if (phase === "end") stretchFrom.current = null;
-  };
   const words = (
     <div
       ref={wordsBox}
       className="flex flex-col items-center justify-center"
-      style={{ width: frame.w !== null ? fbox.w : preview ? Math.max(lineW, box.w) : undefined, minHeight: frame.h !== null ? fbox.h : undefined }}
+      style={{ width: preview ? Math.max(lineW, box.w) : undefined }}
     >
       <textarea
         ref={taRef}
@@ -1176,7 +1154,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
         ref={mirrorRef}
         aria-hidden
         className="pointer-events-none invisible absolute top-0 left-0 w-max text-center tracking-[-0.015em] whitespace-pre-wrap [overflow-wrap:anywhere]"
-        style={{ maxWidth: fbox.w, fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
+        style={{ maxWidth: box.w, fontFamily: look.fontFamily, fontWeight: look.fontWeight, fontStretch: look.fontStretch, fontSize: size, lineHeight: look.lineHeight }}
       >
         {shown}
       </span>
@@ -1199,7 +1177,6 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
     passThrough: !body && !editing,
     still: true,
     onEdit: startTyping,
-    frame: body ? { onStretch: stretch } : undefined,
     children: words,
   };
   const items: PlacedItem[] = [wordsItem, ...placed];

@@ -109,29 +109,38 @@ export function artSeen(variant: EmptyArtVariant): boolean {
   return seen.has(PICTURES[variant]);
 }
 
-// The pictures the tabs open on, fetched and decoded once the app has settled (shell.tsx), so a tab's empty screen comes up
-// whole at once even on a slow network, rather than with a gap where its picture will be.
+// The pictures the tabs open on, fetched and decoded soon after the app opens (shell.tsx) and again the moment a finger
+// lands on the tab bar, so a tab's empty screen comes up whole at once even on a slow network, rather than with a gap where
+// its picture will be. The service worker keeps them on the device after the first time (public/sw-core.js).
 const TAB_ART: EmptyArtVariant[] = ["chats", "calls", "people", "requests", "updates", "channels", "communities", "filter", "search", "offline"];
+const warming = new Set<string>();
 export function warmTabArt(): void {
   for (const variant of TAB_ART) {
     const src = PICTURES[variant];
-    if (seen.has(src)) continue;
+    if (seen.has(src) || warming.has(src)) continue;
+    warming.add(src);
     const img = new Image();
     img.decoding = "async";
     img.src = src;
     void img
       .decode()
       .then(() => seen.add(src))
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => warming.delete(src));
   }
 }
 // `quiet`: the screen around it fades in as one, picture and words together, once the picture is ready (Empty), so the
-// picture doesn't come into focus on its own after the words and the button are already there.
-export function EmptyArt({ variant, className, onReady, quiet = false }: { variant: EmptyArtVariant; className?: string; onReady?: () => void; quiet?: boolean }) {
+// picture doesn't come into focus on its own after the words and the button are already there; it is simply there when
+// the screen fades in. `late`: the words stopped waiting for it (a slow network), so when it does come it comes into
+// focus in its place, gently, rather than popping in under them.
+export function EmptyArt({ variant, className, onReady, quiet = false, late = false }: { variant: EmptyArtVariant; className?: string; onReady?: () => void; quiet?: boolean; late?: boolean }) {
   const [broken, setBroken] = useState(false);
   const [known] = useState(() => seen.has(PICTURES[variant]));
   const [loaded, setLoaded] = useState(known);
-  const still = (useReducedMotionConfig() ?? false) || known || quiet;
+  const reduced = useReducedMotionConfig() ?? false;
+  const still = reduced || known;
+  // Waited for by its screen and in before the screen showed: drawn at once, in the screen's own fade.
+  const together = quiet && !late;
   // A picture already in the cache can finish before React listens for its load, so it is checked when it mounts too.
   const ready = useCallback(
     (img: HTMLImageElement | null) => {
@@ -146,7 +155,7 @@ export function EmptyArt({ variant, className, onReady, quiet = false }: { varia
     <motion.span
       initial={still ? false : FOCUS_FROM}
       animate={still || loaded || broken ? FOCUS_TO : FOCUS_FROM}
-      transition={FOCUS_IN}
+      transition={together ? { duration: 0 } : FOCUS_IN}
       className={cn("mx-auto block aspect-square w-[216px] max-w-full", className)}
       // The first run's mark lands on the first Chats screen's drawing (components/parley/first-run.tsx).
       {...(variant === "chats" ? { [HANDOFF_TARGET]: "art" } : null)}

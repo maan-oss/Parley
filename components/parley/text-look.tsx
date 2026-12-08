@@ -99,6 +99,20 @@ export function useVisibleArea() {
   return { top, height };
 }
 
+// Whether the keyboard is up (lib/keyboard-viewport.ts marks <html> with data-keyboard while it is).
+function subscribeKeys(cb: () => void) {
+  const watch = new MutationObserver(cb);
+  watch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-keyboard"] });
+  return () => watch.disconnect();
+}
+function useKeysUp(): boolean {
+  return useSyncExternalStore(
+    subscribeKeys,
+    () => document.documentElement.hasAttribute("data-keyboard"),
+    () => false,
+  );
+}
+
 // The screen words are written on. It takes the words and the focus as it opens, with the caret at the end; Enter, Done or a
 // tap beside the words finishes them (onDone). `maxWidth` is the widest a line gets on screen; `family` is the page's own face,
 // for the sans look; `barWidth` lines the Done button up with the picture's edge.
@@ -111,6 +125,22 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
   // the screen is held above the keys by the app's own rule for what covers it (globals.css, .fixed.inset-0, --kb).
   const [overKeys] = useState(() => typeof document !== "undefined" && document.documentElement.hasAttribute("data-kb-overlay"));
   const pad = typing.style === "box" ? BOX_PAD : PLAIN_PAD;
+  // Folded over the keys until asked for (see the tools, below); with the keys down they are all there, and fold again the
+  // next time the keys come up.
+  const keysUp = useKeysUp();
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const [keysWere, setKeysWere] = useState(keysUp);
+  if (keysWere !== keysUp) {
+    setKeysWere(keysUp);
+    if (!keysUp) setToolsOpen(false);
+  }
+  const folded = keysUp && !toolsOpen;
+  // While it is open the keys slide over the picture behind, which stays put (app/globals.css, data-writing-on-picture).
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-writing-on-picture", "");
+    return () => root.removeAttribute("data-writing-on-picture");
+  }, []);
   useLayoutEffect(() => {
     const el = fieldRef.current;
     if (!el) return;
@@ -216,62 +246,119 @@ export function TextWriter({ typing, onChange, onDone, fieldRef, maxWidth, famil
         animate={{ opacity: 1, y: 0 }}
         transition={{ ...spring, delay: 0.04 }}
       >
-      {/* A press on a button here leaves the words' focus where it is: the keyboard stays as it was (up, or put away), rather
-          than going down at the press and being brought back up after it. The sliders still take their touches. */}
-      <Dock onPointerDown={(e: ReactPointerEvent<HTMLDivElement>) => {
-        if ((e.target as HTMLElement).closest("button")) e.preventDefault();
-      }}>
-        <SizeSlider
-          label={t("media.editor.textSize")}
-          value={typing.px}
-          min={TEXT_MIN}
-          max={TEXT_MAX}
-          rtl={rtl}
-          onChange={(px) => onChange({ px })}
-          ends={[<span key="small" className="text-[12px] leading-none font-bold">A</span>, <span key="large" className="text-[21px] leading-none font-bold">A</span>]}
-        />
-        {/* The look and the font, in one panel: the plain, box or outline look on top, then the fonts, the chosen one of each highlighted. */}
-        <div role="group" aria-label={t("media.editor.look")} className="flex w-full flex-col gap-2">
-          <div className="grid grid-cols-3 gap-1.5">
-          {TEXT_STYLES.map((s) => {
-            const on = typing.style === s;
-            const label = t(s === "box" ? "media.editor.textBox" : s === "outline" ? "media.editor.textOutline" : "media.editor.textPlain");
-            return (
-              <button
-                key={s}
+        {/* A press on a button here leaves the words' focus where it is: the keyboard stays as it was (up, or put away), rather
+            than going down at the press and being brought back up after it. The sliders still take their touches.
+            With the keys up the tools are folded into one small button over them, so the words have the room; it opens
+            into the whole panel (one shape growing into the other) and the panel's X folds it back. With the keys down the
+            panel is all there. */}
+        <motion.div
+          layout={!reduce}
+          transition={spring}
+          data-tool-dock
+          data-tools-folded={folded || undefined}
+          onPointerDown={(e: ReactPointerEvent<HTMLDivElement>) => {
+            if ((e.target as HTMLElement).closest("button")) e.preventDefault();
+          }}
+          style={{ borderRadius: folded ? 24 : 26 }}
+          className={cn(
+            "relative overflow-hidden bg-[rgb(22_22_20/0.8)] shadow-[0_20px_44px_-22px_rgb(0_0_0/0.95),inset_0_1px_0_rgb(255_255_255/0.08)] ring-1 ring-inset ring-white/[0.09] backdrop-blur-xl",
+            folded ? "mx-auto" : "mx-auto w-full max-w-[480px]",
+          )}
+        >
+          <AnimatePresence mode="popLayout" initial={false}>
+            {folded ? (
+              <motion.button
+                key="folded"
+                layout={reduce ? false : "position"}
                 type="button"
-                aria-pressed={on}
-                aria-label={label}
-                title={label}
-                onClick={() => onChange({ style: s })}
-                className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
+                aria-label={t("media.editor.look")}
+                aria-expanded={false}
+                onClick={() => setToolsOpen(true)}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                transition={fade}
+                className="focus-light flex h-12 items-center gap-2.5 ps-4 pe-3.5 text-white"
               >
-                <StyleGlyph style={s} />
-              </button>
-            );
-          })}
-          </div>
-          <div className="grid grid-cols-6 gap-1.5">
-          {TEXT_FONTS.map((f) => {
-            const on = typing.font === f.key;
-            return (
-              <button
-                key={f.key}
-                type="button"
-                aria-pressed={on}
-                aria-label={t(`media.editor.font.${f.key}`)}
-                title={t(`media.editor.font.${f.key}`)}
-                onClick={() => onChange({ font: f.key })}
-                className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
+                <FontGlyph stack={fontFamilyOf(typing.font, family)} />
+                <span aria-hidden className="size-[22px] rounded-full ring-2 ring-white/90" style={{ background: typing.color }} />
+              </motion.button>
+            ) : (
+              <motion.div
+                key="tools"
+                layout={reduce ? false : "position"}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.08 } }}
+                transition={{ ...fade, delay: keysUp ? 0.06 : 0 }}
+                className="flex w-full flex-col items-center gap-3.5 px-4 pt-4 pb-3.5"
               >
-                <FontGlyph stack={fontFamilyOf(f.key, family)} />
-              </button>
-            );
-          })}
-          </div>
-        </div>
-        <Swatches label={t("media.editor.colour")} value={typing.color} rtl={rtl} onChange={(color) => onChange({ color })} />
-      </Dock>
+                {keysUp && (
+                  <div className="-mt-1 -mb-1.5 flex w-full justify-end">
+                    <button
+                      type="button"
+                      aria-label={t("common.close")}
+                      onClick={() => setToolsOpen(false)}
+                      className="focus-light grid size-8 place-items-center rounded-full bg-white/[0.08] text-white/85 transition-colors hover:bg-white/[0.14]"
+                    >
+                      <X size={16} strokeWidth={2.2} />
+                    </button>
+                  </div>
+                )}
+                <SizeSlider
+                  label={t("media.editor.textSize")}
+                  value={typing.px}
+                  min={TEXT_MIN}
+                  max={TEXT_MAX}
+                  rtl={rtl}
+                  onChange={(px) => onChange({ px })}
+                  ends={[<span key="small" className="text-[12px] leading-none font-bold">A</span>, <span key="large" className="text-[21px] leading-none font-bold">A</span>]}
+                />
+                {/* The look and the font, in one panel: the plain, box or outline look on top, then the fonts, the chosen one of each highlighted. */}
+                <div role="group" aria-label={t("media.editor.look")} className="flex w-full flex-col gap-2">
+                  <div className="grid grid-cols-3 gap-1.5">
+                  {TEXT_STYLES.map((s) => {
+                    const on = typing.style === s;
+                    const label = t(s === "box" ? "media.editor.textBox" : s === "outline" ? "media.editor.textOutline" : "media.editor.textPlain");
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        aria-pressed={on}
+                        aria-label={label}
+                        title={label}
+                        onClick={() => onChange({ style: s })}
+                        className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
+                      >
+                        <StyleGlyph style={s} />
+                      </button>
+                    );
+                  })}
+                  </div>
+                  <div className="grid grid-cols-6 gap-1.5">
+                  {TEXT_FONTS.map((f) => {
+                    const on = typing.font === f.key;
+                    return (
+                      <button
+                        key={f.key}
+                        type="button"
+                        aria-pressed={on}
+                        aria-label={t(`media.editor.font.${f.key}`)}
+                        title={t(`media.editor.font.${f.key}`)}
+                        onClick={() => onChange({ font: f.key })}
+                        className={cn(CHOICE, on ? "metal-bright" : "bg-white/[0.06] text-white/80 hover:bg-white/[0.12] hover:text-white")}
+                      >
+                        <FontGlyph stack={fontFamilyOf(f.key, family)} />
+                      </button>
+                    );
+                  })}
+                  </div>
+                </div>
+                <Swatches label={t("media.editor.colour")} value={typing.color} rtl={rtl} onChange={(color) => onChange({ color })} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </motion.div>
     </motion.div>
   );

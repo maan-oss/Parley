@@ -384,16 +384,14 @@ html[data-theme-switch] *::after {
   --bubble-corner: 6px;
   --bubble-tail: none;
   --bubble-in: #ffffff;
-  /* Sent in ink, the app's one accent. The faint light ring keeps the bubble's edge visible on the dark theme. Read ticks are
-     the soft blue they are on a photo (messages.tsx, TickMark): read has to stand apart from delivered at a glance, and a
-     grey next to the cream of delivered did not. */
+  /* Sent in ink, the app's one accent, as one flat colour: no light along the top or round the edge (the owner asked for a
+     plain colour, 8 Dec). Read ticks are the soft blue they are on a photo (messages.tsx, TickMark): read has to stand apart
+     from delivered at a glance, and a grey next to the cream of delivered did not. */
   --bubble-out: #1f1d1a;
   --bubble-out-text: #fbf8f2;
   --read-on-out: #9bb8ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
-  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1px 2px rgb(31 29 26 / 0.22);
-  /* The sent bubble is the app's metal, as its buttons are: a little light along the top, falling away down the bubble. */
-  --bubble-out-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.03) 46%, rgb(255 255 255 / 0) 72%);
+  --bubble-out-shadow: 0 1px 2px rgb(31 29 26 / 0.22);
 }
 /* Sticker: a cartoon sticker, an ink outline and a hard drop shadow; sent in yellow, received in white. */
 [data-chat-bubble="sticker"] {
@@ -507,8 +505,6 @@ html[data-theme-switch] *::after {
   --bubble-out-text: #1f1d1a;
   --read-on-out: #2f5fb3;
   --bubble-out-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-  /* Ivory metal: brightest at the top, a breath of shade at the foot. */
-  --bubble-out-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0) 50%, rgb(60 50 35 / 0.07));
 }
 .dark [data-chat-bubble="sticker"] {
   --bubble-out-text: #1f1d1a;
@@ -3122,7 +3118,7 @@ html[data-reduce-motion="true"] [data-tab-on] :is(.connect-hand, .connect-swish)
 
 /* A keyboard over the page (lib/keyboard-viewport.ts): the app fits the part of the window left visible, so the message box
    sits just above the keys, and the room kept for the phone's own bar at the foot isn't needed while the keys are up. */
-html[data-keyboard]:not([data-kb-overlay][data-sheet-up]) [data-shell-ready] {
+html[data-keyboard]:not([data-kb-overlay][data-sheet-up], [data-kb-overlay][data-writing-on-picture]) [data-shell-ready] {
   height: var(--vvh) !important;
   transform: translateY(var(--vvt, 0px));
 }
@@ -3136,7 +3132,7 @@ html[data-keyboard] [data-composer-root] {
    rises to sit on the keys (the padding under it is the keys' height, plus however far the browser scrolled the page to
    show the field), on the keys' own curve. */
 @media (min-width: 768px) {
-  html[data-keyboard]:not([data-kb-overlay][data-sheet-up]) [data-shell-ready] {
+  html[data-keyboard]:not([data-kb-overlay][data-sheet-up], [data-kb-overlay][data-writing-on-picture]) [data-shell-ready] {
     height: 100dvh !important;
   }
   html[data-keyboard] [data-composer-root] {
@@ -3238,6 +3234,18 @@ html[data-kb-overlay][data-keyboard] [data-shell-ready] .fixed.inset-0:not([data
 }
 :where(html[data-kb-overlay] .fixed.inset-0:not([data-launch], [data-sheet-layer])) {
   transition: bottom 285ms cubic-bezier(0.2, 0, 0, 1);
+}
+/* Writing on a picture (a photo or a video update, text-look.tsx TextWriter, which marks <html> while it is open): the keys
+   slide over the picture and it stays where it is, whole, rather than being squeezed into what is left above them; only the
+   writing layer itself, with the words and their tools, stops at the top of the keys. */
+html[data-kb-overlay][data-keyboard][data-writing-on-picture] .fixed.inset-0:not([data-launch], [data-editor-typing]) {
+  bottom: 0;
+}
+html[data-kb-overlay][data-keyboard][data-writing-on-picture] [data-editor-typing].fixed.inset-0 {
+  bottom: var(--kb, 0px) !important;
+}
+html[data-kb-overlay][data-keyboard][data-writing-on-picture] [data-status-stage]:is(.h-dvh, .h-screen) {
+  height: 100dvh !important;
 }
 /* (The app's own frame is left to its rule above, which holds it still under a sheet.) */
 html[data-kb-overlay][data-keyboard] :is(.h-dvh, .h-screen):not([data-shell-ready]) {
@@ -3994,18 +4002,7 @@ main[data-screens] > [data-screen-covered] {
   }
 }
 
-/* The drawing tools (photo-editor.tsx) rise out of their capsule one after another as it opens, as Markup's do. */
-@keyframes tool-rise {
-  from { transform: translateY(46px); }
-}
-.tools-rise > * { animation: tool-rise 460ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-.tools-rise > :nth-child(2) { animation-delay: 30ms; }
-.tools-rise > :nth-child(3) { animation-delay: 60ms; }
-.tools-rise > :nth-child(4) { animation-delay: 90ms; }
-.tools-rise > :nth-child(5) { animation-delay: 120ms; }
-.tools-rise > :nth-child(6) { animation-delay: 150ms; }
-@media (prefers-reduced-motion: reduce) { .tools-rise > * { animation: none; } }
-html[data-reduce-motion="true"] .tools-rise > * { animation: none; }
+
 
 /* The video crop tool's frame (status-video-editor.tsx): the dim round the frame and the frame come up as the picture opens
    out to its whole, and the corners grow into place from their own point, rather than all being there at once. */

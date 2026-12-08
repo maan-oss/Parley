@@ -174,10 +174,15 @@ const LabelChatSheet = dynamic(() => import("./label-sheets").then((m) => m.Labe
 const loadSelect = () => import("./chat-select");
 // The long-press preview, and broadcast lists for the few who keep any.
 const BroadcastSection = dynamic(() => import("./broadcast-list").then((m) => m.BroadcastSection), { ssr: false });
-// A hold of a row lifts it with its last messages: the first hold is seconds after the list settles at the soonest, and the
-// code is fetched once idle (below) and again as a finger goes down, so it is always here by then.
-const loadPeek = () => import("./chat-peek");
-const ChatPeek = dynamic(() => loadPeek().then((m) => m.ChatPeek), { ssr: false });
+// A hold of a row lifts it with its last messages. The code is fetched soon after the list is up (below) and again as a
+// finger goes down, and the menu opens only once it is here (openMenuFor), so the card never comes up empty and then
+// fills in: a hold right after the app opens used to lift a blank card for a third of a second.
+let Peek: typeof import("./chat-peek").ChatPeek | null = null;
+const loadPeek = () =>
+  import("./chat-peek").then((m) => {
+    Peek = m.ChatPeek;
+    return m;
+  });
 const SelectBar = dynamic(() => loadSelect().then((m) => m.SelectBar), { ssr: false });
 const SelectHeaderActions = dynamic(() => loadSelect().then((m) => m.SelectHeaderActions), { ssr: false });
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
@@ -263,11 +268,11 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // Kept mounted once opened, so closing it slides it away instead of cutting it off.
   const inviteSeen = useLatch(inviting);
   usePreloadChatSheets();
-  useEffect(() => whenIdle(loadThread, 800), []);
+  useEffect(() => whenIdle(() => Promise.all([loadThread(), loadPeek()]), 800), []);
   // And what a chat fetches in its first seconds (its info page, the sticker and GIF tabs' code), while the list is at rest:
   // left to the first chat opened, a few hundred kilobytes of code arrived and ran just as the person began to use it.
   useEffect(() => whenIdle(() => Promise.all([import("./info"), import("./gif-panel"), import("./sticker-panel"), import("./invite")]), 3200), []);
-  useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect(), loadPeek()]), 2500), []);
+  useEffect(() => whenIdle(() => Promise.all([loadFolders(), import("./label-sheets"), loadSelect()]), 2500), []);
   // The favourites rise in like the rows: only when the list shows after the app has started, not with the page.
   const shortcutsRise = useFirstShow("chat-shortcuts");
   // The first time Chats shows in a visit, its shortcuts and filters come down into place with the rows under them (rows-drop),
@@ -499,7 +504,11 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
   const openMenuFor = (chat: Chat, x: number, y: number) => {
     setSwiped(null);
-    setMenu({ chat, x, y });
+    if (Peek) return setMenu({ chat, x, y });
+    // The preview's code is still on its way (a hold the moment the app opens): the menu waits the moment it takes, so the
+    // card comes up whole. Should it not come (offline, not kept), the menu opens without it.
+    const open = () => setMenu({ chat, x, y });
+    void loadPeek().then(open, open);
   };
 
   const toggleShortcut = (chatId: string) => {
@@ -1135,7 +1144,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
         anchor={menu ? { x: menu.x, y: menu.y } : null}
         title={menu?.chat.name}
         // Held on a phone, the chat lifts over the list with its last messages: a look that marks nothing read.
-        preview={menu ? <ChatPeek chat={menu.chat} state={state} /> : undefined}
+        preview={menu && Peek ? <Peek chat={menu.chat} state={state} /> : undefined}
         onPreview={menu ? () => router.push(`/chats/${menu.chat.id}`) : undefined}
       />
     </aside>
