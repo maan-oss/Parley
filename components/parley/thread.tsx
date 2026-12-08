@@ -781,8 +781,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (!other || !state.users[other]) return null;
     const list = state.messages[chat.id] ?? [];
     const shared = state.chats.some((c) => c.kind === "group" && c.memberIds.includes(other) && c.memberIds.includes(state.me.id));
-    const startedByThem = !!chat.screen || list.find((m) => !m.deleted && m.kind !== "system")?.senderId === other;
-    if (!shared && startedByThem) {
+    // A stranger: they wrote first while they weren't this person's contact (the chat is a request, or was one and was said
+    // yes to). A contact who writes first is not read as one.
+    const stranger = chat.screen?.kind === "request" || chat.met === "request";
+    if (!shared && stranger) {
       // The people you know: everyone in your other chats that you've said yes to.
       const known = new Map<Id, User>();
       for (const c of state.chats) {

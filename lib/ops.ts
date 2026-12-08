@@ -48,7 +48,8 @@ export type Op =
   | { type: "exit"; chatId: Id; userId: Id; message: Message | null }
   // A message request or a group's safety card starts (screen) or ends (null). Sent by the server only: a browser that
   // sends one is refused, and Accept, Stay and replying go through the server (lib/server/screening.ts).
-  | { type: "screen"; chatId: Id; screen: ChatScreen | null }
+  // `met`: a message request was said yes to (Chat.met), kept in the person's copy.
+  | { type: "screen"; chatId: Id; screen: ChatScreen | null; met?: "request" }
   | { type: "remove"; chatId: Id }
   | { type: "members"; chatId: Id; memberIds: Id[]; message: Message | null }
   | { type: "setMembers"; chatId: Id; memberIds: Id[]; message: Message | null }
@@ -445,6 +446,7 @@ export function reduce(state: State, op: Op): State {
           const next = { ...c };
           if (op.screen) next.screen = op.screen;
           else delete next.screen;
+          if (op.met) next.met = op.met;
           return next;
         }),
       };

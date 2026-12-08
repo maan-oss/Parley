@@ -450,6 +450,11 @@ export interface Chat {
   // request), or a group someone outside their contacts added them to (the group safety card). Set and cleared by the
   // server only, from the person's own membership (chat_members.screen); missing once they accept, reply or stay.
   screen?: ChatScreen;
+  // A one-to-one chat that began as a message request this person said yes to (Accept, replying, answering their call):
+  // the other person wasn't their contact when they wrote first. Set by the server when the request ends (engine.ts
+  // endScreen). The scam checks read messages only in chats like this or still a request (thread.tsx); someone who was
+  // already a contact when they wrote is never treated as a stranger.
+  met?: "request";
   // An encrypted group's member tags ("Treasurer", "Bride's side"): each member's short label, sealed under the group's key
   // (components/parley/member-tags.tsx). The server keeps the sealed text only. Missing when nobody has a tag.
   tagCiphers?: Record<Id, string>;

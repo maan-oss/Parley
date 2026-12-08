@@ -1,8 +1,8 @@
 import { one, run } from "./pg";
 import type { SenderFlags } from "../types";
 
-// What happened when someone started chats with people who didn't have them as a contact (a message request). A request is
-// noted when it is made (engine.ts, ensureDirectChat), and then whether that person wrote back or accepted it (endScreen),
+// What happened when someone wrote to people who didn't have them as a contact (a message request). A request is noted at
+// its first message (engine.ts, deliverToMembers), and then whether that person wrote back or accepted it (endScreen),
 // blocked the sender, or reported the chat. From these rows alone come the two things a message request can say about the
 // person who sent it (lib/types.ts, SenderFlags):
 // - flagged: how many of the people they started a chat with in the last 30 days blocked or reported them. Only people they

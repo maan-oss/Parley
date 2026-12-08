@@ -646,8 +646,11 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
   // What the alerts need to know about everyone, asked once for the whole chat rather than once for each member: who has an
   // alert to send to at all (a browser or phone set up for alerts), whose chat is on a safety card or is a request, and who
   // has blocked the sender or been blocked by them.
-  const [pushable, screened, blocked, apps, browsers] = quiet ? NO_ALERT_FACTS : await alertFacts(chatId, actor, others);
+  const [pushable, screened, blocked, apps, browsers, asked] = quiet ? NO_ALERT_FACTS : await alertFacts(chatId, actor, others);
   mark("facts", message.id);
+  // A message into a request the sender started: they have written to someone who doesn't have them as a contact, which is
+  // noted once with what that person does about it (lib/server/outreach.ts). Opening a chat without writing isn't.
+  for (const m of asked) await noteOutreach(actor, m);
   // Each member's copy is written to their own store, so several go at once: a big group's message reaches its last member in
   // about the time a small group's does, not one member after another. FAN_OUT stays under the database pool (lib/server/pg.ts).
   await eachAtOnce(others, FAN_OUT, async (m) => {
@@ -684,16 +687,17 @@ async function deliverToMembers(actor: string, chatId: string, message: Message,
 
 // For deliverToMembers: of these people, who has somewhere for an alert to go, whose copy of the chat is a request or on its
 // safety card, and who is blocked either way with the sender. alertWhileClosed asks the same of each one again before alerting.
-type AlertFacts = [pushable: Set<string>, screened: Set<string>, blocked: Set<string>, apps: Set<string>, browsers: Map<string, string[]>];
-const NO_ALERT_FACTS: AlertFacts = [new Set(), new Set(), new Set(), new Set(), new Map()];
+type AlertFacts = [pushable: Set<string>, screened: Set<string>, blocked: Set<string>, apps: Set<string>, browsers: Map<string, string[]>, asked: Set<string>];
+const NO_ALERT_FACTS: AlertFacts = [new Set(), new Set(), new Set(), new Set(), new Map(), new Set()];
 
-// Also: who has a phone app (it is always sent the alert), and the sessions of each person's browsers set up for alerts.
+// Also: who has a phone app (it is always sent the alert), the sessions of each person's browsers set up for alerts, and whose
+// copy is a request this sender started.
 async function alertFacts(chatId: string, sender: string, people: string[]): Promise<AlertFacts> {
   if (people.length === 0) return NO_ALERT_FACTS;
   const [web, native, screens, blocks] = await Promise.all([
     all<{ user_id: string; session_id: string }>("SELECT DISTINCT user_id, session_id FROM push_subscriptions WHERE user_id = ANY(?::text[])", [people]),
     all<{ user_id: string }>("SELECT DISTINCT user_id FROM native_push WHERE user_id = ANY(?::text[])", [people]),
-    all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ? AND screen IN ('request', 'group')", [chatId]),
+    all<{ user_id: string; screen: string; screen_by: string | null }>("SELECT user_id, screen, screen_by FROM chat_members WHERE chat_id = ? AND screen IN ('request', 'group')", [chatId]),
     all<{ user_id: string; blocked_id: string }>("SELECT user_id, blocked_id FROM blocks WHERE (user_id = ? AND blocked_id = ANY(?::text[])) OR (blocked_id = ? AND user_id = ANY(?::text[]))", [
       sender,
       people,
@@ -709,6 +713,7 @@ async function alertFacts(chatId: string, sender: string, people: string[]): Pro
     new Set(blocks.map((r) => (r.user_id === sender ? r.blocked_id : r.user_id))),
     new Set(native.map((r) => r.user_id)),
     browsers,
+    new Set(screens.filter((r) => r.screen === "request" && r.screen_by === sender).map((r) => r.user_id)),
   ];
 }
 
@@ -2371,8 +2376,6 @@ export async function ensureDirectChat(a: string, b: string, consent = false): P
       "INSERT INTO chat_members (chat_id, user_id, role, joined_at, screen, screen_by, screen_at) VALUES (?, ?, 'member', ?, ?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING",
       [id, b, now, ...(hold ? ["held", a, now] : screenColumns(request ? "request" : null, a, now))],
     );
-    // Starting a chat with someone who doesn't have you as a contact is noted, with what they do about it (lib/server/outreach.ts).
-    if (request) await noteOutreach(a, b, now);
     await send(a, await chatOps(a, id));
     if (!hold) await send(b, await chatOps(b, id));
     // A new one-to-one chat makes them each other's contacts, so their status updates show at once. A request makes `b` a
@@ -2419,7 +2422,7 @@ export async function endScreen(actor: string, chatId: string): Promise<boolean>
     const other = others[0];
     const statusesBefore = other ? await statusPairBefore(actor, other) : null;
     await clearScreen(chatId, actor);
-    await send(actor, [{ type: "screen", chatId, screen: null }]);
+    await send(actor, [{ type: "screen", chatId, screen: null, met: "request" }]);
     if (!other) return true;
     await outreachAnswered(other, actor);
     if (statusesBefore) await statusPairChanged(actor, other, statusesBefore);

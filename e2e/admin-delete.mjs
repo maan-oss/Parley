@@ -127,9 +127,11 @@ try {
   await A.getByRole("button", { name: "Delete for everyone", exact: true }).click();
   await waitFor(async () => (await storedDeleted(benId, benMessageId)) === true && (await storedDeleted(annId, benMessageId)) === true, "deleted for everyone on the server");
   log(true, "the admin's delete for everyone is kept for both copies");
+  // Opening the chat shows Ben's kept copy at once and then what changed while he was away, so the message goes within a
+  // moment rather than at the first frame.
   await B.goto(`${BASE}/chats/${gid}`);
-  await B.waitForTimeout(800);
-  log((await B.locator("[data-bubble]").filter({ hasText: "Ben says something" }).count()) === 0, "Ben no longer sees his deleted message");
+  const gone = await B.locator("[data-bubble]").filter({ hasText: "Ben says something" }).waitFor({ state: "detached", timeout: 5000 }).then(() => true, () => false);
+  log(gone, "Ben no longer sees his deleted message");
   await shot(A, "2-a-deleted.png");
 
   log(errors.length === 0, "no page errors", errors.join("; "));

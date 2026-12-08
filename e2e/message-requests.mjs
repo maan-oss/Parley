@@ -350,6 +350,16 @@ try {
     Rp.on("pageerror", (e) => errors.push(`rae: ${e.message}`));
   }
 
+  // Said yes to, Sam is still someone who wrote first while he wasn't Rae's contact (Chat.met): what he asks for still counts,
+  // and that is kept in Rae's own copy.
+  await S.goto(samChat);
+  await send(S, `Please share the OTP you just got ${R}`);
+  await Rp.goto(samChat);
+  const samBand = Rp.getByRole("note", { name: "Be careful with this chat", exact: true });
+  await check("Sam's accepted chat still warns when he asks for a code", samBand.waitFor({ timeout: T }));
+  await Rp.reload();
+  await check("and still does after a reload, from Rae's own copy", samBand.waitFor({ timeout: T }));
+
   // ===== 3. The scam band, and Block =====
   await openRequest(Rp, tiaChat);
   await check("Tia's request shows the scam band on top", Rp.getByRole("note", { name: "Be careful with this chat", exact: true }).waitFor({ timeout: T }));

@@ -2597,12 +2597,12 @@ html[data-switching][data-reduce-motion="true"] body::after {
 .dark [data-plus-theme="ink"], :root.dark[data-plus-theme="ink"] { --metal-top: #fffcf5; --metal-mid: #ece6da; --metal-bottom: #cdc6b7; --metal-text: #1f1d1a; }
 
 /* A create-account screen's button before its answer is ready (auth-screen.tsx): no metal, just a quiet tint of the ink and its
-   words faint, so it reads as waiting rather than broken. It can still be pressed, which says what is missing. Outside the
-   layers, so it wins over the metal and its hover. */
+   words softer, so it reads as waiting rather than broken. It can still be pressed, which says what is missing, so its words
+   keep a readable contrast (4.5:1, e2e/a11y-axe.mjs). Outside the layers, so it wins over the metal and its hover. */
 button[data-ready="false"]:not([aria-busy="true"]) {
   background-image: none;
   background-color: color-mix(in oklab, var(--foreground) 7%, transparent);
-  color: color-mix(in oklab, var(--foreground) 38%, transparent);
+  color: color-mix(in oklab, var(--foreground) 66%, transparent);
   box-shadow: none;
 }
 
