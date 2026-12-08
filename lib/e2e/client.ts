@@ -13,7 +13,7 @@ import { e2eAddKeys, e2eClaim, e2eDevices, e2eKemKeys, e2eRegisterDevice, e2eRot
 import { loadCrypto, type CryptoLib } from "./crypto-lib";
 import { KEM_ROTATE_MS, isPqBody, kemSignedText, needsEpoch, newKemKey, pqKey, pqUnwrap, pqWrap, rotatedKem, type KemOwn, type KemPublic, type PqPeer } from "./pq";
 import { ENVELOPE_VERSION, MAX_HISTORY_CHARS, parseEnvelope, type Envelope, type HistoryBatch, type Payload } from "./envelope";
-import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems } from "./store";
+import { clearAll, deleteItem, getItem, getItems, sealStore, setItem, setItems, setTogether, type StoreWrite } from "./store";
 import { clearDeviceCopy, unsealDeviceCopy } from "../device-store";
 import { forgetKeptScreens } from "../sw-client";
 import { knownAccounts, spaced } from "../account-space";
@@ -552,6 +552,24 @@ export async function rememberPlain(messageId: string, payload: Payload): Promis
   }
 }
 
+// What rememberPlain keeps, as writes to make together with the session that opened them (decryptUnlocked's `keep`).
+function plainWrites(items: { id: string; p: Payload }[]): StoreWrite[] {
+  const plain: [string, unknown][] = [];
+  const keys: [string, unknown][] = [];
+  for (const { id, p } of items) {
+    const { v, body, meta, media } = p;
+    plain.push([id, media === undefined ? { v, body, meta } : { v, body, meta, media }]);
+    for (const [mediaId, m] of Object.entries(media ?? {})) {
+      const record = mediaRecordOf(m);
+      if (record) keys.push([mediaId, record]);
+    }
+  }
+  return [
+    { name: "plain", entries: plain },
+    { name: "media", entries: keys },
+  ];
+}
+
 // Keeps the text of many messages at once, from a chat backup (lib/e2e/cloud-backup.ts), with the keys of their files. Only
 // messages this browser has no text for are written: what it has read itself, or was given by another device, is as new or
 // newer. Two store transactions for the whole batch. Returns how many were new here.
@@ -652,18 +670,22 @@ export function openEnvelope(messageId: string, senderId: string, cipher: string
     }
     const envelope = parseEnvelope(cipher);
     if (!envelope) return null;
-    const text = await decryptUnlocked(envelope, senderId);
+    // Kept with the session that opened it, in one write: a message key is used up once read.
+    const text = await decryptUnlocked(envelope, senderId, async (opened) => {
+      const p = parsePayload(opened);
+      return p ? plainWrites([{ id: messageId, p }]) : [];
+    });
     if (text === null) return null;
-    const payload = parsePayload(text);
-    if (!payload) return null;
-    await rememberPlain(messageId, payload);
-    return payload;
+    return parsePayload(text);
   });
 }
 
 // Decrypts an envelope sent to this device by one of the devices of `senderId`. Returns the text inside it, or null when
 // this device can't read it. Unlocked: call only from inside exclusive().
-async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<string | null> {
+// `keep`: what to keep from the text, written in the same transaction as the session and account that opened it. Reading a
+// message uses up its key, so a page closed between the two (the app swiped away, a reload just as a message arrived) used to
+// leave the key spent and the text never kept: on its next delivery the message couldn't be read, and showed as waiting.
+async function decryptUnlocked(envelope: Envelope, senderId: string, keep?: (text: string) => Promise<StoreWrite[]>): Promise<string | null> {
   const Olm = await loadOlm();
   const self = await identityUnlocked();
   const mine = envelope.c[self.deviceId];
@@ -690,6 +712,8 @@ async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<st
   let session: Session | null = null;
   let text: string | null = null;
   let rest: string[] = [];
+  // The account with the one-time key a new session used up, kept with that session (never one without the other).
+  let spentAccount: string | null = null;
   try {
     const held = await sessionsWith(envelope.sd);
     if (mine.t === 0) {
@@ -718,7 +742,7 @@ async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<st
         } finally {
           started.free();
         }
-        await setItem("kv", "account", account.pickle(self.pickleKey));
+        spentAccount = account.pickle(self.pickleKey);
       }
       rest = held.filter((_, i) => i !== matched);
     } else {
@@ -737,7 +761,12 @@ async function decryptUnlocked(envelope: Envelope, senderId: string): Promise<st
     }
     // The session that read the message goes first, so it is the one used to send next. Olm has now shown the message is
     // from that device, so what the post-quantum layer learned from it is kept too.
-    await setItems("sessions", [[envelope.sd, [session.pickle(self.pickleKey), ...rest].slice(0, MAX_SESSIONS)], ...(peerNext ? [[pqKey(envelope.sd), peerNext] as [string, unknown]] : [])]);
+    const kept = keep && text !== null ? await keep(text).catch(() => []) : [];
+    await setTogether([
+      ...(spentAccount ? [{ name: "kv", entries: [["account", spentAccount]] } satisfies StoreWrite] : []),
+      { name: "sessions", entries: [[envelope.sd, [session.pickle(self.pickleKey), ...rest].slice(0, MAX_SESSIONS)], ...(peerNext ? [[pqKey(envelope.sd), peerNext] as [string, unknown]] : [])] },
+      ...kept,
+    ]);
   } catch {
     return null;
   } finally {
@@ -791,30 +820,38 @@ export function openHistoryBatch(cipher: string, userId: string): Promise<Histor
   return exclusive(async () => {
     const envelope = parseEnvelope(cipher, MAX_HISTORY_CHARS);
     if (!envelope) return null;
-    const text = await decryptUnlocked(envelope, userId);
+    // The batch's texts and keys are kept with the session that opened it, in one write (decryptUnlocked).
+    const text = await decryptUnlocked(envelope, userId, async (opened) => {
+      const batch = historyOf(opened);
+      if (!batch) return [];
+      return plainWrites([...batch.messages, ...(batch.keys ?? []).map((k) => ({ id: `group:${k.chatId}`, p: { v: ENVELOPE_VERSION, body: "", meta: { key: k.key } } as Payload }))]);
+    });
     if (text === null) return null;
-    let value: Partial<HistoryBatch> | null;
-    try {
-      value = JSON.parse(text) as Partial<HistoryBatch> | null;
-    } catch {
-      return null;
-    }
-    if (!value || value.v !== ENVELOPE_VERSION || !Array.isArray(value.messages)) return null;
-    const messages: HistoryBatch["messages"] = [];
-    for (const m of value.messages) {
-      if (!m || typeof m.id !== "string" || m.id.length === 0 || m.id.length > 100 || !isPayload(m.p)) return null;
-      messages.push({ id: m.id, p: m.p });
-    }
-    const keys: NonNullable<HistoryBatch["keys"]> = [];
-    for (const k of Array.isArray(value.keys) ? value.keys : []) {
-      if (!k || typeof k.chatId !== "string" || k.chatId.length === 0 || k.chatId.length > 100 || typeof k.key !== "string") return null;
-      keys.push({ chatId: k.chatId, key: k.key });
-    }
-    for (const m of messages) await rememberPlain(m.id, m.p);
-    // A group's key is kept under its own id (lib/e2e/group.ts), so it is read back the same way.
-    for (const k of keys) await rememberPlain(`group:${k.chatId}`, { v: ENVELOPE_VERSION, body: "", meta: { key: k.key } });
-    return { v: ENVELOPE_VERSION, messages, ...(keys.length ? { keys } : {}) };
+    return historyOf(text);
   });
+}
+
+// A batch of earlier messages as it was sealed, checked; null when it is malformed.
+function historyOf(text: string): HistoryBatch | null {
+  let value: Partial<HistoryBatch> | null;
+  try {
+    value = JSON.parse(text) as Partial<HistoryBatch> | null;
+  } catch {
+    return null;
+  }
+  if (!value || value.v !== ENVELOPE_VERSION || !Array.isArray(value.messages)) return null;
+  const messages: HistoryBatch["messages"] = [];
+  for (const m of value.messages) {
+    if (!m || typeof m.id !== "string" || m.id.length === 0 || m.id.length > 100 || !isPayload(m.p)) return null;
+    messages.push({ id: m.id, p: m.p });
+  }
+  const keys: NonNullable<HistoryBatch["keys"]> = [];
+  for (const k of Array.isArray(value.keys) ? value.keys : []) {
+    if (!k || typeof k.chatId !== "string" || k.chatId.length === 0 || k.chatId.length > 100 || typeof k.key !== "string") return null;
+    keys.push({ chatId: k.chatId, key: k.key });
+  }
+  // A group's key is kept under its own id (lib/e2e/group.ts), so it is read back the same way (openHistoryBatch keeps both).
+  return { v: ENVELOPE_VERSION, messages, ...(keys.length ? { keys } : {}) };
 }
 
 // This browser's device id, or null when it has none (signed out, or its keys couldn't be set up).

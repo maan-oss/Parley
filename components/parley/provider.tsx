@@ -1748,8 +1748,14 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           const keys = event.keys;
           queueInbound(async () => {
             const stored = await storeGroupKeys(keys).catch(() => 0);
-            if (stored === 0) return;
-            void reopenWaiting(true, new Set(keys.map((k) => k.chatId)));
+            if (stored > 0) return void reopenWaiting(true, new Set(keys.map((k) => k.chatId)));
+            // None could be kept just now (the sender's devices couldn't be looked up): tried again in a moment, from the
+            // server, so a message that came with it doesn't wait for the next reconnect.
+            window.setTimeout(() => {
+              void takeGroupKeys().then((n) => {
+                if (n > 0) void reopenWaiting(true);
+              }, () => 0);
+            }, 4000);
           });
           return;
         }

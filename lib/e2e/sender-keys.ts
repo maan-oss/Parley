@@ -67,23 +67,31 @@ function padded(payload: Payload): string {
   return text + " ".repeat((PAD_BLOCK - (text.length % PAD_BLOCK)) % PAD_BLOCK);
 }
 
-// Keeps a session to read with. An existing one stays unless the new one opens from an earlier index.
-async function keepInbound(olm: Olm, pickleKey: string, sessionKey: string, imported: boolean, record: Omit<Inbound, "pickle" | "first">, sessionId: string): Promise<boolean> {
+// A session to read with, as it is kept; null when it isn't one or isn't new here (an existing one stays unless the new one
+// opens from an earlier index).
+async function inboundEntry(olm: Olm, pickleKey: string, sessionKey: string, imported: boolean, record: Omit<Inbound, "pickle" | "first">, sessionId: string): Promise<[string, Inbound] | null> {
   let session: ReturnType<Olm["GroupIn"]["create"]> | null = null;
   try {
     session = imported ? olm.GroupIn.import(sessionKey) : olm.GroupIn.create(sessionKey);
-    if (session.session_id() !== sessionId) return false;
+    if (session.session_id() !== sessionId) return null;
     const first = session.first_known_index();
     const key = inKey(record.sender, record.sd, sessionId);
     const held = await getItem<Inbound>("sessions", key);
-    if (held && (held.chat !== record.chat || held.first <= first)) return false;
-    await setItem("sessions", key, { ...record, pickle: session.pickle(pickleKey), first } satisfies Inbound);
-    return true;
+    if (held && (held.chat !== record.chat || held.first <= first)) return null;
+    return [key, { ...record, pickle: session.pickle(pickleKey), first }];
   } catch {
-    return false;
+    return null;
   } finally {
     session?.free();
   }
+}
+
+// Keeps a session to read with (inboundEntry).
+async function keepInbound(olm: Olm, pickleKey: string, sessionKey: string, imported: boolean, record: Omit<Inbound, "pickle" | "first">, sessionId: string): Promise<boolean> {
+  const entry = await inboundEntry(olm, pickleKey, sessionKey, imported, record, sessionId);
+  if (!entry) return false;
+  await setItem("sessions", entry[0], entry[1]);
+  return true;
 }
 
 // Gives this device's session to some member devices: its key at the current index, sealed with Olm to each, sent in batches.
@@ -234,10 +242,10 @@ export async function storeGroupKeys(rows: GroupKeyRow[]): Promise<number> {
 }
 
 async function storeRows(rows: GroupKeyRow[]): Promise<{ stored: number; taken: number }> {
-  const { stored, taken } = await e2eCore.exclusive(async () => {
+  const { stored, taken, left } = await e2eCore.exclusive(async () => {
     const olm = await e2eCore.olm();
     const self = await e2eCore.device();
-    const out = { stored: 0, taken: [] as string[] };
+    const out = { stored: 0, taken: [] as string[], left: 0 };
     for (const r of rows) {
       if (r.device !== self.deviceId) continue;
       if (!isSessionId(r.sessionId) || !isDeviceId(r.senderDevice) || typeof r.chatId !== "string" || typeof r.senderId !== "string") continue;
@@ -245,23 +253,32 @@ async function storeRows(rows: GroupKeyRow[]): Promise<{ stored: number; taken: 
         out.taken.push(r.sessionId);
         continue;
       }
-      let text: string | null;
+      let kept = false;
       try {
-        // Only a device the server lists for the sender opens it (client.ts, decryptUnlocked).
-        text = await e2eCore.open({ v: ENVELOPE_VERSION, sd: r.senderDevice, c: { [self.deviceId]: r.entry } }, r.senderId);
+        // Only a device the server lists for the sender opens it (client.ts, decryptUnlocked). The session it carries is kept
+        // in the same write as the Olm session that opened it, so a page closed half way can't spend the one and lose the other.
+        await e2eCore.open({ v: ENVELOPE_VERSION, sd: r.senderDevice, c: { [self.deviceId]: r.entry } }, r.senderId, async (text) => {
+          const gk = e2eCore.payload(text)?.gk;
+          // The share must be the session it is filed under, from the device that sealed it, for the chat it came in.
+          if (!gk || gk.c !== r.chatId || gk.s !== r.sessionId || gk.sd !== r.senderDevice || typeof gk.k !== "string" || gk.x) return [];
+          const entry = await inboundEntry(olm, self.pickleKey, gk.k, false, { chat: r.chatId, sender: r.senderId, sd: r.senderDevice }, r.sessionId);
+          if (!entry) return [];
+          kept = true;
+          return [{ name: "sessions", entries: [entry] }];
+        });
       } catch {
-        // The sender's devices couldn't be asked for: left on the server for the next try.
+        // The sender's devices couldn't be asked for: left on the server for the next try (takeGroupKeys).
+        out.left += 1;
         continue;
       }
       out.taken.push(r.sessionId);
-      const gk = text === null ? undefined : e2eCore.payload(text)?.gk;
-      // The share must be the session it is filed under, from the device that sealed it, for the chat it came in.
-      if (!gk || gk.c !== r.chatId || gk.s !== r.sessionId || gk.sd !== r.senderDevice || typeof gk.k !== "string" || gk.x) continue;
-      if (await keepInbound(olm, self.pickleKey, gk.k, false, { chat: r.chatId, sender: r.senderId, sd: r.senderDevice }, r.sessionId)) out.stored += 1;
+      if (kept) out.stored += 1;
     }
     return out;
   });
   if (taken.length) await ackGroupKeys(taken).catch(() => undefined);
+  // Some are still on the server: the next message that needs one takes them again.
+  if (left) waiting = true;
   return { stored, taken: taken.length };
 }
 

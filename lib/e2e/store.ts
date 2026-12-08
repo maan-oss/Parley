@@ -8,7 +8,7 @@ import { spaced } from "../account-space";
 const E2E_DB = "parley-e2e";
 const VERSION = 1;
 const STORES = ["kv", "sessions", "plain", "media"] as const;
-type StoreName = (typeof STORES)[number];
+export type StoreName = (typeof STORES)[number];
 
 let dbPromise: Promise<IDBDatabase> | null = null;
 const memory = new Map<StoreName, Map<string, unknown>>(STORES.map((s) => [s, new Map()]));
@@ -103,6 +103,37 @@ export async function getItems<T>(name: StoreName, keys: string[]): Promise<Map<
     if (value !== undefined) out.set(key, value);
   }
   return out;
+}
+
+// Writes to several stores in one transaction: all of it is kept, or none of it. Where a message key is used up and what it
+// opened is kept in the same breath (client.ts decryptUnlocked), a page closed between the two would otherwise keep the used
+// key and lose what it opened, and the message could never be read again on this device.
+export interface StoreWrite {
+  name: StoreName;
+  entries: [string, unknown][];
+}
+export async function setTogether(writes: StoreWrite[]): Promise<void> {
+  const all = writes.filter((w) => w.entries.length > 0);
+  if (sealed || all.length === 0) return;
+  for (const w of all) for (const [key, value] of w.entries) memory.get(w.name)!.set(key, value);
+  if (!useMemory && typeof indexedDB !== "undefined") {
+    try {
+      const db = await open();
+      if (sealed) return;
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction([...new Set(all.map((w) => w.name))], "readwrite");
+        for (const w of all) {
+          const store = tx.objectStore(w.name);
+          for (const [key, value] of w.entries) store.put(value, key);
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error);
+      });
+    } catch {
+      useMemory = true;
+    }
+  }
 }
 
 // Several values of one store, written in one transaction. `mirror: false` keeps them only in IndexedDB, not also in this
