@@ -1,5 +1,6 @@
 import { all, one, run } from "./pg";
 import { contactListOf, isContact } from "./contacts";
+import { senderFlags } from "./outreach";
 import type { ChatScreen } from "../types";
 
 // Message requests and the group safety card: the chats a person hasn't said yes to yet.
@@ -50,14 +51,18 @@ export async function clearScreen(chatId: string, userId: string): Promise<void>
   await run("UPDATE chat_members SET screen = NULL, screen_by = NULL, screen_at = ? WHERE chat_id = ? AND user_id = ?", [Date.now(), chatId, userId]);
 }
 
-// The screen as this person's copy of the chat carries it, or undefined when there is none. A group's card also gets when
-// the group was made, which of the person's contacts are in it (not counting whoever added them), and its community.
+// The screen as this person's copy of the chat carries it, or undefined when there is none. A request also gets what Parley
+// has seen its sender do, when that is worth saying (lib/server/outreach.ts). A group's card gets when the group was made,
+// which of the person's contacts are in it (not counting whoever added them), and its community.
 export async function screenFor(chatId: string, userId: string): Promise<ChatScreen | undefined> {
   const row = await one<ScreenRow>("SELECT screen, screen_by, screen_at FROM chat_members WHERE chat_id = ? AND user_id = ?", [chatId, userId]);
   if (!row || (row.screen !== "request" && row.screen !== "group")) return undefined;
   const by = row.screen_by ?? "";
   const at = Number(row.screen_at ?? 0);
-  if (row.screen === "request") return { kind: "request", by, at };
+  if (row.screen === "request") {
+    const sender = by ? await senderFlags(by) : undefined;
+    return { kind: "request", by, at, ...(sender ? { sender } : {}) };
+  }
   const chat = await one<{ created_at: number; community_id: string | null }>("SELECT created_at, community_id FROM chats WHERE id = ?", [chatId]);
   const members = new Set((await all<{ user_id: string }>("SELECT user_id FROM chat_members WHERE chat_id = ?", [chatId])).map((r) => r.user_id));
   const contacts = (await contactListOf(userId)).filter((id) => id !== by && id !== userId && members.has(id)).slice(0, 12);

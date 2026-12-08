@@ -1,6 +1,6 @@
 // Unit checks for the scam rules in lib/scam.ts. No server needed:
 //   node --experimental-strip-types e2e/scam-signals.mjs
-import { looksLikeScam, scamScore, scamSignals, strangerWarning, WARNING_SCORE } from "../lib/scam.ts";
+import { looksLikeScam, scamReasons, scamScore, scamSignals, strangerReasons, strangerWarning, WARNING_SCORE } from "../lib/scam.ts";
 
 let failed = 0;
 const check = (ok, label, extra = "") => {
@@ -30,6 +30,9 @@ const scams = [
   ["asks for card details", ["Send me your card number and I will process the refund"]],
   ["a look-alike address", ["Your account is on hold, verify at https://sbi-kyc-update.xyz/login"]],
   ["a link that's only a number", ["Your parcel is waiting, confirm delivery at http://185.22.14.9/track urgently"]],
+  ["a bank with a threat", ["This is your bank. Your account will be blocked within 24 hours"]],
+  ["'digital arrest'", ["This is the cyber cell. There is an FIR against you and you will be arrested"]],
+  ["gift cards", ["I'm stuck in a meeting, can you buy me Google Play gift cards and send the codes"]],
 ];
 
 // Messages that should not warn: friends, ordinary links and everyday words.
@@ -44,6 +47,13 @@ const ordinary = [
   ["sharing a screen in a meeting, no other signs", ["Can you share your screen when we start?"]],
   ["'top' and 'stop' aren't codes", ["Stop by the top floor, we're at the end of the hall"]],
   ["sales talk with a percentage", ["Our sales grew 10% weekly over the summer"]],
+  // Ones the old adding-up rules warned about, from a word or two that friends use too.
+  ["at the bank right now", ["Sorry, I'm at the bank right now, call you after"]],
+  ["urgent money talk", ["Urgent: did you get the GPay I sent for the tickets?"]],
+  ["their own part-time job", ["Can't talk, I'm at my part-time job till 6"]],
+  ["winning a bet", ["You won the bet, I owe you a coffee"]],
+  ["recommending an app", ["Install the app Strava and join our running club"]],
+  ["a parcel on its way", ["Your parcel from the courier is at my place, come get it"]],
 ];
 
 for (const [label, texts] of scams) {
@@ -52,6 +62,22 @@ for (const [label, texts] of scams) {
 for (const [label, texts] of ordinary) {
   check(!looksLikeScam(texts), `does not warn: ${label}`, `score ${scamScore(scamSignals(texts))}`);
 }
+
+// Each warning says what was done, in order of how serious it is.
+const said = (texts) => scamReasons(texts).join(",");
+check(said(["Please share the OTP you just got"]) === "secret", "a code request is 'secret'", said(["Please share the OTP you just got"]));
+check(said(["Send me your card number for the refund"]) === "secret", "card details are 'secret'");
+check(said(["Install AnyDesk so I can help"]) === "app", "a remote-control app is 'app'");
+check(said(["Share your screen so the bank can check"]) === "app", "a screen asked for beside a bank is 'app'");
+check(said(["Pay the customs fee to release your parcel"]) === "pay", "a fee is 'pay'");
+check(said(["Hi Mum, it's my new number"]) === "newNumber", "'new number' is said as itself");
+check(said(["Track it at bit.ly/abc"]) === "hiddenLink", "a shortened link is 'hiddenLink'");
+check(said(["Electricity board: your connection will be disconnected tonight"]) === "official", "an office with a threat is 'official'");
+check(said(["You have won a lucky draw! Details at https://example.com/win"]) === "prize", "a prize with a link is 'prize'");
+check(said(["We have a part-time job for you"]) === "job", "a job offer is 'job'");
+check(said(["Guaranteed returns on crypto"]) === "investment", "guaranteed returns is 'investment'");
+const many = said(["Share the OTP now", "Pay the processing fee at bit.ly/x"]);
+check(many === "secret,pay,hiddenLink", "several reasons come most serious first", many);
 
 // One code request warns by itself, and a link alone never does.
 check(looksLikeScam(["Send me the OTP you just got"]), "a code request warns on its own");
@@ -119,6 +145,10 @@ check(
 check(
   !strangerWarning({ ...base, messages: [{ senderId: "them", kind: "image", body: scamText, deleted: false }] }),
   "only text is read",
+);
+check(
+  strangerReasons({ ...base, messages: [{ senderId: "them", kind: "text", body: scamText, deleted: false }] }).join(",") === "pay",
+  "the stranger's warning says why",
 );
 
 if (failed) {

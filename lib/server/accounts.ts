@@ -80,9 +80,6 @@ export async function userRowByHandle(handle: string): Promise<UserRow | undefin
 // How one person appears to another. Last seen and online, the photo and the about line each follow
 // the owner's privacy choice for that viewer (see contacts.ts). Hidden parts come back empty, so they
 // never reach the viewer's browser.
-// How long an account counts as new for the people it writes to (User.newAccount).
-export const NEW_ACCOUNT_MS = 14 * 24 * 60 * 60 * 1000;
-const isNew = (row: Pick<UserRow, "id" | "created_at">, self: boolean) => !self && !row.id.startsWith("gu_") && Date.now() - Number(row.created_at) < NEW_ACCOUNT_MS;
 
 export async function userFor(viewerId: string, targetId: string): Promise<User | null> {
   const row = await userRow(targetId);
@@ -121,7 +118,6 @@ export async function userFor(viewerId: string, targetId: string): Promise<User 
     ...(row.id.startsWith("gu_") ? { guest: true } : {}),
     ...(showBusiness ? { business } : {}),
     ...(sealed ? { sealed } : {}),
-    ...(isNew(row, self) ? { newAccount: true } : {}),
   };
 }
 
@@ -187,7 +183,6 @@ export async function usersFor(viewerId: string, targetIds: Iterable<string>): P
       ...(row.id.startsWith("gu_") ? { guest: true } : {}),
       ...(business ? { business } : {}),
       ...(sealed ? { sealed } : {}),
-      ...(isNew(row, self) ? { newAccount: true } : {}),
     });
   }
   return out;

@@ -78,9 +78,6 @@ export interface User {
   // A sealed profile (lib/e2e/profile.ts): the server sends "" for about, photo and banner, and these instead, which the
   // browser opens with the person's profile key. Missing for a profile from before sealing, which is plain.
   sealed?: SealedProfile;
-  // The account was made in the last two weeks (lib/server/accounts.ts, NEW_ACCOUNT_MS). Sent to other people only, never to
-  // its owner: a message request from a brand-new account is a common opening for a scam, so it is said beside the request.
-  newAccount?: boolean;
 }
 
 // What the server gives one viewer of a sealed profile. Each field is there only when the owner's privacy choice lets this
@@ -480,6 +477,17 @@ export interface ChatScreen {
   made?: number;
   contacts?: Id[];
   community?: string;
+  // Requests only: what Parley has seen the person who started it do, when it is worth saying (lib/server/outreach.ts).
+  sender?: SenderFlags;
+}
+
+// Facts about how someone has been starting chats with people who don't have them as a contact. Each is there only past its
+// mark, so most requests carry neither.
+export interface SenderFlags {
+  // How many of the people they started a chat with in the last 30 days blocked or reported them (3 or more).
+  flagged?: number;
+  // How many people they started a chat with in the last 7 days, when it is 20 or more and at most one in five wrote back.
+  reached?: number;
 }
 
 // Who may do something in a group: everyone in it, or only its admins.

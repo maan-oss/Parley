@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import * as motion from "motion/react-m";
-import { Building2, CalendarDays, Check, Flag, LogOut, ShieldAlert, ShieldQuestion, Trash2, UserRoundPlus, UserX, Users, Sparkle } from "lucide-react";
+import { Building2, CalendarDays, Check, Flag, LogOut, MessageCircleOff, ShieldAlert, ShieldQuestion, Trash2, UserRoundPlus, UserX, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { answered } from "@/lib/i18n/errors";
 import type { Chat } from "@/lib/types";
@@ -13,6 +13,7 @@ import { useI18n } from "./i18n";
 import { Avatar, Button, Spinner, spring } from "./ui";
 import { nameList } from "./activity";
 import { groupsInCommon, partnerOf, type RequestActions } from "./requests";
+import { useSenderFlags } from "./sender-flags";
 
 // The cards an open chat shows while it waits to be decided (README: Message requests): a message request's card over the
 // message box, and the safety card a group from a stranger opens on. Kept apart from the actions (requests.tsx), which the
@@ -21,7 +22,9 @@ import { groupsInCommon, partnerOf, type RequestActions } from "./requests";
 const DAY = 86_400_000;
 
 // The card over the message box in a message request: who this is (their picture, not a contact, the groups you share,
-// a brand-new account), and Block, Report, Delete and Accept in one row under it. Replying accepts too, so the box stays.
+// and what Parley has seen them do when it is worth saying: blocked or reported by several people they wrote to, or writing
+// to many people who mostly don't answer), and Block, Report, Delete and Accept in one row under it. Replying accepts too,
+// so the box stays.
 // The actions and their sheets belong to the screen around it (useRequestActions), since blocking takes the card away
 // while the report sheet is still open.
 //
@@ -40,6 +43,11 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
   const together =
     shared.length === 0 ? t("chats.requests.noGroups") : shared.length === 1 ? t("chats.requests.oneGroup", { name: shared[0].name }) : t("chats.requests.groups", { count: shared.length });
   const busy = actions.busy === chat.id;
+  const flags = useSenderFlags(chat);
+  const facts: { key: string; icon: typeof Flag; text: string }[] = [
+    ...(flags?.flagged ? [{ key: "flagged", icon: Flag, text: t("chats.requests.flagged", { count: flags.flagged }) }] : []),
+    ...(flags?.reached ? [{ key: "reached", icon: MessageCircleOff, text: t("chats.requests.reached", { count: flags.reached }) }] : []),
+  ];
   const quiet: { key: string; label: string; icon: typeof UserX; tone: "danger" | "plain"; run: () => void }[] = [
     { key: "block", label: t("chats.requests.block"), icon: UserX, tone: "danger", run: () => actions.block(chat) },
     { key: "report", label: t("chats.requests.report"), icon: Flag, tone: "danger", run: () => actions.report(chat) },
@@ -73,18 +81,16 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
           </p>
         </div>
       </div>
-      {/* A brand-new account asking to talk is worth knowing about before replying (User.newAccount). */}
-      {person?.newAccount && (
-        <p
-          data-new-account
-          className="mx-3 mt-3 flex flex-wrap items-center gap-x-2 gap-y-0.5 rounded-[14px] bg-[color-mix(in_oklab,#d97706_11%,transparent)] px-3 py-2 text-[13px] leading-snug"
-        >
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[color-mix(in_oklab,#b45309_88%,var(--foreground))]">
-            <Sparkle size={13} strokeWidth={2.2} aria-hidden />
-            {t("chats.requests.newAccount")}
-          </span>
-          <span className="text-muted-foreground">{t("chats.requests.newAccountNote")}</span>
-        </p>
+      {/* What Parley has seen them do (lib/server/outreach.ts): facts with a number, never a guess from who they are. */}
+      {facts.length > 0 && (
+        <ul role="list" data-sender-flags className="mx-3 mt-3 flex flex-col gap-1.5 rounded-[14px] bg-(--danger)/[0.08] px-3 py-2.5 text-[13px] leading-snug">
+          {facts.map((f) => (
+            <li key={f.key} data-sender-flag={f.key} className="flex items-start gap-2" dir="auto">
+              <f.icon size={14} strokeWidth={2.1} aria-hidden className="mt-[2px] shrink-0 text-(--danger)" />
+              <span className="min-w-0">{f.text}</span>
+            </li>
+          ))}
+        </ul>
       )}
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.75fr)] gap-1.5 p-3 pt-3.5 @md/req:flex @md/req:items-center @md/req:gap-1"
       >

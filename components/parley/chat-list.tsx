@@ -12,7 +12,7 @@ import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
 import { memo, startTransition, useCallback, useDeferredValue, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, Sparkle, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
+import { AlertCircle, AtSign, Megaphone, Archive, ArchiveRestore, BellOff, ChevronDown, Ellipsis, Image as ImageIcon, FileText, MapPin, MessageCircle, Mic, Pin, PinOff, SearchX, BarChart3, CalendarDays, Contact, Sticker, Star, Users, Zap, Eye, EyeOff, Bell, CheckCheck, X, Trash2, Keyboard, Lock, FileUp, type LucideIcon, type LucideProps, FolderPlus, FolderPen, Plus, ListFilter, Bug, Check, Flag, MessageCircleQuestion, ShieldAlert, ShieldQuestion, UserX, Heart, HeartOff, FolderInput, CheckSquare, ShoppingBag, Tags, AudioLines, PhoneMissed, VideoOff, UserPlus } from "lucide-react";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { ChannelsGlyph, CommunitiesGlyph, RequestsGlyph, type Glyph } from "./nav-glyphs";
 import { isRequest, requestChats } from "@/lib/requests";
@@ -1286,7 +1286,13 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const messages = state.messages[chat.id];
   const last = lastShown(messages);
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
-  const scam = useMemo(() => checks?.strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }) ?? null, [checks, state.me.id, other, messages]);
+  // Marked when their messages asked for something scams ask for (lib/scam.ts), or when the request came with what Parley has
+  // seen them do: blocked or reported by several people they wrote to, or writing to many who mostly don't answer.
+  const flagged = !!(chat.screen?.sender?.flagged || chat.screen?.sender?.reached);
+  const scam = useMemo(
+    () => state.settings.scamShield !== false && (flagged || (checks?.strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }) ?? false)),
+    [checks, state.me.id, state.settings.scamShield, other, messages, flagged],
+  );
   // A stranger with the name of someone you know (lib/identity-guard.ts) says whose name it copies, before anything else.
   const copies = useMemo(() => {
     const them = state.users[other];
@@ -1370,15 +1376,7 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
                 <ShieldAlert size={11} strokeWidth={2.2} aria-hidden />
                 {t("chats.requests.scam")}
               </span>
-            ) : (
-              // An account made in the last two weeks (User.newAccount): said, not alarmed about.
-              state.users[other]?.newAccount && (
-                <span data-new-account-tag className="inline-flex shrink-0 items-center gap-1 rounded-full bg-foreground/[0.07] px-1.5 py-px text-[11px] leading-[16px] font-semibold text-foreground/75">
-                  <Sparkle size={11} strokeWidth={2.2} aria-hidden />
-                  {t("chats.requests.newAccount")}
-                </span>
-              )
-            )}
+            ) : null}
             <span dir="auto" className="min-w-0 flex-1 truncate text-start text-[0.875rem] leading-snug text-muted-foreground">
               {preview.icon && <preview.icon size={14} className="me-1 -mt-0.5 inline align-middle" />}
               {preview.text}

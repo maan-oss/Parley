@@ -3,9 +3,13 @@
 // - Sam, who isn't Rae's contact, writes first: the chat goes under Message requests at the top of Chats, with a quiet count,
 //   no badge on the Chats tab, no alert in the open tab and no push to Rae's closed phone. Opening it doesn't send Sam blue
 //   ticks. Accept moves it to Chats and sends them; from then on her phone gets pushes from Sam.
-// - Tia's message looks like a scam: the row says so, the chat shows the scam band, and Block (after asking) blocks Tia and
-//   takes the request away. Uma's request is accepted by replying. Vic is reported (with Block on), and the request goes.
-//   Wes's request is deleted, and comes back as a request when Wes writes again.
+// - Nothing is said about who Sam is beyond what's true: no "new account" note (everyone is new at first), and nothing about
+//   how he writes to people, since he has written to nobody else.
+// - Tia's message asks for a code: the row says it may be a scam, the chat's band says what she asked for, and Block (after
+//   asking) blocks Tia and takes the request away. Uma's request is accepted by replying. Vic is reported (with Block on), and
+//   the request goes. Each of these is noted against the one who wrote first (lib/server/outreach.ts).
+//   Wes's request is deleted, and comes back as a request when Wes writes again. By then three other people Wes wrote to
+//   have blocked him and twenty more never answered (rows put in the database), so his request says both, and is marked.
 // - Yul opens Rae's QR code: that chat is Rae's own invitation, so it lands in Chats, not Requests.
 // - Val, then Wes, strangers, add Rae to groups: each opens on its safety card (who added her, members, when it was made,
 //   no contacts in it, the community), stays quiet, and hides its messages until Stay. Exit group leaves without opening it.
@@ -183,6 +187,10 @@ async function ticksOf(handle, chatId) {
   const rows = await withDb((db) => db.all("SELECT json FROM messages WHERE user_id = ? AND chat_id = ?", id, chatId));
   return rows.map((r) => JSON.parse(r.json)).filter((m) => m.senderId === id && m.kind !== "system").map((m) => m.ticks);
 }
+// What was noted about a chat `from` started with `to` (lib/server/outreach.ts).
+async function outreachOf(from, to) {
+  return withDb(async (db) => db.one("SELECT at, answered_at, blocked_at, reported_at FROM outreach WHERE sender_id = ? AND recipient_id = ?", await userId(from), await userId(to)));
+}
 async function until(what, fn, ms = T) {
   const end = Date.now() + ms;
   for (;;) {
@@ -308,6 +316,10 @@ try {
   log((await panel(Rp).getByText("No groups in common").count()) === 1, "and that they share no groups");
   for (const label of ["Accept", "Block", "Report", "Delete"]) log((await panel(Rp).getByRole("button", { name: label, exact: true }).count()) === 1, `the panel offers ${label}`);
   log((await Rp.getByLabel("Message", { exact: true }).count()) === 1, "the message box stays, since replying accepts too");
+  await sleep(800);
+  log((await Rp.locator("[data-new-account], [data-new-account-tag]").count()) === 0, "nothing says Sam's account is new");
+  log((await panel(Rp).locator("[data-sender-flags]").count()) === 0, "nor anything about how Sam writes to people, since he has written to nobody else");
+  log(!!(await outreachOf(SAM.handle, RAE.handle))?.at, "Sam's first message to Rae is noted as a chat he started");
   await shot(Rp, "3-rae-request-panel.png");
   await phoneShot(Rp, "3-rae-request-panel-phone.png");
   await sleep(1500);
@@ -317,6 +329,7 @@ try {
   await check("Accept says the chat moved to Chats", Rp.getByText(`${SAM.name.split(" ")[0]} moved to Chats`).waitFor({ timeout: T }));
   await check("and the panel goes", panel(Rp).waitFor({ state: "detached", timeout: T }));
   log((await screenOf(idOf(samChat), RAE.handle)) === null, "the server no longer keeps it as a request");
+  log(!!(await outreachOf(SAM.handle, RAE.handle))?.answered_at, "and notes that Rae answered Sam");
   await until("Sam's blue ticks", async () => (await ticksOf(SAM.handle, idOf(samChat))).every((t) => t === "read")).then(
     () => log(true, "accepting sends Sam the blue ticks that waited"),
     (e) => log(false, "accepting sends Sam the blue ticks that waited", e.message),
@@ -340,6 +353,9 @@ try {
   // ===== 3. The scam band, and Block =====
   await openRequest(Rp, tiaChat);
   await check("Tia's request shows the scam band on top", Rp.getByRole("note", { name: "Be careful with this chat", exact: true }).waitFor({ timeout: T }));
+  const tiaBand = Rp.getByRole("note", { name: "Be careful with this chat", exact: true });
+  log((await tiaBand.locator('[data-scam-reason="secret"]').getByText("Asked for a code, PIN or card details").count()) === 1, "the band says what Tia asked for");
+  log((await tiaBand.getByText("isn’t in your contacts").count()) === 0, "and doesn't give not being a contact as the reason");
   await shot(Rp, "4-rae-scam-request.png");
   await phoneShot(Rp, "4-rae-scam-request-phone.png");
   await panel(Rp).getByRole("button", { name: "Block", exact: true }).click();
@@ -352,6 +368,7 @@ try {
   const raeId = await userId(RAE.handle);
   const tiaId = await userId(TIA.handle);
   log(!!(await withDb((db) => db.one("SELECT 1 FROM blocks WHERE user_id = ? AND blocked_id = ?", raeId, tiaId))), "Tia is blocked on the server");
+  log(!!(await outreachOf(TIA.handle, RAE.handle))?.blocked_at, "and the block counts against the chat Tia started");
   await Rp.goto(`${BASE}/chats`);
   await check("three requests are left", Rp.locator("[data-requests-count]").getByText("3", { exact: true }).waitFor({ timeout: T }));
 
@@ -363,6 +380,7 @@ try {
     () => log(true, "replying accepts the request on the server"),
     (e) => log(false, "replying accepts the request on the server", e.message),
   );
+  log(!!(await outreachOf(UMA.handle, RAE.handle))?.answered_at, "and notes that Rae answered Uma");
 
   // ===== 5. Report (with Block on), then the request goes =====
   await openRequest(Rp, vicChat);
@@ -378,6 +396,8 @@ try {
   const vicId = await userId(VIC.handle);
   log(!!(await withDb((db) => db.one("SELECT 1 FROM reports WHERE chat_id = ? AND reporter_id = ?", idOf(vicChat), raeId))), "the report reaches the server");
   log(!!(await withDb((db) => db.one("SELECT 1 FROM blocks WHERE user_id = ? AND blocked_id = ?", raeId, vicId))), "and Vic is blocked");
+  const vicNoted = await outreachOf(VIC.handle, RAE.handle);
+  log(!!vicNoted?.reported_at && !!vicNoted?.blocked_at, "both count against the chat Vic started");
   await Rp.goto(`${BASE}/chats`);
   await check("one request is left", Rp.locator("[data-requests-count]").getByText("1", { exact: true }).waitFor({ timeout: T }));
 
@@ -390,9 +410,35 @@ try {
   await sleep(1500);
   await Rp.goto(`${BASE}/chats`);
   log((await requestsRow(Rp).count()) === 0, "and stays gone after a reload");
+  // Meanwhile three other people Wes wrote to blocked him, and twenty more never answered him.
+  const wesId = await userId(WES.handle);
+  const fakes = [];
+  await withDb(async (db) => {
+    for (let i = 0; i < 23; i++) {
+      const to = `fake-${R}-${i}`;
+      fakes.push(to);
+      await db.run("INSERT INTO outreach (sender_id, recipient_id, at, blocked_at) VALUES (?, ?, ?, ?)", wesId, to, Date.now() - 3_600_000, i < 3 ? Date.now() - 1_800_000 : null);
+    }
+  });
   await send(W, `Sorry, wrong number? ${R}`);
   await check("a new message from Wes brings it back under Message requests", requestsRow(Rp).waitFor({ timeout: T }));
   log((await chatRow(Rp, wesChat).count()) === 0, "not in Chats");
+  await openRequest(Rp, wesChat);
+  const flags = panel(Rp).locator("[data-sender-flags]");
+  await check(
+    "Wes's request says how many people he wrote to blocked or reported him",
+    flags.locator('[data-sender-flag="flagged"]').getByText("Blocked or reported by 3 people they messaged in the last 30 days").waitFor({ timeout: T }),
+  );
+  await check(
+    "and that he wrote to many people who don't know him, and most didn't answer",
+    flags.locator('[data-sender-flag="reached"]').getByText("Messaged 24 people who don’t have them as a contact in the last 7 days. Most didn’t reply.").waitFor({ timeout: T }),
+  );
+  await shot(Rp, "6b-rae-wes-flagged.png");
+  await phoneShot(Rp, "6b-rae-wes-flagged-phone.png");
+  await Rp.goto(`${BASE}/chats`);
+  await requestsRow(Rp).click();
+  await check("Wes's row is marked as a possible scam", Rp.locator(`[data-request-row="${idOf(wesChat)}"] [data-scam-tag]`).waitFor({ timeout: T }));
+  await withDb((db) => db.run("DELETE FROM outreach WHERE recipient_id = ANY(?::text[])", fakes));
 
   // ===== 7. A QR code is Rae's own invitation =====
   // Rae's contact link, as her QR code carries it (the row her code is made from: lib/server/contact-links.ts).

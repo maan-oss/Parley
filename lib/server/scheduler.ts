@@ -15,6 +15,7 @@ import { deliverDueStatuses } from "./scheduled-statuses";
 import { sweepStaleUploads } from "./uploads";
 import { sweepStaleBackups } from "./cloud-backup";
 import { sweepAttempts } from "./security";
+import { sweepOutreach } from "./outreach";
 import { sweepGuests } from "./guests";
 import { inAnyCall } from "./calls";
 import { sweepGroupData } from "./sender-keys";
@@ -184,6 +185,7 @@ export function startScheduler() {
           await expireFiles();
           await sweepWanted();
           await pruneGone();
+          await sweepOutreach();
         } catch (err) {
           console.error("group sweep", err);
         }

@@ -1,6 +1,7 @@
 // The scam warning, in a browser. Eve, who shares no chat with Fay, writes to her asking for a code: Fay's chat shows the
-// warning band with Block, Report and Trust this chat. Gil, a stranger whose message is an ordinary hello, gets no band.
-// Trust this chat hides the band on this browser, and it stays hidden after a reload. Needs PARLEY_URL (no database).
+// warning band, saying that Eve asked for a code, with Block, Report and Trust this chat. Gil, a stranger whose message is an
+// ordinary hello, gets no band. Trust this chat hides the band on this browser, and it stays hidden after a reload. Needs
+// PARLEY_URL (no database).
 import { chromium } from "playwright-core";
 import os from "node:os";
 import fs from "node:fs";
@@ -85,6 +86,8 @@ try {
   await F.getByText(SCAM_TEXT).first().waitFor({ timeout: T });
   await band(F).waitFor({ timeout: T });
   log(true, "Fay's chat with a stranger who asks for a code shows the warning band");
+  log((await band(F).locator('[data-scam-reason="secret"]').count()) === 1, "the band says she asked for a code", await band(F).innerText().catch(() => ""));
+  log((await band(F).getByText("isn’t in your contacts").count()) === 0, "not being in Fay's contacts isn't given as the reason");
   log(
     (await F.getByRole("button", { name: "Block", exact: true }).count()) > 0 &&
       (await F.getByRole("button", { name: "Report", exact: true }).count()) > 0 &&

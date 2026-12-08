@@ -5,6 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import * as motion from "motion/react-m";
 import { ShieldAlert, UserX } from "lucide-react";
 import type { Chat, Id } from "@/lib/types";
+import type { ScamReason } from "@/lib/scam";
 import { openDirect } from "@/app/actions";
 import { answered } from "@/lib/i18n/errors";
 import { useApp } from "./provider";
@@ -50,13 +51,13 @@ function rememberTrust(key: string): void {
 }
 
 // What a chat's band warns about (decided in thread.tsx, from lib/scam.ts and lib/identity-guard.ts):
-// - scam: someone outside your contacts started the chat, and what they wrote looks like a scam ("newNumber" when it is the
-//   "Hi Mum, this is my new number" kind);
+// - scam: someone outside your contacts started the chat, and their messages did what scams do. `reasons` are what they did,
+//   most serious first, and the band says each one ("newNumber", the "Hi Mum, this is my new number" kind, has words of its own);
 // - copy: someone outside your contacts uses the name of someone you know (`real`), the first step of an impersonation;
 // - takeover: a contact whose safety number changed in the last few days (`since`) now asks for money or a code, as someone
 //   who has taken over their account would.
 export type ChatRisk =
-  | { kind: "scam"; from: Id; newNumber: boolean }
+  | { kind: "scam"; from: Id; reasons: ScamReason[] }
   | { kind: "copy"; from: Id; real: { id: Id; name: string } }
   | { kind: "takeover"; from: Id; since: number };
 
@@ -64,6 +65,18 @@ export type ChatRisk =
 // under it in equal halves, every button with a solid face, so the card is laid out the same whatever the words' lengths.
 const PRIMARY = "col-span-2 min-h-10 rounded-full bg-foreground px-4 py-1.5 text-[13.5px] font-semibold text-background transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.97]";
 const BUTTON = "min-h-10 rounded-full bg-(--field) px-4 py-1.5 text-[13.5px] font-medium shadow-[inset_0_0_0_1px_var(--glass-line)] transition-[background-color,transform] duration-150 hover:bg-foreground/[0.08] active:scale-[0.97]";
+// Each reason as the band says it (lib/scam.ts, ScamReason). "newNumber" has a title and words of its own.
+const REASON = {
+  secret: "thread.scam.reason.secret",
+  app: "thread.scam.reason.app",
+  pay: "thread.scam.reason.pay",
+  hiddenLink: "thread.scam.reason.hiddenLink",
+  official: "thread.scam.reason.official",
+  prize: "thread.scam.reason.prize",
+  job: "thread.scam.reason.job",
+  investment: "thread.scam.reason.investment",
+} as const satisfies Record<Exclude<ScamReason, "newNumber">, string>;
+
 const QUIET = "min-h-10 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-muted-foreground transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.97]";
 
 // The band shown above a chat's messages when it carries a risk. It offers what fits the risk (block and report a stranger,
@@ -91,12 +104,15 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
     router.push(`/chats/${res.chatId}`);
   };
 
+  const newNumber = risk.kind === "scam" && risk.reasons.includes("newNumber");
+  // What they did, said as it was: up to three, most serious first.
+  const reasons = risk.kind === "scam" ? risk.reasons.filter((r): r is keyof typeof REASON => r !== "newNumber").slice(0, 3) : [];
   const title =
     risk.kind === "copy"
       ? t("thread.scam.copyTitle", { name: risk.real.name })
       : risk.kind === "takeover"
         ? t("thread.scam.takeoverTitle", { name: first })
-        : risk.newNumber
+        : newNumber
           ? t("thread.scam.newNumberTitle")
           : t("thread.scam.title");
   const body =
@@ -104,9 +120,9 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
       ? t("thread.scam.copyBody", { name: risk.real.name })
       : risk.kind === "takeover"
         ? t("thread.scam.takeoverBody")
-        : risk.newNumber
+        : newNumber
           ? t("thread.scam.newNumberBody")
-          : t("thread.scam.body", { name });
+          : t("thread.scam.tip");
   const Icon = risk.kind === "copy" ? UserX : ShieldAlert;
 
   return (
@@ -130,7 +146,17 @@ export function ScamWarning({ chat, risk, name, onCheckNumber }: { chat: Chat; r
             </span>
             <span className="min-w-0 flex-1 pt-px text-[14px] leading-snug">
               <span className="block font-semibold">{title}</span>
-              <span className="mt-0.5 block text-[13.5px] text-muted-foreground">{body}</span>
+              {reasons.length > 0 && (
+                <ul role="list" aria-label={t("thread.scam.why")} className="mt-1 flex flex-col gap-0.5 text-[13.5px]">
+                  {reasons.map((r) => (
+                    <li key={r} data-scam-reason={r} className="flex items-start gap-2">
+                      <span aria-hidden className="mt-[0.5em] size-[5px] shrink-0 rounded-full bg-(--danger)" />
+                      <span className="min-w-0">{t(REASON[r])}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <span className="mt-1 block text-[13.5px] text-muted-foreground">{body}</span>
             </span>
           </div>
           <div className="grid grid-cols-2 gap-2">

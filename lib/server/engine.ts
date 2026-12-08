@@ -27,6 +27,7 @@ import {
 import { statusRule } from "./status-audience";
 import { alertHasSomewhere, pushToUser } from "./push";
 import { clearScreen, screenColumns, screenFor, screenKindOf, startsScreened } from "./screening";
+import { noteOutreach, outreachAnswered, outreachBlocked, outreachReported } from "./outreach";
 import { checkEnvelope, copyOrNull, envelopeFor, ownersOf } from "./e2e";
 import { clearMeta, encryptsKind, isGroupCipher, type Envelope, type GroupEnvelope } from "../e2e/envelope";
 import { checkGroupMessage, dropGroupMessage, groupCipherOf, hydrateOps, keepGroupMessage, memberDevices, slimOps } from "./sender-keys";
@@ -1863,6 +1864,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       const statusesBefore = await statusPairBefore(actor, op.userId);
       if (op.value) await run("INSERT INTO blocks (user_id, blocked_id) VALUES (?, ?) ON CONFLICT (user_id, blocked_id) DO NOTHING", [actor, op.userId]);
       else await run("DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?", [actor, op.userId]);
+      // Counts toward what a request from them says, if they were the one who started a chat with this person.
+      await outreachBlocked(op.userId, actor, !!op.value);
       await send(actor, [op], clientId);
       // Blocking works both ways for status updates: each side's leave the other's screen, and come back on unblock.
       await statusPairChanged(actor, op.userId, statusesBefore);
@@ -1886,8 +1889,13 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
     }
 
     case "report": {
-      if (!(await chatRow(op.chatId))) return failure("chats.gone");
+      const reported = await chatRow(op.chatId);
+      if (!reported) return failure("chats.gone");
       await run("INSERT INTO reports (id, chat_id, reporter_id, at) VALUES (?, ?, ?, ?)", [randomUUID(), op.chatId, actor, op.at]);
+      if (reported.kind === "direct") {
+        const other = (await memberIds(op.chatId)).find((id) => id !== actor);
+        if (other) await outreachReported(other, actor);
+      }
       await send(actor, [op], clientId);
       return { ok: true };
     }
@@ -2363,6 +2371,8 @@ export async function ensureDirectChat(a: string, b: string, consent = false): P
       "INSERT INTO chat_members (chat_id, user_id, role, joined_at, screen, screen_by, screen_at) VALUES (?, ?, 'member', ?, ?, ?, ?) ON CONFLICT (chat_id, user_id) DO NOTHING",
       [id, b, now, ...(hold ? ["held", a, now] : screenColumns(request ? "request" : null, a, now))],
     );
+    // Starting a chat with someone who doesn't have you as a contact is noted, with what they do about it (lib/server/outreach.ts).
+    if (request) await noteOutreach(a, b, now);
     await send(a, await chatOps(a, id));
     if (!hold) await send(b, await chatOps(b, id));
     // A new one-to-one chat makes them each other's contacts, so their status updates show at once. A request makes `b` a
@@ -2411,6 +2421,7 @@ export async function endScreen(actor: string, chatId: string): Promise<boolean>
     await clearScreen(chatId, actor);
     await send(actor, [{ type: "screen", chatId, screen: null }]);
     if (!other) return true;
+    await outreachAnswered(other, actor);
     if (statusesBefore) await statusPairChanged(actor, other, statusesBefore);
     if ((await readDoc(other))?.users[actor]) await send(other, await usersOp(other, [actor]));
     await releaseReadTicks(actor, chatId, other);

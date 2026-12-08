@@ -76,7 +76,7 @@ import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
 import { ScamWarning, type ChatRisk } from "./scam-warning";
 import { copiedName, TAKEOVER_WINDOW_MS } from "@/lib/identity-guard";
 import { BusinessMark, GreetingCard, categoryName } from "./business-view";
-import { claimsNewNumber, scamSignals, strangerWarning } from "@/lib/scam";
+import { scamSignals, strangerReasons } from "@/lib/scam";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
@@ -768,7 +768,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // early return, so the hooks run in the same order every time.
   // - Someone outside your contacts (no group shared with them, and they wrote first) who uses the name of someone you know: an
   //   impersonation (lib/identity-guard.ts). This one stays even after you reply.
-  // - Someone outside your contacts whose messages look like a scam, before you've written back (lib/scam.ts).
+  // - Someone outside your contacts whose messages asked for what scams ask for: a code, a PIN, money, an app (lib/scam.ts).
+  //   The band says which. Being outside your contacts only decides whose messages are read; it is never the reason.
   // - A contact whose safety number changed in the last few days, asking for money, a code or an app since: their account may
   //   be in someone else's hands.
   // Settings → Safety → Warn me about scam chats turns all of it off.
@@ -790,16 +791,14 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       }
       const real = copiedName(state.users[other], [...known.values()]);
       if (real) return { kind: "copy", from: other, real: { id: real.id, name: real.name } };
-      if (strangerWarning({ myId: state.me.id, senderId: other, messages: list })) {
-        const texts = list.filter((m) => m.senderId === other && m.kind === "text" && !m.deleted).map((m) => m.body);
-        return { kind: "scam", from: other, newNumber: claimsNewNumber(texts) };
-      }
+      const reasons = strangerReasons({ myId: state.me.id, senderId: other, messages: list });
+      if (reasons.length) return { kind: "scam", from: other, reasons };
       return null;
     }
     if (lastChange && (now ?? nowAtMount) - lastChange < TAKEOVER_WINDOW_MS) {
       const since = list.filter((m) => m.senderId === other && !m.deleted && m.createdAt >= lastChange);
       const signals = scamSignals(since.filter((m) => m.kind === "text").map((m) => m.body));
-      if (signals.some((x) => x === "money" || x === "codes" || x === "app" || x === "moneyRequest")) return { kind: "takeover", from: other, since: lastChange };
+      if (signals.some((x) => x === "money" || x === "pay" || x === "codes" || x === "app" || x === "screen" || x === "moneyRequest")) return { kind: "takeover", from: other, since: lastChange };
     }
     return null;
   }, [chat, state.chats, state.me.id, state.messages, state.users, state.settings.scamShield, lastChange, now, nowAtMount]);

@@ -291,6 +291,20 @@ export const SCHEMA = `
     at BIGINT NOT NULL
   );
 
+  -- One-to-one chats someone started with a person who didn't have them as a contact (a message request), and what that
+  -- person did about it: wrote back or accepted, blocked them, reported them. What the warnings about a sender say comes from
+  -- these rows only (lib/server/outreach.ts). Rows go after 60 days.
+  CREATE TABLE IF NOT EXISTS outreach (
+    sender_id TEXT NOT NULL,
+    recipient_id TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    answered_at BIGINT,
+    blocked_at BIGINT,
+    reported_at BIGINT,
+    PRIMARY KEY (sender_id, recipient_id)
+  );
+  CREATE INDEX IF NOT EXISTS outreach_at ON outreach(at);
+
   -- Websites people reported as scams from the Parley browser (lib/server/link-view.ts). One row a person a website; three
   -- people within 90 days and everyone opening a link to it is warned.
   CREATE TABLE IF NOT EXISTS link_reports (
