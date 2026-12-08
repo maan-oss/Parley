@@ -4,12 +4,13 @@ import { isCallReaction, type CallEvent, type SealedSignal, type SignalPayload }
 import type { CallMedia, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
-import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, openMicOn, preferCodecs, reopenMic, tuned } from "./call-media";
+import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, openMicOn, preferCodecs, reopenMic, tuned, warmCapture } from "./call-media";
 import { devicesReady } from "./permission-store";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { DISPLAY_MEDIA, mixScreenAudio, type ScreenMix } from "./screen-audio";
 import { watchNetwork } from "./call-network";
+import { ctime } from "@/lib/client-timing";
 
 // Browser side of a call: capture the microphone and camera, set up a WebRTC connection
 // with the other person, and use the server only to pass setup messages between the two.
@@ -86,13 +87,17 @@ interface CallApi {
   // `tab`: this tab (call-tab.ts), so the person's other tabs and devices can move the call to themselves.
   placeCall(otherId: string, media: CallMedia, tab?: string): Promise<{ ok: true; callId?: string; status?: "ringing" | "waiting" | "unavailable" | "busy" | "screen" } | Failure>;
   screenReason(callId: string, cipher: string): Promise<{ ok: true; status?: string } | Failure>;
-  answerCall(callId: string, accept: boolean, tab?: string): Promise<{ ok: true } | Failure>;
+  // `answer`: the answer to the offer the caller sent while it rang, sealed for them; it goes with the yes (see accept).
+  answerCall(callId: string, accept: boolean, tab?: string, answer?: SealedSignal): Promise<{ ok: true } | Failure>;
   moveCallHere(callId: string, tab: string): Promise<{ ok: true } | Failure>;
   hangUp(callId: string): Promise<{ ok: true } | Failure>;
   // The setup signals go to the server sealed (lib/call-signal.ts): `seal` for the other person's devices, `open` for
   // what they sent. `seal` throws when that person can't receive one yet, with the reason as its code.
+  // `listAge`: how old the list of their devices kept on this device may be; 0 asks the server for it (see listAge below).
   signal(callId: string, payload: SealedSignal): Promise<{ ok: true } | Failure>;
-  seal(to: string, payload: SignalPayload): Promise<SealedSignal>;
+  seal(to: string, payload: SignalPayload, listAge?: number): Promise<SealedSignal>;
+  // Asks the server for this person's devices now, so the signals that follow are sealed without asking again.
+  devices?(userId: string): Promise<boolean>;
   open(from: string, sealed: SealedSignal): Promise<SignalPayload | null>;
   iceServers(): Promise<RTCIceServer[]>;
   addToCall(callId: string, userIds: string[]): Promise<{ ok: true; linkId: string } | Failure>;
@@ -110,9 +115,18 @@ export const MAX_REASON_CHARS = 300;
 
 // How long a dropped connection is given to come back before the call ends, and how often it is tried again meanwhile.
 const RECONNECT_GIVE_UP_MS = 30_000;
-// The relay's credentials last some hours (app/actions.ts, iceServers): a page open longer asks for fresh ones before a call,
-// or a call that needs the relay (most phones on a mobile network) would find its credentials refused.
-const ICE_FRESH_MS = 20 * 60_000;
+// The relay's credentials last twelve hours (lib/server/ice.ts): a page open longer than four asks for fresh ones before a call,
+// so the call has at least eight hours before they are refused (a call that needs the relay: most phones on a mobile network).
+// Until then a call, made or answered, doesn't wait to ask.
+const ICE_FRESH_MS = 4 * 60 * 60_000;
+
+// How long the caller's offer, made while it rings, waits for its addresses before it goes to the other person's phone, and how
+// long an answer waits for this side's (most were found while it rang, so this is rarely reached).
+const EARLY_GATHER_MS = 1500;
+const ANSWER_GATHER_MS = 300;
+
+// The line of an SDP that names it ("o="): the same offer sent twice has the same one; a fresh offer (an ICE restart) has a new version.
+const originOf = (sdp: string | undefined) => (sdp ? /^o=.*$/m.exec(sdp)?.[0] ?? null : null);
 
 // Until the connection has found its addresses, or `ms` has gone by: what it found by then goes inside the offer itself, so
 // the other side can reach this one as soon as the offer is in, rather than after a candidate at a time has followed it.
@@ -194,6 +208,23 @@ export class CallController {
   private offerer = false;
   // While an outgoing call's microphone and camera are opening (it was placed alongside, see start): an answer waits for it.
   private capturing: Promise<void> | null = null;
+  // The caller sent its offer while it rang (sendEarly): an answer that took it needs nothing more from this side.
+  private earlySent = false;
+  // The signals from the other side, opened and taken in one after another in the order they came (inOrder), and answering
+  // with the yes in the same line. While it rings, the caller's offer (made ahead) and addresses are taken in but answered
+  // only when this person taps Accept (answerHeld). `seen`: a signal handed over again (a tab opening while it rings,
+  // connectionBack) is taken once. `answered`: the offer answered (its "o=" line), so the same one is never answered twice.
+  private signals: Promise<void> = Promise.resolve();
+  private seen = new Set<string>();
+  private answered: string | null = null;
+  // The person called: the connection, made while it rings (prepareAnswer), so answering doesn't wait for its addresses.
+  private ready: Promise<RTCPeerConnection | null> | null = null;
+  // Answering, begun at the tap while the call screen comes up (primeAnswer): the microphone opening and the caller's offer
+  // being read, which accept then takes over.
+  private primed: { callId: string; camera: boolean; capture: ReturnType<typeof captureForCall>; ready: Promise<RTCPeerConnection> } | null = null;
+  // When the other person's list of devices was last asked for in this call (0: not yet). The call's signals are sealed with
+  // that list rather than asking again for each one (listAge), so none of them waits on a trip to the server.
+  private listAt = 0;
 
   constructor(api: CallApi) {
     this.api = api;
@@ -261,9 +292,95 @@ export class CallController {
       return pc;
     })();
     this.warm = warm;
-    warm.catch(() => {
+    warm.then((pc) => this.sendEarly(callId, pc, warm)).catch(() => {
       if (this.warm === warm) this.warm = null;
     });
+  }
+
+  // While it still rings: the offer goes to the other person's devices now, with the addresses found inside it. Theirs keeps it
+  // sealed and answers it the moment they tap Accept, so nothing has to come back here for it first (accept, answerHeld).
+  private async sendEarly(callId: string, pc: RTCPeerConnection, warm: Promise<RTCPeerConnection>) {
+    await gathered(pc, EARLY_GATHER_MS);
+    if (this.warm !== warm || this.pc !== pc || this.view.callId !== callId || this.nowPhase() !== "outgoing") return;
+    this.holdIce = false;
+    this.earlySent = true;
+    this.send(callId, { kind: "offer", sdp: pc.localDescription?.sdp ?? "" });
+  }
+
+  // How old the list of the other person's devices may be for this signal: since it was last asked for in this call, or 0 to
+  // ask now (the call's first signal, or after the other person moved the call to another device).
+  private listAge(): number {
+    return this.listAt ? Date.now() - this.listAt + 1000 : 0;
+  }
+
+  // The person called, while it rings: the caller's devices are asked for (the answer is sealed with that list), the files the
+  // microphone needs are fetched, and the connection is made and finds its addresses. It reaches only Parley's own servers until
+  // this person answers: nothing reaches the caller before then.
+  private prepareAnswer(callId: string, from: string) {
+    const here = () => this.view.callId === callId && (this.nowPhase() === "incoming" || this.nowPhase() === "connecting");
+    const asked = Date.now();
+    void this.api.devices?.(from).then((ok) => {
+      if (ok && here() && !this.listAt) this.listAt = asked;
+    });
+    warmCapture();
+    const ready = (async () => {
+      await this.freshIce();
+      if (!here() || this.pc) return null;
+      const pc = await this.createPeer(callId, false);
+      if (here() && this.pc === pc) return pc;
+      // Ended meanwhile (or turned down): let go.
+      pc.close();
+      if (this.pc === pc) this.pc = null;
+      return null;
+    })().catch(() => null);
+    this.ready = ready;
+  }
+
+  // Runs after the signals before it have been taken in, and before any after it.
+  private inOrder<T>(work: () => Promise<T>): Promise<T> {
+    const step = this.signals.then(work);
+    this.signals = step.then(
+      () => {},
+      () => {},
+    );
+    return step;
+  }
+
+  // The connection to answer on: the one made while it rang (with the caller's offer on it, when one came then), or one made now.
+  private async answerPeer(callId: string): Promise<RTCPeerConnection> {
+    const made = this.ready ? await this.ready : null;
+    this.ready = null;
+    ctime("call.ready", callId, made ? "made" : "none");
+    // Turned down or ended while that was made: no connection is made now.
+    if (this.view.callId !== callId || (this.nowPhase() !== "connecting" && this.nowPhase() !== "incoming")) throw new Error("call over");
+    return made && made === this.pc && made.signalingState !== "closed" ? made : this.createPeer(callId, false);
+  }
+
+  // With the yes, after everything that came while it rang has been taken in: the answer to the caller's offer, when it is on
+  // the connection and not answered yet. This person's microphone and camera go on, and the addresses this side found (while it
+  // rang) go inside it, so the caller reaches this side as soon as it is in. Sealed for the caller. Nothing when there is no
+  // offer yet: the yes then goes alone, and the caller sends its offer (onSignal answers it).
+  private answerHeld(pc: RTCPeerConnection, to: string): Promise<SealedSignal | undefined> {
+    return this.inOrder(async () => {
+      const origin = originOf(pc.remoteDescription?.sdp);
+      if (this.pc !== pc || pc.signalingState !== "have-remote-offer" || this.nowPhase() !== "connecting" || this.answered === origin) return undefined;
+      this.answered = origin;
+      return this.answerNow(pc, to);
+    });
+  }
+
+  private async answerNow(pc: RTCPeerConnection, to: string): Promise<SealedSignal> {
+    await this.sendOn(pc);
+    this.holdIce = true;
+    const answer = tuned(await pc.createAnswer());
+    await pc.setLocalDescription(answer);
+    await gathered(pc, ANSWER_GATHER_MS);
+    const sdp = pc.localDescription?.sdp ?? answer.sdp ?? "";
+    // Addresses found from now on follow one at a time.
+    this.holdIce = false;
+    const sealed = this.api.seal(to, { kind: "answer", sdp }, this.listAge());
+    void this.capBitrate();
+    return sealed;
   }
 
   // ----- Starting, answering, ending -----
@@ -292,10 +409,11 @@ export class CallController {
     const going = () => this.nowPhase() === "outgoing" || (this.nowPhase() === "connecting" && !!early);
     let sent: MediaStream;
     try {
-      const { stream: local, problem } = await captureForCall(media, true);
+      const { stream: local, problem, clean } = await captureForCall(media, true, true);
       // Ended while the devices were being opened (a hang-up can't reach the call before it is placed): they are let go.
       if (!going()) {
         local?.getTracks().forEach((t) => t.stop());
+        dropClean(clean);
         return takeBack();
       }
       if (!local) {
@@ -306,10 +424,12 @@ export class CallController {
       if (!going()) {
         sent.getTracks().forEach((t) => t.stop());
         this.camera.stop();
+        dropClean(clean);
         return takeBack();
       }
       // A camera that can't be used leaves a voice call, with the reason on screen.
       this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+      this.takeClean(sent.getAudioTracks()[0], clean);
     } finally {
       devicesOpen();
       this.capturing = null;
@@ -352,22 +472,73 @@ export class CallController {
     return { ok: true };
   }
 
+  // The tap on Accept, before the call screen is up and calls accept: the microphone starts opening and the caller's offer is
+  // read now, so accept finds them under way. The ring stays until then.
+  primeAnswer(options: { camera?: boolean } = {}) {
+    const { callId, media, other } = this.view;
+    if (!callId || !other || this.view.phase !== "incoming" || this.primed?.callId === callId) return;
+    const camera = options.camera !== false;
+    const capture = captureForCall(camera ? media : "voice", true, true);
+    const ready = this.answerPeer(callId);
+    ready.catch(() => {});
+    this.primed = { callId, camera, capture, ready };
+  }
+
+  // A primed answer not taken (the call ended, or it was answered another way): its microphone is let go.
+  private dropPrimed() {
+    const primed = this.primed;
+    this.primed = null;
+    void primed?.capture.then(({ stream, clean }) => {
+      stream?.getTracks().forEach((t) => t.stop());
+      dropClean(clean);
+    });
+  }
+
+  // Noise cancellation, running a moment after the microphone opened (nothing waits for it): its cleaned sound takes the plain
+  // microphone's place on the call, muted or not as it is. The plain microphone feeds it from then on, so it is left on.
+  private takeClean(raw: MediaStreamTrack | undefined, clean: Promise<MediaStreamTrack> | undefined) {
+    if (!raw || !clean) return;
+    void clean.then(async (track) => {
+      if (track === raw) return;
+      const local = this.view.localStream;
+      const over = this.view.phase === "idle" || this.view.phase === "ended";
+      // The call is over, or that microphone was replaced meanwhile: the cleaning is let go (with the microphone, stopped already).
+      if (over || !local || local.getAudioTracks()[0] !== raw) return track.stop();
+      track.enabled = raw.enabled;
+      raw.enabled = true;
+      this.set({ localStream: new MediaStream([track, ...local.getVideoTracks()]) });
+      if (this.screenMix) this.screenMix.setMic(track);
+      else await this.audioSender?.replaceTrack(track).catch(() => {});
+    });
+  }
+
   // Answers the call ringing. `camera: false` answers a video call with this person's camera off, as WhatsApp's
   // "Turn off your video" does: their picture can still be turned on later.
   async accept(options: { camera?: boolean } = {}): Promise<void> {
-    const { callId, media } = this.view;
-    if (!callId || this.view.phase !== "incoming") return;
+    const { callId, media, other } = this.view;
+    if (!callId || !other || this.view.phase !== "incoming") return;
     // Answered: the ring stops and the call screen says it's connecting at once, while the camera and microphone open
     // (a second or more on a phone), rather than leaving the ring up as though the tap hadn't landed.
     this.set({ phase: "connecting" });
     const still = () => this.nowPhase() === "connecting" && this.view.callId === callId;
-    // The microphone (and camera) open first: an iPhone plays the other person's voice only once this page is using the
-    // microphone, and it changes how the sound is played as the microphone opens, so their voice must come after it. The
-    // relay's credentials were fetched while it rang, so making the connection then takes only a moment.
-    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media, true);
+    ctime("call.accept", callId);
+    // Begun at the tap already (primeAnswer), or begun now: the microphone (and camera) opening, and meanwhile the connection
+    // made while it rang, with the caller's offer (sent while it rang) put on it. Nothing goes to the caller until the
+    // microphone is open (below): an iPhone plays the other person's voice only once this page is using the microphone, and
+    // it changes how the sound is played as the microphone opens, so their voice must come after it.
+    const camera = options.camera !== false;
+    const primed = this.primed?.callId === callId ? this.primed : null;
+    // Begun with the camera wanted the other way: the connection is kept, the camera opened again as wanted now.
+    if (primed && primed.camera !== camera) this.dropPrimed();
+    this.primed = null;
+    const ready = primed?.ready ?? this.answerPeer(callId);
+    ready.catch(() => {});
+    const { stream: local, problem, clean } = await (primed && primed.camera === camera ? primed.capture : captureForCall(camera ? media : "voice", true, true));
+    ctime("call.captured", callId);
     // The caller gave up while the devices were being opened: they are let go.
     if (!still()) {
       local?.getTracks().forEach((t) => t.stop());
+      dropClean(clean);
       return;
     }
     if (!local) {
@@ -378,20 +549,28 @@ export class CallController {
     if (!still()) {
       sent.getTracks().forEach((t) => t.stop());
       this.camera.stop();
+      dropClean(clean);
       return;
     }
     // A mute pressed while the devices were opening holds.
     sent.getAudioTracks().forEach((t) => (t.enabled = !this.view.muted && !this.view.held));
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    this.takeClean(sent.getAudioTracks()[0], clean);
+    let answer: SealedSignal | undefined;
     try {
-      await this.createPeer(callId, false);
-    } catch {
-      return this.failCall(callId);
+      const pc = await ready;
+      if (this.nowPhase() !== "connecting") return;
+      // The answer goes with the yes: the caller connects as soon as it hears it, with no trip back here for its offer.
+      answer = await this.answerHeld(pc, other.id);
+      ctime("call.answered", callId, answer ? "offer" : "none");
+    } catch (err) {
+      const code = (err as { code?: unknown })?.code;
+      return this.failCall(callId, typeof code === "string" ? failure(code as Parameters<typeof failure>[0]) : undefined);
     }
     // The call ended while the connection was being prepared (the other person hung up): nothing more is sent.
     if (this.nowPhase() !== "connecting") return;
     this.offerer = false;
-    const res = await this.api.answerCall(callId, true, TAB);
+    const res = await this.api.answerCall(callId, true, TAB, answer);
     if (!res.ok) this.finish("failed", res);
   }
 
@@ -466,6 +645,8 @@ export class CallController {
     this.audioSender = null;
     this.videoSender = null;
     this.offerer = false;
+    // The device the call moved to may be new: their list of devices is asked for again before anything is sealed for it.
+    this.listAt = 0;
     this.set({ reconnecting: true, remoteStream: null, remoteVideo: false, remoteScreen: false, remoteHand: false });
     try {
       const pc = await this.createPeer(callId, false);
@@ -845,8 +1026,8 @@ export class CallController {
         }
         this.reset();
         this.set({ phase: "incoming", callId: event.callId, other: event.from, media: event.media, direction: "in", endReason: null, remoteMuted: false, reactions: [], reason: null });
-        // The relay's credentials come while it rings, so answering doesn't wait on them.
-        void this.freshIce().catch(() => {});
+        // Answering is got ready while it rings, with what the caller sends meanwhile (onSealed).
+        this.prepareAnswer(event.callId, event.from.id);
         // A screened call: why they're calling, opened on this device.
         if (typeof event.reason === "string") {
           const callId = event.callId;
@@ -863,6 +1044,11 @@ export class CallController {
         if (event.callId !== this.view.callId || this.view.phase !== "outgoing") return;
         this.offerer = true;
         this.set({ phase: "connecting" });
+        // Answered on the offer that went while it rang: their answer follows straight after this.
+        if (event.early && this.earlySent) {
+          this.warm = null;
+          return;
+        }
         const callId = event.callId;
         void (async () => {
           // Answered before this side's microphone was open (the call went out while it opened): the offer carries it.
@@ -949,8 +1135,11 @@ export class CallController {
       .then(async () => {
         if (this.view.callId !== callId || this.view.phase === "ended" || this.view.phase === "idle") return;
         let sealed: SealedSignal;
+        const asked = Date.now();
+        const listAge = this.listAge();
         try {
-          sealed = await this.api.seal(to, payload);
+          sealed = await this.api.seal(to, payload, listAge);
+          if (!listAge && this.view.callId === callId) this.listAt ||= asked;
         } catch (err) {
           const code = (err as { code?: unknown })?.code;
           return this.failCall(callId, failure((typeof code === "string" ? code : "e2e.badKeys") as Parameters<typeof failure>[0]));
@@ -965,11 +1154,22 @@ export class CallController {
     // A tab that has left the call (it moved to another tab or device) doesn't open its signals: on the same device, opening
     // one uses its key up, and the tab the call is in then couldn't.
     if (!from || callId !== this.view.callId || this.view.phase === "ended" || this.view.phase === "idle") return;
-    const payload = await this.api.open(from, sealed);
-    if (payload) await this.onSignal(callId, payload);
+    if (this.seen.has(sealed.cipher)) return;
+    this.seen.add(sealed.cipher);
+    // While it rings: taken in, not answered yet (answerHeld). Every tab ringing on this device opens them; the first to open
+    // one uses its key, and a tab answering without the offer gets it again from the caller once it has said yes.
+    const ringing = this.view.phase === "incoming";
+    return this.inOrder(async () => {
+      if (callId !== this.view.callId || this.view.phase === "ended" || this.view.phase === "idle") return;
+      const payload = await this.api.open(from, sealed).catch(() => null);
+      if (!payload) return;
+      ctime("call.opened", callId, payload.kind);
+      await this.onSignal(callId, payload, ringing);
+    });
   }
 
-  private async onSignal(callId: string, payload: SignalPayload) {
+  // `ringing`: it came while the call rang. An offer then is taken in but not answered: it is answered with the yes (answerHeld).
+  private async onSignal(callId: string, payload: SignalPayload, ringing = false) {
     if (callId !== this.view.callId) return;
     if (payload.kind === "video") {
       this.set({ remoteVideo: payload.on, remoteScreen: payload.on && payload.screen });
@@ -987,6 +1187,8 @@ export class CallController {
       this.set({ remoteHand: payload.up });
       return;
     }
+    // The connection made while it rings may still be on its way (prepareAnswer).
+    if (!this.pc && ringing && this.ready) await this.ready;
     if (!this.pc) return;
     const pc = this.pc;
     if (payload.kind === "restart") {
@@ -1000,17 +1202,26 @@ export class CallController {
       return;
     }
     if (payload.kind === "offer") {
-      await pc.setRemoteDescription(tuned({ type: "offer", sdp: payload.sdp }));
-      preferCodecs(pc);
+      // The same offer twice (sent while it rang and again after the yes): taken in once, answered once.
+      const origin = originOf(payload.sdp);
+      if (!(pc.remoteDescription?.type === "offer" && originOf(pc.remoteDescription.sdp) === origin)) {
+        await pc.setRemoteDescription(tuned({ type: "offer", sdp: payload.sdp }));
+        preferCodecs(pc);
+        await this.afterRemoteDescription();
+      }
+      if (ringing || this.answered === origin || pc.signalingState !== "have-remote-offer") return;
+      this.answered = origin;
       await this.sendOn(pc);
-      await this.afterRemoteDescription();
       const answer = tuned(await pc.createAnswer());
       await pc.setLocalDescription(answer);
-      await this.capBitrate();
+      // The answer goes before the addresses this side finds from now on, which follow it in the same queue.
       this.send(callId, { kind: "answer", sdp: answer.sdp ?? "" });
+      await this.capBitrate();
       return;
     }
     if (payload.kind === "answer") {
+      // An answer to an offer this side isn't waiting on (one it already has) is left.
+      if (pc.signalingState !== "have-local-offer") return;
       await pc.setRemoteDescription(tuned({ type: "answer", sdp: payload.sdp }));
       await this.afterRemoteDescription();
     }
@@ -1087,6 +1298,9 @@ export class CallController {
       await t.sender.replaceTrack(isAudio ? mic : cam).catch((e: unknown) => {
         if (pc.signalingState !== "closed") throw e;
       });
+      // The microphone changed while that went on (noise cancellation came in, takeClean): the one in use now goes on.
+      const now = this.view.localStream?.getAudioTracks()[0] ?? null;
+      if (isAudio && now !== mic && !isClosed(pc)) await t.sender.replaceTrack(now).catch(() => {});
     }
     if (pc.signalingState === "closed") return;
     await this.capBitrate();
@@ -1286,5 +1500,20 @@ export class CallController {
     this.pendingIce = [];
     this.holdIce = false;
     this.warm = null;
+    this.earlySent = false;
+    this.signals = Promise.resolve();
+    this.seen.clear();
+    this.answered = null;
+    this.ready = null;
+    this.listAt = 0;
+    if (this.primed) this.dropPrimed();
   }
+}
+
+// Read through a call, so a check made after an await sees the connection as it is now.
+const isClosed = (pc: RTCPeerConnection) => pc.signalingState === "closed";
+
+// Cleaned sound from noise cancellation that won't be used (the call ended while the microphone opened): let go.
+function dropClean(clean: Promise<MediaStreamTrack> | undefined) {
+  void clean?.then((t) => t.stop()).catch(() => {});
 }

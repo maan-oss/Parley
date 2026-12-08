@@ -247,7 +247,12 @@ export function bindNativeCalls(deps: NativeCallDeps): { refresh: () => void; st
     if (o.phase === "incoming" && o.callId && tag === `call-${o.callId}` && o.other) {
       ring = null;
       const path = `/call/${o.other.id}?media=${o.media}&dir=in`;
-      if (answer) void one.accept().then(() => deps.open(path));
+      // Answered (its phase moves on at once), and its screen opened now rather than once the answer is through: the phone's
+      // own call screen is over it meanwhile, and the call is up on it when that goes.
+      if (answer) {
+        void one.accept();
+        deps.open(path);
+      }
       else void one.decline();
     } else if (g.phase === "incoming" && g.chatId && tag === `group-call-${g.chatId}`) {
       ring = null;

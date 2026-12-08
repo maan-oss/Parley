@@ -5,7 +5,9 @@ import type { Op } from "./ops";
 export type CallEvent =
   // `reason`: a screened call (call filtering), with why the caller says they're calling, sealed to this person's devices.
   | { kind: "ring"; callId: Id; from: User; media: CallMedia; reason?: string }
-  | { kind: "accepted"; callId: Id }
+  // `early`: the person called answered the offer the caller sent while it rang; that answer follows as a signal, so the
+  // caller doesn't send its offer again.
+  | { kind: "accepted"; callId: Id; early?: true }
   | { kind: "declined"; callId: Id }
   | { kind: "ended"; callId: Id; reason: "hangup" | "missed" | "unavailable" | "busy" | "timeout" }
   | { kind: "signal"; callId: Id; payload: SealedSignal }

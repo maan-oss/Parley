@@ -336,10 +336,12 @@ function directoryCheck(devices: Device[]): void {
 
 // Asks for some people's devices when the list kept here is older than a few minutes, so a change in their safety number shows
 // in the chat with them soon after it happens, even when nothing has been sent to them since.
-export function checkDevices(userIds: string[]): Promise<void> {
+// `maxAge` 0 asks for them now (a call ringing: its answer is then sealed without asking again). Resolves to whether it worked.
+export function checkDevices(userIds: string[], maxAge = 5 * 60_000): Promise<boolean> {
   return exclusive(async () => {
-    await devicesUnlocked(userIds, false, 5 * 60_000);
-  }).catch(() => undefined);
+    await devicesUnlocked(userIds, maxAge <= 0, maxAge);
+    return true;
+  }).catch(() => false);
 }
 
 // Encrypts a payload for every device of the given people. This browser's own device is left out, since it keeps the
@@ -762,8 +764,10 @@ function parsePayload(text: string): Payload | null {
 
 // Seals the text of one call signal (lib/call-signal.ts) to every device of the other person, the way a message is sealed.
 // Nothing is kept: a signal is set up and read on the two devices, and never stored as text here.
-export function sealSignalText(userId: string, text: string): Promise<string> {
-  return sealText(text, [userId]);
+// `listAge`: how old a list of their devices may be used, from the one kept here, rather than asked for again (a call's later
+// signals, sealed seconds after a list asked for at its start: each ask is a trip to the server, and a call's setup waits on it).
+export function sealSignalText(userId: string, text: string, listAge = 0): Promise<string> {
+  return sealText(text, [userId], undefined, false, false, undefined, null, listAge);
 }
 
 // Seals one text for every device of these people at once, in one envelope. Each device opens only its own part.

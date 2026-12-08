@@ -5,6 +5,7 @@ import { failure, type ErrorCode, type Failure } from "@/lib/i18n/errors";
 import { frameCryptoSupported } from "@/lib/call-keys";
 import { chosenCamera, deviceChoice, micAudio } from "./call-devices";
 import { denoised, warmDenoise } from "./call-denoise";
+import { ctime } from "@/lib/client-timing";
 
 // The microphone and camera for a call, and what to say when one of them can't be used. Shared by the
 // one-to-one and the group call controllers, and by the call screens that explain a problem.
@@ -73,24 +74,40 @@ function onPhone(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 }
 
-async function speech(stream: MediaStream): Promise<MediaStream> {
-  const mic = stream.getAudioTracks()[0];
-  if (!mic) return stream;
+// The microphone marked as carrying speech. Not every browser lets it be set; the call sounds as before.
+function forSpeech(mic: MediaStreamTrack) {
   try {
     mic.contentHint = "speech";
   } catch {
-    // Not every browser lets it be set; the call sounds as before.
+    // As before.
   }
-  // On a phone the browser's own echo cancellation and noise suppression do the work: putting the microphone through Web Audio
-  // there (RNNoise) can take a phone's audio out of its call mode, which weakens its echo cancellation, and the other person
-  // hears themselves.
-  if (!deviceChoice().noise || onPhone()) return stream;
+}
+
+// On a phone the browser's own echo cancellation and noise suppression do the work: putting the microphone through Web Audio
+// there (RNNoise) can take a phone's audio out of its call mode, which weakens its echo cancellation, and the other person
+// hears themselves.
+const wantsClean = () => deviceChoice().noise && !onPhone();
+
+async function speech(stream: MediaStream): Promise<MediaStream> {
+  const mic = stream.getAudioTracks()[0];
+  if (!mic) return stream;
+  forSpeech(mic);
+  if (!wantsClean()) return stream;
   const clean = await denoised(mic);
   if (clean === mic) return stream;
   return new MediaStream([clean, ...stream.getVideoTracks()]);
 }
 
-export async function captureForCall(media: CallMedia, one = false): Promise<{ stream: MediaStream | null; problem: Problem | null }> {
+// While a call rings: what opening the microphone will need is fetched now (noise cancellation's files, where it is used), so
+// answering waits only on the microphone itself.
+export function warmCapture(): void {
+  if (wantsClean()) warmDenoise();
+}
+
+// `later`: noise cancellation (where it is used) is not waited for. The microphone comes back as it is, and `clean` resolves to
+// its cleaned sound once that is running (a fifth of a second on), to be put in its place; or to the microphone itself, when it
+// can't be cleaned. Whoever takes `clean` stops it when done with it (stopping it stops the microphone too).
+export async function captureForCall(media: CallMedia, one = false, later = false): Promise<{ stream: MediaStream | null; problem: Problem | null; clean?: Promise<MediaStreamTrack> }> {
   const devices = typeof navigator === "undefined" ? undefined : navigator.mediaDevices;
   // Browsers only offer the microphone on a secure page (HTTPS, or localhost).
   if (!devices?.getUserMedia) return { stream: null, problem: failure("calls.micDenied") };
@@ -98,8 +115,16 @@ export async function captureForCall(media: CallMedia, one = false): Promise<{ s
   if (deviceChoice().noise) warmDenoise();
   // The first call: what the microphone (and camera) are for, before the browser asks (permission-store.ts).
   if (!(await ensureDevices(media === "video" ? ["mic", "camera"] : ["mic"]))) return { stream: null, problem: failure(media === "video" ? "calls.cameraDenied" : "calls.micDenied") };
+  ctime("capture.allowed");
   try {
-    return { stream: await speech(await devices.getUserMedia({ audio: micAudio(), video: media === "video" ? cameraVideo(one) : false })), problem: null };
+    const opened = await devices.getUserMedia({ audio: micAudio(), video: media === "video" ? cameraVideo(one) : false });
+    ctime("capture.opened");
+    const mic = opened.getAudioTracks()[0];
+    if (later && mic) {
+      forSpeech(mic);
+      return { stream: opened, problem: null, ...(wantsClean() ? { clean: denoised(mic) } : {}) };
+    }
+    return { stream: await speech(opened), problem: null };
   } catch (err) {
     if (media !== "video") return { stream: null, problem: deviceProblem("mic", err) };
     // One of the two failed. Asking for the microphone alone tells which.

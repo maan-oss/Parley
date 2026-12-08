@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MonitorUp, ShieldAlert } from "lucide-react";
-import { screenShareCheck } from "@/app/actions";
+import { fastScreenShareCheck } from "./group-route";
 import { answered } from "@/lib/i18n/errors";
 import { Button, Sheet } from "./ui";
 import { useI18n } from "./i18n";
@@ -22,7 +22,7 @@ export function useScreenShareGuard(callId: string | null, who: string) {
   useEffect(() => {
     if (!callId) return;
     let live = true;
-    void answered(() => screenShareCheck(callId)).then((res) => {
+    void answered(() => fastScreenShareCheck(callId)).then((res) => {
       if (!live) return;
       // When the server can't say, the warning shows (with no names), which is the safe way round.
       setRisk({ key, names: res.ok ? res.names : null });

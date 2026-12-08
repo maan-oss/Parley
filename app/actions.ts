@@ -1,6 +1,6 @@
 "use server";
 
-import { createHmac, randomInt } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { all, one, run, tx } from "@/lib/server/pg";
 import { STRIP_MAX, stripOpenedBy } from "@/lib/server/envelopes";
@@ -146,6 +146,7 @@ import { closeBillingFor } from "@/lib/server/billing";
 import { MAX_PASSKEYS, beginRegistration, beginSignIn, finishRegistration, finishSignIn, passkeysOf, removePasskey, type PasskeyInfo } from "@/lib/server/passkeys";
 import type { AuthenticationResponseJSON, PublicKeyCredentialCreationOptionsJSON, PublicKeyCredentialRequestOptionsJSON, RegistrationResponseJSON } from "@simplewebauthn/server";
 import type { GroupKeyRow, SealedSignal } from "@/lib/protocol";
+import { iceServersFor } from "@/lib/server/ice";
 import type { CallMedia, LinkPreview, Message, State, Status, User } from "@/lib/types";
 import { matchForms, readingCountries, storedFromTyped } from "@/lib/server/phone";
 import { isIndianMobile, needsAppLink, sessionKindOf, validSimId } from "@/lib/session-policy";
@@ -1239,25 +1240,12 @@ export async function finishMedia(id: string): Promise<Result> {
 
 // ----- Calls -----
 
-// Only for signed-in people. With PARLEY_TURN_SECRET (the TURN server's shared secret), each person gets a credential
-// that expires within twelve hours, so one that leaks is short-lived. Otherwise the static PARLEY_TURN_USERNAME and
-// PARLEY_TURN_CREDENTIAL are sent, which every signed-in person can read.
+// Only for signed-in people (lib/server/ice.ts). A one-to-one call asks through its own route instead (app/api/call), so the
+// ask doesn't wait behind other actions the page is sending.
 export async function iceServers(): Promise<RTCIceServer[]> {
   const userId = await requireCaller();
   if (!userId) return [];
-  const servers: RTCIceServer[] = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] }];
-  const urls = process.env.PARLEY_TURN_URLS?.split(",").map((u) => u.trim()).filter(Boolean);
-  if (!urls?.length) return servers;
-  const secret = process.env.PARLEY_TURN_SECRET;
-  if (secret) {
-    // Twelve hours: the relay checks the time each time the call's route is renewed, so a call has to fit inside it. A page
-    // asks again for each call once its credentials are twenty minutes old (call-controller.ts).
-    const username = `${Math.floor(Date.now() / 1000) + 12 * 3600}:${userId}`;
-    servers.push({ urls, username, credential: createHmac("sha1", secret).update(username).digest("base64") });
-  } else if (process.env.PARLEY_TURN_USERNAME && process.env.PARLEY_TURN_CREDENTIAL) {
-    servers.push({ urls, username: process.env.PARLEY_TURN_USERNAME, credential: process.env.PARLEY_TURN_CREDENTIAL });
-  }
-  return servers;
+  return iceServersFor(userId);
 }
 
 // ----- Bump to share (lib/server/bump.ts) -----
@@ -1318,10 +1306,11 @@ export async function screenReason(callId: string, cipher: string): Promise<Resu
   return out.ok ? { ok: true, status: out.status } : out;
 }
 
-export async function answerCall(callId: string, accept: boolean, tab?: string): Promise<Result> {
+// `answer`: the answer to the offer the caller sent while it rang, sealed for the caller (lib/call-signal.ts).
+export async function answerCall(callId: string, accept: boolean, tab?: string, answer?: SealedSignal): Promise<Result> {
   const userId = await requireUser();
   if (!userId) return failure("session.signInAgain");
-  return await respondCall(userId, callId, accept, tab);
+  return await respondCall(userId, callId, accept, tab, answer);
 }
 
 // Moves this person's side of a call to this tab (call transfer).

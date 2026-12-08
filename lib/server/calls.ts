@@ -38,6 +38,18 @@ interface LiveCall {
   reason?: string;
   // The browser tab each person has the call in (tabOf), so their other tabs and devices can offer to move it there (moveCall).
   tabs?: Record<string, string | undefined>;
+  // What the caller sent while it rang (its offer, made ahead, and the addresses after it), still sealed: a tab of the person
+  // called that opens while it rings is handed them with the ring, so it can answer as fast as one that was open all along.
+  early?: SealedSignal[];
+}
+
+// The most signals kept for a call while it rings: an offer and its candidates come to a dozen or so.
+const MAX_EARLY = 40;
+
+// A sealed signal as a browser sent it: ciphertext of a sane size, or nothing. The server can't read it and doesn't try to.
+function sealedOrNull(payload: unknown): SealedSignal | null {
+  const p = payload as SealedSignal | null | undefined;
+  return p?.kind === "sealed" && typeof p.cipher === "string" && p.cipher.length > 0 && p.cipher.length <= MAX_SIGNAL_CHARS ? { kind: "sealed", cipher: p.cipher } : null;
 }
 
 // Kept on globalThis, as every list of calls in progress here is: a call is placed through its own route (app/api/call) and
@@ -271,7 +283,9 @@ async function startCall$impl(caller: string, callee: string, media: CallMedia, 
   return { ok: true, callId: id, status: waiting ? "waiting" : "ringing" };
 }
 
-async function respondCall$impl(callee: string, callId: string, accept: boolean, tab?: unknown): Promise<Outcome> {
+// `answer`: the answer to the offer the caller sent while it rang, sealed for the caller. It is passed on only when this
+// answering is the one that takes the call, right after "accepted", so the caller connects without sending its offer again.
+async function respondCall$impl(callee: string, callId: string, accept: boolean, tab?: unknown, answer?: unknown): Promise<Outcome> {
   const call = live.get(callId);
   if (!call || call.calleeId !== callee) return failure("calls.ended");
   // Answered already, on another tab or device: this one doesn't take it (it can move the call here instead, moveCall).
@@ -281,7 +295,10 @@ async function respondCall$impl(callee: string, callId: string, accept: boolean,
     if (call.timer) clearTimeout(call.timer);
     call.timer = null;
     call.tabs = { ...call.tabs, [callee]: tabOf(tab) };
-    callEvent(call.callerId, { kind: "accepted", callId });
+    call.early = undefined;
+    const sealed = sealedOrNull(answer);
+    callEvent(call.callerId, sealed ? { kind: "accepted", callId, early: true } : { kind: "accepted", callId });
+    if (sealed) callEvent(call.callerId, { kind: "signal", callId, payload: sealed });
     // A phone of theirs still ringing for it by push (its app closed) stops too. The one that answered has stopped already.
     void stopRing(callee, callId);
     // Each person's other tabs and devices: the ring stops there, and they can move the call to themselves.
@@ -389,9 +406,11 @@ function relaySignal$impl(actor: string, callId: string, payload: SealedSignal):
   if (!other) return failure("calls.notYours");
   // Only sealed signals are passed on, and only as ciphertext of a sane size: the server can't read them, and it
   // doesn't try to. Anything else from a browser is dropped.
-  const known = payload?.kind === "sealed" && typeof payload.cipher === "string" && payload.cipher.length > 0 && payload.cipher.length <= MAX_SIGNAL_CHARS;
-  if (!known) return failure("calls.badSignal");
-  callEvent(other, { kind: "signal", callId, payload });
+  const sealed = sealedOrNull(payload);
+  if (!sealed) return failure("calls.badSignal");
+  // The caller's while it rings: kept too, for a tab of the person called that opens before they answer (connectionBack).
+  if (actor === call.callerId && !call.answeredAt && (call.early ??= []).length < MAX_EARLY) call.early.push(sealed);
+  callEvent(other, { kind: "signal", callId, payload: sealed });
   return { ok: true, callId };
 }
 
@@ -436,7 +455,11 @@ async function connectionBack$impl(userId: string) {
     // A call still ringing for this person (started while they had no tab) rings on the tab that just opened.
     if (call.calleeId === userId && !call.answeredAt) {
       const from = await userFor(userId, call.callerId);
-      if (from && live.has(call.id) && !call.answeredAt) callEvent(userId, { kind: "ring", callId: call.id, from, media: call.media, ...(call.reason !== undefined ? { reason: call.reason } : {}) });
+      if (from && live.has(call.id) && !call.answeredAt) {
+        callEvent(userId, { kind: "ring", callId: call.id, from, media: call.media, ...(call.reason !== undefined ? { reason: call.reason } : {}) });
+        // With what the caller has sent so far (its offer), so answering here is as quick as on a tab that was open.
+        for (const payload of call.early ?? []) callEvent(userId, { kind: "signal", callId: call.id, payload });
+      }
     }
     // A call they're in on another device: the tab that just opened can offer to move it here.
     if (call.answeredAt) await announceLive(call, userId);
@@ -1205,10 +1228,14 @@ async function mediaRoom$impl(userId: string, callId: string): Promise<MediaResu
   }
 }
 
+// Asked for alongside the room itself (mediaRoom) when joining, so the room is made here too if it isn't yet.
 async function mediaTransport$impl(userId: string, callId: string, direction: "send" | "recv"): Promise<MediaResult<TransportParams>> {
   const refused = mediaRefusal(callId, userId);
   if (refused) return failure(refused);
   try {
+    await openRoom(callId);
+    const again = mediaRefusal(callId, userId);
+    if (again) return failure(again);
     return { ok: true, ...(await createTransport(callId, userId, direction)) };
   } catch {
     return failure("calls.mediaFailed");

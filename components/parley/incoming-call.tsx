@@ -416,6 +416,11 @@ function Ring() {
   const [first] = useState(() => ({ caller: call.other, media: call.media, callId: call.callId, reason: call.reason }));
   const shown = call.other && call.callId === first.callId ? { caller: call.other, media: call.media, callId: call.callId, reason: call.reason } : first;
   const caller = shown.caller;
+  // The call's screen, fetched while it rings, so Accept opens it at once.
+  const ahead = first.caller ? `/call/${first.caller.id}?media=${first.media}&dir=in` : null;
+  useEffect(() => {
+    if (ahead) router.prefetch(ahead);
+  }, [router, ahead]);
   if (!caller) return null;
   const duringGroup = group.phase === "live";
   // A sealed profile's photo comes with the call as "" (the server can't read it): the one this browser opened stands in.
@@ -425,8 +430,10 @@ function Ring() {
 
   // Answering opens the call screen first, under the ring, and the call screen answers once it is on screen
   // (answerWhenShown in call-screen.tsx): the ring then fades off the call itself, never off the chat list behind it.
+  // The microphone starts opening, and the caller's offer is read, at the tap itself (primeAnswer); accept takes them over.
   const accept = (options: { camera?: boolean } = {}) => {
     if (!callId) return;
+    controller.primeAnswer(options);
     answerWhenShown(callId, () => void controller.accept(options));
     router.push(`/call/${other.id}?media=${shown.media}&dir=in`);
   };
@@ -523,6 +530,15 @@ function GroupRing() {
   // As it fades away the ring keeps what it showed: by then the call has moved on from ringing.
   const [first] = useState(live);
   const group = live.phase === "incoming" && live.chatId === first.chatId ? live : first;
+  // The call's screen and its code, fetched while it rings, so Join opens it at once.
+  const ahead = first.chatId ? (first.room === "link" ? `/call-room/${first.chatId}` : `/group-call/${first.chatId}?media=${first.media}&dir=in`) : null;
+  useEffect(() => {
+    if (!ahead) return;
+    router.prefetch(ahead);
+    void import("./group-call-screen").catch(() => {});
+    // The media server's library, which joining loads (group-call-controller.ts, connectMedia).
+    void import("mediasoup-client").catch(() => {});
+  }, [router, ahead]);
   if (!group.chatId || !group.from) return null;
   const duringCall = call.phase === "active" || call.phase === "connecting" || call.phase === "outgoing";
   const chatId = group.chatId;

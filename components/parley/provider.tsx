@@ -15,8 +15,9 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupMediaRestartIce, groupRing, groupMediaRoom, groupMediaTransport, meetIncomingCount, groupState, iceServers, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
-import { fastAnswerCall, fastHangUp, fastPlaceCall, fastSignal } from "./call-route";
+import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupRing, meetIncomingCount, groupState, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
+import { fastAnswerCall, fastHangUp, fastIceServers, fastPlaceCall, fastSignal } from "./call-route";
+import { fastGroupIce, fastMediaConnect, fastMediaConsume, fastMediaLayer, fastMediaProduce, fastMediaRestartIce, fastMediaRoom, fastMediaTransport } from "./group-route";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -49,7 +50,7 @@ import { toneFor, vibrationFor } from "@/lib/chat-sound";
 import { listenForTaps, setFeelSound, setHapticsOn, vibrate } from "@/lib/haptics";
 import { openedReminders } from "./reminder-store";
 import { keepLoadedHistory } from "@/lib/message-pages";
-import { ownDevice, signingOut } from "@/lib/e2e/client";
+import { checkDevices, ownDevice, signingOut } from "@/lib/e2e/client";
 import { openCallSignal, sealCallSignal } from "@/lib/call-signal";
 import { startUsage } from "@/lib/usage";
 import { earlierOnStart, takeEarlier, takeEarlierFor } from "@/lib/e2e/history";
@@ -445,7 +446,7 @@ const OPTIMISTIC = new Set<Op["type"]>([
   "unremind",
 ]);
 
-const CALLABLE_API = { placeCall: fastPlaceCall, answerCall: fastAnswerCall, moveCallHere, hangUp: fastHangUp, signal: fastSignal, iceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal };
+const CALLABLE_API = { placeCall: fastPlaceCall, answerCall: fastAnswerCall, moveCallHere, hangUp: fastHangUp, signal: fastSignal, iceServers: fastIceServers, addToCall, screenReason, seal: sealCallSignal, open: openCallSignal, devices: (userId: string) => checkDevices([userId], 0) };
 // Settings the controllers are given before any call: kept for them without loading their code (call-lazy.ts).
 const QUIET_CALL = ["setRelayOnly", "setLessData", "applyEffects", "setAdmins"] as const;
 const GROUP_API = {
@@ -454,14 +455,14 @@ const GROUP_API = {
   joinCallLink,
   leaveGroupCall,
   groupState,
-  iceServers,
-  groupMediaRoom,
-  groupMediaTransport,
-  groupMediaConnect,
-  groupMediaRestartIce,
-  groupMediaProduce,
-  groupMediaConsume,
-  groupMediaLayer,
+  iceServers: fastGroupIce,
+  groupMediaRoom: fastMediaRoom,
+  groupMediaTransport: fastMediaTransport,
+  groupMediaConnect: fastMediaConnect,
+  groupMediaRestartIce: fastMediaRestartIce,
+  groupMediaProduce: fastMediaProduce,
+  groupMediaConsume: fastMediaConsume,
+  groupMediaLayer: fastMediaLayer,
   groupRing,
   sendKey: groupKey,
   sendSignal: groupSignal,

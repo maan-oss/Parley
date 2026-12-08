@@ -5,8 +5,10 @@ import { isCallReaction, type CallMode, type GroupEvent } from "@/lib/protocol";
 import type { CallMedia, Id, User } from "@/lib/types";
 import type { Key } from "@/lib/i18n";
 import { failure, type Failure } from "@/lib/i18n/errors";
+import { ctime } from "@/lib/client-timing";
 import type { CallProblem, CallReaction } from "./call-controller";
 import { cameraFacing, cameraVideo, captureForCall, deviceProblem, openCamera, reopenMic } from "./call-media";
+import { devicesReady } from "./permission-store";
 import { CallCamera, setEffectsChoice, type EffectsChoice } from "./camera-effects";
 import { judgeQuality, sampleStats, setDeviceChoice, type CallQuality, type QualitySample } from "./call-devices";
 import { MeshCall } from "./group-call-mesh";
@@ -446,20 +448,40 @@ export class GroupCallController {
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
+    // With the microphone (and camera) already allowed, the join goes to the server while they open. Otherwise (a browser that
+    // will ask) it waits for them, as before, so nobody sees this person in the call while they are still being asked.
+    let joining: ReturnType<GroupApi["joinGroupCall"]> | null = null;
+    const takeBack = () =>
+      void joining?.then((r) => {
+        if (r.ok) void this.api.leaveGroupCall(r.callId).catch(() => {});
+      });
     if (listen) {
       this.set({ localStream: new MediaStream(), cameraOn: false });
     } else {
-      const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : live.media);
-      if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
-      if (!local) return this.finish("permission", problem ?? undefined);
+      const want = options.camera === false ? "voice" : live.media;
+      if (await devicesReady(want === "video" ? ["mic", "camera"] : ["mic"])) joining = session === this.session ? this.api.joinGroupCall(live.callId, plain, TAB) : null;
+      // Noise cancellation comes in a moment after the microphone opens (takeClean): nothing waits for it.
+      const { stream: local, problem, clean } = await captureForCall(want, false, true);
+      if (session !== this.session) {
+        local?.getTracks().forEach((t) => t.stop());
+        dropClean(clean);
+        return takeBack();
+      }
+      if (!local) {
+        takeBack();
+        return this.finish("permission", problem ?? undefined);
+      }
       const sent = await this.withEffects(local);
       if (session !== this.session) {
         sent.getTracks().forEach((t) => t.stop());
+        dropClean(clean);
+        takeBack();
         return this.camera.stop();
       }
       this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+      this.takeClean(sent.getAudioTracks()[0], clean);
     }
-    const res = await this.api.joinGroupCall(live.callId, plain, TAB);
+    const res = await (joining ?? this.api.joinGroupCall(live.callId, plain, TAB));
     if (session !== this.session) {
       // Left while the join was on its way: the server is told, so the person isn't left seated in the call.
       if (res.ok) void this.api.leaveGroupCall(res.callId).catch(() => {});
@@ -833,6 +855,24 @@ export class GroupCallController {
   }
 
   // Puts a newly opened microphone in place of the old one, keeping the mute as it was.
+  // Noise cancellation, running a moment after the microphone opened (nothing waits for it): its cleaned sound takes the plain
+  // microphone's place on the call, muted or not as it is. The plain microphone feeds it from then on, so it is left on.
+  private takeClean(raw: MediaStreamTrack | undefined, clean: Promise<MediaStreamTrack> | undefined) {
+    if (!raw || !clean) return;
+    const session = this.session;
+    void clean.then(async (track) => {
+      if (track === raw) return;
+      const local = this.view.localStream;
+      // Left, or that microphone was replaced meanwhile: the cleaning is let go (with the microphone, stopped already).
+      if (!this.live(session) || !local || local.getAudioTracks()[0] !== raw) return track.stop();
+      track.enabled = raw.enabled;
+      raw.enabled = true;
+      this.set({ localStream: new MediaStream([track, ...local.getVideoTracks()]) });
+      if (this.screenMix) this.screenMix.setMic(track);
+      else await this.sendAudio(track);
+    });
+  }
+
   private async replaceMic(track: MediaStreamTrack) {
     if (this.view.phase !== "live") {
       track.stop();
@@ -1178,16 +1218,27 @@ export class GroupCallController {
     if (!this.sfuLive(session)) return;
     this.mediaReady = new Promise<void>((resolve) => (this.markMediaReady = () => resolve()));
     try {
-      const room = await this.api.groupMediaRoom(callId);
+      // Asked for side by side (app/api/group-media takes them together): the room, both transports, the relay's credentials,
+      // and the media library, which is large and only group calls use, so it loads when a call's media connects.
+      const roomAsk = this.api.groupMediaRoom(callId);
+      const sendAsk = this.api.groupMediaTransport(callId, "send");
+      const recvAsk = this.api.groupMediaTransport(callId, "recv");
+      const lib = import("mediasoup-client");
+      const ice = this.iceFor();
+      // Not waited for below if something else fails first: their failures are the ones that come anyway.
+      for (const p of [sendAsk, recvAsk, lib, ice]) p.catch(() => {});
+      const room = await roomAsk;
+      ctime("group.room", callId);
       if (!this.sfuLive(session)) return;
       if (!room.ok) return this.leaveFailed(callId, room);
-      // The media library is large and only group calls use it, so it loads when a call's media connects.
-      const { Device } = await import("mediasoup-client");
+      const { Device } = await lib;
+      ctime("group.lib", callId);
       const device = new Device();
       await device.load({ routerRtpCapabilities: room.rtpCapabilities as ms.RtpCapabilities });
-      await this.iceFor();
-      const sendT = await this.openTransport(callId, "send", device);
-      const recvT = await this.openTransport(callId, "recv", device);
+      ctime("group.device", callId);
+      await ice;
+      const [sendT, recvT] = await Promise.all([this.openTransport(callId, "send", device, sendAsk), this.openTransport(callId, "recv", device, recvAsk)]);
+      ctime("group.transports", callId);
       if (!this.sfuLive(session)) {
         sendT.close();
         recvT.close();
@@ -1199,11 +1250,18 @@ export class GroupCallController {
       this.markMediaReady?.();
       // This person's key is sent to everyone already in the call before any of their media goes out.
       this.shareKey(callId, this.view.peers.map((p) => p.id));
-      // A screen shared with its sound sends the mix (screen-audio.ts).
-      const audio = this.view.localStream?.getAudioTracks()[0];
-      if (audio) this.audioP = await this.produceSecure(sendT, "audio", this.screenMix?.track ?? audio);
-      await this.putVideo(this.outgoingVideo());
-      await this.receive(session, callId, room.producers);
+      // Sending and receiving start together: they go over different transports.
+      const sending = (async () => {
+        // A screen shared with its sound sends the mix (screen-audio.ts).
+        const audio = this.view.localStream?.getAudioTracks()[0];
+        if (audio) this.audioP = await this.produceSecure(sendT, "audio", this.screenMix?.track ?? audio);
+        // The microphone changed while that went on (noise cancellation came in, takeClean): the one in use now goes.
+        const now = this.view.localStream?.getAudioTracks()[0];
+        if (this.audioP && now && now !== audio && !this.screenMix) await this.audioP.replaceTrack({ track: now }).catch(() => {});
+        ctime("group.sending", callId);
+        await this.putVideo(this.outgoingVideo());
+      })();
+      await Promise.all([sending, this.receive(session, callId, room.producers)]);
       if (this.sfuLive(session) && !this.syncTimer) this.syncTimer = setInterval(() => this.resync(), RESYNC_EVERY_MS);
     } catch {
       if (this.sfuLive(session)) this.leaveFailed(callId, failure("calls.mediaFailed"));
@@ -1217,8 +1275,9 @@ export class GroupCallController {
     this.finish("failed", detail);
   }
 
-  private async openTransport(callId: Id, direction: "send" | "recv", device: Device): Promise<ms.Transport> {
-    const p = await this.api.groupMediaTransport(callId, direction);
+  // `asked`: the transport's parameters, when they were asked for already (connectMedia asks alongside the room).
+  private async openTransport(callId: Id, direction: "send" | "recv", device: Device, asked?: ReturnType<GroupApi["groupMediaTransport"]>): Promise<ms.Transport> {
+    const p = await (asked ?? this.api.groupMediaTransport(callId, direction));
     if (!p.ok) throw new Error(p.error);
     const options = {
       id: p.id,
@@ -1228,8 +1287,20 @@ export class GroupCallController {
       iceServers: this.ice ?? [],
     };
     const transport = direction === "send" ? device.createSendTransport(options) : device.createRecvTransport(options);
-    transport.on("connect", ({ dtlsParameters }, ok, fail) => {
-      this.api.groupMediaConnect(callId, direction, dtlsParameters).then((r) => (r.ok ? ok() : fail(new Error(r.error))), fail);
+    // Connecting isn't waited for: the browser first finds its route to the media server (a round trip at least), and this
+    // reaches the server before the encryption handshake that needs it can start. So the first track sent or received goes
+    // out alongside it, a round trip sooner. Tried again once; if the server still refuses, the media can't flow and the
+    // call ends here, as it did when this was waited for.
+    transport.on("connect", ({ dtlsParameters }, ok) => {
+      ok();
+      const session = this.session;
+      const tell = async (again: boolean): Promise<void> => {
+        const r = await this.api.groupMediaConnect(callId, direction, dtlsParameters).catch(() => null);
+        if (r?.ok || !this.sfuLive(session) || transport.closed) return;
+        if (again) return tell(false);
+        this.leaveFailed(callId, r ?? failure("calls.mediaFailed"));
+      };
+      void tell(true);
     });
     transport.on("connectionstatechange", (state) => {
       if (state === "failed") this.markFailed();
@@ -1829,4 +1900,9 @@ export class GroupCallController {
     this.view.localStream?.getTracks().forEach((t) => t.stop());
     this.camera.stop();
   }
+}
+
+// Cleaned sound from noise cancellation that won't be used (the call ended while the microphone opened): let go.
+function dropClean(clean: Promise<MediaStreamTrack> | undefined) {
+  void clean?.then((t) => t.stop()).catch(() => {});
 }

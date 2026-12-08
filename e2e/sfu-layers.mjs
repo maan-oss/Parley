@@ -53,18 +53,21 @@ const C = pages.Cy;
 const errors = [];
 for (const [n, p] of Object.entries(pages)) p.on("pageerror", (e) => errors.push(`${n}: ${e.message}`));
 
-// The size asks a page makes: the server action takes (call, consumer, layer) as JSON, the layer -1 for none, else 0 for the
+// The size asks a page makes: the group call's media route (app/api/group-media) takes { op: "layer", callId, consumerId,
+// layer }, or the server action (call, consumer, layer) should the route not be reached; the layer -1 for none, else 0 for the
 // smallest picture to 2 for the largest. Each is recorded with when it was made and the status it came back with.
 const asks = [];
 function watchAsks(page, who) {
   page.on("request", (req) => {
-    if (req.method() !== "POST" || !req.headers()["next-action"]) return;
+    const route = req.url().includes("/api/group-media");
+    if (req.method() !== "POST" || (!route && !req.headers()["next-action"])) return;
     let args;
     try {
       args = JSON.parse(req.postData() ?? "");
     } catch {
       return;
     }
+    if (route) args = args?.op === "layer" ? [args.callId, args.consumerId, args.layer] : null;
     if (!Array.isArray(args) || args.length !== 3) return;
     const [call, consumer, layer] = args;
     if (typeof call !== "string" || typeof consumer !== "string" || ![-1, 0, 1, 2].includes(layer)) return;
@@ -92,7 +95,8 @@ const REPORT_REPLIES = `(() => {
     const sent = fetchNow.apply(this, arguments);
     try {
       const headers = new Headers(init?.headers ?? input?.headers ?? {});
-      if (headers.get("next-action")) {
+      const url = typeof input === "string" ? input : input?.url ?? "";
+      if (headers.get("next-action") || url.includes("/api/group-media")) {
         const body = typeof init?.body === "string" ? Promise.resolve(init.body) : input instanceof Request ? input.clone().text() : Promise.resolve(null);
         const copy = sent.then((res) => res.clone());
         Promise.all([body, copy])
@@ -110,6 +114,9 @@ function onReply(who, req, res) {
   } catch {
     return;
   }
+  // Through the media route: the same steps, named.
+  if (args?.op === "produce") args = [args.callId, args.track];
+  else if (args?.op === "consume") args = [args.callId, args.producerIds];
   if (!Array.isArray(args)) return;
   if (args[1] === "video") {
     const id = /"ok":true,"id":"([^"]+)"/.exec(res)?.[1];

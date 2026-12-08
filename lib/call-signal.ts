@@ -41,8 +41,9 @@ function parseSignal(value: unknown): SignalPayload | null {
 }
 
 // Seals a signal for the other person's devices. Throws (with the reason as its code) when that person can't receive it yet.
-export async function sealCallSignal(userId: string, payload: SignalPayload): Promise<SealedSignal> {
-  const cipher = await sealSignalText(userId, JSON.stringify(payload));
+// `listAge`: how old the list of their devices kept here may be (sealSignalText); 0 asks the server for it.
+export async function sealCallSignal(userId: string, payload: SignalPayload, listAge = 0): Promise<SealedSignal> {
+  const cipher = await sealSignalText(userId, JSON.stringify(payload), listAge);
   if (cipher.length > MAX_SIGNAL_CHARS) throw Object.assign(new Error("signal too large"), { code: "calls.badSignal" });
   return { kind: "sealed", cipher };
 }

@@ -1,6 +1,7 @@
 import { currentUserId } from "@/lib/server/accounts";
 import { endCall, relaySignal, respondCall, startCall } from "@/lib/server/calls";
 import { isGuestId } from "@/lib/server/guests";
+import { iceServersFor } from "@/lib/server/ice";
 import { takeTurn } from "@/lib/server/security";
 import { fromOwnPage } from "@/lib/server/uploads";
 import { failure } from "@/lib/i18n/errors";
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
       case "signal":
         return relaySignal(userId, callId, body.payload as SealedSignal);
       case "answer":
-        return respondCall(userId, callId, body.accept === true, tab);
+        return respondCall(userId, callId, body.accept === true, tab, body.answer);
       case "place": {
         const otherId = typeof body.otherId === "string" ? body.otherId : "";
         if (isGuestId(otherId)) return failure("calls.notOnParley");
@@ -40,6 +41,8 @@ export async function POST(request: Request) {
       }
       case "hangup":
         return endCall(userId, callId);
+      case "ice":
+        return iceServersFor(userId);
       default:
         return null;
     }
