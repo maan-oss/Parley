@@ -3378,7 +3378,22 @@ async function emitTyping(actor: string, chatId: string, on: boolean, kind: Typi
 
 // `kind` is what the person is doing now, or null once they've stopped (sent, cleared the box, ended or
 // cancelled a recording). Switching from typing to recording tells the others straight away.
-export async function setTyping(actor: string, chatId: string, kind: TypingKind | null): Promise<Result> {
+// The newest hint taken from each person in each chat, by the number its tab gave it (`seq`, rising), so one that arrives
+// after a newer one is dropped: a "stopped" sent just before typing again can reach the server second, and would otherwise
+// take the dots away while they type. Kept a minute.
+const typingSeqs = ((globalThis as typeof globalThis & { __parleyTypingSeqs?: Map<string, { seq: number; at: number }> }).__parleyTypingSeqs ??= new Map());
+
+function staleTyping(key: string, seq: number | undefined): boolean {
+  if (seq === undefined) return false;
+  const now = Date.now();
+  const last = typingSeqs.get(key);
+  if (last && now - last.at < 60_000 && seq <= last.seq) return true;
+  typingSeqs.set(key, { seq, at: now });
+  if (typingSeqs.size > 20_000) for (const [k, v] of typingSeqs) if (now - v.at > 60_000) typingSeqs.delete(k);
+  return false;
+}
+
+export async function setTyping(actor: string, chatId: string, kind: TypingKind | null, seq?: number): Promise<Result> {
   if (!(await isMember(chatId, actor))) return failure("chats.notMember");
   if (await blockedInChat(chatId, actor)) return { ok: true };
   // Nothing of you shows in a message request or a group on its safety card until you accept or stay, typing included.
@@ -3386,6 +3401,8 @@ export async function setTyping(actor: string, chatId: string, kind: TypingKind 
   // Read before the in-memory state is touched, so nothing waits between the check and the change.
   const enabled = kind === null ? true : ((await settingsOf(actor))?.typingIndicator ?? true);
   const key = `${chatId}:${actor}`;
+  // Checked here, after the reads above and with nothing awaited before the change below, so two hints can't pass each other.
+  if (staleTyping(key, seq)) return { ok: true };
   const current = typingState.get(key);
   if (current) clearTimeout(current.timer);
   if (kind === null) {

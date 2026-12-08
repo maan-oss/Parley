@@ -482,8 +482,12 @@ export const CONNECTIONS_EVENT = "parley:connections";
 
 // Typing hints go to a route of their own (app/api/events/typing/route.ts), not a server action: the browser runs server
 // actions one at a time, and a hint on its way would hold up the message sent after it.
+// Each hint carries a rising number, so the server can drop one that reaches it after a newer one (the requests can pass each
+// other on the way). From the clock, so a reloaded tab's numbers still come after the ones it sent before.
+let typingCount = 0;
 function postTyping(chatId: Id, kind: TypingKind | null): Promise<void> {
-  return fetch("/api/events/typing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatId, kind }) }).then(
+  const seq = Date.now() * 1000 + (typingCount++ % 1000);
+  return fetch("/api/events/typing", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatId, kind, seq }) }).then(
     () => undefined,
     () => undefined,
   );

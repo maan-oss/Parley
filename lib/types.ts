@@ -491,7 +491,8 @@ export interface ChatScreen {
 export interface SenderFlags {
   // How many of the people they started a chat with in the last 30 days blocked or reported them (3 or more).
   flagged?: number;
-  // How many people they started a chat with in the last 7 days, when it is 20 or more and at most one in five wrote back.
+  // How many people they wrote to in the last 7 days (counting those written to over a day ago), when it is 20 or more and at
+  // most one in five of them wrote back.
   reached?: number;
 }
 

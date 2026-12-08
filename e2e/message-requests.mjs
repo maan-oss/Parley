@@ -9,7 +9,8 @@
 //   asking) blocks Tia and takes the request away. Uma's request is accepted by replying. Vic is reported (with Block on), and
 //   the request goes. Each of these is noted against the one who wrote first (lib/server/outreach.ts).
 //   Wes's request is deleted, and comes back as a request when Wes writes again. By then three other people Wes wrote to
-//   have blocked him and twenty more never answered (rows put in the database), so his request says both, and is marked.
+//   two days ago have blocked him and twenty more never answered (rows put in the database), so his request says both, and
+//   is marked (for the blocks).
 // - Yul opens Rae's QR code: that chat is Rae's own invitation, so it lands in Chats, not Requests.
 // - Val, then Wes, strangers, add Rae to groups: each opens on its safety card (who added her, members, when it was made,
 //   no contacts in it, the community), stays quiet, and hides its messages until Stay. Exit group leaves without opening it.
@@ -427,7 +428,8 @@ try {
     for (let i = 0; i < 23; i++) {
       const to = `fake-${R}-${i}`;
       fakes.push(to);
-      await db.run("INSERT INTO outreach (sender_id, recipient_id, at, blocked_at) VALUES (?, ?, ?, ?)", wesId, to, Date.now() - 3_600_000, i < 3 ? Date.now() - 1_800_000 : null);
+      // Two days ago: only people written to over a day ago count as not answering.
+      await db.run("INSERT INTO outreach (sender_id, recipient_id, at, blocked_at) VALUES (?, ?, ?, ?)", wesId, to, Date.now() - 2 * 86_400_000, i < 3 ? Date.now() - 86_400_000 : null);
     }
   });
   await send(W, `Sorry, wrong number? ${R}`);
@@ -441,7 +443,7 @@ try {
   );
   await check(
     "and that he wrote to many people who don't know him, and most didn't answer",
-    flags.locator('[data-sender-flag="reached"]').getByText("Messaged 24 people who don’t have them as a contact in the last 7 days. Most didn’t reply.").waitFor({ timeout: T }),
+    flags.locator('[data-sender-flag="reached"]').getByText("Messaged 23 people who don’t have them as a contact in the last 7 days. Most didn’t reply.").waitFor({ timeout: T }),
   );
   await shot(Rp, "6b-rae-wes-flagged.png");
   await phoneShot(Rp, "6b-rae-wes-flagged-phone.png");

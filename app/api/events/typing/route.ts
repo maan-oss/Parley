@@ -14,7 +14,7 @@ export async function POST(request: Request) {
   if (!fromOwnPage(request)) return new Response(null, { status: 403 });
   const session = await sessionForCheckIn();
   if (!session || isGuestId(session.userId)) return new Response(null, { status: 401 });
-  let body: { chatId?: unknown; kind?: unknown };
+  let body: { chatId?: unknown; kind?: unknown; seq?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -22,6 +22,8 @@ export async function POST(request: Request) {
   }
   if (typeof body.chatId !== "string" || body.chatId.length > 200) return new Response(null, { status: 400 });
   const kind = KINDS.find((k) => k === body.kind) ?? null;
-  await setTyping(session.userId, body.chatId, kind);
+  // Each hint's place in the order its tab sent them, so one overtaken on the way is dropped (engine.ts setTyping).
+  const seq = typeof body.seq === "number" && Number.isSafeInteger(body.seq) && body.seq > 0 ? body.seq : undefined;
+  await setTyping(session.userId, body.chatId, kind, seq);
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }

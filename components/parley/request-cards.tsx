@@ -44,10 +44,12 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
     shared.length === 0 ? t("chats.requests.noGroups") : shared.length === 1 ? t("chats.requests.oneGroup", { name: shared[0].name }) : t("chats.requests.groups", { count: shared.length });
   const busy = actions.busy === chat.id;
   const flags = useSenderFlags(chat);
-  const facts: { key: string; icon: typeof Flag; text: string }[] = [
-    ...(flags?.flagged ? [{ key: "flagged", icon: Flag, text: t("chats.requests.flagged", { count: flags.flagged }) }] : []),
-    ...(flags?.reached ? [{ key: "reached", icon: MessageCircleOff, text: t("chats.requests.reached", { count: flags.reached }) }] : []),
+  // Blocks and reports are a warning; writing to many who don't answer is said plainly, since schools and clubs do it too.
+  const facts: { key: string; icon: typeof Flag; text: string; warn: boolean }[] = [
+    ...(flags?.flagged ? [{ key: "flagged", icon: Flag, text: t("chats.requests.flagged", { count: flags.flagged }), warn: true }] : []),
+    ...(flags?.reached ? [{ key: "reached", icon: MessageCircleOff, text: t("chats.requests.reached", { count: flags.reached }), warn: false }] : []),
   ];
+  const warned = facts.some((f) => f.warn);
   const quiet: { key: string; label: string; icon: typeof UserX; tone: "danger" | "plain"; run: () => void }[] = [
     { key: "block", label: t("chats.requests.block"), icon: UserX, tone: "danger", run: () => actions.block(chat) },
     { key: "report", label: t("chats.requests.report"), icon: Flag, tone: "danger", run: () => actions.report(chat) },
@@ -83,10 +85,10 @@ export function RequestPanel({ chat, actions }: { chat: Chat; actions: RequestAc
       </div>
       {/* What Parley has seen them do (lib/server/outreach.ts): facts with a number, never a guess from who they are. */}
       {facts.length > 0 && (
-        <ul role="list" data-sender-flags className="mx-3 mt-3 flex flex-col gap-1.5 rounded-[14px] bg-(--danger)/[0.08] px-3 py-2.5 text-[13px] leading-snug">
+        <ul role="list" data-sender-flags className={cn("mx-3 mt-3 flex flex-col gap-1.5 rounded-[14px] px-3 py-2.5 text-[13px] leading-snug", warned ? "bg-(--danger)/[0.08]" : "bg-foreground/[0.05]")}>
           {facts.map((f) => (
             <li key={f.key} data-sender-flag={f.key} className="flex items-start gap-2" dir="auto">
-              <f.icon size={14} strokeWidth={2.1} aria-hidden className="mt-[2px] shrink-0 text-(--danger)" />
+              <f.icon size={14} strokeWidth={2.1} aria-hidden className={cn("mt-[2px] shrink-0", f.warn ? "text-(--danger)" : "text-muted-foreground")} />
               <span className="min-w-0">{f.text}</span>
             </li>
           ))}

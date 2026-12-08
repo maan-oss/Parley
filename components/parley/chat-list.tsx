@@ -1286,9 +1286,10 @@ function RequestRow({ chat, selected, desktop, now, onMenu }: { chat: Chat; sele
   const messages = state.messages[chat.id];
   const last = lastShown(messages);
   const preview = withPlaceName(previewOf(last, state, now, t, lang), last, usePlaceName(locationPin(last)));
-  // Marked when their messages asked for something scams ask for (lib/scam.ts), or when the request came with what Parley has
-  // seen them do: blocked or reported by several people they wrote to, or writing to many who mostly don't answer.
-  const flagged = !!(chat.screen?.sender?.flagged || chat.screen?.sender?.reached);
+  // Marked when their messages asked for something scams ask for (lib/scam.ts), or when several people they wrote to blocked
+  // or reported them. Writing to many people who mostly don't answer is said in the request, but isn't a mark on its own: a
+  // school or a club writes to many people who only read.
+  const flagged = !!chat.screen?.sender?.flagged;
   const scam = useMemo(
     () => state.settings.scamShield !== false && (flagged || (checks?.strangerWarning({ myId: state.me.id, senderId: other, messages: messages ?? [] }) ?? false)),
     [checks, state.me.id, state.settings.scamShield, other, messages, flagged],
