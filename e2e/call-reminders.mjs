@@ -125,6 +125,9 @@ try {
     await sheet.getByRole("button", { name: /^Date/ }).click();
     await sheet.locator(`[data-day="${at.getFullYear()}-${pad(at.getMonth() + 1)}-${pad(at.getDate())}"]`).click();
     await sheet.getByRole("button", { name: /^Time/ }).click();
+    // The wheels are there before they are counted: a 12-hour clock's AM or PM wheel counted too early read as a 24-hour
+    // clock, and a morning time was left on the afternoon the picker opened on.
+    await sheet.getByRole("spinbutton", { name: "Hour", exact: true }).waitFor({ timeout: T });
     const spinTo = async (name, order, target) => {
       const wheel = sheet.getByRole("spinbutton", { name, exact: true });
       if (!(await wheel.count())) return;
