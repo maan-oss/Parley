@@ -15,9 +15,9 @@ import type { Chat, Id, Message, MessageKind, Meta, SettingsPatch, State, User }
 import { messagePreview } from "@/lib/preview";
 import { mentionsUser } from "@/lib/message-meta";
 import { isMuted } from "@/lib/mute";
-import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupKey, groupSignal, groupRing, meetIncomingCount, groupState, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
+import { addToCall, admitAllWaiting, moveCallHere, answerJoinRequest, cancelJoinRequest, commit, lockCallRoom, fetchState, olderMessages, groupRing, meetIncomingCount, groupState, joinCallLink, joinGroupCall, leaveGroupCall, removeFromCall, scheduleMessage, screenReason, sealedMessages, setLinkApproval, startGroupCall, activeAccount } from "@/app/actions";
 import { fastAnswerCall, fastHangUp, fastIceServers, fastPlaceCall, fastSignal } from "./call-route";
-import { fastGroupIce, fastMediaConnect, fastMediaConsume, fastMediaLayer, fastMediaProduce, fastMediaRestartIce, fastMediaRoom, fastMediaTransport } from "./group-route";
+import { fastGroupIce, fastGroupKey, fastGroupSignal, fastMediaConnect, fastMediaConsume, fastMediaLayer, fastMediaProduce, fastMediaRestartIce, fastMediaRoom, fastMediaTransport } from "./group-route";
 import type { CallController, CallView } from "./call-controller";
 import type { GroupCallController, GroupView } from "./group-call-controller";
 import { EMPTY_CALL, EMPTY_GROUP } from "./call-idle";
@@ -464,8 +464,8 @@ const GROUP_API = {
   groupMediaConsume: fastMediaConsume,
   groupMediaLayer: fastMediaLayer,
   groupRing,
-  sendKey: groupKey,
-  sendSignal: groupSignal,
+  sendKey: fastGroupKey,
+  sendSignal: fastGroupSignal,
   answerJoinRequest,
   cancelJoinRequest,
   setLinkApproval,

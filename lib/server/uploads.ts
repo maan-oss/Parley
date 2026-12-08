@@ -219,11 +219,13 @@ export async function partBytes(owner: string, id: string, idx: number): Promise
   return { ok: true, bytes: sealedPartBytes(file.size, idx) };
 }
 
-// Stores one part, replacing an earlier try of it. The length has to be the part's exact stored length.
-export async function storePart(owner: string, id: string, idx: number, data: Uint8Array): Promise<Outcome> {
+// Stores one part, replacing an earlier try of it. The length has to be the part's exact stored length. `finish`: the part
+// that completes the file also finishes it (finishChunked's check, in the same write), so the browser doesn't have to ask
+// again; `complete` says it did. A part sent ahead (a photo going up while it is still in the editor) doesn't finish it.
+export async function storePart(owner: string, id: string, idx: number, data: Uint8Array, finish = false): Promise<Outcome<{ complete?: true }>> {
   // Checking the file (not finished, this part's length) and writing the part are one write, so a part can't land after
   // the file is finished.
-  return tx<Outcome>(async () => {
+  return tx<Outcome<{ complete?: true }>>(async () => {
     const want = await partBytes(owner, id, idx);
     if (!want.ok) return want;
     if (data.byteLength !== want.bytes) return failure("media.partWrongSize");
@@ -234,8 +236,34 @@ export async function storePart(owner: string, id: string, idx: number, data: Ui
       [id, idx, data.byteLength, partHash(data)],
     );
     await run("UPDATE media_chunks SET touched_at = ? WHERE media_id = ?", [Date.now(), id]);
+    if (finish && (await allPartsIn(id))) {
+      await run("UPDATE media_chunks SET complete = 1 WHERE media_id = ?", [id]);
+      return { ok: true, complete: true };
+    }
     return { ok: true };
   });
+}
+
+// Whether every part of a file in parts is on the server. Inside a write that holds the file.
+async function allPartsIn(id: string): Promise<boolean> {
+  const file = await one<{ parts: number }>("SELECT parts FROM media_chunks WHERE media_id = ?", [id]);
+  const { n } = (await one<{ n: number }>("SELECT COUNT(*) AS n FROM media_parts WHERE media_id = ?", [id])) as { n: number };
+  return !!file && n === file.parts;
+}
+
+// Starts a file in parts (or finds it started) and says what the server has of it, in one go: startChunked, then listParts.
+// `finish`: a file whose parts are all in already (they went up ahead) is finished here too.
+export async function startAndList(owner: string, id: string, size: number, purpose?: "message", finish = false): Promise<Outcome<{ parts: number; have: number[]; complete: boolean }>> {
+  const started = await startChunked(owner, id, size, purpose);
+  if (!started.ok) return started;
+  const listed = await listParts(owner, id);
+  if (!listed.ok) return listed;
+  if (finish && !listed.complete && listed.have.length === listed.parts) {
+    const done = await finishChunked(owner, id);
+    if (!done.ok) return done;
+    return { ok: true, parts: listed.parts, have: listed.have, complete: true };
+  }
+  return { ok: true, parts: listed.parts, have: listed.have, complete: listed.complete };
 }
 
 

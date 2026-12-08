@@ -1,7 +1,7 @@
 // A group call's media steps, sent straight to the server (app/api/group-media) rather than as server actions, which the browser
 // sends one at a time: the steps of joining that don't depend on each other then go side by side, and none of them waits behind
 // a message or a sync. Should the route not be reached at all, the step goes as the action instead.
-import { groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupMediaRestartIce, groupMediaRoom, groupMediaTransport, iceServers, screenShareCheck } from "@/app/actions";
+import { groupKey, groupMediaConnect, groupMediaConsume, groupMediaLayer, groupMediaProduce, groupMediaRestartIce, groupMediaRoom, groupMediaTransport, groupSignal, iceServers, screenShareCheck } from "@/app/actions";
 
 async function post<T>(body: Record<string, unknown>, fallback: () => Promise<T>): Promise<T> {
   let res: Response;
@@ -33,3 +33,6 @@ export const fastGroupIce: typeof iceServers = async () => {
 // Who in a call wasn't a contact before it began (screen-share-guard.tsx): asked as a call starts, when the call's own steps are
 // going too, so it doesn't hold them up.
 export const fastScreenShareCheck: typeof screenShareCheck = (callId) => post({ op: "screen", callId }, () => screenShareCheck(callId));
+// Keys, reactions and hands, and a mesh call's offers and answers: as soon as they are sealed, side by side.
+export const fastGroupKey: typeof groupKey = (callId, to, cipher) => post({ op: "key", callId, to, cipher }, () => groupKey(callId, to, cipher));
+export const fastGroupSignal: typeof groupSignal = (callId, to, cipher) => post({ op: "signal", callId, to, cipher }, () => groupSignal(callId, to, cipher));

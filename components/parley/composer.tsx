@@ -45,7 +45,7 @@ import { useLatch } from "./lazy";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
-import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
+import { MAX_UPLOAD_BYTES, VIEW_ONCE_MAX_BYTES, canvasToJpeg, mediaIdFor, sendFile, uploadAhead, uploadBlob as uploadBlobRaw, uploadSpec, type SendSpec } from "./upload";
 import { HdButton, QualityHint, useQualityHint } from "./media-quality";
 import { PHOTO_SIDE, drawScaled, encodePhoto, primeImageFormats, tinyThumb, tinyThumbOf } from "@/lib/media/image";
 import { planVideo } from "@/lib/media/video-plan";
@@ -1447,6 +1447,9 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     [toast, errorText],
   );
 
+  // A photo in the editor goes up ahead of Send (upload.ts uploadAhead): Send then finds it there.
+  const sendAhead = useCallback((blob: Blob) => uploadAhead(mediaIdFor(blob), blob), []);
+
   // The photo from the editor: the edited picture (cropped, zoomed and turned in the browser) is what's uploaded. A motion
   // photo's clip comes with it from the editor when it goes (Motion on, the photo as the camera made it, not view once),
   // with the moment of the clip the photo is, which the message carries sealed (meta.motionCover).
@@ -2522,6 +2525,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
             initialViewOnce={editor.viewOnce}
             allowViewOnce={!broadcast}
             motion
+            ahead={broadcast ? undefined : sendAhead}
             onCancel={closeEditor}
             onError={editorError}
             onSend={(photo) => onEdited(photo, editor.seed)}

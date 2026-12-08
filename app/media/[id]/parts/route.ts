@@ -1,5 +1,6 @@
 import { currentUserId } from "@/lib/server/accounts";
-import { cancelChunked, fromOwnPage, listParts, validUploadId, type Outcome } from "@/lib/server/uploads";
+import { cancelChunked, fromOwnPage, listParts, startAndList, validUploadId, type Outcome } from "@/lib/server/uploads";
+import { isGuestId } from "@/lib/server/guests";
 import { failure } from "@/lib/i18n/errors";
 
 function answer(body: object, status: number): Response {
@@ -28,4 +29,25 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
   if (!validUploadId(id)) return answer(failure("media.fileType"), 400);
   const out = await cancelChunked(viewer, id);
   return answer(out, out.ok ? 200 : out.code === "media.uploadFinished" ? 409 : 404);
+}
+
+// Starts a file in parts, or finds it started, and answers what GET does, in one request (lib/server/uploads.ts startAndList):
+// a send's first step, which otherwise took a start and then a look. Body { size, purpose?: "message", finish?: true }; with
+// `finish`, a file whose parts all went up ahead is finished here. Only from Parley's own pages, by a signed-in person.
+export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const viewer = await currentUserId();
+  if (!viewer || isGuestId(viewer)) return answer(failure("session.signInAgain"), 401);
+  if (!fromOwnPage(request)) return answer(failure("sync.notAllowed"), 403);
+  const { id } = await params;
+  if (!validUploadId(id)) return answer(failure("media.fileType"), 400);
+  let body: { size?: unknown; purpose?: unknown; finish?: unknown };
+  try {
+    const text = await request.text();
+    if (text.length > 1024) return answer(failure("media.fileType"), 413);
+    body = JSON.parse(text) as typeof body;
+  } catch {
+    return answer(failure("media.fileType"), 400);
+  }
+  const out = await startAndList(viewer, id, Number(body.size), body.purpose === "message" ? "message" : undefined, body.finish === true);
+  return answer(out, out.ok ? 200 : 400);
 }

@@ -754,6 +754,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       await import("./call-screen");
     }, 1500);
   }, [callPeer, state.me.id, router]);
+  // The chat's info page likewise, so a tap on the name or picture opens it without a trip to the server first.
+  const infoOf = chat?.id;
+  useEffect(() => {
+    if (!infoOf) return;
+    return whenIdle(async () => router.prefetch(`/chats/${infoOf}/info`), 1800);
+  }, [infoOf, router]);
   const nextCall =
     partnerForCalls && now !== null
       ? state.scheduled.filter((s) => s.userId === partnerForCalls.id && s.at > now - 5 * 60_000).sort((a, b) => a.at - b.at)[0]

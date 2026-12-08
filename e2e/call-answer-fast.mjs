@@ -123,7 +123,9 @@ try {
   heard = await bothHear(A, B2);
   const b2Answer = (steps.get("B2") ?? []).find((s) => s.op === "answer");
   log(heard, "answered on a second tab opened while it rang, both hear each other", b2Answer?.answer ? "it had the offer" : "the offer came again after the yes");
-  log(await B.getByRole("dialog", { name: "Incoming call", exact: true }).isHidden(), "the first tab stopped ringing");
+  // The ring there fades away once it hears the call was answered on the other tab.
+  const stopped = await B.getByRole("dialog", { name: "Incoming call", exact: true }).waitFor({ state: "hidden", timeout: 5000 }).then(() => true, () => false);
+  log(stopped, "the first tab stopped ringing");
   await A.getByRole("button", { name: "End call", exact: true }).click({ timeout: T });
 } catch (e) {
   log(false, "stopped", e.message.split("\n")[0]);

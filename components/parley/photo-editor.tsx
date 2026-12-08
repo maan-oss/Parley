@@ -558,6 +558,7 @@ export function PhotoEditor({
   footer,
   mentionPeople,
   motion: withMotion = false,
+  ahead,
   onCancel,
   onSend,
   onError,
@@ -584,6 +585,9 @@ export function PhotoEditor({
   mentionPeople?: User[];
   // A motion photo's clip can go with it (a message, not a status update): the strip to pick its photo from shows.
   motion?: boolean;
+  // Sends the photo, as it would go untouched, on its way ahead of Send (upload.ts uploadAhead), and returns a stop for when
+  // it won't go after all. A chat's photo has it; a status update, a broadcast list and the rest don't.
+  ahead?: (blob: Blob) => () => void;
   onCancel: () => void;
   onSend: (photo: EditedPhoto) => void;
   onError: (problem: PhotoEditorError) => void;
@@ -1661,11 +1665,42 @@ export function PhotoEditor({
 
   const edited = marks.strokes.length > 0 || marks.texts.length > 0 || cropChanged;
 
+  // The photo as it goes when nothing is done to it, made a moment after it opens (the picture made smaller and encoded
+  // takes a few hundred milliseconds on a phone) and sent on its way ahead (`ahead`), so Send finds it made and mostly up:
+  // the other person gets it about as fast as a text. Anything done to it (an edit, HD, view once, the original) sets
+  // that copy aside and stops it going; sending it lets it go on.
+  const plain = useRef<{ quality: MediaQuality; source: ImageBitmap; blob: Blob; w: number; h: number; thumb?: string } | null>(null);
+  const sentAhead = useRef(false);
+  const quality: MediaQuality = hd ? "hd" : "standard";
+  const untouched = !!bmp && !edited && rotation % 360 === 0 && !viewOnce && !(original && cover === null);
+  useEffect(() => {
+    if (!untouched || !bmp) return;
+    let live = true;
+    let stop: (() => void) | null = null;
+    const timer = window.setTimeout(() => {
+      void (async () => {
+        const k = Math.min(1, PHOTO_SIDE[quality] / Math.max(bmp.width, bmp.height));
+        const w = Math.max(1, Math.round(bmp.width * k));
+        const h = Math.max(1, Math.round(bmp.height * k));
+        const canvas = document.createElement("canvas");
+        draw(canvas, bmp, 0, { x: 0, y: 0, w: 1, h: 1 }, w, h, NO_MARKS, "");
+        const blob = await encodePhoto(canvas, quality).catch(() => null);
+        if (!live || !blob) return;
+        plain.current = { quality, source: bmp, blob, w, h, thumb: tinyThumb(canvas, w, h) };
+        stop = ahead?.(blob) ?? null;
+      })();
+    }, 250);
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+      if (!sentAhead.current) stop?.();
+    };
+  }, [untouched, bmp, quality, ahead]);
+
   const send = async () => {
     if (!bmp) return;
     const text = viewOnce ? "" : caption.trim();
     const { rw: w, rh: h } = rotatedSize(bmp, rotation);
-    const quality: MediaQuality = hd ? "hd" : "standard";
     const thumb = viewOnce ? undefined : tinyThumb(bmp, bmp.width, bmp.height);
     // The clip goes when Motion is on and the photo is as the camera made it (a frame of its clip counts as that). Sent before
     // its strip has been drawn, the clip still goes, with the camera's own moment, once it has been found in the file.
@@ -1678,6 +1713,13 @@ export function PhotoEditor({
       // The picture goes exactly as it is, without where it was taken or what took it (lib/media/strip-metadata.ts).
       const clean = (await stripPhotoMetadata(file).catch(() => null))?.blob ?? file;
       onSend({ blob: clean, w: bmp.width, h: bmp.height, caption: text, viewOnce, thumb, quality, edited: false, ...goesWith });
+      return;
+    }
+    // Nothing done to it: the copy made while it was open (and on its way already, when it could be).
+    const ready = plain.current;
+    if (untouched && ready && ready.quality === quality && ready.source === bmp) {
+      sentAhead.current = true;
+      onSend({ blob: ready.blob, w: ready.w, h: ready.h, caption: text, viewOnce: false, thumb: ready.thumb, quality, edited: false, ...goesWith });
       return;
     }
     const cw = crop.w * w;

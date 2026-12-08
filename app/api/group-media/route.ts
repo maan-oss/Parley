@@ -1,5 +1,5 @@
 import { currentUserId } from "@/lib/server/accounts";
-import { mediaConnect, mediaConsume, mediaLayer, mediaProduce, mediaRestartIce, mediaRoom, mediaTransport, screenShareRisk } from "@/lib/server/calls";
+import { groupKey, groupSignal, mediaConnect, mediaConsume, mediaLayer, mediaProduce, mediaRestartIce, mediaRoom, mediaTransport, screenShareRisk } from "@/lib/server/calls";
 import { iceServersFor } from "@/lib/server/ice";
 import { takeTurn } from "@/lib/server/security";
 import { fromOwnPage } from "@/lib/server/uploads";
@@ -46,6 +46,12 @@ export async function POST(request: Request) {
         return mediaLayer(userId, callId, String(body.consumerId), Number(body.layer));
       case "ice":
         return iceServersFor(userId);
+      // A sealed key (or reaction, hand, ask) for some people in the call, and a sealed offer or answer for one person in a mesh
+      // call: carried as ciphertext, as the actions do (app/actions.ts groupKey, groupSignal).
+      case "key":
+        return groupKey(userId, callId, Array.isArray(body.to) ? body.to.filter((id): id is string => typeof id === "string") : [], typeof body.cipher === "string" ? body.cipher : "");
+      case "signal":
+        return groupSignal(userId, callId, typeof body.to === "string" ? body.to : "", typeof body.cipher === "string" ? body.cipher : "");
       // Who in a call (one-to-one or group) wasn't this person's contact before it began, asked ahead of Share screen.
       case "screen":
         return callId.length > 100 ? failure("calls.ended") : screenShareRisk(userId, callId);

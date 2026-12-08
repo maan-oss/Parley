@@ -405,16 +405,34 @@ export class GroupCallController {
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
-    const { stream: local, problem } = await captureForCall(media);
-    if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
-    if (!local) return this.finish("permission", problem ?? undefined);
+    // With the microphone (and camera) already allowed, the call starts on the server while they open, so it rings for the
+    // others sooner (as a one-to-one call is placed). Otherwise (a browser that will ask) it waits for them, as before.
+    const begin = () => this.api.startGroupCall(chatId, media, plain, voiceChat ? undefined : options.ring, TAB, voiceChat ? "voiceChat" : undefined);
+    const early = (await devicesReady(media === "video" ? ["mic", "camera"] : ["mic"])) && session === this.session ? begin() : null;
+    const takeBack = () =>
+      void early?.then((r) => {
+        if (r.ok && r.callId) void this.api.leaveGroupCall(r.callId).catch(() => {});
+      });
+    const { stream: local, problem, clean } = await captureForCall(media, false, true);
+    if (session !== this.session) {
+      local?.getTracks().forEach((t) => t.stop());
+      dropClean(clean);
+      return takeBack();
+    }
+    if (!local) {
+      takeBack();
+      return this.finish("permission", problem ?? undefined);
+    }
     const sent = await this.withEffects(local);
     if (session !== this.session) {
       sent.getTracks().forEach((t) => t.stop());
+      dropClean(clean);
+      takeBack();
       return this.camera.stop();
     }
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
-    const res = await this.api.startGroupCall(chatId, media, plain, voiceChat ? undefined : options.ring, TAB, voiceChat ? "voiceChat" : undefined);
+    this.takeClean(sent.getAudioTracks()[0], clean);
+    const res = await (early ?? begin());
     if (session !== this.session) {
       // Left while the call was being started: the server is told, so the person isn't left seated in it.
       if (res.ok && res.callId) void this.api.leaveGroupCall(res.callId).catch(() => {});
@@ -506,15 +524,21 @@ export class GroupCallController {
     const plain = !this.startCrypto();
     this.mode = plain ? "mesh" : "sfu";
     const session = this.session;
-    const { stream: local, problem } = await captureForCall(options.camera === false ? "voice" : media);
-    if (session !== this.session) return local?.getTracks().forEach((t) => t.stop());
+    // Noise cancellation comes in a moment after the microphone opens (takeClean): nothing waits for it.
+    const { stream: local, problem, clean } = await captureForCall(options.camera === false ? "voice" : media, false, true);
+    if (session !== this.session) {
+      local?.getTracks().forEach((t) => t.stop());
+      return dropClean(clean);
+    }
     if (!local) return this.finish("permission", problem ?? undefined);
     const sent = await this.withEffects(local);
     if (session !== this.session) {
       sent.getTracks().forEach((t) => t.stop());
+      dropClean(clean);
       return this.camera.stop();
     }
     this.set({ localStream: sent, cameraOn: sent.getVideoTracks().length > 0, error: problem });
+    this.takeClean(sent.getAudioTracks()[0], clean);
     await this.joinLinkRoom(linkId, session, plain);
   }
 

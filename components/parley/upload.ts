@@ -35,7 +35,7 @@ export const VIEW_ONCE_MAX_BYTES = SINGLE_FILE_BYTES;
 // tried again after these waits before the upload stops. Offline, it stops at once and waits for the network instead.
 const PART_RETRY_MS = [1000, 3000, 8000];
 
-type UploadResult = { ok: true; kept?: true } | Failure;
+type UploadResult = { ok: true; kept?: true; complete?: true } | Failure;
 
 interface UploadOptions {
   onProgress?: (fraction: number) => void;
@@ -50,6 +50,9 @@ interface UploadOptions {
   // A message's file: the server may let its bytes go after a time and fetch them back from a device that kept them
   // (lib/server/file-supply.ts). Profile photos, statuses and the rest are kept for good.
   forMessage?: boolean;
+  // Sent ahead of the message (uploadAhead): every part goes up, but the file isn't finished, so it can still be cancelled
+  // if the message never goes. Sending it for real then finishes it in one request.
+  ahead?: boolean;
 }
 
 function newId(): string {
@@ -110,6 +113,29 @@ async function uploadOnce(id: string, blob: Blob, opts: UploadOptions): Promise<
   }
 }
 
+// Starts a file in parts and hears what the server has of it, in one request (POST /media/<id>/parts). `finish`: a file whose
+// parts all went up ahead is finished by it. A server without the route answers as before: the start, then the look.
+async function startParts(id: string, size: number, purpose: "message" | undefined, finish: boolean): Promise<{ ok: true; have: number[]; complete: boolean } | Failure> {
+  let res: Response;
+  try {
+    res = await fetch(`/media/${enc(id)}/parts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ size, purpose, ...(finish ? { finish: true } : {}) }), cache: "no-store", credentials: "same-origin" });
+  } catch {
+    return failure("media.uploadFailed");
+  }
+  if (res.status === 404 || res.status === 405) {
+    const started = await startMedia(id, size, purpose);
+    if (!started.ok) return started;
+    return partsOnServer(id);
+  }
+  try {
+    const body = (await res.json()) as { ok?: boolean; have?: number[]; complete?: boolean } | Failure;
+    if (!body.ok) return body.ok === false && "code" in body ? (body as Failure) : failure("media.uploadFailed");
+    return { ok: true, have: (body as { have?: number[] }).have ?? [], complete: !!(body as { complete?: boolean }).complete };
+  } catch {
+    return failure("media.uploadFailed");
+  }
+}
+
 // What the server holds of a file in parts, from GET /media/<id>/parts.
 async function partsOnServer(id: string): Promise<{ ok: true; have: number[]; complete: boolean } | Failure> {
   try {
@@ -150,12 +176,28 @@ function wait(ms: number, signal?: AbortSignal): Promise<void> {
 
 // A file in parts: started, each part sealed and sent in turn, then finished. The progress is the bytes the server has,
 // with the part on its way counted by how much of it has gone.
+// Files finished in this page, and ones going up now: the same file sent again (a photo that went up ahead while it was in
+// the editor, uploadAhead) waits for the one going, and one finished already is done at once.
+const finished = new Set<string>();
+const going = new Map<string, Promise<UploadResult>>();
+
 async function uploadParts(id: string, blob: Blob, opts: UploadOptions): Promise<UploadResult> {
   if (blob.size > MAX_FILE_BYTES) return failure("media.fileOverLimit", { gb: MAX_FILE_GB });
   if (blob.size === 0) return failure("media.uploadEmpty");
-  const mayWait = !!opts.signal && keepers.has(opts.signal) && blob.size <= KEEP_SENT_MAX;
+  if (finished.has(id)) {
+    opts.onProgress?.(1);
+    return { ok: true };
+  }
+  const before = going.get(id);
+  if (before) await before.catch(() => undefined);
+  const mayWait = !opts.ahead && !!opts.signal && keepers.has(opts.signal) && blob.size <= KEEP_SENT_MAX;
   if (mayWait && offline()) return keepToSend(id, blob, opts);
-  const sent = await sendParts(id, blob, opts);
+  const run = sendParts(id, blob, opts);
+  going.set(id, run);
+  const sent = await run.finally(() => {
+    if (going.get(id) === run) going.delete(id);
+  });
+  if (sent.ok && !opts.ahead && !sent.kept) finished.add(id);
   // The network went on the way: what is left is sealed here and waits with the rest.
   if (!sent.ok && sent.code === "media.uploadFailed" && mayWait && offline() && !opts.signal?.aborted) return keepToSend(id, blob, opts);
   return sent;
@@ -168,9 +210,8 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
     // An earlier try of this same file keeps its key, so the parts already sent still open with the rest.
     const old = await mediaKey(id);
     const same = old?.format === 2 && old.size === size && old.parts === parts && old.prefix ? { key: old.key, prefix: old.prefix } : null;
-    const started = await startMedia(id, size, opts.forMessage ? "message" : undefined);
-    if (!started.ok) return started;
-    let listed = await partsOnServer(id);
+    // Started, and what the server has heard, in one request; a file whose parts went up ahead is finished by it.
+    let listed = await startParts(id, size, opts.forMessage ? "message" : undefined, !opts.ahead);
     if (!listed.ok) return listed;
     // Finished already (the page went away between finishing and sending the message): nothing is left to send.
     if (listed.complete) {
@@ -196,6 +237,8 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
     }
     const have = new Set(listed.have);
     const aes = await partKey(key, "encrypt");
+    // The part that completes the file finishes it on the server (storePart), unless it went ahead.
+    let complete = false;
     let done = 0;
     for (const i of have) done += plainPartBytes(size, i);
     opts.onProgress?.(done / size);
@@ -212,8 +255,9 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
         return readFailure(err);
       }
       const sealed = await sealPart(aes, prefix, i, parts, size, plain);
-      const res = await putPart(id, i, sealed, { signal: opts.signal, onProgress: (p) => opts.onProgress?.((done + p * length) / size) });
+      const res = await putPart(id, i, sealed, { signal: opts.signal, finish: !opts.ahead, onProgress: (p) => opts.onProgress?.((done + p * length) / size) });
       if (!res.ok) return res;
+      if (res.complete) complete = true;
       done += length;
       opts.onPart?.(i);
       // Kept on this device as sent (lib/media-cache.ts), so the sender's own copy never has to come back down. Waited
@@ -222,8 +266,12 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
       // A very large file isn't copied: the device would hold it twice. Its own bubble reads it back from the server.
       if (size <= KEEP_SENT_MAX) await (await import("@/lib/media-cache")).keepSealedPart(id, i, sealed);
     }
-    const finished = await finishMedia(id);
-    if (!finished.ok) return finished;
+    // Gone ahead: left unfinished, so it can still be cancelled (cancelUpload) if the message never goes.
+    if (opts.ahead) return { ok: true };
+    if (!complete) {
+      const done = await finishMedia(id);
+      if (!done.ok) return done;
+    }
     opts.onProgress?.(1);
     return { ok: true };
   } catch {
@@ -232,8 +280,8 @@ async function sendParts(id: string, blob: Blob, opts: UploadOptions): Promise<U
 }
 
 // One sealed part, tried again a few times while the device says it is online (PART_RETRY_MS).
-async function putPart(id: string, i: number, sealed: Uint8Array<ArrayBuffer>, opts: { onProgress?: (fraction: number) => void; signal?: AbortSignal }): Promise<UploadResult> {
-  const put = () => putBytes(`/media/${enc(id)}/parts/${i}`, sealed, "application/octet-stream", opts);
+async function putPart(id: string, i: number, sealed: Uint8Array<ArrayBuffer>, opts: { onProgress?: (fraction: number) => void; signal?: AbortSignal; finish?: boolean }): Promise<UploadResult> {
+  const put = () => putBytes(`/media/${enc(id)}/parts/${i}${opts.finish ? "?finish=1" : ""}`, sealed, "application/octet-stream", opts);
   let res = await put();
   for (let tries = 0; !res.ok && res.code === "media.uploadFailed" && tries < PART_RETRY_MS.length; tries++) {
     if (opts.signal?.aborted || !navigator.onLine) break;
@@ -275,7 +323,7 @@ function putBytes(url: string, body: Blob | Uint8Array<ArrayBuffer>, type: strin
       const body = xhr.response as UploadResult | null;
       if (xhr.status >= 200 && xhr.status < 300) {
         opts.onProgress?.(1);
-        return settle({ ok: true });
+        return settle(body && body.ok && body.complete ? { ok: true, complete: true } : { ok: true });
       }
       settle(body && body.ok === false ? body : failure("media.uploadFailed"));
     };
@@ -284,6 +332,21 @@ function putBytes(url: string, body: Blob | Uint8Array<ArrayBuffer>, type: strin
     opts.signal?.addEventListener("abort", () => xhr.abort(), { once: true });
     xhr.send(body);
   });
+}
+
+// A chat photo sent ahead of its message, while it is still in the editor (photo-editor.tsx): sealed and sent in parts, but
+// left unfinished. Sending the message with this same file then finishes it in one request (uploadParts waits for this one
+// first). Returns a stop for when the photo won't go after all: the upload stops and the server clears what it has.
+export function uploadAhead(id: string, blob: Blob): () => void {
+  // Not on a connection the person has asked to spare (data saver): there, nothing goes before Send.
+  const saving = typeof navigator !== "undefined" && (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  if (saving || offline() || blob.size > PART_BYTES) return () => {};
+  const ctl = new AbortController();
+  void uploadBlob(id, blob, { encrypt: true, forMessage: true, ahead: true, signal: ctl.signal });
+  return () => {
+    ctl.abort();
+    if (!finished.has(id)) void cancelUpload(id);
+  };
 }
 
 // ----- Waiting on this device -----
@@ -350,13 +413,12 @@ export async function sendKept(id: string, opts: { onProgress?: (fraction: numbe
   };
   try {
     if (opts.signal?.aborted) return failure("media.uploadFailed");
-    const started = await startMedia(id, size, "message");
-    if (!started.ok) return started;
-    const listed = await partsOnServer(id);
+    const listed = await startParts(id, size, "message", true);
     if (!listed.ok) return listed;
     // Finished already (the page went away between finishing and sending the message).
     if (listed.complete) return await sent();
     const have = new Set(listed.have);
+    let complete = false;
     const kept = await import("@/lib/media-cache");
     let done = 0;
     for (const i of have) done += plainPartBytes(size, i);
@@ -367,12 +429,15 @@ export async function sendKept(id: string, opts: { onProgress?: (fraction: numbe
       const sealed = await kept.readKeptPart(id, i);
       if (!sealed) return failure("media.keptGone");
       const length = plainPartBytes(size, i);
-      const res = await putPart(id, i, sealed, { signal: opts.signal, onProgress: (p) => opts.onProgress?.((done + p * length) / size) });
+      const res = await putPart(id, i, sealed, { signal: opts.signal, finish: true, onProgress: (p) => opts.onProgress?.((done + p * length) / size) });
       if (!res.ok) return res;
+      if (res.complete) complete = true;
       done += length;
     }
-    const finished = await finishMedia(id);
-    if (!finished.ok) return finished;
+    if (!complete) {
+      const done = await finishMedia(id);
+      if (!done.ok) return done;
+    }
     return await sent();
   } catch {
     return failure("media.uploadFailed");

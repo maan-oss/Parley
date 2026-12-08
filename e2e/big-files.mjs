@@ -115,7 +115,7 @@ ctxA.on("response", (res) => {
 });
 const doneParts = (media) => new Set(puts.filter((p) => p.media === media && p.status === 201).map((p) => p.idx));
 const timesSent = (media, idx) => puts.filter((p) => p.media === media && p.idx === idx && p.status === 201).length;
-await ctxA.route(/\/media\/[A-Za-z0-9_-]+\/parts\/\d+$/, async (route) => {
+await ctxA.route(/\/media\/[A-Za-z0-9_-]+\/parts\/\d+(\?[^/]*)?$/, async (route) => {
   if (route.request().method() === "PUT") await sleep(PACE_MS);
   await route.continue().catch(() => {});
 });
