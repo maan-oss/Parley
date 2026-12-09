@@ -650,7 +650,8 @@ export function PhotoEditor({
   // The look the next new text starts with: the last one chosen.
   const [textLook, setTextLook] = useState<{ color: string; style: TextStyle; font: TextFont }>({ color: "#ffffff", style: "plain", font: "sans" });
   // A text being moved, and whether it is over the bin.
-  const [dragging, setDragging] = useState<{ id: string; over: boolean } | null>(null);
+  // `knob`: sized and turned by its corner, not moved: its corners stay up (the corner is under the finger) and no bin shows.
+  const [dragging, setDragging] = useState<{ id: string; over: boolean; knob?: true } | null>(null);
   // A text let go over the bin, for the moment it takes to drop into it (drawn over the stage as it goes).
   const [binned, setBinned] = useState<TextMark | null>(null);
   // The font text is set in (the page's), once it has loaded, and a tick to draw again when more of it loads.
@@ -1579,7 +1580,7 @@ export function PhotoEditor({
     e.currentTarget.setPointerCapture(e.pointerId);
     const c = onScreen(m);
     knob.current = { id: e.pointerId, mark: m, c, dist: Math.max(10, Math.hypot(e.clientX - c.x, e.clientY - c.y)), angle: Math.atan2(e.clientY - c.y, e.clientX - c.x), before: snapshot("text") };
-    setDragging({ id: m.id, over: false });
+    setDragging({ id: m.id, over: false, knob: true });
   };
   const knobMove = (e: ReactPointerEvent<HTMLElement>) => {
     const k = knob.current;
@@ -2189,7 +2190,7 @@ export function PhotoEditor({
               {showHandles &&
                 (() => {
                   const m = chosen ? handles.find((x) => x.m.id === chosen) : undefined;
-                  if (!m || dragging?.id === m.m.id) return null;
+                  if (!m || (dragging?.id === m.m.id && !dragging.knob)) return null;
                   const c = inBox(m.m);
                   const w = Math.max(44, m.L.outerW * scale + 12);
                   const h = Math.max(44, m.L.outerH * scale + 12);
@@ -2456,7 +2457,7 @@ export function PhotoEditor({
 
       {/* The bin a text is dragged onto to throw it away. */}
       <AnimatePresence>
-        {dragging && (
+        {dragging && !dragging.knob && (
           <motion.div
             key="trash"
             aria-hidden
