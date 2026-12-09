@@ -1611,6 +1611,11 @@ function MotionClip({ src, held = false, cover }: { src: string; held?: boolean;
       onLoadedMetadata={(e) => setLength(Number.isFinite(e.currentTarget.duration) ? e.currentTarget.duration : 0)}
       onPlaying={() => setState("playing")}
       onEnded={() => setState("done")}
+      // Asked to play once it can, as well as by autoPlay: a clip whose first try didn't take (fetched again after its key
+      // came, or the browser passing over autoplay for a video added while it was busy) stayed on the photo, unplayed.
+      onCanPlay={(e) => {
+        if (state === "waiting" && e.currentTarget.paused) void e.currentTarget.play().catch(() => {});
+      }}
       // A clip asked for a moment before its key was stored here is asked for again (sealed-retry.ts) before it gives up.
       onError={(e) => {
         if (!retrySealed(e)) setState("done");
