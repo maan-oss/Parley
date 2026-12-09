@@ -1056,8 +1056,17 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
 
         {view === "chats" && filter === "all" && state.broadcasts.length > 0 && <BroadcastSection query={shownQuery} selectedId={selectedId} compact={!desktop} />}
 
+        {/* Someone new wrote first and there is nothing else yet: their request is right here, not behind the shortcut above
+            under "No chats yet" (a first message to a new person used to land on a screen saying there were none). */}
+        {!hasChats && view === "chats" && !searching && activeFilter === "all" && !lockedChats.length && requests.length > 0 && (
+          <section aria-labelledby="chats-waiting-requests" data-waiting-requests>
+            <ResultsHeading id="chats-waiting-requests">{t("chats.requests.title")}</ResultsHeading>
+            <RequestRows chats={requests} selectedId={selectedId} desktop={desktop} now={now} />
+            <p className="mx-auto max-w-[19rem] px-4 pt-3 text-center text-[13px] leading-relaxed text-muted-foreground">{t("chats.requests.emptyText")}</p>
+          </section>
+        )}
         {/* "No chats yet" when there are none at all; with every chat locked away (the Locked chats row above), a way to start one. */}
-        {!hasChats && view === "chats" && !searching && activeFilter === "all" && (
+        {!hasChats && view === "chats" && !searching && activeFilter === "all" && (lockedChats.length > 0 || requests.length === 0) && (
           <Empty
             icon={MessageCircle}
             art="chats"
