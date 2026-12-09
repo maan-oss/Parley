@@ -2149,10 +2149,23 @@ export function RowCard({ on = false, lone = false, className }: { on?: boolean;
 // rows carry data-glide-row ("off" for a row that has its own card, the open one: no card comes under it).
 // `inset`: how far inside its row the card stands, across and down.
 const GLIDE = springCss(0.26, 0);
+// The list may come later than the component that asks for it (a section folded open, a list shown once there is
+// something in it) or be put back by a new one: the ref says when it is given an element, and the card is set up on that.
 export function useHoverGlide<T extends HTMLElement>(insetX = 0, insetY = 0): RefObject<T | null> {
-  const ref = useRef<T>(null);
+  const [el, setEl] = useState<T | null>(null);
+  const [ref] = useState(() => {
+    let current: T | null = null;
+    return {
+      get current() {
+        return current;
+      },
+      set current(next: T | null) {
+        current = next;
+        setEl(next);
+      },
+    } as RefObject<T | null>;
+  });
   useEffect(() => {
-    const el = ref.current;
     if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     el.style.setProperty("--glide-ease", GLIDE.easing);
     el.style.setProperty("--glide-ms", `${GLIDE.duration}ms`);
@@ -2220,7 +2233,7 @@ export function useHoverGlide<T extends HTMLElement>(insetX = 0, insetY = 0): Re
       ro.disconnect();
       el.removeAttribute("data-glide");
     };
-  }, [insetX, insetY]);
+  }, [el, insetX, insetY]);
   return ref;
 }
 
@@ -3986,6 +3999,9 @@ export function Row({
     </span>
   ) : null;
   const chevronEnd = chevron && (href || onClick) && !trailing ? <ChevronRight size={18} aria-hidden className="-me-1 shrink-0 text-muted-foreground/60 rtl:-scale-x-100" /> : null;
+  // On a computer, the tint under the pointer is its card's, gliding from row to row (RowsCard, useHoverGlide); the open row
+  // keeps its own.
+  const glideRow = active ? "off" : "";
   const base = cn(
     // As a row of an iPhone's list: a press lights it at once (no shrinking inside its card), and letting go fades the light
     // out a little slower; a pointer over it lights it gently.
@@ -3995,7 +4011,7 @@ export function Row({
   );
   if (href) {
     return (
-      <Link scroll={false} href={href} replace={replace} data-replace={replace || undefined} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
+      <Link scroll={false} href={href} replace={replace} data-replace={replace || undefined} data-glide-row={glideRow} className={cn(base, "focus-inset focus-visible:bg-foreground/[0.06]")} aria-current={active ? "page" : undefined}>
         {main}
         {side}
         {chevronEnd}
@@ -4005,7 +4021,7 @@ export function Row({
   if (onClick && trailing) {
     // The row's action is a button of its own, beside its control, so the control is not nested inside a button.
     return (
-      <div className={cn("group flex w-full items-center pe-4 transition-colors duration-[260ms] ease-out hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0", active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]", className)}>
+      <div data-glide-row={glideRow} className={cn("group flex w-full items-center pe-4 transition-colors duration-[260ms] ease-out hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0", active && "bg-foreground/[0.06] hover:bg-foreground/[0.06]", className)}>
         <button type="button" onClick={onClick} className="focus-inset flex min-h-[60px] min-w-0 flex-1 items-center gap-3.5 ps-4 py-3 text-start md:min-h-[56px] md:py-2.5">
           {main}
         </button>
@@ -4015,7 +4031,7 @@ export function Row({
   }
   if (onClick) {
     return (
-      <button type="button" onClick={onClick} className={cn(base, "focus-inset cursor-pointer focus-visible:bg-foreground/[0.06]")}>
+      <button type="button" onClick={onClick} data-glide-row={glideRow} className={cn(base, "focus-inset cursor-pointer focus-visible:bg-foreground/[0.06]")}>
         {main}
         {chevronEnd}
       </button>
@@ -4028,6 +4044,7 @@ export function Row({
       <div
         ref={sideRef}
         onClick={() => sideRef.current?.querySelector<HTMLElement>('[role="switch"]:not([aria-disabled="true"])')?.click()}
+        data-glide-row={glideRow}
         className={cn(base, "cursor-pointer")}
       >
         <span className="flex min-w-0 flex-1 items-center gap-3.5 text-start">{main}</span>
@@ -4037,7 +4054,7 @@ export function Row({
     );
   }
   return (
-    <div className={base}>
+    <div className={base} data-glide-row="off">
       {main}
       {side}
       {chevronEnd}
@@ -4306,6 +4323,8 @@ export const ClosingRow = forwardRef<HTMLLIElement, ComponentProps<typeof motion
 export function RowsCard({ children, className }: { children: ReactNode; className?: string }) {
   const clip = useRef<HTMLDivElement>(null);
   const rows = useRef<HTMLDivElement>(null);
+  // On a computer, one tint under the pointer for the card's rows, gliding from row to row (useHoverGlide).
+  const glideRef = useHoverGlide<HTMLDivElement>();
   const still = useReduceMotion();
   useLayoutEffect(() => {
     const box = clip.current;
@@ -4358,7 +4377,14 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
   return (
     <div className={cn("glass scroll-rise overflow-hidden rounded-[22px]", className)}>
       <div ref={clip} className="overflow-hidden">
-        <div ref={rows} className="inset-rows">
+        <div
+          ref={(el) => {
+            rows.current = el;
+            glideRef.current = el;
+          }}
+          data-hover-glide="tint"
+          className="inset-rows relative isolate"
+        >
           {children}
         </div>
       </div>

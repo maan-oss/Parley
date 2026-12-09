@@ -12,7 +12,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { Unfold, BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname } from "./ui";
+import { Unfold, BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname, useHoverGlide } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
 import { ChannelAvatar } from "./channel-parts";
@@ -32,6 +32,7 @@ function FollowingRow({ channel, selected }: { channel: FollowedChannel; selecte
       data-nav
       href={`/channels/${channel.id}`}
       aria-current={selected ? "page" : undefined}
+      data-glide-row={selected ? "off" : ""}
       className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07]")}
     >
       <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
@@ -71,7 +72,7 @@ function DiscoverRow({ channel, onFollow, selected }: { channel: ChannelInfo; on
   const { t } = useI18n();
   // The channel open beside the list is lit here as it is among the ones followed.
   return (
-    <div className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
+    <div data-glide-row={selected ? "off" : ""} className={cn("flex items-center gap-3 rounded-[20px] px-3 py-2.5 transition-colors hover:bg-foreground/[0.065]", selected && "bg-foreground/[0.07] hover:bg-foreground/[0.07]")}>
       <Link scroll={false} data-nav href={`/channels/${channel.id}`} aria-current={selected ? "page" : undefined} className="flex min-w-0 flex-1 items-center gap-3">
         <ChannelAvatar name={channel.name} hue={channel.hue} size={46} />
         <span className="min-w-0 flex-1">
@@ -107,6 +108,9 @@ export async function warmChannels(): Promise<void> {
 
 export function ChannelList({ selectedId }: { selectedId?: string }) {
   const pathname = useAreaPathname(/^\/(?:channels|updates)(?:\/|$)/);
+  // On a computer, one tint under the pointer for each list, gliding from row to row (useHoverGlide).
+  const followingGlideRef = useHoverGlide<HTMLDivElement>();
+  const discoverGlideRef = useHoverGlide<HTMLDivElement>(4, 4);
   const { toast } = useApp();
   const { t, errorText } = useI18n();
   const openCreate = useOpenCreate();
@@ -214,7 +218,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             {/* Out of sight until the list is in, so the sections don't settle into place on screen as it arrives. */}
             <div className={cn(bare && "hidden", !loaded && "invisible")}>
             <SectionLabel>{t("channels.following")}</SectionLabel>
-            <div className="flex flex-col gap-0.5">
+            <div ref={followingGlideRef} data-hover-glide="pill" className="relative isolate flex flex-col gap-0.5">
               {following.map((c) => (
                 <FollowingRow key={c.id} channel={c} selected={c.id === selectedId} />
               ))}
@@ -224,7 +228,7 @@ export function ChannelList({ selectedId }: { selectedId?: string }) {
             <SectionLabel className="pt-5">{t("channels.discover")}</SectionLabel>
             {/* Channels to find sit on one card, as they do under Updates and as Communities' do. */}
             {discover.length > 0 && (
-              <div className="inset-rows mx-2 overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
+              <div ref={discoverGlideRef} data-hover-glide="pill" className="inset-rows relative isolate mx-2 overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
                 {discover.map((c) => (
                   <DiscoverRow key={c.id} channel={c} onFollow={follow} selected={c.id === selectedId} />
                 ))}

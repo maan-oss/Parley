@@ -879,6 +879,21 @@ html[data-carry]::before {
     border-radius: 18px;
     background-color: color-mix(in oklab, var(--foreground) 6%, transparent);
   }
+  /* A card of rows (settings, info pages): the row's own tint, edge to edge in its card, under the row's words. A row in
+     such a card no longer lights itself under the pointer (a press still does, and the open row keeps its own). */
+  [data-hover-glide="tint"]::before {
+    z-index: -1;
+    background-color: color-mix(in oklab, var(--foreground) 6.5%, transparent);
+  }
+  /* A list of rounded rows (Channels): the same tint as a pill the row's shape. */
+  [data-hover-glide="pill"]::before {
+    z-index: -1;
+    border-radius: 20px;
+    background-color: color-mix(in oklab, var(--foreground) 6.5%, transparent);
+  }
+  :is([data-hover-glide="tint"], [data-hover-glide="pill"]) [data-glide-row=""]:hover:not(:active) {
+    background-color: transparent;
+  }
 }
 
 /* Metal: a glossy ink (or bright, on charcoal) fill with a bevel. Used for the active and primary controls. */

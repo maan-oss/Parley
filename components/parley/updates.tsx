@@ -16,7 +16,7 @@ import { archiveSnapshot, archivedUpdate, serverArchive, subscribeArchive, type 
 import type { Id, Status, StatusMeta, User } from "@/lib/types";
 import { openDirect } from "@/app/actions";
 import { useApp } from "./provider";
-import { Unfold, Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useMinWidth, useNow, revealWhenLoaded } from "./ui";
+import { Unfold, Avatar, Empty, FlipList, IconButton, ActionMenu, PageTitle, spring, useIsSplit, useMinWidth, useNow, revealWhenLoaded, useHoverGlide } from "./ui";
 import { ScrollPage } from "./shell";
 import { PaneRest } from "./pane-rest";
 // The updates booked for later, under My status. Part of the page itself rather than loaded after it, so opening Updates is
@@ -143,6 +143,10 @@ export function UpdatesScreen() {
   const railRef = useRef<HTMLDivElement>(null);
   const seenCardsRef = useRef<HTMLDivElement>(null);
   const seenRef = useRef<HTMLUListElement>(null);
+  // On a computer, one tint under the pointer for each list's rows, gliding from row to row (useHoverGlide).
+  const recentGlideRef = useHoverGlide<HTMLUListElement>();
+  const seenGlideRef = useHoverGlide<HTMLUListElement>();
+  const quietGlideRef = useHoverGlide<HTMLUListElement>();
   const pageRef = useRef<HTMLDivElement>(null);
   // A phone (or any window too narrow to split) shows updates as WhatsApp does; a computer, as large cards (below).
   const split = useIsSplit();
@@ -472,7 +476,15 @@ export function UpdatesScreen() {
         {recent.length > 0 && (
           <section data-flip="recent" aria-labelledby="updates-recent" className="flex flex-col px-4 md:px-0">
             <SectionHeading id="updates-recent">{t("status.recent")}</SectionHeading>
-            <ul ref={recentRef} role="list" className={card}>
+            <ul
+              ref={(el) => {
+                recentRef.current = el;
+                recentGlideRef.current = el;
+              }}
+              role="list"
+              data-hover-glide="tint"
+              className={cn(card, "isolate")}
+            >
               <FlipList box={recentRef} order={recent.map((p) => p.user.id).join(",")}>
                 {rows(recent, "recent")}
               </FlipList>
@@ -486,7 +498,16 @@ export function UpdatesScreen() {
             <AnimatePresence initial={false}>
               {showSeen && (
                 <Unfold key="seen" className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
-                  <ul ref={seenRef} role="list" aria-labelledby="updates-viewed" className={card}>
+                  <ul
+                    ref={(el) => {
+                      seenRef.current = el;
+                      seenGlideRef.current = el;
+                    }}
+                    role="list"
+                    aria-labelledby="updates-viewed"
+                    data-hover-glide="tint"
+                    className={cn(card, "isolate")}
+                  >
                     <FlipList box={seenRef} order={seen.map((p) => p.user.id).join(",")}>
                       {rows(seen, "seen")}
                     </FlipList>
@@ -503,7 +524,7 @@ export function UpdatesScreen() {
             <AnimatePresence initial={false}>
               {showMuted && (
                 <Unfold key="muted" className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
-                  <ul role="list" aria-labelledby="updates-muted" className={card}>
+                  <ul ref={quietGlideRef} role="list" aria-labelledby="updates-muted" data-hover-glide="tint" className={cn(card, "isolate")}>
                     {rows(quiet, "quiet")}
                   </ul>
                 </Unfold>
@@ -1179,6 +1200,7 @@ const PersonRow = memo(
           }}
           aria-label={label}
           data-status-thumb={user.id}
+          data-glide-row=""
           className="flex min-h-[68px] min-w-0 flex-1 items-center gap-3 px-3.5 py-2.5 text-start transition-[background-color] duration-[260ms] ease-out outline-none focus-light hover:bg-foreground/[0.065] hover:duration-100 active:bg-foreground/[0.08] active:duration-0"
         >
           <span data-row-ring="" className={cn("shrink-0", muted && "opacity-60")}>

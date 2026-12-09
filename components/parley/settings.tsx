@@ -2311,9 +2311,15 @@ function HelpSection() {
               {/* Down when shut, turning up as it opens: the arrow says which way the answer goes. */}
               <ChevronDown size={18} aria-hidden className={cn("shrink-0 text-muted-foreground/60 transition-transform duration-200", open === i && "rotate-180")} />
             </button>
-            <motion.div initial={false} animate={{ height: open === i ? "auto" : 0, opacity: open === i ? 1 : 0 }} transition={spring} className="overflow-hidden">
-              <p className="px-4 pb-4 text-[14px] leading-relaxed text-muted-foreground">{t(a)}</p>
-            </motion.div>
+            {/* The answer folds open under its question as every other block does (Unfold): what is below slides to make room,
+                rather than the page being laid out again at every frame of an eased height. */}
+            <AnimatePresence initial={false}>
+              {open === i && (
+                <Unfold as="p" className="px-4 pb-4 text-[14px] leading-relaxed text-muted-foreground">
+                  {t(a)}
+                </Unfold>
+              )}
+            </AnimatePresence>
           </div>
         ))}
       </Group>
