@@ -1,7 +1,8 @@
 [Unit]
 Description=Parley (web, live events and calls)
-After=network-online.target
-Wants=network-online.target
+# Started once the database is up (at boot), so the first requests don't wait on it.
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
 
 [Service]
 Type=simple

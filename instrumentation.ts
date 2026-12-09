@@ -4,8 +4,25 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME === "nodejs") {
     // The schema is in place before the server takes a request or the scheduler reads the database.
+    // The database may not be taking connections yet: still starting at boot, or restarting under an update (apt restarts
+    // Postgres, and needrestart this server with it, while Postgres is shutting down). A start that failed here once left
+    // every request failing until the next restart (seen 8 Dec: four minutes of errors during an update), so it is tried
+    // again every 2 s for two minutes, requests waiting meanwhile; then the process ends and the service manager
+    // (Restart=always) starts it afresh.
     const { migrate } = await import("./lib/server/db");
-    await migrate();
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await migrate();
+        break;
+      } catch (err) {
+        if (attempt >= 60) {
+          console.error("the database never came up; ending so the service starts again", err);
+          process.exit(1);
+        }
+        if (attempt === 1 || attempt % 10 === 0) console.error(`the database isn't ready (try ${attempt}); waiting`, (err as Error)?.message ?? err);
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+      }
+    }
     // Every language's words are loaded before a page is drawn, since the server draws them synchronously.
     const { loadAllLanguages } = await import("./lib/i18n");
     await loadAllLanguages();
