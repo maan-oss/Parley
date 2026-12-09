@@ -339,6 +339,17 @@ try {
   await check("the sheet closes once one is picked", stickers.waitFor({ state: "detached", timeout: T }));
   await check("the sticker is on the picture, picked", ring.waitFor({ timeout: T }));
   log((await textMarks(A).count()) === 2, "as a second thing on the picture");
+  // Its corner sizes it for the whole pull, not just the first move, and its corners stay up meanwhile.
+  const stuck = textMarks(A).last();
+  const small = await stuck.boundingBox();
+  const corner = await ring.locator("[data-resize]").boundingBox();
+  await A.mouse.move(corner.x + corner.width / 2, corner.y + corner.height / 2);
+  await A.mouse.down();
+  for (let i = 1; i <= 8; i++) await A.mouse.move(corner.x + corner.width / 2 + i * 6, corner.y + corner.height / 2 + i * 6);
+  log((await ring.count()) === 1, "its corners stay up while it is sized");
+  await A.mouse.up();
+  const big = await stuck.boundingBox();
+  log(big.width > small.width * 1.12, `its corner grows it with the whole pull (${Math.round(small.width)} to ${Math.round(big.width)} px)`);
   await ring.getByRole("button", { name: "Remove the sticker", exact: true }).click();
   await check("its X takes it off", ring.waitFor({ state: "detached", timeout: T }));
   log((await textMarks(A).count()) === 1, "leaving the text alone");
