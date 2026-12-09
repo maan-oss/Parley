@@ -278,7 +278,10 @@ try {
   await notNow(Rp);
   await check("Rae's Chats shows a Message requests row", requestsRow(Rp).waitFor({ timeout: T }));
   log((await requestsRow(Rp).locator("[data-requests-count]").innerText()).trim() === "1", "with a quiet count of 1");
-  log((await chatRow(Rp, samChat).count()) === 0, "Sam's chat isn't in Chats");
+  // Not among Rae's chats; with nothing else in her Chats it waits there under Message requests, in place of "No chats yet".
+  log((await Rp.locator(`aside a[href="${new URL(samChat).pathname}"]:not([data-waiting-requests] *)`).count()) === 0, "Sam's chat isn't among Rae's chats");
+  log((await Rp.locator(`[data-waiting-requests] a[href="${new URL(samChat).pathname}"]`).count()) === 1, "with no other chats, it waits in Chats under Message requests");
+  log((await Rp.getByText("No chats yet", { exact: true }).count()) === 0, "rather than a screen saying there are none");
   log((await chatsTab(Rp).getAttribute("aria-label")) === "Chats", "the Chats tab has no unread badge", await chatsTab(Rp).getAttribute("aria-label"));
   log(!(await Rp.title()).startsWith("("), "the window title has no unread count", await Rp.title());
 
