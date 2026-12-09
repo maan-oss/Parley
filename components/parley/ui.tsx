@@ -4323,8 +4323,16 @@ export const ClosingRow = forwardRef<HTMLLIElement, ComponentProps<typeof motion
 export function RowsCard({ children, className }: { children: ReactNode; className?: string }) {
   const clip = useRef<HTMLDivElement>(null);
   const rows = useRef<HTMLDivElement>(null);
-  // On a computer, one tint under the pointer for the card's rows, gliding from row to row (useHoverGlide).
+  // On a computer, one tint under the pointer for the card's rows, gliding from row to row (useHoverGlide). One ref for
+  // both, kept the same from render to render (a new function each time would be called again at every render).
   const glideRef = useHoverGlide<HTMLDivElement>();
+  const setRows = useCallback(
+    (el: HTMLDivElement | null) => {
+      rows.current = el;
+      glideRef.current = el;
+    },
+    [glideRef],
+  );
   const still = useReduceMotion();
   useLayoutEffect(() => {
     const box = clip.current;
@@ -4378,10 +4386,7 @@ export function RowsCard({ children, className }: { children: ReactNode; classNa
     <div className={cn("glass scroll-rise overflow-hidden rounded-[22px]", className)}>
       <div ref={clip} className="overflow-hidden">
         <div
-          ref={(el) => {
-            rows.current = el;
-            glideRef.current = el;
-          }}
+          ref={setRows}
           data-hover-glide="tint"
           className="inset-rows relative isolate"
         >

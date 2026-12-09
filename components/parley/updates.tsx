@@ -147,6 +147,21 @@ export function UpdatesScreen() {
   const recentGlideRef = useHoverGlide<HTMLUListElement>();
   const seenGlideRef = useHoverGlide<HTMLUListElement>();
   const quietGlideRef = useHoverGlide<HTMLUListElement>();
+  // One ref each for the list's own use and its hover, the same from render to render.
+  const setRecent = useCallback(
+    (el: HTMLUListElement | null) => {
+      recentRef.current = el;
+      recentGlideRef.current = el;
+    },
+    [recentGlideRef],
+  );
+  const setSeen = useCallback(
+    (el: HTMLUListElement | null) => {
+      seenRef.current = el;
+      seenGlideRef.current = el;
+    },
+    [seenGlideRef],
+  );
   const pageRef = useRef<HTMLDivElement>(null);
   // A phone (or any window too narrow to split) shows updates as WhatsApp does; a computer, as large cards (below).
   const split = useIsSplit();
@@ -477,10 +492,7 @@ export function UpdatesScreen() {
           <section data-flip="recent" aria-labelledby="updates-recent" className="flex flex-col px-4 md:px-0">
             <SectionHeading id="updates-recent">{t("status.recent")}</SectionHeading>
             <ul
-              ref={(el) => {
-                recentRef.current = el;
-                recentGlideRef.current = el;
-              }}
+              ref={setRecent}
               role="list"
               data-hover-glide="tint"
               className={cn(card, "isolate")}
@@ -499,10 +511,7 @@ export function UpdatesScreen() {
               {showSeen && (
                 <Unfold key="seen" className="-mx-3 overflow-hidden px-3 pb-3 -mb-3">
                   <ul
-                    ref={(el) => {
-                      seenRef.current = el;
-                      seenGlideRef.current = el;
-                    }}
+                    ref={setSeen}
                     role="list"
                     aria-labelledby="updates-viewed"
                     data-hover-glide="tint"
