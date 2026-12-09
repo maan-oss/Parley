@@ -1138,7 +1138,9 @@ export function WallpaperSheet({
     </div>
     <AnimatePresence initial={false}>
       {mixing && (
-        <Unfold key="mixer" className="overflow-hidden">
+        // The fold reaches past the colours on each side, so the field's knob, centred on the colour, is still whole at either
+        // edge (it hangs half outside the field there) and its shadow isn't cut off.
+        <Unfold key="mixer" className="-mx-4 overflow-hidden px-4">
           <div className="pt-5 pb-1">
             <ColourMixer hex={bubbleHex ?? DEFAULT_BUBBLE_COLOUR} onLive={setMixLive} onCommit={(hex) => pickBubble(`${DEFAULT_BUBBLE}@${hex}`)} onDone={() => setMixing(false)} />
           </div>

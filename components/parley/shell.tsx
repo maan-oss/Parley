@@ -493,14 +493,9 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     }
     // Tabs slide towards the one opened, as they sit in the bar: a later tab comes in from the end of the line.
     const order = (p: string) => ROOT_TABS.findIndex((tab) => tab.href === p);
-    const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : tabs ? "forward" : at >= 0 || depth(pathname) < depth(prev) ? "back" : "forward";
-    // Back to a tab (Chats from Communities or Channels, Updates from its archive): the tab is simply there again, as it was
-    // left. The screen being left can't slide away over it (it is put away at once), so the tab nudging in from the side
-    // on its own read as a stray piece sliding and creeping into place.
-    if (direction === "back" && ROOT_PATHS.has(pathname)) {
-      screenEnter(mainRef.current, "tab-back", dir === "rtl", reduce);
-      return;
-    }
+    // Going back (Chats from Communities or from Channels opened from its shortcut, Updates from its archive) brings the
+    // earlier screen in from the start the same short way every time, so a screen that slid in also slides back out of view.
+    const direction: ScreenMove = tabs && cameFromBar(pathname) ? (order(pathname) > order(prev) ? "tab-forward" : "tab-back") : at >= 0 || (!tabs && depth(pathname) < depth(prev)) ? "back" : "forward";
     screenEnter(mainRef.current, direction, dir === "rtl", reduce);
   }, [pathname, split, reduce, dir, mainRef]);
 }

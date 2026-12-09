@@ -362,10 +362,23 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
   // colour of a grey isn't lost: it comes back from the hex only when the colour in hand changes from outside.
   const [mix, setMix] = useState<Mix>(() => toMix(hex));
   const [seen, setSeen] = useState(hex);
+  // Whether the darkness was set here by hand, since the colour in hand last came from outside.
+  const [ownDark, setOwnDark] = useState(false);
   if (seen !== hex) {
     setSeen(hex);
-    if (hex.toLowerCase() !== mixHex(mix).toLowerCase()) setMix(toMix(hex));
+    if (hex.toLowerCase() !== mixHex(mix).toLowerCase()) {
+      setMix(toMix(hex));
+      setOwnDark(false);
+    }
   }
+  // Moving the colour keeps the darkness. Only a white, a black or a grey whose darkness wasn't set here (the words' white, the
+  // pen's ink) has no colour to keep it for: the colour comes in at its fullest, in the middle. A grey made darker or lighter
+  // here keeps that darkness, within the slider's ends, so the colour shows.
+  const hueTo = (v: number): Mix => {
+    if (mix.s >= 0.2) return { ...mix, h: v * 360 };
+    const l = ownDark ? Math.min(LIGHTEST, Math.max(DARKEST, mix.l)) : mix.l > 0.88 || mix.l < 0.14 ? 0.5 : mix.l;
+    return { ...mix, h: v * 360, s: 0.8, l };
+  };
   const change = (next: Mix) => {
     setMix(next);
     onMix(mixHex(next));
@@ -378,8 +391,7 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
         label={t("media.editor.colour")}
         value={mix.h / 360}
         valueText=""
-        // From a white, a black or a grey, moving the colour brings a colour in: fuller, and at middle darkness.
-        onChange={(v) => change({ ...mix, h: v * 360, s: mix.s < 0.2 ? 0.8 : mix.s, l: mix.l > 0.88 || mix.l < 0.14 ? 0.5 : mix.l })}
+        onChange={(v) => change(hueTo(v))}
         track={`linear-gradient(to ${side}, ${[0, 30, 60, 90, 120, 160, 200, 240, 280, 320, 360].map((h) => css({ h: h % 360, s: 0.85, l: 0.52 })).join(", ")})`}
         thumb={css(mix)}
         rtl={rtl}
@@ -389,7 +401,10 @@ export function ColourPicker({ hex, onMix, alpha = false, reserve = false, light
         label={t("media.editor.darkness")}
         value={darknessOf(mix.l)}
         valueText={`${Math.round(darknessOf(mix.l) * 100)}%`}
-        onChange={(v) => change({ ...mix, l: lightnessAt(v) })}
+        onChange={(v) => {
+          setOwnDark(true);
+          change({ ...mix, l: lightnessAt(v) });
+        }}
         track={`linear-gradient(to ${side}, ${css({ ...pure, l: LIGHTEST })}, ${css(pure)}, ${css({ ...pure, l: DARKEST })})`}
         thumb={css(mix)}
         rtl={rtl}

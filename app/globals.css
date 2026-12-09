@@ -138,6 +138,10 @@ html[data-keyboard] .sheet-foot {
 html[data-keyboard] .sheet-bar {
   padding-bottom: 0.5rem;
 }
+/* An update's foot (who sees it, when, Text / Photo / Video) likewise: on the keys, not a phone bar's height above them. */
+html[data-keyboard] [data-status-foot] {
+  padding-bottom: 12px;
+}
 [data-sheet-panel] :is(.overflow-y-auto, .overflow-auto) {
   scroll-padding-bottom: 5.5rem;
 }

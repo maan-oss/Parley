@@ -44,6 +44,20 @@ export interface Picked {
   url: string;
 }
 
+// A new picture is loaded (and, sealed, opened) here before it takes the old one's place, so the circle goes straight from what
+// it showed to the new picture, rather than standing empty and grey while the new one comes down. The cropper's Saving stays up
+// meanwhile. A few seconds at most: on a slow network it then arrives as any picture does.
+async function warmPicture(path: string, moving: boolean): Promise<void> {
+  const load = moving
+    ? fetch(path, { credentials: "same-origin" }).then((r) => (r.ok ? r.blob() : null))
+    : (() => {
+        const img = new Image();
+        img.src = path;
+        return img.decode();
+      })();
+  await Promise.race([load.catch(() => undefined), new Promise((done) => setTimeout(done, 4000))]);
+}
+
 // A photo file, read upright for the cropper. Null when the browser can't read it.
 export async function readPicked(file: File): Promise<Picked | null> {
   try {
@@ -170,7 +184,10 @@ export function EditablePhoto({
     }
     // A moving file's path carries its mark here at once, as the server's and the other tabs' do.
     const type = file.type.split(";")[0];
-    onSave(photoPath(id, (MOTION_MIME as readonly string[]).includes(type)));
+    const moving = (MOTION_MIME as readonly string[]).includes(type);
+    const path = photoPath(id, moving);
+    await warmPicture(path, moving);
+    onSave(path);
     return true;
   };
   const save = async (dataUrl: string) => saveFile(await dataUrlToBlob(dataUrl));
@@ -400,6 +417,7 @@ export function EditableBanner({
       toast(errorText(res));
       return false;
     }
+    await warmPicture(`/media/${id}`, false);
     onSave(`/media/${id}`);
     return true;
   };

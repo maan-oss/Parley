@@ -27,6 +27,7 @@ import { useSupervision } from "./family-parts";
 import { useOpenCreate } from "./channel-context";
 import { useFileInput } from "./file-input";
 import type { PickedVideo, TextStart } from "./status-composer";
+import { dropTextDraft } from "./status-draft";
 import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } from "./status-pending";
 import type { VoiceTake } from "./status-voice";
 import { CloseMark, UpdateThumb, useStatusTime } from "./status-bits";
@@ -306,7 +307,11 @@ export function UpdatesScreen() {
   const photos = useFileInput("image/*", true, (files) => void choose([...files]));
   const videos = useFileInput(STATUS_VIDEO_TYPES.join(","), false, (files) => void choose([...files]));
   // A photo or clip closed without sharing goes back to the words it was picked over, if any.
-  const closeMedia = (from: TextStart | undefined, sent?: boolean) => setCompose(from && !sent ? { mode: "text", start: from } : null);
+  const closeMedia = (from: TextStart | undefined, sent?: boolean) => {
+    // The words went out as the photo's or video's caption: they aren't kept as a text update's draft as well.
+    if (from && sent) dropTextDraft();
+    setCompose(from && !sent ? { mode: "text", start: from } : null);
+  };
   // The photos for a collage: from the Layout button, or more for a collage already open.
   const moreFor = useRef<((files: File[]) => void) | null>(null);
   const layoutPicker = useFileInput("image/*", true, (files) => {

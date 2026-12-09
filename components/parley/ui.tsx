@@ -2465,7 +2465,8 @@ function fadeSheetKids(el: HTMLElement, show: boolean): Animation[] {
   return Array.from(el.children).map((kid) =>
     show
       ? kid.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 190, delay: 40, easing: "ease-out", fill: "backwards" })
-      : kid.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, easing: "ease-out", fill: "both" }),
+      : // From where it is: a sheet closed while it is still coming in fades from there, not from whole.
+        kid.animate([{ opacity: getComputedStyle(kid).opacity }, { opacity: 0 }], { duration: 110, easing: "ease-out", fill: "both" }),
   );
 }
 function stackChanged() {
@@ -3156,7 +3157,9 @@ function SheetPanel({
     if (under && under !== el) {
       const lift = under.getBoundingClientRect().top - el.getBoundingClientRect().top;
       fadeSheetKids(el, false);
-      if (lift > 1) el.animate([{ clipPath: sheetClip(0) }, { clipPath: sheetClip(lift) }], { ...SHEET_MORPH, fill: "forwards" });
+      // Closed while its top was still growing, it shrinks back from where the top has got to.
+      const clipNow = now.clipPath && now.clipPath !== "none" ? now.clipPath : sheetClip(0);
+      if (lift > 1) el.animate([{ clipPath: clipNow }, { clipPath: sheetClip(lift) }], { ...SHEET_MORPH, fill: "forwards" });
       run = el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.3 }, { opacity: 0, offset: 0.85 }, { opacity: 0 }], { duration: SHEET_MORPH.duration, fill: "forwards" });
     } else
       run = quiet
@@ -3818,24 +3821,31 @@ function MenuLayer({
     if (!el) return void removed();
     const quiet = motionReduced();
     for (const part of [shade.current, lifted.current, el]) if (part) part.style.pointerEvents = "none";
-    shade.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
+    // Each part goes from where it is: a menu closed while it is still coming in (a second tap, Back, a tap on the shade) turns
+    // round there and goes, rather than jumping to fully open first and then going.
+    const now = (node: HTMLElement) => {
+      const cs = getComputedStyle(node);
+      return { opacity: cs.opacity, transform: cs.transform === "none" ? "none" : cs.transform };
+    };
+    if (shade.current) shade.current.animate([{ opacity: getComputedStyle(shade.current).opacity }, { opacity: 0 }], { duration: quiet ? 120 : 200, easing: "ease-out", fill: "forwards" });
     if (mode === "context" && column.current) {
       // Long enough to be seen going, and eased in and out, so it shrinks away rather than blinking out (a fast-out curve had
       // it at a third of its strength by the second frame).
-      const out = column.current.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+      const out = column.current.animate([now(column.current), { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 240, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
       void out.finished.catch(() => {}).then(() => removed());
       return;
     }
-    lifted.current?.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+    if (lifted.current) lifted.current.animate([now(lifted.current), { opacity: 0, transform: "translateY(10px) scale(0.95)" }], { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" });
+    const was = now(el);
     const run = quiet || mode === "desktop"
-      ? el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
+      ? el.animate([was, { opacity: 0, transform: quiet ? "none" : "scale(0.94)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" })
       : mode === "sheet"
-        ? el.animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
+        ? el.animate([{ transform: was.transform }, { transform: "translateY(100%)" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
         : // A card folds back into the corner it hangs from, gone before the screen behind it has cleared, so it never lingers
           // as a ghost over the messages coming back into view.
           el.animate(
             [
-              { opacity: 1, transform: "none", offset: 0 },
+              { ...was, offset: 0 },
               { opacity: 0, offset: 0.7 },
               { opacity: 0, transform: "scale(0.5)", offset: 1 },
             ],

@@ -38,6 +38,7 @@ const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEd
 const VideoEditor = dynamic(() => import("./status-video-editor").then((m) => m.VideoEditor), { ssr: false });
 import { mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
 import { PollSticker, QuestionSticker, STICKER_WIDTH, StickerSheet, type StickerDraft } from "./status-stickers";
+import { dropTextDraft, keepTextDraft, keptTextDraft } from "./status-draft";
 import { useI18n } from "./i18n";
 import { MusicChip, MusicSheet, uploadMusic, type MusicPick } from "./status-music";
 import { VOICE_NOTE_SECONDS, VoiceNoteArt, VoiceNoteSheet, type VoiceNotePick } from "./status-voice-note";
@@ -506,7 +507,7 @@ export function Stage({ label, background, onClose, children, stageRef }: { labe
       <motion.div
         ref={stageRef}
         data-status-stage
-        className="relative flex h-dvh w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
+        className="relative flex h-full w-full flex-col overflow-hidden md:h-[86vh] md:w-[calc(86vh*9/16)] md:rounded-[28px] md:shadow-[0_40px_90px_-30px_rgb(0_0_0/0.8),0_0_0_1px_rgb(255_255_255/0.08)]"
         style={{ background }}
         initial={handover ? false : { opacity: 0, y: 28, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -721,9 +722,12 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const share = useShareStatus();
   const later = useShareChoice().choice.at !== null;
   const { t } = useI18n();
-  const [body, setBody] = useState(start?.body ?? "");
-  const [bg, setBg] = useState<string>(start?.bg ?? DEFAULT_STATUS_BACKGROUND);
-  const [font, setFont] = useState<StatusFont>(STATUS_FONT_IDS.includes(start?.font as StatusFont) ? (start!.font as StatusFont) : "sans");
+  // What was typed last time and closed without sharing (status-draft.ts).
+  const [kept] = useState(() => (start ? null : keptTextDraft()));
+  const [body, setBody] = useState(start?.body ?? kept?.body ?? "");
+  const [bg, setBg] = useState<string>(start?.bg ?? kept?.bg ?? DEFAULT_STATUS_BACKGROUND);
+  const startFont = start?.font ?? kept?.font;
+  const [font, setFont] = useState<StatusFont>(STATUS_FONT_IDS.includes(startFont as StatusFont) ? (startFont as StatusFont) : "sans");
   // Words in an Indian script don't take the typewriter face, which has none of their letters: they cycle through the others.
   const faces = statusFontsFor(body);
   const face: StatusFont = faces.includes(font) ? font : "sans";
@@ -770,7 +774,12 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const size = width ? fitStatusText(shown, face, box.w, box.h, !body) : look.fontSize;
   const [wordsAt, setWordsAt] = useState<StatusPlace>(EDIT_PLACE);
   // The words' own colour, when one is picked (StatusColours); null is white, or dark on a light background.
-  const [wordsInk, setWordsInk] = useState<string | null>(null);
+  const [wordsInk, setWordsInk] = useState<string | null>(kept?.ink ?? null);
+  // Shared: nothing to keep. Otherwise what is typed is kept as it changes, so closing loses none of it.
+  const shared = useRef(false);
+  useEffect(() => {
+    if (!shared.current) keepTextDraft(body.trim() ? { body, bg, font, ink: wordsInk, at: Date.now() } : null);
+  }, [body, bg, font, wordsInk]);
   const [editing, setEditing] = useState(false);
   // As wide as the longest line (a short line has a short ring round it when picked), up to the width the words break at.
   const mirrorRef = useRef<HTMLSpanElement>(null);
@@ -1034,6 +1043,8 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
   const ready = !!text || !!sticker || decor.length > 0 || !!music || !!voice;
   const send = () => {
     if (!ready) return;
+    shared.current = true;
+    dropTextDraft();
     const meta: StatusMeta = {};
     if (face !== "sans") meta.font = face;
     // People with a name tag are mentioned as the ones named in the words are: each is sent a note.
@@ -1300,6 +1311,7 @@ export function TextComposer({ onClose, onMedia, onPosted, start }: { onClose: (
         animate={{ y: footGone ? BAR_AWAY : 0 }}
         transition={SLIDE}
         inert={footGone || undefined}
+        data-status-foot
         className={cn("relative z-[11] flex flex-col gap-3 px-3 pb-[max(12px,env(safe-area-inset-bottom))]", ink, footGone && "pointer-events-none")}
       >
         <span

@@ -9,7 +9,7 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
-import { Mic, Pencil, Search, X } from "lucide-react";
+import { Pencil, Search, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { haptic } from "@/lib/haptics";
 import { isLightStatus, statusBackground } from "@/lib/look";
@@ -975,16 +975,8 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
     { kind: "question", label: t("status.sticker.question"), sign: <QuestionSign /> },
     { kind: "poll", label: t("status.sticker.poll"), sign: <PollSign /> },
     { kind: "music", label: t("status.music.title"), sign: <MusicSign /> },
-    {
-      kind: "voice",
-      label: t("status.compose.mode.voice"),
-      sign: (
-        <span className="metal-ink grid size-[26px] place-items-center rounded-full">
-          <Mic size={14} strokeWidth={2.3} />
-        </span>
-      ),
-    },
-    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={26} /> },
+    { kind: "voice", label: t("status.compose.mode.voice"), sign: <VoiceSign /> },
+    { kind: "mention", label: t("status.compose.addon.mention"), off: mentionOff, sign: <Avatar name={me.name} hue={me.hue} photo={me.photo} size={34} /> },
   ];
   const onLight = isLightStatus(bg);
   const shown = only ? kinds.filter((k) => only.includes(k.kind)) : kinds;
@@ -1002,7 +994,7 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
               data-tray={k.kind}
               className="inline-flex h-11 items-center gap-2.5 rounded-full bg-foreground/[0.06] ps-1.5 pe-4 text-[14.5px] font-semibold transition-[background-color,transform] duration-150 hover:bg-foreground/[0.1] active:scale-[0.97] disabled:opacity-40 focus-light"
             >
-              <span aria-hidden className="grid size-8 place-items-center">
+              <span aria-hidden className="grid size-8 place-items-center [&>svg]:size-8">
                 {k.sign}
               </span>
               {k.label}
@@ -1020,8 +1012,8 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
             data-tray={k.kind}
             className="group flex min-w-0 flex-col items-center gap-1.5 rounded-[16px] outline-none disabled:opacity-40"
           >
-            <span className="grid size-[52px] place-items-center rounded-[16px] bg-white shadow-[0_10px_20px_-12px_rgb(0_0_0/0.6),0_0_0_0.5px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out group-hover:scale-[1.05] group-active:scale-[0.93] group-focus-visible:ring-2 group-focus-visible:ring-white group-disabled:scale-100">
-              <span aria-hidden className="grid size-7 place-items-center">
+            <span className="grid size-[56px] place-items-center rounded-[17px] bg-white shadow-[0_10px_20px_-12px_rgb(0_0_0/0.6),0_0_0_0.5px_rgb(0_0_0/0.06)] transition-transform duration-200 ease-out group-hover:scale-[1.05] group-active:scale-[0.93] group-focus-visible:ring-2 group-focus-visible:ring-white group-disabled:scale-100">
+              <span aria-hidden className="grid size-[34px] place-items-center">
                 {k.sign}
               </span>
             </span>
@@ -1037,10 +1029,11 @@ export function StickerTray({ open, onClose, bg, me, onPick, mentionOff, only }:
   );
 }
 
-// The signs on the tray's chips, drawn for them: a speech bubble asking, and the bars of a poll.
+// The signs on the tray's tiles, drawn for them, all one family: a shape filled with a gradient of its own and a white mark on
+// it. A speech bubble asking, the bars of a poll, a disc with notes, a microphone.
 function QuestionSign() {
   return (
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
       <defs>
         <linearGradient id="q-sign" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ff9f0a" />
@@ -1055,24 +1048,42 @@ function QuestionSign() {
 }
 function MusicSign() {
   return (
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
       <defs>
         <linearGradient id="m-sign" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#30d158" />
-          <stop offset="1" stopColor="#0a84ff" />
+          <stop offset="0" stopColor="#ff4f8b" />
+          <stop offset="1" stopColor="#a44cf2" />
         </linearGradient>
       </defs>
-      <circle cx="12" cy="12" r="10" fill="#1d1b18" />
-      <circle cx="12" cy="12" r="7.6" fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="0.8" />
-      <circle cx="12" cy="12" r="5.8" fill="none" stroke="#fff" strokeOpacity="0.1" strokeWidth="0.8" />
-      <circle cx="12" cy="12" r="4" fill="url(#m-sign)" />
-      <circle cx="12" cy="12" r="1" fill="#1d1b18" />
+      <circle cx="12" cy="12" r="9.8" fill="url(#m-sign)" />
+      <g transform="translate(6.1 6.2) scale(0.5)">
+        <path d="M9 18V5l12-2v13" fill="none" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="6" cy="18" r="3.4" fill="#fff" />
+        <circle cx="18" cy="16" r="3.4" fill="#fff" />
+      </g>
+    </svg>
+  );
+}
+function VoiceSign() {
+  return (
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
+      <defs>
+        <linearGradient id="v-sign" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#34c759" />
+          <stop offset="1" stopColor="#00a8a8" />
+        </linearGradient>
+      </defs>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="9.5" fill="url(#v-sign)" />
+      <g transform="translate(6 6.3) scale(0.5)">
+        <rect x="8.6" y="2" width="6.8" height="12.6" rx="3.4" fill="#fff" />
+        <path d="M18.6 10.4v1.4a6.6 6.6 0 0 1-13.2 0v-1.4M12 18.6v3" fill="none" stroke="#fff" strokeWidth="2.8" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
 function PollSign() {
   return (
-    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden>
       <defs>
         <linearGradient id="p-sign" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#5e5ce6" />
