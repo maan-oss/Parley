@@ -1141,6 +1141,15 @@ export class CallController {
           sealed = await this.api.seal(to, payload, listAge);
           if (!listAge && this.view.callId === callId) this.listAt ||= asked;
         } catch (err) {
+          // While it still rings, only the offer sent ahead (sendEarly) and its addresses go, and one that can't be sealed
+          // isn't a failed call: a stranger can't seal to someone who silences unknown callers (nothing of theirs is reachable
+          // until they answer), and the caller hears it ring as before. The offer goes when they answer, as it did before it
+          // was sent ahead, with the addresses held till then.
+          if (this.view.callId === callId && this.nowPhase() === "outgoing") {
+            this.earlySent = false;
+            this.holdIce = true;
+            return;
+          }
           const code = (err as { code?: unknown })?.code;
           return this.failCall(callId, failure((typeof code === "string" ? code : "e2e.badKeys") as Parameters<typeof failure>[0]));
         }
