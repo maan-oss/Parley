@@ -1097,7 +1097,8 @@ export function PhotoEditor({
 
   // ----- Text: changing one piece -----
 
-  const sizeLimits = (s: number) => ({ lo: 10 / Math.max(s, 1e-6), hi: 220 / Math.max(s, 1e-6) });
+  // On screen, a text's letters stay between 10 and 220 px; a sticker may grow to cover the picture shown.
+  const sizeLimits = (s: number, sticker = false) => ({ lo: 10 / Math.max(s, 1e-6), hi: (sticker ? Math.max(220, box.width, box.height) : 220) / Math.max(s, 1e-6) });
   const setText = (id: string, next: TextMark) => setMarks((m) => ({ ...m, texts: m.texts.map((x) => (x.id === id ? next : x)) }));
   const removeText = (id: string) => setMarks((m) => ({ ...m, texts: m.texts.filter((x) => x.id !== id) }));
 
@@ -1111,7 +1112,7 @@ export function PhotoEditor({
       const m = id ? marksRef.current.texts.find((x) => x.id === id) : undefined;
       if (!m) return;
       e.preventDefault();
-      const { lo, hi } = sizeLimits(scaleRef.current);
+      const { lo, hi } = sizeLimits(scaleRef.current, m.sticker);
       const size = clamp(m.size * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.002)), lo, hi);
       const now = clock();
       const last = burst.current;
@@ -1486,7 +1487,7 @@ export function PhotoEditor({
       const at = onScreen(p.mark);
       const c = toPhoto(at.x + m.x - p.mid.x, at.y + m.y - p.mid.y);
       if (!c) return;
-      const { lo, hi } = sizeLimits(scale);
+      const { lo, hi } = sizeLimits(scale, p.mark.sticker);
       const size = clamp((p.mark.size * Math.max(1, Math.hypot(b.x - a.x, b.y - a.y))) / p.dist, lo, hi);
       g.now = { ...p.mark, x: c.x, y: c.y, size, angle: p.mark.angle + Math.atan2(b.y - a.y, b.x - a.x) - p.angle };
       setText(g.id, g.now);
@@ -1555,7 +1556,7 @@ export function PhotoEditor({
     }
     if (e.key === "+" || e.key === "=" || e.key === "-" || e.key === "_") {
       e.preventDefault();
-      const { lo, hi } = sizeLimits(scale);
+      const { lo, hi } = sizeLimits(scale, m.sticker);
       remember(snapshot("text"), `key:${m.id}`);
       setText(m.id, { ...m, size: clamp(m.size * (e.key === "+" || e.key === "=" ? 1.1 : 1 / 1.1), lo, hi) });
       return;
@@ -1585,7 +1586,7 @@ export function PhotoEditor({
   const knobMove = (e: ReactPointerEvent<HTMLElement>) => {
     const k = knob.current;
     if (!k || k.id !== e.pointerId) return;
-    const { lo, hi } = sizeLimits(scale);
+    const { lo, hi } = sizeLimits(scale, k.mark.sticker);
     const size = clamp((k.mark.size * Math.hypot(e.clientX - k.c.x, e.clientY - k.c.y)) / k.dist, lo, hi);
     const angle = k.mark.angle + Math.atan2(e.clientY - k.c.y, e.clientX - k.c.x) - k.angle;
     setText(k.mark.id, { ...k.mark, size, angle });
@@ -1613,7 +1614,7 @@ export function PhotoEditor({
     remember(snapshot("text"));
     const c = unturned(bmp, rotation, { x: crop.x + crop.w / 2, y: crop.y + crop.h / 2 });
     const id = `t${(nextId.current += 1)}`;
-    const { lo, hi } = sizeLimits(scale);
+    const { lo, hi } = sizeLimits(scale, true);
     const size = clamp((Math.min(box.width, box.height) * 0.3) / scale, lo, hi);
     const mark: TextMark = { id, text: emoji, color: INK, style: "plain", x: c.x, y: c.y, size, angle: (-rotation * Math.PI) / 180, wrap: 4, sticker: true };
     setMarks((m) => ({ ...m, texts: [...m.texts, mark] }));
