@@ -36,7 +36,7 @@ export function TypingDots({ className, tone = "muted" }: { className?: string; 
       {[0, 1, 2].map((d) => (
         <span
           key={d}
-          className={cn("size-[5px] rounded-full", tone === "green" ? "bg-(--fresh)" : "bg-foreground/55", still ? "opacity-70" : "typing-dot")}
+          className={cn("size-[5px] rounded-full", tone === "green" ? "bg-(--live)" : "bg-foreground/55", still ? "opacity-70" : "typing-dot")}
           style={still ? undefined : { animationDelay: `${d * 160}ms` }}
         />
       ))}

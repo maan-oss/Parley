@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
 import { useIsSplit } from "./ui";
 import { motionReduced, springCss } from "./spring-css";
+import { tabMoves } from "./tab-moves";
 
 // Searching on a phone, as an iPhone's search bar does it: tapping the field lifts it to the top of the screen while the title
 // above slides up and fades, the list under it rising with it on the same curve as the keyboard comes up (back at its top, for
@@ -150,12 +151,17 @@ export function useSearchFold(): SearchFold {
   const title = useRef<HTMLDivElement>(null);
   const from = useRef<number | null>(null);
   const snap = useRef<ListSnap | null>(null);
+  // When the places above were taken. The move runs in the commit right after; a commit held back (the screen hidden by a tab
+  // change before it was drawn, React then drawing it as the screen comes back) is far later, and its old places would send
+  // the list sliding from where it stood back then (Calls: search, Cancel, Settings and straight back).
+  const takenAt = useRef({ at: 0, moves: 0 });
   const change = useCallback(
     (next: boolean) => {
       if (split) return;
       // Where the field is now, so it can glide from here once the new places are laid out, and the list under it.
       from.current = fieldOf(bar.current)?.getBoundingClientRect().top ?? null;
       snap.current = snapList(bar.current);
+      takenAt.current = { at: performance.now(), moves: tabMoves() };
       setLifted(next);
     },
     [split],
@@ -169,6 +175,11 @@ export function useSearchFold(): SearchFold {
     snap.current = null;
     const row = bar.current;
     if (start === null || !row) return;
+    // Held back (see takenAt): the new places simply stand, as they would have long since.
+    if (tabMoves() !== takenAt.current.moves || performance.now() - takenAt.current.at > 900) {
+      if (on && list && list.scrolled > 0) list.list.scrollTop = 0;
+      return;
+    }
     if (motionReduced()) {
       if (on && list && list.scrolled > 0) list.list.scrollTop = 0;
       return;

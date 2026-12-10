@@ -94,7 +94,21 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
               { value: "scan", label: t("info.encryption.tabScan") },
             ]}
           />
-          {state.phase === "loading" && (
+          {/* While the number is worked out, its own shape stands where it will be (the code, the digits, the line under them), so
+              the sheet opens at its full size and the number simply comes into it, rather than a line that grows into a page. */}
+          {state.phase === "loading" && tab === "code" && (
+            <div role="status" aria-label={t("info.encryption.working")} className="flex flex-col gap-4">
+              <div className="skeleton-bar mx-auto aspect-square w-[min(220px,60vw)] rounded-[22px] bg-foreground/[0.06]" />
+              <div className="grid grid-cols-3 gap-x-4 gap-y-2.5 rounded-2xl bg-foreground/[0.04] px-4 py-4">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <span key={i} className="skeleton-bar mx-auto my-[3px] h-[18px] w-[62%] rounded-full bg-foreground/[0.07]" />
+                ))}
+              </div>
+              <span className="skeleton-bar h-[13px] w-[86%] rounded-full bg-foreground/[0.07]" />
+              <span className="skeleton-bar h-11 w-full rounded-full bg-foreground/[0.06]" />
+            </div>
+          )}
+          {state.phase === "loading" && tab === "scan" && (
             <p role="status" className="flex items-center gap-2 py-6 text-[14px] text-muted-foreground">
               <Spinner size={14} />
               {t("info.encryption.working")}
@@ -102,7 +116,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
           )}
           {state.phase === "failed" && <p className="py-6 text-[14px] text-muted-foreground">{t("info.encryption.failed")}</p>}
           {digits && tab === "code" && (
-            <div className="flex flex-col gap-4">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={fade} className="flex flex-col gap-4">
               <div className="mx-auto aspect-square w-[min(220px,60vw)] rounded-[22px] p-2 shadow-[0_22px_44px_-24px_rgb(0_0_0/0.5)] ring-1 ring-foreground/10" data-safety-qr>
                 <QrPlate value={safetyQr(digits)} label={t("info.encryption.qrLabel", { name })} />
               </div>
@@ -111,8 +125,8 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
                   <span key={i}>{group}</span>
                 ))}
               </div>
-              <p className="flex items-start gap-2.5 text-[13.5px] leading-[1.45] text-muted-foreground">
-                <ShieldCheck size={18} strokeWidth={1.9} className="mt-px shrink-0 text-foreground/80" aria-hidden />
+              <p className="flex items-start gap-2 text-[13px] leading-[1.4] text-pretty text-muted-foreground">
+                <ShieldCheck size={16} strokeWidth={1.9} className="mt-px shrink-0 text-foreground/80" aria-hidden />
                 <span>{t("info.encryption.explainScan", { name })}</span>
               </p>
               <AnimatePresence initial={false} mode="popLayout">
@@ -135,7 +149,7 @@ export function SafetyNumberSheet({ open, onClose, name, userIds }: { open: bool
                 )}
               </AnimatePresence>
               <DirectoryLine view={directory} name={name} onHow={() => setHow(true)} />
-            </div>
+            </motion.div>
           )}
           {digits && tab === "scan" && (
             <div className="mx-auto flex w-full max-w-[360px] flex-col gap-4">

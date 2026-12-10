@@ -721,7 +721,7 @@ function CustomColourTile({ on, open, name, onToggle }: { on: boolean; open: boo
 // The colour mixer, opened under the colours: a wide field for how strong and how light the colour is, the hue strip under it,
 // and the colour itself with its code. While a finger moves, the chat's preview above follows it (onLive); the colour is
 // saved when the press ends (onCommit), not on every move.
-function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; onLive: (hex: string | null) => void; onCommit: (hex: string) => void; onDone: () => void }) {
+export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; onLive: (hex: string | null) => void; onCommit: (hex: string) => void; onDone: () => void }) {
   const { t } = useI18n();
   const pad = useRef<HTMLDivElement>(null);
   const [hsv, setHsv] = useState(() => hexToHsv(hex));

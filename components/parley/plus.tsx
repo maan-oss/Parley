@@ -5,19 +5,28 @@
 // The server decides everything that matters (lib/server/billing.ts and lib/server/engine.ts); this only shows it. Hidden in the
 // phone apps, where Plus isn't sold (lib/native/plugin.ts).
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Check, Film, Lock, Palette, Paintbrush, PanelTop, Sparkles } from "lucide-react";
-import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
+import { AppWindow, Check, ChevronRight, Film, Lock, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
+import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isCustomAppTheme, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
+import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
+import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
+import { motionReduced } from "./spring-css";
+import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
+import { cn } from "@/lib/cn";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, Group, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, FitText, Group, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
+
+// The own-colour mixer lives with the pickers (a big module); it loads when the swatch is first opened.
+const ColourMixer = dynamic(() => import("./pickers").then((m) => m.ColourMixer), { ssr: false });
 
 export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean };
 type PriceView = { amount: number; currency: string; interval: Interval };
@@ -59,7 +68,11 @@ async function call<T>(path: string, body?: unknown): Promise<{ ok: true; data: 
 
 // Whether this account has Plus, asked from the server now and again when the window comes back to the front.
 export function usePlus(enabled: boolean) {
-  const [status, setStatus] = useState<PlusStatus | null>(null);
+  const { state } = useApp();
+  const [fetched, setStatus] = useState<PlusStatus | null>(null);
+  // What the account's state already says (it came with the rest of the account, projection.ts), until the server is asked.
+  const known = state.plus && state.plusOn ? { enabled: true, ...state.plus } : null;
+  const status = enabled ? (fetched ?? known) : null;
   const refresh = useCallback(async (): Promise<PlusStatus | null> => {
     const r = await call<PlusStatus>("/api/billing/status");
     if (r.ok) setStatus(r.data);
@@ -146,6 +159,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const { lang, errorText } = useI18n();
   const { state } = useApp();
   const { status, refresh } = usePlus(true);
+  const router = useRouter();
   const [ret] = useState<Return>(readReturn);
   const [prices, setPrices] = useState<Prices>(null);
   const [plan, setPlan] = useState<Interval>("monthly");
@@ -315,7 +329,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
               <p className="min-h-6 text-center text-[16px] font-semibold" suppressHydrationWarning>
                 {chosen
                   ? t(plan === "monthly" ? "settings.plus.perMonth" : "settings.plus.perOnce", { price: formatPrice(chosen.amount, chosen.currency, lang) })
-                  : <Spinner size={16} />}
+                  : <span aria-hidden className="skeleton-bar inline-block h-[18px] w-36 rounded-full bg-foreground/[0.07] align-middle" />}
               </p>
               <Button className="w-full" onClick={() => void start()} disabled={busy || !chosen}>
                 {busy ? t("settings.plus.opening") : t("settings.plus.continue")}
@@ -328,31 +342,34 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
 
   return (
     <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
-      {/* The look, as a preview of what Plus adds. A member's card is theirs: their picture on it, marked Plus, how long it
-          lasts, and (where it can be) the way to manage it. */}
-      <div className="glass overflow-hidden rounded-[24px]">
-        <div aria-hidden className="relative h-[132px]" style={{ background: look?.css }}>
+      {/* The look, as a preview of what Plus adds. A member's card is theirs: the wallpaper of the look they chose, their picture
+          large at its corner in a ring of the Plus metal, "You have Parley Plus" beside it, how long it lasts on one line under
+          them, and (where it can be) the way to manage it. */}
+      <div className="glass overflow-hidden rounded-[26px]">
+        <div aria-hidden className="relative h-[120px]" style={{ background: look?.css }}>
+          <span className="plus-live" data-plus-live={look?.id} />
           <span data-chat-bubble className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-          <span className="absolute start-5 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
+          <span className="absolute end-12 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
         </div>
         {plusNow ? (
-          <div className="flex flex-col gap-3 px-5 pb-5" data-plus-member>
-            {/* Their picture in a ring of the Plus metal, in the colour set they chose. */}
-            <span className="relative -mt-10 block w-fit rounded-full bg-background p-[3px]">
-              <span className="metal block rounded-full p-[3px]">
-                <span className="block rounded-full bg-background p-[2px]">
-                  <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={68} />
+          <div className="flex flex-col gap-3 px-4 pb-4" data-plus-member>
+            <div className="flex items-end gap-3.5">
+              <span className="relative -mt-12 block shrink-0 rounded-full bg-background p-[3px]">
+                <span className="metal block rounded-full p-[3px]">
+                  <span className="block rounded-full bg-background p-[2px]">
+                    <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={88} />
+                  </span>
                 </span>
               </span>
-            </span>
-            <div className="flex flex-col gap-1">
-              <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.activeTitle")}</h2>
-              {pastDue ? (
-                <p role="status" className="text-[14px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
-              ) : (
-                <p className="text-[14px] leading-snug text-muted-foreground" suppressHydrationWarning>{dates}</p>
-              )}
+              <h2 className="min-w-0 pb-2 text-[21px] leading-tight font-bold tracking-[-0.02em]">{t("settings.plus.activeTitle")}</h2>
             </div>
+            {pastDue ? (
+              <p role="status" className="text-[13.5px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
+            ) : (
+              <FitText min={0.8} className="text-[13.5px] text-muted-foreground">
+                <span suppressHydrationWarning>{dates}</span>
+              </FitText>
+            )}
             {!forever && selling && (
               <Button className="w-full" onClick={() => void manage()} disabled={busy}>
                 {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
@@ -369,14 +386,15 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
       {/* Without Plus, the choice of plan (or that a payment is being confirmed) right under the banner, before what it gives. */}
       {!plusNow && subscription}
 
-      <Group>
-        <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} />
-        <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} />
-        <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} />
-        {icons && <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} />}
-        <Perk icon={<PanelTop size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.portrait")} />
-        <Perk icon={<Film size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.moving")} />
-      </Group>
+      {/* What Plus gives, each a tile that takes you to it: the looks, the colours, the chat header below, or your photo. */}
+      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
+        <Perk icon={Sparkles} title={t("settings.plus.perk.looks")} onClick={() => goTo("plus-look-set")} />
+        <Perk icon={Palette} title={t("settings.plus.perk.wallpapers")} onClick={() => goTo("plus-look-set")} />
+        <Perk icon={Paintbrush} title={t("settings.plus.perk.colours")} onClick={() => goTo("plus-looks")} />
+        {icons && <Perk icon={AppWindow} title={t("settings.plus.perk.icon")} onClick={() => goTo("plus-icons")} />}
+        <Perk icon={PanelTop} title={t("settings.plus.perk.portrait")} onClick={() => goTo("plus-chat-style")} />
+        <Perk icon={Film} title={t("settings.plus.perk.moving")} onClick={() => router.push("/settings/account")} />
+      </div>
 
       <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
 
@@ -396,13 +414,40 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   );
 }
 
-function Perk({ icon, title }: { icon: ReactNode; title: string }) {
+// One of the things Plus gives: its mark in the Plus metal's colour on a soft disc (no solid tile), its name, and a press
+// that goes to it.
+function Perk({ icon: Icon, title, onClick }: { icon: typeof Sparkles; title: string; onClick: () => void }) {
   return (
-    <div className="flex items-center gap-3.5 px-4 py-3">
-      <span className="glass grid size-9 shrink-0 place-items-center rounded-[12px]">{icon}</span>
-      <span className="min-w-0 flex-1 text-[15px] font-medium">{title}</span>
-    </div>
+    <button
+      type="button"
+      onClick={onClick}
+      className="glass group relative flex min-h-[92px] flex-col justify-between gap-3 rounded-[20px] p-3.5 text-start transition-transform duration-150 active:scale-[0.97]"
+    >
+      <span className="flex items-center justify-between">
+        <span aria-hidden className="grid size-9 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
+          <Icon size={18} strokeWidth={1.9} />
+        </span>
+        <ChevronRight size={15} strokeWidth={2} aria-hidden className="text-muted-foreground/70 transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100" />
+      </span>
+      <span className="text-[14px] leading-snug font-semibold text-balance">{title}</span>
+    </button>
   );
+}
+
+// Goes to a part of the Plus page, and lights it for a moment so the eye finds it.
+function goTo(id: string) {
+  const el = document.getElementById(id)?.closest("section") ?? document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "start" });
+  if (!motionReduced()) el.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.08)" }, { filter: "brightness(1)" }], { duration: 900, delay: 350, easing: "ease-in-out" });
+}
+
+// A change of look or colour as one soft cross-fade of the whole page rather than a snap: the page is drawn the new way in
+// the same moment its picture is taken (a view transition), where the browser has them.
+function softly(change: () => void) {
+  const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  if (!d.startViewTransition || motionReduced()) return change();
+  d.startViewTransition(() => flushSync(change));
 }
 
 // "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
@@ -411,10 +456,27 @@ function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string
   const t = useT();
   const { act } = useApp();
   const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
-    if (premium) act({ type: "settings", patch });
+    if (!premium) return;
+    softly(() => {
+      applyPlusLook(patch.plusTheme ?? colour, patch.appIcon ?? icon);
+      act({ type: "settings", patch });
+    });
   };
   const apply = (look: Look) => {
-    if (premium) act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } });
+    if (!premium) return;
+    softly(() => {
+      applyPlusLook(look.colour, look.icon);
+      act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } });
+    });
+  };
+  // A colour of one's own, mixed here: the whole app takes it as the knob moves, and keeps it when Done is pressed.
+  const [mixing, setMixing] = useState(false);
+  const custom = isCustomAppTheme(colour) ? colour : null;
+  const live = (hex: string | null) => applyPlusLook(hex ? `c-${hex.replace("#", "").toLowerCase()}` : colour, icon);
+  const commit = (hex: string) => {
+    const id = `c-${hex.replace("#", "").toLowerCase()}`;
+    void setCustomTheme(id);
+    pick({ plusTheme: id });
   };
   return (
     <>
@@ -459,7 +521,7 @@ function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string
       <Group>
         <div className="flex flex-col gap-3 px-4 py-3.5">
           <p className="text-[15px] font-medium">{t("settings.plus.colours")}</p>
-          <div role="radiogroup" aria-label={t("settings.plus.colours")} className="grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-6 sm:gap-2.5">
+          <div role="radiogroup" aria-label={t("settings.plus.colours")} className="grid grid-cols-4 justify-items-center gap-3 sm:grid-cols-7 sm:gap-2.5">
             {COLOUR_CHOICES.map((id) => {
               const locked = isPremiumAppTheme(id) && !premium;
               const on = id === colour;
@@ -481,9 +543,33 @@ function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string
                 </button>
               );
             })}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={!!custom}
+              aria-label={t("thread.wallpaper.customColour")}
+              title={t("thread.wallpaper.customColour")}
+              onClick={() => premium && setMixing((m) => !m)}
+              disabled={!premium}
+              className="relative grid size-12 place-items-center rounded-full transition-transform duration-150 active:scale-[0.96]"
+            >
+              {custom && <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
+              <span
+                aria-hidden
+                data-plus-theme={custom ? "custom" : undefined}
+                className={cn("relative grid size-9 place-items-center rounded-full", custom ? "metal" : "")}
+                style={custom ? undefined : { background: "conic-gradient(from 200deg, #e8615a, #e8b35a, #8ccf6a, #4fc2c9, #6b7cf0, #c66be0, #e8615a)" }}
+              >
+                {premium ? <Pipette size={14} strokeWidth={2} className={custom ? "" : "text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]"} /> : <Lock size={13} strokeWidth={2} className="text-white" />}
+              </span>
+            </button>
           </div>
+          {/* The mixer for a colour of one's own (the one a chat's custom colour uses), under the swatches. */}
+          {mixing && premium && (
+            <ColourMixer hex={custom ? `#${custom.slice(2)}` : "#3a7bd5"} onLive={live} onCommit={commit} onDone={() => setMixing(false)} />
+          )}
         </div>
-        {icons && <div className="flex flex-col gap-3 px-4 py-3.5">
+        {icons && <div id="plus-icons" className="flex flex-col gap-3 px-4 py-3.5">
           <div className="flex flex-col gap-0.5">
             <p className="text-[15px] font-medium">{t("settings.plus.icon")}</p>
           </div>
@@ -550,7 +636,7 @@ function ChatStylePicker({ style, premium }: { style: string; premium: boolean }
               aria-label={name}
               data-chat-style={id}
               disabled={locked}
-              onClick={() => act({ type: "settings", patch: { chatStyle: id } })}
+              onClick={() => softly(() => act({ type: "settings", patch: { chatStyle: id } }))}
               className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
             >
               <span aria-hidden className="relative block h-[112px] overflow-hidden" style={{ background: look?.css }}>

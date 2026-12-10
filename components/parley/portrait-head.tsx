@@ -29,9 +29,10 @@ const FOLD = { type: "spring", visualDuration: 0.24, bounce: 0 } as const;
 const KEY = 44;
 // A round glass key over the wallpaper.
 const GLASS_KEY =
-  "glass solid-face hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-transform duration-base active:scale-[0.92]";
+  "glass solid-face press-quiet hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-[transform,box-shadow] duration-base active:scale-[0.92]";
 
-export type PortraitPresence = { kind: "online" | "seen" | "info"; text: string };
+// `lead`: what goes before it, quieter (a business's category, before its online).
+export type PortraitPresence = { kind: "online" | "seen" | "info"; text: string; lead?: string };
 
 export function PortraitHead({
   chatId,
@@ -111,7 +112,7 @@ export function PortraitHead({
                 initial={still ? false : { transform: "scale(0)" }}
                 animate={{ transform: "scale(1)" }}
                 transition={spring}
-                className="absolute end-0.5 bottom-0.5 size-[15px] rounded-full bg-(--fresh) ring-[3px] ring-background"
+                className="absolute end-0.5 bottom-0.5 size-[15px] rounded-full bg-(--live) ring-[3px] ring-background"
               />
             )}
           </span>
@@ -143,7 +144,7 @@ export function PortraitHead({
                     data-activity={linkLine ? undefined : activity?.kind}
                     className={cn(
                       "flex min-w-0 items-center gap-1.5 whitespace-nowrap",
-                      linkLine ? "text-muted-foreground" : activity || presence.kind === "online" ? "font-medium text-(--fresh-ink)" : "text-muted-foreground",
+                      linkLine ? "text-muted-foreground" : activity || presence.kind === "online" ? "font-medium text-(--live-ink)" : "text-muted-foreground",
                     )}
                   >
                     {linkLine ? (
@@ -158,8 +159,9 @@ export function PortraitHead({
                       </>
                     ) : presence.kind === "online" ? (
                       <>
-                        <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full bg-(--fresh)", !still && "portrait-online")} />
-                        <span className="truncate">{presence.text}</span>
+                        {presence.lead && <span className="min-w-0 truncate font-normal text-muted-foreground">{`${presence.lead} · `}</span>}
+                        <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full bg-(--live)", !still && "portrait-online")} />
+                        <span className="shrink-0">{presence.text}</span>
                       </>
                     ) : (
                       <RevealLine text={presence.text} still={still} />
@@ -200,6 +202,13 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [open, setOpen] = useState(false);
+  // Folding back: the key stays hidden until the column has closed onto it, so the two are never drawn over each other (two
+  // discs of glass and two shadows read as a dark ring round the key).
+  const [folding, setFolding] = useState(false);
+  const shut = () => {
+    setOpen(false);
+    setFolding(true);
+  };
   const panel = useRef<HTMLDivElement>(null);
   const keyRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -209,7 +218,7 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
       if (panel.current?.contains(e.target as Node)) return;
       e.preventDefault();
       e.stopPropagation();
-      setOpen(false);
+      shut();
       const swallow = (c: MouseEvent) => {
         c.preventDefault();
         c.stopPropagation();
@@ -221,7 +230,7 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
       if (e.key !== "Escape") return;
       e.preventDefault();
       e.stopPropagation();
-      setOpen(false);
+      shut();
       keyRef.current?.focus({ preventScroll: true });
     };
     document.addEventListener("pointerdown", down, true);
@@ -238,10 +247,11 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
   const rest = `inset(0px 0px calc(100% - ${KEY}px) 0px round ${KEY / 2}px)`;
   const full = `inset(-2px -2px -2px -2px round ${KEY / 2 + 2}px)`;
   const choose = (go: () => void) => {
-    setOpen(false);
+    shut();
     go();
   };
-  const key = "hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] focus-visible:bg-foreground/[0.07] active:scale-[0.92]";
+  // No grey disc under the pointer (it read as a halo over the key just opened): the glyph lifts a touch instead.
+  const key = "hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-base focus-visible:bg-foreground/[0.06] active:scale-[0.92] [&>svg]:transition-transform [&>svg]:duration-base hover:[&>svg]:scale-110";
   return (
     <div className="relative size-11 shrink-0">
       <button
@@ -253,11 +263,11 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
         aria-haspopup="menu"
         title={t("calls.start.call")}
         onClick={() => setOpen(true)}
-        className={cn(GLASS_KEY, open && "opacity-0")}
+        className={cn(GLASS_KEY, (open || folding) && "opacity-0")}
       >
         <Phone size={20} strokeWidth={1.8} aria-hidden />
       </button>
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={() => setFolding(false)}>
         {open && (
           <motion.div
             ref={panel}

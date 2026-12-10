@@ -44,6 +44,8 @@ export { DUR, EASE, EASE_CSS, spring, popSpring, paneSpring, settleSpring, sheet
 import { DUR, EASE, EASE_CSS, spring, popSpring, settleSpring, fade, fadeFast } from "./motion";
 import { haptic } from "@/lib/haptics";
 import { motionReduced, springCss } from "./spring-css";
+import { tabMoves } from "./tab-moves";
+import { posterFor } from "./motion-poster";
 import { useSlidingPill } from "./sliding-pill";
 import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
@@ -335,13 +337,27 @@ export function useMounted() {
 // loaded, the initials on the person's colour.
 // A moving profile photo: its short clip loops, silent, while it is on screen, and rests on its first frame for people who
 // asked for less motion. Off screen it pauses, so a long list of them costs little.
-function MotionPhoto({ src, onError }: { src: string; onError: () => void }) {
+const noSubscribe = () => () => {};
+function MotionPhoto({ src, onError, size }: { src: string; onError: () => void; size: number }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Its still from an earlier visit (motion-poster.ts), drawn under the clip before the first paint (read after hydration,
+  // which the server's page has no still for), and the clip fades in over it.
+  const poster = useSyncExternalStore(
+    noSubscribe,
+    () => posterFor(src),
+    () => null,
+  );
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
     video.muted = true;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return;
+    // A still is taken once, the first time the clip plays here; the code that takes it loads then.
+    const keep = () => {
+      if (!posterFor(src)) void import("./motion-poster-keep").then((m) => m.keepPoster(src, video, size));
+    };
+    if (video.readyState >= 2) keep();
+    else video.addEventListener("loadeddata", keep, { once: true });
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return () => video.removeEventListener("loadeddata", keep);
     const watch = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) void video.play().catch(() => {});
@@ -350,27 +366,37 @@ function MotionPhoto({ src, onError }: { src: string; onError: () => void }) {
       { rootMargin: "48px" },
     );
     watch.observe(video);
-    return () => watch.disconnect();
-  }, [src]);
+    return () => {
+      watch.disconnect();
+      video.removeEventListener("loadeddata", keep);
+    };
+  }, [src, size]);
   return (
-    <video
-      ref={(v) => {
-        ref.current = v;
-        return revealWhenLoaded(v);
-      }}
-      src={src}
-      muted
-      loop
-      playsInline
-      preload="auto"
-      disablePictureInPicture
-      disableRemotePlayback
-      aria-hidden
-      tabIndex={-1}
-      draggable={false}
-      onError={onError}
-      className="absolute inset-0 z-20 size-full object-cover"
-    />
+    <>
+      {poster && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={poster} alt="" aria-hidden draggable={false} className="absolute inset-0 z-[19] size-full object-cover" />
+      )}
+      <video
+        ref={(v) => {
+          ref.current = v;
+          return revealWhenLoaded(v);
+        }}
+        src={src}
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="auto"
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden
+        tabIndex={-1}
+        draggable={false}
+        onError={onError}
+        className="absolute inset-0 z-20 size-full object-cover"
+      />
+    </>
   );
 }
 
@@ -431,7 +457,7 @@ export function Avatar({
         {/* Asked for at an address of its own until the service worker serves the page: a player keeps what a first try was
             given (the sealed bytes, before the worker could open them) for its address, and would show it again, and so would
             the viewer opened later on the photo's own address. */}
-        {shown && isMotionPath(shown) && <MotionPhoto src={served ? shown : `${shown}&first=1`} onError={() => setFailed(attempt)} />}
+        {shown && isMotionPath(shown) && <MotionPhoto src={served ? shown : `${shown}&first=1`} size={size} onError={() => setFailed(attempt)} />}
         {shown && !isMotionPath(shown) && (
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={revealWhenLoaded} src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(attempt)} className="absolute inset-0 z-20 size-full object-cover" />
@@ -1803,6 +1829,8 @@ function footCover(card: HTMLElement, hide: number): { cover: HTMLElement; foot:
 }
 type FoldRun = { stop: () => void; shut: () => number };
 // `from`: how far shut it is as this starts (1 shut, 0 open), so one turned round mid-way goes on from where it is.
+// How far below a folding block its cards' shadows reach (the deepest, a raised card's, is about 40 px).
+const SHADOW_ROOM = 44;
 function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, from: number, done?: () => void): FoldRun {
   const H = box.offsetHeight;
   const to = opening ? 0 : 1;
@@ -1856,7 +1884,9 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
     lead = box.animate([{ transform: `translateY(${-H * from}px)` }, { transform: `translateY(${-H * to}px)` }], timing);
     all.push(lead, face.animate([{ transform: `translateY(${H * from}px)` }, { transform: `translateY(${H * to}px)` }], timing));
   } else {
-    lead = box.animate([{ clipPath: `inset(0 -48px ${H * from}px -48px)` }, { clipPath: `inset(0 -48px ${H * to}px -48px)` }], timing);
+    // Open, the curtain stands below the block's foot by a shadow's depth, so a card's shadow is there through the whole move
+    // rather than appearing once the clip comes off at the end.
+    lead = box.animate([{ clipPath: `inset(0 -48px ${H * from || -SHADOW_ROOM}px -48px)` }, { clipPath: `inset(0 -48px ${H * to || -SHADOW_ROOM}px -48px)` }], timing);
     all.push(lead);
   }
   // What is under it moves as plain pictures where it can (the phone itself runs such a move, in step with the block's),
@@ -2009,7 +2039,7 @@ function flipResize(box: HTMLElement, face: HTMLElement, delta: number): { stop:
         face.style.pointerEvents = kept.faceHit;
       };
       all.push(box.animate([{ transform: `translateY(${-D}px)` }, { transform: "translateY(0px)" }], timing), face.animate([{ transform: `translateY(${D}px)` }, { transform: "translateY(0px)" }], timing));
-    } else all.push(box.animate([{ clipPath: `inset(0 -48px ${D}px -48px)` }, { clipPath: "inset(0 -48px 0px -48px)" }], timing));
+    } else all.push(box.animate([{ clipPath: `inset(0 -48px ${D}px -48px)` }, { clipPath: `inset(0 -48px ${-SHADOW_ROOM}px -48px)` }], timing));
     for (const card of below.cards) {
       const strip = inSheet ? footCover(card, D) : null;
       if (strip) {
@@ -2019,7 +2049,7 @@ function flipResize(box: HTMLElement, face: HTMLElement, delta: number): { stop:
     }
   } else {
     // What it lost (something leaving it may still be fading there) is covered from the old foot up to the new one.
-    all.push(box.animate([{ clipPath: `inset(0 -48px ${-D}px -48px)` }, { clipPath: "inset(0 -48px 0px -48px)" }], timing));
+    all.push(box.animate([{ clipPath: `inset(0 -48px ${-D}px -48px)` }, { clipPath: `inset(0 -48px ${-SHADOW_ROOM}px -48px)` }], timing));
   }
   const start = grow ? -D : D;
   for (const el of below.flow)
@@ -2072,9 +2102,13 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
   const quiet = useContext(PresenceContext)?.initial === false || bulk;
   const run = useRef<FoldRun | null>(null);
   const skip = useRef(quiet);
+  // The tab changes counted as this was drawn: if more have happened by the time its effect runs, the effect was held back
+  // while its screen was away (tab-moves.ts), and the fold is left out, the block simply in place (or gone).
+  const movesAtDraw = tabMoves();
+  const held = useEffectEvent(() => tabMoves() !== movesAtDraw);
   useLayoutEffect(() => {
     const el = box.current;
-    if (el && !skip.current && !motionReduced()) run.current = flipFold(el, face.current, true, 1);
+    if (el && !skip.current && !motionReduced() && !held()) run.current = flipFold(el, face.current, true, 1);
     // Only as it first comes: React runs this again each time a kept screen is shown again, and a block that had come in
     // earlier then opened again from nothing, the screen under it sliding down after it (Chats' shortcuts, on every return).
     skip.current = true;
@@ -2102,11 +2136,13 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
       leaving.current = false;
       const from = run.current ? run.current.shut() : 1;
       run.current?.stop();
-      run.current = el && !bulk && !motionReduced() ? flipFold(el, face.current, true, from) : null;
+      run.current = el && !bulk && !motionReduced() && !held() ? flipFold(el, face.current, true, from) : null;
       return;
     }
     leaving.current = true;
-    if (!el || bulk || motionReduced()) {
+    if (!el || bulk || motionReduced() || held()) {
+      run.current?.stop();
+      run.current = null;
       removed();
       return;
     }

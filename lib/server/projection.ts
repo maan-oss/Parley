@@ -13,7 +13,7 @@ import { screensOf } from "./screening";
 import { syncCursor } from "./sync-epoch";
 import { familyOf } from "./family";
 import type { Chat, State } from "../types";
-import { billingEnabled } from "./billing";
+import { billingEnabled, statusFor } from "./billing";
 
 // The state a signed-in person sees right now: their saved copy (brought up to date by readDoc, so settings
 // added since it was saved have their defaults), with people's presence, profile and
@@ -29,7 +29,7 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   if (!read) return null;
   const doc = read.state;
   const groupIds = doc.chats.filter((c) => c.kind !== "direct").map((c) => c.id);
-  const [statuses, groups, meet, family] = await Promise.all([
+  const [statuses, groups, meet, family, plusNow] = await Promise.all([
     // Status updates come from the statuses table, filtered by each owner's choice at this moment, so someone
     // left out never gets one, and a privacy change, block or deletion holds after a reload.
     statusesFor(userId),
@@ -40,6 +40,9 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
     meetOf(userId),
     // So is family supervision (lib/server/family.ts): who supervises whom, and the rules, as they are now.
     familyOf(userId),
+    // Whether this account has Plus, so Settings and the Plus page know at once rather than after asking (plus.tsx). The
+    // page still asks again when it opens.
+    statusFor(userId).catch(() => null),
   ]);
   const people = new Set(Object.keys(doc.users));
   for (const s of statuses) {
@@ -77,7 +80,7 @@ export async function projectBase(userId: string): Promise<{ state: State; rev: 
   const state = reduce({ ...doc, chats, statuses, users: {} }, { type: "upsertUsers", users });
   return {
     // The browser learns whether to seal group messages once (lib/e2e/sender-keys.ts).
-    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), plusOn: billingEnabled(), senderKeys: senderKeysOn(), androidTelecom: androidTelecomOn() },
+    state: { ...state, meet, family, callMax: callMax(), callRelay: !!process.env.PARLEY_TURN_URLS?.trim(), plusOn: billingEnabled(), plus: plusNow ? plusFacts(plusNow) : undefined, senderKeys: senderKeysOn(), androidTelecom: androidTelecomOn() },
     rev: read.rev,
   };
 }
@@ -96,4 +99,9 @@ export async function projectState(userId: string): Promise<State | null> {
 export function withArchived(state: State, archived: ReadonlySet<string>): State {
   if (archived.size === 0) return state;
   return { ...state, chats: state.chats.map((c) => (archived.has(c.id) && !c.historyMore ? { ...c, historyMore: true } : c)) };
+}
+
+// What the state carries of an account's Plus: whether it has it, and how (monthly, or for good) and until when.
+function plusFacts(s: Awaited<ReturnType<typeof statusFor>>): NonNullable<State["plus"]> {
+  return { plus: s.plus, interval: s.interval, status: s.status, endsAt: s.endsAt, cancelAtEnd: s.cancelAtEnd };
 }

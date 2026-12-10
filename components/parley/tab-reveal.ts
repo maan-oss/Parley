@@ -12,6 +12,7 @@
 // tapped (Chats left on a chat, or Settings on a section, would show that for a moment before the router brought the list).
 // The open screen is covered by an attribute (globals.css, data-screen-covered), not by touching the style React keeps on it.
 
+import { tabMoved } from "./tab-moves";
 import { anyLayerOpen } from "./ui";
 
 const HOLD_MS = 1600;
@@ -200,6 +201,7 @@ if (typeof document !== "undefined")
 
 // The tab at `href` shown now, if its screen is kept showing that very address. Returns whether it was.
 export function revealTab(href: string): boolean {
+  tabMoved();
   const main = mainEl();
   if (!main) return false;
   // The screen being left keeps how far its lists were scrolled, whether or not the next one can be shown at once.
@@ -226,6 +228,7 @@ export function revealTab(href: string): boolean {
 
 // The router has drawn `pathname` (AppShell, in the same commit, before it is painted).
 export function screensDrawn(pathname: string) {
+  if (pathname !== drawn) tabMoved();
   drawn = pathname;
   const area = screenArea(pathname);
   if (area) lastIn.set(area, pathname);

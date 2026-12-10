@@ -1,5 +1,8 @@
 "use client";
 
+import { springCss } from "./spring-css";
+import { buildNextPush } from "./screen-push";
+
 // Opening a chat from its row, and its info from the chat's header (and back). In the classic header nothing flies between
 // them: a picture travelling across the screen on every open read as busy once it had been seen a few times, and repeated
 // quickly it stacked up. The new screen simply comes in (screenEnter in globals.css: a short fade with a small rise).
@@ -19,13 +22,8 @@ export function openInfoWithFlight(...[, , open]: Opening) {
 // until it lands. It follows where its target is on every frame, so a screen still sliding in is landed on exactly. One
 // flight at a time: a second tap lands the first at once.
 
-const FLY_MS = 440;
 // Out fast and in gently, with a hair of overshoot as it lands, the way a thing set down settles.
-function settle(p: number): number {
-  const c = 1.18;
-  const q = p - 1;
-  return 1 + (c + 1) * q * q * q + c * q * q;
-}
+const FLY = springCss(0.46, 0.12);
 
 let landing: (() => void) | null = null;
 
@@ -100,14 +98,14 @@ function fly(pieces: Piece[], open: () => void, still: boolean) {
     }
   }
   open();
-  let t0 = 0;
-  let t1 = 0;
   let frame = 0;
   let done = false;
+  const flights: Animation[] = [];
   const finish = () => {
     if (done) return;
     done = true;
     cancelAnimationFrame(frame);
+    for (const a of flights) a.cancel();
     for (const [el, was] of hidden) {
       el.style.visibility = was;
       // What the copies left from, where it is still on screen (the chat beside its info on a computer), comes back softly.
@@ -126,44 +124,47 @@ function fly(pieces: Piece[], open: () => void, still: boolean) {
   };
   landing = finish;
   const targets: (HTMLElement | null)[] = live.map(() => null);
-  const step = (now: number) => {
+  let t0 = 0;
+  // Wait for the screen it is going to (a frame or two, up to a moment); with nothing to land on, it simply fades where it is.
+  // Then each copy flies in one animation the compositor runs, start to end: nothing is worked out frame by frame on a page
+  // busy drawing the screen that is coming, which is what made it stutter on a phone.
+  const look = (now: number) => {
     if (done) return;
     if (!t0) t0 = now;
-    const elapsed = now - t0;
-    // Wait for the screen it is going to (up to a moment); with nothing to land on, it simply fades where it is.
     for (let i = 0; i < live.length; i++) {
-      if (!targets[i]) {
-        const t = live[i].to();
-        if (t && t.getBoundingClientRect().width > 0) {
-          targets[i] = t;
-          hide(t);
-        }
+      if (targets[i]) continue;
+      const t = live[i].to();
+      if (t && t.getBoundingClientRect().width > 0) {
+        targets[i] = t;
+        hide(t);
+        // The ring the info draws round its picture goes with it, so no empty circle waits for the picture to land.
+        const ring = t.closest<HTMLElement>("[data-info-avatar]");
+        if (ring) hide(ring);
       }
     }
     if (targets.some((t) => !t)) {
-      if (elapsed > 700) return finish();
-      frame = requestAnimationFrame(step);
+      if (now - t0 > 700) return finish();
+      frame = requestAnimationFrame(look);
       return;
     }
-    // The flight's own clock starts once it knows where it is going, so a slow screen doesn't make it jump.
-    if (!t1) t1 = now;
-    const p = Math.min(1, (now - t1) / FLY_MS);
-    const k = settle(p);
     for (let i = 0; i < live.length; i++) {
       const a = starts[i];
       const b = settledBox(targets[i]!);
-      const x = a.left + (b.left - a.left) * k;
-      const y = a.top + (b.top - a.top) * k;
-      const sx = (a.width + (b.width - a.width) * k) / a.width;
-      const sy = (a.height + (b.height - a.height) * k) / a.height;
-      copies[i].style.transform = `translate(${x - a.left}px, ${y - a.top}px) scale(${live[i].even ? sy : sx}, ${sy})`;
+      const sx = b.width / a.width;
+      const sy = b.height / a.height;
+      flights.push(
+        copies[i].animate([{ transform: "none" }, { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${live[i].even ? sy : sx}, ${sy})` }], {
+          duration: FLY.duration,
+          easing: FLY.easing,
+          fill: "forwards",
+        }),
+      );
     }
-    if (p >= 1) return finish();
-    frame = requestAnimationFrame(step);
+    void Promise.all(flights.map((f) => f.finished)).then(finish, () => {});
   };
-  frame = requestAnimationFrame(step);
+  frame = requestAnimationFrame(look);
   // Whatever happens, nothing stays hidden for long.
-  window.setTimeout(finish, FLY_MS + 900);
+  window.setTimeout(finish, FLY.duration + 900);
 }
 
 // From the portrait header into the chat's info.
@@ -173,6 +174,7 @@ export function morphToInfo(from: { avatar: HTMLElement | null; name: HTMLElemen
   if (picture) pieces.push({ el: picture, around: from.avatar, to: () => document.querySelector<HTMLElement>(`[data-info-avatar="${CSS.escape(chatId)}"] [data-avatar]`) });
   const name = from.name?.querySelector<HTMLElement>("[data-portrait-title]") ?? from.name?.querySelector<HTMLElement>("span") ?? null;
   if (name) pieces.push({ el: name, around: from.name, to: () => document.querySelector<HTMLElement>(`[data-info-name="${CSS.escape(chatId)}"]`), even: true, soft: true });
+  if (!still) buildInfo("in");
   fly(pieces, open, still);
 }
 
@@ -181,5 +183,22 @@ export function morphToChat(chatId: string, open: () => void, still: boolean) {
   const picture = document.querySelector<HTMLElement>(`[data-info-avatar="${CSS.escape(chatId)}"] [data-avatar]`);
   if (!picture || !document.documentElement.hasAttribute("data-chat-portrait")) return open();
   const ring = document.querySelector<HTMLElement>(`[data-info-avatar="${CSS.escape(chatId)}"]`);
-  fly([{ el: picture, around: ring, to: () => document.querySelector<HTMLElement>(`[data-portrait-avatar="${CSS.escape(chatId)}"] [data-avatar]`) }], open, still);
+  const pieces: Piece[] = [{ el: picture, around: ring, to: () => document.querySelector<HTMLElement>(`[data-portrait-avatar="${CSS.escape(chatId)}"] [data-avatar]`) }];
+  const name = document.querySelector<HTMLElement>(`[data-info-name="${CSS.escape(chatId)}"]`);
+  if (name) pieces.push({ el: name, to: () => document.querySelector<HTMLElement>(`[data-portrait-name] [data-portrait-title]`), even: true });
+  if (!still) buildInfo("out");
+  fly(pieces, open, still);
 }
+
+// The info built in place from the portrait header rather than pushed in from the side: the page's own parts (globals.css,
+// [data-info-part]) come down from behind the picture as it lands, the banner growing down from the top, and going back they
+// fold up into it; the screen itself only fades over the chat (screen-push.tsx, buildNextPush), so the two pictures are the
+// only things that travel.
+function buildInfo(way: "in" | "out") {
+  buildNextPush();
+  const root = document.documentElement;
+  root.setAttribute("data-info-build", way);
+  window.clearTimeout(buildTimer);
+  buildTimer = window.setTimeout(() => root.removeAttribute("data-info-build"), 900);
+}
+let buildTimer = 0;

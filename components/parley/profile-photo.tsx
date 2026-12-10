@@ -23,6 +23,9 @@ import { PlusSheet, usePlus, usePlusOffered } from "./plus";
 // The full-screen viewer opens when the photo is tapped, so it loads then (fetched once the screen has settled, so the first
 // tap doesn't wait). The Settings home and setup show a photo without loading the viewer.
 const loadViewer = () => import("./viewer");
+// A picture with no photo opens large (initials, a colour banner) from its own small module, loaded at the first press.
+export const loadExpand = () => import("./expand-look");
+export const ExpandLook = dynamic(() => loadExpand().then((m) => m.ExpandLook), { ssr: false });
 const PhotoViewer = dynamic(() => loadViewer().then((m) => m.PhotoViewer), { ssr: false });
 
 // A photo is cropped in the browser to a square JPEG of at most this many pixels, then uploaded.
@@ -148,6 +151,9 @@ export function EditablePhoto({
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [viewing, setViewing] = useState(false);
+  // No photo: the initials on their colour, opened large all the same (expand-look.tsx).
+  const [expanding, setExpanding] = useState(false);
+  const face = useRef<HTMLSpanElement>(null);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   // A video picked for a profile, made into a moving photo (MotionMaker): its object URL, freed when the sheet closes.
   const [clip, setClip] = useState<string | null>(null);
@@ -258,12 +264,11 @@ export function EditablePhoto({
       : []),
   ];
 
-  // Tapping the photo opens it. With no photo, it is a shortcut to adding one.
+  // Tapping the picture opens it large, whatever it is: the photo (or moving photo), or the initials on their colour. Changing
+  // it is the camera's alone.
   const onAvatar = () => {
     if (photo) return setViewing(true);
-    if (!canEdit) return;
-    if (desktop) gallery.current?.click();
-    else openMenu();
+    setExpanding(true);
   };
 
   const opened = (
@@ -273,19 +278,25 @@ export function EditablePhoto({
       )}
     </AnimatePresence>
   );
+  const expanded = expanding && !photo && (
+    <ExpandLook from={face} shape="circle" label={name} onClose={() => setExpanding(false)}>
+      {(w) => <Avatar name={name} hue={hue} size={w} />}
+    </ExpandLook>
+  );
 
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <button
         type="button"
         onClick={onAvatar}
-        onPointerDown={photo ? () => void loadViewer() : undefined}
-        disabled={!photo && !canEdit}
-        aria-label={photo ? t(words.view) : canEdit ? `${initials(name)}, ${t(words.add)}` : name}
+        onPointerDown={() => void (photo ? loadViewer() : loadExpand())}
+        // With no photo the initials are what shows, so the name a screen reader gives starts with them.
+        aria-label={photo ? t(words.view) : `${initials(name)}, ${name}`}
         data-photo={viewKey}
         className={cn("block rounded-full disabled:cursor-default [--focus-offset:4px]", !still && "transition-transform duration-200 enabled:active:scale-[0.96]")}
       >
         <motion.span
+          ref={face}
           initial={!reduce && size >= 96 ? { transform: "scale(0.88)", opacity: 0 } : false}
           animate={{ transform: "scale(1)", opacity: 1 }}
           transition={spring}
@@ -349,6 +360,7 @@ export function EditablePhoto({
         </>
       )}
       {over && typeof document !== "undefined" ? createPortal(opened, document.body) : opened}
+      {expanded}
     </div>
   );
 }
@@ -398,8 +410,10 @@ export function EditableBanner({
   }, [pickRef]);
   const camera = useRef<HTMLInputElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const cameraMark = useRef<HTMLSpanElement>(null);
+  const cameraMark = useRef<HTMLButtonElement>(null);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
+  // No picture: its colour opened large all the same (expand-look.tsx).
+  const [expanding, setExpanding] = useState(false);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [viewing, setViewing] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
@@ -462,13 +476,20 @@ export function EditableBanner({
     ...extra,
   ];
 
-  // With no banner, a computer goes straight to the file picker, unless there are more choices (a group's colour) to reach.
-  // Otherwise the banner's menu opens.
-  const onBanner = () => {
+  // The camera changes it: with no banner, a computer goes straight to the file picker, unless there are more choices (a
+  // group's colour) to reach; otherwise the banner's menu opens, from the camera.
+  const onCamera = () => {
     if (desktop && !banner && extra.length === 0) return gallery.current?.click();
-    // From the camera button, where the person looks and clicks (it opened at the banner's far corner on a computer).
     const r = (cameraMark.current ?? trigger.current)?.getBoundingClientRect();
     setMenu(r ? { x: r.left + r.width / 2, y: r.bottom + 6 } : { x: 0, y: 0 });
+  };
+  // Anywhere else on it opens it large: the picture, or with none its colour.
+  const onBanner = () => {
+    if (banner) {
+      void loadViewer();
+      return setViewing(true);
+    }
+    setExpanding(true);
   };
 
   return (
@@ -477,7 +498,7 @@ export function EditableBanner({
         ref={trigger}
         type="button"
         onClick={onBanner}
-        aria-label={banner ? t("media.banner.change") : t("media.banner.add")}
+        aria-label={t("info.bannerView", { name })}
         data-banner-trigger
         className="absolute inset-0 block size-full"
         style={banner ? undefined : { background: background(hue) }}
@@ -488,14 +509,27 @@ export function EditableBanner({
         )}
       </button>
       {children}
-      <span ref={cameraMark} className="metal pointer-events-none absolute end-3 bottom-3 grid size-9 place-items-center rounded-full">
+      <button
+        ref={cameraMark}
+        type="button"
+        onClick={onCamera}
+        aria-label={banner ? t("media.banner.change") : t("media.banner.add")}
+        title={banner ? t("media.banner.change") : t("media.banner.add")}
+        data-banner-camera
+        className="metal hit-area absolute end-3 bottom-3 grid size-9 place-items-center rounded-full transition-transform duration-fast metal-hover active:scale-[0.92]"
+      >
         <Camera size={16} strokeWidth={2} aria-hidden />
-      </span>
+      </button>
       <input ref={gallery} type="file" accept="image/*" className="hidden" data-banner-input="gallery" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
       <input ref={camera} type="file" accept="image/*" capture="user" className="hidden" onChange={(e) => { void pick(e.target.files?.[0]); e.target.value = ""; }} />
       <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t("media.banner.title")} />
       <PhotoCropper picked={picked} title={t("media.banner.title")} aspect={BANNER_ASPECT} onCancel={close} onSave={save} onDone={close} />
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+      {expanding && !banner && (
+        <ExpandLook from={trigger} shape="banner" label={name} onClose={() => setExpanding(false)}>
+          {() => <div className="size-full" style={{ background: background(hue) }} />}
+        </ExpandLook>
+      )}
       <AnimatePresence>
         {viewing && banner && <PhotoViewer key={`banner-of-${name}-${banner}`} items={[{ key: `banner-of-${name}-${banner}`, src: banner, w: BANNER_WIDTH, h: BANNER_WIDTH / BANNER_ASPECT, caption: name }]} onClose={() => setViewing(false)} />}
       </AnimatePresence>

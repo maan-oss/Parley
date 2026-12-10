@@ -43,8 +43,8 @@ import { morphToInfo, openInfoWithFlight } from "./chat-morph";
 import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
-import { ScheduleSheet } from "./schedule";
+import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, FitText } from "./ui";
+import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
 import { Composer } from "./composer";
@@ -748,6 +748,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   );
   const pinnedIds = useMemo(() => new Set(pinnedList.map((m) => m.id)), [pinnedList]);
   const [editCall, setEditCall] = useState<{ open: boolean; call: ScheduledCall | null }>({ open: false, call: null });
+  // A long press or right click on the booked call's band: call now, edit, delete.
+  const callMenu = useScheduledCallMenu((call) => setEditCall({ open: true, call }));
   const partnerForCalls = chat?.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
   // The call screen for this person is fetched ahead once the chat has settled, so a tap on a call key opens it at once.
   const callPeer = partnerForCalls?.id;
@@ -1326,7 +1328,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   avatar={{ name: selfChat ? state.me.name : chat.name, hue: chat.hue, photo: chat.photo, online: !!partner?.online && !blocked && !selfChat }}
                   ring={storyRing}
                   ringPieces={storyPieces}
-                  presence={{ kind: chat.kind === "direct" && !!partner?.online && !blocked && !selfChat && !partnerBusiness ? "online" : "info", text: subtitle }}
+                  presence={
+                    chat.kind === "direct" && !!partner?.online && !blocked && !selfChat
+                      ? { kind: "online", text: seenLine, lead: partnerBusiness ?? undefined }
+                      : { kind: "info", text: subtitle }
+                  }
                   activity={activity}
                   linkLine={linkLine}
                   still={reduceMotion || covered}
@@ -1393,7 +1399,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           transition={spring}
                           data-activity={linkLine ? undefined : activity?.kind}
                           data-connection-line={linkLine ? linkShown : undefined}
-                          className={cn("flex min-w-0 items-center gap-1.5", activity && !linkLine ? "font-medium text-(--fresh-ink)" : "text-muted-foreground")}
+                          className={cn("flex min-w-0 items-center gap-1.5", activity && !linkLine ? "font-medium text-(--live-ink)" : "text-muted-foreground")}
                         >
                           {linkLine ? (
                             <>
@@ -1404,6 +1410,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           {!linkLine && activity && activity.kind !== "typing" && <ActivityMark kind={activity.kind} className="shrink-0" />}
                           {linkLine ? null : activity ? (
                             <span suppressHydrationWarning className="truncate">{activity.text}</span>
+                          ) : chat.kind === "direct" && partner?.online && !blocked && !selfChat ? (
+                            // Online, in the colour of someone being there; a business's category stays quiet before it.
+                            <span className="flex min-w-0 items-center gap-1.5">
+                              {partnerBusiness && <span className="min-w-0 truncate">{`${partnerBusiness} · `}</span>}
+                              <span aria-hidden className="size-[6px] shrink-0 rounded-full bg-(--live)" />
+                              <span className="shrink-0 font-medium text-(--live-ink)">{seenLine}</span>
+                            </span>
                           ) : (
                             <RevealLine text={subtitle} still={reduceMotion || covered} />
                           )}
@@ -1517,6 +1530,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         </div>
 
         <ScheduleSheet open={editCall.open} onClose={() => setEditCall((s) => ({ ...s, open: false }))} initial={editCall.call} />
+        {callMenu.node}
 
         {safety ? (
           <GroupSafetyCard chat={chat} />
@@ -1549,7 +1563,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} startOpen={desktop} />}
               {liveShares.length > 0 && <LiveNowBand key="live-now" shares={liveShares} onOpen={() => setLiveOpen(true)} />}
               {nextCall && now !== null && (
-                <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} label={t("thread.scheduled.edit")}>
+                <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} onMenu={(x, y) => callMenu.open(nextCall, x, y)} label={t("thread.scheduled.edit")}>
                   <span className="metal grid size-8 shrink-0 place-items-center rounded-full">
                     <CalendarClock size={15} />
                   </span>
@@ -1664,12 +1678,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             type="button"
                             data-key-notice
                             onClick={() => setCryptoOpen(true)}
-                            // The icon runs in the first line of the words (as the encryption note's does), so a note on two lines
-                            // centres as one block with its icon beside the first line, not hung beside the middle of both.
-                            className="block max-w-[86%] rounded-[16px] bg-foreground/[0.05] px-3 py-1.5 text-center text-[12.5px] leading-[17px] text-balance text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
+                            // One line, as the pin notes are: the words set a little smaller when that keeps them on it.
+                            className="inline-flex max-w-[94%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-[12.5px] leading-[17px] text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
                           >
-                            <ShieldCheck size={13} strokeWidth={2} className="me-1 inline-block align-[-2px]" aria-hidden />
-                            <span dir="auto">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
+                            <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
+                            <FitText dir="auto" min={0.8} className="min-w-0">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</FitText>
                           </button>
                         </div>
                       ) : m.meta.pinNotice ? (
@@ -2001,7 +2014,10 @@ function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.36, ease: [0.22, 0.7, 0.2, 1] }}
-        />
+        >
+          {/* A Plus wallpaper's living light, drifting slowly over it (globals.css, .plus-live). */}
+          {id.startsWith("plus-") && <div className="plus-live" data-plus-live={id} />}
+        </motion.div>
       </AnimatePresence>
     </div>
   );

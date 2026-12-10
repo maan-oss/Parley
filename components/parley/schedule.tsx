@@ -14,7 +14,7 @@ import type { Translate } from "@/lib/i18n";
 import type { CallMedia, Id, ScheduledCall, State, User } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, ChoiceRow, choiceChip, ConfirmSheet, Folding, IconButton, Reveal, Sheet, spring, stagger, Switch, Tick, useFirstShow, useNow } from "./ui";
+import { ActionMenu, Avatar, Button, ChoiceRow, choiceChip, ConfirmSheet, Folding, IconButton, Reveal, Sheet, spring, stagger, Switch, Tick, useFirstShow, useNow } from "./ui";
 import { Popover } from "./date-picker";
 import { ContactSheet, TALL_SHEET } from "./pickers";
 import { Tail } from "./bubble-tail";
@@ -68,6 +68,54 @@ function callLabel(t: Translate, media: CallMedia) {
   return media === "video" ? t("calls.videoCall") : t("calls.voiceCall");
 }
 
+/** A booked call's own menu, from a long press or a right click on it (its card in Calls, its band in the chat): call now,
+    change it, or delete it, asked first as the form's Delete asks. `open` takes the call and where the press was. */
+export function useScheduledCallMenu(onEdit: (call: ScheduledCall) => void) {
+  const { state, act, toast } = useApp();
+  const { t } = useI18n();
+  const router = useRouter();
+  const [menu, setMenu] = useState<{ call: ScheduledCall; x: number; y: number } | null>(null);
+  const [confirm, setConfirm] = useState<{ title: string; body: string; label: string; danger?: boolean; run: () => void } | null>(null);
+  const start = (s: ScheduledCall) => {
+    act({ type: "unschedule", id: s.id });
+    toast(t("calls.schedule.calling", { name: state.users[s.userId]?.name.split(" ")[0] ?? "" }));
+    router.push(`/call/${s.userId}?media=${s.media}&dir=out`);
+  };
+  const ask = (s: ScheduledCall) =>
+    setConfirm({
+      title: t("calls.schedule.deleteTitle"),
+      body: t("calls.schedule.deleteBody", { name: state.users[s.userId]?.name.split(" ")[0] ?? t("common.someone") }),
+      label: t("calls.schedule.delete"),
+      danger: true,
+      run: () => {
+        act({ type: "unschedule", id: s.id });
+        toast(t("calls.schedule.cancelled"));
+      },
+    });
+  const call = menu?.call;
+  const node = (
+    <>
+      <ActionMenu
+        open={!!menu}
+        onClose={() => setMenu(null)}
+        title={call ? state.users[call.userId]?.name : undefined}
+        anchor={menu ? { x: menu.x, y: menu.y } : null}
+        items={
+          call
+            ? [
+                { key: "start", label: call.media === "video" ? t("calls.videoCall") : t("calls.voiceCall"), icon: call.media === "video" ? Video : Phone, onSelect: () => start(call) },
+                { key: "edit", label: t("calls.schedule.editTitle"), icon: PenLine, onSelect: () => onEdit(call) },
+                { key: "delete", label: t("calls.schedule.delete"), icon: Trash2, danger: true, divider: true, onSelect: () => ask(call) },
+              ]
+            : []
+        }
+      />
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+    </>
+  );
+  return { open: (s: ScheduledCall, x: number, y: number) => setMenu({ call: s, x, y }), node };
+}
+
 /** The calls ahead, one card each, at the top of the Calls screen. A card is the app's own glass with the time as its one
     large thing and a breath of the person's colour in its corner (their avatar carries the rest); pressing it changes the
     call, and the round button starts it now. A phone shows one card across, or a row of them to swipe when there are more;
@@ -78,6 +126,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
   const { t, locale, format } = useI18n();
   const router = useRouter();
   const now = useNow(30_000);
+  const menu = useScheduledCallMenu(onEdit);
   if (now === null) return null;
   const upcoming = state.scheduled.filter((s) => s.at > now - 5 * MIN && state.users[s.userId]);
   if (upcoming.length === 0) return null;
@@ -91,6 +140,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
 
   return (
     <section className="pt-7" aria-label={t("calls.schedule.upcomingLabel")}>
+      {menu.node}
       <div className="flex items-baseline justify-between px-5 pb-3 md:px-6">
         <h3 className="text-[12.5px] font-semibold text-muted-foreground">{t("calls.schedule.upcoming")}</h3>
         <span className="text-[12.5px] text-muted-foreground">{t("calls.schedule.count", { count: upcoming.length })}</span>
@@ -113,7 +163,11 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
               initial={firstShow ? { opacity: 0, transform: "translateY(8px)" } : false}
               animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
               transition={{ ...spring, delay: stagger(i, 0.05) }}
-              className={cn("glass group relative min-w-0 overflow-hidden rounded-[26px] md:w-auto", several ? "w-[min(19rem,86%)] shrink-0 snap-start" : "w-full")}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                menu.open(s, e.clientX, e.clientY);
+              }}
+              className={cn("glass group relative min-w-0 overflow-hidden rounded-[26px] select-none [-webkit-touch-callout:none] md:w-auto", several ? "w-[min(19rem,86%)] shrink-0 snap-start" : "w-full")}
             >
               {/* The person's colour, faintly, from the corner the time sits under. */}
               <span
@@ -123,7 +177,7 @@ export function UpcomingCalls({ onEdit }: { onEdit: (call: ScheduledCall) => voi
               />
               <button
                 onClick={() => onEdit(s)}
-                className="focus-inset relative block w-full px-[18px] pt-4 pb-3.5 text-start transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
+                className="focus-inset relative block w-full px-[18px] pt-4 pb-3.5 text-start transition-colors duration-150 hover:bg-foreground/[0.03] active:bg-foreground/[0.055]"
                 aria-label={t("calls.schedule.edit", { name: u.name })}
               >
                 <span className="flex items-center justify-between gap-3">

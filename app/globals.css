@@ -631,16 +631,22 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   /* Parley Plus looks (lib/look.ts PLUS_WALLPAPERS): two colours each, a soft pair in the light theme. */
   --wp-plus-dawn-a: #fbd8c0;
   --wp-plus-dawn-b: #e6c3ea;
+  --wp-plus-dawn-c: #fff1c9;
   --wp-plus-lagoon-a: #c9ece3;
   --wp-plus-lagoon-b: #b5d6ee;
+  --wp-plus-lagoon-c: #ecfffa;
   --wp-plus-ember-a: #f8d9a6;
   --wp-plus-ember-b: #eba08a;
+  --wp-plus-ember-c: #ffeccc;
   --wp-plus-moss-a: #d9e6c6;
   --wp-plus-moss-b: #bcd5b4;
+  --wp-plus-moss-c: #f3fbe2;
   --wp-plus-nocturne-a: #d9d5f2;
   --wp-plus-nocturne-b: #bcc7ee;
+  --wp-plus-nocturne-c: #f6f3ff;
   --wp-plus-blossom-a: #fbdde8;
   --wp-plus-blossom-b: #f0c3d6;
+  --wp-plus-blossom-c: #fff3f8;
   --wp-photo-dim: transparent;
   /* A theme's tint for the sent bubbles that match it (lib/look.ts tint), and the words and read ticks on it. */
   --tint-l: 0.9;
@@ -671,16 +677,22 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --wp-pearl: #1c1d2a;
   --wp-plus-dawn-a: #3d2317;
   --wp-plus-dawn-b: #2b1d36;
+  --wp-plus-dawn-c: #7a3f1d;
   --wp-plus-lagoon-a: #10302b;
   --wp-plus-lagoon-b: #112a3d;
+  --wp-plus-lagoon-c: #1c625b;
   --wp-plus-ember-a: #3a2611;
   --wp-plus-ember-b: #35181a;
+  --wp-plus-ember-c: #8a441c;
   --wp-plus-moss-a: #1e2a17;
   --wp-plus-moss-b: #15241b;
+  --wp-plus-moss-c: #3b5a2c;
   --wp-plus-nocturne-a: #1f1b35;
   --wp-plus-nocturne-b: #141a31;
+  --wp-plus-nocturne-c: #3e3478;
   --wp-plus-blossom-a: #35192c;
   --wp-plus-blossom-b: #2a1422;
+  --wp-plus-blossom-c: #74304b;
   --wp-photo-dim: rgb(0 0 0 / 0.38);
   --tint-l: 0.4;
   --tint-c: 0.05;
@@ -1536,6 +1548,18 @@ html[data-contrast="high"].dark { --danger: #ff6961; }
   --fresh-ink: #f3efe6;
   --badge: #f3efe6;
   --badge-text: #1b1a17;
+}
+
+/* Someone being there: online, and typing. The one colour the black-and-white app keeps for life, so "online" and "typing"
+   read at a glance in a chat's header, on a phone and a computer alike. --live is the dot and the typing dots; --live-ink the
+   words (AA on the cream and on the dark). */
+:root {
+  --live: #1fae63;
+  --live-ink: #137a43;
+}
+:root.dark {
+  --live: #3ed283;
+  --live-ink: #5fe29b;
 }
 
 /* A profile photo's place while it is on its way (ui.tsx, Avatar): a quiet circle of the ink, which the photo fades in over. */
@@ -2731,7 +2755,7 @@ html[data-reduce-motion="true"] [role="alert"] {
 /* A glass control answers the pointer: a light wash of the text colour over its glass, on every glass button, chip, key and
    tile alike, so none sits still under the mouse. A chosen one (metal) has its own. Only with a mouse or a trackpad. */
 @media (hover: hover) and (pointer: fine) {
-  :is(a[href], button, [role="button"], [role="tab"], [role="option"], label):is(.glass, .glass-strong):not(:disabled, [aria-disabled="true"], .metal):hover {
+  :is(a[href], button, [role="button"], [role="tab"], [role="option"], label):is(.glass, .glass-strong):not(:disabled, [aria-disabled="true"], .metal, .press-quiet):hover {
     background-image: linear-gradient(color-mix(in oklab, var(--foreground) 6%, transparent), color-mix(in oklab, var(--foreground) 6%, transparent));
   }
 }
@@ -3999,12 +4023,19 @@ label.glass:has(> input, > textarea) {
   backdrop-filter: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled):hover {
+  :is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled, .press-quiet):hover {
     background-color: color-mix(in srgb, var(--foreground) 5%, var(--field));
   }
 }
-:is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled):active {
+:is(button, a, [role="button"]):is(.glass, .glass-strong):not(:disabled, .press-quiet):active {
   background-color: color-mix(in srgb, var(--foreground) 9%, var(--field));
+}
+/* A round glass key over a picture or the wallpaper (the portrait chat header's): a press sinks it a little and that is all,
+   no grey filling the whole disc; a pointer over it only lifts its rim. */
+@media (hover: hover) and (pointer: fine) {
+  :is(button, a, [role="button"]).press-quiet:not(:disabled):hover {
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.55), inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
 }
 
 /* Searching in a drawer on a phone (SheetPanel): the title is out of the way, and the field stands in its row, beside the
@@ -4132,4 +4163,98 @@ main[data-screens] > [data-screen-covered] {
 [data-motion-copy] * {
   animation: none !important;
   transition: none !important;
+}
+
+/* The contact info built in place from the portrait chat header (chat-morph.ts buildInfo): the picture and the name fly down
+   into their places while the banner grows down from the top behind them and the rest comes down from behind the picture,
+   one after another; going back it all folds up into the picture as it flies home. Transforms, opacity and a clip only. */
+@keyframes info-band-in {
+  from { clip-path: inset(0 0 100% 0 round 24px); transform: translateY(-18px); opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0 round 24px); transform: none; opacity: 1; }
+}
+@keyframes info-part-in {
+  from { opacity: 0; transform: translateY(-26px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes info-band-out {
+  from { clip-path: inset(0 0 0 0 round 24px); transform: none; opacity: 1; }
+  to { clip-path: inset(0 0 100% 0 round 24px); transform: translateY(-14px); opacity: 0.3; }
+}
+@keyframes info-part-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-22px) scale(0.97); }
+}
+:root[data-info-build="in"] [data-info-part="band"] {
+  animation: info-band-in 460ms cubic-bezier(0.2, 0.9, 0.1, 1) both;
+}
+:root[data-info-build="in"] [data-info-part=""] {
+  animation: info-part-in 440ms cubic-bezier(0.2, 0.9, 0.1, 1) both;
+  animation-delay: calc(90ms + var(--i, 0) * 45ms);
+}
+:root[data-info-build="out"] [data-info-part="band"] {
+  animation: info-band-out 240ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+:root[data-info-build="out"] [data-info-part=""] {
+  animation: info-part-out 200ms cubic-bezier(0.4, 0, 1, 1) both;
+  animation-delay: calc((3 - var(--i, 0)) * 20ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-info-build] [data-info-part] { animation: none; }
+}
+
+/* A Plus wallpaper's living light (thread.tsx, StageWallpaper): two soft pools of its third tone drifting slowly across the
+   chat, over a minute and more, as light moves on water or through leaves. Each pool is one large layer that only moves
+   (transform), so the compositor runs it and the page draws nothing for it. Still with reduced motion and in power saving. */
+.plus-live {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.plus-live::before,
+.plus-live::after {
+  content: "";
+  position: absolute;
+  width: 90vmax;
+  height: 90vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--pl-glow, rgb(255 255 255 / 0.5)), transparent);
+  opacity: 0.55;
+  will-change: transform;
+}
+.plus-live::before {
+  left: -35vmax;
+  top: -30vmax;
+  animation: plus-drift-a 64s ease-in-out infinite alternate;
+}
+.plus-live::after {
+  right: -40vmax;
+  bottom: -35vmax;
+  opacity: 0.35;
+  animation: plus-drift-b 82s ease-in-out infinite alternate;
+}
+@keyframes plus-drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(28vmax, 34vmax, 0) scale(1.18); }
+}
+@keyframes plus-drift-b {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-30vmax, -26vmax, 0) scale(0.92); }
+}
+[data-plus-live="plus-dawn"] { --pl-glow: color-mix(in oklab, var(--wp-plus-dawn-c), white 20%); }
+[data-plus-live="plus-lagoon"] { --pl-glow: color-mix(in oklab, var(--wp-plus-lagoon-c), white 25%); }
+[data-plus-live="plus-ember"] { --pl-glow: color-mix(in oklab, var(--wp-plus-ember-c), white 15%); }
+[data-plus-live="plus-moss"] { --pl-glow: color-mix(in oklab, var(--wp-plus-moss-c), white 20%); }
+[data-plus-live="plus-nocturne"] { --pl-glow: color-mix(in oklab, var(--wp-plus-nocturne-c), white 10%); }
+[data-plus-live="plus-blossom"] { --pl-glow: color-mix(in oklab, var(--wp-plus-blossom-c), white 20%); }
+:root.dark .plus-live::before { opacity: 0.45; }
+:root.dark .plus-live::after { opacity: 0.3; }
+@media (prefers-reduced-motion: reduce) {
+  .plus-live::before, .plus-live::after { animation: none; }
+}
+html[data-power-save="true"] .plus-live::before,
+html[data-power-save="true"] .plus-live::after,
+html[data-reduce-motion="true"] .plus-live::before,
+html[data-reduce-motion="true"] .plus-live::after {
+  animation: none;
 }

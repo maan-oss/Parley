@@ -8,8 +8,11 @@ import { Button, Sheet } from "./ui";
 
 // The longest part of a video kept as a moving profile photo. It loops, silent, so a few seconds is enough.
 export const CLIP_SECONDS = 6;
-// The clip is kept at the same square a profile photo is cropped to.
-const FRAME = 512;
+// The clip's square: as large as a moving photo is ever shown opened, so it stays sharp there too.
+const FRAME = 720;
+// Each frame a touch clearer than the phone's own video, as a photo app's auto-enhance does: a little more contrast and
+// colour, the shadows lifted a shade. Subtle on purpose: a face must still look like itself.
+const ENHANCE = "contrast(1.06) saturate(1.12) brightness(1.03)";
 // The knob's width. The native range input uses a thumb of the same width, so the two line up exactly.
 const KNOB = 24;
 
@@ -144,6 +147,11 @@ export function MotionMaker({ url, onClose, onUse }: { url: string; onClose: () 
       canvas.width = FRAME;
       canvas.height = FRAME;
       const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.filter = ENHANCE;
+      }
       const picture = () => {
         if (ctx && clip.readyState >= 2) ctx.drawImage(clip, sx, sy, side, side, 0, 0, FRAME, FRAME);
       };

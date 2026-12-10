@@ -33,8 +33,14 @@ export const DEFAULT_APP_ICON = "default";
 export const PLUS_APP_ICONS = ["tide", "ember", "fern", "dusk", "rose"] as const;
 export type PlusAppIcon = (typeof PLUS_APP_ICONS)[number];
 
-export function isAppTheme(id: unknown): id is typeof DEFAULT_APP_THEME | PlusAppTheme {
-  return id === DEFAULT_APP_THEME || (typeof id === "string" && (PLUS_APP_THEMES as readonly string[]).includes(id));
+// A colour of the person's own (Plus): "c-" and six hex digits. Only that shape is ever stored or drawn: the page works its
+// tones out from the digits (lib/plus-look.ts), so nothing else from stored data reaches a style.
+export const CUSTOM_THEME = /^c-[0-9a-f]{6}$/;
+export function isCustomAppTheme(id: unknown): boolean {
+  return typeof id === "string" && CUSTOM_THEME.test(id);
+}
+export function isAppTheme(id: unknown): id is string {
+  return id === DEFAULT_APP_THEME || (typeof id === "string" && (PLUS_APP_THEMES as readonly string[]).includes(id)) || isCustomAppTheme(id);
 }
 export function isAppIcon(id: unknown): id is typeof DEFAULT_APP_ICON | PlusAppIcon {
   return id === DEFAULT_APP_ICON || (typeof id === "string" && (PLUS_APP_ICONS as readonly string[]).includes(id));

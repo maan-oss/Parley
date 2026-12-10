@@ -920,6 +920,9 @@ export interface State {
   callRelay?: boolean;
   // Whether Parley Plus is set up on this server (lib/server/billing.ts). Set when the state is sent to a browser.
   plusOn?: boolean;
+  // This account's Plus as the server last said: whether it has it, monthly or for good, and until when. Set when the state
+  // is sent to a browser, so Settings and the Plus page show it at once (plus.tsx asks again when the page opens).
+  plus?: { plus: boolean; interval?: "monthly" | "once"; status?: string; endsAt?: number; cancelAtEnd?: boolean };
   // Whether group messages are sealed once with the sender's group session (lib/e2e/sender-keys.ts) rather than per device.
   // Set when the state is sent to a browser (PARLEY_SENDER_KEYS).
   senderKeys?: boolean;

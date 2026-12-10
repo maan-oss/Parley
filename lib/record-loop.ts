@@ -3,7 +3,9 @@
 // canvas, so the caller can fall back to a still picture.
 
 const TYPES = ["video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
-const BITS_PER_SECOND = 1_400_000;
+// Enough for a 720 px square to stay sharp as it moves (a moving photo is shown up to that size when opened), and six seconds
+// of it still well inside what a moving photo may weigh (lib/photo-path.ts, MOTION_MAX_BYTES).
+const BITS_PER_SECOND = 2_600_000;
 
 // The first format this browser can record, or null when it can't record at all.
 export function recordableType(): string | null {

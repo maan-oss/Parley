@@ -33,6 +33,24 @@ function placeAt(sign: number, p: number) {
   };
 }
 
+// The next push builds in place instead of sliding (the info opened from the portrait chat header, chat-morph.ts): the screen
+// coming fades in over the one under it, which stays where it is, and going back it fades away. Asked for just before the
+// move; good for one move.
+let buildAt = -Infinity;
+export function buildNextPush() {
+  buildAt = performance.now();
+}
+const BUILD_IN_MS = 260;
+const BUILD_OUT_MS = 240;
+function build(layers: Layers, into: boolean): Animation[] {
+  buildAt = -Infinity;
+  const timing: KeyframeAnimationOptions = { duration: into ? BUILD_IN_MS : BUILD_OUT_MS, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "both" };
+  return [
+    layers.over?.animate(into ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], timing),
+    layers.shade?.animate([{ opacity: 0 }, { opacity: 0 }], timing),
+  ].filter((x): x is Animation => !!x);
+}
+
 function run(layers: Layers, sign: number, from: number, to: number, ms: number, easing: string): Animation[] {
   const a = placeAt(sign, from);
   const b = placeAt(sign, to);
@@ -132,7 +150,8 @@ export function usePush(
     const end = move === "in" ? 0 : 1;
     const slidAlready = move === "out" && performance.now() - popped.current < 400 && (browserSlid.current ?? iosBrowser());
     const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
-    const anims = run(layers, sign, start, end, ms, EASE);
+    const building = performance.now() - buildAt < 900 && start === (move === "in" ? 1 : 0);
+    const anims = building ? build(layers, move === "in") : run(layers, sign, start, end, ms, EASE);
     // The screen being left takes no taps while it moves: going back, the top screen slides off to the side and the corner
     // it leaves last is where the screen beneath has its own buttons (Channels' + over Chats' +), so a tap meant for the
     // screen coming back landed on the one going. The screen arriving keeps its taps (back can be tapped mid-slide).

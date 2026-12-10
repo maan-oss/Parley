@@ -424,9 +424,11 @@ export const WALLPAPERS: Wallpaper[] = [
   ...WALLPAPER_COLOR_IDS.map((id) => ({ id, label: id, css: solid(id), accent: tint(COLOUR_HUE[id]) })),
 ];
 
-// Parley Plus looks (lib/billing-rules.ts). Each is a gradient between two theme tokens (globals.css), so it reads in both
-// themes. They are not in WALLPAPERS above: the picker lists them under Plus, and only an account with Plus may choose one
-// (lib/server/engine.ts). A look already chosen keeps drawing.
+// Parley Plus wallpapers (lib/billing-rules.ts): six scenes, not plain fades. Each is its two tones (theme tokens,
+// globals.css, so it reads in light and dark) with a third glowing through, a drawn motif of its own in light (Dawn's rays,
+// Lagoon's ripples, Ember's sparks, Moss's leaves, Nocturne's stars, Blossom's petals) and a fine grain; in a chat a slow,
+// soft light drifts across it as well (globals.css, .plus-live). They are not in WALLPAPERS above: the picker lists them under
+// Plus, and only an account with Plus may choose one (lib/server/engine.ts). A look already chosen keeps drawing.
 const PLUS_LOOKS = [
   { id: "dawn", hue: 40 },
   { id: "lagoon", hue: 190 },
@@ -435,12 +437,96 @@ const PLUS_LOOKS = [
   { id: "nocturne", hue: 280 },
   { id: "blossom", hue: 350 },
 ] as const;
-export const PLUS_WALLPAPERS: Wallpaper[] = PLUS_LOOKS.map(({ id, hue }) => ({
-  id: `plus-${id}`,
-  label: id,
-  css: `linear-gradient(165deg, var(--wp-plus-${id}-a) 0%, color-mix(in oklab, var(--wp-plus-${id}-a), var(--wp-plus-${id}-b) 55%) 58%, var(--wp-plus-${id}-b) 100%)`,
-  accent: tint(hue),
-}));
+type PlusLookId = (typeof PLUS_LOOKS)[number]["id"];
+
+// A steady scatter for a motif's tile: the same picture every time (a sine hash, no randomness between visits).
+function scatter(n: number, seed: number): { x: number; y: number; a: number; b: number }[] {
+  const r = (i: number, k: number) => Math.abs(Math.sin((i + 1) * (12.9898 + k * 7.31) + seed) * 43758.5453) % 1;
+  return Array.from({ length: n }, (_, i) => ({ x: r(i, 1), y: r(i, 2), a: r(i, 3), b: r(i, 4) }));
+}
+const svgUrl = (svg: string) => `url("data:image/svg+xml,${svg.replace(/</g, "%3C").replace(/>/g, "%3E").replace(/#/g, "%23").replace(/"/g, "'")}")`;
+
+const MOTIFS: Record<PlusLookId, string> = {
+  // Light coming over the horizon from the top corner: long soft rays that fade as they reach across.
+  dawn: (() => {
+    const rays = Array.from({ length: 11 }, (_, i) => {
+      const from = 196 + i * 6.2;
+      const w = 1.6 + (i % 3) * 0.9;
+      const p = (deg: number) => `${(900 + Math.cos((deg * Math.PI) / 180) * 1400).toFixed(0)},${(-60 - Math.sin((deg * Math.PI) / 180) * 1400).toFixed(0)}`;
+      return `<polygon points='900,-60 ${p(from)} ${p(from + w)}' fill='white'/>`;
+    }).join("");
+    return `${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='900' height='1400' viewBox='0 0 900 1400'><defs><radialGradient id='f' cx='1' cy='0' r='1.15'><stop offset='0' stop-color='white' stop-opacity='.42'/><stop offset='.55' stop-color='white' stop-opacity='.12'/><stop offset='1' stop-color='white' stop-opacity='0'/></radialGradient><mask id='m'><rect width='900' height='1400' fill='url(#f)'/></mask></defs><g mask='url(#m)' opacity='.5'>${rays}</g><circle cx='880' cy='-20' r='150' fill='url(#f)' opacity='.6'/></svg>`)} right top / cover no-repeat`;
+  })(),
+  // Ripples of light on shallow water: thin wandering lines, a few crossing.
+  lagoon: (() => {
+    const lines = scatter(9, 3)
+      .map(({ x, y, a, b }) => {
+        const y0 = Math.round(y * 240);
+        const amp = 6 + a * 10;
+        return `<path d='M-20 ${y0} C 40 ${y0 - amp} 80 ${y0 + amp} 130 ${y0} S 220 ${y0 - amp * 0.6} 260 ${y0 + b * 6}' fill='none' stroke='white' stroke-width='${(0.8 + a * 1.1).toFixed(2)}' stroke-linecap='round' opacity='${(0.28 + b * 0.3).toFixed(2)}' transform='translate(${Math.round(x * 30 - 15)} 0)'/>`;
+      })
+      .join("");
+    return `${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>${lines}</svg>`)} 0 0 / 240px 240px`;
+  })(),
+  // Sparks rising from a fire: small warm points, a few brighter.
+  ember: (() => {
+    const dots = scatter(26, 7)
+      .map(({ x, y, a, b }) => `<circle cx='${(x * 220).toFixed(1)}' cy='${(y * 220).toFixed(1)}' r='${(0.6 + a * a * 1.9).toFixed(2)}' fill='#fff7e8' opacity='${(0.25 + b * 0.55).toFixed(2)}'/>`)
+      .join("");
+    return `${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'>${dots}</svg>`)} 0 0 / 220px 220px`;
+  })(),
+  // Leaves in a breeze: a few drawn in a single line, turned every way.
+  moss: (() => {
+    const leaves = scatter(7, 11)
+      .map(({ x, y, a, b }) => {
+        const s = 0.7 + a * 0.7;
+        return `<g transform='translate(${(x * 260).toFixed(0)} ${(y * 260).toFixed(0)}) rotate(${(b * 360).toFixed(0)}) scale(${s.toFixed(2)})'><path d='M0 -16 C 10 -10 10 8 0 16 C -10 8 -10 -10 0 -16 Z M0 -14 L0 14' fill='none' stroke='white' stroke-width='1.1' stroke-linejoin='round' opacity='.42'/></g>`;
+      })
+      .join("");
+    return `${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'>${leaves}</svg>`)} 0 0 / 260px 260px`;
+  })(),
+  // A night sky: many faint stars, a few bright ones with four points.
+  nocturne: (() => {
+    const stars = scatter(46, 5)
+      .map(({ x, y, a, b }) => `<circle cx='${(x * 240).toFixed(1)}' cy='${(y * 240).toFixed(1)}' r='${(0.35 + a * a * 1.1).toFixed(2)}' fill='white' opacity='${(0.25 + b * 0.6).toFixed(2)}'/>`)
+      .join("");
+    const sparks = scatter(3, 9)
+      .map(({ x, y, a }) => {
+        const r = 3 + a * 3;
+        return `<path d='M${(x * 240).toFixed(1)} ${(y * 240 - r).toFixed(1)} l${(r * 0.22).toFixed(2)} ${(r * 0.78).toFixed(2)} l${(r * 0.78).toFixed(2)} ${(r * 0.22).toFixed(2)} l${(-r * 0.78).toFixed(2)} ${(r * 0.22).toFixed(2)} l${(-r * 0.22).toFixed(2)} ${(r * 0.78).toFixed(2)} l${(-r * 0.22).toFixed(2)} ${(-r * 0.78).toFixed(2)} l${(-r * 0.78).toFixed(2)} ${(-r * 0.22).toFixed(2)} l${(r * 0.78).toFixed(2)} ${(-r * 0.22).toFixed(2)}z' fill='white' opacity='.85'/>`;
+      })
+      .join("");
+    return `${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>${stars}${sparks}</svg>`)} 0 0 / 240px 240px`;
+  })(),
+  // Petals drifting down: soft shapes at every angle, some nearer (larger, fainter).
+  blossom: (() => {
+    const petals = scatter(9, 13)
+      .map(({ x, y, a, b }) => {
+        const s = 0.6 + a * 0.9;
+        return `<g transform='translate(${(x * 260).toFixed(0)} ${(y * 260).toFixed(0)}) rotate(${(b * 360).toFixed(0)}) scale(${s.toFixed(2)})'><path d='M0 -11 C 7 -9 9 2 0 11 C -9 2 -7 -9 0 -11 Z' fill='white' opacity='${(0.5 - a * 0.25).toFixed(2)}'/></g>`;
+      })
+      .join("");
+    return `${svgUrl(`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'>${petals}</svg>`)} 0 0 / 260px 260px`;
+  })(),
+};
+
+export const PLUS_WALLPAPERS: Wallpaper[] = PLUS_LOOKS.map(({ id, hue }) => {
+  const v = (k: string) => `var(--wp-plus-${id}-${k})`;
+  const base = [
+    // The third tone glowing through from one side, a deeper pool from the other, over the two tones' own sweep.
+    `radial-gradient(70% 55% at 18% 12%, ${v("c")} 0%, transparent 70%)`,
+    `radial-gradient(80% 60% at 92% 88%, color-mix(in oklab, ${v("b")}, black 10%) 0%, transparent 72%)`,
+    `linear-gradient(165deg, ${v("a")} 0%, color-mix(in oklab, ${v("a")}, ${v("b")} 55%) 55%, ${v("b")} 100%)`,
+  ];
+  return {
+    id: `plus-${id}`,
+    label: id,
+    css: [MOTIFS[id], grain(0.05), ...base].join(", "),
+    // A tile is too small for the motif's detail to read: its tones and glow only, and the grain.
+    preview: [grain(0.05), ...base].join(", "),
+    accent: tint(hue),
+  };
+});
 
 // A fine, even grain: grey noise at a low alpha, so it shows on cream and on charcoal. One small tile, repeated.
 function grain(alpha: number, size = 180) {

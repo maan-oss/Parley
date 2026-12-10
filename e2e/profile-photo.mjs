@@ -320,6 +320,8 @@ try {
   await setPrivacy(A, "Profile photo", "Everyone");
   await check("back to Everyone: Ben sees the photo again", waitAvatar(B, benHeader, "photo"));
 
+  // Her own picture with no photo is named by its initials and her name (a tap opens it large); changing it is the camera's.
+  const ownFace = `button[data-photo][aria-label$=", ${ADA.name}"]`;
   // 11. Ada removes the photo. Ben sees initials live and after a reload; the old file is gone.
   await A.goto(`${BASE}/settings/account`);
   // On a computer the account screen first draws in the phone layout, and the desktop layout takes over a moment later
@@ -336,7 +338,7 @@ try {
   await badge.click();
   await A.getByRole("menuitem", { name: "Remove photo" }).click();
   await A.getByRole("dialog", { name: "Remove profile photo?" }).getByRole("button", { name: "Remove", exact: true }).click();
-  await check("Ada's own profile shows initials after removing the photo", waitAvatar(A, `button[aria-label$="Add profile photo"]`, "initials"));
+  await check("Ada's own profile shows initials after removing the photo", waitAvatar(A, ownFace, "initials"));
   await check("Ben sees Ada's initials again in the header, live", waitAvatar(B, benHeader, "initials"));
   await check("and in the chat list", waitAvatar(B, benRow, "initials"));
   await B.reload();
@@ -346,8 +348,8 @@ try {
   log(afterReload.kind === "initials", "after a reload Ben still sees initials, not a stale photo", afterReload.kind);
   log((await fetchStatus(B, adaSrc)) === 404, "the removed photo's file is deleted from the server");
   await A.reload();
-  await A.getByRole("button", { name: "Add profile photo" }).waitFor({ timeout: T });
-  log((await avatarState(A, `button[aria-label$="Add profile photo"]`)).kind === "initials", "after a reload Ada's profile still shows initials");
+  await A.locator(ownFace).first().waitFor({ timeout: T });
+  log((await avatarState(A, ownFace)).kind === "initials", "after a reload Ada's profile still shows initials");
   await B.screenshot({ path: path.join(OUT, "10-ben-initials-again.png") });
 } catch (err) {
   // The first lines of Playwright's message name the locator that timed out, so they are kept.
