@@ -4013,6 +4013,19 @@ main[data-screens] > [data-screen-covered] {
   pointer-events: none !important;
 }
 
+/* A block that steps aside for a search on a phone (search-fold.tsx): Calls' shortcuts and call link, Chats' tiles. Hidden
+   while the search is up; as it goes it fades where it stood, out of the list's flow and under what rises into its place. */
+[data-search-aside][data-aside-away]:not([data-aside-going]) {
+  display: none !important;
+}
+[data-search-aside][data-aside-going] {
+  position: absolute !important;
+  inset-inline: 0;
+  z-index: -1;
+  margin: 0 !important;
+  pointer-events: none;
+}
+
 /* Connect's pickers (meet-setup.tsx, meet-editors.tsx): while their search is being typed in on a phone, the button at the
    foot (Next, Done) stays down under the keys rather than riding up over the list on top of them; it is back as the keys go. */
 @media (pointer: coarse) {

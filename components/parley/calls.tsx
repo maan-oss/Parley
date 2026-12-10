@@ -215,11 +215,14 @@ export function CallsScreen() {
           <Segmented id="calls-seg" label={t("calls.filter.label")} options={[{ value: "all", label: t("calls.filter.all") }, { value: "missed", label: t("calls.filter.missed") }]} value={tab} onChange={setTab} />
         </div>
 
-        {/* While searching, only what is found: the shortcuts, links and booked calls step aside. */}
+        {/* While searching, only what is found: the shortcuts, links and booked calls step aside. On a phone they go as the
+            search lifts, in the lift's own move (search-fold.tsx, data-search-aside); typing on a computer folds them away. */}
         <AnimatePresence initial={false}>
-          {!(fold.on || looking) && (
+          {(fold.on || !looking) && (
             <Unfold
               key="extras"
+              data-search-aside=""
+              data-aside-away={fold.on ? "" : undefined}
             >
         {/* The row of shortcuts: call someone, schedule a call, then the favourites, then a way to pick them. Parley has no
             phone numbers, so there is no keypad: people are called by who they are. */}
@@ -304,7 +307,7 @@ export function CallsScreen() {
             const link = c.link;
             if (link) {
               return (
-                <motion.li key={c.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
+                <motion.li key={c.id} layout="position" layoutDependency={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                   <CallLinkEntry call={{ ...c, link }} onOpen={() => openLink(link.id)} onMenu={(x, y) => setMenu({ call: c, x, y })} />
                 </motion.li>
               );
@@ -326,7 +329,7 @@ export function CallsScreen() {
             ];
             const callBack = () => (grp ? router.push(groupCallHref(grp.id, c.media, group.live[grp.id])) : void dial(c.userId, c.media));
             return (
-              <motion.li key={c.id} layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
+              <motion.li key={c.id} layout="position" layoutDependency={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.14 } }} transition={{ ...spring, delay: firstShow ? stagger(i) : 0 }}>
                 <div
                   className="group relative flex items-center gap-1 px-3 select-none active:bg-foreground/[0.1] [-webkit-touch-callout:none] md:rounded-2xl md:px-1 md:active:bg-transparent"
                   // Under the pointer: the list's one card, which glides from row to row (useHoverGlide).

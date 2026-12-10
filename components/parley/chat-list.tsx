@@ -364,7 +364,9 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   // The shortcuts over the list (rendered as tiles further down): what's waiting for you first, then the places to go.
   // The shortcuts stay while a filter is picked, so the filter pressed doesn't slide away from under the pointer; a search
   // folds them away, as it takes the list over.
-  const shelfOpen = view === "chats" && !searching && !fold.on;
+  // On a phone the search lifting takes them away in its own move (search-fold.tsx, data-search-aside): they stay in the
+  // page, hidden, until it is put down.
+  const shelfOpen = view === "chats" && (fold.on || !searching);
   const shelfRef = useRef<HTMLDivElement>(null);
   const count = (n: number, loud = false) => (
     <span className={cn("grid h-[21px] min-w-[21px] shrink-0 place-items-center rounded-full px-1.5 text-[11.5px] font-bold tabular-nums", loud ? "bg-(--badge) text-(--badge-text)" : "bg-foreground/[0.07] text-muted-foreground")}>
@@ -857,7 +859,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
             others into place. */}
         <AnimatePresence initial={false}>
           {shelfOpen && shortcuts.length > 0 && (
-            <Unfold key="shelf" className="overflow-clip [overflow-clip-margin:28px]">
+            <Unfold key="shelf" className="overflow-clip [overflow-clip-margin:28px]" data-search-aside="" data-aside-away={fold.on ? "" : undefined}>
               {/* Clipped while it folds open or shut, but not so tight that the tiles' shadows are cut flat under them. */}
               {/* Never an odd one out: three to a row (a compact tile, its icon over its name) when there are three or more, two
                   to a row when there are two or four, and five as three and two. */}
