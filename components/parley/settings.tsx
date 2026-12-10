@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
-import { PlusPanel, usePlus, usePlusOffered } from "./plus";
+import { PlusPanel, usePlusPlace } from "./plus";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
@@ -174,8 +174,8 @@ async function signOutHere() {
 // with that section's row lit (`selected`). The order follows WhatsApp's: who you are and who sees it, then
 // how chats behave, then how Parley looks, then help and your other devices, and signing out set apart.
 function SettingsHome({ selected }: { selected?: string }) {
-  const plusOffered = usePlusOffered();
-  const plusStatus = usePlus(plusOffered).status;
+  // Parley Plus sits right under Account: everywhere it is sold, and in the phone app for an account that has it.
+  const plus = usePlusPlace();
   const { state } = useApp();
   const t = useT();
   const [signingOut, setSigningOut] = useState(false);
@@ -226,7 +226,7 @@ function SettingsHome({ selected }: { selected?: string }) {
         <div className="mt-6 flex flex-col px-4 md:px-5">
           <Group>
             {row("account", User)}
-            {plusOffered && row("plus", Sparkles, plusStatus?.plus ? t("settings.plus.rowActive") : undefined)}
+            {plus.shown && row("plus", Sparkles, plus.has ? t("settings.plus.rowActive") : undefined)}
             {row("privacy", Lock)}
             {row("safety", ShieldCheck)}
             {row("meet", Compass)}
@@ -437,13 +437,20 @@ function BackToSettings() {
   return null;
 }
 
-// Plus where it is offered (not on this server without billing, nor in the phone app).
+// Plus where it has a place (usePlusPlace): sold here, or the account has it. While the phone app is still asking whether the
+// account has it, the page waits rather than sending the person back.
 function PlusOrMissing() {
-  const offered = usePlusOffered();
+  const plus = usePlusPlace();
   const mounted = useMounted();
   if (!mounted) return null;
-  if (!offered) return <BackToSettings />;
-  return <PlusPanel />;
+  if (plus.shown) return <PlusPanel />;
+  if (!plus.settled)
+    return (
+      <div className="grid place-items-center py-16" role="status">
+        <Spinner size={20} />
+      </div>
+    );
+  return <BackToSettings />;
 }
 
 function SectionBody({ section }: { section: string }) {

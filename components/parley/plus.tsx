@@ -15,7 +15,7 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Button, Group, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, Group, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
 
@@ -84,10 +84,21 @@ export function usePlus(enabled: boolean) {
   return { status, refresh };
 }
 
-// Whether Plus is offered here at all: the server has billing set up, and this is not a phone app.
+// Whether Plus is sold here: the server has billing set up, and this is not a phone app (Play's rules keep it out of the app).
 export function usePlusOffered(): boolean {
   const { state } = useApp();
   return !!state.plusOn && !inPhoneApp();
+}
+
+// Where Plus has a place, and the account's Plus as the server last said. Plus is shown where it is sold; in the phone app it is
+// shown too, with everything it adds, to an account that already has it, but never sold or managed there. `settled` is false
+// only while the answer that decides it is still on its way. `enabled` holds the asking back until something needs it.
+export function usePlusPlace(enabled = true) {
+  const { state } = useApp();
+  const offered = usePlusOffered();
+  const { status, refresh } = usePlus(!!state.plusOn && enabled);
+  const has = !!status?.plus;
+  return { offered, has, shown: offered || has, settled: offered || !state.plusOn || status !== null, status, refresh };
 }
 
 function dateText(ms: number | undefined, lang: string): string {
@@ -124,12 +135,13 @@ const LOOKS: Look[] = [
 // Browser only: the return address is read when the panel first appears, never during server rendering or hydration.
 export function PlusPanel({ onClose }: { onClose?: () => void }) {
   const mounted = useMounted();
-  const offered = usePlusOffered();
-  if (!mounted || !offered) return null;
-  return <PlusPanelBody onClose={onClose} />;
+  const { shown, offered } = usePlusPlace();
+  if (!mounted || !shown) return null;
+  return <PlusPanelBody onClose={onClose} selling={offered} />;
 }
 
-function PlusPanelBody({ onClose }: { onClose?: () => void }) {
+// `selling`: Plus can be bought and managed here. In the phone app it can't, and the page is only what the account's Plus gives.
+function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: boolean }) {
   const t = useT();
   const { lang, errorText } = useI18n();
   const { state } = useApp();
@@ -144,9 +156,11 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
   const cancelled = ret.kind === "cancelled";
   const [celebrate, setCelebrate] = useState(false);
   const reduce = usePrefersReducedMotion();
-  const look = findWallpaper("plus-dawn");
-  // Whether Plus can be bought here yet (the server has billing set up).
-  const selling = !!state.plusOn;
+  // A member's card wears the look they chose (its wallpaper, its bubble colour); everyone else sees Dawn.
+  const chosenWall = state.settings.wallpaperDefault;
+  const look = findWallpaper(status?.plus && chosenWall.startsWith("plus-") ? chosenWall : "plus-dawn") ?? findWallpaper("plus-dawn");
+  // A browser's tab icon means nothing in the phone app, so it isn't offered there.
+  const icons = !inPhoneApp();
 
   // Prices, when there is something to buy.
   useEffect(() => {
@@ -243,26 +257,9 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
       ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
       : t("settings.plus.renewsOn", { date: dateText(status?.endsAt, lang) });
 
-  // The subscription: the plan and its renewal when Plus is on (under the banner), or the choice of plan when it is not.
-  const subscription = plusNow ? (
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <p className="text-[17px] font-semibold">{t("settings.plus.activeTitle")}</p>
-            {pastDue ? (
-              <p role="status" className="text-[14px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
-            ) : (
-              <p className="text-[14px] text-muted-foreground" suppressHydrationWarning>{dates}</p>
-            )}
-          </div>
-          {!forever && (
-            <>
-              <Button className="w-full" onClick={() => void manage()} disabled={busy}>
-                {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
-              </Button>
-            </>
-          )}
-        </div>
-      ) : confirming ? (
+  // The choice of plan, or that a payment is being confirmed, or that Plus is coming. A member's Plus is in the banner card instead.
+  const subscription = (
+    confirming ? (
         <div role="status" className="flex items-center gap-4 rounded-[18px] glass px-4 py-4">
           <SealWait reduce={reduce} />
           <span className="min-w-0">
@@ -326,42 +323,69 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
             </>
           )}
         </div>
-      );
+      )
+  );
 
   return (
     <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
-      {/* The look, as a preview of what Plus adds. */}
+      {/* The look, as a preview of what Plus adds. A member's card is theirs: their picture on it, marked Plus, how long it
+          lasts, and (where it can be) the way to manage it. */}
       <div className="glass overflow-hidden rounded-[24px]">
         <div aria-hidden className="relative h-[132px]" style={{ background: look?.css }}>
-          <span className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
+          <span data-chat-bubble className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
           <span className="absolute start-5 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
         </div>
-        <div className="flex flex-col gap-2 p-5">
-          <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.title")}</h2>
-        </div>
+        {plusNow ? (
+          <div className="flex flex-col gap-3 px-5 pb-5" data-plus-member>
+            {/* Their picture in a ring of the Plus metal, in the colour set they chose. */}
+            <span className="relative -mt-10 block w-fit rounded-full bg-background p-[3px]">
+              <span className="metal block rounded-full p-[3px]">
+                <span className="block rounded-full bg-background p-[2px]">
+                  <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={68} />
+                </span>
+              </span>
+            </span>
+            <div className="flex flex-col gap-1">
+              <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.activeTitle")}</h2>
+              {pastDue ? (
+                <p role="status" className="text-[14px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
+              ) : (
+                <p className="text-[14px] leading-snug text-muted-foreground" suppressHydrationWarning>{dates}</p>
+              )}
+            </div>
+            {!forever && selling && (
+              <Button className="w-full" onClick={() => void manage()} disabled={busy}>
+                {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
+              </Button>
+            )}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2 p-5">
+            <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.title")}</h2>
+          </div>
+        )}
       </div>
 
-      {/* Plus as it stands (or that it is coming) under the banner; the choice of plan after what it gives. */}
-      {(plusNow || !selling) && subscription}
+      {/* Without Plus, the choice of plan (or that a payment is being confirmed) right under the banner, before what it gives. */}
+      {!plusNow && subscription}
 
       <Group>
         <Perk icon={<Sparkles size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.looks")} />
         <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} />
         <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} />
-        <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} />
+        {icons && <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} />}
         <Perk icon={<PanelTop size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.portrait")} />
         <Perk icon={<Film size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.moving")} />
       </Group>
 
       <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
 
-      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
+      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} icons={icons} />
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
 
       {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
 
-      {!plusNow && selling && subscription}
 
 
       {/* Shown once, and only after coming back from a payment. */}
@@ -383,7 +407,7 @@ function Perk({ icon, title }: { icon: ReactNode; title: string }) {
 
 // "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
 // else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
-function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon: string; wallpaper: string; premium: boolean }) {
+function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string; icon: string; wallpaper: string; premium: boolean; icons: boolean }) {
   const t = useT();
   const { act } = useApp();
   const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
@@ -417,8 +441,6 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
             >
               <span aria-hidden className="relative block h-[78px]" style={{ background: findWallpaper(look.wallpaper)?.css }}>
                 <span data-plus-theme={look.colour} className="metal absolute end-3 bottom-3 h-3.5 w-12 rounded-[8px] rounded-se-[3px] shadow-[0_1px_1px_rgb(31_29_26/0.08)]" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={iconSrc(look.icon)} alt="" width={30} height={30} className="absolute start-3 top-3 block size-[30px] rounded-[9px] shadow-[0_1px_2px_rgb(31_29_26/0.2)]" />
               </span>
               <span className="flex items-center justify-between gap-2 px-3.5 py-3">
                 <span className="truncate text-[14.5px] font-medium">{name}</span>
@@ -461,7 +483,7 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
             })}
           </div>
         </div>
-        <div className="flex flex-col gap-3 px-4 py-3.5">
+        {icons && <div className="flex flex-col gap-3 px-4 py-3.5">
           <div className="flex flex-col gap-0.5">
             <p className="text-[15px] font-medium">{t("settings.plus.icon")}</p>
           </div>
@@ -494,7 +516,7 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
               );
             })}
           </div>
-        </div>
+        </div>}
       </Group>
     </section>
     </>

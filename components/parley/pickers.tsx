@@ -22,7 +22,7 @@ import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
-import { PlusSheet, usePlus, usePlusOffered } from "./plus";
+import { PlusSheet, usePlusPlace } from "./plus";
 import { PLUS_WALLPAPERS, findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
@@ -877,8 +877,10 @@ export function WallpaperSheet({
   const [selecting, setSelecting] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
   // Parley Plus: its looks are offered where billing is set up, and a person without Plus sees them locked until they get it.
-  const plusOffered = usePlusOffered();
-  const plusStatus = usePlus(plusOffered && open).status;
+  // In the phone app, where Plus isn't sold, they show only for an account that has Plus.
+  const plus = usePlusPlace(open);
+  const plusOffered = plus.offered;
+  const plusStatus = plus.status;
   const plusLocked = plusOffered && plusStatus !== null && !plusStatus.plus;
   const [plusOpen, setPlusOpen] = useState(false);
   // What the last pick did, in one reserved line under the tabs: it takes no room over the tiles, and it clears itself.
@@ -1093,7 +1095,7 @@ export function WallpaperSheet({
           </ThemeTile>
         </motion.div>
         {ARTWORK_WALLPAPERS.map(wallTile)}
-        {plusOffered && (
+        {plus.shown && (
           <>
             <p className="col-span-3 pt-2 text-[13px] font-medium text-muted-foreground">{t("settings.plus.wallpapersGroup")}</p>
             {PLUS_WALLPAPERS.map(plusTile)}
