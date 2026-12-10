@@ -544,11 +544,16 @@ function ChatStylePicker({ style, premium }: { style: string; premium: boolean }
                 ) : (
                   <>
                     <span className="absolute start-2.5 top-2.5 size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
-                    <span className="absolute end-2.5 top-2.5 h-[18px] w-8 rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
+                    <span className="absolute end-2.5 top-2.5 flex gap-1">
+                      <span className="size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
+                      <span className="size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
+                    </span>
                     <span className="absolute start-1/2 top-2 flex -translate-x-1/2 flex-col items-center rtl:translate-x-1/2">
                       <span className="size-[30px] rounded-full bg-foreground/30 ring-2 ring-[color-mix(in_oklab,var(--background)_75%,transparent)]" />
-                      <span className="-mt-1 h-2.5 w-12 rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
-                      <span className="mt-1 h-1 w-7 rounded-full bg-(--fresh)" />
+                      <span className="mt-1 flex flex-col items-center gap-[3px] rounded-[7px] bg-(--field) px-2 pt-[5px] pb-1 shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]">
+                        <span className="h-1.5 w-10 rounded-full bg-foreground/45" />
+                        <span className="h-1 w-6 rounded-full bg-(--fresh)" />
+                      </span>
                     </span>
                   </>
                 )}

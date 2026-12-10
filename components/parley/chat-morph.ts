@@ -48,7 +48,9 @@ function settledBox(el: HTMLElement): { left: number; top: number; width: number
 
 // `around`: what is drawn round the picture where it leaves (the info's ring), hidden with it so no empty frame is left.
 // `even`: grows by its height alone, as a line of text does, so a name never stretches.
-type Piece = { el: HTMLElement; to: () => HTMLElement | null; even?: boolean; around?: HTMLElement | null };
+// `soft`: what is round it fades out as it leaves rather than going at once (the portrait header's name tile, which holds more
+// than the name: the line under it melts away while the name flies on).
+type Piece = { el: HTMLElement; to: () => HTMLElement | null; even?: boolean; around?: HTMLElement | null; soft?: boolean };
 
 function copyOf(el: HTMLElement): HTMLElement {
   const r = el.getBoundingClientRect();
@@ -87,10 +89,12 @@ function fly(pieces: Piece[], open: () => void, still: boolean) {
     el.style.visibility = "hidden";
   };
   const sources = new Set<HTMLElement>();
+  const fading = new Map<HTMLElement, Animation>();
   for (const p of live) {
     hide(p.el);
     sources.add(p.el);
-    if (p.around) {
+    if (p.around && p.soft) fading.set(p.around, p.around.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-out", fill: "forwards" }));
+    else if (p.around) {
       hide(p.around);
       sources.add(p.around);
     }
@@ -108,6 +112,10 @@ function fly(pieces: Piece[], open: () => void, still: boolean) {
       el.style.visibility = was;
       // What the copies left from, where it is still on screen (the chat beside its info on a computer), comes back softly.
       if (sources.has(el) && el.isConnected) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
+    }
+    for (const [el, out] of fading) {
+      out.cancel();
+      if (el.isConnected) el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "ease-out" });
     }
     // The copies melt into the real thing under them rather than vanishing in one frame.
     for (const c of copies) {
@@ -163,8 +171,8 @@ export function morphToInfo(from: { avatar: HTMLElement | null; name: HTMLElemen
   const pieces: Piece[] = [];
   const picture = from.avatar?.querySelector<HTMLElement>("[data-avatar]") ?? null;
   if (picture) pieces.push({ el: picture, around: from.avatar, to: () => document.querySelector<HTMLElement>(`[data-info-avatar="${CSS.escape(chatId)}"] [data-avatar]`) });
-  const name = from.name?.querySelector<HTMLElement>("span") ?? null;
-  if (name) pieces.push({ el: name, around: from.name, to: () => document.querySelector<HTMLElement>(`[data-info-name="${CSS.escape(chatId)}"]`), even: true });
+  const name = from.name?.querySelector<HTMLElement>("[data-portrait-title]") ?? from.name?.querySelector<HTMLElement>("span") ?? null;
+  if (name) pieces.push({ el: name, around: from.name, to: () => document.querySelector<HTMLElement>(`[data-info-name="${CSS.escape(chatId)}"]`), even: true, soft: true });
   fly(pieces, open, still);
 }
 

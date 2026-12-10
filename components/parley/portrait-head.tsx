@@ -1,10 +1,11 @@
 "use client";
 
 // The Plus chat style "Portrait" (Settings, Parley Plus): the chat's header as a portrait over the wallpaper instead of a bar.
-// The picture large in the middle with the name on a pill across its foot and how they are under it (online, last seen,
-// typing with its dots), a round glass back arrow at one side, and at the other a glass capsule with the call key and the
-// chat's … menu. The call key opens downward into a voice and a video call, and a tap anywhere else folds it back into the
-// one key. A tap on the picture or the name opens the chat's info, the picture growing into the info's own (chat-morph.ts).
+// The picture large in the middle, and under it one glass tile with the name and, on the line below it, how they are
+// (online, last seen, typing with its dots): the tile is the one thing that says who and how. A round glass back arrow at
+// one side; at the other the call key and the chat's … menu, each its own round glass key. The call key opens downward into a
+// voice and a video call, and a tap anywhere else folds it back into the one key. A tap on the picture or the tile opens the
+// chat's info, the picture growing into the info's own and the name into its title (chat-morph.ts).
 // Only the chat screen changes: the chat list, info and everything else look as they always do.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -23,8 +24,12 @@ import { Avatar, Spinner, spring, useReduceMotion } from "./ui";
 // The call key opening into its two calls: one spring with a touch of give, so it lands as a thing pulled open does.
 const UNFOLD = { type: "spring", visualDuration: 0.34, bounce: 0.14 } as const;
 const FOLD = { type: "spring", visualDuration: 0.24, bounce: 0 } as const;
-// The key's own size, and each call's row in the opened panel (the first row sits exactly where the key was).
-const KEY = 40;
+// The key's own size, and each call's row in the opened panel (the first row sits exactly where the key was): the same as the
+// back arrow and the … key, so the three round keys read as one set.
+const KEY = 44;
+// A round glass key over the wallpaper.
+const GLASS_KEY =
+  "glass solid-face hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-transform duration-base active:scale-[0.92]";
 
 export type PortraitPresence = { kind: "online" | "seen" | "info"; text: string };
 
@@ -70,6 +75,7 @@ export function PortraitHead({
   const avatarRef = useRef<HTMLSpanElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
   const line = linkLine ? "link" : activity ? activity.kind : presence.kind;
+  const hasLine = !!(linkLine || activity || presence.text);
   return (
     <div className="pointer-events-none relative grid grid-cols-[1fr_auto_1fr] items-start gap-2 px-3 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:px-5 md:pt-3 [&_button]:pointer-events-auto" data-portrait-head>
       <div className="flex min-w-0 justify-start">
@@ -79,7 +85,7 @@ export function PortraitHead({
             onClick={back}
             aria-label={t("chats.backToChats")}
             title={t("chats.backToChats")}
-            className="glass solid-face hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-transform duration-base active:scale-[0.92] split:hidden"
+            className={cn(GLASS_KEY, "split:hidden")}
           >
             <ArrowLeft size={21} strokeWidth={2} className="rtl:-scale-x-100" aria-hidden />
           </button>
@@ -91,7 +97,7 @@ export function PortraitHead({
           type="button"
           data-chat-header
           onClick={(e) => onOpen?.({ avatar: avatarRef.current, name: nameRef.current, onPicture: !!(e.target as HTMLElement).closest("[data-portrait-avatar]") })}
-          className="group flex min-w-0 max-w-[min(60vw,340px)] flex-col items-center rounded-[28px] outline-offset-4"
+          className="group flex min-w-0 max-w-[min(64vw,340px)] flex-col items-center rounded-[22px] outline-offset-4"
         >
           <span ref={avatarRef} data-portrait-avatar={chatId} data-chat-open-avatar={chatId} className="relative block rounded-full transition-transform duration-base group-active:scale-[0.96]">
             <span className="block rounded-full shadow-[0_14px_34px_-14px_rgb(0_0_0/0.55)] ring-[3px] ring-[color-mix(in_oklab,var(--background)_78%,transparent)]">
@@ -109,77 +115,77 @@ export function PortraitHead({
               />
             )}
           </span>
-          <span
+          {/* The name tile, under the picture: the name, and how they are on the line below it, both in the one tile. It
+              takes the width of the longer of the two, springing to the new one as "typing" comes and goes. */}
+          <motion.span
             ref={nameRef}
             data-portrait-name
-            className="glass solid-face relative z-[1] -mt-2.5 flex max-w-full min-w-0 items-center gap-1.5 rounded-full px-3.5 py-[5px] shadow-[0_8px_20px_-14px_rgb(0_0_0/0.5)]"
+            layout={!still}
+            transition={spring}
+            style={{ borderRadius: 18 }}
+            className="glass solid-face relative mt-2 flex max-w-full min-w-0 flex-col items-center px-3.5 pt-[6px] pb-[7px] shadow-[0_10px_24px_-16px_rgb(0_0_0/0.55)]"
           >
-            <span className="min-w-0 truncate text-[15px] leading-[20px] font-semibold tracking-[-0.01em]" dir="auto">{title}</span>
-            {badge}
-          </span>
-        </button>
-        {/* How they are, under the pill: online with its dot, last seen, or the dots and "typing" sliding in over it. */}
-        <motion.span
-          layout={!still}
-          transition={spring}
-          style={{ borderRadius: 999 }}
-          className="relative mt-1.5 flex h-[22px] max-w-[min(64vw,340px)] items-center overflow-hidden bg-[color-mix(in_oklab,var(--background)_72%,transparent)] px-2.5 text-[12px] leading-[22px] shadow-[inset_0_0_0_1px_var(--glass-line)] backdrop-blur-md"
-        >
-          <AnimatePresence initial={false} mode="popLayout">
-            <motion.span
-              key={line}
-              initial={{ opacity: 0, transform: "translateY(8px)" }}
-              animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-              exit={{ opacity: 0, transform: "translateY(-8px)" }}
-              transition={spring}
-              data-portrait-presence={line}
-              data-activity={linkLine ? undefined : activity?.kind}
-              className={cn(
-                "flex min-w-0 items-center gap-1.5 whitespace-nowrap",
-                linkLine ? "text-muted-foreground" : activity || presence.kind === "online" ? "font-medium text-(--fresh-ink)" : "text-muted-foreground",
-              )}
-            >
-              {linkLine ? (
-                <>
-                  <Spinner size={11} className="shrink-0" />
-                  <span className="truncate">{linkLine}</span>
-                </>
-              ) : activity ? (
-                <>
-                  {activity.kind === "typing" ? <TypingDots tone="green" className="shrink-0" /> : <ActivityMark kind={activity.kind} className="shrink-0" />}
-                  <span suppressHydrationWarning className="truncate">{activity.text}</span>
-                </>
-              ) : presence.kind === "online" ? (
-                <>
-                  <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full bg-(--fresh)", !still && "portrait-online")} />
-                  <span className="truncate">{presence.text}</span>
-                </>
-              ) : (
-                <RevealLine text={presence.text} still={still} />
-              )}
+            <motion.span layout={still ? false : "position"} transition={spring} className="flex max-w-full min-w-0 items-center gap-1.5">
+              <span data-portrait-title className="min-w-0 truncate text-[15px] leading-[19px] font-semibold tracking-[-0.01em]" dir="auto">{title}</span>
+              {badge}
             </motion.span>
-          </AnimatePresence>
-        </motion.span>
+            {/* How they are: online with its dot, last seen, or the dots and "typing" sliding in over it. */}
+            {hasLine && (
+              <motion.span layout={still ? false : "position"} transition={spring} className="relative mt-px flex h-4 max-w-full min-w-0 items-center justify-center overflow-hidden text-[12px] leading-4">
+                <AnimatePresence initial={false} mode="popLayout">
+                  <motion.span
+                    key={line}
+                    initial={{ opacity: 0, transform: "translateY(8px)" }}
+                    animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                    exit={{ opacity: 0, transform: "translateY(-8px)" }}
+                    transition={spring}
+                    data-portrait-presence={line}
+                    data-activity={linkLine ? undefined : activity?.kind}
+                    className={cn(
+                      "flex min-w-0 items-center gap-1.5 whitespace-nowrap",
+                      linkLine ? "text-muted-foreground" : activity || presence.kind === "online" ? "font-medium text-(--fresh-ink)" : "text-muted-foreground",
+                    )}
+                  >
+                    {linkLine ? (
+                      <>
+                        <Spinner size={11} className="shrink-0" />
+                        <span className="truncate">{linkLine}</span>
+                      </>
+                    ) : activity ? (
+                      <>
+                        {activity.kind === "typing" ? <TypingDots tone="green" className="shrink-0" /> : <ActivityMark kind={activity.kind} className="shrink-0" />}
+                        <span suppressHydrationWarning className="truncate">{activity.text}</span>
+                      </>
+                    ) : presence.kind === "online" ? (
+                      <>
+                        <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full bg-(--fresh)", !still && "portrait-online")} />
+                        <span className="truncate">{presence.text}</span>
+                      </>
+                    ) : (
+                      <RevealLine text={presence.text} still={still} />
+                    )}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.span>
+            )}
+          </motion.span>
+        </button>
       </div>
 
       <div className="flex min-w-0 items-start justify-end gap-2">
         {extra}
-        {(call || groupCall || onMore) && (
-          <div className="glass solid-face pointer-events-auto relative flex h-11 shrink-0 items-center rounded-full p-0.5 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)]">
-            {call && <CallUnfold voice={call.voice} video={call.video} />}
-            {groupCall}
-            {onMore && (
-              <button
-                type="button"
-                aria-label={t("thread.moreOptions")}
-                title={t("thread.moreOptions")}
-                onClick={(e) => onMore(e.currentTarget.getBoundingClientRect())}
-                className="hit-area grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] active:scale-[0.92]"
-              >
-                <Ellipsis size={20} strokeWidth={1.9} aria-hidden />
-              </button>
-            )}
-          </div>
+        {groupCall && <div className="glass solid-face pointer-events-auto flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-0.5 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)]">{groupCall}</div>}
+        {call && <CallUnfold voice={call.voice} video={call.video} />}
+        {onMore && (
+          <button
+            type="button"
+            aria-label={t("thread.moreOptions")}
+            title={t("thread.moreOptions")}
+            onClick={(e) => onMore(e.currentTarget.getBoundingClientRect())}
+            className={GLASS_KEY}
+          >
+            <Ellipsis size={20} strokeWidth={1.9} aria-hidden />
+          </button>
         )}
       </div>
     </div>
@@ -235,9 +241,9 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
     setOpen(false);
     go();
   };
-  const key = "hit-area grid size-10 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] focus-visible:bg-foreground/[0.07] active:scale-[0.92]";
+  const key = "hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-[transform,background-color] duration-base hover:bg-foreground/[0.07] focus-visible:bg-foreground/[0.07] active:scale-[0.92]";
   return (
-    <div className="relative size-10 shrink-0">
+    <div className="relative size-11 shrink-0">
       <button
         ref={keyRef}
         type="button"
@@ -247,7 +253,7 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
         aria-haspopup="menu"
         title={t("calls.start.call")}
         onClick={() => setOpen(true)}
-        className={cn(key, open && "opacity-0")}
+        className={cn(GLASS_KEY, open && "opacity-0")}
       >
         <Phone size={20} strokeWidth={1.8} aria-hidden />
       </button>
@@ -263,7 +269,7 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
             animate={reduce ? { opacity: 1 } : { clipPath: full }}
             exit={reduce ? { opacity: 0 } : { clipPath: rest, transition: FOLD }}
             transition={reduce ? { duration: 0.12 } : UNFOLD}
-            className="glass solid-face absolute start-0 top-0 z-30 flex w-10 flex-col items-center gap-1.5 rounded-full pb-0 shadow-[0_18px_34px_-16px_rgb(0_0_0/0.55)]"
+            className="glass solid-face absolute start-0 top-0 z-30 flex w-11 flex-col items-center gap-1 rounded-full shadow-[0_18px_34px_-16px_rgb(0_0_0/0.55)]"
           >
             <button type="button" role="menuitem" data-opens-call aria-label={t("thread.call.voice")} title={t("thread.call.voice")} onClick={() => choose(voice)} className={key}>
               <Phone size={20} strokeWidth={1.8} aria-hidden />

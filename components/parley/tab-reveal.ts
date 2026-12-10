@@ -12,6 +12,8 @@
 // tapped (Chats left on a chat, or Settings on a section, would show that for a moment before the router brought the list).
 // The open screen is covered by an attribute (globals.css, data-screen-covered), not by touching the style React keeps on it.
 
+import { anyLayerOpen } from "./ui";
+
 const HOLD_MS = 1600;
 
 // The area an address is drawn in, as data-screen names it, or null for one not kept this way.
@@ -125,6 +127,77 @@ function release(main: HTMLElement | null) {
   uncovered.clear();
 }
 
+// A tab that shows nothing. The owner's phone once had Chats as nothing but the tab bar, kept so across tab changes (10 Dec
+// 2026, after Connect), and nothing here could make it happen again. So each tab is looked at a moment after it shows: if
+// nothing in it can be seen, and nothing is laid over it on purpose (a sheet, a viewer, the update or lock screen), what this
+// file can have left on it is taken off, the page's shape is sent to the server's log (screen-report.ts), and if it is still
+// empty the page loads again (at most once in ten minutes), as a fresh start always draws it.
+const TAB_ROOTS = new Set(["/chats", "/updates", "/people", "/calls", "/settings"]);
+let watchTimer = 0;
+function watchSoon(ms = 1400) {
+  if (typeof window === "undefined") return;
+  window.clearTimeout(watchTimer);
+  watchTimer = window.setTimeout(() => watch(false), ms);
+}
+// Something of the screen's own is on screen: a heading, a field, a button, a link or a row, in the window, drawn, and not
+// under something else. What is under its middle is it, the screen, or what holds the screen; a screen that only can't be
+// tapped for a moment (pointer-events off mid-move) still counts as seen, so that is never taken for an empty one.
+function seen(screen: HTMLElement): boolean {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  for (const el of Array.from(screen.querySelectorAll<HTMLElement>("h1, h2, input, button, a, li, [role=row]"))) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4 || r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const hit = document.elementFromPoint(Math.min(vw - 1, Math.max(0, r.left + r.width / 2)), Math.min(vh - 1, Math.max(0, r.top + r.height / 2)));
+    if (!hit || screen.contains(hit) || hit.contains(screen)) return true;
+  }
+  return false;
+}
+// Nothing is meant to be over the screen: no sheet or menu, no dialog, no update, lock or start-up screen, and the page is in
+// view. What is at the screen's middle is the screen, its frame, or the bare page.
+function plainView(main: HTMLElement): boolean {
+  if (document.visibilityState !== "visible" || anyLayerOpen()) return false;
+  const updating = document.getElementById("parley-updating");
+  if (updating && !updating.hidden) return false;
+  if (document.querySelector("[role=dialog], [role=alertdialog], [data-boot], [data-film-stage], [data-launch]")) return false;
+  const top = document.elementFromPoint(window.innerWidth / 2, window.innerHeight * 0.35);
+  return !top || top === document.documentElement || top === document.body || main.contains(top) || top.contains(main);
+}
+function watch(again: boolean) {
+  if (pending || !TAB_ROOTS.has(drawn)) return;
+  const area = screenArea(drawn);
+  const main = mainEl();
+  if (!main || !area) return;
+  // The tab's own screen, or, should it not be on the page at all, the whole of <main> is what has to show something.
+  const screen = screensIn(main).find((el) => el.getAttribute("data-screen") === area);
+  const box = screen ?? main;
+  if (!plainView(main) || seen(box)) return;
+  // Once more a beat later, so a screen still coming in is never taken for an empty one.
+  if (!again) {
+    watchTimer = window.setTimeout(() => watch(true), 1500);
+    return;
+  }
+  const at = drawn;
+  void import("./screen-report").then((report) => {
+    if (drawn !== at || pending || !plainView(main) || seen(box)) return;
+    const covered = !!screen?.hasAttribute("data-screen-covered");
+    const hidden = screen?.style.getPropertyValue("display") === "none";
+    const shape = report.describeBlank(box, area, { screen: !!screen, covered, hidden, uncovered: uncovered.size });
+    if (covered) screen!.removeAttribute("data-screen-covered");
+    if (hidden) screen!.style.removeProperty("display");
+    requestAnimationFrame(() => {
+      const fixed = seen(box);
+      report.sendBlank(`${shape}\nfixed=${fixed}`);
+      if (!fixed) report.loadAgainOnce();
+    });
+  });
+}
+if (typeof document !== "undefined")
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") watchSoon(1800);
+  });
+
 // The tab at `href` shown now, if its screen is kept showing that very address. Returns whether it was.
 export function revealTab(href: string): boolean {
   const main = mainEl();
@@ -144,7 +217,10 @@ export function revealTab(href: string): boolean {
   guardShown(target);
   window.clearTimeout(giveUp);
   // Should the router never come (a tap it dropped), the page is handed back to it as it stands.
-  giveUp = window.setTimeout(() => release(mainEl()), HOLD_MS);
+  giveUp = window.setTimeout(() => {
+    release(mainEl());
+    watchSoon();
+  }, HOLD_MS);
   return true;
 }
 
@@ -168,4 +244,5 @@ export function screensDrawn(pathname: string) {
       giveScroll(shown, pathname);
     }
   } else onScreen = null;
+  watchSoon();
 }
