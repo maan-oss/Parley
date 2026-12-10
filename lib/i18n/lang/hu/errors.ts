@@ -10,6 +10,7 @@ export const hu: Translation<typeof en> = {
   "billing.sessionInvalid": "Nem tudtuk ellenőrizni ezt a fizetést. Próbálja újra a Parley Plus oldalról.",
   "billing.sessionNotFound": "Nem találtuk ezt a fizetést a fiókjában.",
   "billing.noSubscription": "Még nincs kezelhető Parley Plus-előfizetése.",
+  "billing.renewalFailed": "Az előfizetést nem sikerült módosítani. Próbáld újra egy kicsit később.",
   "billing.stripeFailed": "A fizetést nem sikerült elindítani. Nem történt terhelés. Próbálja újra kis idő múlva.",
   "billing.cancelFailed": "Nem tudtuk lemondani a Parley Plus-előfizetését, ezért a fiókját nem töröltük. Próbálja újra kis idő múlva.",
   "plus.required": "Ehhez Parley Plus kell.",

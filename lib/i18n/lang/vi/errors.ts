@@ -10,6 +10,7 @@ export const vi: Translation<typeof en> = {
   "billing.sessionInvalid": "Chúng tôi không thể kiểm tra khoản thanh toán đó. Vui lòng thử lại từ Parley Plus.",
   "billing.sessionNotFound": "Chúng tôi không tìm thấy khoản thanh toán đó trong tài khoản của bạn.",
   "billing.noSubscription": "Bạn chưa có gói đăng ký Parley Plus nào để quản lý.",
+  "billing.renewalFailed": "Không thể thay đổi gói đăng ký. Hãy thử lại sau giây lát.",
   "billing.stripeFailed": "Không thể bắt đầu thanh toán. Bạn chưa bị tính phí. Vui lòng thử lại sau ít phút.",
   "billing.cancelFailed": "Chúng tôi không thể hủy gói đăng ký Parley Plus của bạn, nên tài khoản của bạn chưa bị xóa. Vui lòng thử lại sau ít phút.",
   "plus.required": "Cần có Parley Plus.",

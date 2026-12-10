@@ -10,6 +10,7 @@ export const ha: Translation<typeof en> = {
   "billing.sessionInvalid": "Ba mu iya duba wannan biyan ba. Sake gwadawa daga Parley Plus.",
   "billing.sessionNotFound": "Ba mu iya samun wannan biyan a asusunka ba.",
   "billing.noSubscription": "Ba ka da biyan kuɗin Parley Plus da za ka sarrafa tukuna.",
+  "billing.renewalFailed": "Ba a iya canza biyan kuɗinka ba. Sake gwadawa nan da ɗan lokaci.",
   "billing.stripeFailed": "Ba a iya fara biyan ba. Ba a cire kuɗi ba. Sake gwadawa nan ba da jimawa ba.",
   "billing.cancelFailed": "Ba mu iya soke biyan kuɗin Parley Plus ɗinka ba, don haka ba a goge asusunka ba. Sake gwadawa nan ba da jimawa ba.",
   "plus.required": "Wannan yana buƙatar Parley Plus.",

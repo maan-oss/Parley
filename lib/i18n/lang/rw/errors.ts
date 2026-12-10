@@ -10,6 +10,7 @@ export const rw: Translation<typeof en> = {
   "billing.sessionInvalid": "Ntitwashoboye kugenzura icyo kwishyura. Ongera ugerageze uvuye muri Parley Plus.",
   "billing.sessionNotFound": "Ntitwabashije kubona icyo kwishyura kuri konti yawe.",
   "billing.noSubscription": "Ntabwo ufite ikiguzi cya Parley Plus cyo gucunga.",
+  "billing.renewalFailed": "Ifatabuguzi ntiryashoboye guhindurwa. Ongera ugerageze mu kanya.",
   "billing.stripeFailed": "Kwishyura ntibyashobotse gutangira. Nta mafaranga yakuweho. Ongera ugerageze mu kanya.",
   "billing.cancelFailed": "Ntitwashoboye guhagarika ikiguzi cyawe cya Parley Plus, bityo konti yawe ntiyasibwe. Ongera ugerageze mu kanya.",
   "plus.required": "Ibi bisaba Parley Plus.",

@@ -10,6 +10,7 @@ export const lt: Translation<typeof en> = {
   "billing.sessionInvalid": "Nepavyko patikrinti šio mokėjimo. Bandykite dar kartą iš Parley Plus.",
   "billing.sessionNotFound": "Jūsų paskyroje nepavyko rasti šio mokėjimo.",
   "billing.noSubscription": "Dar neturite Parley Plus prenumeratos, kurią galėtumėte tvarkyti.",
+  "billing.renewalFailed": "Nepavyko pakeisti prenumeratos. Netrukus bandykite dar kartą.",
   "billing.stripeFailed": "Mokėjimo pradėti nepavyko. Nieko nenuskaityta. Bandykite dar kartą po akimirkos.",
   "billing.cancelFailed": "Nepavyko atšaukti jūsų Parley Plus prenumeratos, todėl jūsų paskyra neištrinta. Bandykite dar kartą po akimirkos.",
   "plus.required": "Tam reikia Parley Plus.",

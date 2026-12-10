@@ -10,6 +10,7 @@ export const sk: Translation<typeof en> = {
   "billing.sessionInvalid": "Túto platbu sa nepodarilo overiť. Skúste to znova z Parley Plus.",
   "billing.sessionNotFound": "Túto platbu sa nepodarilo nájsť vo vašom účte.",
   "billing.noSubscription": "Zatiaľ nemáte predplatné Parley Plus na správu.",
+  "billing.renewalFailed": "Predplatné sa nepodarilo zmeniť. Skúste to o chvíľu znova.",
   "billing.stripeFailed": "Platbu sa nepodarilo spustiť. Nič nebolo strhnuté. Skúste to o chvíľu znova.",
   "billing.cancelFailed": "Predplatné Parley Plus sa nepodarilo zrušiť, takže váš účet nebol vymazaný. Skúste to o chvíľu znova.",
   "plus.required": "Na to potrebujete Parley Plus.",

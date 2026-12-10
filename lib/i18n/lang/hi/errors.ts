@@ -10,6 +10,7 @@ export const hi: Translation<typeof en> = {
   "billing.sessionInvalid": "हम वह भुगतान जाँच नहीं सके। Parley Plus से फिर से कोशिश करें।",
   "billing.sessionNotFound": "आपके अकाउंट में वह भुगतान नहीं मिला।",
   "billing.noSubscription": "आपके पास अभी कोई Parley Plus सब्सक्रिप्शन नहीं है जिसे मैनेज किया जा सके।",
+  "billing.renewalFailed": "सब्सक्रिप्शन बदला नहीं जा सका। थोड़ी देर में फिर कोशिश करें।",
   "billing.stripeFailed": "भुगतान शुरू नहीं हो सका। कोई शुल्क नहीं लिया गया। थोड़ी देर बाद फिर कोशिश करें।",
   "billing.cancelFailed": "हम आपका Parley Plus सब्सक्रिप्शन रद्द नहीं कर सके, इसलिए आपका अकाउंट डिलीट नहीं हुआ। थोड़ी देर बाद फिर कोशिश करें।",
   "plus.required": "इसके लिए Parley Plus चाहिए।",

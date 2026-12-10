@@ -10,6 +10,7 @@ export const cs: Translation<typeof en> = {
   "billing.sessionInvalid": "Tuto platbu se nepodařilo ověřit. Zkuste to znovu z Parley Plus.",
   "billing.sessionNotFound": "Tuto platbu se na vašem účtu nepodařilo najít.",
   "billing.noSubscription": "Zatím nemáte předplatné Parley Plus, které byste mohli spravovat.",
+  "billing.renewalFailed": "Předplatné se nepodařilo změnit. Zkuste to za chvíli znovu.",
   "billing.stripeFailed": "Platbu se nepodařilo spustit. Nic nebylo strženo. Zkuste to za chvíli znovu.",
   "billing.cancelFailed": "Vaše předplatné Parley Plus se nepodařilo zrušit, takže váš účet nebyl smazán. Zkuste to za chvíli znovu.",
   "plus.required": "K tomu potřebujete Parley Plus.",

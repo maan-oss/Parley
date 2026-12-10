@@ -10,6 +10,7 @@ export const sr: Translation<typeof en> = {
   "billing.sessionInvalid": "Nismo mogli da proverimo tu uplatu. Pokušajte ponovo iz Parley Plus-a.",
   "billing.sessionNotFound": "Nismo pronašli tu uplatu na vašem nalogu.",
   "billing.noSubscription": "Još nemate pretplatu na Parley Plus za upravljanje.",
+  "billing.renewalFailed": "Претплата није могла да се промени. Покушајте поново за тренутак.",
   "billing.stripeFailed": "Uplata nije mogla da počne. Ništa nije naplaćeno. Pokušajte ponovo za trenutak.",
   "billing.cancelFailed": "Nismo mogli da otkažemo vašu pretplatu na Parley Plus, pa vaš nalog nije obrisan. Pokušajte ponovo za trenutak.",
   "plus.required": "За то је потребан Parley Plus.",

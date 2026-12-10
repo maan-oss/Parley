@@ -10,6 +10,7 @@ export const nb: Translation<typeof en> = {
   "billing.sessionInvalid": "Vi kunne ikke sjekke den betalingen. Prøv igjen fra Parley Plus.",
   "billing.sessionNotFound": "Vi fant ikke den betalingen på kontoen din.",
   "billing.noSubscription": "Du har ikke et Parley Plus-abonnement å administrere ennå.",
+  "billing.renewalFailed": "Abonnementet kunne ikke endres. Prøv igjen om litt.",
   "billing.stripeFailed": "Betalingen kunne ikke startes. Ingenting ble belastet. Prøv igjen om litt.",
   "billing.cancelFailed": "Vi kunne ikke avslutte Parley Plus-abonnementet ditt, så kontoen din ble ikke slettet. Prøv igjen om litt.",
   "plus.required": "Det krever Parley Plus.",

@@ -10,6 +10,7 @@ export const ms: Translation<typeof en> = {
   "billing.sessionInvalid": "Kami tidak dapat menyemak pembayaran itu. Cuba lagi dari Parley Plus.",
   "billing.sessionNotFound": "Kami tidak dapat mencari pembayaran itu dalam akaun anda.",
   "billing.noSubscription": "Anda belum mempunyai langganan Parley Plus untuk diurus.",
+  "billing.renewalFailed": "Langganan tidak dapat diubah. Cuba lagi sebentar lagi.",
   "billing.stripeFailed": "Pembayaran tidak dapat dimulakan. Tiada caj dikenakan. Cuba lagi sebentar nanti.",
   "billing.cancelFailed": "Kami tidak dapat membatalkan langganan Parley Plus anda, jadi akaun anda tidak dipadamkan. Cuba lagi sebentar nanti.",
   "plus.required": "Ini memerlukan Parley Plus.",

@@ -10,6 +10,7 @@ export const el: Translation<typeof en> = {
   "billing.sessionInvalid": "Δεν μπορέσαμε να ελέγξουμε αυτή την πληρωμή. Δοκιμάστε ξανά από το Parley Plus.",
   "billing.sessionNotFound": "Δεν βρήκαμε αυτή την πληρωμή στον λογαριασμό σας.",
   "billing.noSubscription": "Δεν έχετε ακόμη συνδρομή Parley Plus για διαχείριση.",
+  "billing.renewalFailed": "Η συνδρομή δεν άλλαξε. Δοκιμάστε ξανά σε λίγο.",
   "billing.stripeFailed": "Η πληρωμή δεν μπόρεσε να ξεκινήσει. Δεν χρεώθηκε τίποτα. Δοκιμάστε ξανά σε λίγο.",
   "billing.cancelFailed": "Δεν μπορέσαμε να ακυρώσουμε τη συνδρομή σας στο Parley Plus, οπότε ο λογαριασμός σας δεν διαγράφηκε. Δοκιμάστε ξανά σε λίγο.",
   "plus.required": "Για αυτό χρειάζεται το Parley Plus.",

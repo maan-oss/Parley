@@ -10,6 +10,7 @@ export const fi: Translation<typeof en> = {
   "billing.sessionInvalid": "Emme voineet tarkistaa tätä maksua. Yritä uudelleen Parley Plus -sivulta.",
   "billing.sessionNotFound": "Emme löytäneet tätä maksua tililtäsi.",
   "billing.noSubscription": "Sinulla ei ole vielä Parley Plus -tilausta hallittavana.",
+  "billing.renewalFailed": "Tilausta ei voitu muuttaa. Yritä hetken päästä uudelleen.",
   "billing.stripeFailed": "Maksua ei voitu aloittaa. Mitään ei veloitettu. Yritä hetken päästä uudelleen.",
   "billing.cancelFailed": "Emme voineet peruuttaa Parley Plus -tilaustasi, joten tiliäsi ei poistettu. Yritä hetken päästä uudelleen.",
   "plus.required": "Tähän tarvitaan Parley Plus.",

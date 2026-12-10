@@ -10,6 +10,7 @@ export const zhTW: Translation<typeof en> = {
   "billing.sessionInvalid": "無法確認這筆付款。請從 Parley Plus 重新嘗試。",
   "billing.sessionNotFound": "在你的帳戶中找不到這筆付款。",
   "billing.noSubscription": "你還沒有可以管理的 Parley Plus 訂閱。",
+  "billing.renewalFailed": "無法變更訂閱，請稍後再試。",
   "billing.stripeFailed": "無法開始付款。未收取任何費用。請稍後再試。",
   "billing.cancelFailed": "無法取消你的 Parley Plus 訂閱，因此你的帳戶並未刪除。請稍後再試。",
   "plus.required": "這需要 Parley Plus。",

@@ -10,6 +10,7 @@ export const et: Translation<typeof en> = {
   "billing.sessionInvalid": "Me ei saanud seda makset kontrollida. Proovi uuesti rakendusest Parley Plus.",
   "billing.sessionNotFound": "Me ei leidnud seda makset sinu kontolt.",
   "billing.noSubscription": "Sul ei ole veel Parley Plus’i tellimust, mida hallata.",
+  "billing.renewalFailed": "Tellimust ei õnnestunud muuta. Proovi hetke pärast uuesti.",
   "billing.stripeFailed": "Makset ei saanud alustada. Midagi ei arvestatud maha. Proovi mõne hetke pärast uuesti.",
   "billing.cancelFailed": "Me ei saanud sinu Parley Plus’i tellimust tühistada, seega kontot ei kustutatud. Proovi mõne hetke pärast uuesti.",
   "plus.required": "Selleks on vaja Parley Plusi.",

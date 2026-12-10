@@ -10,6 +10,7 @@ export const uz: Translation<typeof en> = {
   "billing.sessionInvalid": "Bu to‘lovni tekshirib bo‘lmadi. Parley Plus’dan qayta urinib ko‘ring.",
   "billing.sessionNotFound": "Bu to‘lovni hisobingizdan topib bo‘lmadi.",
   "billing.noSubscription": "Hali boshqarish uchun Parley Plus obunangiz yo‘q.",
+  "billing.renewalFailed": "Obunani o‘zgartirib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.",
   "billing.stripeFailed": "To‘lovni boshlab bo‘lmadi. Hech narsa yechilmadi. Bir ozdan keyin qayta urinib ko‘ring.",
   "billing.cancelFailed": "Parley Plus obunangizni bekor qilib bo‘lmadi, shuning uchun hisobingiz o‘chirilmadi. Bir ozdan keyin qayta urinib ko‘ring.",
   "plus.required": "Buning uchun Parley Plus kerak.",

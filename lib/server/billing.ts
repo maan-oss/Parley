@@ -400,6 +400,29 @@ export async function portalFor(userId: string): Promise<Out<{ url: string }>> {
   }
 }
 
+// Ends a monthly subscription when the period it is in runs out (Plus stays on until then), or, `renew`, takes that back.
+// Stripe is told first; the table is written from its answer at once, so the page shows the change without waiting for the
+// webhook, which writes the same thing when it comes.
+export async function setRenewal(userId: string, renew: boolean): Promise<Out<{ cancelAtEnd: boolean; endsAt: number }>> {
+  const cfg = billingConfig();
+  if (!cfg) return fail("billing.unavailable", 503);
+  if (!rateOk(`renewal:${userId}`)) return fail("billing.tooMany", 429);
+  const row = await one<{ id: string; period_end: number }>(
+    "SELECT id, period_end FROM subscriptions WHERE user_id = ? AND billing_interval = 'monthly' AND status IN ('active', 'trialing', 'past_due') AND period_end > ? ORDER BY period_end DESC LIMIT 1",
+    [userId, Date.now()],
+  );
+  if (!row) return fail("billing.noSubscription", 404);
+  try {
+    const sub = await stripe<StripeSubscription>(cfg, "POST", `/v1/subscriptions/${encodeURIComponent(row.id)}`, { cancel_at_period_end: !renew });
+    const cancelAtEnd = sub.cancel_at_period_end === true;
+    await run("UPDATE subscriptions SET cancel_at_end = ?, updated_at = ? WHERE id = ? AND user_id = ?", [cancelAtEnd, Date.now(), row.id, userId]);
+    return { ok: true, cancelAtEnd, endsAt: Number(row.period_end) };
+  } catch (err) {
+    logFailure("renewal", err);
+    return fail("billing.renewalFailed", 502);
+  }
+}
+
 // ----- Webhooks -----
 
 // Stripe's events, handled once each. Returns the HTTP status to answer with: 200 when done (or already done), 400 for a bad

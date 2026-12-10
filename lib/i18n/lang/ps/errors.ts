@@ -10,6 +10,7 @@ export const ps: Translation<typeof en> = {
   "billing.sessionInvalid": "موږ هغه تادیه نشو تایید کولی. د Parley Plus څخه بیا هڅه وکړئ.",
   "billing.sessionNotFound": "موږ په حساب کې هغه تادیه ونه موندله.",
   "billing.noSubscription": "تاسو لا تر اوسه د اداره کولو لپاره د Parley Plus ګډون نلرئ.",
+  "billing.renewalFailed": "ګډون بدل نه شو. لږ وروسته بیا هڅه وکړئ.",
   "billing.stripeFailed": "تادیه پیل نشوه. هیڅ پیسې نه دي اخیستل شوې. یو څه وروسته بیا هڅه وکړئ.",
   "billing.cancelFailed": "موږ ستاسو د Parley Plus ګډون لغوه نشو کولی، نو ستاسو حساب نه دی ړنګ شوی. یو څه وروسته بیا هڅه وکړئ.",
   "plus.required": "دې ته Parley Plus اړین دی.",

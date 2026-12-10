@@ -10,6 +10,7 @@ export const mk: Translation<typeof en> = {
   "billing.sessionInvalid": "Не можевме да ја проверим таа уплата. Обидете се повторно од Parley Plus.",
   "billing.sessionNotFound": "Не можевме да ја најдеме таа уплата на вашата сметка.",
   "billing.noSubscription": "Сè уште немате претплата за Parley Plus за да ја управувате.",
+  "billing.renewalFailed": "Претплатата не можеше да се смени. Обидете се повторно за момент.",
   "billing.stripeFailed": "Плаќањето не можеше да започне. Ништо не е наплатено. Обидете се повторно за момент.",
   "billing.cancelFailed": "Не можевме да ја откажеме вашата претплата за Parley Plus, па вашата сметка не беше избришана. Обидете се повторно за момент.",
   "plus.required": "За ова е потребен Parley Plus.",

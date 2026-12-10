@@ -10,6 +10,7 @@ export const ru: Translation<typeof en> = {
   "billing.sessionInvalid": "Не удалось проверить этот платёж. Попробуйте снова из Parley Plus.",
   "billing.sessionNotFound": "Не удалось найти этот платёж в вашем аккаунте.",
   "billing.noSubscription": "У вас пока нет подписки Parley Plus для управления.",
+  "billing.renewalFailed": "Не удалось изменить подписку. Попробуйте ещё раз чуть позже.",
   "billing.stripeFailed": "Не удалось начать платёж. Списания не было. Попробуйте снова через минуту.",
   "billing.cancelFailed": "Не удалось отменить подписку Parley Plus, поэтому аккаунт не был удалён. Попробуйте снова через минуту.",
   "plus.required": "Для этого нужен Parley Plus.",

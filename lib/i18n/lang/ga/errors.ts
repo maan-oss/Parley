@@ -10,6 +10,7 @@ export const ga: Translation<typeof en> = {
   "billing.sessionInvalid": "Níorbh fhéidir linn an íocaíocht sin a sheiceáil. Bain triail eile as ó Parley Plus.",
   "billing.sessionNotFound": "Níorbh fhéidir linn an íocaíocht sin a aimsiú ar do chuntas.",
   "billing.noSubscription": "Níl síntiús Parley Plus agat fós le bainistiú.",
+  "billing.renewalFailed": "Níorbh fhéidir do shíntiús a athrú. Bain triail eile as ar ball.",
   "billing.stripeFailed": "Níorbh fhéidir an íocaíocht a thosú. Níor gearradh aon rud. Bain triail eile as ar ball.",
   "billing.cancelFailed": "Níorbh fhéidir linn do shíntiús Parley Plus a chealú, mar sin níor scriosadh do chuntas. Bain triail eile as ar ball.",
   "plus.required": "Teastaíonn Parley Plus chuige sin.",

@@ -10,6 +10,7 @@ export const te: Translation<typeof en> = {
   "billing.sessionInvalid": "ఆ చెల్లింపును మేము తనిఖీ చేయలేకపోయాము. Parley Plus నుండి మళ్లీ ప్రయత్నించండి.",
   "billing.sessionNotFound": "మీ ఖాతాలో ఆ చెల్లింపు కనిపించలేదు.",
   "billing.noSubscription": "నిర్వహించడానికి మీకు ఇంకా Parley Plus సబ్‌స్క్రిప్షన్ లేదు.",
+  "billing.renewalFailed": "సబ్‌స్క్రిప్షన్‌ను మార్చలేకపోయాము. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
   "billing.stripeFailed": "చెల్లింపు ప్రారంభించలేకపోయాము. ఏ మొత్తమూ వసూలు కాలేదు. కాసేపటికి మళ్లీ ప్రయత్నించండి.",
   "billing.cancelFailed": "మీ Parley Plus సబ్‌స్క్రిప్షన్‌ను రద్దు చేయలేకపోయాము, కాబట్టి మీ ఖాతా తొలగించబడలేదు. కాసేపటికి మళ్లీ ప్రయత్నించండి.",
   "plus.required": "దీనికి Parley Plus కావాలి.",

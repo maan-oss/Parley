@@ -10,6 +10,7 @@ export const he: Translation<typeof en> = {
   "billing.sessionInvalid": "לא הצלחנו לאמת את התשלום הזה. נסה שוב מ-Parley Plus.",
   "billing.sessionNotFound": "לא מצאנו את התשלום הזה בחשבון שלך.",
   "billing.noSubscription": "עדיין אין לך מנוי Parley Plus לניהול.",
+  "billing.renewalFailed": "לא ניתן לשנות את המינוי. כדאי לנסות שוב בעוד רגע.",
   "billing.stripeFailed": "לא ניתן היה להתחיל את התשלום. לא חויבת בכלום. נסה שוב בעוד רגע.",
   "billing.cancelFailed": "לא הצלחנו לבטל את המנוי שלך ל-Parley Plus, ולכן החשבון שלך לא נמחק. נסה שוב בעוד רגע.",
   "plus.required": "לשם כך צריך Parley Plus.",

@@ -10,6 +10,7 @@ export const fa: Translation<typeof en> = {
   "billing.sessionInvalid": "نتوانستیم این پرداخت را بررسی کنیم. دوباره از Parley Plus امتحان کنید.",
   "billing.sessionNotFound": "نتوانستیم این پرداخت را در حساب شما پیدا کنیم.",
   "billing.noSubscription": "هنوز اشتراک Parley Plus برای مدیریت ندارید.",
+  "billing.renewalFailed": "اشتراک تغییر نکرد. کمی بعد دوباره امتحان کنید.",
   "billing.stripeFailed": "پرداخت شروع نشد. چیزی از شما کسر نشد. کمی بعد دوباره امتحان کنید.",
   "billing.cancelFailed": "نتوانستیم اشتراک Parley Plus شما را لغو کنیم، پس حساب شما حذف نشد. کمی بعد دوباره امتحان کنید.",
   "plus.required": "برای این کار Parley Plus لازم است.",

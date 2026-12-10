@@ -10,6 +10,7 @@ export const ca: Translation<typeof en> = {
   "billing.sessionInvalid": "No hem pogut comprovar aquest pagament. Torna-ho a provar des de Parley Plus.",
   "billing.sessionNotFound": "No hem trobat aquest pagament al teu compte.",
   "billing.noSubscription": "Encara no tens cap subscripció a Parley Plus per gestionar.",
+  "billing.renewalFailed": "No s’ha pogut canviar la subscripció. Torna-ho a provar d’aquí a un moment.",
   "billing.stripeFailed": "No s’ha pogut iniciar el pagament. No s’ha cobrat res. Torna-ho a provar d’aquí a un moment.",
   "billing.cancelFailed": "No hem pogut cancel·lar la subscripció a Parley Plus, així que el teu compte no s’ha suprimit. Torna-ho a provar d’aquí a un moment.",
   "plus.required": "Això requereix Parley Plus.",

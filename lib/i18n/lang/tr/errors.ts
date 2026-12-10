@@ -10,6 +10,7 @@ export const tr: Translation<typeof en> = {
   "billing.sessionInvalid": "Bu ödeme doğrulanamadı. Parley Plus üzerinden tekrar deneyin.",
   "billing.sessionNotFound": "Bu ödeme hesabınızda bulunamadı.",
   "billing.noSubscription": "Yönetebileceğiniz bir Parley Plus aboneliğiniz henüz yok.",
+  "billing.renewalFailed": "Abonelik değiştirilemedi. Biraz sonra yeniden deneyin.",
   "billing.stripeFailed": "Ödeme başlatılamadı. Hiçbir ücret alınmadı. Biraz sonra tekrar deneyin.",
   "billing.cancelFailed": "Parley Plus aboneliğinizi iptal edemedik, bu yüzden hesabınız silinmedi. Biraz sonra tekrar deneyin.",
   "plus.required": "Bunun için Parley Plus gerekir.",

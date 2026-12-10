@@ -10,6 +10,7 @@ export const af: Translation<typeof en> = {
   "billing.sessionInvalid": "Ons kon nie daardie betaling nagaan nie. Probeer weer vanaf Parley Plus.",
   "billing.sessionNotFound": "Ons kon nie daardie betaling op jou rekening vind nie.",
   "billing.noSubscription": "Jy het nog nie ’n Parley Plus-intekening om te bestuur nie.",
+  "billing.renewalFailed": "Jou intekening kon nie verander word nie. Probeer weer oor ’n oomblik.",
   "billing.stripeFailed": "Betaling kon nie begin word nie. Niks is gehef nie. Probeer weer oor ’n oomblik.",
   "billing.cancelFailed": "Ons kon jou Parley Plus-intekening nie kanselleer nie, so jou rekening is nie uitgevee nie. Probeer weer oor ’n oomblik.",
   "plus.required": "Dit vereis Parley Plus.",

@@ -10,6 +10,7 @@ export const ar: Translation<typeof en> = {
   "billing.sessionInvalid": "تعذّر التحقق من هذه الدفعة. حاول مرة أخرى من Parley Plus.",
   "billing.sessionNotFound": "لم نتمكن من العثور على هذه الدفعة في حسابك.",
   "billing.noSubscription": "ليس لديك اشتراك Parley Plus لإدارته بعد.",
+  "billing.renewalFailed": "تعذّر تغيير اشتراكك. حاول مرة أخرى بعد قليل.",
   "billing.stripeFailed": "تعذّر بدء الدفع. لم يُخصم أي مبلغ. حاول مرة أخرى بعد قليل.",
   "billing.cancelFailed": "تعذّر إلغاء اشتراكك في Parley Plus، لذلك لم يُحذف حسابك. حاول مرة أخرى بعد قليل.",
   "plus.required": "هذا يتطلب Parley Plus.",

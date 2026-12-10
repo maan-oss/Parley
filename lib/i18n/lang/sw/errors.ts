@@ -10,6 +10,7 @@ export const sw: Translation<typeof en> = {
   "billing.sessionInvalid": "Hatukuweza kuthibitisha malipo hayo. Jaribu tena kutoka Parley Plus.",
   "billing.sessionNotFound": "Hatukuweza kupata malipo hayo kwenye akaunti yako.",
   "billing.noSubscription": "Bado huna usajili wa Parley Plus wa kusimamia.",
+  "billing.renewalFailed": "Usajili haukuweza kubadilishwa. Jaribu tena baada ya muda mfupi.",
   "billing.stripeFailed": "Malipo hayakuweza kuanza. Hakuna kiasi kilichokatwa. Jaribu tena baada ya muda mfupi.",
   "billing.cancelFailed": "Hatukuweza kughairi usajili wako wa Parley Plus, kwa hivyo akaunti yako haikufutwa. Jaribu tena baada ya muda mfupi.",
   "plus.required": "Hii inahitaji Parley Plus.",

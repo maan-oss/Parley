@@ -13,6 +13,7 @@ export const en = {
   "billing.sessionInvalid": "We couldn’t check that payment. Try again from Parley Plus.",
   "billing.sessionNotFound": "We couldn’t find that payment on your account.",
   "billing.noSubscription": "You don’t have a Parley Plus subscription to manage yet.",
+  "billing.renewalFailed": "Your subscription couldn’t be changed. Try again in a moment.",
   "billing.stripeFailed": "Payment couldn’t be started. Nothing was charged. Try again in a moment.",
   "billing.cancelFailed": "We couldn’t cancel your Parley Plus subscription, so your account wasn’t deleted. Try again in a moment.",
   "plus.required": "That needs Parley Plus.",

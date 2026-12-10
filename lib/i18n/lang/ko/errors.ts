@@ -10,6 +10,7 @@ export const ko: Translation<typeof en> = {
   "billing.sessionInvalid": "그 결제를 확인하지 못했어요. Parley Plus에서 다시 시도해 주세요.",
   "billing.sessionNotFound": "계정에서 그 결제를 찾을 수 없어요.",
   "billing.noSubscription": "관리할 Parley Plus 구독이 아직 없어요.",
+  "billing.renewalFailed": "구독을 변경하지 못했습니다. 잠시 후 다시 시도하세요.",
   "billing.stripeFailed": "결제를 시작하지 못했어요. 요금은 청구되지 않았어요. 잠시 후 다시 시도해 주세요.",
   "billing.cancelFailed": "Parley Plus 구독을 해지하지 못해서 계정은 삭제되지 않았어요. 잠시 후 다시 시도해 주세요.",
   "plus.required": "Parley Plus가 필요해요.",

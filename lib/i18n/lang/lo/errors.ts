@@ -10,6 +10,7 @@ export const lo: Translation<typeof en> = {
   "billing.sessionInvalid": "ພວກເຮົາບໍ່ສາມາດກວດສອບການຊຳລະນັ້ນໄດ້. ລອງໃໝ່ຈາກ Parley Plus.",
   "billing.sessionNotFound": "ພວກເຮົາບໍ່ພົບການຊຳລະນັ້ນໃນບັນຊີຂອງທ່ານ.",
   "billing.noSubscription": "ທ່ານຍັງບໍ່ມີການສະໝັກ Parley Plus ໃຫ້ຈັດການ.",
+  "billing.renewalFailed": "ບໍ່ສາມາດປ່ຽນການສະໝັກສະມາຊິກໄດ້. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
   "billing.stripeFailed": "ບໍ່ສາມາດເລີ່ມການຊຳລະໄດ້. ບໍ່ມີການເກັບເງິນ. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
   "billing.cancelFailed": "ພວກເຮົາບໍ່ສາມາດຍົກເລີກການສະໝັກ Parley Plus ຂອງທ່ານໄດ້, ດັ່ງນັ້ນບັນຊີຂອງທ່ານຈຶ່ງບໍ່ຖືກລຶບ. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
   "plus.required": "ອັນນີ້ຕ້ອງໃຊ້ Parley Plus.",

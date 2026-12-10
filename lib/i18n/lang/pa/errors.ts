@@ -10,6 +10,7 @@ export const pa: Translation<typeof en> = {
   "billing.sessionInvalid": "ਅਸੀਂ ਉਹ ਭੁਗਤਾਨ ਜਾਂਚ ਨਹੀਂ ਸਕੇ। Parley Plus ਤੋਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "billing.sessionNotFound": "ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਉਹ ਭੁਗਤਾਨ ਨਹੀਂ ਮਿਲਿਆ।",
   "billing.noSubscription": "ਤੁਹਾਡੇ ਕੋਲ ਅਜੇ ਪ੍ਰਬੰਧ ਕਰਨ ਲਈ Parley Plus ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਨਹੀਂ ਹੈ।",
+  "billing.renewalFailed": "ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਬਦਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "billing.stripeFailed": "ਭੁਗਤਾਨ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕੋਈ ਚਾਰਜ ਨਹੀਂ ਹੋਇਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "billing.cancelFailed": "ਅਸੀਂ ਤੁਹਾਡੀ Parley Plus ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਰੱਦ ਨਹੀਂ ਕਰ ਸਕੇ, ਇਸ ਲਈ ਤੁਹਾਡਾ ਖਾਤਾ ਮਿਟਾਇਆ ਨਹੀਂ ਗਿਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
   "plus.required": "ਇਸ ਲਈ Parley Plus ਚਾਹੀਦਾ ਹੈ।",

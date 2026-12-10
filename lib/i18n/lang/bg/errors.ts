@@ -10,6 +10,7 @@ export const bg: Translation<typeof en> = {
   "billing.sessionInvalid": "Не успяхме да проверим това плащане. Опитайте отново от Parley Plus.",
   "billing.sessionNotFound": "Не успяхме да намерим това плащане в акаунта ви.",
   "billing.noSubscription": "Все още нямате абонамент за Parley Plus, който да управлявате.",
+  "billing.renewalFailed": "Абонаментът не можа да бъде променен. Опитайте отново след малко.",
   "billing.stripeFailed": "Плащането не можа да започне. Нищо не е таксувано. Опитайте отново след малко.",
   "billing.cancelFailed": "Не успяхме да отменим абонамента ви за Parley Plus, затова акаунтът ви не е изтрит. Опитайте отново след малко.",
   "plus.required": "За това е нужен Parley Plus.",

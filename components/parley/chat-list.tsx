@@ -963,7 +963,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
               aria-label={t("chats.folders.new")}
               title={t("chats.folders.new")}
               onClick={() => setFolderSheet({ open: true, folder: null })}
-              className="glass hit-area grid size-[30px] shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-base hover:text-foreground active:scale-[0.92]"
+              className="glass hit-area relative grid size-[30px] shrink-0 place-items-center rounded-full text-muted-foreground transition-[color,transform] duration-base hover:text-foreground active:scale-[0.92]"
             >
               <Plus className="size-4" strokeWidth={2.2} aria-hidden />
             </button>

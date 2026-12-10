@@ -10,6 +10,7 @@ export const ky: Translation<typeof en> = {
   "billing.sessionInvalid": "Ал төлөмдү текшере алган жокпуз. Parley Plus’тан кайра аракет кылыңыз.",
   "billing.sessionNotFound": "Ал төлөмдү эсебиңизден таба алган жокпуз.",
   "billing.noSubscription": "Сизде башкара турган Parley Plus жазылуусу али жок.",
+  "billing.renewalFailed": "Жазылууну өзгөртүү мүмкүн болбоду. Бир аздан кийин кайра аракет кылыңыз.",
   "billing.stripeFailed": "Төлөмдү баштоо мүмкүн болбоду. Эч нерсе чегерилген жок. Бир аздан кийин кайра аракет кылыңыз.",
   "billing.cancelFailed": "Parley Plus жазылуусун токтото албадык, ошондуктан эсебиңиз өчүрүлгөн жок. Бир аздан кийин кайра аракет кылыңыз.",
   "plus.required": "Бул үчүн Parley Plus керек.",

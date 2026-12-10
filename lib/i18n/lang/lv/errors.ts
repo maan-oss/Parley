@@ -10,6 +10,7 @@ export const lv: Translation<typeof en> = {
   "billing.sessionInvalid": "Mēs nevarējām pārbaudīt šo maksājumu. Mēģiniet vēlreiz no Parley Plus.",
   "billing.sessionNotFound": "Mēs nevarējām atrast šo maksājumu jūsu kontā.",
   "billing.noSubscription": "Jums vēl nav Parley Plus abonementa, ko pārvaldīt.",
+  "billing.renewalFailed": "Abonementu neizdevās mainīt. Pēc brīža mēģiniet vēlreiz.",
   "billing.stripeFailed": "Maksājumu nevarēja sākt. Nekas nav iekasēts. Mēģiniet vēlreiz pēc brīža.",
   "billing.cancelFailed": "Mēs nevarējām atcelt jūsu Parley Plus abonementu, tāpēc jūsu konts netika dzēsts. Mēģiniet vēlreiz pēc brīža.",
   "plus.required": "Tam ir vajadzīgs Parley Plus.",

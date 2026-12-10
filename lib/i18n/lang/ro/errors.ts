@@ -10,6 +10,7 @@ export const ro: Translation<typeof en> = {
   "billing.sessionInvalid": "Nu am putut verifica plata respectivă. Încercați din nou din Parley Plus.",
   "billing.sessionNotFound": "Nu am găsit plata respectivă în contul dvs.",
   "billing.noSubscription": "Nu aveți încă un abonament Parley Plus de gestionat.",
+  "billing.renewalFailed": "Abonamentul nu a putut fi modificat. Încearcă din nou peste câteva momente.",
   "billing.stripeFailed": "Plata nu a putut fi pornită. Nu s-a facturat nimic. Încercați din nou peste puțin timp.",
   "billing.cancelFailed": "Nu am putut anula abonamentul dvs. Parley Plus, deci contul dvs. nu a fost șters. Încercați din nou peste puțin timp.",
   "plus.required": "Pentru asta e nevoie de Parley Plus.",

@@ -126,6 +126,36 @@ try {
   log(rows[0]?.status === "active" && rows[0]?.billing_interval === "monthly" && rows[0]?.price_id === "price_mock_monthly", "the stored subscription is active, monthly, on the monthly price", JSON.stringify(rows[0] ?? null));
   log(rows[0]?.cancel_at_end === false, "the subscription is not set to end");
 
+  // The gift in the title row lists what Plus gives, ticked as theirs.
+  await page.getByRole("button", { name: "What you have", exact: true }).click();
+  const perks = page.getByRole("dialog", { name: "What you have" });
+  await perks.waitFor({ timeout: T });
+  log(await perks.getByText("Six complete looks").isVisible(), "the gift opens what the member has");
+  log(await perks.getByText(/Renews on/).isVisible(), "and says when it renews");
+  await shot(page, "4c-gift.png");
+  await page.keyboard.press("Escape");
+  await perks.waitFor({ state: "detached", timeout: T }).catch(() => {});
+
+  // Cancelling, from the end of the page: it asks, then the subscription runs to the end of its period and says so.
+  await page.getByRole("button", { name: "Cancel subscription", exact: true }).click();
+  const ask = page.getByRole("dialog", { name: "Cancel Parley Plus?" });
+  await ask.waitFor({ timeout: T });
+  log(await ask.getByText(/stays on until/).isVisible(), "cancelling asks first, saying Plus stays on until the period ends");
+  await ask.getByRole("button", { name: "Cancel subscription", exact: true }).click();
+  await page.getByText(/Ends on/).waitFor({ timeout: T }).then(
+    () => log(true, "after cancelling, the panel says when Plus ends"),
+    (e) => log(false, "after cancelling, the panel says when Plus ends", e.message.split("\n")[0]),
+  );
+  log((await subsOf(piaId))[0]?.cancel_at_end === true, "the subscription is set to end at the period's end");
+  log(await page.getByText("You have Parley Plus").isVisible(), "and Plus stays on until then");
+  await shot(page, "4d-cancelled.png");
+  await page.getByRole("button", { name: "Keep Parley Plus", exact: true }).click();
+  await page.getByText(/Renews on/).waitFor({ timeout: T }).then(
+    () => log(true, "keeping it after all sets it renewing again"),
+    (e) => log(false, "keeping it after all sets it renewing again", e.message.split("\n")[0]),
+  );
+  log((await subsOf(piaId))[0]?.cancel_at_end === false, "the subscription is no longer set to end");
+
   // A second visit doesn't celebrate again.
   await page.reload();
   await page.getByRole("heading", { name: "Parley Plus", level: 2 }).waitFor({ timeout: T });
@@ -155,6 +185,7 @@ try {
   log(await nina.getByText("Yours for good. Thank you for supporting Parley.").isVisible(), "a one-time supporter sees that Plus is theirs for good");
   log((await nina.getByText(/Renews on|Ends on/).count()) === 0, "a one-time supporter has no renewal or end date");
   log((await nina.getByRole("button", { name: "Manage subscription", exact: true }).count()) === 0, "there is nothing to manage for a one-time supporter");
+  log((await nina.getByRole("button", { name: "Cancel subscription", exact: true }).count()) === 0, "and nothing to cancel");
   await shot(nina, "4c-one-time.png");
   const ninaRows = await subsOf(ninaId);
   log(ninaRows.length === 1 && ninaRows[0]?.status === "active" && ninaRows[0]?.billing_interval === "once" && ninaRows[0]?.price_id === "price_mock_once", "the stored one-time payment is active, one time, on the one-time price", JSON.stringify(ninaRows[0] ?? null));

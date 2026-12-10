@@ -10,6 +10,7 @@ export const uk: Translation<typeof en> = {
   "billing.sessionInvalid": "Не вдалося перевірити цей платіж. Спробуйте знову з Parley Plus.",
   "billing.sessionNotFound": "Не вдалося знайти цей платіж у вашому обліковому записі.",
   "billing.noSubscription": "У вас ще немає підписки Parley Plus для керування.",
+  "billing.renewalFailed": "Не вдалося змінити підписку. Спробуйте ще раз трохи згодом.",
   "billing.stripeFailed": "Не вдалося почати платіж. Нічого не списано. Спробуйте знову за мить.",
   "billing.cancelFailed": "Не вдалося скасувати підписку Parley Plus, тож обліковий запис не видалено. Спробуйте знову за мить.",
   "plus.required": "Для цього потрібен Parley Plus.",

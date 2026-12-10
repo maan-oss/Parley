@@ -553,14 +553,16 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
                 ? { x: 0, transition: still ? { duration: 0 } : { type: "spring", visualDuration: 0.34, bounce: 0 } }
                 : trio
                   ? { width: 400, transition: still ? { duration: 0 } : { duration: 0.3, ease: [0.32, 0.72, 0, 1] } }
-                  : { width: "100%", transition: { duration: 0 } }
+                  : { width: "100%", opacity: 1, transition: { duration: 0 } }
             }
             exit={
               over
                 ? { x: side, transition: still ? { duration: 0 } : { duration: 0.26, ease: [0.32, 0.72, 0, 1] } }
                 : trio && !still
                   ? { width: 0, opacity: 0, transition: { duration: 0.24, ease: [0.32, 0.72, 0, 1] } }
-                  : { opacity: 1, transition: { duration: 0 } }
+                  : // On a phone the push has already taken it off (slid away, or faded where the info was built in place). It goes
+                    // unseen: at full opacity for its last frame, a faded info flashed back over the chat.
+                    { opacity: 0, transition: { duration: 0 } }
             }
           >
             <PanelIn className="min-h-0 flex-1 trio:w-[400px] trio:shrink-0">{list ? <BroadcastInfo listId={chatId} className="min-h-0 flex-1" /> : <InfoScreen chatId={chatId} className="min-h-0 flex-1" />}</PanelIn>

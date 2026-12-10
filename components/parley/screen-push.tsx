@@ -42,11 +42,16 @@ export function buildNextPush() {
 }
 const BUILD_IN_MS = 260;
 const BUILD_OUT_MS = 240;
-function build(layers: Layers, into: boolean): Animation[] {
+// `from`: the opacity a build cut short had reached (back tapped as the info came in, or the info opened again as it went): the
+// next one turns round from there, in the time the rest of the way takes, rather than snapping to its start.
+function build(layers: Layers, into: boolean, from?: number): Animation[] {
   buildAt = -Infinity;
-  const timing: KeyframeAnimationOptions = { duration: into ? BUILD_IN_MS : BUILD_OUT_MS, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "both" };
+  const start = from ?? (into ? 0 : 1);
+  const end = into ? 1 : 0;
+  const ms = (into ? BUILD_IN_MS : BUILD_OUT_MS) * Math.max(0.35, Math.abs(end - start));
+  const timing: KeyframeAnimationOptions = { duration: ms, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "both" };
   return [
-    layers.over?.animate(into ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], timing),
+    layers.over?.animate([{ opacity: start }, { opacity: end }], timing),
     layers.shade?.animate([{ opacity: 0 }, { opacity: 0 }], timing),
   ].filter((x): x is Animation => !!x);
 }
@@ -136,6 +141,8 @@ export function usePush(
   // its own place for the frame or two before that, over the screen beneath: a flash of the screen just closed. It is let go
   // when the next move starts, or when the screens change otherwise.
   const parked = useRef<Animation[]>([]);
+  // A build (the info built in place) cut short: the opacity its screen had reached, for the next move to start from.
+  const buildFrom = useRef<number | null>(null);
   useLayoutEffect(() => {
     for (const a of parked.current) a.cancel();
     parked.current = [];
@@ -150,8 +157,10 @@ export function usePush(
     const end = move === "in" ? 0 : 1;
     const slidAlready = move === "out" && performance.now() - popped.current < 400 && (browserSlid.current ?? iosBrowser());
     const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
-    const building = performance.now() - buildAt < 900 && start === (move === "in" ? 1 : 0);
-    const anims = building ? build(layers, move === "in") : run(layers, sign, start, end, ms, EASE);
+    const resumed = buildFrom.current;
+    buildFrom.current = null;
+    const building = resumed !== null || (performance.now() - buildAt < 900 && start === (move === "in" ? 1 : 0));
+    const anims = building ? build(layers, move === "in", resumed ?? undefined) : run(layers, sign, start, end, ms, EASE);
     // The screen being left takes no taps while it moves: going back, the top screen slides off to the side and the corner
     // it leaves last is where the screen beneath has its own buttons (Channels' + over Chats' +), so a tap meant for the
     // screen coming back landed on the one going. The screen arriving keeps its taps (back can be tapped mid-slide).
@@ -170,6 +179,7 @@ export function usePush(
       leaving?.style.removeProperty("pointer-events");
       live = false;
       from.current = done ? null : offsetOf(layers.over, sign);
+      if (building && !done && layers.over) buildFrom.current = Number(getComputedStyle(layers.over).opacity);
       for (const a of anims) {
         if (done && move === "out" && a.effect instanceof KeyframeEffect && a.effect.target === layers.over) parked.current.push(a);
         else a.cancel();
@@ -178,7 +188,9 @@ export function usePush(
   }, [move, sign, over, under, shade]);
   // Between moves the next one starts from its own end, not from where an earlier one stopped.
   useEffect(() => {
-    if (!move) from.current = null;
+    if (move) return;
+    from.current = null;
+    buildFrom.current = null;
   }, [move]);
 
   // The pull. The finger sets the place directly (no render per move); on release the rest is an animation, kept until

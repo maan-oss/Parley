@@ -10,6 +10,7 @@ export const si: Translation<typeof en> = {
   "billing.sessionInvalid": "එම ගෙවීම පරීක්ෂා කළ නොහැකි විය. Parley Plus වෙතින් නැවත උත්සාහ කරන්න.",
   "billing.sessionNotFound": "ඔබගේ ගිණුමේ එම ගෙවීම සොයා ගත නොහැකි විය.",
   "billing.noSubscription": "කළමනාකරණය කිරීමට ඔබට තවම Parley Plus දායකත්වයක් නැත.",
+  "billing.renewalFailed": "දායකත්වය වෙනස් කළ නොහැකි විය. මඳ වේලාවකින් නැවත උත්සාහ කරන්න.",
   "billing.stripeFailed": "ගෙවීම ආරම්භ කළ නොහැකි විය. කිසිවක් අය කර නැත. මොහොතකින් නැවත උත්සාහ කරන්න.",
   "billing.cancelFailed": "ඔබගේ Parley Plus දායකත්වය අවලංගු කළ නොහැකි විය, එබැවින් ඔබගේ ගිණුම මකා දමා නැත. මොහොතකින් නැවත උත්සාහ කරන්න.",
   "plus.required": "මේ සඳහා Parley Plus අවශ්‍යයි.",

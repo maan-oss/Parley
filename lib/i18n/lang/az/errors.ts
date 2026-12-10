@@ -10,6 +10,7 @@ export const az: Translation<typeof en> = {
   "billing.sessionInvalid": "Bu ödənişi yoxlaya bilmədik. Parley Plus-dan yenidən cəhd edin.",
   "billing.sessionNotFound": "Bu ödənişi hesabınızda tapa bilmədik.",
   "billing.noSubscription": "Hələ idarə edəcəyiniz Parley Plus abunəliyiniz yoxdur.",
+  "billing.renewalFailed": "Abunəliyi dəyişmək mümkün olmadı. Bir azdan yenidən cəhd edin.",
   "billing.stripeFailed": "Ödəniş başlaya bilmədi. Heç nə ödənilməyib. Bir az sonra yenidən cəhd edin.",
   "billing.cancelFailed": "Parley Plus abunəliyinizi ləğv edə bilmədik, buna görə hesabınız silinmədi. Bir az sonra yenidən cəhd edin.",
   "plus.required": "Bunun üçün Parley Plus lazımdır.",

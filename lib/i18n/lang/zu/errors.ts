@@ -10,6 +10,7 @@ export const zu: Translation<typeof en> = {
   "billing.sessionInvalid": "Asikwazanga ukuhlola lokho kukhokha. Zama futhi kusuka ku-Parley Plus.",
   "billing.sessionNotFound": "Asikwazanga ukuthola lokho kukhokha ku-akhawunti yakho.",
   "billing.noSubscription": "Awunayo i-subscription ye-Parley Plus ongayiphatha okwamanje.",
+  "billing.renewalFailed": "Okubhaliselwe akukwazanga ukushintshwa. Zama futhi emzuzwini.",
   "billing.stripeFailed": "Ukukhokha akukwazanga ukuqala. Akukho okushajiwe. Zama futhi ngemuva kwesikhashana.",
   "billing.cancelFailed": "Asikwazanga ukukhansela i-subscription yakho ye-Parley Plus, ngakho i-akhawunti yakho ayikasulwa. Zama futhi ngemuva kwesikhashana.",
   "plus.required": "Lokhu kudinga i-Parley Plus.",

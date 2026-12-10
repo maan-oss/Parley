@@ -20,6 +20,7 @@ import { useI18n } from "./i18n";
 import { RevealLine } from "./reveal-line";
 import { StatusHalo } from "./status-strip";
 import { Avatar, Spinner, spring, useReduceMotion } from "./ui";
+import { loadMorph } from "./chat-morph";
 
 // The call key opening into its two calls: one spring with a touch of give, so it lands as a thing pulled open does.
 const UNFOLD = { type: "spring", visualDuration: 0.34, bounce: 0.14 } as const;
@@ -28,8 +29,10 @@ const FOLD = { type: "spring", visualDuration: 0.24, bounce: 0 } as const;
 // back arrow and the … key, so the three round keys read as one set.
 const KEY = 44;
 // A round glass key over the wallpaper.
+// `relative`: the 44 px touch area (hit-area) is sized to the key itself; unpositioned, it took the whole header, so a tap meant
+// for the picture or the name (or between them) could land on the last key.
 const GLASS_KEY =
-  "glass solid-face press-quiet hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-[transform,box-shadow] duration-base active:scale-[0.92]";
+  "glass solid-face press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)] transition-[transform,box-shadow] duration-base active:scale-[0.92]";
 
 // `lead`: what goes before it, quieter (a business's category, before its online).
 export type PortraitPresence = { kind: "online" | "seen" | "info"; text: string; lead?: string };
@@ -75,6 +78,10 @@ export function PortraitHead({
   const { t } = useI18n();
   const avatarRef = useRef<HTMLSpanElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
+  // The flight into the info (portrait-morph.ts) loads once this header is drawn, ready for the first tap.
+  useEffect(() => {
+    void loadMorph();
+  }, []);
   const line = linkLine ? "link" : activity ? activity.kind : presence.kind;
   const hasLine = !!(linkLine || activity || presence.text);
   return (
@@ -251,7 +258,7 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
     go();
   };
   // No grey disc under the pointer (it read as a halo over the key just opened): the glyph lifts a touch instead.
-  const key = "hit-area grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-base focus-visible:bg-foreground/[0.06] active:scale-[0.92] [&>svg]:transition-transform [&>svg]:duration-base hover:[&>svg]:scale-110";
+  const key = "hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-base focus-visible:bg-foreground/[0.06] active:scale-[0.92] [&>svg]:transition-transform [&>svg]:duration-base hover:[&>svg]:scale-110";
   return (
     <div className="relative size-11 shrink-0">
       <button

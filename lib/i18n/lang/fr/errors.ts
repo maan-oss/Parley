@@ -10,6 +10,7 @@ export const fr: Translation<typeof en> = {
   "billing.sessionInvalid": "Nous n’avons pas pu vérifier ce paiement. Réessayez depuis Parley Plus.",
   "billing.sessionNotFound": "Nous n’avons pas trouvé ce paiement sur votre compte.",
   "billing.noSubscription": "Vous n’avez pas encore d’abonnement Parley Plus à gérer.",
+  "billing.renewalFailed": "L’abonnement n’a pas pu être modifié. Réessayez dans un instant.",
   "billing.stripeFailed": "Le paiement n’a pas pu démarrer. Aucun montant n’a été débité. Réessayez dans un instant.",
   "billing.cancelFailed": "Nous n’avons pas pu résilier votre abonnement Parley Plus, donc votre compte n’a pas été supprimé. Réessayez dans un instant.",
   "plus.required": "Cela nécessite Parley Plus.",

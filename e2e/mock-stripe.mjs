@@ -255,6 +255,15 @@ export async function stripeStand(req, res, url, raw) {
     const s = state.subs.get(id);
     if (!s) return send(errorBody(404, "resource_missing", "No such subscription"));
     if (req.method === "GET") return send(body(200, pub(s)));
+    // Cancel at the period's end, or take that back (the renewal switch on the Plus page).
+    if (req.method === "POST") {
+      const at = form.get("cancel_at_period_end");
+      if (at === "true" || at === "false") {
+        s.cancel_at_period_end = at === "true";
+        sendWebhook("customer.subscription.updated", pub(s));
+      }
+      return remember(body(200, pub(s)));
+    }
     if (req.method === "DELETE") {
       if (s.status !== "canceled") {
         s.status = "canceled";

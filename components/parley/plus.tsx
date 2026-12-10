@@ -7,11 +7,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Check, ChevronRight, Film, Lock, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
+import { AppWindow, Check, Film, Gift, Lock, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
 import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isCustomAppTheme, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
 import { flushSync } from "react-dom";
-import { useRouter } from "next/navigation";
 import { motionReduced } from "./spring-css";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
@@ -21,7 +20,7 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, FitText, Group, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, FitText, Group, IconButton, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
 
@@ -159,7 +158,6 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const { lang, errorText } = useI18n();
   const { state } = useApp();
   const { status, refresh } = usePlus(true);
-  const router = useRouter();
   const [ret] = useState<Return>(readReturn);
   const [prices, setPrices] = useState<Prices>(null);
   const [plan, setPlan] = useState<Interval>("monthly");
@@ -169,6 +167,8 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const [stillWaiting, setStillWaiting] = useState(false);
   const cancelled = ret.kind === "cancelled";
   const [celebrate, setCelebrate] = useState(false);
+  // Cancelling asks first (a sheet), then tells Stripe; keeping it after all is one tap.
+  const [asking, setAsking] = useState(false);
   const reduce = usePrefersReducedMotion();
   // A member's card wears the look they chose (its wallpaper, its bubble colour); everyone else sees Dawn.
   const chosenWall = state.settings.wallpaperDefault;
@@ -256,6 +256,15 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
       return;
     }
     window.location.assign(r.data.url);
+  };
+
+  const renewal = async (renew: boolean) => {
+    setBusy(true);
+    setError(null);
+    const r = await call<{ cancelAtEnd: boolean; endsAt: number }>("/api/billing/renewal", { renew });
+    if (!r.ok) setError(r.code);
+    else await refresh();
+    setBusy(false);
   };
 
   const plusNow = !!status?.plus;
@@ -386,16 +395,6 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
       {/* Without Plus, the choice of plan (or that a payment is being confirmed) right under the banner, before what it gives. */}
       {!plusNow && subscription}
 
-      {/* What Plus gives, each a tile that takes you to it: the looks, the colours, the chat header below, or your photo. */}
-      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3">
-        <Perk icon={Sparkles} title={t("settings.plus.perk.looks")} onClick={() => goTo("plus-look-set")} />
-        <Perk icon={Palette} title={t("settings.plus.perk.wallpapers")} onClick={() => goTo("plus-look-set")} />
-        <Perk icon={Paintbrush} title={t("settings.plus.perk.colours")} onClick={() => goTo("plus-looks")} />
-        {icons && <Perk icon={AppWindow} title={t("settings.plus.perk.icon")} onClick={() => goTo("plus-icons")} />}
-        <Perk icon={PanelTop} title={t("settings.plus.perk.portrait")} onClick={() => goTo("plus-chat-style")} />
-        <Perk icon={Film} title={t("settings.plus.perk.moving")} onClick={() => router.push("/settings/account")} />
-      </div>
-
       <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
 
       <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} icons={icons} />
@@ -404,7 +403,40 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
 
       {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
 
-
+      {/* Last on the page, a monthly subscription's way out (it runs to the end of the period it is in), or, once it is set to
+          end, the way to keep it after all. A one-time Plus has neither: it never renews. */}
+      {plusNow && !forever && selling && (
+        <div className="pt-3" data-plus-renewal>
+          {status?.cancelAtEnd ? (
+            <Button variant="glass" className="w-full" onClick={() => void renewal(true)} disabled={busy}>
+              {busy ? <Spinner size={16} /> : t("settings.plus.keep")}
+            </Button>
+          ) : (
+            <Button variant="glass" className="w-full text-(--danger)" onClick={() => setAsking(true)} disabled={busy}>
+              {busy ? <Spinner size={16} /> : t("settings.plus.cancel")}
+            </Button>
+          )}
+        </div>
+      )}
+      <Sheet open={asking} onClose={() => setAsking(false)} title={t("settings.plus.cancelTitle")}>
+        <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
+          <p className="text-[14.5px] leading-relaxed text-muted-foreground" suppressHydrationWarning>
+            {t("settings.plus.cancelBody", { date: dateText(status?.endsAt, lang) })}
+          </p>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <Button variant="glass" onClick={() => setAsking(false)}>{t("settings.plus.keep")}</Button>
+            <Button
+              variant="destructive"
+              onClick={() => {
+                setAsking(false);
+                void renewal(false);
+              }}
+            >
+              {t("settings.plus.cancel")}
+            </Button>
+          </div>
+        </div>
+      </Sheet>
 
       {/* Shown once, and only after coming back from a payment. */}
       <AnimatePresence>
@@ -414,32 +446,66 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   );
 }
 
-// One of the things Plus gives: its mark in the Plus metal's colour on a soft disc (no solid tile), its name, and a press
-// that goes to it.
-function Perk({ icon: Icon, title, onClick }: { icon: typeof Sparkles; title: string; onClick: () => void }) {
+// The gift in the Plus page's title row: what Plus gives, and for a member that it is theirs, in a sheet.
+export function PlusGiftButton() {
+  const t = useT();
+  const { state } = useApp();
+  const offered = usePlusOffered();
+  const mounted = useMounted();
+  const [open, setOpen] = useState(false);
+  const member = !!state.plusOn && !!state.plus?.plus;
+  if (!mounted || !(offered || member)) return null;
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="glass group relative flex min-h-[92px] flex-col justify-between gap-3 rounded-[20px] p-3.5 text-start transition-transform duration-150 active:scale-[0.97]"
-    >
-      <span className="flex items-center justify-between">
-        <span aria-hidden className="grid size-9 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
-          <Icon size={18} strokeWidth={1.9} />
-        </span>
-        <ChevronRight size={15} strokeWidth={2} aria-hidden className="text-muted-foreground/70 transition-transform duration-150 group-hover:translate-x-0.5 rtl:-scale-x-100" />
-      </span>
-      <span className="text-[14px] leading-snug font-semibold text-balance">{title}</span>
-    </button>
+    <>
+      <IconButton label={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} icon={Gift} tone="bar" onClick={() => setOpen(true)} data-plus-gift />
+      <PlusPerksSheet open={open} onClose={() => setOpen(false)} />
+    </>
   );
 }
 
-// Goes to a part of the Plus page, and lights it for a moment so the eye finds it.
-function goTo(id: string) {
-  const el = document.getElementById(id)?.closest("section") ?? document.getElementById(id);
-  if (!el) return;
-  el.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "start" });
-  if (!motionReduced()) el.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.08)" }, { filter: "brightness(1)" }], { duration: 900, delay: 350, easing: "ease-in-out" });
+// Everything Plus adds, each with a line on what it does. A member's list is what they have (each ticked, with how long it
+// lasts under the title); anyone else's is what they would get.
+function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
+  const { lang } = useI18n();
+  const { status } = usePlus(open);
+  const { state } = useApp();
+  const member = status ? !!status.plus : !!state.plus?.plus;
+  const icons = !inPhoneApp();
+  const perks: { key: string; icon: typeof Sparkles; title: Key; text: Key }[] = [
+    { key: "looks", icon: Sparkles, title: "settings.plus.perk.looks", text: "settings.plus.perkText.looks" },
+    { key: "wallpapers", icon: Palette, title: "settings.plus.perk.wallpapers", text: "settings.plus.perkText.wallpapers" },
+    { key: "colours", icon: Paintbrush, title: "settings.plus.perk.colours", text: "settings.plus.perkText.colours" },
+    ...(icons ? [{ key: "icon", icon: AppWindow, title: "settings.plus.perk.icon" as Key, text: "settings.plus.perkText.icon" as Key }] : []),
+    { key: "portrait", icon: PanelTop, title: "settings.plus.perk.portrait", text: "settings.plus.perkText.portrait" },
+    { key: "moving", icon: Film, title: "settings.plus.perk.moving", text: "settings.plus.perkText.moving" },
+  ];
+  const lasts =
+    member && status
+      ? status.interval === "once"
+        ? t("settings.plus.forever")
+        : status.cancelAtEnd
+          ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
+          : t("settings.plus.renewsOn", { date: dateText(status.endsAt, lang) })
+      : undefined;
+  return (
+    <Sheet open={open} onClose={onClose} title={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} description={lasts}>
+      <ul className="flex flex-col px-4 pb-6" data-plus-perks>
+        {perks.map(({ key, icon: Icon, title, text }) => (
+          <li key={key} className="flex items-start gap-3.5 py-2.5">
+            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
+              <Icon size={19} strokeWidth={1.9} />
+            </span>
+            <span className="min-w-0 flex-1 pt-px">
+              <span className="block text-[15px] leading-snug font-semibold">{t(title)}</span>
+              <span className="mt-0.5 block text-[13.5px] leading-snug text-pretty text-muted-foreground">{t(text)}</span>
+            </span>
+            {member && <Check size={18} strokeWidth={2.2} aria-hidden className="mt-2.5 shrink-0 text-(--metal-mid) dark:text-(--metal-top)" />}
+          </li>
+        ))}
+      </ul>
+    </Sheet>
+  );
 }
 
 // A change of look or colour as one soft cross-fade of the whole page rather than a snap: the page is drawn the new way in
