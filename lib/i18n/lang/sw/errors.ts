@@ -12,7 +12,7 @@ export const sw: Translation<typeof en> = {
   "billing.noSubscription": "Bado huna usajili wa Parley Plus wa kusimamia.",
   "billing.stripeFailed": "Malipo hayakuweza kuanza. Hakuna kiasi kilichokatwa. Jaribu tena baada ya muda mfupi.",
   "billing.cancelFailed": "Hatukuweza kughairi usajili wako wa Parley Plus, kwa hivyo akaunti yako haikufutwa. Jaribu tena baada ya muda mfupi.",
-  "plus.required": "Mandhari za premium zinahitaji Parley Plus.",
+  "plus.required": "Hii inahitaji Parley Plus.",
   "contacts.messagesRefused": "{name} hakubali mazungumzo mapya kutoka kwako.",
   "contacts.noNumbers": "Chagua angalau anwani moja yenye namba ya simu.",
   "contacts.tooMany": "Chagua hadi anwani {max} kwa mara moja.",

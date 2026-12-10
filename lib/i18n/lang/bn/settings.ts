@@ -1100,4 +1100,9 @@ export const bn: Translation<typeof en> = {
   "install.done": "Parley ইনস্টল হয়েছে",
   "appearance.previewIn": "শনিবারের প্ল্যান কি ঠিক আছে?",
   "appearance.previewOut": "হ্যাঁ! নয়টায় দেখা হচ্ছে ☕",
+  "plus.perk.portrait": "পোর্ট্রেট চ্যাট হেডার",
+  "plus.perk.moving": "চলমান প্রোফাইল ছবি",
+  "plus.chatStyle": "চ্যাট হেডার",
+  "plus.chatStyle.classic": "ক্লাসিক",
+  "plus.chatStyle.portrait": "পোর্ট্রেট",
 };

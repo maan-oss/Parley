@@ -12,7 +12,7 @@ export const cs: Translation<typeof en> = {
   "billing.noSubscription": "Zatím nemáte předplatné Parley Plus, které byste mohli spravovat.",
   "billing.stripeFailed": "Platbu se nepodařilo spustit. Nic nebylo strženo. Zkuste to za chvíli znovu.",
   "billing.cancelFailed": "Vaše předplatné Parley Plus se nepodařilo zrušit, takže váš účet nebyl smazán. Zkuste to za chvíli znovu.",
-  "plus.required": "Prémiové tapety vyžadují Parley Plus.",
+  "plus.required": "K tomu potřebujete Parley Plus.",
   "contacts.messagesRefused": "{name} vám nové chaty nepřijímá.",
   "contacts.noNumbers": "Vyberte alespoň jeden kontakt s telefonním číslem.",
   "contacts.tooMany": "Najednou vyberte nejvýše {max} kontaktů.",

@@ -368,4 +368,5 @@ export const th: Translation<typeof en> = {
   "editor.aspect.square": "สี่เหลี่ยมจัตุรัส",
   "editor.trimLong": "สูงสุด {max} วินาที เลื่อนกรอบเพื่อเลือกช่วงที่จะแชร์",
   "editor.hdTooLong": "HD ใส่ได้สูงสุด {seconds} วินาที",
+  "photo.movingPlus": "รูปโปรไฟล์เคลื่อนไหวมาพร้อมกับ Parley Plus",
 };

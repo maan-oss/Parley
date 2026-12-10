@@ -1100,4 +1100,9 @@ export const ta: Translation<typeof en> = {
   "install.done": "Parley நிறுவப்பட்டது",
   "appearance.previewIn": "சனிக்கிழமை திட்டம் இன்னும் இருக்கா?",
   "appearance.previewOut": "ஆமா! ஒன்பது மணிக்கு சந்திப்போம் ☕",
+  "plus.perk.portrait": "போர்ட்ரெய்ட் அரட்டைத் தலைப்பு",
+  "plus.perk.moving": "நகரும் சுயவிவரப் படம்",
+  "plus.chatStyle": "அரட்டைத் தலைப்பு",
+  "plus.chatStyle.classic": "கிளாசிக்",
+  "plus.chatStyle.portrait": "போர்ட்ரெய்ட்",
 };

@@ -1100,4 +1100,9 @@ export const nb: Translation<typeof en> = {
   "install.done": "Parley er installert",
   "appearance.previewIn": "Blir det fortsatt lørdag?",
   "appearance.previewOut": "Ja! Vi ses klokka ni ☕",
+  "plus.perk.portrait": "Portrettoverskrift i chatter",
+  "plus.perk.moving": "Profilbilde i bevegelse",
+  "plus.chatStyle": "Chatoverskrift",
+  "plus.chatStyle.classic": "Klassisk",
+  "plus.chatStyle.portrait": "Portrett",
 };

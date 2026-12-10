@@ -12,7 +12,7 @@ export const fa: Translation<typeof en> = {
   "billing.noSubscription": "هنوز اشتراک Parley Plus برای مدیریت ندارید.",
   "billing.stripeFailed": "پرداخت شروع نشد. چیزی از شما کسر نشد. کمی بعد دوباره امتحان کنید.",
   "billing.cancelFailed": "نتوانستیم اشتراک Parley Plus شما را لغو کنیم، پس حساب شما حذف نشد. کمی بعد دوباره امتحان کنید.",
-  "plus.required": "پس‌زمینه‌های ویژه به Parley Plus نیاز دارند.",
+  "plus.required": "برای این کار Parley Plus لازم است.",
   "contacts.messagesRefused": "{name} گفتگوی جدید از شما نمی‌پذیرد.",
   "contacts.noNumbers": "حداقل یک مخاطب دارای شماره تلفن را انتخاب کنید.",
   "contacts.tooMany": "در هر بار حداکثر {max} مخاطب را انتخاب کنید.",

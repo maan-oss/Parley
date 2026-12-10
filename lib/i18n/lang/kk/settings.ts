@@ -1100,4 +1100,9 @@ export const kk: Translation<typeof en> = {
   "install.done": "Parley орнатылды",
   "appearance.previewIn": "Сенбіге уағдаластық күшінде ме?",
   "appearance.previewOut": "Иә! Сағат тоғызда кездесеміз ☕",
+  "plus.perk.portrait": "Портреттік чат тақырыбы",
+  "plus.perk.moving": "Қозғалатын профиль суреті",
+  "plus.chatStyle": "Чат тақырыбы",
+  "plus.chatStyle.classic": "Классикалық",
+  "plus.chatStyle.portrait": "Портрет",
 };

@@ -12,7 +12,7 @@ export const lv: Translation<typeof en> = {
   "billing.noSubscription": "Jums vēl nav Parley Plus abonementa, ko pārvaldīt.",
   "billing.stripeFailed": "Maksājumu nevarēja sākt. Nekas nav iekasēts. Mēģiniet vēlreiz pēc brīža.",
   "billing.cancelFailed": "Mēs nevarējām atcelt jūsu Parley Plus abonementu, tāpēc jūsu konts netika dzēsts. Mēģiniet vēlreiz pēc brīža.",
-  "plus.required": "Premium fona attēliem nepieciešams Parley Plus.",
+  "plus.required": "Tam ir vajadzīgs Parley Plus.",
   "contacts.messagesRefused": "{name} nepieņem no jums jaunas tērzēšanas.",
   "contacts.noNumbers": "Izvēlieties vismaz vienu kontaktu ar tālruņa numuru.",
   "contacts.tooMany": "Vienlaikus izvēlieties līdz {max} kontaktiem.",

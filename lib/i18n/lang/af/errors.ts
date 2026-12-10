@@ -12,7 +12,7 @@ export const af: Translation<typeof en> = {
   "billing.noSubscription": "Jy het nog nie ’n Parley Plus-intekening om te bestuur nie.",
   "billing.stripeFailed": "Betaling kon nie begin word nie. Niks is gehef nie. Probeer weer oor ’n oomblik.",
   "billing.cancelFailed": "Ons kon jou Parley Plus-intekening nie kanselleer nie, so jou rekening is nie uitgevee nie. Probeer weer oor ’n oomblik.",
-  "plus.required": "Premium-muurpapiere benodig Parley Plus.",
+  "plus.required": "Dit vereis Parley Plus.",
   "contacts.messagesRefused": "{name} neem nie nuwe kletse van u aan nie.",
   "contacts.noNumbers": "Kies ten minste een kontak met ’n foonnommer.",
   "contacts.tooMany": "Kies tot {max} kontakte op ’n keer.",

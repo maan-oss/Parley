@@ -368,4 +368,5 @@ export const pt: Translation<typeof en> = {
   "editor.aspect.square": "Quadrado",
   "editor.trimLong": "Até {max} segundos. Deslize o quadro para escolher a parte que quer compartilhar.",
   "editor.hdTooLong": "Em HD cabem até {seconds} segundos",
+  "photo.movingPlus": "Fotos de perfil em movimento vêm com o Parley Plus.",
 };

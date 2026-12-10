@@ -1142,4 +1142,9 @@ export const lt: Translation<typeof en> = {
   "install.done": "Parley įdiegta",
   "appearance.previewIn": "Ar šeštadienis vis dar galioja?",
   "appearance.previewOut": "Taip! Iki devintos ☕",
+  "plus.perk.portrait": "Portretinė pokalbio antraštė",
+  "plus.perk.moving": "Judanti profilio nuotrauka",
+  "plus.chatStyle": "Pokalbio antraštė",
+  "plus.chatStyle.classic": "Klasikinė",
+  "plus.chatStyle.portrait": "Portretas",
 };

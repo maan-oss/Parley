@@ -1114,4 +1114,9 @@ export const en = {
   "install.done": "Parley is installed",
   "appearance.previewIn": "Are we still on for Saturday?",
   "appearance.previewOut": "Yes! See you at nine ☕",
+  "plus.perk.portrait": "Portrait chat header",
+  "plus.perk.moving": "Moving profile photo",
+  "plus.chatStyle": "Chat header",
+  "plus.chatStyle.classic": "Classic",
+  "plus.chatStyle.portrait": "Portrait",
 } satisfies Messages;

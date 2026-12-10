@@ -1100,4 +1100,9 @@ export const uz: Translation<typeof en> = {
   "install.done": "Parley o‘rnatildi",
   "appearance.previewIn": "Shanba kungi reja hali ham kuchdami?",
   "appearance.previewOut": "Ha! Soat to‘qqizda ko‘rishamiz ☕",
+  "plus.perk.portrait": "Portretli chat sarlavhasi",
+  "plus.perk.moving": "Harakatlanuvchi profil rasmi",
+  "plus.chatStyle": "Chat sarlavhasi",
+  "plus.chatStyle.classic": "Klassik",
+  "plus.chatStyle.portrait": "Portret",
 };

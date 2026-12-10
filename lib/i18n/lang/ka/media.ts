@@ -368,4 +368,5 @@ export const ka: Translation<typeof en> = {
   "editor.aspect.square": "კვადრატი",
   "editor.trimLong": "მაქსიმუმ {max} წამი. გადაწიეთ ჩარჩო, რომ აირჩიოთ გასაზიარებელი ნაწილი.",
   "editor.hdTooLong": "HD-ში ეტევა {seconds} წამამდე",
+  "photo.movingPlus": "მოძრავი პროფილის ფოტოები Parley Plus-ს მოჰყვება.",
 };

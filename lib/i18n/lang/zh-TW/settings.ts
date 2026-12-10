@@ -1100,4 +1100,9 @@ export const zhTW: Translation<typeof en> = {
   "install.done": "已安裝 Parley",
   "appearance.previewIn": "週六的約還算數嗎？",
   "appearance.previewOut": "算數！九點見 ☕",
+  "plus.perk.portrait": "人像式聊天頂欄",
+  "plus.perk.moving": "動態大頭貼",
+  "plus.chatStyle": "聊天頂欄",
+  "plus.chatStyle.classic": "經典",
+  "plus.chatStyle.portrait": "人像",
 };

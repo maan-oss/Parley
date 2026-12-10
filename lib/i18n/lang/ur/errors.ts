@@ -12,7 +12,7 @@ export const ur: Translation<typeof en> = {
   "billing.noSubscription": "آپ کے پاس ابھی کوئی Parley Plus سبسکرپشن نہیں ہے جسے منظم کیا جا سکے۔",
   "billing.stripeFailed": "ادائیگی شروع نہیں ہو سکی۔ کوئی رقم نہیں کاٹی گئی۔ کچھ دیر بعد دوبارہ کوشش کریں۔",
   "billing.cancelFailed": "ہم آپ کی Parley Plus سبسکرپشن منسوخ نہیں کر سکے، اس لیے آپ کا اکاؤنٹ حذف نہیں ہوا۔ کچھ دیر بعد دوبارہ کوشش کریں۔",
-  "plus.required": "پریمیم وال پیپرز کے لیے Parley Plus درکار ہے۔",
+  "plus.required": "اس کے لیے Parley Plus درکار ہے۔",
   "contacts.messagesRefused": "{name} اس وقت آپ سے نئی چیٹ قبول نہیں کر رہے۔",
   "contacts.noNumbers": "کم از کم ایک ایسا رابطہ منتخب کریں جس کا فون نمبر ہو۔",
   "contacts.tooMany": "ایک وقت میں زیادہ سے زیادہ {max} رابطے منتخب کریں۔",

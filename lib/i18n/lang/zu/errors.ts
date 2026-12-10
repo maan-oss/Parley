@@ -12,7 +12,7 @@ export const zu: Translation<typeof en> = {
   "billing.noSubscription": "Awunayo i-subscription ye-Parley Plus ongayiphatha okwamanje.",
   "billing.stripeFailed": "Ukukhokha akukwazanga ukuqala. Akukho okushajiwe. Zama futhi ngemuva kwesikhashana.",
   "billing.cancelFailed": "Asikwazanga ukukhansela i-subscription yakho ye-Parley Plus, ngakho i-akhawunti yakho ayikasulwa. Zama futhi ngemuva kwesikhashana.",
-  "plus.required": "Amathimu engxoxo ephrimiyamu adinga i-Parley Plus.",
+  "plus.required": "Lokhu kudinga i-Parley Plus.",
   "contacts.messagesRefused": "U-{name} akakwamukeli izingxoxo ezintsha kuwe.",
   "contacts.noNumbers": "Khetha okungenani oxhumana naye oyedwa onenombolo yefoni.",
   "contacts.tooMany": "Khetha okungafika ku-{max} oxhumana nabo ngesikhathi esisodwa.",

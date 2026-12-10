@@ -3,6 +3,7 @@
 // A profile as a card: the banner across the top, the photo over its lower edge, then the name, the handle and one
 // line about the person. Your own card is editable in place: tap the banner to change it, the photo to change it,
 // and the name or the line to type a new one. Anyone else's card (a bump) is read-only.
+import { retrySealedImage } from "./sealed-retry";
 import { useEffect, useRef, useState } from "react";
 import { Pencil } from "lucide-react";
 import { allowTyping } from "@/lib/focus-gate";
@@ -45,7 +46,7 @@ export function ProfileCard({ person, editable = false, compact = false }: { per
         <div className="relative aspect-[3/1] w-full overflow-hidden rounded-[22px]" style={{ background: person.banner ? undefined : bannerTone(person.hue) }}>
           {person.banner && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img ref={revealWhenLoaded} src={person.banner} alt="" className="size-full object-cover" />
+            <img ref={revealWhenLoaded} src={person.banner} alt="" className="size-full object-cover" onError={retrySealedImage} />
           )}
         </div>
       )}

@@ -1150,4 +1150,9 @@ export const be: Translation<typeof en> = {
   "install.done": "Parley усталяваны",
   "appearance.previewIn": "Мы ўсё яшчэ ў суботу?",
   "appearance.previewOut": "Так! Да сустрэчы а дзявятай ☕",
+  "plus.perk.portrait": "Партрэтная шапка чата",
+  "plus.perk.moving": "Рухомае фота профілю",
+  "plus.chatStyle": "Шапка чата",
+  "plus.chatStyle.classic": "Класічная",
+  "plus.chatStyle.portrait": "Партрэт",
 };

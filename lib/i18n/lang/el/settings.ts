@@ -1100,4 +1100,9 @@ export const el: Translation<typeof en> = {
   "install.done": "Το Parley εγκαταστάθηκε",
   "appearance.previewIn": "Ισχύει ακόμα το Σάββατο;",
   "appearance.previewOut": "Ναι! Τα λέμε στις εννιά ☕",
+  "plus.perk.portrait": "Κεφαλίδα συνομιλίας πορτρέτο",
+  "plus.perk.moving": "Κινούμενη φωτογραφία προφίλ",
+  "plus.chatStyle": "Κεφαλίδα συνομιλίας",
+  "plus.chatStyle.classic": "Κλασική",
+  "plus.chatStyle.portrait": "Πορτρέτο",
 };

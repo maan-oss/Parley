@@ -428,7 +428,10 @@ export function Avatar({
       >
         {/* The initials are a picture of the name, which the control around it already says. */}
         {!shown && !waiting && <span aria-hidden className="relative z-10 drop-shadow-[0_1px_1px_rgb(0_0_0/0.25)]">{glyph ?? initials(name)}</span>}
-        {shown && isMotionPath(shown) && <MotionPhoto src={shown} onError={() => setFailed(attempt)} />}
+        {/* Asked for at an address of its own until the service worker serves the page: a player keeps what a first try was
+            given (the sealed bytes, before the worker could open them) for its address, and would show it again, and so would
+            the viewer opened later on the photo's own address. */}
+        {shown && isMotionPath(shown) && <MotionPhoto src={served ? shown : `${shown}&first=1`} onError={() => setFailed(attempt)} />}
         {shown && !isMotionPath(shown) && (
           // eslint-disable-next-line @next/next/no-img-element
           <img ref={revealWhenLoaded} src={shown} alt="" draggable={false} decoding="async" onError={() => setFailed(attempt)} className="absolute inset-0 z-20 size-full object-cover" />

@@ -368,4 +368,5 @@ export const tr: Translation<typeof en> = {
   "editor.aspect.square": "Kare",
   "editor.trimLong": "En fazla {max} saniye. Paylaşılacak bölümü seçmek için çerçeveyi kaydırın.",
   "editor.hdTooLong": "HD en fazla {seconds} saniyeye sığar",
+  "photo.movingPlus": "Hareketli profil fotoğrafları Parley Plus ile gelir.",
 };

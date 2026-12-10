@@ -368,4 +368,5 @@ export const ko: Translation<typeof en> = {
   "editor.aspect.square": "정사각형",
   "editor.trimLong": "최대 {max}초입니다. 프레임을 밀어 공유할 부분을 고르세요.",
   "editor.hdTooLong": "HD는 {seconds}초까지 가능",
+  "photo.movingPlus": "움직이는 프로필 사진은 Parley Plus에 포함돼요.",
 };

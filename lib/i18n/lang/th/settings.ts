@@ -1100,4 +1100,9 @@ export const th: Translation<typeof en> = {
   "install.done": "ติดตั้ง Parley แล้ว",
   "appearance.previewIn": "วันเสาร์ยังนัดกันอยู่ไหม",
   "appearance.previewOut": "ใช่! เจอกันเก้าโมงนะ ☕",
+  "plus.perk.portrait": "ส่วนหัวแชตแบบภาพบุคคล",
+  "plus.perk.moving": "รูปโปรไฟล์เคลื่อนไหว",
+  "plus.chatStyle": "ส่วนหัวแชต",
+  "plus.chatStyle.classic": "คลาสสิก",
+  "plus.chatStyle.portrait": "ภาพบุคคล",
 };

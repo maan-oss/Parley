@@ -1100,4 +1100,9 @@ export const ur: Translation<typeof en> = {
   "install.done": "Parley انسٹال ہو گئی",
   "appearance.previewIn": "کیا ہفتے کا پروگرام ابھی بھی پکا ہے؟",
   "appearance.previewOut": "ہاں! نو بجے ملتے ہیں ☕",
+  "plus.perk.portrait": "پورٹریٹ چیٹ ہیڈر",
+  "plus.perk.moving": "متحرک پروفائل تصویر",
+  "plus.chatStyle": "چیٹ ہیڈر",
+  "plus.chatStyle.classic": "کلاسک",
+  "plus.chatStyle.portrait": "پورٹریٹ",
 };

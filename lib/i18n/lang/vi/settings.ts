@@ -1100,4 +1100,9 @@ export const vi: Translation<typeof en> = {
   "install.done": "Đã cài đặt Parley",
   "appearance.previewIn": "Thứ Bảy vẫn hẹn chứ?",
   "appearance.previewOut": "Vẫn hẹn! Gặp nhau lúc chín giờ nhé ☕",
+  "plus.perk.portrait": "Đầu trang trò chuyện kiểu chân dung",
+  "plus.perk.moving": "Ảnh hồ sơ chuyển động",
+  "plus.chatStyle": "Đầu trang trò chuyện",
+  "plus.chatStyle.classic": "Cổ điển",
+  "plus.chatStyle.portrait": "Chân dung",
 };

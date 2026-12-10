@@ -1157,4 +1157,9 @@ export const sl: Translation<typeof en> = {
   "install.done": "Parley je nameščen",
   "appearance.previewIn": "Ali sobota še velja?",
   "appearance.previewOut": "Ja! Se vidiva ob devetih ☕",
+  "plus.perk.portrait": "Portretna glava klepeta",
+  "plus.perk.moving": "Premikajoča se profilna slika",
+  "plus.chatStyle": "Glava klepeta",
+  "plus.chatStyle.classic": "Klasična",
+  "plus.chatStyle.portrait": "Portret",
 };

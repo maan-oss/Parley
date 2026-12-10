@@ -1100,4 +1100,9 @@ export const ms: Translation<typeof en> = {
   "install.done": "Parley telah dipasang",
   "appearance.previewIn": "Jadi lagi hari Sabtu?",
   "appearance.previewOut": "Jadi! Jumpa pukul sembilan ☕",
+  "plus.perk.portrait": "Pengepala sembang potret",
+  "plus.perk.moving": "Foto profil bergerak",
+  "plus.chatStyle": "Pengepala sembang",
+  "plus.chatStyle.classic": "Klasik",
+  "plus.chatStyle.portrait": "Potret",
 };

@@ -1131,4 +1131,9 @@ export const hr: Translation<typeof en> = {
   "install.done": "Parley je instaliran",
   "appearance.previewIn": "Vrijedi li još subota?",
   "appearance.previewOut": "Da! Vidimo se u devet ☕",
+  "plus.perk.portrait": "Portretno zaglavlje razgovora",
+  "plus.perk.moving": "Pokretna profilna fotografija",
+  "plus.chatStyle": "Zaglavlje razgovora",
+  "plus.chatStyle.classic": "Klasično",
+  "plus.chatStyle.portrait": "Portret",
 };

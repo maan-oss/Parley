@@ -368,4 +368,5 @@ export const da: Translation<typeof en> = {
   "editor.aspect.square": "Kvadrat",
   "editor.trimLong": "Op til {max} sekunder. Træk rammen for at vælge den del, du vil dele.",
   "editor.hdTooLong": "HD rummer op til {seconds} sekunder",
+  "photo.movingPlus": "Profilbilleder i bevægelse følger med Parley Plus.",
 };

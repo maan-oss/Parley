@@ -1100,4 +1100,9 @@ export const tr: Translation<typeof en> = {
   "install.done": "Parley yüklendi",
   "appearance.previewIn": "Cumartesi hâlâ geçerli mi?",
   "appearance.previewOut": "Evet! Dokuzda görüşürüz ☕",
+  "plus.perk.portrait": "Portre sohbet başlığı",
+  "plus.perk.moving": "Hareketli profil fotoğrafı",
+  "plus.chatStyle": "Sohbet başlığı",
+  "plus.chatStyle.classic": "Klasik",
+  "plus.chatStyle.portrait": "Portre",
 };

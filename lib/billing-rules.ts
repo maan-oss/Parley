@@ -47,6 +47,18 @@ export function isPremiumAppIcon(id: unknown): boolean {
   return isAppIcon(id) && id !== DEFAULT_APP_ICON;
 }
 
+// How a chat's header looks (the chat screen only). "classic" is the bar everyone has; "portrait" (the person's picture large in
+// the middle, their name on a pill under it, round glass keys either side) needs Plus to choose. A lapsed account keeps it.
+export const DEFAULT_CHAT_STYLE = "classic";
+export const CHAT_STYLES = ["classic", "portrait"] as const;
+export type ChatStyle = (typeof CHAT_STYLES)[number];
+export function isChatStyle(id: unknown): id is ChatStyle {
+  return typeof id === "string" && (CHAT_STYLES as readonly string[]).includes(id);
+}
+export function isPremiumChatStyle(id: unknown): boolean {
+  return isChatStyle(id) && id !== DEFAULT_CHAT_STYLE;
+}
+
 export type SubscriptionFacts = { status: string; periodEnd: number; cancelAtEnd: boolean };
 
 // Whether a subscription gives Plus at `now` (milliseconds). A cancellation keeps Plus until the period ends (it is still

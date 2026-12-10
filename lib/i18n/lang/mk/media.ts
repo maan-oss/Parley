@@ -368,4 +368,5 @@ export const mk: Translation<typeof en> = {
   "editor.aspect.square": "Квадрат",
   "editor.trimLong": "До {max} секунди. Лизнете ја рамката за да го изберете делот за споделување.",
   "editor.hdTooLong": "HD собира до {seconds} секунди",
+  "photo.movingPlus": "Подвижните профилни фотографии доаѓаат со Parley Plus.",
 };

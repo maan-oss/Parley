@@ -1100,4 +1100,9 @@ export const te: Translation<typeof en> = {
   "install.done": "Parley ఇన్‌స్టాల్ అయింది",
   "appearance.previewIn": "శనివారం ప్లాన్ ఇంకా ఉందా?",
   "appearance.previewOut": "ఉంది! తొమ్మిదికి కలుద్దాం ☕",
+  "plus.perk.portrait": "పోర్ట్రెయిట్ చాట్ హెడర్",
+  "plus.perk.moving": "కదిలే ప్రొఫైల్ ఫోటో",
+  "plus.chatStyle": "చాట్ హెడర్",
+  "plus.chatStyle.classic": "క్లాసిక్",
+  "plus.chatStyle.portrait": "పోర్ట్రెయిట్",
 };

@@ -1100,4 +1100,9 @@ export const sw: Translation<typeof en> = {
   "install.done": "Parley imesakinishwa",
   "appearance.previewIn": "Bado tuko sawa kwa Jumamosi?",
   "appearance.previewOut": "Ndiyo! Tuonane saa tatu ☕",
+  "plus.perk.portrait": "Kichwa cha gumzo cha picha ya mtu",
+  "plus.perk.moving": "Picha ya wasifu inayosonga",
+  "plus.chatStyle": "Kichwa cha gumzo",
+  "plus.chatStyle.classic": "Ya kawaida",
+  "plus.chatStyle.portrait": "Picha ya mtu",
 };

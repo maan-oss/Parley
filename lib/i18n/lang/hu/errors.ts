@@ -12,7 +12,7 @@ export const hu: Translation<typeof en> = {
   "billing.noSubscription": "Még nincs kezelhető Parley Plus-előfizetése.",
   "billing.stripeFailed": "A fizetést nem sikerült elindítani. Nem történt terhelés. Próbálja újra kis idő múlva.",
   "billing.cancelFailed": "Nem tudtuk lemondani a Parley Plus-előfizetését, ezért a fiókját nem töröltük. Próbálja újra kis idő múlva.",
-  "plus.required": "A prémium háttérképekhez Parley Plus szükséges.",
+  "plus.required": "Ehhez Parley Plus kell.",
   "contacts.messagesRefused": "{name} nem fogad Öntől új csevegéseket.",
   "contacts.noNumbers": "Válasszon ki legalább egy telefonszámmal rendelkező névjegyet.",
   "contacts.tooMany": "Egyszerre legfeljebb {max} névjegyet válasszon.",

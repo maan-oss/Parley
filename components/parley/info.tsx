@@ -33,7 +33,7 @@ import { ScrollPage } from "./shell";
 import { groupCallHref } from "./call-href";
 import { Unfold, BackChevron, Avatar, ActionMenu, CloseX, Button, Empty, FitText, Group, IconButton, Row, Segmented, Sheet, Switch, spring, useNow, type MenuItem, ConfirmSheet, revealWhenLoaded } from "./ui";
 import { ShareLinkPanel } from "./invite";
-import { openChatWithFlight } from "./chat-morph";
+import { morphToChat } from "./chat-morph";
 import { StarredList } from "./starred";
 import { SafetyNumberSheet } from "./safety-number";
 import { ContactSheet, DisappearingSheet, ForwardSheet, PickerSheet, SearchField, WallpaperSheet, disappearingLength, wallpaperName } from "./pickers";
@@ -470,7 +470,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           mirror
           tone="ghost"
           className="trio:hidden"
-          onClick={() => openChatWithFlight(document.querySelector<HTMLElement>(`[data-info-avatar="${chat.id}"]`), chat.id, () => goBack(router, `/chats/${chat.id}`), matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true")}
+          onClick={() => morphToChat(chat.id, () => goBack(router, `/chats/${chat.id}`), matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "true")}
         />
         {/* Beside the chat: a bare close mark at the top corner, and the title straight after it. */}
         <CloseX label={t("info.backToChat")} className="hidden size-10 trio:inline-flex" onClick={() => goBack(router, `/chats/${chat.id}`)} />
@@ -514,7 +514,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             {banner && (
               <button type="button" data-photo={`banner-${banner}`} onClick={() => setBannerOpen(true)} aria-label={t("info.bannerView", { name: shareUser?.name ?? chat.name })} className="focus-inset block size-full">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} />
+                <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} onError={retrySealedImage} />
               </button>
             )}
             <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/[0.12] to-transparent" />
@@ -548,7 +548,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         <div className="mt-2.5 flex max-w-full items-center justify-center gap-1.5 md:mt-2">
           {/* A spacer as wide as the edit button keeps the name in the middle. */}
           {canEditText && <span aria-hidden className="size-8 shrink-0" />}
-          <h2 className="min-w-0 truncate text-[24px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{chat.name}</h2>
+          <h2 data-info-name={chat.id} className="min-w-0 truncate text-[24px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{chat.name}</h2>
           {canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="bar" size="sm" iconSize={14} className="text-muted-foreground" onClick={() => setEditText("name")} />}
         </div>
         <p className="mt-0.5 text-[14.5px] leading-[1.3] text-muted-foreground">
@@ -1102,7 +1102,7 @@ function ShareContactBody({ user }: { user: User }) {
         <div className="relative h-[84px] w-full" style={user.banner ? undefined : { background: bannerTone(user.hue) }}>
           {user.banner && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img ref={revealWhenLoaded} src={user.banner} alt="" className="size-full object-cover" draggable={false} />
+            <img ref={revealWhenLoaded} src={user.banner} alt="" className="size-full object-cover" draggable={false} onError={retrySealedImage} />
           )}
         </div>
         <div className="-mt-10 flex flex-col items-center px-5 text-center">

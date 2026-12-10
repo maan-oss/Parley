@@ -1113,4 +1113,9 @@ export const fr: Translation<typeof en> = {
   "install.done": "Parley est installé",
   "appearance.previewIn": "On se voit toujours samedi ?",
   "appearance.previewOut": "Oui ! À neuf heures ☕",
+  "plus.perk.portrait": "En-tête de discussion portrait",
+  "plus.perk.moving": "Photo de profil animée",
+  "plus.chatStyle": "En-tête de discussion",
+  "plus.chatStyle.classic": "Classique",
+  "plus.chatStyle.portrait": "Portrait",
 };

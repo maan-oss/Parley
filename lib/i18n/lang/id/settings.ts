@@ -1100,4 +1100,9 @@ export const id: Translation<typeof en> = {
   "install.done": "Parley sudah terinstal",
   "appearance.previewIn": "Jadi ketemu hari Sabtu?",
   "appearance.previewOut": "Jadi! Sampai jumpa jam sembilan ☕",
+  "plus.perk.portrait": "Header chat potret",
+  "plus.perk.moving": "Foto profil bergerak",
+  "plus.chatStyle": "Header chat",
+  "plus.chatStyle.classic": "Klasik",
+  "plus.chatStyle.portrait": "Potret",
 };

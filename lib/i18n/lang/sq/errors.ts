@@ -12,7 +12,7 @@ export const sq: Translation<typeof en> = {
   "billing.noSubscription": "Ende nuk keni një abonim Parley Plus për ta menaxhuar.",
   "billing.stripeFailed": "Pagesa nuk mund të nisej. Asgjë nuk u tarifos. Provoni përsëri pas pak.",
   "billing.cancelFailed": "Nuk e anulluam dot abonimin tuaj Parley Plus, prandaj llogaria juaj nuk u fshi. Provoni përsëri pas pak.",
-  "plus.required": "Sfondet premium kërkojnë Parley Plus.",
+  "plus.required": "Për këtë duhet Parley Plus.",
   "contacts.messagesRefused": "{name} nuk po pranon biseda të reja nga ju.",
   "contacts.noNumbers": "Zgjidhni të paktën një kontakt me numër telefoni.",
   "contacts.tooMany": "Zgjidhni deri në {max} kontakte në një herë.",

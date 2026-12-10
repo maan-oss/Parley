@@ -1100,4 +1100,9 @@ export const fa: Translation<typeof en> = {
   "install.done": "Parley نصب شد",
   "appearance.previewIn": "هنوز برای شنبه قرارمان سر جایش است؟",
   "appearance.previewOut": "آره! ساعت نه می‌بینمت ☕",
+  "plus.perk.portrait": "سربرگ گفتگوی پرتره",
+  "plus.perk.moving": "عکس نمایه متحرک",
+  "plus.chatStyle": "سربرگ گفتگو",
+  "plus.chatStyle.classic": "کلاسیک",
+  "plus.chatStyle.portrait": "پرتره",
 };

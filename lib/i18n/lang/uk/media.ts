@@ -380,4 +380,5 @@ export const uk: Translation<typeof en> = {
   "editor.aspect.square": "Квадрат",
   "editor.trimLong": "До {max} секунд. Посуньте рамку, щоб вибрати частину для поширення.",
   "editor.hdTooLong": "У HD вміщується до {seconds} секунд",
+  "photo.movingPlus": "Рухомі фото профілю доступні з Parley Plus.",
 };

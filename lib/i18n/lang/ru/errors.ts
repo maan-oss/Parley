@@ -12,7 +12,7 @@ export const ru: Translation<typeof en> = {
   "billing.noSubscription": "У вас пока нет подписки Parley Plus для управления.",
   "billing.stripeFailed": "Не удалось начать платёж. Списания не было. Попробуйте снова через минуту.",
   "billing.cancelFailed": "Не удалось отменить подписку Parley Plus, поэтому аккаунт не был удалён. Попробуйте снова через минуту.",
-  "plus.required": "Для премиум-обоев нужен Parley Plus.",
+  "plus.required": "Для этого нужен Parley Plus.",
   "contacts.messagesRefused": "{name} не принимает от вас новые чаты.",
   "contacts.noNumbers": "Выберите хотя бы один контакт с номером телефона.",
   "contacts.tooMany": "Выбирайте не более {max} контактов за раз.",

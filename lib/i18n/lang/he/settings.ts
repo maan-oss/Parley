@@ -1117,4 +1117,9 @@ export const he: Translation<typeof en> = {
   "install.done": "Parley הותקן",
   "appearance.previewIn": "אנחנו עדיין בשבת?",
   "appearance.previewOut": "כן! נתראה בתשע ☕",
+  "plus.perk.portrait": "כותרת צ׳אט בסגנון פורטרט",
+  "plus.perk.moving": "תמונת פרופיל זזה",
+  "plus.chatStyle": "כותרת הצ׳אט",
+  "plus.chatStyle.classic": "קלאסית",
+  "plus.chatStyle.portrait": "פורטרט",
 };

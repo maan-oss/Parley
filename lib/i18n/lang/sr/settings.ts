@@ -1125,4 +1125,9 @@ export const sr: Translation<typeof en> = {
   "install.done": "Parley је инсталиран",
   "appearance.previewIn": "Да ли субота још важи?",
   "appearance.previewOut": "Да! Видимо се у девет ☕",
+  "plus.perk.portrait": "Портретно заглавље ћаскања",
+  "plus.perk.moving": "Покретна профилна слика",
+  "plus.chatStyle": "Заглавље ћаскања",
+  "plus.chatStyle.classic": "Класично",
+  "plus.chatStyle.portrait": "Портрет",
 };

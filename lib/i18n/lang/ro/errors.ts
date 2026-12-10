@@ -12,7 +12,7 @@ export const ro: Translation<typeof en> = {
   "billing.noSubscription": "Nu aveți încă un abonament Parley Plus de gestionat.",
   "billing.stripeFailed": "Plata nu a putut fi pornită. Nu s-a facturat nimic. Încercați din nou peste puțin timp.",
   "billing.cancelFailed": "Nu am putut anula abonamentul dvs. Parley Plus, deci contul dvs. nu a fost șters. Încercați din nou peste puțin timp.",
-  "plus.required": "Fundalurile premium necesită Parley Plus.",
+  "plus.required": "Pentru asta e nevoie de Parley Plus.",
   "contacts.messagesRefused": "{name} nu acceptă conversații noi de la dumneavoastră.",
   "contacts.noNumbers": "Alegeți cel puțin un contact cu număr de telefon.",
   "contacts.tooMany": "Alegeți până la {max} contacte odată.",

@@ -1170,4 +1170,9 @@ export const ar: Translation<typeof en> = {
   "install.done": "تم تثبيت Parley",
   "appearance.previewIn": "هل ما زال موعدنا يوم السبت؟",
   "appearance.previewOut": "نعم! أراك في التاسعة ☕",
+  "plus.perk.portrait": "رأس دردشة بأسلوب البورتريه",
+  "plus.perk.moving": "صورة ملف شخصي متحركة",
+  "plus.chatStyle": "رأس الدردشة",
+  "plus.chatStyle.classic": "كلاسيكي",
+  "plus.chatStyle.portrait": "بورتريه",
 };

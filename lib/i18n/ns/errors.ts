@@ -15,7 +15,7 @@ export const en = {
   "billing.noSubscription": "You don’t have a Parley Plus subscription to manage yet.",
   "billing.stripeFailed": "Payment couldn’t be started. Nothing was charged. Try again in a moment.",
   "billing.cancelFailed": "We couldn’t cancel your Parley Plus subscription, so your account wasn’t deleted. Try again in a moment.",
-  "plus.required": "Premium wallpapers need Parley Plus.",
+  "plus.required": "That needs Parley Plus.",
   "contacts.messagesRefused": "{name} isn’t taking new chats from you.",
   "contacts.noNumbers": "Choose at least one contact with a phone number.",
   "contacts.tooMany": "Pick up to {max} contacts at a time.",

@@ -12,7 +12,7 @@ export const ha: Translation<typeof en> = {
   "billing.noSubscription": "Ba ka da biyan kuɗin Parley Plus da za ka sarrafa tukuna.",
   "billing.stripeFailed": "Ba a iya fara biyan ba. Ba a cire kuɗi ba. Sake gwadawa nan ba da jimawa ba.",
   "billing.cancelFailed": "Ba mu iya soke biyan kuɗin Parley Plus ɗinka ba, don haka ba a goge asusunka ba. Sake gwadawa nan ba da jimawa ba.",
-  "plus.required": "Fuskar bangon waya ta premium tana buƙatar Parley Plus.",
+  "plus.required": "Wannan yana buƙatar Parley Plus.",
   "contacts.messagesRefused": "{name} ba ya karɓar sababbin hirarraki daga gare ku.",
   "contacts.noNumbers": "Zaɓi aƙalla abokin hulɗa ɗaya mai lambar waya.",
   "contacts.tooMany": "Zaɓi abokan hulɗa har {max} a lokaci ɗaya.",

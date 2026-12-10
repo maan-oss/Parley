@@ -12,7 +12,7 @@ export const ja: Translation<typeof en> = {
   "billing.noSubscription": "管理できる Parley Plus のサブスクリプションがまだありません。",
   "billing.stripeFailed": "支払いを開始できませんでした。料金は請求されていません。しばらくしてからもう一度お試しください。",
   "billing.cancelFailed": "Parley Plus のサブスクリプションを解約できなかったため、アカウントは削除されていません。しばらくしてからもう一度お試しください。",
-  "plus.required": "プレミアム壁紙には Parley Plus が必要です。",
+  "plus.required": "Parley Plus が必要です。",
   "contacts.messagesRefused": "{name} は、あなたからの新しいチャットを受け付けていません。",
   "contacts.noNumbers": "電話番号のある連絡先を 1 件以上選んでください。",
   "contacts.tooMany": "一度に選べるのは {max} 件までです。",

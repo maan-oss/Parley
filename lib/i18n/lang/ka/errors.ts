@@ -16,7 +16,7 @@ export const ka: Translation<typeof en> = {
   "billing.noSubscription": "ჯერ არ გაქვთ Parley Plus-ის გამოწერა სამართავად.",
   "billing.stripeFailed": "გადახდის დაწყება ვერ მოხერხდა. არაფერი ჩამოჭრილა. სცადეთ ცოტა ხანში.",
   "billing.cancelFailed": "Parley Plus-ის გამოწერის გაუქმება ვერ მოხერხდა, ამიტომ თქვენი ანგარიში არ წაშლილა. სცადეთ ცოტა ხანში.",
-  "plus.required": "პრემიუმ ფონებისთვის საჭიროა Parley Plus.",
+  "plus.required": "ამისთვის საჭიროა Parley Plus.",
   "contacts.messagesRefused": "{name} ახალ ჩატებს თქვენგან არ იღებს.",
   "contacts.noNumbers": "აირჩიეთ მინიმუმ ერთი კონტაქტი ტელეფონის ნომრით.",
   "contacts.tooMany": "ერთდროულად აირჩიეთ არაუმეტეს {max} კონტაქტისა.",

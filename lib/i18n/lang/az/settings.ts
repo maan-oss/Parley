@@ -1100,4 +1100,9 @@ export const az: Translation<typeof en> = {
   "install.done": "Parley quraşdırıldı",
   "appearance.previewIn": "Şənbə görüşümüz qüvvədədir?",
   "appearance.previewOut": "Bəli! Saat doqquzda görüşərik ☕",
+  "plus.perk.portrait": "Portret söhbət başlığı",
+  "plus.perk.moving": "Hərəkətli profil şəkli",
+  "plus.chatStyle": "Söhbət başlığı",
+  "plus.chatStyle.classic": "Klassik",
+  "plus.chatStyle.portrait": "Portret",
 };

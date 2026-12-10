@@ -12,7 +12,7 @@ export const fi: Translation<typeof en> = {
   "billing.noSubscription": "Sinulla ei ole vielä Parley Plus -tilausta hallittavana.",
   "billing.stripeFailed": "Maksua ei voitu aloittaa. Mitään ei veloitettu. Yritä hetken päästä uudelleen.",
   "billing.cancelFailed": "Emme voineet peruuttaa Parley Plus -tilaustasi, joten tiliäsi ei poistettu. Yritä hetken päästä uudelleen.",
-  "plus.required": "Premium-taustakuvat vaativat Parley Plus -tilauksen.",
+  "plus.required": "Tähän tarvitaan Parley Plus.",
   "contacts.messagesRefused": "Henkilö {name} ei hyväksy uusia keskusteluja teiltä.",
   "contacts.noNumbers": "Valitse vähintään yksi yhteystieto, jolla on puhelinnumero.",
   "contacts.tooMany": "Valitse kerralla enintään {max} yhteystietoa.",

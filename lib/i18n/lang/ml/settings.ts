@@ -1100,4 +1100,9 @@ export const ml: Translation<typeof en> = {
   "install.done": "Parley ഇൻസ്റ്റാൾ ചെയ്തു",
   "appearance.previewIn": "ശനിയാഴ്ചത്തെ പ്ലാൻ ഇപ്പോഴും ഉണ്ടോ?",
   "appearance.previewOut": "ഉണ്ട്! ഒമ്പതിന് കാണാം ☕",
+  "plus.perk.portrait": "പോർട്രെയ്റ്റ് ചാറ്റ് ഹെഡർ",
+  "plus.perk.moving": "ചലിക്കുന്ന പ്രൊഫൈൽ ഫോട്ടോ",
+  "plus.chatStyle": "ചാറ്റ് ഹെഡർ",
+  "plus.chatStyle.classic": "ക്ലാസിക്",
+  "plus.chatStyle.portrait": "പോർട്രെയ്റ്റ്",
 };

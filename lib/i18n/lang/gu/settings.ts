@@ -1101,4 +1101,9 @@ export const gu: Translation<typeof en> = {
   "install.done": "Parley ઇન્સ્ટૉલ થઈ ગયું",
   "appearance.previewIn": "શનિવારનો પ્લાન હજી પાકો છે?",
   "appearance.previewOut": "હા! નવ વાગ્યે મળીએ ☕",
+  "plus.perk.portrait": "પોર્ટ્રેટ ચૅટ હેડર",
+  "plus.perk.moving": "હલતો પ્રોફાઇલ ફોટો",
+  "plus.chatStyle": "ચૅટ હેડર",
+  "plus.chatStyle.classic": "ક્લાસિક",
+  "plus.chatStyle.portrait": "પોર્ટ્રેટ",
 };

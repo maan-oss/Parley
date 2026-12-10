@@ -12,7 +12,7 @@ export const nl: Translation<typeof en> = {
   "billing.noSubscription": "Je hebt nog geen Parley Plus-abonnement om te beheren.",
   "billing.stripeFailed": "De betaling kon niet worden gestart. Er is niets afgeschreven. Probeer het zo nog eens.",
   "billing.cancelFailed": "We konden je Parley Plus-abonnement niet opzeggen, dus je account is niet verwijderd. Probeer het zo nog eens.",
-  "plus.required": "Premium-achtergronden hebben Parley Plus nodig.",
+  "plus.required": "Daarvoor heb je Parley Plus nodig.",
   "contacts.messagesRefused": "{name} neemt geen nieuwe chats van u aan.",
   "contacts.noNumbers": "Kies minstens één contact met een telefoonnummer.",
   "contacts.tooMany": "Kies maximaal {max} contacten tegelijk.",

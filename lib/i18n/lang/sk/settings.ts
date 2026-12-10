@@ -1142,4 +1142,9 @@ export const sk: Translation<typeof en> = {
   "install.done": "Parley je nainštalovaný",
   "appearance.previewIn": "Platí to stále na sobotu?",
   "appearance.previewOut": "Áno! Uvidíme sa o deviatej ☕",
+  "plus.perk.portrait": "Portrétna hlavička četu",
+  "plus.perk.moving": "Pohyblivá profilová fotka",
+  "plus.chatStyle": "Hlavička četu",
+  "plus.chatStyle.classic": "Klasická",
+  "plus.chatStyle.portrait": "Portrét",
 };

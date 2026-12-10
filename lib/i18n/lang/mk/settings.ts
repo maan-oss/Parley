@@ -1100,4 +1100,9 @@ export const mk: Translation<typeof en> = {
   "install.done": "Parley е инсталирана",
   "appearance.previewIn": "Сѐ уште важи за сабота?",
   "appearance.previewOut": "Да! Се гледаме во девет ☕",
+  "plus.perk.portrait": "Портретно заглавие на разговор",
+  "plus.perk.moving": "Подвижна профилна фотографија",
+  "plus.chatStyle": "Заглавие на разговорот",
+  "plus.chatStyle.classic": "Класично",
+  "plus.chatStyle.portrait": "Портрет",
 };

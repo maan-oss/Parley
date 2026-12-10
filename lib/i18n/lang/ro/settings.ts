@@ -1125,4 +1125,9 @@ export const ro: Translation<typeof en> = {
   "install.done": "Parley este instalat",
   "appearance.previewIn": "Rămâne valabil pentru sâmbătă?",
   "appearance.previewOut": "Da! Ne vedem la nouă ☕",
+  "plus.perk.portrait": "Antet de conversație tip portret",
+  "plus.perk.moving": "Fotografie de profil animată",
+  "plus.chatStyle": "Antetul conversației",
+  "plus.chatStyle.classic": "Clasic",
+  "plus.chatStyle.portrait": "Portret",
 };

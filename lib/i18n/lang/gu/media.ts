@@ -368,4 +368,5 @@ export const gu: Translation<typeof en> = {
   "editor.aspect.square": "ચોરસ",
   "editor.trimLong": "{max} સેકન્ડ સુધી. શેર કરવાનો ભાગ પસંદ કરવા ફ્રેમ ખસેડો.",
   "editor.hdTooLong": "HD માં {seconds} સેકન્ડ સુધી સમાય",
+  "photo.movingPlus": "હલતા પ્રોફાઇલ ફોટા Parley Plus સાથે મળે છે.",
 };

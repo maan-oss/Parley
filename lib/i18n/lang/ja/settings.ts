@@ -1100,4 +1100,9 @@ export const ja: Translation<typeof en> = {
   "install.done": "Parleyをインストールしました",
   "appearance.previewIn": "土曜日の予定、変わりない？",
   "appearance.previewOut": "うん！9時に会おうね ☕",
+  "plus.perk.portrait": "ポートレート風のチャットヘッダー",
+  "plus.perk.moving": "動くプロフィール写真",
+  "plus.chatStyle": "チャットヘッダー",
+  "plus.chatStyle.classic": "クラシック",
+  "plus.chatStyle.portrait": "ポートレート",
 };

@@ -1100,4 +1100,9 @@ export const hu: Translation<typeof en> = {
   "install.done": "A Parley telepítve",
   "appearance.previewIn": "Áll még a szombat?",
   "appearance.previewOut": "Igen! Kilenckor találkozunk ☕",
+  "plus.perk.portrait": "Portré csevegésfejléc",
+  "plus.perk.moving": "Mozgó profilkép",
+  "plus.chatStyle": "Csevegés fejléce",
+  "plus.chatStyle.classic": "Klasszikus",
+  "plus.chatStyle.portrait": "Portré",
 };

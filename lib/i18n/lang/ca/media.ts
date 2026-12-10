@@ -370,4 +370,5 @@ export const ca: Translation<typeof en> = {
   "editor.aspect.square": "Quadrat",
   "editor.trimLong": "Fins a {max} segons. Llisca el marc per triar la part que vols compartir.",
   "editor.hdTooLong": "En HD hi caben fins a {seconds} segons",
+  "photo.movingPlus": "Les fotos de perfil en moviment venen amb Parley Plus.",
 };

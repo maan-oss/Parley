@@ -1100,4 +1100,9 @@ export const fi: Translation<typeof en> = {
   "install.done": "Parley on asennettu",
   "appearance.previewIn": "Onko lauantai vielä voimassa?",
   "appearance.previewOut": "On! Nähdään yhdeksältä ☕",
+  "plus.perk.portrait": "Muotokuvatyylinen keskustelun yläpalkki",
+  "plus.perk.moving": "Liikkuva profiilikuva",
+  "plus.chatStyle": "Keskustelun yläpalkki",
+  "plus.chatStyle.classic": "Perinteinen",
+  "plus.chatStyle.portrait": "Muotokuva",
 };

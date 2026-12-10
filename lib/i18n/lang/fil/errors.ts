@@ -12,7 +12,7 @@ export const fil: Translation<typeof en> = {
   "billing.noSubscription": "Wala ka pang subscription sa Parley Plus na puwedeng pamahalaan.",
   "billing.stripeFailed": "Hindi masimulan ang payment. Walang na-charge. Subukan ulit maya-maya.",
   "billing.cancelFailed": "Hindi namin nakansela ang subscription mo sa Parley Plus, kaya hindi nabura ang account mo. Subukan ulit maya-maya.",
-  "plus.required": "Kailangan ng Parley Plus para sa mga premium wallpaper.",
+  "plus.required": "Kailangan dito ang Parley Plus.",
   "contacts.messagesRefused": "Hindi tumatanggap ng bagong chat mula sa iyo si {name}.",
   "contacts.noNumbers": "Pumili ng kahit isang contact na may numero ng telepono.",
   "contacts.tooMany": "Pumili ng hanggang {max} contact sa isang pagkakataon.",

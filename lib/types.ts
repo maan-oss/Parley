@@ -759,6 +759,8 @@ export interface Settings {
   plusTheme: string;
   // The browser icon (lib/billing-rules.ts): "default" is the Parley mark. Anything else needs Plus to choose.
   appIcon: string;
+  // How a chat's header looks (lib/billing-rules.ts, ChatStyle): "classic", or "portrait", which needs Plus to choose.
+  chatStyle: string;
   // The photos the person uploaded as chat themes, as wallpaper ids (photo:<media id>), in the order added.
   wallpaperPhotos: string[];
   lastSeen: Visibility;

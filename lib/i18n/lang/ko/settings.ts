@@ -1100,4 +1100,9 @@ export const ko: Translation<typeof en> = {
   "install.done": "Parley가 설치되었습니다",
   "appearance.previewIn": "토요일 약속 그대로지?",
   "appearance.previewOut": "응! 9시에 보자 ☕",
+  "plus.perk.portrait": "인물 사진형 채팅 헤더",
+  "plus.perk.moving": "움직이는 프로필 사진",
+  "plus.chatStyle": "채팅 헤더",
+  "plus.chatStyle.classic": "클래식",
+  "plus.chatStyle.portrait": "인물 사진",
 };

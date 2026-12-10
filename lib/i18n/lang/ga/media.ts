@@ -386,4 +386,5 @@ export const ga: Translation<typeof en> = {
   "editor.aspect.square": "Cearnóg",
   "editor.trimLong": "Suas le {max} soicind. Sleamhnaigh an fráma chun an chuid le comhroinnt a roghnú.",
   "editor.hdTooLong": "Luíonn HD le suas le {seconds} soicind",
+  "photo.movingPlus": "Tagann grianghraif phróifíle ghluaiste le Parley Plus.",
 };

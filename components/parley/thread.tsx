@@ -39,7 +39,8 @@ import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/b
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
-import { openInfoWithFlight } from "./chat-morph";
+import { morphToInfo, openInfoWithFlight } from "./chat-morph";
+import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
 import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
@@ -125,6 +126,10 @@ function scrollBy(el: HTMLElement, dy: number) {
   el.scrollTop += dy;
 }
 const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+// The Plus "Portrait" header (portrait-head.tsx) has no bar behind it: the messages fade out as they go up under it instead,
+// so the picture and the name stand on the wallpaper alone.
+const PORTRAIT_FADE =
+  "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) - 44px), #000 calc(var(--head-h, 64px) + 2px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // Stands for "before the first message" when counting what's new below the screen.
 const START = "\u0000start";
 
@@ -884,6 +889,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   }
 
   const isGroup = chat.kind !== "direct";
+  // The Plus chat style: the header as a portrait over the wallpaper (portrait-head.tsx) instead of the bar.
+  const portrait = state.settings.chatStyle === "portrait";
   const partner = chat.kind === "direct" ? state.users[partnerOf(chat, state.me.id)] : undefined;
   // A call key places the call at once, while the call screen opens over the chat: the ring reaches the other person a few
   // hundred milliseconds sooner than if the screen started it once it had loaded (it sees the call already going and leaves it).
@@ -1301,6 +1308,44 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {t("chats.selected", { count: picked.length })}
                 </p>
               </motion.header>
+            ) : portrait ? (
+              <motion.header
+                key="portrait"
+                initial={{ opacity: 0, transform: "translateY(-10px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-10px)" }}
+                transition={spring}
+                className="relative"
+              >
+                <PortraitHead
+                  chatId={chat.id}
+                  title={chat.name}
+                  badge={
+                    chat.kind === "announcement" ? <Megaphone size={14} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" /> : partnerBusiness ? <BusinessMark /> : undefined
+                  }
+                  avatar={{ name: selfChat ? state.me.name : chat.name, hue: chat.hue, photo: chat.photo, online: !!partner?.online && !blocked && !selfChat }}
+                  ring={storyRing}
+                  ringPieces={storyPieces}
+                  presence={{ kind: chat.kind === "direct" && !!partner?.online && !blocked && !selfChat && !partnerBusiness ? "online" : "info", text: subtitle }}
+                  activity={activity}
+                  linkLine={linkLine}
+                  still={reduceMotion || covered}
+                  back={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")}
+                  onOpen={({ avatar, name, onPicture }) => {
+                    if (safety) return;
+                    if (storyRing && partner && onPicture) return router.push(`/updates?story=${encodeURIComponent(partner.id)}`);
+                    morphToInfo({ avatar, name }, chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
+                  }}
+                  call={canCall && partner ? { voice: () => callNow(partner, "voice"), video: () => callNow(partner, "video") } : null}
+                  groupCall={canGroupCall ? <GroupCallMenu chat={chat} /> : null}
+                  extra={selfChat ? <IconButton label={t("media.files.title")} icon={FolderOpen} tone="glass" size="md" iconSize={20} className="solid-face size-11" onClick={() => setFilesOpen(true)} /> : null}
+                  onMore={
+                    safety
+                      ? undefined
+                      : (r) => setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 })
+                  }
+                />
+              </motion.header>
             ) : (
               <motion.header
                 key="chat"
@@ -1489,7 +1534,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+var(--search-h,0px)+8px)] [--search-h:inherit] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
-          style={{ maskImage: DOCK_FADE, WebkitMaskImage: DOCK_FADE } as CSSProperties}
+          style={{ maskImage: portrait ? PORTRAIT_FADE : DOCK_FADE, WebkitMaskImage: portrait ? PORTRAIT_FADE : DOCK_FADE } as CSSProperties}
         >
           {/* Room for the header floating over the top. A spacer rather than padding, so the sticky banners and day
               labels below measure from the top of the scroll area in every browser. */}

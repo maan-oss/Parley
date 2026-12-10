@@ -368,4 +368,5 @@ export const rw: Translation<typeof en> = {
   "editor.aspect.square": "Kare",
   "editor.trimLong": "Kugeza ku masegonda {max}. Nyereza ikadiri uhitemo igice cyo gusangiza.",
   "editor.hdTooLong": "HD ikwirwamo kugeza ku masegonda {seconds}",
+  "photo.movingPlus": "Amafoto y’umwirondoro agenda aza na Parley Plus.",
 };

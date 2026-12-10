@@ -1121,4 +1121,9 @@ export const lv: Translation<typeof en> = {
   "install.done": "Parley ir instalēta",
   "appearance.previewIn": "Vai sestdiena joprojām ir spēkā?",
   "appearance.previewOut": "Jā! Tiekamies deviņos ☕",
+  "plus.perk.portrait": "Portreta tērzēšanas galvene",
+  "plus.perk.moving": "Kustīgs profila attēls",
+  "plus.chatStyle": "Tērzēšanas galvene",
+  "plus.chatStyle.classic": "Klasiskā",
+  "plus.chatStyle.portrait": "Portrets",
 };

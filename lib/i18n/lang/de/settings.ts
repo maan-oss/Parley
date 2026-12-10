@@ -1100,4 +1100,9 @@ export const de: Translation<typeof en> = {
   "install.done": "Parley ist installiert",
   "appearance.previewIn": "Bleibt es bei Samstag?",
   "appearance.previewOut": "Ja! Bis um neun ☕",
+  "plus.perk.portrait": "Porträt-Chatkopf",
+  "plus.perk.moving": "Bewegtes Profilbild",
+  "plus.chatStyle": "Chatkopf",
+  "plus.chatStyle.classic": "Klassisch",
+  "plus.chatStyle.portrait": "Porträt",
 };

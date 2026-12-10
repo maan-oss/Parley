@@ -12,7 +12,7 @@ export const ga: Translation<typeof en> = {
   "billing.noSubscription": "Níl síntiús Parley Plus agat fós le bainistiú.",
   "billing.stripeFailed": "Níorbh fhéidir an íocaíocht a thosú. Níor gearradh aon rud. Bain triail eile as ar ball.",
   "billing.cancelFailed": "Níorbh fhéidir linn do shíntiús Parley Plus a chealú, mar sin níor scriosadh do chuntas. Bain triail eile as ar ball.",
-  "plus.required": "Teastaíonn Parley Plus le haghaidh cúlraí premium.",
+  "plus.required": "Teastaíonn Parley Plus chuige sin.",
   "contacts.messagesRefused": "Ní ghlacann {name} comhráite nua uait.",
   "contacts.noNumbers": "Roghnaigh teagmháil amháin ar a laghad a bhfuil uimhir fóin aici.",
   "contacts.tooMany": "Roghnaigh suas le {max} teagmháil ag an am.",

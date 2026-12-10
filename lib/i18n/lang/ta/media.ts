@@ -368,4 +368,5 @@ export const ta: Translation<typeof en> = {
   "editor.aspect.square": "சதுரம்",
   "editor.trimLong": "{max} வினாடிகள் வரை. பகிர வேண்டிய பகுதியைத் தேர்ந்தெடுக்க சட்டகத்தை நகர்த்துங்கள்.",
   "editor.hdTooLong": "HD-யில் {seconds} வினாடிகள் வரை பொருந்தும்",
+  "photo.movingPlus": "நகரும் சுயவிவரப் படங்கள் Parley Plus உடன் கிடைக்கும்.",
 };

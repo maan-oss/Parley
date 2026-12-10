@@ -374,4 +374,5 @@ export const ro: Translation<typeof en> = {
   "editor.aspect.square": "Pătrat",
   "editor.trimLong": "Până la {max} secunde. Glisează cadrul ca să alegi partea de distribuit.",
   "editor.hdTooLong": "În HD încap până la {seconds} secunde",
+  "photo.movingPlus": "Fotografiile de profil animate vin cu Parley Plus.",
 };

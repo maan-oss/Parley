@@ -12,7 +12,7 @@ export const da: Translation<typeof en> = {
   "billing.noSubscription": "Du har endnu ikke et Parley Plus-abonnement at administrere.",
   "billing.stripeFailed": "Betalingen kunne ikke startes. Der blev ikke opkrævet noget. Prøv igen om lidt.",
   "billing.cancelFailed": "Vi kunne ikke annullere dit Parley Plus-abonnement, så din konto blev ikke slettet. Prøv igen om lidt.",
-  "plus.required": "Premium-baggrunde kræver Parley Plus.",
+  "plus.required": "Det kræver Parley Plus.",
   "contacts.messagesRefused": "{name} tager ikke nye chats fra dig.",
   "contacts.noNumbers": "Vælg mindst én kontakt med et telefonnummer.",
   "contacts.tooMany": "Vælg op til {max} kontakter ad gangen.",

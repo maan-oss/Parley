@@ -12,7 +12,7 @@ export const el: Translation<typeof en> = {
   "billing.noSubscription": "Δεν έχετε ακόμη συνδρομή Parley Plus για διαχείριση.",
   "billing.stripeFailed": "Η πληρωμή δεν μπόρεσε να ξεκινήσει. Δεν χρεώθηκε τίποτα. Δοκιμάστε ξανά σε λίγο.",
   "billing.cancelFailed": "Δεν μπορέσαμε να ακυρώσουμε τη συνδρομή σας στο Parley Plus, οπότε ο λογαριασμός σας δεν διαγράφηκε. Δοκιμάστε ξανά σε λίγο.",
-  "plus.required": "Οι premium ταπετσαρίες απαιτούν Parley Plus.",
+  "plus.required": "Για αυτό χρειάζεται το Parley Plus.",
   "contacts.messagesRefused": "Ο/Η {name} δεν δέχεται νέες συνομιλίες από εσάς.",
   "contacts.noNumbers": "Επιλέξτε τουλάχιστον μία επαφή με αριθμό τηλεφώνου.",
   "contacts.tooMany": "Επιλέξτε έως {max} επαφές τη φορά.",

@@ -1100,4 +1100,9 @@ export const hi: Translation<typeof en> = {
   "install.done": "Parley इंस्टॉल हो गया",
   "appearance.previewIn": "शनिवार का प्लान अब भी पक्का है?",
   "appearance.previewOut": "हाँ! नौ बजे मिलते हैं ☕",
+  "plus.perk.portrait": "पोर्ट्रेट चैट हेडर",
+  "plus.perk.moving": "चलती प्रोफ़ाइल फ़ोटो",
+  "plus.chatStyle": "चैट हेडर",
+  "plus.chatStyle.classic": "क्लासिक",
+  "plus.chatStyle.portrait": "पोर्ट्रेट",
 };

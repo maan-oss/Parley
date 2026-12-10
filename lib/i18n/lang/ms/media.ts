@@ -368,4 +368,5 @@ export const ms: Translation<typeof en> = {
   "editor.aspect.square": "Segi empat sama",
   "editor.trimLong": "Sehingga {max} saat. Leret bingkai untuk memilih bahagian yang hendak dikongsi.",
   "editor.hdTooLong": "HD muat sehingga {seconds} saat",
+  "photo.movingPlus": "Foto profil bergerak disertakan dengan Parley Plus.",
 };

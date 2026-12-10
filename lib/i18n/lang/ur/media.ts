@@ -368,4 +368,5 @@ export const ur: Translation<typeof en> = {
   "editor.aspect.square": "مربع",
   "editor.trimLong": "{max} سیکنڈ تک۔ شیئر کرنے والا حصہ چننے کے لیے فریم سرکائیں۔",
   "editor.hdTooLong": "HD میں {seconds} سیکنڈ تک آتا ہے",
+  "photo.movingPlus": "متحرک پروفائل تصاویر Parley Plus کے ساتھ ملتی ہیں۔",
 };

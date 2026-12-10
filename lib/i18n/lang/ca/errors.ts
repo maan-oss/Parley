@@ -12,7 +12,7 @@ export const ca: Translation<typeof en> = {
   "billing.noSubscription": "Encara no tens cap subscripció a Parley Plus per gestionar.",
   "billing.stripeFailed": "No s’ha pogut iniciar el pagament. No s’ha cobrat res. Torna-ho a provar d’aquí a un moment.",
   "billing.cancelFailed": "No hem pogut cancel·lar la subscripció a Parley Plus, així que el teu compte no s’ha suprimit. Torna-ho a provar d’aquí a un moment.",
-  "plus.required": "Els fons de pantalla premium necessiten Parley Plus.",
+  "plus.required": "Això requereix Parley Plus.",
   "contacts.messagesRefused": "{name} no accepta xats nous de vostè.",
   "contacts.noNumbers": "Triï almenys un contacte amb número de telèfon.",
   "contacts.tooMany": "Triï fins a {max} contactes cada vegada.",

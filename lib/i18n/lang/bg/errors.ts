@@ -12,7 +12,7 @@ export const bg: Translation<typeof en> = {
   "billing.noSubscription": "Все още нямате абонамент за Parley Plus, който да управлявате.",
   "billing.stripeFailed": "Плащането не можа да започне. Нищо не е таксувано. Опитайте отново след малко.",
   "billing.cancelFailed": "Не успяхме да отменим абонамента ви за Parley Plus, затова акаунтът ви не е изтрит. Опитайте отново след малко.",
-  "plus.required": "Премиум тапетите изискват Parley Plus.",
+  "plus.required": "За това е нужен Parley Plus.",
   "contacts.messagesRefused": "{name} не приема нови чатове от вас.",
   "contacts.noNumbers": "Изберете поне един контакт с телефонен номер.",
   "contacts.tooMany": "Изберете до {max} контакта наведнъж.",

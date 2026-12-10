@@ -1100,4 +1100,9 @@ export const ky: Translation<typeof en> = {
   "install.done": "Parley орнотулду",
   "appearance.previewIn": "Ишемби күнкү жолугушуу күчүндөбү?",
   "appearance.previewOut": "Ооба! Саат тогузда көрүшөбүз ☕",
+  "plus.perk.portrait": "Портреттик маек башы",
+  "plus.perk.moving": "Кыймылдаган профиль сүрөтү",
+  "plus.chatStyle": "Маек башы",
+  "plus.chatStyle.classic": "Классикалык",
+  "plus.chatStyle.portrait": "Портрет",
 };

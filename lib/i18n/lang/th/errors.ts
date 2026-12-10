@@ -12,7 +12,7 @@ export const th: Translation<typeof en> = {
   "billing.noSubscription": "คุณยังไม่มีการสมัครใช้ Parley Plus ที่จะจัดการได้",
   "billing.stripeFailed": "ไม่สามารถเริ่มการชำระเงินได้ ยังไม่มีการเรียกเก็บเงิน ลองอีกครั้งในอีกสักครู่",
   "billing.cancelFailed": "เรายกเลิกการสมัคร Parley Plus ของคุณไม่ได้ บัญชีของคุณจึงยังไม่ถูกลบ ลองอีกครั้งในอีกสักครู่",
-  "plus.required": "วอลเปเปอร์พรีเมียมต้องใช้ Parley Plus",
+  "plus.required": "ต้องใช้ Parley Plus",
   "contacts.messagesRefused": "{name} ไม่รับแชทใหม่จากคุณ",
   "contacts.noNumbers": "เลือกผู้ติดต่อที่มีหมายเลขโทรศัพท์อย่างน้อยหนึ่งคน",
   "contacts.tooMany": "เลือกผู้ติดต่อได้ครั้งละไม่เกิน {max} คน",

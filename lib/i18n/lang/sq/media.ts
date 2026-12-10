@@ -368,4 +368,5 @@ export const sq: Translation<typeof en> = {
   "editor.aspect.square": "Katror",
   "editor.trimLong": "Deri në {max} sekonda. Rrëshqit kornizën për të zgjedhur pjesën që do të ndash.",
   "editor.hdTooLong": "HD nxë deri në {seconds} sekonda",
+  "photo.movingPlus": "Fotot e profilit me lëvizje vijnë me Parley Plus.",
 };

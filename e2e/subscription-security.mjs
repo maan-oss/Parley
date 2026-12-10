@@ -253,6 +253,15 @@ try {
   log(codeIn(bBad) === "settings.unavailable", "an unknown colour set is refused, whatever it contains", codeIn(bBad) ?? bBad.slice(0, 80));
   const bBadIcon = await commit(B, { type: "settings", patch: { appIcon: "../../icon" } });
   log(codeIn(bBadIcon) === "settings.unavailable", "an unknown browser icon is refused", codeIn(bBadIcon) ?? bBadIcon.slice(0, 80));
+  // The portrait chat header: the same rule, and only the two known styles.
+  const bStyle = await commit(B, { type: "settings", patch: { chatStyle: "portrait" } });
+  log(codeIn(bStyle) === "plus.required", "a free account can't choose the portrait chat header", codeIn(bStyle) ?? bStyle.slice(0, 80));
+  const bClassic = await commit(B, { type: "settings", patch: { chatStyle: "classic" } });
+  log(/"ok":true/.test(bClassic), "a free account can keep the classic chat header");
+  const bBadStyle = await commit(B, { type: "settings", patch: { chatStyle: "x" } });
+  log(codeIn(bBadStyle) === "settings.unavailable", "an unknown chat header style is refused", codeIn(bBadStyle) ?? bBadStyle.slice(0, 80));
+  const aStyle = await commit(A, { type: "settings", patch: { chatStyle: "portrait" } });
+  log(/"ok":true/.test(aStyle), "a Plus account can choose the portrait chat header (positive control)", codeIn(aStyle) ?? "");
   const aColour = await commit(A, { type: "settings", patch: { plusTheme: "tide", appIcon: "ember" } });
   log(/"ok":true/.test(aColour), "a Plus account can choose a colour set and a browser icon (positive control)", codeIn(aColour) ?? "");
   await sleep(800);

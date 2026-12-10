@@ -12,7 +12,7 @@ export const bn: Translation<typeof en> = {
   "billing.noSubscription": "পরিচালনা করার মতো কোনো Parley Plus সাবস্ক্রিপশন এখনো আপনার নেই।",
   "billing.stripeFailed": "পেমেন্ট শুরু করা যায়নি। কোনো টাকা কাটা হয়নি। একটু পরে আবার চেষ্টা করুন।",
   "billing.cancelFailed": "আপনার Parley Plus সাবস্ক্রিপশন বাতিল করা যায়নি, তাই আপনার অ্যাকাউন্ট মোছা হয়নি। একটু পরে আবার চেষ্টা করুন।",
-  "plus.required": "প্রিমিয়াম ওয়ালপেপারের জন্য Parley Plus দরকার।",
+  "plus.required": "এর জন্য Parley Plus লাগবে।",
   "contacts.messagesRefused": "{name} আপনার কাছ থেকে নতুন চ্যাট নিচ্ছেন না।",
   "contacts.noNumbers": "ফোন নম্বরসহ অন্তত একটি কন্টাক্ট বেছে নিন।",
   "contacts.tooMany": "একবারে সর্বোচ্চ {max} টি কন্টাক্ট বেছে নিন।",

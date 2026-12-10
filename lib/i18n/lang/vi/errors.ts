@@ -12,7 +12,7 @@ export const vi: Translation<typeof en> = {
   "billing.noSubscription": "Bạn chưa có gói đăng ký Parley Plus nào để quản lý.",
   "billing.stripeFailed": "Không thể bắt đầu thanh toán. Bạn chưa bị tính phí. Vui lòng thử lại sau ít phút.",
   "billing.cancelFailed": "Chúng tôi không thể hủy gói đăng ký Parley Plus của bạn, nên tài khoản của bạn chưa bị xóa. Vui lòng thử lại sau ít phút.",
-  "plus.required": "Hình nền cao cấp cần Parley Plus.",
+  "plus.required": "Cần có Parley Plus.",
   "contacts.messagesRefused": "{name} không nhận trò chuyện mới từ bạn.",
   "contacts.noNumbers": "Hãy chọn ít nhất một liên hệ có số điện thoại.",
   "contacts.tooMany": "Hãy chọn tối đa {max} liên hệ mỗi lần.",

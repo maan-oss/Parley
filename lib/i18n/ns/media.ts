@@ -380,4 +380,5 @@ export const en = {
   "editor.aspect.square": "Square",
   "editor.trimLong": "Up to {max} seconds. Slide the frame to choose the part to share.",
   "editor.hdTooLong": "HD fits up to {seconds} seconds",
+  "photo.movingPlus": "Moving profile photos come with Parley Plus.",
 } satisfies Messages;

@@ -12,7 +12,7 @@ export const he: Translation<typeof en> = {
   "billing.noSubscription": "עדיין אין לך מנוי Parley Plus לניהול.",
   "billing.stripeFailed": "לא ניתן היה להתחיל את התשלום. לא חויבת בכלום. נסה שוב בעוד רגע.",
   "billing.cancelFailed": "לא הצלחנו לבטל את המנוי שלך ל-Parley Plus, ולכן החשבון שלך לא נמחק. נסה שוב בעוד רגע.",
-  "plus.required": "טפטים פרימיום דורשים את Parley Plus.",
+  "plus.required": "לשם כך צריך Parley Plus.",
   "contacts.messagesRefused": "{name} לא מקבל ממך צ'אטים חדשים.",
   "contacts.noNumbers": "בחר לפחות איש קשר אחד עם מספר טלפון.",
   "contacts.tooMany": "בחר עד {max} אנשי קשר בכל פעם.",

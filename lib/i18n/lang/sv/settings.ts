@@ -1100,4 +1100,9 @@ export const sv: Translation<typeof en> = {
   "install.done": "Parley är installerat",
   "appearance.previewIn": "Blir det fortfarande lördag?",
   "appearance.previewOut": "Ja! Vi ses klockan nio ☕",
+  "plus.perk.portrait": "Porträtthuvud i chattar",
+  "plus.perk.moving": "Rörlig profilbild",
+  "plus.chatStyle": "Chatthuvud",
+  "plus.chatStyle.classic": "Klassiskt",
+  "plus.chatStyle.portrait": "Porträtt",
 };

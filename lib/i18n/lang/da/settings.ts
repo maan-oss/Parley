@@ -1100,4 +1100,9 @@ export const da: Translation<typeof en> = {
   "install.done": "Parley er installeret",
   "appearance.previewIn": "Er vi stadig på til lørdag?",
   "appearance.previewOut": "Ja! Vi ses klokken ni ☕",
+  "plus.perk.portrait": "Portrætoverskrift i chats",
+  "plus.perk.moving": "Profilbillede i bevægelse",
+  "plus.chatStyle": "Chatoverskrift",
+  "plus.chatStyle.classic": "Klassisk",
+  "plus.chatStyle.portrait": "Portræt",
 };

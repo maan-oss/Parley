@@ -1107,4 +1107,9 @@ export const ka: Translation<typeof en> = {
   "install.done": "Parley დაინსტალირდა",
   "appearance.previewIn": "შაბათის გეგმა ისევ ძალაშია?",
   "appearance.previewOut": "კი! ცხრაზე შევხვდეთ ☕",
+  "plus.perk.portrait": "პორტრეტული ჩატის სათაური",
+  "plus.perk.moving": "მოძრავი პროფილის ფოტო",
+  "plus.chatStyle": "ჩატის სათაური",
+  "plus.chatStyle.classic": "კლასიკური",
+  "plus.chatStyle.portrait": "პორტრეტი",
 };

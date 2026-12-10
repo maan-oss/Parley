@@ -1100,4 +1100,9 @@ export const lo: Translation<typeof en> = {
   "install.done": "ຕິດຕັ້ງ Parley ແລ້ວ",
   "appearance.previewIn": "ວັນເສົາຍັງນັດກັນຢູ່ບໍ່?",
   "appearance.previewOut": "ແມ່ນແລ້ວ! ພົບກັນຕອນເກົ້າໂມງ ☕",
+  "plus.perk.portrait": "ຫົວແຊັດແບບພາບຄົນ",
+  "plus.perk.moving": "ຮູບໂປຣໄຟລ໌ເຄື່ອນໄຫວ",
+  "plus.chatStyle": "ຫົວແຊັດ",
+  "plus.chatStyle.classic": "ຄລາສສິກ",
+  "plus.chatStyle.portrait": "ພາບຄົນ",
 };

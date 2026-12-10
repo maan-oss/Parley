@@ -1,5 +1,6 @@
 "use client";
 
+import { retrySealedImage } from "./sealed-retry";
 import { bannerTone } from "./banner-tone";
 import dynamic from "next/dynamic";
 import { AnimatePresence } from "motion/react";
@@ -17,6 +18,7 @@ import { MotionMaker } from "./motion-maker";
 import { MOTION_MIME, isMotionPath, photoPath } from "@/lib/photo-path";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 import { whenIdle } from "./lazy";
+import { PlusSheet, usePlus, usePlusOffered } from "./plus";
 
 // The full-screen viewer opens when the photo is tapped, so it loads then (fetched once the screen has settled, so the first
 // tap doesn't wait). The Settings home and setup show a photo without loading the viewer.
@@ -121,9 +123,20 @@ export function EditablePhoto({
   // change that follows carries their reference sealed.
   seal?: boolean;
 }) {
-  const { toast } = useApp();
+  const { toast, state } = useApp();
   const { t, format, errorText } = useI18n();
   const words = SUBJECT[subject];
+  // A moving photo is a Parley Plus thing (the server holds to it too). Asked only where one can be chosen: your own profile.
+  const movable = subject === "profile" && canEdit;
+  const { status: plusStatus } = usePlus(movable && !!state.plusOn);
+  const hasPlus = !!plusStatus?.plus;
+  const plusOffered = usePlusOffered();
+  const [plusOpen, setPlusOpen] = useState(false);
+  // Without Plus, a moving photo is shown for what it is (it needs Plus) and opens Plus where it can be bought here.
+  const wantPlus = () => {
+    if (plusOffered) setPlusOpen(true);
+    else toast(t("media.photo.movingPlus"));
+  };
   // The viewer's code is fetched as soon as there is a photo to open and the page is quiet, and at the latest as a finger
   // lands on the picture: a first tap that had to fetch it stood still for a third of a second before the photo moved.
   useEffect(() => whenIdle(loadViewer, photo ? 400 : 3000), [photo]);
@@ -151,6 +164,7 @@ export function EditablePhoto({
     if (!file) return;
     if (file.type.startsWith("video/")) {
       if (subject !== "profile") return toast(t("errors.media.choosePhoto"));
+      if (!hasPlus) return wantPlus();
       return setClip(URL.createObjectURL(file));
     }
     if (!file.type.startsWith("image/")) return toast(t("errors.media.choosePhoto"));
@@ -217,7 +231,9 @@ export function EditablePhoto({
         ]),
     ...(subject === "profile"
       ? [
-          { key: "moving", label: t("media.photo.moving"), icon: Film, onSelect: () => motionInput.current?.click() },
+          hasPlus
+            ? { key: "moving", label: t("media.photo.moving"), icon: Film, onSelect: () => motionInput.current?.click() }
+            : { key: "moving", label: t("media.photo.moving"), icon: Film, detail: t("settings.plus.title"), onSelect: wantPlus },
         ]
       : []),
     ...(photo
@@ -328,6 +344,7 @@ export function EditablePhoto({
           <ActionMenu open={!!menu} onClose={() => setMenu(null)} items={items} anchor={menu} title={t(words.title)} />
           <PhotoCropper picked={picked} title={t(words.title)} aspect={1} onCancel={close} onSave={save} onDone={close} />
           {subject === "profile" && clip && <MotionMaker url={clip} onClose={closeClip} onUse={saveFile} />}
+          {movable && plusOffered && <PlusSheet open={plusOpen} onClose={() => setPlusOpen(false)} />}
           <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
         </>
       )}
@@ -467,7 +484,7 @@ export function EditableBanner({
       >
         {banner && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img ref={revealWhenLoaded} src={banner} alt="" decoding="async" className="size-full object-cover" />
+          <img ref={revealWhenLoaded} src={banner} alt="" decoding="async" className="size-full object-cover" onError={retrySealedImage} />
         )}
       </button>
       {children}
@@ -878,7 +895,7 @@ export function ViewableBanner({ name, banner, hue, className }: { name: string;
       {banner && (
         <button type="button" data-photo={key} onPointerDown={() => void loadViewer()} onClick={() => setViewing(true)} aria-label={t("info.bannerView", { name })} className="focus-inset block size-full">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} />
+          <img ref={revealWhenLoaded} src={banner} alt="" className="size-full object-cover" draggable={false} onError={retrySealedImage} />
         </button>
       )}
       {typeof document !== "undefined" &&

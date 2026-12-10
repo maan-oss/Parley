@@ -12,7 +12,7 @@ export const ko: Translation<typeof en> = {
   "billing.noSubscription": "관리할 Parley Plus 구독이 아직 없어요.",
   "billing.stripeFailed": "결제를 시작하지 못했어요. 요금은 청구되지 않았어요. 잠시 후 다시 시도해 주세요.",
   "billing.cancelFailed": "Parley Plus 구독을 해지하지 못해서 계정은 삭제되지 않았어요. 잠시 후 다시 시도해 주세요.",
-  "plus.required": "프리미엄 배경화면은 Parley Plus가 필요해요.",
+  "plus.required": "Parley Plus가 필요해요.",
   "contacts.messagesRefused": "{name}님은 나에게서 새 채팅을 받지 않고 있어요.",
   "contacts.noNumbers": "전화번호가 있는 연락처를 하나 이상 선택하세요.",
   "contacts.tooMany": "한 번에 최대 {max}명까지 선택할 수 있어요.",

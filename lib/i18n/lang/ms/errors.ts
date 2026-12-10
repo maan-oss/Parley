@@ -12,7 +12,7 @@ export const ms: Translation<typeof en> = {
   "billing.noSubscription": "Anda belum mempunyai langganan Parley Plus untuk diurus.",
   "billing.stripeFailed": "Pembayaran tidak dapat dimulakan. Tiada caj dikenakan. Cuba lagi sebentar nanti.",
   "billing.cancelFailed": "Kami tidak dapat membatalkan langganan Parley Plus anda, jadi akaun anda tidak dipadamkan. Cuba lagi sebentar nanti.",
-  "plus.required": "Wallpaper premium memerlukan Parley Plus.",
+  "plus.required": "Ini memerlukan Parley Plus.",
   "contacts.messagesRefused": "{name} tidak menerima sembang baharu daripada anda.",
   "contacts.noNumbers": "Pilih sekurang-kurangnya satu kenalan yang mempunyai nombor telefon.",
   "contacts.tooMany": "Pilih sehingga {max} kenalan pada satu-satu masa.",

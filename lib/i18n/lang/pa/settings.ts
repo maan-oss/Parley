@@ -1100,4 +1100,9 @@ export const pa: Translation<typeof en> = {
   "install.done": "Parley ਇੰਸਟਾਲ ਹੋ ਗਿਆ",
   "appearance.previewIn": "ਸ਼ਨੀਵਾਰ ਦਾ ਪ੍ਰੋਗਰਾਮ ਅਜੇ ਵੀ ਪੱਕਾ ਹੈ?",
   "appearance.previewOut": "ਹਾਂ! ਨੌਂ ਵਜੇ ਮਿਲਦੇ ਹਾਂ ☕",
+  "plus.perk.portrait": "ਪੋਰਟਰੇਟ ਚੈਟ ਹੈਡਰ",
+  "plus.perk.moving": "ਹਿੱਲਦੀ ਪ੍ਰੋਫਾਈਲ ਫ਼ੋਟੋ",
+  "plus.chatStyle": "ਚੈਟ ਹੈਡਰ",
+  "plus.chatStyle.classic": "ਕਲਾਸਿਕ",
+  "plus.chatStyle.portrait": "ਪੋਰਟਰੇਟ",
 };

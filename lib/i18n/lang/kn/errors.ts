@@ -12,7 +12,7 @@ export const kn: Translation<typeof en> = {
   "billing.noSubscription": "ನಿರ್ವಹಿಸಲು ನಿಮಗೆ ಇನ್ನೂ Parley Plus ಚಂದಾದಾರಿಕೆ ಇಲ್ಲ.",
   "billing.stripeFailed": "ಪಾವತಿಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಯಾವುದೇ ಶುಲ್ಕ ವಿಧಿಸಲಾಗಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
   "billing.cancelFailed": "ನಿಮ್ಮ Parley Plus ಚಂದಾದಾರಿಕೆಯನ್ನು ರದ್ದುಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಖಾತೆಯನ್ನು ಅಳಿಸಲಾಗಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
-  "plus.required": "ಪ್ರೀಮಿಯಂ ವಾಲ್ಪೇಪರ್ಗಳಿಗೆ Parley Plus ಬೇಕು.",
+  "plus.required": "ಇದಕ್ಕೆ Parley Plus ಬೇಕು.",
   "contacts.messagesRefused": "{name} ನಿಮ್ಮಿಂದ ಹೊಸ ಚಾಟ್‌ಗಳನ್ನು ಸ್ವೀಕರಿಸುತ್ತಿಲ್ಲ.",
   "contacts.noNumbers": "ಫೋನ್ ಸಂಖ್ಯೆ ಇರುವ ಕನಿಷ್ಠ ಒಬ್ಬ ಸಂಪರ್ಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
   "contacts.tooMany": "ಒಂದು ಬಾರಿಗೆ ಗರಿಷ್ಠ {max} ಸಂಪರ್ಕಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ.",

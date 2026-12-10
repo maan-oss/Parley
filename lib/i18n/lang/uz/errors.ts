@@ -12,7 +12,7 @@ export const uz: Translation<typeof en> = {
   "billing.noSubscription": "Hali boshqarish uchun Parley Plus obunangiz yo‘q.",
   "billing.stripeFailed": "To‘lovni boshlab bo‘lmadi. Hech narsa yechilmadi. Bir ozdan keyin qayta urinib ko‘ring.",
   "billing.cancelFailed": "Parley Plus obunangizni bekor qilib bo‘lmadi, shuning uchun hisobingiz o‘chirilmadi. Bir ozdan keyin qayta urinib ko‘ring.",
-  "plus.required": "Premium fonlar uchun Parley Plus kerak.",
+  "plus.required": "Buning uchun Parley Plus kerak.",
   "contacts.messagesRefused": "{name} sizdan yangi suhbatlarni qabul qilmayapti.",
   "contacts.noNumbers": "Telefon raqamli kamida bitta kontakt tanlang.",
   "contacts.tooMany": "Bir vaqtda {max} tagacha kontakt tanlang.",

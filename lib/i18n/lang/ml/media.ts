@@ -368,4 +368,5 @@ export const ml: Translation<typeof en> = {
   "editor.aspect.square": "ചതുരം",
   "editor.trimLong": "{max} സെക്കൻഡ് വരെ. പങ്കിടേണ്ട ഭാഗം തിരഞ്ഞെടുക്കാൻ ഫ്രെയിം നീക്കുക.",
   "editor.hdTooLong": "HD-യിൽ {seconds} സെക്കൻഡ് വരെ ഉൾക്കൊള്ളും",
+  "photo.movingPlus": "ചലിക്കുന്ന പ്രൊഫൈൽ ഫോട്ടോകൾ Parley Plus-നൊപ്പം ലഭിക്കും.",
 };

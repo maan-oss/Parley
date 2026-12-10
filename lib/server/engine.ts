@@ -64,7 +64,7 @@ import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Comm
 import { isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
 import { isPhotoWallpaper } from "../look";
-import { isAppIcon, isAppTheme, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme } from "../billing-rules";
+import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle } from "../billing-rules";
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
 import { mark } from "./timing";
@@ -1307,6 +1307,7 @@ function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   // Plus's colours and browser icon: only the known ids. The page reads them from a closed list, never from the value itself.
   if (patch.plusTheme !== undefined && !isAppTheme(patch.plusTheme)) return "settings.unavailable";
   if (patch.appIcon !== undefined && !isAppIcon(patch.appIcon)) return "settings.unavailable";
+  if (patch.chatStyle !== undefined && !isChatStyle(patch.chatStyle)) return "settings.unavailable";
   if (patch.listFilter !== undefined && !LIST_FILTERS.includes(patch.listFilter)) return "settings.unavailable";
   if (patch.defaultDisappearing !== undefined && !DISAPPEARING.includes(patch.defaultDisappearing)) return "settings.timerUnavailable";
   if (patch.callLogKeep !== undefined && !DISAPPEARING.includes(patch.callLogKeep)) return "settings.timerUnavailable";
@@ -1362,7 +1363,7 @@ const PHOTO_MAX_BYTES = 512 * 1024;
 // than one would be with its nonce and tag.
 // `moving`: a profile's picture may be a short video, which is kept as a moving photo (photo_motion). A sealed one can't be
 // told apart from a still by the server, so it takes the larger limit; its browsers say what it is in the sealed reference.
-async function photoMedia(actor: string, src: string, sealed = false, moving = false): Promise<{ id: string | null; motion?: boolean } | { error: ErrorCode }> {
+async function photoMedia(actor: string, src: string, sealed = false, moving = false): Promise<{ id: string | null; motion?: boolean; big?: boolean } | { error: ErrorCode }> {
   if (src === "") return { id: null };
   const id = photoFileId(src) ?? undefined;
   const row = id
@@ -1374,7 +1375,7 @@ async function photoMedia(actor: string, src: string, sealed = false, moving = f
   if (!kindOk) return { error: "media.photoUnusable" };
   const limit = moving && (sealed || video) ? MOTION_MAX_BYTES : PHOTO_MAX_BYTES;
   if (row.size > limit + (sealed ? 28 : 0)) return { error: "media.photoOverLimit" };
-  return { id, motion: video };
+  return { id, motion: video, big: sealed && row.size > PHOTO_MAX_BYTES + 28 };
 }
 
 // A sealed photo's change from a browser: the file it names and its sealed reference, or neither ("" for both) to remove it.
@@ -1933,6 +1934,9 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       const sealed = row?.profile_epoch != null;
       const media = await photoMedia(actor, op.src, sealed, op.type === "photo");
       if ("error" in media) return failure(media.error);
+      // A moving photo (a short looping clip) is a Plus thing. A sealed one can't be told from a still by its type, only by
+      // being bigger than any still photo is. Someone whose Plus has ended keeps the one they have.
+      if (op.type === "photo" && (media.motion || media.big) && !(await plusFor(actor))) return failure("plus.required");
       if (sealed && !sealedPhotoChange(op.src, op.cipher)) return failure("profile.locked");
       if (!sealed && op.cipher !== undefined) return failure("profile.keyChanged");
       const before = (op.type === "photo" ? row?.photo : row?.banner) ?? null;
@@ -2084,7 +2088,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if ("language" in op.patch && !isLang(op.patch.language)) return failure("settings.languageUnavailable");
       const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in op.patch);
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon)) && !(await plusFor(actor)) ? "plus.required" : null);
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle)) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).

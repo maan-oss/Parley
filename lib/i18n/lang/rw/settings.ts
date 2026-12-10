@@ -1100,4 +1100,9 @@ export const rw: Translation<typeof en> = {
   "install.done": "Parley yashyizwemo",
   "appearance.previewIn": "Turacyahura ku wa Gatandatu?",
   "appearance.previewOut": "Yego! Tuzahura saa tatu ☕",
+  "plus.perk.portrait": "Umutwe w’ikiganiro w’ifoto y’umuntu",
+  "plus.perk.moving": "Ifoto y’umwirondoro igenda",
+  "plus.chatStyle": "Umutwe w’ikiganiro",
+  "plus.chatStyle.classic": "Bisanzwe",
+  "plus.chatStyle.portrait": "Ifoto y’umuntu",
 };

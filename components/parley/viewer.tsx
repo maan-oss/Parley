@@ -3,6 +3,7 @@
 import { AnimatePresence, animate, useIsPresent, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
+import { isMotionPath } from "@/lib/photo-path";
 import { forwardRef, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Download, Film, Image as ImageIcon, MessageSquareShare, Maximize2, Minimize2, Pause, Play, Reply, Volume2, VolumeX, X } from "lucide-react";
@@ -876,7 +877,11 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
   // shape all the way: it grows evenly while the crop the tile showed opens out to the whole picture, so a square tile
   // never stretches into a tall photo, and its corners round off to the tile's as it lands.
   const reduce = useReduceMotion();
-  const [flight] = useState(() => !reduce && start === index && item.kind !== "video" && typeof document !== "undefined" && !!tileOf(item.key));
+  // A moving profile photo (a short looping clip, its path marked as moving) flies as a photo does: it is the picture on the
+  // tile, playing. A chat's video or GIF still fades in and out as it always has.
+  const moving = video && !!item.gif && isMotionPath(item.src);
+  const flies = !video || moving;
+  const [flight] = useState(() => !reduce && start === index && flies && typeof document !== "undefined" && !!tileOf(item.key));
   const [flying, setFlying] = useState(false);
   const fx = useMotionValue(0);
   const fy = useMotionValue(0);
@@ -935,6 +940,22 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     cx.set((box.width - from.width / k) / 2);
     cy.set((box.height - from.height / k) / 2);
     cr.set(radiusOf(tile, from) / k);
+    // A moving photo leaves with the frame its tile shows, so it is never blank while the clip loads in the viewer.
+    if (img instanceof HTMLVideoElement && !img.poster) {
+      const frame = tile.querySelector("video");
+      if (frame && frame.readyState >= 2 && frame.videoWidth) {
+        try {
+          const c = document.createElement("canvas");
+          c.width = frame.videoWidth;
+          c.height = frame.videoHeight;
+          c.getContext("2d")?.drawImage(frame, 0, 0);
+          img.poster = c.toDataURL("image/jpeg", 0.85);
+          img.currentTime = frame.currentTime;
+        } catch {
+          // A frame that can't be read leaves the clip to show when it loads.
+        }
+      }
+    }
     cover(tile);
     // What stood over the tile stays in front as the photo lifts off, and melts away as it grows.
     const root = rootRef.current;
@@ -1021,7 +1042,7 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
     if (reduce || !img) return onClose();
     // With no tile to go back to (a video or a GIF, a zoomed photo, one scrolled away): the photo sinks back a little as it
     // fades and the dark lifts, rather than the whole viewer just fading.
-    if (!tile || video || zoom.s.get() > 1.01 || document.fullscreenElement) {
+    if (!tile || !flies || zoom.s.get() > 1.01 || document.fullscreenElement) {
       setFlying(true);
       void animate(dim, 0, { duration: 0.26, ease: "easeOut" });
       void animate(intro, 0, { duration: 0.18, ease: "easeOut" });
@@ -1249,7 +1270,27 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
               return (
                 <div key={it.key} className="absolute inset-0 flex items-center justify-center" style={place}>
                   <motion.div className="relative" style={{ width: box.width, height: box.height, x: zoom.x, y: zoom.y, scale: zoom.s }}>
-                    {video ? (
+                    {moving ? (
+                      // A moving photo: a short clip that loops without sound, shaped and flown as a photo is.
+                      <motion.video
+                        ref={(el) => {
+                          videoRef.current = el;
+                          mediaRef.current = el;
+                        }}
+                        src={item.src}
+                        poster={item.poster}
+                        autoPlay
+                        playsInline
+                        loop
+                        muted
+                        preload="auto"
+                        disablePictureInPicture
+                        aria-label={item.caption ?? label}
+                        className="block max-w-none rounded-[6px] object-cover select-none"
+                        style={{ width: box.width, height: box.height, x: fx, y: fy, scale: fk, clipPath: clip }}
+                        {...playbackHandlers(setPlay)}
+                      />
+                    ) : video ? (
                       <video
                         ref={(el) => {
                           videoRef.current = el;
@@ -1373,7 +1414,8 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
         </>
       )}
 
-      {video && <PlayOverlay show={!play.playing && chrome && !zoom.zoomed} label={t("media.viewer.play")} onPlay={toggleVideo} />}
+      {/* A moving photo loops on its own: it has nothing to start. */}
+      {video && !moving && <PlayOverlay show={!play.playing && chrome && !zoom.zoomed} label={t("media.viewer.play")} onPlay={toggleVideo} />}
 
       {/* A motion photo saves as the photo or as its clip, a video of its own (an MP4, as the camera made it). */}
       <ActionMenu

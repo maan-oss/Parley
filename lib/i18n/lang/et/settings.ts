@@ -1100,4 +1100,9 @@ export const et: Translation<typeof en> = {
   "install.done": "Parley on installitud",
   "appearance.previewIn": "Kas laupäev jääb kehtima?",
   "appearance.previewOut": "Jah! Näeme kell üheksa ☕",
+  "plus.perk.portrait": "Portreevaates vestluse päis",
+  "plus.perk.moving": "Liikuv profiilipilt",
+  "plus.chatStyle": "Vestluse päis",
+  "plus.chatStyle.classic": "Klassikaline",
+  "plus.chatStyle.portrait": "Portree",
 };

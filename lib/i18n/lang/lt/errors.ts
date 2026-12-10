@@ -12,7 +12,7 @@ export const lt: Translation<typeof en> = {
   "billing.noSubscription": "Dar neturite Parley Plus prenumeratos, kurią galėtumėte tvarkyti.",
   "billing.stripeFailed": "Mokėjimo pradėti nepavyko. Nieko nenuskaityta. Bandykite dar kartą po akimirkos.",
   "billing.cancelFailed": "Nepavyko atšaukti jūsų Parley Plus prenumeratos, todėl jūsų paskyra neištrinta. Bandykite dar kartą po akimirkos.",
-  "plus.required": "Premium fonams reikia Parley Plus.",
+  "plus.required": "Tam reikia Parley Plus.",
   "contacts.messagesRefused": "{name} nebepriima naujų pokalbių iš jūsų.",
   "contacts.noNumbers": "Pasirinkite bent vieną kontaktą su telefono numeriu.",
   "contacts.tooMany": "Vienu metu pasirinkite ne daugiau kaip {max} kontaktų.",

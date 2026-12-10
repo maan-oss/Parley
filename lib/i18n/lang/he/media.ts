@@ -370,4 +370,5 @@ export const he: Translation<typeof en> = {
   "editor.aspect.square": "ריבוע",
   "editor.trimLong": "עד {max} שניות. גררו את המסגרת כדי לבחור את החלק לשיתוף.",
   "editor.hdTooLong": "ב-HD נכנסות עד {seconds} שניות",
+  "photo.movingPlus": "תמונות פרופיל זזות כלולות ב-Parley Plus.",
 };

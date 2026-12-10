@@ -380,4 +380,5 @@ export const sl: Translation<typeof en> = {
   "editor.aspect.square": "Kvadrat",
   "editor.trimLong": "Do {max} sekund. Povlecite okvir, da izberete del za deljenje.",
   "editor.hdTooLong": "V HD gre do {seconds} sekund",
+  "photo.movingPlus": "Premikajoče se profilne slike so vključene v Parley Plus.",
 };

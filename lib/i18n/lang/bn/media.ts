@@ -368,4 +368,5 @@ export const bn: Translation<typeof en> = {
   "editor.aspect.square": "বর্গ",
   "editor.trimLong": "সর্বোচ্চ {max} সেকেন্ড। কোন অংশ শেয়ার করবেন বেছে নিতে ফ্রেমটি সরান।",
   "editor.hdTooLong": "HD-তে সর্বোচ্চ {seconds} সেকেন্ড ধরে",
+  "photo.movingPlus": "চলমান প্রোফাইল ছবি Parley Plus-এর সঙ্গে পাওয়া যায়।",
 };

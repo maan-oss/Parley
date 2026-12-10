@@ -12,7 +12,7 @@ export const ptPT: Translation<typeof en> = {
   "billing.noSubscription": "Ainda não tem uma subscrição do Parley Plus para gerir.",
   "billing.stripeFailed": "Não foi possível iniciar o pagamento. Não foi cobrado nada. Tente novamente dentro de instantes.",
   "billing.cancelFailed": "Não foi possível cancelar a sua subscrição do Parley Plus, por isso a sua conta não foi eliminada. Tente novamente dentro de instantes.",
-  "plus.required": "Os papéis de parede premium requerem o Parley Plus.",
+  "plus.required": "Isto requer o Parley Plus.",
   "contacts.messagesRefused": "{name} não está a aceitar novas conversas consigo.",
   "contacts.noNumbers": "Escolha pelo menos um contacto com número de telefone.",
   "contacts.tooMany": "Escolha até {max} contactos de cada vez.",

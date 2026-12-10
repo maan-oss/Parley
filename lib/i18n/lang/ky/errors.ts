@@ -12,7 +12,7 @@ export const ky: Translation<typeof en> = {
   "billing.noSubscription": "Сизде башкара турган Parley Plus жазылуусу али жок.",
   "billing.stripeFailed": "Төлөмдү баштоо мүмкүн болбоду. Эч нерсе чегерилген жок. Бир аздан кийин кайра аракет кылыңыз.",
   "billing.cancelFailed": "Parley Plus жазылуусун токтото албадык, ошондуктан эсебиңиз өчүрүлгөн жок. Бир аздан кийин кайра аракет кылыңыз.",
-  "plus.required": "Премиум фондор үчүн Parley Plus керек.",
+  "plus.required": "Бул үчүн Parley Plus керек.",
   "contacts.messagesRefused": "{name} сиздин жаңы чаттарыңызды кабыл албайт.",
   "contacts.noNumbers": "Телефон номери бар кеминде бир байланышты тандаңыз.",
   "contacts.tooMany": "Бир жолуда {max} байланышка чейин тандаңыз.",

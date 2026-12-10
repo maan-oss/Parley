@@ -368,4 +368,5 @@ export const az: Translation<typeof en> = {
   "editor.aspect.square": "Kvadrat",
   "editor.trimLong": "{max} saniyəyədək. Paylaşılacaq hissəni seçmək üçün çərçivəni sürüşdürün.",
   "editor.hdTooLong": "HD {seconds} saniyəyədək sığır",
+  "photo.movingPlus": "Hərəkətli profil şəkilləri Parley Plus ilə gəlir.",
 };

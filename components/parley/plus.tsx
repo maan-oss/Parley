@@ -7,8 +7,8 @@
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Check, Lock, Palette, Paintbrush, Sparkles } from "lucide-react";
-import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, type Interval } from "@/lib/billing-rules";
+import { AppWindow, Check, Film, Lock, Palette, Paintbrush, PanelTop, Sparkles } from "lucide-react";
+import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { findWallpaper } from "@/lib/look";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -349,7 +349,11 @@ function PlusPanelBody({ onClose }: { onClose?: () => void }) {
         <Perk icon={<Palette size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.wallpapers")} />
         <Perk icon={<Paintbrush size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.colours")} />
         <Perk icon={<AppWindow size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.icon")} />
+        <Perk icon={<PanelTop size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.portrait")} />
+        <Perk icon={<Film size={18} strokeWidth={1.8} aria-hidden />} title={t("settings.plus.perk.moving")} />
       </Group>
+
+      <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
 
       <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
 
@@ -494,6 +498,72 @@ function PlusLooks({ colour, icon, wallpaper, premium }: { colour: string; icon:
       </Group>
     </section>
     </>
+  );
+}
+
+// How a chat's header looks: the classic bar, or Plus's portrait (portrait-head.tsx). Each is drawn small as it looks, over the
+// chat's wallpaper, so the choice is made by sight. Classic is everyone's; Portrait is locked without Plus.
+const STYLE_NAME = { classic: "settings.plus.chatStyle.classic", portrait: "settings.plus.chatStyle.portrait" } as const satisfies Record<ChatStyle, Key>;
+function ChatStylePicker({ style, premium }: { style: string; premium: boolean }) {
+  const t = useT();
+  const { act } = useApp();
+  const look = findWallpaper("plus-lagoon");
+  return (
+    <section aria-labelledby="plus-chat-style" className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1 px-1">
+        <h3 id="plus-chat-style" className="text-[17px] font-semibold">{t("settings.plus.chatStyle")}</h3>
+        {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
+      </div>
+      <div role="radiogroup" aria-label={t("settings.plus.chatStyle")} className="grid grid-cols-2 gap-3">
+        {CHAT_STYLES.map((id) => {
+          const on = (style === "portrait" ? "portrait" : "classic") === id;
+          const locked = isPremiumChatStyle(id) && !premium;
+          const name = t(STYLE_NAME[id]);
+          return (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              aria-label={name}
+              data-chat-style={id}
+              disabled={locked}
+              onClick={() => act({ type: "settings", patch: { chatStyle: id } })}
+              className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
+            >
+              <span aria-hidden className="relative block h-[112px] overflow-hidden" style={{ background: look?.css }}>
+                {id === "classic" ? (
+                  <span className="absolute inset-x-0 top-0 flex h-9 items-center gap-1.5 bg-(--surface) px-2.5 shadow-[0_1px_0_var(--glass-line)]">
+                    <span className="size-[18px] shrink-0 rounded-full bg-foreground/25" />
+                    <span className="flex flex-col gap-1">
+                      <span className="h-1.5 w-12 rounded-full bg-foreground/45" />
+                      <span className="h-1 w-8 rounded-full bg-foreground/20" />
+                    </span>
+                    <span className="ms-auto h-3.5 w-8 rounded-full bg-foreground/[0.08]" />
+                  </span>
+                ) : (
+                  <>
+                    <span className="absolute start-2.5 top-2.5 size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
+                    <span className="absolute end-2.5 top-2.5 h-[18px] w-8 rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
+                    <span className="absolute start-1/2 top-2 flex -translate-x-1/2 flex-col items-center rtl:translate-x-1/2">
+                      <span className="size-[30px] rounded-full bg-foreground/30 ring-2 ring-[color-mix(in_oklab,var(--background)_75%,transparent)]" />
+                      <span className="-mt-1 h-2.5 w-12 rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
+                      <span className="mt-1 h-1 w-7 rounded-full bg-(--fresh)" />
+                    </span>
+                  </>
+                )}
+                <span className="absolute start-3 bottom-8 h-3.5 w-16 rounded-[8px] rounded-ss-[3px] bg-background/85" />
+                <span className="absolute end-3 bottom-3 h-3.5 w-14 rounded-[8px] rounded-se-[3px] bg-(--bubble-out)" />
+              </span>
+              <span className="flex items-center justify-between gap-2 px-3.5 py-3">
+                <span className="truncate text-[14.5px] font-medium">{name}</span>
+                {locked ? <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" /> : on ? <Check size={16} strokeWidth={2.2} aria-hidden className="shrink-0" /> : null}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 

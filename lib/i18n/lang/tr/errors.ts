@@ -12,7 +12,7 @@ export const tr: Translation<typeof en> = {
   "billing.noSubscription": "Yönetebileceğiniz bir Parley Plus aboneliğiniz henüz yok.",
   "billing.stripeFailed": "Ödeme başlatılamadı. Hiçbir ücret alınmadı. Biraz sonra tekrar deneyin.",
   "billing.cancelFailed": "Parley Plus aboneliğinizi iptal edemedik, bu yüzden hesabınız silinmedi. Biraz sonra tekrar deneyin.",
-  "plus.required": "Premium duvar kâğıtları için Parley Plus gerekir.",
+  "plus.required": "Bunun için Parley Plus gerekir.",
   "contacts.messagesRefused": "{name} sizden yeni sohbet kabul etmiyor.",
   "contacts.noNumbers": "Telefon numarası olan en az bir kişi seçin.",
   "contacts.tooMany": "Bir seferde en fazla {max} kişi seçin.",

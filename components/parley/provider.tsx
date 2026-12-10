@@ -2007,6 +2007,12 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     applyPlusLook(plusTheme, appIcon);
   }, [plusTheme, appIcon]);
+  // The Plus "Portrait" chat header (portrait-head.tsx): said on the page's root, so the info's back key knows to fly the
+  // picture home into it (chat-morph.ts).
+  const portrait = state.settings.chatStyle === "portrait";
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-chat-portrait", portrait);
+  }, [portrait]);
 
   // Reduced motion: the app setting and the OS setting both turn motion down, and so does Power saving while it is on.
   // Power saving also draws the glass solid (app/globals.css, data-power-save).

@@ -368,4 +368,5 @@ export const zu: Translation<typeof en> = {
   "editor.aspect.square": "Isikwele",
   "editor.trimLong": "Kufika kumasekhondi angu-{max}. Slayida ifreyimu ukhethe ingxenye ozoyabelana ngayo.",
   "editor.hdTooLong": "I-HD ingena kufika kumasekhondi angu-{seconds}",
+  "photo.movingPlus": "Izithombe zephrofayela ezinyakazayo ziza ne-Parley Plus.",
 };

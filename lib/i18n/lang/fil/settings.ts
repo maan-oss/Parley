@@ -1100,4 +1100,9 @@ export const fil: Translation<typeof en> = {
   "install.done": "Naka-install na ang Parley",
   "appearance.previewIn": "Tuloy pa ba tayo sa Sabado?",
   "appearance.previewOut": "Oo! Kita tayo ng alas-nuwebe ☕",
+  "plus.perk.portrait": "Portrait na header ng chat",
+  "plus.perk.moving": "Gumagalaw na profile photo",
+  "plus.chatStyle": "Header ng chat",
+  "plus.chatStyle.classic": "Classic",
+  "plus.chatStyle.portrait": "Portrait",
 };

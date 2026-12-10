@@ -1100,4 +1100,9 @@ export const zhCN: Translation<typeof en> = {
   "install.done": "Parley 已安装",
   "appearance.previewIn": "周六的约还算数吗？",
   "appearance.previewOut": "算数！九点见 ☕",
+  "plus.perk.portrait": "肖像式聊天顶栏",
+  "plus.perk.moving": "动态头像",
+  "plus.chatStyle": "聊天顶栏",
+  "plus.chatStyle.classic": "经典",
+  "plus.chatStyle.portrait": "肖像",
 };

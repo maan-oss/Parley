@@ -1117,4 +1117,9 @@ export const ptPT: Translation<typeof en> = {
   "install.done": "O Parley foi instalado",
   "appearance.previewIn": "Ainda está combinado para sábado?",
   "appearance.previewOut": "Sim! Vemo-nos às nove ☕",
+  "plus.perk.portrait": "Cabeçalho de conversa em retrato",
+  "plus.perk.moving": "Fotografia de perfil em movimento",
+  "plus.chatStyle": "Cabeçalho da conversa",
+  "plus.chatStyle.classic": "Clássico",
+  "plus.chatStyle.portrait": "Retrato",
 };

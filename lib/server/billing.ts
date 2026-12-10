@@ -23,7 +23,13 @@ export type BillingConfig = {
   webhookSecret: string;
   prices: Record<Interval, string>;
   publicUrl: string;
+  // The Billing Portal look and rules made for Parley alone. The Stripe account is shared with another app, so Parley names its
+  // own configuration instead of leaning on the account default.
+  portalConfig?: string;
 };
+
+// Every object Parley makes in Stripe carries this, so it can be told apart from the other app on the same account.
+const APP = "parley";
 
 // Billing is on only when every value is set. Without them nothing is offered and nothing is charged. A value that is set
 // but wrong throws, so a misconfigured server says so instead of quietly giving the wrong access.
@@ -40,6 +46,8 @@ export function billingConfig(): BillingConfig | null {
   if (!/^price_[A-Za-z0-9_]{1,200}$/.test(monthly) || !/^price_[A-Za-z0-9_]{1,200}$/.test(once) || monthly === once) {
     throw new Error("PARLEY_STRIPE_PRICE_MONTHLY and PARLEY_STRIPE_PRICE_ONCE must be two different Stripe price ids");
   }
+  const portalConfig = env.PARLEY_STRIPE_PORTAL_CONFIG?.trim() || undefined;
+  if (portalConfig && !/^bpc_[A-Za-z0-9_]{1,200}$/.test(portalConfig)) throw new Error("PARLEY_STRIPE_PORTAL_CONFIG is not a Billing Portal configuration id");
   const live = key.includes("_live_");
   const apiBase = (env.PARLEY_STRIPE_API_BASE?.trim() || DEFAULT_API).replace(/\/+$/, "");
   const url = new URL(apiBase);
@@ -50,7 +58,7 @@ export function billingConfig(): BillingConfig | null {
       throw new Error("PARLEY_STRIPE_API_BASE can only be changed for a test key, and a live key always uses Stripe's own address");
     }
   }
-  return { apiBase, key, live, webhookSecret, prices: { monthly, once }, publicUrl };
+  return { apiBase, key, live, webhookSecret, prices: { monthly, once }, publicUrl, portalConfig };
 }
 
 export function billingEnabled(): boolean {
@@ -262,7 +270,7 @@ async function customerFor(cfg: BillingConfig, userId: string): Promise<string> 
   const have = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
   if (have) return have.customer_id;
   // The same idempotency key returns the same customer if this runs twice, so a retry never makes a second one.
-  const created = await stripe<{ id: string }>(cfg, "POST", "/v1/customers", { metadata: { userId } }, { idempotencyKey: `customer:${userId}` });
+  const created = await stripe<{ id: string }>(cfg, "POST", "/v1/customers", { metadata: { app: APP, userId } }, { idempotencyKey: `customer:${userId}` });
   await run("INSERT INTO billing_customers (user_id, customer_id, created_at) VALUES (?, ?, ?) ON CONFLICT (user_id) DO NOTHING", [userId, created.id, Date.now()]);
   const row = await one<{ customer_id: string }>("SELECT customer_id FROM billing_customers WHERE user_id = ?", [userId]);
   if (!row) throw new Error("customer row missing after insert");
@@ -312,7 +320,10 @@ export async function startCheckout(userId: string, plan: Interval): Promise<Out
           customer,
           client_reference_id: userId,
           line_items: [{ price: cfg.prices[plan], quantity: 1 }],
-          ...(plan === "once" ? {} : { subscription_data: { metadata: { userId } } }),
+          metadata: { app: APP, userId, plan },
+          ...(plan === "once"
+            ? { payment_intent_data: { metadata: { app: APP, userId } } }
+            : { subscription_data: { metadata: { app: APP, userId } } }),
           success_url: `${cfg.publicUrl}/settings/plus?checkout=success&session={CHECKOUT_SESSION_ID}`,
           cancel_url: `${cfg.publicUrl}/settings/plus?checkout=cancelled`,
           allow_promotion_codes: false,
@@ -379,6 +390,7 @@ export async function portalFor(userId: string): Promise<Out<{ url: string }>> {
     const session = await stripe<{ url?: string }>(cfg, "POST", "/v1/billing_portal/sessions", {
       customer: row.customer_id,
       return_url: `${cfg.publicUrl}/settings/plus`,
+      ...(cfg.portalConfig ? { configuration: cfg.portalConfig } : {}),
     });
     if (typeof session.url !== "string" || !safeStripeUrl(cfg, session.url)) return fail("billing.stripeFailed", 502);
     return { ok: true, url: session.url };

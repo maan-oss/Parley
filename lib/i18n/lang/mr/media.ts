@@ -368,4 +368,5 @@ export const mr: Translation<typeof en> = {
   "editor.aspect.square": "चौरस",
   "editor.trimLong": "{max} सेकंदांपर्यंत. शेअर करायचा भाग निवडण्यासाठी फ्रेम सरकवा.",
   "editor.hdTooLong": "HD मध्ये {seconds} सेकंदांपर्यंत बसते",
+  "photo.movingPlus": "हलते प्रोफाइल फोटो Parley Plus सोबत मिळतात.",
 };

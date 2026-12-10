@@ -1100,4 +1100,9 @@ export const sq: Translation<typeof en> = {
   "install.done": "Parley u instalua",
   "appearance.previewIn": "A mbetet ende e shtuna?",
   "appearance.previewOut": "Po! Shihemi në nëntë ☕",
+  "plus.perk.portrait": "Kokë bisede portret",
+  "plus.perk.moving": "Foto profili me lëvizje",
+  "plus.chatStyle": "Koka e bisedës",
+  "plus.chatStyle.classic": "Klasike",
+  "plus.chatStyle.portrait": "Portret",
 };

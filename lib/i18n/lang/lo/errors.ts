@@ -12,7 +12,7 @@ export const lo: Translation<typeof en> = {
   "billing.noSubscription": "ທ່ານຍັງບໍ່ມີການສະໝັກ Parley Plus ໃຫ້ຈັດການ.",
   "billing.stripeFailed": "ບໍ່ສາມາດເລີ່ມການຊຳລະໄດ້. ບໍ່ມີການເກັບເງິນ. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
   "billing.cancelFailed": "ພວກເຮົາບໍ່ສາມາດຍົກເລີກການສະໝັກ Parley Plus ຂອງທ່ານໄດ້, ດັ່ງນັ້ນບັນຊີຂອງທ່ານຈຶ່ງບໍ່ຖືກລຶບ. ລອງໃໝ່ໃນອີກບໍ່ດົນ.",
-  "plus.required": "ຮູບພື້ນຫຼັງພຣີມຽມຕ້ອງໃຊ້ Parley Plus.",
+  "plus.required": "ອັນນີ້ຕ້ອງໃຊ້ Parley Plus.",
   "contacts.messagesRefused": "{name} ບໍ່ຮັບແຊັດໃໝ່ຈາກທ່ານ.",
   "contacts.noNumbers": "ກະລຸນາເລືອກຜູ້ຕິດຕໍ່ຢ່າງໜ້ອຍໜຶ່ງຄົນທີ່ມີເບີໂທລະສັບ.",
   "contacts.tooMany": "ກະລຸນາເລືອກຜູ້ຕິດຕໍ່ໄດ້ສູງສຸດ {max} ຄົນໃນເວລາດຽວ.",

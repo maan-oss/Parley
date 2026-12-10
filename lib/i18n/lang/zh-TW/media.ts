@@ -368,4 +368,5 @@ export const zhTW: Translation<typeof en> = {
   "editor.aspect.square": "正方形",
   "editor.trimLong": "最長 {max} 秒。拖動畫框，選擇要分享的部分。",
   "editor.hdTooLong": "HD 最長可容納 {seconds} 秒",
+  "photo.movingPlus": "動態大頭貼需要 Parley Plus。",
 };

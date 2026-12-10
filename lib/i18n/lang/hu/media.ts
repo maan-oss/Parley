@@ -368,4 +368,5 @@ export const hu: Translation<typeof en> = {
   "editor.aspect.square": "Négyzet",
   "editor.trimLong": "Legfeljebb {max} másodperc. Húzd a keretet a megosztani kívánt rész kiválasztásához.",
   "editor.hdTooLong": "HD-ben legfeljebb {seconds} másodperc fér el",
+  "photo.movingPlus": "A mozgó profilképek a Parley Plus részei.",
 };

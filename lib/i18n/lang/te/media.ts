@@ -368,4 +368,5 @@ export const te: Translation<typeof en> = {
   "editor.aspect.square": "చతురస్రం",
   "editor.trimLong": "{max} సెకన్ల వరకు. షేర్ చేసే భాగాన్ని ఎంచుకోవడానికి ఫ్రేమ్‌ను జరపండి.",
   "editor.hdTooLong": "HDలో {seconds} సెకన్ల వరకు సరిపోతుంది",
+  "photo.movingPlus": "కదిలే ప్రొఫైల్ ఫోటోలు Parley Plus‌తో వస్తాయి.",
 };

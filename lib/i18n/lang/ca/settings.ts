@@ -1117,4 +1117,9 @@ export const ca: Translation<typeof en> = {
   "install.done": "Parley s'ha instal·lat",
   "appearance.previewIn": "Encara quedem dissabte?",
   "appearance.previewOut": "Sí! Ens veiem a les nou ☕",
+  "plus.perk.portrait": "Capçalera de xat en retrat",
+  "plus.perk.moving": "Foto de perfil en moviment",
+  "plus.chatStyle": "Capçalera del xat",
+  "plus.chatStyle.classic": "Clàssica",
+  "plus.chatStyle.portrait": "Retrat",
 };

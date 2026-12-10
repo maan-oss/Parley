@@ -90,6 +90,7 @@ try {
   log(last?.form?.["line_items[0][price]"] === "price_mock_monthly", "the checkout session carries the monthly price the server chose");
   log(last?.form?.mode === "subscription", "the monthly checkout session is a subscription");
   log(last?.form?.["subscription_data[metadata][userId]"] === piaId, "the subscription is tagged with the user it belongs to");
+  log(last?.form?.["subscription_data[metadata][app]"] === "parley" && last?.form?.["metadata[app]"] === "parley", "the session and subscription are tagged as Parley's");
   log(last?.form?.client_reference_id === piaId, "the session is tied to the same user");
   await shot(page, "2-stand-in-checkout.png");
 

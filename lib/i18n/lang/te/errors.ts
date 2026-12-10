@@ -12,7 +12,7 @@ export const te: Translation<typeof en> = {
   "billing.noSubscription": "నిర్వహించడానికి మీకు ఇంకా Parley Plus సబ్‌స్క్రిప్షన్ లేదు.",
   "billing.stripeFailed": "చెల్లింపు ప్రారంభించలేకపోయాము. ఏ మొత్తమూ వసూలు కాలేదు. కాసేపటికి మళ్లీ ప్రయత్నించండి.",
   "billing.cancelFailed": "మీ Parley Plus సబ్‌స్క్రిప్షన్‌ను రద్దు చేయలేకపోయాము, కాబట్టి మీ ఖాతా తొలగించబడలేదు. కాసేపటికి మళ్లీ ప్రయత్నించండి.",
-  "plus.required": "ప్రీమియం వాల్పేపర్లకు Parley Plus అవసరం.",
+  "plus.required": "దీనికి Parley Plus కావాలి.",
   "contacts.messagesRefused": "{name} మీ నుండి కొత్త చాట్‌లు తీసుకోవడం లేదు.",
   "contacts.noNumbers": "ఫోన్ నంబర్ ఉన్న కనీసం ఒక కాంటాక్ట్ ఎంచుకోండి.",
   "contacts.tooMany": "ఒకేసారి గరిష్ఠంగా {max} కాంటాక్ట్‌లు ఎంచుకోండి.",

@@ -368,4 +368,5 @@ export const sw: Translation<typeof en> = {
   "editor.aspect.square": "Mraba",
   "editor.trimLong": "Hadi sekunde {max}. Telezesha fremu kuchagua sehemu ya kushiriki.",
   "editor.hdTooLong": "HD inatosha hadi sekunde {seconds}",
+  "photo.movingPlus": "Picha za wasifu zinazosonga zinakuja na Parley Plus.",
 };

@@ -1100,4 +1100,9 @@ export const kn: Translation<typeof en> = {
   "install.done": "Parley ಇನ್‌ಸ್ಟಾಲ್ ಆಗಿದೆ",
   "appearance.previewIn": "ಶನಿವಾರದ ಪ್ಲಾನ್ ಇನ್ನೂ ಇದೆಯಾ?",
   "appearance.previewOut": "ಹೌದು! ಒಂಬತ್ತಕ್ಕೆ ಸಿಗೋಣ ☕",
+  "plus.perk.portrait": "ಪೋರ್ಟ್ರೇಟ್ ಚಾಟ್ ಹೆಡರ್",
+  "plus.perk.moving": "ಚಲಿಸುವ ಪ್ರೊಫೈಲ್ ಫೋಟೋ",
+  "plus.chatStyle": "ಚಾಟ್ ಹೆಡರ್",
+  "plus.chatStyle.classic": "ಕ್ಲಾಸಿಕ್",
+  "plus.chatStyle.portrait": "ಪೋರ್ಟ್ರೇಟ್",
 };

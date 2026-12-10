@@ -12,7 +12,7 @@ export const sk: Translation<typeof en> = {
   "billing.noSubscription": "Zatiaľ nemáte predplatné Parley Plus na správu.",
   "billing.stripeFailed": "Platbu sa nepodarilo spustiť. Nič nebolo strhnuté. Skúste to o chvíľu znova.",
   "billing.cancelFailed": "Predplatné Parley Plus sa nepodarilo zrušiť, takže váš účet nebol vymazaný. Skúste to o chvíľu znova.",
-  "plus.required": "Prémiové tapety vyžadujú Parley Plus.",
+  "plus.required": "Na to potrebujete Parley Plus.",
   "contacts.messagesRefused": "{name} od vás teraz nové konverzácie neprijíma.",
   "contacts.noNumbers": "Vyberte aspoň jeden kontakt s telefónnym číslom.",
   "contacts.tooMany": "Naraz môžete vybrať najviac {max} kontaktov.",

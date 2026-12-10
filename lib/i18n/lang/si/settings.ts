@@ -1100,4 +1100,9 @@ export const si: Translation<typeof en> = {
   "install.done": "Parley ස්ථාපනය විය",
   "appearance.previewIn": "සෙනසුරාදා සැලැස්ම තවමත් තියෙනවද?",
   "appearance.previewOut": "ඔව්! නවයට හමුවෙමු ☕",
+  "plus.perk.portrait": "ඡායාරූප ආකාර කතාබස් ශීර්ෂය",
+  "plus.perk.moving": "චලනය වන පැතිකඩ ඡායාරූපය",
+  "plus.chatStyle": "කතාබස් ශීර්ෂය",
+  "plus.chatStyle.classic": "සම්භාව්‍ය",
+  "plus.chatStyle.portrait": "ඡායාරූප ආකාරය",
 };

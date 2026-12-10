@@ -368,4 +368,5 @@ export const uz: Translation<typeof en> = {
   "editor.aspect.square": "Kvadrat",
   "editor.trimLong": "{max} soniyagacha. Ulashiladigan qismni tanlash uchun ramkani suring.",
   "editor.hdTooLong": "HD {seconds} soniyagacha sig‘adi",
+  "photo.movingPlus": "Harakatlanuvchi profil rasmlari Parley Plus bilan keladi.",
 };

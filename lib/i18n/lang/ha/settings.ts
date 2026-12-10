@@ -1100,4 +1100,9 @@ export const ha: Translation<typeof en> = {
   "install.done": "An saka Parley",
   "appearance.previewIn": "Har yanzu muna nan don Asabar?",
   "appearance.previewOut": "Eh! Sai mun haɗu ƙarfe tara ☕",
+  "plus.perk.portrait": "Kan hira irin hoton fuska",
+  "plus.perk.moving": "Hoton bayanin martaba mai motsi",
+  "plus.chatStyle": "Kan hira",
+  "plus.chatStyle.classic": "Na gargajiya",
+  "plus.chatStyle.portrait": "Hoton fuska",
 };

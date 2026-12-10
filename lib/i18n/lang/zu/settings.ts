@@ -1100,4 +1100,9 @@ export const zu: Translation<typeof en> = {
   "install.done": "I-Parley ifakiwe",
   "appearance.previewIn": "Ingabe sisahlelile ngoMgqibelo?",
   "appearance.previewOut": "Yebo! Sizobonana ngehora lesishiyagalolunye ☕",
+  "plus.perk.portrait": "Isihloko sengxoxo esinesithombe somuntu",
+  "plus.perk.moving": "Isithombe sephrofayela esinyakazayo",
+  "plus.chatStyle": "Isihloko sengxoxo",
+  "plus.chatStyle.classic": "Okwakudala",
+  "plus.chatStyle.portrait": "Isithombe somuntu",
 };

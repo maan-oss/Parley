@@ -368,4 +368,5 @@ export const si: Translation<typeof en> = {
   "editor.aspect.square": "සමචතුරස්‍රය",
   "editor.trimLong": "තත්පර {max} දක්වා. බෙදාගන්නා කොටස තෝරා ගැනීමට රාමුව ලිස්සන්න.",
   "editor.hdTooLong": "HD වලට තත්පර {seconds} දක්වා ගැළපේ",
+  "photo.movingPlus": "චලනය වන පැතිකඩ ඡායාරූප Parley Plus සමඟ ලැබේ.",
 };

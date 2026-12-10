@@ -12,7 +12,7 @@ export const sl: Translation<typeof en> = {
   "billing.noSubscription": "Še nimate naročnine na Parley Plus, ki bi jo lahko upravljali.",
   "billing.stripeFailed": "Plačila ni bilo mogoče začeti. Nič ni bilo zaračunano. Poskusite znova čez trenutek.",
   "billing.cancelFailed": "Naročnine na Parley Plus nismo mogli preklicati, zato vaš račun ni bil izbrisan. Poskusite znova čez trenutek.",
-  "plus.required": "Premium ozadja zahtevajo Parley Plus.",
+  "plus.required": "Za to potrebujete Parley Plus.",
   "contacts.messagesRefused": "{name} vam ne dovoljuje novih klepetov.",
   "contacts.noNumbers": "Izberite vsaj en stik s telefonsko številko.",
   "contacts.tooMany": "Naenkrat izberite največ {max} stikov.",

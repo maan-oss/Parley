@@ -1100,4 +1100,9 @@ export const af: Translation<typeof en> = {
   "install.done": "Parley is geïnstalleer",
   "appearance.previewIn": "Gaan ons nog Saterdag?",
   "appearance.previewOut": "Ja! Sien jou om nege ☕",
+  "plus.perk.portrait": "Portret-kletskop",
+  "plus.perk.moving": "Bewegende profielfoto",
+  "plus.chatStyle": "Kletskop",
+  "plus.chatStyle.classic": "Klassiek",
+  "plus.chatStyle.portrait": "Portret",
 };

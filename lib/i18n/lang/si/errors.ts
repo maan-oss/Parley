@@ -12,7 +12,7 @@ export const si: Translation<typeof en> = {
   "billing.noSubscription": "කළමනාකරණය කිරීමට ඔබට තවම Parley Plus දායකත්වයක් නැත.",
   "billing.stripeFailed": "ගෙවීම ආරම්භ කළ නොහැකි විය. කිසිවක් අය කර නැත. මොහොතකින් නැවත උත්සාහ කරන්න.",
   "billing.cancelFailed": "ඔබගේ Parley Plus දායකත්වය අවලංගු කළ නොහැකි විය, එබැවින් ඔබගේ ගිණුම මකා දමා නැත. මොහොතකින් නැවත උත්සාහ කරන්න.",
-  "plus.required": "ප්‍රීමියම් වෝල්පේපර සඳහා Parley Plus අවශ්‍යයි.",
+  "plus.required": "මේ සඳහා Parley Plus අවශ්‍යයි.",
   "contacts.messagesRefused": "{name} ඔබෙන් නව චැට් ලබා ගන්නේ නැත.",
   "contacts.noNumbers": "දුරකථන අංකයක් ඇති අවම වශයෙන් එක් සම්බන්ධතාවක් තෝරන්න.",
   "contacts.tooMany": "එක් වරකට සම්බන්ධතා {max} දක්වා තෝරන්න.",

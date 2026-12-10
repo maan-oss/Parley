@@ -1163,4 +1163,9 @@ export const ga: Translation<typeof en> = {
   "install.done": "Tá Parley suiteáilte",
   "appearance.previewIn": "An bhfuil Dé Sathairn fós ar siúl?",
   "appearance.previewOut": "Tá! Feicfidh mé ag a naoi thú ☕",
+  "plus.perk.portrait": "Ceanntásc comhrá portráide",
+  "plus.perk.moving": "Grianghraf próifíle gluaiste",
+  "plus.chatStyle": "Ceanntásc comhrá",
+  "plus.chatStyle.classic": "Clasaiceach",
+  "plus.chatStyle.portrait": "Portráid",
 };

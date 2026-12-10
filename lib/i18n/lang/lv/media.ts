@@ -374,4 +374,5 @@ export const lv: Translation<typeof en> = {
   "editor.aspect.square": "Kvadrāts",
   "editor.trimLong": "Līdz {max} sekundēm. Pabīdiet rāmi, lai izvēlētos kopīgojamo daļu.",
   "editor.hdTooLong": "HD ietilpst līdz {seconds} sekundēm",
+  "photo.movingPlus": "Kustīgi profila attēli ir pieejami ar Parley Plus.",
 };

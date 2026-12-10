@@ -12,7 +12,7 @@ export const rw: Translation<typeof en> = {
   "billing.noSubscription": "Ntabwo ufite ikiguzi cya Parley Plus cyo gucunga.",
   "billing.stripeFailed": "Kwishyura ntibyashobotse gutangira. Nta mafaranga yakuweho. Ongera ugerageze mu kanya.",
   "billing.cancelFailed": "Ntitwashoboye guhagarika ikiguzi cyawe cya Parley Plus, bityo konti yawe ntiyasibwe. Ongera ugerageze mu kanya.",
-  "plus.required": "Amafoto y’inyuma yihariye asaba Parley Plus.",
+  "plus.required": "Ibi bisaba Parley Plus.",
   "contacts.messagesRefused": "{name} ntiyemera kukwandikira ibiganiro bishya.",
   "contacts.noNumbers": "Hitamo byibura umuntu umwe ufite nimero ya telefoni.",
   "contacts.tooMany": "Hitamo abantu bagera kuri {max} icyarimwe.",

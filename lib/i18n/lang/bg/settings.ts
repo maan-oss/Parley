@@ -1100,4 +1100,9 @@ export const bg: Translation<typeof en> = {
   "install.done": "Parley е инсталирано",
   "appearance.previewIn": "Още ли е в сила за събота?",
   "appearance.previewOut": "Да! Ще се видим в девет ☕",
+  "plus.perk.portrait": "Портретна заглавка на чата",
+  "plus.perk.moving": "Движеща се профилна снимка",
+  "plus.chatStyle": "Заглавка на чата",
+  "plus.chatStyle.classic": "Класическа",
+  "plus.chatStyle.portrait": "Портрет",
 };

@@ -1100,4 +1100,9 @@ export const ps: Translation<typeof en> = {
   "install.done": "Parley نصب شو",
   "appearance.previewIn": "ایا د شنبې پلان لا هم پر ځای دی؟",
   "appearance.previewOut": "هو! په نهو بجو به سره وینو ☕",
+  "plus.perk.portrait": "د انځور ډوله چټ سرلیک",
+  "plus.perk.moving": "خوځنده پروفایل انځور",
+  "plus.chatStyle": "د چټ سرلیک",
+  "plus.chatStyle.classic": "کلاسیک",
+  "plus.chatStyle.portrait": "انځور",
 };
