@@ -12,6 +12,7 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
 import { AnimatePresence } from "motion/react";
+import { KeptPresence } from "./kept-presence";
 import { Unfold, BackChevron, Button, Empty, IconButton, PageTitle, SectionLabel, spring, SUB_HEADER, SUB_TITLE, useAreaPathname, useHoverGlide } from "./ui";
 import { useAppRouter, goBack } from "./app-nav";
 import { SearchField } from "./pickers";
@@ -312,7 +313,7 @@ export function ChannelsShelf() {
           <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
             {/* A channel followed from the list below opens into this card, and the line saying there are none closes up,
                 rather than either jumping. */}
-            <AnimatePresence initial={false}>
+            <KeptPresence initial={false}>
               {following.length > 0 ? (
                 following.map((c) => (
                   <ShelfRow key={c.id}>
@@ -329,7 +330,7 @@ export function ChannelsShelf() {
                   </div>
                 </ShelfRow>
               )}
-            </AnimatePresence>
+            </KeptPresence>
           </div>
           <div className="flex flex-col">
             <Link scroll={false} href="/channels" className="flex items-center gap-1 px-1 pt-1.5 pb-1.5 text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
@@ -341,13 +342,13 @@ export function ChannelsShelf() {
                 // The last thing on the page, so it only fades in and out: nothing under it to push, and its shadow isn't clipped.
                 <motion.div key="discover" initial={{ opacity: 0, transform: "translateY(8px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} exit={{ opacity: 0 }} transition={spring}>
                   <div className="inset-rows relative overflow-hidden rounded-[22px] bg-card p-1 text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]">
-                    <AnimatePresence initial={false}>
+                    <KeptPresence initial={false}>
                       {discover.map((c) => (
                         <ShelfRow key={c.id}>
                           <DiscoverRow channel={c} onFollow={follow} selected={false} />
                         </ShelfRow>
                       ))}
-                    </AnimatePresence>
+                    </KeptPresence>
                   </div>
                 </motion.div>
               )}

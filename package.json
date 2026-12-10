@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/i18n-json.mjs && node scripts/keep-screens.mjs && next build && node scripts/build-files.mjs && node scripts/precompress.mjs",
-    "postinstall": "node scripts/keep-screens.mjs",
+    "build": "node scripts/i18n-json.mjs && node scripts/keep-screens.mjs && node scripts/presence-fix.mjs && next build && node scripts/build-files.mjs && node scripts/precompress.mjs",
+    "postinstall": "node scripts/keep-screens.mjs && node scripts/presence-fix.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

@@ -15,6 +15,7 @@ import { useApp, useGroupView } from "./provider";
 import { Unfold, ActionMenu, Avatar, ConfirmSheet, Empty, IconButton, PageTitle, RowCard, Segmented, Sheet, spring, useNow, type MenuItem, stagger, useFirstShow, useIsSplit, FitText, useHoverGlide, PickMark } from "./ui";
 import type { EmptyArtVariant } from "./empty-art";
 import { Column, ScrollPage } from "./shell";
+import { KeptPresence } from "./kept-presence";
 import { ContactSheet, SearchField, useDirectory } from "./pickers";
 import { ScheduleForm, ScheduleSheet, UpcomingCalls } from "./schedule";
 import { useRouter } from "next/navigation";
@@ -298,7 +299,7 @@ export function CallsScreen() {
         <ul ref={recentList} data-hover-glide="card" role="list" aria-label={t("calls.recent")} className="relative mx-0 md:mx-2">
           {/* Switching between All and Missed, the calls that stay glide to their new places and the others fade out, rather
               than the list jumping. */}
-          <AnimatePresence initial={false} mode="popLayout">
+          <KeptPresence initial={false} mode="popLayout">
           {shownRows.map(({ call: c, ids }, i) => {
             const link = c.link;
             if (link) {
@@ -379,7 +380,7 @@ export function CallsScreen() {
               </motion.li>
             );
           })}
-          </AnimatePresence>
+          </KeptPresence>
         </ul>
         {callable.length > 0 && (
           <section aria-labelledby="calls-search-people">

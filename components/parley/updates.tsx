@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
+import { KeptPresence } from "./kept-presence";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type ReactNode, type Ref, startTransition } from "react";
 import { Music, Archive, Bell, BellOff, Camera, CircleDashed, ChevronDown, ChevronRight, Lock, MessageCircle, Mic, MoreHorizontal, Plus, RotateCw, X } from "lucide-react";
@@ -419,11 +420,11 @@ export function UpdatesScreen() {
       )}
     >
       <FlipList box={kind === "recent" ? railRef : seenCardsRef} order={section.map((p) => p.user.id).join(",")}>
-        <AnimatePresence initial={false} mode="popLayout">
+        <KeptPresence initial={false} mode="popLayout">
           {section.map((p, i) => (
             <StoryCard key={p.user.id} section={kind} index={i} person={p} now={now} seenKey={p.items.map((s) => (shownSeen(s) ? "1" : "0")).join("")} onOpen={open} onMenu={openMenu} />
           ))}
-        </AnimatePresence>
+        </KeptPresence>
       </FlipList>
     </div>
   );
@@ -456,11 +457,11 @@ export function UpdatesScreen() {
   // away, then the muted ones folded, then channels. Holding a row (or a right-click) gives its menu.
   const card = "inset-rows relative overflow-hidden rounded-[22px] bg-card text-card-foreground shadow-[0_1px_0_rgb(31_29_26/0.06),0_8px_24px_-16px_rgb(31_29_26/0.35)]";
   const rows = (list: Person[], section: "recent" | "seen" | "quiet") => (
-    <AnimatePresence initial={false} mode="popLayout">
+    <KeptPresence initial={false} mode="popLayout">
       {list.map((p) => (
         <PersonRow key={p.user.id} section={section} person={p} pieces={piecesOf(p)} now={now} onOpen={open} onMenu={openMenu} />
       ))}
-    </AnimatePresence>
+    </KeptPresence>
   );
   const fold = (id: string, label: string, count: number, on: boolean, toggle: () => void) => (
     <button

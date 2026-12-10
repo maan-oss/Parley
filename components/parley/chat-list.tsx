@@ -8,6 +8,7 @@ import { haptic } from "@/lib/haptics";
 import { useAppRouter } from "./app-nav";
 import { drawingFromDevice } from "./first-draw";
 import { AnimatePresence, useMotionValue, useTransform, type PanInfo } from "motion/react";
+import { KeptPresence } from "./kept-presence";
 import * as motion from "motion/react-m";
 import { springTo } from "./motion-lazy";
 import { useSlidingPill } from "./sliding-pill";
@@ -1203,7 +1204,7 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
   return (
     <ul ref={list} key={swap} data-hover-glide="card" role="list" aria-label={label} className={cn("relative flex flex-col", firstDrop && !swapped && "rows-drop")}>
       <FlipList box={list} order={shown.map((c) => c.id).join(",")}>
-        <AnimatePresence initial={false}>
+        <KeptPresence initial={false}>
           {shown.map((chat, i) => (
             <ClosingRow
               key={chat.id}
@@ -1216,7 +1217,7 @@ function ChatRows({ chats, rowProps, sign, listKey, swap, swapAt, label }: { cha
               <ChatRow {...rowProps(chat)} />
             </ClosingRow>
           ))}
-        </AnimatePresence>
+        </KeptPresence>
       </FlipList>
     </ul>
   );

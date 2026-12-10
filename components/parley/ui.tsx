@@ -4693,6 +4693,21 @@ export const SUB_HEADER =
   "sub-header relative flex min-h-[calc(env(safe-area-inset-top)+62px)] items-center gap-1 ps-1.5 pe-3 pt-[calc(env(safe-area-inset-top)+10px)] pb-3 md:min-h-[80px] md:gap-2 md:px-6 md:pt-6 md:pb-4";
 export const SUB_TITLE = "min-w-0 flex-1 truncate text-[17px] leading-[1.3] font-semibold tracking-[-0.012em] md:text-[20px] md:leading-[1.25] md:font-bold md:tracking-[-0.01em]";
 
+// Puts away what an effect did to the page around it only once its element has really gone. React's <Activity> runs a kept
+// screen's effects down when it hides the screen and up again when it shows it, and tab-reveal.ts uncovers a kept screen at
+// the tap, a beat before React shows it: anything undone at the hide was missing for that beat (Calls scrolled down drew its
+// header without its room, so the top bar came and went). So the undo waits until the commit is through and runs only if
+// the element has left the page; a hidden screen keeps what was done to it, and its effects take that up as they find it.
+export function afterGone(anchor: Element, undo: () => void) {
+  queueMicrotask(() => {
+    if (!anchor.isConnected) undo();
+  });
+}
+
+// The padding a list had of its own, before a tab's header took room in it (PageTitle), kept across the header's effect being
+// run down and up again while its screen is hidden.
+const ownPad = new WeakMap<HTMLElement, number>();
+
 export function PageTitle({ title, trailing, className }: { title: string; trailing?: ReactNode; className?: string }) {
   // On a phone, the tab's name is big at the start of its row while its list is at the top; scrolled down, it travels to the
   // middle of the row as it shrinks into the small name on its pill (morphTitle), the buttons staying where they are, and
@@ -4720,7 +4735,8 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       const kids = [...col.children] as HTMLElement[];
       return kids.slice(0, kids.indexOf(outer)).filter((k) => !/absolute|fixed/.test(getComputedStyle(k).position));
     };
-    const basePad = parseFloat(getComputedStyle(box).paddingTop) || 0;
+    const basePad = ownPad.get(box) ?? (parseFloat(getComputedStyle(box).paddingTop) || 0);
+    ownPad.set(box, basePad);
     let room = -1;
     const lifted: HTMLElement[] = [];
     const place = () => {
@@ -4755,7 +4771,8 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
     place();
     const ro = new ResizeObserver(place);
     for (const k of above()) ro.observe(k);
-    let was = false;
+    // Shown again after being hidden, the title is as it was left.
+    let was = miniEl.hasAttribute("data-morph-on");
     const look = () => {
       const now = phone.matches && (was ? box.scrollTop > 8 : box.scrollTop > 24);
       if (now === was) return;
@@ -4772,15 +4789,18 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
       ro.disconnect();
       box.removeEventListener("scroll", look);
       phone.removeEventListener("change", media);
-      outer.style.marginTop = "";
-      outer.style.isolation = "";
-      box.style.paddingTop = "";
-      box.style.scrollPaddingTop = "";
-      box.removeAttribute("data-over-page");
-      for (const k of lifted) {
-        k.style.position = "";
-        k.style.zIndex = "";
-      }
+      afterGone(el, () => {
+        ownPad.delete(box);
+        outer.style.marginTop = "";
+        outer.style.isolation = "";
+        box.style.paddingTop = "";
+        box.style.scrollPaddingTop = "";
+        box.removeAttribute("data-over-page");
+        for (const k of lifted) {
+          k.style.position = "";
+          k.style.zIndex = "";
+        }
+      });
     };
   }, []);
   return (

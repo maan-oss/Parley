@@ -25,7 +25,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { useLatch, whenIdle } from "./lazy";
-import { Unfold, Avatar, DUR, EASE_CSS, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide, Skeleton } from "./ui";
+import { Unfold, Avatar, DUR, EASE_CSS, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide, Skeleton, afterGone } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -1620,9 +1620,12 @@ export function ScrollPage({ children, className, edge = true, drop }: { childre
     return () => {
       ro.disconnect();
       stop();
-      box.removeAttribute("data-float");
-      box.removeAttribute("data-scrolled");
-      box.style.removeProperty("--float-h");
+      // Hidden with its screen, the page keeps its floating header as it was (ui.tsx afterGone).
+      afterGone(el, () => {
+        box.removeAttribute("data-float");
+        box.removeAttribute("data-scrolled");
+        box.style.removeProperty("--float-h");
+      });
     };
   }, []);
   return (
@@ -1646,8 +1649,11 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
   // list it sits under the big name, a copy as the big name is; scrolled, the header's own goes back under the small one.
   const block = Array.from(head.children).find((c) => c.contains(title));
   const line = block && block !== title ? Array.from(block.querySelectorAll<HTMLElement>("p")).find((p) => !title.contains(p)) ?? null : null;
-  let sub: HTMLSpanElement | null = null;
-  let was = false;
+  // A header shown again after its screen was hidden still has its big name, as it was left: taken up as it is.
+  big = head.querySelector<HTMLSpanElement>(":scope > .big-title");
+  let sub: HTMLSpanElement | null = head.querySelector<HTMLSpanElement>(":scope > .big-sub");
+  const kept = !!big;
+  let was = !!big && title.hasAttribute("data-morph-on");
   const read = () => {
     if (big) big.textContent = title.textContent?.trim() ?? "";
     if (sub && line) sub.replaceChildren(...Array.from(line.childNodes, (n) => n.cloneNode(true)));
@@ -1728,6 +1734,10 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
   };
   const onScroll = () => look();
   set();
+  if (kept && big) {
+    read();
+    fit();
+  }
   list.addEventListener("scroll", onScroll, { passive: true });
   phone.addEventListener("change", set);
   return () => {
@@ -1735,11 +1745,13 @@ export function titleMorph(head: HTMLElement, list: HTMLElement, onChange?: (on:
     ro.disconnect();
     list.removeEventListener("scroll", onScroll);
     phone.removeEventListener("change", set);
-    big?.remove();
-    dropSub();
-    title.removeAttribute("data-morph");
-    title.removeAttribute("data-morph-on");
-    head.removeAttribute("data-big-title");
+    afterGone(head, () => {
+      big?.remove();
+      dropSub();
+      title.removeAttribute("data-morph");
+      title.removeAttribute("data-morph-on");
+      head.removeAttribute("data-big-title");
+    });
   };
 }
 
