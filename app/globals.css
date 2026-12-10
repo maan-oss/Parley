@@ -4165,34 +4165,6 @@ main[data-screens] > [data-screen-covered] {
   transition: none !important;
 }
 
-/* The contact info built in place from the portrait chat header (chat-morph.ts buildInfo): the picture and the name fly down
-   into their places while the banner grows down from the top behind them and the rest comes down from behind the picture,
-   one after another; going back it all folds up into the picture as it flies home. Transforms, opacity and a clip only. */
-@keyframes info-band-in {
-  from { clip-path: inset(0 0 100% 0 round 24px); transform: translateY(-18px); opacity: 0.4; }
-  to { clip-path: inset(0 0 0 0 round 24px); transform: none; opacity: 1; }
-}
-@keyframes info-part-in {
-  from { opacity: 0; transform: translateY(-26px) scale(0.97); }
-  to { opacity: 1; transform: none; }
-}
-:root[data-info-build="in"] [data-info-part="band"] {
-  animation: info-band-in 460ms cubic-bezier(0.2, 0.9, 0.1, 1) both;
-}
-:root[data-info-build="in"] [data-info-part=""] {
-  animation: info-part-in 440ms cubic-bezier(0.2, 0.9, 0.1, 1) both;
-  animation-delay: calc(90ms + var(--i, 0) * 45ms);
-}
-/* Going back (and any turn mid-way) the parts are moved by script from where they are (chat-morph.ts, buildInfo). */
-/* While a picture flies between the portrait header and the info, the real ones at both ends stay hidden from their very first
-   frame (chat-morph.ts, fly); the copies in the air carry none of these marks. */
-:root[data-flying] :is([data-portrait-avatar], [data-portrait-name] [data-portrait-title], [data-info-avatar], [data-info-name]) {
-  visibility: hidden !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-info-build] [data-info-part] { animation: none; }
-}
-
 /* A Plus wallpaper's living light (thread.tsx, StageWallpaper): two soft pools of its third tone drifting slowly across the
    chat, over a minute and more, as light moves on water or through leaves. Each pool is one large layer that only moves
    (transform), so the compositor runs it and the page draws nothing for it. Still with reduced motion and in power saving. */
@@ -4248,4 +4220,22 @@ html[data-power-save="true"] .plus-live::after,
 html[data-reduce-motion="true"] .plus-live::before,
 html[data-reduce-motion="true"] .plus-live::after {
   animation: none;
+}
+
+/* The portrait chat header's call key (portrait-head.tsx, CallUnfold): its glass is one pill under the keys, so it carries the
+   key's look (its shadow, the rim a pointer lifts, the sink of a press) and, open, the column's deeper shadow. */
+[data-call-unfold] > [data-call-pill] {
+  box-shadow: 0 8px 22px -14px rgb(0 0 0 / 0.5);
+  transition: scale 160ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms ease-out;
+}
+[data-call-unfold][data-open] > [data-call-pill] {
+  box-shadow: 0 18px 34px -16px rgb(0 0 0 / 0.55);
+}
+[data-call-unfold]:not([data-open]):has(> [data-portrait-call]:active) > [data-call-pill] {
+  scale: 0.92;
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-call-unfold]:not([data-open]):has(> [data-portrait-call]:hover) > [data-call-pill] {
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.55), inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
+  }
 }

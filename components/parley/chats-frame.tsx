@@ -512,6 +512,9 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
       <motion.div
         key={chatId}
         ref={threadRef}
+        // Marked only where the info is pushed over the chat (a phone), so a tap's early fade (screen-push.tsx) never dims a
+        // chat that stays in view beside its info.
+        data-push-under={split ? undefined : ""}
         initial={split ? { opacity: 0.55 } : false}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
@@ -538,6 +541,7 @@ function ChatPane({ chatId, info, split, still, covered }: { chatId: string; inf
           <motion.div
             key={over ? "info-over" : "info"}
             ref={infoRef}
+            data-push-over={split ? undefined : ""}
             className={cn(
               over
                 ? "absolute inset-y-0 end-0 z-30 flex w-[min(400px,100%)] flex-col overflow-hidden border-s border-foreground/[0.07] bg-background shadow-[0_0_60px_-12px_rgb(0_0_0/0.35)]"

@@ -1,5 +1,7 @@
 "use client";
 
+import { zoomNextPush } from "./screen-push";
+
 // Opening a chat from its row, and its info from the chat's header (and back). In the classic header nothing flies between
 // them: a picture travelling across the screen on every open read as busy once it had been seen a few times, and repeated
 // quickly it stacked up. The new screen simply comes in (screenEnter in globals.css: a short fade with a small rise).
@@ -13,24 +15,29 @@ export function openInfoWithFlight(...[, , open]: Opening) {
   open();
 }
 
-// The portrait header's flight (portrait-morph.ts) is only for Plus's portrait header, so it loads when that header is drawn
-// (loadMorph, called from portrait-head.tsx), not with every page. Asked for before it has arrived, the screen simply opens.
-type Morph = typeof import("./portrait-morph");
-let morph: Morph | null = null;
-let loading: Promise<Morph> | null = null;
-export function loadMorph(): Promise<Morph> {
-  loading ??= import("./portrait-morph").then((m) => (morph = m));
-  return loading;
+// The Plus "Portrait" header is the exception, asked for after another app's: its picture is the way into the info, so the
+// info grows out of that picture (from a small page round it to the whole screen) as the chat fades behind it, and going
+// back is a quick cross-fade (screen-push.tsx, zoom). Nothing is copied or flown: the info's own picture grows with its page.
+export function morphToInfo(from: { avatar: HTMLElement | null; name: HTMLElement | null }, _chatId: string, open: () => void, still: boolean) {
+  if (!still) {
+    const r = (from.avatar?.querySelector<HTMLElement>("[data-avatar]") ?? from.avatar)?.getBoundingClientRect();
+    zoomNextPush(r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null, from.avatar?.closest<HTMLElement>("[data-push-under]"));
+    return afterAFrame(open);
+  }
+  open();
 }
 
-export function morphToInfo(...args: Parameters<Morph["morphToInfo"]>) {
-  if (morph) return morph.morphToInfo(...args);
-  void loadMorph();
-  args[2]();
+// The address changes a frame after the tap, so the chat's first fade is on the screen at once: drawing the next screen
+// holds the page for a moment, and in that moment nothing new could be shown.
+function afterAFrame(go: () => void) {
+  requestAnimationFrame(() => window.setTimeout(go, 0));
 }
 
-export function morphToChat(...args: Parameters<Morph["morphToChat"]>) {
-  if (morph) return morph.morphToChat(...args);
-  void loadMorph();
-  args[1]();
+// From the info back into the chat, when the chat shows the portrait header.
+export function morphToChat(_chatId: string, open: () => void, still: boolean) {
+  if (!still && document.documentElement.hasAttribute("data-chat-portrait")) {
+    zoomNextPush(null, document.querySelector<HTMLElement>("[data-push-over]"));
+    return afterAFrame(open);
+  }
+  open();
 }

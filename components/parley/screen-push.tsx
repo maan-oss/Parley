@@ -33,27 +33,67 @@ function placeAt(sign: number, p: number) {
   };
 }
 
-// The next push builds in place instead of sliding (the info opened from the portrait chat header, chat-morph.ts): the screen
-// coming fades in over the one under it, which stays where it is, and going back it fades away. Asked for just before the
-// move; good for one move.
-let buildAt = -Infinity;
-export function buildNextPush() {
-  buildAt = performance.now();
+// The portrait chat header's way into the info (chat-morph.ts), asked for after another app's: the info grows out of the
+// picture that was tapped, from a small page round it to the whole screen, as the chat fades behind it; back is a quick
+// cross-fade. Asked for just before the address changes, with where the picture is; good for one move.
+let zoomAt = -Infinity;
+let zoomPoint: { x: number; y: number } | null = null;
+// The screen being left starts to fade the moment the tap lands (`lead`), before the address has changed and the other
+// screen is drawn; the move then carries on from wherever that fade has got to.
+let leadRun: Animation | null = null;
+export function zoomNextPush(at: { x: number; y: number } | null, lead?: HTMLElement | null) {
+  zoomAt = performance.now();
+  zoomPoint = at;
+  leadRun?.cancel();
+  leadRun = lead ? lead.animate([{ opacity: 1 }, { opacity: 0.55 }], { duration: 140, easing: "ease-out", fill: "forwards" }) : null;
+  const mine = leadRun;
+  // If no move comes (the address didn't change), the screen is itself again.
+  window.setTimeout(() => {
+    if (leadRun !== mine) return;
+    mine?.cancel();
+    leadRun = null;
+  }, 1500);
 }
-const BUILD_IN_MS = 260;
-const BUILD_OUT_MS = 240;
-// `from`: the opacity a build cut short had reached (back tapped as the info came in, or the info opened again as it went): the
-// next one turns round from there, in the time the rest of the way takes, rather than snapping to its start.
-function build(layers: Layers, into: boolean, from?: number): Animation[] {
-  buildAt = -Infinity;
-  const start = from ?? (into ? 0 : 1);
-  const end = into ? 1 : 0;
-  const ms = (into ? BUILD_IN_MS : BUILD_OUT_MS) * Math.max(0.35, Math.abs(end - start));
-  const timing: KeyframeAnimationOptions = { duration: ms, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "both" };
-  return [
-    layers.over?.animate([{ opacity: start }, { opacity: end }], timing),
-    layers.shade?.animate([{ opacity: 0 }, { opacity: 0 }], timing),
-  ].filter((x): x is Animation => !!x);
+// Fast out of the picture and long to settle (as the other app's does: most of the way in a tenth of a second); the chat
+// fades in about half the time.
+const ZOOM_MS = 360;
+const ZOOM_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+const ZOOM_FROM = 0.24;
+const FADE_MS = 170;
+// Where a zoom cut short had got to (back tapped as the info grew, or the info opened again as it faded): the next one turns
+// round from there.
+type ZoomState = { opacity: number; transform: string; origin: string; under: number };
+function zoom(layers: Layers, into: boolean, was: ZoomState | null): { anims: Animation[]; origin: string } {
+  const { over, under, shade } = layers;
+  const at = zoomPoint;
+  zoomAt = -Infinity;
+  zoomPoint = null;
+  // Where the tap's own fade had got to, read before it is let go.
+  const lead = { over: Number(getComputedStyle(over ?? document.body).opacity), under: under ? Number(getComputedStyle(under).opacity) : 1 };
+  leadRun?.cancel();
+  leadRun = null;
+  if (!over) return { anims: [], origin: "" };
+  const box = over.getBoundingClientRect();
+  const origin = was?.origin || (at ? `${at.x - box.left}px ${at.y - box.top}px` : "50% 0px");
+  const fill: KeyframeAnimationOptions = { fill: "both" };
+  const anims: Animation[] = [];
+  if (shade) anims.push(shade.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, ...fill }));
+  if (into) {
+    const from = was?.transform && was.transform !== "none" ? was.transform : was ? "none" : `scale(${ZOOM_FROM})`;
+    const opacity = was?.opacity ?? 0;
+    // The page's side shadow (for a slide) is left off while it grows.
+    anims.push(over.animate([{ transformOrigin: origin, transform: from, boxShadow: "none" }, { transformOrigin: origin, transform: "none", boxShadow: "none" }], { duration: from === "none" ? 1 : ZOOM_MS, easing: ZOOM_EASE, ...fill }));
+    anims.push(over.animate([{ opacity }, { opacity: 1 }], { duration: Math.max(40, 110 * (1 - opacity)), easing: "ease-out", ...fill }));
+    const u = was?.under ?? lead.under;
+    if (under) anims.push(under.animate([{ opacity: u }, { opacity: 0 }], { duration: Math.max(40, FADE_MS * u), easing: "ease-out", ...fill }));
+  } else {
+    const opacity = was?.opacity ?? lead.over;
+    const ms = Math.max(40, FADE_MS * opacity);
+    const keep = was?.transform && was.transform !== "none" ? was.transform : "none";
+    anims.push(over.animate([{ opacity, transformOrigin: origin, transform: keep, boxShadow: "none" }, { opacity: 0, transformOrigin: origin, transform: keep, boxShadow: "none" }], { duration: ms, easing: "ease-out", ...fill }));
+    if (under) anims.push(under.animate([{ opacity: was?.under ?? 1 }, { opacity: 1 }], { duration: ms, easing: "ease-out", ...fill }));
+  }
+  return { anims, origin };
 }
 
 function run(layers: Layers, sign: number, from: number, to: number, ms: number, easing: string): Animation[] {
@@ -141,8 +181,8 @@ export function usePush(
   // its own place for the frame or two before that, over the screen beneath: a flash of the screen just closed. It is let go
   // when the next move starts, or when the screens change otherwise.
   const parked = useRef<Animation[]>([]);
-  // A build (the info built in place) cut short: the opacity its screen had reached, for the next move to start from.
-  const buildFrom = useRef<number | null>(null);
+  // A zoom (the info out of the portrait header's picture) cut short: where its screens had got to, for the next move.
+  const zoomWas = useRef<ZoomState | null>(null);
   useLayoutEffect(() => {
     for (const a of parked.current) a.cancel();
     parked.current = [];
@@ -157,10 +197,11 @@ export function usePush(
     const end = move === "in" ? 0 : 1;
     const slidAlready = move === "out" && performance.now() - popped.current < 400 && (browserSlid.current ?? iosBrowser());
     const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
-    const resumed = buildFrom.current;
-    buildFrom.current = null;
-    const building = resumed !== null || (performance.now() - buildAt < 900 && start === (move === "in" ? 1 : 0));
-    const anims = building ? build(layers, move === "in", resumed ?? undefined) : run(layers, sign, start, end, ms, EASE);
+    const was = zoomWas.current;
+    zoomWas.current = null;
+    const zooming = was !== null || (performance.now() - zoomAt < 900 && start === (move === "in" ? 1 : 0));
+    const zoomed = zooming ? zoom(layers, move === "in", was) : null;
+    const anims = zoomed ? zoomed.anims : run(layers, sign, start, end, ms, EASE);
     // The screen being left takes no taps while it moves: going back, the top screen slides off to the side and the corner
     // it leaves last is where the screen beneath has its own buttons (Channels' + over Chats' +), so a tap meant for the
     // screen coming back landed on the one going. The screen arriving keeps its taps (back can be tapped mid-slide).
@@ -178,8 +219,12 @@ export function usePush(
     return () => {
       leaving?.style.removeProperty("pointer-events");
       live = false;
-      from.current = done ? null : offsetOf(layers.over, sign);
-      if (building && !done && layers.over) buildFrom.current = Number(getComputedStyle(layers.over).opacity);
+      // A zoom's screen is scaled, not slid: the next move starts from where the zoom was, not from an offset read off it.
+      from.current = done || zoomed ? null : offsetOf(layers.over, sign);
+      if (zoomed && !done && layers.over) {
+        const o = getComputedStyle(layers.over);
+        zoomWas.current = { opacity: Number(o.opacity), transform: o.transform, origin: zoomed.origin, under: layers.under ? Number(getComputedStyle(layers.under).opacity) : 1 };
+      }
       for (const a of anims) {
         if (done && move === "out" && a.effect instanceof KeyframeEffect && a.effect.target === layers.over) parked.current.push(a);
         else a.cancel();
@@ -190,7 +235,7 @@ export function usePush(
   useEffect(() => {
     if (move) return;
     from.current = null;
-    buildFrom.current = null;
+    zoomWas.current = null;
   }, [move]);
 
   // The pull. The finger sets the place directly (no render per move); on release the rest is an animation, kept until

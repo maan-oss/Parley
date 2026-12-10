@@ -20,7 +20,6 @@ import { useI18n } from "./i18n";
 import { RevealLine } from "./reveal-line";
 import { StatusHalo } from "./status-strip";
 import { Avatar, Spinner, spring, useReduceMotion } from "./ui";
-import { loadMorph } from "./chat-morph";
 
 // The call key opening into its two calls: one spring with a touch of give, so it lands as a thing pulled open does.
 const UNFOLD = { type: "spring", visualDuration: 0.34, bounce: 0.14 } as const;
@@ -78,10 +77,6 @@ export function PortraitHead({
   const { t } = useI18n();
   const avatarRef = useRef<HTMLSpanElement>(null);
   const nameRef = useRef<HTMLSpanElement>(null);
-  // The flight into the info (portrait-morph.ts) loads once this header is drawn, ready for the first tap.
-  useEffect(() => {
-    void loadMorph();
-  }, []);
   const line = linkLine ? "link" : activity ? activity.kind : presence.kind;
   const hasLine = !!(linkLine || activity || presence.text);
   return (
@@ -209,23 +204,19 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [open, setOpen] = useState(false);
-  // Folding back: the key stays hidden until the column has closed onto it, so the two are never drawn over each other (two
-  // discs of glass and two shadows read as a dark ring round the key).
-  const [folding, setFolding] = useState(false);
-  const shut = () => {
-    setOpen(false);
-    setFolding(true);
-  };
-  const panel = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const keyRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!open) return;
-    // Outside the column, a press folds it. It is taken in the capture phase, so the tap that folds it does nothing else.
+    // A press outside the column folds it. On the header's other keys (the … key) the press goes on as well, so its menu
+    // opens as the column folds; anywhere else it is taken in the capture phase, so the tap that folds it does nothing else.
     const down = (e: PointerEvent) => {
-      if (panel.current?.contains(e.target as Node)) return;
+      const at = e.target as Element | null;
+      if (wrap.current?.contains(at)) return;
+      setOpen(false);
+      if (at?.closest?.("[data-portrait-head] button")) return;
       e.preventDefault();
       e.stopPropagation();
-      shut();
       const swallow = (c: MouseEvent) => {
         c.preventDefault();
         c.stopPropagation();
@@ -237,75 +228,64 @@ function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) 
       if (e.key !== "Escape") return;
       e.preventDefault();
       e.stopPropagation();
-      shut();
+      setOpen(false);
       keyRef.current?.focus({ preventScroll: true });
     };
     document.addEventListener("pointerdown", down, true);
     window.addEventListener("keydown", key, true);
-    const first = requestAnimationFrame(() => panel.current?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true }));
     return () => {
-      cancelAnimationFrame(first);
       document.removeEventListener("pointerdown", down, true);
       window.removeEventListener("keydown", key, true);
     };
   }, [open]);
 
-  // Folded, the column is clipped to the key's own circle at its top; open, it shows whole.
-  const rest = `inset(0px 0px calc(100% - ${KEY}px) 0px round ${KEY / 2}px)`;
-  const full = `inset(-2px -2px -2px -2px round ${KEY / 2 + 2}px)`;
   const choose = (go: () => void) => {
-    shut();
+    setOpen(false);
     go();
   };
-  // No grey disc under the pointer (it read as a halo over the key just opened): the glyph lifts a touch instead.
-  const key = "hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-base focus-visible:bg-foreground/[0.06] active:scale-[0.92] [&>svg]:transition-transform [&>svg]:duration-base hover:[&>svg]:scale-110";
+  // The column's keys: the glyph lifts a touch under a pointer, and sinks under a press; no grey disc (it read as a halo).
+  const key = "hit-area relative z-30 grid size-11 shrink-0 place-items-center rounded-full text-foreground transition-transform duration-base focus-visible:bg-foreground/[0.06] active:scale-[0.92] [&>svg]:transition-transform [&>svg]:duration-base hover:[&>svg]:scale-110";
+  // One piece of glass under both keys: at rest it is the call key's own disc, and opening it grows down into the column (and
+  // back), so the key never leaves the header and comes back. Before, the column was a second disc laid over the key and
+  // swapped for it when it had folded, which showed as the key blinking (a "refresh") each time it closed.
   return (
-    <div className="relative size-11 shrink-0">
+    <div ref={wrap} data-call-unfold data-open={open || undefined} className="relative size-11 shrink-0">
+      <motion.div
+        aria-hidden
+        data-call-pill
+        initial={false}
+        animate={{ height: open ? KEY * 2 + 4 : KEY }}
+        transition={reduce ? { duration: 0 } : open ? UNFOLD : FOLD}
+        className="glass solid-face pointer-events-none absolute start-0 top-0 z-20 w-11 rounded-[22px]"
+      />
       <button
         ref={keyRef}
         type="button"
         data-portrait-call
-        aria-label={t("calls.start.call")}
+        aria-label={t(open ? "thread.call.voice" : "calls.start.call")}
         aria-expanded={open}
-        aria-haspopup="menu"
-        title={t("calls.start.call")}
-        onClick={() => setOpen(true)}
-        className={cn(GLASS_KEY, (open || folding) && "opacity-0")}
+        title={t(open ? "thread.call.voice" : "calls.start.call")}
+        onClick={() => (open ? choose(voice) : setOpen(true))}
+        className={key}
       >
         <Phone size={20} strokeWidth={1.8} aria-hidden />
       </button>
-      <AnimatePresence onExitComplete={() => setFolding(false)}>
+      <AnimatePresence initial={false}>
         {open && (
-          <motion.div
-            ref={panel}
-            key="calls"
-            role="menu"
-            aria-label={t("calls.start.call")}
-            data-portrait-calls
-            initial={reduce ? { opacity: 0 } : { clipPath: rest }}
-            animate={reduce ? { opacity: 1 } : { clipPath: full }}
-            exit={reduce ? { opacity: 0 } : { clipPath: rest, transition: FOLD }}
-            transition={reduce ? { duration: 0.12 } : UNFOLD}
-            className="glass solid-face absolute start-0 top-0 z-30 flex w-11 flex-col items-center gap-1 rounded-full shadow-[0_18px_34px_-16px_rgb(0_0_0/0.55)]"
+          <motion.button
+            key="video"
+            type="button"
+            data-opens-call
+            aria-label={t("thread.call.video")}
+            title={t("thread.call.video")}
+            onClick={() => choose(video)}
+            className={cn(key, "absolute start-0 top-12")}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(-12px) scale(0.84)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transition: reduce ? { duration: 0.12 } : { ...UNFOLD, delay: 0.03 } }}
+            exit={reduce ? { opacity: 0, transition: { duration: 0.1 } } : { opacity: 0, transform: "translateY(-12px) scale(0.84)", transition: { type: "spring", visualDuration: 0.18, bounce: 0 } }}
           >
-            <button type="button" role="menuitem" data-opens-call aria-label={t("thread.call.voice")} title={t("thread.call.voice")} onClick={() => choose(voice)} className={key}>
-              <Phone size={20} strokeWidth={1.8} aria-hidden />
-            </button>
-            <motion.button
-              type="button"
-              role="menuitem"
-              data-opens-call
-              aria-label={t("thread.call.video")}
-              title={t("thread.call.video")}
-              onClick={() => choose(video)}
-              className={key}
-              initial={reduce ? false : { opacity: 0, transform: "translateY(-10px) scale(0.86)" }}
-              animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
-              transition={{ ...UNFOLD, delay: reduce ? 0 : 0.04 }}
-            >
-              <VideoGlyph size={23} aria-hidden />
-            </motion.button>
-          </motion.div>
+            <VideoGlyph size={23} aria-hidden />
+          </motion.button>
         )}
       </AnimatePresence>
     </div>

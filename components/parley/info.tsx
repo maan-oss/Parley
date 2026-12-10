@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { answered } from "@/lib/i18n/errors";
 import { goBack, useAppRouter } from "./app-nav";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { AtSign, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Globe, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
@@ -487,7 +487,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           band, and its colour from the band's menu. */}
       {/* On a computer or a tablet the band is the page's picture: nearly the pane's width, and taller than a banner's own
           three to one, so it shows the middle of the banner large (opened, it shows whole). */}
-      <div data-info-part="band" className="px-4 pt-1 md:px-3">
+      <div className="px-4 pt-1 md:px-3">
         {isGroup && canEditPhoto ? (
           <motion.div initial={{ opacity: 0, transform: "translateY(6px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring} data-info-banner={banner ? "photo" : "tone"}>
             <EditableBanner
@@ -556,7 +556,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
           <h2 data-info-name={chat.id} className="min-w-0 truncate text-[24px] leading-tight font-bold tracking-[-0.02em]" dir="auto">{chat.name}</h2>
           {canEditText && <IconButton label={t("info.editName")} icon={Pencil} tone="bar" size="sm" iconSize={14} className="text-muted-foreground" onClick={() => setEditText("name")} />}
         </div>
-        <p data-info-part="" style={{ "--i": 0 } as CSSProperties} className="mt-0.5 text-[14.5px] leading-[1.3] text-muted-foreground">
+        <p className="mt-0.5 text-[14.5px] leading-[1.3] text-muted-foreground">
           {isGroup
             ? chat.kind === "announcement"
               ? t("info.subtitle.channel", { count: channelCount })
@@ -565,7 +565,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
               ? <bdi dir="ltr">@{shareUser.handle}</bdi>
               : ""}
         </p>
-        {partner && <p data-info-part="" style={{ "--i": 1 } as CSSProperties} suppressHydrationWarning className="mt-px text-[12.5px] leading-[1.3] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
+        {partner && <p suppressHydrationWarning className="mt-px text-[12.5px] leading-[1.3] text-muted-foreground">{format.lastSeenText(partner.online, partner.lastSeen)}</p>}
         {partner?.business && <div className="mt-2"><BusinessPill card={partner.business} /></div>}
         {community && (
           <Link scroll={false} href={`/communities/${community.id}`} className="glass mt-2.5 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors hover:bg-foreground/[0.065]">
@@ -574,7 +574,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         )}
       </div>
 
-      <div data-info-part="" style={{ "--i": 2 } as CSSProperties} className={cn("grid gap-2.5 px-4 pb-5 md:px-5", actions.length === 4 ? "grid-cols-4" : actions.length === 3 ? "grid-cols-3" : actions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
+      <div className={cn("grid gap-2.5 px-4 pb-5 md:px-5", actions.length === 4 ? "grid-cols-4" : actions.length === 3 ? "grid-cols-3" : actions.length === 2 ? "grid-cols-2" : "grid-cols-1")}>
         {actions.map((b) => (
           <button key={b.key} onClick={b.run} aria-label={"spoken" in b ? b.spoken : undefined} className="glass flex min-w-0 flex-col items-center gap-1.5 rounded-[20px] px-1 py-3 text-[13px] font-medium transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.08]">
             <b.icon size={20} strokeWidth={1.8} />
@@ -585,7 +585,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
         ))}
       </div>
 
-      <div data-info-part="" style={{ "--i": 3 } as CSSProperties} className="flex flex-col gap-5 px-4 md:px-5">
+      <div className="flex flex-col gap-5 px-4 md:px-5">
         {/* About (a person) or the description (a group), as WhatsApp shows it under the buttons. */}
         {partner && partner.about && (
           <Group className="mb-0">
