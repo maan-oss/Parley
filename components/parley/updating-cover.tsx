@@ -5,8 +5,10 @@ import { MARK } from "./mark";
 //   1. The stem, while the new version takes over from the old one (this page, before it loads again).
 //   2. The band, while the new version loads (the page after, from its first frame until the app's code is running).
 //   3. The wedge, while the app opens; the mark is then whole, and the screen goes.
-// A step that takes a while creeps most of the way along its piece and waits there; a step that is over fills the rest of
-// its piece at once (never faster than a pen would draw it). Nothing is drawn twice.
+// Each step is a third of the mark: as a step begins its piece fills, the whole of it, over the time the step is expected to
+// take (quickly at first, easing in at the end), and the next piece starts only with the next step, so the mark goes a clear
+// third at a time. A step over sooner fills the rest of its piece at once (never faster than a pen would draw it). Nothing is
+// drawn twice.
 //
 // It is in the page from the server, hidden, so the page that loads after the update can show it from its very first frame,
 // before any of the app's code has run: the script under it shows it when the page before asked it to (sessionStorage), with
@@ -38,8 +40,8 @@ function piece(d: string, angle: number) {
 const PIECES = [piece(STEM, -90), piece(BAND, 30), piece(WEDGE, 150)];
 
 // The drawing's controller, and the showing of the screen on a page loaded for an update. Plain script, in the page.
-// p: how much is drawn, 0 to 3 (a piece a unit). A step begun is drawn ahead (at a pen's pace, if behind) and then creeps
-// towards 85% of its piece over the time it is expected to take; a step done is drawn to its end at a pen's pace.
+// p: how much is drawn, 0 to 3 (a piece a unit). A step begun is drawn ahead (at a pen's pace, if behind) and then fills the
+// whole of its piece over the time it is expected to take; a step done is drawn to its end at a pen's pace.
 // Each piece is uncovered by a window turned the way the stroke goes, slid along while what is in it slides back by as
 // much (two moves, element.animate): the phone runs them by itself, so the drawing keeps going while the page is busy
 // loading the new version, which is exactly when this screen is up. (Drawn from script, frame by frame, it stalled then.)
@@ -69,7 +71,7 @@ function chase(from,to){return{a:from,b:to,ms:Math.abs(to-from)*PEN,e:LIN,css:"l
 var ctl={
 get p(){return at()},
 at:function(v){halt();p=Math.max(0,Math.min(3,v));place(p)},
-begin:function(step,ms){var v=at();var segs=[];if(v<step){segs.push(chase(v,step));v=step}if(v<step+0.85)segs.push({a:v,b:step+0.85,ms:ms*(1-(v-step)/0.85),e:CREEP,css:creepCss});go(segs)},
+begin:function(step,ms){var v=at();var segs=[];if(v<step){segs.push(chase(v,step));v=step}if(v<step+1)segs.push({a:v,b:step+1,ms:Math.max(240,ms*(step+1-v)),e:CREEP,css:creepCss});go(segs)},
 done:function(step){var v=at();if(v<step+1)go([chase(v,step+1)])},
 show:function(state){if(!el.hidden)return;el.setAttribute("data-state",state);el.hidden=false},
 cancel:function(){if(el.hidden||leaving)return;leaving=true;halt();el.setAttribute("data-state","out");setTimeout(function(){el.hidden=true;el.removeAttribute("data-state");leaving=false;ctl.at(0)},460)},
