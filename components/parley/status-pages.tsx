@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircleQuestion, MessageCircleWarning, RotateCw } from "lucide-react";
 import { StatusScreen, StatusAction } from "./status-screen";
+import { EmptyArt } from "./empty-art";
 import { useI18n } from "./i18n";
 import { useReloadForNewBuild } from "@/lib/new-build";
 
@@ -19,7 +20,7 @@ export function NotFoundView() {
     <StatusScreen
       full
       icon={MessageCircleQuestion}
-      art="search"
+      art={<EmptyArt variant="search" />}
       title={t("common.notFound.title")}
       actions={
         <>
@@ -56,7 +57,7 @@ export function ErrorView({ error, retry, inApp = false }: { error: Error & { di
     <StatusScreen
       full={!inApp}
       icon={MessageCircleWarning}
-      art="offline"
+      art={<EmptyArt variant="offline" />}
       title={t("common.error.title")}
       text={t("common.error.text")}
       note={error.digest ? t("common.error.code", { code: error.digest }) : undefined}

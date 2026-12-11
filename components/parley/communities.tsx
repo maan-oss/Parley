@@ -21,6 +21,7 @@ import { BackChevron, Button, Empty, IconButton, Row, Sheet, Switch, spring, Gro
 import { openAt } from "./reminder-cards";
 import { Column, ScrollPage, paneEnter } from "./shell";
 import { StatusAction, StatusScreen } from "./status-screen";
+import { EmptyArt } from "./empty-art";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import { cn } from "@/lib/cn";
 import { useI18n } from "./i18n";
@@ -434,7 +435,7 @@ function CommunityDetail({ id }: { id: string }) {
     return (
       <StatusScreen
         icon={Users}
-        art="communities"
+        art={<EmptyArt variant="communities" />}
         title={t("groups.community.notFound")}
         actions={
           <StatusAction href="/communities" primary>

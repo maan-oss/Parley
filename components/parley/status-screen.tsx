@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { spring } from "./motion";
-import { EmptyArt, type EmptyArtVariant } from "./empty-art";
 
 // A whole screen that explains where you are when it isn't where you meant to be: a page that doesn't exist,
 // a chat that's gone, a screen that failed. The icon on glass, a title, a line of help, and the ways on.
@@ -22,8 +21,10 @@ export function StatusScreen({
   className,
 }: {
   icon: LucideIcon;
-  // The screen's picture, from the same set as every empty screen's (empty-art.tsx); without one, its icon.
-  art?: EmptyArtVariant;
+  // The screen's picture, from the same set as every empty screen's (<EmptyArt>, empty-art.tsx); without one, its icon.
+  // Passed in drawn, not named: the root error page (app/global-error.tsx) is part of every page's first load, and naming
+  // the pictures here carried all of empty-art.tsx into it a second time.
+  art?: ReactNode;
   title: string;
   // A screen whose title says it all can leave the line of help out.
   text?: string;
@@ -45,9 +46,7 @@ export function StatusScreen({
         transition={spring}
       >
         {/* Drawn as every empty screen is (Empty, ui.tsx): the icon as a fine line, large, on nothing. */}
-        {art ? (
-          <EmptyArt variant={art} />
-        ) : (
+        {art ?? (
           <span className="grid size-24 place-items-center text-foreground/85">
             <Icon size={64} strokeWidth={1.15} aria-hidden />
           </span>

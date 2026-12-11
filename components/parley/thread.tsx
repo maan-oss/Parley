@@ -83,6 +83,7 @@ import { scamSignals, strangerReasons } from "@/lib/scam";
 import { useI18n } from "./i18n";
 import type { Translate } from "@/lib/i18n";
 import { StatusAction, StatusScreen } from "./status-screen";
+import { EmptyArt } from "./empty-art";
 import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety-number";
 import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
 import { storyRingOf, storySegmentsOf } from "@/lib/status";
@@ -212,7 +213,7 @@ function MissingChat() {
   return (
     <StatusScreen
       icon={MessageCircleX}
-      art="chats"
+      art={<EmptyArt variant="chats" />}
       title={t("thread.gone")}
       actions={
         <StatusAction href="/chats" primary>
