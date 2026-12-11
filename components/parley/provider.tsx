@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { useRouter } from "next/navigation";
 import { clockOffset, learnServerTime, serverNow } from "@/lib/clock";
-import { setPageTheme } from "@/lib/theme";
+import { setPageTextScale, setPageTheme } from "@/lib/theme";
 import { applyPlusLook } from "@/lib/plus-look";
 import { useOffline } from "next/offline";
 import { keepUnsent, reduce, type Op } from "@/lib/ops";
@@ -2021,7 +2021,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     document.documentElement.dataset.reduceMotion = state.settings.reduceMotion || powerSave ? "true" : "false";
     document.documentElement.dataset.powerSave = powerSave ? "true" : "false";
-    document.documentElement.style.setProperty("--text-scale", String(state.settings.textScale));
+    setPageTextScale(state.settings.textScale);
     document.documentElement.dataset.contrast = state.settings.highContrast ? "high" : "normal";
   }, [state.settings.reduceMotion, state.settings.textScale, state.settings.highContrast, powerSave]);
 

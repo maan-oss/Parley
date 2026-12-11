@@ -47,7 +47,7 @@ import {
   Inter,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
-import { requestAccount, requestLanguage, requestTheme } from "@/lib/server/language";
+import { requestAccount, requestLanguage, requestTextScale, requestTheme } from "@/lib/server/language";
 import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
 import { BOOT_AGAIN_SCRIPT } from "@/lib/boot-again";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard-viewport";
@@ -248,6 +248,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Dark is drawn from the server when the choice is known to be dark. Automatic is settled by THEME_SCRIPT before the
   // first paint, since only the browser knows the phone's setting (lib/theme.ts).
   const theme = await requestTheme();
+  const textScale = await requestTextScale();
   await loadLanguage(lang);
   // The page's language comes with the page, English included (no language is in the app's code), so it's drawn in that
   // language at once.
@@ -265,7 +266,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={dir}
       className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased${theme === "dark" ? " dark" : ""}`}
-      style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light" } as CSSProperties}
+      style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light", ...(textScale !== 1 ? { "--text-scale": String(textScale) } : null) } as CSSProperties}
       data-theme={theme}
       suppressHydrationWarning
     >

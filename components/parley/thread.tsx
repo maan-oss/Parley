@@ -415,6 +415,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   }, []);
   const flashTimer = useRef<number | undefined>(undefined);
   const dayTimer = useRef<number | undefined>(undefined);
+  // When the person last moved the chat themselves (a finger, a wheel, a key), kept fresh while the scroll goes on.
+  const handScroll = useRef(0);
   const lastId = useRef<Id | null>(null);
   const shown = !!chat && !gated && !safety;
 
@@ -971,9 +973,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       const end = Math.min(visible.length, windowEnd + GROW);
       drawRows(Math.max(windowStart, end - MAX_DRAWN), end, true);
     }
-    settleDays(el, true);
-    window.clearTimeout(dayTimer.current);
-    dayTimer.current = window.setTimeout(() => settleDays(el, false), 1200);
+    // The day labels float up only while the person scrolls (a fling's glide counts, each step keeping it fresh): not as
+    // the chat opens at its newest message, nor as it glides down under a message just sent, where a label popped up over
+    // the top message for a moment with nothing being scrolled.
+    const now = performance.now();
+    if (now - handScroll.current < 500) {
+      handScroll.current = now;
+      settleDays(el, true);
+      window.clearTimeout(dayTimer.current);
+      dayTimer.current = window.setTimeout(() => settleDays(el, false), 1200);
+    }
     // At the bottom means at the newest message, not at the foot of rows drawn far back.
     atBottom.current = gap < 80 && drawsNewest;
     if (gap < 80 && drawsNewest) {
@@ -1543,6 +1552,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           layoutScroll
           data-thread-scroll
           onScroll={(e) => onScroll(e.currentTarget)}
+          onPointerDown={() => (handScroll.current = performance.now())}
+          onTouchMove={() => (handScroll.current = performance.now())}
+          onWheel={() => (handScroll.current = performance.now())}
+          onKeyDown={() => (handScroll.current = performance.now())}
           // No scrollbar of its own (a wheel, a trackpad or a finger scrolls it), so nothing takes a strip off its edge and the
           // banners under the header, the pinned tab among them, reach the side of the window.
           className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+var(--search-h,0px)+8px)] [--search-h:inherit] md:px-[6%]"
@@ -2161,7 +2174,9 @@ const LIFT = {
 // The room a message's reactions take under its foot (messages.tsx, ReactionChip: 26px tall, 4px below the bubble).
 const CHIP_ROOM = 30;
 
-// The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding).
+// The reaction row's size: six quick reactions and a "+" (40px each, 2px apart, 6px padding). Set in pixels, not rem,
+// so the largest text size doesn't widen it past these numbers (and past a small phone's edge): its emoji don't grow with
+// the text either.
 const BAR_W = 7 * 40 + 6 * 2 + 12;
 const BAR_H = 52;
 
@@ -2478,7 +2493,7 @@ function FocusLayer({
                 exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
                 // It moves with the message (More opening under it) on the message's own spring.
                 transition={{ ...spring, top: { type: "spring", visualDuration: 0.34, bounce: 0.18 } }}
-                className="menu-surface fixed z-[58] flex touch-none items-center gap-0.5 rounded-full p-1.5"
+                className="menu-surface fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
                 style={{ left: place.left, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
                 {...scrubHandlers}
               >
@@ -2498,7 +2513,7 @@ function FocusLayer({
                     }}
                     data-react={e}
                     className={cn(
-                      "grid size-10 place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.065] active:scale-[0.92]",
+                      "grid size-[40px] place-items-center rounded-full text-[24px] transition-[transform,background-color] duration-150 hover:scale-115 hover:bg-foreground/[0.065] active:scale-[0.92]",
                       mineReaction === e && "bg-foreground/10 hover:bg-foreground/15",
                       hovered === e && "-translate-y-1.5 scale-125 bg-foreground/[0.06]",
                     )}
@@ -2515,7 +2530,7 @@ function FocusLayer({
                   transition={{ ...spring, delay: 0.17 }}
                   onClick={onMore}
                   aria-label={t("thread.react.more")}
-                  className="hit-area relative grid size-10 place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-[0.92]"
+                  className="hit-area relative grid size-[40px] place-items-center rounded-full bg-foreground/[0.06] text-muted-foreground transition-[transform,background-color] duration-150 hover:bg-foreground/10 hover:text-foreground active:scale-[0.92]"
                 >
                   <Plus size={20} strokeWidth={1.9} />
                 </motion.button>

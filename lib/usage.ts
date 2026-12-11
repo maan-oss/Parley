@@ -139,7 +139,10 @@ export function startUsage() {
       }
       if (received > 0) add({ received, mediaReceived });
     });
-    observer.observe({ entryTypes: ["resource", "navigation"], buffered: true });
+    // One type per call: with a list of types the browser ignores `buffered`, and the page itself and everything it
+    // loaded before this ran went uncounted (and Chrome warned about it on every page).
+    observer.observe({ type: "resource", buffered: true });
+    observer.observe({ type: "navigation", buffered: true });
   } catch {
     // This browser doesn't report transfer sizes: only what was sent is counted.
   }

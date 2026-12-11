@@ -3623,7 +3623,8 @@ function ActionMenuView({
             style={at && card ? { maxHeight: window.innerHeight - y - 12 } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
             onKeyDown={onMenuKey}
           >
-            {/* The quick actions: a row of small tiles, icon over a short name, as an iPhone menu's top row. */}
+            {/* The quick actions: a row of small tiles, icon over a short name, as an iPhone menu's top row. Their padding is
+                in pixels, as the card's width is: in rem it grew with the largest text size and cut "Forward" short. */}
             {strip.length > 0 && (
               <div
                 className={cn("grid", card ? "" : mode === "sheet" ? "gap-1 px-3 pb-1" : "gap-1 pb-1")}
@@ -3639,13 +3640,13 @@ function ActionMenuView({
                     }}
                     className={cn(
                       "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-colors duration-fast hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.1]",
-                      card ? "min-h-[62px] px-1 py-2 text-[12.5px] font-medium" : mode === "sheet" ? "rounded-2xl py-3 text-[13px] font-medium" : "rounded-xl py-2 text-[12px] font-medium",
+                      card ? "min-h-[62px] px-[4px] py-2 text-[12.5px] font-medium" : mode === "sheet" ? "rounded-2xl py-3 text-[13px] font-medium" : "rounded-xl py-2 text-[12px] font-medium",
                       card && i > 0 && "border-s border-foreground/[0.09]",
                       item.danger ? "text-(--danger)" : "text-foreground",
                     )}
                   >
                     {item.icon && <item.icon size={card ? 20 : 17} strokeWidth={1.8} aria-hidden />}
-                    <span className="w-full truncate px-0.5">{item.label}</span>
+                    <span className="w-full truncate px-[2px]">{item.label}</span>
                   </button>
                 ))}
               </div>
