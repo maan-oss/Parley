@@ -183,6 +183,9 @@ export function usePush(
   const parked = useRef<Animation[]>([]);
   // A zoom (the info out of the portrait header's picture) cut short: where its screens had got to, for the next move.
   const zoomWas = useRef<ZoomState | null>(null);
+  // The top screen came in by a zoom: going back from it by any way (the phone's back button, a keyboard, the browser's back)
+  // is the zoom's cross-fade too, not a slide, unless a finger is pulling it.
+  const zoomedIn = useRef(false);
   useLayoutEffect(() => {
     for (const a of parked.current) a.cancel();
     parked.current = [];
@@ -199,7 +202,9 @@ export function usePush(
     const ms = slidAlready ? 1 : (move === "in" ? IN_MS : OUT_MS) * Math.max(0.4, Math.abs(end - start));
     const was = zoomWas.current;
     zoomWas.current = null;
-    const zooming = was !== null || (performance.now() - zoomAt < 900 && start === (move === "in" ? 1 : 0));
+    const zooming =
+      was !== null || (start === (move === "in" ? 1 : 0) && (performance.now() - zoomAt < 900 || (move === "out" && zoomedIn.current && !slidAlready)));
+    zoomedIn.current = move === "in" && zooming;
     const zoomed = zooming ? zoom(layers, move === "in", was) : null;
     const anims = zoomed ? zoomed.anims : run(layers, sign, start, end, ms, EASE);
     // The screen being left takes no taps while it moves: going back, the top screen slides off to the side and the corner

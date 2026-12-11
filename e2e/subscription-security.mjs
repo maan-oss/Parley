@@ -251,6 +251,11 @@ try {
   log(/"ok":true/.test(bDefault), "a free account can keep the default colours and icon");
   const bBad = await commit(B, { type: "settings", patch: { plusTheme: 'x"}body{display:none}' } });
   log(codeIn(bBad) === "settings.unavailable", "an unknown colour set is refused, whatever it contains", codeIn(bBad) ?? bBad.slice(0, 80));
+  // A colour of one's own ("c-" and six hex digits) is Plus too, and nothing else after "c-" passes.
+  const bCustom = await commit(B, { type: "settings", patch: { plusTheme: "c-12ab34" } });
+  log(codeIn(bCustom) === "plus.required", "a free account can't choose a colour of its own", codeIn(bCustom) ?? bCustom.slice(0, 80));
+  const bCustomBad = await commit(B, { type: "settings", patch: { plusTheme: "c-12ab3g;}" } });
+  log(codeIn(bCustomBad) === "settings.unavailable", "a malformed own colour is refused", codeIn(bCustomBad) ?? bCustomBad.slice(0, 80));
   const bBadIcon = await commit(B, { type: "settings", patch: { appIcon: "../../icon" } });
   log(codeIn(bBadIcon) === "settings.unavailable", "an unknown browser icon is refused", codeIn(bBadIcon) ?? bBadIcon.slice(0, 80));
   // The portrait chat header: the same rule, and only the two known styles.
@@ -264,6 +269,13 @@ try {
   log(/"ok":true/.test(aStyle), "a Plus account can choose the portrait chat header (positive control)", codeIn(aStyle) ?? "");
   const aColour = await commit(A, { type: "settings", patch: { plusTheme: "tide", appIcon: "ember" } });
   log(/"ok":true/.test(aColour), "a Plus account can choose a colour set and a browser icon (positive control)", codeIn(aColour) ?? "");
+  const aCustom = await commit(A, { type: "settings", patch: { plusTheme: "c-3a7bd5" } });
+  log(/"ok":true/.test(aCustom), "a Plus account can choose a colour of its own (positive control)", codeIn(aCustom) ?? "");
+  await sleep(800);
+  const own = await A.evaluate(() => ({ theme: document.documentElement.dataset.plusTheme ?? null, css: document.getElementById("plus-custom-theme")?.textContent?.length ?? 0 }));
+  log(own.theme === "custom" && own.css > 100, "the page takes its own colour", JSON.stringify(own));
+  const aColourBack = await commit(A, { type: "settings", patch: { plusTheme: "tide" } });
+  log(/"ok":true/.test(aColourBack), "and back to a colour set", codeIn(aColourBack) ?? "");
   await sleep(800);
   const aTheme = await A.evaluate(() => document.documentElement.dataset.plusTheme ?? null);
   const aTabIcon = await A.evaluate(() => document.querySelector('link[rel~="icon"][type="image/svg+xml"]')?.getAttribute("href") ?? null);
