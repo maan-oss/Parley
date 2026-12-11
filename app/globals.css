@@ -3249,11 +3249,11 @@ html[data-emoji-swap] [data-emoji-dock] {
   }
 }
 
-/* As the keys come up or go down, the app follows them on the keyboard's own curve rather than jumping after them. */
+/* As the keys come up or go down, the app follows them on the keyboard's own curve rather than jumping after them. Its
+   place (--vvt, the top of what Safari leaves visible) is followed at once, not eased: eased, the app was seen pushed up with
+   the page and then gliding back down. */
 html[data-keyboard-move] [data-shell-ready] {
-  transition:
-    height 320ms cubic-bezier(0.32, 0.72, 0, 1),
-    transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  transition: height 320ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 /* With the keyboard sliding over the page (Chrome on Android, data-kb-overlay; lib/keyboard-viewport.ts), the app moves on
    Android's own keyboard curve and length, so the field and the keys rise as one. */
@@ -4170,63 +4170,6 @@ main[data-screens] > [data-screen-covered] {
 [data-motion-copy] * {
   animation: none !important;
   transition: none !important;
-}
-
-/* A Plus wallpaper's living light (thread.tsx, StageWallpaper): two soft pools of its third tone drifting slowly across the
-   chat, over a minute and more, as light moves on water or through leaves. Each pool is one large layer that only moves
-   (transform), so the compositor runs it and the page draws nothing for it. Still with reduced motion and in power saving. */
-.plus-live {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-.plus-live::before,
-.plus-live::after {
-  content: "";
-  position: absolute;
-  width: 90vmax;
-  height: 90vmax;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--pl-glow, rgb(255 255 255 / 0.5)), transparent);
-  opacity: 0.55;
-  will-change: transform;
-}
-.plus-live::before {
-  left: -35vmax;
-  top: -30vmax;
-  animation: plus-drift-a 64s ease-in-out infinite alternate;
-}
-.plus-live::after {
-  right: -40vmax;
-  bottom: -35vmax;
-  opacity: 0.35;
-  animation: plus-drift-b 82s ease-in-out infinite alternate;
-}
-@keyframes plus-drift-a {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(28vmax, 34vmax, 0) scale(1.18); }
-}
-@keyframes plus-drift-b {
-  from { transform: translate3d(0, 0, 0) scale(1.1); }
-  to { transform: translate3d(-30vmax, -26vmax, 0) scale(0.92); }
-}
-[data-plus-live="plus-dawn"] { --pl-glow: color-mix(in oklab, var(--wp-plus-dawn-c), white 20%); }
-[data-plus-live="plus-lagoon"] { --pl-glow: color-mix(in oklab, var(--wp-plus-lagoon-c), white 25%); }
-[data-plus-live="plus-ember"] { --pl-glow: color-mix(in oklab, var(--wp-plus-ember-c), white 15%); }
-[data-plus-live="plus-moss"] { --pl-glow: color-mix(in oklab, var(--wp-plus-moss-c), white 20%); }
-[data-plus-live="plus-nocturne"] { --pl-glow: color-mix(in oklab, var(--wp-plus-nocturne-c), white 10%); }
-[data-plus-live="plus-blossom"] { --pl-glow: color-mix(in oklab, var(--wp-plus-blossom-c), white 20%); }
-:root.dark .plus-live::before { opacity: 0.45; }
-:root.dark .plus-live::after { opacity: 0.3; }
-@media (prefers-reduced-motion: reduce) {
-  .plus-live::before, .plus-live::after { animation: none; }
-}
-html[data-power-save="true"] .plus-live::before,
-html[data-power-save="true"] .plus-live::after,
-html[data-reduce-motion="true"] .plus-live::before,
-html[data-reduce-motion="true"] .plus-live::after {
-  animation: none;
 }
 
 /* The portrait chat header's call key (portrait-head.tsx, CallUnfold): its glass is one pill under the keys, so it carries the

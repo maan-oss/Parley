@@ -1,0 +1,479 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import dynamic from "next/dynamic";
+import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
+import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
+import { useI18n } from "./i18n";
+import { Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useLayer, useReduceMotion } from "./ui";
+import { copyText } from "./call-link-store";
+import { PlanCover, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
+import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
+import { usePlan, type PlanPerson } from "./plan-live";
+
+// A plan's page: its cover with the name, when and where, the question (Going, Maybe, Can't go), the times to choose between
+// while it's finding one, the things to bring, and who has answered. Anyone with the link sees the same page, signed in or
+// not; its maker also changes it, picks the time and can call it off. It stays up to date while it's open (plan-live.ts).
+// Shown on its own address (app/plan/[id]) and, inside the app, over the screen it was opened from (PlanOverlay).
+
+const PlanForm = dynamic(() => import("./plan-form").then((m) => m.PlanForm), { ssr: false });
+
+const first = (name: string) => name.trim().split(/\s+/)[0] ?? name;
+
+// `planKey`: the key from the link, null when the link has none, undefined until the page has read it.
+export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey: string | null | undefined; onBack?: () => void; footer?: ReactNode }) {
+  const { t, locale, format } = useI18n();
+  const live = usePlan(id, planKey);
+  const reduce = useReduceMotion();
+  const [guestName, setGuestName] = useState("");
+  const [askName, setAskName] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
+  const [copied, setCopied] = useState(false);
+  useEffect(() => setGuestName(keptGuestName()), []);
+
+  if (live.status === "gone" || live.status === "badKey") {
+    return (
+      <div className="flex min-h-dvh flex-col">
+        {onBack && <TopBar onBack={onBack} />}
+        <div role="alert" className="flex flex-1 items-center justify-center p-6">
+          <Empty icon={CalendarOff} title={t("chats.plan.goneTitle")} text={t("chats.plan.goneText")} />
+        </div>
+        {footer}
+      </div>
+    );
+  }
+  if (live.status !== "ready") {
+    return (
+      <div className="flex min-h-dvh flex-col" aria-busy>
+        <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
+          <div className="skeleton-bar h-[268px] bg-foreground/[0.06] md:rounded-[28px]" />
+          {onBack && <TopBar onBack={onBack} />}
+        </div>
+        <div className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-4">
+          <div className="skeleton-bar h-24 rounded-[22px] bg-foreground/[0.05]" />
+          <div className="skeleton-bar h-32 rounded-[22px] bg-foreground/[0.05]" />
+        </div>
+        {live.status === "error" && (
+          <div className="mx-auto mt-4 flex flex-col items-center gap-2">
+            <Button variant="glass" onClick={live.refresh}>{t("common.tryAgain")}</Button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const { wire, plan, people, me } = live;
+  const key = planKey!;
+  const signedIn = !!wire.me;
+  const isMaker = signedIn && wire.me!.id === wire.creator.id;
+  const off = wire.cancelled;
+  const mine = people.find((p) => p.who === me)?.answer ?? null;
+  const name = signedIn ? wire.me!.name : guestName.trim();
+  const at = planTime(plan);
+  const link = typeof window === "undefined" ? "" : planLink(window.location.origin, id, key);
+
+  // This person's answer changed: shown at once, then sent.
+  const answer = async (change: Partial<PlanAnswer>) => {
+    if (off) return;
+    if (!name) {
+      setAskName(true);
+      return;
+    }
+    setAskName(false);
+    setSendFailed(false);
+    if (!signedIn) keepGuestName(name);
+    const next: PlanAnswer = { name, choice: mine?.choice ?? null, can: mine?.can ?? [], bring: mine?.bring ?? [], ...change };
+    live.adopt(me, next);
+    const res = await sendAnswer(id, key, next, signedIn);
+    if (!res.ok) setSendFailed(true);
+    live.refresh();
+  };
+  const toggle = (list: number[], i: number) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i].sort((a, b) => a - b));
+
+  const save = async (next: PlanBody) => {
+    const res = await changePlan(id, key, next);
+    if (!res.ok) return false;
+    setEditing(false);
+    live.refresh();
+    return true;
+  };
+  const share = async () => {
+    if (typeof navigator.share === "function") {
+      await navigator.share({ title: plan.title, url: link }).catch(() => {});
+      return;
+    }
+    if (await copyText(link)) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    }
+  };
+
+  const enter = (i: number) =>
+    reduce
+      ? {}
+      : { initial: { opacity: 0, transform: "translateY(12px)" }, animate: { opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }, transition: { type: "spring" as const, stiffness: 380, damping: 34, delay: 0.04 * i } };
+
+  const choices: { value: PlanChoice; label: string }[] = [
+    { value: "yes", label: t("thread.event.going") },
+    { value: "maybe", label: t("thread.event.maybe") },
+    { value: "no", label: t("thread.event.cantGo") },
+  ];
+  const groups = choices.map((c) => ({ ...c, people: people.filter((p) => p.answer.choice === c.value) }));
+  const answeredCount = groups.reduce((n, g) => n + g.people.length, 0);
+  const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
+  const card = "glass flex flex-col rounded-[22px] px-4 py-3.5";
+  const heading = "text-[15.5px] font-semibold";
+
+  return (
+    <div className="flex min-h-dvh flex-col" data-plan-view={id}>
+      <div className="relative mx-auto w-full max-w-[560px] md:px-4 md:pt-6">
+        <PlanCover cover={plan.cover} className="flex min-h-[268px] flex-col justify-end px-5 pt-[calc(env(safe-area-inset-top)+68px)] pb-6 md:rounded-[28px]">
+          <motion.div {...enter(0)} className="flex flex-col gap-1">
+            <span className="flex items-center gap-2 text-[13.5px] font-semibold opacity-90">
+              <Avatar name={wire.creator.name} hue={wire.creator.hue} size={22} />
+              <span className="truncate">{t("chats.plan.by", { name: first(wire.creator.name) })}</span>
+            </span>
+            <h1 className={cn("text-[30px] leading-[1.08] font-bold tracking-[-0.025em] break-words", off && "line-through decoration-2 opacity-80")} dir="auto">
+              {plan.title}
+            </h1>
+            <span className="text-[15px] font-medium opacity-90" suppressHydrationWarning>
+              {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
+            </span>
+          </motion.div>
+        </PlanCover>
+        <TopBar onBack={onBack}>
+          <button type="button" onClick={() => void share()} aria-label={t("chats.plan.shareLink")} className="flex h-10 items-center gap-1.5 rounded-full bg-white/18 px-3.5 text-[14px] font-semibold text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.95]" data-plan-share>
+            {copied ? <Check size={16} strokeWidth={2.4} aria-hidden /> : <Share2 size={16} strokeWidth={2} aria-hidden />}
+            <span aria-live="polite">{copied ? t("common.copied") : t("common.share")}</span>
+          </button>
+        </TopBar>
+      </div>
+
+      <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-4 pb-10">
+        {off && (
+          <motion.p {...enter(1)} role="status" className="rounded-[18px] bg-(--danger)/10 px-4 py-3 text-[14.5px] font-medium text-(--danger)">
+            {t("chats.plan.off")}
+          </motion.p>
+        )}
+
+        {/* When and where: the time it's on, the place, and what it's about. */}
+        {(at || plan.place || plan.details) && (
+          <motion.section {...enter(1)} className={cn(card, "gap-3")}>
+            {at && (
+              <Row icon={<CalendarDays size={18} strokeWidth={1.8} />}>
+                <span className="block text-[15.5px] font-medium" suppressHydrationWarning>{dayWords(at.start, locale)}</span>
+                <span className="block text-[14px] text-muted-foreground" suppressHydrationWarning>
+                  {hoursWords(at, format)}
+                  {theirs && <span className="block text-[12.5px]">{t("thread.event.theirTime", { time: theirs.time, place: theirs.place, name: first(wire.creator.name) })}</span>}
+                </span>
+              </Row>
+            )}
+            {plan.place && (
+              <Row icon={<MapPin size={18} strokeWidth={1.8} />}>
+                <a href={`https://maps.google.com/?q=${encodeURIComponent(plan.place)}`} target="_blank" rel="noopener noreferrer" className="block text-[15.5px] font-medium underline decoration-foreground/25 underline-offset-[3px]" dir="auto">
+                  {plan.place}
+                </a>
+              </Row>
+            )}
+            {plan.details && <p className="text-[15px] leading-relaxed whitespace-pre-wrap" dir="auto">{plan.details}</p>}
+            {at && !off && <CalendarChips plan={plan} at={at.start} end={at.end} id={id} />}
+          </motion.section>
+        )}
+
+        {/* Are you in? Someone not signed in gives a name first (kept in this browser for the next plan). */}
+        {!off && (
+          <motion.section {...enter(2)} className={cn(card, "gap-3")} aria-labelledby="plan-question">
+            <h2 id="plan-question" className={heading}>{t("chats.plan.question")}</h2>
+            {!signedIn && (
+              <div className="flex flex-col gap-1.5">
+                <input
+                  value={guestName}
+                  onChange={(e) => {
+                    setGuestName(e.target.value);
+                    setAskName(false);
+                  }}
+                  onBlur={() => {
+                    // A name changed after answering goes with the answer.
+                    if (mine && guestName.trim() && guestName.trim() !== mine.name) void answer({});
+                  }}
+                  placeholder={t("chats.plan.yourName")}
+                  aria-label={t("chats.plan.yourName")}
+                  aria-invalid={askName || undefined}
+                  maxLength={40}
+                  autoComplete="name"
+                  enterKeyHint="done"
+                  dir="auto"
+                  className={cn("h-12 rounded-2xl bg-foreground/[0.05] px-4 text-[15.5px] outline-none transition-shadow placeholder:text-muted-foreground", askName && "shadow-[0_0_0_2px_var(--danger)]")}
+                  data-plan-name
+                />
+                <AnimatePresence initial={false}>
+                  {askName && (
+                    <Unfold as="p" key="ask" role="alert" className="px-1 text-[13px] leading-snug text-(--danger)">
+                      {t("chats.plan.nameFirst")}
+                    </Unfold>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
+            <ChoiceRow chosen={mine?.choice ?? ""} labelledBy="plan-question" className="grid grid-cols-3 gap-2">
+              {choices.map((c) => {
+                const on = mine?.choice === c.value;
+                return (
+                  <button
+                    key={c.value}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    data-pill-on={on ? "" : undefined}
+                    data-plan-choice={c.value}
+                    onClick={() => void answer({ choice: c.value })}
+                    className={cn(choiceChip(on), "h-12 px-2 text-[15px] font-semibold")}
+                  >
+                    {c.label}
+                  </button>
+                );
+              })}
+            </ChoiceRow>
+            {sendFailed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
+          </motion.section>
+        )}
+
+        {/* Finding a time: which work for each person, how many can make each, and (for its maker) picking one. */}
+        {plan.times.length > 1 && (
+          <motion.section {...enter(3)} className={cn(card, "gap-1 px-2 pb-2")} aria-labelledby="plan-times">
+            <h2 id="plan-times" className={cn(heading, "px-2 pb-1")}>{t("chats.plan.whichTimes")}</h2>
+            <ul className="flex flex-col">
+              {plan.times.map((time, i) => {
+                const can = people.filter((p) => p.answer.can.includes(i));
+                const ticked = !!mine?.can.includes(i);
+                const picked = plan.fixed === i;
+                return (
+                  <li key={i} className={cn("flex items-center gap-3 rounded-[16px] px-2 py-2", picked && "bg-foreground/[0.06]")} data-plan-time={i}>
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={ticked}
+                      disabled={off}
+                      onClick={() => void answer({ can: toggle(mine?.can ?? [], i) })}
+                      className="flex min-w-0 flex-1 items-center gap-3 text-start"
+                    >
+                      <span aria-hidden className={cn("grid size-6 shrink-0 place-items-center rounded-full transition-[background-color,box-shadow] duration-200", ticked ? "metal" : "shadow-[inset_0_0_0_1.5px_color-mix(in_oklab,var(--foreground)_30%,transparent)]")}>
+                        {ticked && <Check size={14} strokeWidth={3} />}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[15px] font-medium" suppressHydrationWarning>{shortDay(time.start, locale)}</span>
+                        <span className="block truncate text-[13px] text-muted-foreground" suppressHydrationWarning>
+                          {hoursWords(time, format)} · {t("chats.plan.canMake", { count: can.length })}
+                        </span>
+                      </span>
+                      <Faces people={can} creator={wire.creator} />
+                    </button>
+                    {isMaker && !off && !picked && (
+                      <button type="button" onClick={() => void save({ ...plan, fixed: i })} className="h-8 shrink-0 rounded-full bg-foreground/[0.07] px-3 text-[12.5px] font-semibold transition-colors hover:bg-foreground/[0.11]" data-plan-pick={i}>
+                        {t("chats.plan.pick")}
+                      </button>
+                    )}
+                    {picked && <Check size={18} strokeWidth={2.4} aria-hidden className="shrink-0" />}
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.section>
+        )}
+
+        {/* Things to bring: who's bringing what. */}
+        {plan.bring.length > 0 && (
+          <motion.section {...enter(4)} className={cn(card, "gap-1 px-2 pb-2")} aria-labelledby="plan-bring">
+            <h2 id="plan-bring" className={cn(heading, "px-2 pb-1")}>{t("chats.plan.bringTitle")}</h2>
+            <ul className="flex flex-col">
+              {plan.bring.map((thing, i) => {
+                const by = people.filter((p) => p.answer.bring.includes(i));
+                const me2 = !!mine?.bring.includes(i);
+                return (
+                  <li key={i} className="flex min-h-12 items-center gap-3 px-2 py-1.5" data-plan-thing={i}>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[15px] font-medium" dir="auto">{thing}</span>
+                      {/* Who else is bringing it (this person's own part is the button beside it). */}
+                      {by.some((p) => p.who !== me) && <span className="block truncate text-[13px] text-muted-foreground">{by.filter((p) => p.who !== me).map((p) => first(p.answer.name)).join(", ")}</span>}
+                    </span>
+                    {!off && (
+                      <button
+                        type="button"
+                        aria-pressed={me2}
+                        onClick={() => void answer({ bring: toggle(mine?.bring ?? [], i) })}
+                        className={cn("flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-semibold transition-[background-color,scale] active:scale-[0.96]", me2 ? "metal" : "bg-foreground/[0.07] hover:bg-foreground/[0.11]")}
+                      >
+                        {me2 && <Check size={14} strokeWidth={2.6} aria-hidden />}
+                        {me2 ? t("common.you") : t("chats.plan.illBring")}
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.section>
+        )}
+
+        {/* Who has answered, by answer. */}
+        <motion.section {...enter(5)} className={cn(card, "gap-3")} data-plan-people>
+          {answeredCount === 0 ? (
+            <p className="text-[14.5px] leading-snug text-muted-foreground">{t("chats.plan.nobody")}</p>
+          ) : (
+            groups
+              .filter((g) => g.people.length > 0)
+              .map((g) => (
+                <div key={g.value} className="flex flex-col gap-2" data-plan-group={g.value}>
+                  <h2 className="text-[13px] font-semibold text-muted-foreground">
+                    {g.label} · {format.number(g.people.length)}
+                  </h2>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {g.people.map((p) => (
+                      <li key={p.who} className="flex h-8 max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] ps-1 pe-3 text-[13.5px] font-medium">
+                        <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={24} />
+                        <span className="truncate" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+          )}
+        </motion.section>
+
+        {isMaker && !off && (
+          <motion.div {...enter(6)} className="grid grid-cols-2 gap-2 pt-1">
+            <Button variant="glass" onClick={() => setEditing(true)} data-plan-edit>{t("chats.plan.edit")}</Button>
+            <Button
+              variant="danger"
+              onClick={() =>
+                setConfirm({
+                  title: t("chats.plan.callOffTitle"),
+                  body: t("chats.plan.callOffText"),
+                  label: t("chats.plan.callOff"),
+                  danger: true,
+                  run: () => void callOffPlan(id).then(() => live.refresh()),
+                })
+              }
+            >
+              {t("chats.plan.callOff")}
+            </Button>
+          </motion.div>
+        )}
+      </main>
+      {footer}
+      <Sheet open={editing} onClose={() => setEditing(false)} title={t("chats.plan.edit")}>
+        <PlanForm initial={plan} submitLabel={t("common.save")} onSubmit={save} />
+      </Sheet>
+      <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
+    </div>
+  );
+}
+
+// The bar over the cover: back (in the app) and what goes at its other end.
+function TopBar({ onBack, children }: { onBack?: () => void; children?: ReactNode }) {
+  const { t } = useI18n();
+  return (
+    <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-2 px-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-7 md:pt-9">
+      {onBack ? (
+        <button type="button" onClick={onBack} aria-label={t("common.back")} className="grid size-10 place-items-center rounded-full bg-white/18 text-white backdrop-blur-md transition-[background-color,scale] hover:bg-white/25 active:scale-[0.94] rtl:-scale-x-100">
+          <ArrowLeft size={20} strokeWidth={2} aria-hidden />
+        </button>
+      ) : (
+        <span className="ps-2 text-[17px] font-bold tracking-[-0.02em] text-white [text-shadow:0_1px_10px_rgb(0_0_0/0.3)]">Parley</span>
+      )}
+      {children}
+    </div>
+  );
+}
+
+function Row({ icon, children }: { icon: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-[12px] bg-foreground/[0.06] text-muted-foreground">{icon}</span>
+      <div className="min-w-0 flex-1 pt-0.5">{children}</div>
+    </div>
+  );
+}
+
+// A few faces of the people who can make a time, overlapping.
+function Faces({ people, creator }: { people: PlanPerson[]; creator: { id: string; hue: number } }) {
+  if (people.length === 0) return null;
+  return (
+    <span aria-hidden className="flex shrink-0 -space-x-2 rtl:space-x-reverse">
+      {people.slice(0, 3).map((p) => (
+        <span key={p.who} className="rounded-full ring-2 ring-background">
+          <Avatar name={p.answer.name} hue={p.who === creator.id ? creator.hue : hueOf(p.who)} size={24} />
+        </span>
+      ))}
+    </span>
+  );
+}
+
+// Add to calendar, made on this device: Google Calendar's page, or a calendar file for any other app. The plan's link
+// isn't put in either (its key would go with it).
+function CalendarChips({ plan, at, end, id }: { plan: PlanBody; at: number; end?: number; id: string }) {
+  const { t } = useI18n();
+  const event: CalendarEvent = { id: `plan-${id}`, title: plan.title, startsAt: at, endsAt: end ?? at + EVENT_LENGTH_MS, place: plan.place, details: plan.details, note: "" };
+  const download = () => {
+    const href = URL.createObjectURL(new Blob([icsFor(event)], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = icsName(plan.title);
+    a.click();
+    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+  };
+  const chip = "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.1]";
+  return (
+    <div className="flex gap-2 pt-1">
+      <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={chip} data-calendar-google>
+        <CalendarDays size={15} aria-hidden /> {t("thread.event.calendar.google")}
+      </a>
+      <button type="button" onClick={download} className={chip} data-calendar-file>
+        <Download size={15} aria-hidden /> {t("thread.event.calendar.file")}
+      </button>
+    </div>
+  );
+}
+
+// Inside the app: the plan over the screen it was opened from, so the app stays where it was. Back (the arrow, the phone's own
+// back, Escape) closes it. Put it in an AnimatePresence to see it go.
+export function PlanOverlay({ id, planKey, onClose }: { id: string; planKey: string; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReduceMotion();
+  useLayer(true, onClose, ref);
+  if (typeof document === "undefined") return null;
+  // It is drawn over the page but sits inside what opened it (a message): what happens on it goes no further up than here.
+  const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
+  return createPortal(
+    <motion.div
+      ref={ref}
+      onClick={stop}
+      onDoubleClick={stop}
+      onPointerDown={stop}
+      onPointerUp={stop}
+      onPointerMove={stop}
+      onTouchStart={stop}
+      onTouchEnd={stop}
+      onContextMenu={stop}
+      onKeyDown={stop}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal
+      initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(28px)" }}
+      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+      exit={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(28px)", transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
+      transition={{ type: "spring", stiffness: 420, damping: 38 }}
+      className="app-canvas fixed inset-0 z-50 overflow-y-auto overscroll-contain outline-none"
+    >
+      <PlanView id={id} planKey={planKey} onBack={onClose} />
+    </motion.div>,
+    document.body,
+  );
+}
+

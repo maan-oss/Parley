@@ -5,7 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowRight, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarCheck, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/hues";
@@ -28,7 +29,7 @@ import { QrCodeSheet } from "./qr-code";
 import { InviteSheet } from "./invite";
 import { useI18n } from "./i18n";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
-import { goBack } from "./app-nav";
+import { goBack, startedChat } from "./app-nav";
 import { titleMorph } from "./shell";
 
 function header(title: string, backLabel: string, onBack: () => void, right?: React.ReactNode) {
@@ -40,6 +41,9 @@ function header(title: string, backLabel: string, onBack: () => void, right?: Re
     </header>
   );
 }
+
+// New plan's sheet, loaded the first time it opens.
+const PlanSheet = dynamic(() => import("./plan-sheet").then((m) => m.PlanSheet), { ssr: false });
 
 export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }) {
   return mode === "group" ? <NewGroup /> : mode === "broadcast" ? <NewBroadcast /> : <NewChat />;
@@ -368,6 +372,8 @@ function NewChat() {
   const [phoneList, setPhoneList] = useState<PhoneContact[] | null>(null);
   // Scan QR code: the QR code sheet, open on its camera (Settings → QR code).
   const [scanning, setScanning] = useState(false);
+  // New plan: null until it's first asked for, so its code loads only then.
+  const [planning, setPlanning] = useState<boolean | null>(null);
   const [inviting, setInviting] = useState(false);
   useEffect(() => {
     void isNativeShell().then(setNative);
@@ -437,7 +443,7 @@ function NewChat() {
     setOpening(null);
     if (!res.ok) return toast(errorText(res));
     await sync();
-    router.replace(`/chats/${res.chatId}`);
+    startedChat(router, `/chats/${res.chatId}`);
   };
 
   // On a phone this is a tall sheet over the chats (chats-frame.tsx): its own title and close, and the search lifts to the
@@ -613,6 +619,8 @@ function NewChat() {
             <ul role="list" className={CARD}>
               <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
               <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
+              {/* A plan: a link anyone can open and answer, in Parley or not (plan-sheet.tsx). */}
+              <Action icon={CalendarCheck} title={t("chats.menu.newPlan")} subtitle={t("chats.plan.sub")} onClick={() => setPlanning(true)} />
               <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
               {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
               <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />
@@ -670,6 +678,7 @@ function NewChat() {
 
           <QrCodeSheet open={scanning} onClose={() => setScanning(false)} tab="scan" />
           <InviteSheet open={inviting} onClose={() => setInviting(false)} />
+          {planning !== null && <PlanSheet open={planning} onClose={() => setPlanning(false)} />}
           {phoneList && (
             <PhoneContactsSheet
               contacts={phoneList}
@@ -795,7 +804,7 @@ function NewGroup() {
       setRefused({ chatId: res.chatId, chatName: name.trim(), refused: res.refused, canInvite: true });
       return;
     }
-    router.replace(`/chats/${res.chatId}`);
+    startedChat(router, `/chats/${res.chatId}`);
   };
 
   // The two steps (who, then the name) move as screens do, the next in from the end and back from the start.
@@ -883,7 +892,7 @@ function NewGroup() {
         onClose={() => {
           const id = refused?.chatId;
           setRefused(null);
-          if (id) router.replace(`/chats/${id}`);
+          if (id) startedChat(router, `/chats/${id}`);
         }}
       />
     </>

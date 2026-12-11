@@ -2,7 +2,7 @@
 
 import { serverNow } from "@/lib/clock";
 import Link from "next/link";
-import { goBack, useAppRouter } from "./app-nav";
+import { goBack, startedChat, useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -171,7 +171,7 @@ export function NewBroadcast() {
     const id = `bl_${uid()}`;
     act({ type: "broadcastList", list: { id, name: clean, recipients: picked, createdAt: now, lastAt: now } });
     // In place of the form, so back from the new list goes to where the form was opened from, not into the form again.
-    router.replace(`/chats/${id}`);
+    startedChat(router, `/chats/${id}`);
   };
 
   if (step === 1) {

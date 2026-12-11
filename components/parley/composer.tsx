@@ -498,10 +498,15 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       // What shows in it is laid out at the height it ends at from the first frame, along the top of the sliding dock, so
       // the dock only slides: before, the + menu was spread over the tall dock as it slid and then closed up at the end, a
       // second movement after the first.
+      // Its height is the dock's at the keys' height less the dock's own edge and foot, worked out rather than read from what
+      // is in it: just put in, the + menu could read as no height at all, and it slid down empty, its tiles showing only once
+      // it had landed (seen as a blank flash).
       const inner = Array.from(dock.children).find((c): c is HTMLElement => c instanceof HTMLElement && getComputedStyle(c).display !== "none");
       if (inner) {
+        const cs = getComputedStyle(dock);
+        const edges = parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderBottomWidth);
         inner.style.flex = "none";
-        inner.style.height = `${Math.max(0, inner.offsetHeight - (tall - base))}px`;
+        inner.style.height = `${Math.max(0, base - (edges || 0))}px`;
       }
       const slide = dock.animate([{ transform: "none" }, { transform: `translateY(${tall - base}px)` }], { duration: 320, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" });
       slide.onfinish = slide.oncancel = () => {
@@ -516,7 +521,8 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
     setPageVar("--ekb", `${base}px`);
     dockTimer.current = window.setTimeout(() => d.removeAttribute("data-emoji-move"), 480);
   }, []);
-  useEffect(() => {
+  // Before the frame is drawn, so the + menu's first frame is already the one sliding down, not one spread over the tall dock.
+  useLayoutEffect(() => {
     shrinkDock();
   }, [dockKind, shrinkDock]);
   const placeDock = useCallback(() => {
@@ -1140,12 +1146,15 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       setText("");
     }
     setMention(null);
-    // On a phone the keys stay as they were: up if the box was being typed in, down if they had been put away, and the
-    // emoji panel stays up after sending, as the emoji keyboard does in WhatsApp. Bringing the keys up as a message went,
-    // or the box letting go and taking them back, moved the whole chat under the message in flight (on an iPhone the page
-    // was pushed up and came back down). Nor is the page scrolled to the box: it is already in view.
+    // On a phone or a tablet the keys go down once the message has gone (and the emoji panel with them, the keyboard it
+    // stands in for), so the chat is seen whole with the new message in it. The message flies from the box to its place
+    // following its bubble frame by frame (lib/send-flight.ts), so the chat growing under it as the keys go doesn't throw
+    // it off. With keys and a mouse the box keeps them, ready for the next message.
     const box = taRef.current;
-    if (box && document.activeElement !== box && (keys || (typing && panel !== "emoji"))) box.focus({ preventScroll: true });
+    if (!keys) {
+      if (box && document.activeElement === box) box.blur();
+      if (panel === "emoji") setPanel(null);
+    } else if (box && document.activeElement !== box) box.focus({ preventScroll: true });
   };
 
   // Books the box's words to go at sendAt, then clears the box. Resolves to whether the server took the message.

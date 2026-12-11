@@ -64,7 +64,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
   const Arrow = mine ? ArrowUpRight : ArrowDownLeft;
   const callBack = () => router.push(`/call/${call.userId}?media=${call.media}&dir=out`);
   return (
-    <div data-call-row className={cn("flex pt-1.5", mine ? "justify-end" : "justify-start")}>
+    <div data-call-row className={cn("flex pt-3 pb-1.5", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
           "relative w-[236px] max-w-[85%] rounded-[18px]",
@@ -90,7 +90,7 @@ export function CallBubble({ message, onRecord }: { message: Message; onRecord: 
             <span className="block truncate text-[15px] leading-tight font-semibold">{title}</span>
             <span className="flex items-baseline gap-2.5">
               <span className={cn("min-w-0 flex-1 truncate text-[13px] leading-tight", mine ? "opacity-75" : "text-muted-foreground")}>{sub}</span>
-              <span suppressHydrationWarning className={cn("shrink-0 text-[11.5px] tabular-nums", mine ? "opacity-70" : "text-muted-foreground")}>
+              <span suppressHydrationWarning className={cn("shrink-0 self-end text-[11px] leading-none tabular-nums", mine ? "opacity-70" : "text-muted-foreground")}>
                 {format.clock(call.at)}
               </span>
             </span>
@@ -134,7 +134,7 @@ function GroupCardBody({ icon: Icon, title, sub, at, danger }: { icon: typeof Ph
         <span className="block truncate text-[14.5px] leading-tight font-semibold text-foreground">{title}</span>
         <span className="flex items-baseline gap-2.5">
           <span className="min-w-0 flex-1 truncate text-[12.5px] leading-tight text-muted-foreground">{sub}</span>
-          <span suppressHydrationWarning className="shrink-0 text-[11.5px] text-muted-foreground tabular-nums">
+          <span suppressHydrationWarning className="shrink-0 self-end text-[11px] leading-none text-muted-foreground tabular-nums">
             {format.clock(at)}
           </span>
         </span>
@@ -154,7 +154,7 @@ export function GroupCallLine({ message, chatId }: { message: Message; chatId: I
   // A voice chat that has ended: how long it went on, and how many joined. It rang no one, so nobody missed it.
   if (call.voiceChat) {
     return (
-      <div data-call-row className="my-1.5 flex justify-center px-3">
+      <div data-call-row className="mt-3 mb-2 flex justify-center px-3">
         <div className={GROUP_CARD}>
           <GroupCardBody icon={AudioLines} title={t("group-call.voiceChat.ended")} sub={`${lengthOf(call.duration, t)} · ${t("group-call.voiceChat.joined", { count: call.voiceChat.joined })}`} at={call.at} />
         </div>
@@ -166,7 +166,7 @@ export function GroupCallLine({ message, chatId }: { message: Message; chatId: I
   const title = missed ? (video ? t("calls.bubble.groupMissedVideo") : t("calls.bubble.groupMissedVoice")) : video ? t("calls.bubble.groupVideo") : t("calls.bubble.groupVoice");
   const sub = call.duration > 0 ? lengthOf(call.duration, t) : desktop ? t("calls.bubble.clickToCallBack") : t("calls.bubble.tapToCallBack");
   return (
-    <div data-call-row className="my-1.5 flex justify-center px-3">
+    <div data-call-row className="mt-3 mb-2 flex justify-center px-3">
       <button
         type="button"
         onClick={() => router.push(groupCallHref(chatId, call.media, group.live[chatId]))}

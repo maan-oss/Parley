@@ -156,6 +156,31 @@ export function leaveArea(inside: RegExp, router: { replace: (href: string) => v
   router.replace(parent);
 }
 
+// Out of the screens opened one from another (the new chat sheet) and on to `href` (the chat just started from it), as if `href`
+// had been opened from the screen under the sheet: back past the sheet's screens, then on. The back arrow and the phone's own
+// back then go from the new chat to the chats, not into the sheet again, which was still there, open, behind the new chat.
+// Opened straight from a link (nothing under the sheet), `href` takes the sheet's place.
+export function leaveAreaTo(inside: RegExp, href: string, open: (href: string, replace: boolean) => void) {
+  trackBack();
+  let n = 0;
+  for (let i = stack.length - 1; i >= 0 && inside.test(stack[i].split(/[?#]/)[0]); i--) n++;
+  if (n > 0 && n < stack.length) {
+    appBackAt = performance.now();
+    pendingSteps = n;
+    window.addEventListener("popstate", () => window.setTimeout(() => open(href, false), 0), { once: true });
+    window.history.go(-n);
+    return;
+  }
+  open(href, true);
+}
+
+// A chat started from the sheet (a person picked, a group or a list made) opens in the sheet's place: the sheet goes, and back
+// from the chat goes to the chats (leaveAreaTo, above).
+const NEW_AREA = /^\/new\/(?:chat|group|broadcast)\/?$/;
+export function startedChat(router: { push: (href: string) => void; replace: (href: string) => void }, href: string) {
+  leaveAreaTo(NEW_AREA, href, (to, replace) => (replace ? router.replace(to) : router.push(to)));
+}
+
 // The same, as a hook with Next's own router.
 export function useGoBack(): (parent: string | string[]) => void {
   const router = useRouter();

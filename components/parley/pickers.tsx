@@ -2,7 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { startTransition, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { Check, Forward, Search, Plus, Minus, X } from "lucide-react";
 import { Send } from "./glyphs";
 import { cn } from "@/lib/cn";
@@ -22,7 +22,7 @@ import { useI18n } from "./i18n";
 import type { Key, Translate } from "@/lib/i18n";
 // The chat-theme sheet's own pieces: a photo of the person's own as a theme, uploaded like a profile photo.
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
-import { PlusSheet, usePlusPlace } from "./plus";
+import { LivingStill, PlusSheet, usePlusPlace } from "./plus";
 import { PLUS_WALLPAPERS, findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
@@ -895,17 +895,21 @@ export function WallpaperSheet({
     noteTimer.current = window.setTimeout(() => setNote(null), 1800);
   };
 
-  // What is saved for this chat (or, in Settings, the default).
-  const active = current ?? chat?.wallpaper ?? "default";
-  const bubbleActive = chat ? (chat.bubble ?? "default") : state.settings.bubbleDefault;
+  // What is saved for this chat (or, in Settings, the default), or what was just picked while the app catches up: a pick shows
+  // at once and the change goes through the app at a lower priority, so picking one look after another never waits.
+  const [active, showWall] = useQuickPick(current ?? chat?.wallpaper ?? "default");
+  const [bubbleActive, showBubble] = useQuickPick(chat ? (chat.bubble ?? "default") : state.settings.bubbleDefault);
   // The person's photos, in the order added. A photo a chat or the default uses is listed too, so none goes missing.
   const photos = photoWallpapers(state.settings.wallpaperPhotos, [state.settings.wallpaperDefault, ...state.chats.map((c) => c.wallpaper)]);
 
   // Picking a background changes only the background; the bubble is the person's own colour.
   const setWall = (id: string) => {
-    if (onPick) onPick(id);
-    else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
-    else act({ type: "settings", patch: { wallpaperDefault: id } });
+    showWall(id);
+    startTransition(() => {
+      if (onPick) onPick(id);
+      else if (chat) act({ type: "chat", chatId: chat.id, patch: { wallpaper: id } });
+      else act({ type: "settings", patch: { wallpaperDefault: id } });
+    });
   };
   // A picked look takes effect at once. The chat's picture fades into the new one where it is drawn (StageWallpaper,
   // thread.tsx), and the bubble colour blends (lib/bubbles.ts, app/globals.css), so no page-wide transition is needed.
@@ -914,8 +918,11 @@ export function WallpaperSheet({
     if (message) say(message);
   };
   const pickBubble = (id: string) => {
-    if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
-    else act({ type: "settings", patch: { bubbleDefault: id } });
+    showBubble(id);
+    startTransition(() => {
+      if (chat) act({ type: "chat", chatId: chat.id, patch: { bubble: id } });
+      else act({ type: "settings", patch: { bubbleDefault: id } });
+    });
     say(t("thread.wallpaper.bubbleApplied", { name: id === "default" ? t("thread.wallpaper.default") : (bubbleColour(id) ?? bubbleName(id, t)) }));
   };
 
@@ -1011,6 +1018,7 @@ export function WallpaperSheet({
           disabled={selecting}
           onClick={locked ? () => setPlusOpen(true) : () => pickWall(w.id, t("thread.wallpaper.applied", { name: label(w.id) }))}
         >
+          <LivingStill id={w.id} />
           {locked && (
             <span aria-hidden className="glass absolute end-1.5 top-1.5 grid size-6 place-items-center rounded-full">
               <Lock size={12} strokeWidth={2} />
@@ -1355,3 +1363,10 @@ export function DisappearingSheet({ open, onClose, chat }: { open: boolean; onCl
 // own ink: white, or near-black on the light colour. On a phone the row is wider than the screen: it scrolls, its edges
 // fade where there is more to see, and the chosen swatch is brought to the middle.
 export { useFileInput };
+
+// A choice shown at once while the app catches up (WallpaperSheet): held until the app's own value says the same.
+function useQuickPick<T>(value: T): [T, (next: T) => void] {
+  const [held, setHeld] = useState<{ v: T } | null>(null);
+  if (held && held.v === value) setHeld(null);
+  return [held ? held.v : value, (next: T) => setHeld({ v: next })];
+}

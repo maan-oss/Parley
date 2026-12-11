@@ -510,6 +510,31 @@ export const SCHEMA = `
     PRIMARY KEY (link_id, user_id)
   );
 
+  -- Plans (lib/server/plans.ts): a plan anyone with its link can open (app/plan/[id]). The plan and every answer to it are
+  -- sealed in the browser with a key that is only in the link (after the #), so these rows hold text the server can't read.
+  -- An answer from someone signed in carries their account (user_id), so it goes when they delete it; a guest's is kept
+  -- under a hash of a token only their browser has.
+  CREATE TABLE IF NOT EXISTS plans (
+    id TEXT PRIMARY KEY,
+    creator_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    body TEXT NOT NULL,
+    version BIGINT NOT NULL DEFAULT 1,
+    created_at BIGINT NOT NULL,
+    updated_at BIGINT NOT NULL,
+    expires_at BIGINT NOT NULL,
+    cancelled_at BIGINT
+  );
+  CREATE INDEX IF NOT EXISTS plans_creator ON plans(creator_id, created_at);
+  CREATE INDEX IF NOT EXISTS plans_expires ON plans(expires_at);
+  CREATE TABLE IF NOT EXISTS plan_answers (
+    plan_id TEXT NOT NULL REFERENCES plans(id) ON DELETE CASCADE,
+    responder TEXT NOT NULL,
+    user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+    sealed TEXT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (plan_id, responder)
+  );
+
   -- Contact links (lib/server/contact-links.ts): each account's own link, /add/<token>, which its QR code holds. The token
   -- is kept as it is, so the owner can show the same code again; Reset replaces it, and the old one stops working.
   CREATE TABLE IF NOT EXISTS contact_links (

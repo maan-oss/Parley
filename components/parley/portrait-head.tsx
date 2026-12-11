@@ -180,7 +180,7 @@ export function PortraitHead({
 
       <div className="flex min-w-0 items-start justify-end gap-2">
         {extra}
-        {groupCall && <div className="glass solid-face pointer-events-auto flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-0.5 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)]">{groupCall}</div>}
+        {groupCall}
         {call && <CallUnfold voice={call.voice} video={call.video} />}
         {onMore && (
           <button
@@ -202,7 +202,7 @@ export function PortraitHead({
 // and the second, under it, a video call. The column comes out of the key's own circle, so the key is seen to open rather
 // than a menu to appear, and it stays as narrow as the key, clear of the name in the middle. A tap anywhere outside it,
 // Escape, or a call chosen folds it back into the one key.
-function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) {
+export function CallUnfold({ voice, video }: { voice: () => void; video: () => void }) {
   const { t } = useI18n();
   const reduce = useReduceMotion();
   const [open, setOpen] = useState(false);

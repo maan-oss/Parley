@@ -20,7 +20,12 @@ import { PAGE_VARS, PAGE_VARS_SELECTOR } from "./page-vars";
 //   from the tap.
 // - Safari on an iPhone (and any browser that slides the keyboard over the page): the app is fitted to the part left visible
 //   (visualViewport), from the top of what's visible (--vvt), so the chat's foot sits just above the keys and the page isn't
-//   slid up under the top of the screen and back.
+//   slid up under the top of the screen and back. The keys' height is the window less what's visible (not less where it
+//   starts as well): when Safari pushed the page up to show the box, the keys measured as nothing, the app fell back to its
+//   full height a beat later, and the box first rose twice as far as the keys (a gap) and then dropped back. A push of the
+//   page itself (Safari scrolling the document to reach the box) is taken back at once, and a move of what's visible is
+//   followed in the same frame, not eased (globals.css), so the app stays put while only the box rises with the keys. The
+//   message box is never scrolled into view by the app: it already sits on the keys.
 // - Anywhere else the browser makes the page shorter itself (resizes-content), and the app follows that.
 //
 // The keys and the field rise together from the first frame: the keyboard's height is remembered from the last time it was
@@ -61,16 +66,17 @@ if(!nat&&!ios&&!/; wv\\)/.test(ua)&&navigator.virtualKeyboard&&matchMedia("(poin
 function keep(k,n){try{localStorage.setItem(k,String(Math.round(n)))}catch(e){}}
 function typing(){var f=document.activeElement;return!!f&&(f.tagName==="TEXTAREA"||f.isContentEditable||(f.tagName==="INPUT"&&!/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test(f.type)))}
 function move(way){d.setAttribute("data-keyboard-move",way);clearTimeout(moveT);moveT=setTimeout(function(){d.removeAttribute("data-keyboard-move")},700)}
-function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field],[data-no-scroll-into]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
+function into(){setTimeout(function(){var f=document.activeElement;if(f&&typing()&&f.scrollIntoView&&!f.closest("[data-search-field],[data-no-scroll-into],[data-composer-root]"))try{f.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}},vk?320:60)}
 function tell(w){try{document.dispatchEvent(new CustomEvent("parley:kb",{detail:w}))}catch(e){}}
 function on(h,t){var kb=Math.max(0,Math.round(window.innerHeight-h-t)),nh=Math.round(h)+"px",nt=Math.round(t)+"px",was=d.hasAttribute("data-keyboard");if(was&&pv["--vvh"]===nh&&pv["--vvt"]===nt&&pv["--kb"]===kb+"px")return;tell("before");pset("--vvh",nh);pset("--vvt",nt);pset("--kb",kb+"px");if(!was){move("up");d.setAttribute("data-keyboard","");into()}tell("after")}
 function off(){if(d.hasAttribute("data-keyboard")){tell("before");move("down");d.removeAttribute("data-keyboard");pset("--vvh",null);pset("--vvt",null);pset("--kb",null);tell("after")}if(window.scrollY||window.scrollX)setTimeout(function(){if(!typing()&&(window.scrollY||window.scrollX))window.scrollTo(0,0)},80)}
 function a(){r=0;var ih=window.innerHeight,t=typing();
 if(vk){var kh=Math.round(vk.boundingRect.height);if(kh>80&&t){soon=0;nog=0;on(ih-kh,0);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else{if(soon){soon=0;nog=1}off()}return}
 if(!t||ih>full)full=ih;else if(ih<full-80&&Math.abs(full-ih-memR)>8){memR=full-ih;keep("parley.kbr",memR)}
-var kb=ih-v.height-v.offsetTop;if(kb>80&&v.scale<1.01&&t){soon=0;nog=0;on(v.height,v.offsetTop);if(Math.abs(kb-mem)>8){mem=kb;keep("parley.kb",kb)}}else if(soon&&t&&Date.now()-soon<900){}else{if(soon){soon=0;nog=1}off()}}
+if(ios&&t&&(window.scrollY||window.scrollX))window.scrollTo(0,0);
+var kh=ih-v.height;if(kh>80&&v.scale<1.01&&t){soon=0;nog=0;on(v.height,v.offsetTop);if(Math.abs(kh-mem)>8){mem=kh;keep("parley.kb",kh)}}else if(soon&&t&&Date.now()-soon<900){}else{if(soon){soon=0;nog=1}off()}}
 function s(){if(!r)r=requestAnimationFrame(a)}
-v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);
+v.addEventListener("resize",s);v.addEventListener("scroll",s);window.addEventListener("resize",s);if(ios)window.addEventListener("scroll",s,{passive:true});
 if(vk)vk.addEventListener("geometrychange",a);
 function ty(){if(typing())d.setAttribute("data-typing","");else d.removeAttribute("data-typing")}
 function guess(){if(nat&&!d.hasAttribute("data-emoji-kb")&&!d.hasAttribute("data-emoji-swap"))return;var ih=window.innerHeight;if(!nog&&!d.hasAttribute("data-keyboard")&&(vk||ih>full-80)&&v.scale<1.01&&typing()&&matchMedia("(pointer: coarse)").matches){var g=mem>80?mem:memR>80?memR:ios?Math.round(ih*0.4):vk?Math.round(ih*0.38):0;if(g){soon=Date.now();on(ih-g,0);setTimeout(s,950)}}}

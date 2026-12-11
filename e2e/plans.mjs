@@ -1,0 +1,183 @@
+// Plans: Ann makes a plan from New chat (two times to choose from and a thing to bring), and its link goes out. Someone with
+// no account (Gus) opens it in a fresh browser, gives a name, says Going, ticks a time and takes the thing to bring. Ann sees
+// it as it lands, picks the time, and Gus sees the time set. Ben gets the link in a chat, sees it drawn as the plan, opens
+// it there and says Maybe as himself. The server keeps only sealed text and is never sent the key; a link without its key
+// opens nothing; called off, everyone sees it's off. Needs PARLEY_URL and DATABASE_URL.
+import { chromium } from "playwright-core";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { withDb } from "./support/db.mjs";
+
+const BASE = process.env.PARLEY_URL ?? "http://localhost:3000";
+const OUT = process.env.OUT ?? path.join(os.tmpdir(), "parley-e2e", "plans");
+fs.mkdirSync(OUT, { recursive: true });
+const R = Date.now().toString(36).slice(-5);
+const ANN = { name: "Ann Plan", handle: `annp${R}`, pw: "plan-pass-1" };
+const BEN = { name: "Ben Plan", handle: `benp${R}`, pw: "plan-pass-2" };
+const TITLE = `Rooftop dinner ${R}`;
+const PLACE = "Level 4, Wharf St";
+const THING = "Dessert";
+const T = 30_000;
+let failed = 0;
+const log = (ok, label, extra = "") => {
+  if (!ok) failed += 1;
+  console.log(`${ok ? "PASS" : "FAIL"} ${label}${extra ? ` — ${extra}` : ""}`);
+};
+const check = async (label, p) => {
+  try {
+    await p;
+    log(true, label);
+  } catch (e) {
+    log(false, label, String(e.message ?? e).split("\n")[0].slice(0, 160));
+  }
+};
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ["--no-sandbox"] });
+const errors = [];
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 };
+const A = await (await browser.newContext(phone)).newPage();
+A.on("pageerror", (e) => errors.push(`A: ${e.message}`));
+const B = await (await browser.newContext({ viewport: { width: 1280, height: 820 } })).newPage();
+B.on("pageerror", (e) => errors.push(`B: ${e.message}`));
+const G = await (await browser.newContext(phone)).newPage();
+G.on("pageerror", (e) => errors.push(`G: ${e.message}`));
+
+async function signUp(p, who) {
+  await p.goto(`${BASE}/welcome`);
+  await p.getByRole("button", { name: "Create account", exact: true }).click();
+  await p.getByLabel("Your name", { exact: true }).fill(who.name);
+  await p.locator("form button[type=submit]").click();
+  await p.getByLabel("Username", { exact: true }).fill(who.handle);
+  await p.locator("form button[type=submit]").click();
+  await p.getByLabel("Password", { exact: true }).fill(who.pw);
+  await p.locator("form button[type=submit]").click();
+  await p.locator("#auth-birthDate").fill("2000-01-01");
+  await p.locator("form button[type=submit]").click();
+  await p.getByRole("button", { name: "I’ve saved it", exact: true }).press("Enter");
+  await p.waitForURL("**/setup", { timeout: T });
+  await p.getByRole("button", { name: "Skip setup", exact: true }).click();
+  await p.waitForURL("**/chats", { timeout: T });
+}
+const shot = (p, name) => p.screenshot({ path: path.join(OUT, name) }).catch(() => {});
+
+try {
+  await signUp(A, ANN);
+  await signUp(B, BEN);
+
+  // Anything Ann's browser sends from here is watched for the plan's key.
+  const sent = [];
+  A.on("request", (r) => sent.push(`${r.url()} ${r.postData() ?? ""}`));
+
+  // ----- 1. Ann makes the plan -----
+  await A.goto(`${BASE}/new/chat`);
+  await A.getByRole("button", { name: /^New plan/ }).click();
+  const sheet = A.getByRole("dialog", { name: "New plan" });
+  await check("New plan opens its sheet", sheet.waitFor({ timeout: T }));
+  log((await A.evaluate(() => document.activeElement?.tagName)) !== "INPUT", "the keyboard isn't brought up by itself");
+  await sheet.getByLabel("What’s the plan?", { exact: true }).fill(TITLE);
+  log((await sheet.locator(".line-clamp-2").first().innerText()).includes(TITLE), "the cover shows the name as it's typed");
+  await sheet.getByRole("button", { name: "Suggest another time", exact: true }).click();
+  await check("a second time is added", sheet.getByText("People tick the times that work for them, then you pick one.").waitFor({ timeout: 3000 }));
+  await sheet.getByLabel("Place (optional)", { exact: true }).fill(PLACE);
+  const item = sheet.getByLabel("Something to bring", { exact: true }).first();
+  await item.fill(THING);
+  await item.press("Enter");
+  await check("a thing to bring is added", sheet.getByText(THING, { exact: true }).waitFor({ timeout: 3000 }));
+  await sheet.locator("[data-plan-submit]").click();
+  await check("the plan is made and its link shown", A.locator("[data-plan-made]").waitFor({ timeout: T }));
+  const link = (await A.locator("[data-plan-link]").innerText()).trim();
+  const m = /\/plan\/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})$/.exec(link);
+  log(!!m, "the link carries the plan's id and its key after #", link.slice(0, 60));
+  const [, planId, key] = m ?? [];
+  await shot(A, "1-made.png");
+
+  // The server keeps only sealed text, and was never sent the key.
+  const row = await withDb((db) => db.one("SELECT body FROM plans WHERE id = ?", planId));
+  log(!!row && !row.body.includes(TITLE) && !row.body.includes(PLACE) && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(row.body), "the server keeps the plan sealed");
+  // The maker is down as going (sealed too).
+  await check("its maker's own answer is in", (async () => {
+    for (let i = 0; i < 20; i++) {
+      const n = await withDb((db) => db.one("SELECT count(*)::int AS n FROM plan_answers WHERE plan_id = ?", planId));
+      if (n?.n === 1) return;
+      await A.waitForTimeout(300);
+    }
+    throw new Error("no answer");
+  })());
+
+  // ----- 2. Gus, with no account, opens the link and answers -----
+  await G.goto(link);
+  await check("the plan opens for someone with no account", G.locator("h1", { hasText: TITLE }).waitFor({ timeout: T }));
+  log(await G.getByText("Finding a time", { exact: true }).first().isVisible(), "with two times it's still finding one");
+  log((await G.locator("[data-plan-footer]").count()) === 1, "a line about Parley sits under it");
+  await G.locator("[data-plan-choice=yes]").click();
+  await check("answering with no name asks for one first", G.getByText("Add your name first, so people know who’s answering.").waitFor({ timeout: 3000 }));
+  log((await G.evaluate(() => document.activeElement?.hasAttribute("data-plan-name"))) !== true, "and doesn't put the keyboard up for it");
+  await G.locator("[data-plan-name]").fill("Gus Guest");
+  await G.locator("[data-plan-choice=yes]").click();
+  await check("Gus is going", G.locator("[data-plan-group=yes]", { hasText: "You" }).waitFor({ timeout: T }));
+  await G.locator("[data-plan-time='0'] button[role=checkbox]").click();
+  await check("Gus ticks the first time", G.locator("[data-plan-time='0'] button[aria-checked=true]").waitFor({ timeout: 5000 }));
+  await G.locator("[data-plan-thing='0'] button").click();
+  await check("and takes the thing to bring", G.locator("[data-plan-thing='0'] button[aria-pressed=true]").waitFor({ timeout: 5000 }));
+  await G.waitForTimeout(800);
+  await shot(G, "2-guest.png");
+  const answers = await withDb((db) => db.all("SELECT responder, user_id FROM plan_answers WHERE plan_id = ?", planId));
+  log(answers.length === 2 && answers.some((a) => a.responder.startsWith("g_") && a.user_id === null), "the guest's answer is kept under a token, not an account");
+
+  // ----- 3. Ann opens it, sees Gus, and picks the time -----
+  await A.goto(link);
+  await check("Ann sees Gus going", A.locator("[data-plan-group=yes]", { hasText: "Gus Guest" }).waitFor({ timeout: T }));
+  await check("and that Gus is bringing it", A.locator("[data-plan-thing='0']", { hasText: "Gus" }).waitFor({ timeout: 5000 }));
+  await A.locator("[data-plan-pick='0']").click();
+  await check("Gus sees the time set", G.locator("h1 + span").filter({ hasNotText: "Finding a time" }).waitFor({ timeout: 15_000 }));
+  log((await G.locator("[data-calendar-google]").count()) === 1, "and can add it to a calendar");
+
+  // ----- 4. Ben gets the link in a chat and answers there, as himself -----
+  await A.goto(`${BASE}/new/chat`);
+  await A.getByPlaceholder("Name or username").fill(BEN.handle);
+  await A.locator(`button:has-text("${BEN.name}")`).first().click();
+  await A.waitForURL(/\/chats\/[^/?]+/, { timeout: T });
+  const chatPath = new URL(A.url()).pathname;
+  await A.getByLabel("Message", { exact: true }).fill(link);
+  await A.getByRole("button", { name: "Send", exact: true }).click();
+  await check("in the chat the link is drawn as the plan", A.locator(`[data-plan-card="${planId}"]`).waitFor({ timeout: T }));
+  await B.goto(`${BASE}${chatPath}`);
+  const card = B.locator(`[data-plan-card="${planId}"]`);
+  await check("Ben sees the plan in the chat", card.filter({ hasText: TITLE }).waitFor({ timeout: T }));
+  await card.click();
+  await check("it opens over the chat", B.locator(`[data-plan-view="${planId}"]`).waitFor({ timeout: T }));
+  log((await B.locator("[data-plan-name]").count()) === 0, "signed in, no name is asked for");
+  await B.locator("[data-plan-choice=maybe]").click();
+  await check("Ann sees Ben's Maybe", A.locator(`[data-plan-card="${planId}"]`).waitFor({ timeout: 2000 }).then(async () => {
+    await A.goto(link);
+    await A.locator("[data-plan-group=maybe]", { hasText: "Ben Plan" }).waitFor({ timeout: T });
+  }));
+  await B.keyboard.press("Escape");
+  await check("Escape closes it back to the chat", B.locator(`[data-plan-view="${planId}"]`).waitFor({ state: "detached", timeout: 5000 }));
+
+  log(!sent.some((s) => s.includes(key) && !s.startsWith(`${BASE}/plan/`)), "Ann's browser never sent the key anywhere");
+
+  // ----- 5. A link without its key, and one with the wrong key, open nothing -----
+  await G.goto(`${BASE}/plan/${planId}`);
+  await check("no key: the plan can't be opened", G.getByText("This plan can’t be opened", { exact: true }).waitFor({ timeout: T }));
+  await G.goto(`${BASE}/plan/${planId}#k=${"A".repeat(43)}`);
+  await check("the wrong key: the plan can't be opened", G.getByText("This plan can’t be opened", { exact: true }).waitFor({ timeout: T }));
+
+  // ----- 6. Called off -----
+  await G.goto(link);
+  await G.locator("h1", { hasText: TITLE }).waitFor({ timeout: T });
+  await A.getByRole("button", { name: "Call off", exact: true }).click();
+  await A.getByRole("dialog", { name: "Call off this plan?" }).getByRole("button", { name: "Call off", exact: true }).click();
+  await check("Gus sees it's off", G.getByText("This plan is off.", { exact: true }).waitFor({ timeout: 15_000 }));
+  log((await G.locator("[data-plan-choice]").count()) === 0, "and can no longer answer");
+  await shot(G, "3-off.png");
+} catch (e) {
+  log(false, "plans run", String(e.message ?? e).split("\n")[0].slice(0, 200));
+}
+
+const real = errors.filter((e) => !/ResizeObserver|Server Reference/.test(e));
+log(real.length === 0, "no page errors", real.join(" | ").slice(0, 300));
+await browser.close();
+console.log(failed ? `${failed} failed` : "all passed");
+process.exit(failed ? 1 : 0);

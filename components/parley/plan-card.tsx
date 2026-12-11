@@ -1,0 +1,69 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { CalendarOff, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { planTime } from "@/lib/plans";
+import { useI18n } from "./i18n";
+import { PlanCover, dayWords, hoursWords } from "./plan-parts";
+import { usePlan } from "./plan-live";
+import { PlanOverlay } from "./plan-view";
+
+// A plan's link in a chat, drawn as the plan: its cover, name and time, how many are going, and Open plan, which shows it over
+// the chat. Opened here with the key in the message (the message itself is sealed), and kept up to date while the chat is up.
+// Loaded only for a chat with a plan in it (messages.tsx).
+
+export const PLAN_CARD_HEIGHT = 154;
+
+export function PlanCard({ id, planKey, mine, className }: { id: string; planKey: string; mine: boolean; className?: string }) {
+  const { t, locale, format } = useI18n();
+  const live = usePlan(id, planKey, 30_000);
+  const [open, setOpen] = useState(false);
+  const ready = live.status === "ready" ? live : null;
+  const lost = live.status === "gone" || live.status === "badKey";
+  const at = ready ? planTime(ready.plan) : null;
+  const going = ready ? ready.people.filter((p) => p.answer.choice === "yes").length : 0;
+  return (
+    <>
+      <button
+        type="button"
+        disabled={lost}
+        onClick={() => setOpen(true)}
+        data-plan-card={id}
+        className={cn(
+          "flex w-full flex-col overflow-hidden rounded-(--bubble-inner-radius) text-start transition-[filter,scale] duration-150 active:scale-[0.985] disabled:active:scale-100",
+          mine ? "bg-(--bubble-out-wash)/[0.09]" : "bg-foreground/[0.05]",
+          className,
+        )}
+      >
+        {ready ? (
+          <PlanCover cover={ready.plan.cover} className="flex h-[112px] w-full flex-col justify-end px-3.5 pb-3">
+            <span className="truncate text-[12px] font-semibold opacity-90" suppressHydrationWarning>
+              {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
+            </span>
+            <span dir="auto" className={cn("line-clamp-2 text-[18px] leading-[1.15] font-bold tracking-[-0.015em] break-words", ready.wire.cancelled && "line-through decoration-2 opacity-80")}>
+              {ready.plan.title}
+            </span>
+          </PlanCover>
+        ) : (
+          <span className={cn("grid h-[112px] w-full place-items-center bg-foreground/[0.06]", !lost && "skeleton-bar")}>
+            {lost && <CalendarOff size={26} strokeWidth={1.6} aria-hidden className="opacity-50" />}
+          </span>
+        )}
+        <span className="flex h-[42px] w-full items-center gap-2 px-3.5 text-[13px]">
+          <span className="min-w-0 flex-1 truncate opacity-75">
+            {lost ? t("chats.plan.goneTitle") : ready ? (ready.wire.cancelled ? t("chats.plan.off") : t("chats.plan.going", { count: going })) : " "}
+          </span>
+          {!lost && (
+            <span className="flex shrink-0 items-center gap-0.5 font-semibold">
+              {t("chats.plan.open")}
+              <ChevronRight size={15} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
+            </span>
+          )}
+        </span>
+      </button>
+      <AnimatePresence>{open && <PlanOverlay key="plan" id={id} planKey={planKey} onClose={() => setOpen(false)} />}</AnimatePresence>
+    </>
+  );
+}

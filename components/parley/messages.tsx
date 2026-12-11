@@ -43,6 +43,7 @@ import { Tail } from "./bubble-tail";
 import { mapsEnabled } from "@/lib/google-maps";
 import { VideoNoteBubble } from "./video-note";
 import { guardLink } from "./link-open";
+import { PLAN_LINK_RE } from "@/lib/plan-rules";
 import { ItemPicture, ItemSheet, PriceText, setAsk, shownFromCard } from "./business-view";
 import { formatPrice, readProductCard, type ProductCard } from "@/lib/business";
 import { useApp, usePrefs } from "./provider";
@@ -62,6 +63,21 @@ import { useI18n } from "./i18n";
 import { whenIdle } from "./lazy";
 import { SaveGlyph, useSaveFile } from "./save-feedback";
 import { answered, type Failure } from "@/lib/i18n/errors";
+import dynamic from "next/dynamic";
+
+// A plan's link drawn as the plan (plan-card.tsx), loaded only for a chat that has one. It keeps its height while it loads.
+const PlanCard = dynamic(() => import("./plan-card").then((m) => m.PlanCard), {
+  ssr: false,
+  loading: () => <span className="skeleton-bar block h-[154px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
+});
+
+// A plan's link in a message's words, on this site (or Parley's own): its id and key, and the link as written.
+function planIn(body: string): { id: string; key: string; link: string } | null {
+  if (!body.includes("/plan/") || typeof window === "undefined") return null;
+  const m = PLAN_LINK_RE.exec(body);
+  if (!m || (m[1] !== window.location.host && m[1] !== "parleymessenger.com")) return null;
+  return { id: m[2], key: m[3], link: m[0] };
+}
 
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}️?(?:‍\p{Extended_Pictographic}️?)*|\s){1,6}$/u;
 const PHOTO_MAX_W = 300;
@@ -169,6 +185,8 @@ interface MessageRowProps {
   onJump: (id: Id) => void;
   onOpenMedia: (items: ViewerItem[], index: number) => void;
   onOpenContact: (id: Id) => void;
+  // In a group, the sender's photo opens their profile.
+  onOpenPerson?: (id: Id) => void;
   quoted: Message | null;
   // Selection: while picking, a tap toggles the message instead of opening it.
   picking: boolean;
@@ -277,7 +295,7 @@ function rowStateOf(state: State, users: State["users"], chat: Chat | undefined,
   return { ...state, users, chats: [...(chat ? [chat] : []), ...(others as Chat[])] };
 }
 
-function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, settles = true, onReply, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
+function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desktop, flash, fresh, settles = true, onReply, replyable = true, onFocus, onReactions, onJump, onOpenMedia, onOpenContact, onOpenPerson, quoted, picking, picked, onPick, outgoing, pinned = false, onSearchWeb, tag }: MessageRowProps) {
   "use memo";
   const { t, dir } = useI18n();
   // Swiping a message towards the middle of the screen replies to it: right in English, left in Arabic.
@@ -491,9 +509,21 @@ function MessageRowView({ message: m, state, isGroup, groupPrev, groupNext, desk
                 tail and their name are, as WhatsApp does: photo, name and tail mark the same message. */}
             <div className="relative max-w-full">
               {!mine && isGroup && !groupPrev && (
-                <span data-sender-photo className="absolute top-0 -start-9">
+                // Tapped, their profile opens (thread.tsx): who they are, and a way to message them.
+                <button
+                  type="button"
+                  data-sender-photo
+                  aria-label={sender?.name ?? t("common.unknown")}
+                  disabled={picking || !onOpenPerson}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenPerson?.(m.senderId);
+                  }}
+                  className="hit-area absolute top-0 -start-9 rounded-full transition-transform duration-150 active:scale-[0.92] disabled:active:scale-100"
+                >
                   <Avatar name={sender?.name ?? "?"} hue={sender?.hue ?? 0} photo={sender?.photo} size={28} />
-                </span>
+                </button>
               )}
               {body}
             </div>
@@ -1113,25 +1143,46 @@ function Content({
           </Bubble>
         );
       }
-      // One to three emoji: large, with no bubble. The time sits under them.
+      // One to three emoji: large, with no bubble. The time and ticks sit at their bottom-end corner on the same small pill
+      // as a sticker's, for the sender and the receiver alike (BareStamp).
       if (jumbo) {
         return (
           <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
             {hasHeader && <div className="mb-1 max-w-[260px]">{header}</div>}
-            <p dir="auto" className={cn("emoji-text leading-[1.12] tracking-[0.02em]", JUMBO[jumbo])}>{m.body.trim()}</p>
-            <div className="mt-0.5 self-end px-1"><Stamp m={m} mine={mine} onPage /></div>
+            <div className="flex flex-col items-end">
+              <p dir="auto" className={cn("emoji-text leading-[1.12] tracking-[0.02em]", JUMBO[jumbo])}>{m.body.trim()}</p>
+              <BareStamp m={m} mine={mine} />
+            </div>
           </div>
         );
       }
       // The link card shows for people who have Link previews on. It sits at the top of the bubble, which
       // then keeps the card's width, and the words follow under it.
-      const preview = m.meta.preview && state.settings.linkPreviews ? m.meta.preview : null;
+      // A plan's link is drawn as the plan itself, made here from the plan (no card is fetched for it: lib/e2e/flow.ts).
+      const plan = planIn(m.body);
+      const preview = !plan && m.meta.preview && state.settings.linkPreviews ? m.meta.preview : null;
       // The translation (when asked for, or when the chat translates) sits under the words, inside the bubble.
       const chat = state.chats.find((c) => c.id === m.chatId);
       const translated = chat ? <TranslatedText chat={chat} message={m} mine={mine} /> : null;
       return (
-        <Bubble mine={mine} tail={tail} className={cn("px-3 pt-1.5 pb-1.5", preview && "w-[316px] max-w-full px-[3px] pt-[3px]")}>
-          {preview ? (
+        <Bubble mine={mine} tail={tail} className={cn("px-3 pt-1.5 pb-1.5", (preview || plan) && "w-[316px] max-w-full px-[3px] pt-[3px]")}>
+          {plan ? (
+            <>
+              {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
+              <PlanCard id={plan.id} planKey={plan.key} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />
+              {/* The link alone needs no words under the card: only the time and ticks. */}
+              {m.body.trim() === plan.link ? (
+                <div className="flex justify-end px-[9px] pt-1">
+                  <Stamp m={m} mine={mine} />
+                </div>
+              ) : (
+                <div className="px-[9px] pt-1.5">
+                  <TextBody m={m} state={state} mine={mine} onOpenContact={onOpenContact} />
+                  {translated}
+                </div>
+              )}
+            </>
+          ) : preview ? (
             <>
               {hasHeader && <div className="px-[9px] pt-[3px]">{header}</div>}
               <LinkCard preview={preview} mine={mine} className={!hasHeader ? tailCorner(mine) : undefined} />
@@ -1365,6 +1416,7 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
   return (
     <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
       {header && <div className="mb-1 max-w-[260px]">{header}</div>}
+      <div className="flex flex-col items-end">
       <div className="relative size-[140px] md:size-[156px]" data-sticker-message={look?.kind ?? "none"}>
         {look ? (
           <StickerArt look={look} alt={alt} className={cn(out?.error && "opacity-60")} />
@@ -1376,11 +1428,21 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
             <OutgoingControl />
           </span>
         )}
-        <span className="absolute end-0.5 bottom-0.5">
-          <Stamp m={m} mine={mine} soft />
-        </span>
+      </div>
+      <BareStamp m={m} mine={mine} />
       </div>
     </div>
+  );
+}
+
+// The time and ticks of a message with no bubble (a sticker, one to three emoji): one small pill at the end corner under the
+// art, tucked a little into it, in the same place for every such message and on both sides of the chat, as a text bubble
+// keeps its time at its own end corner.
+function BareStamp({ m, mine }: { m: Message; mine: boolean }) {
+  return (
+    <span data-bare-stamp className="relative z-[1] -mt-2.5 me-0.5 flex">
+      <Stamp m={m} mine={mine} soft />
+    </span>
   );
 }
 

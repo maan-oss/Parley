@@ -1,0 +1,210 @@
+// Plans: a plan made in Parley that anyone with its link can open in a browser and answer, without an account or an app
+// (lib/server/plans.ts keeps them; components/parley/plan-page.tsx shows one). The plan and every answer are sealed here, in the
+// browser, with a key that is only in the link, after the "#": a browser never sends that part of an address to a server, so
+// Parley's server keeps text it can't read, as it does a chat's messages.
+
+import { PLAN_BRING_MAX, PLAN_COVERS, PLAN_ID_RE as ID_RE, PLAN_KEEP_AFTER_MS, PLAN_TIMES_MAX } from "./plan-rules";
+
+export * from "./plan-rules";
+
+const TITLE_MAX = 120;
+const DETAILS_MAX = 600;
+const PLACE_MAX = 160;
+const ITEM_MAX = 60;
+const NAME_MAX = 40;
+
+export interface PlanTime {
+  start: number;
+  end?: number;
+}
+
+export interface PlanBody {
+  v: 1;
+  title: string;
+  details?: string;
+  place?: string;
+  // The time zone of the person who made it, so someone elsewhere also sees the time where they are.
+  tz?: string;
+  // One time, or two to five to choose between.
+  times: PlanTime[];
+  // The time it's on: the only one, or the one its maker picked. Null while people are still saying which work.
+  fixed: number | null;
+  bring: string[];
+  cover: number;
+}
+
+export type PlanChoice = "yes" | "maybe" | "no";
+
+export interface PlanAnswer {
+  name: string;
+  choice: PlanChoice | null;
+  // The times (by their place in the plan) that work for this person, while it's finding one.
+  can: number[];
+  // The things (by their place in the list) this person is bringing.
+  bring: number[];
+}
+
+const text = (value: unknown, max: number): string | undefined => {
+  if (typeof value !== "string") return undefined;
+  const out = value.replace(/\r\n?/g, "\n").trim().slice(0, max);
+  return out || undefined;
+};
+
+const indexes = (value: unknown, under: number): number[] =>
+  Array.isArray(value) ? [...new Set(value.filter((n): n is number => Number.isInteger(n) && n >= 0 && n < under))].sort((a, b) => a - b) : [];
+
+// A plan as opened, kept to its shape: anything that isn't is left out, and a plan with no name or no time is no plan.
+export function planFrom(value: unknown): PlanBody | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, unknown>;
+  const title = text(v.title, TITLE_MAX);
+  const times = Array.isArray(v.times)
+    ? v.times
+        .slice(0, PLAN_TIMES_MAX)
+        .map((x) => (x && typeof x === "object" ? (x as Record<string, unknown>) : {}))
+        .filter((x) => typeof x.start === "number" && Number.isFinite(x.start))
+        .map((x) => ({ start: x.start as number, ...(typeof x.end === "number" && Number.isFinite(x.end) && x.end > (x.start as number) ? { end: x.end } : {}) }))
+    : [];
+  if (!title || times.length === 0) return null;
+  const fixed = times.length === 1 ? 0 : Number.isInteger(v.fixed) && (v.fixed as number) >= 0 && (v.fixed as number) < times.length ? (v.fixed as number) : null;
+  const bring = Array.isArray(v.bring) ? v.bring.map((b) => text(b, ITEM_MAX)).filter((b): b is string => !!b).slice(0, PLAN_BRING_MAX) : [];
+  const cover = Number.isInteger(v.cover) && (v.cover as number) >= 0 && (v.cover as number) < PLAN_COVERS ? (v.cover as number) : 0;
+  const tz = typeof v.tz === "string" && /^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+){0,2}$/.test(v.tz) ? v.tz : undefined;
+  return { v: 1, title, details: text(v.details, DETAILS_MAX), place: text(v.place, PLACE_MAX), tz, times, fixed, bring, cover };
+}
+
+export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
+  if (!value || typeof value !== "object") return null;
+  const v = value as Record<string, unknown>;
+  const name = text(v.name, NAME_MAX)?.replace(/\s+/g, " ");
+  if (!name) return null;
+  const choice = v.choice === "yes" || v.choice === "maybe" || v.choice === "no" ? v.choice : null;
+  return { name, choice, can: indexes(v.can, plan.times.length), bring: indexes(v.bring, plan.bring.length) };
+}
+
+// The time a plan is on, or null while it's still finding one.
+export function planTime(plan: PlanBody): PlanTime | null {
+  return plan.fixed === null ? null : (plan.times[plan.fixed] ?? null);
+}
+
+// When a plan may go: a month after the end of its last time.
+export function planKeepUntil(plan: PlanBody): number {
+  const last = Math.max(...plan.times.map((t) => t.end ?? t.start + 60 * 60_000));
+  return last + PLAN_KEEP_AFTER_MS;
+}
+
+// ----- The key and the link -----
+
+function base64url(bytes: Uint8Array): string {
+  let s = "";
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function newPlanKey(): string {
+  return base64url(crypto.getRandomValues(new Uint8Array(32)));
+}
+
+export function planLink(origin: string, id: string, key: string): string {
+  return `${origin}/plan/${id}#k=${key}`;
+}
+
+export function planKeyFromHash(hash: string): string | null {
+  const m = /(?:^#|&)k=([A-Za-z0-9_-]{43})(?:&|$)/.exec(hash);
+  return m ? m[1] : null;
+}
+
+// Sealing, in the same "nonce.ciphertext" form as the rest of Parley's small sealed values (lib/e2e/secret.ts: AES-256-GCM, a
+// fresh 12-byte nonce each time, both parts in base64url), written out here so a plan's page doesn't load the chat's crypto.
+function bytesOf(text: string): Uint8Array<ArrayBuffer> {
+  const standard = text.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(standard + "=".repeat((4 - (standard.length % 4)) % 4));
+  const out = new Uint8Array(new ArrayBuffer(binary.length));
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+const keys = new Map<string, Promise<CryptoKey>>();
+function aes(key: string): Promise<CryptoKey> {
+  let k = keys.get(key);
+  if (!k) {
+    k = crypto.subtle.importKey("raw", bytesOf(key), "AES-GCM", false, ["encrypt", "decrypt"]);
+    keys.set(key, k);
+  }
+  return k;
+}
+
+async function seal(key: string, value: unknown): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(key), new TextEncoder().encode(JSON.stringify(value))));
+  return `${base64url(iv)}.${base64url(cipher)}`;
+}
+
+async function open(key: string, text: string): Promise<unknown> {
+  try {
+    const [iv, cipher, ...rest] = text.split(".");
+    if (!iv || !cipher || rest.length) return null;
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytesOf(iv) }, await aes(key), bytesOf(cipher));
+    return JSON.parse(new TextDecoder().decode(plain)) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+export const sealPlan = (key: string, plan: PlanBody) => seal(key, plan);
+export const sealAnswer = (key: string, answer: PlanAnswer) => seal(key, answer);
+
+export async function openPlan(key: string, sealed: string): Promise<PlanBody | null> {
+  return planFrom(await open(key, sealed));
+}
+
+export async function openAnswer(key: string, sealed: string, plan: PlanBody): Promise<PlanAnswer | null> {
+  return answerFrom(await open(key, sealed), plan);
+}
+
+export function isPlanId(id: string): boolean {
+  return ID_RE.test(id);
+}
+
+// ----- Who is answering -----
+
+const TOKEN_KEY = "parley.plan.guest";
+const NAME_KEY = "parley.plan.name";
+
+// This browser's guest token: made once, kept here, and sent only with this browser's own answers. The server keeps a hash.
+export function guestToken(): string {
+  try {
+    const kept = localStorage.getItem(TOKEN_KEY);
+    if (kept && /^[A-Za-z0-9_-]{43}$/.test(kept)) return kept;
+    const made = base64url(crypto.getRandomValues(new Uint8Array(32)));
+    localStorage.setItem(TOKEN_KEY, made);
+    return made;
+  } catch {
+    // No storage (a private window that refuses it): a token for this page's life.
+    return (window as Window & { __planToken?: string }).__planToken ??= base64url(crypto.getRandomValues(new Uint8Array(32)));
+  }
+}
+
+// The guest token's name among the answers, as the server works it out (lib/server/plans.ts, guestResponder).
+export async function guestResponderOf(token: string): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
+  let hex = "";
+  for (const b of digest) hex += b.toString(16).padStart(2, "0");
+  return `g_${hex.slice(0, 32)}`;
+}
+
+export function keptGuestName(): string {
+  try {
+    return localStorage.getItem(NAME_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function keepGuestName(name: string): void {
+  try {
+    localStorage.setItem(NAME_KEY, name);
+  } catch {
+    // Asked again next time.
+  }
+}

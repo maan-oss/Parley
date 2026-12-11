@@ -5,15 +5,14 @@
 // The server decides everything that matters (lib/server/billing.ts and lib/server/engine.ts); this only shows it. Hidden in the
 // phone apps, where Plus isn't sold (lib/native/plugin.ts).
 
-import { useCallback, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AppWindow, Check, Film, Gift, Lock, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
 import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isCustomAppTheme, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
-import { flushSync } from "react-dom";
-import { motionReduced } from "./spring-css";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
+import { livingSceneOf } from "./living-scene";
 import { cn } from "@/lib/cn";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -23,6 +22,10 @@ import { useApp } from "./provider";
 import { Avatar, Button, FitText, Group, IconButton, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
+
+// Plus's living scenes: the one this account chose moving on the banner, and a still of each on its tile. Loaded only here.
+const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
+export const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
 
 // The own-colour mixer lives with the pickers (a big module); it loads when the swatch is first opened.
 const ColourMixer = dynamic(() => import("./pickers").then((m) => m.ColourMixer), { ssr: false });
@@ -356,7 +359,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           them, and (where it can be) the way to manage it. */}
       <div className="glass overflow-hidden rounded-[26px]">
         <div aria-hidden className="relative h-[120px]" style={{ background: look?.css }}>
-          <span className="plus-live" data-plus-live={look?.id} />
+          {livingSceneOf(look?.id) && <LivingWallpaper scene={livingSceneOf(look?.id)!} still={reduce} />}
           <span data-chat-bubble className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
           <span className="absolute end-12 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
         </div>
@@ -508,32 +511,41 @@ function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void 
   );
 }
 
-// A change of look or colour as one soft cross-fade of the whole page rather than a snap: the page is drawn the new way in
-// the same moment its picture is taken (a view transition), where the browser has them.
-function softly(change: () => void) {
-  const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
-  if (!d.startViewTransition || motionReduced()) return change();
-  d.startViewTransition(() => flushSync(change));
+// A pick shows at once, however fast one follows another: the page takes its colours there and then (applyPlusLook puts them on
+// the root), the ring moves to it, and the app's own state, with the save to the account, follows at a lower priority. Before,
+// each pick was a cross-fade of the whole page (a view transition) that waited for the whole app to be drawn again first, and
+// trying one look after another, each took its turn.
+function useQuickPick<T>(value: T): [T, (next: T) => void] {
+  const [held, setHeld] = useState<{ v: T } | null>(null);
+  const same = (a: T, b: T) => JSON.stringify(a) === JSON.stringify(b);
+  // Held until the app says the same, then the app's own value again (a change made elsewhere shows as it comes).
+  if (held && same(held.v, value)) setHeld(null);
+  return [held ? held.v : value, (next: T) => setHeld({ v: next })];
+}
+
+function later(change: () => void) {
+  startTransition(change);
 }
 
 // "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
 // else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
-function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string; icon: string; wallpaper: string; premium: boolean; icons: boolean }) {
+function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper, premium, icons }: { colour: string; icon: string; wallpaper: string; premium: boolean; icons: boolean }) {
   const t = useT();
   const { act } = useApp();
+  const [shown, show] = useQuickPick({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper });
+  const { colour, icon, wallpaper } = shown;
   const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
     if (!premium) return;
-    softly(() => {
-      applyPlusLook(patch.plusTheme ?? colour, patch.appIcon ?? icon);
-      act({ type: "settings", patch });
-    });
+    const next = { colour: patch.plusTheme ?? colour, icon: patch.appIcon ?? icon, wallpaper };
+    show(next);
+    applyPlusLook(next.colour, next.icon);
+    later(() => act({ type: "settings", patch }));
   };
   const apply = (look: Look) => {
     if (!premium) return;
-    softly(() => {
-      applyPlusLook(look.colour, look.icon);
-      act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } });
-    });
+    show({ colour: look.colour, icon: look.icon, wallpaper: look.wallpaper });
+    applyPlusLook(look.colour, look.icon);
+    later(() => act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } }));
   };
   // A colour of one's own, mixed here: the whole app takes it as the knob moves, and keeps it when Done is pressed.
   const [mixing, setMixing] = useState(false);
@@ -568,6 +580,7 @@ function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string
               className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
             >
               <span aria-hidden className="relative block h-[78px]" style={{ background: findWallpaper(look.wallpaper)?.css }}>
+                <LivingStill id={look.wallpaper} />
                 <span data-plus-theme={look.colour} className="metal absolute end-3 bottom-3 h-3.5 w-12 rounded-[8px] rounded-se-[3px] shadow-[0_1px_1px_rgb(31_29_26/0.08)]" />
               </span>
               <span className="flex items-center justify-between gap-2 px-3.5 py-3">
@@ -651,7 +664,7 @@ function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string
                   role="radio"
                   aria-checked={on}
                   aria-label={name}
-                  onClick={() => (premium ? act({ type: "settings", patch: { appIcon: id } }) : undefined)}
+                  onClick={() => pick({ appIcon: id })}
                   disabled={locked}
                   className="relative grid size-12 place-items-center rounded-[14px] transition-transform duration-150 active:scale-[0.96]"
                 >
@@ -678,9 +691,10 @@ function PlusLooks({ colour, icon, wallpaper, premium, icons }: { colour: string
 // How a chat's header looks: the classic bar, or Plus's portrait (portrait-head.tsx). Each is drawn small as it looks, over the
 // chat's wallpaper, so the choice is made by sight. Classic is everyone's; Portrait is locked without Plus.
 const STYLE_NAME = { classic: "settings.plus.chatStyle.classic", portrait: "settings.plus.chatStyle.portrait" } as const satisfies Record<ChatStyle, Key>;
-function ChatStylePicker({ style, premium }: { style: string; premium: boolean }) {
+function ChatStylePicker({ style: saved, premium }: { style: string; premium: boolean }) {
   const t = useT();
   const { act } = useApp();
+  const [style, show] = useQuickPick(saved);
   const look = findWallpaper("plus-lagoon");
   return (
     <section aria-labelledby="plus-chat-style" className="flex flex-col gap-3">
@@ -702,7 +716,10 @@ function ChatStylePicker({ style, premium }: { style: string; premium: boolean }
               aria-label={name}
               data-chat-style={id}
               disabled={locked}
-              onClick={() => softly(() => act({ type: "settings", patch: { chatStyle: id } }))}
+              onClick={() => {
+                show(id);
+                later(() => act({ type: "settings", patch: { chatStyle: id } }));
+              }}
               className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
             >
               <span aria-hidden className="relative block h-[112px] overflow-hidden" style={{ background: look?.css }}>

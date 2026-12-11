@@ -1,4 +1,5 @@
 import { parseLang, t } from "../i18n";
+import { sweepPlans } from "./plans";
 import { normaliseState } from "../defaults";
 import { all, one, run } from "./pg";
 import { moveLegacyMessages, pruneGone } from "./docs";
@@ -186,6 +187,8 @@ export function startScheduler() {
           await sweepWanted();
           await pruneGone();
           await sweepOutreach();
+          // Plans a month past their last time (lib/server/plans.ts).
+          await sweepPlans();
         } catch (err) {
           console.error("group sweep", err);
         }

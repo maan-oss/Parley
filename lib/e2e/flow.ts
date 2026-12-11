@@ -92,10 +92,11 @@ function cardFor(url: string): Promise<LinkPreview | null> {
   return card;
 }
 
-// An invite link carries its key after # (lib/e2e/group.ts). The server must not fetch that address, so no card is made for it.
+// An invite link carries its key after # (lib/e2e/group.ts), and so does a plan's (lib/plans.ts). The server must not be sent
+// such an address, so no card is made for it (a plan's card is drawn here, from the plan itself: plan-card.tsx).
 const cardLink = (body: string) => {
   const url = firstLink(body);
-  return url && !/\/join\/[^#\s]+#/.test(url) ? url : null;
+  return url && !/\/(?:join|plan)\/[^#\s]+#/.test(url) ? url : null;
 };
 
 // Starts on the card for the first link in words being written, so the message doesn't wait for it when it's sent.

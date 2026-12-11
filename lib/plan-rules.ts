@@ -1,0 +1,19 @@
+// The limits of a plan (lib/plans.ts), shared by the browser and the server (lib/server/plans.ts). Nothing here loads anything.
+
+export const PLAN_ID_RE = /^[A-Za-z0-9_-]{22}$/;
+// Sealed sizes the server takes: a whole plan, and one person's answer.
+export const PLAN_BODY_MAX = 12_000;
+export const PLAN_ANSWER_MAX = 2_000;
+// People who can answer one plan.
+export const PLAN_PEOPLE_MAX = 300;
+// A plan is kept until a month after its last time, and never more than about thirteen months from now.
+export const PLAN_KEEP_AFTER_MS = 30 * 86_400_000;
+export const PLAN_KEEP_MAX_MS = 400 * 86_400_000;
+// Times to choose between while finding one, and things people can bring.
+export const PLAN_TIMES_MAX = 5;
+export const PLAN_BRING_MAX = 10;
+// The covers a plan can wear (plan-cover.ts draws them).
+export const PLAN_COVERS = 6;
+
+// A plan's link in a message: its site, its id and its key (lib/plans.ts, planLink).
+export const PLAN_LINK_RE = /https?:\/\/([^\s/]+)\/plan\/([A-Za-z0-9_-]{22})#k=([A-Za-z0-9_-]{43})/;

@@ -9,6 +9,8 @@ import * as motion from "motion/react-m";
 import { copyToClipboard } from "@/lib/clipboard";
 import { glintMessage } from "./glint";
 import { useReadyWallpaper } from "./wallpaper-ready";
+import { livingSceneOf } from "./living-scene";
+import dynamic from "next/dynamic";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
@@ -320,6 +322,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const [wallOpen, setWallOpen] = useState(false);
   // The chat's encryption, opened from the notice at its top: the safety number (one-to-one) or what a group seals.
   const [cryptoOpen, setCryptoOpen] = useState(false);
+  // A group member's profile, opened from their picture beside their messages.
+  const [person, setPerson] = useState<{ id: Id; name: string } | null>(null);
   const [disOpen, setDisOpen] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const decisions = useChatDecisions({ onGone: () => router.replace("/chats") });
@@ -1352,7 +1356,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     morphToInfo({ avatar, name }, chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
                   }}
                   call={canCall && partner ? { voice: () => callNow(partner, "voice"), video: () => callNow(partner, "video") } : null}
-                  groupCall={canGroupCall ? <GroupCallMenu chat={chat} /> : null}
+                  groupCall={canGroupCall ? <GroupCallMenu chat={chat} portrait /> : null}
                   extra={selfChat ? <IconButton label={t("media.files.title")} icon={FolderOpen} tone="glass" size="md" iconSize={20} className="solid-face size-11" onClick={() => setFilesOpen(true)} /> : null}
                   onMore={
                     safety
@@ -1539,6 +1543,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         </div>
 
         <ScheduleSheet open={editCall.open} onClose={() => setEditCall((s) => ({ ...s, open: false }))} initial={editCall.call} />
+        {isGroup && (
+          <PersonSheet
+            person={person}
+            onClose={() => setPerson(null)}
+            onMessage={(id) => {
+              setPerson(null);
+              void messageContact(id);
+            }}
+          />
+        )}
         {callMenu.node}
 
         {safety ? (
@@ -1609,9 +1623,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   ? t("thread.intro.self")
                   : chat.kind === "announcement"
                     ? t("thread.intro.channel")
-                    : chat.kind === "group"
-                      ? t("thread.intro.sealedGroup")
-                      : t("thread.intro.sealed");
+                    : t("thread.intro.sealed");
                 // The icon runs in the first line of the words, so the note centres as one short block of text.
                 const inner = (
                   <>
@@ -1622,9 +1634,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     )}
                   </>
                 );
-                // A quiet note, not a card: narrow, centred, as wide as its text up to a short measure.
+                // A quiet note, not a card: narrow, centred, as wide as its text up to a short measure. Two lines on a phone:
+                // the one sentence (a group's is the same as a person's chat: the group is plain to see), then how long messages
+                // last. The lines are not balanced: balanced lines are shorter than the box, which keeps its width, and the note
+                // showed empty space at both sides.
                 // White with the same soft shadow as the day chip under it, so the two read as one family.
-                const look = "block w-fit max-w-[min(380px,100%)] rounded-[16px] bg-surface px-3.5 py-2 text-center text-[12px] leading-[17px] text-balance text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
+                const look = "block w-fit max-w-[min(380px,100%)] rounded-[16px] bg-surface px-3.5 py-2 text-center text-[12px] leading-[17px] text-pretty text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)]";
                 return sealed ? (
                   <button
                     type="button"
@@ -1738,6 +1753,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           onJump={jump}
                           onOpenMedia={(items, index) => setViewer({ items, start: index })}
                           onOpenContact={(id) => void messageContact(id)}
+                          onOpenPerson={isGroup ? (id) => setPerson(state.users[id] ? { id, name: state.users[id].name } : { id, name: t("common.unknown") }) : undefined}
                           quoted={quotedFrom(m, messages)}
                           pinned={pinnedIds.has(m.id)}
                           picking={!!picked}
@@ -2014,8 +2030,15 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // On a phone the picture is laid out as tall as the whole screen, whatever the keyboard leaves of the chat, and cut to the
 // chat: sized to the chat itself, it was scaled to the smaller box each time the keyboard came up and back as it went, so
 // the picture seemed to zoom.
+// Someone's profile, from their picture beside their messages in a group.
+const PersonSheet = dynamic(() => import("./person-sheet").then((m) => m.PersonSheet), { ssr: false });
+
+// A Plus scene's moving picture, loaded only for a chat that has one.
+const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
+
 function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: boolean }) {
   const shown = useReadyWallpaper(css);
+  const scene = livingSceneOf(id);
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <AnimatePresence initial={false}>
@@ -2028,8 +2051,8 @@ function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: 
           exit={{ opacity: 0 }}
           transition={{ duration: 0.36, ease: [0.22, 0.7, 0.2, 1] }}
         >
-          {/* A Plus wallpaper's living light, drifting slowly over it (globals.css, .plus-live). */}
-          {id.startsWith("plus-") && <div className="plus-live" data-plus-live={id} />}
+          {/* A Plus wallpaper moves: its scene drawn live over its still picture (living-wallpaper.tsx). */}
+          {scene && <LivingWallpaper scene={scene} still={reduce} />}
         </motion.div>
       </AnimatePresence>
     </div>

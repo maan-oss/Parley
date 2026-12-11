@@ -1,6 +1,6 @@
 "use client";
 
-import { zoomNextPush } from "./screen-push";
+import { morphNextPush, zoomNextPush } from "./screen-push";
 
 // Opening a chat from its row, and its info from the chat's header (and back). In the classic header nothing flies between
 // them: a picture travelling across the screen on every open read as busy once it had been seen a few times, and repeated
@@ -15,13 +15,12 @@ export function openInfoWithFlight(...[, , open]: Opening) {
   open();
 }
 
-// The Plus "Portrait" header is the exception, asked for after another app's: its picture is the way into the info, so the
-// info grows out of that picture (from a small page round it to the whole screen) as the chat fades behind it, and going
-// back is a quick cross-fade (screen-push.tsx, zoom). Nothing is copied or flown: the info's own picture grows with its page.
+// The Plus "Portrait" header is the exception: its picture is the way into the info, so the picture morphs into the info's
+// own and the name into its title, while the chat fades out and the info fades in round them; back is the same the other
+// way (screen-push.tsx, morph).
 export function morphToInfo(from: { avatar: HTMLElement | null; name: HTMLElement | null }, _chatId: string, open: () => void, still: boolean) {
   if (!still) {
-    const r = (from.avatar?.querySelector<HTMLElement>("[data-avatar]") ?? from.avatar)?.getBoundingClientRect();
-    zoomNextPush(r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null, from.avatar?.closest<HTMLElement>("[data-push-under]"));
+    morphNextPush(from, from.avatar?.closest<HTMLElement>("[data-push-under]"));
     return afterAFrame(open);
   }
   open();

@@ -427,7 +427,7 @@ export const WALLPAPERS: Wallpaper[] = [
 // Parley Plus wallpapers (lib/billing-rules.ts): six scenes, not plain fades. Each is its two tones (theme tokens,
 // globals.css, so it reads in light and dark) with a third glowing through, a drawn motif of its own in light (Dawn's rays,
 // Lagoon's ripples, Ember's sparks, Moss's leaves, Nocturne's stars, Blossom's petals) and a fine grain; in a chat a slow,
-// soft light drifts across it as well (globals.css, .plus-live). They are not in WALLPAPERS above: the picker lists them under
+// scene moves, drawn live by the graphics chip (components/parley/living-wallpaper.tsx) over this still picture. They are not in WALLPAPERS above: the picker lists them under
 // Plus, and only an account with Plus may choose one (lib/server/engine.ts). A look already chosen keeps drawing.
 const PLUS_LOOKS = [
   { id: "dawn", hue: 40 },

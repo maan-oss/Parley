@@ -10,6 +10,7 @@ import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { cn } from "@/lib/cn";
 import type { CallMedia, Chat, Id } from "@/lib/types";
 import { groupCallHref } from "./call-href";
+import { CallUnfold } from "./portrait-head";
 import { CallLinkSheet } from "./call-link";
 import { ScheduleSheet } from "./schedule";
 import { useI18n } from "./i18n";
@@ -19,7 +20,9 @@ import { Avatar, Sheet, useLayer, useReduceMotion, type MenuItem } from "./ui";
 // A group chat's call key: a phone that grows into Voice and Video (CallMorph). While a call is going on in the group, it
 // joins that call. The rest of a group's call choices (a voice chat, picking who to ring, a call link, a call for later)
 // are in the chat's own … menu (useGroupCallExtras), so the header has one … and not two.
-export function GroupCallMenu({ chat }: { chat: Chat }) {
+// `portrait`: in the Plus portrait header, where the call key is the same glass key as a person's chat has, growing down into
+// voice and video (portrait-head.tsx, CallUnfold), and a call to join sits on its own glass beside the other keys.
+export function GroupCallMenu({ chat, portrait = false }: { chat: Chat; portrait?: boolean }) {
   const { groupController, state } = useApp();
   const group = useGroupView();
   const { t } = useI18n();
@@ -28,8 +31,10 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
   // In this group's call on another device (or tab): Join here moves the call to this one, as WhatsApp's call transfer.
   const here = group.chatId === chat.id && group.phase === "live";
   const elsewhere = !!live?.members?.includes(state.me.id) && !here;
+  const onGlass = (key: ReactNode) =>
+    portrait ? <div className="glass solid-face pointer-events-auto flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full px-0.5 shadow-[0_8px_22px_-14px_rgb(0_0_0/0.5)]">{key}</div> : key;
   if (elsewhere && live) {
-    return (
+    return onGlass(
       <button
         type="button"
         aria-label={t("calls.start.joinHereLabel")}
@@ -38,11 +43,11 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
       >
         <Video size={16} strokeWidth={2} aria-hidden />
         {t("calls.start.joinHere")}
-      </button>
+      </button>,
     );
   }
   if (live) {
-    return (
+    return onGlass(
       <button
         type="button"
         aria-label={live.voiceChat ? t("group-call.voiceChat.joinLabel") : t("calls.start.join")}
@@ -55,9 +60,10 @@ export function GroupCallMenu({ chat }: { chat: Chat }) {
         className="bar-button hit-area relative inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-[transform,background-color] duration-base active:scale-[0.92]"
       >
         {live.voiceChat ? <AudioLines size={20} strokeWidth={1.8} aria-hidden /> : <Video size={22} />}
-      </button>
+      </button>,
     );
   }
+  if (portrait) return <CallUnfold voice={() => router.push(groupCallHref(chat.id, "voice"))} video={() => router.push(groupCallHref(chat.id, "video"))} />;
   return <CallMorph onVoice={() => router.push(groupCallHref(chat.id, "voice"))} onVideo={() => router.push(groupCallHref(chat.id, "video"))} />;
 }
 

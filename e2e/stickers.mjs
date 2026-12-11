@@ -191,8 +191,8 @@ try {
   log(await bareSticker(bSticker), "it stands on the chat with no bubble or tile under it");
   const box = await bSticker.boundingBox();
   log(!!box && box.width >= 130 && box.width <= 150, "it's about 140 px wide on a phone", box ? `${Math.round(box.width)} px` : "");
-  const pill = B.locator("[data-sticker-message=pack]").last().locator("time");
-  await check("its time is on it", pill.waitFor({ timeout: 3000 }));
+  const pill = B.locator("[data-bubble]").filter({ has: B.locator("[data-sticker-message=pack]") }).last().locator("[data-bare-stamp] time");
+  await check("its time sits at its foot", pill.waitFor({ timeout: 3000 }));
   await shot(B, "2-b-sticker-in-chat.png");
 
   // ----- 3. Recent -----
