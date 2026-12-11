@@ -1,6 +1,6 @@
 "use client";
 
-import { morphNextPush, zoomNextPush } from "./screen-push";
+import { morphKit } from "./screen-push";
 
 // Opening a chat from its row, and its info from the chat's header (and back). In the classic header nothing flies between
 // them: a picture travelling across the screen on every open read as busy once it had been seen a few times, and repeated
@@ -19,8 +19,9 @@ export function openInfoWithFlight(...[, , open]: Opening) {
 // own and the name into its title, while the chat fades out and the info fades in round them; back is the same the other
 // way (screen-push.tsx, morph).
 export function morphToInfo(from: { avatar: HTMLElement | null; name: HTMLElement | null }, _chatId: string, open: () => void, still: boolean) {
-  if (!still) {
-    morphNextPush(from, from.avatar?.closest<HTMLElement>("[data-push-under]"));
+  const kit = morphKit();
+  if (!still && kit) {
+    kit.morphNextPush(from, from.avatar?.closest<HTMLElement>("[data-push-under]"));
     return afterAFrame(open);
   }
   open();
@@ -34,9 +35,10 @@ function afterAFrame(go: () => void) {
 
 // From the info back into the chat, when the chat shows the portrait header.
 export function morphToChat(_chatId: string, open: () => void, still: boolean) {
-  if (!still && document.documentElement.hasAttribute("data-chat-portrait")) {
+  const kit = morphKit();
+  if (!still && kit && document.documentElement.hasAttribute("data-chat-portrait")) {
     // The info stays as it is until the chat is there to fade to (the chat isn't drawn under it till then).
-    zoomNextPush(null);
+    kit.zoomNextPush(null);
     return afterAFrame(open);
   }
   open();

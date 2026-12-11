@@ -20,6 +20,7 @@ import { useI18n } from "./i18n";
 import { RevealLine } from "./reveal-line";
 import { StatusHalo } from "./status-strip";
 import { Avatar, Spinner, spring, useReduceMotion } from "./ui";
+import { loadMorph } from "./screen-push";
 
 // The call key opening into its two calls: one spring with a touch of give, so it lands as a thing pulled open does.
 const UNFOLD = { type: "spring", visualDuration: 0.34, bounce: 0.14 } as const;
@@ -76,6 +77,8 @@ export function PortraitHead({
 }) {
   const { t } = useI18n();
   const avatarRef = useRef<HTMLSpanElement>(null);
+  // The morph into the info (screen-morph.ts) comes with this header, ready before its picture can be tapped.
+  useEffect(() => void loadMorph(), []);
   const nameRef = useRef<HTMLSpanElement>(null);
   const line = linkLine ? "link" : activity ? activity.kind : presence.kind;
   const hasLine = !!(linkLine || activity || presence.text);
