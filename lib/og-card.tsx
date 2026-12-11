@@ -109,20 +109,42 @@ function Face({ hue, text, size, glyph = "person", ring = 8 }: { hue: number; te
         <div style={{ position: "absolute", top: 0, left: 0, width: inner, height: inner, borderRadius: 999, backgroundImage: "radial-gradient(circle at 30% 22%, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 55%)" }} />
         {text ? (
           <span style={{ fontSize: inner * 0.4, fontWeight: 700, color: "#fff", letterSpacing: -inner * 0.012 }}>{text}</span>
-        ) : glyph === "person" ? (
-          <svg width={inner * 0.54} height={inner * 0.54} viewBox="0 0 24 24">
-            <circle cx="12" cy="7.6" r="4.4" fill="rgba(255,255,255,0.95)" />
-            <path d="M3.4 21.5c1.1-4.6 4.6-7.3 8.6-7.3s7.5 2.7 8.6 7.3z" fill="rgba(255,255,255,0.95)" />
-          </svg>
         ) : (
-          <svg width={inner * 0.6} height={inner * 0.6} viewBox="0 0 24 24">
-            <circle cx="8.6" cy="8.2" r="3.6" fill="rgba(255,255,255,0.95)" />
-            <path d="M1.6 20.5c.9-3.9 3.7-6.1 7-6.1s6.1 2.2 7 6.1z" fill="rgba(255,255,255,0.95)" />
-            <circle cx="17.2" cy="9.2" r="2.9" fill="rgba(255,255,255,0.8)" />
-            <path d="M15.6 14.3c3.1-.3 5.8 1.6 6.8 5.2h-5.4c-.2-2-.6-3.6-1.4-5.2z" fill="rgba(255,255,255,0.8)" />
-          </svg>
+          <Glyph size={inner * (glyph === "person" ? 0.54 : 0.6)} group={glyph === "group"} />
         )}
       </div>
+    </div>
+  );
+}
+
+// A person (or two, for a group) in white, drawn as boxes rather than an SVG: Satori cut the top off an SVG's head on a card
+// drawn at a tilt (ChatCard, planCard), so some faces in a row had half a head. On a 24-unit grid, as lucide draws it: a round
+// head, and shoulders as the top half of an ellipse.
+function Glyph({ size, group }: { size: number; group: boolean }) {
+  const u = size / 24;
+  const head = (cx: number, cy: number, r: number, a: number) => (
+    <div style={{ position: "absolute", left: (cx - r) * u, top: (cy - r) * u, width: 2 * r * u, height: 2 * r * u, borderRadius: 999, background: `rgba(255,255,255,${a})` }} />
+  );
+  const shoulders = (cx: number, base: number, rx: number, ry: number, a: number) => (
+    <div style={{ position: "absolute", left: (cx - rx) * u, top: (base - ry) * u, width: 2 * rx * u, height: ry * u, overflow: "hidden", display: "flex" }}>
+      <div style={{ width: 2 * rx * u, height: 2 * ry * u, borderRadius: "50%", background: `rgba(255,255,255,${a})` }} />
+    </div>
+  );
+  return (
+    <div style={{ position: "relative", width: size, height: size, display: "flex" }}>
+      {group ? (
+        <>
+          {shoulders(18.4, 20.5, 4.4, 5.6, 0.8)}
+          {head(17.2, 9.2, 2.9, 0.8)}
+          {shoulders(8.6, 20.5, 7, 6.1, 0.95)}
+          {head(8.6, 8.2, 3.6, 0.95)}
+        </>
+      ) : (
+        <>
+          {shoulders(12, 21.5, 8.6, 7.3, 0.95)}
+          {head(12, 7.6, 4.4, 0.95)}
+        </>
+      )}
     </div>
   );
 }
@@ -299,7 +321,7 @@ export async function siteCard(tagline: string) {
 // The invitation and Open plan on the left; on the right a plan as it opens, its cover lit at dusk, who is going, and the
 // three answers, Going picked.
 export async function planCard(words: { title: string; button: string; line: string; going: string; maybe: string; cantGo: string; count: string }) {
-  const hues = [28, 152, 262, 340];
+  const hues = [212, 158, 276, 345];
   const cover = `radial-gradient(90% 70% at 12% 0%, #ff9f7acc 0%, rgba(255,159,122,0) 62%), radial-gradient(70% 80% at 100% 30%, #d0558ab3 0%, rgba(208,85,138,0) 60%), radial-gradient(40% 30% at 70% 8%, #ffd2a866 0%, rgba(255,210,168,0) 70%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.28) 100%), linear-gradient(160deg, #6d2c5a, #2a1736)`;
   return draw(
     <Paper hue={330}>
