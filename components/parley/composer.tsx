@@ -1107,13 +1107,14 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   }, [ask]);
 
   // `checked`: the person has seen the private-number check (send-guard.tsx) and chose Send anyway.
-  const submit = (checked = false) => {
+  // `typing`: the box had the keys when Send was pressed (pressing Send leaves them with the box: see the Send button).
+  const submit = (checked = false, typing = typeof document !== "undefined" && document.activeElement === taRef.current) => {
     const body = text.trim();
     if (!body) return;
     // Slow mode: the countdown above the box says how long to wait, and the words stay in the box until then.
     if (!editing && slowWaiting) return;
     // A card number, a one-time code, a password or an ID number asks first, and stays in the box until then.
-    if (!editing && !checked && guard.check(body, () => submit(true))) return;
+    if (!editing && !checked && guard.check(body, () => submit(true, typing))) return;
     typingNow(null);
     if (editing) {
       // The box goes back to the unsent words it held before the edit (see above).
@@ -1139,8 +1140,12 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       setText("");
     }
     setMention(null);
-    // The emoji panel stays up on a phone after sending, as the emoji keyboard does in WhatsApp.
-    if (keys || panel !== "emoji") taRef.current?.focus();
+    // On a phone the keys stay as they were: up if the box was being typed in, down if they had been put away, and the
+    // emoji panel stays up after sending, as the emoji keyboard does in WhatsApp. Bringing the keys up as a message went,
+    // or the box letting go and taking them back, moved the whole chat under the message in flight (on an iPhone the page
+    // was pushed up and came back down). Nor is the page scrolled to the box: it is already in view.
+    const box = taRef.current;
+    if (box && document.activeElement !== box && (keys || (typing && panel !== "emoji"))) box.focus({ preventScroll: true });
   };
 
   // Books the box's words to go at sendAt, then clears the box. Resolves to whether the server took the message.
@@ -2394,7 +2399,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
                   key="send"
                   type="button"
                   aria-label={editing ? t("thread.composer.saveEdit") : t("thread.composer.send")}
-                  onMouseDown={(e) => desktop && e.preventDefault()}
+                  onMouseDown={(e) => e.preventDefault()}
                   onClick={() => submit()}
                   initial={{ transform: "scale(0.5) rotate(-45deg)", opacity: 0 }}
                   animate={{ transform: "scale(1) rotate(0deg)", opacity: 1 }}

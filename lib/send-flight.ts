@@ -181,6 +181,32 @@ function scrollerOf(el: Element): HTMLElement | null {
   return el.closest<HTMLElement>("[data-thread-scroll]");
 }
 
+// How far the chat is carried down to its foot as the message flies: all the way from up to a screen and a half back, so
+// nothing jumps; from further back, most of the way is skipped at once and the flight carries the last half screen.
+function carried(scroller: HTMLElement): number {
+  const gap = Math.max(0, scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop);
+  return gap > scroller.clientHeight * 1.5 ? Math.round(scroller.clientHeight / 2) : gap;
+}
+
+// Carries the chat toward its foot: the way left shrinks as the flight goes. If the chat came nearer its foot by itself
+// (the bubble above the new one closed up to it, a line left the box), the way left is taken from there, so the chat
+// never sinks back before it rises. Returns the distance the rest of the flight carries it from.
+function carry(scroller: HTMLElement, fromFoot: number, py: number): number {
+  const left = 1 - clamp01(py);
+  const gap = Math.max(0, scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop);
+  const from = left > 0 && gap < fromFoot * left ? gap / left : fromFoot;
+  scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - from * left;
+  return from;
+}
+
+// Where the bubble's top will be once the chat has finished moving to its foot. The copy heads there, not after the
+// bubble as the chat carries it up: chasing it, the copy sank back toward the box before it rose, the further back the
+// chat was the more so.
+function landing(d: DOMRect, scroller: HTMLElement | null): number {
+  if (!scroller) return d.top;
+  return d.top - Math.max(0, scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop);
+}
+
 // Starts the flight for a bubble that has just mounted, if one was armed for it. Returns whether it flies (the bubble is
 // hidden until it lands).
 export function launch(bubble: HTMLElement, id: string, chatId: string): boolean {
@@ -269,9 +295,7 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
   let fromFoot = -1;
   const footNow = () => {
     if (!scroller) return 0;
-    const gap = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop;
-    // From far back, most of the way is skipped at once; the flight carries the last stretch.
-    return gap > scroller.clientHeight ? 160 : Math.max(0, gap);
+    return carried(scroller);
   };
   const t0 = performance.now();
   let last = t0;
@@ -294,10 +318,10 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
     const px = sx.step(dt);
     const ps = ss.step(dt);
     if (fromFoot < 0) fromFoot = footNow();
-    if (scroller) scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - fromFoot * (1 - clamp01(py));
+    if (scroller) fromFoot = carry(scroller, fromFoot, py);
     const d = bubble.getBoundingClientRect();
     const x = x0 + (d.left - x0) * px;
-    const y = y0 + (d.top - y0) * py;
+    const y = y0 + (landing(d, scroller) - y0) * py;
     const s = scale0 + (1 - scale0) * ps;
     ghost.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
     // The box's placeholder comes back once the words are clear of it (components/parley/composer.tsx hides it).
@@ -367,8 +391,7 @@ function morph(bubble: HTMLElement, id: string, origin: Extract<FlightOrigin, { 
   const sx = spring(158, 22.6);
   const ss = spring(200, 27);
   const scroller = scrollerOf(bubble);
-  let fromFoot = scroller ? scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop : 0;
-  if (scroller && fromFoot > scroller.clientHeight) fromFoot = 160;
+  let fromFoot = scroller ? carried(scroller) : 0;
   const t0 = performance.now();
   let last = t0;
   let raf = 0;
@@ -397,9 +420,9 @@ function morph(bubble: HTMLElement, id: string, origin: Extract<FlightOrigin, { 
     const py = sy.step(dt);
     const px = sx.step(dt);
     const ps = ss.step(dt);
-    if (scroller) scroller.scrollTop = scroller.scrollHeight - scroller.clientHeight - fromFoot * (1 - clamp01(py));
+    if (scroller) fromFoot = carry(scroller, fromFoot, py);
     const d = bubble.getBoundingClientRect();
-    place(o.left + (d.left - o.left) * px, o.top + (d.top - o.top) * py, o.width + (d.width - o.width) * ps, o.height + (d.height - o.height) * ps, origin.radius + (r1 - origin.radius) * clamp01(ps), (now - t0) / slow);
+    place(o.left + (d.left - o.left) * px, o.top + (landing(d, scroller) - o.top) * py, o.width + (d.width - o.width) * ps, o.height + (d.height - o.height) * ps, origin.radius + (r1 - origin.radius) * clamp01(ps), (now - t0) / slow);
     if ((sy.done && sx.done && ss.done) || (now - t0) / slow > 1400) return finish();
     raf = requestAnimationFrame(frame);
   };

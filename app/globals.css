@@ -4157,6 +4157,13 @@ main[data-screens] > [data-screen-covered] {
   }
 }
 
+/* Something on its way out while its replacement comes in (AnimatePresence's popLayout marks it) takes no taps: the
+   message box's microphone, fading under the Send button that took its place, was still catching the tap meant for Send
+   at the end of its fade. */
+[data-motion-pop-id] {
+  pointer-events: none !important;
+}
+
 /* A copy of a screen held over the page while it moves (call-motion.ts ghostOf): what it shows stays as it was, rather than
    every entrance in it playing again from its first frame. */
 [data-motion-copy],
