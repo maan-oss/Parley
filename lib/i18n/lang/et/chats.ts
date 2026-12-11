@@ -104,7 +104,6 @@ export const et: Translation<typeof en> = {
   "menu.newPlan": "Uus plaan",
   "plan.name": "Mis plaan on?",
   "plan.addTime": "Paku teine aeg",
-  "plan.timesNote": "Inimesed märgivad endale sobivad ajad ja siis valid sina ühe.",
   "plan.bring": "Palu inimestel midagi kaasa võtta",
   "plan.bringItem": "Midagi kaasa võtta",
   "plan.cover": "Kaas",

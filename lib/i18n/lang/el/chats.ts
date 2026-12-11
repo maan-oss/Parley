@@ -104,7 +104,6 @@ export const el: Translation<typeof en> = {
   "menu.newPlan": "Νέο σχέδιο",
   "plan.name": "Ποιο είναι το σχέδιο;",
   "plan.addTime": "Πρότεινε άλλη ώρα",
-  "plan.timesNote": "Ο καθένας τσεκάρει τις ώρες που τον βολεύουν και μετά διαλέγεις μία.",
   "plan.bring": "Ζήτα να φέρουν κάτι",
   "plan.bringItem": "Κάτι να φέρουν",
   "plan.cover": "Εξώφυλλο",

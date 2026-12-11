@@ -104,7 +104,6 @@ export const sq: Translation<typeof en> = {
   "menu.newPlan": "Plan i ri",
   "plan.name": "Cili është plani?",
   "plan.addTime": "Sugjero një orë tjetër",
-  "plan.timesNote": "Secili shënon oraret që i shkojnë, pastaj ti zgjedh një.",
   "plan.bring": "U kërko njerëzve të sjellin diçka",
   "plan.bringItem": "Diçka për të sjellë",
   "plan.cover": "Kopertina",

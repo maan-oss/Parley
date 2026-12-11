@@ -108,7 +108,6 @@ export const ro: Translation<typeof en> = {
   "menu.newPlan": "Plan nou",
   "plan.name": "Care e planul?",
   "plan.addTime": "Propune altă oră",
-  "plan.timesNote": "Fiecare bifează orele care îi convin, apoi alegi tu una.",
   "plan.bring": "Roagă oamenii să aducă ceva",
   "plan.bringItem": "Ceva de adus",
   "plan.cover": "Copertă",

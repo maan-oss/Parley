@@ -108,7 +108,6 @@ export const lv: Translation<typeof en> = {
   "menu.newPlan": "Jauns plāns",
   "plan.name": "Kāds ir plāns?",
   "plan.addTime": "Ieteikt citu laiku",
-  "plan.timesNote": "Cilvēki atzīmē sev piemērotos laikus, un tad tu izvēlies vienu.",
   "plan.bring": "Palūgt kaut ko atnest",
   "plan.bringItem": "Ko atnest",
   "plan.cover": "Vāks",

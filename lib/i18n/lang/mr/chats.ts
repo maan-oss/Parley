@@ -104,7 +104,6 @@ export const mr: Translation<typeof en> = {
   "menu.newPlan": "नवीन प्लॅन",
   "plan.name": "प्लॅन काय आहे?",
   "plan.addTime": "आणखी एक वेळ सुचवा",
-  "plan.timesNote": "लोक त्यांना जमणाऱ्या वेळांवर टिक करतात, मग तुम्ही एक निवडता.",
   "plan.bring": "लोकांना काहीतरी आणायला सांगा",
   "plan.bringItem": "आणण्यासाठी काहीतरी",
   "plan.cover": "कव्हर",

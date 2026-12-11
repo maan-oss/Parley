@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { createPortal } from "react-dom";
-import { VEIL_FACE, VEIL_FACE_TOP, VEIL_NAME_TOP, clearCssVeil, takeArrival, type Arrival } from "@/lib/switch-veil";
+import { VEIL_FACE, VEIL_FACE_TOP, VEIL_NAME_TOP, clearCssVeil, type Arrival } from "@/lib/switch-veil";
 import { readAppLock } from "@/lib/app-lock";
 import { motionReduced, springCss } from "./spring-css";
 
@@ -141,27 +141,18 @@ function lockDrawn(maxMs: number): Promise<HTMLElement | null> {
 // An account that opens locked (lib/app-lock.ts) is not shown at all: the veil stays until its lock screen is drawn, then lifts
 // onto that, and the photo, instead of going off to the rail, comes to rest on the lock screen's own picture just above where
 // it was. The lock screen's words and cells wait for that moment to rise in (globals.css, data-lock-arrival).
-export function SwitchArrival() {
-  const [arrival, setArrival] = useState<Arrival | null>(null);
+// Loaded only after a switch (switch-arrival.tsx reads whether there was one, and holds the page's own veil till this is here).
+export function ArrivalVeil({ arrival }: { arrival: Arrival }) {
   const [done, setDone] = useState(false);
   const veil = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLDivElement>(null);
   const name = useRef<HTMLParagraphElement>(null);
 
-  // Read once, before the first paint after hydration, so this veil is in place before the CSS one is taken down.
   useLayoutEffect(() => {
-    const a = takeArrival();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (a) setArrival(a);
-    else clearCssVeil();
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!arrival) return;
     clearCssVeil();
     let live = true;
     const root = document.documentElement;
-    // Known at once, from this device: whether the account arriving has a lock.
+    // Known at once, from this device: whether the account arriving has a lock (already marked by switch-arrival.tsx).
     const locked = readAppLock() !== null;
     if (locked) root.setAttribute("data-lock-arrival", "");
     void (async () => {

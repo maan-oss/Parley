@@ -104,7 +104,6 @@ export const uz: Translation<typeof en> = {
   "menu.newPlan": "Yangi reja",
   "plan.name": "Reja qanday?",
   "plan.addTime": "Boshqa vaqt taklif qilish",
-  "plan.timesNote": "Har kim o‘ziga qulay vaqtlarni belgilaydi, keyin siz bittasini tanlaysiz.",
   "plan.bring": "Odamlardan biror narsa olib kelishni so‘rash",
   "plan.bringItem": "Olib keladigan narsa",
   "plan.cover": "Muqova",

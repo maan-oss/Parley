@@ -113,7 +113,6 @@ export const ga: Translation<typeof en> = {
   "menu.newPlan": "Plean nua",
   "plan.name": "Cad é an plean?",
   "plan.addTime": "Mol am eile",
-  "plan.timesNote": "Cuireann daoine tic leis na hamanna a oireann dóibh, ansin roghnaíonn tusa ceann.",
   "plan.bring": "Iarr ar dhaoine rudaí a thabhairt leo",
   "plan.bringItem": "Rud le tabhairt",
   "plan.cover": "Clúdach",

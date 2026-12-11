@@ -104,7 +104,6 @@ export const rw: Translation<typeof en> = {
   "menu.newPlan": "Gahunda nshya",
   "plan.name": "Gahunda ni iyihe?",
   "plan.addTime": "Tanga ikindi gihe",
-  "plan.timesNote": "Abantu bahitamo ibihe bibakwiriye, hanyuma ugahitamo kimwe.",
   "plan.bring": "Saba abantu kuzana ibintu",
   "plan.bringItem": "Icyo kuzana",
   "plan.cover": "Igifubiko",

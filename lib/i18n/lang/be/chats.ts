@@ -116,7 +116,6 @@ export const be: Translation<typeof en> = {
   "menu.newPlan": "Новы план",
   "plan.name": "Які план?",
   "plan.addTime": "Прапанаваць іншы час",
-  "plan.timesNote": "Людзі адзначаюць час, які ім падыходзіць, а потым вы выбіраеце адзін.",
   "plan.bring": "Папрасіць людзей нешта прынесці",
   "plan.bringItem": "Што прынесці",
   "plan.cover": "Вокладка",

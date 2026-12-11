@@ -104,7 +104,6 @@ export const vi: Translation<typeof en> = {
   "menu.newPlan": "Kế hoạch mới",
   "plan.name": "Kế hoạch là gì?",
   "plan.addTime": "Đề xuất thời gian khác",
-  "plan.timesNote": "Mọi người đánh dấu những giờ phù hợp, rồi bạn chọn một.",
   "plan.bring": "Nhờ mọi người mang theo đồ",
   "plan.bringItem": "Thứ cần mang",
   "plan.cover": "Ảnh bìa",

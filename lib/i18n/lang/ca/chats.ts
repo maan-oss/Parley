@@ -104,7 +104,6 @@ export const ca: Translation<typeof en> = {
   "menu.newPlan": "Pla nou",
   "plan.name": "Quin és el pla?",
   "plan.addTime": "Proposa una altra hora",
-  "plan.timesNote": "La gent marca les hores que li van bé i després tu en tries una.",
   "plan.bring": "Demana a la gent que porti coses",
   "plan.bringItem": "Alguna cosa per portar",
   "plan.cover": "Portada",

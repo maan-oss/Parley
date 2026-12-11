@@ -111,7 +111,6 @@ export const cs: Translation<typeof en> = {
   "menu.newPlan": "Nový plán",
   "plan.name": "Jaký je plán?",
   "plan.addTime": "Navrhnout jiný čas",
-  "plan.timesNote": "Lidé zaškrtnou časy, které jim vyhovují, a pak jeden vyberete.",
   "plan.bring": "Požádat lidi, ať něco přinesou",
   "plan.bringItem": "Co přinést",
   "plan.cover": "Obálka",

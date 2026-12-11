@@ -104,7 +104,6 @@ export const gu: Translation<typeof en> = {
   "menu.newPlan": "નવો પ્લાન",
   "plan.name": "પ્લાન શું છે?",
   "plan.addTime": "બીજો સમય સૂચવો",
-  "plan.timesNote": "લોકો તેમને અનુકૂળ સમય પર ટિક કરે છે, પછી તમે એક પસંદ કરો છો.",
   "plan.bring": "લોકોને કંઈક લાવવા કહો",
   "plan.bringItem": "લાવવા જેવું કંઈક",
   "plan.cover": "કવર",

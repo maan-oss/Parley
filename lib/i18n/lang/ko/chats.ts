@@ -104,7 +104,6 @@ export const ko: Translation<typeof en> = {
   "menu.newPlan": "새 약속",
   "plan.name": "무슨 약속인가요?",
   "plan.addTime": "다른 시간 제안",
-  "plan.timesNote": "다들 가능한 시간에 체크하면, 그중 하나를 고르면 돼요.",
   "plan.bring": "가져올 것 부탁하기",
   "plan.bringItem": "가져올 것",
   "plan.cover": "표지",

@@ -153,7 +153,7 @@ export function usePush(
     const was = zoomWas.current;
     zoomWas.current = null;
     const zooming =
-      !!kit && (was !== null || (start === (move === "in" ? 1 : 0) && (performance.now() - kit.armedAt() < 900 || (move === "out" && zoomedIn.current && !slidAlready))));
+      !!kit && (was !== null || (start === (move === "in" ? 1 : 0) && (performance.now() - kit.armedAt() < 2500 || (move === "out" && zoomedIn.current && !slidAlready))));
     zoomedIn.current = move === "in" && zooming;
     // The portrait header's picture and name fly into the info's (and back); where they can't be found, the info grows out of
     // the picture as before.

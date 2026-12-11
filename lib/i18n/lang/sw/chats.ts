@@ -104,7 +104,6 @@ export const sw: Translation<typeof en> = {
   "menu.newPlan": "Mpango mpya",
   "plan.name": "Mpango ni upi?",
   "plan.addTime": "Pendekeza wakati mwingine",
-  "plan.timesNote": "Watu huweka alama kwenye nyakati zinazowafaa, kisha wewe unachagua mmoja.",
   "plan.bring": "Waombe watu walete vitu",
   "plan.bringItem": "Kitu cha kuleta",
   "plan.cover": "Jalada",

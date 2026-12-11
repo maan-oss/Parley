@@ -104,7 +104,6 @@ export const ha: Translation<typeof en> = {
   "menu.newPlan": "Sabon shiri",
   "plan.name": "Menene shirin?",
   "plan.addTime": "Ba da shawarar wani lokaci",
-  "plan.timesNote": "Mutane suna zaɓar lokutan da suka dace da su, sannan ka zaɓi ɗaya.",
   "plan.bring": "Roƙi mutane su kawo abubuwa",
   "plan.bringItem": "Abin da za a kawo",
   "plan.cover": "Bango",

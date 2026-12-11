@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { CalendarOff, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -8,6 +8,7 @@ import { headsOf, planTime } from "@/lib/plans";
 import { useI18n } from "./i18n";
 import { PlanCover, dayWords, hoursWords } from "./plan-parts";
 import { usePlan } from "./plan-live";
+import { PlanOffArt } from "./plan-off-art";
 import { PlanOverlay } from "./plan-view";
 
 // A plan's link in a chat, drawn as the plan: its cover, name and time, how many are going, and Open plan, which shows it over
@@ -21,6 +22,8 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
   const { t, locale, format } = useI18n();
   const live = usePlan(id, planKey, 30_000);
   const [open, setOpen] = useState(false);
+  // The plan grows out of the card, and goes back into it (plan-view.tsx, PlanOverlay).
+  const card = useRef<HTMLButtonElement>(null);
   const ready = live.status === "ready" ? live : null;
   const lost = live.status === "gone" || live.status === "badKey";
   const at = ready ? planTime(ready.plan) : null;
@@ -28,6 +31,7 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
   return (
     <>
       <button
+        ref={card}
         type="button"
         disabled={lost}
         onClick={() => setOpen(true)}
@@ -39,7 +43,13 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
         )}
       >
         {ready ? (
-          <PlanCover cover={ready.plan.cover} className="flex h-[156px] w-full flex-col justify-end px-3.5 pb-3">
+          // Called off, the cover loses its colour and the little ghost boos on it (plan-off-art.tsx).
+          <PlanCover
+            cover={ready.plan.cover}
+            className="flex h-[156px] w-full flex-col justify-end px-3.5 pb-3 transition-[filter] duration-500"
+            style={ready.wire.cancelled ? { filter: "saturate(0.25) brightness(0.82)" } : undefined}
+          >
+            {ready.wire.cancelled && <PlanOffArt card className="pointer-events-none absolute end-2.5 top-2.5 h-[78px] w-auto" />}
             <span className="truncate text-[12.5px] font-semibold opacity-90" suppressHydrationWarning>
               {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
             </span>
@@ -64,7 +74,7 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
           )}
         </span>
       </button>
-      <AnimatePresence>{open && <PlanOverlay key="plan" id={id} planKey={planKey} onClose={() => setOpen(false)} />}</AnimatePresence>
+      <AnimatePresence>{open && <PlanOverlay key="plan" id={id} planKey={planKey} onClose={() => setOpen(false)} from={() => card.current} />}</AnimatePresence>
     </>
   );
 }

@@ -110,7 +110,6 @@ export const ru: Translation<typeof en> = {
   "menu.newPlan": "Новый план",
   "plan.name": "Какой план?",
   "plan.addTime": "Предложить другое время",
-  "plan.timesNote": "Каждый отмечает удобное время, а потом вы выбираете одно.",
   "plan.bring": "Попросить что-нибудь принести",
   "plan.bringItem": "Что принести",
   "plan.cover": "Обложка",

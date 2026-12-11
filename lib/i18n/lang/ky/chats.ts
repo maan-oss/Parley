@@ -104,7 +104,6 @@ export const ky: Translation<typeof en> = {
   "menu.newPlan": "Жаңы план",
   "plan.name": "План кандай?",
   "plan.addTime": "Башка убакыт сунуштоо",
-  "plan.timesNote": "Адамдар өздөрүнө ылайыктуу убакыттарды белгилешет, андан кийин сиз бирөөнү тандайсыз.",
   "plan.bring": "Адамдардан бир нерсе алып келүүнү суроо",
   "plan.bringItem": "Алып келчү нерсе",
   "plan.cover": "Мукаба",

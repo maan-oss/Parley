@@ -104,7 +104,6 @@ export const fil: Translation<typeof en> = {
   "menu.newPlan": "Bagong plano",
   "plan.name": "Ano ang plano?",
   "plan.addTime": "Magmungkahi ng ibang oras",
-  "plan.timesNote": "Tsetsekan ng mga tao ang mga oras na pwede sila, tapos pipili ka ng isa.",
   "plan.bring": "Hilingin sa mga tao na magdala ng mga bagay",
   "plan.bringItem": "May dadalhin",
   "plan.cover": "Cover",

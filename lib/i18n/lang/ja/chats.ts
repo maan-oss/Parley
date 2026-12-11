@@ -104,7 +104,6 @@ export const ja: Translation<typeof en> = {
   "menu.newPlan": "新しいプラン",
   "plan.name": "どんなプラン？",
   "plan.addTime": "別の日時を提案",
-  "plan.timesNote": "みんなが都合のいい日時にチェックし、その後あなたが1つ選びます。",
   "plan.bring": "持ち物をお願いする",
   "plan.bringItem": "持ってきてほしいもの",
   "plan.cover": "カバー",

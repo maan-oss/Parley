@@ -118,7 +118,6 @@ export const uk: Translation<typeof en> = {
   "menu.newPlan": "Новий план",
   "plan.name": "Який план?",
   "plan.addTime": "Запропонувати інший час",
-  "plan.timesNote": "Кожен позначає зручний час, а потім ви обираєте один.",
   "plan.bring": "Попросити щось принести",
   "plan.bringItem": "Що принести",
   "plan.cover": "Обкладинка",

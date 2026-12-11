@@ -294,3 +294,84 @@ export async function siteCard(tagline: string) {
     </Paper>,
   );
 }
+
+// A plan's link (/plan/<id>): what it is sealed in the link, so the card can't say which plan; it shows what one looks like.
+// The invitation and Open plan on the left; on the right a plan as it opens, its cover lit at dusk, who is going, and the
+// three answers, Going picked.
+export async function planCard(words: { title: string; button: string; line: string; going: string; maybe: string; cantGo: string; count: string }) {
+  const hues = [28, 152, 262, 340];
+  const cover = `radial-gradient(90% 70% at 12% 0%, #ff9f7acc 0%, rgba(255,159,122,0) 62%), radial-gradient(70% 80% at 100% 30%, #d0558ab3 0%, rgba(208,85,138,0) 60%), radial-gradient(40% 30% at 70% 8%, #ffd2a866 0%, rgba(255,210,168,0) 70%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.28) 100%), linear-gradient(160deg, #6d2c5a, #2a1736)`;
+  return draw(
+    <Paper hue={330}>
+      <Story button={words.button} line={words.line}>
+        {/* A calendar page with a spark: Parley's sign for a plan (glyphs.tsx, PlanGlyph). */}
+        <div style={{ display: "flex", width: 104, height: 104, borderRadius: 30, alignItems: "center", justifyContent: "center", backgroundImage: "linear-gradient(160deg, #6d2c5a, #2a1736)", boxShadow: "0 22px 40px -20px rgba(42,23,54,0.8)" }}>
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="3.5" />
+            <path d="M3.5 9.8h17M8.5 3.2v3.4M15.5 3.2v3.4" />
+            <path d="M12 12.6l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="#fff" />
+          </svg>
+        </div>
+        <span style={{ fontSize: 56, fontWeight: 700, letterSpacing: -1.8, lineHeight: 1.06, maxWidth: 440 }}>{words.title}</span>
+      </Story>
+      <div
+        style={{
+          position: "absolute",
+          right: 74,
+          top: 96,
+          width: 410,
+          height: 438,
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: 40,
+          background: "rgba(255,255,255,0.62)",
+          border: "1.5px solid rgba(255,255,255,0.9)",
+          boxShadow: "0 40px 80px -40px rgba(31,29,26,0.55)",
+          transform: "rotate(3deg)",
+          overflow: "hidden",
+        }}
+      >
+        {/* The cover: when, and the plan's name (bars: the name is the plan's own). */}
+        <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end", gap: 12, height: 230, padding: "0 28px 26px", backgroundImage: cover }}>
+          <Bar w={150} tone="rgba(255,255,255,0.7)" />
+          <div style={{ display: "flex", width: 290, height: 26, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />
+          <div style={{ display: "flex", width: 190, height: 26, borderRadius: 999, background: "rgba(255,255,255,0.95)" }} />
+        </div>
+        {/* Who's going. */}
+        <div style={{ display: "flex", alignItems: "center", gap: 16, padding: "24px 28px 0" }}>
+          <div style={{ display: "flex" }}>
+            {hues.map((h, i) => (
+              <div key={h} style={{ display: "flex", marginLeft: i ? -16 : 0 }}>
+                <Face hue={h} text={null} size={52} ring={4} glyph="person" />
+              </div>
+            ))}
+          </div>
+          <span style={{ fontSize: 24, fontWeight: 700, letterSpacing: -0.4 }}>{words.count}</span>
+        </div>
+        {/* The three answers, Going picked. */}
+        <div style={{ display: "flex", gap: 10, padding: "26px 24px 0" }}>
+          {[words.going, words.maybe, words.cantGo].map((label, i) => (
+            <div
+              key={label}
+              style={{
+                flex: 1,
+                height: 62,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: 20,
+                fontSize: 21,
+                fontWeight: 700,
+                ...(i === 0
+                  ? { color: "#fff", backgroundImage: "linear-gradient(180deg, #34302b 0%, #161412 100%)", boxShadow: "0 14px 24px -14px rgba(22,20,18,0.7)" }
+                  : { color: INK, backgroundColor: "rgba(255,255,255,0.9)", boxShadow: "0 6px 14px -10px rgba(31,29,26,0.35)" }),
+              }}
+            >
+              {label}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Paper>,
+  );
+}

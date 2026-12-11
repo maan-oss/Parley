@@ -124,7 +124,6 @@ export const ar: Translation<typeof en> = {
   "menu.newPlan": "خطة جديدة",
   "plan.name": "ما الخطة؟",
   "plan.addTime": "اقترح وقتًا آخر",
-  "plan.timesNote": "يختار الناس الأوقات المناسبة لهم، ثم تختار أنت واحدًا.",
   "plan.bring": "اطلب من الناس إحضار أشياء",
   "plan.bringItem": "شيء لإحضاره",
   "plan.cover": "الغلاف",

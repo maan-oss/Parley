@@ -104,7 +104,6 @@ export const si: Translation<typeof en> = {
   "menu.newPlan": "නව සැලැස්ම",
   "plan.name": "සැලැස්ම මොකක්ද?",
   "plan.addTime": "තවත් වේලාවක් යෝජනා කරන්න",
-  "plan.timesNote": "අය ඔවුන්ට ගැළපෙන වේලාවන් සලකුණු කරයි, පසුව ඔබ එකක් තෝරයි.",
   "plan.bring": "යමක් ගෙන එන්නැයි අයගෙන් ඉල්ලන්න",
   "plan.bringItem": "ගෙන ආ යුතු දෙයක්",
   "plan.cover": "කවරය",

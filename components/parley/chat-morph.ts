@@ -37,8 +37,9 @@ function afterAFrame(go: () => void) {
 export function morphToChat(_chatId: string, open: () => void, still: boolean) {
   const kit = morphKit();
   if (!still && kit && document.documentElement.hasAttribute("data-chat-portrait")) {
-    // The info stays as it is until the chat is there to fade to (the chat isn't drawn under it till then).
-    kit.zoomNextPush(null);
+    // The picture and the name set off for the header at once; the info stays as it is round them until the chat is there
+    // to fade to (the chat isn't drawn under it till then).
+    if (!kit.morphBackNow()) kit.zoomNextPush(null);
     return afterAFrame(open);
   }
   open();

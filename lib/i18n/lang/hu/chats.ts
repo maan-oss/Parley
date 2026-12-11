@@ -104,7 +104,6 @@ export const hu: Translation<typeof en> = {
   "menu.newPlan": "Új terv",
   "plan.name": "Mi a terv?",
   "plan.addTime": "Másik időpont javaslata",
-  "plan.timesNote": "Mindenki bejelöli a neki megfelelő időpontokat, aztán te választasz egyet.",
   "plan.bring": "Kérd meg az embereket, hogy hozzanak valamit",
   "plan.bringItem": "Valami, amit hozni kell",
   "plan.cover": "Borító",

@@ -104,7 +104,6 @@ export const ka: Translation<typeof en> = {
   "menu.newPlan": "ახალი გეგმა",
   "plan.name": "რა არის გეგმა?",
   "plan.addTime": "სხვა დროის შეთავაზება",
-  "plan.timesNote": "ხალხი მონიშნავს მათთვის მოსახერხებელ დროს, შემდეგ კი შენ ირჩევ ერთს.",
   "plan.bring": "სთხოვე ხალხს, რამე მოიტანონ",
   "plan.bringItem": "მოსატანი რამ",
   "plan.cover": "ყდა",

@@ -104,7 +104,6 @@ export const ms: Translation<typeof en> = {
   "menu.newPlan": "Rancangan baharu",
   "plan.name": "Apa rancangannya?",
   "plan.addTime": "Cadangkan masa lain",
-  "plan.timesNote": "Orang tandakan masa yang sesuai, kemudian anda pilih satu.",
   "plan.bring": "Minta orang bawa sesuatu",
   "plan.bringItem": "Sesuatu untuk dibawa",
   "plan.cover": "Muka depan",

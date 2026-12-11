@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, LayoutGroup } from "motion/react";
+import { AnimatePresence, LayoutGroup, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import dynamic from "next/dynamic";
 import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
@@ -16,6 +16,7 @@ import { PlanCover, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWor
 import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanOffArt } from "./plan-off-art";
+import { springCss } from "./spring-css";
 
 // A plan's page: its cover with the name, when and where, the question (Going, Maybe, Can't go), the times to choose between
 // while it's finding one, the things to bring, and who has answered. Anyone with the link sees the same page, signed in or
@@ -184,18 +185,22 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           </motion.div>
         )}
 
-        {/* When and where: the time it's on, the place, and what it's about. */}
-        {(at || plan.place || plan.details) && (
-          <motion.section {...enter(1)} className={cn(card, "gap-3")}>
-            {at && (
-              <Row icon={<CalendarDays size={18} strokeWidth={1.8} />}>
-                <span className="block text-[15.5px] font-medium" suppressHydrationWarning>{dayWords(at.start, locale)}</span>
-                <span className="block text-[14px] text-muted-foreground" suppressHydrationWarning>
-                  {hoursWords(at, format)}
-                  {theirs && <span className="block text-[12.5px]">{t("thread.event.theirTime", { time: theirs.time, place: theirs.place, name: first(wire.creator.name) })}</span>}
-                </span>
-              </Row>
+        {/* When: the cover already says it, so here only what it is where they are (if that's elsewhere) and the way into a
+            calendar. */}
+        {at && !off && (
+          <motion.div {...enter(1)} className="flex flex-col gap-1.5">
+            <CalendarChips plan={plan} at={at.start} end={at.end} id={id} />
+            {theirs && (
+              <p className="px-1 text-center text-[12.5px] text-muted-foreground" suppressHydrationWarning>
+                {t("thread.event.theirTime", { time: theirs.time, place: theirs.place, name: first(wire.creator.name) })}
+              </p>
             )}
+          </motion.div>
+        )}
+
+        {/* Where, and what it's about. */}
+        {(plan.place || plan.details) && (
+          <motion.section {...enter(1)} className={cn(card, "gap-3")}>
             {plan.place && (
               <Row icon={<MapPin size={18} strokeWidth={1.8} />}>
                 <a href={`https://maps.google.com/?q=${encodeURIComponent(plan.place)}`} target="_blank" rel="noopener noreferrer" className="block text-[15.5px] font-medium underline decoration-foreground/25 underline-offset-[3px]" dir="auto">
@@ -204,7 +209,6 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
               </Row>
             )}
             {plan.details && <p className="text-[15px] leading-relaxed whitespace-pre-wrap" dir="auto">{plan.details}</p>}
-            {at && !off && <CalendarChips plan={plan} at={at.start} end={at.end} id={id} />}
           </motion.section>
         )}
 
@@ -573,14 +577,14 @@ function CalendarChips({ plan, at, end, id }: { plan: PlanBody; at: number; end?
     a.click();
     window.setTimeout(() => URL.revokeObjectURL(href), 1000);
   };
-  const chip = "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.06] px-3 text-[13.5px] font-semibold transition-colors hover:bg-foreground/[0.1]";
+  const chip = "glass inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13.5px] font-semibold whitespace-nowrap transition-[background-color,scale] hover:bg-foreground/[0.065] active:scale-[0.97] [&>span]:truncate";
   return (
-    <div className="flex gap-2 pt-1">
+    <div className="flex gap-2">
       <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className={chip} data-calendar-google>
-        <CalendarDays size={15} aria-hidden /> {t("thread.event.calendar.google")}
+        <CalendarDays size={15} aria-hidden className="shrink-0" /> <span>{t("thread.event.calendar.google")}</span>
       </a>
       <button type="button" onClick={download} className={chip} data-calendar-file>
-        <Download size={15} aria-hidden /> {t("thread.event.calendar.file")}
+        <Download size={15} aria-hidden className="shrink-0" /> <span>{t("thread.event.calendar.file")}</span>
       </button>
     </div>
   );
@@ -588,15 +592,60 @@ function CalendarChips({ plan, at, end, id }: { plan: PlanBody; at: number; end?
 
 // Inside the app: the plan over the screen it was opened from, so the app stays where it was. Back (the arrow, the phone's own
 // back, Escape) closes it. Put it in an AnimatePresence to see it go.
-export function PlanOverlay({ id, planKey, onClose }: { id: string; planKey: string; onClose: () => void }) {
+//
+// Opened from its card in a chat (`from`: where the card is), on a phone, the card grows into the plan: the page starts as
+// small as the card and where it is, cut to the card's shape, and opens out to the whole screen, its cover first, as an
+// iPhone opens an app from its icon; closed, it goes back into the card (or simply fades down if the card has gone, or the
+// page was scrolled). Elsewhere it rises in. Only transform, opacity and the cut move.
+const GROW = springCss(0.46, 0.1);
+const SHRINK = springCss(0.34, 0);
+export function PlanOverlay({ id, planKey, onClose, from }: { id: string; planKey: string; onClose: () => void; from?: () => HTMLElement | null }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReduceMotion();
+  const [present, safeToRemove] = usePresence();
   useLayer(true, onClose, ref);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const card = reduce ? null : cardFrames(el, from?.() ?? null);
+    const anims = reduce
+      ? [el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: "ease-out" })]
+      : card
+        ? [el.animate(card.frames, { duration: GROW.duration, easing: GROW.easing }), el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out" })]
+        : [el.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], { duration: GROW.duration, easing: GROW.easing })];
+    // The plan is drawn in the frame it arrives: the move waits until it has been, then plays from the start.
+    for (const a of anims) a.pause();
+    const go = requestAnimationFrame(() => requestAnimationFrame(() => anims.forEach((a) => a.playState === "paused" && a.play())));
+    return () => cancelAnimationFrame(go);
+  }, []);
+  useEffect(() => {
+    if (present) return;
+    const el = ref.current;
+    if (!el) return void safeToRemove?.();
+    for (const a of el.getAnimations()) a.cancel();
+    const card = reduce || el.scrollTop > 4 ? null : cardFrames(el, from?.() ?? null);
+    const anims = reduce
+      ? [el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: "ease-out", fill: "forwards" })]
+      : card
+        ? [
+            el.animate([...card.frames].reverse(), { duration: SHRINK.duration, easing: SHRINK.easing, fill: "forwards" }),
+            // Gone into the card as it lands: the card itself is there under it.
+            el.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 }], { duration: SHRINK.duration, easing: "linear", fill: "forwards" }),
+          ]
+        : [el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(28px)" }], { duration: 200, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" })];
+    let done = false;
+    const end = () => {
+      if (done) return;
+      done = true;
+      safeToRemove?.();
+    };
+    Promise.all(anims.map((a) => a.finished)).then(end, end);
+  }, [present]);
   if (typeof document === "undefined") return null;
   // It is drawn over the page but sits inside what opened it (a message): what happens on it goes no further up than here.
   const stop = (e: { stopPropagation: () => void }) => e.stopPropagation();
   return createPortal(
-    <motion.div
+    <div
       ref={ref}
       onClick={stop}
       onDoubleClick={stop}
@@ -610,15 +659,32 @@ export function PlanOverlay({ id, planKey, onClose }: { id: string; planKey: str
       tabIndex={-1}
       role="dialog"
       aria-modal
-      initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(28px)" }}
-      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-      exit={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(28px)", transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } }}
-      transition={{ type: "spring", stiffness: 420, damping: 38 }}
-      className="app-canvas fixed inset-0 z-50 overflow-y-auto overscroll-contain outline-none"
+      className={cn("app-canvas fixed inset-0 z-50 overflow-y-auto overscroll-contain outline-none", !present && "pointer-events-none")}
     >
       <PlanView id={id} planKey={planKey} onBack={onClose} />
-    </motion.div>,
+    </div>,
     document.body,
   );
 }
+
+// The page's moves between the card (`card`, where it is now) and the whole screen: placed and scaled to the card's width,
+// cut to the card's height and its corners. Null on a computer (the plan is a column there, not the screen), or when the card
+// isn't on screen.
+function cardFrames(page: HTMLElement, card: HTMLElement | null): { frames: Keyframe[] } | null {
+  if (!card || window.innerWidth >= 768) return null;
+  const r = card.getBoundingClientRect();
+  if (r.width < 40 || r.height < 40 || r.bottom < 0 || r.top > window.innerHeight) return null;
+  const W = page.clientWidth || window.innerWidth;
+  const H = page.clientHeight || window.innerHeight;
+  const k = r.width / W;
+  const cut = Math.max(0, H - r.height / k);
+  const corner = (parseFloat(getComputedStyle(card).borderTopLeftRadius) || 16) / k;
+  return {
+    frames: [
+      { transformOrigin: "0 0", transform: `translate(${r.left.toFixed(2)}px, ${r.top.toFixed(2)}px) scale(${k.toFixed(4)})`, clipPath: `inset(0px 0px ${cut.toFixed(1)}px 0px round ${corner.toFixed(1)}px)` },
+      { transformOrigin: "0 0", transform: "translate(0px, 0px) scale(1)", clipPath: "inset(0px 0px 0px 0px round 0px)" },
+    ],
+  };
+}
+
 

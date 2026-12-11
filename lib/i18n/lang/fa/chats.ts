@@ -104,7 +104,6 @@ export const fa: Translation<typeof en> = {
   "menu.newPlan": "برنامهٔ جدید",
   "plan.name": "برنامه چیست؟",
   "plan.addTime": "پیشنهاد زمانی دیگر",
-  "plan.timesNote": "افراد زمان‌های مناسب خود را علامت می‌زنند، بعد شما یکی را انتخاب می‌کنید.",
   "plan.bring": "از افراد بخواهید چیزی بیاورند",
   "plan.bringItem": "چیزی برای آوردن",
   "plan.cover": "جلد",

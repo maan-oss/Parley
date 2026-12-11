@@ -104,7 +104,6 @@ export const az: Translation<typeof en> = {
   "menu.newPlan": "Yeni plan",
   "plan.name": "Plan nədir?",
   "plan.addTime": "Başqa vaxt təklif et",
-  "plan.timesNote": "İnsanlar onlara uyğun vaxtları qeyd edir, sonra siz birini seçirsiniz.",
   "plan.bring": "İnsanlardan nəsə gətirməyi xahiş et",
   "plan.bringItem": "Gətiriləcək bir şey",
   "plan.cover": "Örtük",

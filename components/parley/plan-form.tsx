@@ -107,11 +107,12 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
         </div>
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder={t("chats.plan.name")} aria-label={t("chats.plan.name")} maxLength={120} dir="auto" className={field} />
 
-        {/* The time, or a few for people to choose between. */}
-        <ul className="flex flex-col gap-2">
+        {/* The time, or a few for people to choose between (the cover then says it is finding one). Each card has room above
+            it for its remove button, so the button is never cut off as a card folds in, and nothing moves when it appears. */}
+        <ul className="-mt-1.5 flex flex-col gap-0.5">
           <AnimatePresence initial={false}>
             {times.map((x, i) => (
-              <Unfold key={x.key} as="li" className="relative">
+              <Unfold key={x.key} as="li" className="relative pt-1.5">
                 <DateTimeCard
                   value={x.start}
                   min={Math.min(opened, x.start)}
@@ -123,7 +124,7 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
                     type="button"
                     aria-label={t("common.delete")}
                     onClick={() => setTimes((all) => all.filter((y) => y.key !== x.key))}
-                    className="absolute -end-1.5 -top-1.5 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-90"
+                    className="absolute -end-1.5 top-0 grid size-6 place-items-center rounded-full bg-foreground text-background shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-transform active:scale-90"
                   >
                     <X size={13} strokeWidth={2.6} aria-hidden />
                   </button>
@@ -132,22 +133,15 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
             ))}
           </AnimatePresence>
         </ul>
-        {times.length < PLAN_TIMES_MAX && (
-          <button
-            type="button"
-            onClick={() => setTimes((all) => [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)])}
-            className="flex h-11 items-center gap-2 self-start rounded-full px-3 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
-          >
-            <CalendarPlus size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
-          </button>
-        )}
-        <AnimatePresence initial={false}>
-          {times.length > 1 && (
-            <Unfold as="p" key="note" className="-mt-1 px-1 text-[13px] leading-snug text-muted-foreground">
-              {t("chats.plan.timesNote")}
-            </Unfold>
-          )}
-        </AnimatePresence>
+        {/* Always there (greyed once there are as many times as a plan takes), so the form never jumps as it comes or goes. */}
+        <button
+          type="button"
+          disabled={times.length >= PLAN_TIMES_MAX}
+          onClick={() => setTimes((all) => (all.length >= PLAN_TIMES_MAX ? all : [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)]))}
+          className="flex h-11 items-center gap-2 self-start rounded-full px-3 text-[14.5px] font-medium text-foreground/85 transition-[background-color,opacity] hover:bg-foreground/[0.06] active:bg-foreground/[0.09] disabled:opacity-40 disabled:hover:bg-transparent"
+        >
+          <CalendarPlus size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
+        </button>
 
         <label className="glass flex h-12 items-center gap-3 rounded-2xl px-4">
           <MapPin size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />

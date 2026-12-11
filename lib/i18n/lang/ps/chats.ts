@@ -104,7 +104,6 @@ export const ps: Translation<typeof en> = {
   "menu.newPlan": "نوی پلان",
   "plan.name": "پلان څه دی؟",
   "plan.addTime": "بل وخت وړاندیز کړئ",
-  "plan.timesNote": "خلک هغه وختونه نښه کوي چې ورته مناسب دي، بیا تاسو یو غوره کوئ.",
   "plan.bring": "له خلکو وغواړئ چې څه راوړي",
   "plan.bringItem": "د راوړلو لپاره څه",
   "plan.cover": "پوښ",

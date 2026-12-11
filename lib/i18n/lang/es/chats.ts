@@ -104,7 +104,6 @@ export const es: Translation<typeof en> = {
   "menu.newPlan": "Nuevo plan",
   "plan.name": "¿Cuál es el plan?",
   "plan.addTime": "Proponer otra hora",
-  "plan.timesNote": "Cada uno marca las horas que le van bien y luego eliges una.",
   "plan.bring": "Pedir que traigan cosas",
   "plan.bringItem": "Algo para traer",
   "plan.cover": "Portada",

@@ -36,15 +36,29 @@ const sameAnswer = (a: PlanAnswer | null | undefined, b: PlanAnswer | null | und
   replyText(a.replies) === replyText(b.replies);
 const replyText = (replies?: string[]) => (replies ?? []).map((r) => r.trim()).join("\n").replace(/\n+$/, "");
 
+// Every plan read on this page, as last read: a plan opened from its card in a chat (or opened again) is shown at once, as it
+// was, and brought up to date behind (the server answers "unchanged" in a few bytes when it is). Kept for the page's life, in
+// memory only; the last few dozen.
+type Known = { live: Extract<PlanLive, { status: "ready" }>; tag: string | null; sealed: string; opened: Map<string, PlanAnswer | null> };
+const known = new Map<string, Known>();
+const KNOWN_MAX = 40;
+function remember(at: string, k: Known) {
+  known.delete(at);
+  known.set(at, k);
+  if (known.size > KNOWN_MAX) known.delete(known.keys().next().value!);
+}
+
 export function usePlan(
   id: string,
   key: string | null | undefined,
   every = 4000,
 ): PlanLive & { refresh: () => void; submit: (who: string, answer: PlanAnswer, send: (answer: PlanAnswer) => Promise<boolean>) => Promise<boolean> } {
-  const [live, setLive] = useState<PlanLive>({ status: "loading" });
-  const tag = useRef<string | null>(null);
-  const opened = useRef(new Map<string, PlanAnswer | null>());
-  const planOf = useRef<{ sealed: string; plan: PlanBody } | null>(null);
+  const at = `${id}#${key ?? ""}`;
+  const [seen] = useState(() => (key ? known.get(at) : undefined));
+  const [live, setLive] = useState<PlanLive>(() => seen?.live ?? { status: "loading" });
+  const tag = useRef<string | null>(seen?.tag ?? null);
+  const opened = useRef(seen?.opened ?? new Map<string, PlanAnswer | null>());
+  const planOf = useRef<{ sealed: string; plan: PlanBody } | null>(seen ? { sealed: seen.sealed, plan: seen.live.plan } : null);
   const busy = useRef(false);
   const again = useRef(false);
   // The answer shown ahead of the server, until the server has it; `sending` while one is on its way, `queued` the one to
@@ -95,7 +109,10 @@ export function usePlan(
           if (!sending.current) tag.current = null;
         }
       }
-      setLive({ status: "ready", wire, plan, people, me: await myResponder(wire) });
+      const ready = { status: "ready" as const, wire, plan, people, me: await myResponder(wire) };
+      // Remembered as the server has it (not with an answer still on its way shown ahead of it).
+      if (!ahead || !pending.current) remember(`${id}#${key}`, { live: ready, tag: tag.current, sealed: wire.body, opened: opened.current });
+      setLive(ready);
     } finally {
       busy.current = false;
       if (again.current) {

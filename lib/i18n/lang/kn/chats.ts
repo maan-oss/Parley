@@ -104,7 +104,6 @@ export const kn: Translation<typeof en> = {
   "menu.newPlan": "ಹೊಸ ಯೋಜನೆ",
   "plan.name": "ಯೋಜನೆ ಏನು?",
   "plan.addTime": "ಇನ್ನೊಂದು ಸಮಯ ಸೂಚಿಸಿ",
-  "plan.timesNote": "ಜನರು ತಮಗೆ ಹೊಂದುವ ಸಮಯಗಳನ್ನು ಗುರುತಿಸುತ್ತಾರೆ, ನಂತರ ನೀವು ಒಂದನ್ನು ಆರಿಸುತ್ತೀರಿ.",
   "plan.bring": "ಏನಾದರೂ ತರಲು ಜನರನ್ನು ಕೇಳಿ",
   "plan.bringItem": "ತರಬೇಕಾದದ್ದು",
   "plan.cover": "ಕವರ್",

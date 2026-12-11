@@ -108,7 +108,6 @@ export const lt: Translation<typeof en> = {
   "menu.newPlan": "Naujas planas",
   "plan.name": "Koks planas?",
   "plan.addTime": "Siūlyti kitą laiką",
-  "plan.timesNote": "Žmonės pažymi jiems tinkamus laikus, o tada jūs išrenkate vieną.",
   "plan.bring": "Paprašyti ką nors atsinešti",
   "plan.bringItem": "Ką atsinešti",
   "plan.cover": "Viršelis",

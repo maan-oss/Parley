@@ -107,7 +107,6 @@ export const sr: Translation<typeof en> = {
   "menu.newPlan": "Novi plan",
   "plan.name": "Kakav je plan?",
   "plan.addTime": "Predloži drugo vreme",
-  "plan.timesNote": "Ljudi označe termine koji im odgovaraju, a onda ti izabereš jedan.",
   "plan.bring": "Zamoli ljude da donesu nešto",
   "plan.bringItem": "Nešto za poneti",
   "plan.cover": "Naslovna",

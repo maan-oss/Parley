@@ -78,7 +78,8 @@ try {
   await sheet.getByLabel("What’s the plan?", { exact: true }).fill(TITLE);
   log((await sheet.locator(".line-clamp-2").first().innerText()).includes(TITLE), "the cover shows the name as it's typed");
   await sheet.getByRole("button", { name: "Suggest another time", exact: true }).click();
-  await check("a second time is added", sheet.getByText("People tick the times that work for them, then you pick one.").waitFor({ timeout: 3000 }));
+  await check("a second time is added, and the cover says a time is being found", sheet.getByText("Finding a time", { exact: true }).waitFor({ timeout: 3000 }));
+  log((await sheet.getByRole("button", { name: "Date: " + "", exact: false }).count()) === 2, "two date cards");
   await sheet.getByLabel("Place (optional)", { exact: true }).fill(PLACE);
   const item = sheet.getByLabel("Something to bring", { exact: true }).first();
   await item.fill(THING);

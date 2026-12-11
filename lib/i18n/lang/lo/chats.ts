@@ -104,7 +104,6 @@ export const lo: Translation<typeof en> = {
   "menu.newPlan": "ແຜນໃໝ່",
   "plan.name": "ແຜນແມ່ນຫຍັງ?",
   "plan.addTime": "ສະເໜີເວລາອື່ນ",
-  "plan.timesNote": "ທຸກຄົນໝາຍເວລາທີ່ສະດວກ ແລ້ວເຈົ້າເລືອກໜຶ່ງ.",
   "plan.bring": "ຂໍໃຫ້ຄົນເອົາຂອງມາ",
   "plan.bringItem": "ສິ່ງທີ່ຈະເອົາມາ",
   "plan.cover": "ໜ້າປົກ",

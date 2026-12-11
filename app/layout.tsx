@@ -53,7 +53,7 @@ import { BOOT_AGAIN_SCRIPT } from "@/lib/boot-again";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard-viewport";
 import { FOCUS_GATE_SCRIPT } from "@/lib/focus-gate";
 import { CARRY_SCRIPT } from "@/lib/first-run";
-import { SwitchArrival } from "@/components/parley/switch-veil";
+import { SwitchArrival } from "@/components/parley/switch-arrival";
 import { THEME_BAR, THEME_SCRIPT } from "@/lib/theme";
 import { INSTALL_SCRIPT } from "@/lib/install";
 import { MOTION_COOKIE, ROWS_COOKIE, WIDTH_COOKIE, WIDTH_SCRIPT, serverHint } from "@/lib/viewport";

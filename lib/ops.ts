@@ -193,7 +193,23 @@ export const LOCAL_OPS = new Set<Op["type"]>([
   "removeBroadcast",
 ]);
 
+// Message yourself shows you: your own photo, however it reached this browser (a sealed one is opened here, lib/e2e/profile.ts).
+// The chat's own photo isn't compared between devices (lib/sync-hash.ts), so keeping it in step here changes nothing stored.
+export function withSelfPhoto(next: State, prev?: State): State {
+  if (prev && next.chats === prev.chats && next.me === prev.me) return next;
+  const me = next.me.id;
+  const at = next.chats.findIndex((c) => c.kind === "direct" && c.memberIds.length > 0 && c.memberIds.every((id) => id === me));
+  if (at < 0 || next.chats[at].photo === next.me.photo) return next;
+  const chats = next.chats.slice();
+  chats[at] = { ...chats[at], photo: next.me.photo };
+  return { ...next, chats };
+}
+
 export function reduce(state: State, op: Op): State {
+  return withSelfPhoto(reduceOp(state, op), state);
+}
+
+function reduceOp(state: State, op: Op): State {
   switch (op.type) {
     case "insert": {
       // A message already here is not added twice: a send that is repeated after a reload (its copy arrived first), or one

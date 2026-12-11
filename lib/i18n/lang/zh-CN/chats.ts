@@ -104,7 +104,6 @@ export const zhCN: Translation<typeof en> = {
   "menu.newPlan": "新计划",
   "plan.name": "什么计划？",
   "plan.addTime": "建议另一个时间",
-  "plan.timesNote": "大家勾选合适的时间，然后由你选定一个。",
   "plan.bring": "请大家带些东西",
   "plan.bringItem": "要带的东西",
   "plan.cover": "封面",

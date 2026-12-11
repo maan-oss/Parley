@@ -104,7 +104,6 @@ export const zu: Translation<typeof en> = {
   "menu.newPlan": "Uhlelo olusha",
   "plan.name": "Yini uhlelo?",
   "plan.addTime": "Phakamisa esinye isikhathi",
-  "plan.timesNote": "Abantu bamaka izikhathi ezibalungele, bese wena ukhetha esisodwa.",
   "plan.bring": "Cela abantu baphathe izinto",
   "plan.bringItem": "Okuthile okuzophathwa",
   "plan.cover": "Ikhava",

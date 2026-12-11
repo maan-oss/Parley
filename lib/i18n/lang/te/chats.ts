@@ -104,7 +104,6 @@ export const te: Translation<typeof en> = {
   "menu.newPlan": "కొత్త ప్లాన్",
   "plan.name": "ప్లాన్ ఏమిటి?",
   "plan.addTime": "మరో సమయాన్ని సూచించండి",
-  "plan.timesNote": "వ్యక్తులు తమకు సరిపోయే సమయాలను టిక్ చేస్తారు, తర్వాత మీరు ఒకటి ఎంచుకుంటారు.",
   "plan.bring": "ఏదైనా తీసుకురమ్మని అడగండి",
   "plan.bringItem": "తీసుకురావాల్సింది",
   "plan.cover": "కవర్",

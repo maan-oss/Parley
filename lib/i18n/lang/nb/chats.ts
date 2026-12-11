@@ -104,7 +104,6 @@ export const nb: Translation<typeof en> = {
   "menu.newPlan": "Ny plan",
   "plan.name": "Hva er planen?",
   "plan.addTime": "Foreslå et annet tidspunkt",
-  "plan.timesNote": "Folk huker av tidspunktene som passer, så velger du ett.",
   "plan.bring": "Be folk ta med noe",
   "plan.bringItem": "Noe å ta med",
   "plan.cover": "Forside",

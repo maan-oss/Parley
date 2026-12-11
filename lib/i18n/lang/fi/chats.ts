@@ -104,7 +104,6 @@ export const fi: Translation<typeof en> = {
   "menu.newPlan": "Uusi suunnitelma",
   "plan.name": "Mikä on suunnitelma?",
   "plan.addTime": "Ehdota toista aikaa",
-  "plan.timesNote": "Kaikki merkitsevät itselleen sopivat ajat, sitten valitset yhden.",
   "plan.bring": "Pyydä tuomaan jotain",
   "plan.bringItem": "Jotain tuotavaa",
   "plan.cover": "Kansi",

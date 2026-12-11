@@ -104,7 +104,6 @@ export const ptPT: Translation<typeof en> = {
   "menu.newPlan": "Novo plano",
   "plan.name": "Qual é o plano?",
   "plan.addTime": "Sugerir outra hora",
-  "plan.timesNote": "As pessoas assinalam as horas que lhes dão jeito e depois escolhe uma.",
   "plan.bring": "Pedir às pessoas que tragam coisas",
   "plan.bringItem": "Algo para trazer",
   "plan.cover": "Capa",

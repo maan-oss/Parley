@@ -104,7 +104,6 @@ export const nl: Translation<typeof en> = {
   "menu.newPlan": "Nieuw plan",
   "plan.name": "Wat is het plan?",
   "plan.addTime": "Ander tijdstip voorstellen",
-  "plan.timesNote": "Iedereen vinkt de tijden aan die passen, daarna kies jij er een.",
   "plan.bring": "Mensen vragen iets mee te nemen",
   "plan.bringItem": "Iets om mee te nemen",
   "plan.cover": "Omslag",

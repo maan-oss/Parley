@@ -104,7 +104,6 @@ export const th: Translation<typeof en> = {
   "menu.newPlan": "แผนใหม่",
   "plan.name": "แผนคืออะไร",
   "plan.addTime": "เสนอเวลาอื่น",
-  "plan.timesNote": "ทุกคนติ๊กเวลาที่สะดวก แล้วคุณเลือกหนึ่งเวลา",
   "plan.bring": "ขอให้คนอื่นนำของมา",
   "plan.bringItem": "ของที่ต้องนำมา",
   "plan.cover": "ภาพปก",

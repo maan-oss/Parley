@@ -104,7 +104,6 @@ export const zhTW: Translation<typeof en> = {
   "menu.newPlan": "新計畫",
   "plan.name": "什麼計畫？",
   "plan.addTime": "建議其他時間",
-  "plan.timesNote": "大家勾選適合的時間，再由你選定一個。",
   "plan.bring": "請大家帶些東西",
   "plan.bringItem": "要帶的東西",
   "plan.cover": "封面",

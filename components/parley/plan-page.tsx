@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { planKeyFromHash } from "@/lib/plans";
 import { useI18n } from "./i18n";
+import { Logo } from "./logo";
 import { PlanView } from "./plan-view";
 
 // A plan at its own address (app/plan/[id]), as anyone with the link opens it, in any browser. The key is read from the part
@@ -22,11 +23,19 @@ export function PlanPage({ id, signedIn }: { id: string; signedIn: boolean }) {
         id={id}
         planKey={key}
         footer={
-          <footer className="mx-auto flex w-full max-w-[560px] flex-col items-center gap-3 px-6 pt-4 pb-[calc(env(safe-area-inset-bottom)+32px)] text-center" data-plan-footer>
-            <p className="max-w-[34ch] text-[13.5px] leading-snug text-muted-foreground">{t("chats.plan.footer")}</p>
-            <a href={signedIn ? "/new/chat" : "/welcome"} className="glass inline-flex h-11 items-center rounded-full px-5 text-[14.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.065] active:scale-[0.97]">
-              {t("chats.plan.makeOwn")}
-            </a>
+          // Who made this: Parley, and a way to make one's own. One small card at the foot, after the plan, never before it.
+          <footer className="mx-auto w-full max-w-[560px] px-4 pt-2 pb-[calc(env(safe-area-inset-bottom)+28px)]" data-plan-footer>
+            <div className="glass flex flex-col gap-3.5 rounded-[22px] p-4">
+              <div className="flex items-center gap-3">
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[13px] bg-foreground/[0.06]">
+                  <Logo size={20} />
+                </span>
+                <p className="min-w-0 flex-1 text-[13.5px] leading-snug text-muted-foreground">{t("chats.plan.footer")}</p>
+              </div>
+              <a href={signedIn ? "/new/chat" : "/welcome"} className="metal inline-flex h-11 items-center justify-center rounded-full px-5 text-[14.5px] font-semibold transition-[scale] active:scale-[0.97]">
+                {t("chats.plan.makeOwn")}
+              </a>
+            </div>
           </footer>
         }
       />

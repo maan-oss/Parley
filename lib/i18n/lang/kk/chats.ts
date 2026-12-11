@@ -104,7 +104,6 @@ export const kk: Translation<typeof en> = {
   "menu.newPlan": "Жаңа жоспар",
   "plan.name": "Жоспар қандай?",
   "plan.addTime": "Басқа уақыт ұсыну",
-  "plan.timesNote": "Адамдар өздеріне ыңғайлы уақыттарды белгілейді, содан кейін сіз біреуін таңдайсыз.",
   "plan.bring": "Адамдардан бірдеңе әкелуді сұрау",
   "plan.bringItem": "Әкелетін нәрсе",
   "plan.cover": "Мұқаба",

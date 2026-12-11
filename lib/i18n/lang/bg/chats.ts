@@ -104,7 +104,6 @@ export const bg: Translation<typeof en> = {
   "menu.newPlan": "Нов план",
   "plan.name": "Какъв е планът?",
   "plan.addTime": "Предложи друго време",
-  "plan.timesNote": "Хората отбелязват удобните им часове, после ти избираш един.",
   "plan.bring": "Помоли хората да донесат нещо",
   "plan.bringItem": "Нещо за носене",
   "plan.cover": "Корица",

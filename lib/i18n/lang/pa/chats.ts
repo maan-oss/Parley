@@ -104,7 +104,6 @@ export const pa: Translation<typeof en> = {
   "menu.newPlan": "ਨਵਾਂ ਪਲਾਨ",
   "plan.name": "ਪਲਾਨ ਕੀ ਹੈ?",
   "plan.addTime": "ਇੱਕ ਹੋਰ ਸਮਾਂ ਸੁਝਾਓ",
-  "plan.timesNote": "ਲੋਕ ਆਪਣੇ ਲਈ ਠੀਕ ਸਮਿਆਂ 'ਤੇ ਟਿਕ ਕਰਦੇ ਹਨ, ਫਿਰ ਤੁਸੀਂ ਇੱਕ ਚੁਣਦੇ ਹੋ।",
   "plan.bring": "ਲੋਕਾਂ ਨੂੰ ਕੁਝ ਲਿਆਉਣ ਲਈ ਕਹੋ",
   "plan.bringItem": "ਲਿਆਉਣ ਲਈ ਕੁਝ",
   "plan.cover": "ਕਵਰ",
