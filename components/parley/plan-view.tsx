@@ -7,12 +7,12 @@ import * as motion from "motion/react-m";
 import dynamic from "next/dynamic";
 import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
+import { PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useLayer, useReduceMotion } from "./ui";
 import { copyText } from "./call-link-store";
-import { PlanCover, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
+import { PlanCover, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
 import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanOffArt } from "./plan-off-art";
@@ -91,7 +91,15 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     setAskName(false);
     setSendFailed(false);
     if (!signedIn) keepGuestName(name);
-    const next: PlanAnswer = { name, choice: mine?.choice ?? null, can: mine?.can ?? [], bring: mine?.bring ?? [], ...change };
+    const next: PlanAnswer = {
+      name,
+      choice: mine?.choice ?? null,
+      can: mine?.can ?? [],
+      bring: mine?.bring ?? [],
+      ...(mine?.plus ? { plus: mine.plus } : {}),
+      ...(mine?.replies ? { replies: mine.replies } : {}),
+      ...change,
+    };
     const ok = await live.submit(me, next, async (a) => (await sendAnswer(id, key, a, signedIn)).ok);
     if (!ok) setSendFailed(true);
   };
@@ -125,8 +133,20 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     { value: "maybe", label: t("thread.event.maybe") },
     { value: "no", label: t("thread.event.cantGo") },
   ];
-  const groups = choices.map((c) => ({ ...c, people: people.filter((p) => p.answer.choice === c.value) }));
+  const groups = choices.map((c) => {
+    const them = people.filter((p) => p.answer.choice === c.value);
+    return { ...c, people: them, heads: them.reduce((n, p) => n + headsOf(p.answer), 0) };
+  });
   const answeredCount = groups.reduce((n, g) => n + g.people.length, 0);
+  // Spots: everyone going counts, with whoever they bring. Full, Going is closed to anyone not going already.
+  const goingHeads = groups[0].heads;
+  const left = plan.spots ? plan.spots - goingHeads : null;
+  const full = left !== null && left <= 0;
+  const myHeads = mine ? headsOf(mine) : 1;
+  const imGoing = mine?.choice === "yes";
+  // The most this person can make it (themselves and others): the plan's own limit, and the spots there are for them.
+  const headsMax = 1 + Math.min(PLAN_PLUS_MAX, left === null ? PLAN_PLUS_MAX : Math.max(0, left + (imGoing ? myHeads : 0) - 1));
+  const asks = plan.asks ?? [];
   const theirs = at ? theirTimeWords(plan, at.start, locale) : null;
   const card = "glass flex flex-col rounded-[22px] px-4 py-3.5";
   const heading = "text-[15.5px] font-semibold";
@@ -191,9 +211,19 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         {/* Are you in? Someone not signed in gives a name first (kept in this browser for the next plan). */}
         {!off && (
           <motion.section {...enter(2)} className={cn(card, "gap-3")} aria-labelledby="plan-question">
-            <h2 id="plan-question" className={heading}>{t("chats.plan.question")}</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="plan-question" className={heading}>{t("chats.plan.question")}</h2>
+              {left !== null && (
+                <span className={cn("shrink-0 rounded-full px-2.5 py-1 text-[12.5px] font-semibold tabular-nums", full ? "bg-(--danger)/10 text-(--danger)" : "bg-foreground/[0.06]")} data-plan-spots>
+                  {full ? t("chats.plan.full") : t("chats.plan.spotsLeft", { count: left })}
+                </span>
+              )}
+            </div>
             {!signedIn && (
               <div className="flex flex-col gap-1.5">
+                {/* Who's answering: their name, and the face it makes, as everyone will see them on the plan. */}
+                <label className={cn("flex h-14 items-center gap-3 rounded-2xl bg-foreground/[0.05] ps-2.5 pe-4 transition-shadow focus-within:shadow-[0_0_0_2px_var(--ring)]", askName && "shadow-[0_0_0_2px_var(--danger)]")}>
+                  <Avatar name={guestName.trim() || "?"} hue={hueOf(me)} size={36} glyph={guestName.trim() ? undefined : "?"} />
                 <input
                   value={guestName}
                   onChange={(e) => {
@@ -211,16 +241,13 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                   autoComplete="name"
                   enterKeyHint="done"
                   dir="auto"
-                  className={cn("h-12 rounded-2xl bg-foreground/[0.05] px-4 text-[15.5px] outline-none transition-shadow placeholder:text-muted-foreground", askName && "shadow-[0_0_0_2px_var(--danger)]")}
+                  className="h-full min-w-0 flex-1 bg-transparent text-[15.5px] outline-none placeholder:text-muted-foreground"
                   data-plan-name
                 />
-                <AnimatePresence initial={false}>
-                  {askName && (
-                    <Unfold as="p" key="ask" role="alert" className="px-1 text-[13px] leading-snug text-(--danger)">
-                      {t("chats.plan.nameFirst")}
-                    </Unfold>
-                  )}
-                </AnimatePresence>
+                </label>
+                <p role={askName ? "alert" : undefined} className={cn("px-1 text-[12.5px] leading-snug transition-colors", askName ? "text-(--danger)" : "text-muted-foreground")}>
+                  {askName ? t("chats.plan.nameFirst") : t("chats.plan.nameWhy")}
+                </p>
               </div>
             )}
             <ChoiceRow chosen={mine?.choice ?? ""} labelledBy="plan-question" className="grid grid-cols-3 gap-2">
@@ -234,14 +261,29 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                     aria-checked={on}
                     data-pill-on={on ? "" : undefined}
                     data-plan-choice={c.value}
-                    onClick={() => void answer({ choice: c.value })}
-                    className={cn(choiceChip(on), "h-12 px-2 text-[15px] font-semibold")}
+                    disabled={c.value === "yes" && full && !imGoing}
+                    onClick={() => void answer(c.value === "yes" && !imGoing && mine?.plus ? { choice: c.value, plus: Math.min(mine.plus, headsMax - 1) } : { choice: c.value })}
+                    className={cn(choiceChip(on), "h-12 px-2 text-[15px] font-semibold disabled:opacity-45")}
                   >
-                    {c.label}
+                    {c.value === "yes" && full && !imGoing ? t("chats.plan.full") : c.label}
                   </button>
                 );
               })}
             </ChoiceRow>
+            {/* How many are coming: shown once they're going (or might), when the plan asks. */}
+            <AnimatePresence initial={false}>
+              {plan.party && (mine?.choice === "yes" || mine?.choice === "maybe") && (
+                <Unfold key="party">
+                  <div className="flex items-center justify-between gap-3 rounded-2xl bg-foreground/[0.045] py-2 ps-4 pe-2" data-plan-party>
+                    <span className="min-w-0">
+                      <span className="block text-[15px] font-medium">{t("chats.plan.howMany")}</span>
+                      <span className="block truncate text-[13px] text-muted-foreground">{myHeads > 1 ? t("chats.plan.withMore", { count: myHeads - 1 }) : t("chats.plan.justYou")}</span>
+                    </span>
+                    <Stepper value={myHeads} min={1} max={Math.max(myHeads, headsMax)} onChange={(n) => void answer({ plus: n - 1 })} fewer={t("chats.plan.fewer")} more={t("chats.plan.more")} />
+                  </div>
+                </Unfold>
+              )}
+            </AnimatePresence>
             {sendFailed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
           </motion.section>
         )}
@@ -312,6 +354,41 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           </motion.section>
         )}
 
+        {/* The questions its maker asked: this person's answer to each, and everyone else's under it. */}
+        {asks.length > 0 && (
+          <motion.section {...enter(4)} className={cn(card, "gap-4")} aria-labelledby="plan-asks">
+            <h2 id="plan-asks" className={heading}>{t("chats.plan.questions")}</h2>
+            {asks.map((q, i) => {
+              const others = people.filter((p) => p.who !== me && p.answer.replies?.[i]?.trim());
+              return (
+                <div key={i} className="flex flex-col gap-2" data-plan-ask={i}>
+                  <p className="text-[15px] leading-snug font-medium" dir="auto">{q}</p>
+                  {!off && (
+                    <ReplyField
+                      value={mine?.replies?.[i] ?? ""}
+                      label={`${q} ${t("chats.plan.yourReply")}`}
+                      placeholder={t("chats.plan.yourReply")}
+                      onSave={(text) => void answer({ replies: Array.from({ length: asks.length }, (_, j) => (j === i ? text : (mine?.replies?.[j] ?? ""))) })}
+                    />
+                  )}
+                  {others.length > 0 && (
+                    <ul className="flex flex-col gap-1.5">
+                      {others.map((p) => (
+                        <li key={p.who} className="flex items-start gap-2 text-[14px] leading-snug">
+                          <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={22} />
+                          <span className="min-w-0 pt-0.5 break-words" dir="auto">
+                            <span className="font-semibold">{first(p.answer.name)}</span> {p.answer.replies![i]}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              );
+            })}
+          </motion.section>
+        )}
+
         {/* Who has answered, by answer. A person changing their answer moves across to the new group, and the card takes its
             new height with what is under it sliding (AutoHeight), rather than everything jumping. */}
         <motion.section {...enter(5)} className={card} data-plan-people>
@@ -328,7 +405,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                     .map((g) => (
                       <motion.div key={g.value} layout={reduce ? false : "position"} transition={PEOPLE_MOVE} className="flex flex-col gap-2" data-plan-group={g.value}>
                         <motion.h2 initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className="text-[13px] font-semibold text-muted-foreground">
-                          {g.label} · {format.number(g.people.length)}
+                          {g.label} · {format.number(g.heads)}
                         </motion.h2>
                         <ul className="flex flex-wrap gap-1.5">
                           {g.people.map((p) => (
@@ -341,6 +418,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                             >
                               <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={24} />
                               <span className="truncate" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
+                              {!!p.answer.plus && <span className="shrink-0 text-muted-foreground tabular-nums">+{format.number(p.answer.plus)}</span>}
                             </motion.li>
                           ))}
                         </ul>
@@ -378,6 +456,44 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       </Sheet>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
+  );
+}
+
+// One answer to a plan's question: kept as typed, and sent when the field is left or Done is pressed (and only if it changed).
+// A newer answer from elsewhere (this person on another device) shows when the field isn't being typed in.
+function ReplyField({ value, label, placeholder, onSave }: { value: string; label: string; placeholder: string; onSave: (text: string) => void }) {
+  const [text, setText] = useState(value);
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    if (!typing) setText(value);
+  }, [value, typing]);
+  const save = () => {
+    setTyping(false);
+    const clean = text.trim().slice(0, 160);
+    if (clean !== value.trim()) onSave(clean);
+  };
+  return (
+    <input
+      value={text}
+      onChange={(e) => {
+        setTyping(true);
+        setText(e.target.value);
+      }}
+      onBlur={save}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+          e.preventDefault();
+          (e.target as HTMLInputElement).blur();
+        }
+      }}
+      placeholder={placeholder}
+      aria-label={label}
+      maxLength={160}
+      enterKeyHint="done"
+      dir="auto"
+      className="h-11 rounded-xl bg-foreground/[0.05] px-3.5 text-[15px] outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+      data-plan-reply
+    />
   );
 }
 

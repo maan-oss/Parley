@@ -3,7 +3,7 @@
 // browser, with a key that is only in the link, after the "#": a browser never sends that part of an address to a server, so
 // Parley's server keeps text it can't read, as it does a chat's messages.
 
-import { PLAN_BRING_MAX, PLAN_COVERS, PLAN_ID_RE as ID_RE, PLAN_KEEP_AFTER_MS, PLAN_TIMES_MAX } from "./plan-rules";
+import { PLAN_ASKS_MAX, PLAN_BRING_MAX, PLAN_COVERS, PLAN_ID_RE as ID_RE, PLAN_KEEP_AFTER_MS, PLAN_PLUS_MAX, PLAN_SPOTS_MAX, PLAN_TIMES_MAX } from "./plan-rules";
 
 export * from "./plan-rules";
 
@@ -12,6 +12,8 @@ const DETAILS_MAX = 600;
 const PLACE_MAX = 160;
 const ITEM_MAX = 60;
 const NAME_MAX = 40;
+export const PLAN_ASK_CHARS = 80;
+export const PLAN_REPLY_CHARS = 160;
 
 export interface PlanTime {
   start: number;
@@ -31,6 +33,12 @@ export interface PlanBody {
   fixed: number | null;
   bring: string[];
   cover: number;
+  // People say how many others they're bringing along (PlanAnswer.plus).
+  party?: boolean;
+  // At most this many people going, the ones brought along counted.
+  spots?: number;
+  // Questions everyone is asked (a line each: "Any food allergies?"), answered in PlanAnswer.replies.
+  asks?: string[];
 }
 
 export type PlanChoice = "yes" | "maybe" | "no";
@@ -42,7 +50,14 @@ export interface PlanAnswer {
   can: number[];
   // The things (by their place in the list) this person is bringing.
   bring: number[];
+  // How many others are coming with them, when the plan asks (PlanBody.party).
+  plus?: number;
+  // Their answers to the plan's questions, by the questions' places ("" for one not answered).
+  replies?: string[];
 }
+
+// How many people one answer stands for: the person, and whoever they bring.
+export const headsOf = (answer: PlanAnswer): number => 1 + (answer.plus ?? 0);
 
 const text = (value: unknown, max: number): string | undefined => {
   if (typeof value !== "string") return undefined;
@@ -70,7 +85,22 @@ export function planFrom(value: unknown): PlanBody | null {
   const bring = Array.isArray(v.bring) ? v.bring.map((b) => text(b, ITEM_MAX)).filter((b): b is string => !!b).slice(0, PLAN_BRING_MAX) : [];
   const cover = Number.isInteger(v.cover) && (v.cover as number) >= 0 && (v.cover as number) < PLAN_COVERS ? (v.cover as number) : 0;
   const tz = typeof v.tz === "string" && /^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+){0,2}$/.test(v.tz) ? v.tz : undefined;
-  return { v: 1, title, details: text(v.details, DETAILS_MAX), place: text(v.place, PLACE_MAX), tz, times, fixed, bring, cover };
+  const spots = Number.isInteger(v.spots) && (v.spots as number) >= 2 && (v.spots as number) <= PLAN_SPOTS_MAX ? (v.spots as number) : undefined;
+  const asks = Array.isArray(v.asks) ? v.asks.map((a) => text(a, PLAN_ASK_CHARS)?.replace(/\s+/g, " ")).filter((a): a is string => !!a).slice(0, PLAN_ASKS_MAX) : [];
+  return {
+    v: 1,
+    title,
+    details: text(v.details, DETAILS_MAX),
+    place: text(v.place, PLACE_MAX),
+    tz,
+    times,
+    fixed,
+    bring,
+    cover,
+    ...(v.party === true ? { party: true } : {}),
+    ...(spots ? { spots } : {}),
+    ...(asks.length ? { asks } : {}),
+  };
 }
 
 export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
@@ -79,7 +109,18 @@ export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
   const name = text(v.name, NAME_MAX)?.replace(/\s+/g, " ");
   if (!name) return null;
   const choice = v.choice === "yes" || v.choice === "maybe" || v.choice === "no" ? v.choice : null;
-  return { name, choice, can: indexes(v.can, plan.times.length), bring: indexes(v.bring, plan.bring.length) };
+  const plus = plan.party && Number.isInteger(v.plus) && (v.plus as number) > 0 ? Math.min(v.plus as number, PLAN_PLUS_MAX) : 0;
+  const asked = plan.asks?.length ?? 0;
+  const given = Array.isArray(v.replies) ? (v.replies as unknown[]) : [];
+  const replies = Array.from({ length: asked }, (_, i) => text(given[i], PLAN_REPLY_CHARS) ?? "");
+  return {
+    name,
+    choice,
+    can: indexes(v.can, plan.times.length),
+    bring: indexes(v.bring, plan.bring.length),
+    ...(plus ? { plus } : {}),
+    ...(replies.some(Boolean) ? { replies } : {}),
+  };
 }
 
 // The time a plan is on, or null while it's still finding one.

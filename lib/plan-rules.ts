@@ -12,6 +12,11 @@ export const PLAN_KEEP_MAX_MS = 400 * 86_400_000;
 // Times to choose between while finding one, and things people can bring.
 export const PLAN_TIMES_MAX = 5;
 export const PLAN_BRING_MAX = 10;
+// Questions its maker asks everyone (a line each), how many others one person can bring along, and the most spots a plan
+// can be limited to.
+export const PLAN_ASKS_MAX = 3;
+export const PLAN_PLUS_MAX = 9;
+export const PLAN_SPOTS_MAX = 500;
 // The covers a plan can wear (plan-cover.ts draws them).
 export const PLAN_COVERS = 6;
 

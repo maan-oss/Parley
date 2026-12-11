@@ -109,3 +109,26 @@ export function theirTimeWords(plan: PlanBody, at: number, locale: string): { ti
     return null;
   }
 }
+
+// A number between two others, told with − and + (how many spots, how many are coming). The number in the middle changes in
+// place, sliding the way it went; held at an end, that end's key is dimmed.
+export function Stepper({ value, min, max, onChange, fewer, more, children }: { value: number; min: number; max: number; onChange: (n: number) => void; fewer: string; more: string; children?: ReactNode }) {
+  const key = "grid size-9 shrink-0 place-items-center rounded-full bg-foreground/[0.07] transition-[background-color,opacity,scale] hover:bg-foreground/[0.11] active:scale-90 disabled:opacity-35 disabled:active:scale-100";
+  return (
+    <div className="flex items-center gap-1.5">
+      <button type="button" aria-label={fewer} disabled={value <= min} onClick={() => onChange(Math.max(min, value - 1))} className={key}>
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden>
+          <path d="M5 12h14" />
+        </svg>
+      </button>
+      <span aria-live="polite" className="min-w-10 text-center text-[16px] font-semibold tabular-nums">
+        {children ?? value}
+      </span>
+      <button type="button" aria-label={more} disabled={value >= max} onClick={() => onChange(Math.min(max, value + 1))} className={key}>
+        <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden>
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      </button>
+    </div>
+  );
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { CalendarOff, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { planTime } from "@/lib/plans";
+import { headsOf, planTime } from "@/lib/plans";
 import { useI18n } from "./i18n";
 import { PlanCover, dayWords, hoursWords } from "./plan-parts";
 import { usePlan } from "./plan-live";
@@ -24,7 +24,7 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
   const ready = live.status === "ready" ? live : null;
   const lost = live.status === "gone" || live.status === "badKey";
   const at = ready ? planTime(ready.plan) : null;
-  const going = ready ? ready.people.filter((p) => p.answer.choice === "yes").length : 0;
+  const going = ready ? ready.people.filter((p) => p.answer.choice === "yes").reduce((n, p) => n + headsOf(p.answer), 0) : 0;
   return (
     <>
       <button

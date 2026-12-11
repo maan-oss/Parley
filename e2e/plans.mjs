@@ -120,6 +120,12 @@ try {
   await check("Gus ticks the first time", G.locator("[data-plan-time='0'] button[aria-checked=true]").waitFor({ timeout: 5000 }));
   await G.locator("[data-plan-thing='0'] button").click();
   await check("and takes the thing to bring", G.locator("[data-plan-thing='0'] button[aria-pressed=true]").waitFor({ timeout: 5000 }));
+  // A new plan lets people say how many are coming: Gus brings one more, and that stays as the rest of the answer changes.
+  await G.locator("[data-plan-party]").getByRole("button", { name: "More", exact: true }).click();
+  await check("Gus says one more is coming with him", G.locator("[data-plan-party]", { hasText: "You and 1 more" }).waitFor({ timeout: 5000 }));
+  await G.locator("[data-plan-time='1'] button[role=checkbox]").click();
+  await G.waitForTimeout(600);
+  await G.locator("[data-plan-time='1'] button[role=checkbox]").click();
   await G.waitForTimeout(800);
   await shot(G, "2-guest.png");
   const answers = await withDb((db) => db.all("SELECT responder, user_id FROM plan_answers WHERE plan_id = ?", planId));
@@ -128,6 +134,7 @@ try {
   // ----- 3. Ann opens it, sees Gus, and picks the time -----
   await A.goto(link);
   await check("Ann sees Gus going", A.locator("[data-plan-group=yes]", { hasText: "Gus Guest" }).waitFor({ timeout: T }));
+  await check("with one more, counted in who's going", A.locator("[data-plan-group=yes]", { hasText: "Going · 3" }).filter({ hasText: "+1" }).waitFor({ timeout: 5000 }));
   await check("and that Gus is bringing it", A.locator("[data-plan-thing='0']", { hasText: "Gus" }).waitFor({ timeout: 5000 }));
   await A.locator("[data-plan-pick='0']").click();
   await check("Gus sees the time set", G.locator("h1 + span").filter({ hasNotText: "Finding a time" }).waitFor({ timeout: 15_000 }));

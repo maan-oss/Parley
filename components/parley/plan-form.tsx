@@ -2,14 +2,14 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
-import { CalendarPlus, MapPin, Plus, ShoppingBasket, X } from "lucide-react";
+import { CalendarPlus, MapPin, MessageCircleQuestion, Plus, ShoppingBasket, Ticket, UsersRound, X } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_BRING_MAX, PLAN_COVERS, PLAN_TIMES_MAX, type PlanBody } from "@/lib/plans";
+import { PLAN_ASKS_MAX, PLAN_ASK_CHARS, PLAN_BRING_MAX, PLAN_COVERS, PLAN_SPOTS_MAX, PLAN_TIMES_MAX, type PlanBody } from "@/lib/plans";
 import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { Button, Spinner, Unfold } from "./ui";
+import { Button, Spinner, Switch, Unfold } from "./ui";
 import { DateTimeCard } from "./schedule";
-import { CoverSwatch, PlanCover, dayWords, hoursWords } from "./plan-parts";
+import { CoverSwatch, PlanCover, Stepper, dayWords, hoursWords } from "./plan-parts";
 
 // The form a plan is made and changed with (plan-sheet.tsx in the app, plan-page.tsx for its maker on its page): its cover
 // with the name on it as it's typed, the time (or a few to choose between), where, what about, and things to bring.
@@ -33,9 +33,14 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
   const [times, setTimes] = useState(() => (initial ? initial.times.map((x) => keyed(x.start)) : [keyed(Math.ceil((opened + HOUR / 2) / HOUR) * HOUR)]));
   const [bring, setBring] = useState<string[]>(initial?.bring ?? []);
   const [item, setItem] = useState("");
+  // Who's coming: others brought along (on for a new plan), a limit on spots, and questions for everyone.
+  const [party, setParty] = useState(initial ? !!initial.party : true);
+  const [spots, setSpots] = useState<number | null>(initial?.spots ?? null);
+  const [asks, setAsks] = useState<string[]>(initial?.asks ?? []);
+  const [ask, setAsk] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  const kept = { times: initial?.times.length ?? 0, bring: initial?.bring.length ?? 0 };
+  const kept = { times: initial?.times.length ?? 0, bring: initial?.bring.length ?? 0, asks: initial?.asks?.length ?? 0 };
 
   // A time already in the plan stays where it is; one made now must not have passed.
   const past = times.some((x, i) => i >= kept.times && x.start < opened);
@@ -47,6 +52,13 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
     if (!words || bring.length >= PLAN_BRING_MAX) return;
     setBring((b) => [...b, words]);
     setItem("");
+  };
+
+  const addAsk = () => {
+    const words = ask.trim().replace(/\s+/g, " ").slice(0, PLAN_ASK_CHARS);
+    if (!words || asks.length >= PLAN_ASKS_MAX) return;
+    setAsks((a) => [...a, words]);
+    setAsk("");
   };
 
   const submit = async () => {
@@ -66,6 +78,9 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
       fixed: times.length === 1 ? 0 : at >= 0 ? at : null,
       bring,
       cover,
+      ...(party ? { party: true } : {}),
+      ...(spots ? { spots } : {}),
+      ...(asks.length ? { asks } : {}),
     };
     const ok = await onSubmit(plan);
     setBusy(false);
@@ -190,6 +205,76 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
                 className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground"
               />
               <button type="button" aria-label={t("chats.plan.bringItem")} disabled={!item.trim()} onClick={addItem} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
+                <Plus size={18} strokeWidth={2} aria-hidden />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Who's coming: people bringing others along, a limit on spots, and questions everyone answers. */}
+        <div className="glass flex flex-col rounded-[22px] px-4 py-1">
+          <div className="flex min-h-[52px] items-center gap-3">
+            <UsersRound size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.party")}</span>
+            <Switch checked={party} onChange={setParty} label={t("chats.plan.party")} />
+          </div>
+          <div className="h-px bg-foreground/[0.07]" />
+          <div className="flex min-h-[52px] items-center gap-3">
+            <Ticket size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            <span className="min-w-0 flex-1 text-[15px]">{t("chats.plan.spots")}</span>
+            <Switch checked={spots !== null} onChange={(on) => setSpots(on ? 10 : null)} label={t("chats.plan.spots")} />
+          </div>
+          <AnimatePresence initial={false}>
+            {spots !== null && (
+              <Unfold key="spots" className="flex items-center justify-end pb-3">
+                <Stepper value={spots} min={2} max={PLAN_SPOTS_MAX} onChange={setSpots} fewer={t("chats.plan.fewer")} more={t("chats.plan.more")} />
+              </Unfold>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div className="glass flex flex-col gap-2.5 rounded-[22px] px-4 pt-3 pb-3.5">
+          <p className="flex items-center gap-2 text-[15px]">
+            <MessageCircleQuestion size={17} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />
+            {t("chats.plan.ask")}
+          </p>
+          {asks.length > 0 && (
+            <ul className="flex flex-col gap-1.5">
+              <AnimatePresence initial={false}>
+                {asks.map((a, i) => (
+                  <Unfold as="li" key={`${i}:${a}`}>
+                    <span className="flex min-h-10 items-center gap-2 rounded-xl bg-foreground/[0.05] ps-3 pe-1 text-[14.5px]">
+                      <span className="min-w-0 flex-1 py-2 leading-snug break-words" dir="auto">{a}</span>
+                      {i >= kept.asks ? (
+                        <button type="button" aria-label={`${t("common.delete")}: ${a}`} onClick={() => setAsks((all) => all.filter((_, j) => j !== i))} className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-foreground/[0.08]">
+                          <X size={14} strokeWidth={2.2} aria-hidden />
+                        </button>
+                      ) : null}
+                    </span>
+                  </Unfold>
+                ))}
+              </AnimatePresence>
+            </ul>
+          )}
+          {asks.length < PLAN_ASKS_MAX && (
+            <div className="flex items-center gap-2">
+              <input
+                value={ask}
+                onChange={(e) => setAsk(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                    e.preventDefault();
+                    addAsk();
+                  }
+                }}
+                placeholder={t("chats.plan.askHint")}
+                aria-label={t("chats.plan.ask")}
+                maxLength={PLAN_ASK_CHARS}
+                enterKeyHint="done"
+                dir="auto"
+                className="h-10 min-w-0 flex-1 rounded-xl bg-foreground/[0.05] px-3 text-[14.5px] outline-none placeholder:text-muted-foreground"
+              />
+              <button type="button" aria-label={t("chats.plan.ask")} disabled={!ask.trim()} onClick={addAsk} className="grid size-10 shrink-0 place-items-center rounded-xl bg-foreground/[0.07] transition-[opacity,scale] active:scale-95 disabled:opacity-40">
                 <Plus size={18} strokeWidth={2} aria-hidden />
               </button>
             </div>

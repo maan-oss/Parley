@@ -26,7 +26,15 @@ export type PlanLive =
 // taps in quick succession go one after another, the last one winning, so the server never ends on an older one. Before,
 // switching from Going to Can't go could flick back to Going and over again.
 const sameAnswer = (a: PlanAnswer | null | undefined, b: PlanAnswer | null | undefined) =>
-  !!a && !!b && a.name === b.name && a.choice === b.choice && a.can.join() === b.can.join() && a.bring.join() === b.bring.join();
+  !!a &&
+  !!b &&
+  a.name === b.name &&
+  a.choice === b.choice &&
+  a.can.join() === b.can.join() &&
+  a.bring.join() === b.bring.join() &&
+  (a.plus ?? 0) === (b.plus ?? 0) &&
+  replyText(a.replies) === replyText(b.replies);
+const replyText = (replies?: string[]) => (replies ?? []).map((r) => r.trim()).join("\n").replace(/\n+$/, "");
 
 export function usePlan(
   id: string,
