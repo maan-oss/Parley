@@ -22,12 +22,16 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
   const { t, locale, format } = useI18n();
   const live = usePlan(id, planKey, 30_000);
   const [open, setOpen] = useState(false);
+  const [now] = useState(() => Date.now());
   // The plan grows out of the card, and goes back into it (plan-view.tsx, PlanOverlay).
   const card = useRef<HTMLButtonElement>(null);
   const ready = live.status === "ready" ? live : null;
   const lost = live.status === "gone" || live.status === "badKey";
   const at = ready ? planTime(ready.plan) : null;
   const going = ready ? ready.people.filter((p) => p.answer.choice === "yes").reduce((n, p) => n + headsOf(p.answer), 0) : 0;
+  // Its maker's latest word, for three days after they posted it, in place of how many are going.
+  const news = ready?.plan.news?.at(-1);
+  const fresh = news && now - news.at < 3 * 86_400_000 ? news.text : null;
   return (
     <>
       <button
@@ -63,8 +67,8 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
           </span>
         )}
         <span className="flex h-[32px] w-full items-end gap-2 px-3 pb-[7px] text-[12px] leading-none">
-          <span className="min-w-0 flex-1 truncate opacity-70">
-            {lost ? t("chats.plan.goneTitle") : ready ? (ready.wire.cancelled ? t("chats.plan.off") : t("chats.plan.going", { count: going })) : " "}
+          <span className={cn("min-w-0 flex-1 truncate", fresh && !ready?.wire.cancelled ? "font-medium opacity-90" : "opacity-70")} dir="auto">
+            {lost ? t("chats.plan.goneTitle") : ready ? (ready.wire.cancelled ? t("chats.plan.off") : (fresh ?? t("chats.plan.going", { count: going }))) : " "}
           </span>
           {!lost && (
             <span className="flex shrink-0 items-center font-semibold opacity-85">

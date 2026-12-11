@@ -9,6 +9,8 @@ import { deviceZone } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { Button, Spinner, Switch, Unfold } from "./ui";
 import { DateTimeCard } from "./schedule";
+import { deviceCurrency } from "@/lib/money";
+import { browserRegion } from "@/lib/region";
 import { CoverSwatch, PlanCover, Stepper, dayWords, hoursWords } from "./plan-parts";
 
 // The form a plan is made and changed with (plan-sheet.tsx in the app, plan-page.tsx for its maker on its page): its cover
@@ -81,6 +83,9 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
       ...(party ? { party: true } : {}),
       ...(spots ? { spots } : {}),
       ...(asks.length ? { asks } : {}),
+      // Its costs' currency (the device's, for a new plan), and what its maker has told everyone, as they were.
+      currency: initial?.currency ?? deviceCurrency(browserRegion()),
+      ...(initial?.news?.length ? { news: initial.news } : {}),
     };
     const ok = await onSubmit(plan);
     setBusy(false);

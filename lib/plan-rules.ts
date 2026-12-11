@@ -1,9 +1,9 @@
 // The limits of a plan (lib/plans.ts), shared by the browser and the server (lib/server/plans.ts). Nothing here loads anything.
 
 export const PLAN_ID_RE = /^[A-Za-z0-9_-]{22}$/;
-// Sealed sizes the server takes: a whole plan, and one person's answer.
-export const PLAN_BODY_MAX = 12_000;
-export const PLAN_ANSWER_MAX = 2_000;
+// Sealed sizes the server takes: a whole plan (its updates in it), and one person's answer (what they paid, and paid back).
+export const PLAN_BODY_MAX = 20_000;
+export const PLAN_ANSWER_MAX = 6_000;
 // People who can answer one plan.
 export const PLAN_PEOPLE_MAX = 300;
 // A plan is kept until a month after its last time, and never more than about thirteen months from now.
@@ -17,6 +17,27 @@ export const PLAN_BRING_MAX = 10;
 export const PLAN_ASKS_MAX = 3;
 export const PLAN_PLUS_MAX = 9;
 export const PLAN_SPOTS_MAX = 500;
+// Costs: what one person paid (a line each), what they have paid others back, the most one amount can be (in a currency's
+// smallest unit: a million dollars, ten lakh rupees), and how long a line and someone's payment details are.
+export const PLAN_COSTS_MAX = 12;
+export const PLAN_SETTLED_MAX = 40;
+export const PLAN_CENTS_MAX = 100_000_000;
+export const PLAN_COST_CHARS = 40;
+export const PLAN_PAY_CHARS = 100;
+// Updates its maker posts for everyone (the newest kept), and how long one is.
+export const PLAN_NEWS_MAX = 10;
+export const PLAN_NEWS_CHARS = 280;
+// The note an update, a new time or calling it off sends to the browsers that asked to hear (sealed), and how many a day.
+export const PLAN_NOTE_MAX = 1_500;
+export const PLAN_NOTES_PER_DAY = 20;
+// Browsers that can ask to hear about one plan.
+export const PLAN_WATCHERS_MAX = 600;
+// Photos: how many one person can add, how many a plan holds, and the sealed size of a photo and of its small copy.
+export const PLAN_PHOTOS_EACH = 30;
+export const PLAN_PHOTOS_MAX = 300;
+export const PLAN_PHOTO_BYTES = 4_000_000;
+export const PLAN_THUMB_BYTES = 200_000;
+
 // The covers a plan can wear (plan-cover.ts draws them).
 export const PLAN_COVERS = 6;
 

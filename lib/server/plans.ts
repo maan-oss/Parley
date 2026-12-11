@@ -1,7 +1,23 @@
 import { randomBytes } from "node:crypto";
 import { all, one, run, tx } from "./pg";
-import { sha256 } from "./security";
-import { PLAN_ANSWER_MAX, PLAN_BODY_MAX, PLAN_ID_RE, PLAN_KEEP_MAX_MS, PLAN_PEOPLE_MAX } from "../plan-rules";
+import { sha256, takeTurn } from "./security";
+import { deleteBlob, putBlob, readBlob } from "./blobs";
+import { pushToBrowsers, subscriptionOk, type PushSubscriptionInput } from "./push";
+import { loadLanguage, parseLang, t } from "../i18n";
+import {
+  PLAN_ANSWER_MAX,
+  PLAN_BODY_MAX,
+  PLAN_ID_RE,
+  PLAN_KEEP_MAX_MS,
+  PLAN_NOTE_MAX,
+  PLAN_NOTES_PER_DAY,
+  PLAN_PEOPLE_MAX,
+  PLAN_PHOTO_BYTES,
+  PLAN_PHOTOS_EACH,
+  PLAN_PHOTOS_MAX,
+  PLAN_THUMB_BYTES,
+  PLAN_WATCHERS_MAX,
+} from "../plan-rules";
 
 // Plans: a plan anyone with its link can open and answer (app/plan/[id], components/parley/plan-page.tsx). The plan itself and
 // each answer are sealed in the browser with the plan's key, which travels only in the link after the "#" and so never
@@ -27,6 +43,8 @@ export interface PlanView {
   cancelled: boolean;
   creator: { id: string; name: string; hue: number };
   answers: { who: string; sealed: string; at: number }[];
+  // Its photos, oldest first: who added each, and when.
+  photos: { id: string; who: string; at: number }[];
   // The one asking, as the answers name them: their account, when they are signed in.
   me: { id: string; name: string } | null;
 }
@@ -135,6 +153,7 @@ export async function readPlan(id: string, viewerId: string | null): Promise<Pla
   const creator = await one<{ id: string; name: string; hue: number }>("SELECT id, name, hue FROM users WHERE id = ?", [row.creator_id]);
   if (!creator) return null;
   const answers = await all<{ responder: string; sealed: string; at: number }>("SELECT responder, sealed, at FROM plan_answers WHERE plan_id = ? ORDER BY at", [id]);
+  const photos = await all<{ id: string; responder: string; at: number }>("SELECT id, responder, at FROM plan_photos WHERE plan_id = ? ORDER BY at, id", [id]);
   const me = viewerId ? await one<{ id: string; name: string }>("SELECT id, name FROM users WHERE id = ?", [viewerId]) : undefined;
   return {
     id: row.id,
@@ -143,6 +162,7 @@ export async function readPlan(id: string, viewerId: string | null): Promise<Pla
     cancelled: row.cancelled_at !== null,
     creator: { id: creator.id, name: creator.name, hue: Number(creator.hue) },
     answers: answers.map((a) => ({ who: a.responder, sealed: a.sealed, at: Number(a.at) })),
+    photos: photos.map((p) => ({ id: p.id, who: p.responder, at: Number(p.at) })),
     me: me ? { id: me.id, name: me.name } : null,
   };
 }
@@ -155,7 +175,129 @@ export async function planHost(id: string): Promise<{ name: string; userId: stri
   return creator ? { name: creator.name, userId: row.creator_id, cancelled: row.cancelled_at !== null } : null;
 }
 
-// Plans past their time go, with their answers (scheduler.ts, every ten minutes).
+// Plans past their time go, with their answers, the browsers that asked to hear about them, and their photos (scheduler.ts,
+// every ten minutes). A photo's bytes go first, so none is left behind without its row.
 export async function sweepPlans(): Promise<void> {
-  await run("DELETE FROM plans WHERE expires_at < ?", [Date.now()]);
+  const now = Date.now();
+  const photos = await all<{ id: string }>("SELECT ph.id FROM plan_photos ph JOIN plans p ON p.id = ph.plan_id WHERE p.expires_at < ? LIMIT 2000", [now]);
+  for (const p of photos) await dropPhotoBytes(p.id);
+  await run("DELETE FROM plans WHERE expires_at < ?", [now]);
+}
+
+// ----- Hearing about a plan -----
+//
+// A browser on a plan's page can ask to be told when its maker posts an update, changes the time or calls it off, whether or
+// not it has an account: its push subscription is kept for that plan. Only someone who has answered may ask. What they are
+// told is sealed by the maker's browser with the plan's key (the service worker opens it with the key the page left it,
+// public/sw-core.js); the words the server adds are only for a browser that can't.
+
+export async function watchPlan(id: string, responder: string, sub: PushSubscriptionInput, lang: unknown): Promise<PlanResult<{ ok: true }>> {
+  if (!subscriptionOk(sub)) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  const answered = responder === row.creator_id || !!(await one("SELECT 1 FROM plan_answers WHERE plan_id = ? AND responder = ?", [id, responder]));
+  if (!answered) return fail(403, "forbidden");
+  const count = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_watchers WHERE plan_id = ?", [id]);
+  const there = await one("SELECT 1 FROM plan_watchers WHERE plan_id = ? AND endpoint = ?", [id, sub.endpoint]);
+  if (!there && Number(count?.n ?? 0) >= PLAN_WATCHERS_MAX) return fail(409, "full");
+  await run(
+    `INSERT INTO plan_watchers (plan_id, endpoint, responder, p256dh, auth, lang, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (plan_id, endpoint) DO UPDATE SET responder = EXCLUDED.responder, p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang`,
+    [id, sub.endpoint, responder, sub.p256dh, sub.auth, parseLang(lang), Date.now()],
+  );
+  return { ok: true, value: { ok: true } };
+}
+
+export async function unwatchPlan(id: string, endpoint: unknown): Promise<void> {
+  if (typeof endpoint !== "string" || !PLAN_ID_RE.test(id)) return;
+  await run("DELETE FROM plan_watchers WHERE plan_id = ? AND endpoint = ?", [id, endpoint]);
+}
+
+function noteOk(note: unknown): note is string {
+  return typeof note === "string" && note.length > 0 && note.length <= PLAN_NOTE_MAX && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(note);
+}
+
+// Tells the browsers watching a plan what its maker just did (`note`, sealed by them), all but the maker's own. A plan sends
+// so many a day at most.
+export async function notePlan(id: string, makerId: string, note: unknown): Promise<void> {
+  if (!noteOk(note) || !takeTurn(`plan:note:${id}`, PLAN_NOTES_PER_DAY, 86_400_000)) return;
+  const row = await one<{ creator_id: string }>("SELECT creator_id FROM plans WHERE id = ?", [id]);
+  if (!row || row.creator_id !== makerId) return;
+  const maker = await one<{ name: string }>("SELECT name FROM users WHERE id = ?", [makerId]);
+  const subs = await all<{ endpoint: string; p256dh: string; auth: string; lang: string }>("SELECT endpoint, p256dh, auth, lang FROM plan_watchers WHERE plan_id = ? AND responder <> ?", [id, makerId]);
+  const byLang = new Map<string, typeof subs>();
+  for (const s of subs) byLang.set(s.lang, [...(byLang.get(s.lang) ?? []), s]);
+  const forget = (endpoint: string) => run("DELETE FROM plan_watchers WHERE plan_id = ? AND endpoint = ?", [id, endpoint]).then(() => undefined);
+  for (const [code, list] of byLang) {
+    const lang = parseLang(code);
+    await loadLanguage(lang);
+    // The plain words, for a browser that can't open the note (the page's key was cleared).
+    const payload = { title: t(lang, "chats.plan.notifyTitle", { name: maker?.name ?? "Parley" }), body: t(lang, "chats.plan.notifyBody"), tag: `plan-${id}`, url: `/plan/${id}`, plan: id, planNote: note };
+    await pushToBrowsers(list, payload, forget);
+  }
+}
+
+// ----- Photos -----
+//
+// Anyone who has answered a plan can add photos to it, sealed in their browser with the plan's key: the photo and a small
+// copy of it for the grid, as one upload (the small copy's length first). Each comes off as the plan goes.
+
+const photoKeys = (photoId: string) => [`pp${photoId}`, `pt${photoId}`] as const;
+async function dropPhotoBytes(photoId: string): Promise<void> {
+  for (const key of photoKeys(photoId)) await deleteBlob(key).catch(() => undefined);
+}
+
+export async function addPlanPhoto(id: string, responder: string, thumb: Uint8Array, photo: Uint8Array): Promise<PlanResult<{ id: string }>> {
+  if (thumb.byteLength < 32 || thumb.byteLength > PLAN_THUMB_BYTES || photo.byteLength < 32 || photo.byteLength > PLAN_PHOTO_BYTES) return fail(400, "badRequest");
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  if (row.cancelled_at) return fail(410, "gone");
+  const answered = responder === row.creator_id || !!(await one("SELECT 1 FROM plan_answers WHERE plan_id = ? AND responder = ?", [id, responder]));
+  if (!answered) return fail(403, "forbidden");
+  const photoId = randomBytes(12).toString("base64url");
+  // Counted and kept as one step, so two at once can't both take the last place.
+  const placed = await tx(async () => {
+    await one("SELECT id FROM plans WHERE id = ? FOR UPDATE", [id]);
+    const total = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_photos WHERE plan_id = ?", [id]);
+    const mine = await one<{ n: number }>("SELECT COUNT(*) AS n FROM plan_photos WHERE plan_id = ? AND responder = ?", [id, responder]);
+    if (Number(total?.n ?? 0) >= PLAN_PHOTOS_MAX || Number(mine?.n ?? 0) >= PLAN_PHOTOS_EACH) return false;
+    await run("INSERT INTO plan_photos (plan_id, id, responder, bytes, at) VALUES (?, ?, ?, ?, ?)", [id, photoId, responder, thumb.byteLength + photo.byteLength, Date.now()]);
+    await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
+    return true;
+  });
+  if (!placed) return fail(409, "full");
+  const [full, small] = photoKeys(photoId);
+  try {
+    await putBlob(small, thumb);
+    await putBlob(full, photo);
+  } catch (err) {
+    await run("DELETE FROM plan_photos WHERE plan_id = ? AND id = ?", [id, photoId]);
+    await dropPhotoBytes(photoId);
+    throw err;
+  }
+  return { ok: true, value: { id: photoId } };
+}
+
+// A photo's sealed bytes (`small`: the grid's copy), for anyone with the link (only the key opens them).
+export async function planPhotoBytes(id: string, photoId: string, small: boolean): Promise<Uint8Array | null> {
+  if (!/^[A-Za-z0-9_-]{16}$/.test(photoId)) return null;
+  const row = await live(id);
+  if (!row) return null;
+  const there = await one("SELECT 1 FROM plan_photos WHERE plan_id = ? AND id = ?", [id, photoId]);
+  if (!there) return null;
+  const [full, thumb] = photoKeys(photoId);
+  return readBlob(small ? thumb : full);
+}
+
+// Taken off by whoever added it, or by the plan's maker.
+export async function removePlanPhoto(id: string, photoId: string, responder: string): Promise<PlanResult<{ ok: true }>> {
+  const row = await live(id);
+  if (!row) return fail(404, "gone");
+  const photo = await one<{ responder: string }>("SELECT responder FROM plan_photos WHERE plan_id = ? AND id = ?", [id, photoId]);
+  if (!photo) return fail(404, "gone");
+  if (photo.responder !== responder && row.creator_id !== responder) return fail(403, "forbidden");
+  await run("DELETE FROM plan_photos WHERE plan_id = ? AND id = ?", [id, photoId]);
+  await run("UPDATE plans SET version = version + 1, updated_at = ? WHERE id = ?", [Date.now(), id]);
+  await dropPhotoBytes(photoId);
+  return { ok: true, value: { ok: true } };
 }

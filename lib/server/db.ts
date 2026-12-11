@@ -534,6 +534,28 @@ export const SCHEMA = `
     at BIGINT NOT NULL,
     PRIMARY KEY (plan_id, responder)
   );
+  -- Browsers that asked to hear about a plan (an update, a new time, calling it off): their push subscription, and who they
+  -- answered as. What they are told is sealed with the plan's key by its maker's browser; this server only passes it on.
+  CREATE TABLE IF NOT EXISTS plan_watchers (
+    plan_id TEXT NOT NULL REFERENCES plans(id) ON DELETE CASCADE,
+    endpoint TEXT NOT NULL,
+    responder TEXT NOT NULL,
+    p256dh TEXT NOT NULL,
+    auth TEXT NOT NULL,
+    lang TEXT NOT NULL DEFAULT 'en',
+    created_at BIGINT NOT NULL,
+    PRIMARY KEY (plan_id, endpoint)
+  );
+  -- A plan's photos (lib/server/plans.ts): each one sealed with the plan's key in the browser that added it, kept as two blobs
+  -- (the photo, and a small copy for the grid). They go with the plan.
+  CREATE TABLE IF NOT EXISTS plan_photos (
+    plan_id TEXT NOT NULL REFERENCES plans(id) ON DELETE CASCADE,
+    id TEXT NOT NULL,
+    responder TEXT NOT NULL,
+    bytes BIGINT NOT NULL,
+    at BIGINT NOT NULL,
+    PRIMARY KEY (plan_id, id)
+  );
 
   -- Contact links (lib/server/contact-links.ts): each account's own link, /add/<token>, which its QR code holds. The token
   -- is kept as it is, so the owner can show the same code again; Reset replaces it, and the old one stops working.

@@ -33,7 +33,10 @@ const sameAnswer = (a: PlanAnswer | null | undefined, b: PlanAnswer | null | und
   a.can.join() === b.can.join() &&
   a.bring.join() === b.bring.join() &&
   (a.plus ?? 0) === (b.plus ?? 0) &&
-  replyText(a.replies) === replyText(b.replies);
+  replyText(a.replies) === replyText(b.replies) &&
+  JSON.stringify(a.paid ?? []) === JSON.stringify(b.paid ?? []) &&
+  JSON.stringify(a.settled ?? []) === JSON.stringify(b.settled ?? []) &&
+  (a.payTo ?? "") === (b.payTo ?? "");
 const replyText = (replies?: string[]) => (replies ?? []).map((r) => r.trim()).join("\n").replace(/\n+$/, "");
 
 // Every plan read on this page, as last read: a plan opened from its card in a chat (or opened again) is shown at once, as it

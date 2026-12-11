@@ -7,7 +7,9 @@ import * as motion from "motion/react-m";
 import dynamic from "next/dynamic";
 import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
+import { PLAN_NEWS_MAX, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
+import { deviceCurrency } from "@/lib/money";
+import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useLayer, useReduceMotion } from "./ui";
@@ -16,6 +18,9 @@ import { PlanCover, Stepper, dayWords, hoursWords, hueOf, shortDay, theirTimeWor
 import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
 import { usePlan, type PlanPerson } from "./plan-live";
 import { PlanOffArt } from "./plan-off-art";
+import { PlanCosts } from "./plan-costs";
+import { PlanUpdates, PlanWatch } from "./plan-news";
+import { PlanPhotos } from "./plan-photos";
 import { springCss } from "./spring-css";
 
 // A plan's page: its cover with the name, when and where, the question (Going, Maybe, Can't go), the times to choose between
@@ -39,6 +44,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
   const [editing, setEditing] = useState(false);
   const [confirm, setConfirm] = useState<null | { title: string; body: string; label: string; danger?: boolean; run: () => void }>(null);
   const [copied, setCopied] = useState(false);
+  // When the page was opened: whether the plan's day has come (its photos show from then).
+  const [openedAt] = useState(() => Date.now());
   useEffect(() => setGuestName(keptGuestName()), []);
 
   if (live.status === "gone" || live.status === "badKey") {
@@ -92,24 +99,30 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     setAskName(false);
     setSendFailed(false);
     if (!signedIn) keepGuestName(name);
-    const next: PlanAnswer = {
-      name,
-      choice: mine?.choice ?? null,
-      can: mine?.can ?? [],
-      bring: mine?.bring ?? [],
-      ...(mine?.plus ? { plus: mine.plus } : {}),
-      ...(mine?.replies ? { replies: mine.replies } : {}),
-      ...change,
-    };
+    // Everything of the answer so far is kept (what they paid, their replies, how many they bring), with the change over it.
+    const next: PlanAnswer = { choice: null, can: [], bring: [], ...mine, name, ...change };
+    if (next.payTo === undefined) delete next.payTo;
     const ok = await live.submit(me, next, async (a) => (await sendAnswer(id, key, a, signedIn)).ok);
     if (!ok) setSendFailed(true);
   };
   const toggle = (list: number[], i: number) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i].sort((a, b) => a - b));
 
+  // Its maker's change. A new time (one picked, or moved) is told to everyone who asked to hear, in the maker's words.
   const save = async (next: PlanBody) => {
-    const res = await changePlan(id, key, next);
+    const was = planTime(plan);
+    const now = planTime(next);
+    const moved = !!now && (!was || was.start !== now.start || was.end !== now.end);
+    const note = moved ? { title: next.title, body: t("chats.plan.noteTime", { when: `${dayWords(now.start, locale)} · ${hoursWords(now, format)}` }) } : undefined;
+    const res = await changePlan(id, key, next, note);
     if (!res.ok) return false;
     setEditing(false);
+    live.refresh();
+    return true;
+  };
+  const postNews = async (text: string) => {
+    const news = [...(plan.news ?? []), { at: Date.now(), text }].slice(-PLAN_NEWS_MAX);
+    const res = await changePlan(id, key, { ...plan, news }, { title: plan.title, body: `${first(wire.creator.name)}: ${text}` });
+    if (!res.ok) return false;
     live.refresh();
     return true;
   };
@@ -184,6 +197,9 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
             <p className="mt-1 text-[17px] font-semibold tracking-[-0.01em]">{t("chats.plan.off")}</p>
           </motion.div>
         )}
+
+        {/* What its maker has said since (and, for them, a way to say something). */}
+        <PlanUpdates news={plan.news ?? []} maker={wire.creator} isMaker={isMaker} off={off} onPost={postNews} />
 
         {/* When: the cover already says it, so here only what it is where they are (if that's elsewhere) and the way into a
             calendar. */}
@@ -289,6 +305,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
               )}
             </AnimatePresence>
             {sendFailed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
+            {/* Once they've answered: hearing about changes with the page closed. */}
+            {mine && !isMaker && <PlanWatch id={id} planKey={key} signedIn={signedIn} />}
           </motion.section>
         )}
 
@@ -434,8 +452,43 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           </AutoHeight>
         </motion.section>
 
+        {/* Photos from the day, once the day has come (or once there are some). */}
+        {(wire.photos.length > 0 || (!!at && openedAt >= at.start - 60 * 60_000)) && (
+          <motion.div {...enter(6)}>
+            <PlanPhotos
+              id={id}
+              planKey={key}
+              photos={wire.photos}
+              people={people}
+              me={me}
+              makerId={wire.creator.id}
+              makerHue={wire.creator.hue}
+              isMaker={isMaker}
+              canAdd={!!mine && !off}
+              signedIn={signedIn}
+              onChanged={live.refresh}
+            />
+          </motion.div>
+        )}
+
+        {/* What people paid, split, and who pays whom. */}
+        <motion.div {...enter(6)} className="empty:hidden">
+          <PlanCosts
+            plan={{ ...plan, currency: plan.currency ?? deviceCurrency(browserRegion()) }}
+            people={people}
+            me={me}
+            mine={mine}
+            makerId={wire.creator.id}
+            makerHue={wire.creator.hue}
+            isMaker={isMaker}
+            off={off}
+            onAnswer={(change) => void answer(change)}
+            onCurrency={(currency) => void save({ ...plan, currency })}
+          />
+        </motion.div>
+
         {isMaker && !off && (
-          <motion.div {...enter(6)} className="grid grid-cols-2 gap-2 pt-1">
+          <motion.div {...enter(7)} className="grid grid-cols-2 gap-2 pt-1">
             <Button variant="glass" onClick={() => setEditing(true)} data-plan-edit>{t("chats.plan.edit")}</Button>
             <Button
               variant="danger"
@@ -445,7 +498,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                   body: t("chats.plan.callOffText"),
                   label: t("chats.plan.callOff"),
                   danger: true,
-                  run: () => void callOffPlan(id).then(() => live.refresh()),
+                  run: () => void callOffPlan(id, key, { title: plan.title, body: t("chats.plan.off") }).then(() => live.refresh()),
                 })
               }
             >
@@ -617,6 +670,8 @@ export function PlanOverlay({ id, planKey, onClose, from }: { id: string; planKe
     for (const a of anims) a.pause();
     const go = requestAnimationFrame(() => requestAnimationFrame(() => anims.forEach((a) => a.playState === "paused" && a.play())));
     return () => cancelAnimationFrame(go);
+    // Once, as it opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
     if (present) return;
@@ -640,6 +695,8 @@ export function PlanOverlay({ id, planKey, onClose, from }: { id: string; planKe
       safeToRemove?.();
     };
     Promise.all(anims.map((a) => a.finished)).then(end, end);
+    // Once, as it goes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [present]);
   if (typeof document === "undefined") return null;
   // It is drawn over the page but sits inside what opened it (a message): what happens on it goes no further up than here.

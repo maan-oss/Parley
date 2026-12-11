@@ -385,8 +385,49 @@ self.addEventListener("push", (event) => {
       badge: "/icon-192.png",
       data: { url: urlOf(own) },
     });
-  event.waitUntil(typeof data.sealed === "string" ? opened(data.sealed, data.account).then(show) : show(null));
+  event.waitUntil(
+    typeof data.sealed === "string"
+      ? opened(data.sealed, data.account).then(show)
+      : typeof data.planNote === "string" && typeof data.plan === "string"
+        ? planOpened(data.plan, data.planNote).then(show)
+        : show(null),
+  );
 });
+
+// A plan's alert (lib/server/plans.ts, notePlan): what its maker's browser sealed with the plan's key, which the plan's page
+// left in this browser when it asked to hear about it (components/parley/plan-news.tsx). Opened here to its title and line,
+// with the plan's address and key, so tapping it opens the plan. Null when this browser no longer has the key: the plain
+// words the server sent are shown then.
+async function planOpened(planId, note) {
+  if (!/^[A-Za-z0-9_-]{22}$/.test(planId) || typeof note !== "string" || !note.includes(".")) return null;
+  try {
+    const kept = await new Promise((resolve) => {
+      const open = indexedDB.open("parley-plans", 1);
+      open.onupgradeneeded = () => open.result.createObjectStore("keys");
+      open.onerror = () => resolve(null);
+      open.onsuccess = () => {
+        const db = open.result;
+        const get = db.transaction("keys", "readonly").objectStore("keys").get(planId);
+        get.onsuccess = () => (db.close(), resolve(get.result || null));
+        get.onerror = () => (db.close(), resolve(null));
+      };
+    });
+    const key = kept && typeof kept.key === "string" && /^[A-Za-z0-9_-]{43}$/.test(kept.key) ? kept.key : null;
+    if (!key) return null;
+    const bytes = (text) => {
+      const s = text.replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(s + "=".repeat((4 - (s.length % 4)) % 4));
+      return Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    };
+    const [nonce, cipher] = note.split(".");
+    const aes = await crypto.subtle.importKey("raw", bytes(key), "AES-GCM", false, ["decrypt"]);
+    const value = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(nonce) }, aes, bytes(cipher))));
+    if (!value || typeof value.title !== "string") return null;
+    return { title: value.title.slice(0, 120), body: typeof value.body === "string" ? value.body.slice(0, 400) : "", url: `/plan/${planId}#k=${key}` };
+  } catch {
+    return null;
+  }
+}
 
 // A reminder's alert is sealed under the account's vault key by the device that set it (components/parley/reminders.tsx), so
 // the server never has its words. The key is in this browser's store (kept by lib/import/vault.ts as "vault:key"): the store of

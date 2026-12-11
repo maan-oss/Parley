@@ -78,8 +78,9 @@ async function configure() {
   g.__parleyPushReady = true;
 }
 
-// Remembers one browser's push subscription for the signed-in device. The row goes when that device's session ends.
-export async function saveSubscription(userId: string, sessionId: string, sub: PushSubscriptionInput): Promise<boolean> {
+// Whether a subscription a browser sent is one this server will send to: a known push service's https address, and keys of
+// the right shape.
+export function subscriptionOk(sub: PushSubscriptionInput): boolean {
   let host: URL;
   try {
     host = new URL(sub.endpoint);
@@ -88,7 +89,31 @@ export async function saveSubscription(userId: string, sessionId: string, sub: P
   }
   if (host.protocol !== "https:" || host.port !== "" || host.username || host.password || sub.endpoint.length > 2048) return false;
   if (!PUSH_HOSTS.test(host.hostname)) return false;
-  if (!BASE64URL.test(sub.p256dh) || !BASE64URL.test(sub.auth)) return false;
+  return BASE64URL.test(sub.p256dh) && BASE64URL.test(sub.auth);
+}
+
+// One alert to browsers that aren't an account's devices (a plan's page asked to hear about it, lib/server/plans.ts). A
+// subscription the push service says is gone, or refuses this server's key for, is handed to `forget`.
+export async function pushToBrowsers(subs: { endpoint: string; p256dh: string; auth: string }[], payload: object, forget: (endpoint: string) => Promise<void>): Promise<void> {
+  if (subs.length === 0) return;
+  await configure();
+  const body = JSON.stringify(payload);
+  await Promise.all(
+    subs.map(async (s) => {
+      try {
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, { TTL: 24 * 60 * 60, urgency: "normal" });
+      } catch (err) {
+        const code = (err as { statusCode?: number }).statusCode;
+        if (code === 404 || code === 410 || code === 401 || code === 403) await forget(s.endpoint);
+        else console.error("plan push failed", code ?? err);
+      }
+    }),
+  );
+}
+
+// Remembers one browser's push subscription for the signed-in device. The row goes when that device's session ends.
+export async function saveSubscription(userId: string, sessionId: string, sub: PushSubscriptionInput): Promise<boolean> {
+  if (!subscriptionOk(sub)) return false;
   // A browser has one endpoint whichever accounts are signed in on it (Settings → Accounts), so each account keeps its own row
   // for it; another account's row is never taken over. Each row goes when its account's session on that browser ends (see
   // push_subscriptions in db.ts). The save and the trim to the newest devices are one write.

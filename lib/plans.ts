@@ -3,7 +3,23 @@
 // browser, with a key that is only in the link, after the "#": a browser never sends that part of an address to a server, so
 // Parley's server keeps text it can't read, as it does a chat's messages.
 
-import { PLAN_ASKS_MAX, PLAN_BRING_MAX, PLAN_COVERS, PLAN_ID_RE as ID_RE, PLAN_KEEP_AFTER_MS, PLAN_PLUS_MAX, PLAN_SPOTS_MAX, PLAN_TIMES_MAX } from "./plan-rules";
+import {
+  PLAN_ASKS_MAX,
+  PLAN_BRING_MAX,
+  PLAN_CENTS_MAX,
+  PLAN_COSTS_MAX,
+  PLAN_COST_CHARS,
+  PLAN_COVERS,
+  PLAN_ID_RE as ID_RE,
+  PLAN_KEEP_AFTER_MS,
+  PLAN_NEWS_CHARS,
+  PLAN_NEWS_MAX,
+  PLAN_PAY_CHARS,
+  PLAN_PLUS_MAX,
+  PLAN_SETTLED_MAX,
+  PLAN_SPOTS_MAX,
+  PLAN_TIMES_MAX,
+} from "./plan-rules";
 
 export * from "./plan-rules";
 
@@ -39,6 +55,27 @@ export interface PlanBody {
   spots?: number;
   // Questions everyone is asked (a line each: "Any food allergies?"), answered in PlanAnswer.replies.
   asks?: string[];
+  // The currency its costs are in (PlanAnswer.paid), as an ISO code: its maker's, and theirs to change.
+  currency?: string;
+  // What its maker has told everyone since, oldest first (the newest PLAN_NEWS_MAX).
+  news?: PlanNews[];
+}
+
+export interface PlanNews {
+  at: number;
+  text: string;
+}
+
+// A cost someone paid for the plan, split between everyone going: what it was, and how much, in the currency's smallest unit.
+export interface PlanCost {
+  what: string;
+  cents: number;
+}
+
+// A payment someone made to settle up: to whom (as the answers name them), and how much.
+export interface PlanSettled {
+  to: string;
+  cents: number;
 }
 
 export type PlanChoice = "yes" | "maybe" | "no";
@@ -54,6 +91,11 @@ export interface PlanAnswer {
   plus?: number;
   // Their answers to the plan's questions, by the questions' places ("" for one not answered).
   replies?: string[];
+  // What they paid for the plan (lib/plan-costs.ts splits it), what they have paid others back, and how others pay them: a
+  // PayID, a UPI ID, a payment link, their bank's details.
+  paid?: PlanCost[];
+  settled?: PlanSettled[];
+  payTo?: string;
 }
 
 // How many people one answer stands for: the person, and whoever they bring.
@@ -87,6 +129,14 @@ export function planFrom(value: unknown): PlanBody | null {
   const tz = typeof v.tz === "string" && /^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+){0,2}$/.test(v.tz) ? v.tz : undefined;
   const spots = Number.isInteger(v.spots) && (v.spots as number) >= 2 && (v.spots as number) <= PLAN_SPOTS_MAX ? (v.spots as number) : undefined;
   const asks = Array.isArray(v.asks) ? v.asks.map((a) => text(a, PLAN_ASK_CHARS)?.replace(/\s+/g, " ")).filter((a): a is string => !!a).slice(0, PLAN_ASKS_MAX) : [];
+  const currency = typeof v.currency === "string" && /^[A-Z]{3}$/.test(v.currency) ? v.currency : undefined;
+  const news = Array.isArray(v.news)
+    ? v.news
+        .map((n) => (n && typeof n === "object" ? (n as Record<string, unknown>) : {}))
+        .map((n) => ({ at: typeof n.at === "number" && Number.isFinite(n.at) ? n.at : 0, text: text(n.text, PLAN_NEWS_CHARS) }))
+        .filter((n): n is PlanNews => n.at > 0 && !!n.text)
+        .slice(-PLAN_NEWS_MAX)
+    : [];
   return {
     v: 1,
     title,
@@ -100,8 +150,13 @@ export function planFrom(value: unknown): PlanBody | null {
     ...(v.party === true ? { party: true } : {}),
     ...(spots ? { spots } : {}),
     ...(asks.length ? { asks } : {}),
+    ...(currency ? { currency } : {}),
+    ...(news.length ? { news } : {}),
   };
 }
+
+const cents = (value: unknown): number | null => (Number.isInteger(value) && (value as number) > 0 && (value as number) <= PLAN_CENTS_MAX ? (value as number) : null);
+const RESPONDER = /^[A-Za-z0-9_-]{1,64}$/;
 
 export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
   if (!value || typeof value !== "object") return null;
@@ -113,6 +168,21 @@ export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
   const asked = plan.asks?.length ?? 0;
   const given = Array.isArray(v.replies) ? (v.replies as unknown[]) : [];
   const replies = Array.from({ length: asked }, (_, i) => text(given[i], PLAN_REPLY_CHARS) ?? "");
+  const paid = Array.isArray(v.paid)
+    ? v.paid
+        .map((c) => (c && typeof c === "object" ? (c as Record<string, unknown>) : {}))
+        .map((c) => ({ what: text(c.what, PLAN_COST_CHARS)?.replace(/\s+/g, " "), cents: cents(c.cents) }))
+        .filter((c): c is PlanCost => !!c.what && c.cents !== null)
+        .slice(0, PLAN_COSTS_MAX)
+    : [];
+  const settled = Array.isArray(v.settled)
+    ? v.settled
+        .map((c) => (c && typeof c === "object" ? (c as Record<string, unknown>) : {}))
+        .map((c) => ({ to: typeof c.to === "string" && RESPONDER.test(c.to) ? c.to : "", cents: cents(c.cents) }))
+        .filter((c): c is PlanSettled => !!c.to && c.cents !== null)
+        .slice(0, PLAN_SETTLED_MAX)
+    : [];
+  const payTo = text(v.payTo, PLAN_PAY_CHARS)?.replace(/\s+/g, " ");
   return {
     name,
     choice,
@@ -120,6 +190,9 @@ export function answerFrom(value: unknown, plan: PlanBody): PlanAnswer | null {
     bring: indexes(v.bring, plan.bring.length),
     ...(plus ? { plus } : {}),
     ...(replies.some(Boolean) ? { replies } : {}),
+    ...(paid.length ? { paid } : {}),
+    ...(settled.length ? { settled } : {}),
+    ...(payTo ? { payTo } : {}),
   };
 }
 
@@ -194,6 +267,27 @@ async function open(key: string, text: string): Promise<unknown> {
 
 export const sealPlan = (key: string, plan: PlanBody) => seal(key, plan);
 export const sealAnswer = (key: string, answer: PlanAnswer) => seal(key, answer);
+// What the browsers watching a plan are told (an update, a new time, calling it off), as their service worker shows it.
+export const sealNote = (key: string, note: { title: string; body: string }) => seal(key, { title: note.title.slice(0, 120), body: note.body.slice(0, 400) });
+
+// A photo's bytes, sealed the same way: the 12-byte nonce, then the ciphertext.
+export async function sealBytes(key: string, bytes: Uint8Array<ArrayBuffer>): Promise<Uint8Array<ArrayBuffer>> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aes(key), bytes));
+  const out = new Uint8Array(new ArrayBuffer(12 + cipher.byteLength));
+  out.set(iv, 0);
+  out.set(cipher, 12);
+  return out;
+}
+
+export async function openBytes(key: string, sealed: Uint8Array<ArrayBuffer>): Promise<Uint8Array | null> {
+  if (sealed.byteLength < 29) return null;
+  try {
+    return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: sealed.subarray(0, 12) }, await aes(key), sealed.subarray(12)));
+  } catch {
+    return null;
+  }
+}
 
 export async function openPlan(key: string, sealed: string): Promise<PlanBody | null> {
   return planFrom(await open(key, sealed));

@@ -1,8 +1,8 @@
 import { currentUserId } from "@/lib/server/accounts";
 import { isGuestId } from "@/lib/server/guests";
-import { cancelPlan, planVersion, readPlan, updatePlan } from "@/lib/server/plans";
+import { cancelPlan, notePlan, planVersion, readPlan, updatePlan } from "@/lib/server/plans";
 import { answer, jsonBody, sameOrigin } from "@/lib/server/request";
-import { PLAN_BODY_MAX } from "@/lib/plan-rules";
+import { PLAN_BODY_MAX, PLAN_NOTE_MAX } from "@/lib/plan-rules";
 
 async function viewer(): Promise<string | null> {
   const id = await currentUserId();
@@ -25,26 +25,30 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   return Response.json(plan, { headers: { ...headers, ETag: `"${plan.version}-${me ?? "-"}"` } });
 }
 
-// Its maker changes it.
+// Its maker changes it. With `note` (an update posted, the time changed), the browsers that asked to hear about the plan are
+// told, in words sealed by the maker's browser (lib/server/plans.ts, notePlan).
 export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   const me = await viewer();
   if (!me) return answer({ error: "session.signInAgain" }, 401);
   const { id } = await params;
-  const body = (await jsonBody(req, PLAN_BODY_MAX + 512)) as { body?: unknown; expiresAt?: unknown } | null;
+  const body = (await jsonBody(req, PLAN_BODY_MAX + PLAN_NOTE_MAX + 512)) as { body?: unknown; expiresAt?: unknown; note?: unknown } | null;
   if (!body) return answer({ error: "network" }, 400);
   const out = await updatePlan(me, id, body.body, body.expiresAt);
   if (!out.ok) return answer({ error: out.code }, out.status);
+  if (body.note !== undefined) void notePlan(id, me, body.note).catch((err) => console.error("plan note failed", err));
   return answer({ version: out.value.version });
 }
 
-// Its maker calls it off.
+// Its maker calls it off (and, with `note`, tells the browsers watching it).
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
   if (!sameOrigin(req)) return answer({ error: "billing.forbidden" }, 403);
   const me = await viewer();
   if (!me) return answer({ error: "session.signInAgain" }, 401);
   const { id } = await params;
+  const body = (await jsonBody(req, PLAN_NOTE_MAX + 256)) as { note?: unknown } | null;
   const out = await cancelPlan(me, id);
   if (!out.ok) return answer({ error: out.code }, out.status);
+  if (body?.note !== undefined) void notePlan(id, me, body.note).catch((err) => console.error("plan note failed", err));
   return answer({ version: out.value.version });
 }

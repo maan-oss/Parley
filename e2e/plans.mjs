@@ -172,6 +172,29 @@ try {
   await G.goto(`${BASE}/plan/${planId}#k=${"A".repeat(43)}`);
   await check("the wrong key: the plan can't be opened", G.getByText("This plan can’t be opened", { exact: true }).waitFor({ timeout: T }));
 
+  // ----- 5b. An update from Ann, and the costs split between who's going -----
+  await A.goto(link);
+  await A.locator("[data-plan-news-open]").click();
+  await A.locator("[data-plan-news-text]").fill("Bring a jacket, it gets windy up there");
+  await A.locator("[data-plan-news-post]").click();
+  await G.goto(link);
+  await check("Gus sees Ann's update", G.locator("[data-plan-news]", { hasText: "Bring a jacket" }).waitFor({ timeout: T }));
+  await G.locator("[data-plan-add-cost]").click();
+  await G.locator("[data-plan-cost-what]").fill("Snacks");
+  await G.locator("[data-plan-cost-amount]").fill("30");
+  await G.locator("[data-plan-cost-add]").click();
+  await A.reload();
+  await A.locator("[data-plan-add-cost]").click();
+  await A.locator("[data-plan-cost-what]").fill("Pizza");
+  await A.locator("[data-plan-cost-amount]").fill("90");
+  await A.locator("[data-plan-cost-add]").click();
+  await check("Ann sees Gus owes her", A.locator("[data-plan-transfer=owed]", { hasText: "Gus" }).waitFor({ timeout: T }));
+  await G.reload();
+  await check("Gus sees what he owes Ann", G.locator("[data-plan-transfer=mine]", { hasText: "Ann" }).waitFor({ timeout: T }));
+  await G.locator("[data-plan-mark-paid]").click();
+  await check("marked paid, everyone's square", G.locator("[data-plan-settle]", { hasText: "Everyone’s square." }).waitFor({ timeout: T }));
+  await shot(G, "2b-costs.png");
+
   // ----- 6. Called off -----
   await G.goto(link);
   await G.locator("h1", { hasText: TITLE }).waitFor({ timeout: T });

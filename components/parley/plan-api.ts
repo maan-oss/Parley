@@ -2,7 +2,7 @@
 
 // The browser's side of a plan: making one, changing it, calling it off, reading it, and answering it
 // (app/api/plans, lib/server/plans.ts). Everything sent is sealed with the plan's key first (lib/plans.ts).
-import { guestResponderOf, guestToken, planKeepUntil, sealAnswer, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
+import { guestResponderOf, guestToken, openBytes, planKeepUntil, sealAnswer, sealBytes, sealNote, sealPlan, type PlanAnswer, type PlanBody } from "@/lib/plans";
 
 export interface PlanWire {
   id: string;
@@ -11,8 +11,12 @@ export interface PlanWire {
   cancelled: boolean;
   creator: { id: string; name: string; hue: number };
   answers: { who: string; sealed: string; at: number }[];
+  photos: { id: string; who: string; at: number }[];
   me: { id: string; name: string } | null;
 }
+
+// What to tell the browsers watching a plan as it changes (lib/server/plans.ts, notePlan): its title and a line.
+export type PlanNote = { title: string; body: string };
 
 type Out<T> = { ok: true; value: T } | { ok: false; code: string };
 
@@ -31,12 +35,71 @@ export async function makePlan(key: string, plan: PlanBody): Promise<Out<{ id: s
   return call("/api/plans", { method: "POST", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan) }) });
 }
 
-export async function changePlan(id: string, key: string, plan: PlanBody): Promise<Out<{ version: number }>> {
-  return call(`/api/plans/${id}`, { method: "PUT", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan) }) });
+export async function changePlan(id: string, key: string, plan: PlanBody, note?: PlanNote): Promise<Out<{ version: number }>> {
+  return call(`/api/plans/${id}`, { method: "PUT", body: JSON.stringify({ body: await sealPlan(key, plan), expiresAt: planKeepUntil(plan), ...(note ? { note: await sealNote(key, note) } : {}) }) });
 }
 
-export function callOffPlan(id: string): Promise<Out<{ version: number }>> {
-  return call(`/api/plans/${id}`, { method: "DELETE" });
+export async function callOffPlan(id: string, key?: string, note?: PlanNote): Promise<Out<{ version: number }>> {
+  return call(`/api/plans/${id}`, { method: "DELETE", body: JSON.stringify(key && note ? { note: await sealNote(key, note) } : {}) });
+}
+
+// This browser asks to hear about the plan (its push subscription), or stops.
+export function watchPlan(id: string, sub: PushSubscriptionJSON, lang: string, signedIn: boolean): Promise<Out<{ ok: true }>> {
+  return call(`/api/plans/${id}/watch`, {
+    method: "POST",
+    body: JSON.stringify({ endpoint: sub.endpoint, p256dh: sub.keys?.p256dh, auth: sub.keys?.auth, lang, ...(signedIn ? {} : { guest: guestToken() }) }),
+  });
+}
+
+export function unwatchPlan(id: string, endpoint: string): Promise<Out<{ ok: true }>> {
+  return call(`/api/plans/${id}/watch`, { method: "DELETE", body: JSON.stringify({ endpoint }) });
+}
+
+// A photo added: its small copy and the photo, each sealed with the plan's key, as one upload.
+export async function addPhoto(id: string, key: string, thumb: Uint8Array<ArrayBuffer>, photo: Uint8Array<ArrayBuffer>, signedIn: boolean): Promise<Out<{ id: string }>> {
+  const small = await sealBytes(key, thumb);
+  const full = await sealBytes(key, photo);
+  const body = new Uint8Array(small.byteLength + full.byteLength);
+  body.set(small, 0);
+  body.set(full, small.byteLength);
+  return call(`/api/plans/${id}/photos`, {
+    method: "POST",
+    body,
+    headers: { "Content-Type": "application/octet-stream", "X-Thumb-Bytes": String(small.byteLength), ...(signedIn ? {} : { "X-Plan-Guest": guestToken() }) },
+  });
+}
+
+export function removePhoto(id: string, photoId: string, signedIn: boolean): Promise<Out<{ ok: true }>> {
+  return call(`/api/plans/${id}/photos/${photoId}`, { method: "DELETE", body: JSON.stringify(signedIn ? {} : { guest: guestToken() }) });
+}
+
+// A photo opened (`small`: the grid's copy), as an image the page can show; null when it can't be read or opened. Each is
+// fetched and opened once per page.
+const photos = new Map<string, Promise<string | null>>();
+export function photoUrl(id: string, key: string, photoId: string, small: boolean): Promise<string | null> {
+  const at = `${photoId}:${small ? "s" : "f"}`;
+  let hit = photos.get(at);
+  if (!hit) {
+    hit = (async () => {
+      try {
+        const res = await fetch(`/api/plans/${id}/photos/${photoId}${small ? "?small" : ""}`, { credentials: "same-origin" });
+        if (!res.ok) return null;
+        const plain = await openBytes(key, new Uint8Array(await res.arrayBuffer()));
+        return plain ? URL.createObjectURL(new Blob([plain.slice()], { type: "image/jpeg" })) : null;
+      } catch {
+        return null;
+      }
+    })();
+    void hit.then((url) => {
+      if (!url) photos.delete(at);
+    });
+    photos.set(at, hit);
+  }
+  return hit;
+}
+// A photo this page just added, shown from what it has while the upload is on its way.
+export function keepPhotoUrl(photoId: string, small: boolean, url: string) {
+  photos.set(`${photoId}:${small ? "s" : "f"}`, Promise.resolve(url));
 }
 
 // The plan as it is now, or "same" when it hasn't changed since `tag`. "gone" when there is no such plan (or no longer).
