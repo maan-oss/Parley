@@ -319,7 +319,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #5bd2ec;
   --bubble-out-text: #05161d;
-  --read-on-out: #0b5566;
+  --read-on-out: #1a4fc4;
   --bubble-radius: 14px;
   --bubble-corner: 4px;
   --bubble-tail: none;
@@ -336,7 +336,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #d7e6ff;
   --bubble-out-text: #1d2a44;
-  --read-on-out: #2f5fb3;
+  --read-on-out: #1f5fd8;
   --bubble-in-shadow: 0 2px 10px rgb(70 80 120 / 0.12);
   --bubble-out-shadow: 0 2px 10px rgb(70 100 170 / 0.18);
 }
@@ -347,7 +347,7 @@ html[data-theme-switch] *::after {
   --bubble-in: var(--background);
   --bubble-out: var(--background);
   --bubble-out-text: var(--foreground);
-  --read-on-out: #2f5fb3;
+  --read-on-out: #2a6ff0;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.3);
   --bubble-out-shadow: inset 0 0 0 1.5px var(--foreground);
 }
@@ -356,6 +356,7 @@ html[data-theme-switch] *::after {
   --bubble-in: rgb(255 255 255 / 0.5);
   --bubble-out: rgb(43 40 36 / 0.62);
   --bubble-out-text: #fbf8f2;
+  --read-on-out: #d4e8ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 6px 18px rgb(31 29 26 / 0.08);
   --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 6px 18px rgb(31 29 26 / 0.14);
   --bubble-backdrop: blur(14px) saturate(1.5);
@@ -366,6 +367,7 @@ html[data-theme-switch] *::after {
   --bubble-tail: none;
   --bubble-in: #ffffff;
   --bubble-out: #2b2824;
+  --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.16);
   --bubble-out-shadow: none;
 }
@@ -377,7 +379,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #17202b;
   --bubble-out-text: #f7f5f0;
-  --read-on-out: #8fdcf0;
+  --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.05);
   --bubble-out-shadow: 0 2px 8px rgb(23 32 43 / 0.25);
 }
@@ -393,7 +395,7 @@ html[data-theme-switch] *::after {
      from delivered at a glance, and a grey next to the cream of delivered did not. */
   --bubble-out: #1f1d1a;
   --bubble-out-text: #fbf8f2;
-  --read-on-out: #9bb8ff;
+  --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
   --bubble-out-shadow: 0 1px 2px rgb(31 29 26 / 0.22);
 }
@@ -405,7 +407,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #ffd84d;
   --bubble-out-text: var(--foreground);
-  --read-on-out: #2f5fb3;
+  --read-on-out: #1f5fd8;
   --bubble-in-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
   --bubble-out-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
 }
@@ -417,7 +419,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #e02e66;
   --bubble-out-text: #ffffff;
-  --read-on-out: #ffd6e2;
+  --read-on-out: #d4e8ff;
   --bubble-in-shadow: 0 3px 0 #e2ddd3;
   --bubble-out-shadow: 0 3px 0 #a31d4a;
 }
@@ -429,7 +431,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #0f0f16;
   --bubble-out-text: #f2fffe;
-  --read-on-out: #25f4ee;
+  --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1.5px #7b5cff, 0 0 12px rgb(123 92 255 / 0.3);
   --bubble-out-shadow: inset 0 0 0 1.5px #25f4ee, 0 0 14px rgb(37 244 238 / 0.45);
 }
@@ -438,7 +440,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #ffffff;
   --bubble-out: #d93b72;
   --bubble-out-text: #fff7fa;
-  --read-on-out: #ffe27a;
+  --read-on-out: #d4e8ff;
   --bubble-in-shadow: 0 2px 8px rgb(217 59 114 / 0.14);
   --bubble-out-shadow: 0 3px 10px rgb(217 59 114 / 0.3);
 }
@@ -447,7 +449,7 @@ html[data-theme-switch] *::after {
   --bubble-in: #e4f1e8;
   --bubble-out: #2f6b52;
   --bubble-out-text: #f1faf5;
-  --read-on-out: #9be3bf;
+  --read-on-out: #b9d8ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(47 107 82 / 0.14);
   --bubble-out-shadow: 0 2px 6px rgb(47 107 82 / 0.22);
 }
@@ -456,7 +458,7 @@ html[data-theme-switch] *::after {
 :root {
   --ink-bubble: #1f1d1a;
   --ink-bubble-text: #ffffff;
-  --ink-bubble-read: #cfe9ff;
+  --ink-bubble-read: #3f86ff;
   /* What a card or a button inside one of your own bubbles is washed in: the bubble's own words' colour, so it shows on the
      ink (white) and on the ivory (ink) alike. */
   --bubble-out-wash: #ffffff;
@@ -464,7 +466,7 @@ html[data-theme-switch] *::after {
 :root.dark {
   --ink-bubble: #f2ede3;
   --ink-bubble-text: #1f1d1a;
-  --ink-bubble-read: #2f5fb3;
+  --ink-bubble-read: #1f5fd8;
 }
 
 /* Bubbles at night: the received ones a raised warm grey with a faint light edge, the sent ones as their style draws them,
@@ -486,19 +488,20 @@ html[data-theme-switch] *::after {
 .dark [data-chat-bubble="outline"] {
   --bubble-in: var(--background);
   --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.3);
-  --read-on-out: #8fb0ff;
+  --read-on-out: #3f86ff;
 }
 .dark [data-chat-bubble="glass"] {
   --bubble-in: rgb(255 248 235 / 0.08);
   --bubble-out: rgb(242 237 227 / 0.86);
   --bubble-out-text: #1f1d1a;
-  --read-on-out: #2f5fb3;
+  --read-on-out: #1a4fc4;
   --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.1), 0 6px 18px rgb(0 0 0 / 0.2);
   --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
 }
 .dark [data-chat-bubble="sharp"] {
   --bubble-out: #ebe5d8;
   --bubble-out-text: #1f1d1a;
+  --read-on-out: #1f5fd8;
   --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.14);
 }
 .dark [data-chat-bubble="pill"] {
@@ -507,7 +510,7 @@ html[data-theme-switch] *::after {
 .dark [data-chat-bubble="plain"] {
   --bubble-out: #f2ede3;
   --bubble-out-text: #1f1d1a;
-  --read-on-out: #2f5fb3;
+  --read-on-out: #1f5fd8;
   --bubble-out-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 }
 .dark [data-chat-bubble="sticker"] {
@@ -652,7 +655,7 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --tint-l: 0.9;
   --tint-c: 0.06;
   --tint-text: var(--foreground);
-  --tint-read: #2f5fb3;
+  --tint-read: #1f5fd8;
   /* A custom colour's wash (lib/look.ts customWallpaper): its lightness times k, plus b, at chroma c. */
   --wash-k: 1;
   --wash-b: 0%;
@@ -697,7 +700,7 @@ html[data-reduce-motion="true"] [data-chat-bubble] {
   --tint-l: 0.4;
   --tint-c: 0.05;
   --tint-text: #f2ede3;
-  --tint-read: #9bb8ff;
+  --tint-read: #7ab2ff;
   --wash-k: 0.8;
   --wash-b: -56%;
   --wash-c: 0.03;
@@ -2035,6 +2038,11 @@ body {
     -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2), #000 calc(100% - var(--scroll-more)), transparent);
     mask-image: linear-gradient(to bottom, transparent calc(var(--scroll-edge) * 0.8), #000 calc(var(--scroll-edge) * 2), #000 calc(100% - var(--scroll-more)), transparent);
   }
+}
+/* Nothing to scroll (ui.tsx Sheet marks it): no fade at either edge, whatever the scroll animation last left. */
+.sheet-scroll[data-fits] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 }
 @keyframes scroll-edge-in {
   from {

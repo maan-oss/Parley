@@ -21,15 +21,36 @@ export type PlanLive =
   | { status: "error" }
   | { status: "ready"; wire: PlanWire; plan: PlanBody; people: PlanPerson[]; me: string };
 
-export function usePlan(id: string, key: string | null | undefined, every = 4000): PlanLive & { refresh: () => void; adopt: (who: string, answer: PlanAnswer | null) => void } {
+// This person's own answer is shown at once and stays shown while it goes (`submit`): a reading of the plan that was asked
+// for before it reached the server (the regular one, already on its way) doesn't put the old answer back for a moment, and
+// taps in quick succession go one after another, the last one winning, so the server never ends on an older one. Before,
+// switching from Going to Can't go could flick back to Going and over again.
+const sameAnswer = (a: PlanAnswer | null | undefined, b: PlanAnswer | null | undefined) =>
+  !!a && !!b && a.name === b.name && a.choice === b.choice && a.can.join() === b.can.join() && a.bring.join() === b.bring.join();
+
+export function usePlan(
+  id: string,
+  key: string | null | undefined,
+  every = 4000,
+): PlanLive & { refresh: () => void; submit: (who: string, answer: PlanAnswer, send: (answer: PlanAnswer) => Promise<boolean>) => Promise<boolean> } {
   const [live, setLive] = useState<PlanLive>({ status: "loading" });
   const tag = useRef<string | null>(null);
   const opened = useRef(new Map<string, PlanAnswer | null>());
   const planOf = useRef<{ sealed: string; plan: PlanBody } | null>(null);
   const busy = useRef(false);
+  const again = useRef(false);
+  // The answer shown ahead of the server, until the server has it; `sending` while one is on its way, `queued` the one to
+  // send after it.
+  const pending = useRef<{ who: string; answer: PlanAnswer; done?: number } | null>(null);
+  const sending = useRef(false);
+  const queued = useRef<PlanAnswer | null>(null);
 
   const load = useCallback(async () => {
-    if (!key || busy.current) return;
+    if (!key) return;
+    if (busy.current) {
+      again.current = true;
+      return;
+    }
     busy.current = true;
     try {
       const got = await readPlanWire(id, tag.current);
@@ -54,9 +75,25 @@ export function usePlan(id: string, key: string | null | undefined, every = 4000
         if (answer) people.push({ who: a.who, answer, at: a.at });
       }
       tag.current = got.tag;
+      const ahead = pending.current;
+      if (ahead) {
+        const theirs = people.find((p) => p.who === ahead.who);
+        // Landed, or never going to (the server kept something else, which then stands after a few seconds).
+        if (!sending.current && (sameAnswer(theirs?.answer, ahead.answer) || (ahead.done !== undefined && Date.now() - ahead.done > 6000))) pending.current = null;
+        else {
+          const at = theirs?.at ?? Date.now();
+          people.splice(0, people.length, ...[...people.filter((p) => p.who !== ahead.who), { who: ahead.who, answer: ahead.answer, at }].sort((a, b) => a.at - b.at));
+          // Read again once it has landed: this reading can't say so.
+          if (!sending.current) tag.current = null;
+        }
+      }
       setLive({ status: "ready", wire, plan, people, me: await myResponder(wire) });
     } finally {
       busy.current = false;
+      if (again.current) {
+        again.current = false;
+        void load();
+      }
     }
   }, [id, key]);
 
@@ -81,20 +118,42 @@ export function usePlan(id: string, key: string | null | undefined, every = 4000
     };
   }, [key, load, every]);
 
-  // This person's own answer, shown at once while it goes to the server (and read again from there after).
-  const adopt = useCallback((who: string, answer: PlanAnswer | null) => {
-    setLive((l) => {
-      if (l.status !== "ready") return l;
-      const others = l.people.filter((p) => p.who !== who);
-      const mine = l.people.find((p) => p.who === who);
-      return { ...l, people: answer ? [...others, { who, answer, at: mine?.at ?? Date.now() }].sort((a, b) => a.at - b.at) : others };
-    });
-  }, []);
-
   const refresh = useCallback(() => {
     tag.current = null;
     void load();
   }, [load]);
 
-  return { ...live, refresh, adopt };
+  // This person's own answer: shown at once, then sent (after any still on its way), then read back from the server. A send
+  // that fails lets the server's word stand again.
+  const submit = useCallback(
+    async (who: string, answer: PlanAnswer, send: (answer: PlanAnswer) => Promise<boolean>) => {
+      pending.current = { who, answer };
+      setLive((l) => {
+        if (l.status !== "ready") return l;
+        const others = l.people.filter((p) => p.who !== who);
+        const mine = l.people.find((p) => p.who === who);
+        return { ...l, people: [...others, { who, answer, at: mine?.at ?? Date.now() }].sort((a, b) => a.at - b.at) };
+      });
+      if (sending.current) {
+        queued.current = answer;
+        return true;
+      }
+      sending.current = true;
+      let ok = true;
+      let next: PlanAnswer | null = answer;
+      while (next) {
+        ok = await send(next).catch(() => false);
+        next = queued.current;
+        queued.current = null;
+      }
+      sending.current = false;
+      if (!ok) pending.current = null;
+      else if (pending.current) pending.current.done = Date.now();
+      refresh();
+      return ok;
+    },
+    [refresh],
+  );
+
+  return { ...live, refresh, submit };
 }

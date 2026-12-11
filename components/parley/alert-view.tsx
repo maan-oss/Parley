@@ -28,15 +28,35 @@ export function AlertViewRunner() {
         // The app has let the page go already.
       }
     };
+    // Where the time went and how it ended, to the server's log (app/api/alert-report): a reading happens on the phone,
+    // out of sight, so this is the only way to know why an alert stayed "New message".
+    const steps: string[] = [`page ${Math.round(performance.now())}`];
+    const mark = (step: string) => steps.push(`${step} ${Math.round(performance.now())}`);
+    const report = (why: string) => {
+      try {
+        const line = `${why} | ${steps.join(", ")} | sw=${navigator.serviceWorker?.controller ? "on" : "off"} vis=${document.visibilityState} online=${navigator.onLine}`;
+        const body = new Blob([line.slice(0, 600)], { type: "text/plain" });
+        if (!navigator.sendBeacon?.("/api/alert-report", body)) void fetch("/api/alert-report", { method: "POST", body, keepalive: true, credentials: "same-origin" }).catch(() => {});
+      } catch {
+        // Nothing to say it with.
+      }
+    };
     void (async () => {
       try {
         const { alertViewFor } = await import("@/lib/alert-view");
-        const view = await alertViewFor(bridge.tag());
-        if (typeof view === "string") return done(view);
+        mark("code");
+        const view = await alertViewFor(bridge.tag(), mark);
+        if (typeof view === "string") {
+          report(view);
+          return done(view);
+        }
         bridge.show(JSON.stringify(view));
+        report("shown");
         done("shown");
       } catch (err) {
-        done(`failed: ${String((err as Error)?.message ?? err).slice(0, 160)}`);
+        const why = `failed: ${String((err as Error)?.message ?? err).slice(0, 160)}`;
+        report(why);
+        done(why);
       }
     })();
   }, []);

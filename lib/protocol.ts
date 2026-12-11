@@ -24,7 +24,8 @@ export type CallEvent =
 // travel sealed (SealedSignal), so the server carries them without reading the SDP or the candidates.
 export type SignalPayload =
   | { kind: "offer"; sdp: string }
-  | { kind: "answer"; sdp: string }
+  // `of`: the offer it answers (its o= line), so an answer that comes late, after a newer offer, isn't taken for that one.
+  | { kind: "answer"; sdp: string; of?: string }
   | { kind: "ice"; candidate: RTCIceCandidateInit }
   | { kind: "video"; on: boolean; screen: boolean }
   // Whether this person's microphone is muted, and a reaction they sent (one of CALL_REACTIONS).

@@ -15,3 +15,12 @@ export const StrictShield = createLucideIcon("parley-strict", [
   ["circle", { cx: "12", cy: "10.5", r: "2.25", key: "hole" }],
   ["path", { d: "M12 12.75V16", key: "slot" }],
 ]);
+
+// A plan: a calendar page with a spark breaking out of its corner, something on rather than a date picked.
+export const PlanGlyph = createLucideIcon("parley-plan", [
+  ["path", { d: "M8 2.75v3.5", key: "ring-a" }],
+  ["path", { d: "M16 2.75v3.5", key: "ring-b" }],
+  ["path", { d: "M20 11.25V7.5a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v10.5a3 3 0 0 0 3 3h4.5", key: "page" }],
+  ["path", { d: "M4 9.5h16", key: "bar" }],
+  ["path", { d: "M17.75 12.75c.35 2 1.6 3.25 3.6 3.6-2 .35-3.25 1.6-3.6 3.6-.35-2-1.6-3.25-3.6-3.6 2-.35 3.25-1.6 3.6-3.6z", key: "spark" }],
+]);

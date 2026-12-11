@@ -20,6 +20,7 @@ import { initials } from "./format";
 import { t } from "./i18n";
 import { isMotionPath } from "./photo-path";
 import { messagePreview } from "./preview";
+import { pageBuild } from "./sw-client";
 import type { Message } from "./types";
 
 export interface AlertLine {
@@ -45,19 +46,23 @@ const ICON_PX = 144;
 const byTime = (a: Message, b: Message) => a.createdAt - b.createdAt;
 
 // The alert's words for the chat this tag names ("chat-<id>", as the server tags a chat's alerts), or why there are none.
-export async function alertViewFor(tag: string): Promise<AlertView | string> {
+// `mark`: told as each step is done, so the page can say where the time went (components/parley/alert-view.tsx).
+export async function alertViewFor(tag: string, mark: (step: string) => void = () => {}): Promise<AlertView | string> {
   const chatId = /^chat-(.+)$/.exec(tag)?.[1];
   if (!chatId) return "not a chat's alert";
   const copy = await loadDeviceCopy();
+  mark("copy");
   if (!copy) return "nothing kept on this device";
   const state = normaliseState(copy.state);
   const me = state.me.id;
   const [{ fetchDelta, haveOf, openDelta }, { mergeDelta }] = await Promise.all([import("./sync-client"), import("./sync-merge")]);
   const answer = await fetchDelta(copy.cursor, haveOf(state), me);
+  mark("sync");
   if (answer.kind !== "delta") return `the sync was ${answer.kind}`;
   // A copy too far behind is rebuilt by the app when it opens; nothing is opened from here.
   if (answer.delta.reset) return "the copy here is too old";
   const opened = await openDelta(answer.delta, me, state.settings.language, (id) => state.chats.find((c) => c.id === id));
+  mark("opened");
   const now = normaliseState(mergeDelta(state, opened, Date.now()));
   const lang = now.settings.language;
   const chat = now.chats.find((c) => c.id === chatId);
@@ -73,7 +78,33 @@ export async function alertViewFor(tag: string): Promise<AlertView | string> {
     text: previews && !m.meta?.undecryptable ? messagePreview(m, lang) : plain,
     at: m.createdAt,
   }));
-  return { tag, title: chat.name, group: chat.kind !== "direct", icon: await iconOf(chat.photo, chat.name, chat.hue).catch(() => null), lines };
+  if (shown.some((m) => m.meta?.undecryptable)) mark("unopened");
+  const icon = await iconOf(chat.photo, chat.name, chat.hue).catch(() => null);
+  mark(icon?.startsWith("data:image/jpeg") ? "photo" : "initials");
+  return { tag, title: chat.name, group: chat.kind !== "direct", icon, lines };
+}
+
+// Whether the service worker serves this page, asking it to take the page over when it doesn't yet (lib/sw-client.ts does the
+// same for the app's own pages), and waiting a moment for it.
+async function servedByWorker(ms: number): Promise<boolean> {
+  const sw = typeof navigator !== "undefined" ? navigator.serviceWorker : undefined;
+  if (!sw) return false;
+  if (sw.controller) return true;
+  const reg = await sw.getRegistration().catch(() => undefined);
+  const active = reg?.active;
+  if (!active) return false;
+  return new Promise<boolean>((resolve) => {
+    const timer = window.setTimeout(() => resolve(!!sw.controller), ms);
+    sw.addEventListener(
+      "controllerchange",
+      () => {
+        window.clearTimeout(timer);
+        resolve(true);
+      },
+      { once: true },
+    );
+    active.postMessage({ type: "claim", build: pageBuild() });
+  });
 }
 
 // The chat's picture, small and square: its photo, or the initials on its colour as the app draws a chat without one.
@@ -85,6 +116,9 @@ async function iconOf(photo: string, name: string, hue: number): Promise<string 
   if (!g) return null;
   if (photo && !isMotionPath(photo)) {
     try {
+      // The photo is sealed; the service worker opens it, so the page must be one it serves (a page opened out of sight may
+      // not be yet).
+      await servedByWorker(1500);
       const res = await fetch(photo);
       if (res.ok) {
         const picture = await createImageBitmap(await res.blob());

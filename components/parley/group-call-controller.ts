@@ -237,6 +237,9 @@ const RESYNC_EVERY_MS = 8000;
 // itself first (a Wi-Fi blip), and again this often while it stays down.
 const MEND_AFTER_MS = 1500;
 const MEND_EVERY_MS = 5000;
+// A route to the media server down this long, through every fresh try, ends the call, as a one-to-one call's does
+// (call-controller.ts RECONNECT_GIVE_UP_MS), rather than leaving "Reconnecting…" up for good.
+const MEND_GIVE_UP_MS = 40_000;
 
 // Whether this person may mute someone now (see MUTE_LIMIT and MUTE_AGAIN_MS). An admin of a group's voice chat keeps it in
 // order, so the limits don't hold them back (`admin`).
@@ -310,6 +313,9 @@ export class GroupCallController {
   // A fresh route being asked for each of this person's transports (mendTransport), and the watch on the network under the
   // call (watchNetwork), with when it last asked.
   private mending = new Map<"send" | "recv", ReturnType<typeof setTimeout>>();
+  // Each transport's own drop (since when), so one coming back doesn't clear "Reconnecting…" while the other is still down.
+  private down = new Map<"send" | "recv", number>();
+  private giveUpTimer: ReturnType<typeof setTimeout> | null = null;
   private unwatchNetwork: (() => void) | null = null;
   private lastFreshRoute = 0;
   private lastSample: QualitySample | null = null;
@@ -1328,9 +1334,12 @@ export class GroupCallController {
     });
     transport.on("connectionstatechange", (state) => {
       if (state === "failed") this.markFailed();
-      // A dropped connection shows "Reconnecting…" until it's back, and asks the media server for a fresh route meanwhile.
+      // A dropped connection shows "Reconnecting…" until it's back (both ways, sending and receiving), and asks the media
+      // server for a fresh route meanwhile.
       const dropped = state === "disconnected" || state === "failed";
-      if (dropped !== this.view.reconnecting && (dropped || state === "connected")) this.set({ reconnecting: dropped });
+      if (dropped && !this.down.has(direction)) this.down.set(direction, Date.now());
+      if (state === "connected") this.down.delete(direction);
+      if (dropped || state === "connected") this.showDown(callId);
       if (dropped) this.mendTransport(callId, direction, transport, state === "failed");
       if (state === "connected") {
         const timer = this.mending.get(direction);
@@ -1366,6 +1375,25 @@ export class GroupCallController {
       this.mending.set(direction, setTimeout(() => void go(), MEND_EVERY_MS));
     };
     this.mending.set(direction, setTimeout(() => void go(), now ? 0 : MEND_AFTER_MS));
+  }
+
+  // "Reconnecting…" while either route is down, and the call ended if one stays down through every try.
+  private showDown(callId: Id) {
+    const down = this.down.size > 0;
+    if (down !== this.view.reconnecting) this.set({ reconnecting: down });
+    if (!down) {
+      if (this.giveUpTimer) clearTimeout(this.giveUpTimer);
+      this.giveUpTimer = null;
+      return;
+    }
+    if (this.giveUpTimer) return;
+    const session = this.session;
+    this.giveUpTimer = setTimeout(() => {
+      this.giveUpTimer = null;
+      if (!this.sfuLive(session) || this.view.callId !== callId || this.down.size === 0) return;
+      void this.api.leaveGroupCall(callId).catch(() => {});
+      this.finish("failed");
+    }, MEND_GIVE_UP_MS);
   }
 
   private async restartTransport(callId: Id, direction: "send" | "recv", transport: ms.Transport) {
@@ -1775,6 +1803,9 @@ export class GroupCallController {
   private leaveMediaServer() {
     for (const timer of this.mending.values()) clearTimeout(timer);
     this.mending.clear();
+    this.down.clear();
+    if (this.giveUpTimer) clearTimeout(this.giveUpTimer);
+    this.giveUpTimer = null;
     if (this.syncTimer) clearInterval(this.syncTimer);
     this.syncTimer = null;
     this.syncing = false;

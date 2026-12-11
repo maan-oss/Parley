@@ -14,7 +14,8 @@ import { PlanOverlay } from "./plan-view";
 // the chat. Opened here with the key in the message (the message itself is sealed), and kept up to date while the chat is up.
 // Loaded only for a chat with a plan in it (messages.tsx).
 
-export const PLAN_CARD_HEIGHT = 154;
+// The cover is most of the card; what's under it (how many are going, Open plan) is a small line at its foot.
+export const PLAN_CARD_HEIGHT = 188;
 
 export function PlanCard({ id, planKey, mine, className }: { id: string; planKey: string; mine: boolean; className?: string }) {
   const { t, locale, format } = useI18n();
@@ -38,27 +39,27 @@ export function PlanCard({ id, planKey, mine, className }: { id: string; planKey
         )}
       >
         {ready ? (
-          <PlanCover cover={ready.plan.cover} className="flex h-[112px] w-full flex-col justify-end px-3.5 pb-3">
-            <span className="truncate text-[12px] font-semibold opacity-90" suppressHydrationWarning>
+          <PlanCover cover={ready.plan.cover} className="flex h-[156px] w-full flex-col justify-end px-3.5 pb-3">
+            <span className="truncate text-[12.5px] font-semibold opacity-90" suppressHydrationWarning>
               {at ? `${dayWords(at.start, locale)} · ${hoursWords(at, format)}` : t("chats.plan.finding")}
             </span>
-            <span dir="auto" className={cn("line-clamp-2 text-[18px] leading-[1.15] font-bold tracking-[-0.015em] break-words", ready.wire.cancelled && "line-through decoration-2 opacity-80")}>
+            <span dir="auto" className={cn("line-clamp-2 text-[20px] leading-[1.12] font-bold tracking-[-0.018em] break-words", ready.wire.cancelled && "line-through decoration-2 opacity-80")}>
               {ready.plan.title}
             </span>
           </PlanCover>
         ) : (
-          <span className={cn("grid h-[112px] w-full place-items-center bg-foreground/[0.06]", !lost && "skeleton-bar")}>
+          <span className={cn("grid h-[156px] w-full place-items-center bg-foreground/[0.06]", !lost && "skeleton-bar")}>
             {lost && <CalendarOff size={26} strokeWidth={1.6} aria-hidden className="opacity-50" />}
           </span>
         )}
-        <span className="flex h-[42px] w-full items-center gap-2 px-3.5 text-[13px]">
-          <span className="min-w-0 flex-1 truncate opacity-75">
+        <span className="flex h-[32px] w-full items-end gap-2 px-3 pb-[7px] text-[12px] leading-none">
+          <span className="min-w-0 flex-1 truncate opacity-70">
             {lost ? t("chats.plan.goneTitle") : ready ? (ready.wire.cancelled ? t("chats.plan.off") : t("chats.plan.going", { count: going })) : " "}
           </span>
           {!lost && (
-            <span className="flex shrink-0 items-center gap-0.5 font-semibold">
+            <span className="flex shrink-0 items-center font-semibold opacity-85">
               {t("chats.plan.open")}
-              <ChevronRight size={15} strokeWidth={2.2} aria-hidden className="rtl:-scale-x-100" />
+              <ChevronRight size={13} strokeWidth={2.4} aria-hidden className="rtl:-scale-x-100" />
             </span>
           )}
         </span>

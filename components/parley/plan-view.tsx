@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, LayoutGroup } from "motion/react";
 import * as motion from "motion/react-m";
 import dynamic from "next/dynamic";
 import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
@@ -10,11 +10,12 @@ import { cn } from "@/lib/cn";
 import { keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
 import { useI18n } from "./i18n";
-import { Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useLayer, useReduceMotion } from "./ui";
+import { AutoHeight, Avatar, Button, ChoiceRow, ConfirmSheet, Empty, Sheet, Unfold, choiceChip, useLayer, useReduceMotion } from "./ui";
 import { copyText } from "./call-link-store";
 import { PlanCover, dayWords, hoursWords, hueOf, shortDay, theirTimeWords } from "./plan-parts";
 import { callOffPlan, changePlan, sendAnswer } from "./plan-api";
 import { usePlan, type PlanPerson } from "./plan-live";
+import { PlanOffArt } from "./plan-off-art";
 
 // A plan's page: its cover with the name, when and where, the question (Going, Maybe, Can't go), the times to choose between
 // while it's finding one, the things to bring, and who has answered. Anyone with the link sees the same page, signed in or
@@ -24,6 +25,7 @@ import { usePlan, type PlanPerson } from "./plan-live";
 const PlanForm = dynamic(() => import("./plan-form").then((m) => m.PlanForm), { ssr: false });
 
 const first = (name: string) => name.trim().split(/\s+/)[0] ?? name;
+const PEOPLE_MOVE = { type: "spring" as const, stiffness: 420, damping: 38 };
 
 // `planKey`: the key from the link, null when the link has none, undefined until the page has read it.
 export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey: string | null | undefined; onBack?: () => void; footer?: ReactNode }) {
@@ -90,10 +92,8 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     setSendFailed(false);
     if (!signedIn) keepGuestName(name);
     const next: PlanAnswer = { name, choice: mine?.choice ?? null, can: mine?.can ?? [], bring: mine?.bring ?? [], ...change };
-    live.adopt(me, next);
-    const res = await sendAnswer(id, key, next, signedIn);
-    if (!res.ok) setSendFailed(true);
-    live.refresh();
+    const ok = await live.submit(me, next, async (a) => (await sendAnswer(id, key, a, signedIn)).ok);
+    if (!ok) setSendFailed(true);
   };
   const toggle = (list: number[], i: number) => (list.includes(i) ? list.filter((x) => x !== i) : [...list, i].sort((a, b) => a - b));
 
@@ -158,9 +158,10 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
       <main className="mx-auto flex w-full max-w-[560px] flex-col gap-3 px-4 pt-4 pb-10">
         {off && (
-          <motion.p {...enter(1)} role="status" className="rounded-[18px] bg-(--danger)/10 px-4 py-3 text-[14.5px] font-medium text-(--danger)">
-            {t("chats.plan.off")}
-          </motion.p>
+          <motion.div {...enter(1)} role="status" className="glass flex flex-col items-center rounded-[22px] px-4 pt-3 pb-5 text-center" data-plan-off>
+            <PlanOffArt className="h-[150px] w-auto max-w-full" />
+            <p className="mt-1 text-[17px] font-semibold tracking-[-0.01em]">{t("chats.plan.off")}</p>
+          </motion.div>
         )}
 
         {/* When and where: the time it's on, the place, and what it's about. */}
@@ -303,17 +304,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
                       {/* Who else is bringing it (this person's own part is the button beside it). */}
                       {by.some((p) => p.who !== me) && <span className="block truncate text-[13px] text-muted-foreground">{by.filter((p) => p.who !== me).map((p) => first(p.answer.name)).join(", ")}</span>}
                     </span>
-                    {!off && (
-                      <button
-                        type="button"
-                        aria-pressed={me2}
-                        onClick={() => void answer({ bring: toggle(mine?.bring ?? [], i) })}
-                        className={cn("flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-semibold transition-[background-color,scale] active:scale-[0.96]", me2 ? "metal" : "bg-foreground/[0.07] hover:bg-foreground/[0.11]")}
-                      >
-                        {me2 && <Check size={14} strokeWidth={2.6} aria-hidden />}
-                        {me2 ? t("common.you") : t("chats.plan.illBring")}
-                      </button>
-                    )}
+                    {!off && <BringButton on={me2} onClick={() => void answer({ bring: toggle(mine?.bring ?? [], i) })} />}
                   </li>
                 );
               })}
@@ -321,29 +312,44 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
           </motion.section>
         )}
 
-        {/* Who has answered, by answer. */}
-        <motion.section {...enter(5)} className={cn(card, "gap-3")} data-plan-people>
-          {answeredCount === 0 ? (
-            <p className="text-[14.5px] leading-snug text-muted-foreground">{t("chats.plan.nobody")}</p>
-          ) : (
-            groups
-              .filter((g) => g.people.length > 0)
-              .map((g) => (
-                <div key={g.value} className="flex flex-col gap-2" data-plan-group={g.value}>
-                  <h2 className="text-[13px] font-semibold text-muted-foreground">
-                    {g.label} · {format.number(g.people.length)}
-                  </h2>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {g.people.map((p) => (
-                      <li key={p.who} className="flex h-8 max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] ps-1 pe-3 text-[13.5px] font-medium">
-                        <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={24} />
-                        <span className="truncate" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))
-          )}
+        {/* Who has answered, by answer. A person changing their answer moves across to the new group, and the card takes its
+            new height with what is under it sliding (AutoHeight), rather than everything jumping. */}
+        <motion.section {...enter(5)} className={card} data-plan-people>
+          <AutoHeight>
+            <LayoutGroup id={`plan-people-${id}`}>
+              <div className="flex flex-col gap-3">
+                {answeredCount === 0 ? (
+                  <motion.p key="nobody" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} className="text-[14.5px] leading-snug text-muted-foreground">
+                    {t("chats.plan.nobody")}
+                  </motion.p>
+                ) : (
+                  groups
+                    .filter((g) => g.people.length > 0)
+                    .map((g) => (
+                      <motion.div key={g.value} layout={reduce ? false : "position"} transition={PEOPLE_MOVE} className="flex flex-col gap-2" data-plan-group={g.value}>
+                        <motion.h2 initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }} className="text-[13px] font-semibold text-muted-foreground">
+                          {g.label} · {format.number(g.people.length)}
+                        </motion.h2>
+                        <ul className="flex flex-wrap gap-1.5">
+                          {g.people.map((p) => (
+                            <motion.li
+                              key={p.who}
+                              layoutId={reduce ? undefined : `plan-person-${p.who}`}
+                              layout={reduce ? false : "position"}
+                              transition={PEOPLE_MOVE}
+                              className="flex h-8 max-w-full items-center gap-1.5 rounded-full bg-foreground/[0.06] ps-1 pe-3 text-[13.5px] font-medium"
+                            >
+                              <Avatar name={p.answer.name} hue={p.who === wire.creator.id ? wire.creator.hue : hueOf(p.who)} size={24} />
+                              <span className="truncate" dir="auto">{p.who === me ? t("common.you") : p.answer.name}</span>
+                            </motion.li>
+                          ))}
+                        </ul>
+                      </motion.div>
+                    ))
+                )}
+              </div>
+            </LayoutGroup>
+          </AutoHeight>
         </motion.section>
 
         {isMaker && !off && (
@@ -372,6 +378,29 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
       </Sheet>
       <ConfirmSheet state={confirm} onClose={() => setConfirm(null)} />
     </div>
+  );
+}
+
+// "I'll bring" / "You": one size whichever it says (the wider of the two), the metal coming up under the words and the words
+// trading places, so taking a thing on (or letting it go) doesn't change the row or jump the button.
+function BringButton({ on, onClick }: { on: boolean; onClick: () => void }) {
+  const { t } = useI18n();
+  const face = "col-start-1 row-start-1 flex items-center justify-center gap-1.5 transition-[opacity,translate] duration-200 ease-out";
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      aria-label={t("chats.plan.illBring")}
+      onClick={onClick}
+      className={cn("relative isolate grid h-9 shrink-0 overflow-hidden rounded-full bg-foreground/[0.07] px-3.5 text-[13.5px] font-semibold transition-[background-color,scale] active:scale-[0.96]", !on && "hover:bg-foreground/[0.11]")}
+    >
+      <span aria-hidden className={cn("metal absolute inset-0 -z-10 rounded-full transition-opacity duration-200", on ? "opacity-100" : "opacity-0")} />
+      <span aria-hidden className={cn(face, "text-(--metal-text)", on ? "opacity-100" : "translate-y-1.5 opacity-0")}>
+        <Check size={14} strokeWidth={2.6} />
+        {t("common.you")}
+      </span>
+      <span aria-hidden className={cn(face, on ? "-translate-y-1.5 opacity-0" : "opacity-100")}>{t("chats.plan.illBring")}</span>
+    </button>
   );
 }
 

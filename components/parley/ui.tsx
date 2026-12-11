@@ -2524,6 +2524,60 @@ function onSheetStack(cb: () => void) {
 // How many sheets are up on a phone (SheetPanel), so the app behind them can hold still while the keyboard moves.
 let sheetsUp = 0;
 
+// The field being typed in, inside a sheet's panel, scrolled clear of the keys and of the sheet's pinned foot (the
+// scroller's scroll-padding) and of its floating title, over `ms` on the keys' curve. Laid out for the keys being up already
+// when it is called, so the distance is the final one. Search fields place themselves (search-fold.tsx), and so do the
+// editors that keep their own fields above the keys (data-no-scroll-into).
+// The keys' curve, cubic-bezier(0.2, 0, 0, 1), near enough for a scroll that runs beside it.
+const keysCurve = (p: number) => 1 - (1 - p) ** 4;
+function fieldAboveKeys(panel: HTMLElement, ms: number) {
+  const f = document.activeElement as HTMLElement | null;
+  if (!f || !panel.contains(f)) return;
+  const typed = f.tagName === "TEXTAREA" || f.isContentEditable || (f.tagName === "INPUT" && !/^(button|checkbox|radio|range|color|file|submit|reset|image)$/i.test((f as HTMLInputElement).type));
+  if (!typed || f.closest("[data-search-field],[data-no-scroll-into],[data-composer-root]")) return;
+  let scroller: HTMLElement | null = f.parentElement;
+  while (scroller && scroller !== panel && !(scroller.scrollHeight > scroller.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+  if (!scroller || scroller === panel) return;
+  const box = scroller.getBoundingClientRect();
+  const at = f.getBoundingClientRect();
+  const cs = getComputedStyle(scroller);
+  const head = scroller.hasAttribute("data-over") ? 58 : parseFloat(cs.scrollPaddingTop) || 0;
+  const top = box.top + head + 8;
+  const bottom = box.bottom - (parseFloat(cs.scrollPaddingBottom) || 0);
+  const need = at.bottom > bottom ? Math.min(at.bottom - bottom, at.top - top) : at.top < top ? at.top - top : 0;
+  if (Math.abs(need) < 1) return;
+  const start = scroller.scrollTop;
+  // Not held to how far the box can scroll now: while the sheet's height travels, it can scroll further each frame.
+  const end = Math.max(0, start + need);
+  if (ms <= 0) {
+    scroller.scrollTop = end;
+    return;
+  }
+  // By frames, not a smooth scrollTo: the sheet's own height travels on this curve too (and while it is still tall the box
+  // can't scroll as far, so each frame is held short until it can), and the browser's smooth scroll has its own speed. A
+  // touch or a wheel on the sheet meanwhile simply wins.
+  const t0 = performance.now();
+  let stopped = false;
+  const stop = () => {
+    stopped = true;
+  };
+  const opts = { passive: true, once: true } as const;
+  scroller.addEventListener("touchstart", stop, opts);
+  scroller.addEventListener("wheel", stop, opts);
+  const step = (now: number) => {
+    if (stopped) return;
+    const p = Math.min(1, (now - t0) / ms);
+    scroller.scrollTop = start + (end - start) * keysCurve(p);
+    if (p < 1) requestAnimationFrame(step);
+    else {
+      scroller.removeEventListener("touchstart", stop);
+      scroller.removeEventListener("wheel", stop);
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+
 function SheetPanel({
   onClose,
   title,
@@ -2929,7 +2983,12 @@ function SheetPanel({
       from = null;
       ride?.cancel();
       ride = null;
-      if (!was || motionReduced()) return;
+      if (!was) return;
+      // The field tapped is brought clear of the keys as they rise, on their curve, from where it is laid out now (the
+      // sheet's place once they are up). The page's own nudge (lib/keyboard-viewport.ts `into`) comes once the keys are up,
+      // so a field low in a sheet was covered for the whole rise and then jumped into view.
+      fieldAboveKeys(el, motionReduced() ? 0 : 285);
+      if (motionReduced()) return;
       const to = el.getBoundingClientRect();
       const dy = was.bottom - to.bottom;
       const less = was.height - to.height;
@@ -3244,6 +3303,20 @@ function SheetPanel({
       )}
     </>
   ) : null;
+  // A body that no longer scrolls (what is in it changed, as New plan's form gives way to the plan made) says so, and its
+  // scroll edge's fade goes: the fade is driven by the scroll position, and Chrome keeps the last value it had when there is
+  // nothing left to scroll, so the top of the new content stayed faded as if scrolled under the title.
+  useEffect(() => {
+    const el = body.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const check = () => el.toggleAttribute("data-fits", el.scrollHeight <= el.clientHeight + 1);
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    check();
+    return () => ro.disconnect();
+  }, []);
+
   // Once the big name has gone up under the top, it travels into the pill in the middle and back (morphTitle), set straight
   // on the two as the body scrolls (nothing is drawn again for it).
   useEffect(() => {

@@ -6,7 +6,7 @@ import { goBack, startedChat, useAppRouter } from "./app-nav";
 import { copyToClipboard } from "@/lib/clipboard";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, Check, CheckCheck, Copy, Ellipsis, Info, Megaphone, MessageCircle, Pencil, RotateCw, Trash2, UserPlus, Users, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { sameDay } from "@/lib/format";
@@ -18,6 +18,7 @@ import { useApp, uid, type SendInput, type UploadJob } from "./provider";
 import { answered, failure, type Failure } from "@/lib/i18n/errors";
 import { Unfold, BackChevron, ActionMenu, Avatar, Button, CloseX, Empty, Group, IconButton, Row, Sheet, spring, useIsDesktop, type MenuItem, ConfirmSheet, SUB_HEADER, SUB_TITLE, PickMark, Skeleton } from "./ui";
 import { SearchField } from "./pickers";
+import { titleMorph } from "./shell";
 import { Composer } from "./composer";
 import { MessageRow, previewBody } from "./messages";
 import { PhotoViewer, type ViewerItem } from "./viewer";
@@ -128,7 +129,7 @@ function RecipientPicker({ people, picked, onChange }: { people: User[] | null; 
         )}
       </AnimatePresence>
       <SearchField value={q} onChange={setQ} placeholder={t("groups.broadcast.search")} />
-      <ul role="list" className="scroll-edge mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2">
+      <ul role="list" className="scroll-edge mt-2 min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2" data-recipient-list>
         {people === null && (
           <li>
             <Skeleton kind="rows" count={4} label={t("groups.broadcast.loading")} />
@@ -151,6 +152,17 @@ export function NewBroadcast() {
   const [picked, setPicked] = useState<Id[]>([]);
   const [name, setName] = useState("");
   const { people } = useCandidates([]);
+  // Picking people: the name big beside the back arrow at the top, small in the middle once the list scrolls (titleMorph),
+  // as New group's. The line under it (how many are picked) goes with it.
+  const pickWrap = useRef<HTMLDivElement>(null);
+  const listShown = people !== null && people.length > 0;
+  useLayoutEffect(() => {
+    const head = pickWrap.current?.querySelector<HTMLElement>(".sub-header");
+    // With no one to pick yet (no contacts), nothing scrolls under it and it stays big.
+    const list = pickWrap.current?.querySelector<HTMLElement>("[data-recipient-list]") ?? pickWrap.current;
+    if (step !== 1 || !head || !list) return;
+    return titleMorph(head, list);
+  }, [step, listShown]);
   const back = (
     <IconButton label={t("common.back")} icon={BackChevron} mirror tone="ghost" onClick={() => (step === 2 ? setStep(1) : goBack(router, "/chats"))} />
   );
@@ -176,16 +188,19 @@ export function NewBroadcast() {
 
   if (step === 1) {
     return (
-      <div className="flex min-h-0 flex-1 flex-col">
+      <div ref={pickWrap} className="flex min-h-0 flex-1 flex-col">
         {headerFor(t("groups.broadcast.pickedOf", { count: picked.length, max: BROADCAST_MAX }))}
         {people !== null && people.length === 0 ? (
-          <Empty
-            compact
-            icon={Users}
-            art="contacts"
-            title={t("groups.broadcast.noContacts")}
-            action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
-          />
+          // The room between the header and the foot, so Next stays at the foot.
+          <div className="flex min-h-0 flex-1 flex-col justify-center">
+            <Empty
+              compact
+              icon={Users}
+              art="contacts"
+              title={t("groups.broadcast.noContacts")}
+              action={<Button onClick={() => router.push("/new/chat")}>{t("chats.empty.action")}</Button>}
+            />
+          </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col px-3 md:px-5">
             <p className="mb-3 flex items-start gap-2.5 rounded-2xl bg-foreground/[0.04] px-3.5 py-2.5 text-[12.5px] leading-relaxed text-muted-foreground">

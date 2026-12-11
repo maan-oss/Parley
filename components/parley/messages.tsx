@@ -68,7 +68,7 @@ import dynamic from "next/dynamic";
 // A plan's link drawn as the plan (plan-card.tsx), loaded only for a chat that has one. It keeps its height while it loads.
 const PlanCard = dynamic(() => import("./plan-card").then((m) => m.PlanCard), {
   ssr: false,
-  loading: () => <span className="skeleton-bar block h-[154px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
+  loading: () => <span className="skeleton-bar block h-[188px] w-full rounded-(--bubble-inner-radius) bg-foreground/[0.05]" />,
 });
 
 // A plan's link in a message's words, on this site (or Parley's own): its id and key, and the link as written.
@@ -955,7 +955,8 @@ function Stamp({ m, mine, inline, onMedia, onPage, pill, soft }: { m: Message; m
         onMedia && "absolute end-1.5 bottom-1.5 z-[3]",
         soft &&
           "pointer-events-none h-[22px] rounded-full bg-[color-mix(in_oklab,var(--bubble-in)_88%,transparent)] px-2 shadow-[inset_0_0_0_1px_rgb(31_29_26/0.06),0_1px_3px_rgb(31_29_26/0.1)] backdrop-blur-sm",
-        !dark && (mine && !onPage && !soft ? "text-current opacity-70" : "text-muted-foreground"),
+        // Faded by its colour, not by opacity: the read ticks inside are drawn in their own blue at full strength.
+        !dark && (mine && !onPage && !soft ? "text-[color-mix(in_oklab,currentColor_70%,transparent)]" : "text-muted-foreground"),
       )}
     >
       <span dir={dir} className="flex items-center gap-1">
@@ -1000,7 +1001,7 @@ function TickMark({ ticks, tone }: { ticks: Message["ticks"]; tone: "bubble" | "
   const shape = ticks === "read" ? "delivered" : ticks;
   const [first] = useState(shape);
   return (
-    <span className={cn("relative inline-grid size-[14px] place-items-center", tone === "bubble" && "[--read:var(--read-on-out)]", tone === "media" && "[--read:#9bb8ff]")}>
+    <span className={cn("relative inline-grid size-[14px] place-items-center", tone === "bubble" && "[--read:var(--read-on-out)]", tone === "media" && "[--read:#7ab2ff]")}>
       <AnimatePresence initial={false} mode="popLayout">
         <motion.span
           key={shape}

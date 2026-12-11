@@ -81,10 +81,12 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
   const canShare = useCanShare();
   const [copied, setCopied] = useState(false);
   const { plan } = made;
-  // The form was likely scrolled down to its button: the plan made starts at the top, its title whole.
+  // The form was likely scrolled down to its button (or by the keys): the plan made starts at the top, its title whole and
+  // unfaded. The sheet's scroller is the box round its body, not the body.
   const ref = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
-    ref.current?.closest<HTMLElement>("[data-sheet-body]")?.scrollTo({ top: 0 });
+    const scroller = ref.current?.closest<HTMLElement>(".sheet-scroll");
+    if (scroller) scroller.scrollTop = 0;
   }, []);
   const first = plan.times[0].start;
   const copy = async () => {
@@ -102,7 +104,6 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
         </span>
         <span className="line-clamp-2 text-[24px] leading-[1.1] font-bold tracking-[-0.02em] break-words" dir="auto">{plan.title}</span>
       </PlanCover>
-      <p className="px-1 text-[14px] leading-relaxed text-muted-foreground">{t("chats.plan.readyText")}</p>
       {/* The link itself, whole on one line, to copy. */}
       <div className="glass flex h-12 items-center gap-2 rounded-2xl ps-4 pe-1.5">
         <span dir="ltr" className="min-w-0 flex-1 truncate text-[14px] text-muted-foreground" data-plan-link>{made.link}</span>
@@ -124,7 +125,6 @@ function PlanMade({ made, onSendInChat, onOpen }: { made: Made; onSendInChat: ()
           <ExternalLink size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.open")}
         </Button>
       </div>
-      <p className="px-1 text-center text-[12.5px] leading-snug text-muted-foreground">{t("chats.plan.kept")}</p>
     </div>
   );
 }

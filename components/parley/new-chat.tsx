@@ -5,7 +5,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { ArrowRight, CalendarCheck, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { PlanGlyph } from "./glyphs";
 import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
@@ -620,7 +621,7 @@ function NewChat() {
               <Action icon={Users} title={t("chats.menu.newGroup")} href="/new/group" />
               <Action icon={Megaphone} title={t("chats.menu.newBroadcast")} href="/new/broadcast" />
               {/* A plan: a link anyone can open and answer, in Parley or not (plan-sheet.tsx). */}
-              <Action icon={CalendarCheck} title={t("chats.menu.newPlan")} subtitle={t("chats.plan.sub")} onClick={() => setPlanning(true)} />
+              <Action icon={PlanGlyph} title={t("chats.menu.newPlan")} onClick={() => setPlanning(true)} />
               <Action icon={ScanQrCode} title={t("chats.new.scanQr")} onClick={() => setScanning(true)} />
               {/* Someone not on Parley yet: your link, sent through the app you talk to them on. */}
               <Action icon={UserPlus} title={t("settings.invite.someone")} onClick={() => setInviting(true)} />

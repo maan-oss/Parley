@@ -23,8 +23,8 @@ function tell() {
   for (const l of listeners) l();
 }
 
-// The build this page was drawn by ((app)/layout.tsx), and the one a worker belongs to.
-function pageBuild(): string | null {
+// The build this page was drawn by ((app)/layout.tsx, app/alert-view), and the one a worker belongs to.
+export function pageBuild(): string | null {
   return document.getElementById("parley-build")?.getAttribute("data-build") || null;
 }
 function workerBuild(worker: ServiceWorker): Promise<string | null> {

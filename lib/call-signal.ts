@@ -14,8 +14,10 @@ function parseSignal(value: unknown): SignalPayload | null {
   const v = value as Record<string, unknown>;
   switch (v.kind) {
     case "offer":
+      return typeof v.sdp === "string" && v.sdp.length > 0 && v.sdp.length <= MAX_SDP_CHARS ? { kind: "offer", sdp: v.sdp } : null;
     case "answer":
-      return typeof v.sdp === "string" && v.sdp.length > 0 && v.sdp.length <= MAX_SDP_CHARS ? { kind: v.kind, sdp: v.sdp } : null;
+      if (!(typeof v.sdp === "string" && v.sdp.length > 0 && v.sdp.length <= MAX_SDP_CHARS)) return null;
+      return typeof v.of === "string" && v.of.length <= 300 ? { kind: "answer", sdp: v.sdp, of: v.of } : { kind: "answer", sdp: v.sdp };
     case "ice": {
       const c = v.candidate as Record<string, unknown> | null | undefined;
       if (!c || typeof c !== "object" || typeof c.candidate !== "string") return null;

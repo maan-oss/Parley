@@ -115,6 +115,26 @@ export const MAX_REASON_CHARS = 300;
 
 // How long a dropped connection is given to come back before the call ends, and how often it is tried again meanwhile.
 const RECONNECT_GIVE_UP_MS = 30_000;
+// How long one signal is waited on before the next goes (send).
+const SIGNAL_WAIT_MS = 6000;
+class LineTrouble extends Error {}
+function withinMs<T>(work: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new LineTrouble("slow")), ms);
+    work.then(
+      (v) => {
+        clearTimeout(timer);
+        resolve(v);
+      },
+      (e: unknown) => {
+        clearTimeout(timer);
+        reject(e);
+      },
+    );
+  });
+}
+// No answer in time, or the request couldn't be made at all (offline, the line dropped): not a refusal with a reason.
+const isLineTrouble = (err: unknown) => err instanceof LineTrouble || err instanceof TypeError || (typeof navigator !== "undefined" && navigator.onLine === false);
 // The relay's credentials last twelve hours (lib/server/ice.ts): a page open longer than four asks for fresh ones before a call,
 // so the call has at least eight hours before they are refused (a call that needs the relay: most phones on a mobile network).
 // Until then a call, made or answered, doesn't wait to ask.
@@ -196,6 +216,8 @@ export class CallController {
   // Stops watching the network under the call (watchNetwork), and when a fresh route was last asked for (freshRoute).
   private unwatchNetwork: (() => void) | null = null;
   private lastFreshRoute = 0;
+  // When this side last made a fresh route's offer (restartIce).
+  private offeredAt = 0;
   private lastSample: QualitySample | null = null;
   private audioSender: RTCRtpSender | null = null;
   // The camera as the call sends it: with the person's effects on it, when they have any (camera-effects.ts).
@@ -378,7 +400,8 @@ export class CallController {
     const sdp = pc.localDescription?.sdp ?? answer.sdp ?? "";
     // Addresses found from now on follow one at a time.
     this.holdIce = false;
-    const sealed = this.api.seal(to, { kind: "answer", sdp }, this.listAge());
+    const of = originOf(pc.remoteDescription?.sdp) ?? undefined;
+    const sealed = this.api.seal(to, { kind: "answer", sdp, of }, this.listAge());
     void this.capBitrate();
     return sealed;
   }
@@ -1138,9 +1161,13 @@ export class CallController {
         const asked = Date.now();
         const listAge = this.listAge();
         try {
-          sealed = await this.api.seal(to, payload, listAge);
+          sealed = await withinMs(this.api.seal(to, payload, listAge), SIGNAL_WAIT_MS);
           if (!listAge && this.view.callId === callId) this.listAt ||= asked;
         } catch (err) {
+          // The line is bad (no answer in time, or no network): this signal is let go, and the ones after it still go.
+          // A call that is up mends itself with fresh offers; failing it here ended a call on a bad line as if the
+          // other person's keys were wrong.
+          if (isLineTrouble(err) && (this.view.phase === "active" || this.view.phase === "connecting")) return;
           // While it still rings, only the offer sent ahead (sendEarly) and its addresses go, and one that can't be sealed
           // isn't a failed call: a stranger can't seal to someone who silences unknown callers (nothing of theirs is reachable
           // until they answer), and the caller hears it ring as before. The offer goes when they answer, as it did before it
@@ -1153,7 +1180,9 @@ export class CallController {
           const code = (err as { code?: unknown })?.code;
           return this.failCall(callId, failure((typeof code === "string" ? code : "e2e.badKeys") as Parameters<typeof failure>[0]));
         }
-        await this.api.signal(callId, sealed);
+        // Not waited on past a few seconds: on a bad line a request can hang for a minute, and every signal after it (the
+        // fresh route's offer among them) waited behind it.
+        await withinMs(this.api.signal(callId, sealed), SIGNAL_WAIT_MS).catch(() => {});
       })
       .catch(() => {});
   }
@@ -1201,8 +1230,9 @@ export class CallController {
     if (!this.pc) return;
     const pc = this.pc;
     if (payload.kind === "restart") {
-      // The other side's network changed or its route dropped: the side that made the call makes the fresh route.
-      if (this.offerer && this.view.phase === "active") void this.restartIce(pc, callId);
+      // The other side's network changed or its route dropped: the side that made the call makes the fresh route. Over an
+      // offer of its own still unanswered after a few seconds too: that offer, or its answer, was lost on the way.
+      if (this.offerer && this.view.phase === "active") void this.restartIce(pc, callId, Date.now() - this.offeredAt > 3000);
       return;
     }
     if (payload.kind === "ice") {
@@ -1224,13 +1254,16 @@ export class CallController {
       const answer = tuned(await pc.createAnswer());
       await pc.setLocalDescription(answer);
       // The answer goes before the addresses this side finds from now on, which follow it in the same queue.
-      this.send(callId, { kind: "answer", sdp: answer.sdp ?? "" });
+      this.send(callId, { kind: "answer", sdp: answer.sdp ?? "", of: origin ?? undefined });
       await this.capBitrate();
       return;
     }
     if (payload.kind === "answer") {
-      // An answer to an offer this side isn't waiting on (one it already has) is left.
+      // An answer to an offer this side isn't waiting on (one it already has) is left, and so is one to an older offer
+      // than the one out now: on a slow line a fresh route's offer can go before the last one's answer comes, and taking
+      // that answer for it left the two sides looking for each other with different keys, "Reconnecting…" for good.
       if (pc.signalingState !== "have-local-offer") return;
+      if (payload.of && payload.of !== originOf(pc.localDescription?.sdp)) return;
       await pc.setRemoteDescription(tuned({ type: "answer", sdp: payload.sdp }));
       await this.afterRemoteDescription();
     }
@@ -1391,6 +1424,7 @@ export class CallController {
     try {
       const offer = tuned(await pc.createOffer({ iceRestart: true }));
       await pc.setLocalDescription(offer);
+      this.offeredAt = Date.now();
       this.send(callId, { kind: "offer", sdp: offer.sdp ?? "" });
     } catch {
       // The browser couldn't make a new offer just now; the next try may.
