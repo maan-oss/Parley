@@ -132,9 +132,11 @@ export function PortraitHead({
               <span data-portrait-title className="min-w-0 truncate text-[15px] leading-[19px] font-semibold tracking-[-0.01em]" dir="auto">{title}</span>
               {badge}
             </motion.span>
-            {/* How they are: online with its dot, last seen, or the dots and "typing" sliding in over it. */}
+            {/* How they are: online with its dot, last seen, or the dots and "typing" sliding in over it. The clip that keeps the
+                slide inside reaches a little past the words (padding, taken back by margins), so the online dot's pulse has
+                room: it was cut off at its edge. */}
             {hasLine && (
-              <motion.span layout={still ? false : "position"} transition={spring} className="relative mt-px flex h-4 max-w-full min-w-0 items-center justify-center overflow-hidden text-[12px] leading-4">
+              <motion.span layout={still ? false : "position"} transition={spring} className="relative -mx-2 -mt-[3px] -mb-1 flex h-6 max-w-[calc(100%+1rem)] min-w-0 items-center justify-center overflow-hidden px-2 py-1 text-[12px] leading-4">
                 <AnimatePresence initial={false} mode="popLayout">
                   <motion.span
                     key={line}

@@ -45,7 +45,8 @@ export function zoomNextPush(at: { x: number; y: number } | null, lead?: HTMLEle
   zoomAt = performance.now();
   zoomPoint = at;
   leadRun?.cancel();
-  leadRun = lead ? lead.animate([{ opacity: 1 }, { opacity: 0.55 }], { duration: 140, easing: "ease-out", fill: "forwards" }) : null;
+  // Faded all the way (not held half-way, which read as a grey wash over the chat while the info was drawn).
+  leadRun = lead ? lead.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" }) : null;
   const mine = leadRun;
   // If no move comes (the address didn't change), the screen is itself again.
   window.setTimeout(() => {
@@ -54,12 +55,13 @@ export function zoomNextPush(at: { x: number; y: number } | null, lead?: HTMLEle
     leadRun = null;
   }, 1500);
 }
-// Fast out of the picture and long to settle (as the other app's does: most of the way in a tenth of a second); the chat
-// fades in about half the time.
-const ZOOM_MS = 360;
-const ZOOM_EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+// Fast out of the picture and quick to settle, as the other app's does (most of the way in a tenth of a second, still in a
+// quarter of a second: a longer tail read as the page creeping); back is a cross-fade short enough not to show both.
+const ZOOM_MS = 280;
+const ZOOM_EASE = "cubic-bezier(0.2, 0.9, 0.3, 1)";
 const ZOOM_FROM = 0.24;
 const FADE_MS = 170;
+const BACK_MS = 120;
 // Where a zoom cut short had got to (back tapped as the info grew, or the info opened again as it faded): the next one turns
 // round from there.
 type ZoomState = { opacity: number; transform: string; origin: string; under: number };
@@ -82,13 +84,23 @@ function zoom(layers: Layers, into: boolean, was: ZoomState | null): { anims: An
     const from = was?.transform && was.transform !== "none" ? was.transform : was ? "none" : `scale(${ZOOM_FROM})`;
     const opacity = was?.opacity ?? 0;
     // The page's side shadow (for a slide) is left off while it grows.
-    anims.push(over.animate([{ transformOrigin: origin, transform: from, boxShadow: "none" }, { transformOrigin: origin, transform: "none", boxShadow: "none" }], { duration: from === "none" ? 1 : ZOOM_MS, easing: ZOOM_EASE, ...fill }));
-    anims.push(over.animate([{ opacity }, { opacity: 1 }], { duration: Math.max(40, 110 * (1 - opacity)), easing: "ease-out", ...fill }));
+    const grow = [
+      over.animate([{ transformOrigin: origin, transform: from, boxShadow: "none" }, { transformOrigin: origin, transform: "none", boxShadow: "none" }], { duration: from === "none" ? 1 : ZOOM_MS, easing: ZOOM_EASE, ...fill }),
+      over.animate([{ opacity }, { opacity: 1 }], { duration: Math.max(40, 110 * (1 - opacity)), easing: "ease-out", ...fill }),
+    ];
+    // The info is drawn in the frame it arrives, and on a phone that frame (and the next) can take a while; started then, the
+    // growth was a third done before it was first seen, and the page jumped in big. It waits, small and unseen, until the
+    // page has been drawn, then grows from the start.
+    if (!was) {
+      for (const g of grow) g.pause();
+      requestAnimationFrame(() => requestAnimationFrame(() => grow.forEach((g) => g.playState === "paused" && g.play())));
+    }
+    anims.push(...grow);
     const u = was?.under ?? lead.under;
     if (under) anims.push(under.animate([{ opacity: u }, { opacity: 0 }], { duration: Math.max(40, FADE_MS * u), easing: "ease-out", ...fill }));
   } else {
     const opacity = was?.opacity ?? lead.over;
-    const ms = Math.max(40, FADE_MS * opacity);
+    const ms = Math.max(40, BACK_MS * opacity);
     const keep = was?.transform && was.transform !== "none" ? was.transform : "none";
     anims.push(over.animate([{ opacity, transformOrigin: origin, transform: keep, boxShadow: "none" }, { opacity: 0, transformOrigin: origin, transform: keep, boxShadow: "none" }], { duration: ms, easing: "ease-out", ...fill }));
     if (under) anims.push(under.animate([{ opacity: was?.under ?? 1 }, { opacity: 1 }], { duration: ms, easing: "ease-out", ...fill }));

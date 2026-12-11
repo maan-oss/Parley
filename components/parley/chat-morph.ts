@@ -36,7 +36,8 @@ function afterAFrame(go: () => void) {
 // From the info back into the chat, when the chat shows the portrait header.
 export function morphToChat(_chatId: string, open: () => void, still: boolean) {
   if (!still && document.documentElement.hasAttribute("data-chat-portrait")) {
-    zoomNextPush(null, document.querySelector<HTMLElement>("[data-push-over]"));
+    // The info stays as it is until the chat is there to fade to (the chat isn't drawn under it till then).
+    zoomNextPush(null);
     return afterAFrame(open);
   }
   open();
