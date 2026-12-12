@@ -83,7 +83,8 @@ export function PerkSheet({ perk, onClose, onGet, member = false, onOpen }: { pe
       {p && shown && (
         <div className="relative flex flex-col items-center px-5 pb-6 text-center" data-plus-perk={shown}>
           <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
-          <div className="relative flex h-[232px] w-full items-center justify-center overflow-hidden" aria-hidden>
+          {/* Pictures only, so hidden from screen readers; the ringtones' art holds real play buttons, so it stays reachable. */}
+          <div className="relative flex h-[232px] w-full items-center justify-center overflow-hidden" aria-hidden={shown !== "ringtones" || undefined}>
             <PerkArt perk={shown} />
           </div>
           <p className="mt-3 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
@@ -228,7 +229,7 @@ function RingtonesArt() {
   const tries: RingtoneName[] = ["marimba", "carnival", "kite"];
   return (
     <div className="relative flex w-full items-center justify-center gap-6">
-      <div className="relative grid size-[120px] shrink-0 place-items-center">
+      <div className="relative grid size-[120px] shrink-0 place-items-center" aria-hidden>
         <span className="plr absolute inset-0 rounded-full border-2 border-(--metal-mid)/40" />
         <span className="plr absolute inset-0 rounded-full border-2 border-(--metal-mid)/40" style={{ animationDelay: ".7s" }} />
         <span className="plr absolute inset-0 rounded-full border-2 border-(--metal-mid)/40" style={{ animationDelay: "1.4s" }} />
@@ -237,7 +238,7 @@ function RingtonesArt() {
         </span>
         <style>{`.plr{animation:plr 2.1s cubic-bezier(.2,.7,.3,1) infinite}@keyframes plr{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.35);opacity:0}}.plr-bell{animation:plr-b 2.1s ease-in-out infinite;transform-origin:50% 15%}@keyframes plr-b{0%,30%,100%{transform:rotate(0)}6%{transform:rotate(14deg)}12%{transform:rotate(-12deg)}18%{transform:rotate(8deg)}24%{transform:rotate(-4deg)}}html[data-reduce-motion="true"] .plr,html[data-reduce-motion="true"] .plr-bell{animation:none}@media (prefers-reduced-motion: reduce){.plr,.plr-bell{animation:none}}`}</style>
       </div>
-      <ul className="pointer-events-auto flex w-[150px] flex-col gap-1.5" aria-hidden={false}>
+      <ul className="pointer-events-auto flex w-[150px] flex-col gap-1.5">
         {tries.map((id) => {
           const on = playing === id;
           return (

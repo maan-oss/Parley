@@ -342,9 +342,14 @@ export function ToneSheet({ open, onClose, value, onPick, layer }: { open: boole
   const [current, show] = useQuickPick(value);
   const marks = useId();
   const appTone = TONES.find((x) => x.id === state.settings.tone);
+  // As in a chat's own sheet (chat-notify.tsx): while the app's tone is the one called Default (Glass), the first row is
+  // that tone, listed once, rather than "Default (Default)".
+  const plainDefault = appTone?.id === "glass";
   const choices: { id: ToneName | "silent" | "default"; label: string; hint?: string; tone?: ToneName }[] = [
-    { id: "default", label: t("info.notify.default", { name: appTone ? t(appTone.label) : "" }) },
-    ...TONES.filter((x) => x.id !== "silent").map((x) => ({ id: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
+    plainDefault && appTone
+      ? { id: "default", label: t(appTone.label), hint: t(appTone.hint), tone: appTone.id }
+      : { id: "default", label: t("info.notify.default", { name: appTone ? t(appTone.label) : "" }), tone: appTone?.id },
+    ...TONES.filter((x) => x.id !== "silent" && !(plainDefault && x.id === "glass")).map((x) => ({ id: x.id, label: t(x.label), hint: t(x.hint), tone: x.id })),
     { id: "silent", label: t("info.notify.silent") },
   ];
   return (
