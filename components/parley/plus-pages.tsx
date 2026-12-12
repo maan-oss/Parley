@@ -7,6 +7,7 @@
 
 import { startTransition, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence } from "motion/react";
 import dynamic from "next/dynamic";
 import { Folders, Pipette, Plus as PlusIcon } from "lucide-react";
 import { DEFAULT_APP_ICON, PLUS_APP_ICONS, isCustomAppTheme } from "@/lib/billing-rules";
@@ -21,7 +22,7 @@ import { usePlusGate } from "./plus-gate";
 import { ScrollPage } from "./shell";
 import { goBack } from "./app-nav";
 import { SubHeader } from "./settings";
-import { Button, RadioMark, Sheet, useMounted } from "./ui";
+import { Button, RadioMark, Sheet, Unfold, useMounted } from "./ui";
 import { PlusIncluded } from "./plus-perks";
 import { TONES, previewTone } from "./tone-preview";
 import { wallpaperName } from "./pickers";
@@ -108,19 +109,22 @@ export function PlusColourPage() {
                   onClick={() => setMixing((m) => !m)}
                   className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
                 >
-                  <span aria-hidden className={cn("absolute inset-0 rounded-full", custom && "shadow-[0_0_0_2.5px_var(--foreground)]")} />
+                  <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", custom ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_var(--foreground)]")} />
                   <span
                     aria-hidden
                     data-plus-theme={custom ? "custom" : undefined}
                     className={cn("relative grid size-[56px] place-items-center rounded-full", custom && "metal")}
                     style={custom ? undefined : { background: "conic-gradient(from 200deg, #e8615a, #e8b35a, #8ccf6a, #4fc2c9, #6b7cf0, #c66be0, #e8615a)" }}
                   >
-                    <Pipette size={20} strokeWidth={2} className={custom ? "" : "text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]"} />
+                    <Pipette size={20} strokeWidth={2} className={cn("transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]", mixing && "scale-110 -rotate-[24deg]", custom ? "" : "text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]")} />
                   </span>
                 </button>
               </div>
-              {mixing && (
-                <div className="mx-auto mt-6 max-w-[420px]">
+              {/* The mixer folds open under the colours from the pipette, and folds away with Done or a second tap on it. */}
+              <AnimatePresence initial={false}>
+                {mixing && (
+                <Unfold key="mixer" className="-mx-4 overflow-hidden px-4">
+                <div className="mx-auto max-w-[420px] pt-6 pb-1">
                   <ColourMixer
                     hex={custom ? `#${custom.slice(2)}` : "#3a7bd5"}
                     onLive={(hex) => applyPlusLook(hex ? `c-${hex.replace("#", "").toLowerCase()}` : colour, icon)}
@@ -132,7 +136,9 @@ export function PlusColourPage() {
                     onDone={() => setMixing(false)}
                   />
                 </div>
-              )}
+                </Unfold>
+                )}
+              </AnimatePresence>
               <PlusIncluded className="mt-10" />
             </>
           )}

@@ -8,6 +8,13 @@
 //
 // Writes public/plus-icons/<id>.svg and its PNGs: -192 and -512 (the tab and the web app manifest), -180 (Apple's home screen)
 // and -512-maskable (Android's home screen, lib/plus-icon.ts and app/plus-manifest).
+//
+//   node scripts/plus-icons.mjs --native [id …]
+//
+// Writes the phone apps' own copies instead, for the icon on the home screen of the installed app (ParleyIconPlugin):
+// Android's adaptive icon (res/drawable-nodpi/plus_icon_<id>.webp, its layer in res/mipmap-anydpi-v26/ic_plus_<id>.xml) and
+// its rounded one for Android 7 (res/mipmap-xxxhdpi/ic_plus_<id>.png), and the iPhone's alternate icon
+// (Assets.xcassets/AppIcon-<id>.appiconset).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -99,10 +106,15 @@ const ICONS = {
     tile(`<rect width="${V}" height="${V}" fill="#ffffff"/><rect x="3" y="3" width="${V - 6}" height="${V - 6}" rx="${R - 3}" fill="none" stroke="#e9e9e9" stroke-width="6"/>${mark('fill="#111111"')}`),
 };
 
-const only = process.argv.slice(2);
+const native = process.argv.includes("--native");
+const only = process.argv.slice(2).filter((a) => a !== "--native");
 for (const [id, draw] of Object.entries(ICONS)) {
   if (only.length && !only.includes(id)) continue;
   if (id !== "mono" && !PAINT[id]) continue;
+  if (native) {
+    await nativeIcons(id, draw);
+    continue;
+  }
   R = 229;
   PLACE = PLAIN_PLACE;
   const svg = draw();
@@ -116,4 +128,38 @@ for (const [id, draw] of Object.entries(ICONS)) {
   PLACE = MASKABLE_PLACE;
   await png(draw(), 512, "-512-maskable");
 }
-console.log("plus icons written");
+console.log(native ? "native plus icons written" : "plus icons written");
+
+async function nativeIcons(id, draw) {
+  const res = (p) => file(`android/app/src/main/res/${p}`);
+  const out = (p) => {
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    return p;
+  };
+  // Android 8 and later: a square layer the launcher masks to its own shape (a circle, a squircle). It is drawn inset a
+  // little in its 108 dp box, so the part every mask keeps (the middle 72 dp) is the maskable icon's safe circle.
+  R = 0;
+  PLACE = MASKABLE_PLACE;
+  await sharp(Buffer.from(draw()), { density: 72 }).resize(432, 432).webp({ quality: 90, effort: 6 }).toFile(out(res(`drawable-nodpi/plus_icon_${id}.webp`)));
+  fs.writeFileSync(
+    out(res(`mipmap-anydpi-v26/ic_plus_${id}.xml`)),
+    `<?xml version="1.0" encoding="utf-8"?>
+<!-- Parley Plus's ${id} icon on the home screen, drawn by scripts/plus-icons.mjs. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background>
+        <inset android:drawable="@drawable/plus_icon_${id}" android:inset="7.5%" />
+    </background>
+    <foreground android:drawable="@android:color/transparent" />
+</adaptive-icon>
+`,
+  );
+  // Android 7: the rounded tile as it is.
+  R = 229;
+  PLACE = PLAIN_PLACE;
+  await sharp(Buffer.from(draw()), { density: 72 }).resize(192, 192).png({ compressionLevel: 9 }).toFile(out(res(`mipmap-xxxhdpi/ic_plus_${id}.png`)));
+  // The iPhone: one square 1024 px picture (it rounds the corners itself), as an alternate app icon.
+  R = 0;
+  const set = file(`ios/App/App/Assets.xcassets/AppIcon-${id}.appiconset`);
+  await sharp(Buffer.from(draw()), { density: 72 }).resize(1024, 1024).flatten({ background: "#ffffff" }).png({ compressionLevel: 9, palette: true, quality: 95, effort: 10, dither: 0.6 }).toFile(out(path.join(set, "icon.png")));
+  fs.writeFileSync(path.join(set, "Contents.json"), JSON.stringify({ images: [{ filename: "icon.png", idiom: "universal", platform: "ios", size: "1024x1024" }], info: { author: "xcode", version: 1 } }, null, 2) + "\n");
+}

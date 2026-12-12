@@ -4979,13 +4979,19 @@ export function PageTitle({ title, trailing, className }: { title: string; trail
     if (!el || !big.current || !mini.current) return;
     const bigEl = big.current;
     const miniEl = mini.current;
+    // A title shown only on a computer (Channels and Communities have their own header on a phone) takes no room.
+    if (getComputedStyle(el).display === "none") return;
+    // The list is looked for in the title's own screen only. Channels' list isn't marked as a page, and the search went up
+    // past its screen to the kept screens' frame, found Chats' list there and pulled the whole Chats screen up by the
+    // height of Channels: Chats was blank until a reload.
+    const screen = el.closest("[data-screen]");
     let col: HTMLElement | null = el.parentElement;
-    for (let i = 0; col && i < 3 && !col.querySelector("[data-scroll-page], [data-page-scroll]"); i++) col = col.parentElement;
+    for (let i = 0; col && col !== screen && i < 3 && !col.querySelector("[data-scroll-page], [data-page-scroll]"); i++) col = col.parentElement;
     const box = col?.querySelector<HTMLElement>("[data-scroll-page], [data-page-scroll]");
-    if (!col || !box) return;
+    if (!col || !box || (screen && !screen.contains(box))) return;
     let top: HTMLElement | null = box;
     while (top && top.parentElement !== col) top = top.parentElement;
-    if (!top) return;
+    if (!top || top.hasAttribute("data-screen")) return;
     const outer = top;
     const phone = matchMedia("(width < 48rem)");
     // What sits above the list in the column, in the flow (the title row, the search): the list starts that far up.

@@ -75,11 +75,24 @@ export function setPageTheme(mode?: ThemeMode, extra?: { black?: boolean; hours?
   const key = `${mode ?? ""}|${extra?.black ? 1 : 0}`;
   const before = lastApplied;
   lastApplied = key;
-  const doc = document as Document & { startViewTransition?: (update: () => void) => unknown };
-  if (before !== null && before !== key && mode && doc.startViewTransition && document.visibilityState === "visible" && !matchMedia("(prefers-reduced-motion: reduce)").matches && document.documentElement.dataset.reduceMotion !== "true") {
-    doc.startViewTransition(apply);
+  if (before !== null && before !== key && mode) {
+    // Chosen with a tap (Appearance's Light, Dark, Automatic): the new theme opens out in a circle from it.
+    const at = lastPress && performance.now() - lastPress.t < 1200 ? lastPress : null;
+    import("./theme-reveal").then((m) => m.circleReveal(at, apply), apply);
     return;
   }
   apply();
 }
 let lastApplied: string | null = null;
+// Where the last tap was, for the circle to open from. The circle's own code (theme-reveal.ts) is off the first load, and is
+// fetched at the first tap, well before any choice of theme.
+let lastPress: { x: number; y: number; t: number } | null = null;
+if (typeof window !== "undefined")
+  window.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (!lastPress) void import("./theme-reveal");
+      lastPress = { x: e.clientX, y: e.clientY, t: performance.now() };
+    },
+    { capture: true, passive: true },
+  );

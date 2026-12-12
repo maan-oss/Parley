@@ -14,6 +14,7 @@ import { DEFAULT_BUBBLE } from "@/lib/bubbles";
 import { DEFAULT_RINGTONE } from "@/lib/ringtones";
 import { applyPlusLook } from "@/lib/plus-look";
 import { findWallpaper } from "@/lib/look";
+import { circleReveal } from "@/lib/theme-reveal";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { useT } from "./i18n";
@@ -30,12 +31,12 @@ type LookDef = { id: LookId; name: Key; colour: string; wallpaper: string; icon:
 // Each look's parts. Every one is still changed on its own elsewhere on the page.
 const LOOKS: LookDef[] = [
   { id: "classic", name: "settings.plus.chatStyle.classic", colour: DEFAULT_APP_THEME, wallpaper: "default", icon: DEFAULT_APP_ICON, bubble: DEFAULT_BUBBLE, ringtone: DEFAULT_RINGTONE },
-  { id: "dawn", name: "settings.plus.wallpaper.dawn", colour: "coral", wallpaper: "plus-dawn", icon: "sunset", bubble: "pill", ringtone: "murmur" },
-  { id: "tide", name: "settings.plus.colour.tide", colour: "tide", wallpaper: "plus-lagoon", icon: "tide", bubble: "plain", ringtone: "harbour" },
-  { id: "ember", name: "settings.plus.colour.ember", colour: "ember", wallpaper: "plus-ember", icon: "ember", bubble: "pop", ringtone: "lantern" },
-  { id: "fern", name: "settings.plus.colour.fern", colour: "fern", wallpaper: "plus-moss", icon: "fern", bubble: "plain", ringtone: "marimba" },
-  { id: "dusk", name: "settings.plus.colour.dusk", colour: "dusk", wallpaper: "plus-nocturne", icon: "dusk", bubble: "pill", ringtone: "orbit" },
-  { id: "rose", name: "settings.plus.colour.rose", colour: "rose", wallpaper: "plus-blossom", icon: "rose", bubble: "pop", ringtone: "carnival" },
+  { id: "dawn", name: "settings.plus.wallpaper.dawn", colour: "coral", wallpaper: "plus-dawn", icon: "sunset", bubble: DEFAULT_BUBBLE, ringtone: "murmur" },
+  { id: "tide", name: "settings.plus.colour.tide", colour: "tide", wallpaper: "plus-lagoon", icon: "tide", bubble: DEFAULT_BUBBLE, ringtone: "harbour" },
+  { id: "ember", name: "settings.plus.colour.ember", colour: "ember", wallpaper: "plus-ember", icon: "ember", bubble: DEFAULT_BUBBLE, ringtone: "lantern" },
+  { id: "fern", name: "settings.plus.colour.fern", colour: "fern", wallpaper: "plus-moss", icon: "fern", bubble: DEFAULT_BUBBLE, ringtone: "marimba" },
+  { id: "dusk", name: "settings.plus.colour.dusk", colour: "dusk", wallpaper: "plus-nocturne", icon: "dusk", bubble: DEFAULT_BUBBLE, ringtone: "orbit" },
+  { id: "rose", name: "settings.plus.colour.rose", colour: "rose", wallpaper: "plus-blossom", icon: "rose", bubble: DEFAULT_BUBBLE, ringtone: "carnival" },
 ];
 
 // A ringtone someone picked themselves stays when they change look; Parley's own, or one a look set, goes with the look.
@@ -49,27 +50,11 @@ const LINES: [boolean, number][] = [
   [true, 0.66],
 ];
 
-// The new look opening out over the page from the point tapped: a circle widening from there (a View Transition). Straight
-// on, without the circle, where the browser has no View Transitions or motion is reduced.
+// The new look opening out over the page from the point tapped (lib/theme.ts, circleReveal).
 function reveal(from: HTMLElement, change: () => void, reduce: boolean) {
-  const doc = document as Document & { startViewTransition?: (update: () => void) => { ready: Promise<void>; finished: Promise<void> } };
-  if (reduce || !doc.startViewTransition || document.visibilityState !== "visible") {
-    change();
-    return;
-  }
+  if (reduce) return change();
   const r = from.getBoundingClientRect();
-  const x = r.left + r.width / 2;
-  const y = r.top + r.height / 2;
-  const end = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-  const root = document.documentElement;
-  root.dataset.lookReveal = "";
-  const vt = doc.startViewTransition(change);
-  vt.ready
-    .then(() => {
-      root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)" });
-    })
-    .catch(() => {});
-  vt.finished.finally(() => delete root.dataset.lookReveal).catch(() => {});
+  circleReveal({ x: r.left + r.width / 2, y: r.top + Math.min(r.height, 288) / 2 }, change);
 }
 
 export function PlusLooks({ premium }: { premium: boolean }) {
@@ -118,9 +103,9 @@ export function PlusLooks({ premium }: { premium: boolean }) {
         <SectionLabel id="plus-look-set" className="px-3 pb-0">
           {t("settings.plus.looks")}
         </SectionLabel>
-        <p className="px-3 text-[13.5px] leading-snug text-pretty text-muted-foreground">{premium ? t("settings.plus.looksNote") : t("settings.plus.makeYoursLocked")}</p>
+        {!premium && <p className="px-3 text-[13.5px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
       </div>
-      <div ref={row} role="radiogroup" aria-labelledby="plus-look-set" className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:none] md:-mx-5 md:scroll-px-5 md:px-5 [&::-webkit-scrollbar]:hidden">
+      <div ref={row} role="radiogroup" aria-labelledby="plus-look-set" className="-mx-4 flex snap-x snap-proximity scroll-px-4 gap-3 overflow-x-auto overscroll-x-contain px-4 pt-2.5 pb-4 [scrollbar-width:none] md:-mx-5 md:scroll-px-5 md:px-5 [&::-webkit-scrollbar]:hidden">
         {LOOKS.map((look) => {
           const on = look.id === current;
           const name = t(look.name);

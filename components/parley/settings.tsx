@@ -189,6 +189,13 @@ function SettingsHome({ selected }: { selected?: string }) {
   const desktop = useIsDesktop();
   // How many accounts are signed in on this device: signing out then moves to the next one.
   const accountCount = useOtherAccounts(state.me.id).count;
+  // Plus's pictures, fetched while Settings sits idle, so its page opens with them all there.
+  useEffect(() => {
+    if (!plus.shown) return;
+    const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 600));
+    const id = idle(() => void import("./plus-perks").then((m) => m.warmPlusArt()));
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id);
+  }, [plus.shown]);
 
   const logout = async () => {
     setSigningOut(true);
@@ -2217,16 +2224,20 @@ function AppearanceSection() {
           onChange={(v) => set({ theme: v })}
         />
       </Group>
-      {/* One card under the choice, always there, so choosing never splits, merges or drops a card: the chat theme and pure
-          black stay put, and Automatic's schedule, then its hours, join at the foot of the card (RowsCard glides them in). */}
+      {/* One card under the choice, always there, so choosing never splits, merges or drops a card: the chat theme stays put,
+          pure black joins it for Dark and Automatic, and Automatic's schedule, then its hours, join at the foot of the card
+          (RowsCard glides them in and out). */}
       <Group>
         <Row icon={Wallpaper} title={t("settings.chats.theme")} subtitle={wallpaperName(s.wallpaperDefault, t)} onClick={() => setWall(true)} />
-        <Row
-          icon={MoonStar}
-          title={t("settings.appearance.black")}
-          chevron={false}
-          trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />}
-        />
+        {/* Pure black is for the dark: it shows for Dark and Automatic, and folds away for Light. */}
+        {s.theme !== "light" && (
+          <Row
+            icon={MoonStar}
+            title={t("settings.appearance.black")}
+            chevron={false}
+            trailing={<Switch checked={s.darkBlack === true} onChange={(v) => set({ darkBlack: v })} label={t("settings.appearance.black")} />}
+          />
+        )}
         {(s.theme === "auto" || s.theme === "schedule") && (
           <Row
             icon={Clock3}

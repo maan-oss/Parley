@@ -801,6 +801,8 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))` }}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture(e.pointerId);
+          // Held, the knob lifts a little bigger under the finger, as iOS's does, and settles back when let go.
+          knob.current?.setAttribute("data-held", "");
           reach(e);
         }}
         onPointerMove={(e) => {
@@ -808,10 +810,14 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         }}
         onPointerUp={(e) => {
           e.currentTarget.releasePointerCapture(e.pointerId);
+          knob.current?.removeAttribute("data-held");
           commit();
         }}
         // A cancelled press (the system took the pointer) still keeps the colour it reached.
-        onPointerCancel={commit}
+        onPointerCancel={() => {
+          knob.current?.removeAttribute("data-held");
+          commit();
+        }}
         // The arrow keys move through the field from the keyboard, a step at a time (a larger one with Shift).
         onKeyDown={(e) => {
           const step = e.shiftKey ? 0.1 : 0.02;
@@ -829,7 +835,7 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         <span
           ref={knob}
           aria-hidden
-          className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]"
+          className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)] transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] data-held:scale-[1.28] data-held:shadow-[0_0_0_1px_rgb(0_0_0/0.18),0_8px_18px_rgb(0_0_0/0.32)]"
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
         />
       </div>
@@ -850,6 +856,7 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
 // press or the key ends.
 function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string; onChange: (h: number) => void; onDone: () => void }) {
   const strip = useRef<HTMLDivElement>(null);
+  const [held, setHeld] = useState(false);
   const at = (x: number) => {
     const r = strip.current?.getBoundingClientRect();
     if (!r) return;
@@ -867,11 +874,18 @@ function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string
       onPointerDown={(e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
         e.currentTarget.setPointerCapture(e.pointerId);
+        setHeld(true);
         at(e.clientX);
       }}
       onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && at(e.clientX)}
-      onPointerUp={onDone}
-      onPointerCancel={onDone}
+      onPointerUp={() => {
+        setHeld(false);
+        onDone();
+      }}
+      onPointerCancel={() => {
+        setHeld(false);
+        onDone();
+      }}
       onKeyDown={(e) => {
         const step = e.shiftKey ? 20 : 4;
         const by = e.key === "ArrowRight" || e.key === "ArrowUp" ? step : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -step : 0;
@@ -887,7 +901,8 @@ function HueStrip({ hue, label, onChange, onDone }: { hue: number; label: string
       <span aria-hidden className="absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full bg-[linear-gradient(to_right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)] shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]" />
       <span
         aria-hidden
-        className="pointer-events-none absolute top-0 size-7 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]"
+        data-held={held || undefined}
+        className="pointer-events-none absolute top-0 size-7 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)] transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] data-held:scale-[1.28] data-held:shadow-[0_0_0_1px_rgb(0_0_0/0.18),0_8px_18px_rgb(0_0_0/0.32)]"
         style={{ left: `calc((100% - 28px) * ${hue / 359})`, background: `hsl(${hue} 100% 50%)` }}
       />
     </div>

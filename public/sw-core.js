@@ -1125,7 +1125,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   // A language's words (public/i18n, named by their contents): kept once fetched, so switching language works offline after.
-  if (url.pathname.startsWith("/stickers/") || url.pathname.startsWith("/i18n/")) event.respondWith(publicFile(request));
+  // Parley Plus's artwork (its stickers, the benefits' pictures, the icons and the ringtones' covers) likewise: kept as first
+  // shown, so the Plus page and the pickers draw it at once on every later visit.
+  if (/^\/(?:stickers|i18n|plus-art|plus-icons|ringtones)\//.test(url.pathname)) event.respondWith(publicFile(request));
 });
 
 const SHARE_CACHE = "parley-share";

@@ -8,6 +8,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import dynamic from "next/dynamic";
+import { AnimatePresence, motion } from "motion/react";
 import { Lock, Minus, Pause, Play, Plus as PlusIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DEFAULT_RINGTONE, PLUS_RINGTONES, type RingtoneId, type RingtoneName } from "@/lib/ringtones";
@@ -17,7 +18,7 @@ import { ringtoneKey, ringtoneName } from "./ringtone-name";
 import { CoverTile } from "./cover-tile";
 import { useApp } from "./provider";
 import { previewLevels, previewRingtone, stopRingtonePreview } from "./tone-preview";
-import { Button, NotchedField, Sheet, Switch, useReduceMotion } from "./ui";
+import { Button, NotchedField, Sheet, Spinner, Switch, useReduceMotion } from "./ui";
 import { PlusHeading } from "./plus-heading";
 import { usePlusGate } from "./plus-gate";
 
@@ -31,17 +32,26 @@ function useSounds(): SoundListing[] {
   return useSyncExternalStore((l) => subscribeSounds(me, l), soundsSnapshot, serverSounds);
 }
 
-// Live bars over a cover while its ringtone plays: the sound's own loudness, five bands, drawn each frame.
+// What plays, over its cover: one small glass pill at the foot, the pause sign and five bars that move with the sound's own
+// loudness (five bands). Each bar rises at once with a beat and falls back slowly, so they read as a meter, not a flicker,
+// and they are drawn straight onto the page each frame, not through a render. The pill grows in as it starts and away as it
+// stops.
 function Listening({ on }: { on: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (!on) return;
     const bands = new Float32Array(5);
+    const shown = new Float32Array(5).fill(0.2);
     let raf = 0;
     const draw = () => {
       const el = ref.current;
-      if (el && previewLevels(bands)) {
-        el.querySelectorAll<HTMLElement>("i").forEach((bar, i) => (bar.style.transform = `scaleY(${0.18 + bands[i] * 0.82})`));
+      if (el) {
+        const live = previewLevels(bands);
+        el.querySelectorAll<HTMLElement>("i").forEach((bar, i) => {
+          const want = live ? 0.2 + bands[i] * 0.8 : 0.2;
+          shown[i] += (want - shown[i]) * (want > shown[i] ? 0.55 : 0.12);
+          bar.style.transform = `scaleY(${shown[i].toFixed(3)})`;
+        });
       }
       raf = requestAnimationFrame(draw);
     };
@@ -49,10 +59,19 @@ function Listening({ on }: { on: boolean }) {
     return () => cancelAnimationFrame(raf);
   }, [on]);
   return (
-    <span ref={ref} aria-hidden className={cn("pointer-events-none absolute inset-x-0 bottom-2 flex h-6 items-end justify-center gap-[3px] transition-opacity duration-200", on ? "opacity-100" : "opacity-0")}>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <i key={i} className="block h-full w-[4px] origin-bottom scale-y-[0.18] rounded-full bg-white shadow-[0_1px_3px_rgb(0_0_0/0.35)]" />
-      ))}
+    <span
+      aria-hidden
+      className={cn(
+        "pointer-events-none absolute inset-x-0 bottom-2 mx-auto flex h-7 w-fit items-center gap-2 rounded-full bg-black/45 ps-2.5 pe-3 text-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.45)] backdrop-blur-md transition-[opacity,scale] duration-300 ease-[cubic-bezier(0.34,1.3,0.64,1)]",
+        on ? "scale-100 opacity-100" : "scale-75 opacity-0",
+      )}
+    >
+      <Pause size={10} fill="currentColor" strokeWidth={0} className="shrink-0" />
+      <span ref={ref} className="flex h-3.5 items-center gap-[2.5px]">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <i key={i} className="block h-full w-[3px] scale-y-[0.2] rounded-full bg-white will-change-transform" />
+        ))}
+      </span>
     </span>
   );
 }
@@ -90,6 +109,7 @@ function Cover({
   editing,
   onRemove,
   group,
+  own = false,
 }: {
   id: string;
   label: string;
@@ -101,10 +121,22 @@ function Cover({
   editing?: boolean;
   onRemove?: () => void;
   group: string;
+  // One of your own: it grows in when made, shrinks away when deleted, and the others glide to close the gap.
+  own?: boolean;
 }) {
   const t = useT();
+  const reduce = useReduceMotion();
+  const moves = own && !reduce;
   return (
-    <li role="none" className="relative flex min-w-0 flex-col items-center gap-1.5">
+    <motion.li
+      role="none"
+      layout={moves ? "position" : false}
+      initial={moves ? { opacity: 0, scale: 0.6 } : false}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={moves ? { opacity: 0, scale: 0.6, transition: { duration: 0.2, ease: [0.4, 0, 1, 1] } } : undefined}
+      transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.9 }}
+      className="relative flex min-w-0 flex-col items-center gap-1.5"
+    >
       <button
         type="button"
         role="radio"
@@ -127,22 +159,26 @@ function Cover({
             <Lock size={11} strokeWidth={2.4} />
           </span>
         )}
-        <span aria-hidden className={cn("absolute start-2 top-2 grid size-6 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-opacity", playing ? "opacity-100" : "opacity-0")}>
-          <Pause size={11} fill="currentColor" strokeWidth={0} />
-        </span>
       </button>
-      {editing && onRemove && (
-        <button
-          type="button"
-          aria-label={t("settings.ringtone.delete", { name: label })}
-          onClick={onRemove}
-          className="absolute -start-1.5 -top-1.5 z-10 grid size-7 place-items-center rounded-full bg-(--danger) text-white shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
-        >
-          <Minus size={15} strokeWidth={3} />
-        </button>
-      )}
+      <AnimatePresence initial={false}>
+        {editing && onRemove && (
+          <motion.button
+            key="remove"
+            type="button"
+            aria-label={t("settings.ringtone.delete", { name: label })}
+            onClick={onRemove}
+            initial={reduce ? false : { opacity: 0, scale: 0.4 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduce ? undefined : { opacity: 0, scale: 0.4, transition: { duration: 0.14 } }}
+            transition={{ type: "spring", stiffness: 520, damping: 26 }}
+            className="absolute -start-1.5 -top-1.5 z-10 grid size-7 place-items-center rounded-full bg-(--danger) text-white shadow-[0_2px_6px_rgb(0_0_0/0.25)]"
+          >
+            <Minus size={15} strokeWidth={3} />
+          </motion.button>
+        )}
+      </AnimatePresence>
       <span className={cn("w-full truncate text-center text-[13px] leading-tight", on ? "font-semibold" : "font-medium text-foreground/85")}>{label}</span>
-    </li>
+    </motion.li>
   );
 }
 
@@ -189,6 +225,8 @@ export function RingtoneSheet({
       setPicked(null);
     }
   }
+  // The last one deleted, there is nothing left to edit.
+  if (editing && sounds.length === 0) setEditing(false);
   const [file, setFile] = useState<File | null>(null);
   const picker = useRef<HTMLInputElement>(null);
   const group = useId();
@@ -223,6 +261,8 @@ export function RingtoneSheet({
   };
   const make = () => {
     if (!member) return setPerk("ringtones");
+    // Making a new one ends deleting: it comes back to a list at rest, not one still showing its delete marks.
+    setEditing(false);
     if (sounds.length >= MAX_SOUNDS) return toast(t("settings.ringtone.full", { count: MAX_SOUNDS }));
     picker.current?.click();
   };
@@ -299,12 +339,14 @@ export function RingtoneSheet({
                   </button>
                   <span className="w-full text-center text-[12.5px] leading-tight text-muted-foreground">{t("settings.ringtone.make")}</span>
                 </li>
-                {sounds.map((s) => {
-                  const ref = `sound:${s.id}`;
-                  return (
-                    <Cover key={s.id} id={ref} label={s.name || t("settings.ringtone.yourSound")} on={current === ref} playing={playing === ref} onTap={() => (editing ? undefined : tap(ref))} art={<SoundCover id={s.id} peaks={s.peaks} />} editing={editing} onRemove={() => remove(s)} group={group} />
-                  );
-                })}
+                <AnimatePresence initial={false}>
+                  {sounds.map((s) => {
+                    const ref = `sound:${s.id}`;
+                    return (
+                      <Cover key={s.id} own id={ref} label={s.name || t("settings.ringtone.yourSound")} on={current === ref} playing={playing === ref} onTap={() => (editing ? undefined : tap(ref))} art={<SoundCover id={s.id} peaks={s.peaks} />} editing={editing} onRemove={() => remove(s)} group={group} />
+                    );
+                  })}
+                </AnimatePresence>
               </ul>
             </section>
           )}
@@ -330,6 +372,7 @@ export function RingtoneSheet({
         onClose={() => setFile(null)}
         onSaved={(id) => {
           setFile(null);
+          setEditing(false);
           setCurrent(id);
           onPick(id);
           toast(t("settings.ringtone.saved"));
@@ -529,7 +572,8 @@ function SoundMaker({ file, onClose, onSaved, layer }: { file: File | null; onCl
               {(peaks.length ? peaks : Array.from({ length: 120 }, (_, i) => 0.25 + 0.2 * Math.sin(i / 4))).map((p, i, all) => {
                 const at = (i / all.length) * total;
                 const inside = buffer && at >= from && at <= from + length;
-                return <i key={i} className={cn("block flex-1 rounded-full transition-colors", buffer ? (inside ? "bg-foreground/80" : "bg-foreground/[0.16]") : "skeleton-bar bg-foreground/[0.08]")} style={{ height: `${8 + p * 84}%` }} />;
+                // Read, each bar grows from the waiting wave to the sound's own height, a little after the one before it.
+                return <i key={i} className={cn("block flex-1 rounded-full transition-[height,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]", buffer ? (inside ? "bg-foreground/80" : "bg-foreground/[0.16]") : "skeleton-bar bg-foreground/[0.08]")} style={{ height: `${8 + p * 84}%`, transitionDelay: buffer ? `${Math.round((i / all.length) * 220)}ms, 0ms` : undefined }} />;
               })}
             </div>
             {buffer && (
@@ -577,7 +621,7 @@ function SoundMaker({ file, onClose, onSaved, layer }: { file: File | null; onCl
         </div>
         <NotchedField id="ringtone-name" label={t("settings.ringtone.name")} value={name} onChange={(v) => setName(v.slice(0, 32))} maxLength={32} dir="auto" />
         <Button onClick={() => void save()} disabled={!buffer || busy} className="w-full">
-          {t("settings.ringtone.save")}
+          {busy ? <Spinner size={16} /> : t("settings.ringtone.save")}
         </Button>
       </div>
     </Sheet>

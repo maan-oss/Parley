@@ -19,6 +19,7 @@
 		5A7C1D2E3F4A5B6C7D8E9F01 /* ParleyFilesPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7C1D2E3F4A5B6C7D8E9F03 /* ParleyFilesPlugin.swift */; };
 		5A7C1D2E3F4A5B6C7D8E9F11 /* ParleyAudioPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7C1D2E3F4A5B6C7D8E9F13 /* ParleyAudioPlugin.swift */; };
 		5A7C1D2E3F4A5B6C7D8EB002 /* ParleyBrowserPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7C1D2E3F4A5B6C7D8EB001 /* ParleyBrowserPlugin.swift */; };
+		5A7C1D2E3F4A5B6C7D8EC002 /* ParleyIconPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7C1D2E3F4A5B6C7D8EC001 /* ParleyIconPlugin.swift */; };
 		5A7C1D2E3F4A5B6C7D8E9F02 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A7C1D2E3F4A5B6C7D8E9F04 /* MainViewController.swift */; };
 /* End PBXBuildFile section */
 
@@ -37,6 +38,7 @@
 		5A7C1D2E3F4A5B6C7D8E9F03 /* ParleyFilesPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParleyFilesPlugin.swift; sourceTree = "<group>"; };
 		5A7C1D2E3F4A5B6C7D8E9F13 /* ParleyAudioPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParleyAudioPlugin.swift; sourceTree = "<group>"; };
 		5A7C1D2E3F4A5B6C7D8EB001 /* ParleyBrowserPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParleyBrowserPlugin.swift; sourceTree = "<group>"; };
+		5A7C1D2E3F4A5B6C7D8EC001 /* ParleyIconPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParleyIconPlugin.swift; sourceTree = "<group>"; };
 		5A7C1D2E3F4A5B6C7D8E9F04 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -79,6 +81,7 @@
 				5A7C1D2E3F4A5B6C7D8E9F03 /* ParleyFilesPlugin.swift */,
 				5A7C1D2E3F4A5B6C7D8E9F13 /* ParleyAudioPlugin.swift */,
 				5A7C1D2E3F4A5B6C7D8EB001 /* ParleyBrowserPlugin.swift */,
+				5A7C1D2E3F4A5B6C7D8EC001 /* ParleyIconPlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -175,6 +178,7 @@
 				5A7C1D2E3F4A5B6C7D8E9F01 /* ParleyFilesPlugin.swift in Sources */,
 				5A7C1D2E3F4A5B6C7D8E9F11 /* ParleyAudioPlugin.swift in Sources */,
 				5A7C1D2E3F4A5B6C7D8EB002 /* ParleyBrowserPlugin.swift in Sources */,
+				5A7C1D2E3F4A5B6C7D8EC002 /* ParleyIconPlugin.swift in Sources */,
 				9582B6832FE993A70072D4E8 /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -314,7 +318,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 958DCC722DB07C7200EA8C5F /* debug.xcconfig */;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-gloss AppIcon-glitter AppIcon-clay AppIcon-neon AppIcon-nebula AppIcon-candy AppIcon-velvet AppIcon-sunset AppIcon-outline AppIcon-mono AppIcon-tide AppIcon-ember AppIcon-dusk AppIcon-rose AppIcon-fern";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;
@@ -336,7 +342,9 @@
 		504EC3181FED79650016851F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIcon-gloss AppIcon-glitter AppIcon-clay AppIcon-neon AppIcon-nebula AppIcon-candy AppIcon-velvet AppIcon-sunset AppIcon-outline AppIcon-mono AppIcon-tide AppIcon-ember AppIcon-dusk AppIcon-rose AppIcon-fern";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				INFOPLIST_FILE = App/Info.plist;

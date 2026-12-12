@@ -1357,12 +1357,11 @@ html[data-contrast="high"].dark {
 /* A text field: the glass surface with a lighter shadow. Focus changes the edge and nothing else: the edge darkens to
    the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
    data-invalid="true" turns the edge to the error colour. */
+/* A field is one even colour inside its line: no light edge along its top (on a tinted look it read as a white strip). */
 @utility field {
   background-color: var(--field);
   border: 1px solid var(--glass-line);
-  box-shadow:
-    inset 0 1px 0 var(--glass-edge),
-    0 1px 2px rgb(0 0 0 / 0.04);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
   transition:
     border-color var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow var(--dur-base) cubic-bezier(0.22, 1, 0.36, 1);
@@ -1372,7 +1371,7 @@ html[data-contrast="high"].dark {
   /* An error is the border and the message under it. No halo: that read as a glow, not a warning. */
   &[data-invalid="true"] {
     border-color: color-mix(in oklab, var(--destructive) 70%, transparent);
-    box-shadow: inset 0 1px 0 var(--glass-edge);
+    box-shadow: none;
   }
 }
 /* An outlined field whose name sits inside it until it's used, then glides up onto its own border line, which opens round
@@ -5210,8 +5209,18 @@ html[data-look-reveal]::view-transition-new(root) {
 html[data-look-reveal]::view-transition-old(root) {
   z-index: 0;
 }
+/* A page change in progress never stands in the way of the finger: taps, swipes and scrolls go to the page under it, so the
+   next look can be picked, and the row of looks swiped, while one still opens out. */
+::view-transition {
+  pointer-events: none;
+}
 html[data-look-reveal]::view-transition-new(root) {
   z-index: 1;
+}
+/* Nothing on the page moves on its own while the new colours open out: a segmented control's thumb, say, would otherwise be
+   drawn in the new colours at once, outside the circle. */
+html[data-look-reveal] * {
+  view-transition-name: none !important;
 }
 
 /* The icon picked, landing in the places it shows (plus-pages.tsx, IconPlaces). */

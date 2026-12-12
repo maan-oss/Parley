@@ -275,34 +275,52 @@ export function PerkThumb({ perk, wide = false }: { perk: PerkKey; wide?: boolea
   );
 }
 
-// A benefit as a small picture, for a list of them (the gift's sheet on the Plus page): the art of its sheet, still.
-export function PerkMini({ perk }: { perk: PerkKey }) {
+// A benefit as a picture on its own tile, for a list of them (the sheet of what Plus gives): the art of its sheet, still.
+// `big`: the grid's size, the picture filling most of a 68 px tile.
+export function PerkMini({ perk, big = false }: { perk: PerkKey; big?: boolean }) {
   let art: React.ReactNode;
-  if (perk === "stickers") art = <span className="block size-[38px]"><PlusStickerArt id="plus-hi" playing={false} /></span>;
+  const box = big ? "size-[58px]" : "size-[38px]";
+  if (perk === "stickers") art = <span className={cn("block", box)}><PlusStickerArt id="plus-hi" playing={false} /></span>;
   // eslint-disable-next-line @next/next/no-img-element
-  else if (perk === "icon") art = <img src={iconSrc("gloss")} alt="" draggable={false} className="size-[34px] rounded-[9px] shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]" />;
+  else if (perk === "icon") art = <img src={iconSrc("gloss")} alt="" draggable={false} className={cn("shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]", big ? "size-[50px] rounded-[13px]" : "size-[34px] rounded-[9px]")} />;
   else if (perk === "ringtones")
     art = (
-      <span className="relative block size-[34px] overflow-hidden rounded-[9px] shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]">
+      <span className={cn("relative block overflow-hidden shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]", big ? "size-[50px] rounded-[13px]" : "size-[34px] rounded-[9px]")}>
         <CoverTile id="lantern" playing={false} />
       </span>
     );
-  else art = <ArtSprite art={PERK_ART[perk as PicturedPerk]} playing={false} className="size-[40px]" />;
+  else art = <ArtSprite art={PERK_ART[perk as PicturedPerk]} playing={false} className={big ? "size-[62px]" : "size-[40px]"} />;
   return (
-    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-[color-mix(in_oklab,var(--metal-mid)_10%,transparent)]">
+    <span aria-hidden className={cn("grid shrink-0 place-items-center bg-[color-mix(in_oklab,var(--metal-mid)_10%,transparent)]", big ? "size-[68px] rounded-[20px]" : "size-11 rounded-[14px]")}>
       {art}
     </span>
   );
 }
 
-// The gift itself, moving while it can be seen: the top of the sheet of what Plus gives.
-export function GiftArt() {
-  const [ref, on] = useInView<HTMLDivElement>(0.3);
-  const reduce = usePrefersReducedMotion();
-  return (
-    <div ref={ref} className="relative flex h-[150px] items-center justify-center">
-      <Glow />
-      <ArtSprite art={PERK_ART.gift} playing={on && !reduce} className="relative size-[150px]" />
-    </div>
-  );
+// The Plus page's pictures, fetched at a quiet moment before it opens (Settings, for an account that has Plus or is offered
+// it), stills first: once kept (the browser's copy and the service worker's, sw-core.js), the page draws them with its first
+// frame instead of filling in one by one. Once a visit.
+let warmed = false;
+export function warmPlusArt() {
+  if (warmed || typeof window === "undefined") return;
+  warmed = true;
+  const stills = ["colours", "lists", "pins"].map((id) => `/plus-art/still/${id}.webp`);
+  const stickers = ["hi", "starStruck", "cool", "inLove"].map((id) => `plus-${id}`);
+  const covers: RingtoneName[] = ["marimba", "lantern", "kite"];
+  const icons = ["neon", "gloss", "velvet", "sunset", "tide", "ember", "fern", "dusk", "rose"];
+  const urls = [
+    ...stills,
+    ...stickers.map((id) => `/stickers/still/${id}.webp`),
+    ...covers.map((id) => `/ringtones/still/${id}.webp`),
+    ...icons.map((id) => iconSrc(id)),
+    ...["colours", "lists", "pins"].map((id) => `/plus-art/${id}.webp`),
+    ...stickers.map((id) => `/stickers/${id}.webp`),
+    ...covers.map((id) => `/ringtones/${id}.webp`),
+  ];
+  for (const url of urls) {
+    const img = new Image();
+    img.decoding = "async";
+    img.fetchPriority = "low";
+    img.src = url;
+  }
 }

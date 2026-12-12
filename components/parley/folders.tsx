@@ -2,18 +2,19 @@
 
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
-import { BellRing, ChevronRight, Lock, PhoneIncoming, Trash2, Wallpaper } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import { BellRing, ChevronRight, Lock, Minus, PhoneIncoming, Plus, Search, Trash2, Wallpaper } from "lucide-react";
 import { ringtoneName } from "./ringtone-name";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { Key } from "@/lib/i18n";
 import type { ToneName } from "@/lib/types";
 import {  } from "@/lib/cn";
 import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
-import type { ChatFolder, FolderRules, Id } from "@/lib/types";
+import type { Chat, ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
 import { PlusHeading } from "./plus-heading";
 import { uid, useApp } from "./provider";
-import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, PickMark } from "./ui";
+import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, PickMark, Unfold } from "./ui";
 
 // A folder's theme, alert tone and ringtone (Parley Plus), each chosen in its own sheet, loaded when first opened.
 const WallpaperSheet = dynamic(() => import("./pickers").then((m) => m.WallpaperSheet), { ssr: false });
@@ -69,52 +70,29 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
   };
 
   return (
-    <div className="flex flex-col gap-4 px-5 pt-1 pb-6">
+    <div className="flex flex-col gap-6 px-5 pt-1 pb-6">
       {/* The name field waits to be pressed: the sheet opens on its choices, not on a keyboard. */}
       <NotchedField id="folder-name" label={t("chats.folders.name")} value={name} onChange={(v) => setName(v.slice(0, FOLDER_NAME_MAX))} onKeyDown={onKey} maxLength={FOLDER_NAME_MAX} dir="auto" className="mt-1.5" />
 
-      {/* Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. */}
-      <div className="flex flex-col gap-2">
-        <SectionLabel>{t("chats.folders.auto")}</SectionLabel>
+      {/* Chats the folder takes in by itself, and the ones it leaves out, so it keeps up without being edited. Each heading
+          sits close over its own card and well clear of the one before it. */}
+      <section className="flex flex-col gap-2">
+        <SectionLabel className="px-1 pb-0">{t("chats.folders.auto")}</SectionLabel>
         <div className="glass flex flex-col rounded-[20px]">
           <RuleRow label={t("chats.folders.rule.groups")} checked={!!rules.groups} onChange={rule("groups")} />
           <RuleRow label={t("chats.folders.rule.direct")} checked={!!rules.direct} onChange={rule("direct")} />
           <RuleRow label={t("chats.folders.rule.unread")} checked={!!rules.unread} onChange={rule("unread")} />
         </div>
-        <SectionLabel>{t("chats.folders.leaveOut")}</SectionLabel>
+      </section>
+      <section className="flex flex-col gap-2">
+        <SectionLabel className="px-1 pb-0">{t("chats.folders.leaveOut")}</SectionLabel>
         <div className="glass flex flex-col rounded-[20px]">
           <RuleRow label={t("chats.folders.rule.excludeMuted")} checked={!!rules.excludeMuted} onChange={rule("excludeMuted")} />
           <RuleRow label={t("chats.folders.rule.excludeRead")} checked={!!rules.excludeRead} onChange={rule("excludeRead")} />
         </div>
-      </div>
+      </section>
 
-      <div className="flex flex-col gap-2">
-        <SectionLabel>{t("chats.folders.chats")}</SectionLabel>
-        {chats.length === 0 ? (
-          <p className="px-1 text-[14px] text-muted-foreground">{t("chats.folders.noChats")}</p>
-        ) : (
-          <ul role="list" className="scroll-edge flex max-h-[46vh] flex-col gap-1.5 overflow-y-auto">
-            {chats.map((c) => {
-              const on = picked.includes(c.id);
-              return (
-                <li key={c.id}>
-                  <button
-                    type="button"
-                    role="checkbox"
-                    aria-checked={on}
-                    onClick={() => toggle(c.id)}
-                    className="glass flex w-full items-center gap-3 rounded-[18px] px-3 py-2.5 text-start transition-transform duration-base active:scale-[0.98]"
-                  >
-                    <Avatar name={c.name} hue={c.hue} photo={c.photo} size={38} />
-                    <span className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
-                    <PickMark on={on} size={24} />
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      <FolderChats chats={chats} picked={picked} onToggle={toggle} startOpen={!folder} />
 
       {plusShown && <FolderLook look={look} member={member} onOpen={(k) => setLookSheet(member ? k : "perk")} />}
 
@@ -157,6 +135,91 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
         </>
       )}
     </div>
+  );
+}
+
+// The chats picked by hand: a card of them, each with a way out, and under it the way to add more, a search over your chats
+// that opens in place (a new folder opens with it, since picking is what it is made for). Everything is part of the sheet's
+// own page: no list scrolling inside it, so nothing is cut short or faded at either end, and however many chats there are
+// the search finds one without a long walk.
+function FolderChats({ chats, picked, onToggle, startOpen }: { chats: Chat[]; picked: Id[]; onToggle: (id: Id) => void; startOpen: boolean }) {
+  const { t } = useI18n();
+  const [adding, setAdding] = useState(startOpen && picked.length === 0 && chats.length > 0);
+  const [query, setQuery] = useState("");
+  const byId = useMemo(() => new Map(chats.map((c) => [c.id, c])), [chats]);
+  const inFolder = picked.map((id) => byId.get(id)).filter((c): c is Chat => !!c);
+  const q = query.trim().toLowerCase();
+  const found = chats.filter((c) => !picked.includes(c.id) && (!q || c.name.toLowerCase().includes(q))).slice(0, 40);
+  if (chats.length === 0)
+    return (
+      <section className="flex flex-col gap-2">
+        <SectionLabel className="px-1 pb-0">{t("chats.folders.chats")}</SectionLabel>
+        <p className="px-1 text-[14px] text-muted-foreground">{t("chats.folders.noChats")}</p>
+      </section>
+    );
+  return (
+    <section className="flex flex-col gap-2" data-folder-chats>
+      <SectionLabel className="px-1 pb-0">{t("chats.folders.chats")}</SectionLabel>
+      {inFolder.length > 0 && (
+        <ul role="list" className="glass flex flex-col overflow-hidden rounded-[20px]">
+          <AnimatePresence initial={false}>
+            {inFolder.map((c) => (
+              <Unfold as="li" key={c.id} className="border-b border-foreground/[0.07] last:border-b-0">
+                <div className="flex min-h-[58px] items-center gap-3 px-3.5 py-2">
+                  <Avatar name={c.name} hue={c.hue} photo={c.photo} size={38} />
+                  <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
+                  <button type="button" role="checkbox" aria-checked aria-label={c.name} onClick={() => onToggle(c.id)} className="hit-area relative grid size-7 shrink-0 place-items-center rounded-full bg-(--danger) text-white transition-transform active:scale-90">
+                    <Minus size={15} strokeWidth={3} aria-hidden />
+                  </button>
+                </div>
+              </Unfold>
+            ))}
+          </AnimatePresence>
+        </ul>
+      )}
+      <AnimatePresence initial={false} mode="popLayout">
+        {adding ? (
+          <Unfold key="add" className="flex flex-col gap-2.5 pt-1">
+            <label data-search-field className="search-field flex h-11 items-center gap-2.5 rounded-full px-4">
+              <Search size={16} className="shrink-0 text-muted-foreground" aria-hidden />
+              <input autoComplete="off" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("chats.favorites.search")} aria-label={t("chats.favorites.search")} className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" />
+            </label>
+            <ul role="list" className="glass flex flex-col overflow-hidden rounded-[20px]">
+              {found.map((c) => (
+                <li key={c.id} className="border-b border-foreground/[0.07] last:border-b-0">
+                  <button type="button" role="checkbox" aria-checked={false} aria-label={c.name} onClick={() => onToggle(c.id)} className="focus-inset flex min-h-[58px] w-full items-center gap-3 px-3.5 py-2 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]">
+                    <Avatar name={c.name} hue={c.hue} photo={c.photo} size={38} />
+                    <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-medium">{c.name}</span>
+                    <span aria-hidden className="metal grid size-7 shrink-0 place-items-center rounded-full">
+                      <Plus size={15} strokeWidth={2.4} />
+                    </span>
+                  </button>
+                </li>
+              ))}
+              {found.length === 0 && <li className="px-4 py-5 text-center text-[13.5px] text-muted-foreground">{t("chats.favorites.noMatch")}</li>}
+            </ul>
+            <Button
+              variant="glass"
+              onClick={() => {
+                setAdding(false);
+                setQuery("");
+              }}
+            >
+              {t("common.done")}
+            </Button>
+          </Unfold>
+        ) : (
+          <Unfold key="more">
+            <button type="button" onClick={() => setAdding(true)} disabled={picked.length >= MAX_FOLDER_CHATS} className="glass flex min-h-[54px] w-full items-center gap-3 rounded-[20px] px-3.5 text-start text-[15px] font-medium transition-transform active:scale-[0.98] disabled:opacity-50">
+              <span aria-hidden className="metal grid size-8 shrink-0 place-items-center rounded-full">
+                <Plus size={16} strokeWidth={2.3} />
+              </span>
+              {t("chats.favorites.addMore")}
+            </button>
+          </Unfold>
+        )}
+      </AnimatePresence>
+    </section>
   );
 }
 

@@ -88,9 +88,13 @@ function trackBack() {
     holdLeaving(stack[stack.length - 1] ?? at, at);
     const steps = pendingSteps;
     pendingSteps = 1;
-    if (steps > 1 && stack.length > steps && stack[stack.length - 1 - steps] === at) stack.length -= steps;
-    else if (stack.length >= 2 && stack[stack.length - 2] === at) stack.pop();
-    else if (stack[stack.length - 1] !== at) stack.push(at);
+    if (steps > 1 && stack.length > steps && stack[stack.length - 1 - steps] === at) {
+      stack.length -= steps;
+      markBack();
+    } else if (stack.length >= 2 && stack[stack.length - 2] === at) {
+      stack.pop();
+      markBack();
+    } else if (stack[stack.length - 1] !== at) stack.push(at);
     saveStack();
   });
 }
@@ -122,6 +126,11 @@ function holdLeaving(from: string, to: string) {
 
 // When Parley's own back arrow last stepped back (screen-push.tsx reads it: that move is Parley's to play, not the browser's).
 export let appBackAt = -Infinity;
+// When the last step back of any kind was taken (an arrow, the phone's back): a page drawn just after it is one come back to,
+// and takes up the place it was scrolled to (shell.tsx, ScrollPage).
+let backAt = -1e9;
+const markBack = () => (backAt = performance.now());
+export const cameBack = () => performance.now() - backAt < 1500;
 
 // Back to where you came from, as on an iPhone: the screen before this one in this tab. Only when there is none (a link
 // opened straight here, a fresh tab, a reload of a deep page) does the arrow go up to the screen this one sits under
@@ -138,6 +147,7 @@ export function goBack(router: { back: () => void; replace: (href: string) => vo
     return;
   }
   holdLeaving(here(), parent);
+  markBack();
   router.replace(parent);
 }
 

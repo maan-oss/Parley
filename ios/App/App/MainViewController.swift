@@ -7,5 +7,6 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(ParleyFilesPlugin())
         bridge?.registerPluginInstance(ParleyAudioPlugin())
         bridge?.registerPluginInstance(ParleyBrowserPlugin())
+        bridge?.registerPluginInstance(ParleyIconPlugin())
     }
 }

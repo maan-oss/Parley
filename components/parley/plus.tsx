@@ -8,7 +8,7 @@
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronRight, Gem, Gift, Lock, Sparkles } from "lucide-react";
+import { ChevronRight, Gem, Gift, Lock, Sparkles } from "lucide-react";
 import { CHAT_STYLES, formatPrice, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
@@ -25,7 +25,7 @@ import { useApp } from "./provider";
 import { Avatar, Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
-import { GiftArt, MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
+import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, RingtoneSheet } from "./plus-pages";
 import { PlusLooks } from "./plus-looks";
 import { PlusSticker, stickerName } from "./sticker-art";
@@ -389,18 +389,22 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         </div>
       )}
 
-      {/* What Plus gives: each card opens that one thing (or, with Plus, goes to it). */}
-      <PerkGrid keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t(plusNow ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} />
-
       {plusNow ? (
         <>
-          {/* A member's page is also what Plus lets them set for their chats. */}
-          <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
+          {/* A member's page puts the biggest change first, then the smaller ones, then the rest of what they have: a whole
+              look (the app's colour, the chats' wallpaper, the icon and the ringtone in one tap), how a chat's header and
+              bubbles look, and the cards for each thing Plus gives. */}
           <PlusLooks premium={plusNow} />
+          <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
           <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
+          <PerkGrid keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t("settings.plus.whatYouHave")} />
         </>
       ) : (
-        <PerkGrid keys={MORE_PERKS} onOpen={openPerk} label={t("settings.plus.forChats")} />
+        <>
+          {/* What Plus gives: each card opens that one thing. */}
+          <PerkGrid keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t("settings.plus.whatYouGet")} />
+          <PerkGrid keys={MORE_PERKS} onOpen={openPerk} label={t("settings.plus.forChats")} />
+        </>
       )}
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
@@ -416,11 +420,18 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         </div>
       ) : (
         <div className="flex flex-col gap-2.5 pt-3" data-plus-renewal>
-          {!pastDue && (
-            <FitText min={0.8} className="px-1 text-center text-[13.5px] text-muted-foreground">
-              <span suppressHydrationWarning data-plus-dates>{dates}</span>
-            </FitText>
-          )}
+          {/* The page ends on a thank-you, large; a monthly plan's next date sits small under it. */}
+          <div className="flex flex-col items-center px-2 pt-3 pb-3 text-center" data-plus-thanks>
+            <span aria-hidden className="metal mb-3 grid size-11 place-items-center rounded-full">
+              <Gem size={19} strokeWidth={2.1} />
+            </span>
+            <p className="text-[24px] leading-[1.15] font-bold tracking-[-0.022em] text-balance">{t("settings.plus.forever")}</p>
+            {!pastDue && !forever && (
+              <FitText min={0.8} className="mt-1.5 text-[13.5px] text-muted-foreground">
+                <span suppressHydrationWarning data-plus-dates>{dates}</span>
+              </FitText>
+            )}
+          </div>
           {!forever && selling && (
             <>
               <Button className="w-full" onClick={() => void manage()} disabled={busy}>
@@ -614,38 +625,43 @@ export function PlusGiftButton() {
   );
 }
 
-// Everything Plus adds, each with a line on what it does. A member's list is what they have (each ticked, with how long it
-// lasts under the title); anyone else's is what they would get.
+// Everything Plus adds, as a grid of its pictures with their names. A member's sheet opens with a big thank-you (and, for a
+// monthly plan, when it renews or ends); anyone else's is simply what they would get.
 function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();
   const { lang } = useI18n();
   const { status } = usePlus(open);
   const { state } = useApp();
   const member = status ? !!status.plus : !!state.plus?.plus;
-  const perks = [...shownPerks(MAIN_PERKS), ...MORE_PERKS].map((key) => ({ key, ...PERKS[key] }));
+  const perks = [...shownPerks(MAIN_PERKS), ...MORE_PERKS];
   const lasts =
-    member && status
-      ? status.interval === "once"
-        ? t("settings.plus.forever")
-        : status.cancelAtEnd
-          ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
-          : t("settings.plus.renewsOn", { date: dateText(status.endsAt, lang) })
+    member && status && status.interval !== "once"
+      ? status.cancelAtEnd
+        ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
+        : t("settings.plus.renewsOn", { date: dateText(status.endsAt, lang) })
       : undefined;
   return (
-    <Sheet open={open} onClose={onClose} title={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} description={lasts}>
-      <GiftArt />
-      <ul className="flex flex-col px-4 pb-6" data-plus-perks>
-        {perks.map(({ key, row, text }) => (
-          <li key={key} className="flex items-start gap-3.5 py-2.5">
-            <PerkMini perk={key} />
-            <span className="min-w-0 flex-1 pt-px">
-              <span className="block text-[15px] leading-snug font-semibold">{t(row)}</span>
-              <span className="mt-0.5 block text-[13.5px] leading-snug text-pretty text-muted-foreground">{t(text)}</span>
-            </span>
-            {member && <Check size={18} strokeWidth={2.2} aria-hidden className="mt-2.5 shrink-0 text-(--metal-mid) dark:text-(--metal-top)" />}
-          </li>
-        ))}
-      </ul>
+    <Sheet open={open} onClose={onClose} title={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")}>
+      <div className="flex flex-col px-5 pb-6" data-plus-perks>
+        {member && (
+          <div className="flex flex-col items-center px-2 pt-1 pb-6 text-center">
+            <p className="text-[25px] leading-[1.15] font-bold tracking-[-0.022em] text-balance">{t("settings.plus.forever")}</p>
+            {lasts && (
+              <p className="mt-1.5 text-[14px] text-muted-foreground" suppressHydrationWarning>
+                {lasts}
+              </p>
+            )}
+          </div>
+        )}
+        <ul className="grid grid-cols-3 gap-x-2 gap-y-5">
+          {perks.map((key) => (
+            <li key={key} className="flex flex-col items-center gap-2 text-center">
+              <PerkMini perk={key} big />
+              <span className="text-[13px] leading-[1.2] font-medium text-balance">{t(PERKS[key].row)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Sheet>
   );
 }

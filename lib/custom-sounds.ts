@@ -67,7 +67,11 @@ function done<T>(req: IDBRequest<T>): Promise<T> {
     req.onerror = () => reject(req.error);
   });
 }
+// Sounds deleted on this device in this visit. A sync already under way when one was deleted (uploading it, or bringing it in
+// from another device) must not put it back: it showed again for a moment and went at the next sync.
+const gone = new Set<string>();
 async function save(s: CustomSound) {
+  if (gone.has(s.id)) return;
   items.set(s.id, s);
   names.set(s.id, s.name);
   try {
@@ -164,6 +168,7 @@ export async function deleteSound(account: string, ref: string): Promise<void> {
   const id = ref.replace(/^sound:/, "");
   const s = items.get(id);
   if (!s) return;
+  gone.add(id);
   const doc = s.vault?.doc ?? (await soundDocId(id));
   setDrops([...dropsOf().filter((d) => d.doc !== doc), { doc, file: s.vault?.file?.id }]);
   await forget(id);
@@ -244,11 +249,12 @@ async function runSync(account: string): Promise<void> {
   // The others' sounds that aren't here yet.
   const known = new Set([...items.values()].map((s) => s.vault?.doc).filter(Boolean));
   for (const [doc, rev] of remote) {
-    if (known.has(doc) || dropping.has(doc)) continue;
+    if (known.has(doc) || dropping.has(doc) || dropsOf().some((d) => d.doc === doc)) continue;
     try {
       const opened = await sealer.openWith<SoundDoc>(key, await v.soundParts.getDoc(doc));
       if (!opened || opened.v !== DOC_VERSION || !opened.sound?.file) continue;
       const { file, ...listing } = opened.sound;
+      if (gone.has(listing.id)) continue;
       const wav = await v.soundParts.openFile(file);
       const s: CustomSound = { ...listing, wav, vault: { doc, rev, file } };
       await save(s);
@@ -272,6 +278,11 @@ async function send(v: typeof import("./import/vault"), sealer: typeof import(".
   await v.soundParts.putDoc(doc, await sealer.sealWith(key, { v: DOC_VERSION, sound: listing } satisfies SoundDoc));
   await v.soundParts.putFile(doc, file.id, data);
   const rev = await v.soundParts.putDoc(doc, await sealer.sealWith(key, { v: DOC_VERSION, sound: { ...listing, file } } satisfies SoundDoc));
+  // Deleted while it went up: it comes straight out of the vault again at the next sync.
+  if (gone.has(s.id)) {
+    setDrops([...dropsOf().filter((d) => d.doc !== doc), { doc, file: file.id }]);
+    return;
+  }
   await save({ ...s, vault: { doc, rev, file } });
 }
 

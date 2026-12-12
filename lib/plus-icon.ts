@@ -1,9 +1,11 @@
-// Parley's icon, wherever this browser shows it: the tab (with the unread count on it, as Gmail does), the home screen when
+// Parley's icon, wherever it shows: the installed phone app's own icon on the home screen (lib/native/app-icon.ts), and in a
+// browser the tab (with the unread count on it, as Gmail does), the home screen when
 // Parley is added there (the web app manifest and Apple's touch icon), the count on that home-screen icon, and the alerts the
 // service worker shows (public/sw-core.js). Loaded only once there is an icon or a count to put somewhere (lib/plus-look.ts,
 // shell.tsx), so none of it is in the app's first load.
 import { DEFAULT_APP_ICON, isAppIcon } from "./billing-rules";
 import { LOOK_COOKIE } from "./plus-look-script";
+import { setAppIcon } from "./native/app-icon";
 
 let icon = DEFAULT_APP_ICON;
 let count = 0;
@@ -95,6 +97,7 @@ export function settleIcon(id: string, saved: string): void {
   // Chrome reads the manifest again when Parley added to a home screen is opened, and takes a new icon from it.
   setHref('link[rel="manifest"]', manifest);
   void paintTab();
+  setAppIcon(icon);
   setTabCount(Number(document.documentElement.dataset.unread) || 0);
   // The service worker's alerts show it too: it keeps the icon of each account on this device.
   const account = document.querySelector<HTMLMetaElement>('meta[name="parley-account"]')?.content ?? "";

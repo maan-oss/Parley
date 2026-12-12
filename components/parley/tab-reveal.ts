@@ -187,6 +187,8 @@ function watch(again: boolean) {
     const shape = report.describeBlank(box, area, { screen: !!screen, covered, hidden, uncovered: uncovered.size });
     if (covered) screen!.removeAttribute("data-screen-covered");
     if (hidden) screen!.style.removeProperty("display");
+    // A screen pushed out of view by a margin or a move left on it (a tab's title once pulled Chats up by a screen's height).
+    if (screen) screen.style.marginTop = screen.style.transform = "";
     requestAnimationFrame(() => {
       const fixed = seen(box);
       report.sendBlank(`${shape}\nfixed=${fixed}`);

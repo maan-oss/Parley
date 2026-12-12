@@ -52,6 +52,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ParleySimPlugin.class);
         registerPlugin(ParleyLocationPlugin.class);
         registerPlugin(ParleyPushPlugin.class);
+        registerPlugin(ParleyIconPlugin.class);
         super.onCreate(savedInstanceState);
         // The page's file pickers, with a camera's HEIF photos handed over as JPEG (ParleyChromeClient.java).
         bridge.getWebView().setWebChromeClient(new ParleyChromeClient(bridge));
@@ -220,6 +221,13 @@ public class MainActivity extends BridgeActivity {
     public void onPause() {
         foreground = false;
         super.onPause();
+    }
+
+    // Left: an app icon chosen in Settings meanwhile goes on the home screen now (ParleyIconPlugin).
+    @Override
+    public void onStop() {
+        super.onStop();
+        ParleyIconPlugin.applyPending(getApplicationContext());
     }
 
     // ----- Picture in picture -----

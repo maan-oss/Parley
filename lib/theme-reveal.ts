@@ -1,0 +1,36 @@
+// A change to the whole page's colours shown opening out in a circle from a point: Appearance's Light, Dark and Automatic
+// (lib/theme.ts) and a Plus look taken on (components/parley/plus-looks.tsx). Kept off the app's first load.
+type VT = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
+let running: VT | null = null;
+// A change to the whole page's colours shown opening out in a circle from a point (a View Transition: the new page is clipped
+// to a widening circle over a picture of the old), or crossfading quickly without one. Taps go through to the page while it
+// runs (globals.css, ::view-transition), so a list can be swiped and another choice made at once: the next change finishes this
+// one where it is and opens from its own point. Straight on, with no motion, where it can't or shouldn't move.
+export function circleReveal(at: { x: number; y: number } | null, change: () => void): void {
+  const doc = document as Document & { startViewTransition?: (update: () => void) => VT };
+  const root = document.documentElement;
+  if (!doc.startViewTransition || document.visibilityState !== "visible" || root.dataset.reduceMotion === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    change();
+    return;
+  }
+  running?.skipTransition();
+  if (at) root.dataset.lookReveal = "";
+  else delete root.dataset.lookReveal;
+  const vt = doc.startViewTransition(change);
+  running = vt;
+  if (at) {
+    const end = Math.hypot(Math.max(at.x, innerWidth - at.x), Math.max(at.y, innerHeight - at.y));
+    vt.ready
+      .then(() => {
+        root.animate({ clipPath: [`circle(0px at ${at.x}px ${at.y}px)`, `circle(${end}px at ${at.x}px ${at.y}px)`] }, { duration: 560, easing: "cubic-bezier(0.32, 0.72, 0, 1)", pseudoElement: "::view-transition-new(root)" });
+      })
+      .catch(() => {});
+  }
+  vt.finished
+    .finally(() => {
+      if (running !== vt) return;
+      running = null;
+      delete root.dataset.lookReveal;
+    })
+    .catch(() => {});
+}

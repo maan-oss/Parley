@@ -48,6 +48,13 @@ const nextConfig: NextConfig = {
           { key: "Content-Security-Policy", value: `frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; ${SCRIPT_POLICY}` },
         ],
       },
+      {
+        // Artwork (stickers, Plus's pictures, icons and covers, wallpapers, empty screens): used from the browser's own copy for
+        // a day without asking, then still shown at once while a fresh copy is fetched behind it. Each used to be asked about
+        // again on every visit (max-age=0), a round trip to the server per picture before it could show.
+        source: "/:dir(stickers|plus-art|plus-icons|ringtones|wallpapers|avatar-art|empty)/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      },
     ];
   },
   // mediasoup (lib/server/sfu.ts) starts its media worker from a native binary inside its package, so it is loaded

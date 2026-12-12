@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
-import { releaseLeaving, useAppRouter, useInPlaceLinks } from "./app-nav";
+import { cameBack, releaseLeaving, useAppRouter, useInPlaceLinks } from "./app-nav";
 import { AnimatePresence, MotionConfig, useMotionValue } from "motion/react";
 import * as motion from "motion/react-m";
 import { memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type RefObject, type CSSProperties } from "react";
@@ -418,9 +418,14 @@ let barMove: { href: string; at: number } | null = null;
 function noteBarMove(href: string) {
   barMove = { href, at: performance.now() };
 }
+// A tab's screen can take a while to come from the server the first time on a slow line; the tap still counts for that long.
 function cameFromBar(href: string): boolean {
-  return !!barMove && barMove.href === href && performance.now() - barMove.at < 2000;
+  return !!barMove && barMove.href === href && performance.now() - barMove.at < 6000;
 }
+// The phone's tab bar. Between two of its tabs the new one is always simply there: whether it slid in used to depend on the
+// order the tabs had been visited in (a tab seen before came back as a step back, from the side), so the same tap slid one
+// time and not the next.
+const PHONE_BAR = new Set(["/chats", "/updates", "/people", "/calls", "/settings"]);
 
 // A move that brings its own motion (a call folding away into its bar, call-screen.tsx) asks the next change of screen to come
 // in still, so the two don't fight. It lapses on its own if no move follows.
@@ -487,7 +492,7 @@ function usePageTransition(pathname: string, mainRef: RefObject<HTMLElement | nu
     if ((prev.startsWith("/new/") || pathname.startsWith("/new/")) && inChats(prev) && inChats(pathname)) return;
     // A tab tapped in the bar is simply there, whatever was open before it (Channels or a community opened from Chats, a
     // settings section): it was shown at the tap (tab-reveal.ts), and sliding it in after left it standing off to one side.
-    if (cameFromBar(pathname)) {
+    if (cameFromBar(pathname) || (PHONE_BAR.has(prev) && PHONE_BAR.has(pathname))) {
       screenEnter(mainRef.current, "tab-forward", dir === "rtl", reduce);
       return;
     }
@@ -1603,6 +1608,36 @@ export function useWide(query: string) {
 export function ScrollPage({ children, className, edge = true, drop }: { children: ReactNode; className?: string; edge?: boolean; drop?: string }) {
   const firstShow = useFirstDrop(drop ? `page-${drop}` : "");
   const ref = useRef<HTMLDivElement>(null);
+  // The page this box was opened for.
+  const page = useRef(usePathname()).current;
+  // Come back to (from a page it opened: the Plus page's App colour, a settings row's own page), the page is where it was left,
+  // not at its top: put back over the first frames, as what is under it fills in, until the finger takes over. The place is
+  // noted as the page is left, from its last scroll, so nothing the next page does to the box is taken for it.
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let top = el.scrollTop;
+    let tries = 0;
+    // Looked at in the next frame, before it is drawn: the router draws a page come back to before the step back is known.
+    let raf = requestAnimationFrame(function put() {
+      const want = cameBack() ? scrollKept.get(page) : 0;
+      if (!want) return;
+      el.scrollTop = top = want;
+      if (Math.abs(el.scrollTop - want) > 2 && tries++ < 45) raf = requestAnimationFrame(put);
+    });
+    const stop = () => cancelAnimationFrame(raf);
+    const note = () => (top = el.scrollTop);
+    el.addEventListener("scroll", note, { passive: true });
+    el.addEventListener("touchstart", stop, { passive: true });
+    el.addEventListener("wheel", stop, { passive: true });
+    return () => {
+      stop();
+      scrollKept.set(page, top);
+      el.removeEventListener("scroll", note);
+      el.removeEventListener("touchstart", stop);
+      el.removeEventListener("wheel", stop);
+    };
+  }, [page]);
   useLayoutEffect(() => {
     const el = ref.current;
     const box = el?.parentElement;
@@ -1638,6 +1673,8 @@ export function ScrollPage({ children, className, edge = true, drop }: { childre
     </div>
   );
 }
+
+const scrollKept = new Map<string, number>();
 
 // A step-in screen's header on a phone, as one row: at the top of its list, the name big and plain right beside the back
 // arrow; scrolled down, the big name travels to the middle of the row as it shrinks into the small one (morphTitle), and back
