@@ -1,0 +1,10 @@
+# sheet  layout  pictures (in grid order)
+covers-1 cols classic marimba harbour
+covers-2 cols orbit pebbles lantern
+covers-3 cols parade kite carnival
+covers-4 cols murmur clockwork yours
+perks-1 cols colours lists pins
+perks-2 cols looks wallpapers bubbles
+perks-3 cols portrait moving gift
+# icon backgrounds, 3 by 2 squares: icons-1 gloss glitter clay nebula candy velvet; icons-2 sunset tide ember dusk rose fern;
+# icons-3 neon outline (and four not used)

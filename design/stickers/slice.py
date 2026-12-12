@@ -14,7 +14,8 @@ what a sitting character wants), on the cell (":cell"), or on the middle of the 
 the first one's size (":fit", for one that floats and was drawn smaller in a frame). All of a sticker's frames share one
 square, so nothing shifts as they swap.
 
-usage: slice.py SHEET rows|cols OUT id[:cell|:fit] ...   (an id of "-" skips that sticker; PREVIEW=dir writes PNGs too)
+usage: slice.py SHEET rows|cols OUT id[:cell|:fit] ...   (an id of "-" skips that sticker; PREVIEW=dir writes PNGs too;
+SIDE and STILL set the sizes, 384 and 256 unless given)
 """
 import os
 import sys
@@ -23,8 +24,8 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-SIDE = 384
-STILL = 256
+SIDE = int(os.environ.get("SIDE", 384))
+STILL = int(os.environ.get("STILL", 256))
 MARGIN = 0.03
 
 

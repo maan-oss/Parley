@@ -193,6 +193,8 @@ export function PlusIconPage() {
                       {/* A 192 px picture shown at 80: crisp on any screen, and light (the SVGs carry filters). */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={iconSrc(id, true)} alt="" width={80} height={80} draggable={false} className={cn("block size-20 rounded-[20px] transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_3px_var(--background),0_0_0_5.5px_var(--foreground)]" : "shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)]")} />
+                      {/* The one chosen catches the light now and then. */}
+                      {on && <span aria-hidden className="icon-shine pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]" />}
                       {on && (
                         <span aria-hidden className="absolute -end-1.5 -bottom-1.5 grid size-7 place-items-center rounded-full bg-foreground text-background shadow-[0_0_0_3px_var(--background)]">
                           <Check size={15} strokeWidth={3} />

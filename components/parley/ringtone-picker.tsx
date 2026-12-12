@@ -1,7 +1,7 @@
 "use client";
 
-// Ringtones as a wall of covers: each one an object you can hear (a marimba, a lantern, a kite), rendered in 3D
-// (public/ringtones/<id>.webp). A tap picks it and plays it; the cover listens back while it plays (live bars from the
+// Ringtones as a wall of covers: each one a picture of something you can hear (a marimba, a lantern, a kite), drawn and
+// moving (plus-art.ts). A tap picks it and plays it; the cover listens back while it plays (live bars from the
 // sound itself, tones.ts `previewLevels`). Under Plus's ten, "Your ringtones": any video or song made into a ring, cut to
 // the part you choose (SoundMaker), kept on every device of the account (lib/custom-sounds.ts).
 // Used for the app's ring (Settings → Notifications), a chat's and a folder's.
@@ -13,10 +13,11 @@ import { cn } from "@/lib/cn";
 import { DEFAULT_RINGTONE, PLUS_RINGTONES, type RingtoneId, type RingtoneName } from "@/lib/ringtones";
 import { MAX_SECONDS, MAX_SOUNDS, MIN_SECONDS, addSound, cut, deleteSound, peaksOf, serverSounds, soundsSnapshot, subscribeSounds, wavOf, type SoundListing } from "@/lib/custom-sounds";
 import { useT } from "./i18n";
-import { COVER_BG, ringtoneKey, ringtoneName } from "./ringtone-name";
+import { ringtoneKey, ringtoneName } from "./ringtone-name";
+import { CoverTile } from "./cover-tile";
 import { useApp } from "./provider";
 import { previewLevels, previewRingtone, stopRingtonePreview } from "./tone-preview";
-import { Button, NotchedField, Sheet, Switch } from "./ui";
+import { Button, NotchedField, Sheet, Switch, useReduceMotion } from "./ui";
 import { PlusHeading } from "./plus-heading";
 import { usePlusGate } from "./plus-gate";
 
@@ -147,13 +148,10 @@ function Cover({
   );
 }
 
-function RenderedArt({ id }: { id: RingtoneName }) {
-  return (
-    <span aria-hidden className="absolute inset-0" style={{ background: COVER_BG[id] }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/ringtones/${id}.webp`} alt="" draggable={false} decoding="async" className="absolute inset-0 size-full object-cover select-none" />
-    </span>
-  );
+// A cover moves while the picker is open (still under reduced motion).
+function RenderedArt({ id }: { id: RingtoneName | "yours" }) {
+  const reduce = useReduceMotion();
+  return <CoverTile id={id} playing={!reduce} />;
 }
 
 export function RingtoneSheet({
@@ -287,12 +285,11 @@ export function RingtoneSheet({
                     type="button"
                     onClick={make}
                     data-make-ringtone
-                    className="relative grid aspect-square w-full place-items-center rounded-[22px] border-[1.5px] border-dashed border-foreground/20 text-foreground/70 transition-[transform,background-color] duration-200 hover:bg-foreground/[0.04] active:scale-[0.96]"
+                    className="relative block aspect-square w-full overflow-hidden rounded-[22px] shadow-[0_10px_22px_-14px_rgb(0_0_0/0.45)] transition-transform duration-200 active:scale-[0.96]"
                   >
-                    <span className="flex flex-col items-center gap-1.5">
-                      <span className="metal grid size-10 place-items-center rounded-full">
-                        <PlusIcon size={20} strokeWidth={2.4} />
-                      </span>
+                    <RenderedArt id="yours" />
+                    <span aria-hidden className="metal absolute start-2 bottom-2 grid size-7 place-items-center rounded-full">
+                      <PlusIcon size={15} strokeWidth={2.6} />
                     </span>
                     {!member && (
                       <span aria-hidden className="absolute end-2 top-2 grid size-6 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.2)]">

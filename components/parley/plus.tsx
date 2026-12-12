@@ -26,7 +26,7 @@ import { useApp } from "./provider";
 import { Avatar, Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
-import { MAIN_PERKS, MORE_PERKS, PERKS, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
+import { GiftArt, MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, RingtoneSheet, iconSrc } from "./plus-pages";
 import { PlusSticker, stickerName } from "./sticker-art";
 
@@ -646,12 +646,11 @@ function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void 
       : undefined;
   return (
     <Sheet open={open} onClose={onClose} title={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} description={lasts}>
+      <GiftArt />
       <ul className="flex flex-col px-4 pb-6" data-plus-perks>
-        {perks.map(({ key, icon: Icon, row, text }) => (
+        {perks.map(({ key, row, text }) => (
           <li key={key} className="flex items-start gap-3.5 py-2.5">
-            <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
-              <Icon size={19} strokeWidth={1.9} />
-            </span>
+            <PerkMini perk={key} />
             <span className="min-w-0 flex-1 pt-px">
               <span className="block text-[15px] leading-snug font-semibold">{t(row)}</span>
               <span className="mt-0.5 block text-[13.5px] leading-snug text-pretty text-muted-foreground">{t(text)}</span>

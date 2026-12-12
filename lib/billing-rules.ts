@@ -32,8 +32,8 @@ export const DEFAULT_APP_THEME = "ink";
 export const PLUS_APP_THEMES = ["ocean", "navy", "dusk", "lavender", "tide", "emerald", "fern", "olive", "lemon", "gold", "sand", "cocoa", "ember", "coral", "crimson", "wine", "rose", "graphite"] as const;
 export type PlusAppTheme = (typeof PLUS_APP_THEMES)[number];
 export const DEFAULT_APP_ICON = "default";
-// Fourteen, as WhatsApp Plus has: the mark in each finish, rendered in 3D (design/art3d/art3d.py). The five metal ones are the
-// icons Plus began with, kept under their ids.
+// Fourteen, as WhatsApp Plus has: the mark on a painted background each (scripts/plus-icons.mjs). The five Plus began with
+// are kept under their ids.
 export const PLUS_APP_ICONS = ["gloss", "glitter", "clay", "neon", "nebula", "candy", "velvet", "sunset", "outline", "mono", "tide", "ember", "dusk", "rose"] as const;
 export type PlusAppIcon = (typeof PLUS_APP_ICONS)[number];
 // Fern's icon was one of the five. It is no longer offered, but an account that chose it keeps it.

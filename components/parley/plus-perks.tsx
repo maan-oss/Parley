@@ -18,8 +18,11 @@ import { useT } from "./i18n";
 import { Button, IconButton, Sheet, usePrefersReducedMotion } from "./ui";
 import { useInView } from "./plus-showcase";
 import { PlusStickerArt } from "./plus-sticker-art";
+import { ArtSprite } from "./sticker-sprite";
+import { PERK_ART, type PicturedPerk } from "./plus-art";
+import { CoverTile } from "./cover-tile";
 import { previewRingtone, stopRingtonePreview } from "./tone-preview";
-import { COVER_BG, ringtoneKey } from "./ringtone-name";
+import { ringtoneKey } from "./ringtone-name";
 
 export type PerkKey = "stickers" | "icon" | "colours" | "ringtones" | "lists" | "pins" | "looks" | "wallpapers" | "bubbles" | "portrait" | "moving";
 
@@ -110,8 +113,8 @@ export function PerkSheet({ perk, onClose, onGet, member = false, onOpen }: { pe
 }
 
 // ----- The pictures -----
-// Real artwork, not diagrams: the stickers and icons themselves, three ringtone covers to play, and for the rest an object
-// made for that benefit, rendered in 3D (public/plus-art/<id>.webp). Each floats on a soft light of the app's colour.
+// Real artwork, not diagrams: the stickers and icons themselves, three ringtone covers to play, and for the rest a picture
+// drawn for that benefit (plus-art.ts), moving while it can be seen. Each sits on a soft light of the app's colour.
 
 export function PerkArt({ perk }: { perk: PerkKey }) {
   if (perk === "stickers") return <StickersArt />;
@@ -125,11 +128,12 @@ function Glow({ className }: { className?: string }) {
 }
 
 function RenderedArt({ id }: { id: PerkKey }) {
+  const [ref, on] = useInView<HTMLDivElement>(0.3);
+  const reduce = usePrefersReducedMotion();
   return (
-    <div className="relative flex h-full w-full items-center justify-center">
+    <div ref={ref} className="relative flex h-full w-full items-center justify-center">
       <Glow />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/plus-art/${id}.webp`} alt="" draggable={false} decoding="async" className="perk-float relative h-[224px] w-auto max-w-full object-contain select-none" />
+      <ArtSprite art={PERK_ART[id as PicturedPerk]} playing={on && !reduce} className="relative size-[210px]" />
     </div>
   );
 }
@@ -182,11 +186,13 @@ function IconsArt() {
 // Three covers to try, the middle one bigger: a tap plays it, and its cover listens back (live bars).
 function RingtonesArt() {
   const t = useT();
+  const [ref, seen] = useInView<HTMLDivElement>(0.3);
+  const reduce = usePrefersReducedMotion();
   const [playing, setPlaying] = useState<RingtoneName | null>(null);
   useEffect(() => () => stopRingtonePreview(), []);
   const tries: RingtoneName[] = ["lantern", "marimba", "kite"];
   return (
-    <div className="relative flex h-full w-full items-center justify-center gap-3">
+    <div ref={ref} className="relative flex h-full w-full items-center justify-center gap-3">
       <Glow />
       {tries.map((id, i) => {
         const on = playing === id;
@@ -207,10 +213,8 @@ function RingtonesArt() {
               void previewRingtone(id, () => setPlaying((p) => (p === id ? null : p)));
             }}
             className={cn("relative overflow-hidden rounded-[24px] shadow-[0_14px_30px_-16px_rgb(0_0_0/0.5)] transition-transform duration-200 active:scale-[0.95]", big ? "z-[1] size-[150px]" : "mt-8 size-[112px]", on && "shadow-[0_0_0_2.5px_var(--metal-mid),0_14px_30px_-16px_rgb(0_0_0/0.5)]")}
-            style={{ background: COVER_BG[id] }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/ringtones/${id}.webp`} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+            <CoverTile id={id} playing={seen && !reduce} />
             <span className={cn("absolute start-2 bottom-2 grid size-8 place-items-center rounded-full bg-black/40 text-white backdrop-blur-sm transition-transform", on && "scale-110")}>
               {on ? <Square size={10} fill="currentColor" strokeWidth={0} /> : <Play size={12} fill="currentColor" strokeWidth={0} className="ms-0.5" />}
             </span>
@@ -254,21 +258,51 @@ export function PerkThumb({ perk, wide = false }: { perk: PerkKey; wide?: boolea
     art = (
       <span className="relative block h-[90px] w-[150px]">
         {ids.map((id, i) => (
-          <span key={id} className="absolute top-1/2 left-1/2 block size-[70px] overflow-hidden rounded-[18px] shadow-[0_10px_18px_-8px_rgb(0_0_0/0.45)]" style={{ background: COVER_BG[id], transform: `translate(-50%, -50%) translate(${(i - 1) * 40}px, ${Math.abs(i - 1) * 6}px) rotate(${(i - 1) * 10}deg) scale(${i === 1 ? 1.05 : 0.88})`, zIndex: i === 1 ? 2 : 1 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/ringtones/${id}.webp`} alt="" draggable={false} className="absolute inset-0 size-full object-cover" />
+          <span key={id} className="absolute top-1/2 left-1/2 block size-[70px] overflow-hidden rounded-[18px] shadow-[0_10px_18px_-8px_rgb(0_0_0/0.45)]" style={{ transform: `translate(-50%, -50%) translate(${(i - 1) * 40}px, ${Math.abs(i - 1) * 6}px) rotate(${(i - 1) * 10}deg) scale(${i === 1 ? 1.05 : 0.88})`, zIndex: i === 1 ? 2 : 1 }}>
+            <CoverTile id={id} playing={play} />
           </span>
         ))}
       </span>
     );
   } else {
-    // eslint-disable-next-line @next/next/no-img-element
-    art = <img src={`/plus-art/${perk}.webp`} alt="" draggable={false} decoding="async" className="h-full max-h-[112px] w-auto object-contain" />;
+    art = <ArtSprite art={PERK_ART[perk as PicturedPerk]} playing={play} className="size-[118px]" />;
   }
   return (
     <span ref={ref} className="relative flex size-full items-center justify-center">
       <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_60%,color-mix(in_oklab,var(--metal-mid)_18%,transparent),transparent_75%)]" />
       {art}
     </span>
+  );
+}
+
+// A benefit as a small picture, for a list of them (the gift's sheet on the Plus page): the art of its sheet, still.
+export function PerkMini({ perk }: { perk: PerkKey }) {
+  let art: React.ReactNode;
+  if (perk === "stickers") art = <span className="block size-[38px]"><PlusStickerArt id="plus-hi" playing={false} /></span>;
+  // eslint-disable-next-line @next/next/no-img-element
+  else if (perk === "icon") art = <img src={iconSrc("gloss")} alt="" draggable={false} className="size-[34px] rounded-[9px] shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]" />;
+  else if (perk === "ringtones")
+    art = (
+      <span className="relative block size-[34px] overflow-hidden rounded-[9px] shadow-[0_3px_8px_-3px_rgb(0_0_0/0.35)]">
+        <CoverTile id="lantern" playing={false} />
+      </span>
+    );
+  else art = <ArtSprite art={PERK_ART[perk as PicturedPerk]} playing={false} className="size-[40px]" />;
+  return (
+    <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-[color-mix(in_oklab,var(--metal-mid)_10%,transparent)]">
+      {art}
+    </span>
+  );
+}
+
+// The gift itself, moving while it can be seen: the top of the sheet of what Plus gives.
+export function GiftArt() {
+  const [ref, on] = useInView<HTMLDivElement>(0.3);
+  const reduce = usePrefersReducedMotion();
+  return (
+    <div ref={ref} className="relative flex h-[150px] items-center justify-center">
+      <Glow />
+      <ArtSprite art={PERK_ART.gift} playing={on && !reduce} className="relative size-[150px]" />
+    </div>
   );
 }

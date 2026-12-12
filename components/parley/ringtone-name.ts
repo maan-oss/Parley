@@ -12,17 +12,20 @@ export function ringtoneName(id: string, t: (k: Key) => string): string {
   return (PLUS_RINGTONES as readonly string[]).includes(id) || id === DEFAULT_RINGTONE ? t(ringtoneKey(id as RingtoneName)) : t(ringtoneKey(DEFAULT_RINGTONE));
 }
 
-// Each ringtone's cover sits on a colour of its own (its object is rendered on a clear background, public/ringtones/<id>.webp).
-export const COVER_BG: Record<RingtoneName, string> = {
-  classic: "radial-gradient(120% 100% at 30% 10%, #5a5249, #221e1a)",
-  marimba: "radial-gradient(120% 100% at 30% 10%, #ffe2b8, #f0a35a)",
-  harbour: "radial-gradient(120% 100% at 30% 10%, #bfe6ff, #3f8fe0)",
-  orbit: "radial-gradient(120% 100% at 30% 10%, #6b55e8, #1d1550)",
-  pebbles: "radial-gradient(120% 100% at 30% 10%, #e8efe6, #9fb39a)",
-  lantern: "radial-gradient(120% 100% at 30% 10%, #5a1f3a, #160812)",
-  parade: "radial-gradient(120% 100% at 30% 10%, #ffd36b, #f07a2f)",
-  kite: "radial-gradient(120% 100% at 30% 10%, #d7f1ff, #6cc0f5)",
-  carnival: "radial-gradient(120% 100% at 30% 10%, #fff1d6, #f6b8a8)",
-  murmur: "radial-gradient(120% 100% at 30% 10%, #e7e2ff, #9d8ef0)",
-  clockwork: "radial-gradient(120% 100% at 30% 10%, #2c5a5c, #0e2425)",
+// Each ringtone's cover sits on a colour of its own, chosen against its picture (plus-art.ts): soft where the picture is
+// strong, deep where it glows. "yours" is the tile that makes one from a video or a song.
+const bg = (light: string, deep: string) => `radial-gradient(130% 110% at 28% 8%, ${light}, ${deep})`;
+export const COVER_BG: Record<RingtoneName | "yours", string> = {
+  classic: bg("#34467e", "#141c3d"),
+  marimba: bg("#e2f7ec", "#94d6b8"),
+  harbour: bg("#e3f4ff", "#86c6ef"),
+  orbit: bg("#5a4cc4", "#1a1452"),
+  pebbles: bg("#eef1ff", "#b8c2ee"),
+  lantern: bg("#26606b", "#0b2a31"),
+  parade: bg("#fff5cc", "#f3c64f"),
+  kite: bg("#dbf2ff", "#74c2f2"),
+  carnival: bg("#f1e9ff", "#bba5f1"),
+  murmur: bg("#ffeadb", "#f2a98c"),
+  clockwork: bg("#2f6264", "#0e2526"),
+  yours: bg("#ffe6f0", "#f3a2c4"),
 };
