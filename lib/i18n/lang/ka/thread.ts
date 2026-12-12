@@ -492,7 +492,6 @@ export const ka: Translation<typeof en> = {
   "sticker.favouriteFailed": "ეს სტიკერი ამ მოწყობილობაზე ვერ შეინახა.",
   "sticker.delete": "სტიკერის წაშლა",
   "sticker.deleted": "სტიკერი წაიშალა",
-  "sticker.credit": "ანიმაციური სტიკერები Google-ის Noto Emoji-დან, ლიცენზია CC BY 4.0",
   "stickerMaker.title": "ახალი სტიკერი",
   "stickerMaker.preview": "ასე გამოჩნდება თქვენი სტიკერი",
   "stickerMaker.zoom": "მასშტაბი",

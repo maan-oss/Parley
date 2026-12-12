@@ -488,7 +488,6 @@ export const ps: Translation<typeof en> = {
   "sticker.favouriteFailed": "هغه سټیکر پدې وسیله کې خوندي نشو.",
   "sticker.delete": "سټیکر حذف کړئ",
   "sticker.deleted": "سټیکر حذف شو",
-  "sticker.credit": "د Google له Noto Emoji څخه متحرک سټیکرونه، د CC BY 4.0 جواز لاندې",
   "stickerMaker.title": "نوی سټیکر",
   "stickerMaker.preview": "ستاسو سټیکر به داسې ښکاري",
   "stickerMaker.zoom": "اندازه",

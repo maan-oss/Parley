@@ -498,7 +498,6 @@ export const fr: Translation<typeof en> = {
   "sticker.favouriteFailed": "Impossible d’enregistrer cet autocollant sur cet appareil.",
   "sticker.delete": "Supprimer l’autocollant",
   "sticker.deleted": "Autocollant supprimé",
-  "sticker.credit": "Autocollants animés issus de Noto Emoji de Google, sous licence CC BY 4.0",
   "stickerMaker.title": "Nouvel autocollant",
   "stickerMaker.preview": "Aperçu de votre autocollant",
   "stickerMaker.zoom": "Zoom", // en

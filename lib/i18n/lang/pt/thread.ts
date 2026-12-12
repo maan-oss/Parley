@@ -495,7 +495,6 @@ export const pt: Translation<typeof en> = {
   "sticker.favouriteFailed": "Não foi possível salvar essa figurinha neste aparelho.",
   "sticker.delete": "Apagar figurinha",
   "sticker.deleted": "Figurinha apagada",
-  "sticker.credit": "Figurinhas animadas do Noto Emoji do Google, com licença CC BY 4.0",
   "stickerMaker.title": "Nova figurinha",
   "stickerMaker.preview": "Como sua figurinha vai ficar",
   "stickerMaker.zoom": "Zoom", // en

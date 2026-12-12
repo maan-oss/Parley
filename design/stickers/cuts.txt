@@ -1,0 +1,19 @@
+# sheet  layout  stickers (in grid order; ":fit" lines a sticker's frames up on its middle at one size, for one that floats)
+ziggy-1 rows plus-hi plus-laughing
+ziggy-2 rows plus-inLove plus-hug
+ziggy-3 rows plus-partyFace plus-balloon:fit
+ziggy-4 rows plus-crying plus-sleeping
+ziggy-5 rows plus-thumbsUp plus-starStruck
+ziggy-6 rows plus-shocked plus-cool
+mochi-1 cols mochi-hi mochi-laughing mochi-heartEyes
+mochi-2 cols mochi-thumbsUp mochi-thankYou mochi-shocked
+mochi-3 cols mochi-clapping mochi-thinking mochi-angry
+capy-1 cols capy-pleading capy-crying capy-blushing
+capy-2 cols capy-sleeping capy-bigHug capy-sick
+capy-3 cols capy-eyeRoll capy-nervous capy-peeking
+pip-1 cols pip-partyPopper pip-birthdayCake pip-cheers
+pip-2 cols pip-dancing pip-gift pip-trophy
+pip-3 cols pip-hooray pip-redHeart pip-blowingKiss
+chai-1 cols chai-goodMorning chai-chai chai-goodNight
+chai-2 cols chai-onMyWay chai-working chai-callMe
+chai-3 cols chai-wait chai-foodTime chai-studying

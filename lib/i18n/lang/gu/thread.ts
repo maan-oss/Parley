@@ -488,7 +488,6 @@ export const gu: Translation<typeof en> = {
   "sticker.favouriteFailed": "તે સ્ટિકર આ ડિવાઇસ પર સેવ થઈ શક્યું નહીં.",
   "sticker.delete": "સ્ટિકર ડિલીટ કરો",
   "sticker.deleted": "સ્ટિકર ડિલીટ થયું",
-  "sticker.credit": "Google ના Noto Emoji માંથી ઍનિમેટેડ સ્ટિકર, CC BY 4.0 લાઇસન્સ હેઠળ",
   "stickerMaker.title": "નવું સ્ટિકર",
   "stickerMaker.preview": "તમારું સ્ટિકર આવું દેખાશે",
   "stickerMaker.zoom": "ઝૂમ",

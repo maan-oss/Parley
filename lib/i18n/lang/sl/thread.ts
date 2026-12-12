@@ -532,7 +532,6 @@ export const sl: Translation<typeof en> = {
   "sticker.favouriteFailed": "Te nalepke ni bilo mogoče shraniti v tej napravi.",
   "sticker.delete": "Izbrisati nalepko",
   "sticker.deleted": "Nalepka je izbrisana",
-  "sticker.credit": "Animirane nalepke iz zbirke Noto Emoji podjetja Google, z licenco CC BY 4.0",
   "stickerMaker.title": "Nova nalepka",
   "stickerMaker.preview": "Tako bo videti vaša nalepka",
   "stickerMaker.zoom": "Povečava",

@@ -488,7 +488,6 @@ export const th: Translation<typeof en> = {
   "sticker.favouriteFailed": "ไม่สามารถบันทึกสติกเกอร์นั้นในอุปกรณ์นี้ได้",
   "sticker.delete": "ลบสติกเกอร์",
   "sticker.deleted": "ลบสติกเกอร์แล้ว",
-  "sticker.credit": "สติกเกอร์เคลื่อนไหวจาก Noto Emoji ของ Google ใช้สัญญาอนุญาต CC BY 4.0",
   "stickerMaker.title": "สติกเกอร์ใหม่",
   "stickerMaker.preview": "หน้าตาสติกเกอร์ของคุณ",
   "stickerMaker.zoom": "ซูม",

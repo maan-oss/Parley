@@ -488,7 +488,6 @@ export const hu: Translation<typeof en> = {
   "sticker.favouriteFailed": "Ezt a matricát nem sikerült menteni ezen az eszközön.",
   "sticker.delete": "Matrica törlése",
   "sticker.deleted": "Matrica törölve",
-  "sticker.credit": "Animált matricák a Google Noto Emoji készletéből, CC BY 4.0 licenc alatt",
   "stickerMaker.title": "Új matrica",
   "stickerMaker.preview": "Így fog kinézni a matricája",
   "stickerMaker.zoom": "Nagyítás",

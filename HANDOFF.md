@@ -175,7 +175,7 @@ Ordered by risk.
 
 - `design/`: the full-size wallpaper masters, about 30 MB. They are the source for `public/wallpapers/`, which the app ships.
 - `deploy/vm/`: the VM setup kit (section 3).
-- `scripts/`: `i18n-json.mjs` (used by the build), `kt-merkle-check.mjs` (used by the unit tests), and `stickers.mjs` (the one-time sticker builder).
+- `scripts/`: `i18n-json.mjs` (used by the build) and `kt-merkle-check.mjs` (used by the unit tests). The built-in stickers are cut from drawn sheets by `design/stickers/slice.py`; the Plus icons, ringtone covers and benefit pictures are rendered by `design/art3d/art3d.py` (Blender).
 - `AGENTS.md`: written by `next dev`. Keep it.
 - `lib/e2e/empty.ts`, `lib/media/video-worker.ts`, `public/call-frames.mjs`, `public/sw-core.js`, and `public/video-effects/wasm/vision_wasm_internal.js` look unused to a static import check. They are loaded by path: a build alias, a Worker, a service worker, or the vision library. They stay.
 - `app/global-error.tsx`: a Next.js convention file.

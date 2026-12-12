@@ -528,7 +528,6 @@ export const ru: Translation<typeof en> = {
   "sticker.favouriteFailed": "Не удалось сохранить стикер на этом устройстве.",
   "sticker.delete": "Удалить стикер",
   "sticker.deleted": "Стикер удалён",
-  "sticker.credit": "Анимированные стикеры из Noto Emoji от Google, лицензия CC BY 4.0",
   "stickerMaker.title": "Новый стикер",
   "stickerMaker.preview": "Так будет выглядеть ваш стикер",
   "stickerMaker.zoom": "Масштаб",

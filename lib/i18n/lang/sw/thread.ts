@@ -488,7 +488,6 @@ export const sw: Translation<typeof en> = {
   "sticker.favouriteFailed": "Stika hiyo haikuweza kuhifadhiwa kwenye kifaa hiki.",
   "sticker.delete": "Futa stika",
   "sticker.deleted": "Stika imefutwa",
-  "sticker.credit": "Stika zinazosonga kutoka Noto Emoji ya Google, chini ya leseni CC BY 4.0",
   "stickerMaker.title": "Stika mpya",
   "stickerMaker.preview": "Jinsi stika yako itakavyoonekana",
   "stickerMaker.zoom": "Kuza",

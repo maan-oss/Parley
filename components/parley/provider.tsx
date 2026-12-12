@@ -1594,6 +1594,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           // Imported chats: whatever changed while this device was away is fetched now (lib/import/vault.ts).
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
           void import("@/lib/status-archive").then((m) => m.archiveChanged(stateRef.current.me.id)).catch(() => undefined);
+          void import("@/lib/custom-sounds").then((m) => m.soundsChanged(stateRef.current.me.id)).catch(() => undefined);
           // What changed while this tab was away (lib/sync.ts), once whatever waited for the connection has gone, so nothing
           // sent meanwhile is briefly missing from it.
           void queue.current.then(syncDelta, syncDelta);
@@ -1689,6 +1690,8 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
           void import("@/lib/import/vault").then((m) => m.syncVault()).catch(() => undefined);
           // The status archive is in the vault too (lib/status-archive.ts): what another device kept or deleted.
           void import("@/lib/status-archive").then((m) => m.archiveChanged(stateRef.current.me.id)).catch(() => undefined);
+          // So are the person's own sounds (lib/custom-sounds.ts).
+          void import("@/lib/custom-sounds").then((m) => m.soundsChanged(stateRef.current.me.id)).catch(() => undefined);
           return;
         case "backup":
           // The chat backup screen, if it is open, asks the server again (components/parley/chat-backup.tsx).

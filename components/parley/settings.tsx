@@ -57,7 +57,7 @@ import { FeedbackSheet, PinSheet, ShortcutsSheet, useOpenLocked } from "./chat-c
 import { AppLockSettings, AppLockSetup } from "./app-lock";
 import { PasskeysSheet, RecoverySheet, RowPill, TwoStepSheet, useSecurityStatus } from "./account-security";
 import { readAppLock } from "@/lib/app-lock";
-import { TONES, previewTone } from "./tones";
+import { TONES, previewTone } from "./tone-preview";
 import { ProfileCard } from "./profile-card";
 import { AccountsCardRow } from "./accounts";
 import { useOtherAccounts } from "./accounts-store";

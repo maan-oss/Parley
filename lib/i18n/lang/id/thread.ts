@@ -488,7 +488,6 @@ export const id: Translation<typeof en> = {
   "sticker.favouriteFailed": "Stiker itu tidak dapat disimpan di perangkat ini.",
   "sticker.delete": "Hapus stiker",
   "sticker.deleted": "Stiker dihapus",
-  "sticker.credit": "Stiker animasi dari Noto Emoji milik Google, berlisensi CC BY 4.0",
   "stickerMaker.title": "Stiker baru",
   "stickerMaker.preview": "Tampilan stiker Anda nanti",
   "stickerMaker.zoom": "Perbesaran",

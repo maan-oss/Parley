@@ -8,7 +8,7 @@
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Gem, Gift, Lock, Sparkles } from "lucide-react";
+import { Check, ChevronRight, Gem, Gift, Lock, Sparkles } from "lucide-react";
 import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { applyPlusLook } from "@/lib/plus-look";
 import dynamic from "next/dynamic";
@@ -23,10 +23,10 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, FitText, Group, IconButton, Row, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
-import { MAIN_PERKS, MORE_PERKS, PERKS, PerkSheet, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
+import { MAIN_PERKS, MORE_PERKS, PERKS, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, RingtoneSheet, iconSrc } from "./plus-pages";
 import { PlusSticker, stickerName } from "./sticker-art";
 
@@ -389,7 +389,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           </div>
         </div>
       ) : (
-        <div className="flex flex-col items-center pt-1 text-center" data-plus-offer>
+        <div className="flex flex-col items-center pt-7 text-center" data-plus-offer>
           <h2 className="sr-only">{t("settings.plus.title")}</h2>
           <IconParade />
           <p className="mt-5 text-[27px] leading-tight font-bold tracking-[-0.022em] text-balance">{t("settings.plus.offerTitle")}</p>
@@ -402,8 +402,8 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         </div>
       )}
 
-      {/* What Plus gives, as WhatsApp Plus lists it: each row opens that one thing (or, with Plus, goes to it). */}
-      <PerkRows keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t(plusNow ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} />
+      {/* What Plus gives: each card opens that one thing (or, with Plus, goes to it). */}
+      <PerkGrid keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t(plusNow ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} />
 
       {plusNow ? (
         <>
@@ -413,7 +413,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
         </>
       ) : (
-        <PerkRows keys={MORE_PERKS} onOpen={openPerk} label={t("settings.plus.forChats")} />
+        <PerkGrid keys={MORE_PERKS} onOpen={openPerk} label={t("settings.plus.forChats")} />
       )}
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
@@ -541,7 +541,8 @@ function IconParade() {
   }, [reduce]);
   return (
     <div className="relative grid size-[104px] place-items-center" aria-hidden data-plus-icon-parade>
-      <span className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--metal-mid)_26%,transparent),transparent)]" />
+      {/* The glow stays inside the room the hero is given (pt-7 above it), so the page's top edge never cuts it. */}
+      <span className="absolute -inset-7 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--metal-mid)_24%,transparent)_20%,transparent)]" />
       {PARADE.map((id, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -558,16 +559,35 @@ function IconParade() {
   );
 }
 
-// What Plus gives, one row each, in a card, as WhatsApp's list: an outline icon, what it lets you do, a chevron.
-function PerkRows({ keys, onOpen, label }: { keys: PerkKey[]; onOpen: (key: PerkKey) => void; label: string }) {
+// What Plus gives, as cards with their own artwork: two to a row, the first (and a last one left alone) across the whole
+// width. Each opens that one thing (or, with Plus, goes to it). The button's name is the benefit's, as a row's was.
+function PerkGrid({ keys, onOpen, label }: { keys: PerkKey[]; onOpen: (key: PerkKey) => void; label: string }) {
   const t = useT();
   return (
-    <section aria-label={label} className="-mb-6" data-plus-perks-list>
-      <Group title={label}>
-        {keys.map((key) => (
-          <Row key={key} icon={PERKS[key].icon} title={t(PERKS[key].row)} onClick={() => onOpen(key)} />
-        ))}
-      </Group>
+    <section aria-label={label} className="mb-6" data-plus-perks-list>
+      <SectionLabel>{label}</SectionLabel>
+      <div className="grid grid-cols-2 gap-3">
+        {keys.map((key, i) => {
+          const wide = i === 0 || (i === keys.length - 1 && (keys.length - 1) % 2 === 1);
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => onOpen(key)}
+              data-plus-perk-card={key}
+              className={cn("glass group relative flex flex-col overflow-hidden rounded-[24px] text-start transition-transform duration-200 active:scale-[0.98]", wide && "col-span-2")}
+            >
+              <span aria-hidden className={cn("relative block w-full", wide ? "h-[132px]" : "h-[112px]")}>
+                <PerkThumb perk={key} wide={wide} />
+              </span>
+              <span className="flex items-end gap-2 px-3.5 pt-0.5 pb-3.5">
+                <span className="min-w-0 flex-1 text-[14.5px] leading-[1.25] font-semibold text-balance">{t(PERKS[key].row)}</span>
+                <ChevronRight size={16} strokeWidth={2.2} aria-hidden className="mb-px shrink-0 text-muted-foreground/70 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
+              </span>
+            </button>
+          );
+        })}
+      </div>
     </section>
   );
 }

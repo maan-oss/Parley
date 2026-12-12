@@ -488,7 +488,6 @@ export const ja: Translation<typeof en> = {
   "sticker.favouriteFailed": "このスタンプをこの端末に保存できませんでした。",
   "sticker.delete": "スタンプを削除",
   "sticker.deleted": "スタンプを削除しました",
-  "sticker.credit": "アニメーションスタンプ：Google の Noto Emoji（CC BY 4.0 ライセンス）",
   "stickerMaker.title": "新しいスタンプ",
   "stickerMaker.preview": "スタンプの仕上がりイメージ",
   "stickerMaker.zoom": "拡大縮小",

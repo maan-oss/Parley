@@ -488,7 +488,6 @@ export const ms: Translation<typeof en> = {
   "sticker.favouriteFailed": "Pelekat itu tidak dapat disimpan pada peranti ini.",
   "sticker.delete": "Padam pelekat",
   "sticker.deleted": "Pelekat dipadamkan",
-  "sticker.credit": "Pelekat animasi daripada Noto Emoji oleh Google, dilesenkan di bawah CC BY 4.0",
   "stickerMaker.title": "Pelekat baharu",
   "stickerMaker.preview": "Rupa pelekat anda nanti",
   "stickerMaker.zoom": "Zum",

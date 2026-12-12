@@ -488,7 +488,6 @@ export const zu: Translation<typeof en> = {
   "sticker.favouriteFailed": "Leso sitika asikwazanga ukulondolozwa kule divayisi.",
   "sticker.delete": "Susa isitika",
   "sticker.deleted": "Isitika sisusiwe",
-  "sticker.credit": "Izitika ezinyakazayo ezivela ku-Noto Emoji ka-Google, ngelayisensi ye-CC BY 4.0",
   "stickerMaker.title": "Isitika esisha",
   "stickerMaker.preview": "Isitika sakho sizobukeka kanje",
   "stickerMaker.zoom": "Ukusondeza",

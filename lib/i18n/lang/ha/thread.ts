@@ -488,7 +488,6 @@ export const ha: Translation<typeof en> = {
   "sticker.favouriteFailed": "Ba a iya ajiye wannan sitika a wannan na'urar ba.",
   "sticker.delete": "Goge sitika",
   "sticker.deleted": "An goge sitika",
-  "sticker.credit": "Sitika masu motsi daga Noto Emoji na Google, a ƙarƙashin lasisin CC BY 4.0",
   "stickerMaker.title": "Sabon sitika",
   "stickerMaker.preview": "Yadda sitika naku zai bayyana",
   "stickerMaker.zoom": "Girma",

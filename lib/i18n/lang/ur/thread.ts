@@ -488,7 +488,6 @@ export const ur: Translation<typeof en> = {
   "sticker.favouriteFailed": "وہ اسٹیکر اس ڈیوائس پر محفوظ نہیں ہو سکا۔",
   "sticker.delete": "اسٹیکر حذف کریں",
   "sticker.deleted": "اسٹیکر حذف ہو گیا",
-  "sticker.credit": "Google کے Noto Emoji سے متحرک اسٹیکرز، CC BY 4.0 لائسنس کے تحت",
   "stickerMaker.title": "نیا اسٹیکر",
   "stickerMaker.preview": "آپ کا اسٹیکر ایسا دکھے گا",
   "stickerMaker.zoom": "زوم",

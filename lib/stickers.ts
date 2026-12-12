@@ -1,15 +1,20 @@
-// The built-in stickers: Google's Noto Animated Emoji (CC BY 4.0, see public/stickers/CREDITS.md), in six packs of the
-// ones people send most. Each is served by Parley itself from public/stickers/:
+// The built-in stickers: Parley's own characters, drawn for Parley, in four free packs and Parley Plus's (lib/billing-rules
+// gates sending those). Each is a few frames drawn by hand and a motion the app plays over them (StickerArt in
+// components/parley/sticker-art.tsx), served by Parley itself from public/stickers/:
 //
-//   /stickers/<id>.webp        the animation, 256 by 256, an animated WebP on a transparent ground
-//   /stickers/still/<id>.webp  its first frame, for the panel before it plays and for reduced motion
+//   /stickers/<id>.webp        the frames side by side, 384 px each: the sprite the app steps through
+//   /stickers/still/<id>.webp  the first frame, 256 px: the panel before a sticker plays, previews, reduced motion
 //
-// A sticker's id is its emoji's code points in lowercase hex joined with "_", as Noto names them ("1f602",
-// "2764_fe0f"). A message carries only that id (meta.sticker), never the picture, so it stays a few bytes; a reader
-// without the picture can still show the emoji itself. scripts/stickers.mjs makes the files from this list.
+// design/stickers/ has the drawn sheets and slice.py, which cuts them into those files.
+//
+// A sticker's id is "<character>-<name>" ("mochi-hi"; Plus's are "plus-<name>"). A message carries only that id
+// (meta.sticker), never the picture, so it stays a few bytes. `glyph` is the emoji it means, as code points: the chat
+// export writes it, and a message from before these packs (one of Google's emoji stickers, by its code points, or older, by
+// its emoji) shows as the sticker that means the same, or as the emoji itself, large.
 //
 // `name` is the sticker's key in the media namespace (media.sticker.name.<name>); `tags` are more English words the
-// sticker search matches, besides its name in the reader's language.
+// sticker search matches, besides its name in the reader's language. `frames` is how many it has; `motion` how it moves
+// (app/globals.css, .stk-m-*).
 
 // A sticker of one's own is this many pixels square (components/parley/sticker-maker.tsx).
 export const STICKER_SIDE = 512;
@@ -24,174 +29,93 @@ export function isAnimatedWebpHead(head: Uint8Array): boolean {
   return head.length >= 21 && tag(0) === "RIFF" && tag(8) === "WEBP" && tag(12) === "VP8X" && (head[20] & 0x02) !== 0;
 }
 
+export type StickerMotion = "sway" | "bounce" | "pulse" | "squeeze" | "float" | "shake" | "breathe" | "hop" | "nod" | "wiggle";
+
 export interface PackSticker {
   id: string;
   name: string;
   tags: string;
+  glyph: string;
+  frames: number;
+  motion: StickerMotion;
 }
 
-export type StickerPackId = "reactions" | "love" | "celebrate" | "feelings" | "daily" | "animals";
+export type StickerPackId = "mochi" | "capy" | "pip" | "chai";
 
 interface StickerPack {
   id: StickerPackId;
+  // The character's name: the pack's name everywhere, the same in every language.
+  title: string;
   // The sticker that stands for the pack on the panel's bar.
   icon: string;
   stickers: PackSticker[];
 }
 
-const s = (id: string, name: string, tags = ""): PackSticker => ({ id, name, tags });
+const s = (pack: string, name: string, glyph: string, motion: StickerMotion, tags = "", frames = 2): PackSticker => ({ id: `${pack}-${name}`, name, tags, glyph, frames, motion });
 
 export const STICKER_PACKS: StickerPack[] = [
   {
-    id: "reactions",
-    icon: "1f602",
+    id: "mochi",
+    title: "Mochi",
+    icon: "mochi-hi",
     stickers: [
-      s("1f602", "laughing", "joy lol haha funny tears"),
-      s("1f923", "rofl", "rolling lmao laughing dying"),
-      s("1f60d", "heartEyes", "love adore crush"),
-      s("1f44d", "thumbsUp", "like yes good agree"),
-      s("1f44f", "clapping", "clap applause bravo well done"),
-      s("1f64f", "thankYou", "pray please namaste thanks"),
-      s("1f92f", "mindBlown", "wow omg exploding head"),
-      s("1f631", "shocked", "scream omg scared"),
-      s("1f644", "eyeRoll", "whatever annoyed rolling eyes"),
-      s("1f62c", "awkward", "grimace oops yikes cringe"),
-      s("1fae3", "peeking", "shy hiding peek"),
-      s("1f60e", "cool", "sunglasses chill"),
-      s("1f525", "fire", "lit hot flame"),
-      s("1f4af", "hundred", "100 perfect"),
-      s("1f440", "eyes", "look watching see"),
-      s("1f64c", "hooray", "raising hands yay praise"),
-      s("1f44c", "ok", "okay perfect fine"),
-      s("1fae1", "salute", "respect yes sir"),
-      s("1f91d", "deal", "handshake agreed done"),
-      s("1f44e", "thumbsDown", "dislike no bad"),
+      s("mochi", "hi", "1f44b", "sway", "hello bye wave cat"),
+      s("mochi", "laughing", "1f602", "bounce", "joy lol haha funny tears cat"),
+      s("mochi", "heartEyes", "1f60d", "pulse", "love adore crush cat"),
+      s("mochi", "thumbsUp", "1f44d", "nod", "like yes good agree ok cat"),
+      s("mochi", "thankYou", "1f64f", "nod", "thanks please namaste pray cat"),
+      s("mochi", "shocked", "1f631", "shake", "omg scared wow cat"),
+      s("mochi", "clapping", "1f44f", "bounce", "clap applause bravo well done cat"),
+      s("mochi", "thinking", "1f914", "breathe", "hmm wonder cat"),
+      s("mochi", "angry", "1f621", "shake", "mad rage grumpy cat"),
     ],
   },
   {
-    id: "love",
-    icon: "2764_fe0f",
+    id: "capy",
+    title: "Capy",
+    icon: "capy-pleading",
     stickers: [
-      s("2764_fe0f", "redHeart", "love heart"),
-      s("1f970", "inLove", "love hearts adore"),
-      s("1f618", "blowingKiss", "kiss mwah"),
-      s("1faf6", "heartHands", "love heart"),
-      s("1f495", "twoHearts", "love hearts"),
-      s("1f496", "sparklingHeart", "love heart"),
-      s("1f493", "beatingHeart", "love heart"),
-      s("1f49e", "revolvingHearts", "love hearts"),
-      s("1f498", "cupid", "love arrow heart"),
-      s("1f48c", "loveLetter", "love mail"),
-      s("2764_fe0f_200d_1f525", "heartOnFire", "love passion"),
-      s("1f917", "hug", "hugging"),
-      s("1fac2", "bigHug", "hugging people"),
-      s("1f63b", "heartEyesCat", "love cat"),
-      s("1f339", "rose", "flower love"),
-      s("1f490", "bouquet", "flowers"),
-      s("1f48b", "kiss", "lips"),
-      s("1f494", "brokenHeart", "sad heartbreak"),
+      s("capy", "pleading", "1f97a", "breathe", "please puppy eyes sorry capybara"),
+      s("capy", "crying", "1f62d", "shake", "sob tears sad capybara"),
+      s("capy", "blushing", "1f60a", "sway", "shy happy smile capybara"),
+      s("capy", "sleeping", "1f634", "breathe", "zzz tired night capybara"),
+      s("capy", "bigHug", "1fac2", "squeeze", "hug hugging love capybara"),
+      s("capy", "sick", "1f912", "breathe", "ill fever unwell capybara"),
+      s("capy", "eyeRoll", "1f644", "sway", "whatever annoyed capybara"),
+      s("capy", "nervous", "1f630", "shake", "anxious sweat worried capybara"),
+      s("capy", "peeking", "1fae3", "sway", "shy hiding peek capybara"),
     ],
   },
   {
-    id: "celebrate",
-    icon: "1f973",
+    id: "pip",
+    title: "Pip",
+    icon: "pip-partyPopper",
     stickers: [
-      s("1f389", "partyPopper", "tada congratulations party"),
-      s("1f973", "partyFace", "birthday party celebrate"),
-      s("1f382", "birthdayCake", "happy birthday cake"),
-      s("1f451", "crown", "king queen winner"),
-      s("1f388", "balloon", "party"),
-      s("1f381", "gift", "present"),
-      s("1f38a", "confetti", "party"),
-      s("1fa85", "pinata", "party"),
-      s("1faa9", "discoBall", "dance party"),
-      s("1f37e", "champagne", "bottle cheers"),
-      s("1f942", "cheers", "glasses toast"),
-      s("1f3c6", "trophy", "win champion"),
-      s("1f947", "goldMedal", "first winner"),
-      s("2728", "sparkles", "magic"),
-      s("1fa94", "diya", "diwali lamp festival"),
-      s("1f483", "dancing", "dance party"),
-      s("1f929", "starStruck", "wow amazing"),
-      s("1f393", "graduation", "graduate exam"),
+      s("pip", "partyPopper", "1f389", "hop", "tada congratulations party bird"),
+      s("pip", "birthdayCake", "1f382", "bounce", "happy birthday cake bird"),
+      s("pip", "cheers", "1f942", "sway", "toast glasses celebrate bird"),
+      s("pip", "dancing", "1f483", "wiggle", "dance party bird"),
+      s("pip", "gift", "1f381", "bounce", "present bird"),
+      s("pip", "trophy", "1f3c6", "hop", "win champion winner bird"),
+      s("pip", "hooray", "1f64c", "hop", "yay praise celebrate bird"),
+      s("pip", "redHeart", "2764_fe0f", "pulse", "love heart bird"),
+      s("pip", "blowingKiss", "1f618", "pulse", "kiss mwah love bird"),
     ],
   },
   {
-    id: "feelings",
-    icon: "1f60a",
+    id: "chai",
+    title: "Chai",
+    icon: "chai-chai",
     stickers: [
-      s("1f60a", "blushing", "happy smile"),
-      s("1f609", "wink", "wink"),
-      s("1f607", "innocent", "angel halo"),
-      s("1f92a", "silly", "crazy zany goofy"),
-      s("1f622", "sad", "tear"),
-      s("1f62d", "crying", "sob tears"),
-      s("1f97a", "pleading", "puppy eyes please"),
-      s("1f979", "touched", "holding back tears"),
-      s("1f614", "pensive", "down"),
-      s("1f621", "angry", "mad rage"),
-      s("1f92c", "cursing", "swearing"),
-      s("1f624", "huffing", "frustrated"),
-      s("1f634", "sleeping", "zzz tired"),
-      s("1f971", "yawning", "tired bored"),
-      s("1f914", "thinking", "hmm"),
-      s("1f630", "nervous", "anxious sweat"),
-      s("1f605", "phew", "relief sweat"),
-      s("1f633", "embarrassed", "flushed"),
-      s("1fae0", "melting", "hot"),
-      s("1f912", "sick", "ill fever"),
-    ],
-  },
-  {
-    id: "daily",
-    icon: "1f44b",
-    stickers: [
-      s("1f44b", "hi", "hello bye wave"),
-      s("1f31e", "goodMorning", "sun"),
-      s("1f31b", "goodNight", "moon sleep"),
-      s("2615", "coffee", "cafe"),
-      s("1f375", "chai", "tea"),
-      s("1f919", "callMe", "phone"),
-      s("270c_fe0f", "peace", "victory"),
-      s("1f91e", "fingersCrossed", "luck hope"),
-      s("23f0", "wakeUp", "alarm"),
-      s("23f3", "wait", "hourglass later"),
-      s("1f697", "onMyWay", "car drive"),
-      s("2708_fe0f", "flying", "plane travel trip"),
-      s("1f3e0", "home", "house"),
-      s("1f4bb", "working", "laptop work"),
-      s("1f4da", "studying", "books exams"),
-      s("1f37d_fe0f", "foodTime", "lunch dinner"),
-      s("1f4ac", "letsTalk", "chat message"),
-      s("1f327_fe0f", "rainy", "rain"),
-      s("1f308", "rainbow", ""),
-      s("1f680", "onIt", "rocket"),
-    ],
-  },
-  {
-    id: "animals",
-    icon: "1f43c",
-    stickers: [
-      s("1f648", "seeNoEvil", "monkey oops"),
-      s("1f415", "dog", "puppy"),
-      s("1f639", "laughingCat", "cat"),
-      s("1f43c", "panda", ""),
-      s("1f98a", "fox", ""),
-      s("1f43b", "bear", "teddy"),
-      s("1f981", "lion", ""),
-      s("1f438", "frog", ""),
-      s("1f427", "penguin", ""),
-      s("1f984", "unicorn", ""),
-      s("1f98b", "butterfly", ""),
-      s("1f9a5", "sloth", "lazy"),
-      s("1f355", "pizza", ""),
-      s("1f354", "burger", ""),
-      s("1f369", "doughnut", "donut"),
-      s("1f366", "iceCream", ""),
-      s("1f9cb", "bubbleTea", "boba"),
-      s("1f96d", "mango", "aam"),
-      s("1f349", "watermelon", ""),
-      s("1f37f", "popcorn", "movie"),
+      s("chai", "goodMorning", "1f31e", "sway", "sun morning tea"),
+      s("chai", "chai", "1f375", "float", "tea break cup"),
+      s("chai", "goodNight", "1f31b", "breathe", "moon sleep night tea"),
+      s("chai", "onMyWay", "1f697", "bounce", "coming running late tea"),
+      s("chai", "working", "1f4bb", "nod", "laptop work busy tea"),
+      s("chai", "callMe", "1f919", "sway", "phone ring tea"),
+      s("chai", "wait", "23f3", "breathe", "later hourglass tea"),
+      s("chai", "foodTime", "1f37d_fe0f", "bounce", "lunch dinner hungry eat tea"),
+      s("chai", "studying", "1f4da", "nod", "books exams tea"),
     ],
   },
 ];
@@ -200,10 +124,10 @@ export const ALL_PACK_STICKERS: PackSticker[] = STICKER_PACKS.flatMap((p) => p.s
 
 const BY_ID = new Map(ALL_PACK_STICKERS.map((st) => [st.id, st]));
 
-// A sticker's emoji, from its id.
-export function stickerGlyph(id: string): string {
+// An emoji from its code points ("1f602", "2764_fe0f").
+function fromCodePoints(points: string): string {
   try {
-    return id
+    return points
       .split("_")
       .map((cp) => String.fromCodePoint(parseInt(cp, 16)))
       .join("");
@@ -212,15 +136,29 @@ export function stickerGlyph(id: string): string {
   }
 }
 
-// Variation selectors don't change which emoji it is: "❤" and "❤️" are the same sticker.
-const bare = (glyph: string) => glyph.replace(/️/g, "");
-const BY_GLYPH = new Map(ALL_PACK_STICKERS.map((st) => [bare(stickerGlyph(st.id)), st]));
+// An id from before these packs: one of Google's emoji stickers, named by its emoji's code points.
+const OLD_ID = /^[0-9a-f]{2,6}(?:_[0-9a-f]{2,6}){0,7}$/;
 
-export function packSticker(id: string | undefined): PackSticker | undefined {
-  return id ? BY_ID.get(id) : undefined;
+// The emoji a sticker means, from its id (an old one's id is its emoji).
+export function stickerGlyph(id: string): string {
+  const st = BY_ID.get(id) ?? PLUS_BY_ID.get(id);
+  if (st) return fromCodePoints(st.glyph);
+  return OLD_ID.test(id) ? fromCodePoints(id) : "";
 }
 
-// The built-in sticker drawn as this emoji, for a sticker message from before the animated packs (meta.glyph).
+// Variation selectors don't change which emoji it is: "❤" and "❤️" are the same sticker.
+const bare = (glyph: string) => glyph.replace(/\uFE0F/g, "");
+const BY_GLYPH = new Map<string, PackSticker>();
+for (const st of ALL_PACK_STICKERS) if (!BY_GLYPH.has(bare(fromCodePoints(st.glyph)))) BY_GLYPH.set(bare(fromCodePoints(st.glyph)), st);
+
+// A built-in sticker by id. An old one's id (still in a message, or in Recent or Favourites on this device) finds the
+// sticker that means the same, when there is one.
+export function packSticker(id: string | undefined): PackSticker | undefined {
+  if (!id) return undefined;
+  return BY_ID.get(id) ?? (OLD_ID.test(id) ? BY_GLYPH.get(bare(fromCodePoints(id))) : undefined);
+}
+
+// The built-in sticker drawn as this emoji, for a sticker message from before the packs (meta.glyph).
 function packStickerForGlyph(glyph: string | undefined): PackSticker | undefined {
   return glyph ? BY_GLYPH.get(bare(glyph.trim())) : undefined;
 }
@@ -234,32 +172,28 @@ export function stickerSrc(id: string, still = false): string {
 // Null when it's none of those.
 export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "plus"; sticker: PlusSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
 
-// Parley Plus's stickers (as WhatsApp Plus has premium packs): Boo, Parley's ghost, drawn in the app
-// (components/parley/plus-sticker-art.tsx), not a picture file. A message carries only the id ("plus-hi"). Some play an effect
-// over the whole chat the first time they are seen, for the person who sends and the people who get them alike; anyone can
-// see them, only Plus can send them. `name` is the sticker's name key (media.sticker.name.<name>), the same as the emoji
-// sticker of that feeling.
+// Parley Plus's stickers (as WhatsApp Plus has premium packs): Ziggy, a baby dragon, with three frames each where the free
+// packs have two. A message carries only the id ("plus-hi"). Some play an effect over the whole chat the first time they
+// are seen, for the person who sends and the people who get them alike; anyone can see them, only Plus can send them.
 export type PlusEffect = "hearts" | "confetti" | "balloons" | "rain" | "stars" | "boo";
-export interface PlusSticker {
-  id: string;
-  name: string;
-  tags: string;
+export interface PlusSticker extends PackSticker {
   effect?: PlusEffect;
 }
 export const PLUS_STICKER_PREFIX = "plus-";
+const p = (name: string, glyph: string, motion: StickerMotion, tags: string, effect?: PlusEffect): PlusSticker => ({ ...s("plus", name, glyph, motion, `${tags} dragon ziggy`, 3), ...(effect ? { effect } : {}) });
 export const PLUS_STICKERS: PlusSticker[] = [
-  { id: "plus-hi", name: "hi", tags: "hello wave ghost boo" },
-  { id: "plus-laughing", name: "laughing", tags: "lol haha ghost boo" },
-  { id: "plus-inLove", name: "inLove", tags: "love hearts ghost boo", effect: "hearts" },
-  { id: "plus-hug", name: "hug", tags: "love heart ghost boo", effect: "hearts" },
-  { id: "plus-partyFace", name: "partyFace", tags: "party birthday celebrate ghost boo", effect: "confetti" },
-  { id: "plus-balloon", name: "balloon", tags: "party birthday float ghost boo", effect: "balloons" },
-  { id: "plus-crying", name: "crying", tags: "sad tears ghost boo", effect: "rain" },
-  { id: "plus-sleeping", name: "sleeping", tags: "night tired zzz ghost boo" },
-  { id: "plus-thumbsUp", name: "thumbsUp", tags: "yes ok good like ghost boo" },
-  { id: "plus-starStruck", name: "starStruck", tags: "wow amazing stars ghost boo", effect: "stars" },
-  { id: "plus-shocked", name: "shocked", tags: "scared boo omg ghost", effect: "boo" },
-  { id: "plus-cool", name: "cool", tags: "sunglasses chill ghost boo" },
+  p("hi", "1f44b", "sway", "hello wave"),
+  p("laughing", "1f602", "bounce", "lol haha"),
+  p("inLove", "1f970", "pulse", "love hearts", "hearts"),
+  p("hug", "1f917", "squeeze", "love heart", "hearts"),
+  p("partyFace", "1f973", "hop", "party birthday celebrate", "confetti"),
+  p("balloon", "1f388", "float", "party birthday float", "balloons"),
+  p("crying", "1f62d", "shake", "sad tears", "rain"),
+  p("sleeping", "1f634", "breathe", "night tired zzz"),
+  p("thumbsUp", "1f44d", "nod", "yes ok good like"),
+  p("starStruck", "1f929", "pulse", "wow amazing stars", "stars"),
+  p("shocked", "1f631", "shake", "scared omg", "boo"),
+  p("cool", "1f60e", "nod", "sunglasses chill"),
 ];
 const PLUS_BY_ID = new Map(PLUS_STICKERS.map((st) => [st.id, st]));
 export function plusSticker(id: string | undefined): PlusSticker | undefined {
@@ -272,7 +206,7 @@ export function stickerLook(meta: { sticker?: string; glyph?: string; src?: stri
   const pack = packSticker(meta.sticker) ?? packStickerForGlyph(meta.glyph);
   if (pack) return { kind: "pack", sticker: pack };
   if (meta.src) return { kind: "custom", src: meta.src, ...(meta.anim === true ? { anim: true } : {}), ...(meta.clip === true ? { clip: true } : {}) };
-  // A built-in id this version doesn't ship still names its emoji.
-  const glyph = meta.glyph || (meta.sticker && /^[0-9a-f]{2,6}(?:_[0-9a-f]{2,6}){0,7}$/.test(meta.sticker) ? stickerGlyph(meta.sticker) : "");
+  // An old id with no sticker of its meaning still names its emoji.
+  const glyph = meta.glyph || (meta.sticker && OLD_ID.test(meta.sticker) ? stickerGlyph(meta.sticker) : "");
   return glyph ? { kind: "glyph", glyph } : null;
 }

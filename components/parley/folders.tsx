@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import dynamic from "next/dynamic";
-import { BellRing, ChevronRight, Gem, Lock, PhoneIncoming, Trash2, Wallpaper } from "lucide-react";
-import { DEFAULT_RINGTONE, isRingtone } from "@/lib/ringtones";
+import { BellRing, ChevronRight, Lock, PhoneIncoming, Trash2, Wallpaper } from "lucide-react";
+import { ringtoneName } from "./ringtone-name";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { Key } from "@/lib/i18n";
 import type { ToneName } from "@/lib/types";
@@ -11,6 +11,7 @@ import {  } from "@/lib/cn";
 import { FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS } from "@/lib/folders";
 import type { ChatFolder, FolderRules, Id } from "@/lib/types";
 import { useI18n } from "./i18n";
+import { PlusHeading } from "./plus-heading";
 import { uid, useApp } from "./provider";
 import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, PickMark } from "./ui";
 
@@ -146,7 +147,7 @@ function FolderForm({ folder, onClose, onDelete }: { folder: ChatFolder | null; 
                 open={lookSheet === "ringtone"}
                 onClose={() => setLookSheet(null)}
                 value={look.ringtone ?? "default"}
-                defaultRow={{ label: t("info.notify.default", { name: t(`settings.ringtone.${isRingtone(state.settings.ringtone) ? state.settings.ringtone : DEFAULT_RINGTONE}` as Key) }) }}
+                defaultRow={{ label: t("info.notify.default", { name: ringtoneName(state.settings.ringtone, t) }) }}
                 layer="z-[60]"
                 onPick={(id) => setLook((l) => ({ ...l, ringtone: id === "default" ? undefined : id }))}
               />
@@ -188,16 +189,11 @@ function FolderLook({ look, member, onOpen }: { look: Pick<ChatFolder, "wallpape
   const rows = [
     { k: "wallpaper" as const, icon: Wallpaper, title: t("settings.plus.listTheme"), value: look.wallpaper ? (names?.wallpaper(look.wallpaper, t) ?? "") : none },
     { k: "tone" as const, icon: BellRing, title: t("info.notify.tone"), value: look.tone ? t(tones[look.tone]) : none },
-    { k: "ringtone" as const, icon: PhoneIncoming, title: t("settings.ringtone.title"), value: look.ringtone ? t(`settings.ringtone.${isRingtone(look.ringtone) ? look.ringtone : DEFAULT_RINGTONE}` as Key) : none },
+    { k: "ringtone" as const, icon: PhoneIncoming, title: t("settings.ringtone.title"), value: look.ringtone ? ringtoneName(look.ringtone, t) : none },
   ];
   return (
     <div className="flex flex-col gap-2" data-folder-look={member ? "member" : "locked"}>
-      <SectionLabel>
-        <span className="inline-flex items-center gap-1.5">
-          <Gem size={12} strokeWidth={2.2} aria-hidden />
-          {t("settings.plus.title")}
-        </span>
-      </SectionLabel>
+      <PlusHeading className="pt-1" />
       <div className="glass flex flex-col overflow-hidden rounded-[20px]">
         {rows.map(({ k, icon: Icon, title, value }) => (
           <button key={k} type="button" onClick={() => onOpen(k)} data-folder-look-row={k} className="focus-inset flex min-h-[52px] items-center gap-3 border-b border-foreground/[0.07] px-4 py-2.5 text-start transition-colors last:border-b-0 hover:bg-foreground/[0.065]">

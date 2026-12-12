@@ -495,7 +495,6 @@ export const ca: Translation<typeof en> = {
   "sticker.favouriteFailed": "No s’ha pogut desar aquest adhesiu en aquest dispositiu.",
   "sticker.delete": "Elimina l’adhesiu",
   "sticker.deleted": "S’ha eliminat l’adhesiu",
-  "sticker.credit": "Adhesius animats de Noto Emoji de Google, amb llicència CC BY 4.0",
   "stickerMaker.title": "Adhesiu nou",
   "stickerMaker.preview": "Així es veurà el seu adhesiu",
   "stickerMaker.zoom": "Zoom", // en

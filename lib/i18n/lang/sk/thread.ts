@@ -512,7 +512,6 @@ export const sk: Translation<typeof en> = {
   "sticker.favouriteFailed": "Túto nálepku sa nepodarilo uložiť v tomto zariadení.",
   "sticker.delete": "Odstrániť nálepku",
   "sticker.deleted": "Nálepka bola odstránená",
-  "sticker.credit": "Animované nálepky z Noto Emoji od Googlu, licencia CC BY 4.0",
   "stickerMaker.title": "Nová nálepka",
   "stickerMaker.preview": "Takto bude vyzerať vaša nálepka",
   "stickerMaker.zoom": "Priblíženie",

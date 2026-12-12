@@ -488,7 +488,6 @@ export const zhTW: Translation<typeof en> = {
   "sticker.favouriteFailed": "無法在此裝置上儲存該貼圖。",
   "sticker.delete": "刪除貼圖",
   "sticker.deleted": "已刪除貼圖",
-  "sticker.credit": "動態貼圖來自 Google 的 Noto Emoji，採用 CC BY 4.0 授權",
   "stickerMaker.title": "新增貼圖",
   "stickerMaker.preview": "貼圖完成後的樣子",
   "stickerMaker.zoom": "縮放",

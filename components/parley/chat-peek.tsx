@@ -164,7 +164,7 @@ function PeekMedia({ m, mine, name, caption }: { m: Message; mine: boolean; name
   const gate = useMediaGate(m, mine, m.kind === "video" ? "videos" : "photos");
   if (m.kind === "sticker") {
     const look = isStickerPack(m) ? null : stickerLook(m.meta);
-    const src = isStickerPack(m) ? (gate.show ? m.meta.items?.[0]?.src : undefined) : look?.kind === "pack" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" && gate.show ? look.src : undefined;
+    const src = isStickerPack(m) ? (gate.show ? m.meta.items?.[0]?.src : undefined) : look?.kind === "pack" || look?.kind === "plus" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" && gate.show ? look.src : undefined;
     if (look?.kind === "glyph") return <span className="text-[44px] leading-none">{look.glyph}</span>;
     if (!src) return <p className={bubble(mine)}>{name}{messagePreview(m, lang)}</p>;
     // eslint-disable-next-line @next/next/no-img-element

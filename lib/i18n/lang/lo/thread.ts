@@ -488,7 +488,6 @@ export const lo: Translation<typeof en> = {
   "sticker.favouriteFailed": "ບໍ່ສາມາດບັນທຶກສະຕິກເກີນັ້ນໄວ້ໃນອຸປະກອນນີ້ໄດ້.",
   "sticker.delete": "ລຶບສະຕິກເກີ",
   "sticker.deleted": "ລຶບສະຕິກເກີແລ້ວ",
-  "sticker.credit": "ສະຕິກເກີເຄື່ອນໄຫວຈາກ Noto Emoji ຂອງ Google, ອະນຸຍາດພາຍໃຕ້ CC BY 4.0",
   "stickerMaker.title": "ສະຕິກເກີໃໝ່",
   "stickerMaker.preview": "ສະຕິກເກີຂອງທ່ານຈະອອກມາແບບນີ້",
   "stickerMaker.zoom": "ຊູມ",

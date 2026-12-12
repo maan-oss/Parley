@@ -488,7 +488,6 @@ export const az: Translation<typeof en> = {
   "sticker.favouriteFailed": "Həmin stiker bu cihazda yadda saxlanıla bilmədi.",
   "sticker.delete": "Stikeri sil",
   "sticker.deleted": "Stiker silindi",
-  "sticker.credit": "Google-un Noto Emoji animasiyalı stikerləri, CC BY 4.0 lisenziyası ilə",
   "stickerMaker.title": "Yeni stiker",
   "stickerMaker.preview": "Stikeriniz belə görünəcək",
   "stickerMaker.zoom": "Böyütmə",

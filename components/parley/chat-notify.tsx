@@ -3,16 +3,15 @@
 import { useId, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { ChevronRight, Gem, VibrateOff } from "lucide-react";
-import { DEFAULT_RINGTONE, isRingtone } from "@/lib/ringtones";
+import { ringtoneName } from "./ringtone-name";
 import { listSetting } from "@/lib/folders";
 import { inPhoneApp } from "@/lib/native/plugin";
-import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { VIBRATION_PATTERNS, chatTone } from "@/lib/chat-sound";
 import { vibrate } from "@/lib/haptics";
 import type { Translate } from "@/lib/i18n";
 import type { Chat, Settings, ToneName, VibrateChoice } from "@/lib/types";
-import { TONES, previewTone } from "./tones";
+import { TONES, previewTone } from "./tone-preview";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
@@ -20,7 +19,7 @@ import { RadioMark, Sheet, spring } from "./ui";
 
 // The ringtone list (plus-pages.tsx), loaded when it is first opened.
 const RingtoneSheet = dynamic(() => import("./plus-pages").then((m) => m.RingtoneSheet), { ssr: false });
-const ringName = (id: string, t: Translate) => t(`settings.ringtone.${isRingtone(id) ? id : DEFAULT_RINGTONE}` as Key);
+const ringName = (id: string, t: Translate) => ringtoneName(id, t);
 
 // A chat's own notifications (Chat info → Notifications): the tone its messages play, Silent, and a vibration of its own. Kept with
 // the person's copy of the chat, so it follows them to their other devices. While Parley is open the tone plays here

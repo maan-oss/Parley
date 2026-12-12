@@ -488,7 +488,6 @@ export const bn: Translation<typeof en> = {
   "sticker.favouriteFailed": "এই ডিভাইসে স্টিকারটি সেভ করা যায়নি।",
   "sticker.delete": "স্টিকার মুছুন",
   "sticker.deleted": "স্টিকার মুছে ফেলা হয়েছে",
-  "sticker.credit": "Google-এর Noto Emoji থেকে অ্যানিমেটেড স্টিকার, CC BY 4.0 লাইসেন্সের অধীনে",
   "stickerMaker.title": "নতুন স্টিকার",
   "stickerMaker.preview": "আপনার স্টিকার দেখতে যেমন হবে",
   "stickerMaker.zoom": "জুম",

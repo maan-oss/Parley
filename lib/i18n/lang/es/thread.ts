@@ -495,7 +495,6 @@ export const es: Translation<typeof en> = {
   "sticker.favouriteFailed": "No se pudo guardar ese sticker en este dispositivo.",
   "sticker.delete": "Eliminar sticker",
   "sticker.deleted": "Sticker eliminado",
-  "sticker.credit": "Stickers animados de Noto Emoji de Google, con licencia CC BY 4.0",
   "stickerMaker.title": "Nuevo sticker",
   "stickerMaker.preview": "Así se verá tu sticker",
   "stickerMaker.zoom": "Zoom", // en

@@ -495,7 +495,6 @@ export const he: Translation<typeof en> = {
   "sticker.favouriteFailed": "לא ניתן היה לשמור את הסטיקר הזה במכשיר הזה.",
   "sticker.delete": "מחק סטיקר",
   "sticker.deleted": "הסטיקר נמחק",
-  "sticker.credit": "סטיקרים מונפשים מ-Noto Emoji של Google, ברישיון CC BY 4.0",
   "stickerMaker.title": "סטיקר חדש",
   "stickerMaker.preview": "כך ייראה הסטיקר שלך",
   "stickerMaker.zoom": "זום",

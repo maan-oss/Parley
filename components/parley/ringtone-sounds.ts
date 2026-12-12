@@ -3,7 +3,8 @@
 // (call-screen.tsx, CallHalo), the first the strong one. "classic" is the ring Parley always had; the rest are Plus's ten,
 // each built from a different instrument so they are easy to tell apart, as WhatsApp's are.
 
-import type { RingtoneName } from "@/lib/ringtones";
+import { isSoundRingtone, type RingtoneId, type RingtoneName } from "@/lib/ringtones";
+import { soundBuffer } from "@/lib/sound-shelf";
 
 // `level`: how loud it is played, so the eleven sound about as loud as each other (measured: each one rendered offline).
 export type RingSpec = { period: number; beats: readonly number[]; level: number; play: (c: AudioContext, out: AudioNode, t: number) => void };
@@ -351,3 +352,22 @@ export const RINGTONE_SPECS: Record<RingtoneName, RingSpec> = {
     },
   },
 };
+
+// A ring's sound: one of the list, or a sound of the person's own (lib/custom-sounds.ts) once it is ready here, played whole
+// with a short breath before it comes round again. One not ready rings with Parley's own.
+export function ringSpec(ringtone: RingtoneId): RingSpec {
+  const buf = isSoundRingtone(ringtone) ? soundBuffer(ringtone) : undefined;
+  if (buf)
+    return {
+      period: buf.duration + 0.5,
+      beats: [0],
+      level: 1,
+      play: (c, out, t) => {
+        const src = c.createBufferSource();
+        src.buffer = buf;
+        src.connect(out);
+        src.start(t);
+      },
+    };
+  return RINGTONE_SPECS[ringtone as RingtoneName] ?? RINGTONE_SPECS.classic;
+}

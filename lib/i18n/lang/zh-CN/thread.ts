@@ -488,7 +488,6 @@ export const zhCN: Translation<typeof en> = {
   "sticker.favouriteFailed": "无法在此设备上保存该贴纸。",
   "sticker.delete": "删除贴纸",
   "sticker.deleted": "贴纸已删除",
-  "sticker.credit": "动画贴纸来自 Google 的 Noto Emoji，采用 CC BY 4.0 许可",
   "stickerMaker.title": "新建贴纸",
   "stickerMaker.preview": "贴纸效果预览",
   "stickerMaker.zoom": "缩放",

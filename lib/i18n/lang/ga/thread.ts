@@ -530,7 +530,6 @@ export const ga: Translation<typeof en> = {
   "sticker.favouriteFailed": "Níorbh fhéidir an greamán sin a shábháil ar an ngléas seo.",
   "sticker.delete": "Scrios an greamán",
   "sticker.deleted": "Scriosadh an greamán",
-  "sticker.credit": "Greamáin bheoite ó Noto Emoji de chuid Google, faoi cheadúnas CC BY 4.0",
   "stickerMaker.title": "Greamán nua",
   "stickerMaker.preview": "Do ghreamán mar a bheidh sé",
   "stickerMaker.zoom": "Zúm",

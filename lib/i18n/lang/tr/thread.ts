@@ -488,7 +488,6 @@ export const tr: Translation<typeof en> = {
   "sticker.favouriteFailed": "Bu çıkartma bu cihaza kaydedilemedi.",
   "sticker.delete": "Çıkartmayı sil",
   "sticker.deleted": "Çıkartma silindi",
-  "sticker.credit": "Google’ın Noto Emoji setinden hareketli çıkartmalar, CC BY 4.0 lisanslı",
   "stickerMaker.title": "Yeni çıkartma",
   "stickerMaker.preview": "Çıkartmanız böyle görünecek",
   "stickerMaker.zoom": "Yakınlaştırma",

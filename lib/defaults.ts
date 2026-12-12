@@ -6,7 +6,7 @@ import { DEFAULT_BUBBLE, isBubbleChoice } from "./bubbles";
 import { isPhotoWallpaper } from "./hues";
 import { isThemeMode } from "./theme";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, DEFAULT_CHAT_STYLE, isAppIcon, isAppTheme, isChatStyle } from "./billing-rules";
-import { DEFAULT_RINGTONE, isRingtone } from "./ringtones";
+import { DEFAULT_RINGTONE, isRingtoneChoice } from "./ringtones";
 
 const MIN = 60_000;
 const ROAMING_KINDS: unknown[] = ["photos", "videos", "audio", "documents"];
@@ -86,7 +86,7 @@ export function normaliseState(s: State): State {
   if (!isAppTheme(settings.plusTheme)) settings.plusTheme = base.plusTheme;
   if (!isAppIcon(settings.appIcon)) settings.appIcon = base.appIcon;
   if (!isChatStyle(settings.chatStyle)) settings.chatStyle = base.chatStyle;
-  if (!isRingtone(settings.ringtone)) settings.ringtone = base.ringtone;
+  if (!isRingtoneChoice(settings.ringtone)) settings.ringtone = base.ringtone;
   settings.wallpaperPhotos = Array.isArray(settings.wallpaperPhotos) ? settings.wallpaperPhotos.filter((id): id is string => isPhotoWallpaper(id)) : base.wallpaperPhotos;
   const saved = s.settings?.mediaAutoDownload as AutoDownload | Partial<MediaAutoDownload> | undefined;
   settings.mediaAutoDownload = readMediaAutoDownload(saved, base.mediaAutoDownload);

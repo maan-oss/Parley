@@ -2,7 +2,7 @@
 
 import { startRing } from "./tones";
 import { ringtoneFor } from "@/lib/chat-sound";
-import { DEFAULT_RINGTONE, type RingtoneName } from "@/lib/ringtones";
+import { DEFAULT_RINGTONE, isSoundRingtone, type RingtoneId } from "@/lib/ringtones";
 
 import { useRouter } from "next/navigation";
 import { vibrate as vibrateNow } from "@/lib/haptics";
@@ -24,7 +24,7 @@ import { fade, Avatar, spring, useIsDesktop } from "./ui";
 
 // A two-tone ring made in the browser, so there is no audio file to ship. On a phone that can, it vibrates
 // in time with the ring.
-function useRingtone(active: boolean, notice?: { title: string; body: string }, ringtone: RingtoneName = DEFAULT_RINGTONE) {
+function useRingtone(active: boolean, notice?: { title: string; body: string }, ringtone: RingtoneId = DEFAULT_RINGTONE) {
   // (Read when it starts ringing, not a reason to start again.)
   const told = useEffectEvent(() => notice);
   const tune = useEffectEvent(() => ringtone);
@@ -370,6 +370,13 @@ export function IncomingCall() {
   const callerChat = otherId ? state.chats.find((c) => c.kind === "direct" && !c.exited && c.memberIds.includes(otherId)) : undefined;
   useRingtone(ringing && !duringGroup, call.other ? { title: call.other.name, body: tr(call.media === "video" ? "calls.incoming.video" : "calls.incoming.voice") } : undefined, ringtoneFor(callerChat, state.settings, state.folders));
   useWaitingTone(!!waiting || duringGroup);
+  // A ring set to a sound of the person's own plays it only once it is loaded here: it is loaded, and fetched from the vault,
+  // as soon as any of the rings points at one, well before a call comes.
+  const meId = state.me.id;
+  const wantsSound = [state.settings, ...state.chats, ...state.folders].some((x) => isSoundRingtone(x.ringtone));
+  useEffect(() => {
+    if (wantsSound && meId) void import("@/lib/custom-sounds").then((m) => m.loadSounds(meId)).catch(() => undefined);
+  }, [wantsSound, meId]);
   // The call screen is fetched while it rings, so answering opens it at once.
   const callerId = ringing ? call.other?.id : undefined;
   const ringMedia = call.media;

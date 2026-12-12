@@ -488,7 +488,6 @@ export const rw: Translation<typeof en> = {
   "sticker.favouriteFailed": "Iyo sitikeri ntiyashoboye kubikwa kuri iki gikoresho.",
   "sticker.delete": "Siba isitikeri",
   "sticker.deleted": "Isitikeri yasibwe",
-  "sticker.credit": "Ibisitikeri byimuka biva muri Noto Emoji ya Google, bifite uruhushya rwa CC BY 4.0",
   "stickerMaker.title": "Isitikeri nshya",
   "stickerMaker.preview": "Uko isitikeri yawe izagaragara",
   "stickerMaker.zoom": "Kwegereza",

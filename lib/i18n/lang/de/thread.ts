@@ -488,7 +488,6 @@ export const de: Translation<typeof en> = {
   "sticker.favouriteFailed": "Dieser Sticker konnte auf diesem Gerät nicht gespeichert werden.",
   "sticker.delete": "Sticker löschen",
   "sticker.deleted": "Sticker gelöscht",
-  "sticker.credit": "Animierte Sticker aus Googles Noto Emoji, lizenziert unter CC BY 4.0",
   "stickerMaker.title": "Neuer Sticker",
   "stickerMaker.preview": "So wird Ihr Sticker aussehen",
   "stickerMaker.zoom": "Zoom", // en

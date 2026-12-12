@@ -4301,3 +4301,276 @@ main[data-screens] > [data-screen-covered] {
     box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.55), inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent);
   }
 }
+
+/* A ringtone being made (components/parley/ringtone-picker.tsx): the playhead crosses the part picked while it plays. */
+.sound-playhead {
+  animation-name: sound-playhead;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes sound-playhead {
+  from {
+    inset-inline-start: 0%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+/* A Plus benefit's picture (components/parley/plus-perks.tsx): a slow float, as if it were held up in the light. */
+.perk-float {
+  animation: perk-float 4.8s ease-in-out infinite;
+}
+@keyframes perk-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -7px;
+  }
+}
+html[data-reduce-motion="true"] .perk-float {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .perk-float {
+    animation: none;
+  }
+}
+
+/* Built-in stickers (components/parley/sticker-sprite.tsx). A window over the sticker's frames, which step across it, and
+   a motion that carries the whole sticker in time with them: --stk-b is one frame, --stk-t one round of them. The die-cut
+   white edge gets a faint shadow so it holds on a light wallpaper. */
+.stk-shadow {
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.16));
+}
+.stk {
+  transform-origin: 50% 90%;
+}
+.stk-win {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.stk-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  max-width: none;
+}
+.stk-f2 {
+  animation: stk-f2 var(--stk-t) steps(1, end) infinite;
+}
+.stk-f3 {
+  animation: stk-f3 var(--stk-t) steps(1, end) infinite;
+}
+@keyframes stk-f2 {
+  0% {
+    translate: 0;
+  }
+  50%,
+  100% {
+    translate: -50%;
+  }
+}
+@keyframes stk-f3 {
+  0% {
+    translate: 0;
+  }
+  25% {
+    translate: -33.3333%;
+  }
+  50% {
+    translate: -66.6667%;
+  }
+  75%,
+  100% {
+    translate: -33.3333%;
+  }
+}
+/* A wave: a lean one way, then the other. */
+.stk-m-sway {
+  animation: stk-sway var(--stk-t) ease-in-out infinite;
+}
+@keyframes stk-sway {
+  0%,
+  100% {
+    rotate: -3deg;
+  }
+  50% {
+    rotate: 3deg;
+  }
+}
+/* Laughing, clapping: a bounce on every frame, squashed as it lands. */
+.stk-m-bounce {
+  animation: stk-bounce var(--stk-b) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes stk-bounce {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1.035 0.965;
+  }
+  22% {
+    scale: 0.985 1.02;
+  }
+  50% {
+    translate: 0 -4.5%;
+    scale: 1 1;
+  }
+  80% {
+    translate: 0 0;
+    scale: 0.995 1.005;
+  }
+}
+/* Love: a heartbeat, two beats and a rest. */
+.stk-m-pulse {
+  animation: stk-pulse var(--stk-t) ease-in-out infinite;
+}
+@keyframes stk-pulse {
+  0%,
+  50%,
+  100% {
+    scale: 1;
+  }
+  12% {
+    scale: 1.07;
+  }
+  24% {
+    scale: 0.99;
+  }
+  36% {
+    scale: 1.045;
+  }
+}
+/* A hug: squeezed in, let go. */
+.stk-m-squeeze {
+  animation: stk-squeeze var(--stk-t) ease-in-out infinite;
+}
+@keyframes stk-squeeze {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.05 0.95;
+  }
+}
+/* Floating, at the pace of breathing, with a little drift. */
+.stk-m-float {
+  animation: stk-float calc(var(--stk-t) * 2) ease-in-out infinite;
+}
+@keyframes stk-float {
+  0%,
+  100% {
+    translate: 0 1.5%;
+    rotate: -1.5deg;
+  }
+  50% {
+    translate: 0 -4%;
+    rotate: 1.5deg;
+  }
+}
+/* Crying, shocked, angry: a quick tremble. */
+.stk-m-shake {
+  animation: stk-shake calc(var(--stk-b) / 2) linear infinite;
+}
+@keyframes stk-shake {
+  0%,
+  50%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -1.2% 0;
+  }
+  75% {
+    translate: 1.2% 0;
+  }
+}
+/* Sleepy, thoughtful, pleading: a slow breath. */
+.stk-m-breathe {
+  animation: stk-breathe calc(var(--stk-t) * 2) ease-in-out infinite;
+}
+@keyframes stk-breathe {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.02 1.035;
+  }
+}
+/* A celebration: a crouch, a jump, a landing, once a round. */
+.stk-m-hop {
+  animation: stk-hop var(--stk-t) linear infinite;
+}
+@keyframes stk-hop {
+  0%,
+  52%,
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  60% {
+    translate: 0 0;
+    scale: 1.05 0.94;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  74% {
+    translate: 0 -9%;
+    scale: 0.97 1.04;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  86% {
+    translate: 0 0;
+    scale: 1.05 0.95;
+  }
+  93% {
+    scale: 0.99 1.01;
+  }
+}
+/* Yes, thanks, cool: a nod. */
+.stk-m-nod {
+  animation: stk-nod var(--stk-t) ease-in-out infinite;
+}
+@keyframes stk-nod {
+  0%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  30% {
+    rotate: 4deg;
+    translate: 0 1%;
+  }
+  60% {
+    rotate: -1deg;
+    translate: 0 0;
+  }
+}
+/* Dancing: side to side, a frame each way. */
+.stk-m-wiggle {
+  animation: stk-wiggle calc(var(--stk-b) * 2) ease-in-out infinite;
+}
+@keyframes stk-wiggle {
+  0%,
+  100% {
+    rotate: -5deg;
+    translate: -1.5% 0;
+  }
+  50% {
+    rotate: 5deg;
+    translate: 1.5% 0;
+  }
+}
+html[data-reduce-motion="true"] :is(.stk, .stk-strip) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.stk, .stk-strip) {
+    animation: none;
+  }
+}

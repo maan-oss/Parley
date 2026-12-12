@@ -488,7 +488,6 @@ export const fil: Translation<typeof en> = {
   "sticker.favouriteFailed": "Hindi ma-save ang sticker na iyon sa device na ito.",
   "sticker.delete": "Burahin ang sticker",
   "sticker.deleted": "Nabura ang sticker",
-  "sticker.credit": "Mga animated na sticker mula sa Noto Emoji ng Google, lisensyado sa ilalim ng CC BY 4.0",
   "stickerMaker.title": "Bagong sticker",
   "stickerMaker.preview": "Ganito ang magiging hitsura ng sticker mo",
   "stickerMaker.zoom": "Zoom", // en

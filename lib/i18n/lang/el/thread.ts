@@ -488,7 +488,6 @@ export const el: Translation<typeof en> = {
   "sticker.favouriteFailed": "Δεν ήταν δυνατή η αποθήκευση αυτού του αυτοκόλλητου σε αυτή τη συσκευή.",
   "sticker.delete": "Διαγραφή αυτοκόλλητου",
   "sticker.deleted": "Το αυτοκόλλητο διαγράφηκε",
-  "sticker.credit": "Κινούμενα αυτοκόλλητα από το Noto Emoji της Google, με άδεια CC BY 4.0",
   "stickerMaker.title": "Νέο αυτοκόλλητο",
   "stickerMaker.preview": "Έτσι θα φαίνεται το αυτοκόλλητό σας",
   "stickerMaker.zoom": "Ζουμ",

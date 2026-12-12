@@ -508,7 +508,6 @@ export const ro: Translation<typeof en> = {
   "sticker.favouriteFailed": "Autocolantul nu a putut fi salvat pe acest dispozitiv.",
   "sticker.delete": "Ștergeți autocolantul",
   "sticker.deleted": "Autocolantul a fost șters",
-  "sticker.credit": "Autocolante animate din Noto Emoji de la Google, sub licența CC BY 4.0",
   "stickerMaker.title": "Autocolant nou",
   "stickerMaker.preview": "Așa va arăta autocolantul dumneavoastră",
   "stickerMaker.zoom": "Zoom", // en

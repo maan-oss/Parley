@@ -280,6 +280,16 @@ try {
   log(/"ok":true/.test(aFolderBad), "a folder's unknown ringtone and theme are dropped, not kept", codeIn(aFolderBad) ?? "");
   const aRing = await commit(A, { type: "settings", patch: { ringtone: "marimba" } });
   log(/"ok":true/.test(aRing), "a Plus account can choose a Plus ringtone (positive control)", codeIn(aRing) ?? "");
+  // A ringtone of one's own (made from a video or song, lib/custom-sounds.ts) is Plus's too, and only its own shape is taken.
+  const ownSound = `sound:${crypto.randomUUID()}`;
+  const bOwn = await commit(B, { type: "settings", patch: { ringtone: ownSound } });
+  log(codeIn(bOwn) === "plus.required", "a free account can't ring with a sound of its own", codeIn(bOwn) ?? bOwn.slice(0, 80));
+  const aOwnBad = await commit(A, { type: "settings", patch: { ringtone: "sound:../../etc" } });
+  log(codeIn(aOwnBad) === "settings.unavailable", "a sound id that isn't one is refused, even with Plus", codeIn(aOwnBad) ?? aOwnBad.slice(0, 80));
+  const aOwn = await commit(A, { type: "settings", patch: { ringtone: ownSound } });
+  log(/"ok":true/.test(aOwn), "a Plus account can ring with a sound of its own (positive control)", codeIn(aOwn) ?? "");
+  const aOwnFolder = await commit(A, { type: "folders", folders: [{ id: `f${R}`, name: "Work", chatIds: [], ringtone: ownSound }] });
+  log(/"ok":true/.test(aOwnFolder), "and give a folder one", codeIn(aOwnFolder) ?? "");
   const aColour = await commit(A, { type: "settings", patch: { plusTheme: "tide", appIcon: "ember" } });
   log(/"ok":true/.test(aColour), "a Plus account can choose a colour set and a browser icon (positive control)", codeIn(aColour) ?? "");
   const aCustom = await commit(A, { type: "settings", patch: { plusTheme: "c-3a7bd5" } });

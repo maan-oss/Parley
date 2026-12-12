@@ -65,7 +65,7 @@ import { isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
 import { findWallpaper, isPhotoWallpaper } from "../look";
 import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, pinnedChatLimit } from "../billing-rules";
-import { isPremiumRingtone, isRingtone } from "../ringtones";
+import { isPremiumRingtone, isRingtoneChoice } from "../ringtones";
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
 import { mark } from "./timing";
@@ -1305,7 +1305,7 @@ const CHAT_MEDIA: readonly string[] = ["default", "always", "never"];
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
 function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.tone !== undefined && !TONES.includes(patch.tone)) return "settings.toneUnavailable";
-  if (patch.ringtone !== undefined && !isRingtone(patch.ringtone)) return "settings.unavailable";
+  if (patch.ringtone !== undefined && !isRingtoneChoice(patch.ringtone)) return "settings.unavailable";
   // Plus's colours and browser icon: only the known ids. The page reads them from a closed list, never from the value itself.
   if (patch.plusTheme !== undefined && !isAppTheme(patch.plusTheme)) return "settings.unavailable";
   if (patch.appIcon !== undefined && !isAppIcon(patch.appIcon)) return "settings.unavailable";
@@ -2119,7 +2119,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if (op.patch.tone !== undefined && op.patch.tone !== "silent" && op.patch.tone !== "default" && !TONES.includes(op.patch.tone)) return failure("settings.toneUnavailable");
       if (op.patch.vibrate !== undefined && !VIBRATE_CHOICES.includes(op.patch.vibrate)) return failure("settings.unavailable");
       // A chat's own ringtone: the app's ("default") or one of the rings (lib/ringtones.ts).
-      if (op.patch.ringtone !== undefined && op.patch.ringtone !== "default" && !isRingtone(op.patch.ringtone)) return failure("settings.unavailable");
+      if (op.patch.ringtone !== undefined && op.patch.ringtone !== "default" && !isRingtoneChoice(op.patch.ringtone)) return failure("settings.unavailable");
       // What loads by itself in this chat: the Settings lists, always, or never.
       if (op.patch.mediaDownload !== undefined && !CHAT_MEDIA.includes(op.patch.mediaDownload)) return failure("settings.unavailable");
       const patch = await checkedDraft(actor, op.patch);
@@ -2311,7 +2311,7 @@ async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<Cha
     const folder: ChatFolder = nameCipher ? { id: f.id, name, nameCipher, chatIds } : { id: f.id, name, chatIds };
     // The list's own theme, alert tone and ringtone (Parley Plus): only known ids, and anything new needs Plus. What a list
     // already had stays, so a lapsed account keeps it.
-    const look = cleanListLook(f, { wallpaper: listWallpaperOk, tone: (id) => TONES.includes(id as ToneName), ringtone: (id) => isRingtone(id) });
+    const look = cleanListLook(f, { wallpaper: listWallpaperOk, tone: (id) => TONES.includes(id as ToneName), ringtone: (id) => isRingtoneChoice(id) });
     if (Object.keys(look).length) {
       before ??= (await readDoc(actor))?.folders ?? [];
       const had = before.find((x) => x.id === f.id);

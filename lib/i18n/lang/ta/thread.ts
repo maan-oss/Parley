@@ -488,7 +488,6 @@ export const ta: Translation<typeof en> = {
   "sticker.favouriteFailed": "அந்த ஸ்டிக்கரை இந்தச் சாதனத்தில் சேமிக்க முடியவில்லை.",
   "sticker.delete": "ஸ்டிக்கரை நீக்கு",
   "sticker.deleted": "ஸ்டிக்கர் நீக்கப்பட்டது",
-  "sticker.credit": "Google இன் Noto Emoji இலிருந்து அனிமேஷன் ஸ்டிக்கர்கள், CC BY 4.0 உரிமத்தின் கீழ்",
   "stickerMaker.title": "புதிய ஸ்டிக்கர்",
   "stickerMaker.preview": "உங்கள் ஸ்டிக்கர் இப்படித்தான் இருக்கும்",
   "stickerMaker.zoom": "பெரிதாக்கல்",

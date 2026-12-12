@@ -488,7 +488,6 @@ export const fa: Translation<typeof en> = {
   "sticker.favouriteFailed": "این استیکر در این دستگاه ذخیره نشد.",
   "sticker.delete": "حذف استیکر",
   "sticker.deleted": "استیکر حذف شد",
-  "sticker.credit": "استیکرهای متحرک از Noto Emoji ساخت Google، با مجوز CC BY 4.0",
   "stickerMaker.title": "استیکر جدید",
   "stickerMaker.preview": "استیکر شما این‌طور دیده می‌شود",
   "stickerMaker.zoom": "بزرگ‌نمایی",

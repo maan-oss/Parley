@@ -4,19 +4,18 @@
 // the class helper, the sticker list, the still-frame helper and ui's reduced-motion hook, never the pickers or the
 // message list, so either can use it without an import cycle.
 //
-// A built-in sticker shows its first frame (a small still WebP) until it is on screen, then its animation; it goes back
-// to the still when it scrolls away, so only what can be seen is decoding. Under reduced motion it stays still. The
-// browser keeps the still on screen until the animation has loaded, so the swap never flashes. One of a person's own that
-// moves is an animated WebP (shown as its first frame under reduced motion) or a looping clip, which plays only while
-// it's on screen and is cut to its rounded square (CLIP_STICKER_SHAPE).
+// A built-in sticker shows its first frame (a small still WebP) until it is on screen, then plays (sticker-sprite.tsx); it
+// goes back to the still when it scrolls away, so only what can be seen is moving. Under reduced motion it stays still.
+// One of a person's own that moves is an animated WebP (shown as its first frame under reduced motion) or a looping clip,
+// which plays only while it's on screen and is cut to its rounded square (CLIP_STICKER_SHAPE).
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { cn } from "@/lib/cn";
 import type { Key, Translate } from "@/lib/i18n";
-import { CLIP_STICKER_SHAPE, stickerSrc, type PackSticker, type StickerLook } from "@/lib/stickers";
+import { CLIP_STICKER_SHAPE, packSticker, plusSticker, type PackSticker, type StickerLook } from "@/lib/stickers";
 import { useStillSrc } from "./still-frame";
 import { useReduceMotion } from "./ui";
-import { PlusStickerArt } from "./plus-sticker-art";
+import { StickerSprite } from "./sticker-sprite";
 
 // A built-in sticker's name in the reader's language (media.sticker.name.*).
 export function stickerName(sticker: PackSticker, t: Translate): string {
@@ -59,21 +58,15 @@ function useOnScreen(ref: RefObject<Element | null>, enabled: boolean): boolean 
 // A built-in sticker by id. It takes the size its class gives it; `alt` is its name when it stands alone (in a chat),
 // and empty when the button around it is labelled (in the panel).
 export function PackStickerImage({ id, alt = "", className }: { id: string; alt?: string; className?: string }) {
-  const ref = useRef<HTMLImageElement>(null);
+  const ref = useRef<HTMLSpanElement>(null);
   const still = useReduceMotion();
   const playing = useOnScreen(ref, !still);
+  const sticker = packSticker(id) ?? plusSticker(id);
+  if (!sticker) return null;
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      ref={ref}
-      src={stickerSrc(id, !playing)}
-      alt={alt}
-      draggable={false}
-      decoding="async"
-      data-sticker-id={id}
-      data-playing={playing ? "" : undefined}
-      className={cn("block aspect-square select-none [-webkit-touch-callout:none]", className)}
-    />
+    <span ref={ref} className={cn("block aspect-square", className)}>
+      <StickerSprite sticker={sticker} playing={playing} alt={alt} className="size-full" />
+    </span>
   );
 }
 
@@ -92,16 +85,9 @@ export function StickerArt({ look, alt, className }: { look: StickerLook; alt: s
   );
 }
 
-// One of Parley Plus's (plus-sticker-art.tsx): drawn, and moving while it is on screen, as a built-in one plays.
+// One of Parley Plus's: drawn and moving the same way, while it is on screen.
 export function PlusSticker({ id, alt = "", className }: { id: string; alt?: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const still = useReduceMotion();
-  const playing = useOnScreen(ref, !still);
-  return (
-    <span ref={ref} className={cn("block aspect-square select-none [-webkit-touch-callout:none]", className)} data-sticker-id={id} data-playing={playing ? "" : undefined}>
-      <PlusStickerArt id={id} playing={playing} alt={alt} />
-    </span>
-  );
+  return <PackStickerImage id={id} alt={alt} className={className} />;
 }
 
 // A sticker of someone's own: a picture (animated or not) or a looping clip.

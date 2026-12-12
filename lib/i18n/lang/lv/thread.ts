@@ -505,7 +505,6 @@ export const lv: Translation<typeof en> = {
   "sticker.favouriteFailed": "Šo uzlīmi nevarēja saglabāt šajā ierīcē.",
   "sticker.delete": "Dzēst uzlīmi",
   "sticker.deleted": "Uzlīme dzēsta",
-  "sticker.credit": "Animētās uzlīmes no Google Noto Emoji, licence CC BY 4.0",
   "stickerMaker.title": "Jauna uzlīme",
   "stickerMaker.preview": "Tā izskatīsies jūsu uzlīme",
   "stickerMaker.zoom": "Tālummaiņa",

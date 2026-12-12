@@ -515,7 +515,6 @@ export const cs: Translation<typeof en> = {
   "sticker.favouriteFailed": "Tuto samolepku se na tomto zařízení nepodařilo uložit.",
   "sticker.delete": "Smazat samolepku",
   "sticker.deleted": "Samolepka smazána",
-  "sticker.credit": "Animované samolepky z Noto Emoji od Googlu, licence CC BY 4.0",
   "stickerMaker.title": "Nová samolepka",
   "stickerMaker.preview": "Takhle bude vaše samolepka vypadat",
   "stickerMaker.zoom": "Přiblížení",

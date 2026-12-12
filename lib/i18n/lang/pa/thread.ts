@@ -488,7 +488,6 @@ export const pa: Translation<typeof en> = {
   "sticker.favouriteFailed": "ਉਹ ਸਟਿੱਕਰ ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਸੇਵ ਨਹੀਂ ਹੋ ਸਕਿਆ।",
   "sticker.delete": "ਸਟਿੱਕਰ ਮਿਟਾਓ",
   "sticker.deleted": "ਸਟਿੱਕਰ ਮਿਟਾਇਆ ਗਿਆ",
-  "sticker.credit": "Google ਦੇ Noto Emoji ਤੋਂ ਐਨੀਮੇਟਡ ਸਟਿੱਕਰ, CC BY 4.0 ਲਾਇਸੈਂਸ ਅਧੀਨ",
   "stickerMaker.title": "ਨਵਾਂ ਸਟਿੱਕਰ",
   "stickerMaker.preview": "ਤੁਹਾਡਾ ਸਟਿੱਕਰ ਇੰਝ ਦਿਸੇਗਾ",
   "stickerMaker.zoom": "ਜ਼ੂਮ",

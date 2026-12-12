@@ -12,6 +12,7 @@ import { ENVELOPE_VERSION, type Payload } from "@/lib/e2e/envelope";
 import { encryptFile, toBase64 } from "@/lib/e2e/media";
 import { newKey, openWith, sealWith } from "@/lib/e2e/secret";
 import { isArchiveDoc } from "@/lib/status-archive-id";
+import { isSoundDoc } from "@/lib/sound-id";
 import { chatDetails, clearChatMedia, deleteChat, listChats, loadMessages, mediaBlob, putChat, putDetails, putMedia, putMessages, pruneMedia, type ChatDetails, type StoredMessage, type VaultFile } from "./store";
 
 // The vault key as this browser keeps it, and the removals still to be sent to the server.
@@ -316,8 +317,9 @@ async function runSync(): Promise<void> {
   state = await readState();
   const current = await listChats();
   const byId = new Map(current.map((c) => [c.id, c]));
-  // The status archive's documents share the vault (lib/status-archive.ts) and are its own to sync.
-  const chats = state.chats.filter((c) => !isArchiveDoc(c.id));
+  // The status archive's documents and the person's own sounds share the vault (lib/status-archive.ts, lib/custom-sounds.ts)
+  // and are theirs to sync.
+  const chats = state.chats.filter((c) => !isArchiveDoc(c.id) && !isSoundDoc(c.id));
   const remote = new Set(chats.map((c) => c.id));
   for (const c of chats) {
     const have = byId.get(c.id);
@@ -417,6 +419,23 @@ export const archiveParts = {
   removeFile: (fileId: string) => removeRemote(`/api/vault/media/${fileId}`),
   // Whether a call failed for want of a network rather than an answer (the archive tries again later, quietly).
   offline: (err: unknown) => (err instanceof VaultError && (err.status === 0 || err.status === 401)) || droppedConnection(err),
+};
+
+// ---- the person's own sounds (lib/custom-sounds.ts) ----
+
+// The same calls, for the sounds' documents and files. Only the sounds' documents are listed.
+export const soundParts = {
+  async docs(): Promise<Map<string, number>> {
+    const state = await readState();
+    return new Map(state.chats.filter((c) => isSoundDoc(c.id)).map((c) => [c.id, c.rev]));
+  },
+  putDoc,
+  getDoc,
+  putFile,
+  openFile: archiveParts.openFile,
+  remove: archiveParts.remove,
+  removeFile: archiveParts.removeFile,
+  offline: archiveParts.offline,
 };
 
 // ---- what the screens do ----

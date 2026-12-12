@@ -166,9 +166,9 @@ try {
   await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
   await A.locator("[data-emoji-panel]").waitFor({ timeout: T });
   await A.getByRole("tab", { name: "Stickers", exact: true }).click();
-  await A.locator("[data-section=reactions] img[data-sticker-id]").first().waitFor({ timeout: T });
+  await A.locator("[data-section=mochi] [data-sticker-id]").first().waitFor({ timeout: T });
   await A.waitForTimeout(600);
-  const playingOn = await A.locator("[data-section=reactions] img[data-playing]").count();
+  const playingOn = await A.locator("[data-section=mochi] [data-sticker-id][data-playing]").count();
   log(playingOn === 0, "stickers don't play while power saving is on", `${playingOn} playing`);
   await shot(A, "3-stickers-on.png");
   await A.keyboard.press("Escape");
@@ -224,9 +224,9 @@ try {
   log(!(await gifOff.evaluate((el) => el.hasAttribute("data-still"))), "the GIF moves again with it off", String(await gifOff.getAttribute("src")));
   await A.getByRole("button", { name: "Emoji and stickers", exact: true }).click();
   await A.getByRole("tab", { name: "Stickers", exact: true }).click();
-  await A.locator("[data-section=reactions] img[data-sticker-id]").first().waitFor({ timeout: T });
+  await A.locator("[data-section=mochi] [data-sticker-id]").first().waitFor({ timeout: T });
   await A.waitForTimeout(800);
-  const playingOff = await A.locator("[data-section=reactions] img[data-playing]").count();
+  const playingOff = await A.locator("[data-section=mochi] [data-sticker-id][data-playing]").count();
   log(playingOff > 0, "stickers play again with it off", `${playingOff} playing`);
   await A.keyboard.press("Escape");
 

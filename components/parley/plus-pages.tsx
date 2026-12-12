@@ -8,35 +8,29 @@
 import { startTransition, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Check, Folders, Lock, Pipette, Play, Plus as PlusIcon, Square } from "lucide-react";
+import { Check, Folders, Pipette, Plus as PlusIcon } from "lucide-react";
 import { DEFAULT_APP_ICON, PLUS_APP_ICONS, isCustomAppTheme } from "@/lib/billing-rules";
 import { THEME_CHOICES, THEME_DOTS } from "@/lib/plus-colours";
 import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
-import { DEFAULT_RINGTONE, PLUS_RINGTONES, type RingtoneName } from "@/lib/ringtones";
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
 import type { ChatFolder, ToneName } from "@/lib/types";
-import { inPhoneApp } from "@/lib/native/plugin";
 import { useT } from "./i18n";
 import { useApp } from "./provider";
+import { usePlusGate } from "./plus-gate";
 import { ScrollPage } from "./shell";
 import { goBack } from "./app-nav";
 import { SubHeader } from "./settings";
 import { Button, RadioMark, Sheet, useMounted } from "./ui";
-import { PerkSheet, PlusIncluded, PlusLabel, ringtoneKey, type PerkKey } from "./plus-perks";
-import { TONES, previewRingtone, previewTone, stopRingtonePreview } from "./tones";
+import { PlusIncluded } from "./plus-perks";
+import { TONES, previewTone } from "./tone-preview";
 import { wallpaperName } from "./pickers";
 
 const ColourMixer = dynamic(() => import("./pickers").then((m) => m.ColourMixer), { ssr: false });
 const FolderSheet = dynamic(() => import("./folders").then((m) => m.FolderSheet), { ssr: false });
 
 // Whether this account has Plus (as its copy last said), and whether Plus is sold here.
-export function usePlusGate() {
-  const { state } = useApp();
-  const member = !!state.plusOn && !!state.plus?.plus;
-  const offered = !!state.plusOn && !inPhoneApp();
-  return { member, offered, shown: member || offered };
-}
+export { usePlusGate };
 
 // A pick shows at once, however fast one follows another, and the app's own state catches up (plus.tsx has the same).
 function useQuickPick<T>(value: T): [T, (next: T) => void] {
@@ -220,119 +214,9 @@ export function PlusIconPage() {
 
 // ----- Ringtones -----
 
-// The ringtone list, as WhatsApp Plus's: Parley's own ring, then Plus's ten under "Parley Plus", each with a button that plays it.
-// A pick plays it too. Without Plus (where it is sold) Plus's are shown locked, and a tap opens what Plus is. `choices` puts
-// rows above (a chat's or a folder's "Default").
-export function RingtoneSheet({
-  open,
-  onClose,
-  value,
-  onPick,
-  defaultRow,
-  layer,
-}: {
-  open: boolean;
-  onClose: () => void;
-  value: string;
-  onPick: (id: string) => void;
-  // A chat's or a folder's first row: follow what is above it ("default"), with the name it comes to.
-  defaultRow?: { label: string; hint?: string };
-  layer?: string;
-}) {
-  const t = useT();
-  const { member, offered } = usePlusGate();
-  const [perk, setPerk] = useState<PerkKey | null>(null);
-  const [playing, setPlaying] = useState<string | null>(null);
-  const [current, show] = useQuickPick(value);
-  const marks = useId();
-  useEffect(() => {
-    if (!open) stopRingtonePreview();
-  }, [open]);
-  const play = (id: RingtoneName) => {
-    if (playing === id) {
-      stopRingtonePreview();
-      setPlaying(null);
-      return;
-    }
-    setPlaying(id);
-    void previewRingtone(id, () => setPlaying((p) => (p === id ? null : p)));
-  };
-  const choose = (id: string) => {
-    show(id);
-    onPick(id);
-  };
-  const row = (id: string, label: string, opts: { hint?: string; tone?: RingtoneName; locked?: boolean } = {}) => {
-    const on = current === id;
-    const isPlaying = opts.tone && playing === opts.tone;
-    return (
-      <li key={id} role="none" className="flex items-center">
-        {opts.tone ? (
-          <button
-            type="button"
-            aria-label={t("settings.notify.play", { tone: label })}
-            onClick={() => play(opts.tone!)}
-            className={cn("ms-3 grid size-9 shrink-0 place-items-center rounded-full transition-colors", isPlaying ? "metal" : "bg-foreground/[0.07] hover:bg-foreground/[0.1]")}
-            data-ringtone-play={id}
-          >
-            {isPlaying ? <Square size={11} fill="currentColor" strokeWidth={0} /> : <Play size={13} fill="currentColor" strokeWidth={0} className="ms-0.5" />}
-          </button>
-        ) : (
-          <span className="ms-3 size-9 shrink-0" />
-        )}
-        <button
-          type="button"
-          role="radio"
-          aria-checked={on}
-          data-ringtone={id}
-          onClick={() => {
-            if (opts.locked) return setPerk("ringtones");
-            choose(id);
-            if (opts.tone) {
-              setPlaying(opts.tone);
-              void previewRingtone(opts.tone, () => setPlaying((p) => (p === opts.tone ? null : p)));
-            }
-          }}
-          className="focus-inset flex min-h-[54px] min-w-0 flex-1 items-center gap-3 py-2 ps-3 pe-4 text-start"
-        >
-          <span className="min-w-0 flex-1">
-            <span className="block text-[15.5px] font-medium">{label}</span>
-            {opts.hint && <span className="block truncate text-[12.5px] text-muted-foreground">{opts.hint}</span>}
-          </span>
-          {opts.locked ? <Lock size={15} strokeWidth={2} aria-hidden className="text-muted-foreground" /> : <RadioMark on={on} group={marks} />}
-        </button>
-      </li>
-    );
-  };
-  return (
-    <>
-      <Sheet open={open} onClose={onClose} title={t("settings.ringtone.title")} layer={layer}>
-        <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-ringtone-sheet>
-          <ul role="radiogroup" aria-label={t("settings.ringtone.title")} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-            {defaultRow && row("default", defaultRow.label, { hint: defaultRow.hint })}
-            {row(DEFAULT_RINGTONE, t(ringtoneKey(DEFAULT_RINGTONE)), { tone: DEFAULT_RINGTONE })}
-          </ul>
-          {(member || offered) && (
-            <section aria-labelledby={`${marks}-plus`} className="flex flex-col gap-2">
-              <h3 id={`${marks}-plus`} className="px-1">
-                <PlusLabel />
-              </h3>
-              <ul role="radiogroup" aria-labelledby={`${marks}-plus`} className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
-                {PLUS_RINGTONES.map((id) => row(id, t(ringtoneKey(id)), { tone: id, locked: !member }))}
-              </ul>
-              {member && <PlusIncluded className="pt-1" />}
-            </section>
-          )}
-        </div>
-      </Sheet>
-      {!member && <PerkSheet perk={perk} onClose={() => setPerk(null)} />}
-    </>
-  );
-}
-
-// The name a ringtone choice shows on a row: Parley's own ring, or one of Plus's.
-export function ringtoneName(id: string, t: (k: Key) => string): string {
-  return (PLUS_RINGTONES as readonly string[]).includes(id) || id === DEFAULT_RINGTONE ? t(ringtoneKey(id as RingtoneName)) : t(ringtoneKey(DEFAULT_RINGTONE));
-}
+export { RingtoneSheet } from "./ringtone-picker";
+export { ringtoneName } from "./ringtone-name";
+import { ringtoneName } from "./ringtone-name";
 
 // ----- A folder's alert tone -----
 

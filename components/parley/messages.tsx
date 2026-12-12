@@ -1519,12 +1519,12 @@ function BareStamp({ m, mine }: { m: Message; mine: boolean }) {
   );
 }
 
-// The picture a reply's quote shows for a sticker: a built-in one's first frame, the sender's own picture, or a pack's
+// The picture a reply's quote shows for a sticker: a built-in or Plus one's first frame, the sender's own picture, or a pack's
 // first sticker. A clip sticker has no picture to show.
 function stickerThumb(m: Message): string | null {
   if (isStickerPack(m)) return m.meta.stickerPack?.clips?.includes(0) ? null : (m.meta.items?.[0]?.src ?? null);
   const look = stickerLook(m.meta);
-  return look?.kind === "pack" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" && !look.clip ? look.src : null;
+  return look?.kind === "pack" || look?.kind === "plus" ? stickerSrc(look.sticker.id, true) : look?.kind === "custom" && !look.clip ? look.src : null;
 }
 
 // A pack of stickers sent together (lib/gifs.ts, isStickerPack), as a card: its first six stickers, its name and how many,

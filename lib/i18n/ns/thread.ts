@@ -493,7 +493,6 @@ export const en = {
   "sticker.favouriteFailed": "That sticker couldn’t be saved on this device.",
   "sticker.delete": "Delete sticker",
   "sticker.deleted": "Sticker deleted",
-  "sticker.credit": "Animated stickers from Google’s Noto Emoji, licensed CC BY 4.0",
   "stickerMaker.title": "New sticker",
   "stickerMaker.preview": "Your sticker as it will look",
   "stickerMaker.zoom": "Zoom",

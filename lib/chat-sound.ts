@@ -1,6 +1,6 @@
 import type { Chat, ChatFolder, Settings, ToneName, VibrateChoice } from "./types";
 import { listSetting } from "./folders";
-import { DEFAULT_RINGTONE, isRingtone, type RingtoneName } from "./ringtones";
+import { DEFAULT_RINGTONE, isRingtoneChoice, type RingtoneId } from "./ringtones";
 
 // A chat's own sound and vibration (Chat info → Notifications), and what they come to: the tone a message plays while
 // Parley is open, and what an alert sent while it is closed carries. The browser and the server both read them here.
@@ -39,11 +39,11 @@ export function toneFor(chat: Pick<Chat, "tone"> & Partial<Listed>, settings: Pi
 
 // The ring a call from this chat plays while Parley is open: the chat's own, its list's, the app's. No chat (a call from
 // someone with no chat yet) takes the app's.
-export function ringtoneFor(chat: (Partial<Listed> & Pick<Chat, "ringtone">) | undefined, settings: Pick<Settings, "ringtone">, folders?: readonly ChatFolder[]): RingtoneName {
-  if (chat?.ringtone && chat.ringtone !== "default" && isRingtone(chat.ringtone)) return chat.ringtone;
+export function ringtoneFor(chat: (Partial<Listed> & Pick<Chat, "ringtone">) | undefined, settings: Pick<Settings, "ringtone">, folders?: readonly ChatFolder[]): RingtoneId {
+  if (chat?.ringtone && chat.ringtone !== "default" && isRingtoneChoice(chat.ringtone)) return chat.ringtone;
   const listed = chat?.id && chat.kind ? listSetting(chat as Listed, folders, "ringtone") : undefined;
-  if (isRingtone(listed)) return listed;
-  return isRingtone(settings.ringtone) ? settings.ringtone : DEFAULT_RINGTONE;
+  if (isRingtoneChoice(listed)) return listed;
+  return isRingtoneChoice(settings.ringtone) ? settings.ringtone : DEFAULT_RINGTONE;
 }
 
 // The chat's own tone choice: one of the tones, Silent, or the app's default.

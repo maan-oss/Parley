@@ -488,7 +488,6 @@ export const uz: Translation<typeof en> = {
   "sticker.favouriteFailed": "Bu stikerni ushbu qurilmada saqlab bo‘lmadi.",
   "sticker.delete": "Stikerni o‘chirish",
   "sticker.deleted": "Stiker o‘chirildi",
-  "sticker.credit": "Google’ning Noto Emoji to‘plamidan animatsiyali stikerlar, CC BY 4.0 litsenziyasi ostida",
   "stickerMaker.title": "Yangi stiker",
   "stickerMaker.preview": "Stikeringiz shunday ko‘rinadi",
   "stickerMaker.zoom": "Masshtab",

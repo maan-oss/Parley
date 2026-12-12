@@ -488,7 +488,6 @@ export const nb: Translation<typeof en> = {
   "sticker.favouriteFailed": "Klistremerket kunne ikke lagres på denne enheten.",
   "sticker.delete": "Slett klistremerket",
   "sticker.deleted": "Klistremerket er slettet",
-  "sticker.credit": "Animerte klistremerker fra Googles Noto Emoji, lisensiert under CC BY 4.0",
   "stickerMaker.title": "Nytt klistremerke",
   "stickerMaker.preview": "Slik blir klistremerket ditt",
   "stickerMaker.zoom": "Zoom", // en

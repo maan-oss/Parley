@@ -488,7 +488,6 @@ export const sq: Translation<typeof en> = {
   "sticker.favouriteFailed": "Ky ngjitës nuk mund të ruhej në këtë pajisje.",
   "sticker.delete": "Fshi ngjitësin",
   "sticker.deleted": "Ngjitësi u fshi",
-  "sticker.credit": "Ngjitës të animuar nga Noto Emoji i Google, me licencë CC BY 4.0",
   "stickerMaker.title": "Ngjitës i ri",
   "stickerMaker.preview": "Si do të duket ngjitësi juaj",
   "stickerMaker.zoom": "Zmadhimi",

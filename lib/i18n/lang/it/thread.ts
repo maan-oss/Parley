@@ -495,7 +495,6 @@ export const it: Translation<typeof en> = {
   "sticker.favouriteFailed": "Non è stato possibile salvare l’adesivo su questo dispositivo.",
   "sticker.delete": "Elimina adesivo",
   "sticker.deleted": "Adesivo eliminato",
-  "sticker.credit": "Adesivi animati da Noto Emoji di Google, con licenza CC BY 4.0",
   "stickerMaker.title": "Nuovo adesivo",
   "stickerMaker.preview": "Ecco come apparirà il suo adesivo",
   "stickerMaker.zoom": "Zoom", // en

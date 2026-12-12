@@ -22,7 +22,7 @@ export const SPACE_CACHE = "parley-space";
 export const SPACE_URL = "/__parley-space";
 
 // Every database and cache that belongs to an account, by its plain name.
-const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-imports", "parley-status-archive", "parley-call-backgrounds", "parley-gifs", "parley-outgoing"] as const;
+const SPACED_DBS = ["parley-e2e", "parley-device", "parley-stickers", "parley-imports", "parley-status-archive", "parley-call-backgrounds", "parley-gifs", "parley-outgoing", "parley-sounds"] as const;
 const SPACED_CACHES = ["parley-media-v1"] as const;
 // localStorage keys that belong to an account. Device preferences (theme, layout, the camera and microphone picked for
 // calls, emoji skin tone) stay shared by every account on the browser.

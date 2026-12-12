@@ -488,7 +488,6 @@ export const fi: Translation<typeof en> = {
   "sticker.favouriteFailed": "Tarraa ei voitu tallentaa tälle laitteelle.",
   "sticker.delete": "Poista tarra",
   "sticker.deleted": "Tarra poistettu",
-  "sticker.credit": "Animoidut tarrat: Googlen Noto Emoji, lisenssi CC BY 4.0",
   "stickerMaker.title": "Uusi tarra",
   "stickerMaker.preview": "Tältä tarranne näyttää",
   "stickerMaker.zoom": "Zoomaus",

@@ -488,7 +488,6 @@ export const ko: Translation<typeof en> = {
   "sticker.favouriteFailed": "이 기기에 스티커를 저장하지 못했어요.",
   "sticker.delete": "스티커 삭제",
   "sticker.deleted": "스티커를 삭제했어요",
-  "sticker.credit": "애니메이션 스티커 제공: Google Noto Emoji, CC BY 4.0 라이선스",
   "stickerMaker.title": "새 스티커",
   "stickerMaker.preview": "스티커가 이렇게 보여요",
   "stickerMaker.zoom": "확대/축소",

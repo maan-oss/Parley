@@ -488,7 +488,6 @@ export const vi: Translation<typeof en> = {
   "sticker.favouriteFailed": "Không thể lưu nhãn dán đó trên thiết bị này.",
   "sticker.delete": "Xóa nhãn dán",
   "sticker.deleted": "Đã xóa nhãn dán",
-  "sticker.credit": "Nhãn dán động từ Noto Emoji của Google, theo giấy phép CC BY 4.0",
   "stickerMaker.title": "Nhãn dán mới",
   "stickerMaker.preview": "Nhãn dán của bạn sẽ trông như thế này",
   "stickerMaker.zoom": "Thu phóng",

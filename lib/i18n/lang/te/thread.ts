@@ -488,7 +488,6 @@ export const te: Translation<typeof en> = {
   "sticker.favouriteFailed": "ఆ స్టిక్కర్‌ను ఈ పరికరంలో సేవ్ చేయలేకపోయాము.",
   "sticker.delete": "స్టిక్కర్ తొలగించండి",
   "sticker.deleted": "స్టిక్కర్ తొలగించబడింది",
-  "sticker.credit": "Google వారి Noto Emoji నుండి యానిమేటెడ్ స్టిక్కర్‌లు, CC BY 4.0 లైసెన్స్‌తో",
   "stickerMaker.title": "కొత్త స్టిక్కర్",
   "stickerMaker.preview": "మీ స్టిక్కర్ ఇలా కనిపిస్తుంది",
   "stickerMaker.zoom": "జూమ్",

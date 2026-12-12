@@ -488,7 +488,6 @@ export const mr: Translation<typeof en> = {
   "sticker.favouriteFailed": "तो स्टिकर या डिव्हाइसवर सेव्ह करता आला नाही.",
   "sticker.delete": "स्टिकर हटवा",
   "sticker.deleted": "स्टिकर हटवला",
-  "sticker.credit": "Google च्या Noto Emoji मधील ॲनिमेटेड स्टिकर, परवाना CC BY 4.0",
   "stickerMaker.title": "नवीन स्टिकर",
   "stickerMaker.preview": "तुमचा स्टिकर असा दिसेल",
   "stickerMaker.zoom": "झूम",

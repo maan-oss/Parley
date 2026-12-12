@@ -1,7 +1,7 @@
 import type { Messages } from "../types";
 
 // Photos, albums and video: the photo editor, the viewer, profile and group photo cropping, media placeholders (photo-editor.tsx, viewer.tsx, profile-photo.tsx, media-gate.ts).
-// Also the built-in stickers' packs and names (lib/stickers.ts, sticker-panel.tsx) and the location sheet's place name and
+// Also the built-in stickers' names (lib/stickers.ts, sticker-panel.tsx) and the location sheet's place name and
 // accuracy ("location.*").
 // Media inside a chat: the attach menu and upload progress (composer.tsx), photo and video tiles, the
 // tap-to-load placeholders and view once bubbles (messages.tsx). "editor.*" is the photo editor, "viewer.*" the
@@ -133,12 +133,6 @@ export const en = {
   "location.naming": "Finding the place name…",
   "location.accuracy": "Accurate to about {distance}",
   "location.relocate": "Find my location again",
-  "sticker.pack.reactions": "Reactions",
-  "sticker.pack.love": "Love",
-  "sticker.pack.celebrate": "Celebrate",
-  "sticker.pack.feelings": "Feelings",
-  "sticker.pack.daily": "Greetings & daily",
-  "sticker.pack.animals": "Animals & food",
   "sticker.name.laughing": "Laughing",
   "sticker.name.rofl": "Rolling on the floor",
   "sticker.name.heartEyes": "Heart eyes",

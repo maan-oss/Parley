@@ -488,7 +488,6 @@ export const si: Translation<typeof en> = {
   "sticker.favouriteFailed": "එම ස්ටිකරය මෙම උපාංගයේ සුරැකිය නොහැකි විය.",
   "sticker.delete": "ස්ටිකරය මකන්න",
   "sticker.deleted": "ස්ටිකරය මකා දමා ඇත",
-  "sticker.credit": "Google හි Noto Emoji වෙතින් සජීවිකරණ ස්ටිකර, CC BY 4.0 බලපත්‍රය යටතේ",
   "stickerMaker.title": "නව ස්ටිකරය",
   "stickerMaker.preview": "ඔබේ ස්ටිකරය පෙනෙන ආකාරය",
   "stickerMaker.zoom": "විශාලනය",

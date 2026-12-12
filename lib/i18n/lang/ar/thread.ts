@@ -554,7 +554,6 @@ export const ar: Translation<typeof en> = {
   "sticker.favouriteFailed": "تعذّر حفظ هذا الملصق على هذا الجهاز.",
   "sticker.delete": "حذف الملصق",
   "sticker.deleted": "تم حذف الملصق",
-  "sticker.credit": "ملصقات متحركة من Noto Emoji من Google، مرخّصة بموجب CC BY 4.0",
   "stickerMaker.title": "ملصق جديد",
   "stickerMaker.preview": "ملصقك كما سيبدو",
   "stickerMaker.zoom": "التكبير",

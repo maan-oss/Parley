@@ -488,7 +488,6 @@ export const mk: Translation<typeof en> = {
   "sticker.favouriteFailed": "Таа налепница не можеше да се зачува на овој уред.",
   "sticker.delete": "Избриши налепница",
   "sticker.deleted": "Налепницата е избришана",
-  "sticker.credit": "Анимирани налепници од Noto Emoji на Google, под лиценца CC BY 4.0",
   "stickerMaker.title": "Нова налепница",
   "stickerMaker.preview": "Вака ќе изгледа вашата налепница",
   "stickerMaker.zoom": "Зум",

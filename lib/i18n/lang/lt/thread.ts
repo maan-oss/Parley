@@ -511,7 +511,6 @@ export const lt: Translation<typeof en> = {
   "sticker.favouriteFailed": "Šio lipduko nepavyko išsaugoti šiame įrenginyje.",
   "sticker.delete": "Ištrinti lipduką",
   "sticker.deleted": "Lipdukas ištrintas",
-  "sticker.credit": "Animuoti lipdukai iš Google Noto Emoji rinkinio, licencija CC BY 4.0",
   "stickerMaker.title": "Naujas lipdukas",
   "stickerMaker.preview": "Taip atrodys jūsų lipdukas",
   "stickerMaker.zoom": "Mastelis",

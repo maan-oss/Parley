@@ -495,7 +495,6 @@ export const ptPT: Translation<typeof en> = {
   "sticker.favouriteFailed": "Não foi possível guardar esse autocolante neste dispositivo.",
   "sticker.delete": "Eliminar autocolante",
   "sticker.deleted": "Autocolante eliminado",
-  "sticker.credit": "Autocolantes animados do Noto Emoji da Google, com licença CC BY 4.0",
   "stickerMaker.title": "Novo autocolante",
   "stickerMaker.preview": "O seu autocolante vai ficar assim",
   "stickerMaker.zoom": "Zoom", // en

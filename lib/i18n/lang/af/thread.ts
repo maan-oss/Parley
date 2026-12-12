@@ -488,7 +488,6 @@ export const af: Translation<typeof en> = {
   "sticker.favouriteFailed": "Daardie plakker kon nie op hierdie toestel gestoor word nie.",
   "sticker.delete": "Vee plakker uit",
   "sticker.deleted": "Plakker is uitgevee",
-  "sticker.credit": "Geanimeerde plakkers van Google se Noto Emoji, gelisensieer onder CC BY 4.0",
   "stickerMaker.title": "Nuwe plakker",
   "stickerMaker.preview": "U plakker soos dit sal lyk",
   "stickerMaker.zoom": "Zoem",

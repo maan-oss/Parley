@@ -488,7 +488,6 @@ export const ml: Translation<typeof en> = {
   "sticker.favouriteFailed": "ആ സ്റ്റിക്കർ ഈ ഉപകരണത്തിൽ സേവ് ചെയ്യാനായില്ല.",
   "sticker.delete": "സ്റ്റിക്കർ ഡിലീറ്റ് ചെയ്യുക",
   "sticker.deleted": "സ്റ്റിക്കർ ഡിലീറ്റ് ചെയ്തു",
-  "sticker.credit": "Google-ന്റെ Noto Emoji-യിൽ നിന്നുള്ള ആനിമേറ്റഡ് സ്റ്റിക്കറുകൾ, CC BY 4.0 ലൈസൻസിൽ",
   "stickerMaker.title": "പുതിയ സ്റ്റിക്കർ",
   "stickerMaker.preview": "നിങ്ങളുടെ സ്റ്റിക്കർ ഇങ്ങനെയായിരിക്കും",
   "stickerMaker.zoom": "സൂം",

@@ -512,7 +512,6 @@ export const hr: Translation<typeof en> = {
   "sticker.favouriteFailed": "Ta se naljepnica nije mogla spremiti na ovom uređaju.",
   "sticker.delete": "Izbriši naljepnicu",
   "sticker.deleted": "Naljepnica je izbrisana",
-  "sticker.credit": "Animirane naljepnice iz skupa Noto Emoji tvrtke Google, licenca CC BY 4.0",
   "stickerMaker.title": "Nova naljepnica",
   "stickerMaker.preview": "Ovako će izgledati vaša naljepnica",
   "stickerMaker.zoom": "Povećanje",

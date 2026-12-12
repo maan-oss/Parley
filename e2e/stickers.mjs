@@ -177,16 +177,18 @@ try {
   await openStickers(A);
   await A.waitForTimeout(600);
   await shot(A, "1-a-panel-desktop.png");
-  const playingInPanel = await A.locator("[data-section=reactions] img[data-playing]").count();
+  const playingInPanel = await A.locator("[data-section=mochi] [data-sticker-id][data-playing]").count();
   log(playingInPanel > 0, "stickers in view play in the panel", `${playingInPanel} playing`);
   await A.getByRole("button", { name: "Send sticker: Laughing", exact: true }).click();
   await check("the panel closes once a sticker is sent", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
-  const bSticker = B.locator('[data-sticker-message=pack] img[data-sticker-id="1f602"]').last();
+  const bSticker = B.locator('[data-sticker-message=pack] [data-sticker-id="mochi-laughing"]').last();
   await check("Ben gets the sticker", bSticker.waitFor({ timeout: T }));
   await bSticker.scrollIntoViewIfNeeded();
   await check("it plays while it's on screen", B.waitForFunction(() => {
-    const img = [...document.querySelectorAll('[data-sticker-message=pack] img[data-sticker-id="1f602"]')].at(-1);
-    return !!img && img.hasAttribute("data-playing") && img.currentSrc.endsWith("/stickers/1f602.webp") && img.complete && img.naturalWidth === 256;
+    const el = [...document.querySelectorAll('[data-sticker-message=pack] [data-sticker-id="mochi-laughing"]')].at(-1);
+    const strip = el?.querySelector("img.stk-strip");
+    // Its two frames side by side, 384 px each, stepping through the window over its first frame.
+    return !!el && el.hasAttribute("data-playing") && !!strip && strip.currentSrc.endsWith("/stickers/mochi-laughing.webp") && strip.complete && strip.naturalWidth === 768 && getComputedStyle(strip).animationName === "stk-f2";
   }, null, { timeout: 8000 }));
   log(await bareSticker(bSticker), "it stands on the chat with no bubble or tile under it");
   const box = await bSticker.boundingBox();
@@ -197,32 +199,33 @@ try {
 
   // ----- 3. Recent -----
   await openStickers(A);
-  await check("Recent is the top row and starts with the sticker just sent", A.locator('[data-section=recent] [data-sticker="1f602"]').first().waitFor({ timeout: 3000 }));
+  await check("Recent is the top row and starts with the sticker just sent", A.locator('[data-section=recent] [data-sticker="mochi-laughing"]').first().waitFor({ timeout: 3000 }));
   log((await A.locator("[data-picker-page=stickers] [data-section]").first().getAttribute("data-section")) === "recent", "Recent comes first");
-  await A.getByRole("button", { name: "Send sticker: Party face", exact: true }).click();
-  await B.locator('[data-sticker-message=pack] img[data-sticker-id="1f973"]').waitFor({ timeout: T });
+  await A.getByRole("button", { name: "Send sticker: Party popper", exact: true }).click();
+  await B.locator('[data-sticker-message=pack] [data-sticker-id="pip-partyPopper"]').waitFor({ timeout: T });
   await openStickers(A);
   const recent = await A.locator("[data-section=recent] [data-sticker]").evaluateAll((els) => els.map((e) => e.getAttribute("data-sticker")));
-  log(recent[0] === "1f973" && recent[1] === "1f602", "the newest sent goes to the front of Recent", recent.join(","));
-  await A.getByLabel("Search stickers").fill("pizza");
-  await check("search finds a sticker by name", A.getByRole("button", { name: "Send sticker: Pizza", exact: true }).waitFor({ timeout: 3000 }));
+  log(recent[0] === "pip-partyPopper" && recent[1] === "mochi-laughing", "the newest sent goes to the front of Recent", recent.join(","));
+  await A.getByLabel("Search stickers").fill("cheers");
+  await check("search finds a sticker by name", A.getByRole("button", { name: "Send sticker: Cheers", exact: true }).waitFor({ timeout: 3000 }));
   await A.keyboard.press("Escape");
   log((await A.getByLabel("Search stickers").inputValue()) === "", "Escape clears the search first");
-  await A.getByRole("toolbar", { name: "Sticker packs" }).getByRole("button", { name: "Feelings", exact: true }).click();
+  log((await A.locator("[data-picker-page=stickers] [data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).slice(-5).join(",") === "mochi,capy,pip,chai,plus", "Parley's four packs, then Plus's last");
+  await A.getByRole("toolbar", { name: "Sticker packs" }).getByRole("button", { name: "Capy", exact: true }).click();
   await A.waitForTimeout(900);
   const gap = await A.evaluate(() => {
-    const section = document.querySelector("[data-section=feelings]");
+    const section = document.querySelector("[data-section=capy]");
     const list = section?.parentElement;
     return section && list ? Math.round(section.getBoundingClientRect().top - list.getBoundingClientRect().top) : null;
   });
   log(gap !== null && Math.abs(gap) <= 2, "a pack on the bar scrolls to the top of its section", `${gap} px`);
-  log((await A.getByRole("button", { name: "Feelings", exact: true }).getAttribute("aria-pressed")) === "true", "and the bar marks it");
+  log((await A.getByRole("button", { name: "Capy", exact: true }).getAttribute("aria-pressed")) === "true", "and the bar marks it");
   await shot(A, "3b-a-panel-pack.png");
 
   // ----- 4. Favourites: from the panel (right click) and from a chat (long press on the phone) -----
-  await A.locator('[data-section=love] [data-sticker="2764_fe0f"]').click({ button: "right" });
+  await A.locator('[data-section=pip] [data-sticker="pip-redHeart"]').click({ button: "right" });
   await A.getByRole("menuitem", { name: "Add to favourites" }).click();
-  await check("a right click adds a sticker to the favourites", A.locator('[data-section=favourites] [data-sticker="2764_fe0f"]').waitFor({ timeout: 3000 }));
+  await check("a right click adds a sticker to the favourites", A.locator('[data-section=favourites] [data-sticker="pip-redHeart"]').waitFor({ timeout: 3000 }));
   await check("and its menu closes", A.locator("[data-sticker-menu]").waitFor({ state: "detached", timeout: 3000 }));
   await A.keyboard.press("Escape");
   await check("Escape closes the panel", A.locator("[data-emoji-panel]").waitFor({ state: "hidden", timeout: 3000 }));
@@ -242,11 +245,11 @@ try {
   await B.locator("[data-bubble]").filter({ hasText: "Filler message 8" }).waitFor({ timeout: T });
   await B.getByLabel("Message", { exact: true }).click();
   await openStickers(B);
-  await check("Favourites has its own row", B.locator('[data-section=favourites] [data-sticker="1f602"]').waitFor({ timeout: 3000 }));
+  await check("Favourites has its own row", B.locator('[data-section=favourites] [data-sticker="mochi-laughing"]').waitFor({ timeout: 3000 }));
   await B.waitForTimeout(600);
   await shot(B, "3-b-panel-phone.png");
   const panelBox = await B.locator("[data-emoji-panel]").boundingBox();
-  log((await B.locator("[data-section=reactions] [data-sticker]").first().boundingBox()).width > 70, "four to a row on a phone");
+  log((await B.locator("[data-section=mochi] [data-sticker]").first().boundingBox()).width > 70, "four to a row on a phone");
   // Nothing of the chat shows between the panel and the message box.
   const leak = await B.evaluate(({ bottom }) => {
     const box = document.querySelector("[data-composer-dock] [data-composer-pill]")?.getBoundingClientRect();
@@ -311,7 +314,7 @@ try {
   await rewriteRead(B, ids[1], { glyph: "👻", hue: 0, motion: "float" });
   await forgetDeviceCopy(B);
   await B.reload();
-  await check("an old sticker whose emoji is in a pack shows as that animated sticker", B.locator(`[data-message="${ids[0]}"] [data-sticker-message=pack] img[data-sticker-id="1f602"]`).waitFor({ timeout: T }));
+  await check("an old sticker whose emoji is in a pack shows as the sticker that means the same", B.locator(`[data-message="${ids[0]}"] [data-sticker-message=pack] [data-sticker-id="mochi-laughing"]`).waitFor({ timeout: T }));
   const ghost = B.locator(`[data-message="${ids[1]}"] [data-sticker-message=glyph]`);
   await check("one whose emoji isn't shows the emoji itself", ghost.waitFor({ timeout: T }));
   log((await ghost.innerText()).includes("👻"), "the emoji is there, large");
@@ -322,11 +325,11 @@ try {
   // ----- 7. Reduced motion: the first frame only -----
   await B.emulateMedia({ reducedMotion: "reduce" });
   await B.reload();
-  const still = B.locator("[data-sticker-message=pack] img").first();
+  const still = B.locator("[data-sticker-message=pack] [data-sticker-id]").first();
   await still.waitFor({ timeout: T });
   await still.scrollIntoViewIfNeeded();
   await B.waitForTimeout(800);
-  log((await still.getAttribute("src"))?.includes("/stickers/still/") && !(await still.getAttribute("data-playing")), "under reduced motion a sticker shows its first frame");
+  log((await still.locator("img").first().getAttribute("src"))?.includes("/stickers/still/") && (await still.getAttribute("data-playing")) === null && (await still.locator("img.stk-strip").count()) === 0, "under reduced motion a sticker shows its first frame");
 
   log(errors.length === 0, "no page errors", errors.join(" | "));
 } catch (err) {

@@ -2,7 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { useCallView, useGroupView } from "./provider";
-import { playCallCue, startCallLoop, startRing, type CallCue } from "./tones";
+import { startRing, startWhenLoaded } from "./tones";
+import type { CallCue, CallLoop } from "./call-cues";
+
+// The call's other sounds load with the first call that needs them.
+const cues = () => import("./call-cues");
+const startCallLoop = (kind: CallLoop) => startWhenLoaded(cues(), (m) => m.startCallLoop(kind));
+const playCallCue = (name: CallCue) => void cues().then((m) => m.playCallCue(name), () => undefined);
 
 // What a call sounds like at every stage, on both phones, wherever in Parley the person is (the call's own screen may be
 // folded away into its bar while it rings). The one being called hears the ring (incoming-call.tsx); everything else is here.

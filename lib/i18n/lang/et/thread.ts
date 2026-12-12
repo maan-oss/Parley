@@ -488,7 +488,6 @@ export const et: Translation<typeof en> = {
   "sticker.favouriteFailed": "Seda kleepsu ei saanud selles seadmes salvestada.",
   "sticker.delete": "Kustuta kleeps",
   "sticker.deleted": "Kleeps kustutati",
-  "sticker.credit": "Animeeritud kleepsud: Google’i Noto Emoji, litsents CC BY 4.0",
   "stickerMaker.title": "Uus kleeps",
   "stickerMaker.preview": "Nii näeb teie kleeps välja",
   "stickerMaker.zoom": "Suum",

@@ -488,7 +488,6 @@ export const kn: Translation<typeof en> = {
   "sticker.favouriteFailed": "ಆ ಸ್ಟಿಕ್ಕರ್ ಅನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
   "sticker.delete": "ಸ್ಟಿಕ್ಕರ್ ಅಳಿಸಿ",
   "sticker.deleted": "ಸ್ಟಿಕ್ಕರ್ ಅಳಿಸಲಾಗಿದೆ",
-  "sticker.credit": "Google ನ Noto Emoji ಯಿಂದ ಅನಿಮೇಟೆಡ್ ಸ್ಟಿಕ್ಕರ್‌ಗಳು, CC BY 4.0 ಪರವಾನಗಿ ಅಡಿಯಲ್ಲಿ",
   "stickerMaker.title": "ಹೊಸ ಸ್ಟಿಕ್ಕರ್",
   "stickerMaker.preview": "ನಿಮ್ಮ ಸ್ಟಿಕ್ಕರ್ ಹೀಗೆ ಕಾಣುತ್ತದೆ",
   "stickerMaker.zoom": "ಜೂಮ್",
