@@ -9,6 +9,9 @@ async function viewer(): Promise<string | null> {
   return id && !isGuestId(id) ? id : null;
 }
 
+// What a plan read sends has changed shape (photos came): kept in the ETag, so a page's copy from before is never "the same".
+const SHAPE = "w2";
+
 // A plan as its page reads it: the sealed plan and the sealed answers. Anyone who has the link may ask (they can only open it
 // with the key the link carries). A page that already has this version is told so with a 304 and nothing else.
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -16,13 +19,14 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const me = await viewer();
   const version = await planVersion(id);
   if (version === null) return answer({ error: "gone" }, 404);
-  // The version and who is asking: a page signed in as someone else shouldn't be told it has what it needs.
-  const tag = `"${version}-${me ?? "-"}"`;
+  // The version, who is asking, and the shape of what's sent (SHAPE): a page signed in as someone else shouldn't be told it
+  // has what it needs, and nor should one holding a plan as it was sent before the plan grew new parts (photos).
+  const tag = `"${version}-${me ?? "-"}-${SHAPE}"`;
   const headers = { ETag: tag, "Cache-Control": "private, no-cache" };
   if (req.headers.get("if-none-match") === tag) return new Response(null, { status: 304, headers });
   const plan = await readPlan(id, me);
   if (!plan) return answer({ error: "gone" }, 404);
-  return Response.json(plan, { headers: { ...headers, ETag: `"${plan.version}-${me ?? "-"}"` } });
+  return Response.json(plan, { headers: { ...headers, ETag: `"${plan.version}-${me ?? "-"}-${SHAPE}"` } });
 }
 
 // Its maker changes it. With `note` (an update posted, the time changed), the browsers that asked to hear about the plan are

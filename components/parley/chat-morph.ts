@@ -21,6 +21,8 @@ export function openInfoWithFlight(...[, , open]: Opening) {
 export function morphToInfo(from: { avatar: HTMLElement | null; name: HTMLElement | null }, _chatId: string, open: () => void, still: boolean) {
   const kit = morphKit();
   if (!still && kit) {
+    // Tapped again while it's already on its way in: the info is coming, once.
+    if (kit.morphFlying(true)) return;
     kit.morphNextPush(from, from.avatar?.closest<HTMLElement>("[data-push-under]"));
     return afterAFrame(open);
   }
@@ -39,6 +41,8 @@ export function morphToChat(_chatId: string, open: () => void, still: boolean) {
   if (!still && kit && document.documentElement.hasAttribute("data-chat-portrait")) {
     // The picture and the name set off for the header at once; the info stays as it is round them until the chat is there
     // to fade to (the chat isn't drawn under it till then).
+    // Tapped again while it's already on its way back: once (a second back would go past the chat).
+    if (kit.morphFlying(false)) return;
     if (!kit.morphBackNow()) kit.zoomNextPush(null);
     return afterAFrame(open);
   }

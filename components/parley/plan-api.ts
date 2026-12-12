@@ -109,7 +109,9 @@ export async function readPlanWire(id: string, tag: string | null): Promise<{ wi
     if (res.status === 304) return "same";
     if (res.status === 404) return "gone";
     if (!res.ok) return "error";
-    return { wire: (await res.json()) as PlanWire, tag: res.headers.get("ETag") };
+    const wire = (await res.json()) as PlanWire;
+    // A plan kept from before photos came has none.
+    return { wire: { ...wire, photos: wire.photos ?? [] }, tag: res.headers.get("ETag") };
   } catch {
     return "error";
   }

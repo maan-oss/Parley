@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 // mouth opening with each one as it floats over its own shadow. It plays from the start each time it comes into view (the
 // plan opened again, scrolled back to, the app brought back), and waits, undrawn, until it is in view, so it is never found
 // already finished. Still (drawn, one "Booo") for anyone who asked for less motion (the system's setting, or Parley's own:
-// html[data-reduce-motion]).
+// html[data-reduce-motion="true"]).
 //
 // `card`: the small one on a called-off plan's card in a chat, in white on its cover: drawn in and one "Booo", then it just
 // floats.
@@ -37,20 +37,20 @@ const CSS = `
 .poa-say,.poa-mouth,.poa-eye,.poa-shadow{transform-box:fill-box;transform-origin:50% 50%}
 .poa-word[data-again]{display:none}
 @media (prefers-reduced-motion:no-preference){
-html:not([data-reduce-motion]) .poa .poa-word{display:inline}
-html:not([data-reduce-motion]) .poa:not([data-play]) :is(.poa-body,.poa-arm,.poa-say){stroke-dashoffset:1}
-html:not([data-reduce-motion]) .poa:not([data-play]) :is(.poa-face,.poa-fill,.poa-shadow){opacity:0}
-html:not([data-reduce-motion]) .poa[data-play] .poa-body{stroke-dashoffset:1;animation:poa-draw .85s cubic-bezier(.45,.05,.25,1) forwards}
-html:not([data-reduce-motion]) .poa[data-play] .poa-fill{opacity:0;animation:poa-in .5s .55s ease-out forwards}
-html:not([data-reduce-motion]) .poa[data-play] .poa-shadow{opacity:0;animation:poa-in .5s .4s ease-out forwards,poa-shade 3.2s 1s ease-in-out infinite}
-html:not([data-reduce-motion]) .poa[data-play] .poa-arm{stroke-dashoffset:1;animation:poa-draw .45s .55s cubic-bezier(.45,.05,.25,1) forwards,poa-wave 1.8s 1.2s ease-in-out infinite}
-html:not([data-reduce-motion]) .poa[data-play] .poa-face{opacity:0;animation:poa-pop .45s .75s cubic-bezier(.3,1.5,.5,1) forwards}
-html:not([data-reduce-motion]) .poa[data-play] .poa-ghost{animation:poa-float 3.2s 1s ease-in-out infinite}
-html:not([data-reduce-motion]) .poa[data-play] .poa-say{stroke-dashoffset:1;opacity:0;animation:poa-say ${SAY_MS}ms linear infinite both}
-html:not([data-reduce-motion]) .poa[data-play][data-card] .poa-say{animation-iteration-count:1}
-html:not([data-reduce-motion]) .poa[data-play] .poa-mouth{animation:poa-mouth 2000ms 1100ms ease-in-out infinite}
-html:not([data-reduce-motion]) .poa[data-play][data-card] .poa-mouth{animation-iteration-count:1}
-html:not([data-reduce-motion]) .poa[data-play] .poa-eye{animation:poa-blink 4.6s 2.2s ease-in-out infinite}
+html:not([data-reduce-motion="true"]) .poa .poa-word{display:inline}
+html:not([data-reduce-motion="true"]) .poa:not([data-play]) :is(.poa-body,.poa-arm,.poa-say){stroke-dashoffset:1}
+html:not([data-reduce-motion="true"]) .poa:not([data-play]) :is(.poa-face,.poa-fill,.poa-shadow){opacity:0}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-body{stroke-dashoffset:1;animation:poa-draw .85s cubic-bezier(.45,.05,.25,1) forwards}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-fill{opacity:0;animation:poa-in .5s .55s ease-out forwards}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-shadow{opacity:0;animation:poa-in .5s .4s ease-out forwards,poa-shade 3.2s 1s ease-in-out infinite}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-arm{stroke-dashoffset:1;animation:poa-draw .45s .55s cubic-bezier(.45,.05,.25,1) forwards,poa-wave 1.8s 1.2s ease-in-out infinite}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-face{opacity:0;animation:poa-pop .45s .75s cubic-bezier(.3,1.5,.5,1) forwards}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-ghost{animation:poa-float 3.2s 1s ease-in-out infinite}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-say{stroke-dashoffset:1;opacity:0;animation:poa-say ${SAY_MS}ms linear infinite both}
+html:not([data-reduce-motion="true"]) .poa[data-play][data-card] .poa-say{animation-iteration-count:1}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-mouth{animation:poa-mouth 2000ms 1100ms ease-in-out infinite}
+html:not([data-reduce-motion="true"]) .poa[data-play][data-card] .poa-mouth{animation-iteration-count:1}
+html:not([data-reduce-motion="true"]) .poa[data-play] .poa-eye{animation:poa-blink 4.6s 2.2s ease-in-out infinite}
 }
 @keyframes poa-draw{to{stroke-dashoffset:0}}
 @keyframes poa-in{to{opacity:1}}

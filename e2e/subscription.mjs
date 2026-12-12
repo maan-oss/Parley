@@ -149,6 +149,8 @@ try {
   log((await subsOf(piaId))[0]?.cancel_at_end === true, "the subscription is set to end at the period's end");
   log(await page.getByText("You have Parley Plus").isVisible(), "and Plus stays on until then");
   await shot(page, "4d-cancelled.png");
+  // (The question's sheet, which has a Keep of its own, has gone.)
+  await ask.waitFor({ state: "detached", timeout: T }).catch(() => {});
   await page.getByRole("button", { name: "Keep Parley Plus", exact: true }).click();
   await page.getByText(/Renews on/).waitFor({ timeout: T }).then(
     () => log(true, "keeping it after all sets it renewing again"),

@@ -1654,19 +1654,25 @@ function belowOf(box: HTMLElement): { flow: HTMLElement[]; pinned: HTMLElement[]
     if (pos === "absolute" || pos === "fixed") break;
     const parent: HTMLElement = node.parentElement;
     const edge = node.getBoundingClientRect().bottom;
+    // Under it where they are laid out, not where they are drawn: one already moved by another fold under way (drawn higher,
+    // as the room above it opens) is still under it, and left out it stayed behind while what was under it moved on.
+    const foot = node.offsetTop + node.offsetHeight;
     for (let s = node.nextElementSibling; s; s = s.nextElementSibling) {
       if (!(s instanceof HTMLElement)) continue;
       const cs = getComputedStyle(s);
       if (cs.position === "absolute" || cs.position === "fixed" || cs.display === "none") continue;
       if (cs.position === "sticky") pinned.push(s);
-      else if (s.getBoundingClientRect().top >= edge - 2) flow.push(s);
+      else if (s.offsetParent === node.offsetParent ? s.offsetTop >= foot - 2 : s.getBoundingClientRect().top >= edge - 2) flow.push(s);
     }
     // No further than what scrolls them, or the sheet or screen they are in.
     const ps = getComputedStyle(parent);
     if (/(auto|scroll)/.test(ps.overflowY) || parent.matches("[data-sheet-panel], [data-sheet-body], [data-shell-ready], body")) break;
     const ground = ps.backgroundColor;
     const drawn = (ground !== "transparent" && !/rgba?\([^)]*,\s*0\)$/.test(ground)) || ps.boxShadow !== "none" || parseFloat(ps.borderBottomWidth) > 0 || ps.backgroundImage !== "none";
-    if (drawn) cards.push(parent);
+    // A card has an edge to it (round corners, a shadow, a line): a page's own ground, as tall as the screen whatever is in
+    // it, has none, and cut at its foot it took the bottom of the page away with it while a fold ran.
+    const edged = parseFloat(ps.borderBottomLeftRadius) > 0 || ps.boxShadow !== "none" || parseFloat(ps.borderBottomWidth) > 0;
+    if (drawn && edged) cards.push(parent);
     node = parent;
   }
   return { flow, pinned, cards };
@@ -1852,21 +1858,57 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   if (inSheet) for (const el of [...below.flow, ...below.pinned, ...below.cards]) el.style.willChange = "transform";
   // The block is uncovered from its top edge down. A plain block (nothing drawn of its own: no ground, edge or shadow) is
   // moved up by what is still hidden, cut at its own foot, while what is in it is moved down by as much and so stands
-  // still: two moves of pictures already drawn, and nothing drawn again. A block with something of its own drawn, which
-  // must not travel, is cut where it stands instead (drawn at each frame).
+  // still: two moves of pictures already drawn, and nothing drawn again. (Moved already by another fold above it, it is
+  // moved by this one as well, added to that one: before, it was cut where it stood instead, and that cut, which runs a
+  // shadow's depth ahead of what comes up under it, showed its words through the field coming up below.) A block with
+  // something of its own drawn, which must not travel, is cut where it stands instead (drawn at each frame).
+  // A row that is a card of its own (data-fold-slide: a time in a plan) comes in whole instead: it slides down from under
+  // the row above it as the room opens, what is under it coming down with it, and fades in on the way; going, the same
+  // back. Its edge and shadow are there the whole way, rather than its foot cut flat until the end, and what is pinned to
+  // its corner stays on it.
   const bs = getComputedStyle(box);
-  const plain =
-    !!face &&
-    bs.transform === "none" &&
-    getComputedStyle(face).transform === "none" &&
-    bs.boxShadow === "none" &&
-    bs.backgroundImage === "none" &&
-    (bs.backgroundColor === "transparent" || /rgba?\([^)]*,\s*0\)$/.test(bs.backgroundColor)) &&
-    [bs.borderTopWidth, bs.borderBottomWidth, bs.borderLeftWidth, bs.borderRightWidth].every((v) => parseFloat(v) === 0);
+  const still = (el: HTMLElement) => {
+    const cs = getComputedStyle(el);
+    return cs.transform === "none" && cs.translate === "none";
+  };
+  const slide = box.hasAttribute("data-fold-slide");
+  const drawn =
+    bs.boxShadow !== "none" ||
+    bs.backgroundImage !== "none" ||
+    !(bs.backgroundColor === "transparent" || /rgba?\([^)]*,\s*0\)$/.test(bs.backgroundColor)) ||
+    ![bs.borderTopWidth, bs.borderBottomWidth, bs.borderLeftWidth, bs.borderRightWidth].every((v) => parseFloat(v) === 0);
+  const plain = !!face && !slide && !drawn && getComputedStyle(face).transform === "none";
+  // The block's own move: as a transform where it has none, otherwise added to the one it has.
+  const move = (el: HTMLElement, a: number, b: number) =>
+    still(el)
+      ? el.animate([{ transform: `translateY(${a}px)` }, { transform: `translateY(${b}px)` }], timing)
+      : el.animate([{ translate: `0 ${a}px` }, { translate: `0 ${b}px` }], { ...timing, composite: "add" });
   let unset = () => {};
   let lead: Animation;
   const all: Animation[] = [];
-  if (plain && face) {
+  if (slide) {
+    const kept = { z: box.style.zIndex, hit: box.style.pointerEvents };
+    box.style.zIndex = "-1";
+    box.style.pointerEvents = "none";
+    unset = () => {
+      box.style.zIndex = kept.z;
+      box.style.pointerEvents = kept.hit;
+    };
+    // In over the first half of the way, out over the first half going (so nothing of it, its corner's button included,
+    // lingers at the edge of the row it slides under).
+    lead = move(box, -H * from, -H * to);
+    all.push(
+      lead,
+      box.animate(
+        [
+          { opacity: Math.max(0, Math.min(1, 1 - from)), offset: 0 },
+          { opacity: opening ? 1 : 0, offset: 0.5 },
+          { opacity: opening ? 1 : 0, offset: 1 },
+        ],
+        { duration: timing.duration, easing: "linear", fill: timing.fill },
+      ),
+    );
+  } else if (plain && face) {
     const kept = { clip: box.style.overflowY, margin: box.style.overflowClipMargin, hit: box.style.pointerEvents, faceHit: face.style.pointerEvents };
     box.style.overflowY = "clip";
     // Cut right at its foot while it moves, whatever room it leaves its shadows at rest: what is under it comes up to that
@@ -1881,7 +1923,7 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
       box.style.pointerEvents = kept.hit;
       face.style.pointerEvents = kept.faceHit;
     };
-    lead = box.animate([{ transform: `translateY(${-H * from}px)` }, { transform: `translateY(${-H * to}px)` }], timing);
+    lead = move(box, -H * from, -H * to);
     all.push(lead, face.animate([{ transform: `translateY(${H * from}px)` }, { transform: `translateY(${H * to}px)` }], timing));
   } else {
     // Open, the curtain stands below the block's foot by a shadow's depth, so a card's shadow is there through the whole move
@@ -1891,10 +1933,6 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
   }
   // What is under it moves as plain pictures where it can (the phone itself runs such a move, in step with the block's),
   // and added to a move of its own where it has one (another fold above it still running).
-  const still = (el: HTMLElement) => {
-    const cs = getComputedStyle(el);
-    return cs.transform === "none" && cs.translate === "none";
-  };
   all.push(
     ...below.flow.map((s) =>
       still(s)
@@ -1903,6 +1941,7 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
     ),
   );
   const rings: HTMLElement[] = [];
+  const cardsOff: (() => void)[] = [];
   for (const card of below.cards) {
     const strip = inSheet ? footCover(card, H) : null;
     if (strip) {
@@ -1911,15 +1950,11 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
       all.push(strip.foot.animate([{ transform: `translateY(${-H * from}px)` }, { transform: `translateY(${-H * to}px)` }], timing));
       continue;
     }
-    all.push(card.animate([{ clipPath: footClip(card, H * from) }, { clipPath: footClip(card, H * to) }], timing));
-    const ring = footRing(card);
-    if (!ring) continue;
-    rings.push(ring.el);
-    ring.el.style.clipPath = ring.show;
-    all.push(ring.el.animate([{ translate: `0 ${-H * from}px` }, { translate: `0 ${-H * to}px` }], timing));
+    cardsOff.push(foldCard(card, { H, from, to, lead }));
   }
   const clear = () => {
     for (const ring of rings.splice(0)) ring.remove();
+    for (const off of cardsOff.splice(0)) off();
   };
   const loose = !box.closest("[data-sheet-panel]");
   const scroller = loose ? scrollerOf(box) : null;
@@ -1978,7 +2013,74 @@ function flipFold(box: HTMLElement, face: HTMLElement | null, opening: boolean, 
       clear();
       unset();
     },
-    shut: () => from + (to - from) * (lead.effect?.getComputedTiming().progress ?? 1),
+    shut: () => from + (to - from) * eased(lead),
+  };
+}
+// How far along its curve an animation is (its timing's own easing applied; a fold's is FLIP_SPRING's linear() curve).
+function eased(a: Animation): number {
+  const t = a.effect?.getComputedTiming();
+  const p = t?.progress;
+  if (p == null) return a.playState === "finished" ? 1 : 0;
+  return easeAt(typeof t?.easing === "string" ? t.easing : "linear", p);
+}
+const curves = new Map<string, number[]>();
+function easeAt(easing: string, p: number): number {
+  const m = /^linear\(([^)]*)\)$/.exec(easing.trim());
+  if (!m) return p;
+  let pts = curves.get(easing);
+  if (!pts) {
+    pts = m[1].split(",").map((x) => parseFloat(x));
+    curves.set(easing, pts);
+  }
+  if (pts.length < 2 || pts.some((x) => !Number.isFinite(x))) return p;
+  const at = Math.max(0, Math.min(1, p)) * (pts.length - 1);
+  const i = Math.min(pts.length - 2, Math.floor(at));
+  return pts[i] + (pts[i + 1] - pts[i]) * (at - i);
+}
+// The cards a block folds inside (a card it stands in, its ground, edge and shadow): one cut per card, however many blocks
+// in it fold at once. Each fold cut it on its own before, each with its own stand-in foot, and with three at once (an update
+// posted: it comes into the list, the box it was written in closes, the way to write another opens) the card took the last
+// one's cut and showed three feet. Now the card is cut by what all of them still hide, frame by frame, with one stand-in foot.
+type CardFold = { H: number; from: number; to: number; lead: Animation };
+const cardFolds = new Map<HTMLElement, { runs: Set<CardFold>; ring: { el: HTMLElement; show: string } | null; frame: number; clip: string; h: number }>();
+function foldCard(card: HTMLElement, run: CardFold): () => void {
+  let c = cardFolds.get(card);
+  if (!c) {
+    const ring = footRing(card);
+    if (ring) ring.el.style.clipPath = ring.show;
+    c = { runs: new Set(), ring, frame: 0, clip: card.style.clipPath, h: card.offsetHeight };
+    cardFolds.set(card, c);
+  }
+  const me = c;
+  me.runs.add(run);
+  const draw = () => {
+    let hide = 0;
+    for (const r of me.runs) hide += r.H * (r.from + (r.to - r.from) * eased(r.lead));
+    // The card's height changes as a block that folded away is taken out: the stand-in foot follows it.
+    const h = card.offsetHeight;
+    if (me.ring && Math.abs(h - me.h) > 0.5) {
+      const r = Math.min(parseFloat(getComputedStyle(card).borderBottomLeftRadius) || 0, h / 2);
+      me.ring.el.style.height = `${h}px`;
+      me.ring.el.style.clipPath = `inset(${Math.max(0, h - r)}px -48px -64px -48px)`;
+    }
+    me.h = h;
+    card.style.clipPath = footClip(card, hide);
+    if (me.ring) me.ring.el.style.translate = `0 ${-hide}px`;
+  };
+  const tick = () => {
+    draw();
+    me.frame = me.runs.size ? requestAnimationFrame(tick) : 0;
+  };
+  draw();
+  if (!me.frame) me.frame = requestAnimationFrame(tick);
+  return () => {
+    if (!me.runs.delete(run)) return;
+    if (me.runs.size) return draw();
+    cancelAnimationFrame(me.frame);
+    me.frame = 0;
+    card.style.clipPath = me.clip;
+    me.ring?.el.remove();
+    cardFolds.delete(card);
   };
 }
 // A block that comes and goes under AnimatePresence (a note, a few rows, a picker's extra fields), folding as above.
@@ -2795,8 +2897,20 @@ function SheetPanel({
       });
     };
     // A block folding open or away inside the sheet on a phone (FlipFold): it has taken, or still holds, its whole height,
-    // and asks the sheet to slide with it, starting in the same frame and on the same curve.
+    // and asks the sheet to slide with it, starting in the same frame and on the same curve. `folding`: the height still held
+    // for blocks folding away, each kept by its block (`away`) until that block is out of the page. Two folding away at once
+    // (two rows deleted one after the other): the first one gone gives back its own height only, and the sheet carries on to
+    // where both leave it, rather than standing up again for the one still going.
     let folding = 0;
+    const away = new Map<EventTarget, number>();
+    const owed = () => {
+      let n = 0;
+      for (const [box, h] of away) {
+        if ((box as Node).isConnected) n += h;
+        else away.delete(box);
+      }
+      return n;
+    };
     // A computer's or tablet's dialog holds its top and grows from its foot, so there the body's own height travels (one
     // box changing size, with nothing inside it laid out again), on the fold's curve; `tall` is that travel while it runs.
     let tall: Animation | null = null;
@@ -2812,6 +2926,10 @@ function SheetPanel({
       const b = body.current;
       const p = panel.current;
       if (!b || !p) return;
+      if (e.target) {
+        if (detail.opening || detail.resize) away.delete(e.target);
+        else away.set(e.target, detail.height);
+      }
       if (glide) {
         run++;
         glide.stop();
@@ -2835,7 +2953,7 @@ function SheetPanel({
           };
         } else {
           // Folding away: the block is still in the page, so the body is drawn shorter by it until the page closes up.
-          folding += detail.height;
+          folding = owed();
           const to = Math.min(was, Math.max(0, el.getBoundingClientRect().height - folding));
           endTall();
           if (Math.abs(to - was) < 0.5) return;
@@ -2865,7 +2983,7 @@ function SheetPanel({
         else follow(h);
       } else {
         const before = offset();
-        folding += detail.height;
+        folding = owed();
         if (slide(el.getBoundingClientRect().height - folding, true)) {
           const was = b.getBoundingClientRect().height;
           detail.travel = Math.max(0, Math.max(0, was - Math.min(el.getBoundingClientRect().height - folding, was)) - before);
@@ -2877,6 +2995,15 @@ function SheetPanel({
     // The observer's first call, straight after layout and before the first paint, gives the first height, fractions and all.
     const ro = new ResizeObserver((entries) => {
       const h = entries[0]?.borderBoxSize?.[0]?.blockSize;
+      // One block gone while another is still folding away: the sheet is already on its way to where both leave it.
+      const left = folding > 0 ? owed() : 0;
+      if (left > 0.5 && typeof h === "number") {
+        folding = left;
+        target = h;
+        lastAt = performance.now();
+        if (!desktop) slide(h - left, true);
+        return;
+      }
       if (desktop && folding > 0 && tall && typeof h === "number") {
         // The block that folded away is out of the page: the body takes the height it was already drawn at.
         folding = 0;
@@ -2887,6 +3014,7 @@ function SheetPanel({
         return;
       }
       folding = 0;
+      away.clear();
       measure(h);
     });
     ro.observe(el);
@@ -4660,12 +4788,29 @@ export function Toasts() {
         if (r.height > 0 && (tabBar || r.bottom >= vh - 40) && barTop < top) top = barTop;
       }
       // A sheet's own buttons at its foot (Clear chat, Cancel): a notice rises above them, never over them. On a computer
-      // only those under the corner the notices sit in count.
+      // only those under the corner the notices sit in count. What merely runs on down to the foot in a sheet that scrolls (a
+      // list, a form's fields) doesn't: a notice over a drawer sits low, where a notice goes, not high up above whatever row
+      // happened to be near the bottom of the screen.
       const wide = window.matchMedia("(width >= 48rem)").matches;
+      const scrolls = new Map<Element, boolean>();
+      const inFlow = (control: HTMLElement) => {
+        if (control.closest(".sheet-foot, .sheet-bar, [data-sheet-pinned]")) return false;
+        const found = control.closest("[data-sheet-body]");
+        // (A sheet sized to what is in it scrolls the box round its body.)
+        const body = found?.classList.contains("sheet-scroll") ? found : found?.closest(".sheet-scroll");
+        if (!body) return false;
+        let on = scrolls.get(body);
+        if (on === undefined) {
+          on = body.scrollHeight > body.clientHeight + 1;
+          scrolls.set(body, on);
+        }
+        return on;
+      };
       for (const dialog of document.querySelectorAll<HTMLElement>('[role="dialog"]')) {
         for (const control of dialog.querySelectorAll<HTMLElement>("button, a[href], input, textarea, [role=button]")) {
           const r = control.getBoundingClientRect();
           if (r.height === 0 || r.bottom > vh + 1 || r.bottom < vh - 160) continue;
+          if (inFlow(control)) continue;
           if (wide && r.right < window.innerWidth - 470) continue;
           if (r.top - 6 < top) top = r.top - 6;
         }

@@ -207,8 +207,48 @@ function show(els: HTMLElement[]) {
 type PicFlight = { el: HTMLElement; anim: Animation; from: Box; size: number; hidden: HTMLElement[] };
 // A name in flight: its two copies (`to` set as where it lands, `from` as where it left), both centred on the same point.
 type NameFlight = { to: HTMLElement; from: HTMLElement; moves: [Animation, Animation]; centre: { x: number; y: number }; heights: { to: number; from: number }; hidden: HTMLElement[] };
-type Flight = { pic: PicFlight | null; name: NameFlight | null; at: number; into: boolean };
+// A flight, from the tap until both copies have landed (`landed`), and what it hid along the way (`also`: the page's own
+// picture and title it lands on). Only one is ever on the screen: a tap while one is flying (back before the info has
+// settled, in again before the chat has) ends the one flying (copies gone, everything it hid shown) and the new one sets off
+// from wherever its copies had got to, so it never snaps back to where the last one began.
+type Flight = { pic: PicFlight | null; name: NameFlight | null; at: number; into: boolean; landed: boolean; dead: boolean; also: HTMLElement[] };
 let pending: Flight | null = null;
+const flying = new Set<Flight>();
+const makeFlight = (into: boolean, pic: PicFlight | null, name: NameFlight | null): Flight => {
+  const f: Flight = { pic, name, at: performance.now(), into, landed: false, dead: false, also: [] };
+  flying.add(f);
+  return f;
+};
+
+// Ends every flight on the screen at once, and says where its picture and name were seen last (null: nothing flying).
+function settleAll(): { pic: DOMRect | null; name: DOMRect | null } {
+  let last: { pic: DOMRect | null; name: DOMRect | null } = { pic: null, name: null };
+  for (const f of flying) {
+    const name = f.name ? (Number(getComputedStyle(f.name.to).opacity) >= 0.5 ? f.name.to : f.name.from) : null;
+    last = { pic: f.pic?.el.isConnected ? f.pic.el.getBoundingClientRect() : null, name: name?.isConnected ? name.getBoundingClientRect() : null };
+    end(f);
+  }
+  flying.clear();
+  pending = null;
+  return last;
+}
+function end(f: Flight) {
+  f.dead = true;
+  flying.delete(f);
+  for (const el of [f.pic?.el, f.name?.to, f.name?.from]) {
+    if (!el) continue;
+    for (const a of el.getAnimations()) a.cancel();
+    el.remove();
+  }
+  show([...(f.pic?.hidden ?? []), ...(f.name?.hidden ?? []), ...f.also]);
+}
+
+// Whether a flight that way is under way and hasn't come to rest: a second tap then does nothing (a second back would go
+// back twice, past the chat).
+export function morphFlying(into: boolean): boolean {
+  for (const f of flying) if (f.into === into && !f.landed && performance.now() - f.at < 2500) return true;
+  return false;
+}
 
 function picFlight(pic: HTMLElement, from: DOMRect, to: Box, timing: { easing: string; duration: number }, ring: boolean): PicFlight {
   const size = to.w;
@@ -279,16 +319,7 @@ function same(a: string, b: string) {
 function dropPending() {
   const p = pending;
   pending = null;
-  if (!p) return;
-  if (p.pic) {
-    p.pic.el.remove();
-    show(p.pic.hidden);
-  }
-  if (p.name) {
-    p.name.to.remove();
-    p.name.from.remove();
-    show(p.name.hidden);
-  }
+  if (p) end(p);
 }
 // If no move comes (the address didn't change), everything is put back.
 function expire(mine: Flight, fading?: Animation) {
@@ -304,54 +335,53 @@ function expire(mine: Flight, fading?: Animation) {
 // From the tap: the picture and the name lift off the header and set off for the info's, and the chat starts to fade under
 // them.
 export function morphNextPush(from: { avatar: HTMLElement | null; name: HTMLElement | null }, lead?: HTMLElement | null) {
-  dropPending();
+  // A flight home still under way (back, then straight in again): it ends, and this one leaves from where it had got to.
+  const was = settleAll();
   const pic = from.avatar?.querySelector<HTMLElement>("[data-avatar]") ?? null;
   const title = from.name?.querySelector<HTMLElement>("[data-portrait-title]") ?? null;
-  const pr = pic?.getBoundingClientRect();
-  const tr = title?.getBoundingClientRect();
+  const at = pic?.getBoundingClientRect();
+  const tr0 = title?.getBoundingClientRect();
   const land = spotsOf("info") ?? guessInfo();
   // Where the header's stand, for the way back (its picture as big as it stands, not as pressed).
-  if (pic && pr && title && tr && rectOk(pr) && rectOk(tr)) {
-    const w = pic.offsetWidth || pr.width;
-    keepSpots("head", { pic: { l: pr.left + pr.width / 2 - w / 2, t: pr.top + pr.height / 2 - w / 2, w, h: w }, name: wordsOf(title, tr) });
+  if (pic && at && title && tr0 && rectOk(at) && rectOk(tr0)) {
+    const w = pic.offsetWidth || at.width;
+    keepSpots("head", { pic: { l: at.left + at.width / 2 - w / 2, t: at.top + at.height / 2 - w / 2, w, h: w }, name: wordsOf(title, tr0) });
   }
-  const flight: Flight = {
-    pic: pic && pr && rectOk(pr) ? picFlight(pic, pr, land.pic, FLY, true) : null,
-    name: title && tr && rectOk(tr) ? nameFlight(title, tr, land.name, FLY) : null,
-    at: performance.now(),
-    into: true,
-  };
-  hide([...(flight.pic?.hidden ?? []), ...(flight.name?.hidden ?? [])]);
-  pending = flight;
+  const pr = was.pic && rectOk(was.pic) ? was.pic : at;
+  const tr = was.name && rectOk(was.name) ? was.name : tr0;
+  const f = makeFlight(true, pic && pr && rectOk(pr) ? picFlight(pic, pr, land.pic, FLY, true) : null, title && tr && rectOk(tr) ? nameFlight(title, tr, land.name, FLY) : null);
+  hide([...(f.pic?.hidden ?? []), ...(f.name?.hidden ?? [])]);
+  pending = f;
   zoomNextPush(pr ? { x: pr.left + pr.width / 2, y: pr.top + pr.height / 2 } : null, lead);
-  expire(flight);
+  expire(f);
 }
 
 // From the info's back arrow: the picture and the name set off for the header's at once (where they stood when the info was
 // opened), before the chat is drawn under them; the screens cross over once it is. False when they can't (nothing kept, the
 // info scrolled away from them): the move is then a plain cross-fade.
 export function morphBackNow(): boolean {
-  dropPending();
+  // A flight in still under way (in, then straight back): it ends, and this one leaves from where it had got to.
+  const was = settleAll();
   const over = document.querySelector<HTMLElement>("[data-push-over]");
   const pic = over?.querySelector<HTMLElement>("[data-info-avatar] [data-avatar]") ?? null;
   const title = over?.querySelector<HTMLElement>("[data-info-name]") ?? null;
-  const box = over?.querySelector<HTMLElement>("[data-info-avatar]")?.getBoundingClientRect();
-  const tr = title?.getBoundingClientRect();
+  const box = was.pic && rectOk(was.pic) ? was.pic : over?.querySelector<HTMLElement>("[data-info-avatar]")?.getBoundingClientRect();
+  const tr = was.name && rectOk(was.name) ? was.name : title?.getBoundingClientRect();
   const head = spotsOf("head");
   if (!pic || !title || !box || !tr || !head || !rectOk(box) || !rectOk(tr)) return false;
-  const flight: Flight = { pic: picFlight(pic, box, head.pic, FLY_BACK, false), name: nameFlight(title, tr, head.name, FLY_BACK), at: performance.now(), into: false };
+  const f = makeFlight(false, picFlight(pic, box, head.pic, FLY_BACK, false), nameFlight(title, tr, head.name, FLY_BACK));
   // The picture leaves the info's ring behind it as it goes.
-  flight.pic?.el.animate([{ boxShadow: "0 0 0 5px var(--background)" }, { boxShadow: "0 0 0 0px var(--background)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
-  hide([...(flight.pic?.hidden ?? []), ...(flight.name?.hidden ?? [])]);
-  pending = flight;
+  f.pic?.el.animate([{ boxShadow: "0 0 0 5px var(--background)" }, { boxShadow: "0 0 0 0px var(--background)" }], { duration: 160, easing: "ease-out", fill: "forwards" });
+  hide([...(f.pic?.hidden ?? []), ...(f.name?.hidden ?? [])]);
+  pending = f;
   zoomAt = performance.now();
   zoomPoint = null;
   // The info dissolves under them as they go (left standing, the picture flew out over its header); the chat comes in round
   // them once it is drawn.
   leadRun?.cancel();
-  const fading = over!.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" });
+  const fading = over!.animate([{ opacity: Number(getComputedStyle(over!).opacity) }, { opacity: 0 }], { duration: 200, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" });
   leadRun = fading;
-  expire(flight, fading);
+  expire(f, fading);
   return true;
 }
 
@@ -359,12 +389,20 @@ export function morphBackNow(): boolean {
 // to rest and `settled` has (the page's own rise), and returns the moves to wait for.
 function land(p: Flight, to: { pic: HTMLElement | null; picBox: Box | null; name: HTMLElement | null; nameBox: Box | null }, settled: Promise<unknown>): Animation[] {
   const out: Animation[] = [];
+  // Each lands as its moves and `settled` are done, unless the flight was ended first (another tap): then it was put back
+  // already, and nothing more is done.
+  let waiting = 0;
   const after = (moves: Animation[], done: () => void) => {
+    waiting++;
     let once = false;
     const go = () => {
-      if (once) return;
+      if (once || p.dead) return;
       once = true;
       done();
+      if (--waiting === 0) {
+        p.landed = true;
+        flying.delete(p);
+      }
     };
     Promise.all([...moves.map((m) => m.finished), settled]).then(go, go);
   };
@@ -372,6 +410,7 @@ function land(p: Flight, to: { pic: HTMLElement | null; picBox: Box | null; name
     const fl = p.pic;
     const real = to.pic;
     hide([real]);
+    p.also.push(real);
     const a = steer(fl.el, fl.anim, picAt(fl.from, to.picBox, fl.size));
     out.push(a);
     after([a], () => {
@@ -386,6 +425,7 @@ function land(p: Flight, to: { pic: HTMLElement | null; picBox: Box | null; name
     const fl = p.name;
     const real = to.name;
     hide([real]);
+    p.also.push(real);
     const moves = [steer(fl.to, fl.moves[0], nameAt(fl.centre, to.nameBox, to.nameBox.h, fl.heights.to)), steer(fl.from, fl.moves[1], nameAt(fl.centre, to.nameBox, to.nameBox.h, fl.heights.from))];
     out.push(...moves);
     after(moves, () => {
@@ -397,6 +437,10 @@ function land(p: Flight, to: { pic: HTMLElement | null; picBox: Box | null; name
     p.name.to.remove();
     p.name.from.remove();
     show(p.name.hidden);
+  }
+  if (waiting === 0) {
+    p.landed = true;
+    flying.delete(p);
   }
   return out;
 }
@@ -412,7 +456,8 @@ export function morph(layers: Layers, into: boolean): Animation[] | null {
   const anims: Animation[] = [];
   if (shade) anims.push(shade.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1, ...fill }));
   const p = pending?.into === into ? pending : null;
-  if (pending && !p) dropPending();
+  // Anything else still flying (the other way, or an earlier one) ends here: only this move's flight is on the screen.
+  for (const f of [...flying]) if (f !== p) end(f);
   pending = null;
   zoomAt = -Infinity;
   zoomPoint = null;
@@ -450,7 +495,7 @@ export function morph(layers: Layers, into: boolean): Animation[] | null {
     const box = over.querySelector<HTMLElement>("[data-info-avatar]")?.getBoundingClientRect();
     const tr = infoName.getBoundingClientRect();
     if (box && rectOk(box) && rectOk(tr)) {
-      flight = { pic: picFlight(infoPic, box, boxOf(headPicBox), FLY_BACK, true), name: nameFlight(infoName, tr, wordsOf(headName!, headNameBox), FLY_BACK), at: performance.now(), into: false };
+      flight = makeFlight(false, picFlight(infoPic, box, boxOf(headPicBox), FLY_BACK, true), nameFlight(infoName, tr, wordsOf(headName!, headNameBox), FLY_BACK));
       hide([infoPic, infoName]);
     }
   }

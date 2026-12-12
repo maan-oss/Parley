@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, Download, ImagePlus, Trash2, X } from "lucid
 import { cn } from "@/lib/cn";
 import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_THUMB_BYTES } from "@/lib/plans";
 import { useI18n } from "./i18n";
-import { Avatar, Spinner, useLayer } from "./ui";
+import { AutoHeight, Avatar, Spinner, useLayer } from "./ui";
 import { addPhoto, keepPhotoUrl, photoUrl, removePhoto } from "./plan-api";
 import { hueOf } from "./plan-parts";
 import type { PlanPerson } from "./plan-live";
@@ -49,7 +49,8 @@ async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thu
   return { full, thumb };
 }
 
-function Thumb({ id, planKey, photo, onOpen }: { id: string; planKey: string; photo: Photo; onOpen: () => void }) {
+function Thumb({ id, planKey, photo, onOpen, onDelete }: { id: string; planKey: string; photo: Photo; onOpen: () => void; onDelete?: () => void }) {
+  const { t } = useI18n();
   const [url, setUrl] = useState<string | null>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
@@ -60,12 +61,26 @@ function Thumb({ id, planKey, photo, onOpen }: { id: string; planKey: string; ph
     };
   }, [id, planKey, photo.id]);
   return (
-    <button type="button" onClick={onOpen} className={cn("relative aspect-square overflow-hidden rounded-[12px] bg-foreground/[0.06] transition-[scale] active:scale-[0.97]", !shown && "skeleton-bar")} data-plan-photo={photo.id}>
-      {url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="" draggable={false} onLoad={() => setShown(true)} className={cn("size-full object-cover transition-opacity duration-300", shown ? "opacity-100" : "opacity-0")} />
+    <div className="relative aspect-square">
+      <button type="button" onClick={onOpen} aria-label={t("chats.plan.photos")} className={cn("size-full overflow-hidden rounded-[12px] bg-foreground/[0.06] transition-[scale] active:scale-[0.97]", !shown && "skeleton-bar")} data-plan-photo={photo.id}>
+        {url && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={url} alt="" draggable={false} onLoad={() => setShown(true)} className={cn("size-full object-cover transition-opacity duration-300", shown ? "opacity-100" : "opacity-0")} />
+        )}
+      </button>
+      {/* Theirs (or, for the plan's maker, any): a small X in the corner takes it off. */}
+      {onDelete && (
+        <button
+          type="button"
+          aria-label={t("common.delete")}
+          onClick={onDelete}
+          className="absolute end-1 top-1 grid size-[22px] place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-[scale,background-color] after:absolute after:-inset-2 hover:bg-black/70 active:scale-90"
+          data-plan-photo-x
+        >
+          <X size={12} strokeWidth={2.8} aria-hidden />
+        </button>
       )}
-    </button>
+    </div>
   );
 }
 
@@ -98,15 +113,31 @@ export function PlanPhotos({
   const [pending, setPending] = useState<Pending[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  // Taken off here and on their way off the server: gone from the grid at once.
+  const [gone, setGone] = useState<string[]>([]);
   const pick = useRef<HTMLInputElement>(null);
   // Newest first, in the grid and one at a time alike.
-  const ordered = [...photos].reverse();
+  const ordered = [...photos].reverse().filter((p) => !gone.includes(p.id));
+  const canDelete = (p: Photo) => p.who === me || isMaker;
+  const drop = async (p: Photo) => {
+    setProblem(null);
+    setGone((g) => [...g, p.id]);
+    const out = await removePhoto(id, p.id, signedIn);
+    if (!out.ok) {
+      setGone((g) => g.filter((x) => x !== p.id));
+      setProblem(t("chats.plan.failed"));
+      return;
+    }
+    onChanged();
+  };
   const mine = photos.filter((p) => p.who === me).length + pending.length;
   const room = Math.max(0, Math.min(PLAN_PHOTOS_EACH - mine, PLAN_PHOTOS_MAX - photos.length - pending.length));
 
   const add = async (files: File[]) => {
     setProblem(null);
-    const list = files.filter((f) => f.type.startsWith("image/")).slice(0, room);
+    // (A photo picked in the Android app can come with no type at all: it is tried, and a file that isn't a picture fails
+    // to open and says so.)
+    const list = files.filter((f) => f.type.startsWith("image/") || f.type === "").slice(0, room);
     if (files.length && !list.length) return;
     const items = list.map((f) => ({ file: f, tmp: `t${Math.random().toString(36).slice(2)}`, url: URL.createObjectURL(f) }));
     setPending((p) => [...p, ...items.map(({ tmp, url }) => ({ tmp, url }))]);
@@ -135,18 +166,20 @@ export function PlanPhotos({
     await Promise.all([work(), work()]);
   };
 
+  const adding = canAdd && room > 0;
+  if (ordered.length === 0 && pending.length === 0 && !adding) return null;
+  const tile = { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.92 }, transition: { type: "spring" as const, stiffness: 520, damping: 40 } };
   return (
     <section className="glass flex flex-col gap-3 rounded-[22px] px-4 py-3.5" aria-labelledby="plan-photos" data-plan-photos>
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="plan-photos" className="text-[15.5px] font-semibold">
           {t("chats.plan.photos")}
         </h2>
-        {photos.length > 0 && <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{format.number(photos.length)}</span>}
+        {ordered.length > 0 && <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{format.number(ordered.length)}</span>}
       </div>
-      {photos.length === 0 && pending.length === 0 && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("chats.plan.photosHint")}</p>}
-      {(photos.length > 0 || pending.length > 0 || canAdd) && (
+      <AutoHeight>
         <div className="grid grid-cols-3 gap-1.5">
-          {canAdd && room > 0 && (
+          {adding && (
             <button
               type="button"
               onClick={() => pick.current?.click()}
@@ -157,20 +190,24 @@ export function PlanPhotos({
               {t("chats.plan.addPhotos")}
             </button>
           )}
-          {pending.map((p) => (
-            <div key={p.tmp} className="relative aspect-square overflow-hidden rounded-[12px] bg-foreground/[0.06]" data-plan-photo-pending>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.url} alt="" className="size-full object-cover opacity-60" />
-              <span className="absolute inset-0 grid place-items-center">
-                <Spinner />
-              </span>
-            </div>
-          ))}
-          {ordered.map((photo, i) => (
-            <Thumb key={photo.id} id={id} planKey={planKey} photo={photo} onOpen={() => setOpen(i)} />
-          ))}
+          <AnimatePresence initial={false} mode="popLayout">
+            {pending.map((p) => (
+              <motion.div key={p.tmp} layout="position" {...tile} className="relative aspect-square overflow-hidden rounded-[12px] bg-foreground/[0.06]" data-plan-photo-pending>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={p.url} alt="" className="size-full object-cover opacity-60" />
+                <span className="absolute inset-0 grid place-items-center">
+                  <Spinner />
+                </span>
+              </motion.div>
+            ))}
+            {ordered.map((photo, i) => (
+              <motion.div key={photo.id} layout="position" {...tile}>
+                <Thumb id={id} planKey={planKey} photo={photo} onOpen={() => setOpen(i)} onDelete={canDelete(photo) ? () => void drop(photo) : undefined} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
-      )}
+      </AutoHeight>
       {problem && (
         <p role="alert" className="text-[13px] text-(--danger)">
           {problem}
@@ -201,12 +238,10 @@ export function PlanPhotos({
             onClose={() => setOpen(null)}
             nameOf={(who) => (who === me ? t("common.you") : (people.find((p) => p.who === who)?.answer.name ?? "?"))}
             hueOf={(who) => (who === makerId ? makerHue : hueOf(who))}
-            canDelete={(p) => p.who === me || isMaker}
+            canDelete={canDelete}
             onDelete={async (p) => {
-              const out = await removePhoto(id, p.id, signedIn);
-              if (!out.ok) return;
               setOpen(null);
-              onChanged();
+              await drop(p);
             }}
           />
         )}

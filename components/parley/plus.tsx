@@ -13,6 +13,9 @@ import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
 import { livingSceneOf } from "./living-scene";
+import { PlusShowcase } from "./plus-showcase";
+import { bubbleName } from "./theme-bubbles";
+import { AUTO_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape } from "@/lib/bubbles";
 import { cn } from "@/lib/cn";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { ErrorCode } from "@/lib/i18n/errors";
@@ -354,16 +357,16 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
 
   return (
     <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
-      {/* The look, as a preview of what Plus adds. A member's card is theirs: the wallpaper of the look they chose, their picture
-          large at its corner in a ring of the Plus metal, "You have Parley Plus" beside it, how long it lasts on one line under
-          them, and (where it can be) the way to manage it. */}
-      <div className="glass overflow-hidden rounded-[26px]">
-        <div aria-hidden className="relative h-[120px]" style={{ background: look?.css }}>
-          {livingSceneOf(look?.id) && <LivingWallpaper scene={livingSceneOf(look?.id)!} still={reduce} />}
-          <span data-chat-bubble className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-          <span className="absolute end-12 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-        </div>
-        {plusNow ? (
+      {/* A member's card is theirs: the wallpaper of the look they chose, their picture large at its corner in a ring of the
+          Plus metal, "You have Parley Plus" beside it. Before it's bought the looks below are the whole of the top of the page
+          (the page's own title already says what it is). */}
+      {plusNow ? (
+        <div className="glass overflow-hidden rounded-[26px]">
+          <div aria-hidden className="relative h-[120px]" style={{ background: look?.css }}>
+            {livingSceneOf(look?.id) && <LivingWallpaper scene={livingSceneOf(look?.id)!} still={reduce} />}
+            <span data-chat-bubble className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
+            <span className="absolute end-12 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
+          </div>
           <div className="flex flex-col gap-3 px-4 pb-4" data-plus-member>
             <div className="flex items-end gap-3.5">
               <span className="relative -mt-12 block shrink-0 rounded-full bg-background p-[3px]">
@@ -375,49 +378,56 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
               </span>
               <h2 className="min-w-0 pb-2 text-[21px] leading-tight font-bold tracking-[-0.02em]">{t("settings.plus.activeTitle")}</h2>
             </div>
-            {pastDue ? (
-              <p role="status" className="text-[13.5px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>
-            ) : (
-              <FitText min={0.8} className="text-[13.5px] text-muted-foreground">
-                <span suppressHydrationWarning>{dates}</span>
-              </FitText>
-            )}
-            {!forever && selling && (
-              <Button className="w-full" onClick={() => void manage()} disabled={busy}>
-                {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
-              </Button>
-            )}
+            {pastDue && <p role="status" className="text-[13.5px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>}
           </div>
-        ) : (
-          <div className="flex flex-col gap-2 p-5">
-            <h2 className="text-[22px] font-bold tracking-[-0.02em]">{t("settings.plus.title")}</h2>
-          </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <h2 className="sr-only">{t("settings.plus.title")}</h2>
+      )}
 
-      {/* Without Plus, the choice of plan (or that a payment is being confirmed) right under the banner, before what it gives. */}
-      {!plusNow && subscription}
-
-      <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
-
-      <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} icons={icons} />
+      {plusNow ? (
+        <>
+          {/* A member's page is what Plus lets them set. */}
+          <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
+          <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} icons={icons} />
+          <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
+        </>
+      ) : (
+        // Before it's bought, what it is, shown: six whole looks, moving. Not the settings themselves.
+        <PlusShowcase />
+      )}
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
 
       {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
 
-      {/* Last on the page, a monthly subscription's way out (it runs to the end of the period it is in), or, once it is set to
-          end, the way to keep it after all. A one-time Plus has neither: it never renews. */}
-      {plusNow && !forever && selling && (
-        <div className="pt-3" data-plus-renewal>
-          {status?.cancelAtEnd ? (
-            <Button variant="glass" className="w-full" onClick={() => void renewal(true)} disabled={busy}>
-              {busy ? <Spinner size={16} /> : t("settings.plus.keep")}
-            </Button>
-          ) : (
-            <Button variant="glass" className="w-full text-(--danger)" onClick={() => setAsking(true)} disabled={busy}>
-              {busy ? <Spinner size={16} /> : t("settings.plus.cancel")}
-            </Button>
+      {/* At the very foot: without Plus, the choice of plan and the way to pay (or that a payment is being confirmed); with it,
+          when it next renews (or ends, or that it is theirs for good), the way to manage it, and a monthly subscription's way
+          out (it runs to the end of the period it is in) or, once set to end, the way to keep it after all. */}
+      {!plusNow ? (
+        <div className="pt-1">{subscription}</div>
+      ) : (
+        <div className="flex flex-col gap-2.5 pt-3" data-plus-renewal>
+          {!pastDue && (
+            <FitText min={0.8} className="px-1 text-center text-[13.5px] text-muted-foreground">
+              <span suppressHydrationWarning data-plus-dates>{dates}</span>
+            </FitText>
+          )}
+          {!forever && selling && (
+            <>
+              <Button className="w-full" onClick={() => void manage()} disabled={busy}>
+                {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
+              </Button>
+              {status?.cancelAtEnd ? (
+                <Button variant="glass" className="w-full" onClick={() => void renewal(true)} disabled={busy}>
+                  {busy ? <Spinner size={16} /> : t("settings.plus.keep")}
+                </Button>
+              ) : (
+                <Button variant="glass" className="w-full text-(--danger)" onClick={() => setAsking(true)} disabled={busy}>
+                  {busy ? <Spinner size={16} /> : t("settings.plus.cancel")}
+                </Button>
+              )}
+            </>
           )}
         </div>
       )}
@@ -690,6 +700,55 @@ function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallp
 
 // How a chat's header looks: the classic bar, or Plus's portrait (portrait-head.tsx). Each is drawn small as it looks, over the
 // chat's wallpaper, so the choice is made by sight. Classic is everyone's; Portrait is locked without Plus.
+// Bubble styles: the shape and finish every chat's bubbles take (a chat with a style of its own keeps it). Plain is everyone's;
+// the rest come with Plus. Each is shown as it draws, two lines on the member's wallpaper.
+const PLUS_BUBBLES = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
+function PlusBubbles({ choice: saved, wallpaper }: { choice: string; wallpaper: string }) {
+  const t = useT();
+  const { act } = useApp();
+  const [choice, show] = useQuickPick(saved);
+  const shape = choice === AUTO_BUBBLE ? "plain" : bubbleShape(choice);
+  const colour = bubbleColour(choice);
+  const wall = findWallpaper(wallpaper.startsWith("plus-") ? wallpaper : "plus-dawn");
+  return (
+    <section aria-labelledby="plus-bubbles" className="flex flex-col gap-3">
+      <h3 id="plus-bubbles" className="px-1 text-[17px] font-semibold">{t("thread.wallpaper.bubbleGroup")}</h3>
+      <div role="radiogroup" aria-labelledby="plus-bubbles" className="grid grid-cols-3 gap-2.5">
+        {PLUS_BUBBLES.map((id) => {
+          const on = shape === id;
+          const name = bubbleName(id, t);
+          return (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              aria-label={name}
+              data-plus-bubble={id}
+              onClick={() => {
+                // Plain keeps "match theme" where that was the choice; a colour picked for the bubbles stays with the shape.
+                const next = id === "plain" && saved === AUTO_BUBBLE ? AUTO_BUBBLE : colour ? `${id}@${colour}` : id;
+                show(next);
+                later(() => act({ type: "settings", patch: { bubbleDefault: next } }));
+              }}
+              className={cn("glass relative overflow-hidden rounded-[18px] text-start transition-transform duration-150 active:scale-[0.97]", on && "ring-2 ring-foreground ring-offset-2 ring-offset-background")}
+            >
+              <span aria-hidden data-chat-bubble={id} className="relative flex h-[74px] flex-col justify-end gap-1.5 overflow-hidden p-2.5" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}>
+                <span className="h-4 w-[64%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner)" style={{ background: "var(--bubble-in)", boxShadow: "var(--bubble-in-shadow)", backdropFilter: "var(--bubble-backdrop)" }} />
+                <span className="h-4 w-[52%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner)" style={{ background: "var(--bubble-out)", boxShadow: "var(--bubble-out-shadow)", backdropFilter: "var(--bubble-backdrop)" }} />
+              </span>
+              <span className="flex items-center justify-between gap-1.5 px-3 py-2.5">
+                <span className="truncate text-[13.5px] font-medium">{name}</span>
+                {on && <Check size={15} strokeWidth={2.2} aria-hidden className="shrink-0" />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 const STYLE_NAME = { classic: "settings.plus.chatStyle.classic", portrait: "settings.plus.chatStyle.portrait" } as const satisfies Record<ChatStyle, Key>;
 function ChatStylePicker({ style: saved, premium }: { style: string; premium: boolean }) {
   const t = useT();

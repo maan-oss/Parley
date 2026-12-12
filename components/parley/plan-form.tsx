@@ -117,7 +117,7 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
         <ul className="-mt-1.5 flex flex-col gap-0.5">
           <AnimatePresence initial={false}>
             {times.map((x, i) => (
-              <Unfold key={x.key} as="li" className="relative pt-1.5">
+              <Unfold key={x.key} as="li" className="relative pt-1.5" data-fold-slide="">
                 <DateTimeCard
                   value={x.start}
                   min={Math.min(opened, x.start)}
@@ -138,15 +138,21 @@ export function PlanForm({ initial, submitLabel, onSubmit }: { initial?: PlanBod
             ))}
           </AnimatePresence>
         </ul>
-        {/* Always there (greyed once there are as many times as a plan takes), so the form never jumps as it comes or goes. */}
-        <button
-          type="button"
-          disabled={times.length >= PLAN_TIMES_MAX}
-          onClick={() => setTimes((all) => (all.length >= PLAN_TIMES_MAX ? all : [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)]))}
-          className="flex h-11 items-center gap-2 self-start rounded-full px-3 text-[14.5px] font-medium text-foreground/85 transition-[background-color,opacity] hover:bg-foreground/[0.06] active:bg-foreground/[0.09] disabled:opacity-40 disabled:hover:bg-transparent"
-        >
-          <CalendarPlus size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
-        </button>
+        {/* Gone once there are as many times as a plan takes, back as soon as one is taken away. (The column's gap above it
+            is its own, so it folds with it.) */}
+        <AnimatePresence initial={false}>
+          {times.length < PLAN_TIMES_MAX && (
+            <Unfold key="add-time" className="-mt-3 flex pt-3">
+              <button
+                type="button"
+                onClick={() => setTimes((all) => (all.length >= PLAN_TIMES_MAX ? all : [...all, keyed((all[all.length - 1]?.start ?? first) + 24 * HOUR)]))}
+                className="flex h-11 items-center gap-2 rounded-full px-3 text-[14.5px] font-medium text-foreground/85 transition-[background-color] hover:bg-foreground/[0.06] active:bg-foreground/[0.09]"
+              >
+                <CalendarPlus size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.addTime")}
+              </button>
+            </Unfold>
+          )}
+        </AnimatePresence>
 
         <label className="glass flex h-12 items-center gap-3 rounded-2xl px-4">
           <MapPin size={18} strokeWidth={1.8} aria-hidden className="shrink-0 text-muted-foreground" />

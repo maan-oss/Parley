@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { Check, ExternalLink, Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -69,7 +69,6 @@ export function PlanCosts({
     setSavedPayTo(mine?.payTo ?? "");
     setPayTo(mine?.payTo ?? "");
   }
-  const whatRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!copied) return;
     const id = window.setTimeout(() => setCopied(null), 6000);
@@ -95,12 +94,18 @@ export function PlanCosts({
   const canAdd = !!what.trim() && cents !== null && mineCount < PLAN_COSTS_MAX;
   const owedToMe = (split.balance.get(me) ?? 0) > 0 || mineCount > 0;
 
+  // Added, the line comes into the list as the form closes: one movement.
   const add = () => {
     if (!canAdd || cents === null) return;
     onAnswer({ paid: [...(mine?.paid ?? []), { what: what.trim().replace(/\s+/g, " ").slice(0, PLAN_COST_CHARS), cents }] });
     setWhat("");
     setAmount("");
-    whatRef.current?.focus();
+    setAdding(false);
+  };
+  const close = () => {
+    setWhat("");
+    setAmount("");
+    setAdding(false);
   };
   const remove = (i: number) => onAnswer({ paid: (mine?.paid ?? []).filter((_, j) => j !== i) });
   const markPaid = (to: string, n: number) => onAnswer({ settled: [...(mine?.settled ?? []), { to, cents: n }] });
@@ -119,8 +124,12 @@ export function PlanCosts({
   };
 
   const field = "h-11 min-w-0 rounded-[14px] bg-foreground/[0.05] px-3.5 text-[15px] outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]";
+  const settled = mine?.settled ?? [];
+  const settling = split.transfers.length > 0 || settled.length > 0 || !!copied;
+  // No gaps between the card's parts: each brings its own room above it, inside what folds, so a part coming or going takes
+  // its room with it and nothing jumps by a gap.
   return (
-    <section className="glass flex flex-col gap-3 rounded-[22px] px-4 py-3.5" aria-labelledby="plan-costs" data-plan-costs>
+    <section className="glass flex flex-col rounded-[22px] px-4 pt-3.5 pb-2.5" aria-labelledby="plan-costs" data-plan-costs>
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="plan-costs" className="text-[15.5px] font-semibold">
           {t("chats.plan.costs")}
@@ -132,107 +141,102 @@ export function PlanCosts({
         )}
       </div>
 
-      {costs.length === 0 ? (
-        <p className="text-[13.5px] leading-snug text-muted-foreground">{t("chats.plan.costsEmpty")}</p>
-      ) : (
-        <ul className="-my-0.5 flex flex-col">
-          <AnimatePresence initial={false}>
-            {costs.map((c) => (
-              <Unfold key={c.key} as="li">
-                <div className="flex items-center gap-3 py-1.5" data-plan-cost={c.who === me ? "mine" : ""}>
-                  <Avatar name={c.name} hue={hue(c.who)} size={30} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[15px] font-medium" dir="auto">
-                      {c.what}
-                    </span>
-                    <span className="block truncate text-[12.5px] text-muted-foreground" dir="auto">
-                      {nameOf(c.who)}
-                    </span>
+      <ul className="flex flex-col">
+        <AnimatePresence initial={false}>
+          {costs.map((c) => (
+            <Unfold key={c.key} as="li" className="pt-1.5">
+              <div className="flex items-center gap-3 py-1" data-plan-cost={c.who === me ? "mine" : ""}>
+                <Avatar name={c.name} hue={hue(c.who)} size={30} />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[15px] font-medium" dir="auto">
+                    {c.what}
                   </span>
-                  <span className="shrink-0 text-[15px] font-semibold tabular-nums">{money(c.cents)}</span>
-                  {c.who === me && !off && (
-                    <button type="button" aria-label={t("common.delete")} onClick={() => remove(c.i)} className="-me-1 grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,scale] hover:bg-foreground/[0.07] active:scale-90">
-                      <X size={15} strokeWidth={2.2} aria-hidden />
+                  <span className="block truncate text-[12.5px] text-muted-foreground" dir="auto">
+                    {nameOf(c.who)}
+                  </span>
+                </span>
+                <span className="shrink-0 text-[15px] font-semibold tabular-nums">{money(c.cents)}</span>
+                {c.who === me && !off && <TinyX label={t("common.delete")} onClick={() => remove(c.i)} data-plan-cost-x />}
+              </div>
+            </Unfold>
+          ))}
+        </AnimatePresence>
+      </ul>
+
+      {/* Settling up: the fewest payments that make everyone square, with what this person can do about theirs. Nothing
+          when everyone is. */}
+      <AnimatePresence initial={false}>
+        {settling && (
+          <Unfold key="settle" className="pt-2.5">
+            <div className="flex flex-col gap-1.5 rounded-[16px] bg-foreground/[0.045] p-1.5" data-plan-settle>
+              {split.transfers.map((x) => {
+                const fromMe = x.from === me;
+                const toMe = x.to === me;
+                const theirPay = people.find((p) => p.who === x.to)?.answer.payTo;
+                return (
+                  <div key={`${x.from}>${x.to}`} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[12px] px-2.5 py-2", fromMe && "bg-background/70")} data-plan-transfer={fromMe ? "mine" : toMe ? "owed" : ""}>
+                    <span className={cn("min-w-0 flex-1 truncate text-[14.5px]", fromMe || toMe ? "font-semibold" : "text-muted-foreground")} dir="auto">
+                      {fromMe ? t("chats.plan.youOwe", { name: nameOf(x.to) }) : toMe ? t("chats.plan.owesYou", { name: nameOf(x.from) }) : t("chats.plan.owes", { from: nameOf(x.from), to: nameOf(x.to) })}
+                    </span>
+                    <span className={cn("shrink-0 text-[14.5px] tabular-nums", fromMe || toMe ? "font-semibold" : "text-muted-foreground")}>{money(x.cents)}</span>
+                    {fromMe && (
+                      <span className="flex w-full gap-2">
+                        {theirPay && (
+                          <button type="button" onClick={() => void pay(x.to, x.cents)} className="metal inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13.5px] font-semibold transition-[scale] active:scale-[0.97]" data-plan-pay>
+                            {t("chats.plan.pay")} <ExternalLink size={13} strokeWidth={2.2} aria-hidden className="opacity-70" />
+                          </button>
+                        )}
+                        <button type="button" onClick={() => markPaid(x.to, x.cents)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.07] px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.97]" data-plan-mark-paid>
+                          <Check size={14} strokeWidth={2.4} aria-hidden /> {t("chats.plan.markPaid")}
+                        </button>
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+              {settled.map((x, i) => (
+                <p key={`${x.to}:${i}`} className="flex items-center gap-2 px-2.5 py-1 text-[13px] text-muted-foreground" data-plan-settled>
+                  <Check size={14} strokeWidth={2.4} aria-hidden className="shrink-0" />
+                  <span className="min-w-0 flex-1 truncate">{t("chats.plan.youPaid", { name: nameOf(x.to), amount: money(x.cents) })}</span>
+                  {!off && (
+                    <button type="button" onClick={() => undoPaid(i)} className="shrink-0 font-semibold text-foreground/80 hover:text-foreground">
+                      {t("chats.plan.undo")}
                     </button>
                   )}
-                </div>
-              </Unfold>
-            ))}
-          </AnimatePresence>
-        </ul>
-      )}
-
-      {/* Settling up: the fewest payments that make everyone square, with what this person can do about theirs. */}
-      {split.total > 0 && (
-        <div className="flex flex-col gap-1.5 rounded-[16px] bg-foreground/[0.045] p-1.5" data-plan-settle>
-          {split.transfers.length === 0 ? (
-            <p className="flex items-center gap-2 px-2.5 py-2 text-[14px] font-medium">
-              <Check size={16} strokeWidth={2.4} aria-hidden /> {t("chats.plan.allSquare")}
-            </p>
-          ) : (
-            split.transfers.map((x) => {
-              const fromMe = x.from === me;
-              const toMe = x.to === me;
-              const theirPay = people.find((p) => p.who === x.to)?.answer.payTo;
-              return (
-                <div key={`${x.from}>${x.to}`} className={cn("flex flex-wrap items-center gap-x-3 gap-y-2 rounded-[12px] px-2.5 py-2", fromMe && "bg-background/70")} data-plan-transfer={fromMe ? "mine" : toMe ? "owed" : ""}>
-                  <span className={cn("min-w-0 flex-1 truncate text-[14.5px]", fromMe || toMe ? "font-semibold" : "text-muted-foreground")} dir="auto">
-                    {fromMe ? t("chats.plan.youOwe", { name: nameOf(x.to) }) : toMe ? t("chats.plan.owesYou", { name: nameOf(x.from) }) : t("chats.plan.owes", { from: nameOf(x.from), to: nameOf(x.to) })}
-                  </span>
-                  <span className={cn("shrink-0 text-[14.5px] tabular-nums", fromMe || toMe ? "font-semibold" : "text-muted-foreground")}>{money(x.cents)}</span>
-                  {fromMe && (
-                    <span className="flex w-full gap-2">
-                      {theirPay && (
-                        <button type="button" onClick={() => void pay(x.to, x.cents)} className="metal inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-[13.5px] font-semibold transition-[scale] active:scale-[0.97]" data-plan-pay>
-                          {t("chats.plan.pay")} <ExternalLink size={13} strokeWidth={2.2} aria-hidden className="opacity-70" />
-                        </button>
-                      )}
-                      <button type="button" onClick={() => markPaid(x.to, x.cents)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground/[0.07] px-3 text-[13.5px] font-semibold transition-[background-color,scale] hover:bg-foreground/[0.1] active:scale-[0.97]" data-plan-mark-paid>
-                        <Check size={14} strokeWidth={2.4} aria-hidden /> {t("chats.plan.markPaid")}
-                      </button>
-                    </span>
-                  )}
-                </div>
-              );
-            })
-          )}
-          {(mine?.settled ?? []).map((s, i) => (
-            <p key={`${s.to}:${i}`} className="flex items-center gap-2 px-2.5 py-1 text-[13px] text-muted-foreground">
-              <span className="min-w-0 flex-1 truncate">{t("chats.plan.youPaid", { name: nameOf(s.to), amount: money(s.cents) })}</span>
-              {!off && (
-                <button type="button" onClick={() => undoPaid(i)} className="shrink-0 font-semibold text-foreground/80 hover:text-foreground">
-                  {t("chats.plan.undo")}
-                </button>
+                </p>
+              ))}
+              {copied && (
+                <p role="status" className="px-2.5 pb-1 text-[13px] leading-snug text-muted-foreground">
+                  {copied}
+                </p>
               )}
-            </p>
-          ))}
-          {copied && (
-            <p role="status" className="px-2.5 pb-1 text-[13px] leading-snug text-muted-foreground">
-              {copied}
-            </p>
-          )}
-        </div>
-      )}
+            </div>
+          </Unfold>
+        )}
+      </AnimatePresence>
 
-      {/* Adding what you paid: a line and an amount, in the plan's currency (its maker can change which). */}
-      {mine && !off && (
+      {/* Adding what you paid (a line and an amount, in the plan's currency, which its maker can change), and the way to it,
+          one in the other's place. */}
+      {mine && !off ? (
         <>
           <AnimatePresence initial={false}>
-            {adding && (
-              <Unfold key="add">
-                <div className="flex flex-col gap-2 pb-0.5">
-                  <input
-                    ref={whatRef}
-                    value={what}
-                    onChange={(e) => setWhat(e.target.value.slice(0, PLAN_COST_CHARS))}
-                    onKeyDown={(e) => e.key === "Enter" && add()}
-                    placeholder={t("chats.plan.costWhat")}
-                    aria-label={t("chats.plan.costWhat")}
-                    enterKeyHint="next"
-                    dir="auto"
-                    className={field}
-                    data-plan-cost-what
-                  />
+            {adding ? (
+              <Unfold key="add" className="pt-3 pb-1">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <input
+                      value={what}
+                      onChange={(e) => setWhat(e.target.value.slice(0, PLAN_COST_CHARS))}
+                      onKeyDown={(e) => e.key === "Enter" && add()}
+                      placeholder={t("chats.plan.costWhat")}
+                      aria-label={t("chats.plan.costWhat")}
+                      enterKeyHint="next"
+                      dir="auto"
+                      className={cn(field, "flex-1")}
+                      data-plan-cost-what
+                    />
+                    <TinyX label={t("common.close")} onClick={close} data-plan-cost-close />
+                  </div>
                   <div className="flex gap-2">
                     {isMaker ? (
                       <SelectField
@@ -265,35 +269,60 @@ export function PlanCosts({
                   </div>
                 </div>
               </Unfold>
+            ) : (
+              mineCount < PLAN_COSTS_MAX && (
+                <Unfold key="open" className="flex pt-1.5">
+                  <button type="button" onClick={() => setAdding(true)} className="-ms-2 flex h-10 items-center gap-2 rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-add-cost>
+                    <Plus size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.addCost")}
+                  </button>
+                </Unfold>
+              )
             )}
           </AnimatePresence>
-          {!adding && mineCount < PLAN_COSTS_MAX && (
-            <button type="button" onClick={() => setAdding(true)} className="flex h-10 items-center gap-2 self-start rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-add-cost>
-              <Plus size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.addCost")}
-            </button>
-          )}
           {/* How this person is paid back: asked once they're owed something or have paid something. */}
-          {owedToMe && (
-            <label className="flex flex-col gap-1.5">
-              <span className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("chats.plan.payTo")}</span>
-              <input
-                value={payTo}
-                onChange={(e) => setPayTo(e.target.value.slice(0, PLAN_PAY_CHARS))}
-                onBlur={savePayTo}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") e.currentTarget.blur();
-                }}
-                placeholder={t("chats.plan.payToHint")}
-                autoComplete="off"
-                enterKeyHint="done"
-                dir="auto"
-                className={field}
-                data-plan-pay-to
-              />
-            </label>
-          )}
+          <AnimatePresence initial={false}>
+            {owedToMe && (
+              <Unfold key="pay-to" className="pt-3 pb-1">
+                <label className="flex flex-col gap-1.5">
+                  <span className="px-1 text-[12.5px] font-medium text-muted-foreground">{t("chats.plan.payTo")}</span>
+                  <input
+                    value={payTo}
+                    onChange={(e) => setPayTo(e.target.value.slice(0, PLAN_PAY_CHARS))}
+                    onBlur={savePayTo}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") e.currentTarget.blur();
+                    }}
+                    placeholder={t("chats.plan.payToHint")}
+                    autoComplete="off"
+                    enterKeyHint="done"
+                    dir="auto"
+                    className={field}
+                    data-plan-pay-to
+                  />
+                </label>
+              </Unfold>
+            )}
+          </AnimatePresence>
         </>
+      ) : (
+        <div className="h-1" />
       )}
     </section>
+  );
+}
+
+// A small round X for taking off something of one's own (a cost, a photo) or closing what was opened by mistake. Small to
+// look at; its touch reaches a little past it.
+function TinyX({ label, onClick, ...rest }: { label: string; onClick: () => void; "data-plan-cost-x"?: boolean; "data-plan-cost-close"?: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="relative grid size-[22px] shrink-0 place-items-center rounded-full bg-foreground/[0.09] text-foreground/70 transition-[background-color,scale] after:absolute after:-inset-2.5 hover:bg-foreground/[0.14] active:scale-90"
+      {...rest}
+    >
+      <X size={12} strokeWidth={2.8} aria-hidden />
+    </button>
   );
 }

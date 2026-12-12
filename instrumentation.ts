@@ -26,6 +26,9 @@ export async function register() {
     // Every language's words are loaded before a page is drawn, since the server draws them synchronously.
     const { loadAllLanguages } = await import("./lib/i18n");
     await loadAllLanguages();
+    // The link pictures that are the same for every link of their kind, drawn once now, a little after the server is up
+    // (lib/og-cards.ts).
+    setTimeout(() => void import("./lib/og-cards").then((m) => m.drawFixedCards()).catch(() => {}), 15_000).unref?.();
     const { startScheduler, stopScheduler } = await import("./lib/server/scheduler");
     startScheduler();
     const { readPreviewConfig } = await import("./lib/server/link-preview");

@@ -158,8 +158,12 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Find people in the phone's contacts (the contacts plugin asks for it when the person taps the button). -->
+    <!-- Find people in the phone's contacts (the contacts plugin asks for it when the person taps the button). The plugin
+         asks for reading and writing as one ("contacts"), and refuses everything when either isn't declared here: with only
+         READ_CONTACTS, every tap said access was refused, even with it allowed in Settings. Parley never writes to them;
+         Android asks once for both (they are one group). -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.WRITE_CONTACTS" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
     <!-- The ring for an incoming call: the full-screen alert and the vibration. -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />

@@ -12,91 +12,96 @@ import { unwatchPlan, watchPlan } from "./plan-api";
 // What a plan's maker tells everyone after it's made ("Moved inside, it's raining"), newest first, and their way of saying it.
 // Posting one tells every browser that asked to hear about the plan (PlanWatch, below), with the plan's page closed.
 
-export function PlanUpdates({ news, maker, isMaker, off, onPost }: { news: PlanNews[]; maker: { name: string; hue: number }; isMaker: boolean; off: boolean; onPost: (text: string) => Promise<boolean> }) {
+export function PlanUpdates({ news, maker, isMaker, off, onPost }: { news: PlanNews[]; maker: { name: string; hue: number }; isMaker: boolean; off: boolean; onPost: (text: string) => Promise<PlanNews | null> }) {
   const { t, format } = useI18n();
   const [writing, setWriting] = useState(false);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
-  if (news.length === 0 && !(isMaker && !off)) return null;
+  // What was just posted, shown at once (in the same moment the box it was written in closes) rather than when the plan is
+  // read again a moment later: the list opens for it and the box closes as one movement.
+  const [posted, setPosted] = useState<PlanNews[]>([]);
+  const all = [...news, ...posted.filter((p) => !news.some((n) => n.at === p.at))];
+  if (all.length === 0 && !(isMaker && !off)) return null;
   const post = async () => {
     const words = text.trim();
     if (!words || busy) return;
     setBusy(true);
     setFailed(false);
-    const ok = await onPost(words);
+    const out = await onPost(words);
     setBusy(false);
-    if (!ok) return setFailed(true);
+    if (!out) return setFailed(true);
+    setPosted((was) => [...was, out]);
     setText("");
     setWriting(false);
   };
-  const newest = [...news].reverse();
+  const newest = [...all].reverse();
+  // No gaps between the card's parts: each part brings its own room above it, inside what folds, so a part coming or going
+  // takes its room with it and nothing jumps by a gap.
   return (
-    <section className="glass flex flex-col gap-2.5 rounded-[22px] px-4 py-3.5" aria-labelledby="plan-updates" data-plan-updates>
-      {news.length > 0 && (
-        <h2 id="plan-updates" className="text-[15.5px] font-semibold">
-          {t("chats.plan.updates")}
-        </h2>
-      )}
-      {newest.length > 0 && (
-        <ul className="flex flex-col gap-2.5">
-          <AnimatePresence initial={false}>
-            {newest.map((n) => (
-              <Unfold key={n.at} as="li">
-                <div className="flex gap-2.5" data-plan-news>
-                  <Avatar name={maker.name} hue={maker.hue} size={28} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[15px] leading-snug break-words whitespace-pre-wrap" dir="auto">
-                      {n.text}
-                    </p>
-                    <p className="mt-0.5 text-[12.5px] text-muted-foreground" suppressHydrationWarning>
-                      {format.listTime(n.at)}
-                    </p>
-                  </div>
+    <section className="glass flex flex-col rounded-[22px] px-4 pt-3.5 pb-2.5" aria-labelledby="plan-updates" data-plan-updates>
+      <h2 id="plan-updates" className="text-[15.5px] font-semibold">
+        {t("chats.plan.updates")}
+      </h2>
+      <ul className="flex flex-col">
+        <AnimatePresence initial={false}>
+          {newest.map((n) => (
+            <Unfold key={n.at} as="li" className="pt-3">
+              <div className="flex gap-2.5" data-plan-news>
+                <Avatar name={maker.name} hue={maker.hue} size={28} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[15px] leading-snug break-words whitespace-pre-wrap" dir="auto">
+                    {n.text}
+                  </p>
+                  <p className="mt-0.5 text-[12.5px] text-muted-foreground" suppressHydrationWarning>
+                    {format.listTime(n.at)}
+                  </p>
                 </div>
-              </Unfold>
-            ))}
-          </AnimatePresence>
-        </ul>
-      )}
-      {isMaker && !off && (
-        <>
-          <AnimatePresence initial={false}>
-            {writing && (
-              <Unfold key="write">
-                <div className="flex flex-col gap-2 pt-0.5">
-                  <textarea
-                    value={text}
-                    onChange={(e) => setText(e.target.value.slice(0, PLAN_NEWS_CHARS))}
-                    placeholder={t("chats.plan.updateHint")}
-                    aria-label={t("chats.plan.postUpdate")}
-                    rows={2}
-                    dir="auto"
-                    className="min-h-[76px] resize-none rounded-[14px] bg-foreground/[0.05] px-3.5 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
-                    data-plan-news-text
-                  />
-                  {failed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
-                  <div className="flex items-center justify-end gap-2">
-                    <span className="me-auto ps-1 text-[12px] text-muted-foreground tabular-nums">
-                      {format.number(text.length)}/{format.number(PLAN_NEWS_CHARS)}
-                    </span>
-                    <button type="button" onClick={() => setWriting(false)} className="h-9 rounded-full px-3.5 text-[14px] font-medium text-foreground/80 hover:bg-foreground/[0.06]">
-                      {t("common.cancel")}
-                    </button>
-                    <button type="button" disabled={!text.trim() || busy} onClick={() => void post()} className="metal h-9 rounded-full px-4 text-[14px] font-semibold transition-[opacity,scale] active:scale-[0.96] disabled:opacity-40" data-plan-news-post>
-                      {t("chats.plan.post")}
-                    </button>
-                  </div>
+              </div>
+            </Unfold>
+          ))}
+        </AnimatePresence>
+      </ul>
+      {/* The way to post one, and the box it is written in, one in the other's place. */}
+      {isMaker && !off ? (
+        <AnimatePresence initial={false}>
+          {writing ? (
+            <Unfold key="write" className="pt-3 pb-1">
+              <div className="flex flex-col gap-2">
+                <textarea
+                  value={text}
+                  onChange={(e) => setText(e.target.value.slice(0, PLAN_NEWS_CHARS))}
+                  placeholder={t("chats.plan.updateHint")}
+                  aria-label={t("chats.plan.postUpdate")}
+                  rows={2}
+                  dir="auto"
+                  className="min-h-[76px] resize-none rounded-[14px] bg-foreground/[0.05] px-3.5 py-3 text-[15px] leading-snug outline-none transition-shadow placeholder:text-muted-foreground focus:shadow-[0_0_0_2px_var(--ring)]"
+                  data-plan-news-text
+                />
+                {failed && <p role="alert" className="text-[13px] text-(--danger)">{t("chats.plan.failed")}</p>}
+                <div className="flex items-center justify-end gap-2">
+                  <span className="me-auto ps-1 text-[12px] text-muted-foreground tabular-nums">
+                    {format.number(text.length)}/{format.number(PLAN_NEWS_CHARS)}
+                  </span>
+                  <button type="button" onClick={() => setWriting(false)} className="h-9 rounded-full px-3.5 text-[14px] font-medium text-foreground/80 hover:bg-foreground/[0.06]">
+                    {t("common.cancel")}
+                  </button>
+                  <button type="button" disabled={!text.trim() || busy} onClick={() => void post()} className="metal h-9 rounded-full px-4 text-[14px] font-semibold transition-[opacity,scale] active:scale-[0.96] disabled:opacity-40" data-plan-news-post>
+                    {t("chats.plan.post")}
+                  </button>
                 </div>
-              </Unfold>
-            )}
-          </AnimatePresence>
-          {!writing && (
-            <button type="button" onClick={() => setWriting(true)} className="flex h-10 items-center gap-2 self-start rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-news-open>
-              <Megaphone size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.postUpdate")}
-            </button>
+              </div>
+            </Unfold>
+          ) : (
+            <Unfold key="open" className="flex pt-1.5">
+              <button type="button" onClick={() => setWriting(true)} className="-ms-2 flex h-10 items-center gap-2 rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-news-open>
+                <Megaphone size={17} strokeWidth={1.9} aria-hidden /> {t("chats.plan.postUpdate")}
+              </button>
+            </Unfold>
           )}
-        </>
+        </AnimatePresence>
+      ) : (
+        <div className="h-1" />
       )}
     </section>
   );

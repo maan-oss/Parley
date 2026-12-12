@@ -192,7 +192,8 @@ try {
   await G.reload();
   await check("Gus sees what he owes Ann", G.locator("[data-plan-transfer=mine]", { hasText: "Ann" }).waitFor({ timeout: T }));
   await G.locator("[data-plan-mark-paid]").click();
-  await check("marked paid, everyone's square", G.locator("[data-plan-settle]", { hasText: "Everyone’s square." }).waitFor({ timeout: T }));
+  await check("marked paid: nothing left owing, the payment kept with a way to undo it", G.locator("[data-plan-settled]", { hasText: "Ann" }).waitFor({ timeout: T }));
+  await check("and no transfer left", G.locator("[data-plan-transfer]").waitFor({ state: "detached", timeout: T }));
   await shot(G, "2b-costs.png");
 
   // ----- 6. Called off -----

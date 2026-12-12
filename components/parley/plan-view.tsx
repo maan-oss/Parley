@@ -7,7 +7,7 @@ import * as motion from "motion/react-m";
 import dynamic from "next/dynamic";
 import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { PLAN_NEWS_MAX, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice } from "@/lib/plans";
+import { PLAN_NEWS_MAX, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanNews } from "@/lib/plans";
 import { deviceCurrency } from "@/lib/money";
 import { browserRegion } from "@/lib/region";
 import { EVENT_LENGTH_MS, googleCalendarUrl, icsFor, icsName, type CalendarEvent } from "@/lib/events";
@@ -119,12 +119,13 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     live.refresh();
     return true;
   };
-  const postNews = async (text: string) => {
-    const news = [...(plan.news ?? []), { at: Date.now(), text }].slice(-PLAN_NEWS_MAX);
+  const postNews = async (text: string): Promise<PlanNews | null> => {
+    const one = { at: Date.now(), text };
+    const news = [...(plan.news ?? []), one].slice(-PLAN_NEWS_MAX);
     const res = await changePlan(id, key, { ...plan, news }, { title: plan.title, body: `${first(wire.creator.name)}: ${text}` });
-    if (!res.ok) return false;
+    if (!res.ok) return null;
     live.refresh();
-    return true;
+    return one;
   };
   const share = async () => {
     if (typeof navigator.share === "function") {
@@ -454,7 +455,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
 
         {/* Photos from the day, once the day has come (or once there are some). */}
         {(wire.photos.length > 0 || (!!at && openedAt >= at.start - 60 * 60_000)) && (
-          <motion.div {...enter(6)}>
+          <motion.div {...enter(6)} className="empty:hidden">
             <PlanPhotos
               id={id}
               planKey={key}
@@ -464,7 +465,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
               makerId={wire.creator.id}
               makerHue={wire.creator.hue}
               isMaker={isMaker}
-              canAdd={!!mine && !off}
+              canAdd={(!!mine || isMaker) && !off}
               signedIn={signedIn}
               onChanged={live.refresh}
             />
