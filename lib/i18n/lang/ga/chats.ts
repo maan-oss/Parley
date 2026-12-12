@@ -479,4 +479,8 @@ export const ga: Translation<typeof en> = {
   "contactLink.ogText": "Tapáil chun comhrá a oscailt le {name}. Níl uimhir ghutháin ag teastáil.",
   "contactLink.invited": "Thug {name} cuireadh duit chuig Parley. Déan cuntas chun teachtaireacht a sheoladh: tógann sé nóiméad, agus níl uimhir ghutháin ag teastáil.",
   "contactLink.invitedShort": "Thug {name} cuireadh duit chuig Parley.",
+  "pins.limitTitle": "Tá teorainn na gcomhráite greamaithe bainte amach agat ({count})",
+  "pins.limitBody": "Ina ionad sin, cuir an comhrá seo le fillteán. Taispeántar fillteáin mar scagairí ag barr do chomhráite.",
+  "pins.addToFolder": "Cuir le fillteán",
+  "pins.morePlus": "Greamaigh suas le {count} le Parley Plus",
 };

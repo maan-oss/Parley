@@ -58,7 +58,7 @@ html[data-reduce-motion="true"] .pls *{animation:none!important}
 `;
 
 // Whether `ref` is mostly on the screen.
-function useInView<T extends Element>(ratio = 0.5) {
+export function useInView<T extends Element>(ratio = 0.5) {
   const ref = useRef<T>(null);
   const [on, setOn] = useState(false);
   useEffect(() => {
@@ -72,7 +72,7 @@ function useInView<T extends Element>(ratio = 0.5) {
 }
 
 // One after another, every `ms`, while `on`.
-function useCycle(count: number, ms: number, on: boolean): number {
+export function useCycle(count: number, ms: number, on: boolean): number {
   const [at, setAt] = useState(0);
   useEffect(() => {
     if (!on || count < 2) return;
@@ -193,8 +193,8 @@ export function PlusHero() {
 }
 
 // One thing Plus gives, shown on the phone in its drawer: each one turning through its own choices.
-export type PerkKey = "looks" | "wallpapers" | "colours" | "icon" | "portrait" | "moving" | "bubbles";
-export function PerkPreview({ perk }: { perk: PerkKey }) {
+export type PhonePerk = "looks" | "wallpapers" | "colours" | "icon" | "portrait" | "moving" | "bubbles";
+export function PerkPreview({ perk }: { perk: PhonePerk }) {
   const reduce = usePrefersReducedMotion();
   const [ref, on] = useInView<HTMLDivElement>(0.4);
   const count = perk === "looks" ? LOOKS.length : perk === "wallpapers" ? LOOKS.length : perk === "colours" ? COLOURS.length : perk === "bubbles" ? BUBBLE_STYLES.length : perk === "icon" ? 6 : 1;

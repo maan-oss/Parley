@@ -232,9 +232,43 @@ export function stickerSrc(id: string, still = false): string {
 // The sticker a message shows: a built-in one by id (meta.sticker), one from before the packs by its emoji (meta.glyph),
 // or a picture of the sender's own (meta.src, an encrypted upload; `anim` when it moves, `clip` when it is a looping clip).
 // Null when it's none of those.
-export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
+export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "plus"; sticker: PlusSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
+
+// Parley Plus's stickers (as WhatsApp Plus has premium packs): Boo, Parley's ghost, drawn in the app
+// (components/parley/plus-sticker-art.tsx), not a picture file. A message carries only the id ("plus-hi"). Some play an effect
+// over the whole chat the first time they are seen, for the person who sends and the people who get them alike; anyone can
+// see them, only Plus can send them. `name` is the sticker's name key (media.sticker.name.<name>), the same as the emoji
+// sticker of that feeling.
+export type PlusEffect = "hearts" | "confetti" | "balloons" | "rain" | "stars" | "boo";
+export interface PlusSticker {
+  id: string;
+  name: string;
+  tags: string;
+  effect?: PlusEffect;
+}
+export const PLUS_STICKER_PREFIX = "plus-";
+export const PLUS_STICKERS: PlusSticker[] = [
+  { id: "plus-hi", name: "hi", tags: "hello wave ghost boo" },
+  { id: "plus-laughing", name: "laughing", tags: "lol haha ghost boo" },
+  { id: "plus-inLove", name: "inLove", tags: "love hearts ghost boo", effect: "hearts" },
+  { id: "plus-hug", name: "hug", tags: "love heart ghost boo", effect: "hearts" },
+  { id: "plus-partyFace", name: "partyFace", tags: "party birthday celebrate ghost boo", effect: "confetti" },
+  { id: "plus-balloon", name: "balloon", tags: "party birthday float ghost boo", effect: "balloons" },
+  { id: "plus-crying", name: "crying", tags: "sad tears ghost boo", effect: "rain" },
+  { id: "plus-sleeping", name: "sleeping", tags: "night tired zzz ghost boo" },
+  { id: "plus-thumbsUp", name: "thumbsUp", tags: "yes ok good like ghost boo" },
+  { id: "plus-starStruck", name: "starStruck", tags: "wow amazing stars ghost boo", effect: "stars" },
+  { id: "plus-shocked", name: "shocked", tags: "scared boo omg ghost", effect: "boo" },
+  { id: "plus-cool", name: "cool", tags: "sunglasses chill ghost boo" },
+];
+const PLUS_BY_ID = new Map(PLUS_STICKERS.map((st) => [st.id, st]));
+export function plusSticker(id: string | undefined): PlusSticker | undefined {
+  return id ? PLUS_BY_ID.get(id) : undefined;
+}
 
 export function stickerLook(meta: { sticker?: string; glyph?: string; src?: string; anim?: boolean; clip?: boolean }): StickerLook | null {
+  const plus = plusSticker(meta.sticker);
+  if (plus) return { kind: "plus", sticker: plus };
   const pack = packSticker(meta.sticker) ?? packStickerForGlyph(meta.glyph);
   if (pack) return { kind: "pack", sticker: pack };
   if (meta.src) return { kind: "custom", src: meta.src, ...(meta.anim === true ? { anim: true } : {}), ...(meta.clip === true ? { clip: true } : {}) };

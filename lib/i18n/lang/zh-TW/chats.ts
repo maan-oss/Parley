@@ -437,4 +437,8 @@ export const zhTW: Translation<typeof en> = {
   "contactLink.ogText": "點一下即可開啟與 {name} 的聊天。不需要手機號碼。",
   "contactLink.invited": "{name} 邀請你加入 Parley。建立帳號即可傳訊息：只要一分鐘，不需要手機號碼。",
   "contactLink.invitedShort": "{name} 邀請你加入 Parley。",
+  "pins.limitTitle": "最多只能釘選 {count} 個聊天",
+  "pins.limitBody": "你可以改為將這個聊天加入資料夾。資料夾會以篩選條件的形式顯示在聊天清單頂端。",
+  "pins.addToFolder": "改為加入資料夾",
+  "pins.morePlus": "使用 Parley Plus 最多可釘選 {count} 個",
 };

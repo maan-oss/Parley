@@ -478,4 +478,5 @@ export const ha: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Za ka iya samun saƙonni masu maimaituwa har {count}. Fara tsayar da ɗaya.",
   "calls.answeredElsewhere": "Ka amsa wannan kiran a wata na’ura.",
   "status.videoEditFailed": "Ba a iya gyara wannan bidiyon a wannan na'urar ba. Raba shi ba tare da canje-canje ba, ko zaɓi wani.",
+  "chats.pinLimit": "Hirarraki {count} kawai za ka iya liƙawa.",
 };

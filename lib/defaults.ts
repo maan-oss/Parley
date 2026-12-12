@@ -6,6 +6,7 @@ import { DEFAULT_BUBBLE, isBubbleChoice } from "./bubbles";
 import { isPhotoWallpaper } from "./hues";
 import { isThemeMode } from "./theme";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, DEFAULT_CHAT_STYLE, isAppIcon, isAppTheme, isChatStyle } from "./billing-rules";
+import { DEFAULT_RINGTONE, isRingtone } from "./ringtones";
 
 const MIN = 60_000;
 const ROAMING_KINDS: unknown[] = ["photos", "videos", "audio", "documents"];
@@ -37,6 +38,7 @@ export function defaultSettings(): Settings {
     notifications: { messages: true, groups: true, calls: true, previews: true, sounds: true, appSounds: true, reactions: false, reminders: true, status: true, outgoingSound: false },
     listFilter: "all",
     tone: "glass",
+    ringtone: DEFAULT_RINGTONE,
     defaultDisappearing: "7d",
     callLogKeep: "off",
     fullQualityPhotos: false,
@@ -84,6 +86,7 @@ export function normaliseState(s: State): State {
   if (!isAppTheme(settings.plusTheme)) settings.plusTheme = base.plusTheme;
   if (!isAppIcon(settings.appIcon)) settings.appIcon = base.appIcon;
   if (!isChatStyle(settings.chatStyle)) settings.chatStyle = base.chatStyle;
+  if (!isRingtone(settings.ringtone)) settings.ringtone = base.ringtone;
   settings.wallpaperPhotos = Array.isArray(settings.wallpaperPhotos) ? settings.wallpaperPhotos.filter((id): id is string => isPhotoWallpaper(id)) : base.wallpaperPhotos;
   const saved = s.settings?.mediaAutoDownload as AutoDownload | Partial<MediaAutoDownload> | undefined;
   settings.mediaAutoDownload = readMediaAutoDownload(saved, base.mediaAutoDownload);

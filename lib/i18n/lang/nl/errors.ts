@@ -478,4 +478,5 @@ export const nl: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Je kunt maximaal {count} herhalende berichten hebben. Stop er eerst een.",
   "calls.answeredElsewhere": "Je hebt deze oproep op een ander apparaat beantwoord.",
   "status.videoEditFailed": "Deze video kon op dit apparaat niet worden bewerkt. Deel hem zonder wijzigingen of kies een andere.",
+  "chats.pinLimit": "Je kunt maar {count} chats vastzetten.",
 };

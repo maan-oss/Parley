@@ -37,7 +37,7 @@ import { LIVE_DURATIONS, mentionsUser } from "../message-meta";
 import { strictBeforeOk } from "../strict-mode";
 import { EDIT_WINDOW_MS, MAX_PINS, PIN_DURATIONS, UNSEND_WINDOW_MS, isPinned, pinSpanOk } from "../message-policy";
 import { LOCAL_OPS, type Op } from "../ops";
-import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS, cleanRules } from "../folders";
+import { FOLDER_ID, FOLDER_NAME_MAX, MAX_FOLDERS, MAX_FOLDER_CHATS, cleanListLook, cleanRules } from "../folders";
 import { MAX_LABELS, cleanLabel, cleanQuickReplies, type ChatLabel } from "../business";
 import {
   BROADCAST_ID,
@@ -63,8 +63,9 @@ import { darkHoursOk, isThemeMode } from "../theme";
 import type { AutoDownload, BroadcastCopy, BroadcastList, Chat, ChatFolder, Community, Disappearing, GroupPermissions, GroupWho, Message, MessageKind, Reminder, ScheduledCall, Settings, SettingsPatch, State, Ticks, ToneName, User, Visibility } from "../types";
 import { isBubbleChoice } from "../bubbles";
 import { SLOW_STEPS, slowStep, slowWaitMs } from "../slow-mode";
-import { isPhotoWallpaper } from "../look";
-import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle } from "../billing-rules";
+import { findWallpaper, isPhotoWallpaper } from "../look";
+import { isAppIcon, isAppTheme, isChatStyle, isPlusWallpaper, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, pinnedChatLimit } from "../billing-rules";
+import { isPremiumRingtone, isRingtone } from "../ringtones";
 import { plusFor } from "./billing";
 import { MOTION_MAX_BYTES, MOTION_MIME, photoFileId, photoPath } from "@/lib/photo-path";
 import { mark } from "./timing";
@@ -219,7 +220,7 @@ export function permissionsOf(row: Pick<ChatRow, "perm_edit" | "perm_send" | "pe
 // that predates that is dropped rather than stored. A draftCipher must be an envelope from this person's devices, or "" for
 // no draft. Returns the patch to apply, or null when the draft is malformed.
 type ChatPatch = Extract<Op, { type: "chat" }>["patch"];
-const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate", "mediaDownload"]);
+const CHAT_PATCH_KEYS = new Set<string>(["pinned", "archived", "mutedUntil", "draftCipher", "wallpaper", "bubble", "disappearing", "unread", "autoTranslate", "serverTranslate", "tone", "vibrate", "ringtone", "mediaDownload"]);
 async function checkedDraft(userId: string, patch: ChatPatch): Promise<ChatPatch | null> {
   const kept: ChatPatch = { ...patch };
   delete kept.draft;
@@ -754,7 +755,7 @@ async function alertWhileClosed(recipient: string, chatId: string, message: Mess
   const sealedText = message.kind === "text" && !message.body.trim();
   const text = doc.settings.notifications.previews && !sealedText ? messagePreview(message, lang) : t(lang, "chats.alert.newMessage");
   // The chat's own sound and vibration: quiet when it is set to Silent (lib/chat-sound.ts).
-  const feel = alertFeel(chat);
+  const feel = alertFeel(chat, doc.folders);
   if (mention) {
     const me = doc.me.name;
     // A role or everyone alert is told apart from a name: its own title, and a longer buzz unless the chat has its own.
@@ -1304,6 +1305,7 @@ const CHAT_MEDIA: readonly string[] = ["default", "always", "never"];
 // The chat settings that take a fixed set of values. A patch with anything else is refused.
 function settingsProblem(patch: SettingsPatch): ErrorCode | null {
   if (patch.tone !== undefined && !TONES.includes(patch.tone)) return "settings.toneUnavailable";
+  if (patch.ringtone !== undefined && !isRingtone(patch.ringtone)) return "settings.unavailable";
   // Plus's colours and browser icon: only the known ids. The page reads them from a closed list, never from the value itself.
   if (patch.plusTheme !== undefined && !isAppTheme(patch.plusTheme)) return "settings.unavailable";
   if (patch.appIcon !== undefined && !isAppIcon(patch.appIcon)) return "settings.unavailable";
@@ -2088,7 +2090,7 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       if ("language" in op.patch && !isLang(op.patch.language)) return failure("settings.languageUnavailable");
       const privacy = (["lastSeen", "photoVisibility", "aboutVisibility"] as const).filter((k) => k in op.patch);
       if (privacy.some((k) => !VISIBILITY.includes(op.patch[k] as Visibility))) return failure("settings.privacyUnavailable");
-      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle)) && !(await plusFor(actor)) ? "plus.required" : null);
+      const bad = settingsProblem(op.patch) ?? statusSettingsProblem(op.patch) ?? ((isPlusWallpaper(op.patch.wallpaperDefault) || isPremiumAppTheme(op.patch.plusTheme) || isPremiumAppIcon(op.patch.appIcon) || isPremiumChatStyle(op.patch.chatStyle) || isPremiumRingtone(op.patch.ringtone)) && !(await plusFor(actor)) ? "plus.required" : null);
       if (bad) return failure(bad);
       // A supervised teen's locked settings stay as their parent's rules hold them (lib/family.ts). Only the parent changes
       // them, from their own Family screen (lib/server/family.ts setRules).
@@ -2116,6 +2118,8 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       // A chat's own tone (or silent) and vibration.
       if (op.patch.tone !== undefined && op.patch.tone !== "silent" && op.patch.tone !== "default" && !TONES.includes(op.patch.tone)) return failure("settings.toneUnavailable");
       if (op.patch.vibrate !== undefined && !VIBRATE_CHOICES.includes(op.patch.vibrate)) return failure("settings.unavailable");
+      // A chat's own ringtone: the app's ("default") or one of the rings (lib/ringtones.ts).
+      if (op.patch.ringtone !== undefined && op.patch.ringtone !== "default" && !isRingtone(op.patch.ringtone)) return failure("settings.unavailable");
       // What loads by itself in this chat: the Settings lists, always, or never.
       if (op.patch.mediaDownload !== undefined && !CHAT_MEDIA.includes(op.patch.mediaDownload)) return failure("settings.unavailable");
       const patch = await checkedDraft(actor, op.patch);
@@ -2123,8 +2127,18 @@ async function dispatch(actor: string, op: Op, clientId: string): Promise<Result
       // Only this person's own settings for the chat. Whether it is a request or on its safety card is the server's to
       // say (lib/server/screening.ts), and the chat's members, name and keys come from the chat itself.
       for (const key of Object.keys(patch)) if (!CHAT_PATCH_KEYS.has(key)) delete (patch as Record<string, unknown>)[key];
-      // A Plus look needs Plus. Checked here, where the change is saved, not only in the app.
-      if (isPlusWallpaper(patch.wallpaper) && !(await plusFor(actor))) return failure("plus.required");
+      // A Plus look or ring needs Plus. Checked here, where the change is saved, not only in the app.
+      if ((isPlusWallpaper(patch.wallpaper) || isPremiumRingtone(patch.ringtone)) && !(await plusFor(actor))) return failure("plus.required");
+      // Pinning past the limit (three, or twenty with Plus, as WhatsApp has it) is refused. Chats already pinned stay pinned.
+      if (patch.pinned === true) {
+        const doc = await readDoc(actor);
+        const already = doc?.chats.find((c) => c.id === op.chatId)?.pinned === true;
+        const pinned = doc?.chats.filter((c) => c.pinned && !c.exited && c.id !== op.chatId).length ?? 0;
+        if (!already) {
+          const limit = pinnedChatLimit(await plusFor(actor));
+          if (pinned >= limit) return failure("chats.pinLimit", { count: limit });
+        }
+      }
       // A bubble style is one of the presets (lib/bubbles.ts), or "default" for the one in Settings.
       if (patch.bubble !== undefined && patch.bubble !== "default" && !isBubbleChoice(patch.bubble)) delete patch.bubble;
       // The answer about translating on Parley's server is a plain yes or no.
@@ -2280,6 +2294,9 @@ async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<Cha
   if (folders.length > MAX_FOLDERS) return "folders.tooMany";
   const ids = new Set<string>();
   const kept: ChatFolder[] = [];
+  // Read only when a list carries a look: the lists as they were, and whether the account has Plus.
+  let before: ChatFolder[] | undefined;
+  let plus: boolean | undefined;
   for (const f of folders) {
     // A sealed name (lib/e2e/own.ts) is kept sealed, with "" in its place; a plain one is still taken from an older browser.
     const nameCipher = sealedTextOk(f?.nameCipher) ? f.nameCipher : undefined;
@@ -2292,9 +2309,25 @@ async function checkedFolders(actor: string, folders: ChatFolder[]): Promise<Cha
     for (const c of new Set(f.chatIds)) if (typeof c === "string" && (await isMember(c, actor))) chatIds.push(c);
     const rules = cleanRules(f.rules);
     const folder: ChatFolder = nameCipher ? { id: f.id, name, nameCipher, chatIds } : { id: f.id, name, chatIds };
-    kept.push(rules ? { ...folder, rules } : folder);
+    // The list's own theme, alert tone and ringtone (Parley Plus): only known ids, and anything new needs Plus. What a list
+    // already had stays, so a lapsed account keeps it.
+    const look = cleanListLook(f, { wallpaper: listWallpaperOk, tone: (id) => TONES.includes(id as ToneName), ringtone: (id) => isRingtone(id) });
+    if (Object.keys(look).length) {
+      before ??= (await readDoc(actor))?.folders ?? [];
+      const had = before.find((x) => x.id === f.id);
+      const changed = (["wallpaper", "tone", "ringtone"] as const).some((k) => look[k] !== undefined && look[k] !== had?.[k]);
+      if (changed) plus ??= await plusFor(actor);
+      if (changed && !plus) return "plus.required";
+    }
+    const withRules = rules ? { ...folder, rules } : folder;
+    kept.push({ ...withRules, ...look });
   }
   return kept;
+}
+
+// A list's theme: one of the chat themes the app has (lib/look.ts), or a photo theme of the person's own.
+function listWallpaperOk(id: string): boolean {
+  return !!findWallpaper(id) || isPhotoWallpaper(id);
 }
 
 // A business's chat labels (lib/business.ts), checked as folders are: at most MAX_LABELS, each with an id of its own, a name and

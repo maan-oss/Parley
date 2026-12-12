@@ -8,9 +8,10 @@ import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
-import { Bell, Check, ChevronDown, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
+import { Bell, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
 import { PlusGiftButton, PlusPanel, usePlusPlace } from "./plus";
+import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { TimeField } from "./time-field";
 import { cn } from "@/lib/cn";
@@ -390,6 +391,8 @@ function SettingsSection({ section }: { section: string }) {
   // Family says it in its first card, so its header carries no lock of its own.
   const seal = section === "account" && state.me.sealed ? t("settings.profile.sealedNote") : null;
   if (section === "manage-storage") return <ManageStorage />;
+  if (section === "plus-colour") return <PlusColourPage />;
+  if (section === "plus-icon") return <PlusIconPage />;
   if (section === "chat-backup") return <ChatBackupPage />;
   return (
     <>
@@ -1768,6 +1771,8 @@ function NotificationsSection() {
   const [push, setPush] = useState<PushState>("off");
   const [pushBusy, setPushBusy] = useState(false);
   const [testBusy, setTestBusy] = useState(false);
+  // The ring of a call while Parley is open: Parley's own, or one of Plus's (plus-pages.tsx).
+  const [ringing, setRinging] = useState(false);
   useEffect(() => {
     let alive = true;
     void pushState().then((v) => {
@@ -1910,6 +1915,10 @@ function NotificationsSection() {
           })}
         </div>
       </Group>
+      <Group className="mt-6 mb-0">
+        <Row icon={PhoneIncoming} title={t("settings.ringtone.title")} value={ringtoneName(s.ringtone, t)} onClick={() => setRinging(true)} />
+      </Group>
+      <RingtoneSheet open={ringing} onClose={() => setRinging(false)} value={s.ringtone} onPick={(id) => set({ ringtone: id })} />
     </Pad>
   );
 }

@@ -217,6 +217,7 @@ export const en = {
   "chats.notMember": "You're not in this chat.",
   "chats.blocked": "You can't message this contact.",
   "chats.notInList": "That chat isn't in your list.",
+  "chats.pinLimit": "You can only pin {count} chats.",
   "chats.lockFromInfo": "Lock or unlock a chat from its info screen.",
   "chats.muteUnavailable": "That mute length isn't available.",
   "chats.favoritesUnavailable": "Favourites couldn't be saved.",

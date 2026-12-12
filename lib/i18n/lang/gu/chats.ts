@@ -437,4 +437,8 @@ export const gu: Translation<typeof en> = {
   "contactLink.ogText": "{name} સાથે ચેટ ખોલવા ટૅપ કરો. ફોન નંબરની જરૂર નથી.",
   "contactLink.invited": "{name}એ તમને Parley પર આમંત્રણ આપ્યું છે. મેસેજ કરવા એકાઉન્ટ બનાવો: એક મિનિટ લાગે છે, અને ફોન નંબરની જરૂર નથી.",
   "contactLink.invitedShort": "{name}એ તમને Parley પર આમંત્રણ આપ્યું છે.",
+  "pins.limitTitle": "તમે ફક્ત {count} ચૅટ પિન કરી શકો છો",
+  "pins.limitBody": "તેના બદલે આ ચૅટને કોઈ ફોલ્ડરમાં ઉમેરો. ફોલ્ડર તમારી ચૅટની ઉપર ફિલ્ટર તરીકે દેખાય છે.",
+  "pins.addToFolder": "તેના બદલે ફોલ્ડરમાં ઉમેરો",
+  "pins.morePlus": "Parley Plus સાથે {count} સુધી પિન કરો",
 };

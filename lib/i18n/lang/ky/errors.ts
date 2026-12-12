@@ -478,4 +478,5 @@ export const ky: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Эң көп {count} кайталанма билдирүү болушу мүмкүн. Адегенде бирөөнү токтотуңуз.",
   "calls.answeredElsewhere": "Бул чалууга башка түзмөктө жооп бердиңиз.",
   "status.videoEditFailed": "Бул видеону бул түзмөктө түзөтүү мүмкүн болгон жок. Аны өзгөртпөй бөлүшүңүз же башкасын тандаңыз.",
+  "chats.pinLimit": "Бекитилген чаттардын чегине жеттиңиз ({count}).",
 };

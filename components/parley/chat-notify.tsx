@@ -1,7 +1,12 @@
 "use client";
 
-import { useId, useSyncExternalStore } from "react";
-import { VibrateOff } from "lucide-react";
+import { useId, useState, useSyncExternalStore } from "react";
+import dynamic from "next/dynamic";
+import { ChevronRight, Gem, VibrateOff } from "lucide-react";
+import { DEFAULT_RINGTONE, isRingtone } from "@/lib/ringtones";
+import { listSetting } from "@/lib/folders";
+import { inPhoneApp } from "@/lib/native/plugin";
+import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { VIBRATION_PATTERNS, chatTone } from "@/lib/chat-sound";
 import { vibrate } from "@/lib/haptics";
@@ -12,6 +17,10 @@ import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import * as motion from "motion/react-m";
 import { RadioMark, Sheet, spring } from "./ui";
+
+// The ringtone list (plus-pages.tsx), loaded when it is first opened.
+const RingtoneSheet = dynamic(() => import("./plus-pages").then((m) => m.RingtoneSheet), { ssr: false });
+const ringName = (id: string, t: Translate) => t(`settings.ringtone.${isRingtone(id) ? id : DEFAULT_RINGTONE}` as Key);
 
 // A chat's own notifications (Chat info → Notifications): the tone its messages play, Silent, and a vibration of its own. Kept with
 // the person's copy of the chat, so it follows them to their other devices. While Parley is open the tone plays here
@@ -71,6 +80,11 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
   ];
   const marks = useId();
   const current = chatTone(chat);
+  // The chat's ring for calls (Parley Plus): its own, or what it follows (its folder's, the app's). Shown where Plus has a place.
+  const plusShown = !!state.plusOn && (!!state.plus?.plus || !inPhoneApp());
+  const [ringing, setRinging] = useState(false);
+  const followed = listSetting(chat, state.folders, "ringtone") ?? state.settings.ringtone;
+  const ownRing = chat.ringtone && chat.ringtone !== "default" ? chat.ringtone : null;
   const row = "focus-inset flex min-h-[56px] w-full items-center gap-3 px-4 py-2.5 text-start transition-colors hover:bg-foreground/[0.065] active:bg-foreground/[0.1]";
   return (
     <Sheet open={open} onClose={onClose} title={t("info.notify.title")}>
@@ -105,6 +119,21 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
           </ul>
         </section>
 
+        {plusShown && (
+          <section aria-labelledby="chat-ring">
+            <h3 id="chat-ring" className="flex items-center gap-1.5 px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">
+              {t("settings.ringtone.title")}
+              <Gem size={12} strokeWidth={2.2} aria-hidden />
+            </h3>
+            <button type="button" onClick={() => setRinging(true)} className={cn(row, "glass rounded-[22px]")} data-chat-ringtone>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[15.5px] font-medium">{ownRing ? ringName(ownRing, t) : t("info.notify.default", { name: ringName(followed, t) })}</span>
+              </span>
+              <ChevronRight size={18} aria-hidden className="-me-1 shrink-0 text-muted-foreground/60 rtl:-scale-x-100" />
+            </button>
+          </section>
+        )}
+
         <section aria-labelledby="chat-vibrate" className={cn(chat.tone === "silent" && "pointer-events-none opacity-45")} aria-disabled={chat.tone === "silent" || undefined}>
           <h3 id="chat-vibrate" className="px-1 pb-2 text-[12.5px] font-semibold text-muted-foreground">{t("info.notify.vibrate")}</h3>
           <div role="radiogroup" aria-labelledby="chat-vibrate" className="glass grid grid-cols-4 gap-1 rounded-full p-1">
@@ -136,6 +165,16 @@ export function ChatNotificationsSheet({ open, onClose, chat }: { open: boolean;
           )}
         </section>
       </div>
+      {plusShown && (
+        <RingtoneSheet
+          open={ringing}
+          onClose={() => setRinging(false)}
+          value={ownRing ?? "default"}
+          defaultRow={{ label: t("info.notify.default", { name: ringName(followed, t) }) }}
+          onPick={(id) => act({ type: "chat", chatId: chat.id, patch: { ringtone: id } })}
+          layer="z-[60]"
+        />
+      )}
     </Sheet>
   );
 }

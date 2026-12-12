@@ -479,4 +479,8 @@ export const sl: Translation<typeof en> = {
   "contactLink.ogText": "Tapnite za klepet z {name}. Telefonska številka ni potrebna.",
   "contactLink.invited": "{name} vas vabi v Parley. Ustvarite račun, da boste lahko pisali: traja minuto in telefonska številka ni potrebna.",
   "contactLink.invitedShort": "{name} vas vabi v Parley.",
+  "pins.limitTitle": "Dosegli ste omejitev pripetih klepetov ({count})",
+  "pins.limitBody": "Namesto tega dodajte klepet v mapo. Mape so prikazane kot filtri na vrhu klepetov.",
+  "pins.addToFolder": "Dodaj v mapo",
+  "pins.morePlus": "S Parley Plus pripnite do {count}",
 };

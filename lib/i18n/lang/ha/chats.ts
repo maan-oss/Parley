@@ -437,4 +437,8 @@ export const ha: Translation<typeof en> = {
   "contactLink.ogText": "Taɓa don buɗe hira da {name}. Ba a buƙatar lambar waya.",
   "contactLink.invited": "{name} ya gayyace ka zuwa Parley. Ƙirƙiri asusu don tura masa saƙo: minti ɗaya kawai, kuma ba a buƙatar lambar waya.",
   "contactLink.invitedShort": "{name} ya gayyace ka zuwa Parley.",
+  "pins.limitTitle": "Hirarraki {count} kawai za ka iya liƙawa",
+  "pins.limitBody": "Maimakon haka, ƙara wannan hira cikin babban fayil. Manyan fayiloli suna bayyana a matsayin matatai a saman hirarrakinka.",
+  "pins.addToFolder": "Ƙara cikin babban fayil",
+  "pins.morePlus": "Liƙa har {count} da Parley Plus",
 };

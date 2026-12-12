@@ -478,4 +478,5 @@ export const ms: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Anda boleh ada sehingga {count} mesej berulang. Hentikan satu dahulu.",
   "calls.answeredElsewhere": "Anda menjawab panggilan ini pada peranti lain.",
   "status.videoEditFailed": "Video ini tidak dapat diedit pada peranti ini. Kongsi tanpa perubahan, atau pilih yang lain.",
+  "chats.pinLimit": "Anda hanya boleh menyemat {count} sembang.",
 };

@@ -437,4 +437,8 @@ export const af: Translation<typeof en> = {
   "contactLink.ogText": "Tik om ’n klets met {name} oop te maak. Geen foonnommer nodig nie.",
   "contactLink.invited": "{name} het jou na Parley genooi. Maak ’n rekening om vir hulle ’n boodskap te stuur: dit vat ’n minuut, en geen foonnommer is nodig nie.",
   "contactLink.invitedShort": "{name} het jou na Parley genooi.",
+  "pins.limitTitle": "Jy kan net {count} kletse vasspeld",
+  "pins.limitBody": "Voeg eerder hierdie klets by ’n vouer. Vouers verskyn as filters bo-aan jou kletse.",
+  "pins.addToFolder": "Voeg eerder by ’n vouer",
+  "pins.morePlus": "Speld tot {count} vas met Parley Plus",
 };

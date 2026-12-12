@@ -478,4 +478,5 @@ export const ja: Translation<typeof en> = {
   "schedule.tooManyRepeats": "繰り返しメッセージは {count} 件までです。先に 1 件停止してください。",
   "calls.answeredElsewhere": "この通話には別のデバイスで応答しました。",
   "status.videoEditFailed": "このデバイスではこの動画を編集できませんでした。編集せずに共有するか、別の動画を選んでください。",
+  "chats.pinLimit": "固定できるチャットは{count}件までです。",
 };

@@ -487,4 +487,5 @@ export const ro: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Poți avea până la {count} mesaje repetate. Oprește mai întâi unul.",
   "calls.answeredElsewhere": "Ai răspuns la acest apel pe alt dispozitiv.",
   "status.videoEditFailed": "Acest videoclip nu a putut fi editat pe acest dispozitiv. Distribuie-l fără modificări sau alege altul.",
+  "chats.pinLimit": "Ați atins limita de conversații fixate ({count}).",
 };

@@ -24,6 +24,7 @@ import type { Key, Translate } from "@/lib/i18n";
 import { ImagePlus, Lock, Trash2 } from "lucide-react";
 import { LivingStill, PlusSheet, usePlusPlace } from "./plus";
 import { PLUS_WALLPAPERS, findWallpaper, photoWallpaperId, photoWallpapers, wallpaperPhoto } from "@/lib/look";
+import { chatWallpaperId } from "@/lib/folders";
 import { bubbleName } from "./theme-bubbles";
 import { uid } from "./provider";
 import { uploadBlob } from "./upload";
@@ -899,12 +900,17 @@ export function WallpaperSheet({
   chat,
   current,
   onPick,
+  backgroundOnly = false,
+  layer,
 }: {
   open: boolean;
   onClose: () => void;
   chat?: Chat;
   current?: string;
   onPick?: (id: string) => void;
+  // Only the backgrounds, with no bubble tab (a list's theme sets the background alone).
+  backgroundOnly?: boolean;
+  layer?: string;
 }) {
   const { state, act, toast } = useApp();
   const { t, format, errorText } = useI18n();
@@ -1030,7 +1036,7 @@ export function WallpaperSheet({
 
   // In a chat, the first theme means "the one in Settings", and its picture shows that one. In Settings it is plain.
   const look = (id: string) => {
-    const w = findWallpaper(id === "default" && chat ? state.settings.wallpaperDefault : id);
+    const w = findWallpaper(id === "default" && chat ? chatWallpaperId({ ...chat, wallpaper: "default" }, state.settings.wallpaperDefault, state.folders) : id);
     return w && w.css !== "none" ? `${wallpaperTile(w)}, var(--background)` : "var(--background)";
   };
   const label = (id: string) => (id === "default" && chat ? t("thread.wallpaper.default") : wallpaperName(id, t));
@@ -1211,9 +1217,10 @@ export function WallpaperSheet({
         onClose();
       }}
       title={t("thread.wallpaper.title")}
+      layer={layer}
     >
       {picker.input}
-      <div className="mb-4">
+      {!backgroundOnly && <div className="mb-4">
         <Segmented
           id="theme-tab"
           label={t("thread.wallpaper.tabs")}
@@ -1224,7 +1231,7 @@ export function WallpaperSheet({
             { value: "chat", label: t("thread.wallpaper.tabChat") },
           ]}
         />
-      </div>
+      </div>}
       {/* What a pick did is told to screen readers only: on the screen the picked tile's own mark says it, and the tiles sit
           right under the tabs with no line of words above them. */}
       <p role="status" aria-live="polite" className="sr-only">
@@ -1241,7 +1248,7 @@ export function WallpaperSheet({
           exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
         >
-          {tab === "background" ? background : bubbles}
+          {tab === "background" || backgroundOnly ? background : bubbles}
         </motion.div>
       </AnimatePresence>
       </div>

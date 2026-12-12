@@ -478,4 +478,5 @@ export const te: Translation<typeof en> = {
   "schedule.tooManyRepeats": "మీకు గరిష్టంగా {count} పునరావృత సందేశాలు ఉండవచ్చు. ముందుగా ఒకటి ఆపండి.",
   "calls.answeredElsewhere": "మీరు ఈ కాల్‌కు వేరే పరికరంలో సమాధానం ఇచ్చారు.",
   "status.videoEditFailed": "ఈ పరికరంలో ఈ వీడియోను ఎడిట్ చేయలేకపోయాం. మార్పులు లేకుండా షేర్ చేయండి, లేదా వేరొకటి ఎంచుకోండి.",
+  "chats.pinLimit": "మీరు {count} చాట్‌లను మాత్రమే పిన్ చేయగలరు.",
 };

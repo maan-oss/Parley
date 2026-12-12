@@ -437,4 +437,8 @@ export const ja: Translation<typeof en> = {
   "contactLink.ogText": "タップして {name} さんとのチャットを開きます。電話番号は不要です。",
   "contactLink.invited": "{name} さんから Parley に招待されました。アカウントを作るとメッセージを送れます。1 分で済み、電話番号は不要です。",
   "contactLink.invitedShort": "{name} さんから Parley に招待されました。",
+  "pins.limitTitle": "固定できるチャットは{count}件までです",
+  "pins.limitBody": "代わりにこのチャットをフォルダに追加してください。フォルダはチャット一覧の上部にフィルタとして表示されます。",
+  "pins.addToFolder": "フォルダに追加する",
+  "pins.morePlus": "Parley Plus なら{count}件まで固定できます",
 };

@@ -437,4 +437,8 @@ export const tr: Translation<typeof en> = {
   "contactLink.ogText": "{name} ile sohbet açmak için dokun. Telefon numarası gerekmez.",
   "contactLink.invited": "{name} seni Parley'ye davet etti. Mesaj göndermek için hesap oluştur: bir dakika sürer ve telefon numarası gerekmez.",
   "contactLink.invitedShort": "{name} seni Parley'ye davet etti.",
+  "pins.limitTitle": "En fazla {count} sohbet sabitleyebilirsiniz",
+  "pins.limitBody": "Bunun yerine sohbeti bir klasöre ekleyin. Klasörler, sohbetlerinizin üstünde filtre olarak görünür.",
+  "pins.addToFolder": "Klasöre ekle",
+  "pins.morePlus": "Parley Plus ile {count} sohbete kadar sabitleyin",
 };

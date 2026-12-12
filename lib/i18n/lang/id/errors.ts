@@ -478,4 +478,5 @@ export const id: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Anda bisa memiliki hingga {count} pesan berulang. Hentikan satu dulu.",
   "calls.answeredElsewhere": "Anda menjawab panggilan ini di perangkat lain.",
   "status.videoEditFailed": "Video ini tidak dapat diedit di perangkat ini. Bagikan tanpa perubahan, atau pilih yang lain.",
+  "chats.pinLimit": "Anda hanya bisa menyematkan {count} chat.",
 };

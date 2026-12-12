@@ -478,4 +478,5 @@ export const fi: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Sinulla voi olla enintään {count} toistuvaa viestiä. Lopeta ensin yksi.",
   "calls.answeredElsewhere": "Vastasit tähän puheluun toisella laitteella.",
   "status.videoEditFailed": "Videota ei voitu muokata tällä laitteella. Jaa se muokkaamattomana tai valitse toinen.",
+  "chats.pinLimit": "Voit kiinnittää vain {count} keskustelua.",
 };

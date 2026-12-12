@@ -2,6 +2,8 @@
 
 import type { Key } from "@/lib/i18n";
 import type { ToneName } from "@/lib/types";
+import { DEFAULT_RINGTONE, type RingtoneName } from "@/lib/ringtones";
+import { RINGTONE_SPECS } from "./ringtone-sounds";
 import { whenIdle } from "./lazy";
 
 // Message tones, made with the Web Audio API: no sound files. Each is under half a second.
@@ -178,20 +180,16 @@ export function onRingBeat(fn: RingBeat): () => void {
   ringBeats.add(fn);
   return () => void ringBeats.delete(fn);
 }
-// Incoming: a soft three-note figure, twice, every 2.6 seconds. Outgoing: the familiar double purr, every 3 seconds.
-const RING = { incoming: { period: 2.6, beats: [0, 0.62] }, outgoing: { period: 3, beats: [0, 0.6] } } as const;
+// Incoming: the ringtone chosen (ringtone-sounds.ts; "classic", a soft three-note figure twice every 2.6 seconds, unless
+// Plus's are chosen). Outgoing: the familiar double purr, every 3 seconds.
+const OUTGOING = { period: 3, beats: [0, 0.6] } as const;
 
-function playRing(c: AudioContext, out: AudioNode, kind: RingKind, t: number) {
+function playRing(c: AudioContext, out: AudioNode, kind: RingKind, t: number, ringtone: RingtoneName) {
   if (kind === "incoming") {
-    for (const start of RING.incoming.beats) {
-      [659.25, 830.61, 987.77].forEach((f, i) => {
-        note(c, out, t + start + i * 0.12, { type: "sine", from: f, peak: 0.16, length: 0.5 });
-        note(c, out, t + start + i * 0.12, { type: "triangle", from: f * 2, peak: 0.035, length: 0.28 });
-      });
-    }
+    (RINGTONE_SPECS[ringtone] ?? RINGTONE_SPECS.classic).play(c, out, t);
     return;
   }
-  for (const start of RING.outgoing.beats) {
+  for (const start of OUTGOING.beats) {
     for (const f of [400, 450]) {
       const osc = c.createOscillator();
       const gain = c.createGain();
@@ -238,10 +236,10 @@ async function ringAlert(notice: { title: string; body: string }, on: boolean) {
 // Each ring is put on the audio clock a little ahead (never by a timer firing late), so the rhythm never drifts.
 // `notice`: a ring that can't sound (a page not tapped since it loaded, after an update, say: the browser's rule) is told by
 // the phone or computer itself, as an alert with its own sound, until it stops.
-export function startRing(kind: RingKind, notice?: { title: string; body: string }): () => void {
+export function startRing(kind: RingKind, notice?: { title: string; body: string }, ringtone: RingtoneName = DEFAULT_RINGTONE): () => void {
   let c: AudioContext | null = null;
   let out: GainNode | null = null;
-  const { period, beats } = RING[kind];
+  const { period, beats } = kind === "incoming" ? (RINGTONE_SPECS[ringtone] ?? RINGTONE_SPECS.classic) : OUTGOING;
   const AHEAD = 0.35;
   // When the next ring starts: on the audio clock while there is sound, on the page's clock while there isn't.
   let next = -1;
@@ -261,7 +259,7 @@ export function startRing(kind: RingKind, notice?: { title: string; body: string
     if (!c) return;
     out = c.createGain();
     // (The ringing tone a caller hears was a good deal quieter than the ring: on a phone held away it was easy to miss.)
-    out.gain.value = kind === "incoming" ? 0.9 : 1;
+    out.gain.value = kind === "incoming" ? 0.9 * (RINGTONE_SPECS[ringtone] ?? RINGTONE_SPECS.classic).level : 1;
     out.connect(c.destination);
   };
   const announce = (inMs: number) => beats.forEach((b, i) => ringBeats.forEach((fn) => fn(kind, Math.max(0, inMs + b * 1000), i === 0)));
@@ -272,7 +270,7 @@ export function startRing(kind: RingKind, notice?: { title: string; body: string
       if (next < c.currentTime) next = c.currentTime + Math.max(0.03, (wallNext - performance.now()) / 1000);
       const lag = (c.outputLatency || 0) + (c.baseLatency || 0);
       while (next < c.currentTime + AHEAD) {
-        playRing(c, out, kind, next);
+        playRing(c, out, kind, next, ringtone);
         announce((next - c.currentTime + lag) * 1000);
         next += period;
       }
@@ -478,6 +476,46 @@ function soundCue(c: AudioContext, name: CallCue): void {
       break;
   }
   window.setTimeout(() => out.disconnect(), lasts * 1000 + 400);
+}
+
+// A ringtone played once through, for its picker (Settings → Notifications, a chat's or a list's). A new one stops the one
+// before; the returned function stops it early. A tap is allowed to wake the audio first.
+let previewing: { stop: () => void; id: number } | null = null;
+let previewSeq = 0;
+export async function previewRingtone(name: RingtoneName, onEnd?: () => void): Promise<() => void> {
+  previewing?.stop();
+  const id = ++previewSeq;
+  const c = context();
+  if (!c) return () => {};
+  if (c.state !== "running") await c.resume().catch(() => {});
+  if (c.state !== "running" || id !== previewSeq) return () => {};
+  const spec = RINGTONE_SPECS[name] ?? RINGTONE_SPECS.classic;
+  const out = c.createGain();
+  out.gain.value = 0.9 * spec.level;
+  out.connect(c.destination);
+  spec.play(c, out, c.currentTime + 0.02);
+  let done = false;
+  const finish = () => {
+    if (done) return;
+    done = true;
+    window.clearTimeout(timer);
+    try {
+      out.gain.setTargetAtTime(0, c.currentTime, 0.04);
+    } catch {
+      // The context is gone.
+    }
+    window.setTimeout(() => out.disconnect(), 300);
+    if (previewing?.id === id) previewing = null;
+    onEnd?.();
+  };
+  const timer = window.setTimeout(finish, spec.period * 1000 + 600);
+  previewing = { stop: finish, id };
+  return finish;
+}
+
+// Stops a ringtone playing in a picker (the picker closing, say).
+export function stopRingtonePreview(): void {
+  previewing?.stop();
 }
 
 // The preview button in Settings: a tap is allowed to wake the audio first.

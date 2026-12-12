@@ -437,4 +437,8 @@ export const th: Translation<typeof en> = {
   "contactLink.ogText": "แตะเพื่อเปิดแชทกับ {name} ไม่ต้องใช้เบอร์โทรศัพท์",
   "contactLink.invited": "{name} ชวนคุณมาใช้ Parley สร้างบัญชีเพื่อส่งข้อความ ใช้เวลาแค่นาทีเดียว และไม่ต้องใช้เบอร์โทรศัพท์",
   "contactLink.invitedShort": "{name} ชวนคุณมาใช้ Parley",
+  "pins.limitTitle": "ปักหมุดได้เพียง {count} แชท",
+  "pins.limitBody": "เพิ่มแชทนี้ลงในโฟลเดอร์แทน โฟลเดอร์จะแสดงเป็นตัวกรองที่ด้านบนของแชท",
+  "pins.addToFolder": "เพิ่มลงในโฟลเดอร์แทน",
+  "pins.morePlus": "ปักหมุดได้สูงสุด {count} แชทด้วย Parley Plus",
 };

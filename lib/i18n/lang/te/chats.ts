@@ -437,4 +437,8 @@ export const te: Translation<typeof en> = {
   "contactLink.ogText": "{name}తో చాట్ తెరవడానికి నొక్కండి. ఫోన్ నంబర్ అవసరం లేదు.",
   "contactLink.invited": "{name} మిమ్మల్ని Parleyకి ఆహ్వానించారు. మెసేజ్ పంపడానికి ఖాతా సృష్టించండి: ఒక నిమిషం చాలు, ఫోన్ నంబర్ అవసరం లేదు.",
   "contactLink.invitedShort": "{name} మిమ్మల్ని Parleyకి ఆహ్వానించారు.",
+  "pins.limitTitle": "మీరు {count} చాట్‌లను మాత్రమే పిన్ చేయగలరు",
+  "pins.limitBody": "బదులుగా ఈ చాట్‌ను ఒక ఫోల్డర్‌కు జోడించండి. ఫోల్డర్‌లు మీ చాట్‌ల పైభాగంలో ఫిల్టర్‌లుగా కనిపిస్తాయి.",
+  "pins.addToFolder": "బదులుగా ఫోల్డర్‌కు జోడించండి",
+  "pins.morePlus": "Parley Plusతో {count} వరకు పిన్ చేయండి",
 };

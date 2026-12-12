@@ -478,4 +478,5 @@ export const de: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Du kannst bis zu {count} wiederholte Nachrichten haben. Beende zuerst eine.",
   "calls.answeredElsewhere": "Du hast diesen Anruf auf einem anderen Gerät angenommen.",
   "status.videoEditFailed": "Dieses Video konnte auf diesem Gerät nicht bearbeitet werden. Teile es ohne Änderungen oder wähle ein anderes.",
+  "chats.pinLimit": "Sie können nur {count} Chats anheften.",
 };

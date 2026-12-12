@@ -478,4 +478,5 @@ export const bn: Translation<typeof en> = {
   "schedule.tooManyRepeats": "আপনার সর্বোচ্চ {count}টি পুনরাবৃত্ত বার্তা থাকতে পারে। আগে একটি বন্ধ করুন।",
   "calls.answeredElsewhere": "আপনি অন্য একটি ডিভাইসে এই কলের উত্তর দিয়েছেন।",
   "status.videoEditFailed": "এই ডিভাইসে ভিডিওটি সম্পাদনা করা যায়নি। কোনো পরিবর্তন ছাড়াই শেয়ার করুন, বা অন্যটি বেছে নিন।",
+  "chats.pinLimit": "আপনি শুধু {count}টি চ্যাট পিন করতে পারেন।",
 };

@@ -113,7 +113,7 @@ try {
   await shot(page, "4-active.png");
 
   // Plus unlocks the looks: a colour set takes effect on the spot, and the choice shows as chosen.
-  log(await page.getByRole("heading", { name: "Make it yours", exact: true }).isVisible(), "the active panel offers the looks");
+  log(await page.getByRole("heading", { name: "Looks", exact: true }).isVisible(), "the active panel offers the looks");
   const tide = page.getByRole("radio", { name: /Tide/ }).first();
   await tide.click();
   await page.waitForTimeout(400);
@@ -130,7 +130,7 @@ try {
   await page.getByRole("button", { name: "What you have", exact: true }).click();
   const perks = page.getByRole("dialog", { name: "What you have" });
   await perks.waitFor({ timeout: T });
-  log(await perks.getByText("Six complete looks").isVisible(), "the gift opens what the member has");
+  log(await perks.getByText("Apply a complete look").isVisible(), "the gift opens what the member has");
   log(await perks.getByText(/Renews on/).isVisible(), "and says when it renews");
   await shot(page, "4c-gift.png");
   await page.keyboard.press("Escape");

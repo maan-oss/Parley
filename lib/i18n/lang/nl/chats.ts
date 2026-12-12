@@ -437,4 +437,8 @@ export const nl: Translation<typeof en> = {
   "contactLink.ogText": "Tik om een chat met {name} te openen. Geen telefoonnummer nodig.",
   "contactLink.invited": "{name} heeft je uitgenodigd voor Parley. Maak een account om een bericht te sturen: het kost een minuut en je hebt geen telefoonnummer nodig.",
   "contactLink.invitedShort": "{name} heeft je uitgenodigd voor Parley.",
+  "pins.limitTitle": "Je kunt maar {count} chats vastzetten",
+  "pins.limitBody": "Voeg deze chat in plaats daarvan toe aan een map. Mappen staan als filters bovenaan je chats.",
+  "pins.addToFolder": "In plaats daarvan aan map toevoegen",
+  "pins.morePlus": "Zet er tot {count} vast met Parley Plus",
 };

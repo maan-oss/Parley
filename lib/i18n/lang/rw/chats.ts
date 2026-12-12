@@ -437,4 +437,8 @@ export const rw: Translation<typeof en> = {
   "contactLink.ogText": "Kanda kugira ngo ufungure ikiganiro na {name}. Nta nimero ya telefoni ikenewe.",
   "contactLink.invited": "{name} yagutumiye kuri Parley. Fungura konti kugira ngo umwandikire: bifata umunota umwe, kandi nta nimero ya telefoni ikenewe.",
   "contactLink.invitedShort": "{name} yagutumiye kuri Parley.",
+  "pins.limitTitle": "Ushobora gushyira hejuru ibiganiro {count} gusa",
+  "pins.limitBody": "Ahubwo ongeramo iki kiganiro mu bubiko. Ububiko bugaragara nk’amayunguruzo hejuru y’ibiganiro byawe.",
+  "pins.addToFolder": "Ongeramo mu bubiko",
+  "pins.morePlus": "Shyira hejuru ibigera kuri {count} ukoresheje Parley Plus",
 };

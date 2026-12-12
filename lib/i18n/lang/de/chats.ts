@@ -437,4 +437,8 @@ export const de: Translation<typeof en> = {
   "contactLink.ogText": "Tippe, um einen Chat mit {name} zu öffnen. Keine Telefonnummer nötig.",
   "contactLink.invited": "{name} hat dich zu Parley eingeladen. Erstelle ein Konto, um zu schreiben: Es dauert eine Minute, und du brauchst keine Telefonnummer.",
   "contactLink.invitedShort": "{name} hat dich zu Parley eingeladen.",
+  "pins.limitTitle": "Sie können nur {count} Chats anheften",
+  "pins.limitBody": "Fügen Sie diesen Chat stattdessen einem Ordner hinzu. Ordner erscheinen als Filter oben in Ihren Chats.",
+  "pins.addToFolder": "Stattdessen zu Ordner hinzufügen",
+  "pins.morePlus": "Mit Parley Plus bis zu {count} anheften",
 };

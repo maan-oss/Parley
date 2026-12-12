@@ -458,4 +458,8 @@ export const hr: Translation<typeof en> = {
   "contactLink.ogText": "Dodirnite za otvaranje chata s korisnikom {name}. Broj telefona nije potreban.",
   "contactLink.invited": "{name} vas poziva na Parley. Napravite račun da biste poslali poruku: traje minutu i broj telefona nije potreban.",
   "contactLink.invitedShort": "{name} vas poziva na Parley.",
+  "pins.limitTitle": "Dosegnuli ste ograničenje prikvačenih razgovora ({count})",
+  "pins.limitBody": "Umjesto toga dodajte razgovor u mapu. Mape se prikazuju kao filtri na vrhu razgovora.",
+  "pins.addToFolder": "Dodaj u mapu",
+  "pins.morePlus": "S Parley Plusom prikvačite do {count}",
 };

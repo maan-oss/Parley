@@ -437,4 +437,8 @@ export const sv: Translation<typeof en> = {
   "contactLink.ogText": "Tryck för att öppna en chatt med {name}. Inget telefonnummer behövs.",
   "contactLink.invited": "{name} har bjudit in dig till Parley. Skapa ett konto för att skriva: det tar en minut och inget telefonnummer behövs.",
   "contactLink.invitedShort": "{name} har bjudit in dig till Parley.",
+  "pins.limitTitle": "Du kan bara fästa {count} chattar",
+  "pins.limitBody": "Lägg till chatten i en mapp i stället. Mappar visas som filter högst upp bland dina chattar.",
+  "pins.addToFolder": "Lägg till i mapp i stället",
+  "pins.morePlus": "Fäst upp till {count} med Parley Plus",
 };

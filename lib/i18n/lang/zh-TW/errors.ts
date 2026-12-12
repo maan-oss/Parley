@@ -478,4 +478,5 @@ export const zhTW: Translation<typeof en> = {
   "schedule.tooManyRepeats": "最多可以有 {count} 則重複訊息。請先停止一則。",
   "calls.answeredElsewhere": "你已在另一部裝置上接聽這通電話。",
   "status.videoEditFailed": "無法在這部裝置上編輯這部影片。可以不做修改直接分享，或選擇其他影片。",
+  "chats.pinLimit": "最多只能釘選 {count} 個聊天。",
 };

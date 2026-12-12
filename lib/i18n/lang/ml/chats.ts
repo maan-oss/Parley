@@ -437,4 +437,8 @@ export const ml: Translation<typeof en> = {
   "contactLink.ogText": "{name}-മായി ചാറ്റ് തുറക്കാൻ ടാപ്പ് ചെയ്യൂ. ഫോൺ നമ്പർ വേണ്ട.",
   "contactLink.invited": "{name} നിങ്ങളെ Parley-ലേക്ക് ക്ഷണിച്ചു. സന്ദേശം അയയ്ക്കാൻ ഒരു അക്കൗണ്ട് ഉണ്ടാക്കൂ: ഒരു മിനിറ്റ് മതി, ഫോൺ നമ്പർ വേണ്ട.",
   "contactLink.invitedShort": "{name} നിങ്ങളെ Parley-ലേക്ക് ക്ഷണിച്ചു.",
+  "pins.limitTitle": "{count} ചാറ്റുകൾ മാത്രമേ പിൻ ചെയ്യാനാകൂ",
+  "pins.limitBody": "പകരം ഈ ചാറ്റ് ഒരു ഫോൾഡറിലേക്ക് ചേർക്കുക. ഫോൾഡറുകൾ നിങ്ങളുടെ ചാറ്റുകൾക്ക് മുകളിൽ ഫിൽട്ടറുകളായി കാണാം.",
+  "pins.addToFolder": "പകരം ഫോൾഡറിൽ ചേർക്കുക",
+  "pins.morePlus": "Parley Plus ഉപയോഗിച്ച് {count} വരെ പിൻ ചെയ്യുക",
 };

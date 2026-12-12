@@ -493,4 +493,5 @@ export const ga: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Is féidir suas le {count} teachtaireacht athdhéanta a bheith agat. Stop ceann acu ar dtús.",
   "calls.answeredElsewhere": "D’fhreagair tú an glao seo ar ghléas eile.",
   "status.videoEditFailed": "Níorbh fhéidir an físeán seo a chur in eagar ar an ngléas seo. Comhroinn é gan athruithe, nó roghnaigh ceann eile.",
+  "chats.pinLimit": "Tá teorainn na gcomhráite greamaithe bainte amach agat ({count}).",
 };

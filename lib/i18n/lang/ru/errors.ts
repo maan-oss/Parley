@@ -496,4 +496,5 @@ export const ru: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Можно держать до {count} повторяющихся сообщений. Сначала остановите одно.",
   "calls.answeredElsewhere": "Вы ответили на этот звонок на другом устройстве.",
   "status.videoEditFailed": "Это видео не удалось изменить на этом устройстве. Поделитесь им без изменений или выберите другое.",
+  "chats.pinLimit": "Можно закрепить не более {count} чатов.",
 };

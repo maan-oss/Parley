@@ -437,4 +437,8 @@ export const fa: Translation<typeof en> = {
   "contactLink.ogText": "برای باز کردن گفتگو با {name} بزنید. شماره تلفن لازم نیست.",
   "contactLink.invited": "{name} شما را به Parley دعوت کرده است. برای پیام دادن حساب بسازید: یک دقیقه طول می‌کشد و شماره تلفن لازم نیست.",
   "contactLink.invitedShort": "{name} شما را به Parley دعوت کرده است.",
+  "pins.limitTitle": "به سقف گفتگوهای سنجاق‌شده ({count}) رسیده‌اید",
+  "pins.limitBody": "به‌جای آن، این گفتگو را به یک پوشه اضافه کنید. پوشه‌ها به‌صورت فیلتر بالای گفتگوهایتان نمایش داده می‌شوند.",
+  "pins.addToFolder": "افزودن به پوشه به‌جای آن",
+  "pins.morePlus": "با Parley Plus تا {count} مورد سنجاق کنید",
 };

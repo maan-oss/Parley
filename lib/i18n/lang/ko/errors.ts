@@ -478,4 +478,5 @@ export const ko: Translation<typeof en> = {
   "schedule.tooManyRepeats": "반복 메시지는 최대 {count}개까지 둘 수 있습니다. 먼저 하나를 중지하세요.",
   "calls.answeredElsewhere": "다른 기기에서 이 통화를 받았습니다.",
   "status.videoEditFailed": "이 기기에서 동영상을 편집할 수 없었어요. 편집 없이 공유하거나 다른 동영상을 선택하세요.",
+  "chats.pinLimit": "채팅은 {count}개까지만 고정할 수 있어요.",
 };

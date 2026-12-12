@@ -437,4 +437,8 @@ export const lo: Translation<typeof en> = {
   "contactLink.ogText": "ແຕະເພື່ອເປີດການແຊັດກັບ {name}. ບໍ່ຕ້ອງໃຊ້ເບີໂທລະສັບ.",
   "contactLink.invited": "{name} ເຊີນທ່ານມາ Parley. ສ້າງບັນຊີເພື່ອສົ່ງຂໍ້ຄວາມ: ໃຊ້ເວລາໜຶ່ງນາທີ ແລະບໍ່ຕ້ອງໃຊ້ເບີໂທລະສັບ.",
   "contactLink.invitedShort": "{name} ເຊີນທ່ານມາ Parley.",
+  "pins.limitTitle": "ທ່ານປັກໝຸດແຊັດໄດ້ພຽງ {count} ອັນ",
+  "pins.limitBody": "ເພີ່ມແຊັດນີ້ໃສ່ໂຟນເດີແທນ. ໂຟນເດີຈະສະແດງເປັນຕົວກອງຢູ່ເທິງແຊັດຂອງທ່ານ.",
+  "pins.addToFolder": "ເພີ່ມໃສ່ໂຟນເດີແທນ",
+  "pins.morePlus": "ປັກໝຸດໄດ້ເຖິງ {count} ດ້ວຍ Parley Plus",
 };

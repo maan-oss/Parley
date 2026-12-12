@@ -1,6 +1,8 @@
 "use client";
 
 import { startRing } from "./tones";
+import { ringtoneFor } from "@/lib/chat-sound";
+import { DEFAULT_RINGTONE, type RingtoneName } from "@/lib/ringtones";
 
 import { useRouter } from "next/navigation";
 import { vibrate as vibrateNow } from "@/lib/haptics";
@@ -22,9 +24,10 @@ import { fade, Avatar, spring, useIsDesktop } from "./ui";
 
 // A two-tone ring made in the browser, so there is no audio file to ship. On a phone that can, it vibrates
 // in time with the ring.
-function useRingtone(active: boolean, notice?: { title: string; body: string }) {
+function useRingtone(active: boolean, notice?: { title: string; body: string }, ringtone: RingtoneName = DEFAULT_RINGTONE) {
   // (Read when it starts ringing, not a reason to start again.)
   const told = useEffectEvent(() => notice);
+  const tune = useEffectEvent(() => ringtone);
   useEffect(() => {
     if (!active || typeof window === "undefined") return;
     const vibrate = (pattern: number | number[]) => {
@@ -36,7 +39,7 @@ function useRingtone(active: boolean, notice?: { title: string; body: string }) 
     };
     // The ring itself, on the page's own (already woken) audio, so it sounds; a new context made here would be held
     // silent by the browser until a tap.
-    const stop = startRing("incoming", told());
+    const stop = startRing("incoming", told(), tune());
     vibrate([380, 180, 380]);
     const buzz = setInterval(() => vibrate([380, 180, 380]), 2600);
     return () => {
@@ -361,7 +364,11 @@ export function IncomingCall() {
   const duringGroup = ringing && group.phase === "live";
   const waiting = call.waiting;
   const tr = useT();
-  useRingtone(ringing && !duringGroup, call.other ? { title: call.other.name, body: tr(call.media === "video" ? "calls.incoming.video" : "calls.incoming.voice") } : undefined);
+  const { state } = useApp();
+  // The ring this caller's chat has (its own, its list's, or the app's: lib/chat-sound.ts).
+  const otherId = call.other?.id;
+  const callerChat = otherId ? state.chats.find((c) => c.kind === "direct" && !c.exited && c.memberIds.includes(otherId)) : undefined;
+  useRingtone(ringing && !duringGroup, call.other ? { title: call.other.name, body: tr(call.media === "video" ? "calls.incoming.video" : "calls.incoming.voice") } : undefined, ringtoneFor(callerChat, state.settings, state.folders));
   useWaitingTone(!!waiting || duringGroup);
   // The call screen is fetched while it rings, so answering opens it at once.
   const callerId = ringing ? call.other?.id : undefined;
@@ -516,7 +523,9 @@ export function IncomingGroupCall() {
   const ringing = group.phase === "incoming";
   const duringCall = ringing && (call.phase === "active" || call.phase === "connecting" || call.phase === "outgoing");
   const tr = useT();
-  useRingtone(ringing && !duringCall, { title: tr("calls.incoming.label"), body: group.from?.name ?? "" });
+  const { state } = useApp();
+  const groupChat = group.chatId ? state.chats.find((c) => c.id === group.chatId) : undefined;
+  useRingtone(ringing && !duringCall, { title: tr("calls.incoming.label"), body: group.from?.name ?? "" }, ringtoneFor(groupChat, state.settings, state.folders));
   useWaitingTone(duringCall);
   return <AnimatePresence>{ringing && group.chatId && group.from ? <GroupRing key={group.chatId} /> : null}</AnimatePresence>;
 }

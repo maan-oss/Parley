@@ -478,4 +478,5 @@ export const gu: Translation<typeof en> = {
   "schedule.tooManyRepeats": "તમારી પાસે વધુમાં વધુ {count} પુનરાવર્તિત સંદેશા હોઈ શકે. પહેલાં એક બંધ કરો.",
   "calls.answeredElsewhere": "તમે આ કૉલનો જવાબ બીજા ડિવાઇસ પર આપ્યો.",
   "status.videoEditFailed": "આ ઉપકરણ પર આ વિડિઓ ફેરફાર થઈ શક્યો નહીં. ફેરફાર વગર શેર કરો, અથવા બીજો પસંદ કરો.",
+  "chats.pinLimit": "તમે ફક્ત {count} ચૅટ પિન કરી શકો છો.",
 };

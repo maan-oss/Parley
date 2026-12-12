@@ -478,4 +478,5 @@ export const ptPT: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Pode ter até {count} mensagens repetidas. Pare uma primeiro.",
   "calls.answeredElsewhere": "Atendeu esta chamada noutro dispositivo.",
   "status.videoEditFailed": "Não foi possível editar este vídeo neste dispositivo. Partilhe-o sem alterações ou escolha outro.",
+  "chats.pinLimit": "Só pode afixar {count} conversas.",
 };

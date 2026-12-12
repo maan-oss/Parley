@@ -437,4 +437,8 @@ export const bn: Translation<typeof en> = {
   "contactLink.ogText": "{name}-এর সাথে চ্যাট খুলতে ট্যাপ করুন। ফোন নম্বর লাগবে না।",
   "contactLink.invited": "{name} আপনাকে Parley-তে আমন্ত্রণ জানিয়েছেন। মেসেজ করতে একটি অ্যাকাউন্ট খুলুন: এক মিনিট লাগে, আর ফোন নম্বর লাগে না।",
   "contactLink.invitedShort": "{name} আপনাকে Parley-তে আমন্ত্রণ জানিয়েছেন।",
+  "pins.limitTitle": "আপনি শুধু {count}টি চ্যাট পিন করতে পারেন",
+  "pins.limitBody": "এর বদলে চ্যাটটি একটি ফোল্ডারে যোগ করুন। ফোল্ডারগুলো আপনার চ্যাটের উপরে ফিল্টার হিসেবে দেখায়।",
+  "pins.addToFolder": "এর বদলে ফোল্ডারে যোগ করুন",
+  "pins.morePlus": "Parley Plus দিয়ে {count}টি পর্যন্ত পিন করুন",
 };

@@ -39,6 +39,7 @@ import { isVideoNote, liveState, mentionsUser } from "@/lib/message-meta";
 import { isGif, isStickerPack } from "@/lib/gifs";
 import type { TypingKind } from "@/lib/protocol";
 import { useApp, useCalmMotion, useOutbox, useTyping, type Outgoing } from "./provider";
+import { usePinChat } from "./pin-limit";
 import { openChatWithFlight } from "./chat-morph";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { Unfold, BackChevron, fadeFast, ActionMenu, ClosingRow, Avatar, FlipList, Folding, Button, Empty, IconButton, PageTitle, Ticks, VideoNoteIcon, ViewOnceIcon, spring, useIsDesktop, useTouchScreen, useNow, useReduceMotion, type MenuItem, stagger, useFirstShow, useFirstDrop, useLayer, ConfirmSheet, PopBadge, SUB_HEADER, SUB_TITLE, useHoverGlide, PickMark } from "./ui";
@@ -549,8 +550,10 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
   }, [liveFilter, still]);
   const shortcutRowRef = useChipRow();
 
+  // Pinning past the limit (three, twenty with Plus) offers a folder instead (pin-limit.tsx).
+  const pinChat = usePinChat((chat) => setFolderFor(chat.id));
   const actionsFor = (chat: Chat): RowActions => ({
-    pin: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }),
+    pin: () => pinChat.toggle(chat),
     mute: () => mute.toggle(chat),
     read: () => (chat.unread ? act({ type: "read", chatId: chat.id }) : act({ type: "chat", chatId: chat.id, patch: { unread: 1 } })),
     archive: () => act({ type: "chat", chatId: chat.id, patch: { archived: !chat.archived } }),
@@ -1141,6 +1144,7 @@ export const ChatList = memo(function ChatList({ className, selectedId }: { clas
       <ShortcutsSheet open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
       <FolderSheet open={folderSheet.open} onClose={() => setFolderSheet((s) => ({ ...s, open: false }))} folder={folderSheet.folder} onDelete={deleteFolder} />
       <AddToFolderSheet chatId={folderFor} onClose={() => setFolderFor(null)} />
+      {pinChat.sheet}
       <LabelChatSheet chatId={labelFor} onClose={() => setLabelFor(null)} />
       <AnimatePresence>{selecting && !desktop && <SelectBar key="select" chats={pickedChats} onExit={exitSelect} onDelete={askDeleteSelected} />}</AnimatePresence>
       <EditFavoritesSheet open={favoritesOpen} onClose={() => setFavoritesOpen(false)} />

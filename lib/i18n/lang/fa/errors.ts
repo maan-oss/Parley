@@ -478,4 +478,5 @@ export const fa: Translation<typeof en> = {
   "schedule.tooManyRepeats": "حداکثر {count} پیام تکراری می‌توانید داشته باشید. اول یکی را متوقف کنید.",
   "calls.answeredElsewhere": "این تماس را در دستگاه دیگری پاسخ دادید.",
   "status.videoEditFailed": "این ویدیو در این دستگاه ویرایش نشد. آن را بدون تغییر هم‌رسانی کنید یا ویدیوی دیگری انتخاب کنید.",
+  "chats.pinLimit": "به سقف گفتگوهای سنجاق‌شده ({count}) رسیده‌اید.",
 };

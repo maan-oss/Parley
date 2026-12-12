@@ -437,4 +437,8 @@ export const vi: Translation<typeof en> = {
   "contactLink.ogText": "Nhấn để mở trò chuyện với {name}. Không cần số điện thoại.",
   "contactLink.invited": "{name} đã mời bạn dùng Parley. Tạo tài khoản để nhắn tin: chỉ mất một phút và không cần số điện thoại.",
   "contactLink.invitedShort": "{name} đã mời bạn dùng Parley.",
+  "pins.limitTitle": "Bạn chỉ có thể ghim {count} trò chuyện",
+  "pins.limitBody": "Thay vào đó, hãy thêm trò chuyện này vào thư mục. Thư mục hiện dưới dạng bộ lọc ở đầu danh sách trò chuyện.",
+  "pins.addToFolder": "Thêm vào thư mục",
+  "pins.morePlus": "Ghim tới {count} với Parley Plus",
 };

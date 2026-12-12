@@ -463,6 +463,9 @@ export interface Chat {
   // alerts quiet.
   tone?: ToneName | "silent" | "default";
   vibrate?: VibrateChoice;
+  // This person's own ring for calls from this chat (Chat info → Notifications, Parley Plus; lib/ringtones.ts). Missing or
+  // "default": the chat's list's, then the app's (Settings → Notifications).
+  ringtone?: string;
   // This person's own choice for what loads by itself in this chat (Chat info → Media auto-download). Missing means
   // "default": the lists in Settings.
   mediaDownload?: ChatMediaDownload;
@@ -795,6 +798,8 @@ export interface Settings {
   listFilter: "all" | "unread" | "unanswered" | "favorites" | "groups" | "personal";
   // The sound an incoming message plays while Parley is open, when Sounds is on.
   tone: ToneName;
+  // The ring of an incoming call while Parley is open (lib/ringtones.ts): "classic", or one of Plus's.
+  ringtone: string;
   // New chats start with this disappearing-messages timer. Each chat can still change its own.
   defaultDisappearing: Disappearing;
   // How long call logs are kept, on the timers that messages use. Off keeps them until they're deleted.
@@ -892,6 +897,11 @@ export interface ChatFolder {
   chatIds: Id[];
   // Chats a folder takes in by itself, and leaves out, besides the ones picked for it (lib/folders.ts, inFolder).
   rules?: FolderRules;
+  // Parley Plus ("Upgrade your lists", as WhatsApp Plus has): a theme, an alert tone and a ringtone for every chat in the list,
+  // chats added later too. A chat's own choice still wins (lib/folders.ts, listSetting). Missing: the app's.
+  wallpaper?: string;
+  tone?: ToneName | "silent";
+  ringtone?: string;
 }
 
 export interface FolderRules {

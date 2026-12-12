@@ -437,4 +437,8 @@ export const sq: Translation<typeof en> = {
   "contactLink.ogText": "Prek për të hapur një bisedë me {name}. Nuk duhet numër telefoni.",
   "contactLink.invited": "{name} të ftoi në Parley. Krijo një llogari për t’i shkruar: zgjat një minutë dhe nuk duhet numër telefoni.",
   "contactLink.invitedShort": "{name} të ftoi në Parley.",
+  "pins.limitTitle": "Mund të fiksoni vetëm {count} biseda",
+  "pins.limitBody": "Në vend të kësaj, shtojeni bisedën në një dosje. Dosjet shfaqen si filtra në krye të bisedave.",
+  "pins.addToFolder": "Shtoje në dosje",
+  "pins.morePlus": "Fiksoni deri në {count} me Parley Plus",
 };

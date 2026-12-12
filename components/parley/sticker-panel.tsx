@@ -3,24 +3,29 @@
 // The Stickers tab of the composer's emoji panel. From the top: a search over the stickers' names, a bar of the
 // sections to jump between, then one scrolling list: Recent (one row), Favourites, Your stickers (with the tile that
 // makes one from a photo, a video or a GIF, and Send as pack), the packs added from chats, and the six built-in packs
-// (lib/stickers.ts). Every sticker plays while it can be seen (sticker-art.tsx). A long press, or a right click, on a
+// (lib/stickers.ts). Parley Plus stickers come right after Your stickers for a member, and last, locked, for anyone
+// they're offered to. Every sticker plays while it can be seen (sticker-art.tsx). A long press, or a right click, on a
 // sticker offers Add to favourites, and Delete for one's own. The lists live on this device only (lib/sticker-store.ts).
 
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { Clock3, Heart, HeartOff, ImagePlus, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
+import { Clock3, Gem, Heart, HeartOff, ImagePlus, Lock, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
 import type { Key } from "@/lib/i18n";
-import { ALL_PACK_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
+import { ALL_PACK_STICKERS, PLUS_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
 import { pictureIdOf, pictureRef, removeOwnSticker, removePack, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
 import { useI18n } from "./i18n";
 import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
 import { useApp } from "./provider";
 import { spring } from "./ui";
 import { useTuck } from "./panel-tuck";
-import { OwnSticker, PackStickerImage, stickerName } from "./sticker-art";
+import { OwnSticker, PackStickerImage, PlusSticker, stickerName } from "./sticker-art";
+import { inPhoneApp } from "@/lib/native/plugin";
+import dynamic from "next/dynamic";
+
+const PerkSheet = dynamic(() => import("./plus-perks").then((m) => m.PerkSheet), { ssr: false });
 
 // How long a tap on the section bar holds its highlight while the list scrolls there (see jump).
 function holdFor(hold: { current: number }, ms: number) {
@@ -30,10 +35,10 @@ function held(hold: { current: number }): boolean {
   return performance.now() < hold.current;
 }
 
-export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string };
+export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string } | { kind: "plus"; id: string };
 
 // An added pack's section is "added-<its id>".
-type Section = "recent" | "favourites" | "yours" | StickerPackId | `added-${string}`;
+type Section = "recent" | "favourites" | "yours" | "plus" | StickerPackId | `added-${string}`;
 
 const PACK_NAMES: Record<StickerPackId, Key> = {
   reactions: "media.sticker.pack.reactions",
@@ -44,7 +49,7 @@ const PACK_NAMES: Record<StickerPackId, Key> = {
   animals: "media.sticker.pack.animals",
 };
 
-const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon };
+const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon, plus: Gem };
 
 // A sticker as the panel lists it: a built-in one, or a picture kept on this device (a looping clip when `clip`).
 type Cell = { ref: string; pack: PackSticker; url?: undefined; own: false; clip?: undefined } | { ref: string; pack?: undefined; url: string; own: boolean; clip: boolean };
@@ -72,7 +77,12 @@ function offsetIn(list: HTMLElement, el: HTMLElement): number {
 
 export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPick: (pick: StickerPick) => void; onCreate: () => void; onSharePack?: () => void; onBrowse?: () => void }) {
   const { t, dir } = useI18n();
-  const { toast } = useApp();
+  const { toast, state } = useApp();
+  // Parley Plus's stickers, where Plus has a place: an account with Plus sends them; anyone else's tap opens what Plus is.
+  // Left out where Plus isn't sold and the account hasn't got it (the phone app).
+  const member = !!state.plusOn && !!state.plus?.plus;
+  const [perk, setPerk] = useState(false);
+  const plus = member || (!!state.plusOn && !inPhoneApp()) ? { member, onLocked: () => setPerk(true) } : undefined;
   const shelf = useShelf();
   const [q, setQ] = useState("");
   const [menu, setMenu] = useState<{ cell: Cell; x: number; y: number; below: boolean; scrollTop: number } | null>(null);
@@ -96,8 +106,11 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
     ...(recent.length ? (["recent"] as const) : []),
     ...(favourites.length ? (["favourites"] as const) : []),
     "yours",
+    // A member's Plus stickers sit with their own; for everyone else the locked ones come after the free packs.
+    ...(plus?.member ? (["plus"] as const) : []),
     ...added.map((p) => `added-${p.pack.id}` as const),
     ...STICKER_PACKS.map((p) => p.id),
+    ...(plus && !plus.member ? (["plus"] as const) : []),
   ];
   // The list always opens at its top, so Recent is the first thing seen.
   const [active, setActive] = useState<Section>(sections[0]);
@@ -242,6 +255,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
         ? t("thread.sticker.favourites")
         : s === "yours"
           ? t("thread.sticker.yours")
+          : s === "plus"
+            ? t("settings.plus.title")
           : s.startsWith("added-")
             ? (added.find((p) => `added-${p.pack.id}` === s)?.pack.name ?? "")
             : t(PACK_NAMES[s as StickerPackId]);
@@ -260,6 +275,38 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
     }
   };
 
+  const plusSection = plus && (
+    <section data-section="plus" aria-label={sectionName("plus")} data-plus-stickers={plus.member ? "member" : "locked"}>
+      <h4 className={cn(heading, "flex items-center gap-1.5")}>
+        <Gem size={12} strokeWidth={2.2} aria-hidden />
+        {sectionName("plus")}
+      </h4>
+      <div className={grid}>
+        {PLUS_STICKERS.map((st) => {
+          const name = stickerName(st, t);
+          return (
+            <button
+              key={st.id}
+              type="button"
+              data-sticker={st.id}
+              data-flight-tile
+              aria-label={plus.member ? t("thread.sticker.sendNamed", { name }) : t("settings.plus.lockedLabel", { name })}
+              title={name}
+              onClick={() => (plus.member ? onPick({ kind: "plus", id: st.id }) : plus.onLocked())}
+              className="group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[6%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:scale-[0.92]"
+            >
+              <PlusSticker id={st.id} className="size-full transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
+              {!plus.member && (
+                <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-5 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.18)]">
+                  <Lock size={10} strokeWidth={2.4} />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
   return (
     <div
       ref={rootRef}
@@ -399,6 +446,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                 {own.map((c) => cellButton(c, `o-${c.ref}`))}
               </div>
             </section>
+            {plus?.member && plusSection}
             {added.map(({ pack, cells }) => (
               <section key={pack.id} data-section={`added-${pack.id}`} data-added-pack={pack.from} aria-label={pack.name}>
                 <h4 className={cn(heading, "flex items-center justify-between gap-2")}>
@@ -422,6 +470,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                 <div className={grid}>{p.stickers.map((s) => cellButton({ ref: s.id, pack: s, own: false }, s.id))}</div>
               </section>
             ))}
+            {plus && !plus.member && plusSection}
             <p className="px-3 pt-4 pb-1 text-center text-[11px] leading-snug text-muted-foreground/80">{t("thread.sticker.credit")}</p>
           </>
         )}
@@ -471,6 +520,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
           </motion.div>
         )}
       </AnimatePresence>
+      {plus && !plus.member && <PerkSheet perk={perk ? "stickers" : null} onClose={() => setPerk(false)} />}
     </div>
   );
 }

@@ -478,4 +478,5 @@ export const tr: Translation<typeof en> = {
   "schedule.tooManyRepeats": "En fazla {count} tekrarlanan mesajınız olabilir. Önce birini durdurun.",
   "calls.answeredElsewhere": "Bu aramayı başka bir cihazda yanıtladınız.",
   "status.videoEditFailed": "Bu video bu cihazda düzenlenemedi. Değişiklik yapmadan paylaşın veya başka bir video seçin.",
+  "chats.pinLimit": "En fazla {count} sohbet sabitleyebilirsiniz.",
 };

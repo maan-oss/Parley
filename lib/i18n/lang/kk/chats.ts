@@ -437,4 +437,8 @@ export const kk: Translation<typeof en> = {
   "contactLink.ogText": "{name} пайдаланушысымен чат ашу үшін түртіңіз. Телефон нөмірі керек емес.",
   "contactLink.invited": "{name} сізді Parley-ге шақырды. Жазу үшін аккаунт ашыңыз: бір минут кетеді, телефон нөмірі керек емес.",
   "contactLink.invitedShort": "{name} сізді Parley-ге шақырды.",
+  "pins.limitTitle": "Бекітілген чаттар шегіне жеттіңіз ({count})",
+  "pins.limitBody": "Оның орнына чатты қалтаға қосыңыз. Қалталар чаттарыңыздың үстінде сүзгі ретінде көрінеді.",
+  "pins.addToFolder": "Қалтаға қосу",
+  "pins.morePlus": "Parley Plus арқылы {count} чатқа дейін бекітіңіз",
 };

@@ -437,4 +437,8 @@ export const pa: Translation<typeof en> = {
   "contactLink.ogText": "{name} ਨਾਲ ਚੈਟ ਖੋਲ੍ਹਣ ਲਈ ਟੈਪ ਕਰੋ। ਫ਼ੋਨ ਨੰਬਰ ਦੀ ਲੋੜ ਨਹੀਂ।",
   "contactLink.invited": "{name} ਨੇ ਤੁਹਾਨੂੰ Parley 'ਤੇ ਸੱਦਿਆ ਹੈ। ਮੈਸੇਜ ਕਰਨ ਲਈ ਖਾਤਾ ਬਣਾਓ: ਇੱਕ ਮਿੰਟ ਲੱਗਦਾ ਹੈ, ਅਤੇ ਫ਼ੋਨ ਨੰਬਰ ਦੀ ਲੋੜ ਨਹੀਂ।",
   "contactLink.invitedShort": "{name} ਨੇ ਤੁਹਾਨੂੰ Parley 'ਤੇ ਸੱਦਿਆ ਹੈ।",
+  "pins.limitTitle": "ਤੁਸੀਂ ਸਿਰਫ਼ {count} ਚੈਟਾਂ ਪਿੰਨ ਕਰ ਸਕਦੇ ਹੋ",
+  "pins.limitBody": "ਇਸ ਦੀ ਥਾਂ ਇਸ ਚੈਟ ਨੂੰ ਕਿਸੇ ਫ਼ੋਲਡਰ ਵਿੱਚ ਜੋੜੋ। ਫ਼ੋਲਡਰ ਤੁਹਾਡੀਆਂ ਚੈਟਾਂ ਦੇ ਉੱਪਰ ਫ਼ਿਲਟਰਾਂ ਵਜੋਂ ਦਿਸਦੇ ਹਨ।",
+  "pins.addToFolder": "ਇਸ ਦੀ ਥਾਂ ਫ਼ੋਲਡਰ ਵਿੱਚ ਜੋੜੋ",
+  "pins.morePlus": "Parley Plus ਨਾਲ {count} ਤੱਕ ਪਿੰਨ ਕਰੋ",
 };

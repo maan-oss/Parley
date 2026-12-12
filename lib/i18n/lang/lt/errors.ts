@@ -485,4 +485,5 @@ export const lt: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Galite turėti iki {count} kartojamų žinučių. Pirmiausia sustabdykite vieną.",
   "calls.answeredElsewhere": "Į šį skambutį atsiliepėte kitame įrenginyje.",
   "status.videoEditFailed": "Šiame įrenginyje nepavyko redaguoti šio vaizdo įrašo. Bendrinkite jį be pakeitimų arba pasirinkite kitą.",
+  "chats.pinLimit": "Pasiekėte prisegtų pokalbių ribą ({count}).",
 };

@@ -437,4 +437,8 @@ export const hu: Translation<typeof en> = {
   "contactLink.ogText": "Koppints, és csevegés nyílik vele: {name}. Telefonszám nem kell.",
   "contactLink.invited": "{name} meghívott a Parley-re. Hozz létre fiókot, hogy írhass neki: egy perc az egész, és nem kell telefonszám.",
   "contactLink.invitedShort": "{name} meghívott a Parley-re.",
+  "pins.limitTitle": "Legfeljebb {count} csevegést tűzhet ki",
+  "pins.limitBody": "Adja inkább hozzá a csevegést egy mappához. A mappák szűrőként jelennek meg a csevegések tetején.",
+  "pins.addToFolder": "Hozzáadás mappához",
+  "pins.morePlus": "Akár {count} kitűzése a Parley Plusszal",
 };

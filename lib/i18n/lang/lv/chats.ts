@@ -455,4 +455,8 @@ export const lv: Translation<typeof en> = {
   "contactLink.ogText": "Pieskarieties, lai atvērtu tērzēšanu ar {name}. Tālruņa numurs nav vajadzīgs.",
   "contactLink.invited": "{name} jūs aicina uz Parley. Izveidojiet kontu, lai rakstītu: tas aizņem minūti, un tālruņa numurs nav vajadzīgs.",
   "contactLink.invitedShort": "{name} jūs aicina uz Parley.",
+  "pins.limitTitle": "Sasniegts piesprausto tērzēšanu ierobežojums ({count})",
+  "pins.limitBody": "Tā vietā pievienojiet tērzēšanu mapei. Mapes redzamas kā filtri tērzēšanu augšā.",
+  "pins.addToFolder": "Pievienot mapei",
+  "pins.morePlus": "Ar Parley Plus piespraudiet līdz {count}",
 };

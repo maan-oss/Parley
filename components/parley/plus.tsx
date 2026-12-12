@@ -6,14 +6,15 @@
 // phone apps, where Plus isn't sold (lib/native/plugin.ts).
 
 import { startTransition, useCallback, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Check, ChevronRight, Film, Gift, Lock, MessageCircle, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
-import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isCustomAppTheme, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
-import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
+import { Check, Gem, Gift, Lock, Sparkles } from "lucide-react";
+import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
+import { applyPlusLook } from "@/lib/plus-look";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
+import { PLUS_STICKERS } from "@/lib/stickers";
 import { livingSceneOf } from "./living-scene";
-import { PerkPreview, PlusHero, type PerkKey } from "./plus-showcase";
 import { bubbleName } from "./theme-bubbles";
 import { AUTO_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape } from "@/lib/bubbles";
 import { cn } from "@/lib/cn";
@@ -22,16 +23,16 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, FitText, Group, IconButton, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Avatar, Button, FitText, Group, IconButton, Row, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
+import { MAIN_PERKS, MORE_PERKS, PERKS, PerkSheet, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
+import { FoldersSheet, RingtoneSheet, iconSrc } from "./plus-pages";
+import { PlusSticker, stickerName } from "./sticker-art";
 
 // Plus's living scenes: the one this account chose moving on the banner, and a still of each on its tile. Loaded only here.
 const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
 export const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
-
-// The own-colour mixer lives with the pickers (a big module); it loads when the swatch is first opened.
-const ColourMixer = dynamic(() => import("./pickers").then((m) => m.ColourMixer), { ssr: false });
 
 export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean };
 type PriceView = { amount: number; currency: string; interval: Interval };
@@ -124,19 +125,6 @@ function dateText(ms: number | undefined, lang: string): string {
   return new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(ms));
 }
 
-// The colour sets and browser icons Plus includes, in the order they show. "ink" and "default" are what everyone has.
-const COLOUR_CHOICES = [DEFAULT_APP_THEME, "tide", "ember", "fern", "dusk", "rose"] as const;
-const ICON_CHOICES = [DEFAULT_APP_ICON, "tide", "ember", "fern", "dusk", "rose"] as const;
-const COLOUR_NAME = {
-  ink: "settings.plus.colour.ink",
-  tide: "settings.plus.colour.tide",
-  ember: "settings.plus.colour.ember",
-  fern: "settings.plus.colour.fern",
-  dusk: "settings.plus.colour.dusk",
-  rose: "settings.plus.colour.rose",
-} as const;
-const iconSrc = (id: string) => (id === DEFAULT_APP_ICON ? "/icon.svg" : `/plus-icons/${id}.svg`);
-
 // A look is one choice of the three things Plus adds, set together: the app colours, the chat wallpaper that every chat
 // without its own uses, and the browser icon. Each part is still changed on its own below. Every look is named for the
 // colour set it carries, so the names are the ones the colour sets already have.
@@ -162,7 +150,7 @@ export function PlusPanel({ onClose }: { onClose?: () => void }) {
 function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: boolean }) {
   const t = useT();
   const { lang, errorText } = useI18n();
-  const { state } = useApp();
+  const { state, act } = useApp();
   const { status, refresh } = usePlus(true);
   const [ret] = useState<Return>(readReturn);
   const [prices, setPrices] = useState<Prices>(null);
@@ -181,8 +169,6 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   // A member's card wears the look they chose (its wallpaper, its bubble colour); everyone else sees Dawn.
   const chosenWall = state.settings.wallpaperDefault;
   const look = findWallpaper(status?.plus && chosenWall.startsWith("plus-") ? chosenWall : "plus-dawn") ?? findWallpaper("plus-dawn");
-  // A browser's tab icon means nothing in the phone app, so it isn't offered there.
-  const icons = !inPhoneApp();
 
   // Prices, when there is something to buy.
   useEffect(() => {
@@ -288,6 +274,25 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
       ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
       : t("settings.plus.renewsOn", { date: dateText(status?.endsAt, lang) });
 
+  // Where the way to pay is: in view, the button that floats at the foot of the page steps aside.
+  const [buyRef, buyInView] = useSeen<HTMLDivElement>();
+  const toPlans = () => document.querySelector("[data-plus-buy]")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" });
+  const [stickers, setStickers] = useState(false);
+  const [ringing, setRinging] = useState(false);
+  const [folders, setFolders] = useState(false);
+  const router = useRouter();
+  // A member's row goes to the thing itself; anyone else's opens what it is (PerkSheet).
+  const openPerk = (key: PerkKey) => {
+    if (!plusNow) return setPerk(key);
+    if (key === "icon") return router.push("/settings/plus-icon");
+    if (key === "colours") return router.push("/settings/plus-colour");
+    if (key === "ringtones") return setRinging(true);
+    if (key === "lists") return setFolders(true);
+    if (key === "stickers") return setStickers(true);
+    setPerk(key);
+  };
+  const priceLine = monthly && once ? t("settings.plus.priceLine", { monthly: formatPrice(monthly.amount, monthly.currency, lang), once: formatPrice(once.amount, once.currency, lang) }) : null;
+
   // The choice of plan, or that a payment is being confirmed, or that Plus is coming. A member's Plus is in the banner card instead.
   const subscription = (
     confirming ? (
@@ -351,6 +356,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
               <Button className="w-full" onClick={() => void start()} disabled={busy || !chosen}>
                 {busy ? t("settings.plus.opening") : t("settings.plus.continue")}
               </Button>
+              {plan === "monthly" && <p className="px-2 text-center text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.renewNote")}</p>}
             </>
           )}
         </div>
@@ -358,10 +364,9 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   );
 
   return (
-    <div className="flex flex-col gap-5 px-4 pb-10 md:px-5">
+    <div className="flex flex-col gap-6 px-4 pb-10 md:px-5" data-plus-page={plusNow ? "member" : "offer"}>
       {/* A member's card is theirs: the wallpaper of the look they chose, their picture large at its corner in a ring of the
-          Plus metal, "You have Parley Plus" beside it. Before it's bought the looks below are the whole of the top of the page
-          (the page's own title already says what it is). */}
+          Plus metal, "You have Parley Plus" beside it. Before it's bought, as WhatsApp's: the icon, what Plus is, its price. */}
       {plusNow ? (
         <div className="glass overflow-hidden rounded-[26px]">
           <div aria-hidden className="relative h-[120px]" style={{ background: look?.css }}>
@@ -384,23 +389,31 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           </div>
         </div>
       ) : (
-        <h2 className="sr-only">{t("settings.plus.title")}</h2>
+        <div className="flex flex-col items-center pt-1 text-center" data-plus-offer>
+          <h2 className="sr-only">{t("settings.plus.title")}</h2>
+          <IconParade />
+          <p className="mt-5 text-[27px] leading-tight font-bold tracking-[-0.022em] text-balance">{t("settings.plus.offerTitle")}</p>
+          <p className="mt-1.5 max-w-[330px] text-[15px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.offerText")}</p>
+          {selling && (
+            <p className="mt-2.5 min-h-5 text-[13.5px] text-muted-foreground" suppressHydrationWarning>
+              {priceLine ?? <span aria-hidden className="skeleton-bar inline-block h-[14px] w-44 rounded-full bg-foreground/[0.07] align-middle" />}
+            </p>
+          )}
+        </div>
       )}
+
+      {/* What Plus gives, as WhatsApp Plus lists it: each row opens that one thing (or, with Plus, goes to it). */}
+      <PerkRows keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t(plusNow ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} />
 
       {plusNow ? (
         <>
-          {/* A member's page is what Plus lets them set. */}
+          {/* A member's page is also what Plus lets them set for their chats. */}
           <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
-          <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} icons={icons} />
+          <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
           <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
         </>
       ) : (
-        // Before it's bought, what it is, as WhatsApp shows its Plus: the artwork (a phone going through the looks), then what
-        // Plus gives, each opening a drawer that shows that one thing. Not the settings themselves.
-        <>
-          <PlusHero />
-          <PerkList icons={icons} onOpen={setPerk} />
-        </>
+        <PerkRows keys={MORE_PERKS} onOpen={openPerk} label={t("settings.plus.forChats")} />
       )}
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
@@ -411,7 +424,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           when it next renews (or ends, or that it is theirs for good), the way to manage it, and a monthly subscription's way
           out (it runs to the end of the period it is in) or, once set to end, the way to keep it after all. */}
       {!plusNow ? (
-        <div className="pt-1" data-plus-buy>
+        <div ref={buyRef} className="pt-1" data-plus-buy>
           {subscription}
         </div>
       ) : (
@@ -439,6 +452,31 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           )}
         </div>
       )}
+
+      {/* The way to get Plus, floating at the foot of the page as WhatsApp keeps its button in reach, until the plans are in
+          view: then it steps aside for them. A tap goes down to them. */}
+      {!plusNow && selling && !confirming && (
+        <div className="pointer-events-none sticky bottom-[calc(env(safe-area-inset-bottom)+14px)] z-10 -mt-3 flex justify-center">
+          <AnimatePresence initial={false}>
+            {!buyInView && (
+              <motion.div
+                key="get"
+                className="pointer-events-auto"
+                initial={reduce ? false : { opacity: 0, transform: "translateY(14px) scale(0.96)" }}
+                animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+                exit={reduce ? undefined : { opacity: 0, transform: "translateY(14px) scale(0.96)", transition: { duration: 0.16 } }}
+                transition={spring}
+              >
+                <Button className="h-12 px-7 text-[16px] shadow-[0_16px_32px_-14px_rgb(0_0_0/0.5)]" onClick={toPlans} data-plus-get>
+                  <Gem size={17} strokeWidth={2.2} aria-hidden />
+                  {t("settings.plus.getPlus")}
+                </Button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
       <Sheet open={asking} onClose={() => setAsking(false)} title={t("settings.plus.cancelTitle")}>
         <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
           <p className="text-[14.5px] leading-relaxed text-muted-foreground" suppressHydrationWarning>
@@ -459,27 +497,15 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         </div>
       </Sheet>
 
-      {/* One thing Plus gives, shown on its own, with the way to get Plus under it. */}
-      <Sheet open={!!perk} onClose={() => setPerk(null)} title={perk ? t(PERK_WORDS[perk].title) : ""}>
-        {perk && (
-          <div className="flex flex-col gap-4 px-5 pb-6" data-plus-perk={perk}>
-            <PerkPreview perk={perk} />
-            <p className="text-center text-[15px] leading-snug text-pretty text-muted-foreground">{t(PERK_WORDS[perk].text)}</p>
-            {selling && (
-              <Button
-                className="w-full"
-                onClick={() => {
-                  setPerk(null);
-                  // To the plans at the foot of the page, where it's bought.
-                  window.setTimeout(() => document.querySelector("[data-plus-buy]")?.scrollIntoView({ behavior: "smooth", block: "end" }), 260);
-                }}
-              >
-                {t("settings.plus.getPlus")}
-              </Button>
-            )}
-          </div>
-        )}
-      </Sheet>
+      {/* One thing Plus gives, on its own (plus-perks.tsx): its picture, what it is, and the way to get it. */}
+      <PerkSheet perk={perk} onClose={() => setPerk(null)} onGet={selling ? () => window.setTimeout(toPlans, 260) : undefined} member={plusNow} onOpen={() => {}} />
+      {plusNow && (
+        <>
+          <StickersSheet open={stickers} onClose={() => setStickers(false)} />
+          <RingtoneSheet open={ringing} onClose={() => setRinging(false)} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
+          <FoldersSheet open={folders} onClose={() => setFolders(false)} />
+        </>
+      )}
 
       {/* Shown once, and only after coming back from a payment. */}
       <AnimatePresence>
@@ -489,43 +515,78 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   );
 }
 
-// What Plus gives, each with its icon and a line on what it does: the list before Plus is bought, as the gift's sheet has it.
-// Each opens its own drawer (PerkPreview). The browser icon isn't offered in the phone app.
-const PERK_WORDS: Record<PerkKey, { title: Key; text: Key; icon: typeof Sparkles }> = {
-  looks: { title: "settings.plus.perk.looks", text: "settings.plus.perkText.looks", icon: Sparkles },
-  wallpapers: { title: "settings.plus.perk.wallpapers", text: "settings.plus.perkText.wallpapers", icon: Palette },
-  colours: { title: "settings.plus.perk.colours", text: "settings.plus.perkText.colours", icon: Paintbrush },
-  bubbles: { title: "thread.wallpaper.bubbleGroup", text: "thread.wallpaper.bubbleHint", icon: MessageCircle },
-  portrait: { title: "settings.plus.perk.portrait", text: "settings.plus.perkText.portrait", icon: PanelTop },
-  moving: { title: "settings.plus.perk.moving", text: "settings.plus.perkText.moving", icon: Film },
-  icon: { title: "settings.plus.perk.icon", text: "settings.plus.perkText.icon", icon: AppWindow },
-};
-function PerkList({ icons, onOpen }: { icons: boolean; onOpen: (perk: PerkKey) => void }) {
-  const t = useT();
-  const keys = (Object.keys(PERK_WORDS) as PerkKey[]).filter((k) => icons || k !== "icon");
+// Whether an element is on screen (half of it or more).
+function useSeen<T extends Element>(): [(el: T | null) => void, boolean] {
+  const [el, setEl] = useState<T | null>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [el]);
+  return [setEl, seen];
+}
+
+// The icon at the top of the Plus page, as WhatsApp's page has its mark: Parley's own, then each of Plus's icons in turn,
+// one fading into the next, on a soft light of the app's colour. Still under reduced motion.
+const PARADE = ["default", "gloss", "neon", "nebula", "candy", "clay", "sunset", "glitter", "velvet", "mono"];
+function IconParade() {
+  const reduce = usePrefersReducedMotion();
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    if (reduce) return;
+    const id = window.setInterval(() => setAt((i) => (i + 1) % PARADE.length), 2200);
+    return () => window.clearInterval(id);
+  }, [reduce]);
   return (
-    <section aria-labelledby="plus-perks" className="flex flex-col gap-2">
-      <h3 id="plus-perks" className="px-1 text-[17px] font-semibold">{t("settings.plus.whatYouGet")}</h3>
-      <ul className="glass flex flex-col overflow-hidden rounded-[22px] py-1" data-plus-perks-list>
-        {keys.map((key) => {
-          const { title, text, icon: Icon } = PERK_WORDS[key];
-          return (
-            <li key={key}>
-              <button type="button" onClick={() => onOpen(key)} className="flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]" data-plus-perk-row={key}>
-                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
-                  <Icon size={19} strokeWidth={1.9} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] leading-snug font-semibold">{t(title)}</span>
-                  <span className="mt-0.5 block text-[13.5px] leading-snug text-pretty text-muted-foreground">{t(text)}</span>
-                </span>
-                <ChevronRight size={18} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:rotate-180" />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+    <div className="relative grid size-[104px] place-items-center" aria-hidden data-plus-icon-parade>
+      <span className="absolute -inset-10 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--metal-mid)_26%,transparent),transparent)]" />
+      {PARADE.map((id, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={id}
+          src={id === "default" ? "/icon-192.png" : `/plus-icons/${id}-192.png`}
+          alt=""
+          width={92}
+          height={92}
+          draggable={false}
+          className={cn("absolute size-[92px] rounded-[24px] shadow-[0_18px_34px_-16px_rgb(0_0_0/0.55)] transition-[opacity,transform] duration-700 ease-out", i === at ? "scale-100 opacity-100" : "scale-[0.92] opacity-0")}
+        />
+      ))}
+    </div>
+  );
+}
+
+// What Plus gives, one row each, in a card, as WhatsApp's list: an outline icon, what it lets you do, a chevron.
+function PerkRows({ keys, onOpen, label }: { keys: PerkKey[]; onOpen: (key: PerkKey) => void; label: string }) {
+  const t = useT();
+  return (
+    <section aria-label={label} className="-mb-6" data-plus-perks-list>
+      <Group title={label}>
+        {keys.map((key) => (
+          <Row key={key} icon={PERKS[key].icon} title={t(PERKS[key].row)} onClick={() => onOpen(key)} />
+        ))}
+      </Group>
     </section>
+  );
+}
+
+// A member's stickers: all of Plus's, playing, and where to find them.
+function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.plus.row.stickers")}>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-stickers-sheet>
+        <div className="grid grid-cols-4 gap-1.5">
+          {PLUS_STICKERS.map((st) => (
+            <PlusSticker key={st.id} id={st.id} alt={stickerName(st, t)} className="size-full p-[6%]" />
+          ))}
+        </div>
+        <p className="px-1 text-center text-[14px] leading-snug text-muted-foreground">{t("settings.plus.stickersWhere")}</p>
+        <PlusIncluded />
+      </div>
+    </Sheet>
   );
 }
 
@@ -554,8 +615,7 @@ function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void 
   const { status } = usePlus(open);
   const { state } = useApp();
   const member = status ? !!status.plus : !!state.plus?.plus;
-  const icons = !inPhoneApp();
-  const perks = (Object.keys(PERK_WORDS) as PerkKey[]).filter((k) => icons || k !== "icon").map((key) => ({ key, ...PERK_WORDS[key] }));
+  const perks = [...shownPerks(MAIN_PERKS), ...MORE_PERKS].map((key) => ({ key, ...PERKS[key] }));
   const lasts =
     member && status
       ? status.interval === "once"
@@ -567,13 +627,13 @@ function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void 
   return (
     <Sheet open={open} onClose={onClose} title={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} description={lasts}>
       <ul className="flex flex-col px-4 pb-6" data-plus-perks>
-        {perks.map(({ key, icon: Icon, title, text }) => (
+        {perks.map(({ key, icon: Icon, row, text }) => (
           <li key={key} className="flex items-start gap-3.5 py-2.5">
             <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
               <Icon size={19} strokeWidth={1.9} />
             </span>
             <span className="min-w-0 flex-1 pt-px">
-              <span className="block text-[15px] leading-snug font-semibold">{t(title)}</span>
+              <span className="block text-[15px] leading-snug font-semibold">{t(row)}</span>
               <span className="mt-0.5 block text-[13.5px] leading-snug text-pretty text-muted-foreground">{t(text)}</span>
             </span>
             {member && <Check size={18} strokeWidth={2.2} aria-hidden className="mt-2.5 shrink-0 text-(--metal-mid) dark:text-(--metal-top)" />}
@@ -602,39 +662,23 @@ function later(change: () => void) {
 
 // "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
 // else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
-function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper, premium, icons }: { colour: string; icon: string; wallpaper: string; premium: boolean; icons: boolean }) {
+function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper, premium }: { colour: string; icon: string; wallpaper: string; premium: boolean }) {
   const t = useT();
   const { act, state } = useApp();
   const bubbleStyle = state.settings.bubbleDefault === AUTO_BUBBLE ? "plain" : bubbleShape(state.settings.bubbleDefault);
   const [shown, show] = useQuickPick({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper });
   const { colour, icon, wallpaper } = shown;
-  const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
-    if (!premium) return;
-    const next = { colour: patch.plusTheme ?? colour, icon: patch.appIcon ?? icon, wallpaper };
-    show(next);
-    applyPlusLook(next.colour, next.icon);
-    later(() => act({ type: "settings", patch }));
-  };
   const apply = (look: Look) => {
     if (!premium) return;
     show({ colour: look.colour, icon: look.icon, wallpaper: look.wallpaper });
     applyPlusLook(look.colour, look.icon);
     later(() => act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } }));
   };
-  // A colour of one's own, mixed here: the whole app takes it as the knob moves, and keeps it when Done is pressed.
-  const [mixing, setMixing] = useState(false);
-  const custom = isCustomAppTheme(colour) ? colour : null;
-  const live = (hex: string | null) => applyPlusLook(hex ? `c-${hex.replace("#", "").toLowerCase()}` : colour, icon);
-  const commit = (hex: string) => {
-    const id = `c-${hex.replace("#", "").toLowerCase()}`;
-    void setCustomTheme(id);
-    pick({ plusTheme: id });
-  };
   return (
     <>
     <section aria-labelledby="plus-look-set" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 px-1">
-        <h3 id="plus-look-set" className="text-[17px] font-semibold">{t("settings.plus.looks")}</h3>
+        <SectionLabel id="plus-look-set" className="px-3 pb-0">{t("settings.plus.looks")}</SectionLabel>
         {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
       </div>
       <div role="radiogroup" aria-label={t("settings.plus.looks")} className="grid grid-cols-2 gap-3">
@@ -677,98 +721,6 @@ function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallp
         })}
       </div>
     </section>
-    <section aria-labelledby="plus-looks" className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1 px-1">
-        <h3 id="plus-looks" className="text-[17px] font-semibold">{t("settings.plus.makeYours")}</h3>
-        {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
-      </div>
-      <Group>
-        <div className="flex flex-col gap-3 px-4 py-3.5">
-          <p className="text-[15px] font-medium">{t("settings.plus.colours")}</p>
-          <div role="radiogroup" aria-label={t("settings.plus.colours")} className="grid grid-cols-4 justify-items-center gap-3 sm:grid-cols-7 sm:gap-2.5">
-            {COLOUR_CHOICES.map((id) => {
-              const locked = isPremiumAppTheme(id) && !premium;
-              const on = id === colour;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  aria-label={t(COLOUR_NAME[id])}
-                  onClick={() => pick({ plusTheme: id })}
-                  disabled={locked}
-                  className="relative grid size-12 place-items-center rounded-full transition-transform duration-150 active:scale-[0.96]"
-                >
-                  {on && <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
-                  <span data-plus-theme={id} aria-hidden className="metal relative grid size-9 place-items-center rounded-full">
-                    {locked && <Lock size={13} strokeWidth={2} aria-hidden />}
-                  </span>
-                </button>
-              );
-            })}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={!!custom}
-              aria-label={t("thread.wallpaper.customColour")}
-              title={t("thread.wallpaper.customColour")}
-              onClick={() => premium && setMixing((m) => !m)}
-              disabled={!premium}
-              className="relative grid size-12 place-items-center rounded-full transition-transform duration-150 active:scale-[0.96]"
-            >
-              {custom && <span aria-hidden className="absolute inset-0 rounded-full ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
-              <span
-                aria-hidden
-                data-plus-theme={custom ? "custom" : undefined}
-                className={cn("relative grid size-9 place-items-center rounded-full", custom ? "metal" : "")}
-                style={custom ? undefined : { background: "conic-gradient(from 200deg, #e8615a, #e8b35a, #8ccf6a, #4fc2c9, #6b7cf0, #c66be0, #e8615a)" }}
-              >
-                {premium ? <Pipette size={14} strokeWidth={2} className={custom ? "" : "text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]"} /> : <Lock size={13} strokeWidth={2} className="text-white" />}
-              </span>
-            </button>
-          </div>
-          {/* The mixer for a colour of one's own (the one a chat's custom colour uses), under the swatches. */}
-          {mixing && premium && (
-            <ColourMixer hex={custom ? `#${custom.slice(2)}` : "#3a7bd5"} onLive={live} onCommit={commit} onDone={() => setMixing(false)} />
-          )}
-        </div>
-        {icons && <div id="plus-icons" className="flex flex-col gap-3 px-4 py-3.5">
-          <div className="flex flex-col gap-0.5">
-            <p className="text-[15px] font-medium">{t("settings.plus.icon")}</p>
-          </div>
-          <div role="radiogroup" aria-label={t("settings.plus.icon")} className="grid grid-cols-3 justify-items-center gap-3 sm:grid-cols-6 sm:gap-2.5">
-            {ICON_CHOICES.map((id) => {
-              const locked = isPremiumAppIcon(id) && !premium;
-              const on = id === icon;
-              const name = id === DEFAULT_APP_ICON ? t("settings.plus.iconDefault") : t(COLOUR_NAME[id]);
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  aria-label={name}
-                  onClick={() => pick({ appIcon: id })}
-                  disabled={locked}
-                  className="relative grid size-12 place-items-center rounded-[14px] transition-transform duration-150 active:scale-[0.96]"
-                >
-                  {on && <span aria-hidden className="absolute inset-0 rounded-[14px] ring-2 ring-foreground ring-offset-2 ring-offset-background" />}
-                  {/* A static 40 px tile of a tiny SVG: next/image would add nothing here. */}
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={iconSrc(id)} alt="" width={40} height={40} className={`block size-10 rounded-[11px] ${locked ? "opacity-55" : ""}`} />
-                  {locked && (
-                    <span aria-hidden className="absolute -bottom-0.5 -end-0.5 grid size-4 place-items-center rounded-full bg-background shadow-[0_1px_2px_rgb(31_29_26/0.2)]">
-                      <Lock size={9} strokeWidth={2.2} />
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </div>}
-      </Group>
-    </section>
     </>
   );
 }
@@ -787,7 +739,7 @@ function PlusBubbles({ choice: saved, wallpaper }: { choice: string; wallpaper: 
   const wall = findWallpaper(wallpaper.startsWith("plus-") ? wallpaper : "plus-dawn");
   return (
     <section aria-labelledby="plus-bubbles" className="flex flex-col gap-3">
-      <h3 id="plus-bubbles" className="px-1 text-[17px] font-semibold">{t("thread.wallpaper.bubbleGroup")}</h3>
+      <SectionLabel id="plus-bubbles" className="px-4 pb-0">{t("thread.wallpaper.bubbleGroup")}</SectionLabel>
       <div role="radiogroup" aria-labelledby="plus-bubbles" className="grid grid-cols-3 gap-2.5">
         {PLUS_BUBBLES.map((id) => {
           const on = shape === id;
@@ -833,7 +785,7 @@ function ChatStylePicker({ style: saved, premium }: { style: string; premium: bo
   return (
     <section aria-labelledby="plus-chat-style" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 px-1">
-        <h3 id="plus-chat-style" className="text-[17px] font-semibold">{t("settings.plus.chatStyle")}</h3>
+        <SectionLabel id="plus-chat-style" className="px-3 pb-0">{t("settings.plus.chatStyle")}</SectionLabel>
         {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
       </div>
       <div role="radiogroup" aria-label={t("settings.plus.chatStyle")} className="grid grid-cols-2 gap-3">

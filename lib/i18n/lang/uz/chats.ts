@@ -437,4 +437,8 @@ export const uz: Translation<typeof en> = {
   "contactLink.ogText": "{name} bilan chatni ochish uchun bosing. Telefon raqami kerak emas.",
   "contactLink.invited": "{name} sizni Parley’ga taklif qildi. Xabar yozish uchun hisob oching: bir daqiqa oladi va telefon raqami kerak emas.",
   "contactLink.invitedShort": "{name} sizni Parley’ga taklif qildi.",
+  "pins.limitTitle": "Mahkamlangan suhbatlar chegarasiga yetdingiz ({count})",
+  "pins.limitBody": "Buning o‘rniga suhbatni jildga qo‘shing. Jildlar suhbatlaringiz tepasida filtr sifatida ko‘rinadi.",
+  "pins.addToFolder": "Jildga qo‘shish",
+  "pins.morePlus": "Parley Plus bilan {count} tagacha mahkamlang",
 };

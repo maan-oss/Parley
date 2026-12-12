@@ -492,4 +492,5 @@ export const sl: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Imate lahko največ {count} ponavljajočih se sporočil. Najprej ustavite eno.",
   "calls.answeredElsewhere": "Na ta klic ste odgovorili v drugi napravi.",
   "status.videoEditFailed": "Tega videoposnetka ni bilo mogoče urediti v tej napravi. Delite ga brez sprememb ali izberite drugega.",
+  "chats.pinLimit": "Dosegli ste omejitev pripetih klepetov ({count}).",
 };

@@ -1636,6 +1636,12 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   };
   const sendSticker = (pick: StickerPick) => {
     setPanel(null);
+    // One of Parley Plus's (lib/stickers.ts, PLUS_STICKERS): only its id goes, like a built-in one.
+    if (pick.kind === "plus") {
+      sendTo({ kind: "sticker", meta: { sticker: pick.id }, replyToId: reply });
+      onCancelReply();
+      return;
+    }
     if (pick.kind === "pack") {
       sendTo({ kind: "sticker", meta: { sticker: pick.id }, replyToId: reply });
       onCancelReply();

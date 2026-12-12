@@ -478,4 +478,5 @@ export const vi: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Bạn có thể có tối đa {count} tin nhắn lặp lại. Hãy dừng một tin trước.",
   "calls.answeredElsewhere": "Bạn đã trả lời cuộc gọi này trên thiết bị khác.",
   "status.videoEditFailed": "Không thể chỉnh sửa video này trên thiết bị này. Hãy chia sẻ mà không chỉnh sửa, hoặc chọn video khác.",
+  "chats.pinLimit": "Bạn chỉ có thể ghim {count} trò chuyện.",
 };

@@ -447,4 +447,8 @@ export const ptPT: Translation<typeof en> = {
   "contactLink.ogText": "Toque para abrir uma conversa com {name}. Não é preciso número de telefone.",
   "contactLink.invited": "{name} convidou-o para o Parley. Crie uma conta para enviar mensagem: demora um minuto e não é preciso número de telefone.",
   "contactLink.invitedShort": "{name} convidou-o para o Parley.",
+  "pins.limitTitle": "Só pode afixar {count} conversas",
+  "pins.limitBody": "Em vez disso, adicione esta conversa a uma pasta. As pastas aparecem como filtros no topo das suas conversas.",
+  "pins.addToFolder": "Adicionar a uma pasta",
+  "pins.morePlus": "Afixe até {count} com o Parley Plus",
 };

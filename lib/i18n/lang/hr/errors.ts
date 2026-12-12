@@ -485,4 +485,5 @@ export const hr: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Možete imati do {count} ponavljajućih poruka. Prvo zaustavite jednu.",
   "calls.answeredElsewhere": "Na ovaj ste poziv odgovorili na drugom uređaju.",
   "status.videoEditFailed": "Ovaj videozapis nije bilo moguće urediti na ovom uređaju. Podijelite ga bez promjena ili odaberite drugi.",
+  "chats.pinLimit": "Dosegnuli ste ograničenje prikvačenih razgovora ({count}).",
 };

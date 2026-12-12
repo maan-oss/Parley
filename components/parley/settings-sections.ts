@@ -5,6 +5,9 @@ export const SECTION_TITLES: Record<string, Key> = {
   account: "settings.section.account",
   // Parley Plus (components/parley/plus.tsx): only offered where billing is set up, and never in the phone apps.
   plus: "settings.section.plus",
+  // Plus's own pages, opened from it (plus-pages.tsx).
+  "plus-colour": "settings.section.plusColour",
+  "plus-icon": "settings.section.plusIcon",
   privacy: "settings.section.privacy",
   // Settings → Safety: the security check-up and scam protection (settings.tsx, SafetySection).
   safety: "settings.section.safety",
@@ -28,6 +31,8 @@ export const SECTION_TITLES: Record<string, Key> = {
 // Pages opened from inside a section: on a computer the list keeps their section's row lit.
 export const SECTION_PARENTS: Record<string, string> = {
   "manage-storage": "storage",
+  "plus-colour": "plus",
+  "plus-icon": "plus",
   "chat-backup": "chats",
   accessibility: "appearance",
 };

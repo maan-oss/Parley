@@ -437,4 +437,8 @@ export const fi: Translation<typeof en> = {
   "contactLink.ogText": "Avaa keskustelu käyttäjän {name} kanssa napauttamalla. Puhelinnumeroa ei tarvita.",
   "contactLink.invited": "{name} kutsui sinut Parleyhin. Luo tili, niin voit lähettää viestin: se vie minuutin, eikä puhelinnumeroa tarvita.",
   "contactLink.invitedShort": "{name} kutsui sinut Parleyhin.",
+  "pins.limitTitle": "Voit kiinnittää vain {count} keskustelua",
+  "pins.limitBody": "Lisää keskustelu sen sijaan kansioon. Kansiot näkyvät suodattimina keskustelujesi yläosassa.",
+  "pins.addToFolder": "Lisää kansioon sen sijaan",
+  "pins.morePlus": "Kiinnitä jopa {count} Parley Plusilla",
 };

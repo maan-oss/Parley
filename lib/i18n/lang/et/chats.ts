@@ -437,4 +437,8 @@ export const et: Translation<typeof en> = {
   "contactLink.ogText": "Puuduta, et avada vestlus kasutajaga {name}. Telefoninumbrit pole vaja.",
   "contactLink.invited": "{name} kutsus sind Parleysse. Loo konto, et kirjutada: see võtab minuti ja telefoninumbrit pole vaja.",
   "contactLink.invitedShort": "{name} kutsus sind Parleysse.",
+  "pins.limitTitle": "Jõudsite kinnitatud vestluste piirini ({count})",
+  "pins.limitBody": "Lisage vestlus selle asemel kausta. Kaustad on vestluste kohal filtritena.",
+  "pins.addToFolder": "Lisa kausta",
+  "pins.morePlus": "Parley Plusiga kinnitage kuni {count}",
 };

@@ -478,4 +478,5 @@ export const ur: Translation<typeof en> = {
   "schedule.tooManyRepeats": "آپ کے زیادہ سے زیادہ {count} دہرائے جانے والے پیغامات ہو سکتے ہیں۔ پہلے ایک روکیں۔",
   "calls.answeredElsewhere": "آپ نے یہ کال کسی دوسری ڈیوائس پر اٹھائی۔",
   "status.videoEditFailed": "اس آلے پر یہ ویڈیو ترمیم نہیں ہو سکی۔ اسے بغیر تبدیلی کے شیئر کریں، یا کوئی اور منتخب کریں۔",
+  "chats.pinLimit": "آپ صرف {count} چیٹس پن کر سکتے ہیں۔",
 };

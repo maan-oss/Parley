@@ -478,4 +478,5 @@ export const si: Translation<typeof en> = {
   "schedule.tooManyRepeats": "ඔබට පුනරාවර්තන පණිවිඩ {count}ක් දක්වා තිබිය හැක. පළමුව එකක් නවත්වන්න.",
   "calls.answeredElsewhere": "ඔබ මෙම ඇමතුමට වෙනත් උපාංගයකින් පිළිතුරු දුන්නා.",
   "status.videoEditFailed": "මෙම උපාංගයේ මෙම වීඩියෝව සංස්කරණය කළ නොහැකි විය. වෙනස් නොකර බෙදාගන්න, නැතහොත් වෙනත් එකක් තෝරන්න.",
+  "chats.pinLimit": "ඔබට චැට් {count}ක් පමණක් ඉහළින් තැබිය හැක.",
 };

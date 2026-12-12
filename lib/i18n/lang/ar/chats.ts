@@ -473,4 +473,8 @@ export const ar: Translation<typeof en> = {
   "contactLink.ogText": "اضغط لفتح محادثة مع {name}. لا حاجة إلى رقم هاتف.",
   "contactLink.invited": "دعاك {name} إلى Parley. أنشئ حسابًا لمراسلته: يستغرق ذلك دقيقة، ولا حاجة إلى رقم هاتف.",
   "contactLink.invitedShort": "دعاك {name} إلى Parley.",
+  "pins.limitTitle": "بلغت الحد الأقصى للدردشات المثبتة ({count})",
+  "pins.limitBody": "أضف هذه الدردشة إلى مجلد بدلًا من ذلك. تظهر المجلدات كمرشحات أعلى دردشاتك.",
+  "pins.addToFolder": "إضافة إلى مجلد بدلًا من ذلك",
+  "pins.morePlus": "ثبّت حتى {count} مع Parley Plus",
 };

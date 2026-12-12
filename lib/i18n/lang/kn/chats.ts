@@ -437,4 +437,8 @@ export const kn: Translation<typeof en> = {
   "contactLink.ogText": "{name} ಅವರೊಂದಿಗೆ ಚಾಟ್ ತೆರೆಯಲು ಟ್ಯಾಪ್ ಮಾಡಿ. ಫೋನ್ ಸಂಖ್ಯೆ ಬೇಕಿಲ್ಲ.",
   "contactLink.invited": "{name} ಅವರು ನಿಮ್ಮನ್ನು Parley ಗೆ ಆಹ್ವಾನಿಸಿದ್ದಾರೆ. ಸಂದೇಶ ಕಳುಹಿಸಲು ಖಾತೆ ರಚಿಸಿ: ಒಂದು ನಿಮಿಷ ಸಾಕು, ಫೋನ್ ಸಂಖ್ಯೆ ಬೇಕಿಲ್ಲ.",
   "contactLink.invitedShort": "{name} ಅವರು ನಿಮ್ಮನ್ನು Parley ಗೆ ಆಹ್ವಾನಿಸಿದ್ದಾರೆ.",
+  "pins.limitTitle": "ನೀವು {count} ಚಾಟ್‌ಗಳನ್ನು ಮಾತ್ರ ಪಿನ್ ಮಾಡಬಹುದು",
+  "pins.limitBody": "ಬದಲಿಗೆ ಈ ಚಾಟ್ ಅನ್ನು ಫೋಲ್ಡರ್‌ಗೆ ಸೇರಿಸಿ. ಫೋಲ್ಡರ್‌ಗಳು ನಿಮ್ಮ ಚಾಟ್‌ಗಳ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಫಿಲ್ಟರ್‌ಗಳಾಗಿ ಕಾಣಿಸುತ್ತವೆ.",
+  "pins.addToFolder": "ಬದಲಿಗೆ ಫೋಲ್ಡರ್‌ಗೆ ಸೇರಿಸಿ",
+  "pins.morePlus": "Parley Plus ನೊಂದಿಗೆ {count} ವರೆಗೆ ಪಿನ್ ಮಾಡಿ",
 };

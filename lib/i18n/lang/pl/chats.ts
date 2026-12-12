@@ -479,4 +479,8 @@ export const pl: Translation<typeof en> = {
   "contactLink.ogText": "Dotknij, aby otworzyć czat z {name}. Numer telefonu nie jest potrzebny.",
   "contactLink.invited": "{name} zaprasza cię do Parley. Załóż konto, aby napisać: to zajmie minutę, a numer telefonu nie jest potrzebny.",
   "contactLink.invitedShort": "{name} zaprasza cię do Parley.",
+  "pins.limitTitle": "Osiągnięto limit przypiętych czatów ({count})",
+  "pins.limitBody": "Zamiast tego dodaj ten czat do folderu. Foldery wyświetlają się jako filtry na górze Twoich czatów.",
+  "pins.addToFolder": "Dodaj do folderu",
+  "pins.morePlus": "Przypnij do {count} z Parley Plus",
 };

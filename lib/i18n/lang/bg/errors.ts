@@ -478,4 +478,5 @@ export const bg: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Можете да имате до {count} повтарящи се съобщения. Първо спрете едно.",
   "calls.answeredElsewhere": "Отговорихте на това обаждане на друго устройство.",
   "status.videoEditFailed": "Това видео не можа да бъде редактирано на това устройство. Споделете го без промени или изберете друго.",
+  "chats.pinLimit": "Можете да закачите само {count} чата.",
 };

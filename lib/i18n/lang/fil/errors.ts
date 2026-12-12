@@ -478,4 +478,5 @@ export const fil: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Hanggang {count} umuulit na mensahe lang ang puwede. Itigil muna ang isa.",
   "calls.answeredElsewhere": "Sinagot mo ang tawag na ito sa ibang device.",
   "status.videoEditFailed": "Hindi ma-edit ang video na ito sa device na ito. Ibahagi ito nang walang pagbabago, o pumili ng iba.",
+  "chats.pinLimit": "{count} chat lang ang puwede mong i-pin.",
 };

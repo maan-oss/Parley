@@ -478,4 +478,5 @@ export const zhCN: Translation<typeof en> = {
   "schedule.tooManyRepeats": "最多可以有 {count} 条重复消息。请先停止一条。",
   "calls.answeredElsewhere": "你已在另一台设备上接听了此通话。",
   "status.videoEditFailed": "无法在此设备上编辑这个视频。可以不做修改直接分享，或选择其他视频。",
+  "chats.pinLimit": "最多只能置顶 {count} 个聊天。",
 };

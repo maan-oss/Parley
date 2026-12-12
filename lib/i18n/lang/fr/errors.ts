@@ -478,4 +478,5 @@ export const fr: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Vous pouvez avoir jusqu’à {count} messages répétés. Arrêtez-en un d’abord.",
   "calls.answeredElsewhere": "Vous avez répondu à cet appel sur un autre appareil.",
   "status.videoEditFailed": "Impossible de modifier cette vidéo sur cet appareil. Partagez-la sans modification ou choisissez-en une autre.",
+  "chats.pinLimit": "Vous ne pouvez épingler que {count} discussions.",
 };

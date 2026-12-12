@@ -487,4 +487,5 @@ export const cs: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Můžete mít nejvýše {count} opakovaných zpráv. Nejdřív jednu zastavte.",
   "calls.answeredElsewhere": "Tento hovor jste přijali na jiném zařízení.",
   "status.videoEditFailed": "Toto video nešlo na tomto zařízení upravit. Sdílejte ho beze změn, nebo vyberte jiné.",
+  "chats.pinLimit": "Dosáhli jste limitu připnutých chatů ({count}).",
 };

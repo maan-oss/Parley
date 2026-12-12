@@ -267,6 +267,19 @@ try {
   log(codeIn(bBadStyle) === "settings.unavailable", "an unknown chat header style is refused", codeIn(bBadStyle) ?? bBadStyle.slice(0, 80));
   const aStyle = await commit(A, { type: "settings", patch: { chatStyle: "portrait" } });
   log(/"ok":true/.test(aStyle), "a Plus account can choose the portrait chat header (positive control)", codeIn(aStyle) ?? "");
+  // Plus's ringtones, a folder's look and sounds, and pins past three: the same rule, held where they are saved.
+  const bRing = await commit(B, { type: "settings", patch: { ringtone: "marimba" } });
+  log(codeIn(bRing) === "plus.required", "a free account can't choose a Plus ringtone", codeIn(bRing) ?? bRing.slice(0, 80));
+  const bRingBad = await commit(B, { type: "settings", patch: { ringtone: "x" } });
+  log(codeIn(bRingBad) === "settings.unavailable", "an unknown ringtone is refused", codeIn(bRingBad) ?? bRingBad.slice(0, 80));
+  const bFolder = await commit(B, { type: "folders", folders: [{ id: `f${R}`, name: "Work", chatIds: [], ringtone: "kite" }] });
+  log(codeIn(bFolder) === "plus.required", "a free account can't give a folder a ringtone", codeIn(bFolder) ?? bFolder.slice(0, 80));
+  const aFolder = await commit(A, { type: "folders", folders: [{ id: `f${R}`, name: "Work", chatIds: [], ringtone: "kite", tone: "pop", wallpaper: "plus-dawn" }] });
+  log(/"ok":true/.test(aFolder), "a Plus account can give a folder a look and sounds (positive control)", codeIn(aFolder) ?? "");
+  const aFolderBad = await commit(A, { type: "folders", folders: [{ id: `f${R}`, name: "Work", chatIds: [], ringtone: "x", wallpaper: "nope" }] });
+  log(/"ok":true/.test(aFolderBad), "a folder's unknown ringtone and theme are dropped, not kept", codeIn(aFolderBad) ?? "");
+  const aRing = await commit(A, { type: "settings", patch: { ringtone: "marimba" } });
+  log(/"ok":true/.test(aRing), "a Plus account can choose a Plus ringtone (positive control)", codeIn(aRing) ?? "");
   const aColour = await commit(A, { type: "settings", patch: { plusTheme: "tide", appIcon: "ember" } });
   log(/"ok":true/.test(aColour), "a Plus account can choose a colour set and a browser icon (positive control)", codeIn(aColour) ?? "");
   const aCustom = await commit(A, { type: "settings", patch: { plusTheme: "c-3a7bd5" } });

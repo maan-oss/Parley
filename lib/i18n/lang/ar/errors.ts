@@ -502,4 +502,5 @@ export const ar: Translation<typeof en> = {
   "schedule.tooManyRepeats": "يمكنك إضافة ما يصل إلى {count} من الرسائل المتكررة. أوقف واحدة أولًا.",
   "calls.answeredElsewhere": "لقد أجبت عن هذه المكالمة على جهاز آخر.",
   "status.videoEditFailed": "تعذّر تعديل هذا الفيديو على هذا الجهاز. شاركه بدون تغييرات، أو اختر فيديو آخر.",
+  "chats.pinLimit": "بلغت الحد الأقصى للدردشات المثبتة ({count}).",
 };

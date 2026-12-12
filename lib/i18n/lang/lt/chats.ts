@@ -467,4 +467,8 @@ export const lt: Translation<typeof en> = {
   "contactLink.ogText": "Palieskite ir atsidarys pokalbis su {name}. Telefono numerio nereikia.",
   "contactLink.invited": "{name} pakvietė jus į Parley. Susikurkite paskyrą ir parašykite: tai užtruks minutę, telefono numerio nereikia.",
   "contactLink.invitedShort": "{name} pakvietė jus į Parley.",
+  "pins.limitTitle": "Pasiekėte prisegtų pokalbių ribą ({count})",
+  "pins.limitBody": "Vietoj to pridėkite pokalbį į aplanką. Aplankai rodomi kaip filtrai pokalbių viršuje.",
+  "pins.addToFolder": "Pridėti į aplanką",
+  "pins.morePlus": "Su Parley Plus prisekite iki {count}",
 };

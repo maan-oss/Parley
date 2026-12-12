@@ -437,4 +437,8 @@ export const id: Translation<typeof en> = {
   "contactLink.ogText": "Ketuk untuk membuka chat dengan {name}. Tidak perlu nomor telepon.",
   "contactLink.invited": "{name} mengundang Anda ke Parley. Buat akun untuk mengirim pesan: hanya semenit, dan tidak perlu nomor telepon.",
   "contactLink.invitedShort": "{name} mengundang Anda ke Parley.",
+  "pins.limitTitle": "Anda hanya bisa menyematkan {count} chat",
+  "pins.limitBody": "Tambahkan chat ini ke folder saja. Folder muncul sebagai filter di bagian atas chat Anda.",
+  "pins.addToFolder": "Tambahkan ke folder saja",
+  "pins.morePlus": "Sematkan hingga {count} dengan Parley Plus",
 };

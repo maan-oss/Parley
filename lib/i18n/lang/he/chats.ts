@@ -449,4 +449,8 @@ export const he: Translation<typeof en> = {
   "contactLink.ogText": "הקישו כדי לפתוח צ׳אט עם {name}. אין צורך במספר טלפון.",
   "contactLink.invited": "{name} הזמין/ה אתכם ל-Parley. צרו חשבון כדי לשלוח הודעה: זה לוקח דקה, ואין צורך במספר טלפון.",
   "contactLink.invitedShort": "{name} הזמין/ה אתכם ל-Parley.",
+  "pins.limitTitle": "הגעת למגבלת הצ'אטים הנעוצים ({count})",
+  "pins.limitBody": "אפשר להוסיף את הצ'אט לתיקייה במקום. תיקיות מופיעות כמסננים בראש הצ'אטים.",
+  "pins.addToFolder": "הוספה לתיקייה במקום",
+  "pins.morePlus": "נעיצה של עד {count} עם Parley Plus",
 };

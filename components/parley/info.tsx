@@ -50,6 +50,7 @@ import { EditableBanner, EditablePhoto, ExpandLook, bannerTone, loadExpand } fro
 import { BannerToneSheet } from "./banner-tone-sheet";
 import { PinSheet, useChatDecisions, useMuteToggle } from "./chat-controls";
 import { AddToFolderSheet } from "./folders";
+import { usePinChat } from "./pin-limit";
 import { LabelDot } from "./labels";
 import { LabelChatSheet } from "./label-sheets";
 import { BusinessDetails, BusinessPill } from "./business-view";
@@ -58,6 +59,7 @@ import { GroupPermissionsSheet, GroupTextSheet, RefusedSheet, permissionsSummary
 import { useI18n } from "./i18n";
 import { QrPlate } from "./qr-plate";
 import { requestChatSearch } from "./chat-search";
+import { chatWallpaperId } from "@/lib/folders";
 
 const SHORTCUT_LIMIT = 6;
 
@@ -127,6 +129,8 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const [notifyOpen, setNotifyOpen] = useState(false);
   const [mediaOpen, setMediaOpen] = useState(false);
   const [folderOpen, setFolderOpen] = useState(false);
+  // Pinning past the limit (three, twenty with Plus) offers a folder instead (pin-limit.tsx).
+  const pinChat = usePinChat(() => setFolderOpen(true));
   const [labelOpen, setLabelOpen] = useState(false);
   // The member whose tag is being set.
   const [tagFor, setTagFor] = useState<Id | null>(null);
@@ -246,7 +250,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       </button>
     );
   };
-  const wallId = chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper;
+  const wallId = chatWallpaperId(chat, state.settings.wallpaperDefault, state.folders);
   const wallLabel = wallpaperName(wallId, t);
   const bubbleLabel = bubbleName(chatBubble(chat.bubble, state.settings.bubbleDefault), t);
   const community = chat.communityId ? state.communities.find((c) => c.id === chat.communityId) : undefined;
@@ -289,7 +293,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const menu: MenuItem[] = [
     // The chat's own place in the list, as its row's menu has it: pinned, read or not, and a shortcut.
     // Pin and read-or-not as the two small tiles across the top of the menu.
-    { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, strip: true, onSelect: () => act({ type: "chat", chatId: chat.id, patch: { pinned: !chat.pinned } }) },
+    { key: "pin", label: chat.pinned ? t("chats.row.unpin") : t("chats.row.pin"), icon: chat.pinned ? PinOff : Pin, strip: true, onSelect: () => pinChat.toggle(chat) },
     {
       key: "read",
       strip: true,
@@ -992,6 +996,7 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       {mute.sheet}
       {decisions.sheets}
       <AddToFolderSheet chatId={folderOpen && !chat.locked && !chat.exited ? chat.id : null} onClose={() => setFolderOpen(false)} />
+      {pinChat.sheet}
       <LabelChatSheet chatId={labelOpen && !chat.locked && !chat.exited ? chat.id : null} onClose={() => setLabelOpen(false)} />
       <PinSheet
         open={pinAsk === "create"}

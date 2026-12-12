@@ -496,4 +496,5 @@ export const pl: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Możesz mieć do {count} powtarzanych wiadomości. Najpierw zatrzymaj jedną.",
   "calls.answeredElsewhere": "Odebrano to połączenie na innym urządzeniu.",
   "status.videoEditFailed": "Nie udało się edytować tego filmu na tym urządzeniu. Udostępnij go bez zmian lub wybierz inny.",
+  "chats.pinLimit": "Osiągnięto limit przypiętych czatów ({count}).",
 };

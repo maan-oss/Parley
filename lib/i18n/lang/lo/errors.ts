@@ -478,4 +478,5 @@ export const lo: Translation<typeof en> = {
   "schedule.tooManyRepeats": "ທ່ານມີຂໍ້ຄວາມທີ່ເຮັດຊ້ຳໄດ້ສູງສຸດ {count} ອັນ. ຢຸດອັນໜຶ່ງກ່ອນ.",
   "calls.answeredElsewhere": "ທ່ານໄດ້ຮັບສາຍນີ້ໃນອຸປະກອນອື່ນ.",
   "status.videoEditFailed": "ບໍ່ສາມາດແກ້ໄຂວິດີໂອນີ້ໃນອຸປະກອນນີ້ໄດ້. ແບ່ງປັນໂດຍບໍ່ປ່ຽນແປງ ຫຼື ເລືອກອັນອື່ນ.",
+  "chats.pinLimit": "ທ່ານປັກໝຸດແຊັດໄດ້ພຽງ {count} ອັນ.",
 };

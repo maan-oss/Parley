@@ -437,4 +437,8 @@ export const mk: Translation<typeof en> = {
   "contactLink.ogText": "Допрете за да отворите разговор со {name}. Не треба телефонски број.",
   "contactLink.invited": "{name} ве покани на Parley. Направете профил за да пишувате: трае една минута и не треба телефонски број.",
   "contactLink.invitedShort": "{name} ве покани на Parley.",
+  "pins.limitTitle": "Можете да закачите само {count} разговори",
+  "pins.limitBody": "Наместо тоа, додајте го разговорот во папка. Папките се прикажуваат како филтри на врвот на разговорите.",
+  "pins.addToFolder": "Додај во папка",
+  "pins.morePlus": "Закачете до {count} со Parley Plus",
 };

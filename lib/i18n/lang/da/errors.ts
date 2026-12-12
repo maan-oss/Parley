@@ -478,4 +478,5 @@ export const da: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Du kan have op til {count} gentagne beskeder. Stop én først.",
   "calls.answeredElsewhere": "Du besvarede opkaldet på en anden enhed.",
   "status.videoEditFailed": "Videoen kunne ikke redigeres på denne enhed. Del den uden ændringer, eller vælg en anden.",
+  "chats.pinLimit": "Du kan kun fastgøre {count} chats.",
 };

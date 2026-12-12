@@ -36,3 +36,38 @@ export function inFolder(folder: ChatFolder, chat: Pick<Chat, "id" | "kind" | "u
   if (r.excludeMuted && (chat.mutedUntil === "always" || chat.mutedUntil > now)) return false;
   return true;
 }
+
+// What a chat takes from its list (Parley Plus, "Upgrade your lists"): the first of the person's lists the chat is in that sets
+// `key`, in the order the lists are kept. A chat's own choice is read before this (lib/chat-sound.ts, lib/look.ts); a list only
+// fills in where the chat follows the app.
+export function listSetting<K extends "wallpaper" | "tone" | "ringtone">(
+  chat: Pick<Chat, "id" | "kind" | "unread" | "mutedUntil">,
+  folders: readonly ChatFolder[] | undefined,
+  key: K,
+  now = Date.now(),
+): ChatFolder[K] | undefined {
+  if (!folders?.length) return undefined;
+  for (const f of folders) if (f[key] !== undefined && inFolder(f, chat, now)) return f[key];
+  return undefined;
+}
+
+// The wallpaper a chat shows: its own, else its list's (Parley Plus), else the one in Settings (`fallback`).
+export function chatWallpaperId(
+  chat: (Partial<Pick<Chat, "id" | "kind" | "unread" | "mutedUntil">> & { wallpaper?: string }) | null | undefined,
+  fallback: string,
+  folders?: readonly ChatFolder[],
+): string {
+  if (chat?.wallpaper && chat.wallpaper !== "default") return chat.wallpaper;
+  const listed = chat?.id && chat.kind ? listSetting(chat as Pick<Chat, "id" | "kind" | "unread" | "mutedUntil">, folders, "wallpaper") : undefined;
+  return listed ?? fallback;
+}
+
+// A list's own look and sounds as they arrive from a browser (the server keeps only these shapes). `ok` says which ids are known.
+export function cleanListLook(raw: Partial<Pick<ChatFolder, "wallpaper" | "tone" | "ringtone">>, ok: { wallpaper: (id: string) => boolean; tone: (id: string) => boolean; ringtone: (id: string) => boolean }): Pick<ChatFolder, "wallpaper" | "tone" | "ringtone"> {
+  const out: Pick<ChatFolder, "wallpaper" | "tone" | "ringtone"> = {};
+  if (typeof raw.wallpaper === "string" && raw.wallpaper !== "default" && ok.wallpaper(raw.wallpaper)) out.wallpaper = raw.wallpaper;
+  if (typeof raw.tone === "string" && ok.tone(raw.tone)) out.tone = raw.tone;
+  if (typeof raw.ringtone === "string" && ok.ringtone(raw.ringtone)) out.ringtone = raw.ringtone;
+  return out;
+}
+

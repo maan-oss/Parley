@@ -78,6 +78,7 @@ import { LockGate } from "./chat-sheets";
 import { SavedFilesSheet, isFileMessage, useSaveToFiles } from "./saved-files";
 import { ScamWarning, type ChatRisk } from "./scam-warning";
 import { copiedName, TAKEOVER_WINDOW_MS } from "@/lib/identity-guard";
+import { chatWallpaperId } from "@/lib/folders";
 import { BusinessMark, GreetingCard, categoryName } from "./business-view";
 import { scamSignals, strangerReasons } from "@/lib/scam";
 import { useI18n } from "./i18n";
@@ -879,7 +880,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const rowState = useRowState(state, chatId);
 
   // The chat's theme. A photo theme's bubbles match the photo's own colour (photo-accent.ts).
-  const photoWall = usePhotoAccent(chat ? findWallpaper(chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper) : undefined);
+  const photoWall = usePhotoAccent(chat ? findWallpaper(chatWallpaperId(chat, state.settings.wallpaperDefault, state.folders)) : undefined);
   // A group's other call choices (voice chat, select people, call link, schedule) are in the header's … menu (canGroupCall).
   const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
   // Translate is offered only where something here can do it (translation.tsx).

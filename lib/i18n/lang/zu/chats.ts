@@ -437,4 +437,8 @@ export const zu: Translation<typeof en> = {
   "contactLink.ogText": "Thepha ukuze uvule ingxoxo no-{name}. Ayikho inombolo yocingo edingekayo.",
   "contactLink.invited": "U-{name} ukumeme ku-Parley. Yenza i-akhawunti ukuze umthumelele umlayezo: kuthatha umzuzu, futhi ayikho inombolo yocingo edingekayo.",
   "contactLink.invitedShort": "U-{name} ukumeme ku-Parley.",
+  "pins.limitTitle": "Ungaphina izingxoxo ezingu-{count} kuphela",
+  "pins.limitBody": "Esikhundleni salokho, engeza le ngxoxo efoldeni. Amafolda avela njengezihlungi phezulu kwezingxoxo zakho.",
+  "pins.addToFolder": "Engeza efoldeni esikhundleni salokho",
+  "pins.morePlus": "Phina zifike ku-{count} nge-Parley Plus",
 };

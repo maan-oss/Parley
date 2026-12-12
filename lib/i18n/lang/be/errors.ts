@@ -490,4 +490,5 @@ export const be: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Можна мець да {count} паўторных паведамленняў. Спачатку спыніце адно.",
   "calls.answeredElsewhere": "Вы адказалі на гэты выклік на іншай прыладзе.",
   "status.videoEditFailed": "Гэта відэа не ўдалося змяніць на гэтай прыладзе. Падзяліцеся ім без змен або выберыце іншае.",
+  "chats.pinLimit": "Можна замацаваць не больш за {count} чатаў.",
 };

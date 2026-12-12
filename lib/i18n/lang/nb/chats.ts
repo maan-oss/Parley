@@ -437,4 +437,8 @@ export const nb: Translation<typeof en> = {
   "contactLink.ogText": "Trykk for å åpne en chat med {name}. Du trenger ikke telefonnummer.",
   "contactLink.invited": "{name} har invitert deg til Parley. Opprett en konto for å sende melding: det tar et minutt, og du trenger ikke telefonnummer.",
   "contactLink.invitedShort": "{name} har invitert deg til Parley.",
+  "pins.limitTitle": "Du kan bare feste {count} chatter",
+  "pins.limitBody": "Legg heller chatten i en mappe. Mapper vises som filtre øverst i chattene dine.",
+  "pins.addToFolder": "Legg i mappe i stedet",
+  "pins.morePlus": "Fest opptil {count} med Parley Plus",
 };

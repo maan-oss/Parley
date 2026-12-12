@@ -478,4 +478,5 @@ export const pa: Translation<typeof en> = {
   "schedule.tooManyRepeats": "ਤੁਹਾਡੇ ਵੱਧ ਤੋਂ ਵੱਧ {count} ਦੁਹਰਾਏ ਜਾਣ ਵਾਲੇ ਸੁਨੇਹੇ ਹੋ ਸਕਦੇ ਹਨ। ਪਹਿਲਾਂ ਇੱਕ ਰੋਕੋ।",
   "calls.answeredElsewhere": "ਤੁਸੀਂ ਇਹ ਕਾਲ ਕਿਸੇ ਹੋਰ ਡਿਵਾਈਸ 'ਤੇ ਚੁੱਕੀ।",
   "status.videoEditFailed": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ ਇਹ ਵੀਡੀਓ ਸੰਪਾਦਿਤ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਬਿਨਾਂ ਬਦਲਾਅ ਦੇ ਸਾਂਝਾ ਕਰੋ, ਜਾਂ ਕੋਈ ਹੋਰ ਚੁਣੋ।",
+  "chats.pinLimit": "ਤੁਸੀਂ ਸਿਰਫ਼ {count} ਚੈਟਾਂ ਪਿੰਨ ਕਰ ਸਕਦੇ ਹੋ।",
 };

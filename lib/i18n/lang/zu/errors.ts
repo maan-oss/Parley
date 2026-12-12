@@ -478,4 +478,5 @@ export const zu: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Ungaba nemilayezo ephindwayo efika ku-{count}. Qala umise owodwa.",
   "calls.answeredElsewhere": "Uphendule le kholi kwenye idivayisi.",
   "status.videoEditFailed": "Le vidiyo ayikwazanga ukuhlelwa kule divayisi. Yabelana ngayo ngaphandle kwezinguquko, noma ukhethe enye.",
+  "chats.pinLimit": "Ungaphina izingxoxo ezingu-{count} kuphela.",
 };

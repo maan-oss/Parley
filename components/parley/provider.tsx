@@ -46,7 +46,7 @@ import { grantKeylessKeys, grantKeysTo } from "@/lib/e2e/group";
 import { pollMeta } from "@/lib/e2e/poll";
 import { eventMeta } from "@/lib/e2e/event";
 import { takeShares } from "@/lib/e2e/member-share";
-import { toneFor, vibrationFor } from "@/lib/chat-sound";
+import { toneFor, vibrationFor, silentChat } from "@/lib/chat-sound";
 import { listenForTaps, setFeelSound, setHapticsOn, vibrate } from "@/lib/haptics";
 import { openedReminders } from "./reminder-store";
 import { keepLoadedHistory } from "@/lib/message-pages";
@@ -1308,10 +1308,10 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       // The tone plays unless this very chat is open in front of the person: the chat's own (Chat info → Notifications), the
       // app's, or none for a chat set to Silent. A chat with its own vibration buzzes too, where the device can.
       const watching = !document.hidden && window.location.pathname.startsWith(`/chats/${chat.id}`);
-      const tone = toneFor(chat, s.settings);
-      // `toned` also keeps the desktop alert quiet: it has played its own tone, or the chat is set to Silent.
-      const toned = (s.settings.notifications.sounds && !watching && tone ? playTone(tone) : false) || chat.tone === "silent";
-      const pattern = vibrationFor(chat);
+      const tone = toneFor(chat, s.settings, s.folders);
+      // `toned` also keeps the desktop alert quiet: it has played its own tone, or the chat (or its list) is set to Silent.
+      const toned = (s.settings.notifications.sounds && !watching && tone ? playTone(tone) : false) || silentChat(chat, s.folders);
+      const pattern = vibrationFor(chat, s.folders);
       if (pattern && !watching && !document.hidden) vibrate(pattern);
       // A locked chat's alert names neither the chat nor the sender, and shows no text.
       if (chat.locked) return showAlert("Parley", t(lang, "chats.alert.locked"), "locked-chats", toned);
@@ -2057,7 +2057,7 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
       act({ type: "insert", message, bumpUnread: false });
       // Sound for outgoing messages (Settings → Notifications): the chat's own tone when you send, if it has one.
       if (current.settings.notifications.outgoingSound && input.kind !== "pin") {
-        const tone = toneFor(target, current.settings);
+        const tone = toneFor(target, current.settings, current.folders);
         if (tone) playTone(tone);
       }
       return message.id;

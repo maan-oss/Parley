@@ -478,4 +478,5 @@ export const sw: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Unaweza kuwa na hadi ujumbe {count} unaojirudia. Simamisha mmoja kwanza.",
   "calls.answeredElsewhere": "Ulijibu simu hii kwenye kifaa kingine.",
   "status.videoEditFailed": "Video hii haikuweza kuhaririwa kwenye kifaa hiki. Ishiriki bila mabadiliko, au chagua nyingine.",
+  "chats.pinLimit": "Unaweza kubandika gumzo {count} pekee.",
 };

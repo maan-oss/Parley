@@ -438,4 +438,8 @@ export const fr: Translation<typeof en> = {
   "contactLink.ogText": "Touchez pour ouvrir une discussion avec {name}. Aucun numéro de téléphone requis.",
   "contactLink.invited": "{name} vous invite sur Parley. Créez un compte pour lui écrire : cela prend une minute, sans numéro de téléphone.",
   "contactLink.invitedShort": "{name} vous invite sur Parley.",
+  "pins.limitTitle": "Vous ne pouvez épingler que {count} discussions",
+  "pins.limitBody": "Ajoutez plutôt cette discussion à un dossier. Les dossiers s’affichent comme des filtres en haut de vos discussions.",
+  "pins.addToFolder": "Ajouter à un dossier à la place",
+  "pins.morePlus": "Épinglez jusqu’à {count} avec Parley Plus",
 };

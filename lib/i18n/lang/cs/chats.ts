@@ -470,4 +470,8 @@ export const cs: Translation<typeof en> = {
   "contactLink.ogText": "Klepnutím otevřete chat s {name}. Telefonní číslo není potřeba.",
   "contactLink.invited": "{name} vás zve na Parley. Vytvořte si účet a napište: zabere to minutu a telefonní číslo není potřeba.",
   "contactLink.invitedShort": "{name} vás zve na Parley.",
+  "pins.limitTitle": "Dosáhli jste limitu připnutých chatů ({count})",
+  "pins.limitBody": "Přidejte místo toho chat do složky. Složky se zobrazují jako filtry nahoře v chatech.",
+  "pins.addToFolder": "Přidat do složky",
+  "pins.morePlus": "Připněte až {count} s Parley Plus",
 };

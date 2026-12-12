@@ -478,4 +478,5 @@ export const sq: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Mund të kesh deri në {count} mesazhe që përsëriten. Ndalo një fillimisht.",
   "calls.answeredElsewhere": "Iu përgjigje kësaj thirrjeje në një pajisje tjetër.",
   "status.videoEditFailed": "Kjo video nuk u redaktua dot në këtë pajisje. Ndaje pa ndryshime ose zgjidh një tjetër.",
+  "chats.pinLimit": "Mund të fiksoni vetëm {count} biseda.",
 };

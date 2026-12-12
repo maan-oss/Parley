@@ -478,4 +478,5 @@ export const mk: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Може да имате до {count} пораки што се повторуваат. Прво запрете една.",
   "calls.answeredElsewhere": "Го одговоривте овој повик на друг уред.",
   "status.videoEditFailed": "Ова видео не можеше да се уреди на овој уред. Споделете го без промени или изберете друго.",
+  "chats.pinLimit": "Можете да закачите само {count} разговори.",
 };

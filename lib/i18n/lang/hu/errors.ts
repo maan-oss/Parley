@@ -478,4 +478,5 @@ export const hu: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Legfeljebb {count} ismétlődő üzeneted lehet. Előbb állíts le egyet.",
   "calls.answeredElsewhere": "Ezt a hívást egy másik eszközön fogadtad.",
   "status.videoEditFailed": "Ezt a videót nem sikerült szerkeszteni ezen az eszközön. Oszd meg módosítás nélkül, vagy válassz másikat.",
+  "chats.pinLimit": "Legfeljebb {count} csevegést tűzhet ki.",
 };

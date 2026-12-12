@@ -437,4 +437,8 @@ export const sw: Translation<typeof en> = {
   "contactLink.ogText": "Gusa ili kufungua gumzo na {name}. Hakuna haja ya namba ya simu.",
   "contactLink.invited": "{name} amekualika kwenye Parley. Fungua akaunti ili umtumie ujumbe: inachukua dakika moja, na hakuna haja ya namba ya simu.",
   "contactLink.invitedShort": "{name} amekualika kwenye Parley.",
+  "pins.limitTitle": "Unaweza kubandika gumzo {count} pekee",
+  "pins.limitBody": "Badala yake ongeza gumzo hili kwenye folda. Folda huonekana kama vichujio juu ya gumzo zako.",
+  "pins.addToFolder": "Ongeza kwenye folda badala yake",
+  "pins.morePlus": "Bandika hadi {count} ukiwa na Parley Plus",
 };

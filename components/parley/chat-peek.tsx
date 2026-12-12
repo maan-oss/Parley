@@ -13,6 +13,7 @@ import { usePhotoAccent } from "./photo-accent";
 import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/bubbles";
 import { bubbleAccentStyle, findWallpaper } from "@/lib/look";
 import { Avatar } from "./ui";
+import { chatWallpaperId } from "@/lib/folders";
 
 // What a held chat shows over the blurred list, above its menu (ActionMenu's `preview`): who it is and the last few
 // messages, as small bubbles, each showing what it is (the photo, the sticker, the file's name, the contact), not a word
@@ -21,7 +22,7 @@ import { Avatar } from "./ui";
 // on a small phone), the oldest lines give way first.
 const SHOWN = 4;
 
-type Peek = Pick<State, "me" | "users" | "messages" | "settings">;
+type Peek = Pick<State, "me" | "users" | "messages" | "settings"> & Partial<Pick<State, "folders">>;
 
 export function ChatPeek({ chat, state }: { chat: Chat; state: Peek }) {
   const { format } = useI18n();
@@ -31,7 +32,7 @@ export function ChatPeek({ chat, state }: { chat: Chat; state: Peek }) {
   const last = all.filter((m) => m.kind !== "system" && m.kind !== "pin" && !m.deleted).slice(-SHOWN);
   const group = chat.kind !== "direct";
   // The chat's own bubbles, in its own colour and shape, as the chat shows them.
-  const wall = usePhotoAccent(findWallpaper(chat.wallpaper === "default" ? state.settings.wallpaperDefault : chat.wallpaper));
+  const wall = usePhotoAccent(findWallpaper(chatWallpaperId(chat, state.settings.wallpaperDefault, state.folders)));
   const choice = chatBubble(chat.bubble, state.settings.bubbleDefault);
   const look = choice === AUTO_BUBBLE ? bubbleAccentStyle(wall) : bubbleColourStyle(choice);
   return (

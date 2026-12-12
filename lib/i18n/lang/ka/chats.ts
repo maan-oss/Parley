@@ -437,4 +437,8 @@ export const ka: Translation<typeof en> = {
   "contactLink.ogText": "შეეხეთ, რომ გახსნათ ჩატი {name}-თან. ტელეფონის ნომერი არ არის საჭირო.",
   "contactLink.invited": "{name} გეპატიჟებათ Parley-ში. შექმენით ანგარიში, რომ მისწეროთ: ერთი წუთი სჭირდება და ტელეფონის ნომერი არ არის საჭირო.",
   "contactLink.invitedShort": "{name} გეპატიჟებათ Parley-ში.",
+  "pins.limitTitle": "მიაღწიეთ დამაგრებული ჩატების ლიმიტს ({count})",
+  "pins.limitBody": "ამის ნაცვლად დაამატეთ ჩატი საქაღალდეში. საქაღალდეები ჩატების თავში ფილტრებად ჩანს.",
+  "pins.addToFolder": "საქაღალდეში დამატება",
+  "pins.morePlus": "Parley Plus-ით დაამაგრეთ {count}-მდე",
 };

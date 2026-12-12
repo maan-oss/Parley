@@ -478,4 +478,5 @@ export const ml: Translation<typeof en> = {
   "schedule.tooManyRepeats": "പരമാവധി {count} ആവർത്തന സന്ദേശങ്ങൾ വയ്ക്കാം. ആദ്യം ഒന്ന് നിർത്തുക.",
   "calls.answeredElsewhere": "നിങ്ങൾ ഈ കോളിന് മറ്റൊരു ഉപകരണത്തിൽ മറുപടി നൽകി.",
   "status.videoEditFailed": "ഈ ഉപകരണത്തിൽ ഈ വീഡിയോ എഡിറ്റ് ചെയ്യാനായില്ല. മാറ്റങ്ങളില്ലാതെ പങ്കിടുക, അല്ലെങ്കിൽ മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.",
+  "chats.pinLimit": "{count} ചാറ്റുകൾ മാത്രമേ പിൻ ചെയ്യാനാകൂ.",
 };

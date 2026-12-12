@@ -478,4 +478,5 @@ export const nb: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Du kan ha opptil {count} gjentatte meldinger. Stopp én først.",
   "calls.answeredElsewhere": "Du svarte på denne samtalen på en annen enhet.",
   "status.videoEditFailed": "Denne videoen kunne ikke redigeres på denne enheten. Del den uten endringer, eller velg en annen.",
+  "chats.pinLimit": "Du kan bare feste {count} chatter.",
 };

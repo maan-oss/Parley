@@ -478,4 +478,5 @@ export const af: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Jy kan tot {count} herhalende boodskappe hê. Stop eers een.",
   "calls.answeredElsewhere": "Jy het hierdie oproep op ’n ander toestel beantwoord.",
   "status.videoEditFailed": "Hierdie video kon nie op hierdie toestel geredigeer word nie. Deel dit sonder veranderinge, of kies ’n ander een.",
+  "chats.pinLimit": "Jy kan net {count} kletse vasspeld.",
 };

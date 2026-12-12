@@ -470,4 +470,8 @@ export const sk: Translation<typeof en> = {
   "contactLink.ogText": "Ťuknutím otvoríte chat s {name}. Telefónne číslo netreba.",
   "contactLink.invited": "{name} vás pozýva na Parley. Vytvorte si účet a napíšte: trvá to minútu a telefónne číslo netreba.",
   "contactLink.invitedShort": "{name} vás pozýva na Parley.",
+  "pins.limitTitle": "Dosiahli ste limit pripnutých konverzácií ({count})",
+  "pins.limitBody": "Namiesto toho pridajte konverzáciu do priečinka. Priečinky sa zobrazujú ako filtre navrchu konverzácií.",
+  "pins.addToFolder": "Pridať do priečinka",
+  "pins.morePlus": "S Parley Plus pripnite až {count}",
 };

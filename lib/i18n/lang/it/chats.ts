@@ -444,4 +444,8 @@ export const it: Translation<typeof en> = {
   "contactLink.ogText": "Tocca per aprire una chat con {name}. Nessun numero di telefono richiesto.",
   "contactLink.invited": "{name} ti ha invitato su Parley. Crea un account per scrivergli: ci vuole un minuto e non serve un numero di telefono.",
   "contactLink.invitedShort": "{name} ti ha invitato su Parley.",
+  "pins.limitTitle": "Puoi fissare solo {count} chat",
+  "pins.limitBody": "Aggiungi invece questa chat a una cartella. Le cartelle appaiono come filtri in cima alle tue chat.",
+  "pins.addToFolder": "Aggiungi a una cartella",
+  "pins.morePlus": "Fissane fino a {count} con Parley Plus",
 };

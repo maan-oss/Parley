@@ -437,4 +437,8 @@ export const ms: Translation<typeof en> = {
   "contactLink.ogText": "Ketik untuk membuka sembang dengan {name}. Tiada nombor telefon diperlukan.",
   "contactLink.invited": "{name} menjemput anda ke Parley. Buat akaun untuk menghantar mesej: hanya seminit, dan tiada nombor telefon diperlukan.",
   "contactLink.invitedShort": "{name} menjemput anda ke Parley.",
+  "pins.limitTitle": "Anda hanya boleh menyemat {count} sembang",
+  "pins.limitBody": "Tambahkan sembang ini ke folder sebaliknya. Folder dipaparkan sebagai penapis di bahagian atas sembang anda.",
+  "pins.addToFolder": "Tambah ke folder sebaliknya",
+  "pins.morePlus": "Semat sehingga {count} dengan Parley Plus",
 };

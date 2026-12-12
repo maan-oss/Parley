@@ -478,4 +478,5 @@ export const rw: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Ushobora kugira ubutumwa busubirwamo bugera kuri {count}. Banza uhagarike bumwe.",
   "calls.answeredElsewhere": "Witabye iyi hamagara ku kindi gikoresho.",
   "status.videoEditFailed": "Iyi videwo ntiyashoboye guhindurwa kuri iki gikoresho. Yisangize nta mpinduka, cyangwa uhitemo indi.",
+  "chats.pinLimit": "Ushobora gushyira hejuru ibiganiro {count} gusa.",
 };

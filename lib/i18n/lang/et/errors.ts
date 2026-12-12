@@ -478,4 +478,5 @@ export const et: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Sul võib olla kuni {count} korduvat sõnumit. Lõpeta enne üks.",
   "calls.answeredElsewhere": "Vastasid sellele kõnele teises seadmes.",
   "status.videoEditFailed": "Seda videot ei saanud selles seadmes muuta. Jaga seda muutmata kujul või vali mõni muu.",
+  "chats.pinLimit": "Jõudsite kinnitatud vestluste piirini ({count}).",
 };

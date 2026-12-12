@@ -447,4 +447,8 @@ export const ca: Translation<typeof en> = {
   "contactLink.ogText": "Toca per obrir un xat amb {name}. No cal número de telèfon.",
   "contactLink.invited": "{name} t’ha convidat a Parley. Crea un compte per enviar-li missatges: només cal un minut i cap número de telèfon.",
   "contactLink.invitedShort": "{name} t’ha convidat a Parley.",
+  "pins.limitTitle": "Només pots fixar {count} xats",
+  "pins.limitBody": "Afegeix aquest xat a una carpeta en lloc d’això. Les carpetes es mostren com a filtres a dalt dels xats.",
+  "pins.addToFolder": "Afegeix a una carpeta",
+  "pins.morePlus": "Fixa’n fins a {count} amb Parley Plus",
 };

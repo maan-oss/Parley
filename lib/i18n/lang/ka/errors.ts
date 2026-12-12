@@ -482,4 +482,5 @@ export const ka: Translation<typeof en> = {
   "schedule.tooManyRepeats": "შეიძლება გქონდეთ მაქსიმუმ {count} განმეორებადი შეტყობინება. ჯერ ერთი შეწყვიტეთ.",
   "calls.answeredElsewhere": "ამ ზარს სხვა მოწყობილობაზე უპასუხეთ.",
   "status.videoEditFailed": "ამ მოწყობილობაზე ვიდეოს რედაქტირება ვერ მოხერხდა. გააზიარეთ ცვლილებების გარეშე ან აირჩიეთ სხვა.",
+  "chats.pinLimit": "მიაღწიეთ დამაგრებული ჩატების ლიმიტს ({count}).",
 };

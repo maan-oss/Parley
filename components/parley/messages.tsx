@@ -6,7 +6,7 @@ import { springTo } from "./motion-lazy";
 import { haptic } from "@/lib/haptics";
 import { swallowNextClick } from "@/lib/swallow-click";
 import { hasFlight, launch } from "@/lib/send-flight";
-import { Fragment, Suspense, createContext, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
+import { Fragment, Suspense, createContext, useCallback, lazy, memo, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode, useSyncExternalStore } from "react";
 import { AlarmClock, AlertCircle, AtSign, MapPinCheck, BarChart3, Camera, Check, CalendarDays, CalendarPlus, ChevronDown, CircleSlash, Copy, Download, ExternalLink, Eye, EyeOff, FileText, Forward, Globe, GraduationCap, Loader2, Lock, MapPin, MessageCircle, MessageCircleQuestion, Mic, Minus, Pause, Pin, Play, Plus, Repeat2, Reply, RotateCw, Search, ShoppingBag, Smile, Star, Trash2, UserPlus, X, Clock3 } from "lucide-react";
 import { VideoGlyph as Video } from "./call-glyphs";
 import { retrySealed, retrySealedImage } from "./sealed-retry";
@@ -22,6 +22,7 @@ import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { hueGradient } from "@/lib/hues";
 import { OwnSticker, StickerArt, stickerName } from "./sticker-art";
+import { PlusStickerEffect } from "./plus-sticker-art";
 import { addPack, packAddedFrom, subscribeShelf } from "@/lib/sticker-store";
 import { isGif, isStickerPack } from "@/lib/gifs";
 import { stickerLook, stickerSrc } from "@/lib/stickers";
@@ -1414,12 +1415,15 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
   const { t } = useI18n();
   const out = useOutgoing();
   const look = stickerLook(m.meta);
-  const alt = look?.kind === "pack" ? stickerName(look.sticker, t) : t("thread.preview.sticker");
+  const alt = look?.kind === "pack" || look?.kind === "plus" ? stickerName(look.sticker, t) : t("thread.preview.sticker");
+  const effect = look?.kind === "plus" ? look.sticker.effect : undefined;
+  const { ref: fxRef, playing, replay, stop } = usePlusEffect(m, effect);
   return (
     <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
       {header && <div className="mb-1 max-w-[260px]">{header}</div>}
       <div className="flex flex-col items-end">
-      <div className="relative size-[140px] md:size-[156px]" data-sticker-message={look?.kind ?? "none"}>
+      <div ref={fxRef} onClick={effect ? replay : undefined} className="relative size-[140px] md:size-[156px]" data-sticker-message={look?.kind ?? "none"}>
+        {effect && playing && <PlusStickerEffect effect={effect} onDone={stop} />}
         {look ? (
           <StickerArt look={look} alt={alt} className={cn(out?.error && "opacity-60")} />
         ) : (
@@ -1435,6 +1439,73 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
       </div>
     </div>
   );
+}
+
+// A Plus sticker's effect over the whole chat (plus-sticker-art.tsx): played once on this device, the first time the sticker is
+// seen (half of it on screen, the page in front), for the sender and the people it went to alike, and again when it is tapped.
+// Only a sticker from the last day plays by itself, so a device opening an old chat isn't greeted by a string of them, and
+// only one plays at a time: with several new ones at once, the first seen plays and the rest are counted as seen.
+const PLAYED_KEY = "parley.plusEffects";
+const PLAYED_MAX = 300;
+let played: string[] | null = null;
+let effectOn = false;
+function playedList(): string[] {
+  if (played) return played;
+  try {
+    const raw = JSON.parse(localStorage.getItem(PLAYED_KEY) ?? "[]");
+    played = Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    played = [];
+  }
+  return played;
+}
+function markPlayed(id: string) {
+  const list = playedList();
+  if (list.includes(id)) return;
+  list.push(id);
+  if (list.length > PLAYED_MAX) list.splice(0, list.length - PLAYED_MAX);
+  try {
+    localStorage.setItem(PLAYED_KEY, JSON.stringify(list));
+  } catch {
+    // Kept for this visit only.
+  }
+}
+function usePlusEffect(m: Message, effect: string | undefined) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReduceMotion();
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!effect || reduce || !el || typeof IntersectionObserver === "undefined") return;
+    if (playedList().includes(m.id) || Date.now() - m.createdAt > 86_400_000) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting || e.intersectionRatio < 0.5 || document.visibilityState !== "visible") return;
+        io.disconnect();
+        markPlayed(m.id);
+        if (effectOn) return;
+        effectOn = true;
+        setPlaying(true);
+      },
+      { threshold: [0, 0.5] },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [effect, reduce, m.id, m.createdAt]);
+  // Gone from the page while it plays (scrolled out of a long chat, the chat closed): the next one may play.
+  useEffect(() => {
+    if (!playing) return;
+    return () => {
+      effectOn = false;
+    };
+  }, [playing]);
+  const stop = useCallback(() => setPlaying(false), []);
+  const replay = () => {
+    if (reduce || playing || effectOn) return;
+    effectOn = true;
+    setPlaying(true);
+  };
+  return { ref, playing, replay, stop };
 }
 
 // The time and ticks of a message with no bubble (a sticker, one to three emoji): one small pill at the end corner under the

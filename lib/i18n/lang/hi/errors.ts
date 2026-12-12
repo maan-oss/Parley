@@ -478,4 +478,5 @@ export const hi: Translation<typeof en> = {
   "schedule.tooManyRepeats": "आपके अधिकतम {count} दोहराए जाने वाले मैसेज हो सकते हैं। पहले एक बंद करें।",
   "calls.answeredElsewhere": "आपने यह कॉल किसी दूसरे डिवाइस पर उठाया।",
   "status.videoEditFailed": "इस डिवाइस पर यह वीडियो एडिट नहीं हो सका. इसे बिना बदलाव के शेयर करें, या कोई दूसरा चुनें.",
+  "chats.pinLimit": "आप सिर्फ़ {count} चैट पिन कर सकते हैं।",
 };

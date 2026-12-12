@@ -437,4 +437,8 @@ export const zhCN: Translation<typeof en> = {
   "contactLink.ogText": "点按即可打开与 {name} 的聊天。无需手机号码。",
   "contactLink.invited": "{name} 邀请你加入 Parley。创建账号即可发消息：只需一分钟，无需手机号码。",
   "contactLink.invitedShort": "{name} 邀请你加入 Parley。",
+  "pins.limitTitle": "最多只能置顶 {count} 个聊天",
+  "pins.limitBody": "你可以改为把这个聊天加入文件夹。文件夹会作为筛选项显示在聊天列表顶部。",
+  "pins.addToFolder": "改为加入文件夹",
+  "pins.morePlus": "使用 Parley Plus 最多置顶 {count} 个",
 };

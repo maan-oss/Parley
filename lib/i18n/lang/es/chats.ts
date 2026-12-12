@@ -438,4 +438,8 @@ export const es: Translation<typeof en> = {
   "contactLink.ogText": "Toca para abrir un chat con {name}. No hace falta número de teléfono.",
   "contactLink.invited": "{name} te invitó a Parley. Crea una cuenta para escribirle: tarda un minuto y no hace falta número de teléfono.",
   "contactLink.invitedShort": "{name} te invitó a Parley.",
+  "pins.limitTitle": "Solo puedes fijar {count} chats",
+  "pins.limitBody": "Añade este chat a una carpeta en su lugar. Las carpetas aparecen como filtros arriba de tus chats.",
+  "pins.addToFolder": "Añadir a una carpeta",
+  "pins.morePlus": "Fija hasta {count} con Parley Plus",
 };

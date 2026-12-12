@@ -469,4 +469,8 @@ export const ru: Translation<typeof en> = {
   "contactLink.ogText": "Нажмите, чтобы открыть чат с {name}. Номер телефона не нужен.",
   "contactLink.invited": "{name} приглашает вас в Parley. Создайте аккаунт, чтобы написать: это займёт минуту, и номер телефона не нужен.",
   "contactLink.invitedShort": "{name} приглашает вас в Parley.",
+  "pins.limitTitle": "Можно закрепить не более {count} чатов",
+  "pins.limitBody": "Вместо этого добавьте чат в папку. Папки отображаются как фильтры вверху списка чатов.",
+  "pins.addToFolder": "Добавить в папку",
+  "pins.morePlus": "Закрепляйте до {count} с Parley Plus",
 };

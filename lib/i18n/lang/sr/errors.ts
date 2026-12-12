@@ -487,4 +487,5 @@ export const sr: Translation<typeof en> = {
   "schedule.tooManyRepeats": "Možete imati do {count} poruka koje se ponavljaju. Prvo zaustavite jednu.",
   "calls.answeredElsewhere": "Odgovorili ste na ovaj poziv na drugom uređaju.",
   "status.videoEditFailed": "Ovaj video nije mogao da se izmeni na ovom uređaju. Podelite ga bez izmena ili izaberite drugi.",
+  "chats.pinLimit": "Dostigli ste ograničenje prikačenih ćaskanja ({count}).",
 };

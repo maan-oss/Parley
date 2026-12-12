@@ -2683,6 +2683,60 @@ html[data-switching][data-reduce-motion="true"] body::after {
 .dark [data-plus-theme="rose"], :root.dark[data-plus-theme="rose"] { --metal-top: #fff1f8; --metal-mid: #f8d0e4; --metal-bottom: #e9a6c8; --metal-text: #3a0f26; }
 [data-plus-theme="rose"] [data-chat-bubble] { --bubble-out: #f7bcd8; --bubble-out-text: #3a0f26; }
 .dark [data-plus-theme="rose"] [data-chat-bubble], :root.dark[data-plus-theme="rose"] [data-chat-bubble] { --bubble-out: #f7bcd8; --bubble-out-text: #3a0f26; }
+/* plus-colours: the colours made from one colour each (scripts/plus-colours.mjs writes this block). */
+[data-plus-theme="ocean"] { --metal-top: #5e8aea; --metal-mid: #2563eb; --metal-bottom: #0d47c5; --metal-text: #f8f9fc; }
+.dark [data-plus-theme="ocean"], :root.dark[data-plus-theme="ocean"] { --metal-top: #f1f3f8; --metal-mid: #c3d1ee; --metal-bottom: #87a4e3; --metal-text: #0d1a35; }
+[data-plus-theme="ocean"] [data-chat-bubble] { --bubble-out: #acc2f1; --bubble-out-text: #0a152e; }
+.dark [data-plus-theme="ocean"] [data-chat-bubble], :root.dark[data-plus-theme="ocean"] [data-chat-bubble] { --bubble-out: #6f95e6; --bubble-out-text: #070f22; }
+[data-plus-theme="navy"] { --metal-top: #335aa1; --metal-mid: #22417a; --metal-bottom: #13274b; --metal-text: #f8f9fc; }
+.dark [data-plus-theme="navy"], :root.dark[data-plus-theme="navy"] { --metal-top: #f2f4f8; --metal-mid: #cad4e8; --metal-bottom: #96acd4; --metal-text: #0d1b35; }
+[data-plus-theme="navy"] [data-chat-bubble] { --bubble-out: #b7c8e6; --bubble-out-text: #0a172e; }
+.dark [data-plus-theme="navy"] [data-chat-bubble], :root.dark[data-plus-theme="navy"] [data-chat-bubble] { --bubble-out: #839fd3; --bubble-out-text: #071022; }
+[data-plus-theme="lavender"] { --metal-top: #b19fe7; --metal-mid: #8a6ee0; --metal-bottom: #5f38d9; --metal-text: #f9f8fc; }
+.dark [data-plus-theme="lavender"], :root.dark[data-plus-theme="lavender"] { --metal-top: #f3f1f8; --metal-mid: #d0c7ea; --metal-bottom: #a391d9; --metal-text: #170d35; }
+[data-plus-theme="lavender"] [data-chat-bubble] { --bubble-out: #c1b4e9; --bubble-out-text: #130a2e; }
+.dark [data-plus-theme="lavender"] [data-chat-bubble], :root.dark[data-plus-theme="lavender"] [data-chat-bubble] { --bubble-out: #937dd9; --bubble-out-text: #0e0722; }
+[data-plus-theme="emerald"] { --metal-top: #1bb680; --metal-mid: #0f8a5f; --metal-bottom: #07553a; --metal-text: #f8fcfb; }
+.dark [data-plus-theme="emerald"], :root.dark[data-plus-theme="emerald"] { --metal-top: #f1f8f6; --metal-mid: #c3eedf; --metal-bottom: #88e2c2; --metal-text: #0d3527; }
+[data-plus-theme="emerald"] [data-chat-bubble] { --bubble-out: #adf0d9; --bubble-out-text: #0a2e22; }
+.dark [data-plus-theme="emerald"] [data-chat-bubble], :root.dark[data-plus-theme="emerald"] [data-chat-bubble] { --bubble-out: #71e4bc; --bubble-out-text: #072218; }
+[data-plus-theme="olive"] { --metal-top: #8e9a3b; --metal-mid: #6b7428; --metal-bottom: #424817; --metal-text: #fbfcf8; }
+.dark [data-plus-theme="olive"], :root.dark[data-plus-theme="olive"] { --metal-top: #f7f7f2; --metal-mid: #e3e6cc; --metal-bottom: #cad09a; --metal-text: #30350d; }
+[data-plus-theme="olive"] [data-chat-bubble] { --bubble-out: #dee3ba; --bubble-out-text: #2a2e0a; }
+.dark [data-plus-theme="olive"] [data-chat-bubble], :root.dark[data-plus-theme="olive"] [data-chat-bubble] { --bubble-out: #c5ce88; --bubble-out-text: #1f2207; }
+[data-plus-theme="lemon"] { --metal-top: #efd459; --metal-mid: #f2cd1d; --metal-bottom: #cba907; --metal-text: #342d09; }
+.dark [data-plus-theme="lemon"], :root.dark[data-plus-theme="lemon"] { --metal-top: #f8f7f1; --metal-mid: #eee7c3; --metal-bottom: #e4d486; --metal-text: #352e0d; }
+[data-plus-theme="lemon"] [data-chat-bubble] { --bubble-out: #f2e5ac; --bubble-out-text: #2e280a; }
+.dark [data-plus-theme="lemon"] [data-chat-bubble], :root.dark[data-plus-theme="lemon"] [data-chat-bubble] { --bubble-out: #e8d36e; --bubble-out-text: #221d07; }
+[data-plus-theme="gold"] { --metal-top: #e1b64c; --metal-mid: #d9a31c; --metal-bottom: #a67c11; --metal-text: #342809; }
+.dark [data-plus-theme="gold"], :root.dark[data-plus-theme="gold"] { --metal-top: #f8f6f1; --metal-mid: #ede2c4; --metal-bottom: #e0c78a; --metal-text: #352a0d; }
+[data-plus-theme="gold"] [data-chat-bubble] { --bubble-out: #eedcaf; --bubble-out-text: #2e240a; }
+.dark [data-plus-theme="gold"] [data-chat-bubble], :root.dark[data-plus-theme="gold"] [data-chat-bubble] { --bubble-out: #e2c274; --bubble-out-text: #221a07; }
+[data-plus-theme="sand"] { --metal-top: #dccab3; --metal-mid: #cdb08a; --metal-bottom: #bd935d; --metal-text: #342109; }
+.dark [data-plus-theme="sand"], :root.dark[data-plus-theme="sand"] { --metal-top: #f7f5f3; --metal-mid: #e3dace; --metal-bottom: #cbb89f; --metal-text: #35240d; }
+[data-plus-theme="sand"] [data-chat-bubble] { --bubble-out: #dfd1be; --bubble-out-text: #2e1e0a; }
+.dark [data-plus-theme="sand"] [data-chat-bubble], :root.dark[data-plus-theme="sand"] [data-chat-bubble] { --bubble-out: #c8af8e; --bubble-out-text: #221607; }
+[data-plus-theme="cocoa"] { --metal-top: #9f6441; --metal-mid: #7a4a2e; --metal-bottom: #4f2f1c; --metal-text: #fcf9f8; }
+.dark [data-plus-theme="cocoa"], :root.dark[data-plus-theme="cocoa"] { --metal-top: #f7f4f2; --metal-mid: #e5d6cd; --metal-bottom: #ceae9c; --metal-text: #351c0d; }
+[data-plus-theme="cocoa"] [data-chat-bubble] { --bubble-out: #e1cabc; --bubble-out-text: #2e170a; }
+.dark [data-plus-theme="cocoa"] [data-chat-bubble], :root.dark[data-plus-theme="cocoa"] [data-chat-bubble] { --bubble-out: #cba28a; --bubble-out-text: #221107; }
+[data-plus-theme="coral"] { --metal-top: #ef9988; --metal-mid: #ef6a50; --metal-bottom: #ef3713; --metal-text: #341009; }
+.dark [data-plus-theme="coral"], :root.dark[data-plus-theme="coral"] { --metal-top: #f8f2f1; --metal-mid: #eecac3; --metal-bottom: #e39687; --metal-text: #35140d; }
+[data-plus-theme="coral"] [data-chat-bubble] { --bubble-out: #f1b7ac; --bubble-out-text: #2e100a; }
+.dark [data-plus-theme="coral"] [data-chat-bubble], :root.dark[data-plus-theme="coral"] [data-chat-bubble] { --bubble-out: #e6836f; --bubble-out-text: #220b07; }
+[data-plus-theme="crimson"] { --metal-top: #d7626c; --metal-mid: #d22f3c; --metal-bottom: #a4202a; --metal-text: #fcf8f8; }
+.dark [data-plus-theme="crimson"], :root.dark[data-plus-theme="crimson"] { --metal-top: #f8f2f2; --metal-mid: #eac7ca; --metal-bottom: #d99197; --metal-text: #350d10; }
+[data-plus-theme="crimson"] [data-chat-bubble] { --bubble-out: #e9b4b8; --bubble-out-text: #2e0a0d; }
+.dark [data-plus-theme="crimson"] [data-chat-bubble], :root.dark[data-plus-theme="crimson"] [data-chat-bubble] { --bubble-out: #d97d84; --bubble-out-text: #220709; }
+[data-plus-theme="wine"] { --metal-top: #a52f55; --metal-mid: #7d1f3d; --metal-bottom: #4d1125; --metal-text: #fcf8f9; }
+.dark [data-plus-theme="wine"], :root.dark[data-plus-theme="wine"] { --metal-top: #f8f2f4; --metal-mid: #e9c9d3; --metal-bottom: #d694a9; --metal-text: #350d1a; }
+[data-plus-theme="wine"] [data-chat-bubble] { --bubble-out: #e7b6c6; --bubble-out-text: #2e0a15; }
+.dark [data-plus-theme="wine"] [data-chat-bubble], :root.dark[data-plus-theme="wine"] [data-chat-bubble] { --bubble-out: #d6809b; --bubble-out-text: #220710; }
+[data-plus-theme="graphite"] { --metal-top: #656c77; --metal-mid: #4b5059; --metal-bottom: #2f3238; --metal-text: #f8f9fc; }
+.dark [data-plus-theme="graphite"], :root.dark[data-plus-theme="graphite"] { --metal-top: #f4f5f5; --metal-mid: #d6d8db; --metal-bottom: #b0b4ba; --metal-text: #0d1b35; }
+[data-plus-theme="graphite"] [data-chat-bubble] { --bubble-out: #cbced2; --bubble-out-text: #0a172e; }
+.dark [data-plus-theme="graphite"] [data-chat-bubble], :root.dark[data-plus-theme="graphite"] [data-chat-bubble] { --bubble-out: #a5a9b1; --bubble-out-text: #071122; }
+/* plus-colours end */
 /* Ink, Parley's own colours, named too: a preview of a look in ink (Dawn) shows ink inside a page that wears another. */
 :root [data-plus-theme="ink"] { --metal-top: #4a4742; --metal-mid: #1f1d1a; --metal-bottom: #12110f; --metal-text: #f5f1e8; }
 .dark [data-plus-theme="ink"] { --metal-top: #fffcf5; --metal-mid: #ece6da; --metal-bottom: #cdc6b7; --metal-text: #1f1d1a; }

@@ -437,4 +437,8 @@ export const ko: Translation<typeof en> = {
   "contactLink.ogText": "탭하여 {name}님과 채팅을 여세요. 전화번호가 필요 없습니다.",
   "contactLink.invited": "{name}님이 Parley에 초대했습니다. 메시지를 보내려면 계정을 만드세요. 1분이면 되고 전화번호는 필요 없습니다.",
   "contactLink.invitedShort": "{name}님이 Parley에 초대했습니다.",
+  "pins.limitTitle": "채팅은 {count}개까지만 고정할 수 있어요",
+  "pins.limitBody": "대신 이 채팅을 폴더에 추가하세요. 폴더는 채팅 목록 위쪽에 필터로 표시돼요.",
+  "pins.addToFolder": "대신 폴더에 추가",
+  "pins.morePlus": "Parley Plus로 {count}개까지 고정하기",
 };

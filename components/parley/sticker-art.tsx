@@ -16,6 +16,7 @@ import type { Key, Translate } from "@/lib/i18n";
 import { CLIP_STICKER_SHAPE, stickerSrc, type PackSticker, type StickerLook } from "@/lib/stickers";
 import { useStillSrc } from "./still-frame";
 import { useReduceMotion } from "./ui";
+import { PlusStickerArt } from "./plus-sticker-art";
 
 // A built-in sticker's name in the reader's language (media.sticker.name.*).
 export function stickerName(sticker: PackSticker, t: Translate): string {
@@ -80,12 +81,25 @@ export function PackStickerImage({ id, alt = "", className }: { id: string; alt?
 // emoji isn't among them) the emoji itself, large. Never on a tile or in a bubble.
 export function StickerArt({ look, alt, className }: { look: StickerLook; alt: string; className?: string }) {
   if (look.kind === "pack") return <PackStickerImage id={look.sticker.id} alt={alt} className={cn("size-full", className)} />;
+  if (look.kind === "plus") return <PlusSticker id={look.sticker.id} alt={alt} className={cn("size-full", className)} />;
   if (look.kind === "custom") return <OwnSticker src={look.src} anim={look.anim} clip={look.clip} alt={alt} className={className} />;
   return (
     <span role="img" aria-label={alt} className={cn("grid size-full place-items-center [container-type:inline-size]", className)}>
       <span aria-hidden className="block leading-none select-none" style={{ fontSize: "72cqw" }}>
         {look.glyph}
       </span>
+    </span>
+  );
+}
+
+// One of Parley Plus's (plus-sticker-art.tsx): drawn, and moving while it is on screen, as a built-in one plays.
+export function PlusSticker({ id, alt = "", className }: { id: string; alt?: string; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const still = useReduceMotion();
+  const playing = useOnScreen(ref, !still);
+  return (
+    <span ref={ref} className={cn("block aspect-square select-none [-webkit-touch-callout:none]", className)} data-sticker-id={id} data-playing={playing ? "" : undefined}>
+      <PlusStickerArt id={id} playing={playing} alt={alt} />
     </span>
   );
 }

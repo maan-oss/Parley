@@ -478,4 +478,5 @@ export const th: Translation<typeof en> = {
   "schedule.tooManyRepeats": "คุณมีข้อความที่ทำซ้ำได้สูงสุด {count} ข้อความ หยุดสักข้อความก่อน",
   "calls.answeredElsewhere": "คุณรับสายนี้บนอุปกรณ์อื่นแล้ว",
   "status.videoEditFailed": "แก้ไขวิดีโอนี้บนอุปกรณ์นี้ไม่ได้ แชร์โดยไม่แก้ไข หรือเลือกวิดีโออื่น",
+  "chats.pinLimit": "ปักหมุดได้เพียง {count} แชท",
 };

@@ -453,4 +453,8 @@ export const sr: Translation<typeof en> = {
   "contactLink.ogText": "Dodirnite da otvorite ćaskanje sa korisnikom {name}. Broj telefona nije potreban.",
   "contactLink.invited": "{name} vas poziva na Parley. Napravite nalog da biste poslali poruku: traje minut i broj telefona nije potreban.",
   "contactLink.invitedShort": "{name} vas poziva na Parley.",
+  "pins.limitTitle": "Dostigli ste ograničenje prikačenih ćaskanja ({count})",
+  "pins.limitBody": "Umesto toga dodajte ćaskanje u fasciklu. Fascikle se prikazuju kao filteri na vrhu ćaskanja.",
+  "pins.addToFolder": "Dodaj u fasciklu",
+  "pins.morePlus": "Sa Parley Plusom prikačite do {count}",
 };

@@ -437,4 +437,8 @@ export const si: Translation<typeof en> = {
   "contactLink.ogText": "{name} සමඟ කතාබහක් විවෘත කිරීමට තට්ටු කරන්න. දුරකථන අංකයක් අවශ්‍ය නැත.",
   "contactLink.invited": "{name} ඔබට Parley වෙත ආරාධනා කළා. පණිවිඩ යැවීමට ගිණුමක් සාදන්න: මිනිත්තුවක් ගත වේ, දුරකථන අංකයක් අවශ්‍ය නැත.",
   "contactLink.invitedShort": "{name} ඔබට Parley වෙත ආරාධනා කළා.",
+  "pins.limitTitle": "ඔබට චැට් {count}ක් පමණක් ඉහළින් තැබිය හැක",
+  "pins.limitBody": "ඒ වෙනුවට මෙම චැට් එක ෆෝල්ඩරයකට එක් කරන්න. ෆෝල්ඩර ඔබේ චැට්වල ඉහළින් පෙරහන් ලෙස පෙන්වයි.",
+  "pins.addToFolder": "ඒ වෙනුවට ෆෝල්ඩරයට එක් කරන්න",
+  "pins.morePlus": "Parley Plus සමඟ {count}ක් දක්වා තබන්න",
 };

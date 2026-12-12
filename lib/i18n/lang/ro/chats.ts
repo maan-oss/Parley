@@ -454,4 +454,8 @@ export const ro: Translation<typeof en> = {
   "contactLink.ogText": "Atinge ca să deschizi un chat cu {name}. Nu e nevoie de număr de telefon.",
   "contactLink.invited": "{name} te-a invitat pe Parley. Creează un cont ca să-i scrii: durează un minut și nu e nevoie de număr de telefon.",
   "contactLink.invitedShort": "{name} te-a invitat pe Parley.",
+  "pins.limitTitle": "Ați atins limita de conversații fixate ({count})",
+  "pins.limitBody": "Adăugați în schimb conversația într-un dosar. Dosarele apar ca filtre în partea de sus a conversațiilor.",
+  "pins.addToFolder": "Adăugați într-un dosar",
+  "pins.morePlus": "Fixați până la {count} cu Parley Plus",
 };

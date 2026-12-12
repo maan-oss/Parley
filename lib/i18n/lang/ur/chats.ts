@@ -437,4 +437,8 @@ export const ur: Translation<typeof en> = {
   "contactLink.ogText": "{name} کے ساتھ چیٹ کھولنے کے لیے ٹیپ کریں۔ فون نمبر کی ضرورت نہیں۔",
   "contactLink.invited": "{name} نے آپ کو Parley پر بلایا ہے۔ میسج کرنے کے لیے اکاؤنٹ بنائیں: ایک منٹ لگتا ہے، اور فون نمبر کی ضرورت نہیں۔",
   "contactLink.invitedShort": "{name} نے آپ کو Parley پر بلایا ہے۔",
+  "pins.limitTitle": "آپ صرف {count} چیٹس پن کر سکتے ہیں",
+  "pins.limitBody": "اس کے بجائے اس چیٹ کو کسی فولڈر میں شامل کریں۔ فولڈرز آپ کی چیٹس کے اوپر فلٹرز کے طور پر دکھتے ہیں۔",
+  "pins.addToFolder": "اس کے بجائے فولڈر میں شامل کریں",
+  "pins.morePlus": "Parley Plus کے ساتھ {count} تک پن کریں",
 };
