@@ -20,7 +20,7 @@ export const ga: Translation<typeof en> = {
   "plus.perMonth": "{price} in aghaidh na míosa",
   "plus.once": "Aon uair amháin",
   "plus.perOnce": "{price}, aon uair amháin. Gan athnuachan.",
-  "plus.forever": "Leat go deo. Go raibh maith agat as tacú le Parley.",
+  "plus.forever": "Go raibh maith agat as tacú le Parley.",
   "plus.continue": "Lean ar aghaidh chun íocaíochta",
   "plus.opening": "Ag oscailt na híocaíochta…",
   "plus.unavailable": "Níl praghsanna Plus ar fáil faoi láthair. Bain triail eile as ar ball.",

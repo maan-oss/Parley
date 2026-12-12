@@ -20,7 +20,7 @@ export const th: Translation<typeof en> = {
   "plus.perMonth": "{price} ต่อเดือน",
   "plus.once": "จ่ายครั้งเดียว",
   "plus.perOnce": "{price} ครั้งเดียว ไม่มีการต่ออายุ",
-  "plus.forever": "เป็นของคุณตลอดไป ขอบคุณที่สนับสนุน Parley",
+  "plus.forever": "ขอบคุณที่สนับสนุน Parley",
   "plus.continue": "ไปที่การชำระเงิน",
   "plus.opening": "กำลังเปิดหน้าชำระเงิน…",
   "plus.unavailable": "ราคา Plus ไม่สามารถใช้ได้ในตอนนี้ โปรดลองใหม่ภายหลัง",

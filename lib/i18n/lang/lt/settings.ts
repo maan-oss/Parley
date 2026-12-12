@@ -20,7 +20,7 @@ export const lt: Translation<typeof en> = {
   "plus.perMonth": "{price} per mėnesį",
   "plus.once": "Vienkartinis",
   "plus.perOnce": "{price}, vienkartinai. Be pratęsimų.",
-  "plus.forever": "Jūsų amžiams. Ačiū, kad remiate Parley.",
+  "plus.forever": "Ačiū, kad remiate Parley.",
   "plus.continue": "Tęsti į mokėjimą",
   "plus.opening": "Atidaromas mokėjimas…",
   "plus.unavailable": "Plus kainos šiuo metu nepasiekiamos. Bandykite vėliau.",

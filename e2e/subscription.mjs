@@ -184,7 +184,7 @@ try {
   const ninaWelcome = await payAndWelcome(nina);
   await nina.getByRole("button", { name: "Done", exact: true }).click();
   await ninaWelcome.waitFor({ state: "detached", timeout: T }).catch(() => {});
-  log(await nina.getByText("Yours for good. Thank you for supporting Parley.").isVisible(), "a one-time supporter sees that Plus is theirs for good");
+  log(await nina.getByText("Thank you for supporting Parley.", { exact: true }).isVisible(), "a one-time supporter is thanked, and nothing more");
   log((await nina.getByText(/Renews on|Ends on/).count()) === 0, "a one-time supporter has no renewal or end date");
   log((await nina.getByRole("button", { name: "Manage subscription", exact: true }).count()) === 0, "there is nothing to manage for a one-time supporter");
   log((await nina.getByRole("button", { name: "Cancel subscription", exact: true }).count()) === 0, "and nothing to cancel");

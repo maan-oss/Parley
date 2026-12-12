@@ -20,7 +20,7 @@ export const sq: Translation<typeof en> = {
   "plus.perMonth": "{price} në muaj",
   "plus.once": "Pagesë e vetme",
   "plus.perOnce": "{price}, vetëm një herë. Pa rinovime.",
-  "plus.forever": "Juaji përgjithmonë. Faleminderit që mbështetni Parley-n.",
+  "plus.forever": "Faleminderit që mbështetni Parley-n.",
   "plus.continue": "Vazhdo te pagesa",
   "plus.opening": "Po hapet pagesa…",
   "plus.unavailable": "Çmimet e Plus nuk janë të disponueshme tani. Provoni më vonë.",

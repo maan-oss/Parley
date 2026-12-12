@@ -100,6 +100,12 @@ export function photoUrl(id: string, key: string, photoId: string, small: boolea
 // A photo this page just added, shown from what it has while the upload is on its way.
 export function keepPhotoUrl(photoId: string, small: boolean, url: string) {
   photos.set(`${photoId}:${small ? "s" : "f"}`, Promise.resolve(url));
+  kept.set(`${photoId}:${small ? "s" : "f"}`, url);
+}
+// A photo this page made itself (keepPhotoUrl), there at once, so its tile needn't wait a frame for it.
+const kept = new Map<string, string>();
+export function keptPhotoUrl(photoId: string, small: boolean): string | null {
+  return kept.get(`${photoId}:${small ? "s" : "f"}`) ?? null;
 }
 
 // The plan as it is now, or "same" when it hasn't changed since `tag`. "gone" when there is no such plan (or no longer).

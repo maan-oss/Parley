@@ -20,7 +20,7 @@ export const et: Translation<typeof en> = {
   "plus.perMonth": "{price} kuus",
   "plus.once": "Ühekordne",
   "plus.perOnce": "{price}, üks kord. Uuendamist ei toimu.",
-  "plus.forever": "Sinu igavesti. Aitäh, et toetad Parleyt.",
+  "plus.forever": "Aitäh, et toetad Parleyt.",
   "plus.continue": "Jätka maksmisega",
   "plus.opening": "Makse avatakse…",
   "plus.unavailable": "Plus’i hinnad ei ole praegu saadaval. Proovi hiljem uuesti.",

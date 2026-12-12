@@ -20,7 +20,7 @@ export const te: Translation<typeof en> = {
   "plus.perMonth": "నెలకు {price}",
   "plus.once": "ఒకేసారి",
   "plus.perOnce": "{price}, ఒకేసారి. పునరుద్ధరణలు లేవు.",
-  "plus.forever": "ఎప్పటికీ మీదే. Parleyకి మద్దతు ఇచ్చినందుకు ధన్యవాదాలు.",
+  "plus.forever": "Parleyకి మద్దతు ఇచ్చినందుకు ధన్యవాదాలు.",
   "plus.continue": "చెల్లింపుకు కొనసాగండి",
   "plus.opening": "చెల్లింపు తెరవబడుతోంది…",
   "plus.unavailable": "Plus ధరలు ఇప్పుడు అందుబాటులో లేవు. తర్వాత మళ్లీ ప్రయత్నించండి.",

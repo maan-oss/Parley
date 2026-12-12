@@ -20,7 +20,7 @@ export const be: Translation<typeof en> = {
   "plus.perMonth": "{price} у месяц",
   "plus.once": "Аднаразова",
   "plus.perOnce": "{price}, адзін раз. Без прадаўжэнняў.",
-  "plus.forever": "Назаўсёды ваш. Дзякуй, што падтрымліваеце Parley.",
+  "plus.forever": "Дзякуй, што падтрымліваеце Parley.",
   "plus.continue": "Перайсці да аплаты",
   "plus.opening": "Адкрываем аплату…",
   "plus.unavailable": "Цэны Plus зараз недаступны. Паспрабуйце пазней.",

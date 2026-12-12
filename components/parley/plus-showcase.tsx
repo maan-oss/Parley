@@ -12,166 +12,220 @@ import { usePrefersReducedMotion } from "./ui";
 const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
 const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
 
-// What Plus is, shown rather than listed, before it's bought: six whole looks, each a chat as it would be, moving. A look
-// is a living wallpaper, the app's colours on its bubbles and buttons, a header, and one thing it shows off most (the
-// portrait header, a moving profile photo, a bubble style, the colours themselves). Swiped across; only the one in view
-// moves, the others hold a still frame. Words in the chats are drawn as bars, so the looks read the same in every language.
+// What Plus is, shown before it's bought, as WhatsApp shows its Plus: one piece of artwork at the top (a phone with a chat on
+// it going through the looks Plus has, one after another: its wallpaper, its colours, its header, its bubbles), the list of
+// what Plus gives under it, and each of those opening a drawer with that one thing shown on the phone (PerkPreview).
+// Words in the chats are drawn as bars, so the artwork reads the same in every language. Only what is on the screen moves.
 
-type Show = {
-  id: string;
-  name: Key;
-  perk: Key;
-  colour: string;
-  wallpaper: string;
-  head: "portrait" | "classic";
-  bubble?: string;
-  moving?: boolean;
-  colours?: boolean;
-};
-const SHOWS: Show[] = [
-  { id: "dawn", name: "settings.plus.wallpaper.dawn", perk: "settings.plus.perk.wallpapers", colour: "ink", wallpaper: "plus-dawn", head: "portrait" },
-  { id: "tide", name: "settings.plus.colour.tide", perk: "settings.plus.perk.colours", colour: "tide", wallpaper: "plus-lagoon", head: "classic", colours: true },
-  { id: "ember", name: "settings.plus.colour.ember", perk: "settings.plus.perk.portrait", colour: "ember", wallpaper: "plus-ember", head: "portrait" },
-  { id: "fern", name: "settings.plus.colour.fern", perk: "settings.plus.perk.moving", colour: "fern", wallpaper: "plus-moss", head: "portrait", moving: true },
-  { id: "dusk", name: "settings.plus.colour.dusk", perk: "thread.wallpaper.bubbleGroup", colour: "dusk", wallpaper: "plus-nocturne", head: "classic", bubble: "glass" },
-  { id: "rose", name: "settings.plus.colour.rose", perk: "settings.plus.perk.looks", colour: "rose", wallpaper: "plus-blossom", head: "portrait", bubble: "pill" },
+export type Look = { id: string; name: Key; colour: string; wallpaper: string; head: "portrait" | "classic"; bubble: string; moving?: boolean };
+export const LOOKS: Look[] = [
+  { id: "dawn", name: "settings.plus.wallpaper.dawn", colour: "ink", wallpaper: "plus-dawn", head: "portrait", bubble: "plain" },
+  { id: "tide", name: "settings.plus.colour.tide", colour: "tide", wallpaper: "plus-lagoon", head: "classic", bubble: "glass" },
+  { id: "ember", name: "settings.plus.colour.ember", colour: "ember", wallpaper: "plus-ember", head: "portrait", bubble: "pop" },
+  { id: "fern", name: "settings.plus.colour.fern", colour: "fern", wallpaper: "plus-moss", head: "portrait", bubble: "soft", moving: true },
+  { id: "dusk", name: "settings.plus.colour.dusk", colour: "dusk", wallpaper: "plus-nocturne", head: "classic", bubble: "glass" },
+  { id: "rose", name: "settings.plus.colour.rose", colour: "rose", wallpaper: "plus-blossom", head: "portrait", bubble: "pill" },
 ];
-// The colours the App colours look runs through, one after another.
-const CYCLE = ["tide", "ember", "fern", "dusk", "rose"];
+const COLOURS = ["ink", "tide", "ember", "fern", "dusk", "rose"];
+export const BUBBLE_STYLES = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
 
-// The chat in each look: who sent each line (true: you), and how long it is, as a share of the bubble's room.
+// The chat on the phone: who sent each line (true: you), and how long it is, as a share of the room.
 const LINES: [boolean, number][] = [
   [false, 0.62],
-  [true, 0.48],
+  [true, 0.5],
   [false, 0.74],
-  [true, 0.36],
+  [true, 0.4],
 ];
 const LOOP_S = 7.2;
-
 const CSS = `
-.psh-card[data-on] .psh-msg{animation:psh-msg ${LOOP_S}s cubic-bezier(.2,.8,.2,1) infinite both}
-.psh-card:not([data-on]) .psh-msg{opacity:1}
-.psh-card[data-on] .psh-face{animation:psh-face 9s ease-in-out infinite alternate}
-.psh-card[data-on] .psh-ring{animation:psh-ring 2.4s ease-in-out infinite}
-.psh-card[data-on] .psh-dots i{animation:psh-dot 1.1s ease-in-out infinite}
-.psh-card:not([data-on]) .psh-dots{opacity:0}
-.psh-card[data-on] .psh-dots{animation:psh-typing ${LOOP_S}s linear infinite both}
-.psh-bubble{transition:background-color .9s ease,color .9s ease,box-shadow .9s ease}
-@keyframes psh-msg{0%{opacity:0;transform:translateY(10px) scale(.94)}6%{opacity:1;transform:none}86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-4px)}}
-@keyframes psh-face{0%{background-position:0% 30%;transform:scale(1.08)}100%{background-position:100% 70%;transform:scale(1.22)}}
-@keyframes psh-ring{0%,100%{box-shadow:0 0 0 2px var(--metal-mid),0 0 0 0 color-mix(in oklab,var(--metal-mid) 45%,transparent)}50%{box-shadow:0 0 0 2px var(--metal-mid),0 0 0 7px color-mix(in oklab,var(--metal-mid) 0%,transparent)}}
-@keyframes psh-dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
-@keyframes psh-typing{0%,40%{opacity:0}43%,52%{opacity:1}55%,100%{opacity:0}}
-html[data-reduce-motion="true"] .psh-card *{animation:none!important;transition:none!important}
-@media (prefers-reduced-motion: reduce){.psh-card *{animation:none!important}}
+.pls[data-on] .pls-msg{animation:pls-msg ${LOOP_S}s cubic-bezier(.2,.8,.2,1) infinite both}
+.pls:not([data-on]) .pls-msg{opacity:1}
+.pls[data-on] .pls-face{animation:pls-face 7s ease-in-out infinite alternate}
+.pls[data-on] .pls-ring{animation:pls-ring 2.6s ease-in-out infinite}
+.pls[data-on] .pls-dots i{animation:pls-dot 1.1s ease-in-out infinite}
+.pls[data-on] .pls-dots{animation:pls-typing ${LOOP_S}s linear infinite both}
+.pls:not([data-on]) .pls-dots{opacity:0}
+.pls .pls-layer[data-fresh]{animation:pls-in .9s ease both}
+.pls [data-bubble-face]{transition:background-color .8s ease,box-shadow .8s ease,border-radius .5s ease}
+@keyframes pls-msg{0%{opacity:0;transform:translateY(10px) scale(.94)}6%{opacity:1;transform:none}86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes pls-face{0%{background-position:0% 30%;transform:scale(1.08)}100%{background-position:100% 70%;transform:scale(1.24)}}
+@keyframes pls-ring{0%,100%{box-shadow:0 0 0 2.5px var(--metal-mid),0 0 0 0 color-mix(in oklab,var(--metal-mid) 45%,transparent)}50%{box-shadow:0 0 0 2.5px var(--metal-mid),0 0 0 8px color-mix(in oklab,var(--metal-mid) 0%,transparent)}}
+@keyframes pls-in{from{opacity:0}to{opacity:1}}
+@keyframes pls-dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+@keyframes pls-typing{0%,40%{opacity:0}43%,52%{opacity:1}55%,100%{opacity:0}}
+html[data-reduce-motion="true"] .pls *{animation:none!important}
+@media (prefers-reduced-motion: reduce){.pls *{animation:none!important}}
 `;
 
-function Card({ show }: { show: Show }) {
-  const t = useT();
-  const reduce = usePrefersReducedMotion();
-  const ref = useRef<HTMLElement>(null);
+// Whether `ref` is mostly on the screen.
+function useInView<T extends Element>(ratio = 0.5) {
+  const ref = useRef<T>(null);
   const [on, setOn] = useState(false);
-  const [colour, setColour] = useState(show.colour);
-  // Moving only while it is mostly in view.
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setOn(e.intersectionRatio > 0.6), { threshold: [0, 0.6, 1] });
+    const io = new IntersectionObserver(([e]) => setOn(e.intersectionRatio >= ratio), { threshold: [0, ratio, 1] });
     io.observe(el);
     return () => io.disconnect();
-  }, []);
-  // The App colours look goes through the colour sets while it's in view.
+  }, [ratio]);
+  return [ref, on] as const;
+}
+
+// One after another, every `ms`, while `on`.
+function useCycle(count: number, ms: number, on: boolean): number {
+  const [at, setAt] = useState(0);
   useEffect(() => {
-    if (!show.colours || !on || reduce) return;
-    let i = 0;
-    const id = window.setInterval(() => {
-      i = (i + 1) % CYCLE.length;
-      setColour(CYCLE[i]);
-    }, 1800);
+    if (!on || count < 2) return;
+    const id = window.setInterval(() => setAt((i) => (i + 1) % count), ms);
     return () => window.clearInterval(id);
-  }, [show.colours, on, reduce]);
-  const wall = findWallpaper(show.wallpaper);
-  const scene = livingSceneOf(show.wallpaper);
+  }, [count, ms, on]);
+  return at;
+}
+
+const PHOTO = "radial-gradient(circle at 35% 30%, #ffe2b8 0 18%, transparent 19%), radial-gradient(circle at 50% 95%, #3b5a3a 0 42%, transparent 43%), linear-gradient(160deg, #9cc58a, #4f7d4a 55%, #213a22)";
+const PLAIN_PHOTO = "linear-gradient(150deg, color-mix(in oklab, var(--metal-top) 70%, white), var(--metal-mid))";
+
+// A phone with a chat on it, in a look: its wallpaper (living, while it moves), the look's colours on the bubbles and the
+// header, its header (the portrait one or the bar), its bubble style, and a picture that moves where the look has one.
+// A change of wallpaper fades from the last one.
+export function LookPhone({ look, on, big = false }: { look: Look; on: boolean; big?: boolean }) {
+  const reduce = usePrefersReducedMotion();
   const moving = on && !reduce;
+  const [walls, setWalls] = useState<string[]>([look.wallpaper]);
+  if (walls[walls.length - 1] !== look.wallpaper) setWalls((w) => [...w.slice(-1), look.wallpaper]);
+  const avatar = big ? 64 : 52;
   return (
-    <figure
-      ref={ref}
-      data-plus-theme={colour}
-      data-on={moving ? "" : undefined}
-      className="psh-card glass relative w-[min(70vw,236px)] shrink-0 snap-center overflow-hidden rounded-[26px]"
-      data-plus-show={show.id}
-    >
-      <div aria-hidden className="relative h-[318px] overflow-hidden" style={{ background: wall?.css }} data-chat-bubble={show.bubble ?? "plain"}>
-        {scene && (moving ? <LivingWallpaper scene={scene} still={false} className="absolute inset-0" /> : <LivingStill id={show.wallpaper} className="absolute inset-0 size-full object-cover" />)}
-        {show.head === "portrait" ? (
-          <div className="absolute inset-x-0 top-3 flex flex-col items-center">
-            <span className="psh-ring relative grid size-[54px] place-items-center overflow-hidden rounded-full shadow-[0_0_0_2px_var(--metal-mid)]">
-              <span
-                className="psh-face absolute inset-[-6px] rounded-full"
-                style={{
-                  backgroundImage: show.moving
-                    ? "radial-gradient(circle at 35% 30%, #ffe2b8 0 18%, transparent 19%), radial-gradient(circle at 50% 95%, #3b5a3a 0 42%, transparent 43%), linear-gradient(160deg, #9cc58a, #4f7d4a 55%, #213a22)"
-                    : "linear-gradient(150deg, color-mix(in oklab, var(--metal-top) 70%, white), var(--metal-mid))",
-                  backgroundSize: "160% 160%",
-                }}
-              />
+    <div className={cn("pls relative shrink-0 rounded-[38px] bg-[#16151a] p-[6px] shadow-[0_30px_60px_-28px_rgb(20_16_40/0.55),0_0_0_1px_rgb(255_255_255/0.06)_inset]", big ? "w-[224px]" : "w-[204px]")} data-on={moving ? "" : undefined} data-plus-theme={look.colour} aria-hidden>
+      <style>{CSS}</style>
+      <div className={cn("relative overflow-hidden rounded-[32px]", big ? "h-[430px]" : "h-[392px]")} data-chat-bubble={look.bubble}>
+        {walls.map((id, i) => {
+          const wall = findWallpaper(id);
+          const scene = livingSceneOf(id);
+          const top = i === walls.length - 1;
+          return (
+            <div key={id} className="pls-layer absolute inset-0" data-fresh={top && walls.length > 1 ? "" : undefined} style={{ background: wall?.css }}>
+              {scene && (moving && top ? <LivingWallpaper scene={scene} still={false} className="absolute inset-0" /> : <LivingStill id={id} className="absolute inset-0 size-full object-cover" />)}
+            </div>
+          );
+        })}
+        {/* The phone's own top: the time and the island. */}
+        <div className="absolute inset-x-0 top-0 flex h-7 items-center justify-between px-5 text-[10px] font-semibold text-foreground/70">
+          <span className="h-[5px] w-6 rounded-full bg-foreground/45" />
+          <span className="h-[14px] w-16 rounded-full bg-[#16151a]" />
+          <span className="h-[5px] w-7 rounded-full bg-foreground/35" />
+        </div>
+        {look.head === "portrait" ? (
+          <div className="absolute inset-x-0 top-9 flex flex-col items-center">
+            <span className="pls-ring relative grid place-items-center overflow-hidden rounded-full shadow-[0_0_0_2.5px_var(--metal-mid)] transition-[box-shadow] duration-700" style={{ width: avatar, height: avatar }}>
+              <span className={cn("absolute inset-[-6px] rounded-full", look.moving && "pls-face")} style={{ backgroundImage: look.moving ? PHOTO : PLAIN_PHOTO, backgroundSize: "160% 160%" }} />
             </span>
-            <span className="mt-1.5 flex flex-col items-center gap-[4px] rounded-[9px] bg-(--field) px-2.5 pt-[6px] pb-[5px] shadow-[0_2px_8px_-4px_rgb(0_0_0/0.5)]">
-              <span className="h-[7px] w-14 rounded-full bg-foreground/45" />
-              <span className="h-[5px] w-8 rounded-full bg-(--fresh)" />
+            <span className="mt-2 flex flex-col items-center gap-[4px] rounded-[10px] bg-(--field) px-3 pt-[7px] pb-[6px] shadow-[0_2px_8px_-4px_rgb(0_0_0/0.5)]">
+              <span className="h-[7px] w-16 rounded-full bg-foreground/45" />
+              <span className="h-[5px] w-9 rounded-full bg-(--fresh)" />
             </span>
           </div>
         ) : (
-          <div className="absolute inset-x-0 top-0 flex h-12 items-center gap-2 bg-(--surface)/90 px-3 shadow-[0_1px_0_var(--glass-line)] backdrop-blur-md">
-            <span className="size-7 shrink-0 rounded-full" style={{ backgroundImage: "linear-gradient(150deg, color-mix(in oklab, var(--metal-top) 70%, white), var(--metal-mid))" }} />
+          <div className="absolute inset-x-2 top-8 flex h-12 items-center gap-2 rounded-[16px] bg-(--surface)/85 px-3 shadow-[0_1px_0_var(--glass-line)] backdrop-blur-md">
+            <span className="size-7 shrink-0 overflow-hidden rounded-full" style={{ backgroundImage: look.moving ? PHOTO : PLAIN_PHOTO, backgroundSize: "160% 160%" }} />
             <span className="flex flex-col gap-1">
               <span className="h-[7px] w-16 rounded-full bg-foreground/45" />
               <span className="h-[5px] w-10 rounded-full bg-foreground/20" />
             </span>
-            <span className="metal ms-auto h-6 w-10 rounded-full" />
+            <span className="metal ms-auto h-6 w-10 rounded-full transition-[background] duration-700" />
           </div>
         )}
         {/* The chat: lines come in one after another, rest, and go, over and over. */}
-        <div className="absolute inset-x-3 bottom-3 flex flex-col gap-1.5">
+        <div className="absolute inset-x-3 bottom-16 flex flex-col gap-1.5">
           {LINES.map(([mine, share], i) => (
             <span
               key={i}
-              className={cn("psh-msg psh-bubble flex h-7 items-center rounded-(--bubble-radius) px-2.5", mine ? "self-end rounded-ee-(--bubble-corner)" : "self-start rounded-es-(--bubble-corner)")}
-              style={{
-                width: `${Math.round(share * 100)}%`,
-                animationDelay: `${0.25 + i * 0.75}s`,
-                background: mine ? "var(--bubble-out)" : "var(--bubble-in)",
-                boxShadow: mine ? "var(--bubble-out-shadow)" : "var(--bubble-in-shadow)",
-                backdropFilter: "var(--bubble-backdrop)",
-              }}
+              data-bubble-face
+              data-mine={mine ? "" : undefined}
+              className={cn(
+                "pls-msg flex h-8 items-center px-3 [backdrop-filter:var(--bubble-backdrop)]",
+                mine
+                  ? "self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)]"
+                  : "self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)]",
+              )}
+              style={{ width: `${Math.round(share * 100)}%`, animationDelay: `${0.25 + i * 0.75}s` }}
             >
-              <span className="h-[6px] w-[72%] rounded-full" style={{ background: mine ? "color-mix(in oklab, var(--bubble-out-text) 55%, transparent)" : "rgb(0 0 0 / 0.22)" }} />
+              <span className="h-[6px] w-[72%] rounded-full" style={{ background: mine ? "color-mix(in oklab, var(--bubble-out-text) 55%, transparent)" : "rgb(0 0 0 / 0.2)" }} />
             </span>
           ))}
-          <span className="psh-dots flex h-6 w-11 items-center justify-center gap-[3px] self-start rounded-full bg-(--bubble-in)" style={{ animationDelay: "0.25s" }}>
+          <span className="pls-dots flex h-6 w-11 items-center justify-center gap-[3px] self-start rounded-full bg-(--bubble-in)" style={{ animationDelay: "0.25s" }}>
             {[0, 1, 2].map((d) => (
               <i key={d} className="block size-[5px] rounded-full bg-black/35" style={{ animationDelay: `${d * 0.15}s` }} />
             ))}
           </span>
         </div>
+        {/* The message bar. */}
+        <div className="absolute inset-x-3 bottom-4 flex items-center gap-2">
+          <span className="h-9 flex-1 rounded-full bg-(--field) shadow-[0_2px_8px_-4px_rgb(0_0_0/0.4)]" />
+          <span className="metal size-9 shrink-0 rounded-full transition-[background] duration-700" />
+        </div>
       </div>
-      <figcaption className="flex flex-col gap-0.5 px-4 pt-3 pb-3.5">
-        <span className="text-[16px] font-semibold tracking-[-0.01em]">{t(show.name)}</span>
-        <span className="truncate text-[13px] text-muted-foreground">{t(show.perk)}</span>
-      </figcaption>
-    </figure>
+    </div>
   );
 }
 
-export function PlusShowcase() {
+// The top of the Plus page before it's bought: the phone going through the looks, on a glow of the look's own colour, its
+// name under it.
+export function PlusHero() {
+  const t = useT();
+  const reduce = usePrefersReducedMotion();
+  const [ref, on] = useInView<HTMLDivElement>(0.4);
+  const at = useCycle(LOOKS.length, 3600, on && !reduce);
+  const look = LOOKS[at];
   return (
-    <section className="-mx-4 -mt-2 md:-mx-5" data-plus-showcase>
-      <style>{CSS}</style>
-      <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 pt-1 pb-3 md:scroll-px-5 md:px-5">
-        {SHOWS.map((s) => (
-          <Card key={s.id} show={s} />
+    <div ref={ref} className="relative -mx-4 flex flex-col items-center overflow-hidden px-4 pt-2 pb-5 md:-mx-5" data-plus-hero>
+      <div aria-hidden data-plus-theme={look.colour} className="pointer-events-none absolute inset-x-0 top-6 h-[340px] bg-[radial-gradient(60%_55%_at_50%_45%,color-mix(in_oklab,var(--metal-mid)_34%,transparent),transparent_70%)] transition-[background] duration-1000" />
+      <LookPhone look={look} on={on} />
+      <div className="relative mt-4 flex items-center gap-1.5" aria-hidden>
+        {LOOKS.map((l, i) => (
+          <span key={l.id} className={cn("h-1.5 rounded-full bg-foreground transition-all duration-500", i === at ? "w-5 opacity-80" : "w-1.5 opacity-20")} />
         ))}
       </div>
-    </section>
+      <p className="relative mt-2 h-5 text-[13.5px] font-medium text-muted-foreground" aria-live="off">
+        {t(look.name)}
+      </p>
+    </div>
+  );
+}
+
+// One thing Plus gives, shown on the phone in its drawer: each one turning through its own choices.
+export type PerkKey = "looks" | "wallpapers" | "colours" | "icon" | "portrait" | "moving" | "bubbles";
+export function PerkPreview({ perk }: { perk: PerkKey }) {
+  const reduce = usePrefersReducedMotion();
+  const [ref, on] = useInView<HTMLDivElement>(0.4);
+  const count = perk === "looks" ? LOOKS.length : perk === "wallpapers" ? LOOKS.length : perk === "colours" ? COLOURS.length : perk === "bubbles" ? BUBBLE_STYLES.length : perk === "icon" ? 6 : 1;
+  const at = useCycle(count, perk === "bubbles" ? 2200 : 3000, on && !reduce);
+  if (perk === "icon") {
+    const ids = ["default", "tide", "ember", "fern", "dusk", "rose"];
+    return (
+      <div ref={ref} className="grid grid-cols-3 gap-4 py-6" aria-hidden>
+        {ids.map((id, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={id} src={id === "default" ? "/icon.svg" : `/plus-icons/${id}.svg`} alt="" className={cn("size-20 rounded-[22px] transition-[transform,box-shadow] duration-500", i === at ? "scale-110 shadow-[0_14px_30px_-12px_rgb(0_0_0/0.45)]" : "scale-95 opacity-80")} />
+        ))}
+      </div>
+    );
+  }
+  const base = LOOKS[0];
+  const look: Look =
+    perk === "looks"
+      ? LOOKS[at]
+      : perk === "wallpapers"
+        ? { ...base, wallpaper: LOOKS[at].wallpaper, head: "classic" }
+        : perk === "colours"
+          ? { ...base, colour: COLOURS[at], head: "classic" }
+          : perk === "bubbles"
+            ? { ...LOOKS[2], bubble: BUBBLE_STYLES[at], head: "classic" }
+            : perk === "moving"
+              ? { ...LOOKS[3], head: "portrait", moving: true }
+              : { ...LOOKS[2], head: "portrait" };
+  return (
+    <div ref={ref} className="flex justify-center py-2">
+      <LookPhone look={look} on={on} big />
+    </div>
   );
 }

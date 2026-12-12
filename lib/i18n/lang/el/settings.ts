@@ -20,7 +20,7 @@ export const el: Translation<typeof en> = {
   "plus.perMonth": "{price} τον μήνα",
   "plus.once": "Εφάπαξ",
   "plus.perOnce": "{price}, εφάπαξ. Χωρίς ανανεώσεις.",
-  "plus.forever": "Δικό σας για πάντα. Ευχαριστούμε που στηρίζετε το Parley.",
+  "plus.forever": "Ευχαριστούμε που στηρίζετε το Parley.",
   "plus.continue": "Συνέχεια στην πληρωμή",
   "plus.opening": "Άνοιγμα πληρωμής…",
   "plus.unavailable": "Οι τιμές του Plus δεν είναι διαθέσιμες αυτή τη στιγμή. Δοκιμάστε ξανά αργότερα.",

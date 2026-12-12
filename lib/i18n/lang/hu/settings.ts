@@ -20,7 +20,7 @@ export const hu: Translation<typeof en> = {
   "plus.perMonth": "{price} havonta",
   "plus.once": "Egyszeri díj",
   "plus.perOnce": "{price}, egyszer. Nincs megújítás.",
-  "plus.forever": "Örökre az Öné. Köszönjük, hogy támogatja a Parley-t.",
+  "plus.forever": "Köszönjük, hogy támogatja a Parley-t.",
   "plus.continue": "Tovább a fizetéshez",
   "plus.opening": "Fizetés megnyitása…",
   "plus.unavailable": "A Plus árai jelenleg nem érhetők el. Próbálja újra később.",

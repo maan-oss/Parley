@@ -230,11 +230,20 @@ const CHECKS = "repeating-conic-gradient(rgb(0 0 0 / 0.16) 0 25%, rgb(255 255 25
 function ColourSlider({ label, value, onChange, track, thumb, valueText, rtl, light }: { label: string; value: number; onChange: (v: number) => void; track: string; thumb: string; valueText: string; rtl: boolean; light: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [held, setHeld] = useState(false);
+  // A drag is passed on once a frame, with the last place the finger reached: however fast it moves, what takes the colour is
+  // drawn at the screen's pace rather than once per move, and never falls behind.
+  const pending = useRef<{ v: number; frame: number }>({ v: 0, frame: 0 });
+  useEffect(() => () => cancelAnimationFrame(pending.current.frame), []);
   const at = (x: number) => {
     const r = ref.current?.getBoundingClientRect();
     if (!r) return;
     const f = clamp01((x - r.left - 16) / Math.max(1, r.width - 32));
-    onChange(rtl ? 1 - f : f);
+    pending.current.v = rtl ? 1 - f : f;
+    if (!pending.current.frame)
+      pending.current.frame = requestAnimationFrame(() => {
+        pending.current.frame = 0;
+        onChange(pending.current.v);
+      });
   };
   const down = (e: ReactPointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;

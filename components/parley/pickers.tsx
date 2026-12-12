@@ -736,19 +736,57 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
       setHsv(next.s === 0 ? { ...next, h: hsv.h } : next);
     }
   }
-  const move = (next: { h: number; s: number; v: number }) => {
+  // However fast a finger moves, the knob is where it is at once (drawn straight onto the page, not through a render), and the
+  // rest follows at the screen's own pace: the mixer drawn once a frame, and what takes the colour (the whole app, for a
+  // colour of one's own) a little less often than that, always ending on the last colour reached. Each move went through
+  // both before, and a fast drag fell behind the finger and juddered.
+  const latest = useRef(hsv);
+  const knob = useRef<HTMLSpanElement>(null);
+  const pace = useRef({ frame: 0, told: 0, owed: false });
+  useEffect(() => () => cancelAnimationFrame(pace.current.frame), []);
+  // (What a pick from the row above set, once drawn, is where the next move starts from.)
+  useEffect(() => {
+    if (!pace.current.frame) latest.current = hsv;
+  }, [hsv]);
+
+  const flush = (now: number) => {
+    const p = pace.current;
+    p.frame = 0;
+    const next = latest.current;
     setHsv(next);
-    onLive(hsvToHex(next.h, next.s, next.v));
+    if (now - p.told >= 32) {
+      p.told = now;
+      p.owed = false;
+      onLive(hsvToHex(next.h, next.s, next.v));
+    } else {
+      p.owed = true;
+      p.frame = requestAnimationFrame(flush);
+    }
+  };
+  const move = (next: { h: number; s: number; v: number }) => {
+    latest.current = next;
+    const k = knob.current;
+    if (k) {
+      k.style.left = `${next.s * 100}%`;
+      k.style.top = `${(1 - next.v) * 100}%`;
+      k.style.background = hsvToHex(next.h, next.s, next.v);
+    }
+    if (pad.current) pad.current.style.background = `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${next.h} 100% 50%))`;
+    if (!pace.current.frame) pace.current.frame = requestAnimationFrame(flush);
   };
   const commit = () => {
+    cancelAnimationFrame(pace.current.frame);
+    pace.current.frame = 0;
+    const last = latest.current;
+    setHsv(last);
     onLive(null);
-    onCommit(current);
+    onCommit(hsvToHex(last.h, last.s, last.v));
   };
 
   const reach = (e: ReactPointerEvent<HTMLDivElement>) => {
     const r = pad.current?.getBoundingClientRect();
     if (!r) return;
-    move({ ...hsv, s: clamp01((e.clientX - r.left) / r.width), v: clamp01(1 - (e.clientY - r.top) / r.height) });
+    move({ ...latest.current, s: clamp01((e.clientX - r.left) / r.width), v: clamp01(1 - (e.clientY - r.top) / r.height) });
   };
 
   return (
@@ -780,19 +818,21 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
           const m = by[e.key];
           if (!m) return;
           e.preventDefault();
-          move({ ...hsv, s: clamp01(hsv.s + m[0]), v: clamp01(hsv.v + m[1]) });
+          const at = latest.current;
+          move({ ...at, s: clamp01(at.s + m[0]), v: clamp01(at.v + m[1]) });
         }}
         onKeyUp={(e) => {
           if (e.key.startsWith("Arrow")) commit();
         }}
       >
         <span
+          ref={knob}
           aria-hidden
           className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)]"
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
         />
       </div>
-      <HueStrip hue={hsv.h} label={t("thread.wallpaper.hue")} onChange={(h) => move({ ...hsv, h })} onDone={commit} />
+      <HueStrip hue={hsv.h} label={t("thread.wallpaper.hue")} onChange={(h) => move({ ...latest.current, h })} onDone={commit} />
       <div className="flex items-center gap-3 pt-0.5">
         <span aria-hidden className="size-9 shrink-0 rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]" style={{ background: current }} />
         <span className="min-w-0 flex-1 text-[15px] font-medium tabular-nums uppercase" dir="ltr">{current}</span>

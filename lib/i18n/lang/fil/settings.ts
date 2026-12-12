@@ -20,7 +20,7 @@ export const fil: Translation<typeof en> = {
   "plus.perMonth": "{price} bawat buwan",
   "plus.once": "Isang beses lang",
   "plus.perOnce": "{price}, isang beses lang. Walang renewal.",
-  "plus.forever": "Sa iyo na habambuhay. Salamat sa pagsuporta sa Parley.",
+  "plus.forever": "Salamat sa pagsuporta sa Parley.",
   "plus.continue": "Magpatuloy sa payment",
   "plus.opening": "Binubuksan ang payment…",
   "plus.unavailable": "Hindi available ang presyo ng Plus ngayon. Subukan ulit mamaya.",

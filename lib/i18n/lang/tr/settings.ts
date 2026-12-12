@@ -20,7 +20,7 @@ export const tr: Translation<typeof en> = {
   "plus.perMonth": "Ayda {price}",
   "plus.once": "Tek seferlik",
   "plus.perOnce": "{price}, tek seferlik. Yenileme yok.",
-  "plus.forever": "Sonsuza dek sizin. Parley’yi desteklediğiniz için teşekkür ederiz.",
+  "plus.forever": "Parley’yi desteklediğiniz için teşekkür ederiz.",
   "plus.continue": "Ödemeye devam et",
   "plus.opening": "Ödeme açılıyor…",
   "plus.unavailable": "Plus fiyatları şu anda kullanılamıyor. Daha sonra tekrar deneyin.",

@@ -20,7 +20,7 @@ export const ro: Translation<typeof en> = {
   "plus.perMonth": "{price} pe lună",
   "plus.once": "Plată unică",
   "plus.perOnce": "{price}, o singură dată. Fără reînnoiri.",
-  "plus.forever": "Al dumneavoastră pentru totdeauna. Vă mulțumim că sprijiniți Parley.",
+  "plus.forever": "Vă mulțumim că sprijiniți Parley.",
   "plus.continue": "Continuați spre plată",
   "plus.opening": "Se deschide plata…",
   "plus.unavailable": "Prețurile Plus nu sunt disponibile momentan. Încercați mai târziu.",

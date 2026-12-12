@@ -7,13 +7,13 @@
 
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AppWindow, Check, Film, Gift, Lock, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
+import { AppWindow, Check, ChevronRight, Film, Gift, Lock, MessageCircle, Palette, Paintbrush, PanelTop, Pipette, Sparkles } from "lucide-react";
 import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isCustomAppTheme, isPremiumAppIcon, isPremiumAppTheme, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
 import { livingSceneOf } from "./living-scene";
-import { PlusShowcase } from "./plus-showcase";
+import { PerkPreview, PlusHero, type PerkKey } from "./plus-showcase";
 import { bubbleName } from "./theme-bubbles";
 import { AUTO_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape } from "@/lib/bubbles";
 import { cn } from "@/lib/cn";
@@ -175,6 +175,8 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const [celebrate, setCelebrate] = useState(false);
   // Cancelling asks first (a sheet), then tells Stripe; keeping it after all is one tap.
   const [asking, setAsking] = useState(false);
+  // The drawer of one thing Plus gives, opened from the list before it's bought.
+  const [perk, setPerk] = useState<PerkKey | null>(null);
   const reduce = usePrefersReducedMotion();
   // A member's card wears the look they chose (its wallpaper, its bubble colour); everyone else sees Dawn.
   const chosenWall = state.settings.wallpaperDefault;
@@ -393,8 +395,12 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
         </>
       ) : (
-        // Before it's bought, what it is, shown: six whole looks, moving. Not the settings themselves.
-        <PlusShowcase />
+        // Before it's bought, what it is, as WhatsApp shows its Plus: the artwork (a phone going through the looks), then what
+        // Plus gives, each opening a drawer that shows that one thing. Not the settings themselves.
+        <>
+          <PlusHero />
+          <PerkList icons={icons} onOpen={setPerk} />
+        </>
       )}
 
       {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
@@ -405,7 +411,9 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           when it next renews (or ends, or that it is theirs for good), the way to manage it, and a monthly subscription's way
           out (it runs to the end of the period it is in) or, once set to end, the way to keep it after all. */}
       {!plusNow ? (
-        <div className="pt-1">{subscription}</div>
+        <div className="pt-1" data-plus-buy>
+          {subscription}
+        </div>
       ) : (
         <div className="flex flex-col gap-2.5 pt-3" data-plus-renewal>
           {!pastDue && (
@@ -451,11 +459,73 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         </div>
       </Sheet>
 
+      {/* One thing Plus gives, shown on its own, with the way to get Plus under it. */}
+      <Sheet open={!!perk} onClose={() => setPerk(null)} title={perk ? t(PERK_WORDS[perk].title) : ""}>
+        {perk && (
+          <div className="flex flex-col gap-4 px-5 pb-6" data-plus-perk={perk}>
+            <PerkPreview perk={perk} />
+            <p className="text-center text-[15px] leading-snug text-pretty text-muted-foreground">{t(PERK_WORDS[perk].text)}</p>
+            {selling && (
+              <Button
+                className="w-full"
+                onClick={() => {
+                  setPerk(null);
+                  // To the plans at the foot of the page, where it's bought.
+                  window.setTimeout(() => document.querySelector("[data-plus-buy]")?.scrollIntoView({ behavior: "smooth", block: "end" }), 260);
+                }}
+              >
+                {t("settings.plus.getPlus")}
+              </Button>
+            )}
+          </div>
+        )}
+      </Sheet>
+
       {/* Shown once, and only after coming back from a payment. */}
       <AnimatePresence>
         {celebrate && <Celebration key="celebrate" onDone={() => { setCelebrate(false); onClose?.(); }} />}
       </AnimatePresence>
     </div>
+  );
+}
+
+// What Plus gives, each with its icon and a line on what it does: the list before Plus is bought, as the gift's sheet has it.
+// Each opens its own drawer (PerkPreview). The browser icon isn't offered in the phone app.
+const PERK_WORDS: Record<PerkKey, { title: Key; text: Key; icon: typeof Sparkles }> = {
+  looks: { title: "settings.plus.perk.looks", text: "settings.plus.perkText.looks", icon: Sparkles },
+  wallpapers: { title: "settings.plus.perk.wallpapers", text: "settings.plus.perkText.wallpapers", icon: Palette },
+  colours: { title: "settings.plus.perk.colours", text: "settings.plus.perkText.colours", icon: Paintbrush },
+  bubbles: { title: "thread.wallpaper.bubbleGroup", text: "thread.wallpaper.bubbleHint", icon: MessageCircle },
+  portrait: { title: "settings.plus.perk.portrait", text: "settings.plus.perkText.portrait", icon: PanelTop },
+  moving: { title: "settings.plus.perk.moving", text: "settings.plus.perkText.moving", icon: Film },
+  icon: { title: "settings.plus.perk.icon", text: "settings.plus.perkText.icon", icon: AppWindow },
+};
+function PerkList({ icons, onOpen }: { icons: boolean; onOpen: (perk: PerkKey) => void }) {
+  const t = useT();
+  const keys = (Object.keys(PERK_WORDS) as PerkKey[]).filter((k) => icons || k !== "icon");
+  return (
+    <section aria-labelledby="plus-perks" className="flex flex-col gap-2">
+      <h3 id="plus-perks" className="px-1 text-[17px] font-semibold">{t("settings.plus.whatYouGet")}</h3>
+      <ul className="glass flex flex-col overflow-hidden rounded-[22px] py-1" data-plus-perks-list>
+        {keys.map((key) => {
+          const { title, text, icon: Icon } = PERK_WORDS[key];
+          return (
+            <li key={key}>
+              <button type="button" onClick={() => onOpen(key)} className="flex w-full items-center gap-3.5 px-4 py-3 text-start transition-colors hover:bg-foreground/[0.04] active:bg-foreground/[0.07]" data-plus-perk-row={key}>
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-[color-mix(in_oklab,var(--metal-mid)_12%,transparent)] text-(--metal-mid) dark:text-(--metal-top)">
+                  <Icon size={19} strokeWidth={1.9} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[15px] leading-snug font-semibold">{t(title)}</span>
+                  <span className="mt-0.5 block text-[13.5px] leading-snug text-pretty text-muted-foreground">{t(text)}</span>
+                </span>
+                <ChevronRight size={18} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground/70 rtl:rotate-180" />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -485,14 +555,7 @@ function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void 
   const { state } = useApp();
   const member = status ? !!status.plus : !!state.plus?.plus;
   const icons = !inPhoneApp();
-  const perks: { key: string; icon: typeof Sparkles; title: Key; text: Key }[] = [
-    { key: "looks", icon: Sparkles, title: "settings.plus.perk.looks", text: "settings.plus.perkText.looks" },
-    { key: "wallpapers", icon: Palette, title: "settings.plus.perk.wallpapers", text: "settings.plus.perkText.wallpapers" },
-    { key: "colours", icon: Paintbrush, title: "settings.plus.perk.colours", text: "settings.plus.perkText.colours" },
-    ...(icons ? [{ key: "icon", icon: AppWindow, title: "settings.plus.perk.icon" as Key, text: "settings.plus.perkText.icon" as Key }] : []),
-    { key: "portrait", icon: PanelTop, title: "settings.plus.perk.portrait", text: "settings.plus.perkText.portrait" },
-    { key: "moving", icon: Film, title: "settings.plus.perk.moving", text: "settings.plus.perkText.moving" },
-  ];
+  const perks = (Object.keys(PERK_WORDS) as PerkKey[]).filter((k) => icons || k !== "icon").map((key) => ({ key, ...PERK_WORDS[key] }));
   const lasts =
     member && status
       ? status.interval === "once"
@@ -541,7 +604,8 @@ function later(change: () => void) {
 // else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
 function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper, premium, icons }: { colour: string; icon: string; wallpaper: string; premium: boolean; icons: boolean }) {
   const t = useT();
-  const { act } = useApp();
+  const { act, state } = useApp();
+  const bubbleStyle = state.settings.bubbleDefault === AUTO_BUBBLE ? "plain" : bubbleShape(state.settings.bubbleDefault);
   const [shown, show] = useQuickPick({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper });
   const { colour, icon, wallpaper } = shown;
   const pick = (patch: { plusTheme?: string; appIcon?: string }) => {
@@ -589,9 +653,20 @@ function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallp
               disabled={locked}
               className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
             >
-              <span aria-hidden className="relative block h-[78px]" style={{ background: findWallpaper(look.wallpaper)?.css }}>
-                <LivingStill id={look.wallpaper} />
-                <span data-plus-theme={look.colour} className="metal absolute end-3 bottom-3 h-3.5 w-12 rounded-[8px] rounded-se-[3px] shadow-[0_1px_1px_rgb(31_29_26/0.08)]" />
+              {/* The look as a chat wears it: its wallpaper, its picture ring and its colours on the bubbles (in the bubble
+                  style chosen), and its icon. */}
+              <span aria-hidden data-plus-theme={look.colour} className="relative block h-[124px] overflow-hidden" style={{ background: findWallpaper(look.wallpaper)?.css }}>
+                <LivingStill id={look.wallpaper} className="absolute inset-0 size-full object-cover" />
+                <span data-chat-bubble={bubbleStyle} className="absolute inset-0 flex flex-col justify-end gap-1.5 p-2.5">
+                  <span className="absolute start-2.5 top-2.5 flex items-center gap-1.5">
+                    <span className="size-6 rounded-full bg-[linear-gradient(150deg,color-mix(in_oklab,var(--metal-top)_70%,white),var(--metal-mid))] shadow-[0_0_0_2px_var(--metal-mid)]" />
+                    <span className="h-[6px] w-10 rounded-full bg-foreground/40" />
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={iconSrc(look.icon)} alt="" className="absolute end-2.5 top-2.5 size-6 rounded-[7px] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.4)]" />
+                  <span data-bubble-face className="h-5 w-[62%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
+                  <span data-bubble-face data-mine className="h-5 w-[48%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
+                </span>
               </span>
               <span className="flex items-center justify-between gap-2 px-3.5 py-3">
                 <span className="truncate text-[14.5px] font-medium">{name}</span>
@@ -733,9 +808,9 @@ function PlusBubbles({ choice: saved, wallpaper }: { choice: string; wallpaper: 
               }}
               className={cn("glass relative overflow-hidden rounded-[18px] text-start transition-transform duration-150 active:scale-[0.97]", on && "ring-2 ring-foreground ring-offset-2 ring-offset-background")}
             >
-              <span aria-hidden data-chat-bubble={id} className="relative flex h-[74px] flex-col justify-end gap-1.5 overflow-hidden p-2.5" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}>
-                <span className="h-4 w-[64%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner)" style={{ background: "var(--bubble-in)", boxShadow: "var(--bubble-in-shadow)", backdropFilter: "var(--bubble-backdrop)" }} />
-                <span className="h-4 w-[52%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner)" style={{ background: "var(--bubble-out)", boxShadow: "var(--bubble-out-shadow)", backdropFilter: "var(--bubble-backdrop)" }} />
+              <span aria-hidden data-chat-bubble={id} className="relative flex h-[84px] flex-col justify-end gap-1.5 overflow-hidden p-2.5" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}>
+                <span data-bubble-face className="h-5 w-[64%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
+                <span data-bubble-face data-mine className="h-5 w-[52%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
               </span>
               <span className="flex items-center justify-between gap-1.5 px-3 py-2.5">
                 <span className="truncate text-[13.5px] font-medium">{name}</span>

@@ -21,7 +21,7 @@ export const gu: Translation<typeof en> = {
   "plus.perMonth": "મહિને {price}",
   "plus.once": "એક વખત",
   "plus.perOnce": "{price}, એક વખત. કોઈ નવીનીકરણ નહીં.",
-  "plus.forever": "હંમેશ માટે તમારું. Parley ને સપોર્ટ કરવા બદલ આભાર.",
+  "plus.forever": "Parley ને સપોર્ટ કરવા બદલ આભાર.",
   "plus.continue": "ચુકવણી પર આગળ વધો",
   "plus.opening": "ચુકવણી ખૂલી રહી છે…",
   "plus.unavailable": "Plus ની કિંમતો હમણાં ઉપલબ્ધ નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.",

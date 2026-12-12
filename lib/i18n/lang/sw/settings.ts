@@ -20,7 +20,7 @@ export const sw: Translation<typeof en> = {
   "plus.perMonth": "{price} kwa mwezi",
   "plus.once": "Mara moja",
   "plus.perOnce": "{price}, mara moja. Hakuna kusasisha.",
-  "plus.forever": "Ni yako milele. Asante kwa kuunga mkono Parley.",
+  "plus.forever": "Asante kwa kuunga mkono Parley.",
   "plus.continue": "Endelea kwenye malipo",
   "plus.opening": "Inafungua malipo…",
   "plus.unavailable": "Bei za Plus hazipatikani kwa sasa. Jaribu tena baadaye.",

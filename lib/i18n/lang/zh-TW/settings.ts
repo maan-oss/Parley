@@ -20,7 +20,7 @@ export const zhTW: Translation<typeof en> = {
   "plus.perMonth": "每月 {price}",
   "plus.once": "一次買斷",
   "plus.perOnce": "{price}，僅一次。不會續費。",
-  "plus.forever": "永久屬於你。感謝你支持 Parley。",
+  "plus.forever": "感謝你支持 Parley。",
   "plus.continue": "前往付款",
   "plus.opening": "正在開啟付款…",
   "plus.unavailable": "目前無法提供 Plus 價格。請稍後再試。",

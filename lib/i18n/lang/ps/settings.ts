@@ -20,7 +20,7 @@ export const ps: Translation<typeof en> = {
   "plus.perMonth": "میاشتې {price}",
   "plus.once": "یو ځل",
   "plus.perOnce": "{price}، یو ځل. بیا تمدید نشته.",
-  "plus.forever": "د تل لپاره ستاسو. د Parley ملاتړ کولو لپاره مننه.",
+  "plus.forever": "د Parley ملاتړ کولو لپاره مننه.",
   "plus.continue": "تادیې ته دوام ورکړئ",
   "plus.opening": "تادیه پرانیستل کیږي…",
   "plus.unavailable": "د Plus بیې اوس شتون نلري. وروسته بیا هڅه وکړئ.",

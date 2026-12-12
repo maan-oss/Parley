@@ -20,7 +20,7 @@ export const vi: Translation<typeof en> = {
   "plus.perMonth": "{price} mỗi tháng",
   "plus.once": "Thanh toán một lần",
   "plus.perOnce": "{price}, một lần. Không gia hạn.",
-  "plus.forever": "Thuộc về bạn mãi mãi. Cảm ơn bạn đã ủng hộ Parley.",
+  "plus.forever": "Cảm ơn bạn đã ủng hộ Parley.",
   "plus.continue": "Tiếp tục đến thanh toán",
   "plus.opening": "Đang mở thanh toán…",
   "plus.unavailable": "Giá Plus hiện không khả dụng. Vui lòng thử lại sau.",

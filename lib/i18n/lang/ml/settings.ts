@@ -20,7 +20,7 @@ export const ml: Translation<typeof en> = {
   "plus.perMonth": "പ്രതിമാസം {price}",
   "plus.once": "ഒറ്റത്തവണ",
   "plus.perOnce": "{price}, ഒരു തവണ മാത്രം. പുതുക്കൽ ഇല്ല.",
-  "plus.forever": "എന്നെന്നേക്കുമായി നിങ്ങളുടേത്. Parley-യെ പിന്തുണച്ചതിന് നന്ദി.",
+  "plus.forever": "Parley-യെ പിന്തുണച്ചതിന് നന്ദി.",
   "plus.continue": "പേയ്‌മെന്റിലേക്ക് തുടരുക",
   "plus.opening": "പേയ്‌മെന്റ് തുറക്കുന്നു…",
   "plus.unavailable": "Plus വിലകൾ ഇപ്പോൾ ലഭ്യമല്ല. പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",

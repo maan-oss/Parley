@@ -20,7 +20,7 @@ export const sv: Translation<typeof en> = {
   "plus.perMonth": "{price} per månad",
   "plus.once": "Engångsköp",
   "plus.perOnce": "{price}, en gång. Inga förnyelser.",
-  "plus.forever": "Din för alltid. Tack för att du stöder Parley.",
+  "plus.forever": "Tack för att du stöder Parley.",
   "plus.continue": "Fortsätt till betalning",
   "plus.opening": "Öppnar betalningen…",
   "plus.unavailable": "Priserna för Plus är inte tillgängliga just nu. Försök igen senare.",

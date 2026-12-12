@@ -20,7 +20,7 @@ export const nb: Translation<typeof en> = {
   "plus.perMonth": "{price} per måned",
   "plus.once": "Engangskjøp",
   "plus.perOnce": "{price}, én gang. Ingen fornyelser.",
-  "plus.forever": "Din for alltid. Takk for at du støtter Parley.",
+  "plus.forever": "Takk for at du støtter Parley.",
   "plus.continue": "Fortsett til betaling",
   "plus.opening": "Åpner betaling…",
   "plus.unavailable": "Prisene for Plus er ikke tilgjengelige akkurat nå. Prøv igjen senere.",

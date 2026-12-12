@@ -20,7 +20,7 @@ export const lv: Translation<typeof en> = {
   "plus.perMonth": "{price} mēnesī",
   "plus.once": "Vienreizējs maksājums",
   "plus.perOnce": "{price}, vienreiz. Bez atjaunošanas.",
-  "plus.forever": "Jūsu uz visiem laikiem. Paldies, ka atbalstāt Parley.",
+  "plus.forever": "Paldies, ka atbalstāt Parley.",
   "plus.continue": "Turpināt uz maksājumu",
   "plus.opening": "Notiek maksājuma atvēršana…",
   "plus.unavailable": "Plus cenas pašlaik nav pieejamas. Mēģiniet vēlāk.",

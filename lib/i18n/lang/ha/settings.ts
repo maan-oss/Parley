@@ -20,7 +20,7 @@ export const ha: Translation<typeof en> = {
   "plus.perMonth": "{price} a kowane wata",
   "plus.once": "Sau ɗaya",
   "plus.perOnce": "{price}, sau ɗaya. Babu sabuntawa.",
-  "plus.forever": "Naku har abada. Na gode da goyon bayanku ga Parley.",
+  "plus.forever": "Na gode da goyon bayanku ga Parley.",
   "plus.continue": "Ci gaba zuwa biyan kuɗi",
   "plus.opening": "Ana buɗe biyan kuɗi…",
   "plus.unavailable": "Farashin Plus ba su samuwa a yanzu. Sake gwadawa daga baya.",

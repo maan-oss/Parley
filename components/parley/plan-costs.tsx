@@ -8,7 +8,9 @@ import { CURRENCIES, amountFromText, formatPrice, minorDigits } from "@/lib/mone
 import { payWay, splitCosts } from "@/lib/plan-costs";
 import { PLAN_COSTS_MAX, PLAN_COST_CHARS, PLAN_PAY_CHARS, type PlanAnswer, type PlanBody } from "@/lib/plans";
 import { useI18n } from "./i18n";
-import { Avatar, Unfold } from "./ui";
+import { AutoHeight, Avatar, Unfold } from "./ui";
+import * as motion from "motion/react-m";
+import { SWAP } from "./plan-news";
 import { SelectField } from "./select-field";
 import { copyText } from "./call-link-store";
 import { hueOf } from "./plan-parts";
@@ -219,66 +221,70 @@ export function PlanCosts({
           one in the other's place. */}
       {mine && !off ? (
         <>
-          <AnimatePresence initial={false}>
-            {adding ? (
-              <Unfold key="add" className="pt-3 pb-1">
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-2">
-                    <input
-                      value={what}
-                      onChange={(e) => setWhat(e.target.value.slice(0, PLAN_COST_CHARS))}
-                      onKeyDown={(e) => e.key === "Enter" && add()}
-                      placeholder={t("chats.plan.costWhat")}
-                      aria-label={t("chats.plan.costWhat")}
-                      enterKeyHint="next"
-                      dir="auto"
-                      className={cn(field, "flex-1")}
-                      data-plan-cost-what
-                    />
-                    <TinyX label={t("common.close")} onClick={close} data-plan-cost-close />
-                  </div>
-                  <div className="flex gap-2">
-                    {isMaker ? (
-                      <SelectField
-                        bare
-                        className="h-11 w-[5.5rem] shrink-0 rounded-[14px] bg-foreground/[0.05] px-3 text-[14px] font-semibold transition-colors hover:bg-foreground/[0.08]"
-                        value={currency}
-                        onChange={onCurrency}
-                        label={t("chats.plan.currency")}
-                        display={currency}
-                        options={CURRENCIES.map((c) => ({ value: c, label: c, sub: currencyName(c, locale) }))}
+          {/* The way to add one, and the form, one in the other's place: faded where they stand while the card eases to its new
+              height. */}
+          <AutoHeight eased className="relative">
+            <AnimatePresence initial={false} mode="popLayout">
+              {adding ? (
+                <motion.div key="add" {...SWAP} className="pt-3 pb-1">
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center gap-2">
+                      <input
+                        value={what}
+                        onChange={(e) => setWhat(e.target.value.slice(0, PLAN_COST_CHARS))}
+                        onKeyDown={(e) => e.key === "Enter" && add()}
+                        placeholder={t("chats.plan.costWhat")}
+                        aria-label={t("chats.plan.costWhat")}
+                        enterKeyHint="next"
+                        dir="auto"
+                        className={cn(field, "flex-1")}
+                        data-plan-cost-what
                       />
-                    ) : (
-                      <span className="grid h-11 w-[4.5rem] shrink-0 place-items-center rounded-[14px] bg-foreground/[0.05] text-[14px] font-semibold text-muted-foreground">{currency}</span>
-                    )}
-                    <input
-                      value={amount}
-                      onChange={(e) => setAmount(e.target.value.slice(0, 16))}
-                      onKeyDown={(e) => e.key === "Enter" && add()}
-                      placeholder={t("chats.plan.costAmount")}
-                      aria-label={t("chats.plan.costAmount")}
-                      inputMode="decimal"
-                      enterKeyHint="done"
-                      dir="ltr"
-                      className={cn(field, "flex-1 tabular-nums")}
-                      data-plan-cost-amount
-                    />
-                    <button type="button" disabled={!canAdd} onClick={add} className="metal h-11 shrink-0 rounded-full px-4 text-[14.5px] font-semibold transition-[opacity,scale] active:scale-[0.96] disabled:opacity-40" data-plan-cost-add>
-                      {t("chats.plan.add")}
-                    </button>
+                      <TinyX label={t("common.close")} onClick={close} data-plan-cost-close />
+                    </div>
+                    <div className="flex gap-2">
+                      {isMaker ? (
+                        <SelectField
+                          bare
+                          className="h-11 w-[5.5rem] shrink-0 rounded-[14px] bg-foreground/[0.05] px-3 text-[14px] font-semibold transition-colors hover:bg-foreground/[0.08]"
+                          value={currency}
+                          onChange={onCurrency}
+                          label={t("chats.plan.currency")}
+                          display={currency}
+                          options={CURRENCIES.map((c) => ({ value: c, label: c, sub: currencyName(c, locale) }))}
+                        />
+                      ) : (
+                        <span className="grid h-11 w-[4.5rem] shrink-0 place-items-center rounded-[14px] bg-foreground/[0.05] text-[14px] font-semibold text-muted-foreground">{currency}</span>
+                      )}
+                      <input
+                        value={amount}
+                        onChange={(e) => setAmount(e.target.value.slice(0, 16))}
+                        onKeyDown={(e) => e.key === "Enter" && add()}
+                        placeholder={t("chats.plan.costAmount")}
+                        aria-label={t("chats.plan.costAmount")}
+                        inputMode="decimal"
+                        enterKeyHint="done"
+                        dir="ltr"
+                        className={cn(field, "flex-1 tabular-nums")}
+                        data-plan-cost-amount
+                      />
+                      <button type="button" disabled={!canAdd} onClick={add} className="metal h-11 shrink-0 rounded-full px-4 text-[14.5px] font-semibold transition-[opacity,scale] active:scale-[0.96] disabled:opacity-40" data-plan-cost-add>
+                        {t("chats.plan.add")}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </Unfold>
-            ) : (
-              mineCount < PLAN_COSTS_MAX && (
-                <Unfold key="open" className="flex pt-1.5">
-                  <button type="button" onClick={() => setAdding(true)} className="-ms-2 flex h-10 items-center gap-2 rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-add-cost>
-                    <Plus size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.addCost")}
-                  </button>
-                </Unfold>
-              )
-            )}
-          </AnimatePresence>
+                </motion.div>
+              ) : (
+                mineCount < PLAN_COSTS_MAX && (
+                  <motion.div key="open" {...SWAP} className="flex pt-1.5">
+                    <button type="button" onClick={() => setAdding(true)} className="-ms-2 flex h-10 items-center gap-2 rounded-full px-2 text-[14.5px] font-medium text-foreground/85 transition-colors hover:bg-foreground/[0.06]" data-plan-add-cost>
+                      <Plus size={17} strokeWidth={2} aria-hidden /> {t("chats.plan.addCost")}
+                    </button>
+                  </motion.div>
+                )
+              )}
+            </AnimatePresence>
+          </AutoHeight>
           {/* How this person is paid back: asked once they're owed something or have paid something. */}
           <AnimatePresence initial={false}>
             {owedToMe && (

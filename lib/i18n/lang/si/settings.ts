@@ -20,7 +20,7 @@ export const si: Translation<typeof en> = {
   "plus.perMonth": "මාසයකට {price}",
   "plus.once": "එක් වරක්",
   "plus.perOnce": "{price}, එක් වරක්. යළි අලුත් කිරීම් නැත.",
-  "plus.forever": "සදහටම ඔබේය. Parley සඳහා සහාය දැක්වීමට ස්තුතියි.",
+  "plus.forever": "Parley සඳහා සහාය දැක්වීමට ස්තුතියි.",
   "plus.continue": "ගෙවීම වෙත දිගටම යන්න",
   "plus.opening": "ගෙවීම විවෘත වෙමින්…",
   "plus.unavailable": "Plus මිල දැනට ලබා ගත නොහැක. පසුව නැවත උත්සාහ කරන්න.",

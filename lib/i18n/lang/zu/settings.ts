@@ -20,7 +20,7 @@ export const zu: Translation<typeof en> = {
   "plus.perMonth": "{price} ngenyanga",
   "plus.once": "Kanye kuphela",
   "plus.perOnce": "{price}, kanye kuphela. Akukho ukuvuselelwa.",
-  "plus.forever": "Okwakho phakade. Ngiyabonga ngokusekela i-Parley.",
+  "plus.forever": "Ngiyabonga ngokusekela i-Parley.",
   "plus.continue": "Qhubeka ukuya ekukhokheni",
   "plus.opening": "Ivula ukukhokha…",
   "plus.unavailable": "Amanani e-Plus awatholakali manje. Zama futhi kamuva.",

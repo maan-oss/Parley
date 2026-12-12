@@ -897,6 +897,7 @@ function Bubble({ mine, tail, bare, className, children }: { mine: boolean; tail
   return (
     <div
       data-bubble-face
+      data-mine={mine ? "" : undefined}
       className={cn(
         // The shape and the depth come from the chat's bubble style (lib/bubbles.ts, app/globals.css): the sent colour is the
         // chat's own, set on the stage.

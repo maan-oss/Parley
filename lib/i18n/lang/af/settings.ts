@@ -20,7 +20,7 @@ export const af: Translation<typeof en> = {
   "plus.perMonth": "{price} per maand",
   "plus.once": "Eenmalig",
   "plus.perOnce": "{price}, eenmalig. Geen hernuwings nie.",
-  "plus.forever": "Joune vir altyd. Dankie dat jy Parley ondersteun.",
+  "plus.forever": "Dankie dat jy Parley ondersteun.",
   "plus.continue": "Gaan voort na betaling",
   "plus.opening": "Betaling word oopgemaak…",
   "plus.unavailable": "Plus-pryse is nie nou beskikbaar nie. Probeer later weer.",

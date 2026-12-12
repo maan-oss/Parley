@@ -20,7 +20,7 @@ export const rw: Translation<typeof en> = {
   "plus.perMonth": "{price} buri kwezi",
   "plus.once": "Rimwe gusa",
   "plus.perOnce": "{price}, rimwe gusa. Nta kongera kwishyura.",
-  "plus.forever": "Ni ayawe iteka ryose. Murakoze gushyigikira Parley.",
+  "plus.forever": "Murakoze gushyigikira Parley.",
   "plus.continue": "Komeza ujye ku kwishyura",
   "plus.opening": "Kwishyura birafungurwa…",
   "plus.unavailable": "Ibiciro bya Plus ntibiboneka ubu. Ongera ugerageze nyuma.",

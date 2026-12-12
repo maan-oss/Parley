@@ -20,7 +20,7 @@ export const fi: Translation<typeof en> = {
   "plus.perMonth": "{price} kuukaudessa",
   "plus.once": "Kertamaksu",
   "plus.perOnce": "{price}, kerran. Ei uusiudu.",
-  "plus.forever": "Sinun ikuisesti. Kiitos, että tuet Parleyta.",
+  "plus.forever": "Kiitos, että tuet Parleyta.",
   "plus.continue": "Jatka maksamiseen",
   "plus.opening": "Avataan maksua…",
   "plus.unavailable": "Plus-hinnat eivät ole tällä hetkellä saatavilla. Yritä myöhemmin uudelleen.",

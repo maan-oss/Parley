@@ -20,7 +20,7 @@ export const az: Translation<typeof en> = {
   "plus.perMonth": "ayda {price}",
   "plus.once": "Birdəfəlik",
   "plus.perOnce": "{price}, birdəfəlik. Yenilənmə yoxdur.",
-  "plus.forever": "Əbədi sizindir. Parley-ni dəstəklədiyiniz üçün təşəkkür edirik.",
+  "plus.forever": "Parley-ni dəstəklədiyiniz üçün təşəkkür edirik.",
   "plus.continue": "Ödənişə davam et",
   "plus.opening": "Ödəniş açılır…",
   "plus.unavailable": "Plus qiymətləri hazırda əlçatan deyil. Sonra yenidən cəhd edin.",

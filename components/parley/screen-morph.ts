@@ -287,8 +287,10 @@ function nameFlight(src: HTMLElement, r: DOMRect, dest: Words, timing: { easing:
     to.animate([{ transform: `scale(${k})` }, { transform: nameAt(centre, dest.box, h, h) }], { ...timing, fill: "forwards" }),
     from.animate([{ transform: "none" }, { transform: nameAt(centre, dest.box, dest.box.h, r.height) }], { ...timing, fill: "forwards" }),
   ];
-  to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CROSS_MS, easing: "linear", fill: "forwards" });
-  from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CROSS_MS, easing: "linear", fill: "forwards" });
+  // The name set as it lands comes in over the one it leaves as, and only then does that one go: the two are the same size
+  // and place all the way, so this reads as one name changing its type, never as two half-faded ones (a flicker).
+  to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CROSS_MS * 0.5, easing: "ease-out", fill: "forwards" });
+  from.animate([{ opacity: 1 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration: CROSS_MS, easing: "linear", fill: "forwards" });
   return { to, from, moves, centre, heights, hidden: [src] };
 }
 // Moved from `centre` to the middle of `box`, and scaled from its own height `own` to `tall`.
@@ -352,7 +354,10 @@ export function morphNextPush(from: { avatar: HTMLElement | null; name: HTMLElem
   const f = makeFlight(true, pic && pr && rectOk(pr) ? picFlight(pic, pr, land.pic, FLY, true) : null, title && tr && rectOk(tr) ? nameFlight(title, tr, land.name, FLY) : null);
   hide([...(f.pic?.hidden ?? []), ...(f.name?.hidden ?? [])]);
   pending = f;
-  zoomNextPush(pr ? { x: pr.left + pr.width / 2, y: pr.top + pr.height / 2 } : null, lead);
+  // The chat stays as it is until the info is drawn over it (faded at the tap, the screen stood empty for the moment the info
+  // took to draw: a flicker). The picture and the name are already on their way.
+  void lead;
+  zoomNextPush(pr ? { x: pr.left + pr.width / 2, y: pr.top + pr.height / 2 } : null, null);
   expire(f);
 }
 
@@ -376,12 +381,11 @@ export function morphBackNow(): boolean {
   pending = f;
   zoomAt = performance.now();
   zoomPoint = null;
-  // The info dissolves under them as they go (left standing, the picture flew out over its header); the chat comes in round
-  // them once it is drawn.
+  // The info stays until the chat is drawn under it, and then dissolves off it (morph, below). Faded here, at the tap, it went
+  // with nothing under it yet (the chat isn't drawn while its info is up): the screen emptied and the chat popped in after.
   leadRun?.cancel();
-  const fading = over!.animate([{ opacity: Number(getComputedStyle(over!).opacity) }, { opacity: 0 }], { duration: 200, easing: "cubic-bezier(0.3, 0, 0.2, 1)", fill: "forwards" });
-  leadRun = fading;
-  expire(f, fading);
+  leadRun = null;
+  expire(f);
   return true;
 }
 
@@ -470,12 +474,20 @@ export function morph(layers: Layers, into: boolean): Animation[] | null {
     leadRun?.cancel();
     leadRun = null;
     // The info fades in round the two that fly, rising a little into place; the chat goes on fading from where the tap left it.
-    const rise = over.animate([{ opacity: 0, transform: "translateY(14px)", boxShadow: "none" }, { opacity: 1, transform: "none", boxShadow: "none" }], { duration: 260, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)", ...fill });
-    const fade = under.animate([{ opacity: lead }, { opacity: 0 }], { duration: Math.max(40, 200 * lead), easing: "ease-out", ...fill });
+    // The chat under it stays whole until the info is all there: the info dissolves in over it, so the screen never shows
+    // less than one of them (both fading at once, the page's own ground showed through between them: a flicker).
+    const rise = over.animate([{ opacity: 0, transform: "translateY(14px)", boxShadow: "none" }, { opacity: 1, transform: "none", boxShadow: "none" }], { duration: 280, easing: "cubic-bezier(0.2, 0.8, 0.3, 1)", ...fill });
+    const fade = under.animate([{ opacity: Math.max(lead, 1) }, { opacity: 1, offset: 0.97 }, { opacity: 0 }], { duration: 280, easing: "linear", ...fill });
     // The info is drawn in the frame it arrives, and on a phone that frame (and the next) can take a while: its rise waits until
     // it has been drawn, then plays from the start. (The copies don't wait: they are already on their way.)
     rise.pause();
-    requestAnimationFrame(() => requestAnimationFrame(() => rise.playState === "paused" && rise.play()));
+    fade.pause();
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (rise.playState === "paused") rise.play();
+        if (fade.playState === "paused") fade.play();
+      }),
+    );
     anims.push(rise, fade);
     if (p) anims.push(...land(p, { pic: infoPic, picBox: picBox && boxOf(picBox), name: infoName, nameBox: nameBox && boxOf(nameBox) }, rise.finished));
     return anims;
@@ -483,11 +495,13 @@ export function morph(layers: Layers, into: boolean): Animation[] | null {
   // Back: the info fades and the chat comes back, as the picture and the title come home into the header. Set off from the
   // back arrow already (morphBackNow) they carry on; if not (the phone's own back), they set off now.
   // (The info goes on fading from where the back arrow's fade has got to.)
+  // The chat is whole under the info from the first frame, and the info dissolves off it, settling a little as it goes, while
+  // the picture and the name fly home.
   const left = Number(getComputedStyle(over).opacity);
   leadRun?.cancel();
   leadRun = null;
-  anims.push(over.animate([{ opacity: left, boxShadow: "none" }, { opacity: 0, boxShadow: "none" }], { duration: Math.max(40, 180 * left), easing: "ease-out", ...fill }));
-  anims.push(under.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out", ...fill }));
+  anims.push(over.animate([{ opacity: left, transform: "none", boxShadow: "none" }, { opacity: 0, transform: "translateY(10px)", boxShadow: "none" }], { duration: Math.max(60, 260 * left), easing: "cubic-bezier(0.32, 0, 0.24, 1)", ...fill }));
+  anims.push(under.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 260, ...fill }));
   const headPicBox = headPic?.getBoundingClientRect() ?? null;
   const headNameBox = headName?.getBoundingClientRect() ?? null;
   let flight = p;

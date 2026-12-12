@@ -20,7 +20,7 @@ export const ja: Translation<typeof en> = {
   "plus.perMonth": "月額 {price}",
   "plus.once": "買い切り",
   "plus.perOnce": "{price}、1回のみ。更新はありません。",
-  "plus.forever": "ずっとお使いいただけます。Parley を応援してくださり、ありがとうございます。",
+  "plus.forever": "Parley を応援してくださり、ありがとうございます。",
   "plus.continue": "支払いに進む",
   "plus.opening": "支払い画面を開いています…",
   "plus.unavailable": "Plus の料金は現在ご利用いただけません。しばらくしてからもう一度お試しください。",

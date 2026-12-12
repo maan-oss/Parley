@@ -53,6 +53,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(ParleyLocationPlugin.class);
         registerPlugin(ParleyPushPlugin.class);
         super.onCreate(savedInstanceState);
+        // The page's file pickers, with a camera's HEIF photos handed over as JPEG (ParleyChromeClient.java).
+        bridge.getWebView().setWebChromeClient(new ParleyChromeClient(bridge));
         open = this;
         updatePip();
         keyboardOverPage();

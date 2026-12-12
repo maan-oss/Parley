@@ -20,7 +20,7 @@ export const ky: Translation<typeof en> = {
   "plus.perMonth": "айына {price}",
   "plus.once": "Бир жолку төлөм",
   "plus.perOnce": "{price}, бир жолу. Кайра төлөө жок.",
-  "plus.forever": "Түбөлүккө сиздики. Parley-ди колдогонуңуз үчүн рахмат.",
+  "plus.forever": "Parley-ди колдогонуңуз үчүн рахмат.",
   "plus.continue": "Төлөмгө өтүү",
   "plus.opening": "Төлөм ачылууда…",
   "plus.unavailable": "Plus баалары азыр жеткиликсиз. Кийинчерээк кайра аракет кылыңыз.",

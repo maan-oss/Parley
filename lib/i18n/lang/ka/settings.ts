@@ -27,7 +27,7 @@ export const ka: Translation<typeof en> = {
   "plus.perMonth": "{price} თვეში",
   "plus.once": "ერთჯერადი",
   "plus.perOnce": "{price}, ერთხელ. განახლების გარეშე.",
-  "plus.forever": "სამუდამოდ თქვენია. გმადლობთ Parley-ს მხარდაჭერისთვის.",
+  "plus.forever": "გმადლობთ Parley-ს მხარდაჭერისთვის.",
   "plus.continue": "გადახდაზე გადასვლა",
   "plus.opening": "გადახდა იხსნება…",
   "plus.unavailable": "Plus-ის ფასები ახლა ხელმისაწვდომი არ არის. სცადეთ მოგვიანებით.",

@@ -27,7 +27,7 @@ export const sl: Translation<typeof en> = {
   "plus.perMonth": "{price} na mesec",
   "plus.once": "Enkratno",
   "plus.perOnce": "{price}, enkrat. Brez podaljšanj.",
-  "plus.forever": "Vaš za vedno. Hvala, ker podpirate Parley.",
+  "plus.forever": "Hvala, ker podpirate Parley.",
   "plus.continue": "Nadaljuj na plačilo",
   "plus.opening": "Odpiranje plačila…",
   "plus.unavailable": "Cene za Plus trenutno niso na voljo. Poskusite pozneje.",

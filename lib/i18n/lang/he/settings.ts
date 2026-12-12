@@ -20,7 +20,7 @@ export const he: Translation<typeof en> = {
   "plus.perMonth": "{price} לחודש",
   "plus.once": "תשלום חד-פעמי",
   "plus.perOnce": "{price}, פעם אחת. ללא חידושים.",
-  "plus.forever": "שלכם לתמיד. תודה שתמכתם ב-Parley.",
+  "plus.forever": "תודה שתמכתם ב-Parley.",
   "plus.continue": "המשך לתשלום",
   "plus.opening": "פותח את התשלום…",
   "plus.unavailable": "מחירי Plus אינם זמינים כרגע. נסה שוב מאוחר יותר.",

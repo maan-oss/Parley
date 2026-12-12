@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import { PLAN_PHOTO_BYTES, PLAN_PHOTOS_EACH, PLAN_PHOTOS_MAX, PLAN_THUMB_BYTES } from "@/lib/plans";
 import { useI18n } from "./i18n";
 import { AutoHeight, Avatar, Spinner, useLayer } from "./ui";
-import { addPhoto, keepPhotoUrl, photoUrl, removePhoto } from "./plan-api";
+import { addPhoto, keepPhotoUrl, keptPhotoUrl, photoUrl, removePhoto } from "./plan-api";
 import { hueOf } from "./plan-parts";
 import type { PlanPerson } from "./plan-live";
 
@@ -19,40 +19,84 @@ import type { PlanPerson } from "./plan-live";
 // see (lib/server/plans.ts). Shown once the plan's time has come, or once there are photos.
 
 type Photo = { id: string; who: string; at: number };
-type Pending = { tmp: string; url: string };
+// A photo on its way up (`id` once the server has it, until the plan read again lists it).
+type Pending = { tmp: string; url: string; id?: string };
 
-// A JPEG of `file`, at most `edge` pixels on its longer side.
-async function jpeg(file: Blob, edge: number, quality: number): Promise<Uint8Array<ArrayBuffer>> {
-  const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-  const k = Math.min(1, edge / Math.max(bitmap.width, bitmap.height));
-  const w = Math.max(1, Math.round(bitmap.width * k));
-  const h = Math.max(1, Math.round(bitmap.height * k));
+// The picture in `file`, opened once, the right way up. Tried three ways, as phones hand over photos in more ways than one
+// browser opens: with its own orientation read, plainly, and through an <img> (which some browsers open where the first two
+// fail). A camera's HEIF photo is turned into a JPEG by the Android app as it is picked (ParleyChromeClient.java).
+async function openPicture(file: Blob): Promise<ImageBitmap> {
+  try {
+    return await createImageBitmap(file, { imageOrientation: "from-image" });
+  } catch {
+    // Next way.
+  }
+  try {
+    return await createImageBitmap(file);
+  } catch {
+    // Next way.
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    await img.decode();
+    return await createImageBitmap(img);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+// `from` drawn at most `edge` pixels on its longer side.
+function drawn(from: ImageBitmap | HTMLCanvasElement, edge: number): HTMLCanvasElement {
+  const k = Math.min(1, edge / Math.max(from.width, from.height));
   const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  canvas.width = Math.max(1, Math.round(from.width * k));
+  canvas.height = Math.max(1, Math.round(from.height * k));
   const g = canvas.getContext("2d");
   if (!g) throw new Error("no canvas");
   g.imageSmoothingQuality = "high";
-  g.drawImage(bitmap, 0, 0, w, h);
-  bitmap.close();
+  g.drawImage(from, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+
+async function jpegOf(canvas: HTMLCanvasElement, quality: number): Promise<Uint8Array<ArrayBuffer>> {
   const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", quality));
   if (!blob) throw new Error("no jpeg");
   return new Uint8Array(await blob.arrayBuffer());
 }
 
-// The photo and its small copy, as small as they need to be to go.
+// The photo and its small copy, as small as they need to be to go: opened once, the photo drawn at 2048 and the small copy
+// from that (a 12 or 50 megapixel camera photo was opened at full size four times over before, two at a time).
 async function prepare(file: File): Promise<{ full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> }> {
-  let full = await jpeg(file, 2048, 0.86);
-  if (full.byteLength > PLAN_PHOTO_BYTES - 64) full = await jpeg(file, 1600, 0.78);
-  let thumb = await jpeg(file, 360, 0.72);
-  if (thumb.byteLength > PLAN_THUMB_BYTES - 64) thumb = await jpeg(file, 240, 0.6);
-  return { full, thumb };
+  const bitmap = await openPicture(file);
+  try {
+    const big = drawn(bitmap, 2048);
+    let full = await jpegOf(big, 0.86);
+    if (full.byteLength > PLAN_PHOTO_BYTES - 64) full = await jpegOf(drawn(big, 1600), 0.78);
+    const small = drawn(big, 360);
+    let thumb = await jpegOf(small, 0.72);
+    if (thumb.byteLength > PLAN_THUMB_BYTES - 64) thumb = await jpegOf(drawn(small, 240), 0.6);
+    return { full, thumb };
+  } finally {
+    bitmap.close();
+  }
 }
 
-function Thumb({ id, planKey, photo, onOpen, onDelete }: { id: string; planKey: string; photo: Photo; onOpen: () => void; onDelete?: () => void }) {
+// What a photo that couldn't be added was (its kind, size and the reason), for the server's log, so a phone's photos that
+// fail can be told apart. Never the photo or its name, beyond the kind its name ends in.
+function reportFailed(file: File, err: unknown) {
+  const ext = /\.([A-Za-z0-9]{1,5})$/.exec(file.name)?.[1]?.toLowerCase() ?? "-";
+  const line = `plan-photo failed type=${file.type || "-"} ext=${ext} size=${file.size} why=${String((err as Error)?.message ?? err).slice(0, 120)} ua=${navigator.userAgent.slice(0, 120)}`;
+  void fetch("/api/screen-report", { method: "POST", body: line, credentials: "same-origin", keepalive: true }).catch(() => {});
+}
+
+function Thumb({ id, planKey, photo, preview, onOpen, onDelete }: { id: string; planKey: string; photo: Photo; preview: string | null; onOpen: () => void; onDelete?: () => void }) {
   const { t } = useI18n();
-  const [url, setUrl] = useState<string | null>(null);
-  const [shown, setShown] = useState(false);
+  // A photo this page sent is there from the first frame (`preview`); any other is fetched and opened.
+  const [url, setUrl] = useState<string | null>(preview);
+  const [shown, setShown] = useState(!!preview);
   useEffect(() => {
     let live = true;
     void photoUrl(id, planKey, photo.id, true).then((u) => live && setUrl(u));
@@ -118,6 +162,12 @@ export function PlanPhotos({
   const pick = useRef<HTMLInputElement>(null);
   // Newest first, in the grid and one at a time alike.
   const ordered = [...photos].reverse().filter((p) => !gone.includes(p.id));
+  // A photo just sent keeps the key of the tile it was sent from (`keys`), so the tile turns into it in place; its tile on
+  // the way up goes once the plan read again lists it.
+  const [keys, setKeys] = useState<Record<string, string>>({});
+  const listed = new Set(photos.map((p) => p.id));
+  const waiting = pending.filter((p) => !p.id || !listed.has(p.id));
+  if (waiting.length !== pending.length) setPending(waiting);
   const canDelete = (p: Photo) => p.who === me || isMaker;
   const drop = async (p: Photo) => {
     setProblem(null);
@@ -130,8 +180,8 @@ export function PlanPhotos({
     }
     onChanged();
   };
-  const mine = photos.filter((p) => p.who === me).length + pending.length;
-  const room = Math.max(0, Math.min(PLAN_PHOTOS_EACH - mine, PLAN_PHOTOS_MAX - photos.length - pending.length));
+  const mine = photos.filter((p) => p.who === me).length + waiting.length;
+  const room = Math.max(0, Math.min(PLAN_PHOTOS_EACH - mine, PLAN_PHOTOS_MAX - photos.length - waiting.length));
 
   const add = async (files: File[]) => {
     setProblem(null);
@@ -146,20 +196,26 @@ export function PlanPhotos({
     const work = async () => {
       for (let item = queue.shift(); item; item = queue.shift()) {
         const done = item;
+        let prepared: { full: Uint8Array<ArrayBuffer>; thumb: Uint8Array<ArrayBuffer> } | null = null;
         try {
-          const { full, thumb } = await prepare(done.file);
-          const out = await addPhoto(id, planKey, thumb, full, signedIn);
-          if (!out.ok) setProblem(out.code === "full" ? t("chats.plan.photosFull") : t("chats.plan.photoFailed"));
-          else {
-            // Shown from what this page already has, not fetched back.
-            keepPhotoUrl(out.value.id, true, URL.createObjectURL(new Blob([thumb], { type: "image/jpeg" })));
-            keepPhotoUrl(out.value.id, false, URL.createObjectURL(new Blob([full], { type: "image/jpeg" })));
-          }
-        } catch {
-          setProblem(t("chats.plan.photoFailed"));
+          prepared = await prepare(done.file);
+        } catch (err) {
+          reportFailed(done.file, err);
         }
-        setPending((p) => p.filter((x) => x.tmp !== done.tmp));
-        URL.revokeObjectURL(done.url);
+        const out = prepared ? await addPhoto(id, planKey, prepared.thumb, prepared.full, signedIn) : null;
+        if (!prepared || !out?.ok) {
+          setProblem(out && !out.ok && out.code === "full" ? t("chats.plan.photosFull") : t("chats.plan.photoFailed"));
+          setPending((p) => p.filter((x) => x.tmp !== done.tmp));
+          URL.revokeObjectURL(done.url);
+          continue;
+        }
+        // Shown from what this page already has, not fetched back; and in the same place in the grid, the tile it was being
+        // sent from turning into it (the same key), rather than one tile going and another coming.
+        keepPhotoUrl(out.value.id, true, URL.createObjectURL(new Blob([prepared.thumb], { type: "image/jpeg" })));
+        keepPhotoUrl(out.value.id, false, URL.createObjectURL(new Blob([prepared.full], { type: "image/jpeg" })));
+        const sent = out.value.id;
+        setKeys((k) => ({ ...k, [sent]: done.tmp }));
+        setPending((p) => p.map((x) => (x.tmp === done.tmp ? { ...x, id: sent } : x)));
         onChanged();
       }
     };
@@ -167,7 +223,7 @@ export function PlanPhotos({
   };
 
   const adding = canAdd && room > 0;
-  if (ordered.length === 0 && pending.length === 0 && !adding) return null;
+  if (ordered.length === 0 && waiting.length === 0 && !adding) return null;
   const tile = { initial: { opacity: 0, scale: 0.92 }, animate: { opacity: 1, scale: 1 }, exit: { opacity: 0, scale: 0.92 }, transition: { type: "spring" as const, stiffness: 520, damping: 40 } };
   return (
     <section className="glass flex flex-col gap-3 rounded-[22px] px-4 py-3.5" aria-labelledby="plan-photos" data-plan-photos>
@@ -191,18 +247,18 @@ export function PlanPhotos({
             </button>
           )}
           <AnimatePresence initial={false} mode="popLayout">
-            {pending.map((p) => (
+            {waiting.map((p) => (
               <motion.div key={p.tmp} layout="position" {...tile} className="relative aspect-square overflow-hidden rounded-[12px] bg-foreground/[0.06]" data-plan-photo-pending>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.url} alt="" className="size-full object-cover opacity-60" />
-                <span className="absolute inset-0 grid place-items-center">
+                <img src={p.url} alt="" className={cn("size-full object-cover transition-opacity duration-300", p.id ? "opacity-100" : "opacity-60")} />
+                <span className={cn("absolute inset-0 grid place-items-center transition-opacity duration-200", p.id && "opacity-0")}>
                   <Spinner />
                 </span>
               </motion.div>
             ))}
             {ordered.map((photo, i) => (
-              <motion.div key={photo.id} layout="position" {...tile}>
-                <Thumb id={id} planKey={planKey} photo={photo} onOpen={() => setOpen(i)} onDelete={canDelete(photo) ? () => void drop(photo) : undefined} />
+              <motion.div key={keys[photo.id] ?? photo.id} layout="position" {...tile}>
+                <Thumb id={id} planKey={planKey} photo={photo} preview={keptPhotoUrl(photo.id, true)} onOpen={() => setOpen(i)} onDelete={canDelete(photo) ? () => void drop(photo) : undefined} />
               </motion.div>
             ))}
           </AnimatePresence>

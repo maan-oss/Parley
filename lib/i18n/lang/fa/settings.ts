@@ -20,7 +20,7 @@ export const fa: Translation<typeof en> = {
   "plus.perMonth": "{price} در ماه",
   "plus.once": "یک‌بار پرداخت",
   "plus.perOnce": "{price}، یک‌بار. بدون تمدید.",
-  "plus.forever": "برای همیشه مال شماست. سپاس از حمایت شما از Parley.",
+  "plus.forever": "سپاس از حمایت شما از Parley.",
   "plus.continue": "ادامه به پرداخت",
   "plus.opening": "در حال باز کردن پرداخت…",
   "plus.unavailable": "قیمت‌های Plus فعلاً در دسترس نیستند. بعداً دوباره امتحان کنید.",

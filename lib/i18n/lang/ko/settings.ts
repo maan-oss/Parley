@@ -20,7 +20,7 @@ export const ko: Translation<typeof en> = {
   "plus.perMonth": "월 {price}",
   "plus.once": "일회성 결제",
   "plus.perOnce": "{price}, 한 번만이에요. 갱신되지 않아요.",
-  "plus.forever": "영원히 여러분의 것이에요. Parley를 응원해 주셔서 감사해요.",
+  "plus.forever": "Parley를 응원해 주셔서 감사해요.",
   "plus.continue": "결제 계속하기",
   "plus.opening": "결제 창을 여는 중…",
   "plus.unavailable": "Plus 가격을 지금은 이용할 수 없어요. 나중에 다시 시도해 주세요.",

@@ -20,7 +20,7 @@ export const ar: Translation<typeof en> = {
   "plus.perMonth": "{price} شهريًا",
   "plus.once": "مرة واحدة",
   "plus.perOnce": "{price}، مرة واحدة. لا تجديدات.",
-  "plus.forever": "لك إلى الأبد. شكرًا لدعمك Parley.",
+  "plus.forever": "شكرًا لدعمك Parley.",
   "plus.continue": "المتابعة إلى الدفع",
   "plus.opening": "جارٍ فتح صفحة الدفع…",
   "plus.unavailable": "أسعار Plus غير متاحة الآن. حاول مرة أخرى لاحقًا.",

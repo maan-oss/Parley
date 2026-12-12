@@ -331,15 +331,6 @@ html[data-theme-switch] *::after {
   --bubble-inner-radius: calc(var(--bubble-radius) - var(--bubble-inset));
   --bubble-inner-corner: max(0px, calc(var(--bubble-corner) - var(--bubble-inset)));
 }
-[data-chat-bubble="soft"] {
-  --bubble-radius: 22px;
-  --bubble-in: #ffffff;
-  --bubble-out: #d7e6ff;
-  --bubble-out-text: #1d2a44;
-  --read-on-out: #1f5fd8;
-  --bubble-in-shadow: 0 2px 10px rgb(70 80 120 / 0.12);
-  --bubble-out-shadow: 0 2px 10px rgb(70 100 170 / 0.18);
-}
 [data-chat-bubble="outline"] {
   --bubble-radius: 18px;
   --bubble-corner: 18px;
@@ -351,16 +342,6 @@ html[data-theme-switch] *::after {
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.3);
   --bubble-out-shadow: inset 0 0 0 1.5px var(--foreground);
 }
-[data-chat-bubble="glass"] {
-  --bubble-radius: 20px;
-  --bubble-in: rgb(255 255 255 / 0.5);
-  --bubble-out: rgb(43 40 36 / 0.62);
-  --bubble-out-text: #fbf8f2;
-  --read-on-out: #d4e8ff;
-  --bubble-in-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.7), 0 6px 18px rgb(31 29 26 / 0.08);
-  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), 0 6px 18px rgb(31 29 26 / 0.14);
-  --bubble-backdrop: blur(14px) saturate(1.5);
-}
 [data-chat-bubble="sharp"] {
   --bubble-radius: 3px;
   --bubble-corner: 3px;
@@ -370,18 +351,6 @@ html[data-theme-switch] *::after {
   --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.16);
   --bubble-out-shadow: none;
-}
-/* Pill: an ink-dark sent bubble, fully round, with a soft shadow, the way TikTok's pill-shaped replies sit. */
-[data-chat-bubble="pill"] {
-  --bubble-radius: 26px;
-  --bubble-corner: 26px;
-  --bubble-tail: none;
-  --bubble-in: #ffffff;
-  --bubble-out: #17202b;
-  --bubble-out-text: #f7f5f0;
-  --read-on-out: #3f86ff;
-  --bubble-in-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 2px rgb(0 0 0 / 0.05);
-  --bubble-out-shadow: 0 2px 8px rgb(23 32 43 / 0.25);
 }
 /* The chat bubble: one plain rounded bubble. The sent colour comes from the chat's stage (bubbleColourStyle, lib/bubbles.ts)
    and overrides --bubble-out and its text. The retired styles below keep their look for chats that already use one. */
@@ -398,30 +367,6 @@ html[data-theme-switch] *::after {
   --read-on-out: #3f86ff;
   --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.07), 0 1px 2px rgb(31 29 26 / 0.06);
   --bubble-out-shadow: 0 1px 2px rgb(31 29 26 / 0.22);
-}
-/* Sticker: a cartoon sticker, an ink outline and a hard drop shadow; sent in yellow, received in white. */
-[data-chat-bubble="sticker"] {
-  --bubble-radius: 16px;
-  --bubble-corner: 4px;
-  --bubble-tail: none;
-  --bubble-in: #ffffff;
-  --bubble-out: #ffd84d;
-  --bubble-out-text: var(--foreground);
-  --read-on-out: #1f5fd8;
-  --bubble-in-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
-  --bubble-out-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
-}
-/* Pop: bright and round, with a raised lower edge, like a button you can press. */
-[data-chat-bubble="pop"] {
-  --bubble-radius: 22px;
-  --bubble-corner: 6px;
-  --bubble-tail: none;
-  --bubble-in: #ffffff;
-  --bubble-out: #e02e66;
-  --bubble-out-text: #ffffff;
-  --read-on-out: #d4e8ff;
-  --bubble-in-shadow: 0 3px 0 #e2ddd3;
-  --bubble-out-shadow: 0 3px 0 #a31d4a;
 }
 /* Neon: a near-black sent bubble with a cyan glow; received ones are white, ringed in violet. */
 [data-chat-bubble="neon"] {
@@ -481,22 +426,10 @@ html[data-theme-switch] *::after {
 .dark.black [data-chat-bubble] {
   --bubble-in: #1b1b1b;
 }
-.dark [data-chat-bubble="soft"] {
-  --bubble-in-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
-  --bubble-out-shadow: 0 2px 10px rgb(0 0 0 / 0.3);
-}
 .dark [data-chat-bubble="outline"] {
   --bubble-in: var(--background);
   --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.3);
   --read-on-out: #3f86ff;
-}
-.dark [data-chat-bubble="glass"] {
-  --bubble-in: rgb(255 248 235 / 0.08);
-  --bubble-out: rgb(242 237 227 / 0.86);
-  --bubble-out-text: #1f1d1a;
-  --read-on-out: #1a4fc4;
-  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.1), 0 6px 18px rgb(0 0 0 / 0.2);
-  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), 0 6px 18px rgb(0 0 0 / 0.25);
 }
 .dark [data-chat-bubble="sharp"] {
   --bubble-out: #ebe5d8;
@@ -504,22 +437,11 @@ html[data-theme-switch] *::after {
   --read-on-out: #1f5fd8;
   --bubble-in-shadow: inset 0 0 0 1px rgb(242 237 227 / 0.14);
 }
-.dark [data-chat-bubble="pill"] {
-  --bubble-out-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 2px 8px rgb(0 0 0 / 0.3);
-}
 .dark [data-chat-bubble="plain"] {
   --bubble-out: #f2ede3;
   --bubble-out-text: #1f1d1a;
   --read-on-out: #1f5fd8;
   --bubble-out-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-}
-.dark [data-chat-bubble="sticker"] {
-  --bubble-out-text: #1f1d1a;
-  --bubble-in-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.75), 2px 2px 0 rgb(242 237 227 / 0.75);
-  --bubble-out-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.75), 2px 2px 0 rgb(242 237 227 / 0.75);
-}
-.dark [data-chat-bubble="pop"] {
-  --bubble-in-shadow: 0 3px 0 #0b0a09;
 }
 .dark [data-chat-bubble="neon"] {
   --bubble-in-shadow: inset 0 0 0 1.5px #7b5cff, 0 0 12px rgb(123 92 255 / 0.35);
@@ -530,6 +452,129 @@ html[data-theme-switch] *::after {
 .dark [data-chat-bubble="forest"] {
   --bubble-in: #1d2a22;
   --bubble-in-shadow: inset 0 0 0 1px rgb(155 227 191 / 0.12);
+}
+
+/* Parley Plus bubble styles (Settings, Parley Plus). Each is a finish on the chat's own sent colour (plain's ink, a Plus look's
+   colours, or the colour picked for the bubbles), not a colour of its own, so every style is made for every colour: the
+   sent colour stays what it is, and how it is laid on is the style. The finish is drawn on the sent bubble itself
+   ([data-bubble-face][data-mine], messages.tsx), from --bubble-out wherever that came from. */
+[data-chat-bubble="soft"],
+[data-chat-bubble="glass"],
+[data-chat-bubble="pill"],
+[data-chat-bubble="sticker"],
+[data-chat-bubble="pop"] {
+  --bubble-tail: none;
+  --bubble-in: #ffffff;
+  --bubble-out: #1f1d1a;
+  --bubble-out-text: #fbf8f2;
+  --read-on-out: #3f86ff;
+  --bubble-backdrop: none;
+}
+.dark [data-chat-bubble="soft"],
+.dark [data-chat-bubble="glass"],
+.dark [data-chat-bubble="pill"],
+.dark [data-chat-bubble="sticker"],
+.dark [data-chat-bubble="pop"] {
+  --bubble-out: #f2ede3;
+  --bubble-out-text: #1f1d1a;
+  --read-on-out: #1f5fd8;
+}
+/* Soft: a pillow of the colour, pale, its words in a deep shade of the same; a cushion of its own tint under it. */
+[data-chat-bubble="soft"] {
+  --bubble-radius: 22px;
+  --bubble-corner: 10px;
+  --bubble-in-shadow: 0 2px 12px rgb(60 56 80 / 0.1);
+}
+[data-chat-bubble="soft"] [data-bubble-face][data-mine] {
+  background-color: color-mix(in oklab, var(--bubble-out) 32%, #ffffff);
+  --bubble-out-text: color-mix(in oklab, var(--bubble-out) 40%, #000000);
+  --bubble-out-wash: var(--bubble-out-text);
+  --read-on-out: #1f5fd8;
+  box-shadow: 0 3px 14px color-mix(in oklab, var(--bubble-out) 26%, transparent);
+}
+.dark [data-chat-bubble="soft"] {
+  --bubble-in-shadow: 0 2px 12px rgb(0 0 0 / 0.32);
+}
+.dark [data-chat-bubble="soft"] [data-bubble-face][data-mine] {
+  background-color: color-mix(in oklab, var(--bubble-out) 30%, #1c1b19);
+  --bubble-out-text: color-mix(in oklab, var(--bubble-out) 40%, #ffffff);
+  --bubble-out-wash: var(--bubble-out-text);
+  --read-on-out: #8fb9ff;
+  box-shadow: 0 3px 14px color-mix(in oklab, var(--bubble-out) 18%, transparent);
+}
+/* Glass: the colour as tinted glass over the wallpaper, frosted, with a bright hairline round it; received in clear glass. */
+[data-chat-bubble="glass"] {
+  --bubble-radius: 20px;
+  --bubble-corner: 6px;
+  --bubble-in: rgb(255 255 255 / 0.5);
+  --bubble-backdrop: blur(16px) saturate(1.6);
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 6px 18px rgb(31 29 26 / 0.08);
+}
+[data-chat-bubble="glass"] [data-bubble-face][data-mine] {
+  background-color: color-mix(in oklab, var(--bubble-out) 82%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 6px 18px color-mix(in oklab, var(--bubble-out) 30%, transparent);
+}
+.dark [data-chat-bubble="glass"] {
+  --bubble-in: rgb(255 248 235 / 0.09);
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.12), 0 6px 18px rgb(0 0 0 / 0.22);
+}
+.dark [data-chat-bubble="glass"] [data-bubble-face][data-mine] {
+  background-color: color-mix(in oklab, var(--bubble-out) 84%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 6px 18px rgb(0 0 0 / 0.28);
+}
+/* Pill: round all the way, no corner for a tail, the colour solid with a soft shadow of itself. */
+[data-chat-bubble="pill"] {
+  --bubble-radius: 24px;
+  --bubble-corner: 24px;
+  --bubble-in-shadow: inset 0 0 0 1px rgb(31 29 26 / 0.06), 0 2px 6px rgb(31 29 26 / 0.06);
+}
+[data-chat-bubble="pill"] [data-bubble-face][data-mine] {
+  box-shadow: 0 4px 12px color-mix(in oklab, var(--bubble-out) 34%, transparent);
+}
+.dark [data-chat-bubble="pill"] {
+  --bubble-in-shadow: inset 0 0 0 1px rgb(255 248 235 / 0.06), 0 2px 8px rgb(0 0 0 / 0.3);
+}
+.dark [data-chat-bubble="pill"] [data-bubble-face][data-mine] {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.32);
+}
+/* Sticker: a cut-out sticker, an outline in the page's ink and a hard shadow under it; sent in a light tint of the colour
+   with the words in ink, received in white. */
+[data-chat-bubble="sticker"] {
+  --bubble-radius: 16px;
+  --bubble-corner: 4px;
+  --bubble-in-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
+  --read-on-out: #1f5fd8;
+}
+[data-chat-bubble="sticker"] [data-bubble-face][data-mine] {
+  background-color: color-mix(in oklab, var(--bubble-out) 40%, #ffffff);
+  --bubble-out-text: #1f1d1a;
+  --bubble-out-wash: #1f1d1a;
+  box-shadow: inset 0 0 0 1.5px var(--foreground), 2px 2px 0 var(--foreground);
+}
+.dark [data-chat-bubble="sticker"] {
+  --bubble-in-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
+  --read-on-out: #8fb9ff;
+}
+.dark [data-chat-bubble="sticker"] [data-bubble-face][data-mine] {
+  background-color: color-mix(in oklab, var(--bubble-out) 34%, #22201d);
+  --bubble-out-text: #f2ede3;
+  --bubble-out-wash: #f2ede3;
+  box-shadow: inset 0 0 0 1.5px rgb(242 237 227 / 0.8), 2px 2px 0 rgb(242 237 227 / 0.8);
+}
+/* Pop: the colour solid, with a raised lower edge in a deeper shade of it, like a key you can press. */
+[data-chat-bubble="pop"] {
+  --bubble-radius: 22px;
+  --bubble-corner: 6px;
+  --bubble-in-shadow: 0 3px 0 #e2ddd3;
+}
+[data-chat-bubble="pop"] [data-bubble-face][data-mine] {
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--bubble-out) 62%, #000000);
+}
+.dark [data-chat-bubble="pop"] {
+  --bubble-in-shadow: 0 3px 0 #0b0a09;
+}
+.dark [data-chat-bubble="pop"] [data-bubble-face][data-mine] {
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--bubble-out) 55%, #000000);
 }
 
 /* The colours of a payment's state, in a sent bubble and in a received one: the light ones on the ink, the deep ones on the
@@ -2638,6 +2683,11 @@ html[data-switching][data-reduce-motion="true"] body::after {
 .dark [data-plus-theme="rose"], :root.dark[data-plus-theme="rose"] { --metal-top: #fff1f8; --metal-mid: #f8d0e4; --metal-bottom: #e9a6c8; --metal-text: #3a0f26; }
 [data-plus-theme="rose"] [data-chat-bubble] { --bubble-out: #f7bcd8; --bubble-out-text: #3a0f26; }
 .dark [data-plus-theme="rose"] [data-chat-bubble], :root.dark[data-plus-theme="rose"] [data-chat-bubble] { --bubble-out: #f7bcd8; --bubble-out-text: #3a0f26; }
+/* Ink, Parley's own colours, named too: a preview of a look in ink (Dawn) shows ink inside a page that wears another. */
+:root [data-plus-theme="ink"] { --metal-top: #4a4742; --metal-mid: #1f1d1a; --metal-bottom: #12110f; --metal-text: #f5f1e8; }
+.dark [data-plus-theme="ink"] { --metal-top: #fffcf5; --metal-mid: #ece6da; --metal-bottom: #cdc6b7; --metal-text: #1f1d1a; }
+:root [data-plus-theme="ink"] [data-chat-bubble] { --bubble-out: #1f1d1a; --bubble-out-text: #fbf8f2; }
+.dark [data-plus-theme="ink"] [data-chat-bubble] { --bubble-out: #f2ede3; --bubble-out-text: #1f1d1a; }
 /* The Ink swatch in Make it yours: the app's own default metal, pinned, so a chosen set doesn't re-tint it. The page never
    carries data-plus-theme="ink" (lib/plus-look.ts removes it), so these only reach the swatch. */
 [data-plus-theme="ink"] { --metal-top: #4a4742; --metal-mid: #1f1d1a; --metal-bottom: #12110f; --metal-text: #f5f1e8; }

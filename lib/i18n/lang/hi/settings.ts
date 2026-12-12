@@ -20,7 +20,7 @@ export const hi: Translation<typeof en> = {
   "plus.perMonth": "हर महीने {price}",
   "plus.once": "एक बार",
   "plus.perOnce": "{price}, एक बार। कोई नवीनीकरण नहीं।",
-  "plus.forever": "हमेशा के लिए आपका। Parley का समर्थन करने के लिए धन्यवाद।",
+  "plus.forever": "Parley का समर्थन करने के लिए धन्यवाद।",
   "plus.continue": "भुगतान के लिए आगे बढ़ें",
   "plus.opening": "भुगतान खुल रहा है…",
   "plus.unavailable": "Plus की कीमतें अभी उपलब्ध नहीं हैं। बाद में फिर कोशिश करें।",

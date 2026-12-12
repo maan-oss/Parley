@@ -26,7 +26,7 @@ export const en = {
   "plus.once": "One time",
   "plus.perMonth": "{price} a month",
   "plus.perOnce": "{price}, once. No renewals.",
-  "plus.forever": "Yours for good. Thank you for supporting Parley.",
+  "plus.forever": "Thank you for supporting Parley.",
   "plus.continue": "Continue to payment",
   "plus.opening": "Opening payment…",
   "plus.unavailable": "Plus prices aren’t available right now. Try again later.",

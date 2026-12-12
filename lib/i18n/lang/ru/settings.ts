@@ -20,7 +20,7 @@ export const ru: Translation<typeof en> = {
   "plus.perMonth": "{price} в месяц",
   "plus.once": "Разовый платёж",
   "plus.perOnce": "{price}, один раз. Без продлений.",
-  "plus.forever": "Навсегда ваш. Спасибо, что поддерживаете Parley.",
+  "plus.forever": "Спасибо, что поддерживаете Parley.",
   "plus.continue": "Перейти к оплате",
   "plus.opening": "Открываем оплату…",
   "plus.unavailable": "Цены на Plus сейчас недоступны. Попробуйте позже.",

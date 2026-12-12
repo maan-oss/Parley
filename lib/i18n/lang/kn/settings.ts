@@ -20,7 +20,7 @@ export const kn: Translation<typeof en> = {
   "plus.perMonth": "ತಿಂಗಳಿಗೆ {price}",
   "plus.once": "ಒಂದು ಬಾರಿ",
   "plus.perOnce": "{price}, ಒಂದು ಬಾರಿ. ನವೀಕರಣ ಇಲ್ಲ.",
-  "plus.forever": "ಎಂದೆಂದಿಗೂ ನಿಮ್ಮದು. Parley ಅನ್ನು ಬೆಂಬಲಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
+  "plus.forever": "Parley ಅನ್ನು ಬೆಂಬಲಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
   "plus.continue": "ಪಾವತಿಗೆ ಮುಂದುವರಿಯಿರಿ",
   "plus.opening": "ಪಾವತಿ ತೆರೆಯಲಾಗುತ್ತಿದೆ…",
   "plus.unavailable": "Plus ದರಗಳು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",

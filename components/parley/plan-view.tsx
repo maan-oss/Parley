@@ -127,6 +127,13 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
     live.refresh();
     return one;
   };
+  // An update taken back: out of the plan, quietly (nobody is told).
+  const removeNews = async (at: number): Promise<boolean> => {
+    const res = await changePlan(id, key, { ...plan, news: (plan.news ?? []).filter((n) => n.at !== at) });
+    if (!res.ok) return false;
+    live.refresh();
+    return true;
+  };
   const share = async () => {
     if (typeof navigator.share === "function") {
       await navigator.share({ title: plan.title, url: link }).catch(() => {});
@@ -200,7 +207,7 @@ export function PlanView({ id, planKey, onBack, footer }: { id: string; planKey:
         )}
 
         {/* What its maker has said since (and, for them, a way to say something). */}
-        <PlanUpdates news={plan.news ?? []} maker={wire.creator} isMaker={isMaker} off={off} onPost={postNews} />
+        <PlanUpdates news={plan.news ?? []} maker={wire.creator} isMaker={isMaker} off={off} onPost={postNews} onRemove={removeNews} />
 
         {/* When: the cover already says it, so here only what it is where they are (if that's elsewhere) and the way into a
             calendar. */}

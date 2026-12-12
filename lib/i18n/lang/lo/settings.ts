@@ -20,7 +20,7 @@ export const lo: Translation<typeof en> = {
   "plus.perMonth": "{price} ຕໍ່ເດືອນ",
   "plus.once": "ຈ່າຍຄັ້ງດຽວ",
   "plus.perOnce": "{price}, ຄັ້ງດຽວ. ບໍ່ມີການຕໍ່ອາຍຸ.",
-  "plus.forever": "ເປັນຂອງທ່ານຕະຫຼອດໄປ. ຂອບໃຈທີ່ສະໜັບສະໜູນ Parley.",
+  "plus.forever": "ຂອບໃຈທີ່ສະໜັບສະໜູນ Parley.",
   "plus.continue": "ດຳເນີນການຊຳລະຕໍ່",
   "plus.opening": "ກຳລັງເປີດການຊຳລະ…",
   "plus.unavailable": "ລາຄາ Plus ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້. ລອງໃໝ່ພາຍຫຼັງ.",

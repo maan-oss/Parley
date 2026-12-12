@@ -20,7 +20,7 @@ export const id: Translation<typeof en> = {
   "plus.perMonth": "{price} per bulan",
   "plus.once": "Sekali bayar",
   "plus.perOnce": "{price}, sekali. Tanpa perpanjangan.",
-  "plus.forever": "Milikmu selamanya. Terima kasih sudah mendukung Parley.",
+  "plus.forever": "Terima kasih sudah mendukung Parley.",
   "plus.continue": "Lanjut ke pembayaran",
   "plus.opening": "Membuka pembayaran…",
   "plus.unavailable": "Harga Plus sedang tidak tersedia. Coba lagi nanti.",

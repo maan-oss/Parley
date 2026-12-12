@@ -45,7 +45,7 @@ import { morphToInfo, openInfoWithFlight } from "./chat-morph";
 import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, FitText } from "./ui";
+import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
 import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -1707,11 +1707,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                             type="button"
                             data-key-notice
                             onClick={() => setCryptoOpen(true)}
-                            // One line, as the pin notes are: the words set a little smaller when that keeps them on it.
-                            className="inline-flex max-w-[94%] items-center gap-1.5 rounded-full bg-foreground/[0.05] px-3 py-1 text-[12.5px] leading-[17px] text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
+                            // Its words at one size, on a second line where they need it: set smaller to stay on one line, they were
+                            // measured as the chat opened (at a narrow width, then a font arriving) and shrank, grew and shrank again.
+                            className="inline-flex max-w-[94%] items-start gap-1.5 rounded-[14px] bg-foreground/[0.05] px-3 py-1 text-start text-[12.5px] leading-[17px] text-pretty text-muted-foreground transition-colors hover:bg-foreground/[0.08] active:bg-foreground/10"
                           >
-                            <ShieldCheck size={13} strokeWidth={2} className="shrink-0" aria-hidden />
-                            <FitText dir="auto" min={0.8} className="min-w-0">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</FitText>
+                            <ShieldCheck size={13} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />
+                            <span dir="auto" className="min-w-0">{t("thread.keyChanged", { name: (state.users[m.senderId]?.name ?? t("common.unknown")).split(" ")[0] })}</span>
                           </button>
                         </div>
                       ) : m.meta.pinNotice ? (
