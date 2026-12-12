@@ -7,7 +7,8 @@ Chai the clay tea cup) and Parley Plus's (Ziggy the baby dragon). They replace G
 picture on a transparent ground, a grid of 3 columns by 2 rows:
 
 - the free packs: each column is one sticker, row 1 its first frame and row 2 its second
-- Plus: each row is one sticker, its three columns its three frames (a round plays them A B C B)
+- Plus: the whole sheet is one sticker, its six cells six frames of one smooth loop in reading order (`grid`), played
+  straight through at eight frames a second with no motion laid over them
 
 `slice.py` cuts a sheet into the app's files, in `public/stickers/`:
 

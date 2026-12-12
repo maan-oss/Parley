@@ -4982,6 +4982,15 @@ html[data-reduce-motion="true"] .perk-float {
 .stk-f3 {
   animation: stk-f3 var(--stk-t) steps(1, end) infinite;
 }
+/* Six frames drawn as one loop (Plus's stickers): straight through, round and round, one beat each. */
+.stk-f6 {
+  animation: stk-f6 calc(var(--stk-b) * 6) steps(6, end) infinite;
+}
+@keyframes stk-f6 {
+  to {
+    translate: -100%;
+  }
+}
 @keyframes stk-f2 {
   0% {
     translate: 0;

@@ -8,7 +8,7 @@
 import { startTransition, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Check, Folders, Pipette, Plus as PlusIcon } from "lucide-react";
+import { Folders, Pipette, Plus as PlusIcon } from "lucide-react";
 import { DEFAULT_APP_ICON, PLUS_APP_ICONS, isCustomAppTheme } from "@/lib/billing-rules";
 import { THEME_CHOICES, THEME_DOTS } from "@/lib/plus-colours";
 import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
@@ -93,12 +93,7 @@ export function PlusColourPage() {
                       className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
                     >
                       <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_transparent]")} />
-                      <span aria-hidden className="relative grid size-[56px] place-items-center rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)]" style={{ background: THEME_DOTS[id] }}>
-                        {on && (
-                          <span className="grid size-6 place-items-center rounded-full bg-black/70 text-white">
-                            <Check size={14} strokeWidth={3} />
-                          </span>
-                        )}
+                      <span aria-hidden className="relative grid size-[56px] place-items-center rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)]" style={{ background: THEME_DOTS[id] }}>
                       </span>
                     </button>
                   );
@@ -240,14 +235,9 @@ export function PlusIconPage() {
                     >
                       {/* A 192 px picture shown at 80: crisp on any screen, and light (the SVGs carry filters). */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={iconSrc(id, true)} alt="" width={80} height={80} draggable={false} className={cn("block size-20 rounded-[20px] transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_3px_var(--background),0_0_0_5.5px_var(--foreground)]" : "shadow-[0_8px_18px_-10px_rgb(0_0_0/0.45)]")} />
+                      <img src={iconSrc(id, true)} alt="" width={80} height={80} draggable={false} className={cn("block size-20 rounded-[20px] transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_3px_var(--background),0_0_0_5.5px_var(--foreground),0_8px_18px_-10px_rgb(0_0_0/0.45)]" : "shadow-[0_0_0_0_var(--background),0_0_0_0_var(--foreground),0_8px_18px_-10px_rgb(0_0_0/0.45)]")} />
                       {/* The one chosen catches the light now and then. */}
                       {on && <span aria-hidden className="icon-shine pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]" />}
-                      {on && (
-                        <span aria-hidden className="absolute -end-1.5 -bottom-1.5 grid size-7 place-items-center rounded-full bg-foreground text-background shadow-[0_0_0_3px_var(--background)]">
-                          <Check size={15} strokeWidth={3} />
-                        </span>
-                      )}
                     </button>
                   );
                 })}

@@ -225,7 +225,8 @@ export function launch(bubble: HTMLElement, id: string, chatId: string): boolean
     ghost.setAttribute("style", stage.getAttribute("style") ?? "");
     ghost.setAttribute("data-chat-bubble", stage.getAttribute("data-chat-bubble") ?? "");
   }
-  ghost.setAttribute("data-flight", "");
+  // Marked with the message it carries, so a Plus sticker's moment can take over from it mid-air (plus-moment.ts).
+  ghost.setAttribute("data-flight", id);
   Object.assign(ghost.style, {
     position: "fixed",
     left: "0px",

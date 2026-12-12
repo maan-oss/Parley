@@ -171,11 +171,18 @@ export function LivingWallpaper({ scene, still: stillAsked, paused = false, clas
   const ref = useRef<HTMLCanvasElement>(null);
   const [drawn, setDrawn] = useState(false);
   const pausedRef = useRef(paused);
-  pausedRef.current = paused;
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
   useEffect(() => {
     const canvas = ref.current;
-    if (!canvas) return;
-    const p = painter(canvas, scene);
+    const view = canvas?.getContext("2d", { alpha: false });
+    if (!canvas || !view) return;
+    // The scene is drawn by WebGL on a canvas of its own, off the page, and each frame is copied onto the page's canvas, a
+    // plain 2D one. A WebGL canvas on the page itself was left half drawn by the compositor as the chat's box changed under
+    // it (the emoji panel opening): black bands, and old frames of the messages smeared over it.
+    const gl = document.createElement("canvas");
+    const p = painter(gl, scene);
     if (!p) return;
     // Power saving and the app's own Reduce motion hold it still too, and are read as they change (globals.css).
     const root = document.documentElement;
@@ -198,6 +205,11 @@ export function LivingWallpaper({ scene, still: stillAsked, paused = false, clas
         last = now;
         const [w, h] = size();
         p.draw(still ? 120 : (now - start) / 1000, w, h);
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        view.drawImage(gl, 0, 0);
         if (first) {
           first = false;
           setDrawn(true);

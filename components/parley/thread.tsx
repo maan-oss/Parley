@@ -988,6 +988,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       settleDays(el, true);
       window.clearTimeout(dayTimer.current);
       dayTimer.current = window.setTimeout(() => settleDays(el, false), 1200);
+    } else if (now - handScroll.current > 1700) {
+      // Moved by anything else (the emoji panel or the keyboard opening under it): a label that now sticks at the top goes
+      // at once, rather than sitting over the top message for as long as the panel is open.
+      settleDays(el, false);
     }
     // At the bottom means at the newest message, not at the foot of rows drawn far back.
     atBottom.current = gap < 80 && drawsNewest;

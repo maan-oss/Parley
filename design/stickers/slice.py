@@ -4,6 +4,7 @@
 A sheet is a grid of frames on a transparent ground (drawn with ChatGPT's image model, 1536 x 1024):
   rows  each row is one sticker and its columns are that sticker's frames (Plus: 2 stickers x 3 frames)
   cols  each column is one sticker and its rows are its frames (the free packs: 3 stickers x 2 frames)
+  grid  the whole sheet is one sticker, its six frames in reading order (Plus: one sticker a sheet, 6 frames)
 
 For every sticker it writes
   <out>/<id>.webp        the frames side by side, SIDE px each: the sprite the app steps through
@@ -14,7 +15,7 @@ what a sitting character wants), on the cell (":cell"), or on the middle of the 
 the first one's size (":fit", for one that floats and was drawn smaller in a frame). All of a sticker's frames share one
 square, so nothing shifts as they swap.
 
-usage: slice.py SHEET rows|cols OUT id[:cell|:fit] ...   (an id of "-" skips that sticker; PREVIEW=dir writes PNGs too;
+usage: slice.py SHEET rows|cols|grid OUT id[:cell|:fit|:bob] ...   (an id of "-" skips that sticker; PREVIEW=dir writes PNGs too;
 SIDE and STILL set the sizes, 384 and 256 unless given)
 """
 import os
@@ -43,11 +44,30 @@ def load(path):
 def cells(a, rows, cols):
     """The pixels of each grid cell's drawing: every separate shape goes to the cell its middle is in."""
     h, w = a.shape[:2]
-    solid = a[..., 3] > 40
+    # The shapes are found on what is solid: some sheets come with a soft haze round each drawing (alpha well under the
+    # drawing's own), which would join one frame to the next.
+    solid = a[..., 3] > 200
     lab, n = ndimage.label(solid, structure=np.ones((3, 3)))
     out = {}
     if n == 0:
         return out
+    # Two frames drawn so close that their white edges touch make one shape: it is cut apart along the grid, each part
+    # going to the cell it lies in.
+    ry = np.minimum((np.arange(h) / (h / rows)).astype(int), rows - 1)
+    rx = np.minimum((np.arange(w) / (w / cols)).astype(int), cols - 1)
+    cell_of = ry[:, None] * cols + rx[None, :]
+    for i in range(1, n + 1):
+        sel = lab == i
+        total = int(sel.sum())
+        if total < 2000:
+            continue
+        counts = np.bincount(cell_of[sel], minlength=rows * cols)
+        big = [c for c in range(rows * cols) if counts[c] > total * 0.12]
+        if len(big) < 2:
+            continue
+        for c in big[1:]:
+            n += 1
+            lab[sel & (cell_of == c)] = n
     idx = np.arange(1, n + 1)
     area = ndimage.sum(solid, lab, idx)
     cy, cx = np.array(ndimage.center_of_mass(solid, lab, idx)).T
@@ -72,6 +92,11 @@ def anchor(main, mode, key, rows, cols, shape):
     if mode == "cell":
         r, c = key
         return ((c + 0.5) * w / cols, (r + 0.5) * h / rows)
+    if mode == "bob":
+        # Lined up across on the body, but kept as high or low in its cell as it was drawn: a sticker that bobs.
+        r, c = key
+        ys, xs = np.nonzero(main)
+        return (float(np.median(xs)), (r + 0.5) * h / rows)
     ys, xs = np.nonzero(main)
     y0, y1 = ys.min(), ys.max()
     low = ys > y1 - (y1 - y0) * 0.3
@@ -127,12 +152,15 @@ def main():
     preview = os.environ.get("PREVIEW")
     if preview:
         os.makedirs(preview, exist_ok=True)
-    n_stickers = rows if layout == "rows" else cols
+    n_stickers = 1 if layout == "grid" else rows if layout == "rows" else cols
     for s in range(n_stickers):
         if s >= len(ids) or ids[s] == "-":
             continue
         sid, _, mode = ids[s].partition(":")
-        keys = [(s, f) for f in range(cols)] if layout == "rows" else [(f, s) for f in range(rows)]
+        if layout == "grid":
+            keys = [(r, c) for r in range(rows) for c in range(cols)]
+        else:
+            keys = [(s, f) for f in range(cols)] if layout == "rows" else [(f, s) for f in range(rows)]
         frames = [(k, found[k]) for k in keys if k in found]
         if len(frames) != len(keys):
             print(f"{sid}: only {len(frames)} of {len(keys)} frames found", file=sys.stderr)

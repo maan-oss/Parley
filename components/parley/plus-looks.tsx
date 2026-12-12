@@ -8,7 +8,7 @@
 
 import { startTransition, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Check, Lock, Music2 } from "lucide-react";
+import { Lock, Music2 } from "lucide-react";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, NO_LOOK, isPlusLook, type PlusLook } from "@/lib/billing-rules";
 import { DEFAULT_BUBBLE } from "@/lib/bubbles";
 import { DEFAULT_RINGTONE } from "@/lib/ringtones";
@@ -139,7 +139,7 @@ export function PlusLooks({ premium }: { premium: boolean }) {
               <LookScreen look={look} on={on} />
               <span className="mt-2.5 flex items-center justify-between gap-1 px-1.5">
                 <span className="truncate text-[14.5px] font-semibold">{name}</span>
-                {!premium ? <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" /> : on ? <Check size={16} strokeWidth={2.4} aria-hidden className="shrink-0" /> : null}
+                {!premium && <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />}
               </span>
               <span className="mt-0.5 flex items-center gap-1 px-1.5 text-[12.5px] text-muted-foreground">
                 <Music2 size={12} strokeWidth={2} aria-hidden className="shrink-0" />
@@ -171,7 +171,11 @@ function LookScreen({ look, on }: { look: LookDef; on: boolean }) {
       data-plus-theme={look.colour === DEFAULT_APP_THEME ? undefined : look.colour}
       className={cn(
         "relative flex h-[288px] flex-col overflow-hidden rounded-[28px] bg-background text-foreground transition-[box-shadow,transform] duration-300 group-active:scale-[0.97]",
-        on ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground),0_18px_34px_-20px_rgb(0_0_0/0.55)]" : "shadow-[0_0_0_1px_var(--border),0_14px_28px_-20px_rgb(0_0_0/0.45)]",
+        // Both states list the same shadows in the same order, so the ring grows out evenly as it comes: with different lists
+        // the browser eased one kind of shadow into another, and the ring rose up the card's sides from its foot.
+        on
+          ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground),0_18px_34px_-20px_rgb(0_0_0/0.55)]"
+          : "shadow-[0_0_0_1px_var(--border),0_0_0_0_var(--foreground),0_14px_28px_-20px_rgb(0_0_0/0.45)]",
       )}
     >
       <span className="relative z-[1] flex items-center gap-2 bg-(--chrome-fill) px-3 pt-3.5 pb-2.5 shadow-[0_1px_0_var(--glass-line)]">

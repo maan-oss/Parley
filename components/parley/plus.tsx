@@ -707,7 +707,6 @@ function PlusBubbles({ choice: saved, wallpaper }: { choice: string; wallpaper: 
               </span>
               <span className="flex items-center justify-between gap-1.5 px-3 py-2.5">
                 <span className="truncate text-[13.5px] font-medium">{name}</span>
-                {on && <Check size={15} strokeWidth={2.2} aria-hidden className="shrink-0" />}
               </span>
             </button>
           );
@@ -780,7 +779,7 @@ function ChatStylePicker({ style: saved, premium }: { style: string; premium: bo
               </span>
               <span className="flex items-center justify-between gap-2 px-3.5 py-3">
                 <span className="truncate text-[14.5px] font-medium">{name}</span>
-                {locked ? <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" /> : on ? <Check size={16} strokeWidth={2.2} aria-hidden className="shrink-0" /> : null}
+                {locked && <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />}
               </span>
             </button>
           );

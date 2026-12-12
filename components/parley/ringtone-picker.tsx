@@ -8,7 +8,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import dynamic from "next/dynamic";
-import { Check, Lock, Minus, Pause, Play, Plus as PlusIcon } from "lucide-react";
+import { Lock, Minus, Pause, Play, Plus as PlusIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { DEFAULT_RINGTONE, PLUS_RINGTONES, type RingtoneId, type RingtoneName } from "@/lib/ringtones";
 import { MAX_SECONDS, MAX_SOUNDS, MIN_SECONDS, addSound, cut, deleteSound, peaksOf, serverSounds, soundsSnapshot, subscribeSounds, wavOf, type SoundListing } from "@/lib/custom-sounds";
@@ -114,7 +114,10 @@ function Cover({
         onClick={onTap}
         className={cn(
           "relative block aspect-square w-full overflow-hidden rounded-[22px] bg-foreground/[0.045] transition-[transform,box-shadow] duration-200 active:scale-[0.96]",
-          on ? "shadow-[0_0_0_2.5px_var(--metal-mid),0_10px_24px_-14px_rgb(0_0_0/0.5)]" : "shadow-[inset_0_0_0_1px_rgb(0_0_0/0.04)]",
+          // The same shadows in both, so the ring grows evenly as it comes.
+          on
+            ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground),0_10px_24px_-14px_rgb(0_0_0/0.5),inset_0_0_0_1px_rgb(0_0_0/0)]"
+            : "shadow-[0_0_0_0_var(--background),0_0_0_0_var(--foreground),0_10px_24px_-14px_rgb(0_0_0/0),inset_0_0_0_1px_rgb(0_0_0/0.04)]",
         )}
       >
         {art}
@@ -122,11 +125,6 @@ function Cover({
         {locked && (
           <span aria-hidden className="absolute end-2 top-2 grid size-6 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.2)]">
             <Lock size={11} strokeWidth={2.4} />
-          </span>
-        )}
-        {on && !locked && (
-          <span aria-hidden className="metal absolute end-2 top-2 grid size-6 place-items-center rounded-full">
-            <Check size={13} strokeWidth={3} />
           </span>
         )}
         <span aria-hidden className={cn("absolute start-2 top-2 grid size-6 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-opacity", playing ? "opacity-100" : "opacity-0")}>
@@ -243,14 +241,16 @@ export function RingtoneSheet({
               aria-checked={current === "default"}
               data-ringtone="default"
               onClick={() => tap("default")}
-              className="glass focus-inset flex min-h-[54px] items-center gap-3 rounded-[20px] px-4 py-2.5 text-start"
+              className={cn(
+                "glass focus-inset flex min-h-[54px] items-center gap-3 rounded-[20px] px-4 py-2.5 text-start",
+                // Chosen, it wears the same ring as the covers below: one sign of a choice in the whole sheet. An outline, so the
+                // glass keeps its own shadow.
+                current === "default" && "outline-2 outline-offset-[2.5px] outline-foreground",
+              )}
             >
               <span className="min-w-0 flex-1">
                 <span className="block text-[15.5px] font-medium">{defaultRow.label}</span>
                 {defaultRow.hint && <span className="block truncate text-[12.5px] text-muted-foreground">{defaultRow.hint}</span>}
-              </span>
-              <span aria-hidden className={cn("grid size-[22px] place-items-center rounded-full transition-colors", current === "default" ? "metal" : "shadow-[inset_0_0_0_1.5px_rgb(0_0_0/0.18)] dark:shadow-[inset_0_0_0_1.5px_rgb(255_255_255/0.25)]")}>
-                {current === "default" && <Check size={13} strokeWidth={3} />}
               </span>
             </button>
           )}

@@ -172,14 +172,14 @@ export function stickerSrc(id: string, still = false): string {
 // Null when it's none of those.
 export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "plus"; sticker: PlusSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
 
-// Parley Plus's stickers (as WhatsApp Plus has premium packs): Ziggy, a baby dragon, with three frames each where the free
-// packs have two. A message carries only the id ("plus-hi"). Every one has a moment of its own (components/parley/plus-moment.ts):
+// Parley Plus's stickers (as WhatsApp Plus has premium packs): Ziggy, a baby dragon, each drawn as a six-frame loop where the
+// free packs have two frames and a motion laid over them. A message carries only the id ("plus-hi"). Every one has a moment of its own (components/parley/plus-moment.ts):
 // the sticker leaves its place, grows to fill the middle of the screen and plays over the whole chat (hearts, confetti, a
 // night sky), then goes back. It plays the first time the sticker is seen, for the person who sends it and the people who
 // get it alike, and again on a tap. Anyone can see them, only Plus can send them.
 export type PlusSticker = PackSticker;
 export const PLUS_STICKER_PREFIX = "plus-";
-const p = (name: string, glyph: string, motion: StickerMotion, tags: string): PlusSticker => s("plus", name, glyph, motion, `${tags} dragon ziggy`, 3);
+const p = (name: string, glyph: string, motion: StickerMotion, tags: string): PlusSticker => s("plus", name, glyph, motion, `${tags} dragon ziggy`, 6);
 export const PLUS_STICKERS: PlusSticker[] = [
   p("hi", "1f44b", "sway", "hello wave"),
   p("laughing", "1f602", "bounce", "lol haha"),

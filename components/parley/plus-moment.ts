@@ -34,7 +34,11 @@ const LIFT = 0.48;
 const BACK = 2.42;
 const RETURN = 0.52;
 const END = BACK + RETURN + 0.12;
-const FRAME = 0.24;
+// Each sticker is six frames drawn as one loop (design/stickers/README.md), a little over eight frames a second, as in the chat.
+const FRAMES = 6;
+const FRAME = 0.125;
+// The rhythm the effects keep (a wave's sparkles, a laugh's kicks): every other frame.
+const BEAT = FRAME * 2;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T>(xs: readonly T[]): T => xs[Math.floor(Math.random() * xs.length)];
@@ -176,8 +180,7 @@ class Moment {
     this.h = window.innerHeight;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.size = Math.round(Math.min(this.w * 0.78, this.h * 0.45, 420));
-    const r = el.getBoundingClientRect();
-    this.from = { x: r.left + r.width / 2, y: r.top + r.height / 2, k: Math.max(0.2, r.width / this.size) };
+    this.from = { x: 0, y: 0, k: 1 };
 
     this.root = document.createElement("div");
     this.root.setAttribute("aria-hidden", "true");
@@ -209,20 +212,52 @@ class Moment {
     this.img = document.createElement("img");
     this.img.alt = "";
     this.img.decoding = "async";
-    // The chat's own frames first (already loaded), the large ones as soon as they arrive: both are three frames side by side.
+    // The chat's own frames first (already loaded), the large ones as soon as they are decoded: both are the frames side by
+    // side. Each is swapped in only once it can be drawn, so the sticker is never a blank box for a frame.
     this.img.src = stickerSrc(id);
+    const strip = (img: HTMLImageElement) =>
+      Object.assign(img.style, { position: "absolute", left: "0", top: "0", height: "100%", width: `${FRAMES * 100}%`, maxWidth: "none", userSelect: "none" });
+    strip(this.img);
     const big = new Image();
-    big.decoding = "async";
-    big.onload = () => {
-      if (!this.done) this.img.src = big.src;
-    };
+    big.alt = "";
     big.src = bigStickerSrc(id);
-    Object.assign(this.img.style, { position: "absolute", left: "0", top: "0", height: "100%", width: "300%", maxWidth: "none", userSelect: "none" });
+    void big
+      .decode()
+      .then(() => {
+        if (this.done) return;
+        strip(big);
+        big.style.transform = this.img.style.transform;
+        this.img.replaceWith(big);
+        this.img = big;
+      })
+      .catch(() => {});
     this.sticker.append(this.img);
     this.root.append(this.under, this.sticker, this.over);
-    document.body.append(this.root);
     this.hide = document.createElement("style");
-    this.hide.textContent = `[data-message="${CSS.escape(message)}"] [data-sticker-message]{visibility:hidden}`;
+    // Nothing shows, and the message's own sticker stays, until this one can be drawn: hiding it first left the chat with an
+    // empty space and a lone time for a moment.
+    void this.img
+      .decode()
+      .catch(() => {})
+      .then(() => this.begin());
+  }
+
+  begin() {
+    if (this.done) return;
+    // Your own sticker may still be flying in from the panel (lib/send-flight.ts): the moment takes it from wherever it is
+    // in the air, and the flying copy goes, so there is only ever one.
+    const flight = document.querySelector<HTMLElement>(`[data-flight="${CSS.escape(this.message)}"]`);
+    const bubble = this.el.closest<HTMLElement>("[data-bubble]");
+    let r: { left: number; top: number; width: number; height: number } = this.el.getBoundingClientRect();
+    if (flight && bubble) {
+      const g = flight.getBoundingClientRect();
+      const b = bubble.getBoundingClientRect();
+      const k = b.width ? g.width / b.width : 1;
+      r = { left: g.left + (r.left - b.left) * k, top: g.top + (r.top - b.top) * k, width: r.width * k, height: r.height * k };
+    }
+    this.from = { x: r.left + r.width / 2, y: r.top + r.height / 2, k: Math.max(0.2, r.width / this.size) };
+    document.body.append(this.root);
+    this.hide.textContent = `[data-message="${CSS.escape(this.message)}"] [data-sticker-message]{visibility:hidden}[data-flight="${CSS.escape(this.message)}"]{display:none}`;
     document.head.append(this.hide);
     this.look.start?.(this);
     this.t0 = performance.now();
@@ -247,9 +282,8 @@ class Moment {
       this.finish();
       return;
     }
-    // The frames as the chat plays them: A B C B, round and round (design/stickers/README.md).
     const step = Math.floor(t / FRAME);
-    const frame = [0, 1, 2, 1][step % 4];
+    const frame = step % FRAMES;
     const frameChanged = step !== this.step;
     this.step = step;
     this.frame = frame;
@@ -300,17 +334,14 @@ class Moment {
     }
     const hold = env(t, LIFT * 0.6, LIFT, BACK - 0.05, BACK + 0.2);
     const idle = this.look.idle?.(s) ?? {};
-    // A small squash each time the frame changes, so the drawing seems to move between its frames.
-    const since = (t % FRAME) / FRAME;
-    const pop = Math.exp(-since * 7) * hold;
-    const sx = (idle.sx ?? 1) * (1 + 0.035 * pop);
-    const sy = (idle.sy ?? 1) * (1 - 0.05 * pop);
+    const sx = idle.sx ?? 1;
+    const sy = idle.sy ?? 1;
     x += (idle.x ?? 0) * hold;
     y += (idle.y ?? 0) * hold;
     r += (idle.r ?? 0) * hold;
     const half = this.size / 2;
     this.sticker.style.transform = `translate3d(${(x - half).toFixed(2)}px, ${(y - half).toFixed(2)}px, 0) rotate(${r.toFixed(2)}deg) scale(${(k * sx).toFixed(4)}, ${(k * sy).toFixed(4)})`;
-    this.img.style.transform = `translateX(${(-this.frame * 100) / 3}%)`;
+    this.img.style.transform = `translateX(${(-this.frame * 100) / FRAMES}%)`;
   }
 
   draw(s: Scene) {
@@ -385,6 +416,7 @@ class Moment {
   // Cut short (the chat closed): fades out where it is.
   cancel() {
     if (this.done) return;
+    if (!this.root.isConnected) return this.finish();
     this.root.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out" }).onfinish = () => this.finish();
   }
 }
@@ -686,7 +718,7 @@ const LOOKS: Record<PlusMoment, Look> = {
       for (let i = 0; i < 16; i++) m.add(part({ kind: "bubble", x: rand(0, s.w), y: s.h + rand(20, 160), vy: -rand(0.22, 0.4) * s.h, size: rand(14, 34), color: pick(LAVENDER), born: rand(0.3, 1.1), life: 2.4, fadeIn: 0.2, fadeOut: 0.4, sway: rand(8, 18), swayFreq: rand(2, 3.5) }));
     },
     tick(m, s) {
-      if (s.frameChanged && s.t > 0.3 && s.t < 2.1) sparkle(m, s.cx + s.size * 0.3, s.cy - s.size * 0.26, s.t, 12, ["#ffd24a", "#ff9ad5", "#ffffff", "#b79cff", "#7fd8ff"], [220, 560], [0.7, 1.2]);
+      if (s.frameChanged && s.frame % 3 === 0 && s.t > 0.3 && s.t < 2.1) sparkle(m, s.cx + s.size * 0.3, s.cy - s.size * 0.26, s.t, 12, ["#ffd24a", "#ff9ad5", "#ffffff", "#b79cff", "#7fd8ff"], [220, 560], [0.7, 1.2]);
     },
     idle: (s) => ({ r: Math.sin(s.t * 7) * 4, y: Math.sin(s.t * 14) * 3 }),
   },
@@ -705,7 +737,7 @@ const LOOKS: Record<PlusMoment, Look> = {
     over(m, ctx, s) {
       const a = env(s.t, 0.4, 0.55, 2.1, 2.35);
       if (a <= 0) return;
-      const kick = Math.exp(-((s.t % FRAME) / FRAME) * 5);
+      const kick = Math.exp(-((s.t % BEAT) / BEAT) * 5);
       ctx.save();
       ctx.strokeStyle = withAlpha("#ffb000", 0.9 * a);
       ctx.lineCap = "round";
@@ -729,10 +761,13 @@ const LOOKS: Record<PlusMoment, Look> = {
     glow: "#ff8fb4",
     start(m) {
       const s = scene0(m);
+      // Most burst out from behind it; the few that fly in front leave from its edge, so none land on its face.
       for (let i = 0; i < 30; i++) {
         const a = rand(0, TAU);
         const v = rand(380, 980);
-        m.add(part({ kind: "heart", x: s.cx, y: s.cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: 2.6, ay: -90, vr: rand(-1.5, 1.5), size: rand(22, 52), color: pick(PINKS), born: 0.38 + rand(0, 0.08), life: rand(1.8, 2.4), sway: rand(6, 16), swayFreq: rand(2, 4) }));
+        const front = i % 3 === 0;
+        const r = s.size * (front ? 0.46 : 0.18);
+        m.add(part({ kind: "heart", x: s.cx + Math.cos(a) * r, y: s.cy + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: 2.6, ay: -90, vr: rand(-1.5, 1.5), size: rand(22, 52), color: pick(PINKS), born: 0.38 + rand(0, 0.08), life: rand(1.8, 2.4), sway: rand(6, 16), swayFreq: rand(2, 4), under: !front }));
       }
     },
     tick(m, s) {

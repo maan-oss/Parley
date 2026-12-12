@@ -9,8 +9,9 @@ import { useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { stickerSrc, type PackSticker, type StickerMotion } from "@/lib/stickers";
 
-// How long each frame shows: three frames go a little quicker than two, so a round of either feels the same.
-const BEAT_MS = { 2: 440, 3: 300 } as const;
+// How long each frame shows: three frames go a little quicker than two, so a round of either feels the same. Six frames are
+// drawn as one smooth loop (Plus's stickers), so each shows briefly; the motion over them takes two of their loops.
+const BEAT_MS = { 2: 440, 3: 300, 6: 125 } as const;
 
 // `sticker`: a sticker (data-sticker-id), not a picture (data-art).
 export type SpriteArt = { key: string; src: string; still: string; frames: number; motion: StickerMotion; beat?: number; sticker?: boolean };
@@ -24,10 +25,10 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
     if (!playing) setLoaded(null);
   }
   const ready = playing && loaded === art.src;
-  const frames = art.frames === 3 ? 3 : 2;
+  const frames = art.frames === 6 ? 6 : art.frames === 3 ? 3 : 2;
   const beat = art.beat ?? BEAT_MS[frames];
-  // A round is A B for two frames, A B C B for three.
-  const round = frames === 3 ? beat * 4 : beat * 2;
+  // A round is A B for two frames, A B C B for three, the six twice over for six.
+  const round = frames === 6 ? beat * 12 : frames === 3 ? beat * 4 : beat * 2;
   return (
     <span
       role={alt ? "img" : undefined}
@@ -37,10 +38,12 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
       data-playing={playing ? "" : undefined}
       className={cn(shadow && "stk-shadow", "relative block aspect-square select-none [-webkit-touch-callout:none]", className)}
     >
+      {/* The still comes first (small, asked for ahead of the frames); the frames take over once they can be drawn. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={art.still} alt="" draggable={false} decoding="async" className={cn("absolute inset-0 block size-full", ready && "opacity-0")} />
+      <img src={art.still} alt="" draggable={false} decoding="async" fetchPriority="high" className={cn("absolute inset-0 block size-full", ready && "opacity-0")} />
       {playing && (
-        <span aria-hidden className={cn("stk absolute inset-0", `stk-m-${art.motion}`, !ready && "invisible")} style={{ "--stk-t": `${round}ms`, "--stk-b": `${beat}ms` } as CSSProperties}>
+        // Six frames carry their own motion in the drawing; fewer get a motion laid over them.
+        <span aria-hidden className={cn("stk absolute inset-0", frames < 6 && `stk-m-${art.motion}`, !ready && "invisible")} style={{ "--stk-t": `${round}ms`, "--stk-b": `${beat}ms` } as CSSProperties}>
           <span className="stk-win">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -48,7 +51,15 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
               alt=""
               draggable={false}
               decoding="async"
-              onLoad={() => setLoaded(art.src)}
+              fetchPriority="low"
+              onLoad={(e) => {
+                // Loaded isn't drawn: shown before it was decoded, the sticker blinked empty for a frame.
+                const src = art.src;
+                void e.currentTarget
+                  .decode()
+                  .catch(() => {})
+                  .then(() => setLoaded(src));
+              }}
               className={`stk-strip stk-f${frames}`}
               style={{ width: `${frames * 100}%` }}
             />
