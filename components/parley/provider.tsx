@@ -2004,12 +2004,13 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
   useEffect(() => {
     setPageTheme(theme, { black: darkBlack, hours: hoursFrom !== undefined && hoursTo !== undefined ? { from: hoursFrom, to: hoursTo } : undefined });
   }, [theme, darkBlack, hoursFrom, hoursTo]);
-  // Plus's colours and browser icon, here and on every device the account is on. A lapsed account keeps what it chose.
+  // Plus's colours, complete look and icon, here and on every device the account is on. A lapsed account keeps what it chose.
   const plusTheme = state.settings.plusTheme;
   const appIcon = state.settings.appIcon;
+  const plusLook = state.settings.plusLook;
   useEffect(() => {
-    applyPlusLook(plusTheme, appIcon);
-  }, [plusTheme, appIcon]);
+    applyPlusLook(plusTheme, appIcon, plusLook);
+  }, [plusTheme, appIcon, plusLook]);
   // The Plus "Portrait" chat header (portrait-head.tsx): said on the page's root, so the info's back key knows to fly the
   // picture home into it (chat-morph.ts).
   const portrait = state.settings.chatStyle === "portrait";

@@ -5,6 +5,11 @@ import { cookieSecure, currentUserId } from "./accounts";
 import { DEFAULT_LANG, LANG_COOKIE, LANG_COOKIE_MAX_AGE, isLang, parseLang, type Lang } from "../i18n/languages";
 import { THEME_COOKIE, isThemeMode, parseTheme } from "../theme";
 import type { ThemeMode } from "../types";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, isAppIcon, isAppTheme, isCustomAppTheme, isPlusLook } from "../billing-rules";
+
+// The account's Plus look for the first paint: its complete look, its colours (one of its own is put on by the page) and its icon.
+export type RequestPlus = { look: string; theme: string; icon: string };
+const NO_PLUS: RequestPlus = { look: "", theme: DEFAULT_APP_THEME, icon: DEFAULT_APP_ICON };
 
 // The language an account has chosen. Accounts saved before languages existed read as English,
 // as they do in the browser (normaliseState in lib/defaults.ts).
@@ -22,16 +27,26 @@ const TEXT_SCALES: readonly number[] = [1, 1.12, 1.25];
 // The root layout uses them for <html lang dir class> and the first paint, so nothing flashes in English, left to right, or
 // in the other theme first. Worked out once per request, however many places ask (the layout, its metadata and its
 // viewport all do), from one read of the account.
-const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; textScale: number; userId: string | null }> => {
+const requestLook = cache(async (): Promise<{ lang: Lang; theme: ThemeMode; textScale: number; userId: string | null; plus: RequestPlus }> => {
   const userId = await currentUserId();
   const jar = await cookies();
   const theme = parseTheme(jar.get(THEME_COOKIE)?.value);
-  if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme, textScale: 1, userId };
+  if (!userId) return { lang: parseLang(jar.get(LANG_COOKIE)?.value), theme, textScale: 1, userId, plus: NO_PLUS };
   const row = await one<{ json: string }>("SELECT json FROM docs WHERE user_id = ?", [userId]);
-  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown } | null }).settings : undefined;
+  const settings = row ? (JSON.parse(row.json) as { settings?: { language?: unknown; theme?: unknown; textScale?: unknown; plusLook?: unknown; plusTheme?: unknown; appIcon?: unknown } | null }).settings : undefined;
   const textScale = TEXT_SCALES.includes(settings?.textScale as number) ? (settings?.textScale as number) : 1;
-  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme, textScale, userId };
+  const plus: RequestPlus = {
+    look: isPlusLook(settings?.plusLook) ? settings.plusLook : "",
+    theme: isAppTheme(settings?.plusTheme) && !isCustomAppTheme(settings?.plusTheme) ? settings.plusTheme : DEFAULT_APP_THEME,
+    icon: isAppIcon(settings?.appIcon) ? settings.appIcon : DEFAULT_APP_ICON,
+  };
+  return { lang: isLang(settings?.language) ? settings.language : DEFAULT_LANG, theme: isThemeMode(settings?.theme) ? settings.theme : theme, textScale, userId, plus };
 });
+
+// The account's look, colours and icon, so the page is drawn in them from its first paint (app/layout.tsx).
+export async function requestPlus(): Promise<RequestPlus> {
+  return (await requestLook()).plus;
+}
 
 // The account's text size, for <html> (app/layout.tsx), so a page is drawn at it from the first paint. Set only once the app
 // had started, every page opened at a larger size drew its words small and then grew them, and a chat opened by its address

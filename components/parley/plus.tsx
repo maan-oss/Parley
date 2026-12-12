@@ -9,8 +9,7 @@ import { startTransition, useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronRight, Gem, Gift, Lock, Sparkles } from "lucide-react";
-import { CHAT_STYLES, DEFAULT_APP_ICON, DEFAULT_APP_THEME, formatPrice, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
-import { applyPlusLook } from "@/lib/plus-look";
+import { CHAT_STYLES, formatPrice, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_STICKERS } from "@/lib/stickers";
@@ -27,7 +26,8 @@ import { Avatar, Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useM
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
 import { GiftArt, MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
-import { FoldersSheet, RingtoneSheet, iconSrc } from "./plus-pages";
+import { FoldersSheet, RingtoneSheet } from "./plus-pages";
+import { PlusLooks } from "./plus-looks";
 import { PlusSticker, stickerName } from "./sticker-art";
 
 // Plus's living scenes: the one this account chose moving on the banner, and a still of each on its tile. Loaded only here.
@@ -124,19 +124,6 @@ function dateText(ms: number | undefined, lang: string): string {
   if (!ms) return "";
   return new Intl.DateTimeFormat(lang, { dateStyle: "long" }).format(new Date(ms));
 }
-
-// A look is one choice of the three things Plus adds, set together: the app colours, the chat wallpaper that every chat
-// without its own uses, and the browser icon. Each part is still changed on its own below. Every look is named for the
-// colour set it carries, so the names are the ones the colour sets already have.
-type Look = { id: string; name: Key; colour: string; wallpaper: string; icon: string };
-const LOOKS: Look[] = [
-  { id: "dawn", name: "settings.plus.wallpaper.dawn", colour: DEFAULT_APP_THEME, wallpaper: "plus-dawn", icon: DEFAULT_APP_ICON },
-  { id: "tide", name: "settings.plus.colour.tide", colour: "tide", wallpaper: "plus-lagoon", icon: "tide" },
-  { id: "ember", name: "settings.plus.colour.ember", colour: "ember", wallpaper: "plus-ember", icon: "ember" },
-  { id: "fern", name: "settings.plus.colour.fern", colour: "fern", wallpaper: "plus-moss", icon: "fern" },
-  { id: "dusk", name: "settings.plus.colour.dusk", colour: "dusk", wallpaper: "plus-nocturne", icon: "dusk" },
-  { id: "rose", name: "settings.plus.colour.rose", colour: "rose", wallpaper: "plus-blossom", icon: "rose" },
-];
 
 // Browser only: the return address is read when the panel first appears, never during server rendering or hydration.
 export function PlusPanel({ onClose }: { onClose?: () => void }) {
@@ -409,7 +396,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         <>
           {/* A member's page is also what Plus lets them set for their chats. */}
           <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
-          <PlusLooks colour={state.settings.plusTheme} icon={state.settings.appIcon} wallpaper={state.settings.wallpaperDefault} premium={plusNow} />
+          <PlusLooks premium={plusNow} />
           <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
         </>
       ) : (
@@ -677,71 +664,6 @@ function useQuickPick<T>(value: T): [T, (next: T) => void] {
 
 function later(change: () => void) {
   startTransition(change);
-}
-
-// "Make it yours": the colour sets and browser icon. Subscribers pick them here, and the choice is saved to the account. Everyone
-// else sees the same choices, with the ones that need Plus locked. A swatch is the metal itself, so it shows the set as it looks.
-function PlusLooks({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper, premium }: { colour: string; icon: string; wallpaper: string; premium: boolean }) {
-  const t = useT();
-  const { act, state } = useApp();
-  const bubbleStyle = state.settings.bubbleDefault === AUTO_BUBBLE ? "plain" : bubbleShape(state.settings.bubbleDefault);
-  const [shown, show] = useQuickPick({ colour: savedColour, icon: savedIcon, wallpaper: savedWallpaper });
-  const { colour, icon, wallpaper } = shown;
-  const apply = (look: Look) => {
-    if (!premium) return;
-    show({ colour: look.colour, icon: look.icon, wallpaper: look.wallpaper });
-    applyPlusLook(look.colour, look.icon);
-    later(() => act({ type: "settings", patch: { plusTheme: look.colour, appIcon: look.icon, wallpaperDefault: look.wallpaper } }));
-  };
-  return (
-    <>
-    <section aria-labelledby="plus-look-set" className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1 px-1">
-        <SectionLabel id="plus-look-set" className="px-3 pb-0">{t("settings.plus.looks")}</SectionLabel>
-        {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
-      </div>
-      <div role="radiogroup" aria-label={t("settings.plus.looks")} className="grid grid-cols-2 gap-3">
-        {LOOKS.map((look) => {
-          const on = look.colour === colour && look.icon === icon && look.wallpaper === wallpaper;
-          const locked = !premium;
-          const name = t(look.name);
-          return (
-            <button
-              key={look.id}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              aria-label={name}
-              onClick={() => apply(look)}
-              disabled={locked}
-              className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
-            >
-              {/* The look as a chat wears it: its wallpaper, its picture ring and its colours on the bubbles (in the bubble
-                  style chosen), and its icon. */}
-              <span aria-hidden data-plus-theme={look.colour} className="relative block h-[124px] overflow-hidden" style={{ background: findWallpaper(look.wallpaper)?.css }}>
-                <LivingStill id={look.wallpaper} className="absolute inset-0 size-full object-cover" />
-                <span data-chat-bubble={bubbleStyle} className="absolute inset-0 flex flex-col justify-end gap-1.5 p-2.5">
-                  <span className="absolute start-2.5 top-2.5 flex items-center gap-1.5">
-                    <span className="size-6 rounded-full bg-[linear-gradient(150deg,color-mix(in_oklab,var(--metal-top)_70%,white),var(--metal-mid))] shadow-[0_0_0_2px_var(--metal-mid)]" />
-                    <span className="h-[6px] w-10 rounded-full bg-foreground/40" />
-                  </span>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={iconSrc(look.icon)} alt="" className="absolute end-2.5 top-2.5 size-6 rounded-[7px] shadow-[0_2px_6px_-2px_rgb(0_0_0/0.4)]" />
-                  <span data-bubble-face className="h-5 w-[62%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
-                  <span data-bubble-face data-mine className="h-5 w-[48%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
-                </span>
-              </span>
-              <span className="flex items-center justify-between gap-2 px-3.5 py-3">
-                <span className="truncate text-[14.5px] font-medium">{name}</span>
-                {locked ? <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" /> : on ? <Check size={16} strokeWidth={2.2} aria-hidden className="shrink-0" /> : null}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </section>
-    </>
-  );
 }
 
 // How a chat's header looks: the classic bar, or Plus's portrait (portrait-head.tsx). Each is drawn small as it looks, over the

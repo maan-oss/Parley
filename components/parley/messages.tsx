@@ -22,7 +22,6 @@ import { cn } from "@/lib/cn";
 import { isLightStatus, statusBackground } from "@/lib/look";
 import { hueGradient } from "@/lib/hues";
 import { OwnSticker, StickerArt, stickerName } from "./sticker-art";
-import { PlusStickerEffect } from "./plus-sticker-art";
 import { addPack, packAddedFrom, subscribeShelf } from "@/lib/sticker-store";
 import { isGif, isStickerPack } from "@/lib/gifs";
 import { stickerLook, stickerSrc } from "@/lib/stickers";
@@ -1416,14 +1415,13 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
   const out = useOutgoing();
   const look = stickerLook(m.meta);
   const alt = look?.kind === "pack" || look?.kind === "plus" ? stickerName(look.sticker, t) : t("thread.preview.sticker");
-  const effect = look?.kind === "plus" ? look.sticker.effect : undefined;
-  const { ref: fxRef, playing, replay, stop } = usePlusEffect(m, effect);
+  const plus = look?.kind === "plus" ? look.sticker : undefined;
+  const { ref: fxRef, replay } = usePlusMoment(m, plus?.id);
   return (
     <div className={cn("flex flex-col", mine ? "items-end" : "items-start")}>
       {header && <div className="mb-1 max-w-[260px]">{header}</div>}
       <div className="flex flex-col items-end">
-      <div ref={fxRef} onClick={effect ? replay : undefined} className="relative size-[140px] md:size-[156px]" data-sticker-message={look?.kind ?? "none"}>
-        {effect && playing && <PlusStickerEffect effect={effect} onDone={stop} />}
+      <div ref={fxRef} onClick={plus ? replay : undefined} className="relative size-[140px] md:size-[156px]" data-sticker-message={look?.kind ?? "none"}>
         {look ? (
           <StickerArt look={look} alt={alt} className={cn(out?.error && "opacity-60")} />
         ) : (
@@ -1441,14 +1439,15 @@ function StickerMessage({ m, mine, header }: { m: Message; mine: boolean; header
   );
 }
 
-// A Plus sticker's effect over the whole chat (plus-sticker-art.tsx): played once on this device, the first time the sticker is
-// seen (half of it on screen, the page in front), for the sender and the people it went to alike, and again when it is tapped.
-// Only a sticker from the last day plays by itself, so a device opening an old chat isn't greeted by a string of them, and
-// only one plays at a time: with several new ones at once, the first seen plays and the rest are counted as seen.
+// A Plus sticker's moment (plus-moment.ts): the sticker grows into the middle of the screen and plays there, over the whole
+// chat. Played once on this device, the first time the sticker is seen (half of it on screen, the page in front), for the
+// sender and the people it went to alike, and again when it is tapped. Only a sticker from the last day plays by itself, so a
+// device opening an old chat isn't greeted by a string of them, and only one plays at a time: with several new ones at once,
+// the first seen plays and the rest are counted as seen. The code and the large frames load only when a moment may play.
 const PLAYED_KEY = "parley.plusEffects";
 const PLAYED_MAX = 300;
 let played: string[] | null = null;
-let effectOn = false;
+let momentOn = false;
 function playedList(): string[] {
   if (played) return played;
   try {
@@ -1470,42 +1469,58 @@ function markPlayed(id: string) {
     // Kept for this visit only.
   }
 }
-function usePlusEffect(m: Message, effect: string | undefined) {
+const loadMoment = () => import("./plus-moment");
+function usePlusMoment(m: Message, sticker: string | undefined) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReduceMotion();
-  const [playing, setPlaying] = useState(false);
+  const stopRef = useRef<(() => void) | null>(null);
+  const play = useCallback(() => {
+    const el = ref.current;
+    if (!sticker || !el || momentOn) return;
+    momentOn = true;
+    void loadMoment()
+      .then(({ playPlusMoment }) => {
+        // Gone while the code came (the chat closed): nothing to play from.
+        if (!el.isConnected) {
+          momentOn = false;
+          return;
+        }
+        stopRef.current = playPlusMoment(sticker, m.id, el, () => {
+          momentOn = false;
+          stopRef.current = null;
+        });
+      })
+      .catch(() => {
+        momentOn = false;
+      });
+  }, [sticker, m.id]);
   useEffect(() => {
     const el = ref.current;
-    if (!effect || reduce || !el || typeof IntersectionObserver === "undefined") return;
+    if (!sticker || reduce || !el || typeof IntersectionObserver === "undefined") return;
     if (playedList().includes(m.id) || Date.now() - m.createdAt > 86_400_000) return;
+    // Ready before it is seen: the code and the large frames, while the chat settles.
+    const warm = window.setTimeout(() => void loadMoment().then(({ warmPlusMoment }) => warmPlusMoment(sticker)), 200);
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting || e.intersectionRatio < 0.5 || document.visibilityState !== "visible") return;
         io.disconnect();
         markPlayed(m.id);
-        if (effectOn) return;
-        effectOn = true;
-        setPlaying(true);
+        play();
       },
       { threshold: [0, 0.5] },
     );
     io.observe(el);
-    return () => io.disconnect();
-  }, [effect, reduce, m.id, m.createdAt]);
-  // Gone from the page while it plays (scrolled out of a long chat, the chat closed): the next one may play.
-  useEffect(() => {
-    if (!playing) return;
     return () => {
-      effectOn = false;
+      window.clearTimeout(warm);
+      io.disconnect();
     };
-  }, [playing]);
-  const stop = useCallback(() => setPlaying(false), []);
+  }, [sticker, reduce, m.id, m.createdAt, play]);
+  // The chat closed while it played: it fades out where it is.
+  useEffect(() => () => stopRef.current?.(), []);
   const replay = () => {
-    if (reduce || playing || effectOn) return;
-    effectOn = true;
-    setPlaying(true);
+    if (!reduce) play();
   };
-  return { ref, playing, replay, stop };
+  return { ref, replay };
 }
 
 // The time and ticks of a message with no bubble (a sticker, one to three emoji): one small pill at the end corner under the

@@ -47,7 +47,10 @@ import {
   Inter,
 } from "next/font/google";
 import { languageInfo, loadLanguage, stringsFor, t } from "@/lib/i18n";
-import { requestAccount, requestLanguage, requestTextScale, requestTheme } from "@/lib/server/language";
+import { requestAccount, requestLanguage, requestPlus, requestTextScale, requestTheme } from "@/lib/server/language";
+import { LOOK_SCRIPT } from "@/lib/plus-look-script";
+import { LOOK_BARS } from "@/lib/plus-look-bars";
+import { DEFAULT_APP_ICON, DEFAULT_APP_THEME } from "@/lib/billing-rules";
 import { ARRIVAL_SCRIPT } from "@/lib/switch-veil";
 import { BOOT_AGAIN_SCRIPT } from "@/lib/boot-again";
 import { KEYBOARD_SCRIPT } from "@/lib/keyboard-viewport";
@@ -188,8 +191,15 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch {
     metadataBase = undefined;
   }
+  // Parley's icon as the account chose it (lib/plus-icon.ts keeps it in step on the page): the tab's, and the home screen's.
+  const { icon } = await requestPlus();
+  const icons: Metadata["icons"] =
+    icon === DEFAULT_APP_ICON
+      ? metadata.icons
+      : { icon: [{ url: `/plus-icons/${icon}.svg`, type: "image/svg+xml" }, { url: `/plus-icons/${icon}-192.png`, sizes: "192x192", type: "image/png" }], apple: `/plus-icons/${icon}-180.png` };
   return {
     ...metadata,
+    icons,
     ...(metadataBase ? { metadataBase } : {}),
     description,
     // The picture is app/opengraph-image.tsx (and a link's own, under /add and /join); X takes it from Open Graph too.
@@ -212,6 +222,8 @@ const metadata: Metadata = {
 // The browser's bar takes the page's colour in the theme the page is drawn in; for Automatic, the one that matches the phone.
 export async function generateViewport(): Promise<Viewport> {
   const theme = await requestTheme();
+  // A complete look has a page colour of its own, and the bar takes that.
+  const bar = LOOK_BARS[(await requestPlus()).look] ?? THEME_BAR;
   // Safari on an iPhone zooms the whole page in when a field whose words are smaller than 16px is tapped (the message box,
   // a search), and leaves it zoomed: the screen is then cut off at its sides and everything is too big. A largest scale of 1
   // stops that zoom; Safari still lets a person pinch to zoom whatever this says. Only there: elsewhere it would stop the pinch.
@@ -230,10 +242,10 @@ export async function generateViewport(): Promise<Viewport> {
     themeColor:
       theme === "auto" || theme === "schedule"
         ? [
-            { media: "(prefers-color-scheme: light)", color: THEME_BAR.light },
-            { media: "(prefers-color-scheme: dark)", color: THEME_BAR.dark },
+            { media: "(prefers-color-scheme: light)", color: bar.light },
+            { media: "(prefers-color-scheme: dark)", color: bar.dark },
           ]
-        : THEME_BAR[theme === "dark" ? "dark" : "light"],
+        : bar[theme === "dark" ? "dark" : "light"],
   };
 }
 
@@ -261,6 +273,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const hint = serverHint({ width: jar.get(WIDTH_COOKIE)?.value, reduceMotion: jar.get(MOTION_COOKIE)?.value, rows: jar.get(ROWS_COOKIE)?.value }, (await headers()).get("user-agent"));
   // Whose page this is: what the page keeps on the device goes under that account's own names (lib/account-space.ts).
   const account = (await requestAccount()) ?? "";
+  // The account's complete look and colours, on <html> from the first paint (the page keeps them in step: lib/plus-look.ts).
+  const plus = await requestPlus();
   return (
     <html
       lang={locale}
@@ -268,10 +282,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${inter.variable} ${devanagari.variable} ${arabic.variable} ${scriptFaces.map((f) => f.variable).join(" ")} ${statusFaces} h-full antialiased${theme === "dark" ? " dark" : ""}`}
       style={{ "--font-stack": fontStack, ...statusStacks, colorScheme: theme === "dark" ? "dark" : "light", ...(textScale !== 1 ? { "--text-scale": String(textScale) } : null) } as CSSProperties}
       data-theme={theme}
+      data-plus-look={plus.look || undefined}
+      data-plus-theme={plus.theme !== DEFAULT_APP_THEME ? plus.theme : undefined}
       suppressHydrationWarning
     >
       <head>
         <meta name="parley-account" content={account} />
+        <script dangerouslySetInnerHTML={{ __html: LOOK_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* A page loading in from an account switch keeps the switch's veil up from its first paint (lib/switch-veil.ts). */}
         <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />

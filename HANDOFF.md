@@ -175,7 +175,7 @@ Ordered by risk.
 
 - `design/`: the full-size wallpaper masters, about 30 MB. They are the source for `public/wallpapers/`, which the app ships.
 - `deploy/vm/`: the VM setup kit (section 3).
-- `scripts/`: `i18n-json.mjs` (used by the build), `kt-merkle-check.mjs` (used by the unit tests) and `plus-icons.mjs` (draws the Plus app icons). The built-in stickers and Parley Plus's pictures (ringtone covers, benefit pictures, icon backgrounds) are drawn sheets cut by `design/stickers/slice.py`: see `design/stickers/README.md` and `design/plus-art/README.md`.
+- `scripts/`: `i18n-json.mjs` (used by the build), `kt-merkle-check.mjs` (used by the unit tests), `plus-icons.mjs` (draws the Plus app icons: the tab's SVG and PNGs for the web app manifest, Apple's home screen and Android's maskable icon) and `plus-looks.mjs` (writes the complete looks' colours into `app/globals.css` and `lib/plus-look-bars.ts`). The built-in stickers and Parley Plus's pictures (ringtone covers, benefit pictures, icon backgrounds) are drawn sheets cut by `design/stickers/slice.py`: see `design/stickers/README.md` and `design/plus-art/README.md`. Plus's stickers each play a moment over the whole chat (`components/parley/plus-moment.ts`, from `public/stickers/big/`, 512 px frames cut from the same sheets with `SIDE=512`).
 - `AGENTS.md`: written by `next dev`. Keep it.
 - `lib/e2e/empty.ts`, `lib/media/video-worker.ts`, `public/call-frames.mjs`, `public/sw-core.js`, and `public/video-effects/wasm/vision_wasm_internal.js` look unused to a static import check. They are loaded by path: a build alias, a Worker, a service worker, or the vision library. They stay.
 - `app/global-error.tsx`: a Next.js convention file.

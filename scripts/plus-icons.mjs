@@ -6,7 +6,8 @@
 //
 //   node scripts/plus-icons.mjs [id …]     (all of them when none is named)
 //
-// Writes public/plus-icons/<id>.svg and public/plus-icons/<id>-192.png.
+// Writes public/plus-icons/<id>.svg and its PNGs: -192 and -512 (the tab and the web app manifest), -180 (Apple's home screen)
+// and -512-maskable (Android's home screen, lib/plus-icon.ts and app/plus-manifest).
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,13 +16,17 @@ import sharp from "sharp";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const file = (p) => path.join(ROOT, p);
 const V = 1024;
-const R = 229;
+// The tile's corner and where the mark sits on it: the tab's icon is rounded; the home screens' are square (Apple and Android
+// round them themselves), Android's "maskable" one with the mark smaller, inside the circle every launcher's mask keeps.
+let R = 229;
 
 // The mark's three blades, and where they sit on the tile, as the default icon has them.
 const src = fs.readFileSync(file("public/icon.svg"), "utf8");
 const blades = [...new Set([...src.matchAll(/<path d='([^']+)'/g)].map((m) => m[1]))].slice(0, 3);
 if (blades.length !== 3) throw new Error("the mark's three blades are missing from public/icon.svg");
-const PLACE = "translate(231.846 179.2) scale(1.238866)";
+const PLAIN_PLACE = "translate(231.846 179.2) scale(1.238866)";
+const MASKABLE_PLACE = "translate(287.72 245.86) scale(0.99109)";
+let PLACE = PLAIN_PLACE;
 // The mark's box in its own coordinates (x 2–463.5, y 2–527).
 const MARK = { x1: 2, y1: 2, x2: 463.5, y2: 527 };
 
@@ -98,8 +103,17 @@ const only = process.argv.slice(2);
 for (const [id, draw] of Object.entries(ICONS)) {
   if (only.length && !only.includes(id)) continue;
   if (id !== "mono" && !PAINT[id]) continue;
+  R = 229;
+  PLACE = PLAIN_PLACE;
   const svg = draw();
   fs.writeFileSync(file(`public/plus-icons/${id}.svg`), svg);
-  await sharp(Buffer.from(svg), { density: 72 }).resize(192, 192).png({ compressionLevel: 9 }).toFile(file(`public/plus-icons/${id}-192.png`));
+  const png = (svgText, size, name) => sharp(Buffer.from(svgText), { density: 72 }).resize(size, size).png(size > 192 || name === "-180" ? { compressionLevel: 9, palette: true, quality: 92, effort: 10, dither: 0.6 } : { compressionLevel: 9 }).toFile(file(`public/plus-icons/${id}${name}.png`));
+  await png(svg, 192, "-192");
+  await png(svg, 512, "-512");
+  // Square for the home screens: Apple's (it rounds the corners itself) and Android's maskable one.
+  R = 0;
+  await png(draw(), 180, "-180");
+  PLACE = MASKABLE_PLACE;
+  await png(draw(), 512, "-512-maskable");
 }
 console.log("plus icons written");

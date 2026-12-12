@@ -712,10 +712,14 @@ function DocumentTitle({ pathname }: { pathname: string }) {
     const apply = () => {
       if (document.title !== title) document.title = title;
     };
+    // The count goes on Parley's icon too: lib/plus-icon.ts reads it from here.
+    document.documentElement.dataset.unread = String(unread);
     apply();
     const watch = new MutationObserver(apply);
     watch.observe(document.head, { childList: true, subtree: true, characterData: true });
     return () => watch.disconnect();
+    // The title carries the count (over 99 it reads "99+" on the icon too), so it changes whenever the count shown does.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [title]);
   return null;
 }

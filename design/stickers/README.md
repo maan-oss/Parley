@@ -18,6 +18,9 @@ It lines a sticker's frames up on the character (the bottom of its body; `:fit` 
 for Ziggy's balloon, who floats), so nothing jumps as they swap. The motion each one plays over its frames, and the
 emoji it stands for, are in `lib/stickers.ts`; the motions themselves are in `app/globals.css` (`.stk-m-*`).
 
+Each Plus sticker also has its frames at 512 px in `public/stickers/big/`, for its moment in the middle of the screen
+(`components/parley/plus-moment.ts`): the same cut with `SIDE=512`, the strips copied there.
+
 To cut them again (Python 3 with Pillow, NumPy and SciPy), for each line of `cuts.txt`:
 
     python3 slice.py <the sheet as a PNG> <layout> public/stickers <ids...>

@@ -173,26 +173,25 @@ export function stickerSrc(id: string, still = false): string {
 export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "plus"; sticker: PlusSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
 
 // Parley Plus's stickers (as WhatsApp Plus has premium packs): Ziggy, a baby dragon, with three frames each where the free
-// packs have two. A message carries only the id ("plus-hi"). Some play an effect over the whole chat the first time they
-// are seen, for the person who sends and the people who get them alike; anyone can see them, only Plus can send them.
-export type PlusEffect = "hearts" | "confetti" | "balloons" | "rain" | "stars" | "boo";
-export interface PlusSticker extends PackSticker {
-  effect?: PlusEffect;
-}
+// packs have two. A message carries only the id ("plus-hi"). Every one has a moment of its own (components/parley/plus-moment.ts):
+// the sticker leaves its place, grows to fill the middle of the screen and plays over the whole chat (hearts, confetti, a
+// night sky), then goes back. It plays the first time the sticker is seen, for the person who sends it and the people who
+// get it alike, and again on a tap. Anyone can see them, only Plus can send them.
+export type PlusSticker = PackSticker;
 export const PLUS_STICKER_PREFIX = "plus-";
-const p = (name: string, glyph: string, motion: StickerMotion, tags: string, effect?: PlusEffect): PlusSticker => ({ ...s("plus", name, glyph, motion, `${tags} dragon ziggy`, 3), ...(effect ? { effect } : {}) });
+const p = (name: string, glyph: string, motion: StickerMotion, tags: string): PlusSticker => s("plus", name, glyph, motion, `${tags} dragon ziggy`, 3);
 export const PLUS_STICKERS: PlusSticker[] = [
   p("hi", "1f44b", "sway", "hello wave"),
   p("laughing", "1f602", "bounce", "lol haha"),
-  p("inLove", "1f970", "pulse", "love hearts", "hearts"),
-  p("hug", "1f917", "squeeze", "love heart", "hearts"),
-  p("partyFace", "1f973", "hop", "party birthday celebrate", "confetti"),
-  p("balloon", "1f388", "float", "party birthday float", "balloons"),
-  p("crying", "1f62d", "shake", "sad tears", "rain"),
+  p("inLove", "1f970", "pulse", "love hearts"),
+  p("hug", "1f917", "squeeze", "love heart"),
+  p("partyFace", "1f973", "hop", "party birthday celebrate"),
+  p("balloon", "1f388", "float", "party birthday float"),
+  p("crying", "1f62d", "shake", "sad tears"),
   p("sleeping", "1f634", "breathe", "night tired zzz"),
   p("thumbsUp", "1f44d", "nod", "yes ok good like"),
-  p("starStruck", "1f929", "pulse", "wow amazing stars", "stars"),
-  p("shocked", "1f631", "shake", "scared omg", "boo"),
+  p("starStruck", "1f929", "pulse", "wow amazing stars"),
+  p("shocked", "1f631", "shake", "scared omg"),
   p("cool", "1f60e", "nod", "sunglasses chill"),
 ];
 const PLUS_BY_ID = new Map(PLUS_STICKERS.map((st) => [st.id, st]));

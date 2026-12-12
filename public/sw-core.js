@@ -381,18 +381,49 @@ self.addEventListener("push", (event) => {
       // A chat set to Silent shows its alert quietly; a chat's own vibration is a pattern (lib/chat-sound.ts).
       silent: data.silent === true,
       ...(Array.isArray(data.vibrate) && data.silent !== true ? { vibrate: data.vibrate } : {}),
-      icon: "/icon-192.png",
+      icon,
       badge: "/icon-192.png",
       data: { url: urlOf(own) },
     });
+  let icon = "/icon-192.png";
+  const withIcon = (next) => alertIcon(data.account).then((own) => {
+    icon = own;
+    return next();
+  });
   event.waitUntil(
-    typeof data.sealed === "string"
-      ? opened(data.sealed, data.account).then(show)
-      : typeof data.planNote === "string" && typeof data.plan === "string"
-        ? planOpened(data.plan, data.planNote).then(show)
-        : show(null),
+    withIcon(() =>
+      typeof data.sealed === "string"
+        ? opened(data.sealed, data.account).then(show)
+        : typeof data.planNote === "string" && typeof data.plan === "string"
+          ? planOpened(data.plan, data.planNote).then(show)
+          : show(null),
+    ),
   );
 });
+
+// Parley's icon on an alert: the one each account on this device chose (Settings, Parley Plus; lib/plus-icon.ts tells this
+// worker), kept in a small cache entry so it outlives the worker. An alert that names no account takes the last one told.
+const ICON_PREFS = "parley-prefs";
+const ICON_KEY = "/__plus-icons";
+async function alertIcon(account) {
+  try {
+    const res = await (await caches.open(ICON_PREFS)).match(ICON_KEY);
+    const map = res ? await res.json() : {};
+    const id = (typeof account === "string" && map[account]) || map[""];
+    return typeof id === "string" && /^[a-z]{2,16}$/.test(id) && id !== "default" ? `/plus-icons/${id}-192.png` : "/icon-192.png";
+  } catch {
+    return "/icon-192.png";
+  }
+}
+async function keepIcon(account, id) {
+  if (typeof id !== "string" || !/^[a-z]{2,16}$/.test(id)) return;
+  const cache = await caches.open(ICON_PREFS);
+  const res = await cache.match(ICON_KEY);
+  const map = res ? await res.json().catch(() => ({})) : {};
+  if (typeof account === "string" && account) map[account] = id;
+  map[""] = id;
+  await cache.put(ICON_KEY, new Response(JSON.stringify(map), { headers: { "content-type": "application/json" } }));
+}
 
 // A plan's alert (lib/server/plans.ts, notePlan): what its maker's browser sealed with the plan's key, which the plan's page
 // left in this browser when it asked to hear about it (components/parley/plan-news.tsx). Opened here to its title and line,
@@ -563,6 +594,8 @@ self.addEventListener("message", (event) => {
     if (!BUILD || d.build === BUILD) event.waitUntil(self.clients.claim());
   } else if (d?.type === "version") {
     event.ports?.[0]?.postMessage(BUILD);
+  } else if (d?.type === "plus-icon") {
+    event.waitUntil(keepIcon(d.account, d.icon).catch(() => undefined));
   }
 });
 
