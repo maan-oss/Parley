@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -270,8 +271,10 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
         if (b != null) {
             Image(b.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = shown })
         }
+        val sending = m.mine && m.ticks == "sending"
+        if (sending) UploadRing(m.id)
         if (m.kind == "video") {
-            Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+            if (!sending) Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
                 Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 24.dp, filled = true)
             }
             if (media.durationMs > 0) {
@@ -320,7 +323,17 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(40.dp).clip(RoundedCornerShape(9.dp)).background(fg.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
-                if (opening) app.parley.android.ui.components.Spinner(fg, 18.dp) else Icon(Lucide.fileText, fg, size = 20.dp, stroke = 1.8f)
+                val ups by repo.uploads.collectAsStateWithLifecycle()
+                val up = if (m.mine && m.ticks == "sending") ups[m.id] ?: 0f else null
+                when {
+                    up != null -> androidx.compose.foundation.Canvas(Modifier.size(24.dp)) {
+                        val w = 2.5.dp.toPx()
+                        drawArc(fg.copy(alpha = 0.2f), 0f, 360f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                        drawArc(fg, -90f, 360f * up.coerceAtLeast(0.04f), false, style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                    }
+                    opening -> app.parley.android.ui.components.Spinner(fg, 18.dp)
+                    else -> Icon(Lucide.fileText, fg, size = 20.dp, stroke = 1.8f)
+                }
             }
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f, fill = false)) {
@@ -330,5 +343,21 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
             }
         }
         Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
+    }
+}
+
+/** A file of mine going up: a ring that fills as its parts land (a turning one until the first part is counted). */
+@Composable
+private fun UploadRing(messageId: String) {
+    val ups by app.parley.android.ParleyApp.instance.repo.uploads.collectAsStateWithLifecycle()
+    val f = ups[messageId]
+    val shown by androidx.compose.animation.core.animateFloatAsState(f ?: 0f, label = "upload")
+    Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
+        if (f == null || f <= 0f) app.parley.android.ui.components.Spinner(Color.White, 26.dp)
+        else androidx.compose.foundation.Canvas(Modifier.size(30.dp)) {
+            val w = 3.dp.toPx()
+            drawArc(Color.White.copy(alpha = 0.25f), 0f, 360f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+            drawArc(Color.White, -90f, 360f * shown, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        }
     }
 }

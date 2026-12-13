@@ -65,6 +65,10 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
             }
             is EngineEvent.Connection -> _online.value = event.online
             is EngineEvent.Call -> app.parley.android.calls.Calls.onEvent(event.json)
+            is EngineEvent.Upload -> {
+                val f = if (event.total > 0uL) (event.sent.toDouble() / event.total.toDouble()).toFloat() else 0f
+                uploads.value = if (f >= 1f) uploads.value - event.messageId else uploads.value + (event.messageId to f)
+            }
             is EngineEvent.MeChanged -> _me.value = engine.me()
             is EngineEvent.SignedOut -> {
                 _signedIn.value = false
@@ -148,6 +152,9 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
         versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
         true
     }
+
+    /** How far each sending message's files have gone up, 0 to 1, by message id. */
+    val uploads = MutableStateFlow<Map<String, Float>>(emptyMap())
 
     /** Chats with a video being made ready to send, and how many: the chat shows a row for each until its message appears. */
     val preparing = MutableStateFlow<Map<String, Int>>(emptyMap())

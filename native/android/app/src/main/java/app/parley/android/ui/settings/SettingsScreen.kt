@@ -169,8 +169,8 @@ fun PersonScreen(nav: Navigator, userId: String) {
             Spacer(Modifier.height(18.dp))
             Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Action(Lucide.messageCircle, "Message") { chat?.let { nav.push(Route.Thread(it.id)) } }
-                Action(Lucide.phone, "Voice") { app.parley.android.ui.components.Toasts.show("Calls come to the native app next") }
-                Action(Lucide.video, "Video") { app.parley.android.ui.components.Toasts.show("Calls come to the native app next") }
+                Action(Lucide.phone, "Voice") { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }
+                Action(Lucide.video, "Video") { app.parley.android.calls.CallPermissions.ask(true) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, true) } }
             }
             if (!person?.about.isNullOrEmpty()) {
                 Group { Txt(person!!.about, P.type.body, modifier = Modifier.padding(16.dp)) }

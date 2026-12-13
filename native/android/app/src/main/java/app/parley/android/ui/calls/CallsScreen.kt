@@ -114,6 +114,12 @@ private fun CallLine(call: CallRow) {
                 Txt(When.short(call.at) + if (call.durationS > 0) ", ${call.durationS / 60}:${"%02d".format(call.durationS % 60)}" else "", P.type.subhead, color = c.mutedForeground)
             }
         }
-        Icon(if (call.media == "video") Lucide.video else Lucide.phone, c.foreground, size = 21.dp)
+        Box(
+            Modifier.size(44.dp).press {
+                val video = call.media == "video"
+                app.parley.android.calls.CallPermissions.ask(video) { ok -> if (ok && call.userId.isNotEmpty()) app.parley.android.calls.Calls.start(call.userId, video) }
+            },
+            contentAlignment = Alignment.Center,
+        ) { Icon(if (call.media == "video") Lucide.video else Lucide.phone, c.foreground, size = 21.dp) }
     }
 }

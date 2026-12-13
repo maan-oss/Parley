@@ -1514,10 +1514,24 @@ impl Inner {
         if let Some(upload) = message.get("_upload").and_then(|u| u.as_str()) {
             files.insert(0, json!({ "id": upload }));
         }
+        let mid = s(&message, "id").to_string();
+        let dir = self.dir.trim_end_matches('/').to_string();
+        let size_of = |f: &Value| -> u64 {
+            let id = s(f, "id");
+            let path = if b(f, "big") { format!("{dir}/outbox/{id}.plain") } else { format!("{dir}/outbox/{id}") };
+            std::fs::metadata(path).map(|m| m.len()).unwrap_or(0)
+        };
+        let total: u64 = files.iter().map(size_of).sum();
+        let mut done: u64 = 0;
+        if total > 0 {
+            self.notify(EngineEvent::Upload { message_id: mid.clone(), sent: 0, total });
+        }
         while let Some(f) = files.first().cloned() {
             let id = s(&f, "id").to_string();
+            let this = size_of(&f);
             if b(&f, "big") {
-                self.upload_parted(&id).await?;
+                let base = done;
+                self.upload_parted(&id, |sent| self.notify(EngineEvent::Upload { message_id: mid.clone(), sent: base + sent, total })).await?;
                 let _ = std::fs::remove_file(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/')));
             } else {
                 let path = format!("{}/outbox/{id}", self.dir.trim_end_matches('/'));
@@ -1528,6 +1542,10 @@ impl Inner {
                 }
                 let _ = std::fs::remove_file(&path);
             }
+            done += this;
+            if total > 0 {
+                self.notify(EngineEvent::Upload { message_id: mid.clone(), sent: done, total });
+            }
             files.remove(0);
             if let Value::Object(m) = &mut message {
                 m.remove("_upload");
@@ -1537,7 +1555,6 @@ impl Inner {
                     m.insert("_files".into(), json!(files));
                 }
             }
-            let mid = s(&message, "id").to_string();
             let _ = self.store.set("kv", &format!("outbox:{mid}"), &message);
         }
         let message = &message;
@@ -1570,7 +1587,7 @@ impl Inner {
 
     /// A large file in parts (lib/e2e/chunks.ts): started (or found started), then each part the server lacks, sealed from the
     /// plain copy kept for sending as it is read. The part that completes the file finishes it.
-    async fn upload_parted(&self, id: &str) -> Result<(), String> {
+    async fn upload_parted(&self, id: &str, progress: impl Fn(u64)) -> Result<(), String> {
         use std::io::{Read, Seek, SeekFrom};
         let record = self.store.get("media", id).ok_or("media.lost")?;
         let big = crate::media::Parted::of(&record).ok_or("media.lost")?;
@@ -1584,6 +1601,8 @@ impl Inner {
         }
         let have: std::collections::HashSet<u64> = res.get("have").and_then(|h| h.as_array()).map(|a| a.iter().filter_map(|x| x.as_u64()).collect()).unwrap_or_default();
         let missing: Vec<usize> = (0..big.parts).filter(|i| !have.contains(&(*i as u64))).collect();
+        let mut sent: u64 = (0..big.parts).filter(|i| have.contains(&(*i as u64))).map(|i| big.plain_len(i) as u64).sum();
+        progress(sent);
         let mut file = std::fs::File::open(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'))).map_err(|_| "media.lost".to_string())?;
         for (k, idx) in missing.iter().enumerate() {
             let mut plain = vec![0u8; big.plain_len(*idx)];
@@ -1596,6 +1615,8 @@ impl Inner {
             if let Some(code) = failure_code(&res) {
                 return Err(code);
             }
+            sent += plain.len() as u64;
+            progress(sent);
             if b(&res, "complete") {
                 return Ok(());
             }
