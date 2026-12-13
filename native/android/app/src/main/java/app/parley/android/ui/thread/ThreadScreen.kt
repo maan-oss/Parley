@@ -60,6 +60,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.focus.FocusRequester
@@ -478,8 +481,16 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             Modifier.height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(40.dp).press { app.parley.android.ui.components.Toasts.show("Calls come to the native app next. For now, call from the web app.") }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp) }
-            Box(Modifier.size(40.dp).press { app.parley.android.ui.components.Toasts.show("Calls come to the native app next. For now, call from the web app.") }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp) }
+            val call = { video: Boolean ->
+                val other = chat?.otherId
+                if (chat?.kind != "direct" || other == null) app.parley.android.ui.components.Toasts.show("Group calls come to the native app next.")
+                else app.parley.android.calls.CallPermissions.ask(video) { ok ->
+                    if (ok) app.parley.android.calls.Calls.start(other, video)
+                    else app.parley.android.ui.components.Toasts.show(if (video) "Parley needs the microphone and camera for a video call." else "Parley needs the microphone for a call.")
+                }
+            }
+            Box(Modifier.size(40.dp).semantics { contentDescription = "Video call"; role = androidx.compose.ui.semantics.Role.Button }.press { call(true) }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp) }
+            Box(Modifier.size(40.dp).semantics { contentDescription = "Voice call"; role = androidx.compose.ui.semantics.Role.Button }.press { call(false) }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp) }
         }
     }
 }

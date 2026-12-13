@@ -33,6 +33,8 @@ fun AppRoot() {
             if (inside) SignedIn() else AuthFlow()
         }
         app.parley.android.ui.components.Overlays.current?.invoke()
+        if (signedIn) app.parley.android.calls.CallOverlay()
+        app.parley.android.calls.CallPermissions.Host()
         app.parley.android.ui.components.Toasts.Host()
     }
 }

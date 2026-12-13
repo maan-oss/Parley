@@ -94,10 +94,20 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   Media3 Transformer to 720p H.264 ~2.5 Mbit/s when larger, still frame as poster, "Preparing video" row. Tested: 13.5 MB file
   between two native devices, same bytes back.
 
+- 2026-12-14 03:10 — Groups made natively (sealNewGroup: name/description under a new key, key to groupDevices(null, members) with
+  claims scoped {chatId:null}, newGroup); documents (pick, send in parts, open via FileProvider); system lines centred.
+- 2026-12-14 03:40 — One-to-one calls: engine place_call / answer_call / send_signal / hang_up / ice_servers; "call" SSE events
+  (ring with early signals, signal opened as the other person's, accepted, declined, ended, live) as EngineEvent::Call JSON.
+  Signals sealed like lib/call-signal.ts (every device of the other person). Android: org.webrtc (stream-webrtc-android 1.3.10),
+  the caller offers audio then video transceivers (as the website), the answerer sends on the offer's transceivers, answer
+  goes with answerCall (`of` = offer's o= line), candidates trickle, ICE restart on failure; foreground service while in a call;
+  call screen (incoming, live, video tiles). Tested: tests/call.mjs connects website->native and native->website (a plain
+  WebRTC page stands in for org.webrtc), ~2.3-2.8 s to connected.
+
 ## Not done yet (next sessions)
 - Alerts while the app is closed: FCM needs this app id registered in Firebase (user's console), then the server's push to it.
 - Documents, stickers/GIFs, polls/events/locations drawn natively; video status posting; upload progress on bubbles.
-- Calls (libwebrtc + SFU frame encryption), group creation/admin, Plus, backup restore.
+- Group calls (mediasoup SFU + frame encryption), ringing while the app is closed (FCM + full-screen intent), Plus, backup restore.
 - Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
 - iOS app (SwiftUI over the same engine via UniFFI Swift).
 - Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.

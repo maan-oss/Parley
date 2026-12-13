@@ -7,9 +7,16 @@ use std::io::{BufRead, Write};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-struct Quiet;
-impl EngineListener for Quiet {
-    fn on_event(&self, _e: EngineEvent) {}
+/// Keeps the call events that come, for the "calls" command.
+struct Calls(std::sync::Mutex<Vec<Value>>);
+impl EngineListener for Calls {
+    fn on_event(&self, e: EngineEvent) {
+        if let EngineEvent::Call { json } = e {
+            if let Ok(v) = serde_json::from_str(&json) {
+                self.0.lock().unwrap().push(v);
+            }
+        }
+    }
 }
 
 fn main() {
@@ -18,7 +25,8 @@ fn main() {
     std::fs::create_dir_all(&dir).unwrap();
     let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
     let e = Engine::new(dir, server);
-    e.set_listener(Arc::new(Quiet));
+    let calls = Arc::new(Calls(std::sync::Mutex::new(Vec::new())));
+    e.set_listener(calls.clone());
     let stdin = std::io::stdin();
     let mut out = std::io::stdout();
     for line in stdin.lock().lines() {
@@ -80,6 +88,31 @@ fn main() {
                     Some((chat, m)) => json!({ "ok": true, "ms": start.elapsed().as_millis() as u64, "chat": chat, "id": m.id }),
                     None => json!({ "ok": false, "code": "timeout", "chats": e.chats().len() }),
                 }
+            }
+            // Call events since the last ask (each opened signal with its payload).
+            "calls" => {
+                let start = Instant::now();
+                let want = c.get("min").and_then(|x| x.as_u64()).unwrap_or(0) as usize;
+                while calls.0.lock().unwrap().len() < want && start.elapsed() < Duration::from_secs(20) {
+                    std::thread::sleep(Duration::from_millis(25));
+                }
+                json!(std::mem::take(&mut *calls.0.lock().unwrap()))
+            }
+            "place" => match rt.block_on(e.place_call(g("user"), g("media"))) {
+                Ok(start) => json!({ "ok": true, "callId": start.call_id, "status": start.status }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "answer" => match rt.block_on(e.answer_call(g("call"), c.get("accept").and_then(|x| x.as_bool()).unwrap_or(true), c.get("answer").map(|a| a.to_string()))) {
+                Ok(()) => json!({ "ok": true }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "signal" => match rt.block_on(e.send_signal(g("call"), c.get("payload").map(|p| p.to_string()).unwrap_or_default())) {
+                Ok(()) => json!({ "ok": true }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "hangup" => {
+                e.hang_up(g("call"));
+                json!({ "ok": true })
             }
             "quit" => break,
             other => json!({ "ok": false, "code": format!("unknown {other}") }),

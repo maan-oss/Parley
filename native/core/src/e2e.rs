@@ -587,6 +587,20 @@ impl E2e {
         self.seal(&mut st, &payload.to_string(), &[], None, false, true, Some(devices), Some(chat_id), 0).await
     }
 
+    /// A call signal's text for every device of the other person (lib/e2e/client.ts sealSignalText). Their device list may be
+    /// a minute old: a call's signals come seconds apart, and each fresh ask is a trip the call's setup waits on.
+    pub async fn seal_signal(&self, text: &str, user_id: &str) -> R<String> {
+        let mut st = self.lock.lock().await;
+        self.seal(&mut st, text, &[user_id.to_string()], None, false, false, None, None, 60_000).await
+    }
+
+    /// Opens a call signal sealed to this device by one of `user_id`'s devices. Nothing is kept but the session it moved on.
+    pub async fn open_signal(&self, cipher: &str, user_id: &str) -> Option<String> {
+        let mut st = self.lock.lock().await;
+        let envelope = parse_envelope(cipher)?;
+        self.decrypt(&mut st, &envelope, user_id, |_| vec![]).await
+    }
+
     /// Opens an envelope sent to this device, keeping what it read. `fresh` opens an edit, which replaces what was kept.
     pub async fn open_envelope(&self, message_id: &str, sender_id: &str, cipher: &str, fresh: bool) -> Option<Value> {
         let mut st = self.lock.lock().await;

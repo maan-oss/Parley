@@ -173,6 +173,17 @@ pub enum EngineEvent {
     MeChanged,
     /// The session ended (signed out elsewhere, or ran out): show the sign-in screen.
     SignedOut,
+    /// Something happened in a one-to-one call (lib/protocol.ts CallEvent), as JSON. A "signal" comes opened: its `payload` is
+    /// the offer, answer, candidate or note the other device sealed, and a "ring" carries `from` (the caller) and `media`.
+    Call { json: String },
+}
+
+/// A call placed: its id, and whether it rings ("ringing"), waits for the other person to come online ("waiting"), or can't
+/// go through ("unavailable", "busy", "screen").
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct CallStart {
+    pub call_id: String,
+    pub status: String,
 }
 
 #[derive(uniffi::Enum, Clone, Debug)]

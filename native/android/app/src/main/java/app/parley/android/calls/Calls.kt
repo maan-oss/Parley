@@ -1,0 +1,559 @@
+package app.parley.android.calls
+
+import android.content.Context
+import android.media.AudioManager
+import android.media.RingtoneManager
+import android.media.ToneGenerator
+import android.os.Build
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
+import app.parley.android.ParleyApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+import org.json.JSONArray
+import org.json.JSONObject
+import org.webrtc.AudioTrack
+import org.webrtc.Camera2Enumerator
+import org.webrtc.CameraVideoCapturer
+import org.webrtc.DataChannel
+import org.webrtc.DefaultVideoDecoderFactory
+import org.webrtc.DefaultVideoEncoderFactory
+import org.webrtc.EglBase
+import org.webrtc.IceCandidate
+import org.webrtc.MediaConstraints
+import org.webrtc.MediaStream
+import org.webrtc.MediaStreamTrack
+import org.webrtc.PeerConnection
+import org.webrtc.PeerConnectionFactory
+import org.webrtc.RtpReceiver
+import org.webrtc.RtpTransceiver
+import org.webrtc.SdpObserver
+import org.webrtc.SessionDescription
+import org.webrtc.SurfaceTextureHelper
+import org.webrtc.VideoSource
+import org.webrtc.VideoTrack
+import org.webrtc.audio.JavaAudioDeviceModule
+import kotlin.coroutines.resume
+
+/**
+ * One-to-one calls, as the website makes them (components/parley/call-controller.ts): the media goes straight between the two
+ * devices over WebRTC (encrypted by WebRTC itself), and everything that sets it up (the offer, the answer, the addresses)
+ * goes sealed through the engine, so the server relays what it can't read. The side that called offers, with an audio and
+ * then a video transceiver, as the website does, so either side can turn its camera on later.
+ */
+object Calls {
+    enum class Phase { Incoming, Outgoing, Connecting, Live, Ended }
+
+    data class View(
+        val callId: String,
+        val otherId: String,
+        val name: String,
+        val hue: Int,
+        val photo: String,
+        val video: Boolean,
+        val incoming: Boolean,
+        val phase: Phase,
+        val since: Long = 0L,
+        val muted: Boolean = false,
+        val speaker: Boolean = false,
+        val cameraOn: Boolean = false,
+        val remoteVideo: Boolean = false,
+        val remoteMuted: Boolean = false,
+        val note: String = "",
+    )
+
+    private val _view = MutableStateFlow<View?>(null)
+    val view: StateFlow<View?> = _view
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val engine get() = ParleyApp.instance.repo.engine
+    private val context: Context get() = ParleyApp.instance
+
+    val egl: EglBase by lazy { EglBase.create() }
+    private var factory: PeerConnectionFactory? = null
+    private var pc: PeerConnection? = null
+    private var audioTrack: AudioTrack? = null
+    private var videoTrack: VideoTrack? = null
+    private var videoSource: VideoSource? = null
+    private var capturer: CameraVideoCapturer? = null
+    private var textures: SurfaceTextureHelper? = null
+    private val remoteVideoTrack = MutableStateFlow<VideoTrack?>(null)
+    val remoteVideo: StateFlow<VideoTrack?> = remoteVideoTrack
+    private val localVideoTrack = MutableStateFlow<VideoTrack?>(null)
+    val localVideo: StateFlow<VideoTrack?> = localVideoTrack
+
+    private var heldOffer: String? = null
+    private val pendingIce = ArrayList<IceCandidate>()
+    private var remoteSet = false
+    private var offerer = false
+    private var ringJob: Job? = null
+    private var ringtone: android.media.Ringtone? = null
+    private var tones: ToneGenerator? = null
+
+    // ----- What the screens call -----
+
+    /** Calls someone. The caller of this has the microphone (and for video, the camera) permission already. */
+    fun start(otherId: String, video: Boolean) {
+        if (_view.value?.phase.let { it != null && it != Phase.Ended }) return
+        val p = ParleyApp.instance.repo.person(otherId)
+        _view.value = View("", otherId, p?.name ?: "", p?.hue ?: 0, p?.photo ?: "", video, incoming = false, phase = Phase.Outgoing, cameraOn = video, speaker = video)
+        scope.launch {
+            val start = try { engine.placeCall(otherId, if (video) "video" else "voice") } catch (e: Exception) { null }
+            if (start == null || start.callId.isEmpty() || (start.status != "ringing" && start.status != "waiting")) {
+                end(
+                    when (start?.status) {
+                        "busy" -> "On another call"
+                        "unavailable" -> "Not available"
+                        "screen" -> "Can't be reached right now"
+                        else -> "Couldn't call. Check your connection."
+                    },
+                )
+                return@launch
+            }
+            update { it.copy(callId = start.callId, note = if (start.status == "waiting") "Calling" else "Ringing") }
+            CallService.start(context)
+            audio(true)
+            ringback(true)
+            offerer = true
+            val peer = makePeer(start.callId, offering = true) ?: return@launch end("Couldn't start the call")
+            val offer = peer.create(true, iceRestart = false) ?: return@launch end("Couldn't start the call")
+            peer.setLocal(offer)
+            signal(start.callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
+            if (video) signal(start.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
+        }
+    }
+
+    /** Takes a call that rings here. */
+    fun accept() {
+        val v = _view.value ?: return
+        if (v.phase != Phase.Incoming) return
+        stopRinging()
+        update { it.copy(phase = Phase.Connecting, note = "Connecting") }
+        CallService.start(context)
+        audio(true)
+        scope.launch {
+            val offer = withTimeoutOrNull(8_000) {
+                while (heldOffer == null) delay(50)
+                heldOffer
+            } ?: return@launch end("The call couldn't connect")
+            offerer = false
+            val peer = makePeer(v.callId, offering = false) ?: return@launch end("Couldn't start the call")
+            if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, offer))) return@launch end("The call couldn't connect")
+            afterRemote(peer)
+            attachToTransceivers(peer)
+            val answer = peer.create(false, iceRestart = false) ?: return@launch end("The call couldn't connect")
+            peer.setLocal(answer)
+            // A moment for this side's addresses to go inside the answer, so the caller can connect at once.
+            withTimeoutOrNull(1_200) { while (peer.iceGatheringState() != PeerConnection.IceGatheringState.COMPLETE) delay(40) }
+            val sdp = peer.localDescription?.description ?: answer.description
+            val payload = JSONObject().put("kind", "answer").put("sdp", sdp).put("of", originOf(offer))
+            try {
+                engine.answerCall(v.callId, true, payload.toString())
+            } catch (e: Exception) {
+                return@launch end("The call couldn't connect")
+            }
+            if (v.video) signal(v.callId, JSONObject().put("kind", "video").put("on", true).put("screen", false))
+        }
+    }
+
+    fun decline() {
+        val v = _view.value ?: return
+        stopRinging()
+        scope.launch { try { engine.answerCall(v.callId, false, null) } catch (e: Exception) {} }
+        end("Declined", quiet = true)
+    }
+
+    fun hangUp() {
+        val v = _view.value ?: return
+        if (v.callId.isNotEmpty()) engine.hangUp(v.callId)
+        end("Call ended")
+    }
+
+    fun toggleMute() {
+        val v = _view.value ?: return
+        val muted = !v.muted
+        audioTrack?.setEnabled(!muted)
+        update { it.copy(muted = muted) }
+        if (v.callId.isNotEmpty()) scope.launch { signal(v.callId, JSONObject().put("kind", "mic").put("muted", muted)) }
+    }
+
+    fun toggleSpeaker() {
+        val on = !(_view.value?.speaker ?: false)
+        (context.getSystemService(Context.AUDIO_SERVICE) as AudioManager).isSpeakerphoneOn = on
+        update { it.copy(speaker = on) }
+    }
+
+    fun toggleCamera() {
+        val v = _view.value ?: return
+        val on = !v.cameraOn
+        scope.launch {
+            if (on) startCamera() else stopCamera()
+            update { it.copy(cameraOn = on) }
+            if (v.callId.isNotEmpty()) signal(v.callId, JSONObject().put("kind", "video").put("on", on).put("screen", false))
+        }
+    }
+
+    fun switchCamera() {
+        capturer?.switchCamera(null)
+    }
+
+    /** Shows a call's screen without a call behind it (the screen tests draw it this way). */
+    @androidx.annotation.VisibleForTesting
+    fun preview(v: View?) {
+        _view.value = v
+    }
+
+    /** Clears an ended call off the screen. */
+    fun dismiss() {
+        if (_view.value?.phase == Phase.Ended) _view.value = null
+    }
+
+    // ----- What the engine says -----
+
+    fun onEvent(json: String) {
+        val e = try { JSONObject(json) } catch (x: Exception) { return }
+        val callId = e.optString("callId")
+        val v = _view.value
+        when (e.optString("kind")) {
+            "ring" -> {
+                if (v != null && v.phase != Phase.Ended) return // already in a call: the server answers busy for us
+                val from = e.optJSONObject("from") ?: return
+                heldOffer = null
+                pendingIce.clear()
+                remoteSet = false
+                _view.value = View(
+                    callId, from.optString("id"), from.optString("name"), from.optInt("hue"), from.optString("photo"),
+                    video = e.optString("media") == "video", incoming = true, phase = Phase.Incoming, cameraOn = e.optString("media") == "video",
+                    speaker = e.optString("media") == "video", note = if (e.optString("media") == "video") "Video call" else "Voice call",
+                )
+                ring(true)
+            }
+            "accepted" -> if (v != null && v.callId == callId) {
+                ringback(false)
+                update { it.copy(phase = Phase.Connecting, note = "Connecting") }
+            }
+            "declined" -> if (v != null && v.callId == callId) end("Declined")
+            "ended" -> if (v != null && v.callId == callId) {
+                end(
+                    when (e.optString("reason")) {
+                        "missed", "timeout" -> if (v.incoming) "Missed call" else "No answer"
+                        "busy" -> "On another call"
+                        "unavailable" -> "Not available"
+                        else -> "Call ended"
+                    },
+                )
+            }
+            "signal" -> if (v != null && v.callId == callId) scope.launch { onSignal(callId, e.optJSONObject("payload") ?: return@launch) }
+        }
+    }
+
+    private suspend fun onSignal(callId: String, p: JSONObject) {
+        val peer = pc
+        when (p.optString("kind")) {
+            "offer" -> {
+                val sdp = p.optString("sdp")
+                if (peer == null) {
+                    heldOffer = sdp
+                    return
+                }
+                // A fresh route from the caller (an ICE restart), or the same offer again: answered once.
+                if (peer.remoteDescription?.type == SessionDescription.Type.OFFER && originOf(peer.remoteDescription.description) == originOf(sdp)) return
+                if (!peer.setRemote(SessionDescription(SessionDescription.Type.OFFER, sdp))) return
+                afterRemote(peer)
+                val answer = peer.create(false, iceRestart = false) ?: return
+                peer.setLocal(answer)
+                signal(callId, JSONObject().put("kind", "answer").put("sdp", answer.description).put("of", originOf(sdp)))
+            }
+            "answer" -> {
+                if (peer == null || peer.signalingState() != PeerConnection.SignalingState.HAVE_LOCAL_OFFER) return
+                val of = p.optString("of")
+                if (of.isNotEmpty() && of != originOf(peer.localDescription?.description)) return
+                if (peer.setRemote(SessionDescription(SessionDescription.Type.ANSWER, p.optString("sdp")))) afterRemote(peer)
+            }
+            "ice" -> {
+                val c = p.optJSONObject("candidate") ?: return
+                val cand = IceCandidate(c.optString("sdpMid"), c.optInt("sdpMLineIndex"), c.optString("candidate"))
+                if (peer != null && remoteSet) peer.addIceCandidate(cand) else pendingIce.add(cand)
+            }
+            "video" -> update { it.copy(remoteVideo = p.optBoolean("on")) }
+            "mic" -> update { it.copy(remoteMuted = p.optBoolean("muted")) }
+            "restart" -> if (offerer && peer != null) {
+                val offer = peer.create(true, iceRestart = true) ?: return
+                peer.setLocal(offer)
+                signal(callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
+            }
+        }
+    }
+
+    // ----- WebRTC -----
+
+    private fun factory(): PeerConnectionFactory {
+        factory?.let { return it }
+        PeerConnectionFactory.initialize(PeerConnectionFactory.InitializationOptions.builder(context).createInitializationOptions())
+        val adm = JavaAudioDeviceModule.builder(context).setUseHardwareAcousticEchoCanceler(true).setUseHardwareNoiseSuppressor(true).createAudioDeviceModule()
+        val f = PeerConnectionFactory.builder()
+            .setAudioDeviceModule(adm)
+            .setVideoEncoderFactory(DefaultVideoEncoderFactory(egl.eglBaseContext, true, true))
+            .setVideoDecoderFactory(DefaultVideoDecoderFactory(egl.eglBaseContext))
+            .createPeerConnectionFactory()
+        factory = f
+        return f
+    }
+
+    private suspend fun makePeer(callId: String, offering: Boolean): PeerConnection? {
+        val ice = iceServers()
+        val config = PeerConnection.RTCConfiguration(ice).apply {
+            sdpSemantics = PeerConnection.SdpSemantics.UNIFIED_PLAN
+            continualGatheringPolicy = PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
+            bundlePolicy = PeerConnection.BundlePolicy.MAXBUNDLE
+        }
+        val f = factory()
+        remoteSet = false
+        val peer = f.createPeerConnection(config, object : PeerConnection.Observer {
+            override fun onIceCandidate(c: IceCandidate) {
+                scope.launch {
+                    signal(callId, JSONObject().put("kind", "ice").put("candidate", JSONObject().put("candidate", c.sdp).put("sdpMid", c.sdpMid).put("sdpMLineIndex", c.sdpMLineIndex)))
+                }
+            }
+            override fun onConnectionChange(state: PeerConnection.PeerConnectionState) {
+                when (state) {
+                    PeerConnection.PeerConnectionState.CONNECTED -> update { it.copy(phase = Phase.Live, since = if (it.since > 0) it.since else System.currentTimeMillis(), note = "") }
+                    PeerConnection.PeerConnectionState.DISCONNECTED -> update { if (it.phase == Phase.Live) it.copy(note = "Reconnecting") else it }
+                    PeerConnection.PeerConnectionState.FAILED -> scope.launch {
+                        update { it.copy(note = "Reconnecting") }
+                        if (offerer) {
+                            val p = pc ?: return@launch
+                            val offer = p.create(true, iceRestart = true) ?: return@launch
+                            p.setLocal(offer)
+                            signal(callId, JSONObject().put("kind", "offer").put("sdp", offer.description))
+                        } else signal(callId, JSONObject().put("kind", "restart"))
+                    }
+                    else -> {}
+                }
+            }
+            override fun onTrack(transceiver: RtpTransceiver) {
+                val track = transceiver.receiver.track()
+                if (track is VideoTrack) remoteVideoTrack.value = track
+            }
+            override fun onSignalingChange(s: PeerConnection.SignalingState) {}
+            override fun onIceConnectionChange(s: PeerConnection.IceConnectionState) {}
+            override fun onIceConnectionReceivingChange(b: Boolean) {}
+            override fun onIceGatheringChange(s: PeerConnection.IceGatheringState) {}
+            override fun onIceCandidatesRemoved(c: Array<out IceCandidate>) {}
+            override fun onAddStream(s: MediaStream) {}
+            override fun onRemoveStream(s: MediaStream) {}
+            override fun onDataChannel(d: DataChannel) {}
+            override fun onRenegotiationNeeded() {}
+            override fun onAddTrack(r: RtpReceiver, s: Array<out MediaStream>) {}
+        }) ?: return null
+        pc = peer
+        val source = f.createAudioSource(MediaConstraints())
+        audioTrack = f.createAudioTrack("parley-mic", source).also { it.setEnabled(!(_view.value?.muted ?: false)) }
+        if (_view.value?.cameraOn == true) startCamera()
+        if (offering) {
+            // Audio, then video, both ways, as the website offers: the camera can come on later without a new offer.
+            peer.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_AUDIO, RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV)).sender.setTrack(audioTrack, false)
+            peer.addTransceiver(MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO, RtpTransceiver.RtpTransceiverInit(RtpTransceiver.RtpTransceiverDirection.SEND_RECV)).sender.setTrack(videoTrack, false)
+        }
+        return peer
+    }
+
+    /** The answering side sends on the transceivers the offer brought, rather than adding its own (see the website's sendOn). */
+    private fun attachToTransceivers(peer: PeerConnection) {
+        for (t in peer.transceivers) {
+            when (t.mediaType) {
+                MediaStreamTrack.MediaType.MEDIA_TYPE_AUDIO -> { t.direction = RtpTransceiver.RtpTransceiverDirection.SEND_RECV; t.sender.setTrack(audioTrack, false) }
+                MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO -> { t.direction = RtpTransceiver.RtpTransceiverDirection.SEND_RECV; t.sender.setTrack(videoTrack, false) }
+                else -> {}
+            }
+        }
+    }
+
+    private fun startCamera() {
+        if (videoTrack != null) {
+            videoTrack?.setEnabled(true)
+            capturer?.startCapture(1280, 720, 30)
+            return
+        }
+        val f = factory()
+        val enumerator = Camera2Enumerator(context)
+        val name = enumerator.deviceNames.firstOrNull { enumerator.isFrontFacing(it) } ?: enumerator.deviceNames.firstOrNull() ?: return
+        val cap = enumerator.createCapturer(name, null) ?: return
+        val helper = SurfaceTextureHelper.create("parley-camera", egl.eglBaseContext)
+        val source = f.createVideoSource(false)
+        cap.initialize(helper, context, source.capturerObserver)
+        cap.startCapture(1280, 720, 30)
+        capturer = cap
+        textures = helper
+        videoSource = source
+        val track = f.createVideoTrack("parley-camera", source)
+        videoTrack = track
+        localVideoTrack.value = track
+        pc?.transceivers?.firstOrNull { it.mediaType == MediaStreamTrack.MediaType.MEDIA_TYPE_VIDEO }?.sender?.setTrack(track, false)
+    }
+
+    private fun stopCamera() {
+        try { capturer?.stopCapture() } catch (e: Exception) {}
+        videoTrack?.setEnabled(false)
+    }
+
+    private suspend fun iceServers(): List<PeerConnection.IceServer> {
+        val json = try { engine.iceServers() } catch (e: Exception) { "[]" }
+        val out = ArrayList<PeerConnection.IceServer>()
+        try {
+            val arr = JSONArray(json)
+            for (k in 0 until arr.length()) {
+                val s = arr.getJSONObject(k)
+                val urls = s.opt("urls")
+                val list = when (urls) {
+                    is JSONArray -> (0 until urls.length()).map { urls.getString(it) }
+                    is String -> listOf(urls)
+                    else -> emptyList()
+                }
+                if (list.isEmpty()) continue
+                val b = PeerConnection.IceServer.builder(list)
+                if (s.has("username")) b.setUsername(s.optString("username"))
+                if (s.has("credential")) b.setPassword(s.optString("credential"))
+                out.add(b.createIceServer())
+            }
+        } catch (e: Exception) {}
+        if (out.isEmpty()) out.add(PeerConnection.IceServer.builder("stun:stun.l.google.com:19302").createIceServer())
+        return out
+    }
+
+    private suspend fun afterRemote(peer: PeerConnection) {
+        remoteSet = true
+        val queued = ArrayList(pendingIce)
+        pendingIce.clear()
+        for (c in queued) peer.addIceCandidate(c)
+    }
+
+    private suspend fun signal(callId: String, payload: JSONObject) {
+        try { engine.sendSignal(callId, payload.toString()) } catch (e: Exception) {}
+    }
+
+    /** An offer's o= line, which names it (the website matches an answer to its offer by it). */
+    private fun originOf(sdp: String?): String = sdp?.lineSequence()?.firstOrNull { it.startsWith("o=") }?.trim() ?: ""
+
+    private fun update(change: (View) -> View) {
+        _view.value?.let { _view.value = change(it) }
+    }
+
+    private fun end(note: String, quiet: Boolean = false) {
+        stopRinging()
+        ringback(false)
+        try { capturer?.stopCapture() } catch (e: Exception) {}
+        capturer?.dispose()
+        capturer = null
+        textures?.dispose()
+        textures = null
+        videoSource?.dispose()
+        videoSource = null
+        localVideoTrack.value = null
+        remoteVideoTrack.value = null
+        videoTrack = null
+        audioTrack = null
+        pc?.close()
+        pc?.dispose()
+        pc = null
+        heldOffer = null
+        pendingIce.clear()
+        remoteSet = false
+        audio(false)
+        CallService.stop(context)
+        val was = _view.value ?: return
+        _view.value = was.copy(phase = Phase.Ended, note = note)
+        scope.launch {
+            delay(if (quiet) 300 else 1_400)
+            if (_view.value?.phase == Phase.Ended) _view.value = null
+        }
+    }
+
+    // ----- Sound -----
+
+    private fun audio(on: Boolean) {
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        if (on) {
+            am.mode = AudioManager.MODE_IN_COMMUNICATION
+            am.isSpeakerphoneOn = _view.value?.speaker ?: false
+        } else {
+            am.isSpeakerphoneOn = false
+            am.mode = AudioManager.MODE_NORMAL
+        }
+    }
+
+    private fun ring(on: Boolean) {
+        if (!on) return stopRinging()
+        try {
+            ringtone = RingtoneManager.getRingtone(context, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE))?.also { it.play() }
+        } catch (e: Exception) {}
+        val vib = if (Build.VERSION.SDK_INT >= 31) (context.getSystemService(VibratorManager::class.java))?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
+        vib?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 700, 900), 0))
+        ringJob = scope.launch { delay(45_000); stopRinging() }
+    }
+
+    private fun stopRinging() {
+        try { ringtone?.stop() } catch (e: Exception) {}
+        ringtone = null
+        ringJob?.cancel()
+        val vib = if (Build.VERSION.SDK_INT >= 31) (context.getSystemService(VibratorManager::class.java))?.defaultVibrator else @Suppress("DEPRECATION") (context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator)
+        vib?.cancel()
+    }
+
+    /** The tone the caller hears while it rings on the other side. */
+    private fun ringback(on: Boolean) {
+        if (on) {
+            try {
+                tones = ToneGenerator(AudioManager.STREAM_VOICE_CALL, 70)
+                scope.launch {
+                    while (tones != null && _view.value?.phase == Phase.Outgoing) {
+                        tones?.startTone(ToneGenerator.TONE_SUP_RINGTONE, 1_200)
+                        delay(4_000)
+                    }
+                }
+            } catch (e: Exception) {}
+        } else {
+            tones?.release()
+            tones = null
+        }
+    }
+
+    // ----- WebRTC's callbacks as suspending calls -----
+
+    private suspend fun PeerConnection.create(offer: Boolean, iceRestart: Boolean): SessionDescription? = suspendCancellableCoroutine { cont ->
+        val constraints = MediaConstraints().apply { if (iceRestart) mandatory.add(MediaConstraints.KeyValuePair("IceRestart", "true")) }
+        val obs = object : SdpObserver {
+            override fun onCreateSuccess(d: SessionDescription) { if (cont.isActive) cont.resume(d) }
+            override fun onCreateFailure(e: String?) { if (cont.isActive) cont.resume(null) }
+            override fun onSetSuccess() {}
+            override fun onSetFailure(e: String?) {}
+        }
+        if (offer) createOffer(obs, constraints) else createAnswer(obs, constraints)
+    }
+
+    private suspend fun PeerConnection.setLocal(d: SessionDescription): Boolean = suspendCancellableCoroutine { cont ->
+        setLocalDescription(object : SdpObserver {
+            override fun onSetSuccess() { if (cont.isActive) cont.resume(true) }
+            override fun onSetFailure(e: String?) { if (cont.isActive) cont.resume(false) }
+            override fun onCreateSuccess(d: SessionDescription) {}
+            override fun onCreateFailure(e: String?) {}
+        }, d)
+    }
+
+    private suspend fun PeerConnection.setRemote(d: SessionDescription): Boolean = suspendCancellableCoroutine { cont ->
+        setRemoteDescription(object : SdpObserver {
+            override fun onSetSuccess() { if (cont.isActive) cont.resume(true) }
+            override fun onSetFailure(e: String?) { if (cont.isActive) cont.resume(false) }
+            override fun onCreateSuccess(d: SessionDescription) {}
+            override fun onCreateFailure(e: String?) {}
+        }, d)
+    }
+}

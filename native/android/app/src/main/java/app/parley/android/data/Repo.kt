@@ -64,6 +64,7 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
                 _typing.value = _typing.value + (event.chatId to next)
             }
             is EngineEvent.Connection -> _online.value = event.online
+            is EngineEvent.Call -> app.parley.android.calls.Calls.onEvent(event.json)
             is EngineEvent.MeChanged -> _me.value = engine.me()
             is EngineEvent.SignedOut -> {
                 _signedIn.value = false

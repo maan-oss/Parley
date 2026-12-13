@@ -294,6 +294,21 @@ class ScreenShots {
     }
 
     @Test
+    fun callScreens() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Omar Haddad", "omar" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        val base = app.parley.android.calls.Calls.View("c1", "u1", "Ana Silva", 280, "", video = false, incoming = true, phase = app.parley.android.calls.Calls.Phase.Incoming, note = "Voice call")
+        app.parley.android.calls.Calls.preview(base)
+        compose.mainClock.advanceTimeBy(600)
+        shot("23-call-incoming")
+        app.parley.android.calls.Calls.preview(base.copy(incoming = false, phase = app.parley.android.calls.Calls.Phase.Live, since = System.currentTimeMillis() - 83_000, note = "", muted = true, speaker = true))
+        compose.mainClock.advanceTimeBy(600)
+        shot("24-call-live")
+        app.parley.android.calls.Calls.preview(null)
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

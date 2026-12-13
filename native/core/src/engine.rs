@@ -77,6 +77,9 @@ pub struct Inner {
     started: AtomicBool,
     away: AtomicBool,
     typing_seq: AtomicU64,
+    /// The other person in each one-to-one call this device is part of, by call id: whose devices a signal is sealed to,
+    /// and whose a signal that comes is opened as.
+    calls: std::sync::Mutex<HashMap<String, String>>,
 }
 
 #[uniffi::export(with_foreign)]
@@ -148,6 +151,7 @@ impl Engine {
             started: AtomicBool::new(false),
             away: AtomicBool::new(false),
             typing_seq: AtomicU64::new(1),
+            calls: std::sync::Mutex::new(HashMap::new()),
         });
         inner.load_copy();
         Arc::new(Engine { rt, inner })
@@ -423,6 +427,86 @@ impl Engine {
     pub async fn new_group(&self, name: String, description: String, member_ids: Vec<String>) -> Result<String, EngineError> {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.new_group(&name, &description, member_ids).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
+    // ----- One-to-one calls (lib/call-signal.ts): the media goes device to device; the setup travels sealed -----
+
+    /// The STUN and TURN servers for a call's connection, as the website's RTCIceServer list (JSON).
+    pub async fn ice_servers(&self) -> String {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.call("iceServers", json!([])).await.ok() }).await.ok().flatten().map(|v| v.to_string()).unwrap_or_else(|| "[]".into())
+    }
+
+    /// Calls someone ("voice" or "video"). It rings on their devices; what happens next comes as Call events.
+    pub async fn place_call(&self, other_id: String, media: String) -> Result<CallStart, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.call("placeCall", json!([other_id, media, inner.client_id])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                let call_id = s(&res, "callId").to_string();
+                if !call_id.is_empty() {
+                    inner.calls.lock().unwrap().insert(call_id.clone(), other_id);
+                }
+                Ok(CallStart { call_id, status: s(&res, "status").to_string() })
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Answers a call that rings here. With `accept`, `answer_json` is this side's answer ({kind:"answer", sdp, of?}), sealed
+    /// and sent with the yes, so the caller connects as soon as it hears it.
+    pub async fn answer_call(&self, call_id: String, accept: bool, answer_json: Option<String>) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let answer = match (accept, answer_json) {
+                    (true, Some(a)) => Some(inner.seal_signal(&call_id, &a).await.map_err(|c| fail(&c))?),
+                    _ => None,
+                };
+                let mut args = vec![json!(call_id), json!(accept), json!(inner.client_id)];
+                if let Some(a) = answer {
+                    args.push(a);
+                }
+                let res = inner.api.call("answerCall", Value::Array(args)).await.map_err(api_err)?;
+                if !accept {
+                    inner.calls.lock().unwrap().remove(&call_id);
+                }
+                match failure_code(&res) {
+                    Some(code) => Err(fail(&code)),
+                    None => Ok(()),
+                }
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Sends the other person in a call one setup message (offer, answer, candidate, camera or microphone note), sealed to
+    /// their devices. `payload_json` is lib/protocol.ts SignalPayload.
+    pub async fn send_signal(&self, call_id: String, payload_json: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let sealed = inner.seal_signal(&call_id, &payload_json).await.map_err(|c| fail(&c))?;
+                let res = inner.api.call("signal", json!([call_id, sealed])).await.map_err(api_err)?;
+                match failure_code(&res) {
+                    Some(code) => Err(fail(&code)),
+                    None => Ok(()),
+                }
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Ends a call (or stops it ringing).
+    pub fn hang_up(&self, call_id: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.api.call("hangUp", json!([call_id])).await;
+            inner.calls.lock().unwrap().remove(&call_id);
+        });
     }
 
     /// Tries a message that failed to send again.
@@ -1262,8 +1346,77 @@ impl Inner {
                 }
             }
             "groupShare" | "vault" => self.want_sync(),
+            "call" => {
+                if let Some(event) = ev.get("event").cloned() {
+                    self.call_event(event).await;
+                }
+            }
             _ => {}
         }
+    }
+
+    /// A call event from the server: a ring is noted (whose call it is) and passed on with the signals the caller sent while it
+    /// rang; a signal is opened as the other person's before it is passed on; the end of a call forgets it.
+    async fn call_event(&self, mut event: Value) {
+        let call_id = s(&event, "callId").to_string();
+        match s(&event, "kind") {
+            "ring" => {
+                let from = event.get("from").map(|f| s(f, "id").to_string()).unwrap_or_default();
+                if from.is_empty() {
+                    return;
+                }
+                self.calls.lock().unwrap().insert(call_id.clone(), from);
+                let early = event.get("early").and_then(|e| e.as_array()).cloned().unwrap_or_default();
+                if let Value::Object(m) = &mut event {
+                    m.remove("early");
+                }
+                self.notify(EngineEvent::Call { json: event.to_string() });
+                for sealed in early {
+                    if let Some(payload) = self.open_signal(&call_id, &sealed).await {
+                        self.notify(EngineEvent::Call { json: json!({ "kind": "signal", "callId": call_id, "payload": payload }).to_string() });
+                    }
+                }
+            }
+            "signal" => {
+                let Some(sealed) = event.get("payload").cloned() else { return };
+                if let Some(payload) = self.open_signal(&call_id, &sealed).await {
+                    self.notify(EngineEvent::Call { json: json!({ "kind": "signal", "callId": call_id, "payload": payload }).to_string() });
+                }
+            }
+            "live" => {
+                if let Some(with) = event.get("with").map(|w| s(w, "id").to_string()).filter(|w| !w.is_empty()) {
+                    self.calls.lock().unwrap().insert(call_id.clone(), with);
+                }
+                self.notify(EngineEvent::Call { json: event.to_string() });
+            }
+            "ended" | "declined" => {
+                self.calls.lock().unwrap().remove(&call_id);
+                self.notify(EngineEvent::Call { json: event.to_string() });
+            }
+            _ => self.notify(EngineEvent::Call { json: event.to_string() }),
+        }
+    }
+
+    /// Seals one signal for the other person's devices (lib/call-signal.ts sealCallSignal): {kind:"sealed", cipher}.
+    async fn seal_signal(&self, call_id: &str, payload_json: &str) -> Result<Value, String> {
+        let other = self.calls.lock().unwrap().get(call_id).cloned().ok_or("calls.gone")?;
+        let payload: Value = serde_json::from_str(payload_json).map_err(|_| "calls.badSignal".to_string())?;
+        let cipher = self.e2e.seal_signal(&payload.to_string(), &other).await.map_err(|e| e.code)?;
+        if cipher.len() > 200_000 {
+            return Err("calls.badSignal".into());
+        }
+        Ok(json!({ "kind": "sealed", "cipher": cipher }))
+    }
+
+    /// Opens a signal sealed by the other person in a call. None when this device can't read it, or it isn't one.
+    async fn open_signal(&self, call_id: &str, sealed: &Value) -> Option<Value> {
+        if s(sealed, "kind") != "sealed" {
+            return None;
+        }
+        let other = self.calls.lock().unwrap().get(call_id).cloned()?;
+        let text = self.e2e.open_signal(s(sealed, "cipher"), &other).await?;
+        let payload: Value = serde_json::from_str(&text).ok()?;
+        matches!(s(&payload, "kind"), "offer" | "answer" | "ice" | "video" | "mic" | "react" | "hand" | "restart" | "reason").then_some(payload)
     }
 
     // ----- Sending -----
