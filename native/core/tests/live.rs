@@ -78,3 +78,49 @@ fn direct_messages_between_two_native_devices() {
     let _ = SignInOutcome::Done;
     drop(rt);
 }
+
+/// A clip over 12 MB goes up in sealed parts and comes back, part by part, the same bytes; and a status update opens for a contact.
+#[test]
+fn large_file_and_status_between_two_native_devices() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    a.send_text(chat.clone(), "Hi Ben".into(), None).unwrap();
+    wait_for(&rt, "Ben has the chat", || b.messages(chat.clone(), None, 10).iter().any(|m| m.body == "Hi Ben"));
+    b.send_text(chat.clone(), "Hi Ana".into(), None).unwrap();
+    wait_for(&rt, "Ana has the answer", || a.messages(chat.clone(), None, 10).iter().any(|m| m.body == "Hi Ana"));
+    // 13.5 MB: four parts, the last one short.
+    let size = 13 * 1024 * 1024 + 512 * 1024 + 7;
+    let data: Vec<u8> = (0..size).map(|i| ((i * 31 + i / 4096) % 251) as u8).collect();
+    let dir = std::env::temp_dir().join(format!("parley-big-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let src_path = dir.join("clip.mp4");
+    std::fs::write(&src_path, &data).unwrap();
+    let still = vec![7u8; 3000];
+    let t0 = Instant::now();
+    let sent = a
+        .send_file(chat.clone(), "video".into(), src_path.to_string_lossy().into(), "video/mp4".into(), "{\"duration\":12.5,\"w\":1280,\"h\":720}".into(), "The big one".into(), None, Some(still.clone()), "image/webp".into())
+        .unwrap();
+    wait_for(&rt, "the clip goes up", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks != "sending" && m.ticks != "failed"));
+    println!("  13.5 MB sealed and sent in {} ms", t0.elapsed().as_millis());
+    wait_for(&rt, "Ben has the clip", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && !m.waiting && !m.media.is_empty()));
+    let m = b.messages(chat.clone(), None, 20).into_iter().find(|m| m.id == sent).unwrap();
+    assert_eq!(m.body, "The big one");
+    let out = dir.join("got.mp4");
+    let t1 = Instant::now();
+    rt.block_on(b.save_media(m.media[0].src.clone(), out.to_string_lossy().into())).expect("save");
+    println!("  fetched and opened in {} ms", t1.elapsed().as_millis());
+    assert_eq!(std::fs::read(&out).unwrap(), data, "the same bytes");
+    let poster = m.media[0].clone();
+    let _ = poster;
+    // A text update from Ana opens for Ben.
+    rt.block_on(a.post_status("text".into(), "Native update".into(), "teal".into(), vec![], String::new(), "{}".into())).expect("post status");
+    wait_for(&rt, "Ben sees the update", || {
+        let _ = rt.block_on(b.refresh());
+        b.status_people().iter().any(|p| p.user_id == ida)
+    });
+    let seen = rt.block_on(b.statuses_of(ida.clone()));
+    assert!(seen.iter().any(|s| s.text == "Native update" && s.bg == "teal" && !s.waiting), "the update opens: {seen:?}");
+    drop(rt);
+}

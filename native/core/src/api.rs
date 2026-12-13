@@ -283,6 +283,58 @@ impl Api {
         res.json::<Value>().await.map_err(|_| ApiError::Decode)
     }
 
+    /// A JSON request to one of the website's routes (POST, DELETE...), answered with JSON.
+    pub async fn send_json(&self, method: reqwest::Method, path: &str, body: &Value) -> Result<Value, ApiError> {
+        let res = self.http.request(method, self.url(path)).json(body).send().await.map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status >= 500 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
+    }
+
+    /// Bytes to a route, as application/octet-stream: a file, or one part of a large one.
+    pub async fn put_bytes(&self, path: &str, bytes: Vec<u8>) -> Result<Value, ApiError> {
+        let res = self
+            .stream_http
+            .put(self.url(path))
+            .header("Content-Type", "application/octet-stream")
+            .body(bytes)
+            .timeout(std::time::Duration::from_secs(180))
+            .send()
+            .await
+            .map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status >= 500 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
+    }
+
+    /// A file, piece by piece as it arrives, so a large one never sits in memory whole. `each` returns false to stop.
+    pub async fn download(&self, path: &str, mut each: impl FnMut(&[u8]) -> bool) -> Result<(), ApiError> {
+        let mut res = self.stream_http.get(self.url(path)).send().await.map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status != 200 {
+            return Err(ApiError::Status(status));
+        }
+        while let Some(chunk) = res.chunk().await.map_err(|_| ApiError::Network)? {
+            if !each(&chunk) {
+                return Err(ApiError::Decode);
+            }
+        }
+        Ok(())
+    }
+
     /// A file's bytes (sealed media, a photo).
     pub async fn get_bytes(&self, path: &str) -> Result<Vec<u8>, ApiError> {
         let url = if path.starts_with("http") { path.to_string() } else { self.url(path) };

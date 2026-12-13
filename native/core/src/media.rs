@@ -8,37 +8,95 @@ use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Nonce};
 use serde_json::Value;
 
-const PART_BYTES: usize = 4 * 1024 * 1024;
+pub const PART_BYTES: usize = 4 * 1024 * 1024;
 const TAG_BYTES: usize = 16;
+/// The most one request may carry (lib/e2e/chunks.ts SINGLE_FILE_BYTES): larger files go in parts.
+pub const SINGLE_FILE_BYTES: usize = 12 * 1024 * 1024;
+
+/// A large file's key and layout (format 2): parts of 4 MiB, each sealed on its own.
+pub struct Parted {
+    cipher: Aes256Gcm,
+    prefix: [u8; 8],
+    pub size: usize,
+    pub parts: usize,
+}
+
+impl Parted {
+    pub fn part_count(size: usize) -> usize {
+        size.div_ceil(PART_BYTES).max(1)
+    }
+
+    /// A new key for a file of `size` bytes: the layout, and its record as a message carries it.
+    pub fn new(size: usize, mime: &str) -> (Parted, Value) {
+        let key = crate::util::random_bytes(32);
+        let mut prefix = [0u8; 8];
+        prefix.copy_from_slice(&crate::util::random_bytes(8));
+        let parts = Self::part_count(size);
+        let record = serde_json::json!({ "k": b64::padded(&key), "t": mime, "format": 2, "size": size, "parts": parts, "prefix": b64::padded(&prefix) });
+        (Parted { cipher: Aes256Gcm::new_from_slice(&key).expect("a 32-byte key"), prefix, size, parts }, record)
+    }
+
+    /// The layout a key record describes, when it is a format 2 one.
+    pub fn of(record: &Value) -> Option<Parted> {
+        if record.get("format").and_then(|f| f.as_i64()) != Some(2) {
+            return None;
+        }
+        let key = b64::decode(record.get("k")?.as_str()?)?;
+        let size = record.get("size")?.as_u64()? as usize;
+        let parts = record.get("parts")?.as_u64()? as usize;
+        let raw = b64::decode(record.get("prefix")?.as_str()?)?;
+        if raw.len() != 8 || parts != Self::part_count(size) || size == 0 {
+            return None;
+        }
+        let mut prefix = [0u8; 8];
+        prefix.copy_from_slice(&raw);
+        Some(Parted { cipher: Aes256Gcm::new_from_slice(&key).ok()?, prefix, size, parts })
+    }
+
+    pub fn plain_len(&self, idx: usize) -> usize {
+        if idx < self.parts - 1 { PART_BYTES } else { self.size - PART_BYTES * (self.parts - 1) }
+    }
+
+    pub fn sealed_len(&self, idx: usize) -> usize {
+        self.plain_len(idx) + TAG_BYTES
+    }
+
+    fn nonce_aad(&self, idx: usize) -> ([u8; 12], [u8; 16]) {
+        let mut nonce = [0u8; 12];
+        nonce[..8].copy_from_slice(&self.prefix);
+        nonce[8..].copy_from_slice(&(idx as u32).to_be_bytes());
+        let mut aad = [0u8; 16];
+        aad[..4].copy_from_slice(&(idx as u32).to_be_bytes());
+        aad[4..8].copy_from_slice(&(self.parts as u32).to_be_bytes());
+        aad[8..12].copy_from_slice(&((self.size as u64 >> 32) as u32).to_be_bytes());
+        aad[12..].copy_from_slice(&(self.size as u32).to_be_bytes());
+        (nonce, aad)
+    }
+
+    pub fn seal(&self, idx: usize, plain: &[u8]) -> Option<Vec<u8>> {
+        let (nonce, aad) = self.nonce_aad(idx);
+        self.cipher.encrypt(Nonce::from_slice(&nonce), Payload { msg: plain, aad: &aad }).ok()
+    }
+
+    pub fn open(&self, idx: usize, sealed: &[u8]) -> Option<Vec<u8>> {
+        let (nonce, aad) = self.nonce_aad(idx);
+        self.cipher.decrypt(Nonce::from_slice(&nonce), Payload { msg: sealed, aad: &aad }).ok()
+    }
+}
 
 /// Opens a file with the key record kept for it (`{k, t, once?, format?, size?, parts?, prefix?}`).
 pub fn open_file(record: &Value, bytes: &[u8]) -> Option<Vec<u8>> {
     let key = b64::decode(record.get("k")?.as_str()?)?;
     let cipher = Aes256Gcm::new_from_slice(&key).ok()?;
-    if record.get("format").and_then(|f| f.as_i64()) == Some(2) {
-        let size = record.get("size")?.as_u64()? as usize;
-        let parts = record.get("parts")?.as_u64()? as usize;
-        let prefix = b64::decode(record.get("prefix")?.as_str()?)?;
-        if prefix.len() != 8 {
-            return None;
-        }
-        let mut out = Vec::with_capacity(size);
+    if let Some(big) = Parted::of(record) {
+        let mut out = Vec::with_capacity(big.size);
         let mut at = 0usize;
-        for idx in 0..parts {
-            let plain_len = if idx < parts - 1 { PART_BYTES } else { size - PART_BYTES * (parts - 1) };
-            let end = at + plain_len + TAG_BYTES;
+        for idx in 0..big.parts {
+            let end = at + big.plain_len(idx) + TAG_BYTES;
             if end > bytes.len() {
                 return None;
             }
-            let mut nonce = [0u8; 12];
-            nonce[..8].copy_from_slice(&prefix);
-            nonce[8..].copy_from_slice(&(idx as u32).to_be_bytes());
-            let mut aad = [0u8; 16];
-            aad[..4].copy_from_slice(&(idx as u32).to_be_bytes());
-            aad[4..8].copy_from_slice(&(parts as u32).to_be_bytes());
-            aad[8..12].copy_from_slice(&((size as u64 >> 32) as u32).to_be_bytes());
-            aad[12..].copy_from_slice(&(size as u32).to_be_bytes());
-            out.extend(cipher.decrypt(Nonce::from_slice(&nonce), Payload { msg: &bytes[at..end], aad: &aad }).ok()?);
+            out.extend(big.open(idx, &bytes[at..end])?);
             at = end;
         }
         return Some(out);

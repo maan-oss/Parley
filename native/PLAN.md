@@ -85,10 +85,19 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   ways (tested with the website), edits, pin/archive/mute, older pages (olderMessages), server time skew from Date headers.
 - Screen tests (Robolectric NATIVE graphics + Roborazzi, real engine on :3100): `./gradlew testDebugUnitTest`; shots in native/shots.
 
+- 2026-12-14 02:10 — Voice notes (record AAC, play with a moving wave), video playback (Media3), toasts for what isn't native yet,
+  alerts code (FCM seal key per install; needs google-services.json for this app id). Status updates: engine opens them (envelope
+  key -> secret::open_with) and posts them as sealStatus does (statusAudienceDevices "rule", addStatus); viewer with progress,
+  tap/hold, clips; text (13 colours) and photo composers. Tested: two native devices (status opens), screen tests 14-18.
+- 2026-12-14 02:40 — Large files: format 2 parts (media::Parted), POST /media/<id>/parts then PUT parts/<n> (?finish=1), sealed
+  from a plain copy as read, resumable (only missing parts). save_media streams a download to a file part by part. Video send:
+  Media3 Transformer to 720p H.264 ~2.5 Mbit/s when larger, still frame as poster, "Preparing video" row. Tested: 13.5 MB file
+  between two native devices, same bytes back.
+
 ## Not done yet (next sessions)
 - Alerts while the app is closed: FCM needs this app id registered in Firebase (user's console), then the server's push to it.
-- Voice messages (record/play), video (Media3), documents, stickers/GIFs, polls/events/locations drawn natively.
-- Status viewing/posting, calls (libwebrtc + SFU frame encryption), group creation/admin, Plus, backup restore.
+- Documents, stickers/GIFs, polls/events/locations drawn natively; video status posting; upload progress on bubbles.
+- Calls (libwebrtc + SFU frame encryption), group creation/admin, Plus, backup restore.
 - Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
 - iOS app (SwiftUI over the same engine via UniFFI Swift).
 - Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.

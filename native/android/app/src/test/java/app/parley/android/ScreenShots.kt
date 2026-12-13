@@ -220,6 +220,38 @@ class ScreenShots {
     }
 
     @Test
+    fun video() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Mia Torres", "mia" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "From the ferry this morning", null)
+        val still = android.graphics.Bitmap.createBitmap(1280, 720, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(still).apply {
+            drawColor(android.graphics.Color.rgb(120, 170, 210))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(24, 70, 110) }
+            drawRect(0f, 430f, 1280f, 720f, p)
+            p.color = android.graphics.Color.WHITE
+            drawRect(380f, 300f, 900f, 440f, p)
+        }
+        val poster = java.io.ByteArrayOutputStream().also { still.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, it) }.toByteArray()
+        val clip = File.createTempFile("clip", ".mp4").apply { writeBytes(ByteArray(300_000) { (it % 253).toByte() }) }
+        ana.sendFile(chat, "video", clip.absolutePath, "video/mp4", "{\"duration\":42.4,\"w\":1280,\"h\":720,\"thumb\":\"${app.parley.android.data.Photos.thumbOf(still)}\"}", "Harbour bridge", null, poster, "image/jpeg")
+        waitFor("the video") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 20).any { it.kind == "video" && !it.waiting }
+        }
+        val m = repo.engine.messages(chat, null, 20).first { it.kind == "video" }
+        m.media.firstOrNull()?.let { ref -> runBlocking { repo.picture(org.json.JSONObject(m.metaJson).optString("poster")) } }
+        repo.preparing.value = mapOf(chat to 1)
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
+        shot("19-video")
+        repo.preparing.value = emptyMap()
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

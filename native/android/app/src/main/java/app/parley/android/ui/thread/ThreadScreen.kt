@@ -116,6 +116,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val messages by remember(chatId) { repo.messages(chatId) }.collectAsStateWithLifecycle(initialValue = remember(chatId) { repo.engine.messages(chatId, null, 400) })
     val typingAll by repo.typing.collectAsStateWithLifecycle()
     val typing = typingAll[chatId].orEmpty()
+    val preparingAll by repo.preparing.collectAsStateWithLifecycle()
+    val preparingHere = preparingAll[chatId] ?: 0
+    val context = androidx.compose.ui.platform.LocalContext.current
     val group = chat?.kind != "direct"
     var replyTo by remember { mutableStateOf<MessageRow?>(null) }
     var editing by remember { mutableStateOf<MessageRow?>(null) }
@@ -149,6 +152,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 contentPadding = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 64.dp, bottom = 10.dp),
             ) {
                 if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") { TypingBubble() }
+                if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                 items(items, key = { it.key }, contentType = { it::class }) { item ->
                     when (item) {
                         is Item.Msg -> MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
@@ -165,7 +169,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 editing = editing,
                 onCancelEdit = { editing = null },
                 onEdit = { id, text -> repo.engine.editMessage(id, text); editing = null },
-                onAttach = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                onAttach = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
                 onSend = { text ->
                     repo.send(chatId, text, replyTo?.id)
                     replyTo = null
@@ -178,7 +182,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         AnimatedVisibility(!atBottom, Modifier.align(Alignment.BottomEnd).imePadding().navigationBarsPadding().padding(end = 14.dp, bottom = 84.dp), enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
             CircleButton(Lucide.arrowDown, "Newest", size = 42.dp) { scope.launch { list.animateScrollToItem(0) } }
         }
-        picked?.let { uri -> PhotoSend(uri, chatId, replyTo?.id) { picked = null; replyTo = null; scope.launch { list.animateScrollToItem(0) } } }
+        picked?.let { uri ->
+            val done = { picked = null; replyTo = null; scope.launch { list.animateScrollToItem(0) }; Unit }
+            val isVideo = remember(uri) { context.contentResolver.getType(uri)?.startsWith("video/") == true }
+            if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
+        }
         viewing?.let { src ->
             if (src.startsWith("video:")) {
                 val parts = src.split(":", limit = 3)
@@ -317,6 +325,19 @@ private fun Reactions(m: MessageRow, modifier: Modifier) {
         for (r in m.reactions.take(4)) BasicText(r.emoji, style = P.type.callout.copy(fontSize = 14.sp))
         val total = m.reactions.sumOf { it.userIds.size }
         if (total > 1) Txt(total.toString(), P.type.caption, color = c.mutedForeground, modifier = Modifier.padding(start = 2.dp))
+    }
+}
+
+/** A video of mine being made ready: on the right, where it will show once it is on its way. */
+@Composable
+private fun PreparingRow(count: Int) {
+    val c = P.colors
+    Box(Modifier.fillMaxWidth().padding(end = 10.dp, top = 6.dp, bottom = 2.dp), contentAlignment = Alignment.CenterEnd) {
+        Row(Modifier.clip(RoundedCornerShape(18.dp)).background(c.bubbleOut).padding(horizontal = 14.dp, vertical = 11.dp), verticalAlignment = Alignment.CenterVertically) {
+            app.parley.android.ui.components.Spinner(c.bubbleOutText, 16.dp)
+            Spacer(Modifier.width(10.dp))
+            Txt(if (count == 1) "Preparing video" else "Preparing $count videos", P.type.subhead, color = c.bubbleOutText)
+        }
     }
 }
 

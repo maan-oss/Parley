@@ -94,6 +94,15 @@ fn fail(code: &str) -> EngineError {
     EngineError::code(code)
 }
 
+fn net_code(e: ApiError) -> String {
+    match e {
+        ApiError::Network => "network".to_string(),
+        ApiError::Status(s) => format!("server.{s}"),
+        ApiError::SignedOut => "session.signInAgain".to_string(),
+        _ => "failed".to_string(),
+    }
+}
+
 fn api_err(e: ApiError) -> EngineError {
     match e {
         ApiError::SignedOut => fail("session.signInAgain"),
@@ -291,7 +300,7 @@ impl Engine {
         if !thumb.is_empty() {
             meta["thumb"] = json!(thumb);
         }
-        let id = self.inner.queue_message_with(&chat_id, "image", caption, meta, reply_to, Some(media_id))?;
+        let id = self.inner.queue_message_with(&chat_id, "image", caption, meta, reply_to, vec![json!({ "id": media_id })])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
@@ -342,7 +351,7 @@ impl Engine {
             meta = json!({});
         }
         meta["src"] = json!(format!("/media/{media_id}"));
-        let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, Some(media_id))?;
+        let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, vec![json!({ "id": media_id })])?;
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
@@ -353,6 +362,60 @@ impl Engine {
     pub async fn post_status(&self, kind: String, text: String, bg: String, bytes: Vec<u8>, mime: String, meta_json: String) -> Result<(), EngineError> {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
+    }
+
+    /// Sends a file from this phone's storage at `path` (a video, a document): sealed with a key of its own, in one piece up to
+    /// 12 MB and in parts of 4 MiB beyond that, so no file is ever held in memory whole. `poster` is a video's still frame,
+    /// sent ahead of it. The message shows at once; the files go up before it does, and a send that stops carries on.
+    #[allow(clippy::too_many_arguments)]
+    pub fn send_file(&self, chat_id: String, kind: String, path: String, mime: String, meta_json: String, caption: String, reply_to: Option<String>, poster: Option<Vec<u8>>, poster_mime: String) -> Result<String, EngineError> {
+        let size = std::fs::metadata(&path).map_err(|_| fail("media.lost"))?.len() as usize;
+        if size == 0 {
+            return Err(fail("media.uploadEmpty"));
+        }
+        let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
+        std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
+        let mut meta: Value = serde_json::from_str(&meta_json).unwrap_or(json!({}));
+        if !meta.is_object() {
+            meta = json!({});
+        }
+        let mut files = Vec::new();
+        if let Some(still) = poster.filter(|p| !p.is_empty()) {
+            let (sealed, record) = crate::media::seal_file(&still, &poster_mime).ok_or_else(|| fail("media.seal"))?;
+            let pid = crate::b64::random_id(16);
+            std::fs::write(format!("{dir}/{pid}"), &sealed).map_err(|_| fail("store"))?;
+            self.inner.store.set("media", &pid, &record).map_err(|_| fail("store"))?;
+            meta["poster"] = json!(format!("/media/{pid}"));
+            files.push(json!({ "id": pid }));
+        }
+        let media_id = crate::b64::random_id(16);
+        if size <= crate::media::SINGLE_FILE_BYTES {
+            let bytes = std::fs::read(&path).map_err(|_| fail("media.lost"))?;
+            let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or_else(|| fail("media.seal"))?;
+            std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
+            self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+            files.push(json!({ "id": media_id }));
+        } else {
+            let (_, record) = crate::media::Parted::new(size, &mime);
+            let kept = format!("{dir}/{media_id}.plain");
+            if std::fs::rename(&path, &kept).is_err() {
+                std::fs::copy(&path, &kept).map_err(|_| fail("store"))?;
+            }
+            self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+            files.push(json!({ "id": media_id, "big": true }));
+        }
+        meta["src"] = json!(format!("/media/{media_id}"));
+        meta["size"] = json!(size);
+        let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, files)?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// A file a message points to, opened and written to `path` as it arrives (for playing a video, opening a document).
+    pub async fn save_media(&self, src: String, path: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.save_media(&src, &path).await }).await.map_err(|_| fail("engine.stopped"))?
     }
 
     /// Tries a message that failed to send again.
@@ -1199,10 +1262,10 @@ impl Inner {
     // ----- Sending -----
 
     fn queue_message(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>) -> Result<String, EngineError> {
-        self.queue_message_with(chat_id, kind, body, meta, reply_to, None)
+        self.queue_message_with(chat_id, kind, body, meta, reply_to, Vec::new())
     }
 
-    fn queue_message_with(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>, upload: Option<String>) -> Result<String, EngineError> {
+    fn queue_message_with(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>, files: Vec<Value>) -> Result<String, EngineError> {
         let me = self.copy.read().unwrap().me_id();
         if me.is_empty() {
             return Err(fail("session.signInAgain"));
@@ -1232,8 +1295,8 @@ impl Inner {
         });
         let id = s(&message, "id").to_string();
         let mut queued = message.clone();
-        if let Some(u) = upload {
-            queued["_upload"] = json!(u);
+        if !files.is_empty() {
+            queued["_files"] = json!(files);
         }
         self.store.set("kv", &format!("outbox:{id}"), &queued).map_err(|_| fail("store"))?;
         let _ = self.store.set_meta("outbox", &{
@@ -1286,24 +1349,36 @@ impl Inner {
 
     async fn deliver(&self, message: &Value) -> Result<(), String> {
         let mut message = message.clone();
-        if let Some(upload) = message.get("_upload").and_then(|u| u.as_str()).map(|u| u.to_string()) {
-            let path = format!("{}/outbox/{upload}", self.dir.trim_end_matches('/'));
-            let bytes = std::fs::read(&path).map_err(|_| "media.lost".to_string())?;
-            let res = self.api.put_media(&upload, bytes).await.map_err(|e| match e {
-                ApiError::Network => "network".to_string(),
-                ApiError::Status(s) => format!("server.{s}"),
-                ApiError::SignedOut => "session.signInAgain".to_string(),
-                _ => "failed".to_string(),
-            })?;
-            if let Some(code) = failure_code(&res) {
-                return Err(code);
+        // Its files first, each taken off the list as it lands, so a send that stops carries on from the next one.
+        let mut files: Vec<Value> = message.get("_files").and_then(|f| f.as_array()).cloned().unwrap_or_default();
+        if let Some(upload) = message.get("_upload").and_then(|u| u.as_str()) {
+            files.insert(0, json!({ "id": upload }));
+        }
+        while let Some(f) = files.first().cloned() {
+            let id = s(&f, "id").to_string();
+            if b(&f, "big") {
+                self.upload_parted(&id).await?;
+                let _ = std::fs::remove_file(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/')));
+            } else {
+                let path = format!("{}/outbox/{id}", self.dir.trim_end_matches('/'));
+                let bytes = std::fs::read(&path).map_err(|_| "media.lost".to_string())?;
+                let res = self.api.put_media(&id, bytes).await.map_err(net_code)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(code);
+                }
+                let _ = std::fs::remove_file(&path);
             }
-            let _ = std::fs::remove_file(&path);
+            files.remove(0);
             if let Value::Object(m) = &mut message {
                 m.remove("_upload");
+                if files.is_empty() {
+                    m.remove("_files");
+                } else {
+                    m.insert("_files".into(), json!(files));
+                }
             }
-            let id = s(&message, "id").to_string();
-            let _ = self.store.set("kv", &format!("outbox:{id}"), &message);
+            let mid = s(&message, "id").to_string();
+            let _ = self.store.set("kv", &format!("outbox:{mid}"), &message);
         }
         let message = &message;
         let mut refresh = false;
@@ -1331,6 +1406,89 @@ impl Inner {
             }
         }
         Err("e2e.badKeys".into())
+    }
+
+    /// A large file in parts (lib/e2e/chunks.ts): started (or found started), then each part the server lacks, sealed from the
+    /// plain copy kept for sending as it is read. The part that completes the file finishes it.
+    async fn upload_parted(&self, id: &str) -> Result<(), String> {
+        use std::io::{Read, Seek, SeekFrom};
+        let record = self.store.get("media", id).ok_or("media.lost")?;
+        let big = crate::media::Parted::of(&record).ok_or("media.lost")?;
+        let start = |finish: bool| json!({ "size": big.size, "purpose": "message", "finish": finish });
+        let res = self.api.send_json(reqwest::Method::POST, &format!("/media/{id}/parts"), &start(false)).await.map_err(net_code)?;
+        if let Some(code) = failure_code(&res) {
+            return Err(code);
+        }
+        if b(&res, "complete") {
+            return Ok(());
+        }
+        let have: std::collections::HashSet<u64> = res.get("have").and_then(|h| h.as_array()).map(|a| a.iter().filter_map(|x| x.as_u64()).collect()).unwrap_or_default();
+        let missing: Vec<usize> = (0..big.parts).filter(|i| !have.contains(&(*i as u64))).collect();
+        let mut file = std::fs::File::open(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'))).map_err(|_| "media.lost".to_string())?;
+        for (k, idx) in missing.iter().enumerate() {
+            let mut plain = vec![0u8; big.plain_len(*idx)];
+            file.seek(SeekFrom::Start((*idx * crate::media::PART_BYTES) as u64)).map_err(|_| "media.lost".to_string())?;
+            file.read_exact(&mut plain).map_err(|_| "media.lost".to_string())?;
+            let sealed = big.seal(*idx, &plain).ok_or("media.seal")?;
+            let last = k + 1 == missing.len();
+            let path = format!("/media/{id}/parts/{idx}{}", if last { "?finish=1" } else { "" });
+            let res = self.api.put_bytes(&path, sealed).await.map_err(net_code)?;
+            if let Some(code) = failure_code(&res) {
+                return Err(code);
+            }
+            if b(&res, "complete") {
+                return Ok(());
+            }
+        }
+        let res = self.api.send_json(reqwest::Method::POST, &format!("/media/{id}/parts"), &start(true)).await.map_err(net_code)?;
+        if b(&res, "complete") { Ok(()) } else { Err(failure_code(&res).unwrap_or_else(|| "media.uploadFailed".into())) }
+    }
+
+    async fn save_media(&self, src: &str, path: &str) -> Result<(), EngineError> {
+        use std::io::Write as _;
+        let id = src.rsplit('/').next().unwrap_or_default().to_string();
+        let tmp = format!("{path}.part");
+        let local = format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'));
+        if std::fs::copy(&local, path).is_ok() {
+            return Ok(());
+        }
+        let big = self.store.get("media", &id).and_then(|r| crate::media::Parted::of(&r));
+        let Some(big) = big else {
+            let bytes = self.media(src).await?;
+            std::fs::write(&tmp, &bytes).map_err(|_| fail("store"))?;
+            return std::fs::rename(&tmp, path).map_err(|_| fail("store"));
+        };
+        let mut out = std::io::BufWriter::new(std::fs::File::create(&tmp).map_err(|_| fail("store"))?);
+        let mut buf: Vec<u8> = Vec::new();
+        let mut idx = 0usize;
+        let mut broke = false;
+        let fetched = self
+            .api
+            .download(src, |chunk| {
+                buf.extend_from_slice(chunk);
+                while idx < big.parts && buf.len() >= big.sealed_len(idx) {
+                    let n = big.sealed_len(idx);
+                    let Some(plain) = big.open(idx, &buf[..n]) else {
+                        broke = true;
+                        return false;
+                    };
+                    if out.write_all(&plain).is_err() {
+                        broke = true;
+                        return false;
+                    }
+                    buf.drain(..n);
+                    idx += 1;
+                }
+                true
+            })
+            .await;
+        let flushed = out.flush().is_ok();
+        drop(out);
+        if broke || fetched.is_err() || idx != big.parts || !flushed {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(if broke { fail("media.badKey") } else { fetched.err().map(api_err).unwrap_or_else(|| fail("media.lost")) });
+        }
+        std::fs::rename(&tmp, path).map_err(|_| fail("store"))
     }
 
     /// The insert as the server takes it: text and details sealed, only the clear parts of meta beside them.
@@ -1613,6 +1771,9 @@ impl Inner {
     async fn media(&self, src: &str) -> Result<Vec<u8>, EngineError> {
         let id = src.rsplit('/').next().unwrap_or_default().to_string();
         // A file of this device's still on its way up opens from the copy kept for sending.
+        if let Ok(plain) = std::fs::read(format!("{}/outbox/{id}.plain", self.dir.trim_end_matches('/'))) {
+            return Ok(plain);
+        }
         let local = format!("{}/outbox/{id}", self.dir.trim_end_matches('/'));
         let bytes = match std::fs::read(&local) {
             Ok(b) => b,

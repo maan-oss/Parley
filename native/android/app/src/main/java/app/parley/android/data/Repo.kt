@@ -147,6 +147,40 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
         true
     }
 
+    /** Chats with a video being made ready to send, and how many: the chat shows a row for each until its message appears. */
+    val preparing = MutableStateFlow<Map<String, Int>>(emptyMap())
+
+    /** Starts a video on its way and returns at once; the work goes on if the chat is closed. */
+    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?) {
+        val appContext = context.applicationContext
+        preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 0) + 1))
+        scope.launch {
+            val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo) } finally {
+                preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
+            }
+            if (!ok) app.parley.android.ui.components.Toasts.show("That video couldn't be sent. Try another one.")
+        }
+    }
+
+    /** Sends a video picked from the phone: made smaller on the phone when it is larger than a chat needs, then sealed and sent
+     * in parts. */
+    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?): Boolean {
+        val v = Videos.prepare(context, uri) ?: return false
+        return withContext(Dispatchers.IO) {
+            val meta = org.json.JSONObject().put("duration", v.durationS).put("w", v.width).put("h", v.height)
+            if (v.thumb.isNotEmpty()) meta.put("thumb", v.thumb)
+            try {
+                engine.sendFile(chatId, "video", v.file.absolutePath, "video/mp4", meta.toString(), caption, replyTo, v.poster, if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg")
+                v.file.delete()
+                versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+                true
+            } catch (e: EngineException) {
+                v.file.delete()
+                false
+            }
+        }
+    }
+
     /** Shares a text update. False when it couldn't go (no connection, or the server said no). */
     suspend fun postStatus(kind: String, text: String, bg: String): Boolean = try {
         engine.postStatus(kind, text, bg, ByteArray(0), "", "{}")

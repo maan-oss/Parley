@@ -270,6 +270,17 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
             Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {
                 Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), Color.White, size = 24.dp, filled = true)
             }
+            if (media.durationMs > 0) {
+                val total = (media.durationMs / 1000).toInt()
+                Row(
+                    Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(10.dp)).background(Color.Black.copy(alpha = 0.5f)).padding(horizontal = 7.dp, vertical = 3.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Lucide.video, Color.White, size = 13.dp, stroke = 2f)
+                    Spacer(Modifier.width(4.dp))
+                    Txt("%d:%02d".format(total / 60, total % 60), P.type.caption, color = Color.White)
+                }
+            }
         }
     }
 }
