@@ -1131,7 +1131,7 @@ export const hu: Translation<typeof en> = {
   "plus.row.bubbles": "Buborékok stílusa",
   "plus.row.portrait": "Portréfejléc a csevegésben",
   "plus.row.moving": "Mozgó profilkép használata",
-  "plus.perkText.stickers": "Három csomag mozgó matrica: Ziggy, a sárkány, Bao, a vörös panda és Kiko, a koala. Mindegyik betölti a teljes képernyőt, amikor megérkezik: szívek, konfetti, éjszakai égbolt és még sok más.",
+  "plus.perkText.stickers": "Három csomag mozgó matrica: Ziggy, a sárkány, Bao, a vörös panda és Kiko, a koala.",
   "plus.perkText.appIcon": "Tizennégy ikon a Parley-hez, a fényestől és neontól az agyagig és a csillámig. A választott ikon megjelenik a böngészőlapon, az értesítéseidben és a kezdőképernyődön.",
   "plus.perkText.appColour": "Tizennyolc szín az egész apphoz, vagy egy saját szín.",
   "plus.perkText.ringtones": "Tíz új csengőhang hívásokhoz, vagy készíts sajátot bármilyen videóból vagy dalból. Mindenkinek, egy csevegésnek vagy egy mappának.",

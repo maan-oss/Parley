@@ -1131,7 +1131,7 @@ export const zhTW: Translation<typeof en> = {
   "plus.row.bubbles": "設計你的對話框",
   "plus.row.portrait": "在聊天中顯示人像頂端列",
   "plus.row.moving": "使用動態大頭貼",
-  "plus.perkText.stickers": "三套動態貼圖：小龍 Ziggy、小貓熊 Bao 和無尾熊 Kiko。每張貼圖抵達時都會佈滿整個螢幕：愛心、彩紙、夜空等等。",
+  "plus.perkText.stickers": "三套動態貼圖：小龍 Ziggy、小貓熊 Bao 和無尾熊 Kiko。",
   "plus.perkText.appIcon": "十四款 Parley 圖示，從亮面、霓虹到黏土、亮粉。你選的圖示會顯示在瀏覽器分頁、你的通知和主畫面上。",
   "plus.perkText.appColour": "十八種全 App 顏色，或你自己的顏色。",
   "plus.perkText.ringtones": "十款全新來電鈴聲，也能用任何影片或歌曲製作自己的鈴聲。可用於所有人、某個聊天或某個資料夾。",

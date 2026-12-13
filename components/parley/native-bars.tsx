@@ -16,7 +16,8 @@ export function NativeBars() {
     const root = document.documentElement;
     let last: boolean | null = null;
     const set = () => {
-      const dark = root.classList.contains("dark");
+      // A page whose top is dark in a light theme (the Plus page's colour, plus.tsx PlusBackdrop) says so on <html>.
+      const dark = root.classList.contains("dark") || root.hasAttribute("data-dark-top");
       if (dark === last) return;
       last = dark;
       // "DARK" is the style for a dark screen (light clock and icons); "LIGHT" for a light one.
@@ -26,7 +27,7 @@ export function NativeBars() {
     };
     set();
     const watch = new MutationObserver(set);
-    watch.observe(root, { attributes: true, attributeFilter: ["class"] });
+    watch.observe(root, { attributes: true, attributeFilter: ["class", "data-dark-top"] });
     return () => watch.disconnect();
   }, []);
   return null;

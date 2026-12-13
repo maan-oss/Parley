@@ -491,6 +491,12 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   // are drawn as you scroll up, and whenever a jump, a link or the unread line needs one. Searching shows every match,
   // so it skips the window.
   const WINDOW = 30;
+  // The first frame of a chat draws only a screen of its newest messages, and the rest of the first page a moment later,
+  // once the chat has slid in: the slide starts on the tap's heels instead of waiting for rows no one can see yet. The rows
+  // drawn later go in above the one being read, which keeps its place (as drawing older ones does, below).
+  const FIRST = 18;
+  const [openedFor, setOpenedFor] = useState<Id | null>(null);
+  const opened = openedFor === chatId;
   // At most MAX_DRAWN rows are drawn at once, so a long chat read far back doesn't keep thousands of rows on the page:
   // drawing older ones at the top lets go of the newest at the bottom, which come back as you scroll down again. `end`
   // is the newest drawn message (null: the newest of all), and `extra` how many more than WINDOW are drawn above it.
@@ -512,7 +518,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     if (search !== null) return [0, visible.length];
     const endAt = current.end === null ? -1 : indexOf(current.end);
     let end = endAt >= 0 ? endAt + 1 : visible.length;
-    let start = Math.max(0, end - WINDOW - current.extra);
+    let start = Math.max(0, end - (opened ? WINDOW : FIRST) - current.extra);
     for (const id of current.moved ? [] : [current.pin, unreadAnchor]) {
       const at = indexOf(id);
       if (at < 0) continue;
@@ -555,6 +561,26 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   useEffect(() => {
     drawArrived();
   }, [windowStart, visible.length]);
+  useEffect(() => {
+    if (opened) return;
+    const id = window.setTimeout(() => {
+      const el = scrollRef.current;
+      // (Only when there are rows still to draw: otherwise nothing moves and nothing would let go of the reader's row.)
+      if (el && !growing.current && windowStart > 0) {
+        growing.current = true;
+        const top = el.getBoundingClientRect().top;
+        const row = [...el.querySelectorAll<HTMLElement>('[id^="m-"]')].find((r) => r.getBoundingClientRect().top > top + 1);
+        readerRow.current = row ? { id: row.id, top: row.getBoundingClientRect().top } : null;
+      }
+      setOpenedFor(chatId);
+      // Let go of it by the next frame in any case (the rows drawn may not have moved the window).
+      requestAnimationFrame(() => {
+        growing.current = false;
+        readerRow.current = null;
+      });
+    }, 480);
+    return () => window.clearTimeout(id);
+  }, [opened, chatId, windowStart]);
   useLayoutEffect(() => {
     drawnExtra.current = current.extra;
     const el = scrollRef.current;
@@ -1586,8 +1612,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         <motion.div
           ref={scrollRef}
           // Layout animations inside (a bubble settling when the one above it grows) measure against the scroll, so a
-          // message never slides off and back while the list scrolls under it.
-          layoutScroll
+          // message never slides off and back while the list scrolls under it. From the moment the rows settle (`opened`):
+          // before that nothing in it moves by layout, and measuring it held the chat's slide in.
+          layoutScroll={opened}
           data-thread-scroll
           onScroll={(e) => onScroll(e.currentTarget)}
           onPointerDown={() => (handScroll.current = performance.now())}
@@ -1768,7 +1795,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           fresh={m.createdAt > nowAtMount}
                           // Only the last messages slide when the ones under them change size: measuring every bubble of a long
                           // chat on each change (motion's layout) was most of the work of opening one on a phone.
-                          settles={visible.length - i <= SETTLING}
+                          // And none of them until the chat has slid in: each one measured itself as it was first drawn,
+                          // which held the slide back.
+                          settles={opened && visible.length - i <= SETTLING}
                           replyable={canReply}
                           onReply={() => {
                             if (canReply) replyWith(m);

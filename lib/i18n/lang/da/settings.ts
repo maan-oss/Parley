@@ -1131,7 +1131,7 @@ export const da: Translation<typeof en> = {
   "plus.row.bubbles": "Style dine bobler",
   "plus.row.portrait": "Vis et portrætoverskrift i chatten",
   "plus.row.moving": "Brug et levende profilbillede",
-  "plus.perkText.stickers": "Tre sæt levende klistermærker: dragen Ziggy, den røde panda Bao og koalaen Kiko. Hvert af dem fylder hele skærmen, når det kommer: hjerter, konfetti, en nattehimmel og mere.",
+  "plus.perkText.stickers": "Tre sæt levende klistermærker: dragen Ziggy, den røde panda Bao og koalaen Kiko.",
   "plus.perkText.appIcon": "Fjorten ikoner til Parley, fra blank og neon til ler og glimmer. Det, du vælger, vises på browserfanen, i dine notifikationer og på din startskærm.",
   "plus.perkText.appColour": "Atten farver til hele appen, eller en farve efter eget valg.",
   "plus.perkText.ringtones": "Ti nye ringetoner til opkald, eller lav din egen af en hvilken som helst video eller sang. Til alle, til en chat eller til en mappe.",

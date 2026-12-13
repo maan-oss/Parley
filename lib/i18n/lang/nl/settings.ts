@@ -1131,7 +1131,7 @@ export const nl: Translation<typeof en> = {
   "plus.row.bubbles": "Je ballonnen stylen",
   "plus.row.portrait": "Een portretkop in chats tonen",
   "plus.row.moving": "Een bewegende profielfoto gebruiken",
-  "plus.perkText.stickers": "Drie sets bewegende stickers: draakje Ziggy, rode panda Bao en koala Kiko. Elke sticker vult bij aankomst het hele scherm: hartjes, confetti, een nachtelijke hemel en meer.",
+  "plus.perkText.stickers": "Drie sets bewegende stickers: draakje Ziggy, rode panda Bao en koala Kiko.",
   "plus.perkText.appIcon": "Veertien iconen voor Parley, van glanzend en neon tot klei en glitter. Het icoon dat je kiest staat op het browsertabblad, in je meldingen en op je beginscherm.",
   "plus.perkText.appColour": "Achttien kleuren voor de hele app, of een eigen kleur.",
   "plus.perkText.ringtones": "Tien nieuwe beltonen voor oproepen, of maak je eigen van elke video of elk nummer. Voor iedereen, voor een chat of voor een map.",

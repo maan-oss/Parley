@@ -1131,7 +1131,7 @@ export const zhCN: Translation<typeof en> = {
   "plus.row.bubbles": "设计你的气泡",
   "plus.row.portrait": "在聊天中显示人像顶栏",
   "plus.row.moving": "使用动态头像",
-  "plus.perkText.stickers": "三套动态贴纸：小龙 Ziggy、小熊猫 Bao 和考拉 Kiko。每张贴纸到达时都会铺满整个屏幕：爱心、彩纸、夜空等等。",
+  "plus.perkText.stickers": "三套动态贴纸：小龙 Ziggy、小熊猫 Bao 和考拉 Kiko。",
   "plus.perkText.appIcon": "十四款 Parley 图标，从亮面、霓虹到黏土、闪粉。你选的图标会显示在浏览器标签页、你的通知和主屏幕上。",
   "plus.perkText.appColour": "十八种全应用颜色，或你自己的颜色。",
   "plus.perkText.ringtones": "十款全新来电铃声，也可以用任意视频或歌曲制作你自己的铃声。可用于所有人、某个聊天或某个文件夹。",

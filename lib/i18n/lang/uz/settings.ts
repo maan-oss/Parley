@@ -1131,7 +1131,7 @@ export const uz: Translation<typeof en> = {
   "plus.row.bubbles": "Pufakchalaringizga uslub bering",
   "plus.row.portrait": "Suhbatda portret sarlavhani ko‘rsating",
   "plus.row.moving": "Harakatlanuvchi profil rasmidan foydalaning",
-  "plus.perkText.stickers": "Harakatlanuvchi stikerlarning uchta to'plami: ajdaho Ziggy, qizil panda Bao va koala Kiko. Har biri kelganda butun ekranni to'ldiradi: yuraklar, konfetti, tungi osmon va boshqalar.",
+  "plus.perkText.stickers": "Harakatlanuvchi stikerlarning uchta to'plami: ajdaho Ziggy, qizil panda Bao va koala Kiko.",
   "plus.perkText.appIcon": "Parley uchun o‘n to‘rtta belgi: yaltiroq va neondan tortib loy va yaltiroq zarrachagacha. Tanlagan belgingiz brauzer varag‘ida, bildirishnomalaringizda va bosh ekraningizda ko‘rinadi.",
   "plus.perkText.appColour": "Butun ilova uchun o‘n sakkizta rang yoki o‘z rangingiz.",
   "plus.perkText.ringtones": "Qo‘ng‘iroqlar uchun o‘nta yangi ohang yoki istalgan video yoki qo‘shiqdan o‘zingiznikini yarating. Hamma uchun, bitta suhbat yoki bitta jild uchun.",

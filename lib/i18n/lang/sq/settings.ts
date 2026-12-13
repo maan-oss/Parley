@@ -1131,7 +1131,7 @@ export const sq: Translation<typeof en> = {
   "plus.row.bubbles": "Jepuni stil flluskave",
   "plus.row.portrait": "Shfaqni kokë me portret në bisedë",
   "plus.row.moving": "Përdorni foto profili që lëviz",
-  "plus.perkText.stickers": "Tre grupe ngjitësish që lëvizin: dragoi Ziggy, panda e kuqe Bao dhe koala Kiko. Secili mbush gjithë ekranin kur mbërrin: zemra, konfeti, qiell nate dhe më shumë.",
+  "plus.perkText.stickers": "Tre grupe ngjitësish që lëvizin: dragoi Ziggy, panda e kuqe Bao dhe koala Kiko.",
   "plus.perkText.appIcon": "Katërmbëdhjetë ikona për Parley, nga e shndritshme dhe neoni te balta dhe vezullimi. Ajo që zgjidhni shfaqet në skedën e shfletuesit, në njoftimet tuaja dhe në ekranin bazë.",
   "plus.perkText.appColour": "Tetëmbëdhjetë ngjyra për gjithë aplikacionin, ose një ngjyrë e juaja.",
   "plus.perkText.ringtones": "Dhjetë zile të reja për thirrjet, ose krijo tënden nga çdo video ose këngë. Për të gjithë, për një bisedë ose për një dosje.",

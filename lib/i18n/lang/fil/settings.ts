@@ -1131,7 +1131,7 @@ export const fil: Translation<typeof en> = {
   "plus.row.bubbles": "Ayusin ang istilo ng iyong mga bubble",
   "plus.row.portrait": "Magpakita ng portrait na header sa chat",
   "plus.row.moving": "Gumamit ng gumagalaw na profile photo",
-  "plus.perkText.stickers": "Tatlong set ng gumagalaw na sticker: si Ziggy na dragon, si Bao na red panda at si Kiko na koala. Bawat isa ay pumupuno sa buong screen pagdating: mga puso, confetti, kalangitan sa gabi at iba pa.",
+  "plus.perkText.stickers": "Tatlong set ng gumagalaw na sticker: si Ziggy na dragon, si Bao na red panda at si Kiko na koala.",
   "plus.perkText.appIcon": "Labing-apat na icon para sa Parley, mula makintab at neon hanggang luwad at glitter. Lumalabas ang pipiliin mo sa tab ng browser, sa mga notification mo at sa home screen mo.",
   "plus.perkText.appColour": "Labing-walong kulay para sa buong app, o sarili mong kulay.",
   "plus.perkText.ringtones": "Sampung bagong ringtone para sa mga tawag, o gumawa ng sarili mo mula sa anumang video o kanta. Para sa lahat, para sa isang chat o para sa isang folder.",

@@ -1143,7 +1143,7 @@ export const es: Translation<typeof en> = {
   "plus.row.bubbles": "Dar estilo a tus burbujas",
   "plus.row.portrait": "Mostrar una cabecera de retrato en el chat",
   "plus.row.moving": "Usar una foto de perfil en movimiento",
-  "plus.perkText.stickers": "Tres colecciones de stickers animados: el dragón Ziggy, el panda rojo Bao y el koala Kiko. Cada uno llena toda la pantalla al llegar: corazones, confeti, un cielo nocturno y más.",
+  "plus.perkText.stickers": "Tres colecciones de stickers animados: el dragón Ziggy, el panda rojo Bao y el koala Kiko.",
   "plus.perkText.appIcon": "Catorce iconos para Parley, de brillante y neón a arcilla y purpurina. El que elijas aparece en la pestaña del navegador, en tus notificaciones y en tu pantalla de inicio.",
   "plus.perkText.appColour": "Dieciocho colores para toda la app, o un color tuyo.",
   "plus.perkText.ringtones": "Diez tonos nuevos para las llamadas, o crea el tuyo con cualquier video o canción. Para todos, para un chat o para una carpeta.",

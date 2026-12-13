@@ -1145,7 +1145,7 @@ export const en = {
   "plus.row.bubbles": "Style your bubbles",
   "plus.row.portrait": "Show a portrait chat header",
   "plus.row.moving": "Use a moving profile photo",
-  "plus.perkText.stickers": "Three sets of moving stickers: Ziggy the dragon, Bao the red panda and Kiko the koala. Each one fills the whole screen when it arrives: hearts, confetti, a night sky and more.",
+  "plus.perkText.stickers": "Three sets of moving stickers: Ziggy the dragon, Bao the red panda and Kiko the koala.",
   "plus.perkText.appIcon": "Fourteen icons for Parley, from glossy and neon to clay and glitter. The one you choose shows on the browser tab, your alerts and your home screen.",
   "plus.perkText.appColour": "Eighteen colours for the whole app, or a colour of your own.",
   "plus.perkText.ringtones": "Ten new ringtones for calls, or make your own from any video or song. Set one for everyone, for a chat or for a folder.",

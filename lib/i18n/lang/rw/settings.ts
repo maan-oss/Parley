@@ -1131,7 +1131,7 @@ export const rw: Translation<typeof en> = {
   "plus.row.bubbles": "Tanga imiterere ku dupfunyika twawe",
   "plus.row.portrait": "Erekana umutwe w’ifoto mu kiganiro",
   "plus.row.moving": "Koresha ifoto y’umwirondoro igenda",
-  "plus.perkText.stickers": "Amaseti atatu ya sitikeri zigenda: Ziggy ikiyoka, Bao panda itukura na Kiko koala. Buri imwe yuzuza ecran yose iyo igeze: imitima, konfeti, ijuru rya nijoro n'ibindi.",
+  "plus.perkText.stickers": "Amaseti atatu ya sitikeri zigenda: Ziggy ikiyoka, Bao panda itukura na Kiko koala.",
   "plus.perkText.appIcon": "Ibirango cumi na bine bya Parley, kuva ku birabagirana na neon kugeza ku ibumba n’ibishashagirana. Icyo uhisemo kigaragara kuri tabu ya mushakisha, mu butumwa bukumenyesha no kuri ecran yawe y’ibanze.",
   "plus.perkText.appColour": "Amabara cumi n’umunani ya porogaramu yose, cyangwa ibara ryawe bwite.",
   "plus.perkText.ringtones": "Amajwi icumi mashya y’ihamagara, cyangwa ukore iryawe uhereye kuri videwo cyangwa indirimbo iyo ari yo yose. Ku bantu bose, ku kiganiro kimwe cyangwa ku bubiko bumwe.",

@@ -1143,7 +1143,7 @@ export const pt: Translation<typeof en> = {
   "plus.row.bubbles": "Estilizar seus balões",
   "plus.row.portrait": "Mostrar um cabeçalho de retrato na conversa",
   "plus.row.moving": "Usar uma foto de perfil animada",
-  "plus.perkText.stickers": "Três coleções de figurinhas animadas: o dragão Ziggy, o panda-vermelho Bao e o coala Kiko. Cada uma ocupa a tela inteira quando chega: corações, confete, um céu noturno e mais.",
+  "plus.perkText.stickers": "Três coleções de figurinhas animadas: o dragão Ziggy, o panda-vermelho Bao e o coala Kiko.",
   "plus.perkText.appIcon": "Quatorze ícones para o Parley, do brilhante e neon à argila e ao glitter. O que você escolher aparece na aba do navegador, nas suas notificações e na sua tela inicial.",
   "plus.perkText.appColour": "Dezoito cores para o app inteiro, ou uma cor sua.",
   "plus.perkText.ringtones": "Dez toques novos para chamadas, ou crie o seu com qualquer vídeo ou música. Para todos, para uma conversa ou para uma pasta.",

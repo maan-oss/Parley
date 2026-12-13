@@ -1131,7 +1131,7 @@ export const ms: Translation<typeof en> = {
   "plus.row.bubbles": "Gayakan gelembung anda",
   "plus.row.portrait": "Tunjukkan kepala potret dalam sembang",
   "plus.row.moving": "Gunakan foto profil bergerak",
-  "plus.perkText.stickers": "Tiga set pelekat bergerak: Ziggy si naga, Bao si panda merah dan Kiko si koala. Setiap satu memenuhi seluruh skrin apabila tiba: hati, konfeti, langit malam dan banyak lagi.",
+  "plus.perkText.stickers": "Tiga set pelekat bergerak: Ziggy si naga, Bao si panda merah dan Kiko si koala.",
   "plus.perkText.appIcon": "Empat belas ikon untuk Parley, daripada berkilat dan neon hingga tanah liat dan kerlipan. Ikon pilihan anda dipaparkan pada tab pelayar, pemberitahuan anda dan skrin utama anda.",
   "plus.perkText.appColour": "Lapan belas warna untuk seluruh apl, atau warna anda sendiri.",
   "plus.perkText.ringtones": "Sepuluh nada dering baharu untuk panggilan, atau buat sendiri daripada mana-mana video atau lagu. Untuk semua orang, untuk sembang atau untuk folder.",

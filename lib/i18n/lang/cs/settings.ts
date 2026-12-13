@@ -1173,7 +1173,7 @@ export const cs: Translation<typeof en> = {
   "plus.row.bubbles": "Upravte si bubliny",
   "plus.row.portrait": "Zobrazte v chatu záhlaví s portrétem",
   "plus.row.moving": "Používejte pohyblivou profilovou fotku",
-  "plus.perkText.stickers": "Tři sady pohyblivých nálepek: dráček Ziggy, panda červená Bao a koala Kiko. Každá po doručení vyplní celou obrazovku: srdíčka, konfety, noční obloha a další.",
+  "plus.perkText.stickers": "Tři sady pohyblivých nálepek: dráček Ziggy, panda červená Bao a koala Kiko.",
   "plus.perkText.appIcon": "Čtrnáct ikon pro Parley, od lesklé a neonové po hliněnou a třpytivou. Vybraná ikona se zobrazí na kartě prohlížeče, v oznámeních i na domovské obrazovce.",
   "plus.perkText.appColour": "Osmnáct barev pro celou aplikaci nebo vaše vlastní barva.",
   "plus.perkText.ringtones": "Deset nových vyzvánění pro hovory, nebo si vytvořte vlastní z libovolného videa či skladby. Pro všechny, pro chat nebo pro složku.",

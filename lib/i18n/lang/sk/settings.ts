@@ -1173,7 +1173,7 @@ export const sk: Translation<typeof en> = {
   "plus.row.bubbles": "Upravte si bubliny",
   "plus.row.portrait": "Zobrazte v konverzácii hlavičku s portrétom",
   "plus.row.moving": "Používajte pohyblivú profilovú fotku",
-  "plus.perkText.stickers": "Tri sady pohyblivých nálepiek: drak Ziggy, panda červená Bao a koala Kiko. Každá po doručení vyplní celú obrazovku: srdiečka, konfety, nočná obloha a ďalšie.",
+  "plus.perkText.stickers": "Tri sady pohyblivých nálepiek: drak Ziggy, panda červená Bao a koala Kiko.",
   "plus.perkText.appIcon": "Štrnásť ikon pre Parley, od lesklej a neónovej po hlinenú a trblietavú. Vybraná ikona sa zobrazí na karte prehliadača, v upozorneniach aj na ploche.",
   "plus.perkText.appColour": "Osemnásť farieb pre celú aplikáciu alebo vaša vlastná farba.",
   "plus.perkText.ringtones": "Desať nových zvonení pre hovory alebo si vytvorte vlastné z ľubovoľného videa či skladby. Pre všetkých, pre chat alebo pre priečinok.",

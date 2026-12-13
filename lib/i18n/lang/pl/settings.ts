@@ -1181,7 +1181,7 @@ export const pl: Translation<typeof en> = {
   "plus.row.bubbles": "Nadaj styl swoim dymkom",
   "plus.row.portrait": "Pokazuj nagłówek z portretem w czacie",
   "plus.row.moving": "Używaj ruchomego zdjęcia profilowego",
-  "plus.perkText.stickers": "Trzy zestawy ruchomych naklejek: smok Ziggy, pandka ruda Bao i koala Kiko. Każda po dotarciu wypełnia cały ekran: serca, konfetti, nocne niebo i więcej.",
+  "plus.perkText.stickers": "Trzy zestawy ruchomych naklejek: smok Ziggy, pandka ruda Bao i koala Kiko.",
   "plus.perkText.appIcon": "Czternaście ikon dla Parley, od błyszczącej i neonowej po glinianą i brokatową. Wybrana ikona pojawia się na karcie przeglądarki, w Twoich powiadomieniach i na ekranie głównym.",
   "plus.perkText.appColour": "Osiemnaście kolorów dla całej aplikacji albo Twój własny kolor.",
   "plus.perkText.ringtones": "Dziesięć nowych dzwonków do połączeń albo własny z dowolnego filmu lub utworu. Dla wszystkich, dla czatu lub dla folderu.",

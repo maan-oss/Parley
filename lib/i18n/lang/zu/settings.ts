@@ -1131,7 +1131,7 @@ export const zu: Translation<typeof en> = {
   "plus.row.bubbles": "Nikeza amabhamuza akho isitayela",
   "plus.row.portrait": "Bonisa isihloko sesithombe engxoxweni",
   "plus.row.moving": "Sebenzisa isithombe sephrofayela esinyakazayo",
-  "plus.perkText.stickers": "Amasethi amathathu ezitika ezinyakazayo: uZiggy udrako, uBao iphanda elibomvu noKiko ikhowala. Ngayinye igcwalisa sonke isikrini uma ifika: izinhliziyo, amaphepha ombala, isibhakabhaka sasebusuku nokunye.",
+  "plus.perkText.stickers": "Amasethi amathathu ezitika ezinyakazayo: uZiggy udrako, uBao iphanda elibomvu noKiko ikhowala.",
   "plus.perkText.appIcon": "Izithonjana eziyishumi nane ze-Parley, kusukela kokucwebezelayo ne-neon kuya kubumba nokukhazimulayo. Osikhethayo sibonakala kuthebhu yesiphequluli, ezaziso zakho nasesikrinini sakho sasekhaya.",
   "plus.perkText.appColour": "Imibala eyishumi nesishiyagalombili ye-app yonke, noma umbala wakho.",
   "plus.perkText.ringtones": "Amathoni okukhala amasha ayishumi, noma wenze eyakho kunoma iyiphi ividiyo noma ingoma. Kubo bonke, engxoxweni eyodwa noma efoldeni elilodwa.",

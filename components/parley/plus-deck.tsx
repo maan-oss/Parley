@@ -144,7 +144,7 @@ export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { o
 // ----- The cards -----
 // `on`: in front and on screen, so it plays. `near`: in front or just behind, so it draws its picture (the rest are hidden).
 
-function DeckCard({ perk, on, near }: { perk: PerkKey; on: boolean; near: boolean }) {
+export function DeckCard({ perk, on, near }: { perk: PerkKey; on: boolean; near: boolean }) {
   if (!near) return <span className="absolute inset-0 bg-(--surface)" />;
   if (perk === "stickers") return <StickersCard on={on} />;
   if (perk === "looks") return <LooksCard on={on} />;

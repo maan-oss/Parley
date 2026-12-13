@@ -1131,7 +1131,7 @@ export const sw: Translation<typeof en> = {
   "plus.row.bubbles": "Pamba viputo vyako",
   "plus.row.portrait": "Onyesha kichwa cha picha katika gumzo",
   "plus.row.moving": "Tumia picha ya wasifu inayosonga",
-  "plus.perkText.stickers": "Seti tatu za vibandiko vinavyosonga: Ziggy joka, Bao panda mwekundu na Kiko koala. Kila kimoja hujaza skrini nzima kinapofika: mioyo, konfeti, anga la usiku na mengine.",
+  "plus.perkText.stickers": "Seti tatu za vibandiko vinavyosonga: Ziggy joka, Bao panda mwekundu na Kiko koala.",
   "plus.perkText.appIcon": "Aikoni kumi na nne za Parley, kuanzia ing’aayo na neon hadi udongo na vimetameta. Utakayochagua inaonekana kwenye kichupo cha kivinjari, arifa zako na skrini yako ya mwanzo.",
   "plus.perkText.appColour": "Rangi kumi na nane kwa programu nzima, au rangi yako mwenyewe.",
   "plus.perkText.ringtones": "Milio kumi mipya ya simu, au tengeneza wako kutoka kwa video au wimbo wowote. Kwa kila mtu, kwa gumzo moja au kwa folda moja.",

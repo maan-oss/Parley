@@ -1148,7 +1148,7 @@ export const ca: Translation<typeof en> = {
   "plus.row.bubbles": "Dona estil a les bombolles",
   "plus.row.portrait": "Mostra una capçalera amb retrat al xat",
   "plus.row.moving": "Fes servir una foto de perfil animada",
-  "plus.perkText.stickers": "Tres col·leccions d'adhesius animats: el drac Ziggy, el panda vermell Bao i el koala Kiko. Cadascun omple tota la pantalla quan arriba: cors, confeti, un cel de nit i més.",
+  "plus.perkText.stickers": "Tres col·leccions d'adhesius animats: el drac Ziggy, el panda vermell Bao i el koala Kiko.",
   "plus.perkText.appIcon": "Catorze icones per a Parley, de brillant i neó a argila i purpurina. La que triïs es veu a la pestanya del navegador, a les teves notificacions i a la pantalla d’inici.",
   "plus.perkText.appColour": "Divuit colors per a tota l’app, o un color teu.",
   "plus.perkText.ringtones": "Deu tons de trucada nous, o fes-ne un de teu amb qualsevol vídeo o cançó. Per a tothom, per a un xat o per a una carpeta.",

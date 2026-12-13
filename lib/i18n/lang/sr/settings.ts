@@ -1156,7 +1156,7 @@ export const sr: Translation<typeof en> = {
   "plus.row.bubbles": "Uredite svoje oblačiće",
   "plus.row.portrait": "Prikažite zaglavlje sa portretom u ćaskanju",
   "plus.row.moving": "Koristite pokretnu profilnu fotografiju",
-  "plus.perkText.stickers": "Три сета покретних налепница: змај Ziggy, црвена панда Bao и коала Kiko. Свака кад стигне испуни цео екран: срца, конфете, ноћно небо и још тога.",
+  "plus.perkText.stickers": "Три сета покретних налепница: змај Ziggy, црвена панда Bao и коала Kiko.",
   "plus.perkText.appIcon": "Četrnaest ikona za Parley, od sjajne i neonske do glinene i svetlucave. Изабрана иконица се приказује на картици прегледача, у вашим обавештењима и на почетном екрану.",
   "plus.perkText.appColour": "Osamnaest boja za celu aplikaciju ili vaša sopstvena boja.",
   "plus.perkText.ringtones": "Deset novih melodija zvona za pozive ili napravite svoju od bilo kog videa ili pesme. Za sve, za ćaskanje ili za fasciklu.",

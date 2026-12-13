@@ -1131,7 +1131,7 @@ export const de: Translation<typeof en> = {
   "plus.row.bubbles": "Ihre Blasen gestalten",
   "plus.row.portrait": "Porträt-Kopfzeile im Chat zeigen",
   "plus.row.moving": "Bewegtes Profilbild nutzen",
-  "plus.perkText.stickers": "Drei Sets bewegter Sticker: der Drache Ziggy, der Rote Panda Bao und der Koala Kiko. Jeder füllt beim Ankommen den ganzen Bildschirm: Herzen, Konfetti, ein Nachthimmel und mehr.",
+  "plus.perkText.stickers": "Drei Sets bewegter Sticker: der Drache Ziggy, der Rote Panda Bao und der Koala Kiko.",
   "plus.perkText.appIcon": "Vierzehn Symbole für Parley, von glänzend und Neon bis Ton und Glitzer. Ihr gewähltes Symbol erscheint im Browser-Tab, in Ihren Mitteilungen und auf Ihrem Startbildschirm.",
   "plus.perkText.appColour": "Achtzehn Farben für die ganze App oder eine eigene Farbe.",
   "plus.perkText.ringtones": "Zehn neue Klingeltöne für Anrufe, oder machen Sie Ihren eigenen aus einem beliebigen Video oder Song. Für alle, für einen Chat oder für einen Ordner.",

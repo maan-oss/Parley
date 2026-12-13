@@ -1131,7 +1131,7 @@ export const sv: Translation<typeof en> = {
   "plus.row.bubbles": "Styla dina bubblor",
   "plus.row.portrait": "Visa ett porträtthuvud i chatten",
   "plus.row.moving": "Använd en rörlig profilbild",
-  "plus.perkText.stickers": "Tre set rörliga klistermärken: draken Ziggy, kattbjörnen Bao och koalan Kiko. Vart och ett fyller hela skärmen när det kommer: hjärtan, konfetti, en natthimmel och mer.",
+  "plus.perkText.stickers": "Tre set rörliga klistermärken: draken Ziggy, kattbjörnen Bao och koalan Kiko.",
   "plus.perkText.appIcon": "Fjorton ikoner för Parley, från blank och neon till lera och glitter. Den du väljer syns på webbläsarfliken, i dina aviseringar och på din hemskärm.",
   "plus.perkText.appColour": "Arton färger för hela appen, eller en egen färg.",
   "plus.perkText.ringtones": "Tio nya ringsignaler för samtal, eller gör din egen av valfri video eller låt. För alla, för en chatt eller för en mapp.",

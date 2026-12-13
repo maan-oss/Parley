@@ -1131,7 +1131,7 @@ export const fi: Translation<typeof en> = {
   "plus.row.bubbles": "Muotoile kuplasi",
   "plus.row.portrait": "Näytä muotokuvaotsikko keskustelussa",
   "plus.row.moving": "Käytä liikkuvaa profiilikuvaa",
-  "plus.perkText.stickers": "Kolme sarjaa liikkuvia tarroja: lohikäärme Ziggy, kultapanda Bao ja koala Kiko. Jokainen täyttää koko näytön saapuessaan: sydämiä, konfettia, yötaivas ja muuta.",
+  "plus.perkText.stickers": "Kolme sarjaa liikkuvia tarroja: lohikäärme Ziggy, kultapanda Bao ja koala Kiko.",
   "plus.perkText.appIcon": "Neljätoista kuvaketta Parleylle, kiiltävästä ja neonista saveen ja glitteriin. Valitsemasi kuvake näkyy selaimen välilehdellä, ilmoituksissasi ja aloitusnäytölläsi.",
   "plus.perkText.appColour": "Kahdeksantoista väriä koko sovellukselle tai oma värisi.",
   "plus.perkText.ringtones": "Kymmenen uutta soittoääntä puheluille, tai tee oma mistä tahansa videosta tai kappaleesta. Kaikille, yhdelle keskustelulle tai kansiolle.",

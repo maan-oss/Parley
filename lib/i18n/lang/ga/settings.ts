@@ -1194,7 +1194,7 @@ export const ga: Translation<typeof en> = {
   "plus.row.bubbles": "Cuir stíl ar do bhoilgíní",
   "plus.row.portrait": "Taispeáin ceanntásc portráide sa chomhrá",
   "plus.row.moving": "Úsáid grianghraf próifíle a ghluaiseann",
-  "plus.perkText.stickers": "Trí shraith greamán a ghluaiseann: Ziggy an dragan, Bao an panda dearg agus Kiko an cóala. Líonann gach ceann an scáileán ar fad nuair a thagann sé: croíthe, coinfití, spéir oíche agus tuilleadh.",
+  "plus.perkText.stickers": "Trí shraith greamán a ghluaiseann: Ziggy an dragan, Bao an panda dearg agus Kiko an cóala.",
   "plus.perkText.appIcon": "Ceithre dheilbhín déag do Parley, ó snasta agus neon go cré agus drithle. Taispeántar an ceann a roghnaíonn tú ar chluaisín an bhrabhsálaí, i d’fhógraí agus ar do scáileán baile.",
   "plus.perkText.appColour": "Ocht ndath déag don aip ar fad, nó dath de do chuid féin.",
   "plus.perkText.ringtones": "Deich dtoin ghlao nua, nó déan do cheann féin as aon fhíseán nó amhrán. Do chách, do chomhrá nó d’fhillteán.",

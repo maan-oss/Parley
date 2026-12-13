@@ -1131,7 +1131,7 @@ export const vi: Translation<typeof en> = {
   "plus.row.bubbles": "Tạo kiểu cho bong bóng",
   "plus.row.portrait": "Hiện đầu trang chân dung trong trò chuyện",
   "plus.row.moving": "Dùng ảnh hồ sơ chuyển động",
-  "plus.perkText.stickers": "Ba bộ nhãn dán chuyển động: rồng Ziggy, gấu trúc đỏ Bao và gấu koala Kiko. Mỗi nhãn dán phủ kín cả màn hình khi đến: trái tim, hoa giấy, bầu trời đêm và hơn thế nữa.",
+  "plus.perkText.stickers": "Ba bộ nhãn dán chuyển động: rồng Ziggy, gấu trúc đỏ Bao và gấu koala Kiko.",
   "plus.perkText.appIcon": "Mười bốn biểu tượng cho Parley, từ bóng loáng và neon đến đất sét và kim tuyến. Biểu tượng bạn chọn hiện trên thẻ trình duyệt, trong thông báo và trên màn hình chính của bạn.",
   "plus.perkText.appColour": "Mười tám màu cho cả ứng dụng, hoặc màu của riêng bạn.",
   "plus.perkText.ringtones": "Mười nhạc chuông mới cho cuộc gọi, hoặc tự tạo từ bất kỳ video hay bài hát nào. Cho mọi người, cho một cuộc trò chuyện hoặc cho một thư mục.",

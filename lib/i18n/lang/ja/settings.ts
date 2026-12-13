@@ -1131,7 +1131,7 @@ export const ja: Translation<typeof en> = {
   "plus.row.bubbles": "吹き出しのスタイルを変える",
   "plus.row.portrait": "チャットにポートレート型ヘッダーを表示する",
   "plus.row.moving": "動くプロフィール写真を使う",
-  "plus.perkText.stickers": "動くステッカー3セット：ドラゴンのZiggy、レッサーパンダのBao、コアラのKiko。届くと画面いっぱいに広がります：ハート、紙吹雪、夜空など。",
+  "plus.perkText.stickers": "動くステッカー3セット：ドラゴンのZiggy、レッサーパンダのBao、コアラのKiko。",
   "plus.perkText.appIcon": "Parley のアイコン14種類。ツヤ、ネオンから、粘土、キラキラまで。選んだアイコンはブラウザのタブ、通知、ホーム画面に表示されます。",
   "plus.perkText.appColour": "アプリ全体の色を18色から、またはお好きな色で。",
   "plus.perkText.ringtones": "通話用の新しい着信音が 10 種類。どんな動画や曲からでも自分の着信音を作れます。全員、チャット、フォルダごとに設定できます。",

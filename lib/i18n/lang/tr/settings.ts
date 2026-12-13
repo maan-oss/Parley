@@ -1131,7 +1131,7 @@ export const tr: Translation<typeof en> = {
   "plus.row.bubbles": "Balonlarınıza stil verin",
   "plus.row.portrait": "Sohbette portre başlık gösterin",
   "plus.row.moving": "Hareketli profil fotoğrafı kullanın",
-  "plus.perkText.stickers": "Üç set hareketli çıkartma: ejderha Ziggy, kızıl panda Bao ve koala Kiko. Her biri geldiğinde tüm ekranı doldurur: kalpler, konfeti, gece gökyüzü ve daha fazlası.",
+  "plus.perkText.stickers": "Üç set hareketli çıkartma: ejderha Ziggy, kızıl panda Bao ve koala Kiko.",
   "plus.perkText.appIcon": "Parley için on dört simge: parlak ve neondan kile ve simli olana. Seçtiğiniz simge tarayıcı sekmesinde, bildirimlerinizde ve ana ekranınızda görünür.",
   "plus.perkText.appColour": "Tüm uygulama için on sekiz renk ya da kendi renginiz.",
   "plus.perkText.ringtones": "Aramalar için on yeni zil sesi ya da herhangi bir videodan veya şarkıdan kendi zil sesini yap. Herkes için, bir sohbet için veya bir klasör için.",

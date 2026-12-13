@@ -1131,7 +1131,7 @@ export const ha: Translation<typeof en> = {
   "plus.row.bubbles": "Ba kumfunanka salo",
   "plus.row.portrait": "Nuna kan hoto a cikin hira",
   "plus.row.moving": "Yi amfani da hoton bayani mai motsi",
-  "plus.perkText.stickers": "Saitin sitika masu motsi guda uku: Ziggy dragon, Bao jan panda da Kiko koala. Kowanne yana cike duk allo idan ya iso: zukata, takardun biki, sararin dare da ƙari.",
+  "plus.perkText.stickers": "Saitin sitika masu motsi guda uku: Ziggy dragon, Bao jan panda da Kiko koala.",
   "plus.perkText.appIcon": "Alamomi goma sha huɗu na Parley, daga mai sheƙi da neon zuwa yumɓu da walƙiya. Wadda ka zaɓa tana bayyana a shafin burauza, cikin sanarwoyinka da kuma kan babban allonka.",
   "plus.perkText.appColour": "Launuka goma sha takwas don manhaja gaba ɗaya, ko launinka na kanka.",
   "plus.perkText.ringtones": "Sababbin sautunan kira goma, ko ka yi naka daga kowace bidiyo ko waƙa. Don kowa, don hira ɗaya ko don babban fayil ɗaya.",

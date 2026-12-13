@@ -1162,7 +1162,7 @@ export const hr: Translation<typeof en> = {
   "plus.row.bubbles": "Uredite svoje oblačiće",
   "plus.row.portrait": "Prikažite zaglavlje s portretom u razgovoru",
   "plus.row.moving": "Koristite pokretnu profilnu fotografiju",
-  "plus.perkText.stickers": "Tri kompleta pokretnih naljepnica: zmaj Ziggy, crvena panda Bao i koala Kiko. Svaka ispuni cijeli zaslon kad stigne: srca, konfeti, noćno nebo i još toga.",
+  "plus.perkText.stickers": "Tri kompleta pokretnih naljepnica: zmaj Ziggy, crvena panda Bao i koala Kiko.",
   "plus.perkText.appIcon": "Četrnaest ikona za Parley, od sjajne i neonske do glinene i svjetlucave. Odabrana ikona prikazuje se na kartici preglednika, u vašim obavijestima i na početnom zaslonu.",
   "plus.perkText.appColour": "Osamnaest boja za cijelu aplikaciju ili vaša vlastita boja.",
   "plus.perkText.ringtones": "Deset novih melodija zvona za pozive ili napravite svoju od bilo kojeg videa ili pjesme. Za sve, za chat ili za mapu.",

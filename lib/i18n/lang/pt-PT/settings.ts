@@ -1148,7 +1148,7 @@ export const ptPT: Translation<typeof en> = {
   "plus.row.bubbles": "Personalizar os seus balões",
   "plus.row.portrait": "Mostrar um cabeçalho de retrato na conversa",
   "plus.row.moving": "Usar uma fotografia de perfil animada",
-  "plus.perkText.stickers": "Três coleções de autocolantes animados: o dragão Ziggy, o panda-vermelho Bao e o coala Kiko. Cada um preenche o ecrã inteiro quando chega: corações, confetti, um céu noturno e mais.",
+  "plus.perkText.stickers": "Três coleções de autocolantes animados: o dragão Ziggy, o panda-vermelho Bao e o coala Kiko.",
   "plus.perkText.appIcon": "Catorze ícones para o Parley, do brilhante e néon à argila e às purpurinas. O que escolher aparece no separador do navegador, nas suas notificações e no seu ecrã principal.",
   "plus.perkText.appColour": "Dezoito cores para toda a app, ou uma cor sua.",
   "plus.perkText.ringtones": "Dez toques novos para chamadas, ou crie o seu a partir de qualquer vídeo ou música. Para todos, para uma conversa ou para uma pasta.",

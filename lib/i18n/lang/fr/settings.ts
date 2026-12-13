@@ -1144,7 +1144,7 @@ export const fr: Translation<typeof en> = {
   "plus.row.bubbles": "Styliser vos bulles",
   "plus.row.portrait": "Afficher un en-tête portrait dans les discussions",
   "plus.row.moving": "Utiliser une photo de profil animée",
-  "plus.perkText.stickers": "Trois séries de stickers animés : Ziggy le dragon, Bao le panda roux et Kiko le koala. Chacun remplit tout l'écran à son arrivée : cœurs, confettis, ciel étoilé et plus encore.",
+  "plus.perkText.stickers": "Trois séries de stickers animés : Ziggy le dragon, Bao le panda roux et Kiko le koala.",
   "plus.perkText.appIcon": "Quatorze icônes pour Parley, du brillant et néon à l’argile et aux paillettes. Celle que vous choisissez apparaît sur l’onglet du navigateur, dans vos notifications et sur votre écran d’accueil.",
   "plus.perkText.appColour": "Dix-huit couleurs pour toute l’app, ou une couleur à vous.",
   "plus.perkText.ringtones": "Dix nouvelles sonneries pour les appels, ou créez la vôtre à partir d’une vidéo ou d’un morceau. Pour tout le monde, pour une discussion ou pour un dossier.",

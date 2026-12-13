@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { Bell, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
-import { PlusPanel, usePlusPlace } from "./plus";
+import { PlusBackdrop, PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { TimeField } from "./time-field";
@@ -401,6 +401,20 @@ function SettingsSection({ section }: { section: string }) {
   if (section === "plus-colour") return <PlusColourPage />;
   if (section === "plus-icon") return <PlusIconPage />;
   if (section === "chat-backup") return <ChatBackupPage />;
+  // Parley Plus stands on the app's own colour, as WhatsApp Plus stands on its green: the page is a card over it, with the
+  // back arrow and the name on the colour above the card. The card scrolls up over the colour and fades out under them.
+  if (section === "plus" && title)
+    return (
+      <div data-plus-stage className="relative isolate flex min-h-0 flex-1 flex-col bg-background">
+        <SubHeader title={t(title)} />
+        <ScrollPage edge={false} className="pb-0 md:pb-0">
+          <div data-plus-card className="relative mx-auto min-h-full w-full max-w-[980px] rounded-t-[34px] bg-background pb-[calc(env(safe-area-inset-bottom)+8px)] shadow-[0_-22px_44px_-30px_rgb(0_0_0/0.6)] md:mt-1">
+            <PlusOrMissing />
+          </div>
+        </ScrollPage>
+        <PlusBackdrop />
+      </div>
+    );
   return (
     <>
       <SubHeader

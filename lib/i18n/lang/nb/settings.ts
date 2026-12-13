@@ -1131,7 +1131,7 @@ export const nb: Translation<typeof en> = {
   "plus.row.bubbles": "Gi boblene dine stil",
   "plus.row.portrait": "Vis et portretthode i chatten",
   "plus.row.moving": "Bruk et levende profilbilde",
-  "plus.perkText.stickers": "Tre sett med levende klistremerker: dragen Ziggy, rødpandaen Bao og koalaen Kiko. Hvert av dem fyller hele skjermen når det kommer: hjerter, konfetti, en nattehimmel og mer.",
+  "plus.perkText.stickers": "Tre sett med levende klistremerker: dragen Ziggy, rødpandaen Bao og koalaen Kiko.",
   "plus.perkText.appIcon": "Fjorten ikoner for Parley, fra blank og neon til leire og glitter. Det du velger, vises på nettleserfanen, i varslene dine og på startskjermen.",
   "plus.perkText.appColour": "Atten farger for hele appen, eller en egen farge.",
   "plus.perkText.ringtones": "Ti nye ringetoner for anrop, eller lag din egen av en hvilken som helst video eller sang. For alle, for en chat eller for en mappe.",

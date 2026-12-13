@@ -1131,7 +1131,7 @@ export const et: Translation<typeof en> = {
   "plus.row.bubbles": "Andke mullidele stiil",
   "plus.row.portrait": "Näidake vestluses portreepäist",
   "plus.row.moving": "Kasutage liikuvat profiilipilti",
-  "plus.perkText.stickers": "Kolm komplekti liikuvaid kleebiseid: draakon Ziggy, punane panda Bao ja koaala Kiko. Igaüks täidab saabudes kogu ekraani: südamed, konfetti, öine taevas ja muud.",
+  "plus.perkText.stickers": "Kolm komplekti liikuvaid kleebiseid: draakon Ziggy, punane panda Bao ja koaala Kiko.",
   "plus.perkText.appIcon": "Neliteist Parley ikooni, läikivast ja neoonist saveni ja sädelevani. Valitud ikoon on näha brauseri vahekaardil, teie teavitustes ja avakuval.",
   "plus.perkText.appColour": "Kaheksateist värvi kogu rakendusele või teie oma värv.",
   "plus.perkText.ringtones": "Kümme uut kõnehelinat või tehke oma mis tahes videost või laulust. Kõigile, vestlusele või kaustale.",

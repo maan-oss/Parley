@@ -1152,7 +1152,7 @@ export const lv: Translation<typeof en> = {
   "plus.row.bubbles": "Piešķiriet burbuļiem stilu",
   "plus.row.portrait": "Rādiet portreta galveni tērzēšanā",
   "plus.row.moving": "Izmantojiet kustīgu profila fotoattēlu",
-  "plus.perkText.stickers": "Trīs kustīgu uzlīmju komplekti: pūķis Ziggy, sarkanā panda Bao un koala Kiko. Katra, atnākot, aizpilda visu ekrānu: sirsniņas, konfeti, nakts debesis un vēl.",
+  "plus.perkText.stickers": "Trīs kustīgu uzlīmju komplekti: pūķis Ziggy, sarkanā panda Bao un koala Kiko.",
   "plus.perkText.appIcon": "Četrpadsmit Parley ikonas – no spīdīgas un neona līdz māla un vizuļu. Izvēlētā ikona redzama pārlūka cilnē, jūsu paziņojumos un sākuma ekrānā.",
   "plus.perkText.appColour": "Astoņpadsmit krāsas visai lietotnei vai jūsu pašu krāsa.",
   "plus.perkText.ringtones": "Desmit jauni zvana signāli zvaniem vai izveidojiet savu no jebkura video vai dziesmas. Visiem, tērzēšanai vai mapei.",

@@ -1131,7 +1131,7 @@ export const ko: Translation<typeof en> = {
   "plus.row.bubbles": "말풍선 꾸미기",
   "plus.row.portrait": "채팅에 인물 사진 헤더 보이기",
   "plus.row.moving": "움직이는 프로필 사진 쓰기",
-  "plus.perkText.stickers": "움직이는 스티커 세 세트: 드래곤 Ziggy, 레서판다 Bao, 코알라 Kiko. 도착하면 화면 전체를 가득 채워요: 하트, 색종이, 밤하늘 등.",
+  "plus.perkText.stickers": "움직이는 스티커 세 세트: 드래곤 Ziggy, 레서판다 Bao, 코알라 Kiko.",
   "plus.perkText.appIcon": "Parley 아이콘 14가지. 반짝이는 유광과 네온부터 점토와 글리터까지. 고른 아이콘은 브라우저 탭, 알림, 홈 화면에 표시돼요.",
   "plus.perkText.appColour": "앱 전체에 쓸 18가지 색상, 또는 나만의 색상.",
   "plus.perkText.ringtones": "통화용 새 벨소리 10가지, 또는 어떤 동영상이나 노래로든 나만의 벨소리를 만드세요. 모두, 채팅별, 폴더별로 설정할 수 있어요.",

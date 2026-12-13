@@ -1156,7 +1156,7 @@ export const ro: Translation<typeof en> = {
   "plus.row.bubbles": "Stilizați-vă bulele",
   "plus.row.portrait": "Afișați un antet cu portret în conversație",
   "plus.row.moving": "Folosiți o fotografie de profil animată",
-  "plus.perkText.stickers": "Trei seturi de stickere animate: dragonul Ziggy, panda roșu Bao și koala Kiko. Fiecare umple tot ecranul când ajunge: inimi, confetti, un cer înstelat și altele.",
+  "plus.perkText.stickers": "Trei seturi de stickere animate: dragonul Ziggy, panda roșu Bao și koala Kiko.",
   "plus.perkText.appIcon": "Paisprezece pictograme pentru Parley, de la lucioasă și neon la lut și sclipici. Cea aleasă apare pe fila browserului, în notificările tale și pe ecranul de pornire.",
   "plus.perkText.appColour": "Optsprezece culori pentru toată aplicația sau o culoare a dumneavoastră.",
   "plus.perkText.ringtones": "Zece tonuri noi pentru apeluri sau fă-ți propriul ton din orice videoclip sau melodie. Pentru toți, pentru un chat sau pentru un dosar.",

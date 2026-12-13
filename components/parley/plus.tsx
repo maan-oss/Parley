@@ -23,13 +23,15 @@ import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
 import { Button, FitText, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
-import { playAppSound } from "./tones";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
 import { BubbleChat, DECK, PlusDeck } from "./plus-deck";
 import { PlusLooks } from "./plus-looks";
 import { stickerName } from "./sticker-art";
 import { PlusStickerArt } from "./plus-sticker-art";
+import { PlusWelcome } from "./plus-welcome";
+
+export { PlusBackdrop } from "./plus-welcome";
 
 // Plus's living scenes: a still of each on its tile. Loaded only here.
 export const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
@@ -465,7 +467,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
 
       {/* Shown once, and only after coming back from a payment. */}
       <AnimatePresence>
-        {celebrate && <Celebration key="celebrate" onDone={() => { setCelebrate(false); onClose?.(); }} />}
+        {celebrate && <PlusWelcome key="celebrate" onDone={() => { setCelebrate(false); onClose?.(); }} />}
       </AnimatePresence>
     </div>
   );
@@ -757,176 +759,6 @@ function MiniPortrait({ icon, online, play }: { icon: string; online: string; pl
           <Ellipsis size={12} strokeWidth={2} />
         </span>
       </span>
-    </span>
-  );
-}
-
-// The moment it turns on, in stages: a metal seal comes in with a ring around it, a light crosses the metal and a few sparks
-// leave it. Then a live preview of a chat, in the colours chosen, and the words. Under reduced motion it all appears at once.
-const SPARKS = 10;
-function Celebration({ onDone }: { onDone: () => void }) {
-  const t = useT();
-  const reduce = usePrefersReducedMotion();
-  const look = findWallpaper("plus-dawn");
-  useEffect(() => {
-    playAppSound("success");
-  }, []);
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onDone();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onDone]);
-  const ease = [0.22, 1, 0.36, 1] as const;
-  return (
-    <motion.div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="plus-welcome"
-      className="fixed inset-0 z-[70] grid place-items-center bg-background/60 px-6"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: reduce ? 0 : 0.25 }}
-    >
-      <motion.div
-        className="glass flex w-full max-w-[340px] flex-col items-center gap-5 rounded-[28px] p-7 text-center"
-        initial={reduce ? false : { transform: "translateY(12px) scale(0.94)" }}
-        animate={{ transform: "translateY(0px) scale(1)" }}
-        transition={reduce ? { duration: 0 } : spring}
-      >
-        <Seal reduce={reduce} />
-
-        {/* A chat in the look chosen: the wallpaper fades in under it, then the two bubbles, in the colours of the Plus set. */}
-        <motion.div
-          aria-hidden
-          className="relative h-[120px] w-full overflow-hidden rounded-[18px] bg-foreground/[0.05]"
-          initial={reduce ? false : { opacity: 0, transform: "translateY(10px)" }}
-          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-          transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.7, ease }}
-        >
-          <motion.span
-            className="absolute inset-0"
-            style={{ background: look?.css }}
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: reduce ? 0 : 0.9, delay: reduce ? 0 : 0.85, ease: "easeOut" }}
-          />
-          <motion.span
-            data-chat-bubble="plain"
-            className="absolute start-4 top-4 inline-flex h-7 items-center rounded-[14px] rounded-ss-[6px] bg-background/90 px-3 text-[13px] text-foreground shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
-            initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-            transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : 1.05, ease }}
-          >
-            {t("settings.plus.previewIn")}
-          </motion.span>
-          <motion.span
-            data-chat-bubble="plain"
-            className="absolute end-4 bottom-4 inline-flex h-7 items-center rounded-[14px] rounded-se-[6px] bg-(--bubble-out) px-3 text-[13px] text-(--bubble-out-text) shadow-[0_1px_1px_rgb(31_29_26/0.07)]"
-            initial={reduce ? false : { opacity: 0, transform: "scale(0.9)" }}
-            animate={{ opacity: 1, transform: "scale(1)" }}
-            transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 1.25, ease }}
-          >
-            {t("settings.plus.previewOut")}
-          </motion.span>
-        </motion.div>
-
-        <div className="flex flex-col gap-1.5">
-          <motion.h2
-            id="plus-welcome"
-            className="text-[22px] font-bold tracking-[-0.02em]"
-            initial={reduce ? false : { opacity: 0, transform: "translateY(8px)", filter: "blur(6px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)", transitionEnd: { transform: "none" } }}
-            transition={{ duration: reduce ? 0 : 0.55, delay: reduce ? 0 : 0.95, ease }}
-          >
-            {t("settings.plus.celebrateTitle")}
-          </motion.h2>
-          <motion.p
-            className="text-[14.5px] leading-relaxed text-muted-foreground"
-            initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
-            animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-            transition={{ duration: reduce ? 0 : 0.5, delay: reduce ? 0 : 1.1, ease }}
-          >
-            {t("settings.plus.celebrateBody")}
-          </motion.p>
-        </div>
-        <motion.div
-          className="w-full"
-          initial={reduce ? false : { opacity: 0, transform: "translateY(6px)" }}
-          animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-          transition={{ duration: reduce ? 0 : 0.4, delay: reduce ? 0 : 1.4, ease }}
-        >
-          <Button autoFocus className="w-full" onClick={onDone}>{t("settings.plus.done")}</Button>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-// The seal: a metal disc with a check, a ring drawn round it, a soft glow that leaves, a light across the metal and sparks.
-function Seal({ reduce }: { reduce: boolean }) {
-  const ease = [0.22, 1, 0.36, 1] as const;
-  return (
-    <span className="relative grid size-24 place-items-center">
-      {!reduce && (
-        <motion.span
-          aria-hidden
-          className="absolute inset-0 rounded-full bg-[color-mix(in_oklab,var(--metal-top)_32%,transparent)]"
-          initial={{ transform: "scale(0.6)", opacity: 0.8 }}
-          animate={{ transform: "scale(1.9)", opacity: 0 }}
-          transition={{ duration: 1.2, delay: 0.35, ease }}
-        />
-      )}
-      {!reduce &&
-        Array.from({ length: SPARKS }, (_, i) => {
-          const angle = (i / SPARKS) * Math.PI * 2 + 0.3;
-          return (
-            <motion.span
-              key={i}
-              aria-hidden
-              className="absolute left-1/2 top-1/2 size-1.5 rounded-full bg-(--metal-top)"
-              style={{ marginLeft: -3, marginTop: -3 }}
-              initial={{ x: 0, y: 0, opacity: 0, scale: 0.6 }}
-              animate={{ x: Math.cos(angle) * 58, y: Math.sin(angle) * 58, opacity: [0, 1, 0], scale: [0.6, 1, 0.3] }}
-              transition={{ duration: 0.9, delay: 0.5 + (i % 3) * 0.04, ease }}
-            />
-          );
-        })}
-      <span className="metal relative grid size-20 place-items-center overflow-hidden rounded-full">
-        {!reduce && (
-          <motion.span
-            aria-hidden
-            className="absolute inset-y-0 w-1/2 -skew-x-12 bg-linear-to-r from-transparent via-white/45 to-transparent"
-            initial={{ transform: "translateX(-120%)" }}
-            animate={{ transform: "translateX(240%)" }}
-            transition={{ duration: 0.85, delay: 0.55, ease: "easeInOut" }}
-          />
-        )}
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <motion.path
-            d="M5 12.5l4.2 4.2L19 7"
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: reduce ? 0 : 0.45, delay: reduce ? 0 : 0.7, ease }}
-          />
-        </svg>
-      </span>
-      <svg aria-hidden viewBox="0 0 100 100" className="absolute inset-0 size-full -rotate-90">
-        <motion.circle
-          cx="50"
-          cy="50"
-          r="48"
-          fill="none"
-          stroke="var(--metal-mid)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          initial={reduce ? false : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: reduce ? 0 : 0.75, delay: reduce ? 0 : 0.2, ease }}
-        />
-      </svg>
     </span>
   );
 }

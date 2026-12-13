@@ -1131,7 +1131,7 @@ export const af: Translation<typeof en> = {
   "plus.row.bubbles": "Gee jou borrels styl",
   "plus.row.portrait": "Wys ’n portretopskrif in die klets",
   "plus.row.moving": "Gebruik ’n bewegende profielfoto",
-  "plus.perkText.stickers": "Drie stelle bewegende plakkers: Ziggy die draak, Bao die rooi panda en Kiko die koala. Elkeen vul die hele skerm wanneer dit aankom: hartjies, konfetti, 'n naghemel en meer.",
+  "plus.perkText.stickers": "Drie stelle bewegende plakkers: Ziggy die draak, Bao die rooi panda en Kiko die koala.",
   "plus.perkText.appIcon": "Veertien ikone vir Parley, van glansend en neon tot klei en glinster. Die een wat jy kies, wys op die blaaieroortjie, jou kennisgewings en jou tuisskerm.",
   "plus.perkText.appColour": "Agttien kleure vir die hele toep, of ’n kleur van jou eie.",
   "plus.perkText.ringtones": "Tien nuwe luitone vir oproepe, of maak jou eie van enige video of liedjie. Vir almal, vir een klets of vir een vouer.",

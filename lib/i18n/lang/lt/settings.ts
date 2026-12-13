@@ -1173,7 +1173,7 @@ export const lt: Translation<typeof en> = {
   "plus.row.bubbles": "Pakeiskite burbulų stilių",
   "plus.row.portrait": "Rodykite portreto antraštę pokalbyje",
   "plus.row.moving": "Naudokite judančią profilio nuotrauką",
-  "plus.perkText.stickers": "Trys judančių lipdukų rinkiniai: drakonas Ziggy, raudonoji panda Bao ir koala Kiko. Kiekvienas atkeliavęs užpildo visą ekraną: širdelės, konfeti, naktinis dangus ir dar daugiau.",
+  "plus.perkText.stickers": "Trys judančių lipdukų rinkiniai: drakonas Ziggy, raudonoji panda Bao ir koala Kiko.",
   "plus.perkText.appIcon": "Keturiolika Parley piktogramų – nuo blizgios ir neoninės iki molinės ir žvilgančios. Pasirinkta piktograma rodoma naršyklės skirtuke, jūsų pranešimuose ir pradiniame ekrane.",
   "plus.perkText.appColour": "Aštuoniolika spalvų visai programai arba jūsų pačių spalva.",
   "plus.perkText.ringtones": "Dešimt naujų skambučio melodijų arba susikurkite savo iš bet kurio vaizdo įrašo ar dainos. Visiems, pokalbiui arba aplankui.",

@@ -106,11 +106,18 @@ try {
   // Let the entrance settle before the picture, so it shows the welcome as a person sees it, not mid-animation.
   await page.waitForTimeout(1500);
   await shot(page, "3-welcome.png");
-  // The welcome shows a sample chat in the look: the caption lands last, so wait for it before checking.
-  await welcome.getByText(/mine now/).waitFor({ timeout: T });
-  log(await welcome.getByText(/Look at this/).isVisible(), "the welcome shows a sample chat in the look");
+  // As WhatsApp's: a picture of what Plus brings, then a page for each of the biggest things, Next through them to Done.
+  log(await welcome.getByRole("button", { name: "Next", exact: true }).isVisible(), "the welcome opens on its first page, with Next");
+  let pages = 1;
+  while (pages < 8 && (await welcome.getByRole("button", { name: "Next", exact: true }).isVisible().catch(() => false))) {
+    await welcome.getByRole("button", { name: "Next", exact: true }).click();
+    await page.waitForTimeout(650);
+    pages += 1;
+  }
+  log(pages === 5, "the welcome has five pages", `pages=${pages}`);
+  await shot(page, "3b-welcome-last.png");
 
-  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await welcome.getByRole("button", { name: "Done", exact: true }).click();
   await welcome.waitFor({ state: "detached", timeout: T }).catch(() => {});
   log((await page.getByRole("dialog", { name: "Welcome to Parley Plus" }).count()) === 0, "closing the welcome leaves no dialog behind");
   log(await page.getByText("You have Parley Plus").isVisible(), "the panel now shows the active subscription");
@@ -185,7 +192,8 @@ try {
   log(onceSession?.form?.client_reference_id === ninaId, "the one-time session is tied to the same user");
 
   const ninaWelcome = await payAndWelcome(nina);
-  await nina.getByRole("button", { name: "Done", exact: true }).click();
+  // The cross closes it from any page.
+  await ninaWelcome.getByRole("button", { name: "Close", exact: true }).click();
   await ninaWelcome.waitFor({ state: "detached", timeout: T }).catch(() => {});
   log(await nina.getByText("Thank you for supporting Parley.", { exact: true }).isVisible(), "a one-time supporter is thanked, and nothing more");
   log((await nina.getByText(/Renews on|Ends on/).count()) === 0, "a one-time supporter has no renewal or end date");
