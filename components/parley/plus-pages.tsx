@@ -9,7 +9,7 @@ import { startTransition, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
 import { lazyPart } from "./lazy";
-import { Folders, Pipette, Plus as PlusIcon } from "lucide-react";
+import { Folders, Pipette, Plus as PlusIcon, X } from "lucide-react";
 import { DEFAULT_APP_ICON, PLUS_APP_ICONS, isCustomAppTheme } from "@/lib/billing-rules";
 import { THEME_CHOICES, THEME_DOTS } from "@/lib/plus-colours";
 import { applyPlusLook, setCustomTheme } from "@/lib/plus-look";
@@ -22,8 +22,8 @@ import { usePlusGate } from "./plus-gate";
 import { ScrollPage } from "./shell";
 import { goBack } from "./app-nav";
 import { SubHeader } from "./settings";
-import { Button, RadioMark, Sheet, Unfold, useMounted } from "./ui";
-import { PlusIncluded } from "./plus-perks";
+import { Button, IconButton, RadioMark, Sheet, Unfold, useMounted } from "./ui";
+import { PerkArt, PlusIncluded } from "./plus-perks";
 import { TONES, previewTone } from "./tone-preview";
 // The mixer comes with the pickers this page already loads (wallpaperName), so it is there in the fold's first frame: loaded
 // on demand, the fold opened an empty box and the mixer popped in after it.
@@ -376,9 +376,18 @@ export function FoldersSheet({ open, onClose }: { open: boolean; onClose: () => 
   };
   return (
     <>
-      <Sheet open={open} onClose={onClose} title={t("settings.plus.row.lists")}>
-        <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-folders>
-          <p className="px-1 text-[14px] leading-snug text-muted-foreground">{t("settings.plus.perkText.lists")}</p>
+      {/* As every Plus drawer: its picture, Parley Plus and its name over what it does, here the folders themselves. */}
+      <Sheet open={open} onClose={onClose} bare>
+        <div className="relative flex flex-col gap-4 px-5 pb-6" data-plus-folders>
+          <IconButton label={t("common.close")} icon={X} tone="bar" size="sm" className="absolute end-4 top-1 z-10" onClick={onClose} />
+          <div className="flex flex-col items-center text-center">
+            <div aria-hidden className="relative flex h-[200px] w-full items-center justify-center overflow-hidden">
+              <PerkArt perk="lists" />
+            </div>
+            <p className="mt-2 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
+            <h2 className="mt-1 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t("settings.plus.row.lists")}</h2>
+            <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.perkText.lists")}</p>
+          </div>
           {state.folders.length > 0 && (
             <ul className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-[22px]">
               {state.folders.map((f) => (

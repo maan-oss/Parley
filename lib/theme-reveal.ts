@@ -1,3 +1,4 @@
+import { inPhoneApp } from "./native/plugin";
 // A change to the whole page's colours shown opening out in a circle from a point: Appearance's Light, Dark and Automatic
 // (lib/theme.ts) and a Plus look taken on (components/parley/plus-looks.tsx). Kept off the app's first load.
 type VT = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
@@ -9,7 +10,8 @@ let running: VT | null = null;
 export function circleReveal(at: { x: number; y: number } | null, change: () => void): void {
   const doc = document as Document & { startViewTransition?: (update: () => void) => VT };
   const root = document.documentElement;
-  if (!doc.startViewTransition || document.visibilityState !== "visible" || root.dataset.reduceMotion === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Not in the phone app: its web view showed the new page, then the picture of the old one over it, then the new again.
+  if (inPhoneApp() || !doc.startViewTransition || document.visibilityState !== "visible" || root.dataset.reduceMotion === "true" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     change();
     return;
   }

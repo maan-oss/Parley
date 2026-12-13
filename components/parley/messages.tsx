@@ -3425,7 +3425,8 @@ function useLongPress(onLong: (x: number, y: number) => void, disabled: boolean)
         // The menu opens under the finger; the finger lifting must not tap one of its rows.
         swallowNextClick();
         onLong(start.current?.x ?? 0, start.current?.y ?? 0);
-      }, 420);
+        // A third of a second, as a phone's own long press: at 420 ms the hold felt like waiting before anything happened.
+      }, 340);
     },
     onPointerUp: () => window.clearTimeout(timer.current),
     onPointerMove: (e: ReactPointerEvent) => {

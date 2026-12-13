@@ -528,17 +528,20 @@ function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }
             const on = s.id === at;
             return (
               <button key={s.id} type="button" role="tab" aria-selected={on} onClick={() => setAt(s.id)} data-plus-set={s.id} className="relative flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium">
-                {on && <motion.span layoutId="plus-set" transition={reduce ? { duration: 0 } : spring} aria-hidden className="absolute inset-0 rounded-full bg-(--surface) shadow-[0_2px_8px_-3px_rgb(0_0_0/0.3)]" />}
+                {/* The chip under the names, the names always over it: gliding from one name to the next it passed over the
+                    one between, which vanished under it for a moment. */}
+                {on && <motion.span layoutId="plus-set" transition={reduce ? { duration: 0 } : spring} aria-hidden className="absolute inset-0 z-0 rounded-full bg-(--surface) shadow-[0_2px_8px_-3px_rgb(0_0_0/0.3)]" />}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={stickerSrc(s.icon, true)} alt="" draggable={false} className="relative size-6" />
-                <span className={on ? "relative" : "relative text-muted-foreground"}>{s.title}</span>
+                <img src={stickerSrc(s.icon, true)} alt="" draggable={false} className="relative z-[1] size-6" />
+                <span className={cn("relative z-[1] transition-colors duration-200", !on && "text-muted-foreground")}>{s.title}</span>
               </button>
             );
           })}
         </div>
         {/* All three sets are drawn from the first open, one over the other, and a tap on a name only shows its own: switching
             never waits for a set's pictures (they flashed empty, then popped in), and the one going and the one coming cross
-            over on the compositor. Only the set shown plays. */}
+            over on the compositor. All three keep their frames; the sets out of sight are only held still (globals.css,
+            data-set-hidden), so a set coming back never swaps its frames for its stills and back (the flicker). */}
         <div className="grid">
           {PLUS_SETS.map((s) => {
             const on = s.id === set.id;
@@ -551,10 +554,11 @@ function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }
                 className={cn("col-start-1 row-start-1 grid grid-cols-4 gap-1.5 rounded-[26px] p-2.5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", on ? "z-[1] opacity-100" : reduce ? "opacity-0" : "scale-[0.985] opacity-0")}
                 style={{ background: s.bg }}
                 data-plus-set-panel={s.id}
+                data-set-hidden={!on || undefined}
               >
                 {s.stickers.map((st) => (
                   <span key={st.id} className="block size-full p-[5%]">
-                    <PlusStickerArt id={st.id} playing={on && open && !reduce} alt={stickerName(st, t)} />
+                    <PlusStickerArt id={st.id} playing={open && !reduce} alt={stickerName(st, t)} />
                   </span>
                 ))}
               </div>

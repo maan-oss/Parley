@@ -44,7 +44,7 @@ import { openInfoWithFlight } from "./chat-morph";
 import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
+import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton, safeBottom } from "./ui";
 import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -1467,13 +1467,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   {canCall && partner && (
                     // The two call keys share one pill, as a group's call key is a pill; the … stands on its own beside it.
                     // The handset is drawn a little smaller than the camera, so the two weigh the same.
-                    <div className="flex h-10 shrink-0 items-center rounded-full bg-foreground/[0.065]">
+                    <div className="head-key flex h-10 shrink-0 items-center rounded-full">
                       <IconButton label={t("thread.call.video")} icon={VideoGlyph} tone="ghost" size="md" iconSize={24} tip="bottom" data-opens-call onClick={() => callNow(partner, "video")} />
                       <IconButton label={t("thread.call.voice")} icon={Phone} tone="ghost" size="md" iconSize={21} tip="bottom" data-opens-call onClick={() => callNow(partner, "voice")} />
                     </div>
                   )}
                   {canGroupCall && <GroupCallMenu chat={chat} />}
-                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" size="md" iconSize={20} onClick={() => setFilesOpen(true)} />}
+                  {selfChat && <IconButton label={t("media.files.title")} icon={FolderOpen} tone="bar" size="md" iconSize={20} className="head-key" onClick={() => setFilesOpen(true)} />}
                   {/* Search and the chat's info live in the more menu on every size. On a group's safety card the card's own choices
                       are the only ones: nothing of the group is shown yet. */}
                   {!safety && (
@@ -1484,6 +1484,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                       size="md"
                       iconSize={20}
                       tip="bottom"
+                      className="head-key"
                       onClick={(e) => {
                         const r = e.currentTarget.getBoundingClientRect();
                         setHeaderMenu({ x: dir === "rtl" ? r.left : Math.min(r.right - 264, window.innerWidth - 280), y: r.bottom + 6 });
@@ -1562,7 +1563,9 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     </motion.button>
                   </div>
                   {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
-                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar -mx-3 mt-2 flex gap-1.5 overflow-x-auto px-3 md:-mx-5 md:px-5">
+                  {/* Room above and under the pills inside the row that scrolls sideways (it clips both ways), so their edges and
+                      shadows are whole: they were cut flat along the foot. */}
+                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar -mx-3 mt-1 flex gap-1.5 overflow-x-auto px-3 pt-1 pb-2.5 md:-mx-5 md:px-5">
                     {SEARCH_KINDS.map((k, i) => {
                       const on = searchKind === k.kind;
                       return (
@@ -2265,8 +2268,11 @@ const BAR_H = 52;
 function focusLayout(focus: Focus, mine: boolean, rtl: boolean, desktop: boolean, menuH: number, below = 0) {
   const vw = window.innerWidth;
   // The part of the screen that shows: above a keyboard that is up, not the whole window behind it.
+  // With the keys down, above the phone's own bar at the foot (its buttons or gesture line), which the page runs under: the
+  // card's last row (Delete) sat under Android's buttons.
   const vv = window.visualViewport;
-  const vh = vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
+  const keys = !!vv && vv.height < window.innerHeight - 80;
+  const vh = keys ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight - safeBottom();
   const r = focus.rect ?? new DOMRect(focus.x, focus.y, 0, 0);
   const top = 72;
   let shift = 0;

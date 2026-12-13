@@ -2196,6 +2196,29 @@ function flipResize(box: HTMLElement, face: HTMLElement, delta: number): { stop:
     },
   };
 }
+// A block folding away near the foot of a list or sheet scrolled to its end: once it is out, the list can't stay scrolled as
+// far, and everything over it dropped by that much in one frame after the fold had finished (the colour mixer closed at the
+// foot of App colour: it folded, then the colours jumped down). The list eases back by that much as the block folds instead,
+// on the fold's own curve, so there is nothing left to jump when it is taken out.
+function settleScroll(el: HTMLElement) {
+  let scroller: HTMLElement | null = el.parentElement;
+  while (scroller && !(scroller.scrollHeight > scroller.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(scroller).overflowY))) scroller = scroller.parentElement;
+  if (!scroller) return;
+  const sc = scroller;
+  const from = sc.scrollTop;
+  const to = Math.max(0, Math.min(from, sc.scrollHeight - el.offsetHeight - sc.clientHeight));
+  if (from - to < 1) return;
+  const ms = FLIP_SPRING.duration;
+  const t0 = performance.now();
+  const step = (now: number) => {
+    const p = Math.min(1, (now - t0) / ms);
+    // Close to the fold's own spring: quick to start, long and soft to land.
+    const e = 1 - Math.pow(1 - p, 3);
+    sc.scrollTop = from + (to - from) * e;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, children }: { bulk?: boolean; className?: string; boxClassName?: string; boxProps?: HTMLAttributes<HTMLElement>; tag?: "li"; children: ReactNode }) {
   const box = useRef<HTMLElement>(null);
   const face = useRef<HTMLDivElement>(null);
@@ -2250,6 +2273,7 @@ function FlipFold({ bulk = false, className, boxClassName, boxProps, tag, childr
     }
     const from = run.current ? run.current.shut() : 0;
     run.current?.stop();
+    settleScroll(el);
     run.current = flipFold(el, face.current, false, from, () => removed());
   }, [present, bulk]);
   const Box = (tag ?? "div") as "div";
@@ -3599,6 +3623,23 @@ function SheetPanel({
 
 // The buttons at the foot of a sheet: the way out first, the action at the end. A destructive action is the
 // red-on-tint button.
+// How tall the phone's own bar at the foot of the screen is (Android's buttons or gesture line, an iPhone's home bar): the
+// page runs under it, so anything placed by script near the foot keeps clear of it by this much. env(safe-area-inset-bottom),
+// read from a probe, again whenever the window changes size.
+let safeFoot: number | null = null;
+export function safeBottom(): number {
+  if (typeof document === "undefined") return 0;
+  if (safeFoot === null) {
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+    safeFoot = probe.offsetHeight;
+    probe.remove();
+    window.addEventListener("resize", () => (safeFoot = null), { once: true });
+  }
+  return safeFoot;
+}
+
 export function SheetActions({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("grid grid-cols-2 gap-2.5 pt-1", className)}>{children}</div>;
 }
@@ -3783,14 +3824,16 @@ function ActionMenuView({
   const list = items.filter((i) => !i.strip);
   // The note at the top takes about as many lines as its words fill at that width.
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
-  const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 70 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 9 : 13);
+  const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 70 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 1 : 13);
   const tall = real?.key === shapeKey ? real.h : guess;
   // A card hung under something that has already made room for it (a held message, lifted clear of it) never flips above it.
-  const up = !under && !!at && at.y + tall > window.innerHeight - 12;
+  // The foot of the room it has: above the phone's own bar (safeBottom), which the page runs under.
+  const floor = window.innerHeight - safeBottom() - 12;
+  const up = !under && !!at && at.y + tall > floor;
   // A menu hung under a control (its point just below the control's foot) that has to open upwards opens above the control,
   // so the control stays in view, rather than from the same point and over it. A right-click's menu opens up from the pointer.
   const hang = from?.rect && at && at.y >= from.rect.bottom - 2 && at.y <= from.rect.bottom + 20 ? from.rect : null;
-  const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, window.innerHeight - 12) : 0;
+  const foot = up && hang ? hang.top - 6 : at ? Math.min(at.y, floor) : 0;
   const y = at ? Math.max(12, up ? foot - tall : at.y) : 0;
   const side = at && at.x + width / 2 > window.innerWidth / 2 ? "right" : "left";
   // It grows out of the point it was opened from (the pressed control, or the pointer), held to the menu's edge; without
@@ -3823,7 +3866,7 @@ function ActionMenuView({
             ref={listRef}
             className="no-scrollbar flex flex-col overflow-y-auto overscroll-contain"
             // Kept on the screen when a row opens in place under it: past the window's edge the card scrolls.
-            style={at && card ? { maxHeight: window.innerHeight - y - 12 } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
+            style={at && card ? { maxHeight: floor - y } : mode === "sheet" ? { maxHeight: "80dvh" } : undefined}
             onKeyDown={onMenuKey}
           >
             {/* The quick actions: a row of small tiles, icon over a short name, as an iPhone menu's top row. Their padding is
@@ -3872,10 +3915,12 @@ function ActionMenuView({
               // Between groups a slim band on a phone's card (a line on a computer's menu); between items a hairline.
               // (On a card the quick actions' tiles stand apart on their own, so the first row needs nothing over it; a group starts
               // under a full-width hairline with a little air round it.)
+              // One true hairline everywhere on a card (half a pixel, the same tint): a group's line runs the card's width, an
+              // item's starts at the words. (A whole pixel with air round it read as a thick grey bar on a phone's screen.)
               const sep = card
                 ? item.divider
-                  ? <div className="my-1 h-px bg-foreground/[0.1]" />
-                  : !first && !(i === 0 && strip.length > 0) && <div className="ms-4 h-px bg-foreground/[0.08]" />
+                  ? <div className="h-[0.5px] bg-foreground/[0.14]" />
+                  : !first && !(i === 0 && strip.length > 0) && <div className="ms-4 h-[0.5px] bg-foreground/[0.14]" />
                 : (item.divider || (i === 0 && strip.length > 0)) && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />;
               if (item.children?.length) {
                 const isOpen = expanded === item.key;
@@ -3916,7 +3961,7 @@ function ActionMenuView({
                           <div data-menu-group={item.key} className={cn(!card && mode === "desktop" && "ps-3")}>
                             {item.children.map((child, j) => (
                               <div key={child.key}>
-                                {card && <div className={cn("h-px bg-foreground/[0.09]", j === 0 ? "" : "ms-4")} />}
+                                {card && <div className={cn("h-[0.5px] bg-foreground/[0.14]", j === 0 ? "" : "ms-4")} />}
                                 <button
                                   role="menuitem"
                                   onClick={() => {

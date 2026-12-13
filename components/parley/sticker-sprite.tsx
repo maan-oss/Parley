@@ -30,7 +30,7 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
   if (art.hold) {
     return (
       <span role={alt ? "img" : undefined} aria-label={alt || undefined} data-art={art.key} data-playing={playing ? "" : undefined} className={cn(shadow && "stk-shadow", "relative block aspect-square select-none [-webkit-touch-callout:none]", className)}>
-        <span aria-hidden className={cn("stk absolute inset-0", playing && `stk-m-${art.motion}`)} style={{ "--stk-t": `${(art.beat ?? 1600) * 2}ms`, "--stk-b": `${art.beat ?? 1600}ms` } as CSSProperties}>
+        <span aria-hidden className={cn("stk stk-held absolute inset-0", playing && `stk-m-${art.motion}`)} style={{ "--stk-t": `${(art.beat ?? 1600) * 2}ms`, "--stk-b": `${art.beat ?? 1600}ms` } as CSSProperties}>
           {/* The small still while the full-size frame comes; then the first frame of the strip, sharp at any size. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={art.still} alt="" draggable={false} decoding="async" fetchPriority="high" className={cn("absolute inset-0 block size-full", loaded === art.src && "opacity-0")} />

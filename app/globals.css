@@ -4210,6 +4210,20 @@ html[data-boot-again] [data-boot] > * {
   }
 }
 
+/* The keys on a chat's own header bar (the call keys' pill, the …): tinted from the bar they stand on (--surface), not from
+   the page's colour, so in a look whose page is tinted (Rose's pink) the … no longer stood out pinker than the call keys. */
+.head-key {
+  background-color: color-mix(in srgb, var(--foreground) 6.5%, var(--surface)) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  button.head-key:hover {
+    background-color: color-mix(in srgb, var(--foreground) 10%, var(--surface)) !important;
+  }
+}
+button.head-key:active {
+  background-color: color-mix(in srgb, var(--foreground) 13%, var(--surface)) !important;
+}
+
 /* The music sticker on a text update (status-place.tsx): its bars move while the song plays. */
 @keyframes music-eq {
   0% {
@@ -5013,8 +5027,14 @@ html[data-reduce-motion="true"] .perk-float {
 }
 /* Held on the frame they are at while the keys or the emoji panel move (lib/keyboard-viewport.ts, composer.tsx): the chat and
    the panel then only slide, with nothing in them to draw again each frame. */
-html:is([data-keyboard-move], [data-emoji-move], [data-emoji-swap]) :is(.stk, .stk-strip) {
+html:is([data-keyboard-move], [data-emoji-move], [data-emoji-swap]) :is(.stk, .stk-strip),
+[data-set-hidden] :is(.stk, .stk-strip) {
   animation-play-state: paused;
+}
+/* A held picture (a ringtone's cover, a Plus picture) keeps a layer of its own whether or not it moves: given one only as it
+   started moving, the tile under it was drawn again, and a phone showed a frame with the tiles' colours missing. */
+.stk-held {
+  will-change: transform;
 }
 .stk {
   transform-origin: 50% 90%;

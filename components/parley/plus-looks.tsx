@@ -14,12 +14,11 @@ import { DEFAULT_BUBBLE } from "@/lib/bubbles";
 import { DEFAULT_RINGTONE } from "@/lib/ringtones";
 import { applyPlusLook } from "@/lib/plus-look";
 import { findWallpaper } from "@/lib/look";
-import { circleReveal } from "@/lib/theme-reveal";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { useT } from "./i18n";
 import { useApp } from "./provider";
-import { SectionLabel, usePrefersReducedMotion } from "./ui";
+import { SectionLabel } from "./ui";
 import { ringtoneName } from "./ringtone-name";
 
 const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
@@ -50,11 +49,11 @@ const LINES: [boolean, number][] = [
   [true, 0.66],
 ];
 
-// The new look opening out over the page from the point tapped (lib/theme.ts, circleReveal).
-function reveal(from: HTMLElement, change: () => void, reduce: boolean) {
-  if (reduce) return change();
-  const r = from.getBoundingClientRect();
-  circleReveal({ x: r.left + r.width / 2, y: r.top + Math.min(r.height, 288) / 2 }, change);
+// The new look taken on at once, every colour in the same frame (lib/plus-look.ts). It used to open out in a circle from the
+// card (a View Transition): on a phone that showed the new look, then a picture of the old one over it, then the new again,
+// with the cards' icons gone from the picture.
+function reveal(change: () => void) {
+  change();
 }
 
 export function PlusLooks({ premium }: { premium: boolean }) {
@@ -65,7 +64,6 @@ export function PlusLooks({ premium }: { premium: boolean }) {
   const [chosen, setChosen] = useState<{ v: LookId } | null>(null);
   if (chosen && chosen.v === saved) setChosen(null);
   const current = chosen ? chosen.v : saved;
-  const reduce = usePrefersReducedMotion();
   const row = useRef<HTMLDivElement>(null);
 
   // The look worn, in the middle of the row when the page opens.
@@ -77,10 +75,10 @@ export function PlusLooks({ premium }: { premium: boolean }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const apply = (look: LookDef, from: HTMLElement) => {
+  const apply = (look: LookDef) => {
     if (!premium || look.id === current) return;
     const id = look.id === "classic" ? NO_LOOK : look.id;
-    reveal(from, () => applyPlusLook(look.colour, look.icon, id), reduce);
+    reveal(() => applyPlusLook(look.colour, look.icon, id));
     setChosen({ v: look.id });
     startTransition(() =>
       act({
@@ -118,7 +116,7 @@ export function PlusLooks({ premium }: { premium: boolean }) {
               aria-label={name}
               data-look={look.id}
               disabled={!premium}
-              onClick={(e) => apply(look, e.currentTarget)}
+              onClick={() => apply(look)}
               className="group w-[150px] shrink-0 snap-start rounded-[30px] text-start outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <LookScreen look={look} on={on} />

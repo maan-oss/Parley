@@ -801,9 +801,10 @@ function parseScale(v: string): [number, number] {
 }
 // How long the router waits after a tab shown at the tap, for a quicker tap after it (TabBarView, openTab).
 const PUSH_AFTER = 110;
-// What is under the held lens is seen 1.14 times larger, the same both ways: the copy inside the swollen glass is scaled back by
-// this much.
-const UNSWELL = `${1.14 / 1.2} ${1.14 / 1.36}`;
+// What is under the held lens is seen at its own size: the copy inside the swollen glass is scaled back by all of the swell, so
+// it lines up with the bar round it. (Seen 1.14 times larger, a lens between two tabs showed half of one label big inside the
+// glass beside the other half small outside it, and the icon next to it hidden under the glass: it looked broken.)
+const UNSWELL = `${1 / 1.2} ${1 / 1.36}`;
 
 // The rail and the phone bar read the little they show from the app's state here, and draw only when that changes: a
 // message in a chat that doesn't move the badge leaves them be.

@@ -538,7 +538,7 @@ function PeopleView() {
       ) : (
         <>
           <PageTitle title={t("meet.people.title")} trailing={titleButtons} />
-          <ScrollPage drop="people">
+          <ScrollPage>
             {segmented}
             {/* For you and Requests are two panes, both kept: a tab shows its own at once (it fades in from its side on the
                 compositor), with nothing built again and nothing folding over it. Before, each switch built the other tab
