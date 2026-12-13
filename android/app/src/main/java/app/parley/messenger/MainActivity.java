@@ -14,12 +14,14 @@ import android.os.Bundle;
 import android.util.Rational;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.IntentCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsAnimationCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebSettingsCompat;
 import androidx.webkit.WebViewFeature;
@@ -147,6 +149,17 @@ public class MainActivity extends BridgeActivity {
             }
             tellKeys(Math.round(Math.max(0, ime - (through ? 0 : edge.bottom)) / density));
             return next.build();
+        });
+        // A listener for the keys' move, which does nothing with it: with one in the window, Android moves the keys on its
+        // synchronised curve (285 ms, the curve the page moves its message box on, app/globals.css) and keeps them solid all
+        // the way. With none it ran them over 200 ms on a curve of its own and faded them in and out, so the page and the keys
+        // drifted apart, and for a moment the empty foot of the page showed through the half-drawn keys as they came and went.
+        ViewCompat.setWindowInsetsAnimationCallback(getWindow().getDecorView(), new WindowInsetsAnimationCompat.Callback(WindowInsetsAnimationCompat.Callback.DISPATCH_MODE_STOP) {
+            @NonNull
+            @Override
+            public WindowInsetsCompat onProgress(@NonNull WindowInsetsCompat insets, @NonNull List<WindowInsetsAnimationCompat> running) {
+                return insets;
+            }
         });
         getWindow().getDecorView().requestApplyInsets();
         // Each page is told where the keys are once it has loaded: a page drawn before ParleyIme was there learns from this

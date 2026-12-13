@@ -16,7 +16,7 @@ import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, ChevronRight, Captions, Pause, Play } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -45,7 +45,7 @@ import { openInfoWithFlight } from "./chat-morph";
 import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
-import { PickMark, BackChevron, fadeFast, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
+import { PickMark, BackChevron, Avatar, ActionMenu, Sheet, Button, IconButton, Spinner, spring, settleSpring, useIsDesktop, useNow, usePrefersReducedMotion, type MenuItem, ConfirmSheet, PopBadge, revealWhenLoaded, useOnFresh, useTouchScreen, Skeleton } from "./ui";
 import { ScheduleSheet, useScheduledCallMenu } from "./schedule";
 import { openDirect } from "@/app/actions";
 import { askForEarlier } from "@/lib/e2e/history";
@@ -720,7 +720,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     let h = -1;
     const ro = new ResizeObserver(([entry]) => {
       const now = entry.contentRect.height;
-      if (h >= 0 && Math.abs(now - h) > 0.5 && atBottom.current && !anyFlying()) el.scrollTop = el.scrollHeight;
+      if (h >= 0 && Math.abs(now - h) > 0.5 && !anyFlying()) {
+        if (atBottom.current) el.scrollTop = el.scrollHeight;
+        // Reading further up, the keys (or the emoji panel) coming or going carry the messages with them, as a phone's own
+        // chats do: what sat just above the message box stays just above it, rather than the keys cutting the chat off from
+        // underneath and the messages being found where they were only once the keys are down again.
+        else if (document.documentElement.matches("[data-keyboard-move], [data-emoji-move]")) el.scrollTop += h - now;
+      }
       h = now;
     });
     ro.observe(el);
@@ -1497,7 +1503,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                     the kinds of message to look for as glass pills under it, each coming in after the field. */}
                 <div data-chat-search className="mx-auto w-full max-w-[800px] px-3 pt-1.5 pb-1 md:px-5">
                   <div className="flex items-center gap-2">
-                    <label data-search-field className="glass solid-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1 shadow-[0_10px_26px_-16px_rgb(0_0_0/0.45)]">
+                    <label data-search-field className="crisp-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1">
                       <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
                       <input
                         autoFocus
@@ -1543,7 +1549,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                         setSearch(null);
                         setSearchKind("all");
                       }}
-                      className="glass solid-face press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_10px_26px_-16px_rgb(0_0_0/0.45)] active:scale-[0.92]"
+                      className="crisp-face hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground active:scale-[0.92]"
                     >
                       <X size={19} strokeWidth={2.1} aria-hidden />
                     </motion.button>
@@ -1563,8 +1569,8 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ ...spring, delay: 0.05 + i * 0.03 }}
                           className={cn(
-                            "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium shadow-[0_6px_16px_-12px_rgb(0_0_0/0.45)] transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
-                            on ? "metal" : "glass solid-face text-foreground/85",
+                            "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
+                            on ? "metal" : "crisp-face text-foreground/85",
                           )}
                         >
                           <k.icon size={15} strokeWidth={1.9} aria-hidden />
@@ -1618,13 +1624,13 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               labels below measure from the top of the scroll area in every browser. */}
           <div aria-hidden className="h-[calc(var(--head-h,64px)+16px)] shrink-0 [--head-h:inherit]" />
           {/* Banners stick under the header. The messages scroll under them and fade out. */}
-          <div className="sticky top-[var(--head-h,64px)] z-10 -mx-3 -mt-4 flex flex-col [--head-h:inherit] md:-mx-[calc(6%/0.88)]">
+          <div className="sticky top-[calc(var(--head-h,64px)+var(--search-h,0px))] z-10 -mx-3 -mt-4 flex flex-col transition-[top] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] [--head-h:inherit] [--search-h:inherit] md:-mx-[calc(6%/0.88)]">
             <GroupCallBanner chatId={chat.id} />
             {risk && state.users[risk.from] && (
               <ScamWarning key={`scam-${chat.id}-${risk.kind}`} chat={chat} risk={risk} name={state.users[risk.from].name} onCheckNumber={() => setCryptoOpen(true)} />
             )}
             <AnimatePresence initial={false}>
-              {pinnedList.length > 0 && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} startOpen={desktop} />}
+              {pinnedList.length > 0 && search === null && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
               {liveShares.length > 0 && <LiveNowBand key="live-now" shares={liveShares} onOpen={() => setLiveOpen(true)} />}
               {nextCall && now !== null && (
                 <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} onMenu={(x, y) => callMenu.open(nextCall, x, y)} label={t("thread.scheduled.edit")}>
@@ -1709,7 +1715,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
             {days.map((day) => (
               // One section a day, so the day's label floats at the top while you scroll through that day.
               <div key={day.key} className="flex flex-col [--head-h:inherit]">
-                <div className="sticky top-[calc(var(--head-h,64px)+8px)] z-[5] my-3 flex justify-center [--head-h:inherit]" data-day>
+                <div className="sticky top-[calc(var(--head-h,64px)+var(--search-h,0px)+8px)] z-[5] my-3 flex justify-center [--head-h:inherit] [--search-h:inherit]" data-day>
                   <span suppressHydrationWarning className="rounded-full bg-surface px-3 py-1 text-[12px] font-medium text-muted-foreground shadow-[0_6px_16px_-10px_rgb(0_0_0/0.35)] transition-opacity duration-300">
                     {format.dayLabel(day.at)}
                   </span>
@@ -2363,7 +2369,7 @@ function FocusLayer({
   // a row under it, a slim band between groups. The message rises far enough for the card to fit under it.
   const strip = items.filter((i) => i.strip);
   const rows = items.filter((i) => !i.strip);
-  const guessH = 12 + 8 + (strip.length ? 66 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length * 6;
+  const guessH = 12 + 8 + (strip.length ? 70 : 0) + rows.length * 44 + rows.filter((i) => i.divider).length * 9;
   // The card's real height (plus the gap above it and the margin under it), read as it opens and before it is painted, so
   // the message rises exactly as far as the card needs, whatever its rows hold.
   const cardKey = focus && !desktop && focus.showMenu && !focus.held ? `${focus.message.id}|${items.map((i) => i.key).join(",")}` : "";
@@ -2469,6 +2475,14 @@ function FocusLayer({
     return () => cancelAnimationFrame(id);
   }, [held]);
 
+  // While a message is held up, a notice at the foot waits under the frost (globals.css, data-holding).
+  useEffect(() => {
+    if (!lifted) return;
+    const html = document.documentElement;
+    html.setAttribute("data-holding", "");
+    return () => html.removeAttribute("data-holding");
+  }, [lifted]);
+
   // Escape closes the reaction row on its own too (the menu handles its own).
   useEffect(() => {
     if (!focus || focus.showMenu) return;
@@ -2487,11 +2501,12 @@ function FocusLayer({
           <motion.div
             key="veil"
             aria-hidden
-            className={cn("pointer-events-none fixed inset-0 z-[49] backdrop-blur-[18px] transition-colors duration-300", focus?.held ? "bg-transparent" : "bg-black/20 dark:bg-black/40")}
+            className={cn("pointer-events-none fixed inset-0 z-[49] transition-colors duration-300", focus?.held ? "bg-transparent backdrop-blur-[18px]" : "held-veil")}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.22, ease: "easeOut" } }}
-            transition={{ duration: 0.24, ease: "easeOut" }}
+            // It clears as the message settles back onto its place, on the same beat, rather than ahead of it.
+            exit={{ opacity: 0, transition: { duration: 0.26, ease: [0.4, 0, 0.2, 1] } }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           />
         )}
       </AnimatePresence>
@@ -2550,11 +2565,17 @@ function FocusLayer({
                 // It comes up with the message: from over where the message starts, riding to its place on the message's spring.
                 initial={{ opacity: 0, scale: 0.7, y: 10, top: place.barTop - (lifted ? place.shift : 0) }}
                 animate={{ opacity: 1, scale: 1, y: 0, top: place.barTop }}
-                // Closing is a quick fade and shrink, not the slow spring it opens with, so it is gone as the choice is made.
-                exit={{ opacity: 0, scale: 0.9, transition: fadeFast }}
+                // Closing, it sinks back into the message as the message settles onto its place: down with it, shrinking into
+                // the corner it grew from, and gone before the message lands.
+                exit={{
+                  opacity: 0,
+                  scale: 0.82,
+                  top: place.barTop - (lifted ? place.shift : 0),
+                  transition: { opacity: { duration: 0.16, ease: [0.4, 0, 1, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] }, top: settleSpring },
+                }}
                 // It moves with the message (More opening under it) on the message's own spring.
                 transition={{ ...spring, top: { type: "spring", visualDuration: 0.34, bounce: 0.18 } }}
-                className="menu-surface fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
+                className="crisp-face fixed z-[58] flex touch-none items-center gap-[2px] rounded-full p-[6px]"
                 style={{ left: place.left, transformOrigin: mine !== (dir === "rtl") ? "90% 100%" : "10% 100%" }}
                 {...scrubHandlers}
               >
@@ -2813,17 +2834,15 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
   );
 }
 
-// The pinned messages at the top of the chat, the newest pin first. Folded, they wait as one round glass key at the end edge
-// under the header (the pin, and how many), taking no room from the chat. A tap grows the key into a floating glass card
-// across the chat, the one shape stretching into the other on a soft spring, what it holds fading in once it has room; the
-// card's own arrow folds it back the same way. On a computer, with room to spare, the card starts open. A tap on the card
-// goes to the pin it shows and moves on to the next one; with more than one, a segment for each down its side marks which.
-const PIN_MORPH = { type: "spring", visualDuration: 0.42, bounce: 0.14 } as const;
-function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void; startOpen: boolean }) {
-  const { t, format } = useI18n();
+// The pinned messages at the top of the chat, the newest pin first: one slim card floating under the header, as WhatsApp's
+// pinned bar stands there, solid and crisp on the wallpaper. A tap on it goes to the pin it shows and moves on to the next;
+// with more than one, a segment for each down its side marks which, and the list of them all opens from the key at its end.
+// It comes in by opening room for itself under the header and goes the same way.
+const PIN_IN = { type: "spring", visualDuration: 0.38, bounce: 0.1 } as const;
+function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void }) {
+  const { t } = useI18n();
   const reduce = usePrefersReducedMotion();
   const [shownId, setShownId] = useState<Id | null>(null);
-  const [open, setOpen] = useState(startOpen);
   const index = Math.max(0, pins.findIndex((p) => p.id === shownId));
   const current = pins[index];
   const many = pins.length > 1;
@@ -2832,113 +2851,64 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
   const line = current.kind === "text" ? previewBody(current, t) : captionOf(current) || previewBody(current, t);
   const label = many ? t("thread.pinned.of", { index: index + 1, total: pins.length }) : t("thread.pinned.one");
   const who = own ? t("common.you") : (state.users[current.senderId]?.name.split(" ")[0] ?? "");
-  const morph = reduce ? { duration: 0 } : PIN_MORPH;
-  // What the moving shape holds changes at once and fades in as it reaches its new size, so it never shows squeezed.
-  const swapIn = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: reduce ? 0 : 0.2, delay: reduce ? 0 : 0.12 } } };
   return (
-    // Folded into its key, the pin takes no room in the chat: the key hangs over the top of the conversation, so the first
-    // messages stay exactly where they are. Opened into the card, it takes the card's height, growing into it as it opens.
     <motion.div
       data-pinned-bar
-      initial={{ opacity: 0, transform: "translateY(-8px)", height: open ? "auto" : 0 }}
-      animate={{ opacity: 1, transform: "translateY(0px)", height: open ? "auto" : 0, transitionEnd: { transform: "none" } }}
-      exit={{ opacity: 0, transform: "translateY(-8px)", height: 0 }}
-      transition={morph}
-      className="pointer-events-none flex w-full items-start justify-end px-3 md:px-[6%]"
+      initial={{ opacity: 0, height: 0 }}
+      animate={{ opacity: 1, height: "auto" }}
+      exit={{ opacity: 0, height: 0 }}
+      transition={reduce ? { duration: 0 } : PIN_IN}
+      // Room inside for the card's shadow, so the height it opens with never cuts it.
+      className="pointer-events-none w-full overflow-hidden px-3 pt-2 pb-2 md:px-[6%]"
     >
-      <motion.div
-        layout
-        initial={false}
-        style={{ borderRadius: open ? 22 : 24 }}
-        transition={morph}
-        data-open={open ? "" : undefined}
-        className={cn(
-          "glass solid-face pointer-events-auto overflow-hidden shadow-[0_12px_30px_-18px_rgb(0_0_0/0.5)]",
-          open ? "mt-2 mb-1 w-full md:mx-auto md:max-w-[760px]" : "mt-3 transition-[background-color] duration-150",
-        )}
-      >
-        {open ? (
-          <motion.div key="card" layout="position" {...swapIn} className="flex h-[58px] w-full items-center gap-1 ps-1.5 pe-1">
-            <button
-              type="button"
-              onClick={() => {
-                onJump(current.id);
-                if (many) setShownId(pins[(index + 1) % pins.length].id);
-              }}
-              aria-label={`${label}. ${t("thread.pinned.go")}`}
-              className="flex h-[48px] min-w-0 flex-1 items-center gap-2.5 rounded-[16px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.05] active:bg-foreground/[0.09]"
-            >
-              {many ? (
-                <span aria-hidden className="flex h-[34px] w-[3px] shrink-0 flex-col gap-[3px]">
-                  {pins.map((p, i) => (
-                    <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-(--metal-mid)" : "bg-foreground/15")} />
-                  ))}
+      <div data-pinned-card className="crisp-face pointer-events-auto mx-auto flex h-[54px] w-full max-w-[720px] items-center gap-0.5 rounded-[18px] ps-1 pe-1">
+        <button
+          type="button"
+          onClick={() => {
+            onJump(current.id);
+            if (many) setShownId(pins[(index + 1) % pins.length].id);
+          }}
+          aria-label={`${label}. ${t("thread.pinned.go")}`}
+          className="flex h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[14px] ps-2 pe-1.5 text-start transition-[background-color,scale] duration-150 hover:bg-foreground/[0.04] active:scale-[0.99] active:bg-foreground/[0.07]"
+        >
+          {many && (
+            <span aria-hidden className="flex h-[34px] w-[3px] shrink-0 flex-col gap-[3px]">
+              {pins.map((p, i) => (
+                <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-(--metal-mid)" : "bg-foreground/[0.14]")} />
+              ))}
+            </span>
+          )}
+          <span aria-hidden className="metal grid size-[30px] shrink-0 place-items-center rounded-full">
+            <Pin size={14} strokeWidth={2.2} />
+          </span>
+          {/* Its own height from the words (any text size), so a "g" or a "y" is never cut off at the foot. */}
+          <span className="relative block min-h-[36px] min-w-0 flex-1 overflow-hidden py-px">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.span
+                key={current.id}
+                initial={{ opacity: 0, transform: "translateY(14px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-14px)" }}
+                transition={spring}
+                className="block"
+              >
+                <span className="block truncate text-[12px] leading-[1.35] font-semibold text-(--metal-mid) dark:text-(--metal-top)">
+                  <span>{label}</span>
+                  {who && <span className="font-medium text-muted-foreground"> · {who}</span>}
                 </span>
-              ) : (
-                <span aria-hidden className="metal grid size-8 shrink-0 place-items-center rounded-full">
-                  <Pin size={14} strokeWidth={2.2} className="rotate-45" />
+                <span dir="auto" className="block truncate pb-px text-start text-[14.5px] leading-[1.4]">
+                  {line}
                 </span>
-              )}
-              {/* Its own height from the words (any text size), so a "g" or a "y" is never cut off at the foot. */}
-              <span className="relative block min-h-[36px] min-w-0 flex-1 overflow-hidden py-px">
-                <AnimatePresence initial={false} mode="popLayout">
-                  <motion.span
-                    key={current.id}
-                    initial={{ opacity: 0, transform: "translateY(14px)" }}
-                    animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                    exit={{ opacity: 0, transform: "translateY(-14px)" }}
-                    transition={spring}
-                    className="block"
-                  >
-                    <span className="block truncate text-[12px] leading-[1.35] font-semibold text-(--metal-mid) dark:text-(--metal-top)">
-                      <span>{label}</span>
-                      {who && <span className="text-muted-foreground"> · {who}</span>}
-                    </span>
-                    <span dir="auto" className="block truncate pb-px text-start text-[14.5px] leading-[1.4]">
-                      {line}
-                    </span>
-                  </motion.span>
-                </AnimatePresence>
-              </span>
-              {thumb && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img ref={revealWhenLoaded} src={thumb} alt="" className="size-9 shrink-0 rounded-[10px] object-cover shadow-[0_2px_6px_-3px_rgb(0_0_0/0.4)]" />
-              )}
-            </button>
-            {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
-            {/* Folding the card back into its key. */}
-            <button
-              type="button"
-              aria-label={t("common.close")}
-              title={t("common.close")}
-              aria-expanded
-              onClick={() => setOpen(false)}
-              className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-foreground/55 transition-[color,background-color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]"
-            >
-              <ChevronRight size={20} strokeWidth={2} className="rtl:-scale-x-100" />
-            </button>
-          </motion.div>
-        ) : (
-          <motion.button
-            key="key"
-            type="button"
-            layout="position"
-            {...swapIn}
-            onClick={() => setOpen(true)}
-            aria-label={label}
-            aria-expanded={false}
-            className="relative grid size-12 place-items-center text-foreground hover:bg-foreground/[0.04]"
-          >
-            <Pin aria-hidden size={19} strokeWidth={2} className="rotate-45" />
-            {/* How many pins, as a small metal badge on the key. */}
-            {many && (
-              <span aria-hidden className="metal absolute end-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[10.5px] leading-none font-bold tabular-nums">
-                {format.number(pins.length)}
-              </span>
-            )}
-          </motion.button>
-        )}
-      </motion.div>
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          {thumb && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img ref={revealWhenLoaded} src={thumb} alt="" className="size-9 shrink-0 rounded-[10px] object-cover" />
+          )}
+        </button>
+        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" className="shrink-0 text-foreground/70" onClick={onList} />}
+      </div>
     </motion.div>
   );
 }

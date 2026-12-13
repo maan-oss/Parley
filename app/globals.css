@@ -1354,6 +1354,57 @@ html[data-contrast="high"].dark {
     0 22px 48px -22px rgb(0 0 0 / 0.45);
 }
 
+/* What stands over the chat itself (the search field and its pills, the pinned card, a held message's reactions and its
+   card): a solid face, a hairline edge and a short shadow close under it, crisp against the wallpaper. The long soft shadow
+   of glass read there as a grey glow round each one, and over a blurred screen as a smudge. */
+@utility crisp-face {
+  background-color: var(--surface);
+  border-color: transparent;
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.08),
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 6px 14px -8px rgb(0 0 0 / 0.22);
+  &:is(.dark *) {
+    box-shadow:
+      0 0 0 0.5px rgb(255 255 255 / 0.08),
+      0 1px 2px rgb(0 0 0 / 0.35),
+      0 8px 18px -8px rgb(0 0 0 / 0.55);
+  }
+}
+/* A press on one: a touch darker, still solid. */
+:is(button, [role="button"], label).crisp-face {
+  transition-property: background-color, transform, scale;
+  transition-duration: 150ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(button, [role="button"]).crisp-face:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--foreground) 4%, var(--surface));
+  }
+}
+:is(button, [role="button"]).crisp-face:not(:disabled):active {
+  background-color: color-mix(in srgb, var(--foreground) 8%, var(--surface));
+}
+
+/* The screen behind a held message (thread.tsx, FocusLayer) or a held chat (ActionMenu's context card): frosted and light,
+   as an iPhone's is, so the lifted message and its card stand out on a soft wash of the chat rather than on a grey murk
+   with dark smudges where the pills and buttons were. */
+.held-veil {
+  background-color: color-mix(in oklab, var(--background) 46%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  backdrop-filter: blur(24px) saturate(1.5);
+}
+.dark .held-veil {
+  background-color: rgb(0 0 0 / 0.4);
+}
+/* While something is held, a notice at the foot waits under the frost with the rest of the screen, instead of standing
+   sharp over it beside the card. */
+[data-toasts] {
+  transition-property: bottom, opacity;
+}
+html[data-holding] [data-toasts] {
+  opacity: 0;
+}
+
 /* A text field: the glass surface with a lighter shadow. Focus changes the edge and nothing else: the edge darkens to
    the ink colour, with no glow around the field, so nothing around a field has to leave room for one.
    data-invalid="true" turns the edge to the error colour. */

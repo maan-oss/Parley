@@ -9,7 +9,7 @@ import { createPortal } from "react-dom";
 import { createContext, useContext, Component, forwardRef, memo, useCallback, useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type ButtonHTMLAttributes, type ComponentProps, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, type MouseEvent as ReactMouseEvent, type Ref, type RefObject, type HTMLAttributes } from "react";
 import { Check, CheckCheck, ChevronDown, ChevronLeft, ChevronRight, Clock, Copy, Lock, X, type LucideIcon, type LucideProps } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { setPageVar } from "@/lib/page-vars";
+import { pageVar, setPageVar } from "@/lib/page-vars";
 import { hueGradient } from "@/lib/hues";
 import { initials } from "@/lib/format";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -3781,7 +3781,7 @@ function ActionMenuView({
   const list = items.filter((i) => !i.strip);
   // The note at the top takes about as many lines as its words fill at that width.
   const noteH = note ? Math.ceil(note.length / Math.max(16, (width - 32) / 6.6)) * 17 + 24 : 0;
-  const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 66 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 6 : 13);
+  const guess = 12 + noteH + (strip.length ? (mode === "pull" ? 70 : 60) : 0) + list.length * row + list.filter((i) => i.divider).length * (mode === "pull" ? 9 : 13);
   const tall = real?.key === shapeKey ? real.h : guess;
   // A card hung under something that has already made room for it (a held message, lifted clear of it) never flips above it.
   const up = !under && !!at && at.y + tall > window.innerHeight - 12;
@@ -3807,7 +3807,7 @@ function ActionMenuView({
           preview={preview}
           onPreview={onPreview}
           // A sheet dims the screen; a held thing's menu blurs it, as an iPhone's does; a button's menu leaves it as it is.
-          backdrop={mode === "context" ? "bg-black/25 backdrop-blur-[18px] dark:bg-black/45" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
+          backdrop={mode === "context" ? "held-veil" : mode === "sheet" ? "bg-black/35 dark:bg-black/55" : undefined}
           label={title ?? t("common.menu")}
           // It grows out of the corner nearest the point it was opened at.
           menuStyle={(mode === "desktop" || mode === "pull") && at ? { left: x, top: y, transformOrigin: `${originX} ${up ? "bottom" : "top"}` } : undefined}
@@ -3828,10 +3828,12 @@ function ActionMenuView({
                 in pixels, as the card's width is: in rem it grew with the largest text size and cut "Forward" short. */}
             {strip.length > 0 && (
               <div
-                className={cn("grid", card ? "" : mode === "sheet" ? "gap-1 px-3 pb-1" : "gap-1 pb-1")}
+                // On a phone's card each quick action is a small tile of its own, set in from the card's edge, rather than a
+                // cell of one grey band split by lines.
+                className={cn("grid", card ? "gap-1 p-[5px]" : mode === "sheet" ? "gap-1 px-3 pb-1" : "gap-1 pb-1")}
                 style={{ gridTemplateColumns: `repeat(${strip.length}, minmax(0, 1fr))` }}
               >
-                {strip.map((item, i) => (
+                {strip.map((item) => (
                   <button
                     key={item.key}
                     role="menuitem"
@@ -3840,14 +3842,17 @@ function ActionMenuView({
                       item.onSelect();
                     }}
                     className={cn(
-                      "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-colors duration-fast hover:bg-foreground/[0.06] focus-visible:bg-foreground/[0.08] active:bg-foreground/[0.1]",
-                      card ? "min-h-[62px] px-[4px] py-2 text-[12.5px] font-medium" : mode === "sheet" ? "rounded-2xl py-3 text-[13px] font-medium" : "rounded-xl py-2 text-[12px] font-medium",
-                      card && i > 0 && "border-s border-foreground/[0.09]",
+                      "focus-inset flex min-w-0 flex-col items-center justify-center gap-1 text-center transition-[background-color,scale] duration-fast focus-visible:bg-foreground/[0.08]",
+                      card
+                        ? "min-h-[58px] rounded-[15px] bg-foreground/[0.045] px-0 py-2 text-[12px] font-medium tracking-[-0.01em] hover:bg-foreground/[0.075] active:scale-[0.96] active:bg-foreground/[0.1]"
+                        : mode === "sheet"
+                          ? "rounded-2xl py-3 text-[13px] font-medium hover:bg-foreground/[0.06] active:bg-foreground/[0.1]"
+                          : "rounded-xl py-2 text-[12px] font-medium hover:bg-foreground/[0.06] active:bg-foreground/[0.1]",
                       item.danger ? "text-(--danger)" : "text-foreground",
                     )}
                   >
-                    {item.icon && <item.icon size={card ? 20 : 17} strokeWidth={1.8} aria-hidden />}
-                    <span className="w-full truncate px-[2px]">{item.label}</span>
+                    {item.icon && <item.icon size={card ? 19 : 17} strokeWidth={1.8} aria-hidden />}
+                    <span className={cn("w-full truncate", !card && "px-[2px]")}>{item.label}</span>
                   </button>
                 ))}
               </div>
@@ -3863,7 +3868,13 @@ function ActionMenuView({
               );
               const first = i === 0 && !strip.length;
               // Between groups a slim band on a phone's card (a line on a computer's menu); between items a hairline.
-              const sep = card ? (item.divider || (i === 0 && strip.length > 0) ? <div className="h-1.5 bg-foreground/[0.06]" /> : !first && <div className="ms-4 h-px bg-foreground/[0.09]" />) : (item.divider || (i === 0 && strip.length > 0)) && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />;
+              // (On a card the quick actions' tiles stand apart on their own, so the first row needs nothing over it; a group starts
+              // under a full-width hairline with a little air round it.)
+              const sep = card
+                ? item.divider
+                  ? <div className="my-1 h-px bg-foreground/[0.1]" />
+                  : !first && !(i === 0 && strip.length > 0) && <div className="ms-4 h-px bg-foreground/[0.08]" />
+                : (item.divider || (i === 0 && strip.length > 0)) && <div className="my-1.5 h-px bg-foreground/10 md:mx-2" />;
               if (item.children?.length) {
                 const isOpen = expanded === item.key;
                 return (
@@ -4010,6 +4021,13 @@ function MenuLayer({
   useLayoutEffect(() => {
     born.current = performance.now();
   }, []);
+  // A held thing's card: a notice at the foot waits under the frost with the rest of the screen (globals.css, data-holding).
+  useEffect(() => {
+    if (mode !== "context") return;
+    const html = document.documentElement;
+    html.setAttribute("data-holding", "");
+    return () => html.removeAttribute("data-holding");
+  }, [mode]);
   const column = useRef<HTMLDivElement>(null);
   const armed = useRef(false);
   const [present, safeToRemove] = usePresence();
@@ -4036,10 +4054,11 @@ function MenuLayer({
       return;
     }
     if (mode === "pull" || mode === "context") {
-      // The card unfolds out of the corner it hangs from on a lively spring, and is solid almost at once.
-      const pop = springCss(0.34, 0.16);
-      el.animate([{ transform: "scale(0.4)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
-      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 140, easing: "ease-out" });
+      // The card unfolds out of the corner it hangs from on a lively spring, and is solid almost at once. From half its size,
+      // not a speck: grown from a speck, its words were seen tiny and squeezed for the first few frames.
+      const pop = springCss(0.36, 0.14);
+      el.animate([{ transform: "scale(0.55)" }, { transform: "none" }], { duration: pop.duration, easing: pop.easing });
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: "ease-out" });
       // Riding along with what it hangs from, on that thing's own spring (`translate`, apart from the pop on `transform`).
       ride.current = rideFrom(el, travel);
     } else {
@@ -4083,14 +4102,15 @@ function MenuLayer({
       : mode === "sheet"
         ? el.animate([{ transform: was.transform }, { transform: "translateY(100%)" }], { duration: 280, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" })
         : // A card folds back into the corner it hangs from, gone before the screen behind it has cleared, so it never lingers
-          // as a ghost over the messages coming back into view.
+          // as a ghost over the messages coming back into view. Hung under something going back to its place (a held message
+          // settling), it rides down with that thing as it folds, rather than shrinking where the thing was.
           el.animate(
             [
-              { ...was, offset: 0 },
-              { opacity: 0, offset: 0.7 },
-              { opacity: 0, transform: "scale(0.5)", offset: 1 },
+              { ...was, translate: "0 0", offset: 0 },
+              { opacity: 0, offset: 0.62 },
+              { opacity: 0, transform: "scale(0.6)", translate: `0 ${Math.round(-travelNow.current)}px`, offset: 1 },
             ],
-            { duration: 210, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" },
+            { duration: 240, easing: "cubic-bezier(0.32, 0.72, 0, 1)", fill: "forwards" },
           );
     void run.finished.catch(() => {}).then(() => removed());
   }, [present, mode]);
@@ -4140,10 +4160,11 @@ function MenuLayer({
       aria-label={label}
       style={menuStyle}
       className={cn(
-        "menu-surface pointer-events-auto relative shrink-0 overflow-hidden",
+        "pointer-events-auto relative shrink-0 overflow-hidden",
+        // A phone's card is crisp on the frosted screen; a computer's menu and a sheet keep the menu's own face.
+        card ? "crisp-face w-[254px] rounded-[20px]" : "menu-surface",
         mode === "desktop" && "absolute w-[264px] rounded-[18px] p-1.5",
         mode === "sheet" && "w-full rounded-t-[26px] pb-[calc(env(safe-area-inset-bottom)+8px)]",
-        card && "w-[254px] rounded-[16px]",
         mode === "pull" && "absolute",
         mode === "context" && "origin-top-left rtl:origin-top-right",
       )}
@@ -4775,7 +4796,11 @@ export function Toasts() {
     if (count === 0) return;
     const measure = () => {
       const vh = window.innerHeight;
-      let top = vh;
+      // With keys sliding over the page (lib/keyboard-viewport.ts) the foot of what shows is the top of the keys: a notice
+      // stands on them, over the message box that rides on them, rather than behind them.
+      const kb = parseFloat(pageVar("--kb")) || 0;
+      const foot = vh - kb;
+      let top = foot;
       // While a field has the keyboard on a phone, the tab bar steps down out of the way (globals.css), so a notice drops
       // into its place; it rises again with the bar. Measured from the bar's place at rest, not mid-glide.
       const typing = document.activeElement?.matches(TEXT_FIELD) === true && window.matchMedia("(width < 48rem) and (pointer: coarse)").matches;
@@ -4785,7 +4810,7 @@ export function Toasts() {
         if (tabBar && typing) continue;
         const r = bar.getBoundingClientRect();
         const barTop = tabBar ? vh - bar.offsetHeight : r.top;
-        if (r.height > 0 && (tabBar || r.bottom >= vh - 40) && barTop < top) top = barTop;
+        if (r.height > 0 && (tabBar || r.bottom >= foot - 40) && barTop < top) top = barTop;
       }
       // A sheet's own buttons at its foot (Clear chat, Cancel): a notice rises above them, never over them. On a computer
       // only those under the corner the notices sit in count. What merely runs on down to the foot in a sheet that scrolls (a
@@ -4809,7 +4834,7 @@ export function Toasts() {
       for (const dialog of document.querySelectorAll<HTMLElement>('[role="dialog"]')) {
         for (const control of dialog.querySelectorAll<HTMLElement>("button, a[href], input, textarea, [role=button]")) {
           const r = control.getBoundingClientRect();
-          if (r.height === 0 || r.bottom > vh + 1 || r.bottom < vh - 160) continue;
+          if (r.height === 0 || r.bottom > foot + 1 || r.bottom < foot - 160) continue;
           if (inFlow(control)) continue;
           if (wide && r.right < window.innerWidth - 470) continue;
           if (r.top - 6 < top) top = r.top - 6;
@@ -4845,18 +4870,29 @@ export function Toasts() {
     watch.observe(document.body, { childList: true, subtree: true });
     // The keyboard coming or going moves the tab bar; a notice follows it on the same curve (the bottom's transition).
     const later = () => requestAnimationFrame(measure);
+    // And read again once the keys have finished moving (lib/keyboard-viewport.ts, "parley:kb"): read only as they started,
+    // the message box was still up where the keys had held it, so it wasn't counted, and a notice came to rest on top of the
+    // box once the box was back down at the foot.
+    let keysDone = 0;
+    const onKeys = () => {
+      window.clearTimeout(keysDone);
+      keysDone = window.setTimeout(measure, 340);
+    };
     window.addEventListener("resize", measure);
     window.addEventListener("focusin", later);
     window.addEventListener("focusout", later);
+    document.addEventListener("parley:kb", onKeys);
     return () => {
       cancelAnimationFrame(glide);
       if (el) el.style.transition = "";
       window.clearTimeout(settled);
       window.clearTimeout(after);
+      window.clearTimeout(keysDone);
       watch.disconnect();
       window.removeEventListener("resize", measure);
       window.removeEventListener("focusin", later);
       window.removeEventListener("focusout", later);
+      document.removeEventListener("parley:kb", onKeys);
     };
   }, [count, pathname]);
   return (

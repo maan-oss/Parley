@@ -25,7 +25,7 @@ import { spring } from "./motion";
 import { playAppSound } from "./tones";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
-import { DECK, PlusDeck } from "./plus-deck";
+import { BubbleChat, DECK, PlusDeck } from "./plus-deck";
 import { PlusLooks } from "./plus-looks";
 import { PlusSticker, stickerName } from "./sticker-art";
 
@@ -332,7 +332,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           a row each, each opening its drawer. A computer has room for two columns: the stack and the way in stay in view on
           the left while the list goes on at the right. */}
       <div className="grid grid-cols-1 gap-x-10 @[40rem]/plus:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @[40rem]/plus:items-start">
-        <div className="flex flex-col items-center pt-5 text-center @[40rem]/plus:sticky @[40rem]/plus:top-2 @[40rem]/plus:pt-8" data-plus-hero>
+        <div className="flex flex-col items-center pt-5 text-center @[40rem]/plus:sticky @[40rem]/plus:top-2 @[40rem]/plus:overflow-x-clip @[40rem]/plus:pt-8" data-plus-hero>
           <PlusDeck keys={deck} onOpen={openPerk} />
           <h2 className="mt-6 text-[28px] leading-tight font-bold tracking-[-0.024em] text-balance">{plusNow ? t("settings.plus.activeTitle") : t("settings.plus.title")}</h2>
           {plusNow ? (
@@ -540,7 +540,7 @@ function LooksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.plus.row.looks")}>
-      <div className="pb-6" data-plus-sheet="looks">
+      <div className="px-4 pb-6 md:px-5" data-plus-sheet="looks">
         <PlusLooks premium />
       </div>
     </Sheet>
@@ -636,15 +636,12 @@ function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolea
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.plus.row.bubbles")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-sheet="bubbles">
-        <div aria-hidden data-chat-bubble={shape} className="relative flex h-[188px] flex-col justify-center gap-3 overflow-hidden rounded-[26px] px-5" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${shape}@${colour}`) : {}) }}>
-          <span data-bubble-face className="deck-bubble flex h-11 w-[64%] items-center self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) px-4 [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]">
-            <span className="h-[7px] w-[70%] rounded-full bg-black/20" />
-          </span>
-          <span data-bubble-face data-mine className="deck-bubble flex h-[64px] w-[76%] flex-col justify-center gap-2.5 self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) px-4 [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]">
-            <span className="h-[7px] w-[78%] rounded-full" style={{ background: "color-mix(in oklab, var(--bubble-out-text) 55%, transparent)" }} />
-            <span className="h-[7px] w-[46%] rounded-full" style={{ background: "color-mix(in oklab, var(--bubble-out-text) 40%, transparent)" }} />
-          </span>
+        {/* A chat in the style chosen, as it will look: the bubbles ease from one style's shape and finish into the next. */}
+        <div aria-hidden data-chat-bubble={shape} className="relative flex h-[176px] flex-col justify-center overflow-hidden rounded-[26px] px-4" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${shape}@${colour}`) : {}) }}>
+          <BubbleChat big />
         </div>
+        {/* Each style as a small swatch of itself (a received bubble and a sent one, in that style), its name under it; the
+            chosen one ringed, the ring gliding to the next. */}
         <div role="radiogroup" aria-label={t("thread.wallpaper.bubbleGroup")} className="grid grid-cols-3 gap-2">
           {PLUS_BUBBLES.map((id) => {
             const on = shape === id;
@@ -660,11 +657,19 @@ function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolea
                   show(next);
                   later(() => act({ type: "settings", patch: { bubbleDefault: next } }));
                 }}
-                className="relative h-11 rounded-full text-[14px] font-medium transition-transform duration-150 active:scale-[0.97]"
+                className="relative flex flex-col items-stretch gap-1.5 rounded-[20px] p-1.5 pb-2 transition-transform duration-150 active:scale-[0.97]"
               >
-                <span aria-hidden className="glass absolute inset-0 rounded-full" />
-                {on && <motion.span layoutId="plus-bubble-on" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />}
-                <span className={cn("relative", on ? "text-(--metal-text)" : "text-foreground/80")}>{bubbleName(id, t)}</span>
+                {on && <motion.span layoutId="plus-bubble-on" transition={reduce ? { duration: 0 } : spring} aria-hidden className="absolute inset-0 rounded-[20px] bg-foreground/[0.05] shadow-[inset_0_0_0_2px_var(--metal-mid)]" />}
+                <span
+                  aria-hidden
+                  data-chat-bubble={id}
+                  className="relative flex h-[60px] flex-col justify-center gap-[5px] overflow-hidden rounded-[14px] px-2.5"
+                  style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}
+                >
+                  <span data-bubble-face className="h-[17px] w-[54%] self-start rounded-[calc(var(--bubble-radius)*0.55)] rounded-es-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
+                  <span data-bubble-face data-mine className="h-[20px] w-[68%] self-end rounded-[calc(var(--bubble-radius)*0.55)] rounded-ee-[calc(var(--bubble-corner)*0.55)] bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
+                </span>
+                <span className={cn("relative text-center text-[13.5px] transition-colors duration-200", on ? "font-semibold text-foreground" : "font-medium text-foreground/70")}>{bubbleName(id, t)}</span>
               </button>
             );
           })}

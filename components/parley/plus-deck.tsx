@@ -4,19 +4,20 @@
 // playing and the next two fanned out behind it. Every few seconds the front card is dealt away to the side and the next one
 // comes forward; a swipe deals them by hand, and a tap opens that thing's drawer. Each card is its own small moving picture
 // made of the real thing: the sticker sets taking turns on their own grounds, a phone going from the portrait header to the
-// bar to a chat, one bubble turning through the bubble styles, the icons, the colours, the ringtones' covers. Words are drawn
-// as bars, so the cards read the same in every language. Under reduced motion nothing moves by itself.
+// bar to a chat, a chat turning through the bubble styles (in the reader's language), the icons, the colours, the ringtones'
+// covers. Under reduced motion nothing moves by itself.
 
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, type PanInfo } from "motion/react";
+import { CheckCheck } from "lucide-react";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, plusSetOf } from "@/lib/stickers";
 import { THEME_DOTS } from "@/lib/plus-colours";
 import { cn } from "@/lib/cn";
 import { bubbleColourStyle } from "@/lib/bubbles";
 import type { RingtoneName } from "@/lib/ringtones";
-import { useT } from "./i18n";
+import { useI18n, useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
 import { LOOKS, LookPhone, useCycle, useInView, type Look } from "./plus-showcase";
 import { PERKS, iconSrc, type PerkKey } from "./plus-perks";
@@ -40,7 +41,7 @@ function placeOf(rel: number, n: number, dealtLeft: boolean) {
   if (rel === 0) return { x: "0%", y: 0, rotate: 0, scale: 1, opacity: 1, zIndex: n + 2 };
   if (rel === 1) return { x: "7%", y: -10, rotate: 4.5, scale: 0.93, opacity: 1, zIndex: n + 1 };
   if (rel === 2) return { x: "-7%", y: -16, rotate: -4.5, scale: 0.87, opacity: 1, zIndex: n };
-  if (rel === n - 1) return { x: dealtLeft ? "-118%" : "118%", y: 18, rotate: dealtLeft ? -12 : 12, scale: 0.94, opacity: 0, zIndex: n + 3 };
+  if (rel === n - 1) return { x: dealtLeft ? "-132%" : "132%", y: 26, rotate: dealtLeft ? -14 : 14, scale: 0.96, opacity: 0, zIndex: n + 3 };
   return { x: "0%", y: -18, rotate: 0, scale: 0.8, opacity: 0, zIndex: 1 };
 }
 
@@ -54,6 +55,13 @@ export function PlusDeck({ onOpen, keys = DECK, className }: { onOpen: (key: Per
   const [left, setLeft] = useState(true);
   const [held, setHeld] = useState(false);
   const dragged = useRef(false);
+  // As the page opens, the stack is dealt onto the table: the front card rises into place and the two behind it fan out
+  // from under it, a beat apart. Only the first time; after that the cards move only to deal.
+  const [entered, setEntered] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setEntered(true), 900);
+    return () => window.clearTimeout(id);
+  }, []);
   const deal = (step: 1 | -1) => {
     setLeft(step === 1);
     setFront((f) => (f + step + n) % n);
@@ -81,6 +89,10 @@ export function PlusDeck({ onOpen, keys = DECK, className }: { onOpen: (key: Per
           const rel = (i - front + n) % n;
           const top = rel === 0;
           const place = placeOf(rel, n, left);
+          // The card being dealt away keeps its picture and stays solid as it flies off to the side, only fading once it is
+          // nearly clear of the stack: fading all the way, it was a see-through ghost over the card coming forward, and it had
+          // already gone blank the moment it left the front.
+          const leaving = rel === n - 1 && n > 2;
           return (
             <motion.button
               key={k}
@@ -91,10 +103,20 @@ export function PlusDeck({ onOpen, keys = DECK, className }: { onOpen: (key: Per
               data-plus-deck-card={k}
               data-front={top ? "" : undefined}
               className="absolute inset-0 origin-[50%_85%] touch-pan-y overflow-hidden rounded-[34px] text-start shadow-[0_26px_50px_-26px_rgb(15_12_30/0.6),0_0_0_1px_rgb(255_255_255/0.07)_inset] outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              style={{ zIndex: place.zIndex, pointerEvents: top ? "auto" : "none" }}
-              initial={false}
-              animate={{ x: place.x, y: place.y, rotate: place.rotate, scale: place.scale, opacity: place.opacity }}
-              transition={reduce ? { duration: 0 } : SPRING}
+              // Its fade is a variable of its own (--deck-o), moved frame by frame with its place: an opacity the browser ran on
+              // its own clock finished early whenever the page was busy, and the card went see-through before it had moved.
+              style={{ zIndex: place.zIndex, pointerEvents: top ? "auto" : "none", opacity: "var(--deck-o)" }}
+              initial={reduce || rel > 2 ? false : { x: "0%", y: 28, rotate: 0, scale: rel === 0 ? 0.92 : 0.88, "--deck-o": 0 }}
+              animate={{ x: place.x, y: place.y, rotate: place.rotate, scale: place.scale, "--deck-o": place.opacity }}
+              transition={
+                reduce
+                  ? { duration: 0 }
+                  : !entered && rel <= 2
+                    ? { ...SPRING, delay: rel === 0 ? 0.04 : 0.14 + rel * 0.06, "--deck-o": { duration: 0.22, delay: rel === 0 ? 0.04 : 0.14 + rel * 0.06 } }
+                    : leaving
+                      ? { ...SPRING, "--deck-o": { duration: 0.16, delay: 0.24, ease: "easeIn" } }
+                      : SPRING
+              }
               drag={top && n > 1 ? "x" : false}
               dragSnapToOrigin
               dragElastic={0.55}
@@ -112,9 +134,9 @@ export function PlusDeck({ onOpen, keys = DECK, className }: { onOpen: (key: Per
                 if (!dragged.current) onOpen(k);
               }}
             >
-              <DeckCard perk={k} on={top && seen && !reduce} near={rel <= 2} />
-              {/* The cards behind sink back a little into the dark. */}
-              <motion.span aria-hidden className="pointer-events-none absolute inset-0 bg-black" initial={false} animate={{ opacity: rel === 0 ? 0 : rel === 1 ? 0.14 : 0.26 }} transition={reduce ? { duration: 0 } : SPRING} />
+              <DeckCard perk={k} on={(top || leaving) && seen && !reduce} near={rel <= 2 || rel === n - 1} />
+              {/* The cards behind sink back a touch, no more: darker, they read as grey mud round the front card. */}
+              <motion.span aria-hidden className="pointer-events-none absolute inset-0 bg-black" initial={false} animate={{ opacity: rel === 0 || leaving ? 0 : rel === 1 ? 0.05 : 0.1 }} transition={reduce ? { duration: 0 } : SPRING} />
             </motion.button>
           );
         })}
@@ -148,24 +170,28 @@ function DeckCard({ perk, on, near }: { perk: PerkKey; on: boolean; near: boolea
 }
 
 // The three sets taking turns, each on its own ground: one face from each in turn, playing, the next popping in as one goes.
+// Three turns fit inside the card's time in front (DEAL_MS) with room to spare, so a new face is never popping in just as
+// the card is dealt away.
 const STICKER_TURNS = ["plus-hi", "plus-bao-laughing", "plus-kiko-inLove", "plus-partyFace", "plus-bao-starStruck", "plus-kiko-cool"];
 function StickersCard({ on }: { on: boolean }) {
-  const at = useCycle(STICKER_TURNS.length, 1400, on);
+  const at = useCycle(STICKER_TURNS.length, 1250, on);
   const id = STICKER_TURNS[at];
   const set = plusSetOf(id) ?? PLUS_SETS[0];
   return (
     <span className="absolute inset-0">
+      {/* The next set's ground fades in over the last one, which stays solid under it until it is covered: two grounds
+          crossfading were each half see-through midway, and the cards behind showed through the front one. */}
       {PLUS_SETS.map((s) => (
-        <span key={s.id} className="absolute inset-0 transition-opacity duration-700" style={{ background: s.bg, opacity: s.id === set.id ? 1 : 0 }} />
+        <span key={s.id} className={cn("absolute inset-0 transition-opacity", s.id === set.id ? "z-[1] opacity-100 duration-700" : "z-0 opacity-0 delay-700 duration-0")} style={{ background: s.bg }} />
       ))}
-      <span className="absolute inset-x-0 top-[9%] flex justify-center gap-1.5">
+      <span className="absolute inset-x-0 top-[9%] z-[2] flex justify-center gap-1.5">
         {PLUS_SETS.map((s) => (
           <span key={s.id} className={cn("rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors duration-500", s.id === set.id ? "bg-white/85 text-[#2b2140] shadow-[0_4px_12px_-6px_rgb(0_0_0/0.35)]" : "bg-white/30 text-[#2b2140]/60")}>
             {s.title}
           </span>
         ))}
       </span>
-      <span key={id} className="deck-pop absolute inset-x-[12%] top-[22%] bottom-[6%]">
+      <span key={id} className="deck-pop absolute inset-x-[12%] top-[22%] bottom-[6%] z-[2]">
         <PlusStickerArt id={id} playing={on} />
       </span>
     </span>
@@ -187,22 +213,49 @@ function LooksCard({ on }: { on: boolean }) {
   );
 }
 
-// One bubble, large, turning through the bubble styles on a Plus wallpaper; the style's name under it.
+// Two messages in a bubble style, as they look in a chat: one received, one sent, each with its time, the sent one with its
+// ticks, on whatever ground is under them (the chat's style comes from the nearest data-chat-bubble). The words are the app's
+// own sample lines (Appearance's), without their emoji. `big`: the deck's card, a little larger.
+export function BubbleChat({ big = false }: { big?: boolean }) {
+  const { t, format } = useI18n();
+  const plain = (s: string) => s.replace(/\p{Extended_Pictographic}\uFE0F?/gu, "").trim();
+  const [early, late] = useMemo(() => {
+    const d = new Date();
+    d.setHours(9, 41, 0, 0);
+    return [d.getTime(), d.getTime() + 60_000];
+  }, []);
+  const text = big ? "text-[15px] leading-[1.32] px-3.5 pt-2 pb-[7px]" : "text-[14px] leading-[1.3] px-3 pt-[7px] pb-[6px]";
+  return (
+    <span className="flex w-full flex-col gap-2">
+      {/* The time sits at the end of the words' last line, or under them at the far end when the line is full, as a chat's
+          own bubbles keep it. */}
+      <span data-bubble-face className={cn("deck-bubble flex max-w-[88%] flex-wrap items-end gap-x-2 self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) text-foreground [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
+        <span className="min-w-0">{plain(t("settings.appearance.previewIn"))}</span>
+        <span suppressHydrationWarning className="ms-auto translate-y-[1px] text-[10.5px] leading-[1.6] text-muted-foreground tabular-nums">
+          {format.clock(early)}
+        </span>
+      </span>
+      <span data-bubble-face data-mine className={cn("deck-bubble flex max-w-[88%] flex-wrap items-end gap-x-2 self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) text-(--bubble-out-text) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]", text)}>
+        <span className="min-w-0">{plain(t("settings.appearance.previewOut"))}</span>
+        <span className="ms-auto inline-flex translate-y-[1px] items-center gap-[3px] text-[10.5px] leading-[1.6] tabular-nums">
+          <span suppressHydrationWarning className="opacity-65">{format.clock(late)}</span>
+          <CheckCheck size={14} strokeWidth={2.2} aria-hidden className="text-(--read-on-out)" />
+        </span>
+      </span>
+    </span>
+  );
+}
+
+// A chat turning through the bubble styles on a Plus wallpaper, each style's shape and finish easing into the next.
 const BUBBLE_TURNS = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
 function BubbleCard({ on }: { on: boolean }) {
-  const at = useCycle(BUBBLE_TURNS.length, 1150, on);
+  const at = useCycle(BUBBLE_TURNS.length, 1400, on);
   const style = BUBBLE_TURNS[at];
   const wall = findWallpaper("plus-dawn");
   return (
     <span className="absolute inset-0" style={{ background: wall?.css, ...bubbleColourStyle(`${style}@#6a5cf0`) }} data-chat-bubble={style}>
-      <span className="absolute inset-x-[10%] top-[24%] flex flex-col gap-3">
-        <span data-bubble-face className="deck-bubble h-11 w-[62%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]">
-          <span className="ms-4 mt-[18px] block h-[7px] w-[64%] rounded-full bg-black/20" />
-        </span>
-        <span data-bubble-face data-mine className="deck-bubble h-[72px] w-[78%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]">
-          <span className="ms-4 mt-[20px] block h-[8px] w-[70%] rounded-full" style={{ background: "color-mix(in oklab, var(--bubble-out-text) 55%, transparent)" }} />
-          <span className="ms-4 mt-2.5 block h-[8px] w-[44%] rounded-full" style={{ background: "color-mix(in oklab, var(--bubble-out-text) 40%, transparent)" }} />
-        </span>
+      <span className="absolute inset-x-[7%] top-[26%] flex">
+        <BubbleChat big />
       </span>
       <span className="absolute inset-x-0 bottom-[9%] flex justify-center gap-1.5">
         {BUBBLE_TURNS.map((b, i) => (
@@ -306,12 +359,12 @@ function WallpapersCard({ on }: { on: boolean }) {
   return (
     <span className="absolute inset-0">
       {WALL_TURNS.map((w, i) => (
-        <span key={w} className="absolute inset-0 transition-opacity duration-700" style={{ background: findWallpaper(w)?.css, opacity: i === at ? 1 : 0 }} />
+        <span key={w} className={cn("absolute inset-0 transition-opacity", i === at ? "z-[1] opacity-100 duration-700" : "z-0 opacity-0 delay-700 duration-0")} style={{ background: findWallpaper(w)?.css }} />
       ))}
-      {scene && on && <LivingWallpaper key={id} scene={scene} still={false} className="deck-fade absolute inset-0" />}
-      <span className="absolute inset-x-[12%] bottom-[14%] flex flex-col gap-2">
-        <span className="h-9 w-[60%] self-start rounded-[16px] rounded-es-[6px] bg-white/90 shadow-[0_2px_8px_-4px_rgb(0_0_0/0.4)]" />
-        <span className="h-9 w-[48%] self-end rounded-[16px] rounded-ee-[6px] bg-[#1f1d1a]/90 shadow-[0_2px_8px_-4px_rgb(0_0_0/0.4)]" />
+      {scene && on && <LivingWallpaper key={id} scene={scene} still={false} className="deck-fade absolute inset-0 z-[2]" />}
+      {/* A chat over it, in glass bubbles, so the wallpaper moves behind real words. */}
+      <span data-chat-bubble="glass" className="absolute inset-x-[7%] bottom-[11%] z-[3] flex">
+        <BubbleChat />
       </span>
     </span>
   );
