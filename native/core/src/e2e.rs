@@ -591,6 +591,37 @@ impl E2e {
         parse_payload(&text)
     }
 
+    /// Opens a batch of earlier messages another device of this account sealed for this one (lib/e2e/history.ts). Their texts,
+    /// and the keys of encrypted groups it carries, are kept with the session that opened it. Returns how many messages it held.
+    pub async fn open_history_batch(&self, cipher: &str, user_id: &str) -> Option<usize> {
+        let mut st = self.lock.lock().await;
+        let envelope = parse_envelope(cipher)?;
+        let mut count = 0usize;
+        let counted = &mut count;
+        self.decrypt(&mut st, &envelope, user_id, |text| {
+            let Ok(v) = serde_json::from_str::<Value>(text) else { return vec![] };
+            if v.get("v").and_then(|x| x.as_i64()) != Some(ENVELOPE_VERSION) {
+                return vec![];
+            }
+            let mut items: Vec<(String, Value)> = Vec::new();
+            for m in v.get("messages").and_then(|x| x.as_array()).into_iter().flatten() {
+                let (Some(id), Some(p)) = (m.get("id").and_then(|x| x.as_str()), m.get("p")) else { continue };
+                if id.is_empty() || id.len() > 100 || !is_payload(p) {
+                    continue;
+                }
+                items.push((id.to_string(), p.clone()));
+            }
+            *counted = items.len();
+            for k in v.get("keys").and_then(|x| x.as_array()).into_iter().flatten() {
+                let (Some(chat), Some(key)) = (k.get("chatId").and_then(|x| x.as_str()), k.get("key").and_then(|x| x.as_str())) else { continue };
+                items.push((format!("group:{chat}"), json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } })));
+            }
+            plain_writes(&items)
+        })
+        .await?;
+        Some(count)
+    }
+
     /// Opens a draft's envelope (not kept as a message).
     pub async fn open_sealed(&self, cipher: &str, user_id: &str) -> Option<Value> {
         let mut st = self.lock.lock().await;

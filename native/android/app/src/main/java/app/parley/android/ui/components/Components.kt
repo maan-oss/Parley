@@ -1,0 +1,272 @@
+package app.parley.android.ui.components
+
+import android.graphics.Bitmap
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.parley.android.ParleyApp
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.LineIcon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.theme.Motion
+import app.parley.android.ui.theme.P
+import app.parley.android.ui.theme.hueColors
+import androidx.compose.foundation.text.BasicText
+
+/** A tap target that gives under the finger (a slight shrink and dim), the way iOS controls do. No ripple. */
+fun Modifier.press(enabled: Boolean = true, scaleTo: Float = 0.96f, haptic: Boolean = false, role: Role = Role.Button, onClick: () -> Unit): Modifier = composed {
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed) scaleTo else 1f, Motion.press, label = "press")
+    val alpha by animateFloatAsState(if (pressed) 0.72f else 1f, Motion.press, label = "pressAlpha")
+    val feel = LocalHapticFeedback.current
+    this
+        .graphicsLayer {
+            scaleX = scale
+            scaleY = scale
+            this.alpha = alpha
+        }
+        .clickable(interactionSource = source, indication = null, enabled = enabled, role = role) {
+            if (haptic) feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onClick()
+        }
+}
+
+@Composable
+fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modifier: Modifier = Modifier, maxLines: Int = Int.MAX_VALUE, align: TextAlign? = null, weight: FontWeight? = null) {
+    BasicText(
+        text = text,
+        modifier = modifier,
+        style = style.copy(color = color, textAlign = align ?: style.textAlign, fontWeight = weight ?: style.fontWeight),
+        maxLines = maxLines,
+        overflow = TextOverflow.Ellipsis,
+    )
+}
+
+/** A person's or a group's picture: their photo, or their initials on their hue's gradient. */
+@Composable
+fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier = Modifier, online: Boolean = false) {
+    val repo = ParleyApp.instance.repo
+    var bmp by remember(photo) { mutableStateOf<Bitmap?>(if (photo.isNotEmpty()) repo.cachedPicture(photo) else null) }
+    LaunchedEffect(photo) {
+        if (photo.isNotEmpty() && bmp == null) bmp = repo.picture(photo, maxSide = 256)
+    }
+    Box(modifier.size(size)) {
+        val shape = CircleShape
+        if (bmp != null) {
+            Image(bmp!!.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).clip(shape))
+        } else {
+            val (a, b) = hueColors(hue)
+            Box(Modifier.size(size).clip(shape).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
+                Txt(initials(name), P.type.headline.copy(fontSize = (size.value * 0.36f).sp, lineHeight = (size.value * 0.4f).sp), color = Color.White, weight = FontWeight.SemiBold)
+            }
+        }
+        if (online) {
+            val dot = (size.value * 0.26f).dp
+            Box(
+                Modifier.align(Alignment.BottomEnd).size(dot).clip(CircleShape).background(P.colors.background).padding((dot.value * 0.18f).dp).clip(CircleShape).background(P.colors.online),
+            )
+        }
+    }
+}
+
+fun initials(name: String): String {
+    val parts = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+    return when {
+        parts.isEmpty() -> "?"
+        parts.size == 1 -> parts[0].take(2).uppercase()
+        else -> (parts[0].take(1) + parts[1].take(1)).uppercase()
+    }
+}
+
+/** A round button with its own solid background (header and footer controls never sit on a band). */
+@Composable
+fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, size: Dp = 40.dp, iconSize: Dp = 20.dp, dark: Boolean = false, onClick: () -> Unit) {
+    val c = P.colors
+    Box(
+        modifier
+            .size(size)
+            .press(onClick = onClick)
+            .clip(CircleShape)
+            .background(if (dark) c.primary else c.muted),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, if (dark) c.onPrimary else c.foreground, size = iconSize, stroke = 2f)
+    }
+}
+
+/** The main button of a screen: dark, full pill. */
+@Composable
+fun PrimaryButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false, onClick: () -> Unit) {
+    val c = P.colors
+    Box(
+        modifier
+            .height(52.dp)
+            .press(enabled = enabled && !busy, scaleTo = 0.98f, onClick = onClick)
+            .clip(CircleShape)
+            .background(if (enabled) c.primary else c.muted),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (busy) Spinner(color = c.onPrimary, size = 20.dp)
+        else Txt(text, P.type.headline, color = if (enabled) c.onPrimary else c.mutedForeground)
+    }
+}
+
+@Composable
+fun SecondaryButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = P.colors
+    Box(
+        modifier.height(52.dp).press(scaleTo = 0.98f, onClick = onClick).clip(CircleShape).background(c.card).border(1.dp, c.border, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) { Txt(text, P.type.headline) }
+}
+
+/** A text field with a solid background in every state. */
+@Composable
+fun Field(
+    value: String,
+    onChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier,
+    password: Boolean = false,
+    keyboard: KeyboardType = KeyboardType.Text,
+    ime: ImeAction = ImeAction.Next,
+    lead: LineIcon? = null,
+    height: Dp = 52.dp,
+) {
+    val c = P.colors
+    Row(
+        modifier.height(height).clip(RoundedCornerShape(16.dp)).background(c.card).border(1.dp, c.border, RoundedCornerShape(16.dp)).padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (lead != null) {
+            Icon(lead, c.mutedForeground, size = 18.dp)
+            Spacer(Modifier.width(10.dp))
+        }
+        Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+            if (value.isEmpty()) Txt(placeholder, P.type.body, color = c.mutedForeground, maxLines = 1)
+            BasicTextField(
+                value = value,
+                onValueChange = onChange,
+                singleLine = true,
+                textStyle = P.type.body.copy(color = c.foreground),
+                cursorBrush = SolidColor(c.foreground),
+                visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+                keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboard, imeAction = ime),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
+}
+
+/** The search field at the top of a list. */
+@Composable
+fun SearchField(value: String, onChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
+    Field(value, onChange, placeholder, modifier.fillMaxWidth(), lead = Lucide.search, ime = ImeAction.Search, height = 44.dp)
+}
+
+/** A filter chip: dark when chosen, card otherwise. */
+@Composable
+fun Chip(text: String, selected: Boolean, onClick: () -> Unit) {
+    val c = P.colors
+    Box(
+        Modifier
+            .height(34.dp)
+            .press(scaleTo = 0.95f, onClick = onClick)
+            .clip(CircleShape)
+            .background(if (selected) c.primary else c.card)
+            .border(1.dp, if (selected) c.primary else c.border, CircleShape)
+            .padding(horizontal = 14.dp),
+        contentAlignment = Alignment.Center,
+    ) { Txt(text, P.type.subhead, color = if (selected) c.onPrimary else c.foreground, weight = FontWeight.Medium) }
+}
+
+@Composable
+fun Badge(count: Int, muted: Boolean = false) {
+    val c = P.colors
+    Box(
+        Modifier.height(22.dp).widthIn(min = 22.dp).clip(CircleShape).background(if (muted) c.mutedForeground else c.primary).padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) { Txt(if (count > 999) "999+" else count.toString(), P.type.caption.copy(fontSize = 12.sp), color = c.onPrimary, weight = FontWeight.SemiBold) }
+}
+
+/** A card of rows (settings and lists), rounded, on the card colour. */
+@Composable
+fun Card(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val c = P.colors
+    Box(modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(22.dp), ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(RoundedCornerShape(22.dp)).background(c.card)) { content() }
+}
+
+@Composable
+fun Divider(modifier: Modifier = Modifier, start: Dp = 0.dp) {
+    Box(modifier.fillMaxWidth().padding(start = start).height(0.5.dp).background(P.colors.foreground.copy(alpha = 0.12f)))
+}
+
+@Composable
+fun Spinner(color: Color, size: Dp = 22.dp) {
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "spin")
+    val angle by t.animateFloat(
+        initialValue = 0f,
+        targetValue = 360f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(800, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "a",
+    )
+    androidx.compose.foundation.Canvas(Modifier.size(size).graphicsLayer { rotationZ = angle }) {
+        drawArc(color, 0f, 270f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 2.4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+    }
+}
+
+@Composable
+fun RowSpaced(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { content() }
+}

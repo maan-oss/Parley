@@ -1,0 +1,491 @@
+package app.parley.android.ui.thread
+
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.parley.android.ParleyApp
+import app.parley.android.ui.components.Avatar
+import app.parley.android.ui.components.CircleButton
+import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.When
+import app.parley.android.ui.components.press
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.LineIcon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.nav.Navigator
+import app.parley.android.ui.nav.Route
+import app.parley.android.ui.theme.Motion
+import app.parley.android.ui.theme.P
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import uniffi.parley_core.MessageRow
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+private sealed interface Item {
+    val key: String
+
+    data class Msg(val m: MessageRow, val run: Run, val time: String) : Item { override val key = m.id }
+    data class Day(val label: String, val at: Long) : Item { override val key = "day:$at" }
+    data object Lock : Item { override val key = "lock" }
+}
+
+val REACTIONS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏")
+
+@Composable
+fun ThreadScreen(nav: Navigator, chatId: String) {
+    val repo = ParleyApp.instance.repo
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val chat = remember(chats, chatId) { chats.firstOrNull { it.id == chatId } ?: repo.chat(chatId) }
+    val messages by remember(chatId) { repo.messages(chatId) }.collectAsStateWithLifecycle(initialValue = remember(chatId) { repo.engine.messages(chatId, null, 400) })
+    val typingAll by repo.typing.collectAsStateWithLifecycle()
+    val typing = typingAll[chatId].orEmpty()
+    val group = chat?.kind != "direct"
+    var replyTo by remember { mutableStateOf<MessageRow?>(null) }
+    var menuFor by remember { mutableStateOf<MessageRow?>(null) }
+    val list = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val items = remember(messages) { buildItems(messages) }
+
+    // Everything here has been seen: the chat's unread count goes, and the other side's ticks turn read.
+    LaunchedEffect(messages.size, chat?.unread) { if ((chat?.unread ?: 0) > 0) repo.read(chatId) }
+    // A new message of mine, or one arriving while at the bottom, keeps the newest in view.
+    val newest = messages.lastOrNull()?.id
+    LaunchedEffect(newest) {
+        if (newest != null && (list.firstVisibleItemIndex <= 2 || messages.lastOrNull()?.mine == true)) list.animateScrollToItem(0)
+    }
+
+    BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background)) {
+        val bubbleMax = maxWidth * 0.8f
+        Column(Modifier.fillMaxSize().imePadding()) {
+            LazyColumn(
+                state = list,
+                reverseLayout = true,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                contentPadding = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 64.dp, bottom = 10.dp),
+            ) {
+                items(items, key = { it.key }, contentType = { it::class }) { item ->
+                    when (item) {
+                        is Item.Msg -> MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) })
+                        is Item.Day -> DayLabel(item.label)
+                        Item.Lock -> LockNotice()
+                    }
+                }
+            }
+            Composer(
+                chatId = chatId,
+                replyTo = replyTo,
+                onCancelReply = { replyTo = null },
+                onSend = { text ->
+                    repo.send(chatId, text, replyTo?.id)
+                    replyTo = null
+                    scope.launch { list.animateScrollToItem(0) }
+                },
+            )
+        }
+        ThreadHeader(nav, chat, typing, group)
+        val atBottom by remember { derivedStateOf { list.firstVisibleItemIndex <= 1 } }
+        AnimatedVisibility(!atBottom, Modifier.align(Alignment.BottomEnd).imePadding().navigationBarsPadding().padding(end = 14.dp, bottom = 84.dp), enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
+            CircleButton(Lucide.arrowDown, "Newest", size = 42.dp) { scope.launch { list.animateScrollToItem(0) } }
+        }
+        menuFor?.let { m ->
+            MessageMenu(m, onDismiss = { menuFor = null }, onReact = { e ->
+                val mine = m.reactions.firstOrNull { it.mine }?.emoji
+                repo.react(m.id, if (mine == e) "" else e)
+                menuFor = null
+            }, onReply = { replyTo = m; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null })
+        }
+    }
+}
+
+private fun buildItems(messages: List<MessageRow>): List<Item> {
+    val out = ArrayList<Item>(messages.size + 8)
+    var lastDay = -1L
+    for ((i, m) in messages.withIndex()) {
+        val day = When.dayKey(m.createdAt)
+        if (day != lastDay) {
+            out.add(Item.Day(When.day(m.createdAt), day))
+            lastDay = day
+        }
+        val prev = messages.getOrNull(i - 1)
+        val next = messages.getOrNull(i + 1)
+        val first = prev == null || prev.senderId != m.senderId || When.dayKey(prev.createdAt) != day || m.createdAt - prev.createdAt > 5 * 60_000
+        val last = next == null || next.senderId != m.senderId || When.dayKey(next.createdAt) != day || next.createdAt - m.createdAt > 5 * 60_000
+        out.add(Item.Msg(m, Run(first, last), When.clock(m.createdAt)))
+    }
+    out.add(0, Item.Lock)
+    out.reverse()
+    return out
+}
+
+@Composable
+private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, onReply: () -> Unit, onHold: () -> Unit, onRetry: () -> Unit) {
+    val m = item.m
+    val feel = LocalHapticFeedback.current
+    val drag = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    var armed by remember { mutableStateOf(false) }
+    val threshold = 64f * androidx.compose.ui.platform.LocalDensity.current.density
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .padding(top = if (item.run.first) 6.dp else 1.5.dp, bottom = if (m.reactions.isNotEmpty()) 14.dp else 0.dp)
+            .pointerInput(m.id) {
+                detectHorizontalDragGestures(
+                    onDragEnd = {
+                        if (armed) onReply()
+                        armed = false
+                        scope.launch { drag.animateTo(0f, spring(dampingRatio = 0.7f, stiffness = 500f)) }
+                    },
+                    onDragCancel = { scope.launch { drag.animateTo(0f) } },
+                ) { change, dx ->
+                    val next = (drag.value + dx).coerceIn(0f, threshold * 1.4f)
+                    if (next > 0f) change.consume()
+                    scope.launch { drag.snapTo(next) }
+                    if (!armed && next >= threshold) {
+                        armed = true
+                        feel.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    } else if (armed && next < threshold) armed = false
+                }
+            },
+    ) {
+        // The reply arrow that appears as the message is pulled right.
+        val pulled = (drag.value / threshold).coerceIn(0f, 1f)
+        if (pulled > 0.02f) {
+            Box(Modifier.align(Alignment.CenterStart).padding(start = 14.dp).graphicsLayer { alpha = pulled; scaleX = 0.6f + 0.4f * pulled; scaleY = 0.6f + 0.4f * pulled }.size(32.dp).clip(CircleShape).background(P.colors.muted), contentAlignment = Alignment.Center) {
+                Icon(Lucide.reply, P.colors.foreground, size = 17.dp)
+            }
+        }
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .offset { androidx.compose.ui.unit.IntOffset(drag.value.roundToInt(), 0) }
+                .padding(horizontal = 10.dp),
+            horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start,
+        ) {
+            Box {
+                Bubble(
+                    m,
+                    item.run,
+                    group,
+                    item.time,
+                    bubbleMax,
+                    Modifier.pointerInput(m.id) {
+                        detectTapGestures(
+                            onLongPress = {
+                                feel.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onHold()
+                            },
+                            onTap = { if (m.ticks == "failed") onRetry() },
+                        )
+                    },
+                )
+                if (m.reactions.isNotEmpty()) {
+                    Reactions(m, Modifier.align(if (m.mine) Alignment.BottomEnd else Alignment.BottomStart).offset(y = 16.dp).padding(horizontal = 8.dp))
+                }
+            }
+            if (m.ticks == "failed") {
+                Txt("Not sent. Tap to try again.", P.type.caption, color = P.colors.destructive, modifier = Modifier.padding(top = 3.dp, end = 4.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun Reactions(m: MessageRow, modifier: Modifier) {
+    val c = P.colors
+    Row(
+        modifier
+            .shadow(3.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.1f), spotColor = Color.Black.copy(alpha = 0.1f))
+            .clip(CircleShape)
+            .background(c.card)
+            .border(0.5.dp, c.border, CircleShape)
+            .padding(horizontal = 7.dp, vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        for (r in m.reactions.take(4)) BasicText(r.emoji, style = P.type.callout.copy(fontSize = 14.sp))
+        val total = m.reactions.sumOf { it.userIds.size }
+        if (total > 1) Txt(total.toString(), P.type.caption, color = c.mutedForeground, modifier = Modifier.padding(start = 2.dp))
+    }
+}
+
+@Composable
+private fun DayLabel(label: String) {
+    val c = P.colors
+    Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.clip(CircleShape).background(c.card).border(0.5.dp, c.border, CircleShape).padding(horizontal = 12.dp, vertical = 5.dp)) {
+            Txt(label, P.type.footnote, color = c.mutedForeground, weight = FontWeight.Medium)
+        }
+    }
+}
+
+@Composable
+private fun LockNotice() {
+    val c = P.colors
+    Box(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
+        Row(Modifier.clip(RoundedCornerShape(14.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f)
+            Spacer(Modifier.width(6.dp))
+            Txt("Messages and calls are end-to-end encrypted.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
+}
+
+/** The top of a chat: back, who it is with (on its own pill), and the call buttons; no band behind them. */
+@Composable
+private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val other = chat?.otherId?.let { repo.person(it) }
+    val status = when {
+        typing.isNotEmpty() -> if (group) "${repo.person(typing.keys.first())?.name?.substringBefore(' ') ?: "Someone"} is typing…" else "typing…"
+        chat == null -> ""
+        group -> "${chat.memberIds.size} members"
+        chat.online -> "online"
+        else -> When.lastSeen(other?.lastSeen)
+    }
+    Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 10.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        CircleButton(Lucide.chevronLeft, "Back", size = 42.dp, iconSize = 22.dp) { nav.pop() }
+        Spacer(Modifier.width(8.dp))
+        Row(
+            Modifier
+                .weight(1f)
+                .height(48.dp)
+                .shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
+                .clip(CircleShape)
+                .background(c.card)
+                .press(scaleTo = 0.98f) { chat?.otherId?.let { nav.push(Route.Person(it)) } }
+                .padding(start = 4.dp, end = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Avatar(chat?.name ?: "", chat?.hue ?: 0, chat?.photo ?: "", 40.dp)
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f)) {
+                Txt(chat?.name ?: "", P.type.headline.copy(fontSize = 16.sp), maxLines = 1)
+                if (status.isNotEmpty()) Txt(status, P.type.footnote, color = if (typing.isNotEmpty() || chat?.online == true) c.online else c.mutedForeground, maxLines = 1)
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        Row(
+            Modifier.height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp).press { }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp) }
+            Box(Modifier.size(40.dp).press { }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp) }
+        }
+    }
+}
+
+/** The message box. The keyboard never opens by itself; it closes once a message is sent. */
+@Composable
+private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> Unit, onSend: (String) -> Unit) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    var text by rememberSaveable(chatId) { mutableStateOf("") }
+    val focus = LocalFocusManager.current
+    var lastTyping by remember { mutableLongStateOf(0L) }
+    LaunchedEffect(text) {
+        val now = System.currentTimeMillis()
+        if (text.isNotBlank() && now - lastTyping > 2500) {
+            lastTyping = now
+            repo.typing(chatId, true)
+        }
+        if (text.isBlank() && lastTyping != 0L) {
+            lastTyping = 0L
+            repo.typing(chatId, false)
+        }
+    }
+    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 10.dp, end = 10.dp, bottom = 8.dp, top = 4.dp)) {
+        AnimatedVisibility(replyTo != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            replyTo?.let { r ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(16.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(16.dp)).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { ReplyQuote(if (r.mine) "You" else r.senderName, r.body.ifEmpty { app.parley.android.ui.chats.previewText(r.kind, "") }, false) }
+                    Box(Modifier.size(36.dp).press(onClick = onCancelReply), contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp) }
+                }
+            }
+        }
+        Row(verticalAlignment = Alignment.Bottom) {
+            Box(Modifier.size(46.dp).shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).press { }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.plus, c.foreground, size = 22.dp, stroke = 2f)
+            }
+            Spacer(Modifier.width(8.dp))
+            Row(
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 46.dp)
+                    .shadow(6.dp, RoundedCornerShape(23.dp), ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
+                    .clip(RoundedCornerShape(23.dp))
+                    .background(c.card)
+                    .padding(start = 12.dp, end = 5.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(Lucide.faceSlightlySmiling, c.mutedForeground, size = 21.dp)
+                Spacer(Modifier.width(10.dp))
+                Box(Modifier.weight(1f).padding(vertical = 11.dp)) {
+                    if (text.isEmpty()) Txt("Message", P.type.body, color = c.mutedForeground)
+                    BasicTextField(
+                        value = text,
+                        onValueChange = { text = it },
+                        textStyle = P.type.body.copy(color = c.foreground),
+                        cursorBrush = SolidColor(c.foreground),
+                        maxLines = 6,
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                val canSend = text.isNotBlank()
+                val sendScale by animateFloatAsState(if (canSend) 1f else 0.9f, Motion.press, label = "send")
+                Box(
+                    Modifier
+                        .padding(vertical = 3.dp)
+                        .size(40.dp)
+                        .graphicsLayer { scaleX = sendScale; scaleY = sendScale }
+                        .clip(CircleShape)
+                        .background(c.primary)
+                        .press(haptic = canSend) {
+                            if (canSend) {
+                                onSend(text.trim())
+                                text = ""
+                                focus.clearFocus()
+                            }
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(if (canSend) Lucide.arrowUp else Lucide.mic, c.onPrimary, size = 20.dp, stroke = 2.2f)
+                }
+            }
+        }
+    }
+}
+
+/** Held on a message: a bar of reactions and what can be done with it, over a dimmed chat. */
+@Composable
+private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit) {
+    val c = P.colors
+    val context = LocalContext.current
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { appear.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 520f)) }
+    Box(
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer { alpha = appear.value.coerceIn(0f, 1f) }
+            .background(c.scrim)
+            .pointerInput(Unit) { detectTapGestures { onDismiss() } },
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            Modifier.padding(horizontal = 24.dp).graphicsLayer { val s = 0.9f + 0.1f * appear.value; scaleX = s; scaleY = s },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Row(
+                Modifier.shadow(16.dp, CircleShape).clip(CircleShape).background(c.card).padding(horizontal = 8.dp, vertical = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                val mine = m.reactions.firstOrNull { it.mine }?.emoji
+                for (e in REACTIONS) {
+                    Box(
+                        Modifier.size(46.dp).clip(CircleShape).background(if (mine == e) c.muted else Color.Transparent).press(scaleTo = 0.8f, haptic = true) { onReact(e) },
+                        contentAlignment = Alignment.Center,
+                    ) { BasicText(e, style = P.type.title.copy(fontSize = 26.sp)) }
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Box(Modifier.widthIn(max = 320.dp)) { Bubble(m, Run(true, true), false, When.clock(m.createdAt), 300.dp) }
+            Spacer(Modifier.height(12.dp))
+            Column(Modifier.width(250.dp).shadow(16.dp, RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp)).background(c.card)) {
+                MenuRow("Reply", Lucide.reply, onClick = onReply)
+                if (m.body.isNotEmpty() && !m.waiting) MenuRow("Copy", Lucide.copy) {
+                    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("message", m.body))
+                    onDismiss()
+                }
+                MenuRow(if (m.starred) "Unstar" else "Star", Lucide.star, onClick = onStar)
+                MenuRow("Delete for me", Lucide.trash, danger = true) { onDelete(false) }
+                if (m.mine && !m.deleted) MenuRow("Delete for everyone", Lucide.trash, danger = true) { onDelete(true) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MenuRow(label: String, icon: LineIcon, danger: Boolean = false, onClick: () -> Unit) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f, onClick = onClick).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+        Txt(label, P.type.callout, color = if (danger) c.destructive else c.foreground, modifier = Modifier.weight(1f))
+        Icon(icon, if (danger) c.destructive else c.foreground, size = 19.dp)
+    }
+}

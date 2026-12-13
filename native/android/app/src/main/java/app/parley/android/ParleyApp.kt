@@ -1,0 +1,33 @@
+package app.parley.android
+
+import android.app.Application
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
+import app.parley.android.data.Repo
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import uniffi.parley_core.Engine
+
+class ParleyApp : Application() {
+    lateinit var repo: Repo
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+        // The engine opens its database and keeps the account's copy; the screens read from it at once.
+        val engine = Engine(filesDir.absolutePath, System.getProperty("parley.server") ?: BuildConfig.SERVER)
+        repo = Repo(engine, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) = repo.foreground(true)
+            override fun onStop(owner: LifecycleOwner) = repo.foreground(false)
+        })
+    }
+
+    companion object {
+        lateinit var instance: ParleyApp
+            private set
+    }
+}

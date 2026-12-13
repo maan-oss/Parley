@@ -107,6 +107,36 @@ pub struct MessageRow {
     pub meta_json: String,
 }
 
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct CallRow {
+    pub id: String,
+    pub user_id: String,
+    pub name: String,
+    pub hue: i32,
+    pub photo: String,
+    /// "voice" or "video".
+    pub media: String,
+    /// "in" or "out".
+    pub direction: String,
+    /// "answered", "missed" or "declined".
+    pub result: String,
+    pub at: i64,
+    pub duration_s: i64,
+}
+
+/// One person's status updates, as the Updates tab lists them.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct StatusPerson {
+    pub user_id: String,
+    pub name: String,
+    pub hue: i32,
+    pub photo: String,
+    pub count: i32,
+    pub unseen: i32,
+    pub latest_at: i64,
+    pub mine: bool,
+}
+
 #[derive(uniffi::Enum, Clone, Debug)]
 pub enum EngineEvent {
     /// The chat list should be read again.

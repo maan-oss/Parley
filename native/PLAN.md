@@ -9,7 +9,7 @@ The user (Maan) asked for the best, most optimized, fully native Parley ("no mat
 - **Calls**: native libwebrtc later (keeps the SFU + frame encryption).
 - The native app is a new *device* on the account and speaks the exact protocol the web app speaks, so web and native interoperate.
 
-Android test builds use applicationId `app.parley.messenger.native` so they install beside the Play app (`app.parley.messenger`).
+Android test builds use applicationId `app.parley.messenger.beta` so they install beside the Play app (`app.parley.messenger`).
 Nothing goes to Play or the live server without the user's explicit yes. Deploys need his ask each time.
 
 ## Server additions (need a deploy, with his yes)

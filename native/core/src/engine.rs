@@ -208,6 +208,12 @@ impl Engine {
             .map_err(|_| fail("engine.stopped"))?
     }
 
+    /// The site key of the check that a person is signing in (Cloudflare Turnstile), or None when the server has it off.
+    pub async fn bot_site_key(&self) -> Option<String> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.call("botCheckSiteKey", json!([])).await.ok().and_then(|v| v.as_str().map(|s| s.to_string())) }).await.ok().flatten()
+    }
+
     /// Whether a username is taken (as it is typed on the sign-up screen).
     pub async fn handle_taken(&self, handle: String) -> bool {
         let inner = self.inner.clone();
@@ -392,6 +398,70 @@ impl Engine {
         self.rt.spawn(async move { inner.media(&src).await }).await.map_err(|_| fail("engine.stopped"))?
     }
 
+    /// The call history, newest first.
+    pub fn calls(&self) -> Vec<CallRow> {
+        let copy = self.inner.copy.read().unwrap();
+        let mut rows: Vec<CallRow> = copy
+            .calls
+            .iter()
+            .map(|c| {
+                let uid = s(c, "userId").to_string();
+                let u = copy.user(&uid);
+                CallRow {
+                    id: s(c, "id").to_string(),
+                    name: u.map(|u| s(u, "name").to_string()).unwrap_or_default(),
+                    hue: u.map(|u| i(u, "hue") as i32).unwrap_or(0),
+                    photo: u.map(|u| s(u, "photo").to_string()).unwrap_or_default(),
+                    media: s(c, "media").to_string(),
+                    direction: s(c, "direction").to_string(),
+                    result: s(c, "result").to_string(),
+                    at: i(c, "at"),
+                    duration_s: i(c, "duration"),
+                    user_id: uid,
+                }
+            })
+            .collect();
+        rows.sort_by(|a, b| b.at.cmp(&a.at));
+        rows
+    }
+
+    /// Who has status updates up, newest first; this person's own first.
+    pub fn status_people(&self) -> Vec<StatusPerson> {
+        let copy = self.inner.copy.read().unwrap();
+        let me = copy.me_id();
+        let mut by: Vec<StatusPerson> = Vec::new();
+        for st in &copy.statuses {
+            let uid = s(st, "userId").to_string();
+            let at = i(st, "createdAt");
+            let unseen = !b(st, "viewed") && uid != me;
+            if let Some(p) = by.iter_mut().find(|p| p.user_id == uid) {
+                p.count += 1;
+                p.unseen += unseen as i32;
+                p.latest_at = p.latest_at.max(at);
+            } else {
+                let u = copy.user(&uid);
+                by.push(StatusPerson {
+                    name: u.map(|u| s(u, "name").to_string()).unwrap_or_default(),
+                    hue: u.map(|u| i(u, "hue") as i32).unwrap_or(0),
+                    photo: u.map(|u| s(u, "photo").to_string()).unwrap_or_default(),
+                    count: 1,
+                    unseen: unseen as i32,
+                    latest_at: at,
+                    mine: uid == me,
+                    user_id: uid,
+                });
+            }
+        }
+        by.sort_by(|a, b| b.mine.cmp(&a.mine).then((b.unseen > 0).cmp(&(a.unseen > 0))).then(b.latest_at.cmp(&a.latest_at)));
+        by
+    }
+
+    /// Asks the account's other devices again for the messages from before this one.
+    pub async fn ask_for_earlier(&self) -> bool {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { matches!(inner.api.call("requestHistory", json!([true])).await, Ok(v) if failure_code(&v).is_none()) }).await.unwrap_or(false)
+    }
+
     pub fn device_id(&self) -> Option<String> {
         self.inner.store.get_str("kv", "deviceId")
     }
@@ -480,6 +550,10 @@ impl Inner {
         }
         let me = self.copy.read().unwrap().me_id();
         self.e2e.own_device(&me).await.map_err(|e| fail(&e.code))?;
+        // A device that has just registered asks the account's other devices for the messages from before it.
+        if self.e2e.take_new_registration().await {
+            let _ = self.api.call("requestHistory", json!([false])).await;
+        }
         if self.started.swap(true, Ordering::SeqCst) {
             self.want_sync();
             return Ok(());
@@ -488,6 +562,7 @@ impl Inner {
         tokio::spawn(async move { this.sync_worker().await });
         self.sync().await;
         self.e2e.take_group_keys().await;
+        self.take_earlier().await;
         self.reopen_waiting().await;
         self.open_group_names().await;
         let this = self.clone();
@@ -885,6 +960,29 @@ impl Inner {
         self.copy.write().unwrap().names = names;
     }
 
+    /// Earlier messages another device of this account has sealed for this one: opened, kept, and acknowledged.
+    async fn take_earlier(&self) -> usize {
+        let me = self.copy.read().unwrap().me_id();
+        let mut stored = 0;
+        for _ in 0..200 {
+            let Ok(res) = self.api.call("fetchHistoryBatches", json!([])).await else { break };
+            let batches = res.get("batches").and_then(|b| b.as_array()).cloned().unwrap_or_default();
+            if batches.is_empty() {
+                break;
+            }
+            for b in batches {
+                if let Some(n) = self.e2e.open_history_batch(s(&b, "cipher"), &me).await {
+                    stored += n;
+                }
+                let acked = self.api.call("ackHistoryBatch", json!([s(&b, "requestId"), b.get("seq").cloned().unwrap_or(json!(0))])).await;
+                if !matches!(&acked, Ok(v) if failure_code(v).is_none()) {
+                    return stored;
+                }
+            }
+        }
+        stored
+    }
+
     // ----- The live connection -----
 
     async fn live_loop(self: Arc<Self>) {
@@ -975,6 +1073,15 @@ impl Inner {
                     let (stored, _) = self.e2e.store_group_keys(keys).await;
                     if stored > 0 {
                         self.reopen_waiting().await;
+                    }
+                }
+            }
+            "history" => {
+                if ev.get("event").and_then(|e| e.get("kind")).and_then(|k| k.as_str()) == Some("batch") {
+                    if self.take_earlier().await > 0 {
+                        self.reopen_waiting().await;
+                        self.open_group_names().await;
+                        self.notify(EngineEvent::ChatsChanged);
                     }
                 }
             }

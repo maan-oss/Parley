@@ -1,0 +1,175 @@
+package app.parley.android.data
+
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.LruCache
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import uniffi.parley_core.ChatRow
+import uniffi.parley_core.Engine
+import uniffi.parley_core.EngineEvent
+import uniffi.parley_core.EngineException
+import uniffi.parley_core.EngineListener
+import uniffi.parley_core.MessageRow
+import uniffi.parley_core.Person
+import uniffi.parley_core.SignInOutcome
+
+/** Everything the screens read and do, over the engine. Lists are snapshots: a new list for every change. */
+class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListener {
+    private val _chats = MutableStateFlow(engine.chats())
+    val chats: StateFlow<List<ChatRow>> = _chats.asStateFlow()
+    private val _me = MutableStateFlow(engine.me())
+    val me: StateFlow<Person?> = _me.asStateFlow()
+    private val _signedIn = MutableStateFlow(engine.signedIn())
+    val signedIn: StateFlow<Boolean> = _signedIn.asStateFlow()
+    private val _online = MutableStateFlow(false)
+    val online: StateFlow<Boolean> = _online.asStateFlow()
+    /** Who is typing where: chat id → (person id → "typing" / "recording"). */
+    private val _typing = MutableStateFlow<Map<String, Map<String, String>>>(emptyMap())
+    val typing: StateFlow<Map<String, Map<String, String>>> = _typing.asStateFlow()
+    private val versions = MutableStateFlow<Map<String, Long>>(emptyMap())
+    private val chatsDirty = Channel<Unit>(Channel.CONFLATED)
+    private val startLock = Mutex()
+
+    init {
+        engine.setListener(this)
+        scope.launch {
+            for (u in chatsDirty) _chats.value = engine.chats()
+        }
+        if (_signedIn.value) scope.launch { start() }
+    }
+
+    override fun onEvent(event: EngineEvent) {
+        when (event) {
+            is EngineEvent.ChatsChanged -> chatsDirty.trySend(Unit)
+            is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
+            is EngineEvent.Typing -> {
+                val now = _typing.value[event.chatId].orEmpty()
+                val next = if (event.kind == null) now - event.userId else now + (event.userId to event.kind!!)
+                _typing.value = _typing.value + (event.chatId to next)
+            }
+            is EngineEvent.Connection -> _online.value = event.online
+            is EngineEvent.MeChanged -> _me.value = engine.me()
+            is EngineEvent.SignedOut -> {
+                _signedIn.value = false
+                _chats.value = emptyList()
+                _me.value = null
+            }
+        }
+    }
+
+    /** A chat's messages, oldest first, read again whenever they change. */
+    fun messages(chatId: String, limit: Long = 400): Flow<List<MessageRow>> =
+        versions.map { it[chatId] ?: 0L }.distinctUntilChanged().map { engine.messages(chatId, null, limit) }.flowOn(Dispatchers.Default)
+
+    suspend fun start() = startLock.withLock {
+        try {
+            engine.start()
+            _me.value = engine.me()
+            _chats.value = engine.chats()
+        } catch (e: EngineException) {
+            if (e.code() == "session.signInAgain") _signedIn.value = false
+        }
+    }
+
+    fun foreground(on: Boolean) {
+        if (_signedIn.value) engine.setAway(!on)
+    }
+
+    /** Signs in. Returns null when done, "code" when a two-step code is needed, or the failure's code. */
+    suspend fun signIn(handle: String, password: String, code: String?, botToken: String?): String? = try {
+        when (engine.signIn(handle, password, code, botToken)) {
+            SignInOutcome.NEEDS_CODE -> "code"
+            SignInOutcome.DONE -> {
+                afterSignIn()
+                null
+            }
+        }
+    } catch (e: EngineException) {
+        e.code()
+    }
+
+    /** Opens an account. With `holdUntilSaved`, the app stays on the sign-up screens (to show the recovery code) until finishSignUp. */
+    suspend fun signUp(name: String, handle: String, password: String, birthDate: String, region: String?, language: String?, botToken: String?, holdUntilSaved: Boolean = false): Result<String> = try {
+        val code = engine.signUp(name, handle, password, "", birthDate, region, language, botToken)
+        if (!holdUntilSaved) afterSignIn()
+        Result.success(code)
+    } catch (e: EngineException) {
+        Result.failure(e)
+    }
+
+    fun finishSignUp() {
+        scope.launch { afterSignIn() }
+    }
+
+    /** The site key of the check that a person is signing in, when the server asks for one. */
+    suspend fun botSiteKey(): String? = try { engine.botSiteKey() } catch (e: Exception) { null }
+
+    private suspend fun afterSignIn() {
+        _me.value = engine.me()
+        _chats.value = engine.chats()
+        _signedIn.value = true
+        start()
+    }
+
+    suspend fun signOut() {
+        engine.signOut()
+        _signedIn.value = false
+    }
+
+    fun send(chatId: String, text: String, replyTo: String?): String? = try {
+        engine.sendText(chatId, text, replyTo)
+    } catch (e: EngineException) {
+        null
+    }
+
+    fun react(messageId: String, emoji: String) = engine.react(messageId, emoji)
+    fun read(chatId: String) = engine.markRead(chatId)
+    fun typing(chatId: String, on: Boolean) = engine.typing(chatId, if (on) "typing" else null)
+    fun delete(messageId: String, everyone: Boolean) = engine.deleteMessage(messageId, everyone)
+    fun star(messageId: String, value: Boolean) = engine.star(messageId, value)
+    fun retry(messageId: String) = engine.retry(messageId)
+    suspend fun findPeople(q: String): List<Person> = engine.findPeople(q)
+    suspend fun openDirect(userId: String): String? = try { engine.openDirect(userId) } catch (e: EngineException) { null }
+    suspend fun handleTaken(h: String) = engine.handleTaken(h)
+    suspend fun refresh() = engine.refresh()
+    fun person(id: String): Person? = engine.person(id)
+    fun chat(id: String): ChatRow? = _chats.value.firstOrNull { it.id == id } ?: engine.chat(id)
+
+    // ----- Pictures: opened by the engine, decoded once, kept in memory -----
+
+    private val pictures = object : LruCache<String, Bitmap>(48 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+    }
+    private val pictureLock = Mutex()
+
+    fun cachedPicture(src: String): Bitmap? = pictures.get(src)
+
+    suspend fun picture(src: String, maxSide: Int = 1600): Bitmap? = withContext(Dispatchers.IO) {
+        pictures.get(src)?.let { return@withContext it }
+        val bytes = try { engine.media(src) } catch (e: Exception) { return@withContext null }
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        var sample = 1
+        while (bounds.outWidth / (sample * 2) >= maxSide || bounds.outHeight / (sample * 2) >= maxSide) sample *= 2
+        val bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return@withContext null
+        pictureLock.withLock { pictures.put(src, bmp) }
+        bmp
+    }
+}
+
+fun EngineException.code(): String = when (this) {
+    is EngineException.Failed -> this.code
+}
