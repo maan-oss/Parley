@@ -1,0 +1,1300 @@
+//! The engine the native apps hold: the account's copy on this device, kept current with the server (delta sync and the live
+//! stream), opened with this device's keys, and the way changes go out (sealed, then committed). One per signed-in account.
+
+use crate::api::{failure_code, Api, ApiError, SyncAnswer};
+use crate::e2e::{E2e, ENVELOPE_VERSION};
+use crate::model::*;
+use crate::secret;
+use crate::sender_keys::is_group_cipher;
+use crate::store::Store;
+use crate::sync::{self, single_hash, SINGLE_KEYS};
+use crate::util::{now_ms, uuid};
+use serde_json::{json, Map, Value};
+use std::collections::{HashMap, HashSet};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, RwLock};
+use std::time::Duration;
+use tokio::sync::{Mutex as AsyncMutex, Notify};
+
+/// Meta the server writes itself, never sealed by the sender (lib/e2e/flow.ts SERVER_META).
+const SERVER_META: &[&str] = &["copies", "preview", "openedBy", "live", "notice", "votes", "rsvps", "answers", "reacts", "voteAt"];
+/// Meta sent in the clear beside the envelope (lib/e2e/envelope.ts CLEAR_META_KEYS).
+const CLEAR_META: &[&str] = &["src", "poster", "items", "viewOnce", "contactId", "videoNote"];
+/// The server refused a message because its keys must reach more devices: sealed again, fresh, and sent again.
+const RESEAL: &[&str] = &["e2e.groupDevices", "e2e.groupRotate", "e2e.directDevices"];
+
+#[derive(Default)]
+struct Copy {
+    me: Option<Value>,
+    chats: Vec<Value>,
+    users: Vec<Value>,
+    statuses: Vec<Value>,
+    calls: Vec<Value>,
+    singles: HashMap<String, Value>,
+    presence: HashMap<String, (bool, Value)>,
+    cursor: String,
+    /// Opened names of encrypted groups, by chat id.
+    names: HashMap<String, String>,
+    /// Chats with a pending local change to show (drafts), by id.
+    typing: HashMap<(String, String), (String, i64)>,
+}
+
+impl Copy {
+    fn user(&self, id: &str) -> Option<&Value> {
+        self.users.iter().find(|u| u.get("id").and_then(|x| x.as_str()) == Some(id))
+    }
+    fn chat(&self, id: &str) -> Option<&Value> {
+        self.chats.iter().find(|c| c.get("id").and_then(|x| x.as_str()) == Some(id))
+    }
+    fn me_id(&self) -> String {
+        self.me.as_ref().and_then(|m| m.get("id")).and_then(|x| x.as_str()).unwrap_or_default().to_string()
+    }
+}
+
+fn s<'a>(v: &'a Value, k: &str) -> &'a str {
+    v.get(k).and_then(|x| x.as_str()).unwrap_or("")
+}
+fn i(v: &Value, k: &str) -> i64 {
+    v.get(k).and_then(|x| x.as_i64().or_else(|| x.as_f64().map(|f| f as i64))).unwrap_or(0)
+}
+fn b(v: &Value, k: &str) -> bool {
+    v.get(k).map(sync::truthy).unwrap_or(false)
+}
+fn strs(v: &Value, k: &str) -> Vec<String> {
+    v.get(k).and_then(|x| x.as_array()).map(|a| a.iter().filter_map(|x| x.as_str().map(|s| s.to_string())).collect()).unwrap_or_default()
+}
+
+pub struct Inner {
+    pub store: Arc<Store>,
+    pub api: Arc<Api>,
+    pub e2e: Arc<E2e>,
+    copy: RwLock<Copy>,
+    listener: RwLock<Option<Arc<dyn EngineListener>>>,
+    client_id: String,
+    sync_lock: AsyncMutex<()>,
+    sync_wanted: Notify,
+    send_lock: AsyncMutex<()>,
+    live: AtomicBool,
+    started: AtomicBool,
+    away: AtomicBool,
+    typing_seq: AtomicU64,
+    /// Server time minus device time, from the server's Date header (ms).
+    clock_skew: Mutex<i64>,
+}
+
+#[uniffi::export(with_foreign)]
+pub trait EngineListener: Send + Sync {
+    fn on_event(&self, event: EngineEvent);
+}
+
+#[derive(uniffi::Object)]
+pub struct Engine {
+    rt: tokio::runtime::Runtime,
+    inner: Arc<Inner>,
+}
+
+fn fail(code: &str) -> EngineError {
+    EngineError::code(code)
+}
+
+fn api_err(e: ApiError) -> EngineError {
+    match e {
+        ApiError::SignedOut => fail("session.signInAgain"),
+        ApiError::Network => fail("network"),
+        ApiError::Moved => fail("session.moved"),
+        ApiError::Status(code) => fail(&format!("server.{code}")),
+        ApiError::Decode => fail("server.decode"),
+    }
+}
+
+#[uniffi::export]
+impl Engine {
+    /// `data_dir`: the app's private folder; `server`: "https://parleymessenger.com".
+    #[uniffi::constructor]
+    pub fn new(data_dir: String, server: String) -> Arc<Engine> {
+        #[cfg(target_os = "android")]
+        android_logger::init_once(android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("ParleyCore"));
+        let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_name("parley-core").enable_all().build().expect("a runtime");
+        let path = if data_dir == ":memory:" { ":memory:".to_string() } else { format!("{}/parley.db", data_dir.trim_end_matches('/')) };
+        let store = Arc::new(Store::open(&path).expect("the device database"));
+        let api = Arc::new(Api::new(&server, store.clone()));
+        let e2e = Arc::new(E2e::new(store.clone(), api.clone()));
+        let client_id = match store.meta("client") {
+            Some(c) => c,
+            None => {
+                let c = uuid();
+                let _ = store.set_meta("client", &c);
+                c
+            }
+        };
+        let inner = Arc::new(Inner {
+            store,
+            api,
+            e2e,
+            copy: RwLock::new(Copy::default()),
+            listener: RwLock::new(None),
+            client_id,
+            sync_lock: AsyncMutex::new(()),
+            sync_wanted: Notify::new(),
+            send_lock: AsyncMutex::new(()),
+            live: AtomicBool::new(false),
+            started: AtomicBool::new(false),
+            away: AtomicBool::new(false),
+            typing_seq: AtomicU64::new(1),
+            clock_skew: Mutex::new(0),
+        });
+        inner.load_copy();
+        Arc::new(Engine { rt, inner })
+    }
+
+    pub fn set_listener(&self, listener: Arc<dyn EngineListener>) {
+        *self.inner.listener.write().unwrap() = Some(listener);
+    }
+
+    /// Whether this device holds a signed-in account (it can open straight to the chats, from the copy kept here).
+    pub fn signed_in(&self) -> bool {
+        self.inner.api.cookies.has_session() && self.inner.copy.read().unwrap().me.is_some()
+    }
+
+    pub async fn sign_in(&self, handle: String, password: String, code: Option<String>, bot_token: Option<String>) -> Result<SignInOutcome, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut input = json!({ "handle": handle, "password": password });
+                if let Some(c) = code {
+                    input["code"] = json!(c);
+                }
+                if let Some(t) = bot_token {
+                    input["botToken"] = json!(t);
+                }
+                let res = inner.api.call("signIn", json!([input])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                if res.get("needsCode").and_then(|x| x.as_bool()) == Some(true) {
+                    return Ok(SignInOutcome::NeedsCode);
+                }
+                inner.after_sign_in().await?;
+                Ok(SignInOutcome::Done)
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Opens an account. Returns the recovery code to show once.
+    #[allow(clippy::too_many_arguments)]
+    pub async fn sign_up(&self, name: String, handle: String, password: String, phone: String, birth_date: String, region: Option<String>, language: Option<String>, bot_token: Option<String>) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut input = json!({ "name": name, "handle": handle, "password": password, "phone": phone, "birthDate": birth_date });
+                if let Some(r) = region {
+                    input["region"] = json!(r);
+                }
+                if let Some(l) = language {
+                    input["language"] = json!(l);
+                }
+                if let Some(t) = bot_token {
+                    input["botToken"] = json!(t);
+                }
+                let res = inner.api.call("signUp", json!([input])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.after_sign_in().await?;
+                Ok(s(&res, "recoveryCode").to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Whether a username is taken (as it is typed on the sign-up screen).
+    pub async fn handle_taken(&self, handle: String) -> bool {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.call("handleTaken", json!([handle])).await.ok().and_then(|v| v.as_bool()).unwrap_or(false) }).await.unwrap_or(false)
+    }
+
+    /// Brings the account up: this device's keys, a sync, the keys waiting for it, and the live connection. Safe to call again.
+    pub async fn start(&self) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.start().await }).await.map_err(|_| fail("engine.stopped"))?
+    }
+
+    pub async fn sign_out(&self) {
+        let inner = self.inner.clone();
+        let _ = self
+            .rt
+            .spawn(async move {
+                let _ = inner.api.call("signOut", json!([])).await;
+                inner.forget_account().await;
+            })
+            .await;
+    }
+
+    /// The app moved to the background (true) or came back (false).
+    pub fn set_away(&self, away: bool) {
+        self.inner.away.store(away, Ordering::SeqCst);
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.api.alive(&inner.client_id, away).await;
+            if !away {
+                inner.want_sync();
+            }
+        });
+    }
+
+    pub fn me(&self) -> Option<Person> {
+        let copy = self.inner.copy.read().unwrap();
+        copy.me.as_ref().map(|m| self.inner.person_of(m, &copy))
+    }
+
+    pub fn person(&self, id: String) -> Option<Person> {
+        let copy = self.inner.copy.read().unwrap();
+        copy.user(&id).map(|u| self.inner.person_of(u, &copy))
+    }
+
+    /// The chat list, newest first, pinned chats on top. Archived and locked chats are included (the screens filter).
+    pub fn chats(&self) -> Vec<ChatRow> {
+        self.inner.chat_rows()
+    }
+
+    pub fn chat(&self, id: String) -> Option<ChatRow> {
+        self.inner.chat_rows().into_iter().find(|c| c.id == id)
+    }
+
+    /// A chat's messages: the newest `limit` before `before` (ms), oldest first.
+    pub fn messages(&self, chat_id: String, before: Option<i64>, limit: i64) -> Vec<MessageRow> {
+        self.inner.message_rows(&chat_id, before, limit)
+    }
+
+    /// Sends a text. It shows at once (ticks "sending"); sealing and sending follow. Returns the message's id.
+    pub fn send_text(&self, chat_id: String, body: String, reply_to: Option<String>) -> Result<String, EngineError> {
+        let id = self.inner.queue_message(&chat_id, "text", body, json!({}), reply_to)?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// Tries a message that failed to send again.
+    pub fn retry(&self, message_id: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            if let Some((mut raw, _)) = inner.store.message(&message_id) {
+                raw["ticks"] = json!("sending");
+                let _ = inner.store.put_messages(&[(raw.clone(), Some(raw.clone()))]);
+                let _ = inner.store.set("kv", &format!("outbox:{message_id}"), &raw);
+                inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+            }
+            inner.deliver_pending().await;
+        });
+    }
+
+    /// A reaction from this person, or "" to take theirs back.
+    pub fn react(&self, message_id: String, emoji: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.react(&message_id, &emoji).await });
+    }
+
+    /// Everything in a chat has been seen.
+    pub fn mark_read(&self, chat_id: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let unread = inner.copy.read().unwrap().chat(&chat_id).map(|c| i(c, "unread")).unwrap_or(0);
+            if unread == 0 {
+                return;
+            }
+            let _ = inner.api.commit(&json!({ "type": "read", "chatId": chat_id }), &inner.client_id).await;
+            inner.want_sync();
+        });
+    }
+
+    pub fn delete_message(&self, message_id: String, for_everyone: bool) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let chat = inner.store.message(&message_id).map(|(r, _)| s(&r, "chatId").to_string()).unwrap_or_default();
+            let res = inner.api.commit(&json!({ "type": "delete", "messageId": message_id, "forEveryone": for_everyone }), &inner.client_id).await;
+            if matches!(&res, Ok(v) if failure_code(v).is_none()) {
+                if !for_everyone {
+                    let _ = inner.store.delete_message(&message_id);
+                }
+                inner.notify(EngineEvent::MessagesChanged { chat_id: chat });
+            }
+            inner.want_sync();
+        });
+    }
+
+    pub fn star(&self, message_id: String, value: bool) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.api.commit(&json!({ "type": "star", "messageId": message_id, "value": value }), &inner.client_id).await;
+            inner.want_sync();
+        });
+    }
+
+    /// "Typing…" for the people in a chat; None when it stops.
+    pub fn typing(&self, chat_id: String, kind: Option<String>) {
+        let inner = self.inner.clone();
+        let seq = self.inner.typing_seq.fetch_add(1, Ordering::SeqCst);
+        self.rt.spawn(async move { inner.api.typing(&chat_id, kind.as_deref(), seq).await });
+    }
+
+    pub async fn find_people(&self, query: String) -> Vec<Person> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.call("findPeople", json!([query])).await.unwrap_or(json!([]));
+                let copy = inner.copy.read().unwrap();
+                res.as_array().map(|a| a.iter().map(|u| inner.person_of(u, &copy)).collect()).unwrap_or_default()
+            })
+            .await
+            .unwrap_or_default()
+    }
+
+    /// The one-to-one chat with someone, made if needed. Returns its id.
+    pub async fn open_direct(&self, user_id: String) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.call("openDirect", json!([user_id])).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(s(&res, "chatId").to_string())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// The safety number with the people in a chat.
+    pub async fn safety_number(&self, user_ids: Vec<String>) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.e2e.safety_number(&user_ids).await.map_err(|e| fail(&e.code)) }).await.map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Asks the server for what changed, now.
+    pub async fn refresh(&self) {
+        let inner = self.inner.clone();
+        let _ = self.rt.spawn(async move { inner.sync().await }).await;
+    }
+
+    /// Text search over the messages opened on this device.
+    pub fn search(&self, text: String) -> Vec<MessageRow> {
+        let rows = self.inner.store.search(&text, 100);
+        let copy = self.inner.copy.read().unwrap();
+        let me = copy.me_id();
+        rows.into_iter().map(|o| self.inner.row_of(&o, Some(&o), &copy, &me)).collect()
+    }
+
+    /// A file's bytes from the server, opened with the key the message carried. `src` is the message's "/media/<id>".
+    pub async fn media(&self, src: String) -> Result<Vec<u8>, EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.media(&src).await }).await.map_err(|_| fail("engine.stopped"))?
+    }
+
+    pub fn device_id(&self) -> Option<String> {
+        self.inner.store.get_str("kv", "deviceId")
+    }
+}
+
+impl Inner {
+    fn notify(&self, ev: EngineEvent) {
+        let l = self.listener.read().unwrap().clone();
+        if let Some(l) = l {
+            l.on_event(ev);
+        }
+    }
+
+    pub fn server_now(&self) -> i64 {
+        now_ms() + *self.clock_skew.lock().unwrap()
+    }
+
+    // ----- The copy -----
+
+    fn load_copy(&self) {
+        let mut c = self.copy.write().unwrap();
+        c.chats = self.store.items("chats");
+        c.users = self.store.items("users");
+        c.statuses = self.store.items("statuses");
+        c.calls = self.store.items("calls");
+        c.singles = self.store.singles();
+        c.me = c.singles.get("me").cloned();
+        c.cursor = self.store.meta("cursor").unwrap_or_default();
+        c.presence = self
+            .store
+            .meta("presence")
+            .and_then(|p| serde_json::from_str::<Vec<(String, bool, Value)>>(&p).ok())
+            .map(|rows| rows.into_iter().map(|(id, on, last)| (id, (on, last))).collect())
+            .unwrap_or_default();
+        c.names = self.store.meta("names").and_then(|n| serde_json::from_str(&n).ok()).unwrap_or_default();
+    }
+
+    fn save_presence(&self, copy: &Copy) {
+        let rows: Vec<(String, bool, Value)> = copy.presence.iter().map(|(k, (on, last))| (k.clone(), *on, last.clone())).collect();
+        let _ = self.store.set_meta("presence", &serde_json::to_string(&rows).unwrap_or_default());
+    }
+
+    fn have(&self) -> Value {
+        let copy = self.copy.read().unwrap();
+        let pairs = |list: &Vec<Value>, hash: fn(&Value) -> String| -> Value { Value::Array(list.iter().map(|x| json!([s(x, "id"), hash(x)])).collect()) };
+        let mut users = Map::new();
+        for u in &copy.users {
+            users.insert(s(u, "id").to_string(), json!(sync::user_hash(u)));
+        }
+        let mut one = Map::new();
+        for key in SINGLE_KEYS {
+            one.insert(key.to_string(), json!(single_hash(key, copy.singles.get(*key))));
+        }
+        let rows: Vec<(String, bool, Value)> = copy
+            .users
+            .iter()
+            .map(|u| {
+                let id = s(u, "id").to_string();
+                let (on, last) = copy.presence.get(&id).cloned().unwrap_or((b(u, "online"), u.get("lastSeen").cloned().unwrap_or(Value::Null)));
+                (id, on, last)
+            })
+            .collect();
+        json!({
+            "chats": pairs(&copy.chats, sync::chat_hash),
+            "statuses": pairs(&copy.statuses, sync::status_hash),
+            "calls": pairs(&copy.calls, sync::call_hash),
+            "users": Value::Object(users),
+            "one": Value::Object(one),
+            "presence": sync::presence_hash(&rows),
+        })
+    }
+
+    async fn after_sign_in(&self) -> Result<(), EngineError> {
+        // The new session's account, and everything else about it, comes with the first full load.
+        self.full_reload().await?;
+        Ok(())
+    }
+
+    async fn start(self: &Arc<Self>) -> Result<(), EngineError> {
+        if !self.api.cookies.has_session() {
+            return Err(fail("session.signInAgain"));
+        }
+        let me = self.copy.read().unwrap().me_id();
+        if me.is_empty() || self.copy.read().unwrap().cursor.is_empty() {
+            self.full_reload().await?;
+        }
+        let me = self.copy.read().unwrap().me_id();
+        self.e2e.own_device(&me).await.map_err(|e| fail(&e.code))?;
+        if self.started.swap(true, Ordering::SeqCst) {
+            self.want_sync();
+            return Ok(());
+        }
+        let this = self.clone();
+        tokio::spawn(async move { this.sync_worker().await });
+        self.sync().await;
+        self.e2e.take_group_keys().await;
+        self.reopen_waiting().await;
+        self.open_group_names().await;
+        let this = self.clone();
+        tokio::spawn(async move { this.live_loop().await });
+        let this = self.clone();
+        tokio::spawn(async move { this.deliver_pending().await });
+        Ok(())
+    }
+
+    async fn forget_account(&self) {
+        self.e2e.forget().await;
+        self.api.cookies.clear();
+        *self.copy.write().unwrap() = Copy::default();
+        self.started.store(false, Ordering::SeqCst);
+        self.notify(EngineEvent::SignedOut);
+    }
+
+    /// Everything again, from the server (a first load, or a copy too old for a delta).
+    async fn full_reload(&self) -> Result<(), EngineError> {
+        let state = self.api.call("fetchState", json!([])).await.map_err(api_err)?;
+        if state.get("me").is_none() {
+            return Err(fail("session.signInAgain"));
+        }
+        let me_id = s(&state["me"], "id").to_string();
+        // Another account's device data is never used for this one.
+        if self.store.get_str("kv", "owner").map(|o| o != me_id).unwrap_or(false) {
+            self.e2e.own_device(&me_id).await.map_err(|e| fail(&e.code))?;
+        }
+        let list = |k: &str| state.get(k).and_then(|x| x.as_array()).cloned().unwrap_or_default();
+        let users: Vec<Value> = match state.get("users") {
+            Some(Value::Object(m)) => m.values().cloned().collect(),
+            _ => vec![],
+        };
+        {
+            let mut c = self.copy.write().unwrap();
+            c.chats = list("chats");
+            c.statuses = list("statuses");
+            c.calls = list("calls");
+            c.users = users;
+            c.singles.clear();
+            for key in SINGLE_KEYS {
+                if let Some(v) = state.get(*key) {
+                    if !v.is_null() {
+                        c.singles.insert(key.to_string(), v.clone());
+                    }
+                }
+            }
+            c.me = c.singles.get("me").cloned();
+            c.presence = c.users.iter().map(|u| (s(u, "id").to_string(), (b(u, "online"), u.get("lastSeen").cloned().unwrap_or(Value::Null)))).collect();
+            c.cursor = s(&state, "cursor").to_string();
+            let _ = self.store.replace_items("chats", &c.chats);
+            let _ = self.store.replace_items("statuses", &c.statuses);
+            let _ = self.store.replace_items("calls", &c.calls);
+            let _ = self.store.replace_items("users", &c.users);
+            for key in SINGLE_KEYS {
+                let _ = self.store.set_single(key, c.singles.get(*key));
+            }
+            self.save_presence(&c);
+            let _ = self.store.set_meta("cursor", &c.cursor);
+        }
+        // Messages: every chat's newest page, replacing what was kept, with this device's own sends still on their way.
+        let mut raws: Vec<Value> = Vec::new();
+        if let Some(Value::Object(by_chat)) = state.get("messages") {
+            for (chat, msgs) in by_chat {
+                let _ = self.delete_chat_messages_keeping_sends(chat);
+                if let Some(a) = msgs.as_array() {
+                    raws.extend(a.iter().cloned());
+                }
+            }
+        }
+        self.e2e.own_device(&me_id).await.map_err(|e| fail(&e.code))?;
+        self.open_and_store(raws).await;
+        self.open_group_names().await;
+        self.notify(EngineEvent::MeChanged);
+        self.notify(EngineEvent::ChatsChanged);
+        Ok(())
+    }
+
+    fn delete_chat_messages_keeping_sends(&self, chat: &str) -> Result<(), crate::store::StoreError> {
+        let pending: Vec<(Value, Option<Value>)> = self.store.chat_messages(chat, None, 10_000).into_iter().filter(|(r, _)| s(r, "ticks") == "sending" || s(r, "ticks") == "failed").collect();
+        self.store.delete_chat_messages(chat)?;
+        self.store.put_messages(&pending)
+    }
+
+    fn want_sync(&self) {
+        self.sync_wanted.notify_one();
+    }
+
+    async fn sync_worker(self: Arc<Self>) {
+        loop {
+            self.sync_wanted.notified().await;
+            // A burst of events makes one sync.
+            tokio::time::sleep(Duration::from_millis(60)).await;
+            self.sync().await;
+        }
+    }
+
+    /// Asks the server for what changed since this copy's cursor, and folds it in.
+    pub async fn sync(&self) {
+        let _one = self.sync_lock.lock().await;
+        let cursor = self.copy.read().unwrap().cursor.clone();
+        if cursor.is_empty() {
+            let _ = self.full_reload().await;
+            return;
+        }
+        let me = self.copy.read().unwrap().me_id();
+        let have = self.have();
+        match self.api.sync(&cursor, &have, &me).await {
+            SyncAnswer::Delta(delta) => self.apply_delta(delta).await,
+            SyncAnswer::SignedOut => self.forget_account().await,
+            SyncAnswer::Moved => {}
+            SyncAnswer::Failed => {}
+        }
+    }
+
+    async fn apply_delta(&self, delta: Value) {
+        if delta.get("reset").and_then(|r| r.as_bool()) == Some(true) {
+            let _ = self.full_reload().await;
+            return;
+        }
+        let mut chats_changed = false;
+        let mut me_changed = false;
+        {
+            let mut c = self.copy.write().unwrap();
+            fn apply_list(list: &mut Vec<Value>, d: &Value) -> bool {
+                let set = d.get("set").and_then(|x| x.as_array()).cloned().unwrap_or_default();
+                let ids: Option<Vec<String>> = d.get("ids").and_then(|x| x.as_array()).map(|a| a.iter().filter_map(|v| v.as_str().map(|s| s.to_string())).collect());
+                if set.is_empty() && ids.is_none() {
+                    return false;
+                }
+                let mut by_id: HashMap<String, Value> = list.drain(..).map(|v| (s(&v, "id").to_string(), v)).collect();
+                let order: Vec<String> = match &ids {
+                    Some(ids) => ids.clone(),
+                    None => {
+                        let mut o: Vec<String> = Vec::new();
+                        // Keep the order held (set holds only changed items).
+                        o.extend(by_id.keys().cloned());
+                        o
+                    }
+                };
+                let held_order: Vec<String> = if ids.is_none() { order } else { order };
+                for item in set {
+                    by_id.insert(s(&item, "id").to_string(), item);
+                }
+                let mut out = Vec::new();
+                for id in held_order {
+                    if let Some(v) = by_id.remove(&id) {
+                        out.push(v);
+                    }
+                }
+                out.extend(by_id.into_values());
+                *list = out;
+                true
+            }
+            // Keep the held order for lists without ids: rebuild from the original order.
+            fn apply_keyed(list: &mut Vec<Value>, d: Option<&Value>) -> bool {
+                let Some(d) = d else { return false };
+                if d.get("ids").is_some() {
+                    return apply_list(list, d);
+                }
+                let set = d.get("set").and_then(|x| x.as_array()).cloned().unwrap_or_default();
+                if set.is_empty() {
+                    return false;
+                }
+                let mut fresh: HashMap<String, Value> = set.into_iter().map(|v| (s(&v, "id").to_string(), v)).collect();
+                for item in list.iter_mut() {
+                    if let Some(v) = fresh.remove(s(item, "id")) {
+                        *item = v;
+                    }
+                }
+                list.extend(fresh.into_values());
+                true
+            }
+            if apply_keyed(&mut c.chats, delta.get("chats")) {
+                chats_changed = true;
+                let _ = self.store.replace_items("chats", &c.chats);
+            }
+            if apply_keyed(&mut c.statuses, delta.get("statuses")) {
+                let _ = self.store.replace_items("statuses", &c.statuses);
+            }
+            if apply_keyed(&mut c.calls, delta.get("calls")) {
+                let _ = self.store.replace_items("calls", &c.calls);
+            }
+            if let Some(u) = delta.get("users") {
+                if apply_keyed(&mut c.users, Some(u)) {
+                    chats_changed = true;
+                    let _ = self.store.replace_items("users", &c.users);
+                }
+            }
+            if let Some(Value::Object(one)) = delta.get("one") {
+                for (k, v) in one {
+                    if v.is_null() {
+                        c.singles.remove(k);
+                        let _ = self.store.set_single(k, None);
+                    } else {
+                        c.singles.insert(k.clone(), v.clone());
+                        let _ = self.store.set_single(k, Some(v));
+                    }
+                    if k == "me" {
+                        c.me = c.singles.get("me").cloned();
+                        me_changed = true;
+                    }
+                }
+            }
+            if let Some(Value::Array(rows)) = delta.get("presence") {
+                c.presence = rows
+                    .iter()
+                    .filter_map(|r| {
+                        let a = r.as_array()?;
+                        Some((a.first()?.as_str()?.to_string(), (a.get(1).and_then(|x| x.as_i64()) == Some(1), a.get(2).cloned().unwrap_or(Value::Null))))
+                    })
+                    .collect();
+                self.save_presence(&c);
+                chats_changed = true;
+            }
+        }
+        let mut touched: HashSet<String> = HashSet::new();
+        if let Some(Value::Object(fresh)) = delta.get("fresh") {
+            for chat in fresh.keys() {
+                let _ = self.delete_chat_messages_keeping_sends(chat);
+                touched.insert(chat.clone());
+            }
+        }
+        if let Some(Value::Array(gone)) = delta.get("gone") {
+            for g in gone {
+                let (Some(chat), Some(id)) = (g.get(0).and_then(|x| x.as_str()), g.get(1).and_then(|x| x.as_str())) else { continue };
+                if id.is_empty() {
+                    let _ = self.store.delete_chat_messages(chat);
+                } else {
+                    let _ = self.store.delete_message(id);
+                }
+                touched.insert(chat.to_string());
+            }
+        }
+        if let Some(Value::Array(msgs)) = delta.get("messages") {
+            touched.extend(self.open_and_store(msgs.clone()).await);
+        }
+        if let Some(cur) = delta.get("cursor").and_then(|x| x.as_str()) {
+            self.copy.write().unwrap().cursor = cur.to_string();
+            let _ = self.store.set_meta("cursor", cur);
+        }
+        if chats_changed {
+            self.open_group_names().await;
+        }
+        if me_changed {
+            self.notify(EngineEvent::MeChanged);
+        }
+        if chats_changed || !touched.is_empty() {
+            self.notify(EngineEvent::ChatsChanged);
+        }
+        for chat in touched {
+            self.notify(EngineEvent::MessagesChanged { chat_id: chat });
+        }
+    }
+
+    /// Opens messages as they came from the server and keeps them. Returns the chats they belong to.
+    async fn open_and_store(&self, mut raws: Vec<Value>) -> HashSet<String> {
+        raws.sort_by_key(|m| i(m, "createdAt"));
+        let mut touched = HashSet::new();
+        let mut batch: Vec<(Value, Option<Value>)> = Vec::new();
+        for raw in raws {
+            let id = s(&raw, "id").to_string();
+            if id.is_empty() {
+                continue;
+            }
+            touched.insert(s(&raw, "chatId").to_string());
+            let held = self.store.message(&id);
+            // An edit is opened afresh (its envelope is new); anything else opens from what was kept.
+            let edited_again = b(&raw, "edited") && held.as_ref().map(|(r, _)| s(r, "cipher") != s(&raw, "cipher")).unwrap_or(true);
+            let opened = self.open_message(&raw, edited_again).await;
+            batch.push((raw, opened));
+            if batch.len() >= 50 {
+                let _ = self.store.put_messages(&batch);
+                batch.clear();
+            }
+        }
+        let _ = self.store.put_messages(&batch);
+        touched
+    }
+
+    /// A message as the screens show it: text and details opened, reactions opened. None while it can't be opened here.
+    async fn open_message(&self, raw: &Value, fresh: bool) -> Option<Value> {
+        let cipher = s(raw, "cipher").to_string();
+        let mut out = raw.clone();
+        if let Value::Object(m) = &mut out {
+            m.remove("cipher");
+        }
+        if cipher.is_empty() || b(raw, "deleted") {
+            return Some(self.with_reactions(out));
+        }
+        let id = s(raw, "id");
+        let payload = if is_group_cipher(&cipher) {
+            match self.e2e.open_group_message(id, s(raw, "chatId"), s(raw, "senderId"), &cipher, fresh).await {
+                Some(p) => Some(p),
+                None if fresh => self.e2e.plain_for(id),
+                None => None,
+            }
+        } else {
+            match self.e2e.open_envelope(id, s(raw, "senderId"), &cipher, fresh).await {
+                Some(p) => Some(p),
+                None if fresh => self.e2e.plain_for(id),
+                None => None,
+            }
+        }?;
+        out["body"] = payload.get("body").cloned().unwrap_or(json!(""));
+        let mut meta = payload.get("meta").and_then(|m| m.as_object()).cloned().unwrap_or_default();
+        if let Some(Value::Object(clear)) = raw.get("meta") {
+            for (k, v) in clear {
+                meta.insert(k.clone(), v.clone());
+            }
+        }
+        meta.remove("undecryptable");
+        out["meta"] = Value::Object(meta);
+        Some(self.with_reactions(out))
+    }
+
+    fn reaction_key(&self, m: &Value) -> Option<String> {
+        if let Some(rk) = m.get("meta").and_then(|x| x.get("rk")).and_then(|x| x.as_str()) {
+            return Some(rk.to_string());
+        }
+        self.e2e.plain_for(s(m, "id")).and_then(|p| p.get("meta").and_then(|x| x.get("rk")).and_then(|x| x.as_str()).map(|s| s.to_string()))
+    }
+
+    fn with_reactions(&self, mut m: Value) -> Value {
+        let reacts = m.get("meta").and_then(|x| x.get("reacts")).and_then(|x| x.as_object()).cloned().unwrap_or_default();
+        if reacts.is_empty() {
+            return m;
+        }
+        let Some(key) = self.reaction_key(&m) else { return m };
+        let sealed: HashSet<&String> = reacts.keys().collect();
+        let mut out: Map<String, Value> = Map::new();
+        if let Some(Value::Object(plain)) = m.get("reactions") {
+            for (emoji, users) in plain {
+                let left: Vec<Value> = users.as_array().map(|a| a.iter().filter(|u| u.as_str().map(|s| !sealed.contains(&s.to_string())).unwrap_or(false)).cloned().collect()).unwrap_or_default();
+                if !left.is_empty() {
+                    out.insert(emoji.clone(), Value::Array(left));
+                }
+            }
+        }
+        for (person, cipher) in &reacts {
+            let emoji = secret::open_reaction(&key, cipher.as_str().unwrap_or(""));
+            if !emoji.is_empty() {
+                let entry = out.entry(emoji).or_insert_with(|| json!([]));
+                if let Value::Array(a) = entry {
+                    a.push(json!(person));
+                }
+            }
+        }
+        m["reactions"] = Value::Object(out);
+        m
+    }
+
+    /// Messages that couldn't be opened, tried again (keys may have arrived since).
+    async fn reopen_waiting(&self) {
+        let waiting = self.store.unopened(300);
+        if waiting.is_empty() {
+            return;
+        }
+        let mut touched = HashSet::new();
+        for raw in waiting {
+            if let Some(opened) = self.open_message(&raw, false).await {
+                let _ = self.store.set_opened(s(&raw, "id"), &opened);
+                touched.insert(s(&raw, "chatId").to_string());
+            }
+        }
+        for chat in &touched {
+            self.notify(EngineEvent::MessagesChanged { chat_id: chat.clone() });
+        }
+        if !touched.is_empty() {
+            self.notify(EngineEvent::ChatsChanged);
+        }
+    }
+
+    /// Encrypted groups' names, opened with each group's key (lib/e2e/group.ts).
+    async fn open_group_names(&self) {
+        let chats: Vec<Value> = self.copy.read().unwrap().chats.iter().filter(|c| c.get("nameCipher").is_some()).cloned().collect();
+        let mut names = HashMap::new();
+        for chat in chats {
+            let id = s(&chat, "id").to_string();
+            let cache = format!("group:{id}");
+            let mut key = self.e2e.plain_for(&cache).and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(|s| s.to_string()));
+            if key.is_none() {
+                let (env, from) = (s(&chat, "keyEnvelope"), s(&chat, "keyFrom"));
+                if !env.is_empty() && !from.is_empty() {
+                    key = self.e2e.open_envelope(&cache, from, env, false).await.and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(|s| s.to_string()));
+                }
+            }
+            if let Some(k) = key {
+                if let Some(Value::String(name)) = secret::open_with(&k, s(&chat, "nameCipher")) {
+                    names.insert(id, name);
+                }
+            }
+        }
+        let _ = self.store.set_meta("names", &serde_json::to_string(&names).unwrap_or_default());
+        self.copy.write().unwrap().names = names;
+    }
+
+    // ----- The live connection -----
+
+    async fn live_loop(self: Arc<Self>) {
+        let mut backoff = 1u64;
+        let me = self.copy.read().unwrap().me_id();
+        // Says the device is still here every 30 seconds (the server lets a quiet stream go after two minutes).
+        let this = self.clone();
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(Duration::from_secs(30)).await;
+                if !this.started.load(Ordering::SeqCst) {
+                    return;
+                }
+                if this.live.load(Ordering::SeqCst) {
+                    let _ = this.api.alive(&this.client_id, this.away.load(Ordering::SeqCst)).await;
+                }
+            }
+        });
+        loop {
+            if !self.started.load(Ordering::SeqCst) {
+                return;
+            }
+            let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel::<Value>();
+            let this = self.clone();
+            let handler = tokio::spawn(async move {
+                while let Some(ev) = rx.recv().await {
+                    this.handle_event(ev).await;
+                }
+            });
+            let result = self
+                .api
+                .events(&me, &self.client_id, |ev| {
+                    if !self.live.swap(true, Ordering::SeqCst) {
+                        self.notify(EngineEvent::Connection { online: true });
+                        backoff = 1;
+                    }
+                    let _ = tx.send(ev);
+                })
+                .await;
+            drop(tx);
+            let _ = handler.await;
+            if self.live.swap(false, Ordering::SeqCst) {
+                self.notify(EngineEvent::Connection { online: false });
+            }
+            match result {
+                Err(ApiError::SignedOut) => {
+                    self.forget_account().await;
+                    return;
+                }
+                Err(ApiError::Moved) => return,
+                _ => {}
+            }
+            tokio::time::sleep(Duration::from_secs(backoff)).await;
+            backoff = (backoff * 2).min(15);
+        }
+    }
+
+    async fn handle_event(&self, ev: Value) {
+        match s(&ev, "type") {
+            "hello" => {
+                // Connected: whatever happened while away comes with one sync.
+                self.want_sync();
+            }
+            "ops" => {
+                // New messages open and show at once; everything else (and the cursor) comes with the sync that follows.
+                let mut touched = HashSet::new();
+                if let Some(Value::Array(ops)) = ev.get("ops") {
+                    let inserts: Vec<Value> = ops.iter().filter(|o| s(o, "type") == "insert").filter_map(|o| o.get("message").cloned()).collect();
+                    if !inserts.is_empty() {
+                        touched = self.open_and_store(inserts).await;
+                    }
+                }
+                for chat in &touched {
+                    self.notify(EngineEvent::MessagesChanged { chat_id: chat.clone() });
+                }
+                if !touched.is_empty() {
+                    self.notify(EngineEvent::ChatsChanged);
+                }
+                self.want_sync();
+            }
+            "rev" => self.want_sync(),
+            "typing" => {
+                let on = ev.get("on").and_then(|x| x.as_bool()).unwrap_or(false);
+                self.notify(EngineEvent::Typing { chat_id: s(&ev, "chatId").to_string(), user_id: s(&ev, "userId").to_string(), kind: if on { Some(s(&ev, "kind").to_string()) } else { None } });
+            }
+            "groupKeys" => {
+                if let Some(Value::Array(keys)) = ev.get("keys") {
+                    let (stored, _) = self.e2e.store_group_keys(keys).await;
+                    if stored > 0 {
+                        self.reopen_waiting().await;
+                    }
+                }
+            }
+            "groupShare" | "vault" => self.want_sync(),
+            _ => {}
+        }
+    }
+
+    // ----- Sending -----
+
+    fn queue_message(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>) -> Result<String, EngineError> {
+        let me = self.copy.read().unwrap().me_id();
+        if me.is_empty() {
+            return Err(fail("session.signInAgain"));
+        }
+        if self.copy.read().unwrap().chat(chat_id).is_none() {
+            return Err(fail("chats.gone"));
+        }
+        let mut meta = meta;
+        if kind != "system" {
+            meta["rk"] = json!(secret::new_key());
+        }
+        let message = json!({
+            "id": uuid(),
+            "chatId": chat_id,
+            "senderId": me,
+            "kind": kind,
+            "body": body,
+            "meta": meta,
+            "replyToId": reply_to,
+            "forwarded": false,
+            "createdAt": self.server_now(),
+            "ticks": "sending",
+            "starred": false,
+            "deleted": false,
+            "edited": false,
+            "reactions": {},
+        });
+        let id = s(&message, "id").to_string();
+        self.store.set("kv", &format!("outbox:{id}"), &message).map_err(|_| fail("store"))?;
+        let _ = self.store.set_meta("outbox", &{
+            let mut list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
+            list.push(id.clone());
+            serde_json::to_string(&list).unwrap()
+        });
+        self.store.put_messages(&[(message.clone(), Some(message))]).map_err(|_| fail("store"))?;
+        self.notify(EngineEvent::MessagesChanged { chat_id: chat_id.to_string() });
+        self.notify(EngineEvent::ChatsChanged);
+        Ok(id)
+    }
+
+    /// Sends what is waiting in the outbox, in order. One at a time, so messages arrive in the order they were written.
+    async fn deliver_pending(&self) {
+        let _one = self.send_lock.lock().await;
+        loop {
+            let list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
+            let Some(id) = list.first().cloned() else { return };
+            let Some(message) = self.store.get("kv", &format!("outbox:{id}")) else {
+                self.drop_outbox(&id);
+                continue;
+            };
+            match self.deliver(&message).await {
+                Ok(()) => {
+                    self.drop_outbox(&id);
+                    self.want_sync();
+                }
+                Err(code) if code == "network" || code.starts_with("server.5") => {
+                    // No connection: tried again when it comes back (the next sync or start).
+                    return;
+                }
+                Err(_) => {
+                    let mut failed = message.clone();
+                    failed["ticks"] = json!("failed");
+                    let _ = self.store.put_messages(&[(failed.clone(), Some(failed))]);
+                    self.drop_outbox(&id);
+                    self.notify(EngineEvent::MessagesChanged { chat_id: s(&message, "chatId").to_string() });
+                }
+            }
+        }
+    }
+
+    fn drop_outbox(&self, id: &str) {
+        let mut list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
+        list.retain(|x| x != id);
+        let _ = self.store.set_meta("outbox", &serde_json::to_string(&list).unwrap());
+        let _ = self.store.delete("kv", &format!("outbox:{id}"));
+    }
+
+    async fn deliver(&self, message: &Value) -> Result<(), String> {
+        let mut refresh = false;
+        for _attempt in 0..3 {
+            let op = self.seal_insert(message, refresh).await?;
+            let res = self.api.commit(&op, &self.client_id).await.map_err(|e| match e {
+                ApiError::Network => "network".to_string(),
+                ApiError::Status(s) => format!("server.{s}"),
+                ApiError::SignedOut => "session.signInAgain".to_string(),
+                _ => "failed".to_string(),
+            })?;
+            match failure_code(&res) {
+                None => return Ok(()),
+                Some(code) if RESEAL.contains(&code.as_str()) => {
+                    refresh = true;
+                }
+                Some(code) if code == "e2e.groupHidden" => {
+                    self.sync().await;
+                    refresh = true;
+                }
+                Some(code) => {
+                    self.e2e.forget_plain(s(message, "id"));
+                    return Err(code);
+                }
+            }
+        }
+        Err("e2e.badKeys".into())
+    }
+
+    /// The insert as the server takes it: text and details sealed, only the clear parts of meta beside them.
+    async fn seal_insert(&self, message: &Value, refresh: bool) -> Result<Value, String> {
+        let chat_id = s(message, "chatId");
+        let (chat, me, sender_keys) = {
+            let c = self.copy.read().unwrap();
+            (c.chat(chat_id).cloned().ok_or("chats.gone")?, c.me_id(), c.singles.get("senderKeys").map(sync::truthy).unwrap_or(false))
+        };
+        let id = s(message, "id");
+        let meta = message.get("meta").and_then(|m| m.as_object()).cloned().unwrap_or_default();
+        let mut kept = meta.clone();
+        for k in SERVER_META {
+            kept.remove(*k);
+        }
+        let payload = json!({ "v": ENVELOPE_VERSION, "body": message.get("body").cloned().unwrap_or(json!("")), "meta": Value::Object(kept), "media": {} });
+        let members = strs(&chat, "memberIds");
+        let alone = members.iter().all(|m| m == &me);
+        let kind = s(&chat, "kind");
+        let cipher = if sender_keys && kind != "direct" {
+            let shown = match (chat.get("memberCount").and_then(|x| x.as_i64()), members.len() as i64) {
+                (Some(count), n) if count > n => None,
+                _ => Some(members.clone()),
+            };
+            self.e2e.seal_for_group(chat_id, id, &payload, refresh, shown.as_deref()).await
+        } else if kind == "direct" {
+            self.e2e.seal_for_direct(&payload, &members, alone, refresh).await
+        } else {
+            self.e2e.seal_for(&payload, &members, alone).await
+        }
+        .map_err(|e| e.code)?;
+        self.e2e.remember_plain(id, &payload);
+        let mut clear = Map::new();
+        for k in CLEAR_META {
+            if let Some(v) = meta.get(*k) {
+                clear.insert(k.to_string(), v.clone());
+            }
+        }
+        let mut wire = message.clone();
+        wire["body"] = json!("");
+        wire["meta"] = Value::Object(clear);
+        wire["cipher"] = json!(cipher);
+        Ok(json!({ "type": "insert", "message": wire, "bumpUnread": false }))
+    }
+
+    async fn react(&self, message_id: &str, emoji: &str) {
+        let me = self.copy.read().unwrap().me_id();
+        let Some((raw, opened)) = self.store.message(message_id) else { return };
+        let m = opened.unwrap_or(raw);
+        let op = match self.reaction_key(&m) {
+            Some(key) => json!({ "type": "react", "messageId": message_id, "userId": me, "emoji": "", "set": true, "cipher": secret::seal_reaction(&key, emoji).unwrap_or_default() }),
+            None => json!({ "type": "react", "messageId": message_id, "userId": me, "emoji": emoji, "set": !emoji.is_empty() }),
+        };
+        let _ = self.api.commit(&op, &self.client_id).await;
+        self.want_sync();
+    }
+
+    async fn media(&self, src: &str) -> Result<Vec<u8>, EngineError> {
+        let id = src.rsplit('/').next().unwrap_or_default().to_string();
+        let bytes = self.api.get_bytes(src).await.map_err(api_err)?;
+        let Some(record) = self.store.get("media", &id) else { return Ok(bytes) };
+        crate::media::open_file(&record, &bytes).ok_or_else(|| fail("media.badKey"))
+    }
+
+    // ----- Rows for the screens -----
+
+    fn person_of(&self, u: &Value, copy: &Copy) -> Person {
+        let id = s(u, "id").to_string();
+        let (online, last) = copy.presence.get(&id).cloned().unwrap_or((b(u, "online"), u.get("lastSeen").cloned().unwrap_or(Value::Null)));
+        Person {
+            name: s(u, "name").to_string(),
+            handle: s(u, "handle").to_string(),
+            hue: i(u, "hue") as i32,
+            photo: s(u, "photo").to_string(),
+            about: s(u, "about").to_string(),
+            online,
+            last_seen: last.as_i64(),
+            is_me: id == copy.me_id(),
+            id,
+        }
+    }
+
+    fn chat_rows(&self) -> Vec<ChatRow> {
+        let copy = self.copy.read().unwrap();
+        let me = copy.me_id();
+        let last = self.store.last_messages();
+        let mut rows: Vec<ChatRow> = copy
+            .chats
+            .iter()
+            .filter(|c| !b(c, "exited") || true)
+            .map(|c| {
+                let id = s(c, "id").to_string();
+                let kind = s(c, "kind").to_string();
+                let members = strs(c, "memberIds");
+                let other = if kind == "direct" { members.iter().find(|m| **m != me).cloned().or_else(|| Some(me.clone())) } else { None };
+                let other_user = other.as_ref().and_then(|o| copy.user(o));
+                let name = copy.names.get(&id).cloned().unwrap_or_else(|| {
+                    let n = s(c, "name");
+                    if n.is_empty() {
+                        other_user.map(|u| s(u, "name").to_string()).unwrap_or_default()
+                    } else {
+                        n.to_string()
+                    }
+                });
+                let photo = if kind == "direct" { other_user.map(|u| s(u, "photo").to_string()).unwrap_or_default() } else { s(c, "photo").to_string() };
+                let online = other.as_ref().map(|o| copy.presence.get(o).map(|p| p.0).unwrap_or(false)).unwrap_or(false);
+                let preview = last.get(&id).map(|(raw, opened)| {
+                    let m = opened.as_ref().unwrap_or(raw);
+                    let sender = s(m, "senderId").to_string();
+                    let sender_name = if sender == me { String::new() } else { copy.user(&sender).map(|u| s(u, "name").to_string()).unwrap_or_default() };
+                    Preview {
+                        message_id: s(m, "id").to_string(),
+                        kind: s(m, "kind").to_string(),
+                        text: if opened.is_some() { s(m, "body").to_string() } else { String::new() },
+                        mine: sender == me,
+                        sender_id: sender,
+                        sender_name,
+                        ticks: s(m, "ticks").to_string(),
+                        at: i(m, "createdAt"),
+                        waiting: opened.is_none(),
+                        deleted: b(m, "deleted"),
+                    }
+                });
+                let muted = match c.get("mutedUntil") {
+                    Some(Value::String(s)) => s == "always",
+                    Some(v) => v.as_i64().map(|t| t > now_ms()).unwrap_or(false),
+                    None => false,
+                };
+                let last_at = i(c, "lastAt").max(preview.as_ref().map(|p| p.at).unwrap_or(0));
+                ChatRow {
+                    hue: i(c, "hue") as i32,
+                    member_ids: members,
+                    other_id: other,
+                    online,
+                    unread: i(c, "unread") as i32,
+                    pinned: b(c, "pinned"),
+                    archived: b(c, "archived"),
+                    muted,
+                    locked: b(c, "locked"),
+                    last_at,
+                    preview,
+                    draft: String::new(),
+                    id,
+                    kind,
+                    name,
+                    photo,
+                }
+            })
+            .collect();
+        rows.sort_by(|a, b| b.pinned.cmp(&a.pinned).then(b.last_at.cmp(&a.last_at)));
+        rows
+    }
+
+    fn row_of(&self, raw: &Value, opened: Option<&Value>, copy: &Copy, me: &str) -> MessageRow {
+        let m = opened.unwrap_or(raw);
+        let sender = s(m, "senderId").to_string();
+        let sender_user = copy.user(&sender);
+        let mut reactions: Vec<Reaction> = Vec::new();
+        if let Some(Value::Object(r)) = m.get("reactions") {
+            for (emoji, users) in r {
+                let ids: Vec<String> = users.as_array().map(|a| a.iter().filter_map(|u| u.as_str().map(|s| s.to_string())).collect()).unwrap_or_default();
+                if !ids.is_empty() {
+                    reactions.push(Reaction { mine: ids.iter().any(|u| u == me), emoji: emoji.clone(), user_ids: ids });
+                }
+            }
+        }
+        let meta = m.get("meta").cloned().unwrap_or(json!({}));
+        let media = crate::media::refs_of(s(m, "kind"), &meta, self.e2e.plain_for(s(m, "id")).as_ref());
+        let reply = m.get("replyToId").and_then(|x| x.as_str()).filter(|x| !x.is_empty()).map(|rid| {
+            let quoted = self.store.message(rid);
+            let (text, kind, from) = match &quoted {
+                Some((r, o)) => {
+                    let q = o.as_ref().unwrap_or(r);
+                    (if o.is_some() { s(q, "body").to_string() } else { String::new() }, s(q, "kind").to_string(), s(q, "senderId").to_string())
+                }
+                None => (String::new(), String::new(), String::new()),
+            };
+            ReplyRef { message_id: rid.to_string(), sender_name: copy.user(&from).map(|u| s(u, "name").to_string()).unwrap_or_default(), text, kind, mine: from == me }
+        });
+        MessageRow {
+            id: s(m, "id").to_string(),
+            chat_id: s(m, "chatId").to_string(),
+            sender_name: sender_user.map(|u| s(u, "name").to_string()).unwrap_or_default(),
+            sender_hue: sender_user.map(|u| i(u, "hue") as i32).unwrap_or(0),
+            mine: sender == me,
+            sender_id: sender,
+            kind: s(m, "kind").to_string(),
+            body: if opened.is_some() { s(m, "body").to_string() } else { String::new() },
+            created_at: i(m, "createdAt"),
+            ticks: s(m, "ticks").to_string(),
+            edited: b(m, "edited"),
+            deleted: b(m, "deleted"),
+            starred: b(m, "starred"),
+            forwarded: b(m, "forwarded"),
+            waiting: opened.is_none(),
+            reply,
+            reactions,
+            media,
+            meta_json: meta.to_string(),
+        }
+    }
+
+    fn message_rows(&self, chat_id: &str, before: Option<i64>, limit: i64) -> Vec<MessageRow> {
+        let rows = self.store.chat_messages(chat_id, before, limit);
+        let copy = self.copy.read().unwrap();
+        let me = copy.me_id();
+        rows.iter().map(|(raw, opened)| self.row_of(raw, opened.as_ref(), &copy, &me)).collect()
+    }
+}

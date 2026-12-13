@@ -1,0 +1,77 @@
+# Parley native apps — plan and working notes
+
+The user (Maan) asked for the best, most optimized, fully native Parley ("no matter how long it takes"). Decision (14 Dec 2026):
+
+- **One Rust engine** (`native/core`, crate `parley-core`) shared by every platform: encryption (vodozemac Olm/Megolm, ML-KEM-1024,
+  the pq1 layer), delta sync, the local SQLite database, networking (HTTPS + live stream), media encryption/processing.
+  Exposed with UniFFI (Kotlin + Swift bindings). Same shape as Element X (matrix-rust-sdk), Signal (libsignal), WhatsApp (Rust media).
+- **Native UI per platform**: Kotlin + Jetpack Compose on Android (`native/android`), Swift + SwiftUI on iOS (`native/ios`, later).
+- **Calls**: native libwebrtc later (keeps the SFU + frame encryption).
+- The native app is a new *device* on the account and speaks the exact protocol the web app speaks, so web and native interoperate.
+
+Android test builds use applicationId `app.parley.messenger.native` so they install beside the Play app (`app.parley.messenger`).
+Nothing goes to Play or the live server without the user's explicit yes. Deploys need his ask each time.
+
+## Server additions (need a deploy, with his yes)
+
+1. `app/api/app/[fn]/route.ts` — DONE (not deployed): calls any exported server action by name (app/actions.ts, profile-actions,
+   channel-actions, family-actions, business-actions). Body = JSON array of args, answer = JSON result. Same cookie session.
+   The app sends User-Agent containing `ParleyApp` (lib/session-policy.ts APP_MARK) so its session is kind "app" (90 days).
+2. Later: WebSocket live channel, FCM/APNs push, Play Integrity instead of Turnstile for app sign-in.
+
+Bot check: signIn/signUp need a Turnstile token when TURNSTILE_SECRET_KEY is set (checkBot: missing token = "failed").
+v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integrity / App Attest verified server-side.
+
+## Existing API the engine uses
+
+- `POST /api/commit` body `{op, clientId}` → `{ok}` or failure. Op = sealed op (lib/ops.ts). Rejects `origin: null`.
+- `POST /api/sync` body `{v:1, cursor, have}` headers `X-Parley-Account: <userId>` → SyncDelta (lib/sync.ts). 401 signed out, 409 moved.
+- `GET /api/events?as=<userId>&client=<id>` SSE (`data: <json>\n\n`), ServerEvent (lib/protocol.ts); heartbeat 15s.
+  `POST /api/events/alive` check-in (stale after 120s). `POST /api/events/typing` `{chatId, kind, seq}`.
+- `POST /api/sender` (group messages), `/api/vault`, `/api/kt/*` (key directory), `/api/backup`.
+- Server actions via `/api/app/<name>`: signIn, signUp, signOut, fetchState, olderMessages, e2eRegisterDevice, e2eUnclaimed, e2eAddKeys,
+  e2eDevices, e2eClaim, e2eKemKeys, e2eRotateKem, groupSendTargets, shareGroupKeys, fetchGroupKeys, ackGroupKeys, findPeople, openDirect …
+
+## Sync (lib/sync.ts, lib/sync-hash.ts, lib/server/sync.ts)
+
+- Messages by cursor `"<epoch>.<rev>"`; everything else by hashes of items as the server sends them.
+- hash = cyrb53(canonical(value)).toString(36). canonical = JSON with sorted keys, undefined dropped (JS JSON.stringify for leaves).
+  cyrb53 uses Math.imul over UTF-16 code units. Engine stores each item's raw server JSON and hashes that (so it always matches).
+- comparable: chat minus historyMore/draft (draftCipher "" dropped), minus name if nameCipher, description if descriptionCipher,
+  photo if photoCipher or direct, banner if bannerCipher. user minus online/lastSeen (+about/photo/banner if sealed). status minus
+  body/bg/meta/cipher/envelope. presence = rows [id, online?1:0, lastSeen|null] sorted by id. single keys hashed as {k, v} with
+  special cases (me, communities, scheduled, folders/labels/broadcasts nameCipher → name "", settings minus quickReplies if cipher).
+- Live `ops`/`rev` events carry `rev:[from,to]`; cursor advances if from <= cursor.rev < to.
+
+## Encryption (lib/e2e/*)
+
+- Device: deviceId = randomId(16) (base64url no pad), pickleKey = randomId(32); Olm account pickled with key SHA-256("parley pickle v1\n"+key).
+- Register: 40 one-time keys + fallback key, each `{keyId, publicKey, signature: sign(publicKey)}`; kem `{keyId, publicKey, signature}`.
+  `e2eUnclaimed()` → number|null; re-register when null / not registered / no kem. Top up below 20.
+- KEM key: id = randomId(9) (base64url), sig = sign("parley-kem-v1\n<deviceId>\n<keyId>\n<publicKey>"); rotate weekly, keep old 30 days.
+- Pairwise envelope `{v:1, sd, c:{deviceId:{t,b}}}`; b = pq1 wrap of the Olm body. Up to 4 Olm sessions per device (newest first).
+  Store keys: sessions[deviceId] = [pickles], sessions["pq:<deviceId>"] = PqPeer.
+- pq1: `pq1.<seq>.<ep>.<n>.<ack>.<kid>.<ct>.<b64(iv|aesgcm)>`; root = HKDF-SHA256(shared, salt 32 zero bytes,
+  info "parley-pq1 root\n{sd}\n{rd}\n{kid}\n{ep}"); message key = HKDF(root, zero salt, "parley-pq1 message\n{n}");
+  AAD "parley-pq1\n{sd}\n{rd}\n{t}\n{seq}\n{ep}\n{n}\n{ack}\n{kid}"; plaintext = Olm body bytes padded (0x80 then zeros to 256).
+  Rekey after 50 msgs or 7 days once acked, or when receiver's kem id changed. Keep 4 inbound epochs. b64 = standard, no padding.
+- Group (sender keys): envelope `{"v":2,"sd","s","b"}`; payload JSON padded with spaces to 256 multiple; payload.ref = {m: msgId,
+  c: chatId, at}. Out session sessions["mg-out:<chat>"] = {pickle,s,at}; in sessions["mg-in:<sender>:<sd>:<s>"] =
+  {pickle,chat,sender,sd,first}; kv["mg-msg:<id>"] = {sd,s,i,at}. Rotate at 100 msgs / 7 days. Key share payload gk {c,s,sd,k}.
+  groupSendTargets(chatId, s) → {ok, missing: Device[], rotate}; shareGroupKeys(chatId, s, sd, entries); fetchGroupKeys/ackGroupKeys.
+- Payload `{v:1, body, meta, media?, ref?, gk?}`; meta minus SERVER_META (copies, preview, openedBy, live, notice, votes, rsvps,
+  answers, reacts, voteAt); every message gets meta.rk (reaction key, 32 random bytes base64). Wire message: body "", meta = clear
+  meta (src, poster, items, viewOnce, contactId, videoNote), cipher.
+- secret.ts sealWith(key, value) = `b64url(nonce).b64url(AES-GCM(JSON))` (key standard base64 32 bytes). Reactions: meta.reacts
+  {userId: sealWith(rk, {emoji})}.
+- Direct chats: seal to all devices of both members (list may be 30 min old; server answers e2e.directDevices → reseal fresh).
+
+## Progress log
+
+- 2026-12-14 00:50 — native/crypto-jni (JNI binding) written; superseded by the core crate (kept for reference, may delete).
+- 2026-12-14 01:00 — server route /api/app/[fn] written. Core crate scaffolded (UniFFI 0.29, tokio, reqwest rustls, rusqlite bundled).
+- 2026-12-14 01:40 — core: store (SQLite), api (cookies, app RPC, commit, sync, SSE), e2e (device, Olm+pq1 seal/open), sender_keys
+  (Megolm), secret (reactions), sync (hashes match JS: unit test vs node), media (format 1/2 open), engine (copy, delta sync,
+  live loop, outbox, rows for screens), model (UniFFI records). Cross-compiles for aarch64-linux-android (NDK r27c).
+- Tests: `cargo test --lib` (pq, secret, hashes); `cargo test --test live` (two native devices: DMs, reply, sealed reaction,
+  10 messages) all pass on :3100; probe `$S/probe/interop.mjs` (examples/agent.rs + website): native<->web both ways, 0 undecryptable.

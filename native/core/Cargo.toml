@@ -1,0 +1,52 @@
+[package]
+name = "parley-core"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Parley's engine for its native apps: encryption, sync, storage, networking and media, shared by Android and iOS."
+publish = false
+
+[lib]
+name = "parley_core"
+crate-type = ["cdylib", "staticlib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+uniffi = { version = "0.29", features = ["tokio"] }
+vodozemac = "=0.11.2"
+ml-kem = { version = "=0.3.4", features = ["getrandom", "zeroize"] }
+sha2 = "0.10"
+hmac = "0.12"
+hkdf = "0.12"
+aes-gcm = "0.10"
+base64 = "0.22"
+zeroize = "1"
+getrandom = "0.3"
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "cookies", "http2"] }
+futures-util = "0.3"
+thiserror = "2"
+log = "0.4"
+uuid = { version = "1", features = ["v4"] }
+thumbhash = "0.1"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

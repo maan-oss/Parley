@@ -1,0 +1,281 @@
+//! The device's own database: one SQLite file in the app's private storage.
+//!
+//! Two parts:
+//! - `kv`: what the web app keeps in its IndexedDB encryption store (lib/e2e/store.ts), by namespace: "kv" (the device, its
+//!   account, its post-quantum keys, small records), "sessions" (Olm sessions by device id, pq peers, Megolm sessions), "plain"
+//!   (the text this device has read or sent, by message id), "media" (file keys by media id). Values are JSON.
+//! - the account's copy: chats, people, status updates, calls and the single sections, each kept as the server sent it (sealed),
+//!   so its sync hash matches the server's; and messages, kept sealed and opened side by side.
+//!
+//! Writes that must land together (a message's text with the Olm session that opened it) go in one transaction (`together`).
+
+use rusqlite::{params, Connection, OptionalExtension};
+use serde_json::Value;
+use std::collections::HashMap;
+use std::sync::Mutex;
+
+pub struct Write {
+    pub ns: String,
+    pub entries: Vec<(String, Option<Value>)>,
+}
+
+impl Write {
+    pub fn set(ns: &str, entries: Vec<(String, Value)>) -> Write {
+        Write { ns: ns.to_string(), entries: entries.into_iter().map(|(k, v)| (k, Some(v))).collect() }
+    }
+}
+
+pub struct Store {
+    conn: Mutex<Connection>,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum StoreError {
+    #[error("database: {0}")]
+    Db(#[from] rusqlite::Error),
+}
+
+const SCHEMA: &str = "
+PRAGMA journal_mode = WAL;
+PRAGMA synchronous = NORMAL;
+PRAGMA foreign_keys = OFF;
+CREATE TABLE IF NOT EXISTS kv (ns TEXT NOT NULL, k TEXT NOT NULL, v TEXT NOT NULL, PRIMARY KEY (ns, k)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS items (kind TEXT NOT NULL, id TEXT NOT NULL, pos INTEGER NOT NULL, raw TEXT NOT NULL, PRIMARY KEY (kind, id)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS single (k TEXT PRIMARY KEY, raw TEXT NOT NULL) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY,
+  chat_id TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  raw TEXT NOT NULL,
+  opened TEXT
+);
+CREATE INDEX IF NOT EXISTS messages_by_chat ON messages (chat_id, created_at);
+CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL) WITHOUT ROWID;
+";
+
+impl Store {
+    pub fn open(path: &str) -> Result<Store, StoreError> {
+        let conn = if path == ":memory:" { Connection::open_in_memory()? } else { Connection::open(path)? };
+        conn.execute_batch(SCHEMA)?;
+        Ok(Store { conn: Mutex::new(conn) })
+    }
+
+    fn with<T>(&self, f: impl FnOnce(&mut Connection) -> rusqlite::Result<T>) -> Result<T, StoreError> {
+        let mut conn = self.conn.lock().unwrap_or_else(|p| p.into_inner());
+        Ok(f(&mut conn)?)
+    }
+
+    // ----- kv -----
+
+    pub fn get(&self, ns: &str, key: &str) -> Option<Value> {
+        self.with(|c| c.query_row("SELECT v FROM kv WHERE ns = ?1 AND k = ?2", params![ns, key], |r| r.get::<_, String>(0)).optional())
+            .ok()
+            .flatten()
+            .and_then(|s| serde_json::from_str(&s).ok())
+    }
+
+    pub fn get_str(&self, ns: &str, key: &str) -> Option<String> {
+        match self.get(ns, key) {
+            Some(Value::String(s)) => Some(s),
+            _ => None,
+        }
+    }
+
+    pub fn get_many(&self, ns: &str, keys: &[String]) -> HashMap<String, Value> {
+        let mut out = HashMap::new();
+        let _ = self.with(|c| {
+            let mut stmt = c.prepare_cached("SELECT v FROM kv WHERE ns = ?1 AND k = ?2")?;
+            for k in keys {
+                if let Some(s) = stmt.query_row(params![ns, k], |r| r.get::<_, String>(0)).optional()? {
+                    if let Ok(v) = serde_json::from_str(&s) {
+                        out.insert(k.clone(), v);
+                    }
+                }
+            }
+            Ok(())
+        });
+        out
+    }
+
+    pub fn set(&self, ns: &str, key: &str, value: &Value) -> Result<(), StoreError> {
+        self.with(|c| c.execute("INSERT OR REPLACE INTO kv (ns, k, v) VALUES (?1, ?2, ?3)", params![ns, key, value.to_string()]).map(|_| ()))
+    }
+
+    pub fn delete(&self, ns: &str, key: &str) -> Result<(), StoreError> {
+        self.with(|c| c.execute("DELETE FROM kv WHERE ns = ?1 AND k = ?2", params![ns, key]).map(|_| ()))
+    }
+
+    /// Several writes in one transaction: all of them land, or none.
+    pub fn together(&self, writes: Vec<Write>) -> Result<(), StoreError> {
+        self.with(|c| {
+            let tx = c.transaction()?;
+            {
+                let mut put = tx.prepare_cached("INSERT OR REPLACE INTO kv (ns, k, v) VALUES (?1, ?2, ?3)")?;
+                let mut del = tx.prepare_cached("DELETE FROM kv WHERE ns = ?1 AND k = ?2")?;
+                for w in &writes {
+                    for (k, v) in &w.entries {
+                        match v {
+                            Some(v) => put.execute(params![w.ns, k, v.to_string()])?,
+                            None => del.execute(params![w.ns, k])?,
+                        };
+                    }
+                }
+            }
+            tx.commit()
+        })
+    }
+
+    pub fn count_prefix(&self, ns: &str, prefix: &str) -> i64 {
+        self.with(|c| c.query_row("SELECT COUNT(*) FROM kv WHERE ns = ?1 AND k >= ?2 AND k < ?3", params![ns, prefix, format!("{prefix}\u{10ffff}")], |r| r.get(0)))
+            .unwrap_or(0)
+    }
+
+    /// Everything this device keeps for an account, gone (sign-out, or another account signing in).
+    pub fn clear_all(&self) -> Result<(), StoreError> {
+        self.with(|c| c.execute_batch("DELETE FROM kv; DELETE FROM items; DELETE FROM single; DELETE FROM messages; DELETE FROM meta;"))
+    }
+
+    // ----- meta -----
+
+    pub fn meta(&self, key: &str) -> Option<String> {
+        self.with(|c| c.query_row("SELECT v FROM meta WHERE k = ?1", params![key], |r| r.get(0)).optional()).ok().flatten()
+    }
+
+    pub fn set_meta(&self, key: &str, value: &str) -> Result<(), StoreError> {
+        self.with(|c| c.execute("INSERT OR REPLACE INTO meta (k, v) VALUES (?1, ?2)", params![key, value]).map(|_| ()))
+    }
+
+    // ----- the account's copy -----
+
+    /// A keyed collection (chats, statuses, calls, users) in its order, as the server sent each item.
+    pub fn items(&self, kind: &str) -> Vec<Value> {
+        self.with(|c| {
+            let mut stmt = c.prepare_cached("SELECT raw FROM items WHERE kind = ?1 ORDER BY pos")?;
+            let rows = stmt.query_map(params![kind], |r| r.get::<_, String>(0))?;
+            Ok(rows.filter_map(|r| r.ok()).filter_map(|s| serde_json::from_str(&s).ok()).collect())
+        })
+        .unwrap_or_default()
+    }
+
+    /// Replaces a whole keyed collection.
+    pub fn replace_items(&self, kind: &str, list: &[Value]) -> Result<(), StoreError> {
+        self.with(|c| {
+            let tx = c.transaction()?;
+            tx.execute("DELETE FROM items WHERE kind = ?1", params![kind])?;
+            {
+                let mut put = tx.prepare_cached("INSERT OR REPLACE INTO items (kind, id, pos, raw) VALUES (?1, ?2, ?3, ?4)")?;
+                for (i, v) in list.iter().enumerate() {
+                    let id = v.get("id").and_then(|x| x.as_str()).unwrap_or_default();
+                    put.execute(params![kind, id, i as i64, v.to_string()])?;
+                }
+            }
+            tx.commit()
+        })
+    }
+
+    pub fn singles(&self) -> HashMap<String, Value> {
+        self.with(|c| {
+            let mut stmt = c.prepare("SELECT k, raw FROM single")?;
+            let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+            Ok(rows.filter_map(|r| r.ok()).filter_map(|(k, s)| serde_json::from_str(&s).ok().map(|v| (k, v))).collect())
+        })
+        .unwrap_or_default()
+    }
+
+    pub fn set_single(&self, key: &str, value: Option<&Value>) -> Result<(), StoreError> {
+        self.with(|c| match value {
+            Some(v) => c.execute("INSERT OR REPLACE INTO single (k, raw) VALUES (?1, ?2)", params![key, v.to_string()]).map(|_| ()),
+            None => c.execute("DELETE FROM single WHERE k = ?1", params![key]).map(|_| ()),
+        })
+    }
+
+    /// Messages: the sealed copy as the server sent it, and the opened one (None while it hasn't been opened).
+    pub fn put_messages(&self, rows: &[(Value, Option<Value>)]) -> Result<(), StoreError> {
+        self.with(|c| {
+            let tx = c.transaction()?;
+            {
+                let mut put = tx.prepare_cached("INSERT OR REPLACE INTO messages (id, chat_id, created_at, raw, opened) VALUES (?1, ?2, ?3, ?4, ?5)")?;
+                for (raw, opened) in rows {
+                    let id = raw.get("id").and_then(|x| x.as_str()).unwrap_or_default();
+                    let chat = raw.get("chatId").and_then(|x| x.as_str()).unwrap_or_default();
+                    let at = raw.get("createdAt").and_then(|x| x.as_i64()).unwrap_or(0);
+                    put.execute(params![id, chat, at, raw.to_string(), opened.as_ref().map(|o| o.to_string())])?;
+                }
+            }
+            tx.commit()
+        })
+    }
+
+    pub fn set_opened(&self, id: &str, opened: &Value) -> Result<(), StoreError> {
+        self.with(|c| c.execute("UPDATE messages SET opened = ?2 WHERE id = ?1", params![id, opened.to_string()]).map(|_| ()))
+    }
+
+    pub fn message(&self, id: &str) -> Option<(Value, Option<Value>)> {
+        self.with(|c| {
+            c.query_row("SELECT raw, opened FROM messages WHERE id = ?1", params![id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?))).optional()
+        })
+        .ok()
+        .flatten()
+        .and_then(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))
+    }
+
+    /// A chat's newest `limit` messages before `before` (ms), oldest first, opened where they have been.
+    pub fn chat_messages(&self, chat_id: &str, before: Option<i64>, limit: i64) -> Vec<(Value, Option<Value>)> {
+        self.with(|c| {
+            let mut stmt = c.prepare_cached("SELECT raw, opened FROM messages WHERE chat_id = ?1 AND created_at < ?2 ORDER BY created_at DESC LIMIT ?3")?;
+            let rows = stmt.query_map(params![chat_id, before.unwrap_or(i64::MAX), limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
+            let mut out: Vec<(Value, Option<Value>)> = rows
+                .filter_map(|r| r.ok())
+                .filter_map(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))
+                .collect();
+            out.reverse();
+            Ok(out)
+        })
+        .unwrap_or_default()
+    }
+
+    /// The newest message of each chat, for the chat list.
+    pub fn last_messages(&self) -> HashMap<String, (Value, Option<Value>)> {
+        self.with(|c| {
+            let mut stmt = c.prepare(
+                "SELECT m.chat_id, m.raw, m.opened FROM messages m JOIN (SELECT chat_id, MAX(created_at) AS at FROM messages GROUP BY chat_id) l ON l.chat_id = m.chat_id AND l.at = m.created_at",
+            )?;
+            let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?)))?;
+            Ok(rows
+                .filter_map(|r| r.ok())
+                .filter_map(|(chat, raw, opened)| Some((chat, (serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok())))))
+                .collect())
+        })
+        .unwrap_or_default()
+    }
+
+    pub fn delete_message(&self, id: &str) -> Result<(), StoreError> {
+        self.with(|c| c.execute("DELETE FROM messages WHERE id = ?1", params![id]).map(|_| ()))
+    }
+
+    /// Every message of a chat created at or before `upto` (a chat cleared or left), or all of it.
+    pub fn delete_chat_messages(&self, chat_id: &str) -> Result<(), StoreError> {
+        self.with(|c| c.execute("DELETE FROM messages WHERE chat_id = ?1", params![chat_id]).map(|_| ()))
+    }
+
+    /// Messages still sealed (couldn't be opened yet), newest first: tried again when keys arrive.
+    pub fn unopened(&self, limit: i64) -> Vec<Value> {
+        self.with(|c| {
+            let mut stmt = c.prepare_cached("SELECT raw FROM messages WHERE opened IS NULL ORDER BY created_at DESC LIMIT ?1")?;
+            let rows = stmt.query_map(params![limit], |r| r.get::<_, String>(0))?;
+            Ok(rows.filter_map(|r| r.ok()).filter_map(|s| serde_json::from_str(&s).ok()).collect())
+        })
+        .unwrap_or_default()
+    }
+
+    /// Full-text-free search over opened bodies (small accounts); replaced by FTS5 later.
+    pub fn search(&self, needle: &str, limit: i64) -> Vec<Value> {
+        let like = format!("%{}%", needle.replace('%', "").replace('_', ""));
+        self.with(|c| {
+            let mut stmt = c.prepare_cached("SELECT opened FROM messages WHERE opened IS NOT NULL AND json_extract(opened, '$.body') LIKE ?1 ORDER BY created_at DESC LIMIT ?2")?;
+            let rows = stmt.query_map(params![like, limit], |r| r.get::<_, String>(0))?;
+            Ok(rows.filter_map(|r| r.ok()).filter_map(|s| serde_json::from_str(&s).ok()).collect())
+        })
+        .unwrap_or_default()
+    }
+}

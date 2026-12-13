@@ -1,0 +1,282 @@
+//! Talking to Parley's server: the same endpoints the website uses, plus /api/app/<name> for what the website calls as server
+//! actions. The session is the same cookie the website's is, kept in the device's database so the app stays signed in.
+
+use crate::store::Store;
+use futures_util::StreamExt;
+use reqwest::cookie::CookieStore;
+use reqwest::header::HeaderValue;
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
+use std::sync::{Arc, Mutex};
+use std::time::Duration;
+
+pub const USER_AGENT: &str = "Parley/0.1 (native; ParleyApp)";
+
+#[derive(Debug, thiserror::Error, Clone)]
+pub enum ApiError {
+    #[error("no connection")]
+    Network,
+    #[error("signed out")]
+    SignedOut,
+    #[error("another account is active")]
+    Moved,
+    #[error("server answered {0}")]
+    Status(u16),
+    #[error("unreadable answer")]
+    Decode,
+}
+
+/// The session cookie (and any other the server sets), kept in the database.
+pub struct Cookies {
+    store: Arc<Store>,
+    jar: Mutex<BTreeMap<String, String>>,
+}
+
+impl Cookies {
+    fn new(store: Arc<Store>) -> Cookies {
+        let jar = store.meta("cookies").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default();
+        Cookies { store, jar: Mutex::new(jar) }
+    }
+
+    pub fn clear(&self) {
+        self.jar.lock().unwrap().clear();
+        let _ = self.store.set_meta("cookies", "{}");
+    }
+
+    pub fn has_session(&self) -> bool {
+        self.jar.lock().unwrap().contains_key("parley_session")
+    }
+}
+
+impl CookieStore for Cookies {
+    fn set_cookies(&self, headers: &mut dyn Iterator<Item = &HeaderValue>, _url: &reqwest::Url) {
+        let mut jar = self.jar.lock().unwrap();
+        let mut changed = false;
+        for h in headers {
+            let Ok(text) = h.to_str() else { continue };
+            let mut parts = text.split(';');
+            let Some(pair) = parts.next() else { continue };
+            let Some((name, value)) = pair.split_once('=') else { continue };
+            let name = name.trim().to_string();
+            let value = value.trim().to_string();
+            let gone = value.is_empty()
+                || parts.any(|p| {
+                    let p = p.trim().to_ascii_lowercase();
+                    p == "max-age=0" || p.starts_with("max-age=-") || p.starts_with("expires=thu, 01 jan 1970")
+                });
+            if gone {
+                changed |= jar.remove(&name).is_some();
+            } else if jar.get(&name) != Some(&value) {
+                jar.insert(name, value);
+                changed = true;
+            }
+        }
+        if changed {
+            let _ = self.store.set_meta("cookies", &serde_json::to_string(&*jar).unwrap_or_default());
+        }
+    }
+
+    fn cookies(&self, _url: &reqwest::Url) -> Option<HeaderValue> {
+        let jar = self.jar.lock().unwrap();
+        if jar.is_empty() {
+            return None;
+        }
+        let text = jar.iter().map(|(k, v)| format!("{k}={v}")).collect::<Vec<_>>().join("; ");
+        HeaderValue::from_str(&text).ok()
+    }
+}
+
+pub struct Api {
+    pub base: String,
+    http: reqwest::Client,
+    stream_http: reqwest::Client,
+    pub cookies: Arc<Cookies>,
+}
+
+pub enum SyncAnswer {
+    Delta(Value),
+    SignedOut,
+    Moved,
+    Failed,
+}
+
+impl Api {
+    pub fn new(base: &str, store: Arc<Store>) -> Api {
+        let cookies = Arc::new(Cookies::new(store));
+        let build = |timeout: Option<Duration>| {
+            let mut b = reqwest::Client::builder()
+                .user_agent(USER_AGENT)
+                .cookie_provider(cookies.clone())
+                .connect_timeout(Duration::from_secs(10))
+                .pool_idle_timeout(Duration::from_secs(90))
+                .tcp_keepalive(Duration::from_secs(30))
+                .gzip(true);
+            if let Some(t) = timeout {
+                b = b.timeout(t);
+            }
+            b.build().expect("an HTTP client")
+        };
+        Api { base: base.trim_end_matches('/').to_string(), http: build(Some(Duration::from_secs(45))), stream_http: build(None), cookies }
+    }
+
+    fn url(&self, path: &str) -> String {
+        format!("{}{}", self.base, path)
+    }
+
+    /// One of the website's server actions, by name (app/api/app/[fn]). `args` is the list of its arguments.
+    pub async fn call(&self, name: &str, args: Value) -> Result<Value, ApiError> {
+        let res = self
+            .http
+            .post(self.url(&format!("/api/app/{name}")))
+            .header("Content-Type", "application/json")
+            .body(args.to_string())
+            .send()
+            .await
+            .map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status != 200 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
+    }
+
+    /// A change, sealed as the server takes it (app/api/commit). The answer is `{ok: true}` or a failure with its code.
+    pub async fn commit(&self, op: &Value, client_id: &str) -> Result<Value, ApiError> {
+        let res = self
+            .http
+            .post(self.url("/api/commit"))
+            .header("Content-Type", "application/json")
+            .body(json!({ "op": op, "clientId": client_id }).to_string())
+            .send()
+            .await
+            .map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status != 200 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
+    }
+
+    pub async fn sync(&self, cursor: &str, have: &Value, as_user: &str) -> SyncAnswer {
+        let body = json!({ "v": 1, "cursor": cursor, "have": have }).to_string();
+        let res = match self
+            .http
+            .post(self.url("/api/sync"))
+            .header("Content-Type", "application/json")
+            .header("X-Parley-Account", as_user)
+            .body(body)
+            .send()
+            .await
+        {
+            Ok(r) => r,
+            Err(_) => return SyncAnswer::Failed,
+        };
+        match res.status().as_u16() {
+            200 => match res.json::<Value>().await {
+                Ok(v) => SyncAnswer::Delta(v),
+                Err(_) => SyncAnswer::Failed,
+            },
+            401 => SyncAnswer::SignedOut,
+            409 => SyncAnswer::Moved,
+            _ => SyncAnswer::Failed,
+        }
+    }
+
+    /// Says this device is still here (the server lets a stream go after two minutes without one). `away`: the app is in the
+    /// background, so contacts see "last seen".
+    pub async fn alive(&self, client: &str, away: bool) -> Result<bool, ApiError> {
+        let res = self
+            .http
+            .get(self.url(&format!("/api/events/alive?client={client}{}", if away { "&away=1" } else { "" })))
+            .send()
+            .await
+            .map_err(|_| ApiError::Network)?;
+        match res.status().as_u16() {
+            204 => Ok(true),
+            404 => Ok(false),
+            401 => Err(ApiError::SignedOut),
+            s => Err(ApiError::Status(s)),
+        }
+    }
+
+    pub async fn typing(&self, chat_id: &str, kind: Option<&str>, seq: u64) {
+        let _ = self
+            .http
+            .post(self.url("/api/events/typing"))
+            .header("Content-Type", "application/json")
+            .body(json!({ "chatId": chat_id, "kind": kind, "seq": seq }).to_string())
+            .send()
+            .await;
+    }
+
+    /// The live stream of events (Server-Sent Events). Calls `each` with every event until the stream ends or fails.
+    pub async fn events(&self, as_user: &str, client: &str, mut each: impl FnMut(Value)) -> Result<(), ApiError> {
+        let res = self
+            .stream_http
+            .get(self.url(&format!("/api/events?as={as_user}&client={client}")))
+            .header("Accept", "text/event-stream")
+            .send()
+            .await
+            .map_err(|_| ApiError::Network)?;
+        match res.status().as_u16() {
+            200 => {}
+            401 => return Err(ApiError::SignedOut),
+            409 => return Err(ApiError::Moved),
+            s => return Err(ApiError::Status(s)),
+        }
+        let mut stream = res.bytes_stream();
+        let mut buf: Vec<u8> = Vec::new();
+        // The server says something at least every 15 seconds; silence for longer means the connection is gone.
+        loop {
+            let next = tokio::time::timeout(Duration::from_secs(40), stream.next()).await.map_err(|_| ApiError::Network)?;
+            let Some(chunk) = next else { return Ok(()) };
+            let chunk = chunk.map_err(|_| ApiError::Network)?;
+            buf.extend_from_slice(&chunk);
+            while let Some(pos) = find_double_newline(&buf) {
+                let frame: Vec<u8> = buf.drain(..pos + 2).collect();
+                let text = String::from_utf8_lossy(&frame);
+                let mut data = String::new();
+                for line in text.lines() {
+                    if let Some(rest) = line.strip_prefix("data:") {
+                        if !data.is_empty() {
+                            data.push('\n');
+                        }
+                        data.push_str(rest.strip_prefix(' ').unwrap_or(rest));
+                    }
+                }
+                if !data.is_empty() {
+                    if let Ok(v) = serde_json::from_str::<Value>(&data) {
+                        each(v);
+                    }
+                }
+            }
+        }
+    }
+
+    /// A file's bytes (sealed media, a photo).
+    pub async fn get_bytes(&self, path: &str) -> Result<Vec<u8>, ApiError> {
+        let url = if path.starts_with("http") { path.to_string() } else { self.url(path) };
+        let res = self.stream_http.get(url).send().await.map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status != 200 {
+            return Err(ApiError::Status(status));
+        }
+        Ok(res.bytes().await.map_err(|_| ApiError::Network)?.to_vec())
+    }
+}
+
+fn find_double_newline(buf: &[u8]) -> Option<usize> {
+    buf.windows(2).position(|w| w == b"\n\n")
+}
+
+/// A server function's answer is a failure: `{ok: false, code}`. Gives the code.
+pub fn failure_code(v: &Value) -> Option<String> {
+    if v.get("ok") == Some(&Value::Bool(false)) {
+        Some(v.get("code").and_then(|c| c.as_str()).unwrap_or("failed").to_string())
+    } else {
+        None
+    }
+}

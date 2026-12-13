@@ -1,0 +1,79 @@
+//! A native device driven by JSON lines on stdin, for tests that mix it with the website (e2e probes).
+//! Each command gets one JSON line back on stdout.
+use parley_core::engine::{Engine, EngineListener};
+use parley_core::model::EngineEvent;
+use serde_json::{json, Value};
+use std::io::{BufRead, Write};
+use std::sync::Arc;
+use std::time::{Duration, Instant};
+
+struct Quiet;
+impl EngineListener for Quiet {
+    fn on_event(&self, _e: EngineEvent) {}
+}
+
+fn main() {
+    let server = std::env::var("PARLEY_SERVER").unwrap_or_else(|_| "http://localhost:3100".into());
+    let dir = std::env::var("PARLEY_DIR").unwrap_or_else(|_| std::env::temp_dir().join(format!("parley-agent-{}", std::process::id())).to_string_lossy().to_string());
+    std::fs::create_dir_all(&dir).unwrap();
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let e = Engine::new(dir, server);
+    e.set_listener(Arc::new(Quiet));
+    let stdin = std::io::stdin();
+    let mut out = std::io::stdout();
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else { break };
+        let Ok(c) = serde_json::from_str::<Value>(&line) else { continue };
+        let g = |k: &str| c.get(k).and_then(|x| x.as_str()).unwrap_or("").to_string();
+        let answer: Value = match g("cmd").as_str() {
+            "signup" => match rt.block_on(e.sign_up(g("name"), g("handle"), g("password"), String::new(), "1990-01-01".into(), Some("AU".into()), Some("en".into()), None)) {
+                Ok(code) => json!({ "ok": true, "recovery": code }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "signin" => match rt.block_on(e.sign_in(g("handle"), g("password"), None, None)) {
+                Ok(_) => json!({ "ok": true }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "start" => match rt.block_on(e.start()) {
+                Ok(()) => json!({ "ok": true, "me": e.me().map(|m| json!({ "id": m.id, "handle": m.handle })) }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "direct" => match rt.block_on(e.open_direct(g("user"))) {
+                Ok(id) => json!({ "ok": true, "chat": id }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "send" => match e.send_text(g("chat"), g("text"), None) {
+                Ok(id) => json!({ "ok": true, "id": id }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
+            "chats" => json!(e.chats().iter().map(|c| json!({ "id": c.id, "kind": c.kind, "name": c.name, "unread": c.unread, "preview": c.preview.as_ref().map(|p| p.text.clone()) })).collect::<Vec<_>>()),
+            "messages" => json!(e.messages(g("chat"), None, 200).iter().map(|m| json!({ "id": m.id, "body": m.body, "mine": m.mine, "ticks": m.ticks, "waiting": m.waiting, "kind": m.kind })).collect::<Vec<_>>()),
+            "wait" => {
+                let start = Instant::now();
+                let timeout = c.get("timeout").and_then(|x| x.as_u64()).unwrap_or(20_000);
+                let (chat, text) = (g("chat"), g("text"));
+                let mut found = None;
+                while start.elapsed() < Duration::from_millis(timeout) {
+                    let hit = if chat.is_empty() {
+                        e.chats().iter().find_map(|ch| e.messages(ch.id.clone(), None, 200).into_iter().find(|m| m.body == text).map(|m| (ch.id.clone(), m)))
+                    } else {
+                        e.messages(chat.clone(), None, 200).into_iter().find(|m| m.body == text).map(|m| (chat.clone(), m))
+                    };
+                    if let Some(h) = hit {
+                        found = Some(h);
+                        break;
+                    }
+                    std::thread::sleep(Duration::from_millis(25));
+                }
+                match found {
+                    Some((chat, m)) => json!({ "ok": true, "ms": start.elapsed().as_millis() as u64, "chat": chat, "id": m.id }),
+                    None => json!({ "ok": false, "code": "timeout", "chats": e.chats().len() }),
+                }
+            }
+            "quit" => break,
+            other => json!({ "ok": false, "code": format!("unknown {other}") }),
+        };
+        writeln!(out, "{answer}").unwrap();
+        out.flush().unwrap();
+    }
+}

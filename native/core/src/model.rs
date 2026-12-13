@@ -1,0 +1,143 @@
+//! What the native screens read: plain records made from the account's copy, already opened (decrypted). Built in Rust so every
+//! platform shows the same thing, and so the screens never touch JSON or keys.
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct Person {
+    pub id: String,
+    pub name: String,
+    pub handle: String,
+    pub hue: i32,
+    /// A picture path on the server ("/media/<id>" or a plain URL), or "".
+    pub photo: String,
+    pub about: String,
+    pub online: bool,
+    pub last_seen: Option<i64>,
+    pub is_me: bool,
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct ChatRow {
+    pub id: String,
+    /// "direct", "group" or "announcement".
+    pub kind: String,
+    pub name: String,
+    pub hue: i32,
+    pub photo: String,
+    pub member_ids: Vec<String>,
+    /// The other person in a one-to-one chat.
+    pub other_id: Option<String>,
+    pub online: bool,
+    pub unread: i32,
+    pub pinned: bool,
+    pub archived: bool,
+    pub muted: bool,
+    pub locked: bool,
+    pub last_at: i64,
+    pub preview: Option<Preview>,
+    pub draft: String,
+}
+
+/// The newest message of a chat, as the chat list shows it.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct Preview {
+    pub message_id: String,
+    pub kind: String,
+    pub text: String,
+    pub sender_id: String,
+    pub sender_name: String,
+    pub mine: bool,
+    pub ticks: String,
+    pub at: i64,
+    pub waiting: bool,
+    pub deleted: bool,
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct Reaction {
+    pub emoji: String,
+    pub user_ids: Vec<String>,
+    pub mine: bool,
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct ReplyRef {
+    pub message_id: String,
+    pub sender_name: String,
+    pub text: String,
+    pub kind: String,
+    pub mine: bool,
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct MediaRef {
+    /// Server path of the sealed file ("/media/<id>").
+    pub src: String,
+    pub mime: String,
+    pub width: i32,
+    pub height: i32,
+    pub duration_ms: i64,
+    /// A tiny blurred preview (thumbhash, base64) when the sender made one.
+    pub thumb: String,
+    pub size: i64,
+}
+
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct MessageRow {
+    pub id: String,
+    pub chat_id: String,
+    pub sender_id: String,
+    pub sender_name: String,
+    pub sender_hue: i32,
+    pub kind: String,
+    pub body: String,
+    pub created_at: i64,
+    /// "sending", "sent", "delivered", "read", or "failed" (not sent; tap to try again).
+    pub ticks: String,
+    pub mine: bool,
+    pub edited: bool,
+    pub deleted: bool,
+    pub starred: bool,
+    pub forwarded: bool,
+    /// Sealed and not opened on this device yet (its key hasn't reached it).
+    pub waiting: bool,
+    pub reply: Option<ReplyRef>,
+    pub reactions: Vec<Reaction>,
+    pub media: Vec<MediaRef>,
+    /// The rest of the message's details as JSON, for kinds the screens draw specially (poll, location, contact, event).
+    pub meta_json: String,
+}
+
+#[derive(uniffi::Enum, Clone, Debug)]
+pub enum EngineEvent {
+    /// The chat list should be read again.
+    ChatsChanged,
+    /// A chat's messages changed.
+    MessagesChanged { chat_id: String },
+    Typing { chat_id: String, user_id: String, kind: Option<String> },
+    /// The live connection came up or went down.
+    Connection { online: bool },
+    /// The account's own profile or settings changed.
+    MeChanged,
+    /// The session ended (signed out elsewhere, or ran out): show the sign-in screen.
+    SignedOut,
+}
+
+#[derive(uniffi::Enum, Clone, Debug)]
+pub enum SignInOutcome {
+    Done,
+    /// The account has two-step verification: ask for the 6-digit code and sign in again with it.
+    NeedsCode,
+}
+
+#[derive(uniffi::Error, thiserror::Error, Debug, Clone)]
+pub enum EngineError {
+    /// A failure with the server's (or the engine's) code, such as "auth.mismatch", "e2e.noDevices" or "network".
+    #[error("{code}")]
+    Failed { code: String },
+}
+
+impl EngineError {
+    pub fn code(code: &str) -> EngineError {
+        EngineError::Failed { code: code.to_string() }
+    }
+}
