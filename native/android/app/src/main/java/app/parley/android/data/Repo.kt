@@ -59,7 +59,8 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
             is EngineEvent.MessagesChanged -> versions.value = versions.value + (event.chatId to ((versions.value[event.chatId] ?: 0L) + 1))
             is EngineEvent.Typing -> {
                 val now = _typing.value[event.chatId].orEmpty()
-                val next = if (event.kind == null) now - event.userId else now + (event.userId to event.kind!!)
+                val kind = event.kind
+                val next = if (kind == null) now - event.userId else now + (event.userId to kind)
                 _typing.value = _typing.value + (event.chatId to next)
             }
             is EngineEvent.Connection -> _online.value = event.online
@@ -178,6 +179,35 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
                 v.file.delete()
                 false
             }
+        }
+    }
+
+    /** Sends a document picked from the phone, up to 4 GB: sealed and sent in parts, carrying on if the network drops. */
+    fun startDocument(context: android.content.Context, chatId: String, uri: android.net.Uri, replyTo: String?) {
+        val appContext = context.applicationContext
+        scope.launch {
+            val d = Documents.copy(appContext, uri)
+            val ok = d != null && withContext(Dispatchers.IO) {
+                val meta = org.json.JSONObject().put("name", d.name).put("size", d.size)
+                try {
+                    engine.sendFile(chatId, "document", d.file.absolutePath, d.mime, meta.toString(), "", replyTo, null, "")
+                    true
+                } catch (e: EngineException) {
+                    false
+                } finally {
+                    d.file.delete()
+                }
+            }
+            if (!ok) app.parley.android.ui.components.Toasts.show("That document couldn't be sent.")
+        }
+    }
+
+    /** Makes a group with these people; its name is sealed on this phone. The new chat's id, or null when it couldn't be made. */
+    suspend fun newGroup(name: String, description: String, memberIds: List<String>): String? = withContext(Dispatchers.IO) {
+        try {
+            engine.newGroup(name, description, memberIds)
+        } catch (e: EngineException) {
+            null
         }
     }
 

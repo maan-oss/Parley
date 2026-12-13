@@ -66,6 +66,7 @@ private fun SignedIn() {
             is Route.Info -> InfoScreen(nav, route.title, route.body)
             is Route.Status -> app.parley.android.ui.updates.StatusViewer(nav, route.userId)
             Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)
+            Route.NewGroup -> app.parley.android.ui.chats.NewGroupScreen(nav)
             is Route.NewPhotoStatus -> app.parley.android.ui.updates.PhotoStatusComposer(nav, android.net.Uri.parse(route.uri))
         }
     }

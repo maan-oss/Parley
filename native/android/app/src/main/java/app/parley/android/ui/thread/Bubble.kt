@@ -48,6 +48,8 @@ import app.parley.android.ParleyApp
 import app.parley.android.ui.chats.TickMark
 import app.parley.android.ui.chats.previewText
 import app.parley.android.ui.components.Txt
+import app.parley.android.ui.components.press
+import kotlinx.coroutines.launch
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
@@ -74,6 +76,7 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
     val meta = if (mine) c.bubbleOutText.copy(alpha = 0.62f) else c.mutedForeground
     val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
     val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
+    val isDoc = m.kind == "document" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     Column(
         modifier
             .widthIn(max = maxWidth)
@@ -99,6 +102,7 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
             m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
             isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
+            isDoc -> DocumentBlock(m, fg, meta, time, if (mine) m.ticks else null)
             else -> {
                 val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
                 if (body.isNotEmpty() || !hasMedia) {
@@ -282,5 +286,49 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
                 }
             }
         }
+    }
+}
+
+/** A document: its kind, name and size; tap to open it in the app the phone has for it. Opened part by part to a file. */
+@Composable
+private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
+    val name = info.optString("name").ifBlank { "Document" }
+    val size = info.optLong("size", m.media.first().size)
+    val ext = name.substringAfterLast('.', "").take(5).uppercase()
+    var opening by remember { mutableStateOf(false) }
+    Column(Modifier.padding(start = 6.dp, end = 6.dp, top = 6.dp, bottom = 5.dp)) {
+        Row(
+            Modifier.clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = !opening) {
+                opening = true
+                scope.launch {
+                    val file = app.parley.android.data.Documents.fileFor(context, m.id, name)
+                    val ok = file.exists() || try {
+                        repo.engine.saveMedia(m.media.first().src, file.absolutePath)
+                        true
+                    } catch (e: Exception) {
+                        false
+                    }
+                    opening = false
+                    if (!ok) app.parley.android.ui.components.Toasts.show("This document couldn't be opened. Check your connection.")
+                    else if (!app.parley.android.data.Documents.open(context, file, m.media.first().mime)) app.parley.android.ui.components.Toasts.show("There's no app on this phone that opens this kind of file.")
+                }
+            }.padding(10.dp).widthIn(min = 200.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp).clip(RoundedCornerShape(9.dp)).background(fg.copy(alpha = 0.10f)), contentAlignment = Alignment.Center) {
+                if (opening) app.parley.android.ui.components.Spinner(fg, 18.dp) else Icon(Lucide.fileText, fg, size = 20.dp, stroke = 1.8f)
+            }
+            Spacer(Modifier.width(10.dp))
+            Column(Modifier.weight(1f, fill = false)) {
+                Txt(name, P.type.callout, color = fg, maxLines = 2, weight = FontWeight.Medium)
+                Spacer(Modifier.height(2.dp))
+                Txt(listOfNotNull(app.parley.android.data.Documents.sizeText(size).takeIf { size > 0 }, ext.ifEmpty { null }).joinToString(" · "), P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
+            }
+        }
+        Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }
 }

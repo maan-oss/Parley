@@ -124,3 +124,32 @@ fn large_file_and_status_between_two_native_devices() {
     assert!(seen.iter().any(|s| s.text == "Native update" && s.bg == "teal" && !s.waiting), "the update opens: {seen:?}");
     drop(rt);
 }
+
+/// A group made on a native device: its sealed name opens for the members, and messages in it reach everyone.
+#[test]
+fn group_made_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let (c, _hc, idc) = fresh(&rt, "cai");
+    // People who have talked first, as the server lets anyone be added who could be messaged.
+    for (other, id) in [(&b, &idb), (&c, &idc)] {
+        let chat = rt.block_on(a.open_direct(id.clone())).unwrap();
+        a.send_text(chat.clone(), "hi".into(), None).unwrap();
+        wait_for(&rt, "the hello", || other.messages(chat.clone(), None, 5).iter().any(|m| m.body == "hi"));
+        other.send_text(chat.clone(), "hey".into(), None).unwrap();
+    }
+    let group = rt.block_on(a.new_group("Weekend trip".into(), "Plans for Saturday".into(), vec![idb.clone(), idc.clone()])).expect("new group");
+    assert!(a.chats().iter().any(|ch| ch.id == group && ch.name == "Weekend trip"), "Ana sees the name");
+    wait_for(&rt, "Ben sees the group's name", || {
+        let _ = rt.block_on(b.refresh());
+        b.chats().iter().any(|ch| ch.id == group && ch.name == "Weekend trip")
+    });
+    let sent = a.send_text(group.clone(), "Who's driving?".into(), None).unwrap();
+    wait_for(&rt, "Ben and Cai read it", || {
+        b.messages(group.clone(), None, 20).iter().any(|m| m.id == sent && m.body == "Who's driving?") && c.messages(group.clone(), None, 20).iter().any(|m| m.id == sent && m.body == "Who's driving?")
+    });
+    c.send_text(group.clone(), "I can".into(), None).unwrap();
+    wait_for(&rt, "Ana reads Cai", || a.messages(group.clone(), None, 20).iter().any(|m| m.body == "I can"));
+    drop(rt);
+}

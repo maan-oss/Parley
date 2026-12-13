@@ -50,6 +50,7 @@ sealed interface Route {
     data class Info(val title: String, val body: String) : Route { override val key = "info:$title" }
     data class Status(val userId: String) : Route { override val key = "status:$userId" }
     data object NewTextStatus : Route { override val key = "new-text-status" }
+    data object NewGroup : Route { override val key = "new-group" }
     data class NewPhotoStatus(val uri: String) : Route { override val key = "new-photo-status:$uri" }
 }
 

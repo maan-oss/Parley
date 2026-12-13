@@ -126,6 +126,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     var viewing by remember { mutableStateOf<String?>(null) }
     var picked by remember { mutableStateOf<android.net.Uri?>(null) }
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) picked = uri }
+    val pickDoc = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            repo.startDocument(context, chatId, uri, replyTo?.id)
+            replyTo = null
+        }
+    }
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val items = remember(messages) { buildItems(messages) }
@@ -155,7 +161,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                 items(items, key = { it.key }, contentType = { it::class }) { item ->
                     when (item) {
-                        is Item.Msg -> MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
+                        is Item.Msg -> if (item.m.kind == "system") SystemLine(item.m.body) else MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
                         is Item.Day -> DayLabel(item.label)
                         is Item.Waiting -> WaitingCard(item.count)
                         Item.Lock -> LockNotice()
@@ -169,7 +175,17 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 editing = editing,
                 onCancelEdit = { editing = null },
                 onEdit = { id, text -> repo.engine.editMessage(id, text); editing = null },
-                onAttach = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
+                onAttach = {
+                    app.parley.android.ui.components.Overlays.show {
+                        app.parley.android.ui.components.ActionSheet(
+                            null,
+                            listOf(
+                                app.parley.android.ui.components.SheetAction("Photos and videos", Lucide.image) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
+                                app.parley.android.ui.components.SheetAction("Document", Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) },
+                            ),
+                        ) { app.parley.android.ui.components.Overlays.close() }
+                    }
+                },
                 onSend = { text ->
                     repo.send(chatId, text, replyTo?.id)
                     replyTo = null
@@ -363,6 +379,17 @@ private fun TypingBubble() {
                 val lift = if (local < 0.4f) kotlin.math.sin(local / 0.4f * Math.PI).toFloat() else 0f
                 Box(Modifier.size(7.dp).graphicsLayer { translationY = -lift * 5f; alpha = 0.45f + 0.55f * lift }.clip(CircleShape).background(c.mutedForeground))
             }
+        }
+    }
+}
+
+/** What happened in the chat (made, someone added or left): centred, quiet, not a message from anyone. */
+@Composable
+private fun SystemLine(text: String) {
+    val c = P.colors
+    Box(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.clip(RoundedCornerShape(12.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(12.dp)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+            Txt(text, P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

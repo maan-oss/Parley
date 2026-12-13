@@ -12,6 +12,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -90,6 +95,13 @@ fun NewChatScreen(nav: Navigator) {
                 }
                 items(found, key = { "p:" + it.id }) { p -> PersonRow(p.name, "@" + p.handle, p.hue, p.photo, busy = opening == p.id) { open(p.id) } }
             } else {
+                item(key = "group") {
+                    Row(Modifier.fillMaxWidth().clickable { nav.swap(Route.NewGroup) }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(46.dp).clip(CircleShape).background(P.colors.muted), contentAlignment = Alignment.Center) { Icon(Lucide.users, P.colors.foreground, size = 22.dp, stroke = 1.9f) }
+                        Spacer(Modifier.width(12.dp))
+                        Txt("New group", P.type.headline)
+                    }
+                }
                 if (known.isNotEmpty()) item(key = "recent") { SectionLabel("Your chats") }
                 items(known, key = { "c:" + it.id }) { c -> PersonRow(c.name, if (c.online) "online" else "", c.hue, c.photo, busy = false) { nav.swap(Route.Thread(c.id)) } }
             }

@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.longClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -238,9 +239,11 @@ class ScreenShots {
         val poster = java.io.ByteArrayOutputStream().also { still.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, it) }.toByteArray()
         val clip = File.createTempFile("clip", ".mp4").apply { writeBytes(ByteArray(300_000) { (it % 253).toByte() }) }
         ana.sendFile(chat, "video", clip.absolutePath, "video/mp4", "{\"duration\":42.4,\"w\":1280,\"h\":720,\"thumb\":\"${app.parley.android.data.Photos.thumbOf(still)}\"}", "Harbour bridge", null, poster, "image/jpeg")
-        waitFor("the video") {
+        val doc = File.createTempFile("doc", ".pdf").apply { writeBytes(ByteArray(248_000) { (it % 241).toByte() }) }
+        ana.sendFile(chat, "document", doc.absolutePath, "application/pdf", "{\"name\":\"Ferry timetable December.pdf\",\"size\":248000}", "", null, null, "")
+        waitFor("the video and the document") {
             runBlocking { repo.refresh() }
-            repo.engine.messages(chat, null, 20).any { it.kind == "video" && !it.waiting }
+            repo.engine.messages(chat, null, 20).let { ms -> ms.any { it.kind == "video" && !it.waiting } && ms.any { it.kind == "document" && !it.waiting } }
         }
         val m = repo.engine.messages(chat, null, 20).first { it.kind == "video" }
         m.media.firstOrNull()?.let { ref -> runBlocking { repo.picture(org.json.JSONObject(m.metaJson).optString("poster")) } }
@@ -249,6 +252,45 @@ class ScreenShots {
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
         shot("19-video")
         repo.preparing.value = emptyMap()
+    }
+
+    @Test
+    fun newGroup() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val friends = listOf(friend("Ana Silva"), friend("Ravi Kumar"), friend("Tom Becker"))
+        for (f in friends) {
+            val chat = runBlocking { f.openDirect(me) }
+            f.sendText(chat, "Hi Lena", null)
+        }
+        waitFor("three chats") {
+            runBlocking { repo.refresh() }
+            repo.engine.chats().count { it.preview?.waiting == false } >= 3
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithContentDescription("New chat").performClick()
+        compose.onNodeWithText("New group").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Hi Lena", substring = true)).performClick()
+        compose.onAllNodesWithText("Ravi Kumar").filterToOne(!androidx.compose.ui.test.hasText("Hi Lena", substring = true)).performClick()
+        shot("20-group-people")
+        compose.onNodeWithText("Next").performClick()
+        compose.onNodeWithText("Group name").performClick()
+        compose.onNode(androidx.compose.ui.test.isFocused()).performTextInput("Saturday dinner")
+        shot("21-group-name")
+        compose.onNodeWithText("Create group").performClick()
+        waitFor("the group") { repo.engine.chats().any { it.name == "Saturday dinner" } }
+        compose.mainClock.autoAdvance = false
+        val until = System.currentTimeMillis() + 10_000
+        while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Message").fetchSemanticsNodes().isEmpty()) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(25)
+        }
+        compose.mainClock.advanceTimeBy(1000)
+        compose.onRoot().captureRoboImage("$shots/22-group-thread.png")
+        compose.mainClock.autoAdvance = true
     }
 
     @Test

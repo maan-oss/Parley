@@ -418,6 +418,13 @@ impl Engine {
         self.rt.spawn(async move { inner.save_media(&src, &path).await }).await.map_err(|_| fail("engine.stopped"))?
     }
 
+    /// Makes a group with these people. Its name and description are sealed under a new key, which goes to the members' devices;
+    /// the server keeps neither in the clear (lib/e2e/group.ts sealNewGroup). Returns the new chat's id.
+    pub async fn new_group(&self, name: String, description: String, member_ids: Vec<String>) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.new_group(&name, &description, member_ids).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
     /// Tries a message that failed to send again.
     pub fn retry(&self, message_id: String) {
         let inner = self.inner.clone();
@@ -1617,6 +1624,44 @@ impl Inner {
         }
         self.want_sync();
         Ok(())
+    }
+
+    async fn new_group(&self, name: &str, description: &str, member_ids: Vec<String>) -> Result<String, String> {
+        const HUES: [i64; 11] = [24, 200, 330, 150, 280, 15, 230, 60, 120, 300, 170];
+        let name = name.trim();
+        if name.is_empty() {
+            return Err("chats.group.nameNeeded".into());
+        }
+        let me = self.copy.read().unwrap().me_id();
+        let key = secret::new_key();
+        let name_cipher = secret::seal_with(&key, &json!(name)).ok_or("e2e.badKeys")?;
+        let description = description.trim();
+        let description_cipher = if description.is_empty() { String::new() } else { secret::seal_with(&key, &json!(description)).ok_or("e2e.badKeys")? };
+        let mut everyone = vec![me.clone()];
+        everyone.extend(member_ids.iter().filter(|m| **m != me).cloned());
+        let res = self.api.call("groupDevices", json!([null, everyone])).await.map_err(net_code)?;
+        if let Some(code) = failure_code(&res) {
+            return Err(code);
+        }
+        let devices: Vec<crate::e2e::Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
+        let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } });
+        let envelope = self.e2e.seal_group_key(&payload, devices, None).await.map_err(|e| e.code)?;
+        let hue = HUES[(crate::util::random_bytes(1)[0] as usize) % HUES.len()];
+        let others: Vec<String> = member_ids.into_iter().filter(|m| *m != me).collect();
+        let input = json!({ "name": "", "description": "", "memberIds": others, "communityId": null, "hue": hue, "nameCipher": name_cipher, "descriptionCipher": description_cipher, "keyEnvelope": envelope });
+        let res = self.api.call("newGroup", json!([input])).await.map_err(net_code)?;
+        if let Some(code) = failure_code(&res) {
+            return Err(code);
+        }
+        let chat_id = s(&res, "chatId").to_string();
+        if chat_id.is_empty() {
+            return Err("failed".into());
+        }
+        self.e2e.remember_plain(&format!("group:{chat_id}"), &payload);
+        self.sync().await;
+        self.open_group_names().await;
+        self.notify(EngineEvent::ChatsChanged);
+        Ok(chat_id)
     }
 
     async fn statuses_of(&self, user_id: &str) -> Vec<StatusView> {

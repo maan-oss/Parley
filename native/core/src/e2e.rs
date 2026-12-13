@@ -580,6 +580,13 @@ impl E2e {
         self.seal(&mut st, &payload.to_string(), &[], None, false, true, Some(devices), None, 0).await
     }
 
+    /// A group's key for the devices the server listed for it (lib/e2e/group.ts keyEnvelopeFor); `chat_id` None for a group not
+    /// made yet. The claims say which group they are for, so the server can check each person may have the key.
+    pub async fn seal_group_key(&self, payload: &Value, devices: Vec<Device>, chat_id: Option<String>) -> R<String> {
+        let mut st = self.lock.lock().await;
+        self.seal(&mut st, &payload.to_string(), &[], None, false, true, Some(devices), Some(chat_id), 0).await
+    }
+
     /// Opens an envelope sent to this device, keeping what it read. `fresh` opens an edit, which replaces what was kept.
     pub async fn open_envelope(&self, message_id: &str, sender_id: &str, cipher: &str, fresh: bool) -> Option<Value> {
         let mut st = self.lock.lock().await;
