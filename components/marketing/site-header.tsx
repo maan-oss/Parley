@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import { lazyPart } from "@/components/parley/lazy";
 import { useCallback, useState, useSyncExternalStore } from "react";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
@@ -15,7 +15,7 @@ import { useSearchShortcut } from "./search-shortcut";
 // The search dialog and its command list load the first time search is used, so a page opens with the header alone.
 // Hovering or focusing the search button starts the load early, so the dialog is ready when it is clicked.
 const loadSearch = () => import("./site-search");
-const SiteSearch = dynamic(() => loadSearch().then((m) => m.SiteSearch), { ssr: false });
+const SiteSearch = lazyPart(() => loadSearch().then((m) => m.SiteSearch));
 
 const navLink =
   "inline-flex h-9 items-center gap-1 rounded-full px-3.5 text-[14.5px] font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]";

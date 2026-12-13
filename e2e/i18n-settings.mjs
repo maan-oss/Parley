@@ -364,9 +364,11 @@ async function broadcast(page, lang, other) {
   const b = L[lang].broadcast;
   await page.goto(`${BASE}/new/broadcast`);
   await check(`${lang}: ${b.title}`, page.getByRole("heading", { name: b.title, exact: true }).waitFor({ timeout: T }));
-  await check(`${lang}: nobody picked yet`, page.getByText(b.zero, { exact: true }).waitFor({ timeout: T }));
+  // On a phone the count is drawn twice (the big title's line, and the small pill's for when the page has scrolled): the
+  // one showing is read.
+  await check(`${lang}: nobody picked yet`, page.getByText(b.zero, { exact: true }).filter({ visible: true }).first().waitFor({ timeout: T }));
   await page.getByRole("checkbox", { name: new RegExp(other.name) }).click();
-  await check(`${lang}: one picked`, page.getByText(b.one, { exact: true }).waitFor({ timeout: T }));
+  await check(`${lang}: one picked`, page.getByText(b.one, { exact: true }).filter({ visible: true }).first().waitFor({ timeout: T }));
   await noEnglish(page, lang, "New broadcast list");
   await page.getByRole("button", { name: b.next }).click();
   await page.getByRole("textbox", { name: b.name, exact: true }).fill(b.list);

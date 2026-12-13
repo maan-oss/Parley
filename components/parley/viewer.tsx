@@ -1237,9 +1237,9 @@ export function PhotoViewer({ items, start = 0, onClose, canSave = true, onShowI
       exit={{ opacity: 0 }}
       transition={fade}
     >
-      {/* The page's own ink, not a flat black, with the chat blurred through it: seen as it comes up, and again as the
-          photo is pulled down to close. */}
-      <motion.div aria-hidden className="absolute inset-0 bg-[rgb(13_12_10/0.96)]" style={{ opacity: backdrop }} />
+      {/* The page's own ink, not a flat black. The chat shows through only while it comes up, and again as the photo is
+          pulled down to close (`backdrop`); at rest it is solid, so no ghost of the chat sits behind the photo. */}
+      <motion.div aria-hidden className="absolute inset-0 bg-[rgb(13_12_10)]" style={{ opacity: backdrop }} />
 
       <div
         ref={stageRef}

@@ -18,13 +18,12 @@ import { dropEarlyUpdate, finishUpdate, startUpdate, updateMissedLately } from "
 import { warmTabArt } from "./empty-art";
 import { warmPicture } from "./wallpaper-ready";
 import { CallMini, GroupCallMini } from "./call-gates";
-import dynamic from "next/dynamic";
 import { CREATE_CHANNEL_EVENT } from "./channel-context";
 import { useLockUp } from "./app-lock-gate";
 import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
-import { useLatch, whenIdle } from "./lazy";
+import { lazyPart, useLatch, whenIdle } from "./lazy";
 import { Unfold, Avatar, DUR, EASE_CSS, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide, Skeleton, afterGone } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
@@ -48,13 +47,13 @@ import { LinkBrowserHost } from "./link-browser-host";
 import { revealTab, screenArea, screensDrawn } from "./tab-reveal";
 
 // Bump to share's sheet loads the first time a bump starts.
-const BumpSheet = dynamic(() => import("./bump").then((m) => m.BumpSheet), { ssr: false });
+const BumpSheet = lazyPart(() => import("./bump").then((m) => m.BumpSheet));
 // The Accounts sheet, adding an account and the switch's veil (accounts.tsx) load once the app has drawn.
-const AccountsHost = dynamic(() => import("./accounts").then((m) => m.AccountsHost), { ssr: false });
+const AccountsHost = lazyPart(() => import("./accounts").then((m) => m.AccountsHost));
 
-const CreateChannel = dynamic(() => import("./channel-create").then((m) => m.CreateChannel), { ssr: false });
+const CreateChannel = lazyPart(() => import("./channel-create").then((m) => m.CreateChannel));
 const loadPalette = () => import("./palette");
-const Palette = dynamic(() => loadPalette().then((m) => m.Palette), { ssr: false });
+const Palette = lazyPart(() => loadPalette().then((m) => m.Palette));
 function Bump() {
   return useLatch(usePhase().kind !== "off") ? <BumpSheet /> : null;
 }
@@ -184,7 +183,24 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, [me.banner, me.photo]);
   // While a chat list's select bar is up on a phone, the tab bar steps aside for it (chat-select.tsx).
   const selectUp = useSelectBarUp();
+  const { dir } = useI18n();
   const pathname = usePathname();
+  const onRoot = ROOT_PATHS.has(pathname);
+  // Why the bar goes or comes, so it moves the right way: a screen pushed over a tab (a chat, a settings page) carries it off
+  // sideways with the screen beneath, under the one coming in, as an iPhone's does, and brings it back the same way; the
+  // select bar taking its place sends it down and back up.
+  const [barWay, setBarWay] = useState<BarWay>("side");
+  const [selectWas, setSelectWas] = useState(selectUp);
+  const [rootWas, setRootWas] = useState(onRoot);
+  if (selectWas !== selectUp) {
+    setSelectWas(selectUp);
+    setBarWay("down");
+  } else if (rootWas !== onRoot) {
+    setRootWas(onRoot);
+    setBarWay("side");
+  }
+  const barMove = { way: barWay, rtl: dir === "rtl" };
+
   const router = useAppRouter();
   const { state, confirmed, setListView } = useApp();
   const desktop = useIsDesktop();
@@ -297,7 +313,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
         </div>
         {/* The bar is simply there when Parley opens (it rises in only when coming back from a chat or a selection). */}
-        <AnimatePresence initial={false}>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} />}</AnimatePresence>
+        <AnimatePresence initial={false} custom={barMove}>{showTabs && !selectUp && <TabBar key="tabs" pathname={pathname} move={barMove} />}</AnimatePresence>
         {paletteSeen && <Palette open={paletteOpen} onClose={() => setPaletteOpen(false)} />}
         <LinkBrowserHost />
         <CreateChannelHost />
@@ -717,8 +733,9 @@ function DocumentTitle({ pathname }: { pathname: string }) {
     const apply = () => {
       if (document.title !== title) document.title = title;
     };
-    // The count goes on Parley's icon too: lib/plus-icon.ts reads it from here.
-    document.documentElement.dataset.unread = String(unread);
+    // The count goes on Parley's icon too: lib/plus-icon.ts reads it from here. (Its own name: a chat row's count is
+    // data-unread, and the page's root carrying the same name was found first by anything looking for a row's count.)
+    document.documentElement.dataset.unreadTotal = String(unread);
     apply();
     const watch = new MutationObserver(apply);
     watch.observe(document.head, { childList: true, subtree: true, characterData: true });
@@ -1001,12 +1018,27 @@ let lastCell = 0;
 let lastSign = 1;
 const BAR_DRAG = 8; // how far a finger moves sideways before it is a drag rather than a tap
 
-function TabBar({ pathname }: { pathname: string }) {
+// The bar's way off and back (AppShell): with a pushed screen, sideways with the screen beneath, by as much and on the same
+// curve (screen-push.tsx: 28% of the width, 340 ms in and 290 ms back; gone a beat before the push ends, so it is never left
+// standing over the new screen once that drops back into the page); with the select bar, down out of sight.
+type BarWay = "side" | "down";
+type BarMove = { way: BarWay; rtl: boolean };
+const PUSH_EASE = [0.32, 0.72, 0, 1] as const;
+const BAR_MOVES = {
+  out: ({ way, rtl }: BarMove) =>
+    way === "side" ? { transform: `translateX(${rtl ? 28 : -28}%)`, transition: { duration: 0.32, ease: PUSH_EASE } } : { transform: "translateY(115%)", transition: spring },
+  in: ({ way }: BarMove) =>
+    way === "side"
+      ? { transform: "translateX(0%)", transitionEnd: { transform: "none" }, transition: { duration: 0.29, ease: PUSH_EASE } }
+      : { transform: "translateY(0%)", transitionEnd: { transform: "none" }, transition: spring },
+};
+
+function TabBar({ pathname, move }: { pathname: string; move: BarMove }) {
   const { state } = useApp();
-  return <TabBarView pathname={pathname} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} me={state.me} />;
+  return <TabBarView pathname={pathname} move={move} unread={unreadBadge(state.chats)} showUpdates={state.settings.showUpdates} me={state.me} />;
 }
 
-const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me }: { pathname: string; unread: number; showUpdates: boolean; me: State["me"] }) {
+const TabBarView = memo(function TabBarView({ pathname, move, unread, showUpdates, me }: { pathname: string; move: BarMove; unread: number; showUpdates: boolean; me: State["me"] }) {
   useRootMark("data-has-tab-bar");
   const requests = useRequests();
   const { t, format } = useI18n();
@@ -1449,11 +1481,13 @@ const TabBarView = memo(function TabBarView({ pathname, unread, showUpdates, me 
       data-tab-bar
       aria-label={t("chats.nav.label")}
       // It slides in and out whole, never faded: a glass bar part-way faded is see-through (it was, for a moment, coming back
-      // from a settings page such as Accounts).
-      initial={{ transform: "translateY(115%)" }}
-      animate={{ transform: "translateY(0%)", transitionEnd: { transform: "none" } }}
-      exit={{ transform: "translateY(115%)" }}
-      transition={spring}
+      // from a settings page such as Accounts). Pushed off by a screen, it goes with the screen beneath, under the new one
+      // (PUSHED stands above it); it used to drop down over the chat coming in.
+      custom={move}
+      variants={BAR_MOVES}
+      initial="out"
+      animate="in"
+      exit="out"
       className="fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[calc(env(safe-area-inset-bottom)+10px)] md:hidden"
     >
       <div

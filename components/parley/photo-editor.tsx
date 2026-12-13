@@ -31,10 +31,10 @@ import { useMentionPicker } from "./status-mentions";
 import { BOX_PAD, Dock, LINE_EM, OUTLINE_EM, PLAIN_PAD, RANGE, SizeSlider, TEXT_MAX, TEXT_MIN, TEXT_START, TEXT_WEIGHT, TextWriter, WRAP_EM, contrastOf, fontFamilyOf, inkOf, INK, type TextFont, type TextStyle, type Typing } from "./text-look";
 import { motionPhotoOf, openClip, type ClipReader } from "@/lib/media/motion-photo";
 import { MotionStrip } from "./motion-strip";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 
 // The emoji to put on the photo as stickers: its sheet's code comes the first time it is opened.
-const StickerSheet = dynamic(() => import("./photo-stickers").then((m) => m.PhotoStickerSheet), { ssr: false });
+const StickerSheet = lazyPart(() => import("./photo-stickers").then((m) => m.PhotoStickerSheet));
 
 // The photo editor that opens after choosing one photo to send. Crop to any shape, zoom in, turn it a quarter at a
 // time, draw on it, write on it, tap Done, add a caption or make it view once, and send. What goes is the edited

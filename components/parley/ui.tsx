@@ -3722,7 +3722,7 @@ function ActionMenuView({
   // On a computer a menu (from a right-click or the keyboard) takes focus, so the arrow keys work in it, and
   // gives it back when it closes. On a phone it's a sheet for a finger, and nothing is shown as focused.
   useEffect(() => {
-    if (!open || !desktop) return;
+    if (!open || !desktop || under) return;
     const before = document.activeElement as HTMLElement | null;
     const menu = listRef.current;
     const id = requestAnimationFrame(() => listRef.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus({ preventScroll: true }));
@@ -3733,7 +3733,7 @@ function ActionMenuView({
       const unclaimed = !now || now === document.body || !!menu?.contains(now);
       if (unclaimed) giveFocusBack(before);
     };
-  }, [open, desktop]);
+  }, [open, desktop, under]);
 
   const onMenuKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const items = [...(listRef.current?.querySelectorAll<HTMLElement>("[role=menuitem]") ?? [])];
@@ -3752,7 +3752,7 @@ function ActionMenuView({
 
   // The menu's real height, read as it opens and before it is painted: where it fits, and whether it opens up or down, are
   // worked out from the menu as it is (a name on two lines, a note, a larger text size), not from a count of its rows.
-  const shapeKey = open && mounted ? `${desktop ? "d" : preview ? "c" : anchor ? "p" : "s"}|${items.map((i) => i.key).join(",")}|${note ?? ""}` : "";
+  const shapeKey = open && mounted ? `${desktop && !under ? "d" : preview ? "c" : anchor ? "p" : "s"}|${items.map((i) => i.key).join(",")}|${note ?? ""}` : "";
   const [real, setReal] = useState<{ key: string; h: number } | null>(null);
   useLayoutEffect(() => {
     if (!shapeKey) return;
@@ -3766,7 +3766,9 @@ function ActionMenuView({
   if (!mounted) return null;
   // How it shows. A computer: a small menu at the point. A phone, as an iPhone does: from a button (a point to open at), a
   // pull-down card under it; from a held thing (a preview), the thing lifted with the card beneath it; with neither, a sheet.
-  const mode: MenuMode = desktop ? "desktop" : preview ? "context" : anchor ? "pull" : "sheet";
+  // A held message lifted over the frost (under) always has the card hung under it, as on an iPhone: on an iPad too, where
+  // the window is a computer's width but the message was held by a finger (it showed a computer's menu over the frost).
+  const mode: MenuMode = desktop && !under ? "desktop" : preview ? "context" : anchor ? "pull" : "sheet";
   const card = mode === "pull" || mode === "context";
   // Opened with no point to open at (from the keyboard, say), a computer's menu opens under whatever has focus, the control
   // that asked for it, rather than in the window's corner; with nothing focused, in the middle of the window.

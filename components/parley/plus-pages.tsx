@@ -8,7 +8,7 @@
 import { startTransition, useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence } from "motion/react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { Folders, Pipette, Plus as PlusIcon } from "lucide-react";
 import { DEFAULT_APP_ICON, PLUS_APP_ICONS, isCustomAppTheme } from "@/lib/billing-rules";
 import { THEME_CHOICES, THEME_DOTS } from "@/lib/plus-colours";
@@ -27,8 +27,8 @@ import { PlusIncluded } from "./plus-perks";
 import { TONES, previewTone } from "./tone-preview";
 import { wallpaperName } from "./pickers";
 
-const ColourMixer = dynamic(() => import("./pickers").then((m) => m.ColourMixer), { ssr: false });
-const FolderSheet = dynamic(() => import("./folders").then((m) => m.FolderSheet), { ssr: false });
+const ColourMixer = lazyPart(() => import("./pickers").then((m) => m.ColourMixer));
+const FolderSheet = lazyPart(() => import("./folders").then((m) => m.FolderSheet));
 
 // Whether this account has Plus (as its copy last said), and whether Plus is sold here.
 export { usePlusGate };

@@ -3,12 +3,11 @@
 // What every signed-in screen keeps for calls, kept small: the call screens themselves (the ringing screen, the bar of a
 // call going on elsewhere) load the first time they are needed, so opening Parley doesn't download the call UI. Their code
 // is fetched once the app is idle, so a call that rings later shows at once.
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useI18n } from "./i18n";
 import { useApp, useCallView, useGroupView } from "./provider";
-import { useLatch, whenIdle } from "./lazy";
+import { lazyPart, useLatch, whenIdle } from "./lazy";
 import { hasNativePlugin } from "@/lib/native/plugin";
 import { haptic } from "@/lib/haptics";
 import { simCovered, useSimCovered } from "./sim-gate";
@@ -16,11 +15,11 @@ import { simCovered, useSimCovered } from "./sim-gate";
 const loadIncoming = () => import("./incoming-call");
 const loadMini = () => import("./call-mini");
 const loadPip = () => import("./call-pip");
-const Ringing = dynamic(() => loadIncoming().then((m) => m.IncomingCall), { ssr: false });
-const GroupRinging = dynamic(() => loadIncoming().then((m) => m.IncomingGroupCall), { ssr: false });
-const Mini = dynamic(() => loadMini().then((m) => m.CallMini), { ssr: false });
-const GroupMini = dynamic(() => loadMini().then((m) => m.GroupCallMini), { ssr: false });
-const NativePip = dynamic(() => loadPip().then((m) => m.NativePipStage), { ssr: false });
+const Ringing = lazyPart(() => loadIncoming().then((m) => m.IncomingCall));
+const GroupRinging = lazyPart(() => loadIncoming().then((m) => m.IncomingGroupCall));
+const Mini = lazyPart(() => loadMini().then((m) => m.CallMini));
+const GroupMini = lazyPart(() => loadMini().then((m) => m.GroupCallMini));
+const NativePip = lazyPart(() => loadPip().then((m) => m.NativePipStage));
 
 export function IncomingCall() {
   const { controller, toast } = useApp();

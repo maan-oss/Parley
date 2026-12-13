@@ -7,7 +7,7 @@ import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { ArrowRight, ContactRound, Megaphone, ScanQrCode, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { PlanGlyph } from "./glyphs";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { cn } from "@/lib/cn";
 import { browserRegion } from "@/lib/region";
 import { hueFor } from "@/lib/hues";
@@ -44,7 +44,7 @@ function header(title: string, backLabel: string, onBack: () => void, right?: Re
 }
 
 // New plan's sheet, loaded the first time it opens.
-const PlanSheet = dynamic(() => import("./plan-sheet").then((m) => m.PlanSheet), { ssr: false });
+const PlanSheet = lazyPart(() => import("./plan-sheet").then((m) => m.PlanSheet));
 
 export function NewChatScreen({ mode }: { mode: "chat" | "group" | "broadcast" }) {
   return mode === "group" ? <NewGroup /> : mode === "broadcast" ? <NewBroadcast /> : <NewChat />;

@@ -228,6 +228,24 @@ public class MainActivity extends BridgeActivity {
     public void onResume() {
         super.onResume();
         foreground = true;
+        clearMessageAlerts();
+    }
+
+    // Opening Parley takes its message alerts out of the notification shade, as WhatsApp's do: the messages are in front of
+    // the person now, and alerts for chats already read no longer sat there afterwards. Only the chats' alerts (MessageNotice,
+    // id 1: tags "chat-<id>", "react-<id>" and "locked-chats"); a call's, a reminder's, a live location's and the rest stay.
+    private void clearMessageAlerts() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+        try {
+            android.app.NotificationManager manager = (android.app.NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+            if (manager == null) return;
+            for (android.service.notification.StatusBarNotification up : manager.getActiveNotifications()) {
+                String tag = up.getTag();
+                if (up.getId() == 1 && tag != null && (tag.startsWith("chat-") || tag.startsWith("react-") || tag.equals("locked-chats"))) manager.cancel(tag, 1);
+            }
+        } catch (RuntimeException e) {
+            // Not to be had on this phone: the alerts stay until swiped.
+        }
     }
 
     @Override

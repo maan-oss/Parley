@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { AnimatePresence, useIsPresent } from "motion/react";
 import * as motion from "motion/react-m";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
@@ -34,8 +34,8 @@ import { videoPoster } from "./composer";
 import { dataUrlToBlob, uploadBlob } from "./upload";
 
 // The photo and video editors load when a photo or a clip is first being edited, so the status composer doesn't carry them.
-const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
-const VideoEditor = dynamic(() => import("./status-video-editor").then((m) => m.VideoEditor), { ssr: false });
+const PhotoEditor = lazyPart(() => import("./photo-editor").then((m) => m.PhotoEditor));
+const VideoEditor = lazyPart(() => import("./status-video-editor").then((m) => m.VideoEditor));
 import { mentionsIn, sendMentionNotes, useMentionPicker, useMentionable } from "./status-mentions";
 import { PollSticker, QuestionSticker, STICKER_WIDTH, StickerSheet, type StickerDraft } from "./status-stickers";
 import { dropTextDraft, keepTextDraft, keptTextDraft } from "./status-draft";

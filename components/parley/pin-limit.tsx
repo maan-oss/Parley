@@ -5,13 +5,13 @@
 // Chats), and, where Plus is sold to someone without it, the way to pin up to twenty. The server keeps the same limit.
 
 import { useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { pinnedChatLimit } from "@/lib/billing-rules";
 import { inPhoneApp } from "@/lib/native/plugin";
 import type { Chat } from "@/lib/types";
 import { useApp } from "./provider";
 
-const PinLimitSheet = dynamic(() => import("./pin-limit-sheet").then((m) => m.PinLimitSheet), { ssr: false });
+const PinLimitSheet = lazyPart(() => import("./pin-limit-sheet").then((m) => m.PinLimitSheet));
 
 export function usePinChat(onAddToFolder: (chat: Chat) => void): { toggle: (chat: Chat) => void; sheet: ReactNode } {
   const { state, act } = useApp();

@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
@@ -75,7 +75,7 @@ async function finishSwitch(s: Switching, onRefused: () => void) {
 // ----- The host: mounted once, in the app's frame (shell.tsx) -----
 
 // The sign-in screen is loaded only when an account is being added.
-const AuthScreen = dynamic(() => import("./auth-screen").then((m) => m.AuthScreen), { ssr: false });
+const AuthScreen = lazyPart(() => import("./auth-screen").then((m) => m.AuthScreen));
 
 export function AccountsHost() {
   const { state, toast } = useApp();

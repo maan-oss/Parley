@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { clearCssVeil, takeArrival, type Arrival } from "@/lib/switch-veil";
 import { readAppLock } from "@/lib/app-lock";
 
@@ -9,7 +9,7 @@ import { readAppLock } from "@/lib/app-lock";
 // much is in every page: it reads, before the first paint after hydration, whether there was a switch. Without one the
 // page's own veil (the CSS one the head script put up) comes down at once; with one it stays up, as it is, until the veil
 // that lifts it has loaded and takes its place.
-const ArrivalVeil = dynamic(() => import("./switch-veil").then((m) => m.ArrivalVeil), { ssr: false });
+const ArrivalVeil = lazyPart(() => import("./switch-veil").then((m) => m.ArrivalVeil));
 
 export function SwitchArrival() {
   const [arrival, setArrival] = useState<Arrival | null>(null);

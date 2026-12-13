@@ -730,10 +730,13 @@ export class CallController {
     await this.api.answerCall(waiting.callId, false).catch(() => {});
   }
 
+  // Ended here first, then the server is told. The other way round, the server's own word that the call was over came in
+  // while this waited ("missed", for a call nobody had picked up yet), and a call cancelled while it rang flashed up "No
+  // answer" before "Call ended".
   async hangUp(): Promise<void> {
     const { callId, phase } = this.view;
-    if (callId && phase !== "ended") await this.api.hangUp(callId);
     this.finish("hangup");
+    if (callId && phase !== "ended") await this.api.hangUp(callId);
   }
 
   toggleMute() {
@@ -1202,7 +1205,12 @@ export class CallController {
       const payload = await this.api.open(from, sealed).catch(() => null);
       if (!payload) return;
       ctime("call.opened", callId, payload.kind);
-      await this.onSignal(callId, payload, ringing);
+      await this.onSignal(callId, payload, ringing).catch((err: unknown) => {
+        // The call ended while this was being taken in (hung up the moment it was answered): its connection was closed under
+        // it, and answering on it threw. Nothing is left to do; anything else is still an error.
+        if (callId !== this.view.callId || this.nowPhase() === "ended" || this.nowPhase() === "idle") return;
+        throw err;
+      });
     });
   }
 

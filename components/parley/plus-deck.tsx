@@ -8,7 +8,7 @@
 // covers. Under reduced motion nothing moves by itself.
 
 import { useMemo, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { motion, type PanInfo } from "motion/react";
 import { CheckCheck } from "lucide-react";
 import { findWallpaper } from "@/lib/look";
@@ -27,7 +27,7 @@ import { PERK_ART } from "./plus-art";
 import { CoverTile } from "./cover-tile";
 import { livingSceneOf } from "./living-scene";
 
-const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
+const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingWallpaper));
 
 // The order of the stack: what Plus is best known for first.
 export const DECK: PerkKey[] = ["stickers", "looks", "bubbles", "icon", "colours", "ringtones", "wallpapers", "lists", "pins"];

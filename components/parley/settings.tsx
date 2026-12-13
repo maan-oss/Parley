@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import type * as DeviceLink from "./device-link";
 import type * as Qr from "./qr-code";
-import { useLatch, whenIdle } from "./lazy";
+import { lazyPart, useLatch, whenIdle } from "./lazy";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -99,10 +99,10 @@ const DeviceLogo = dynamic(() => loadDeviceLogo().then((m) => m.DeviceLogo), {
 const ManageStorage = dynamic(() => loadStorage().then((m) => m.ManageStorage));
 const MeetSettings = dynamic(() => loadMeet().then((m) => m.MeetSettings));
 const FamilySettings = dynamic(() => loadFamily().then((m) => m.FamilySettings));
-const LazyLinkDevice = dynamic(() => loadDeviceLink().then((m) => m.LinkDeviceSheet), { ssr: false });
-const LazyQr = dynamic(() => loadQr().then((m) => m.QrCodeSheet), { ssr: false });
+const LazyLinkDevice = lazyPart(() => loadDeviceLink().then((m) => m.LinkDeviceSheet));
+const LazyQr = lazyPart(() => loadQr().then((m) => m.QrCodeSheet));
 // Your own link and the apps to send it through (invite.tsx), from Invite a friend.
-const InviteSheet = dynamic(() => import("./invite").then((m) => m.InviteSheet), { ssr: false });
+const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
 function LinkDeviceSheet(props: ComponentProps<typeof DeviceLink.LinkDeviceSheet>) {
   return useLatch(props.open) ? <LazyLinkDevice {...props} /> : null;
 }

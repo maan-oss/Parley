@@ -54,7 +54,9 @@ const boxOf = (r: DOMRect): Box => ({ x: r.left, y: r.top, w: r.width, h: r.heig
 
 // Where a person's picture is in the Updates list, if it's on screen.
 function thumbBox(userId: Id): Box | null {
-  const el = document.querySelector<HTMLElement>(`[data-status-thumb="${CSS.escape(userId)}"]`);
+  const thumb = document.querySelector<HTMLElement>(`[data-status-thumb="${CSS.escape(userId)}"]`);
+  // A list row closes into the ring round the person's photo (updates.tsx, originOf), as it opened out of it.
+  const el = thumb?.querySelector<HTMLElement>("[data-row-ring]") ?? thumb;
   if (!el) return null;
   const r = el.getBoundingClientRect();
   if (r.width === 0 || r.bottom < 0 || r.top > window.innerHeight) return null;

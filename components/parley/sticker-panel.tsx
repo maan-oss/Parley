@@ -22,9 +22,9 @@ import { spring } from "./ui";
 import { useTuck } from "./panel-tuck";
 import { OwnSticker, PackStickerImage, PlusSticker, stickerName } from "./sticker-art";
 import { inPhoneApp } from "@/lib/native/plugin";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 
-const PerkSheet = dynamic(() => import("./plus-perks").then((m) => m.PerkSheet), { ssr: false });
+const PerkSheet = lazyPart(() => import("./plus-perks").then((m) => m.PerkSheet));
 
 // How long a tap on the section bar holds its highlight while the list scrolls there (see jump).
 function holdFor(hold: { current: number }, ms: number) {

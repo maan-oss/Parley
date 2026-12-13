@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { AnimatePresence } from "motion/react";
 import { BellRing, ChevronRight, Lock, Minus, PhoneIncoming, Plus, Search, Trash2, Wallpaper } from "lucide-react";
 import { ringtoneName } from "./ringtone-name";
@@ -17,10 +17,10 @@ import { uid, useApp } from "./provider";
 import { Avatar, Button, NotchedField, SectionLabel, Sheet, Switch, PickMark, Unfold } from "./ui";
 
 // A folder's theme, alert tone and ringtone (Parley Plus), each chosen in its own sheet, loaded when first opened.
-const WallpaperSheet = dynamic(() => import("./pickers").then((m) => m.WallpaperSheet), { ssr: false });
-const ToneSheet = dynamic(() => import("./plus-pages").then((m) => m.ToneSheet), { ssr: false });
-const RingtoneSheet = dynamic(() => import("./plus-pages").then((m) => m.RingtoneSheet), { ssr: false });
-const PerkSheet = dynamic(() => import("./plus-perks").then((m) => m.PerkSheet), { ssr: false });
+const WallpaperSheet = lazyPart(() => import("./pickers").then((m) => m.WallpaperSheet));
+const ToneSheet = lazyPart(() => import("./plus-pages").then((m) => m.ToneSheet));
+const RingtoneSheet = lazyPart(() => import("./plus-pages").then((m) => m.RingtoneSheet));
+const PerkSheet = lazyPart(() => import("./plus-perks").then((m) => m.PerkSheet));
 const loadNames = () => import("./pickers");
 
 // Making or changing a chat folder: its name and the chats in it. Deleting is asked for by the caller (onDelete),

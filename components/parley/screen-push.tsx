@@ -289,7 +289,7 @@ export function usePush(
 
 // The top screen of a push while both screens are on the page: over the one beneath, out of the flow, opaque, with one
 // soft shadow on the edge that leads.
-export const PUSHED = "max-split:absolute max-split:inset-0 max-split:z-20 max-split:bg-background max-split:shadow-[-16px_0_36px_-14px_rgb(0_0_0/0.28)] rtl:max-split:shadow-[16px_0_36px_-14px_rgb(0_0_0/0.28)]";
+export const PUSHED = "max-split:absolute max-split:inset-0 max-split:z-[45] max-split:bg-background max-split:shadow-[-16px_0_36px_-14px_rgb(0_0_0/0.28)] rtl:max-split:shadow-[16px_0_36px_-14px_rgb(0_0_0/0.28)]";
 
 // The strip along the start edge of a pushed screen where a finger starts pulling it back off. It sits below the header,
 // so the back button keeps its whole target.

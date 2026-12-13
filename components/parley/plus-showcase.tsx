@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
@@ -9,8 +9,8 @@ import { livingSceneOf } from "./living-scene";
 import { useT } from "./i18n";
 import { usePrefersReducedMotion } from "./ui";
 
-const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
-const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
+const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingWallpaper));
+const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
 
 // What Plus is, shown before it's bought, as WhatsApp shows its Plus: one piece of artwork at the top (a phone with a chat on
 // it going through the looks Plus has, one after another: its wallpaper, its colours, its header, its bubbles), the list of

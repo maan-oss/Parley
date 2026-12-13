@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import { lastShown } from "@/lib/pins";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { haptic } from "@/lib/haptics";
 import { useAppRouter } from "./app-nav";
 import { drawingFromDevice } from "./first-draw";
@@ -53,7 +52,7 @@ import { FeedbackSheet, MuteMark, ShortcutsSheet, useChatDecisions, useMuteToggl
 import { LabelDots, NO_CHAT_LABELS, labelsByChat } from "./labels";
 import { useI18n } from "./i18n";
 import { useImportedCount } from "./imported-count";
-import { useLatch, whenIdle } from "./lazy";
+import { lazyPart, useLatch, whenIdle } from "./lazy";
 import { SIDEBAR_ITEMS, TOUCH_RAIL_ITEMS } from "./shell";
 import { useChipRow } from "./chip-row";
 
@@ -163,19 +162,19 @@ const MAX_SHORTCUTS = 6;
 // Edit favourites (favorites.tsx) loads the first time it opens, so the list doesn't carry it, and stays mounted after so it
 // can animate away.
 // The alerts line shows only after the first touch, key or scroll, so its code comes after the first load.
-const AlertsNotice = dynamic(() => import("./alerts-notice").then((m) => m.AlertsNotice), { ssr: false });
-const InviteSheet = dynamic(() => import("./invite").then((m) => m.InviteSheet), { ssr: false });
-const EarlierNotice = dynamic(() => import("./history-share").then((m) => m.EarlierNotice), { ssr: false });
-const LazyEditFavorites = dynamic(() => import("./favorites").then((m) => m.EditFavoritesSheet), { ssr: false });
+const AlertsNotice = lazyPart(() => import("./alerts-notice").then((m) => m.AlertsNotice));
+const InviteSheet = lazyPart(() => import("./invite").then((m) => m.InviteSheet));
+const EarlierNotice = lazyPart(() => import("./history-share").then((m) => m.EarlierNotice));
+const LazyEditFavorites = lazyPart(() => import("./favorites").then((m) => m.EditFavoritesSheet));
 // Folder sheets load when first opened (or once the app is idle, below), so they stay out of the chat list's first load.
 const loadFolders = () => import("./folders");
-const FolderSheet = dynamic(() => loadFolders().then((m) => m.FolderSheet), { ssr: false });
-const AddToFolderSheet = dynamic(() => loadFolders().then((m) => m.AddToFolderSheet), { ssr: false });
-const LabelChatSheet = dynamic(() => import("./label-sheets").then((m) => m.LabelChatSheet), { ssr: false });
+const FolderSheet = lazyPart(() => loadFolders().then((m) => m.FolderSheet));
+const AddToFolderSheet = lazyPart(() => loadFolders().then((m) => m.AddToFolderSheet));
+const LabelChatSheet = lazyPart(() => import("./label-sheets").then((m) => m.LabelChatSheet));
 // The selection bar and its header actions load with the first selection (or once idle, below).
 const loadSelect = () => import("./chat-select");
 // The long-press preview, and broadcast lists for the few who keep any.
-const BroadcastSection = dynamic(() => import("./broadcast-list").then((m) => m.BroadcastSection), { ssr: false });
+const BroadcastSection = lazyPart(() => import("./broadcast-list").then((m) => m.BroadcastSection));
 // A hold of a row lifts it with its last messages. The code is fetched soon after the list is up (below) and again as a
 // finger goes down, and the menu opens only once it is here (openMenuFor), so the card never comes up empty and then
 // fills in: a hold right after the app opens used to lift a blank card for a third of a second.
@@ -185,8 +184,8 @@ const loadPeek = () =>
     Peek = m.ChatPeek;
     return m;
   });
-const SelectBar = dynamic(() => loadSelect().then((m) => m.SelectBar), { ssr: false });
-const SelectHeaderActions = dynamic(() => loadSelect().then((m) => m.SelectHeaderActions), { ssr: false });
+const SelectBar = lazyPart(() => loadSelect().then((m) => m.SelectBar));
+const SelectHeaderActions = lazyPart(() => loadSelect().then((m) => m.SelectHeaderActions));
 function EditFavoritesSheet(props: { open: boolean; onClose: () => void }) {
   return useLatch(props.open) ? <LazyEditFavorites {...props} /> : null;
 }

@@ -1,16 +1,15 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 import { spaced } from "@/lib/account-space";
 import { useApp } from "./provider";
-import { useLatch } from "./lazy";
+import { lazyPart, useLatch } from "./lazy";
 
 // Live location's sender (live-location.tsx) loads only once this device has a share running: most people never share,
 // and every signed-in page would otherwise download it first. Which shares this device started is kept in its storage
 // under LIVE_SHARES_KEY (live-location.tsx writes it), so a reload with a share running loads it at once.
 export const LIVE_SHARES_KEY = "parley.liveShares";
-const LiveLocationSharer = dynamic(() => import("./live-location").then((m) => m.LiveLocationSharer), { ssr: false });
+const LiveLocationSharer = lazyPart(() => import("./live-location").then((m) => m.LiveLocationSharer));
 
 function sharingHere(): boolean {
   try {

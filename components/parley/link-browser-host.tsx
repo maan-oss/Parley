@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { usePagePane } from "./page-pane";
@@ -9,7 +9,7 @@ import { useIsSplit } from "./ui";
 // The Parley browser over any screen that isn't the chats (link-browser.tsx): a panel on a computer, the whole screen on a
 // phone. The chat screen holds its own, beside the chat (ChatsFrame), and is asked first. The browser's code loads with the
 // first link.
-const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBrowser), { ssr: false });
+const LinkBrowser = lazyPart(() => import("./link-browser").then((m) => m.LinkBrowser));
 
 export function LinkBrowserHost() {
   const pane = usePagePane(0);

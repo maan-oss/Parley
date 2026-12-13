@@ -42,6 +42,21 @@ function installSealKey(): string | null {
   }
 }
 
+// Opening Parley takes its message alerts out of the system's list, as a phone's own messengers do: they are on screen now,
+// and an alert for a chat already read no longer waited there afterwards. Only the chats' alerts (tags "chat-<id>",
+// "react-<id>" and "locked-chats", from lib/server/engine.ts); a call's, a reminder's and the rest stay. (The Android app
+// clears its own, MainActivity.onResume.)
+async function clearChatAlerts(): Promise<void> {
+  if (!("serviceWorker" in navigator)) return;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg || typeof reg.getNotifications !== "function") return;
+    for (const n of await reg.getNotifications()) if (/^(chat-|react-|locked-chats$)/.test(n.tag)) n.close();
+  } catch {
+    // Not to be had here: the alerts stay until they are dismissed.
+  }
+}
+
 // The server sends app paths only ("/chats/…", "/calls"). Anything else is ignored, so an alert can't open another site.
 function appPath(url: unknown): string | null {
   return typeof url === "string" && url.startsWith("/") && !url.startsWith("//") ? url : null;
@@ -56,6 +71,17 @@ export function NativePush() {
   }, [router]);
   const { messages, groups, calls } = state.settings.notifications;
   const alertsOn = messages || groups || calls;
+
+  // In a browser: its message alerts go as Parley is opened or comes back into view.
+  useEffect(() => {
+    if (nativeGlobal()?.isNativePlatform?.()) return;
+    const seen = () => {
+      if (!document.hidden) void clearChatAlerts();
+    };
+    seen();
+    document.addEventListener("visibilitychange", seen);
+    return () => document.removeEventListener("visibilitychange", seen);
+  }, []);
 
   // In a browser: the browser's own alerts are saved again now and then, so they keep coming (push.ts, renewBrowserAlerts).
   useEffect(() => {

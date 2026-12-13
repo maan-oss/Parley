@@ -10,7 +10,6 @@ import { copyToClipboard } from "@/lib/clipboard";
 import { glintMessage } from "./glint";
 import { useReadyWallpaper } from "./wallpaper-ready";
 import { livingSceneOf } from "./living-scene";
-import dynamic from "next/dynamic";
 import { RainbowEdge } from "./rainbow-edge";
 import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
@@ -89,7 +88,7 @@ import { GroupEncryptionSheet, SafetyNumberSheet, useKeyNotices } from "./safety
 import { KeyHoldPanel, useKeyHold, useReleaseHeld } from "./key-hold";
 import { storyRingOf, storySegmentsOf } from "@/lib/status";
 import { StatusHalo } from "./status-strip";
-import { whenIdle } from "./lazy";
+import { lazyPart, whenIdle } from "./lazy";
 
 // How many of the newest messages glide into place when the chat under them changes (messages.tsx, `settles`).
 const SETTLING = 12;
@@ -2075,10 +2074,10 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
 // chat: sized to the chat itself, it was scaled to the smaller box each time the keyboard came up and back as it went, so
 // the picture seemed to zoom.
 // Someone's profile, from their picture beside their messages in a group.
-const PersonSheet = dynamic(() => import("./person-sheet").then((m) => m.PersonSheet), { ssr: false });
+const PersonSheet = lazyPart(() => import("./person-sheet").then((m) => m.PersonSheet));
 
 // A Plus scene's moving picture, loaded only for a chat that has one.
-const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
+const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingWallpaper));
 
 function StageWallpaper({ id, css, reduce }: { id: string; css: string; reduce: boolean }) {
   const shown = useReadyWallpaper(css);
@@ -2571,7 +2570,7 @@ function FocusLayer({
                   opacity: 0,
                   scale: 0.82,
                   top: place.barTop - (lifted ? place.shift : 0),
-                  transition: { opacity: { duration: 0.16, ease: [0.4, 0, 1, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] }, top: settleSpring },
+                  transition: { opacity: { duration: 0.14, ease: [0, 0, 0.2, 1] }, scale: { duration: 0.2, ease: [0.4, 0, 0.2, 1] }, top: settleSpring },
                 }}
                 // It moves with the message (More opening under it) on the message's own spring.
                 transition={{ ...spring, top: { type: "spring", visualDuration: 0.34, bounce: 0.18 } }}

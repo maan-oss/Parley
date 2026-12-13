@@ -2,7 +2,6 @@
 
 import { retrySealedImage } from "./sealed-retry";
 import { bannerTone } from "./banner-tone";
-import dynamic from "next/dynamic";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
 import { createPortal } from "react-dom";
@@ -17,7 +16,7 @@ import { fade, ActionMenu, Avatar, Button, IconButton, revealWhenLoaded, spring,
 import { MotionMaker } from "./motion-maker";
 import { MOTION_MIME, isMotionPath, photoPath } from "@/lib/photo-path";
 import { dataUrlToBlob, uploadBlob } from "./upload";
-import { whenIdle } from "./lazy";
+import { lazyPart, whenIdle } from "./lazy";
 import { PlusSheet, usePlus, usePlusOffered } from "./plus";
 
 // The full-screen viewer opens when the photo is tapped, so it loads then (fetched once the screen has settled, so the first
@@ -25,8 +24,8 @@ import { PlusSheet, usePlus, usePlusOffered } from "./plus";
 const loadViewer = () => import("./viewer");
 // A picture with no photo opens large (initials, a colour banner) from its own small module, loaded at the first press.
 export const loadExpand = () => import("./expand-look");
-export const ExpandLook = dynamic(() => loadExpand().then((m) => m.ExpandLook), { ssr: false });
-const PhotoViewer = dynamic(() => loadViewer().then((m) => m.PhotoViewer), { ssr: false });
+export const ExpandLook = lazyPart(() => loadExpand().then((m) => m.ExpandLook));
+const PhotoViewer = lazyPart(() => loadViewer().then((m) => m.PhotoViewer));
 
 // A photo is cropped in the browser to a square JPEG of at most this many pixels, then uploaded.
 const PHOTO_SIDE = 512;

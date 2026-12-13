@@ -13,7 +13,6 @@ import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRig
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
-import dynamic from "next/dynamic";
 import { cn } from "@/lib/cn";
 import { hueGradient } from "@/lib/hues";
 import { failure, type Failure } from "@/lib/i18n/errors";
@@ -41,7 +40,7 @@ import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
 import { captionOf, previewBody, quoteThumb } from "./messages";
 import { Unfold, EASE, fade, Avatar, Button, Sheet, spring, useFinePointer, useIsDesktop, useIsSplit, useLayer, useMounted, VideoNoteIcon, useAreaPathname, PickMark } from "./ui";
-import { useLatch } from "./lazy";
+import { lazyPart, useLatch } from "./lazy";
 import type { EditedPhoto, PhotoEditorError } from "./photo-editor";
 import { VideoSend } from "./video-send";
 import { rememberLiveShare } from "./live-location";
@@ -71,11 +70,11 @@ import { pageVar, setPageVar } from "@/lib/page-vars";
 import { addOwnGif, noteGifSent } from "@/lib/gif-store";
 
 // The sticker maker, Make a GIF and the pack sheet load when they first open, so the composer doesn't carry them.
-const StickerMaker = dynamic(() => import("./sticker-maker").then((m) => m.StickerMaker), { ssr: false });
-const GifMaker = dynamic(() => import("./gif-maker").then((m) => m.GifMaker), { ssr: false });
-const StickerPackSheet = dynamic(() => import("./sticker-pack-sheet").then((m) => m.StickerPackSheet), { ssr: false });
+const StickerMaker = lazyPart(() => import("./sticker-maker").then((m) => m.StickerMaker));
+const GifMaker = lazyPart(() => import("./gif-maker").then((m) => m.GifMaker));
+const StickerPackSheet = lazyPart(() => import("./sticker-pack-sheet").then((m) => m.StickerPackSheet));
 // The photo editor loads when a photo is first picked to edit, so the composer doesn't carry it.
-const PhotoEditor = dynamic(() => import("./photo-editor").then((m) => m.PhotoEditor), { ssr: false });
+const PhotoEditor = lazyPart(() => import("./photo-editor").then((m) => m.PhotoEditor));
 
 // A photo of an album as it goes up: at most 1280 pixels on its longer side (2560 in HD), as WebP or JPEG
 // (lib/media/image.ts), with a tiny picture of it for the message. In full quality the file goes up as it was taken, less its
@@ -114,7 +113,7 @@ interface AttachItem {
 }
 
 // The document scanner, loaded only when it is opened (components/parley/doc-scanner.tsx).
-const DocScanner = dynamic(() => import("./doc-scanner").then((m) => m.DocScanner), { ssr: false });
+const DocScanner = lazyPart(() => import("./doc-scanner").then((m) => m.DocScanner));
 
 // Each attach item's colour. Its tile is a soft round tint of it with the icon drawn in it, as in WhatsApp's attach sheet:
 // one calm shape for all of them, told apart by colour and icon.

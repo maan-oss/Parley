@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { createPortal } from "react-dom";
 import { AnimatePresence, LayoutGroup, usePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { ArrowLeft, CalendarDays, CalendarOff, Check, Download, MapPin, Share2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { PLAN_NEWS_MAX, PLAN_PLUS_MAX, headsOf, keepGuestName, keptGuestName, planLink, planTime, type PlanAnswer, type PlanBody, type PlanChoice, type PlanNews } from "@/lib/plans";
@@ -28,7 +28,7 @@ import { springCss } from "./spring-css";
 // not; its maker also changes it, picks the time and can call it off. It stays up to date while it's open (plan-live.ts).
 // Shown on its own address (app/plan/[id]) and, inside the app, over the screen it was opened from (PlanOverlay).
 
-const PlanForm = dynamic(() => import("./plan-form").then((m) => m.PlanForm), { ssr: false });
+const PlanForm = lazyPart(() => import("./plan-form").then((m) => m.PlanForm));
 
 const first = (name: string) => name.trim().split(/\s+/)[0] ?? name;
 const PEOPLE_MOVE = { type: "spring" as const, stiffness: 420, damping: 38 };

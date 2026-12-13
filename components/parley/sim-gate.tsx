@@ -4,13 +4,13 @@
 // the SIM it was signed in with: while that SIM isn't in this phone, the app covers itself and nothing under the cover takes a
 // click. A browser, an iPhone, and a phone whose app can't list its SIMs have nothing to check here, so nothing is drawn over
 // them, and they don't load the checks or the cover either (sim-cover.tsx loads only in the Android app).
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
 import { canListSims } from "@/lib/native/sim";
 import { simGraceOver } from "@/lib/session-policy";
 import { spaced } from "@/lib/account-space";
 
-const SimCover = dynamic(() => import("./sim-cover").then((m) => m.SimCover), { ssr: false });
+const SimCover = lazyPart(() => import("./sim-cover").then((m) => m.SimCover));
 
 const noChange = () => () => {};
 

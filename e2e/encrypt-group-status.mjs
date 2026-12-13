@@ -301,6 +301,9 @@ try {
     await C.goto(`${BASE}/channels/${channelId}`);
     await C.getByText("Follow this channel to read its posts.").locator("xpath=..").getByRole("button", { name: "Follow", exact: true }).click();
     await C.getByRole("button", { name: "Following", exact: true }).waitFor({ timeout: T });
+    // The button turns at once; the server has the follow once the notice says so. Leaving the page before then (the next
+    // step loads another page) dropped the request on a busy machine, and Cy never followed.
+    await C.getByText(`Following ${CHANNEL}`, { exact: true }).waitFor({ timeout: T });
   })());
   await check("Ada posts a text update to the channel's followers, and Cy's screen shows it live", (async () => {
     // Cy's Updates screen is where the row shows; it has been on the channel's page since following it.
@@ -351,6 +354,8 @@ try {
     await C.getByRole("button", { name: "Following", exact: true }).click();
     const dialog = C.getByRole("dialog");
     await dialog.getByRole("button", { name: "Unfollow", exact: true }).click();
+    // The server has it once the notice says so (see following, above).
+    await C.getByText(`Unfollowed ${CHANNEL}`, { exact: true }).waitFor({ timeout: T });
     // Read again from the server: the update is no longer among those Cy may see.
     await C.goto(`${BASE}/updates`);
     await sleep(1500);

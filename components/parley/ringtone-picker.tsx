@@ -7,7 +7,7 @@
 // Used for the app's ring (Settings → Notifications), a chat's and a folder's.
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { AnimatePresence, motion } from "motion/react";
 import { Lock, Minus, Pause, Play, Plus as PlusIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -22,7 +22,7 @@ import { Button, NotchedField, Sheet, Spinner, Switch, useReduceMotion } from ".
 import { PlusHeading } from "./plus-heading";
 import { usePlusGate } from "./plus-gate";
 
-const PerkSheet = dynamic(() => import("./plus-perks").then((m) => m.PerkSheet), { ssr: false });
+const PerkSheet = lazyPart(() => import("./plus-perks").then((m) => m.PerkSheet));
 
 export { ringtoneKey, ringtoneName };
 

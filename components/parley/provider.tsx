@@ -1276,10 +1276,26 @@ function LiveApp({ initial, from, keep, children }: { initial: State; from: Sour
     const s = stateRef.current;
     const named = knownAccounts().length > 1 ? t(s.settings.language, "chats.alert.forAccount", { title, account: `@${s.me.handle}` }) : title;
     const n = new Notification(named, { body, tag, silent: toned || !s.settings.notifications.sounds });
+    // A reminder's alert (a scheduled call's, a call-back's, a message's) stays until it is seen: its toast may be long gone.
+    if (!/^(sched|back|rem)-/.test(tag)) {
+      shownAlerts.current.add(n);
+      n.onclose = () => shownAlerts.current.delete(n);
+    }
     n.onclick = () => {
       window.focus();
       n.close();
     };
+  }, []);
+  // Back in view, the message and call alerts this tab showed while it was hidden go: what they said is on screen now.
+  const shownAlerts = useRef(new Set<Notification>());
+  useEffect(() => {
+    const seen = () => {
+      if (document.hidden) return;
+      for (const n of shownAlerts.current) n.close();
+      shownAlerts.current.clear();
+    };
+    document.addEventListener("visibilitychange", seen);
+    return () => document.removeEventListener("visibilitychange", seen);
   }, []);
 
   // Realtime: one event stream per tab. A fresh copy is fetched on every (re)connect so nothing is missed.

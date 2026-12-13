@@ -98,19 +98,19 @@ export function settleIcon(id: string, saved: string): void {
   setHref('link[rel="manifest"]', manifest);
   void paintTab();
   setAppIcon(icon);
-  setTabCount(Number(document.documentElement.dataset.unread) || 0);
+  setTabCount(Number(document.documentElement.dataset.unreadTotal) || 0);
   // The service worker's alerts show it too: it keeps the icon of each account on this device.
   const account = document.querySelector<HTMLMetaElement>('meta[name="parley-account"]')?.content ?? "";
   navigator.serviceWorker?.ready.then((reg) => reg.active?.postMessage({ type: "plus-icon", account, icon })).catch(() => {});
 }
 
-// The unread count, as the tab's title has it (shell.tsx writes it on the page's root, data-unread): on the tab's icon, and
+// The unread count, as the tab's title has it (shell.tsx writes it on the page's root, data-unread-total): on the tab's icon, and
 // on Parley's icon on the home screen or dock where the system shows one. Icon links Next.js puts back as a screen changes
 // get the count drawn on them again. Watched from when this is first loaded (lib/plus-look.ts loads it as the app starts).
 if (typeof document !== "undefined") {
   const root = document.documentElement;
-  const read = () => setTabCount(Number(root.dataset.unread) || 0);
-  new MutationObserver(read).observe(root, { attributes: true, attributeFilter: ["data-unread"] });
+  const read = () => setTabCount(Number(root.dataset.unreadTotal) || 0);
+  new MutationObserver(read).observe(root, { attributes: true, attributeFilter: ["data-unread-total"] });
   new MutationObserver((list) => {
     if (list.some((m) => [...m.addedNodes].some((node) => node instanceof HTMLLinkElement && /\bicon\b/.test(node.rel)))) repaintTab();
   }).observe(document.head, { childList: true });

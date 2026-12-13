@@ -3,7 +3,6 @@
 // What a chat's controls need on every screen that lists or shows chats: mute and unmute, Locked chats, and the questions
 // before clearing, leaving or deleting a chat. The sheets they open live in chat-sheets.tsx and load the first time one
 // opens (fetched once the app is idle, so that is at once), so the chat list doesn't carry them.
-import dynamic from "next/dynamic";
 import { useAppRouter } from "./app-nav";
 import { useEffect, useState, type ComponentProps } from "react";
 import { Archive, BellOff, Download, Eraser, Flag, LogOut, Trash2, UserX, type LucideIcon } from "lucide-react";
@@ -13,7 +12,7 @@ import { openLockedChats } from "@/app/actions";
 import { useApp } from "./provider";
 import { useI18n } from "./i18n";
 import type { Key } from "@/lib/i18n";
-import { useLatch, whenIdle } from "./lazy";
+import { lazyPart, useLatch, whenIdle } from "./lazy";
 import type * as Sheets from "./chat-sheets";
 import { clearChatWithDissolve } from "./clear-chat";
 
@@ -21,13 +20,13 @@ import { clearChatWithDissolve } from "./clear-chat";
 export type ReportThen = "block" | "exit" | "delete" | "clear";
 
 const load = () => import("./chat-sheets");
-const LazyMute = dynamic(() => load().then((m) => m.MuteSheet), { ssr: false });
-const LazyPin = dynamic(() => load().then((m) => m.PinSheet), { ssr: false });
-const LazyShortcuts = dynamic(() => load().then((m) => m.ShortcutsSheet), { ssr: false });
-const LazyFeedback = dynamic(() => load().then((m) => m.FeedbackSheet), { ssr: false });
-const LazyReport = dynamic(() => load().then((m) => m.ReportSheet), { ssr: false });
-const LazyChoice = dynamic(() => load().then((m) => m.ChoiceSheet), { ssr: false });
-const LazyExport = dynamic(() => load().then((m) => m.ExportSheet), { ssr: false });
+const LazyMute = lazyPart(() => load().then((m) => m.MuteSheet));
+const LazyPin = lazyPart(() => load().then((m) => m.PinSheet));
+const LazyShortcuts = lazyPart(() => load().then((m) => m.ShortcutsSheet));
+const LazyFeedback = lazyPart(() => load().then((m) => m.FeedbackSheet));
+const LazyReport = lazyPart(() => load().then((m) => m.ReportSheet));
+const LazyChoice = lazyPart(() => load().then((m) => m.ChoiceSheet));
+const LazyExport = lazyPart(() => load().then((m) => m.ExportSheet));
 
 // Fetches the sheets once the screen has settled, so the first one opened shows at once.
 export function usePreloadChatSheets() {

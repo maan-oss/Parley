@@ -7,7 +7,7 @@
 // look opens out over the page from the one tapped.
 
 import { startTransition, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { Lock, Music2 } from "lucide-react";
 import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, NO_LOOK, isPlusLook, type PlusLook } from "@/lib/billing-rules";
 import { DEFAULT_BUBBLE } from "@/lib/bubbles";
@@ -22,7 +22,7 @@ import { useApp } from "./provider";
 import { SectionLabel, usePrefersReducedMotion } from "./ui";
 import { ringtoneName } from "./ringtone-name";
 
-const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
+const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
 const iconSrc = (id: string) => (id === DEFAULT_APP_ICON ? "/icon-192.png" : `/plus-icons/${id}-192.png`);
 
 type LookId = PlusLook | "classic";

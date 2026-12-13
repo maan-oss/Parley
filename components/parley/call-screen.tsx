@@ -1797,7 +1797,8 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
         <div data-call-keys className="flex min-h-[calc(max(32px,env(safe-area-inset-bottom))+105px)] flex-col justify-end">
           <AnimatePresence initial={false} mode="popLayout">
             {live && !incoming ? (
-              <motion.div key="controls" exit={{ opacity: 0, y: 14, transition: { duration: 0.16 } }}>
+              // The old keys clear quickly, before the new are much in: the two rows were seen over each other for a moment.
+              <motion.div key="controls" exit={{ opacity: 0, y: 10, transition: { duration: 0.12, ease: [0.4, 0, 1, 1] } }}>
                 <ControlBar hidden={!chrome && pictured}>
                   <CallMore
                     onReact={active ? (emoji) => controller.react(emoji) : undefined}
@@ -1837,7 +1838,12 @@ export function CallScreen({ id, media, dir }: { id: Id; media: CallMedia; dir: 
                 </ControlBar>
               </motion.div>
             ) : ended ? (
-              <motion.div key="ended" initial={{ opacity: 0, transform: "translateY(18px)" }} animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }} transition={spring}>
+              <motion.div
+                key="ended"
+                initial={{ opacity: 0, transform: "translateY(18px)" }}
+                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                transition={{ ...spring, opacity: { duration: 0.2, delay: 0.07, ease: [0, 0, 0.2, 1] } }}
+              >
                 <EndedActions
                   onDone={done}
                   doneLabel={noAnswer ? t("common.cancel") : undefined}

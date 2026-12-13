@@ -3,14 +3,14 @@
 // The sheet pin-limit.tsx shows when a chat can't be pinned: the limit, putting the chat in a folder instead, and, where Plus
 // is sold to someone without it, the way to pin up to twenty.
 
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { Gem } from "lucide-react";
 import { PLUS_PINNED_CHATS } from "@/lib/billing-rules";
 import type { Chat } from "@/lib/types";
 import { useT } from "./i18n";
 import { Button, Sheet } from "./ui";
 
-const PerkSheet = dynamic(() => import("./plus-perks").then((m) => m.PerkSheet), { ssr: false });
+const PerkSheet = lazyPart(() => import("./plus-perks").then((m) => m.PerkSheet));
 
 export function PinLimitSheet({ blocked, limit, member, offered, perk, setPerk, onClose: close, onAddToFolder }: { blocked: Chat | null; limit: number; member: boolean; offered: boolean; perk: boolean; setPerk: (on: boolean) => void; onClose: () => void; onAddToFolder: (chat: Chat) => void }) {
   const t = useT();

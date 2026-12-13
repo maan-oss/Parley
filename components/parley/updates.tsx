@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { answered } from "@/lib/i18n/errors";
 import { AnimatePresence } from "motion/react";
@@ -33,7 +32,7 @@ import { discardStatus, retryStatus, usePendingStatuses, type PendingStatus } fr
 import type { VoiceTake } from "./status-voice";
 import { CloseMark, UpdateThumb, useStatusTime } from "./status-bits";
 import { ShareChoiceProvider } from "./status-share";
-import { whenIdle } from "./lazy";
+import { lazyPart, whenIdle } from "./lazy";
 import { StoryRing, describeStatus } from "./status-strip";
 import { useI18n } from "./i18n";
 import { haptic } from "@/lib/haptics";
@@ -60,12 +59,12 @@ const warmComposers = () => {
   void import("./photo-editor");
 };
 const loadViewer = () => import("./status-viewer");
-const StatusViewer = dynamic(() => loadViewer().then((m) => m.StatusViewer), { ssr: false });
-const TextComposer = dynamic(() => loadComposer().then((m) => m.TextComposer), { ssr: false });
-const PhotoComposer = dynamic(() => loadComposer().then((m) => m.PhotoComposer), { ssr: false });
-const VideoComposer = dynamic(() => loadComposer().then((m) => m.VideoComposer), { ssr: false });
-const VoiceComposer = dynamic(() => import("./status-voice").then((m) => m.VoiceComposer), { ssr: false });
-const CollageComposer = dynamic(() => import("./status-collage").then((m) => m.CollageComposer), { ssr: false });
+const StatusViewer = lazyPart(() => loadViewer().then((m) => m.StatusViewer));
+const TextComposer = lazyPart(() => loadComposer().then((m) => m.TextComposer));
+const PhotoComposer = lazyPart(() => loadComposer().then((m) => m.PhotoComposer));
+const VideoComposer = lazyPart(() => loadComposer().then((m) => m.VideoComposer));
+const VoiceComposer = lazyPart(() => import("./status-voice").then((m) => m.VoiceComposer));
+const CollageComposer = lazyPart(() => import("./status-collage").then((m) => m.CollageComposer));
 const readVideo = async (file: File) => (await loadComposer()).readVideo(file);
 
 type Reshare = StatusMeta["reshare"];
@@ -788,9 +787,11 @@ interface Person {
   unseen: number;
 }
 
-// The picture a tap was on, for the viewer to grow out of.
+// The picture a tap was on, for the viewer to grow out of. In a list row that is the ring round the person's photo, not the
+// whole row: grown out of the row, the update came up as a circle the row's width over the rows round it.
 function originOf(e: ReactMouseEvent<HTMLElement>) {
-  const el = e.currentTarget.querySelector<HTMLElement>("[data-status-thumb]") ?? (e.currentTarget.hasAttribute("data-status-thumb") ? e.currentTarget : null);
+  const thumb = e.currentTarget.querySelector<HTMLElement>("[data-status-thumb]") ?? (e.currentTarget.hasAttribute("data-status-thumb") ? e.currentTarget : null);
+  const el = thumb?.querySelector<HTMLElement>("[data-row-ring]") ?? thumb;
   if (!el) return null;
   const r = el.getBoundingClientRect();
   return { x: r.left, y: r.top, w: r.width, h: r.height };

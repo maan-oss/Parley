@@ -329,8 +329,11 @@ try {
       return x && x.ready >= 2 && !x.paused ? x : null;
     }, "it never played");
     if (!s.muted) throw new Error("it plays with sound");
-    if (s.w < 220 || s.w > 250 || s.w !== s.h) throw new Error(`${s.w}×${s.h}px`);
-    return `${s.w}px`;
+    // Its size once it has landed: it can start playing while it is still growing in as a new message (a busy machine).
+    await A.waitForTimeout(600);
+    const at = (await noteState(A, -1)) ?? s;
+    if (at.w < 220 || at.w > 250 || at.w !== at.h) throw new Error(`${at.w}×${at.h}px`);
+    return `${at.w}px`;
   });
   await A.waitForTimeout(600);
   await shot(A, "10-phone-receiver-note");

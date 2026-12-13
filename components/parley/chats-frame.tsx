@@ -18,7 +18,7 @@ import { useTooltip } from "./tooltip";
 import { Column, PanelIn, paneEnter, useWide } from "./shell";
 import { useApp, useCalmMotion } from "./provider";
 import { PUSHED, PullEdge, usePush } from "./screen-push";
-import { whenIdle } from "./lazy";
+import { lazyPart, whenIdle } from "./lazy";
 import { goBack, leaveArea, moveInChats } from "./app-nav";
 import { LIST_MAX, LIST_MIN, LIST_WIDTH, clampListWidth, setListHidden, setListWidth, useListHidden, useListWidth } from "./list-layout";
 import { useI18n } from "./i18n";
@@ -84,7 +84,7 @@ const ImportedChat = dynamic(() => import("./imports").then((m) => m.ImportedCha
 const ImportGuide = dynamic(() => import("./imports").then((m) => m.ImportGuidePane));
 // The Parley browser for a link (link-browser.tsx), fetched when a link first opens in it (its bookkeeping, usePagePane, is in
 // page-pane.ts).
-const LinkBrowser = dynamic(() => import("./link-browser").then((m) => m.LinkBrowser), { ssr: false });
+const LinkBrowser = lazyPart(() => import("./link-browser").then((m) => m.LinkBrowser));
 
 // The addresses this frame draws (the chats, and the pages that open beside the list).
 const CHATS_AREA = /^\/(?:chats|new|starred|imports)(?:\/|$)/;

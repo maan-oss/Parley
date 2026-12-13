@@ -9,7 +9,7 @@ import { startTransition, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronRight, Gem, Gift, Sparkles } from "lucide-react";
 import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/billing-rules";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, stickerSrc, type PlusSetId } from "@/lib/stickers";
 import { bubbleName } from "./theme-bubbles";
@@ -30,7 +30,7 @@ import { PlusLooks } from "./plus-looks";
 import { PlusSticker, stickerName } from "./sticker-art";
 
 // Plus's living scenes: a still of each on its tile. Loaded only here.
-export const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
+export const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
 
 export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean; trial?: boolean };
 type PriceView = { amount: number; currency: string; interval: Interval };

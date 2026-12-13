@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, useSyncExternalStore } from "react";
-import dynamic from "next/dynamic";
+import { lazyPart } from "./lazy";
 import { ChevronRight, Gem, VibrateOff } from "lucide-react";
 import { ringtoneName } from "./ringtone-name";
 import { listSetting } from "@/lib/folders";
@@ -18,7 +18,7 @@ import * as motion from "motion/react-m";
 import { RadioMark, Sheet, spring } from "./ui";
 
 // The ringtone list (plus-pages.tsx), loaded when it is first opened.
-const RingtoneSheet = dynamic(() => import("./plus-pages").then((m) => m.RingtoneSheet), { ssr: false });
+const RingtoneSheet = lazyPart(() => import("./plus-pages").then((m) => m.RingtoneSheet));
 const ringName = (id: string, t: Translate) => ringtoneName(id, t);
 
 // A chat's own notifications (Chat info → Notifications): the tone its messages play, Silent, and a vibration of its own. Kept with
