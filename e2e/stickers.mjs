@@ -187,8 +187,8 @@ try {
   await check("it plays while it's on screen", B.waitForFunction(() => {
     const el = [...document.querySelectorAll('[data-sticker-message=pack] [data-sticker-id="mochi-laughing"]')].at(-1);
     const strip = el?.querySelector("img.stk-strip");
-    // Its two frames side by side, 384 px each, stepping through the window over its first frame.
-    return !!el && el.hasAttribute("data-playing") && !!strip && strip.currentSrc.endsWith("/stickers/mochi-laughing.webp") && strip.complete && strip.naturalWidth === 768 && getComputedStyle(strip).animationName === "stk-f2";
+    // Its sixteen frames side by side, 320 px each, stepping through the window over its first frame.
+    return !!el && el.hasAttribute("data-playing") && !!strip && new URL(strip.currentSrc).pathname === "/stickers/mochi-laughing.webp" && strip.complete && strip.naturalWidth === 5120 && getComputedStyle(strip).animationName === "stk-f6" && strip.classList.contains("stk-f16");
   }, null, { timeout: 8000 }));
   log(await bareSticker(bSticker), "it stands on the chat with no bubble or tile under it");
   const box = await bSticker.boundingBox();
@@ -210,7 +210,7 @@ try {
   await check("search finds a sticker by name", A.getByRole("button", { name: "Send sticker: Cheers", exact: true }).waitFor({ timeout: 3000 }));
   await A.keyboard.press("Escape");
   log((await A.getByLabel("Search stickers").inputValue()) === "", "Escape clears the search first");
-  log((await A.locator("[data-picker-page=stickers] [data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).slice(-5).join(",") === "mochi,capy,pip,chai,plus", "Parley's four packs, then Plus's last");
+  log((await A.locator("[data-picker-page=stickers] [data-section]").evaluateAll((els) => els.map((e) => e.getAttribute("data-section")))).slice(-7).join(",") === "mochi,capy,pip,chai,plus-ziggy,plus-bao,plus-kiko", "Parley's four packs, then Plus's three sets last");
   await A.getByRole("toolbar", { name: "Sticker packs" }).getByRole("button", { name: "Capy", exact: true }).click();
   await A.waitForTimeout(900);
   const gap = await A.evaluate(() => {

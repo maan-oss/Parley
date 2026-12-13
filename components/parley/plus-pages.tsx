@@ -55,11 +55,10 @@ const COLOUR_NAME = (id: string): Key => `settings.plus.colour.${id}` as Key;
 
 // ----- App colour -----
 
-export function PlusColourPage() {
+// The colours and the mixer: the App colour page's, and the drawer's on the Plus page.
+export function ColourChooser() {
   const t = useT();
-  const router = useRouter();
   const { state, act, toast } = useApp();
-  const ok = useMembersOnly();
   const saved = state.settings.plusTheme;
   const [colour, show] = useQuickPick(saved);
   const [mixing, setMixing] = useState(false);
@@ -73,78 +72,101 @@ export function PlusColourPage() {
   };
   return (
     <>
+      <div role="radiogroup" aria-label={t("settings.section.plusColour")} className="mx-auto grid max-w-[360px] grid-cols-4 justify-items-center gap-x-3 gap-y-4 pt-3">
+        {THEME_CHOICES.map((id) => {
+          const on = id === colour;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              aria-label={t(COLOUR_NAME(id))}
+              title={t(COLOUR_NAME(id))}
+              data-plus-colour={id}
+              onClick={() => pick(id)}
+              className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
+            >
+              <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_transparent]")} />
+              <span aria-hidden className="relative grid size-[56px] place-items-center rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)]" style={{ background: THEME_DOTS[id] }}>
+              </span>
+            </button>
+          );
+        })}
+        {/* A colour of one's own, mixed here: the whole app takes it as the knob moves, and keeps it when Done is pressed. */}
+        <button
+          type="button"
+          role="radio"
+          aria-checked={!!custom}
+          aria-label={t("thread.wallpaper.customColour")}
+          title={t("thread.wallpaper.customColour")}
+          onClick={() => setMixing((m) => !m)}
+          className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
+        >
+          <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", custom ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_var(--foreground)]")} />
+          <span
+            aria-hidden
+            data-plus-theme={custom ? "custom" : undefined}
+            className={cn("relative grid size-[56px] place-items-center rounded-full", custom && "metal")}
+            style={custom ? undefined : { background: "conic-gradient(from 200deg, #e8615a, #e8b35a, #8ccf6a, #4fc2c9, #6b7cf0, #c66be0, #e8615a)" }}
+          >
+            <Pipette size={20} strokeWidth={2} className={cn("transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]", mixing && "scale-110 -rotate-[24deg]", custom ? "" : "text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]")} />
+          </span>
+        </button>
+      </div>
+      {/* The mixer folds open under the colours from the pipette, and folds away with Done or a second tap on it. */}
+      <AnimatePresence initial={false}>
+        {mixing && (
+        <Unfold key="mixer" className="-mx-4 overflow-hidden px-4">
+        <div className="mx-auto max-w-[420px] pt-6 pb-1">
+          <ColourMixer
+            hex={custom ? `#${custom.slice(2)}` : "#3a7bd5"}
+            onLive={(hex) => applyPlusLook(hex ? `c-${hex.replace("#", "").toLowerCase()}` : colour, icon)}
+            onCommit={(hex) => {
+              const id = `c-${hex.replace("#", "").toLowerCase()}`;
+              void setCustomTheme(id);
+              pick(id);
+            }}
+            onDone={() => setMixing(false)}
+          />
+        </div>
+        </Unfold>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+export function PlusColourPage() {
+  const t = useT();
+  const router = useRouter();
+  const ok = useMembersOnly();
+  return (
+    <>
       <SubHeader title={t("settings.section.plusColour")} back="/settings/plus" onBack={() => goBack(router, "/settings/plus")} />
       <ScrollPage>
         <div className="px-4 pb-10 md:px-6" data-plus-page="colour">
           {ok && (
             <>
-              <div role="radiogroup" aria-label={t("settings.section.plusColour")} className="mx-auto grid max-w-[360px] grid-cols-4 justify-items-center gap-x-3 gap-y-4 pt-3">
-                {THEME_CHOICES.map((id) => {
-                  const on = id === colour;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      aria-label={t(COLOUR_NAME(id))}
-                      title={t(COLOUR_NAME(id))}
-                      data-plus-colour={id}
-                      onClick={() => pick(id)}
-                      className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
-                    >
-                      <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_transparent]")} />
-                      <span aria-hidden className="relative grid size-[56px] place-items-center rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)]" style={{ background: THEME_DOTS[id] }}>
-                      </span>
-                    </button>
-                  );
-                })}
-                {/* A colour of one's own, mixed here: the whole app takes it as the knob moves, and keeps it when Done is pressed. */}
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={!!custom}
-                  aria-label={t("thread.wallpaper.customColour")}
-                  title={t("thread.wallpaper.customColour")}
-                  onClick={() => setMixing((m) => !m)}
-                  className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
-                >
-                  <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", custom ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_var(--foreground)]")} />
-                  <span
-                    aria-hidden
-                    data-plus-theme={custom ? "custom" : undefined}
-                    className={cn("relative grid size-[56px] place-items-center rounded-full", custom && "metal")}
-                    style={custom ? undefined : { background: "conic-gradient(from 200deg, #e8615a, #e8b35a, #8ccf6a, #4fc2c9, #6b7cf0, #c66be0, #e8615a)" }}
-                  >
-                    <Pipette size={20} strokeWidth={2} className={cn("transition-transform duration-300 ease-[cubic-bezier(0.34,1.4,0.64,1)]", mixing && "scale-110 -rotate-[24deg]", custom ? "" : "text-white drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]")} />
-                  </span>
-                </button>
-              </div>
-              {/* The mixer folds open under the colours from the pipette, and folds away with Done or a second tap on it. */}
-              <AnimatePresence initial={false}>
-                {mixing && (
-                <Unfold key="mixer" className="-mx-4 overflow-hidden px-4">
-                <div className="mx-auto max-w-[420px] pt-6 pb-1">
-                  <ColourMixer
-                    hex={custom ? `#${custom.slice(2)}` : "#3a7bd5"}
-                    onLive={(hex) => applyPlusLook(hex ? `c-${hex.replace("#", "").toLowerCase()}` : colour, icon)}
-                    onCommit={(hex) => {
-                      const id = `c-${hex.replace("#", "").toLowerCase()}`;
-                      void setCustomTheme(id);
-                      pick(id);
-                    }}
-                    onDone={() => setMixing(false)}
-                  />
-                </div>
-                </Unfold>
-                )}
-              </AnimatePresence>
+              <ColourChooser />
               <PlusIncluded className="mt-10" />
             </>
           )}
         </div>
       </ScrollPage>
     </>
+  );
+}
+
+// The same, as the Plus page's drawer.
+export function PlusColourSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.section.plusColour")}>
+      <div className="px-4 pb-7" data-plus-sheet="colours">
+        <ColourChooser />
+      </div>
+    </Sheet>
   );
 }
 
@@ -200,11 +222,10 @@ function IconPlaces({ id }: { id: string }) {
   );
 }
 
-export function PlusIconPage() {
+// The places the icon shows and the icons to pick: the App icon page's, and the drawer's on the Plus page.
+export function IconChooser() {
   const t = useT();
-  const router = useRouter();
   const { state, act, toast } = useApp();
-  const ok = useMembersOnly();
   const [icon, show] = useQuickPick(state.settings.appIcon);
   const ids = [DEFAULT_APP_ICON, ...PLUS_APP_ICONS];
   // An icon chosen before the list changed (Fern) still shows, chosen, at the end.
@@ -217,43 +238,66 @@ export function PlusIconPage() {
   };
   return (
     <>
+      <IconPlaces id={icon} />
+      <p className="mx-auto mt-3 max-w-[340px] px-2 text-center text-[13.5px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.iconNote")}</p>
+      <div role="radiogroup" aria-label={t("settings.section.plusIcon")} className="mx-auto mt-6 grid max-w-[340px] grid-cols-3 justify-items-center gap-x-4 gap-y-5 pt-1">
+        {ids.map((id) => {
+          const on = id === icon;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              aria-label={t(ICON_NAME(id))}
+              title={t(ICON_NAME(id))}
+              data-plus-icon={id}
+              onClick={() => pick(id)}
+              className="relative rounded-[22px] transition-transform duration-150 active:scale-[0.94]"
+            >
+              {/* A 192 px picture shown at 80: crisp on any screen, and light (the SVGs carry filters). */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={iconSrc(id, true)} alt="" width={80} height={80} draggable={false} className={cn("block size-20 rounded-[20px] transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_3px_var(--background),0_0_0_5.5px_var(--foreground),0_8px_18px_-10px_rgb(0_0_0/0.45)]" : "shadow-[0_0_0_0_var(--background),0_0_0_0_var(--foreground),0_8px_18px_-10px_rgb(0_0_0/0.45)]")} />
+              {/* The one chosen catches the light now and then. */}
+              {on && <span aria-hidden className="icon-shine pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]" />}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+export function PlusIconPage() {
+  const t = useT();
+  const router = useRouter();
+  const ok = useMembersOnly();
+  return (
+    <>
       <SubHeader title={t("settings.section.plusIcon")} back="/settings/plus" onBack={() => goBack(router, "/settings/plus")} />
       <ScrollPage>
         <div className="px-4 pb-10 md:px-6" data-plus-page="icon">
           {ok && (
             <>
-              <IconPlaces id={icon} />
-              <p className="mx-auto mt-3 max-w-[340px] px-2 text-center text-[13.5px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.iconNote")}</p>
-              <div role="radiogroup" aria-label={t("settings.section.plusIcon")} className="mx-auto mt-6 grid max-w-[340px] grid-cols-3 justify-items-center gap-x-4 gap-y-5 pt-1">
-                {ids.map((id) => {
-                  const on = id === icon;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      aria-label={t(ICON_NAME(id))}
-                      title={t(ICON_NAME(id))}
-                      data-plus-icon={id}
-                      onClick={() => pick(id)}
-                      className="relative rounded-[22px] transition-transform duration-150 active:scale-[0.94]"
-                    >
-                      {/* A 192 px picture shown at 80: crisp on any screen, and light (the SVGs carry filters). */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={iconSrc(id, true)} alt="" width={80} height={80} draggable={false} className={cn("block size-20 rounded-[20px] transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_3px_var(--background),0_0_0_5.5px_var(--foreground),0_8px_18px_-10px_rgb(0_0_0/0.45)]" : "shadow-[0_0_0_0_var(--background),0_0_0_0_var(--foreground),0_8px_18px_-10px_rgb(0_0_0/0.45)]")} />
-                      {/* The one chosen catches the light now and then. */}
-                      {on && <span aria-hidden className="icon-shine pointer-events-none absolute inset-0 overflow-hidden rounded-[20px]" />}
-                    </button>
-                  );
-                })}
-              </div>
+              <IconChooser />
               <PlusIncluded className="mt-8" />
             </>
           )}
         </div>
       </ScrollPage>
     </>
+  );
+}
+
+// The same, as the Plus page's drawer.
+export function PlusIconSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.section.plusIcon")}>
+      <div className="px-4 pb-7" data-plus-sheet="icon">
+        <IconChooser />
+      </div>
+    </Sheet>
   );
 }
 

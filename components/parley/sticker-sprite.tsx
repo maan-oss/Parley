@@ -9,9 +9,10 @@ import { useState, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { stickerSrc, type PackSticker, type StickerMotion } from "@/lib/stickers";
 
-// How long each frame shows: three frames go a little quicker than two, so a round of either feels the same. Six frames are
-// drawn as one smooth loop (Plus's stickers), so each shows briefly; the motion over them takes two of their loops.
-const BEAT_MS = { 2: 440, 3: 300, 6: 125 } as const;
+// How long each frame shows: three frames go a little quicker than two, so a round of either feels the same. Six or sixteen
+// frames are drawn as one smooth loop (every built-in sticker now has sixteen, twelve a second), so each shows briefly and
+// nothing is laid over them.
+const BEAT_MS = { 2: 440, 3: 300, 6: 125, 16: 83 } as const;
 
 // `sticker`: a sticker (data-sticker-id), not a picture (data-art).
 export type SpriteArt = { key: string; src: string; still: string; frames: number; motion: StickerMotion; beat?: number; sticker?: boolean };
@@ -25,10 +26,10 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
     if (!playing) setLoaded(null);
   }
   const ready = playing && loaded === art.src;
-  const frames = art.frames === 6 ? 6 : art.frames === 3 ? 3 : 2;
+  const frames = art.frames === 16 ? 16 : art.frames === 6 ? 6 : art.frames === 3 ? 3 : 2;
   const beat = art.beat ?? BEAT_MS[frames];
-  // A round is A B for two frames, A B C B for three, the six twice over for six.
-  const round = frames === 6 ? beat * 12 : frames === 3 ? beat * 4 : beat * 2;
+  // A round is A B for two frames, A B C B for three, the six twice over for six, the sixteen once through.
+  const round = frames === 16 ? beat * 16 : frames === 6 ? beat * 12 : frames === 3 ? beat * 4 : beat * 2;
   return (
     <span
       role={alt ? "img" : undefined}
@@ -42,7 +43,7 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={art.still} alt="" draggable={false} decoding="async" fetchPriority="high" className={cn("absolute inset-0 block size-full", ready && "opacity-0")} />
       {playing && (
-        // Six frames carry their own motion in the drawing; fewer get a motion laid over them.
+        // Six or more frames carry their own motion in the drawing; fewer get a motion laid over them.
         <span aria-hidden className={cn("stk absolute inset-0", frames < 6 && `stk-m-${art.motion}`, !ready && "invisible")} style={{ "--stk-t": `${round}ms`, "--stk-b": `${beat}ms` } as CSSProperties}>
           <span className="stk-win">
             {/* eslint-disable-next-line @next/next/no-img-element */}

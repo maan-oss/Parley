@@ -13,7 +13,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent a
 import { Clock3, Gem, Heart, HeartOff, ImagePlus, Lock, PackagePlus, Search, Sticker as StickerIcon, Trash2, X, type LucideIcon } from "lucide-react";
 import { haptic } from "@/lib/haptics";
 import { cn } from "@/lib/cn";
-import { ALL_PACK_STICKERS, PLUS_STICKERS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type StickerPackId } from "@/lib/stickers";
+import { ALL_PACK_STICKERS, PLUS_SETS, STICKER_PACKS, packSticker, stickerSrc, type PackSticker, type PlusSetId, type StickerPackId } from "@/lib/stickers";
 import { pictureIdOf, pictureRef, removeOwnSticker, removePack, serverShelf, setFavourite, shelfSnapshot, subscribeShelf, type Shelf } from "@/lib/sticker-store";
 import { useI18n } from "./i18n";
 import { FADE_TOP, SectionHeading, useSectionHeading } from "./section-heading";
@@ -37,9 +37,10 @@ function held(hold: { current: number }): boolean {
 export type StickerPick = { kind: "pack"; id: string } | { kind: "picture"; id: string } | { kind: "plus"; id: string };
 
 // An added pack's section is "added-<its id>".
-type Section = "recent" | "favourites" | "yours" | "plus" | StickerPackId | `added-${string}`;
+type Section = "recent" | "favourites" | "yours" | `plus-${PlusSetId}` | StickerPackId | `added-${string}`;
 
-const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon, plus: Gem };
+const SECTION_ICONS: Partial<Record<Section, LucideIcon>> = { recent: Clock3, favourites: Heart, yours: StickerIcon };
+const plusSetFor = (s: Section) => PLUS_SETS.find((set) => `plus-${set.id}` === s);
 
 // A sticker as the panel lists it: a built-in one, or a picture kept on this device (a looping clip when `clip`).
 type Cell = { ref: string; pack: PackSticker; url?: undefined; own: false; clip?: undefined } | { ref: string; pack?: undefined; url: string; own: boolean; clip: boolean };
@@ -112,8 +113,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
     "yours",
     ...added.map((p) => `added-${p.pack.id}` as const),
     ...STICKER_PACKS.map((p) => p.id),
-    // Plus's come last, a member's as much as anyone's.
-    ...(plus ? (["plus"] as const) : []),
+    // Plus's three sets come last, a member's as much as anyone's, each with a tab of its own to switch between them.
+    ...(plus ? PLUS_SETS.map((set) => `plus-${set.id}` as const) : []),
   ];
   // The list always opens at its top, so Recent is the first thing seen.
   const [active, setActive] = useState<Section>(sections[0]);
@@ -258,8 +259,8 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
         ? t("thread.sticker.favourites")
         : s === "yours"
           ? t("thread.sticker.yours")
-          : s === "plus"
-            ? t("settings.plus.title")
+          : plusSetFor(s)
+            ? plusSetFor(s)!.title
           : s.startsWith("added-")
             ? (added.find((p) => `added-${p.pack.id}` === s)?.pack.name ?? "")
             : (STICKER_PACKS.find((p) => p.id === s)?.title ?? "");
@@ -278,38 +279,41 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
     }
   };
 
-  const plusSection = plus && (
-    <section data-section="plus" aria-label={sectionName("plus")} data-plus-stickers={plus.member ? "member" : "locked"}>
-      <h4 className={cn(heading, "flex items-center gap-1.5")}>
-        <Gem size={12} strokeWidth={2.2} aria-hidden />
-        {sectionName("plus")}
-      </h4>
-      <div className={grid}>
-        {PLUS_STICKERS.map((st) => {
-          const name = stickerName(st, t);
-          return (
-            <button
-              key={st.id}
-              type="button"
-              data-sticker={st.id}
-              data-flight-tile
-              aria-label={plus.member ? t("thread.sticker.sendNamed", { name }) : t("settings.plus.lockedLabel", { name })}
-              title={name}
-              onClick={() => (plus.member ? onPick({ kind: "plus", id: st.id }) : plus.onLocked())}
-              className="group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[6%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-foreground/[0.065] focus-visible:bg-foreground/[0.06] active:scale-[0.92]"
-            >
-              <PlusSticker id={st.id} className="size-full transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
-              {!plus.member && (
-                <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-5 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.18)]">
-                  <Lock size={10} strokeWidth={2.4} />
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-    </section>
-  );
+  // Each of Plus's sets on its own ground, the set's name over it with Plus's mark; locked tiles for anyone without Plus.
+  const plusSection =
+    plus &&
+    PLUS_SETS.map((set) => (
+      <section key={set.id} data-section={`plus-${set.id}`} aria-label={sectionName(`plus-${set.id}`)} data-plus-stickers={plus.member ? "member" : "locked"} data-plus-set={set.id}>
+        <h4 className={cn(heading, "flex items-center gap-1.5")}>
+          <Gem size={12} strokeWidth={2.2} aria-hidden />
+          {sectionName(`plus-${set.id}`)}
+        </h4>
+        <div className={cn(grid, "rounded-[22px] p-1")} style={{ background: set.bg }}>
+          {set.stickers.map((st) => {
+            const name = stickerName(st, t);
+            return (
+              <button
+                key={st.id}
+                type="button"
+                data-sticker={st.id}
+                data-flight-tile
+                aria-label={plus.member ? t("thread.sticker.sendNamed", { name }) : t("settings.plus.lockedLabel", { name })}
+                title={name}
+                onClick={() => (plus.member ? onPick({ kind: "plus", id: st.id }) : plus.onLocked())}
+                className="group/sticker relative grid aspect-square min-w-0 touch-manipulation place-items-center rounded-[18px] p-[6%] transition-[background-color,transform] duration-150 select-none [-webkit-touch-callout:none] hover:bg-white/30 focus-visible:bg-white/30 active:scale-[0.92]"
+              >
+                <PlusSticker id={st.id} className="size-full transition-transform duration-200 group-hover/sticker:scale-[1.06]" />
+                {!plus.member && (
+                  <span aria-hidden className="absolute end-1.5 bottom-1.5 grid size-5 place-items-center rounded-full bg-(--surface) text-muted-foreground shadow-[0_1px_3px_rgb(0_0_0/0.18)]">
+                    <Lock size={10} strokeWidth={2.4} />
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+    ));
   return (
     <div
       ref={rootRef}
@@ -361,7 +365,7 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
           {sections.map((s) => {
             const on = shownActive === s;
             const Icon = SECTION_ICONS[s];
-            const pack = STICKER_PACKS.find((p) => p.id === s);
+            const pack = STICKER_PACKS.find((p) => p.id === s) ?? plusSetFor(s);
             const mine = s.startsWith("added-") ? added.find((p) => `added-${p.pack.id}` === s)?.cells[0] : undefined;
             return (
               <button
@@ -377,8 +381,15 @@ export function StickerPanel({ onPick, onCreate, onSharePack, onBrowse }: { onPi
                 {Icon ? (
                   <Icon size={17} strokeWidth={1.9} className="relative" />
                 ) : pack ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={stickerSrc(pack.icon, true)} alt="" draggable={false} className={cn("relative size-[22px] transition-[filter,opacity] duration-200", !on && "opacity-75 grayscale-[35%]")} />
+                  <span className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={stickerSrc(pack.icon, true)} alt="" draggable={false} className={cn("relative size-[22px] transition-[filter,opacity] duration-200", !on && "opacity-75 grayscale-[35%]")} />
+                    {plusSetFor(s) && (
+                      <span aria-hidden className="absolute -end-1 -bottom-0.5 grid size-3 place-items-center rounded-full bg-(--surface) text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.2)]">
+                        <Gem size={7} strokeWidth={2.6} />
+                      </span>
+                    )}
+                  </span>
                 ) : mine?.url && !mine.clip ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={mine.url} alt="" draggable={false} className={cn("relative size-[22px] object-contain transition-opacity duration-200", !on && "opacity-75")} />

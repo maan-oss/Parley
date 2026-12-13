@@ -6,14 +6,12 @@
 // phone apps, where Plus isn't sold (lib/native/plugin.ts).
 
 import { startTransition, useCallback, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronRight, Gem, Gift, Lock, Sparkles } from "lucide-react";
-import { CHAT_STYLES, formatPrice, isPremiumChatStyle, type ChatStyle, type Interval } from "@/lib/billing-rules";
+import { ChevronRight, Gem, Gift, Sparkles } from "lucide-react";
+import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import dynamic from "next/dynamic";
 import { findWallpaper } from "@/lib/look";
-import { PLUS_STICKERS } from "@/lib/stickers";
-import { livingSceneOf } from "./living-scene";
+import { PLUS_SETS, stickerSrc, type PlusSetId } from "@/lib/stickers";
 import { bubbleName } from "./theme-bubbles";
 import { AUTO_BUBBLE, bubbleColour, bubbleColourStyle, bubbleShape } from "@/lib/bubbles";
 import { cn } from "@/lib/cn";
@@ -22,19 +20,19 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Avatar, Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
-import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, PerkThumb, PlusIncluded, shownPerks, type PerkKey } from "./plus-perks";
-import { FoldersSheet, RingtoneSheet } from "./plus-pages";
+import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
+import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
+import { DECK, PlusDeck } from "./plus-deck";
 import { PlusLooks } from "./plus-looks";
 import { PlusSticker, stickerName } from "./sticker-art";
 
-// Plus's living scenes: the one this account chose moving on the banner, and a still of each on its tile. Loaded only here.
-const LivingWallpaper = dynamic(() => import("./living-wallpaper").then((m) => m.LivingWallpaper), { ssr: false });
+// Plus's living scenes: a still of each on its tile. Loaded only here.
 export const LivingStill = dynamic(() => import("./living-wallpaper").then((m) => m.LivingStill), { ssr: false });
 
-export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean };
+export type PlusStatus = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean; trial?: boolean };
 type PriceView = { amount: number; currency: string; interval: Interval };
 type Prices = { monthly: PriceView; once: PriceView } | { unavailable: true } | null;
 
@@ -77,7 +75,7 @@ export function usePlus(enabled: boolean) {
   const { state } = useApp();
   const [fetched, setStatus] = useState<PlusStatus | null>(null);
   // What the account's state already says (it came with the rest of the account, projection.ts), until the server is asked.
-  const known = state.plus && state.plusOn ? { enabled: true, ...state.plus } : null;
+  const known: PlusStatus | null = state.plus && state.plusOn ? { enabled: true, ...state.plus } : null;
   const status = enabled ? (fetched ?? known) : null;
   const refresh = useCallback(async (): Promise<PlusStatus | null> => {
     const r = await call<PlusStatus>("/api/billing/status");
@@ -100,7 +98,8 @@ export function usePlus(enabled: boolean) {
       document.removeEventListener("visibilitychange", onShow);
     };
   }, [enabled, refresh]);
-  return { status, refresh };
+  // `fresh`: the server has answered this time (the account's own copy can lag it, and doesn't say whether the free month is open).
+  return { status, refresh, fresh: fetched !== null };
 }
 
 // Whether Plus is sold here: the server has billing set up, and this is not a phone app (Play's rules keep it out of the app).
@@ -138,7 +137,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const t = useT();
   const { lang, errorText } = useI18n();
   const { state, act } = useApp();
-  const { status, refresh } = usePlus(true);
+  const { status, refresh, fresh } = usePlus(true);
   const [ret] = useState<Return>(readReturn);
   const [prices, setPrices] = useState<Prices>(null);
   const [plan, setPlan] = useState<Interval>("monthly");
@@ -153,9 +152,6 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   // The drawer of one thing Plus gives, opened from the list before it's bought.
   const [perk, setPerk] = useState<PerkKey | null>(null);
   const reduce = usePrefersReducedMotion();
-  // A member's card wears the look they chose (its wallpaper, its bubble colour); everyone else sees Dawn.
-  const chosenWall = state.settings.wallpaperDefault;
-  const look = findWallpaper(status?.plus && chosenWall.startsWith("plus-") ? chosenWall : "plus-dawn") ?? findWallpaper("plus-dawn");
 
   // Prices, when there is something to buy.
   useEffect(() => {
@@ -214,10 +210,11 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
     return () => window.clearInterval(id);
   }, [confirming, refresh]);
 
-  const start = async () => {
+  const start = async (chosen: Interval) => {
+    setPlan(chosen);
     setBusy(true);
     setError(null);
-    const r = await call<{ url: string }>("/api/billing/checkout", { plan });
+    const r = await call<{ url: string }>("/api/billing/checkout", { plan: chosen });
     if (!r.ok) {
       setBusy(false);
       setError(r.code);
@@ -252,7 +249,8 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
   const pastDue = plusNow && status?.status === "past_due";
   const monthly = prices && "monthly" in prices ? prices.monthly : null;
   const once = prices && "once" in prices ? prices.once : null;
-  const chosen = plan === "monthly" ? monthly : once;
+  // The first month free, for an account that never had Plus (the server says, lib/server/billing.ts).
+  const trial = !plusNow && !!status?.trial;
   // A one-time payment never ends: it has no renewal or end date, and nothing to manage.
   const forever = status?.interval === "once";
   const dates = forever
@@ -263,177 +261,109 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
 
   // Where the way to pay is: in view, the button that floats at the foot of the page steps aside.
   const [buyRef, buyInView] = useSeen<HTMLDivElement>();
-  const toPlans = () => document.querySelector("[data-plus-buy]")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "end" });
-  const [stickers, setStickers] = useState(false);
-  const [ringing, setRinging] = useState(false);
-  const [folders, setFolders] = useState(false);
-  const router = useRouter();
-  // A member's row goes to the thing itself; anyone else's opens what it is (PerkSheet).
+  // Each thing Plus gives opens a drawer: what it is before it's bought, and the thing itself with Plus.
+  const [open, setOpen] = useState<PerkKey | null>(null);
   const openPerk = (key: PerkKey) => {
     if (!plusNow) return setPerk(key);
-    if (key === "icon") return router.push("/settings/plus-icon");
-    if (key === "colours") return router.push("/settings/plus-colour");
-    if (key === "ringtones") return setRinging(true);
-    if (key === "lists") return setFolders(true);
-    if (key === "stickers") return setStickers(true);
-    setPerk(key);
+    setOpen(key);
   };
-  const priceLine = monthly && once ? t("settings.plus.priceLine", { monthly: formatPrice(monthly.amount, monthly.currency, lang), once: formatPrice(once.amount, once.currency, lang) }) : null;
+  const closeOpen = () => setOpen(null);
+  const rows = shownPerks([...MAIN_PERKS, ...MORE_PERKS]);
+  const deck = DECK.filter((k) => rows.includes(k));
 
-  // The choice of plan, or that a payment is being confirmed, or that Plus is coming. A member's Plus is in the banner card instead.
-  const subscription = (
-    confirming ? (
-        <div role="status" className="flex items-center gap-4 rounded-[18px] glass px-4 py-4">
-          <SealWait reduce={reduce} />
-          <span className="min-w-0">
-            <span className="block text-[15px] font-medium">{t("settings.plus.confirming")}</span>
-          </span>
+  // The way in: the free month (or the monthly plan), the one-time payment beside it, or that a payment is being confirmed,
+  // or that Plus is coming.
+  const subscription = confirming ? (
+    <div role="status" className="flex w-full items-center gap-4 rounded-[18px] glass px-4 py-4 text-start">
+      <SealWait reduce={reduce} />
+      <span className="min-w-0">
+        <span className="block text-[15px] font-medium">{t("settings.plus.confirming")}</span>
+      </span>
+    </div>
+  ) : !selling ? (
+    <div role="status" className="glass flex w-full items-center gap-3.5 rounded-[20px] px-4 py-4 text-start">
+      <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
+        <Sparkles size={18} strokeWidth={1.9} aria-hidden />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[16px] font-semibold">{t("settings.plus.soon")}</span>
+        <span className="block text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.soonText")}</span>
+      </span>
+    </div>
+  ) : (
+    <div className="flex w-full flex-col items-center gap-2.5">
+      {stillWaiting && (
+        <div className="flex w-full flex-col gap-2 rounded-[18px] glass px-4 py-3.5 text-start">
+          <p role="status" className="text-[14px] leading-snug text-muted-foreground">{t("settings.plus.stillWaiting")}</p>
+          <Button variant="glass" className="w-full" onClick={() => { setStillWaiting(false); setConfirming(true); }}>
+            {t("settings.plus.checkAgain")}
+          </Button>
         </div>
-      ) : !selling ? (
-        <div role="status" className="glass flex items-center gap-3.5 rounded-[20px] px-4 py-4">
-          <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
-            <Sparkles size={18} strokeWidth={1.9} aria-hidden />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-[16px] font-semibold">{t("settings.plus.soon")}</span>
-            <span className="block text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.soonText")}</span>
-          </span>
-        </div>
+      )}
+      {prices && "unavailable" in prices ? (
+        <p role="alert" className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.unavailable")}</p>
       ) : (
-        <div className="flex flex-col gap-3">
-          {stillWaiting && (
-            <div className="flex flex-col gap-2 rounded-[18px] glass px-4 py-3.5">
-              <p role="status" className="text-[14px] leading-snug text-muted-foreground">{t("settings.plus.stillWaiting")}</p>
-              <Button variant="glass" className="w-full" onClick={() => { setStillWaiting(false); setConfirming(true); }}>
-                {t("settings.plus.checkAgain")}
-              </Button>
-            </div>
+        <>
+          <Button className="h-[52px] w-full text-[16px]" onClick={() => void start("monthly")} disabled={busy || !monthly || !fresh} data-plus-try>
+            {busy && plan === "monthly" ? <Spinner size={16} /> : <Gem size={17} strokeWidth={2.2} aria-hidden />}
+            {/* The words wait for the server to say whether the free month is open, so they never change under the finger. */}
+            {fresh ? (trial ? t("settings.plus.tryFree") : t("settings.plus.getPlus")) : <span aria-hidden className="skeleton-bar inline-block h-[14px] w-48 rounded-full bg-current/20 align-middle" />}
+          </Button>
+          <p className="min-h-5 px-2 text-[13px] leading-snug text-muted-foreground" suppressHydrationWarning data-plus-terms>
+            {monthly && fresh ? (
+              trial ? t("settings.plus.trialNote", { price: formatPrice(monthly.amount, monthly.currency, lang) }) : `${t("settings.plus.perMonth", { price: formatPrice(monthly.amount, monthly.currency, lang) })} · ${t("settings.plus.renewNote")}`
+            ) : (
+              <span aria-hidden className="skeleton-bar inline-block h-[13px] w-52 rounded-full bg-foreground/[0.07] align-middle" />
+            )}
+          </p>
+          {once && (
+            <button type="button" onClick={() => void start("once")} disabled={busy} className="rounded-full px-3 py-1.5 text-[14px] font-semibold text-foreground/85 underline-offset-4 transition-colors hover:underline disabled:opacity-50" data-plus-once suppressHydrationWarning>
+              {busy && plan === "once" ? <Spinner size={14} /> : t("settings.plus.orOnce", { price: formatPrice(once.amount, once.currency, lang) })}
+            </button>
           )}
-          {prices && "unavailable" in prices ? (
-            <p role="alert" className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.unavailable")}</p>
-          ) : (
-            <>
-              <div role="radiogroup" aria-label={t("settings.plus.title")} className="glass grid grid-cols-2 gap-1 rounded-full p-1">
-                {(["monthly", "once"] as const).map((key) => {
-                  const on = plan === key;
-                  return (
-                    <button
-                      key={key}
-                      type="button"
-                      role="radio"
-                      aria-checked={on}
-                      onClick={() => setPlan(key)}
-                      className="relative h-10 rounded-full text-[14px] font-medium transition-colors"
-                    >
-                      {on && (
-                        <motion.span layoutId="plus-interval" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />
-                      )}
-                      <span className={on ? "relative text-(--metal-text)" : "relative text-muted-foreground"}>
-                        {key === "monthly" ? t("settings.plus.monthly") : t("settings.plus.once")}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="min-h-6 text-center text-[16px] font-semibold" suppressHydrationWarning>
-                {chosen
-                  ? t(plan === "monthly" ? "settings.plus.perMonth" : "settings.plus.perOnce", { price: formatPrice(chosen.amount, chosen.currency, lang) })
-                  : <span aria-hidden className="skeleton-bar inline-block h-[18px] w-36 rounded-full bg-foreground/[0.07] align-middle" />}
-              </p>
-              <Button className="w-full" onClick={() => void start()} disabled={busy || !chosen}>
-                {busy ? t("settings.plus.opening") : t("settings.plus.continue")}
-              </Button>
-              {plan === "monthly" && <p className="px-2 text-center text-[12.5px] leading-snug text-muted-foreground">{t("settings.plus.renewNote")}</p>}
-            </>
-          )}
-        </div>
-      )
+        </>
+      )}
+    </div>
   );
 
   return (
-    <div className="flex flex-col gap-6 px-4 pb-10 md:px-5" data-plus-page={plusNow ? "member" : "offer"}>
-      {/* A member's card is theirs: the wallpaper of the look they chose, their picture large at its corner in a ring of the
-          Plus metal, "You have Parley Plus" beside it. Before it's bought, as WhatsApp's: the icon, what Plus is, its price. */}
-      {plusNow ? (
-        <div className="glass overflow-hidden rounded-[26px]">
-          <div aria-hidden className="relative h-[120px]" style={{ background: look?.css }}>
-            {livingSceneOf(look?.id) && <LivingWallpaper scene={livingSceneOf(look?.id)!} still={reduce} />}
-            <span data-chat-bubble className="absolute end-5 bottom-5 h-6 w-28 rounded-[16px] rounded-se-[6px] bg-(--bubble-out) shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-            <span className="absolute end-12 bottom-14 h-5 w-20 rounded-[14px] rounded-ss-[6px] bg-background/85 shadow-[0_1px_1px_rgb(31_29_26/0.07)]" />
-          </div>
-          <div className="flex flex-col gap-3 px-4 pb-4" data-plus-member>
-            <div className="flex items-end gap-3.5">
-              <span className="relative -mt-12 block shrink-0 rounded-full bg-background p-[3px]">
-                <span className="metal block rounded-full p-[3px]">
-                  <span className="block rounded-full bg-background p-[2px]">
-                    <Avatar name={state.me.name} hue={state.me.hue} photo={state.me.photo} size={88} />
-                  </span>
-                </span>
-              </span>
-              <h2 className="min-w-0 pb-2 text-[21px] leading-tight font-bold tracking-[-0.02em]">{t("settings.plus.activeTitle")}</h2>
-            </div>
-            {pastDue && <p role="status" className="text-[13.5px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>}
-          </div>
-        </div>
-      ) : (
-        <div className="flex flex-col items-center pt-7 text-center" data-plus-offer>
-          <h2 className="sr-only">{t("settings.plus.title")}</h2>
-          <IconParade />
-          <p className="mt-5 text-[27px] leading-tight font-bold tracking-[-0.022em] text-balance">{t("settings.plus.offerTitle")}</p>
-          <p className="mt-1.5 max-w-[330px] text-[15px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.offerText")}</p>
-          {selling && (
-            <p className="mt-2.5 min-h-5 text-[13.5px] text-muted-foreground" suppressHydrationWarning>
-              {priceLine ?? <span aria-hidden className="skeleton-bar inline-block h-[14px] w-44 rounded-full bg-foreground/[0.07] align-middle" />}
-            </p>
+    <div className="@container/plus px-4 pb-10 md:px-5" data-plus-page={plusNow ? "member" : "offer"}>
+      {/* As WhatsApp Plus opens: the stack of what Plus gives, its name, and the way in; then every way to make Parley yours,
+          a row each, each opening its drawer. A computer has room for two columns: the stack and the way in stay in view on
+          the left while the list goes on at the right. */}
+      <div className="grid grid-cols-1 gap-x-10 @[40rem]/plus:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @[40rem]/plus:items-start">
+        <div className="flex flex-col items-center pt-5 text-center @[40rem]/plus:sticky @[40rem]/plus:top-2 @[40rem]/plus:pt-8" data-plus-hero>
+          <PlusDeck keys={deck} onOpen={openPerk} />
+          <h2 className="mt-6 text-[28px] leading-tight font-bold tracking-[-0.024em] text-balance">{plusNow ? t("settings.plus.activeTitle") : t("settings.plus.title")}</h2>
+          {plusNow ? (
+            <>
+              {pastDue && <p role="status" className="mt-1.5 text-[13.5px] leading-snug text-(--danger)">{t("settings.plus.pastDue")}</p>}
+              {!pastDue && (
+                <FitText min={0.8} className="mt-1.5 text-[14px] text-muted-foreground">
+                  <span suppressHydrationWarning data-plus-dates>{dates}</span>
+                </FitText>
+              )}
+            </>
+          ) : (
+            <>
+              <p className="mt-1.5 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t("settings.plus.offerText")}</p>
+              <div ref={buyRef} className="mt-6 flex w-full max-w-[380px] flex-col items-center" data-plus-buy>
+                {subscription}
+              </div>
+            </>
           )}
         </div>
-      )}
 
-      {plusNow ? (
-        <>
-          {/* A member's page puts the biggest change first, then the smaller ones, then the rest of what they have: a whole
-              look (the app's colour, the chats' wallpaper, the icon and the ringtone in one tap), how a chat's header and
-              bubbles look, and the cards for each thing Plus gives. */}
-          <PlusLooks premium={plusNow} />
-          <ChatStylePicker style={state.settings.chatStyle} premium={plusNow} />
-          <PlusBubbles choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
-          <PerkGrid keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t("settings.plus.whatYouHave")} />
-        </>
-      ) : (
-        <>
-          {/* What Plus gives: each card opens that one thing. */}
-          <PerkGrid keys={shownPerks(MAIN_PERKS)} onOpen={openPerk} label={t("settings.plus.whatYouGet")} />
-          <PerkGrid keys={MORE_PERKS} onOpen={openPerk} label={t("settings.plus.forChats")} />
-        </>
-      )}
+        <div className="flex flex-col gap-6 pt-8 @[40rem]/plus:pt-8">
+          <PerkRows keys={rows} onOpen={openPerk} label={plusNow ? t("settings.plus.offerTitle") : t("settings.plus.moreWays")} member={plusNow} />
 
-      {cancelled && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
+          {cancelled && <p className="px-1 text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
+          {error && <p role="alert" className="px-1 text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
 
-      {error && <p role="alert" className="text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
-
-      {/* At the very foot: without Plus, the choice of plan and the way to pay (or that a payment is being confirmed); with it,
-          when it next renews (or ends, or that it is theirs for good), the way to manage it, and a monthly subscription's way
-          out (it runs to the end of the period it is in) or, once set to end, the way to keep it after all. */}
-      {!plusNow ? (
-        <div ref={buyRef} className="pt-1" data-plus-buy>
-          {subscription}
-        </div>
-      ) : (
-        <div className="flex flex-col gap-2.5 pt-3" data-plus-renewal>
-          {/* The page ends on a thank-you, large; a monthly plan's next date sits small under it. */}
-          <div className="flex flex-col items-center px-2 pt-3 pb-3 text-center" data-plus-thanks>
-            <span aria-hidden className="metal mb-3 grid size-11 place-items-center rounded-full">
-              <Gem size={19} strokeWidth={2.1} />
-            </span>
-            <p className="text-[24px] leading-[1.15] font-bold tracking-[-0.022em] text-balance">{t("settings.plus.forever")}</p>
-            {!pastDue && !forever && (
-              <FitText min={0.8} className="mt-1.5 text-[13.5px] text-muted-foreground">
-                <span suppressHydrationWarning data-plus-dates>{dates}</span>
-              </FitText>
-            )}
-          </div>
-          {!forever && selling && (
-            <>
+          {/* A member's page ends on the way to manage a monthly plan, and its way out (it runs to the end of the period it is
+              in) or, once set to end, the way to keep it after all. */}
+          {plusNow && !forever && selling && (
+            <div className="flex flex-col gap-2.5" data-plus-renewal>
               <Button className="w-full" onClick={() => void manage()} disabled={busy}>
                 {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
               </Button>
@@ -446,15 +376,15 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
                   {busy ? <Spinner size={16} /> : t("settings.plus.cancel")}
                 </Button>
               )}
-            </>
+            </div>
           )}
         </div>
-      )}
+      </div>
 
-      {/* The way to get Plus, floating at the foot of the page as WhatsApp keeps its button in reach, until the plans are in
-          view: then it steps aside for them. A tap goes down to them. */}
-      {!plusNow && selling && !confirming && (
-        <div className="pointer-events-none sticky bottom-[calc(env(safe-area-inset-bottom)+14px)] z-10 -mt-3 flex justify-center">
+      {/* The way in, floating at the foot of the page as WhatsApp keeps its button in reach, until the one under the stack is
+          in view again. */}
+      {!plusNow && selling && !confirming && monthly && fresh && (
+        <div className="pointer-events-none sticky bottom-[calc(env(safe-area-inset-bottom)+14px)] z-10 mt-4 flex justify-center @[40rem]/plus:hidden">
           <AnimatePresence initial={false}>
             {!buyInView && (
               <motion.div
@@ -465,9 +395,9 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
                 exit={reduce ? undefined : { opacity: 0, transform: "translateY(14px) scale(0.96)", transition: { duration: 0.16 } }}
                 transition={spring}
               >
-                <Button className="h-12 px-7 text-[16px] shadow-[0_16px_32px_-14px_rgb(0_0_0/0.5)]" onClick={toPlans} data-plus-get>
+                <Button className="h-12 px-7 text-[16px] shadow-[0_16px_32px_-14px_rgb(0_0_0/0.5)]" onClick={() => void start("monthly")} disabled={busy} data-plus-get>
                   <Gem size={17} strokeWidth={2.2} aria-hidden />
-                  {t("settings.plus.getPlus")}
+                  {trial ? t("settings.plus.tryFree") : t("settings.plus.getPlus")}
                 </Button>
               </motion.div>
             )}
@@ -495,13 +425,20 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
         </div>
       </Sheet>
 
-      {/* One thing Plus gives, on its own (plus-perks.tsx): its picture, what it is, and the way to get it. */}
-      <PerkSheet perk={perk} onClose={() => setPerk(null)} onGet={selling ? () => window.setTimeout(toPlans, 260) : undefined} member={plusNow} onOpen={() => {}} />
+      {/* Before it's bought, one thing Plus gives on its own (plus-perks.tsx): its picture, what it is, and the way in. */}
+      <PerkSheet perk={perk} onClose={() => setPerk(null)} onGet={selling && monthly ? () => void window.setTimeout(() => void start("monthly"), 260) : undefined} getLabel={trial ? t("settings.plus.tryFree") : undefined} member={plusNow} onOpen={() => {}} />
+      {/* With Plus, each thing itself, in its drawer. */}
       {plusNow && (
         <>
-          <StickersSheet open={stickers} onClose={() => setStickers(false)} />
-          <RingtoneSheet open={ringing} onClose={() => setRinging(false)} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
-          <FoldersSheet open={folders} onClose={() => setFolders(false)} />
+          <StickersSheet open={open === "stickers"} onClose={closeOpen} />
+          <PlusIconSheet open={open === "icon"} onClose={closeOpen} />
+          <PlusColourSheet open={open === "colours"} onClose={closeOpen} />
+          <RingtoneSheet open={open === "ringtones"} onClose={closeOpen} value={state.settings.ringtone} onPick={(id) => act({ type: "settings", patch: { ringtone: id } })} />
+          <FoldersSheet open={open === "lists"} onClose={closeOpen} />
+          <LooksSheet open={open === "looks" || open === "wallpapers"} onClose={closeOpen} />
+          <BubbleSheet open={open === "bubbles"} onClose={closeOpen} choice={state.settings.bubbleDefault} wallpaper={state.settings.wallpaperDefault} />
+          <HeaderSheet open={open === "portrait"} onClose={closeOpen} style={state.settings.chatStyle} />
+          <PerkSheet perk={open === "pins" || open === "moving" ? open : null} onClose={closeOpen} member onOpen={() => {}} />
         </>
       )}
 
@@ -526,83 +463,85 @@ function useSeen<T extends Element>(): [(el: T | null) => void, boolean] {
   return [setEl, seen];
 }
 
-// The icon at the top of the Plus page, as WhatsApp's page has its mark: Parley's own, then each of Plus's icons in turn,
-// one fading into the next, on a soft light of the app's colour. Still under reduced motion.
-const PARADE = ["default", "gloss", "neon", "nebula", "candy", "clay", "sunset", "glitter", "velvet", "mono"];
-function IconParade() {
-  const reduce = usePrefersReducedMotion();
-  const [at, setAt] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const id = window.setInterval(() => setAt((i) => (i + 1) % PARADE.length), 2200);
-    return () => window.clearInterval(id);
-  }, [reduce]);
-  return (
-    <div className="relative grid size-[104px] place-items-center" aria-hidden data-plus-icon-parade>
-      {/* The glow stays inside the room the hero is given (pt-7 above it), so the page's top edge never cuts it. */}
-      <span className="absolute -inset-7 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--metal-mid)_24%,transparent)_20%,transparent)]" />
-      {PARADE.map((id, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          key={id}
-          src={id === "default" ? "/icon-192.png" : `/plus-icons/${id}-192.png`}
-          alt=""
-          width={92}
-          height={92}
-          draggable={false}
-          className={cn("absolute size-[92px] rounded-[24px] shadow-[0_18px_34px_-16px_rgb(0_0_0/0.55)] transition-[opacity,transform] duration-700 ease-out", i === at ? "scale-100 opacity-100" : "scale-[0.92] opacity-0")}
-        />
-      ))}
-    </div>
-  );
-}
-
-// What Plus gives, as cards with their own artwork: two to a row, the first (and a last one left alone) across the whole
-// width. Each opens that one thing (or, with Plus, goes to it). The button's name is the benefit's, as a row's was.
-function PerkGrid({ keys, onOpen, label }: { keys: PerkKey[]; onOpen: (key: PerkKey) => void; label: string }) {
+// Every way Plus makes Parley yours, a row each as WhatsApp Plus lists them: the thing's own picture on its tile, what it lets
+// you do, and a chevron. Each opens its drawer: what it is before it's bought, the thing itself with Plus.
+function PerkRows({ keys, onOpen, label, member }: { keys: PerkKey[]; onOpen: (key: PerkKey) => void; label: string; member: boolean }) {
   const t = useT();
   return (
-    <section aria-label={label} className="mb-6" data-plus-perks-list>
-      <SectionLabel>{label}</SectionLabel>
-      <div className="grid grid-cols-2 gap-3">
-        {keys.map((key, i) => {
-          const wide = i === 0 || (i === keys.length - 1 && (keys.length - 1) % 2 === 1);
-          return (
+    <section aria-labelledby="plus-rows" data-plus-perks-list={member ? "member" : "offer"}>
+      <SectionLabel id="plus-rows">{label}</SectionLabel>
+      <ul className="glass overflow-hidden rounded-[24px]">
+        {keys.map((key, i) => (
+          <li key={key} className="relative">
             <button
-              key={key}
               type="button"
               onClick={() => onOpen(key)}
-              data-plus-perk-card={key}
-              className={cn("glass group relative flex flex-col overflow-hidden rounded-[24px] text-start transition-transform duration-200 active:scale-[0.98]", wide && "col-span-2")}
+              data-plus-perk-row={key}
+              className="group flex w-full items-center gap-3.5 px-3.5 py-2.5 text-start transition-colors duration-150 hover:bg-foreground/[0.04] active:bg-foreground/[0.07]"
             >
-              <span aria-hidden className={cn("relative block w-full", wide ? "h-[132px]" : "h-[112px]")}>
-                <PerkThumb perk={key} wide={wide} />
-              </span>
-              <span className="flex items-end gap-2 px-3.5 pt-0.5 pb-3.5">
-                <span className="min-w-0 flex-1 text-[14.5px] leading-[1.25] font-semibold text-balance">{t(PERKS[key].row)}</span>
-                <ChevronRight size={16} strokeWidth={2.2} aria-hidden className="mb-px shrink-0 text-muted-foreground/70 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100" />
-              </span>
+              <PerkMini perk={key} />
+              <span className="min-w-0 flex-1 text-[15.5px] leading-snug font-medium text-balance">{t(PERKS[key].row)}</span>
+              <ChevronRight size={17} strokeWidth={2.1} aria-hidden className="shrink-0 text-muted-foreground/70 transition-transform duration-200 group-hover:translate-x-0.5 rtl:-scale-x-100" />
             </button>
-          );
-        })}
-      </div>
+            {i < keys.length - 1 && <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 ms-[72px] h-px bg-(--glass-line)" />}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-// A member's stickers: all of Plus's, playing, and where to find them.
+// A member's stickers: the three sets, one at a time on its own ground, all playing, and where to find them.
 function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const t = useT();
+  const reduce = usePrefersReducedMotion();
+  const [at, setAt] = useState<PlusSetId>("ziggy");
+  const set = PLUS_SETS.find((s) => s.id === at) ?? PLUS_SETS[0];
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.plus.row.stickers")}>
       <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-stickers-sheet>
-        <div className="grid grid-cols-4 gap-1.5">
-          {PLUS_STICKERS.map((st) => (
-            <PlusSticker key={st.id} id={st.id} alt={stickerName(st, t)} className="size-full p-[6%]" />
-          ))}
+        <div role="tablist" aria-label={t("settings.plus.row.stickers")} className="glass grid grid-cols-3 gap-1 rounded-full p-1">
+          {PLUS_SETS.map((s) => {
+            const on = s.id === at;
+            return (
+              <button key={s.id} type="button" role="tab" aria-selected={on} onClick={() => setAt(s.id)} data-plus-set={s.id} className="relative flex h-10 items-center justify-center gap-1.5 rounded-full text-[14px] font-medium">
+                {on && <motion.span layoutId="plus-set" transition={reduce ? { duration: 0 } : spring} aria-hidden className="absolute inset-0 rounded-full bg-(--surface) shadow-[0_2px_8px_-3px_rgb(0_0_0/0.3)]" />}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={stickerSrc(s.icon, true)} alt="" draggable={false} className="relative size-6" />
+                <span className={on ? "relative" : "relative text-muted-foreground"}>{s.title}</span>
+              </button>
+            );
+          })}
         </div>
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={set.id}
+            role="tabpanel"
+            className="grid grid-cols-4 gap-1.5 rounded-[26px] p-2.5"
+            style={{ background: set.bg }}
+            initial={reduce ? false : { opacity: 0, transform: "translateY(10px) scale(0.98)" }}
+            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
+            exit={reduce ? undefined : { opacity: 0, transform: "translateY(-6px) scale(0.98)", transition: { duration: 0.14 } }}
+            transition={spring}
+          >
+            {set.stickers.map((st) => (
+              <PlusSticker key={st.id} id={st.id} alt={stickerName(st, t)} className="size-full p-[5%]" />
+            ))}
+          </motion.div>
+        </AnimatePresence>
         <p className="px-1 text-center text-[14px] leading-snug text-muted-foreground">{t("settings.plus.stickersWhere")}</p>
-        <PlusIncluded />
+      </div>
+    </Sheet>
+  );
+}
+
+// A member's looks: the row of whole looks (plus-looks.tsx), in its drawer.
+function LooksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const t = useT();
+  return (
+    <Sheet open={open} onClose={onClose} title={t("settings.plus.row.looks")}>
+      <div className="pb-6" data-plus-sheet="looks">
+        <PlusLooks premium />
       </div>
     </Sheet>
   );
@@ -682,126 +621,122 @@ function later(change: () => void) {
   startTransition(change);
 }
 
-// How a chat's header looks: the classic bar, or Plus's portrait (portrait-head.tsx). Each is drawn small as it looks, over the
-// chat's wallpaper, so the choice is made by sight. Classic is everyone's; Portrait is locked without Plus.
-// Bubble styles: the shape and finish every chat's bubbles take (a chat with a style of its own keeps it). Plain is everyone's;
-// the rest come with Plus. Each is shown as it draws, two lines on the member's wallpaper.
+// Bubble styles, in their drawer: the chat as it will look, one bubble each way large on the member's wallpaper, easing from
+// one style to the next as a name is tapped. Plain keeps "match theme" where that was the choice; a colour picked for the
+// bubbles stays with the shape.
 const PLUS_BUBBLES = ["plain", "soft", "glass", "pill", "sticker", "pop"] as const;
-function PlusBubbles({ choice: saved, wallpaper }: { choice: string; wallpaper: string }) {
+function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolean; onClose: () => void; choice: string; wallpaper: string }) {
   const t = useT();
   const { act } = useApp();
+  const reduce = usePrefersReducedMotion();
   const [choice, show] = useQuickPick(saved);
   const shape = choice === AUTO_BUBBLE ? "plain" : bubbleShape(choice);
   const colour = bubbleColour(choice);
   const wall = findWallpaper(wallpaper.startsWith("plus-") ? wallpaper : "plus-dawn");
   return (
-    <section aria-labelledby="plus-bubbles" className="flex flex-col gap-3">
-      <SectionLabel id="plus-bubbles" className="px-4 pb-0">{t("thread.wallpaper.bubbleGroup")}</SectionLabel>
-      <div role="radiogroup" aria-labelledby="plus-bubbles" className="grid grid-cols-3 gap-2.5">
-        {PLUS_BUBBLES.map((id) => {
-          const on = shape === id;
-          const name = bubbleName(id, t);
-          return (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              aria-label={name}
-              data-plus-bubble={id}
-              onClick={() => {
-                // Plain keeps "match theme" where that was the choice; a colour picked for the bubbles stays with the shape.
-                const next = id === "plain" && saved === AUTO_BUBBLE ? AUTO_BUBBLE : colour ? `${id}@${colour}` : id;
-                show(next);
-                later(() => act({ type: "settings", patch: { bubbleDefault: next } }));
-              }}
-              className={cn("glass relative overflow-hidden rounded-[18px] text-start transition-transform duration-150 active:scale-[0.97]", on && "ring-2 ring-foreground ring-offset-2 ring-offset-background")}
-            >
-              <span aria-hidden data-chat-bubble={id} className="relative flex h-[84px] flex-col justify-end gap-1.5 overflow-hidden p-2.5" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${id}@${colour}`) : {}) }}>
-                <span data-bubble-face className="h-5 w-[64%] self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
-                <span data-bubble-face data-mine className="h-5 w-[52%] self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]" />
-              </span>
-              <span className="flex items-center justify-between gap-1.5 px-3 py-2.5">
-                <span className="truncate text-[13.5px] font-medium">{name}</span>
-              </span>
-            </button>
-          );
-        })}
+    <Sheet open={open} onClose={onClose} title={t("settings.plus.row.bubbles")}>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-sheet="bubbles">
+        <div aria-hidden data-chat-bubble={shape} className="relative flex h-[188px] flex-col justify-center gap-3 overflow-hidden rounded-[26px] px-5" style={{ background: wall?.css, ...(colour ? bubbleColourStyle(`${shape}@${colour}`) : {}) }}>
+          <span data-bubble-face className="deck-bubble flex h-11 w-[64%] items-center self-start rounded-(--bubble-radius) rounded-es-(--bubble-corner) bg-(--bubble-in) px-4 [box-shadow:var(--bubble-in-shadow)] [backdrop-filter:var(--bubble-backdrop)]">
+            <span className="h-[7px] w-[70%] rounded-full bg-black/20" />
+          </span>
+          <span data-bubble-face data-mine className="deck-bubble flex h-[64px] w-[76%] flex-col justify-center gap-2.5 self-end rounded-(--bubble-radius) rounded-ee-(--bubble-corner) bg-(--bubble-out) px-4 [box-shadow:var(--bubble-out-shadow)] [backdrop-filter:var(--bubble-backdrop)]">
+            <span className="h-[7px] w-[78%] rounded-full" style={{ background: "color-mix(in oklab, var(--bubble-out-text) 55%, transparent)" }} />
+            <span className="h-[7px] w-[46%] rounded-full" style={{ background: "color-mix(in oklab, var(--bubble-out-text) 40%, transparent)" }} />
+          </span>
+        </div>
+        <div role="radiogroup" aria-label={t("thread.wallpaper.bubbleGroup")} className="grid grid-cols-3 gap-2">
+          {PLUS_BUBBLES.map((id) => {
+            const on = shape === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                data-plus-bubble={id}
+                onClick={() => {
+                  const next = id === "plain" && saved === AUTO_BUBBLE ? AUTO_BUBBLE : colour ? `${id}@${colour}` : id;
+                  show(next);
+                  later(() => act({ type: "settings", patch: { bubbleDefault: next } }));
+                }}
+                className="relative h-11 rounded-full text-[14px] font-medium transition-transform duration-150 active:scale-[0.97]"
+              >
+                <span aria-hidden className="glass absolute inset-0 rounded-full" />
+                {on && <motion.span layoutId="plus-bubble-on" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />}
+                <span className={cn("relative", on ? "text-(--metal-text)" : "text-foreground/80")}>{bubbleName(id, t)}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="px-1 text-center text-[13.5px] leading-snug text-muted-foreground">{t("thread.wallpaper.bubbleHint")}</p>
       </div>
-    </section>
+    </Sheet>
   );
 }
 
+// The chat header, in its drawer: the top of a chat as it will look, going from the bar to the portrait as it is picked.
 const STYLE_NAME = { classic: "settings.plus.chatStyle.classic", portrait: "settings.plus.chatStyle.portrait" } as const satisfies Record<ChatStyle, Key>;
-function ChatStylePicker({ style: saved, premium }: { style: string; premium: boolean }) {
+function HeaderSheet({ open, onClose, style: saved }: { open: boolean; onClose: () => void; style: string }) {
   const t = useT();
   const { act } = useApp();
+  const reduce = usePrefersReducedMotion();
   const [style, show] = useQuickPick(saved);
+  const current: ChatStyle = style === "portrait" ? "portrait" : "classic";
   const look = findWallpaper("plus-lagoon");
+  const fade = reduce ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const };
   return (
-    <section aria-labelledby="plus-chat-style" className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1 px-1">
-        <SectionLabel id="plus-chat-style" className="px-3 pb-0">{t("settings.plus.chatStyle")}</SectionLabel>
-        {!premium && <p className="text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.makeYoursLocked")}</p>}
+    <Sheet open={open} onClose={onClose} title={t("settings.plus.chatStyle")}>
+      <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-sheet="portrait">
+        <div aria-hidden className="relative h-[210px] overflow-hidden rounded-[26px]" style={{ background: look?.css }}>
+          <AnimatePresence initial={false}>
+            {current === "classic" ? (
+              <motion.span key="classic" className="absolute inset-x-3 top-3 flex h-12 items-center gap-2.5 rounded-[18px] bg-(--surface)/90 px-3 shadow-[0_1px_0_var(--glass-line),0_8px_18px_-12px_rgb(0_0_0/0.4)] backdrop-blur-md" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={fade}>
+                <span className="size-8 shrink-0 rounded-full bg-[linear-gradient(150deg,#ffd7a8,#e98d6b)]" />
+                <span className="flex flex-col gap-1.5">
+                  <span className="h-[7px] w-20 rounded-full bg-foreground/45" />
+                  <span className="h-[5px] w-12 rounded-full bg-foreground/20" />
+                </span>
+                <span className="ms-auto h-6 w-14 rounded-full bg-foreground/[0.08]" />
+              </motion.span>
+            ) : (
+              <motion.span key="portrait" className="absolute inset-x-0 top-3 flex flex-col items-center" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={fade}>
+                <span className="size-[58px] rounded-full bg-[linear-gradient(150deg,#ffd7a8,#e98d6b)] shadow-[0_0_0_2.5px_var(--metal-mid),0_10px_20px_-10px_rgb(0_0_0/0.5)]" />
+                <span className="mt-2 flex flex-col items-center gap-[5px] rounded-[11px] bg-(--field) px-3.5 pt-2 pb-1.5 shadow-[0_2px_8px_-4px_rgb(0_0_0/0.5)]">
+                  <span className="h-[7px] w-20 rounded-full bg-foreground/45" />
+                  <span className="h-[5px] w-10 rounded-full bg-(--fresh)" />
+                </span>
+              </motion.span>
+            )}
+          </AnimatePresence>
+          <span className="absolute start-4 bottom-[52px] h-8 w-[52%] rounded-[16px] rounded-es-[6px] bg-background/90" />
+          <span className="absolute end-4 bottom-3.5 h-8 w-[44%] rounded-[16px] rounded-ee-[6px] bg-(--bubble-out)" />
+        </div>
+        <div role="radiogroup" aria-label={t("settings.plus.chatStyle")} className="glass grid grid-cols-2 gap-1 rounded-full p-1">
+          {CHAT_STYLES.map((id) => {
+            const on = current === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                data-chat-style={id}
+                onClick={() => {
+                  show(id);
+                  later(() => act({ type: "settings", patch: { chatStyle: id } }));
+                }}
+                className="relative h-10 rounded-full text-[14px] font-medium"
+              >
+                {on && <motion.span layoutId="plus-head-on" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />}
+                <span className={on ? "relative text-(--metal-text)" : "relative text-muted-foreground"}>{t(STYLE_NAME[id])}</span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="px-1 text-center text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.perkText.portrait")}</p>
       </div>
-      <div role="radiogroup" aria-label={t("settings.plus.chatStyle")} className="grid grid-cols-2 gap-3">
-        {CHAT_STYLES.map((id) => {
-          const on = (style === "portrait" ? "portrait" : "classic") === id;
-          const locked = isPremiumChatStyle(id) && !premium;
-          const name = t(STYLE_NAME[id]);
-          return (
-            <button
-              key={id}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              aria-label={name}
-              data-chat-style={id}
-              disabled={locked}
-              onClick={() => {
-                show(id);
-                later(() => act({ type: "settings", patch: { chatStyle: id } }));
-              }}
-              className={`glass relative overflow-hidden rounded-[20px] text-start transition-transform duration-150 active:scale-[0.98] ${on ? "ring-2 ring-foreground ring-offset-2 ring-offset-background" : ""}`}
-            >
-              <span aria-hidden className="relative block h-[112px] overflow-hidden" style={{ background: look?.css }}>
-                {id === "classic" ? (
-                  <span className="absolute inset-x-0 top-0 flex h-9 items-center gap-1.5 bg-(--surface) px-2.5 shadow-[0_1px_0_var(--glass-line)]">
-                    <span className="size-[18px] shrink-0 rounded-full bg-foreground/25" />
-                    <span className="flex flex-col gap-1">
-                      <span className="h-1.5 w-12 rounded-full bg-foreground/45" />
-                      <span className="h-1 w-8 rounded-full bg-foreground/20" />
-                    </span>
-                    <span className="ms-auto h-3.5 w-8 rounded-full bg-foreground/[0.08]" />
-                  </span>
-                ) : (
-                  <>
-                    <span className="absolute start-2.5 top-2.5 size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
-                    <span className="absolute end-2.5 top-2.5 flex gap-1">
-                      <span className="size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
-                      <span className="size-[18px] rounded-full bg-(--field) shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]" />
-                    </span>
-                    <span className="absolute start-1/2 top-2 flex -translate-x-1/2 flex-col items-center rtl:translate-x-1/2">
-                      <span className="size-[30px] rounded-full bg-foreground/30 ring-2 ring-[color-mix(in_oklab,var(--background)_75%,transparent)]" />
-                      <span className="mt-1 flex flex-col items-center gap-[3px] rounded-[7px] bg-(--field) px-2 pt-[5px] pb-1 shadow-[0_2px_6px_-3px_rgb(0_0_0/0.5)]">
-                        <span className="h-1.5 w-10 rounded-full bg-foreground/45" />
-                        <span className="h-1 w-6 rounded-full bg-(--fresh)" />
-                      </span>
-                    </span>
-                  </>
-                )}
-                <span className="absolute start-3 bottom-8 h-3.5 w-16 rounded-[8px] rounded-ss-[3px] bg-background/85" />
-                <span className="absolute end-3 bottom-3 h-3.5 w-14 rounded-[8px] rounded-se-[3px] bg-(--bubble-out)" />
-              </span>
-              <span className="flex items-center justify-between gap-2 px-3.5 py-3">
-                <span className="truncate text-[14.5px] font-medium">{name}</span>
-                {locked && <Lock size={13} strokeWidth={2} aria-hidden className="shrink-0 text-muted-foreground" />}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </section>
+    </Sheet>
   );
 }
 

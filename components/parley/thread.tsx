@@ -41,7 +41,7 @@ import { AUTO_BUBBLE, bubbleColourStyle, bubbleShape, chatBubble } from "@/lib/b
 import { sameDay } from "@/lib/format";
 import { isMuted } from "@/lib/mute";
 import type { Chat, Id, Message, Meta, ScheduledCall, State, User } from "@/lib/types";
-import { morphToInfo, openInfoWithFlight } from "./chat-morph";
+import { openInfoWithFlight } from "./chat-morph";
 import { PortraitHead } from "./portrait-head";
 import { useApp, type SendInput, useOutbox, useTyping, useCalmMotion, useShownLink } from "./provider";
 import { motionReduced, springCss } from "./spring-css";
@@ -134,6 +134,10 @@ const DOCK_FADE = "linear-gradient(to bottom, #000 calc(100% - var(--dock-h, 0px
 // so the picture and the name stand on the wallpaper alone.
 const PORTRAIT_FADE =
   "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) - 44px), #000 calc(var(--head-h, 64px) + 2px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
+// While the chat is searched, the field and its kinds float under the header with no band behind them: the messages fade
+// out as they go up under them too, so the field and the pills stand on the wallpaper alone.
+const SEARCH_FADE =
+  "linear-gradient(to bottom, transparent calc(var(--head-h, 64px) + var(--search-h, 0px) - 26px), #000 calc(var(--head-h, 64px) + var(--search-h, 0px) + 8px), #000 calc(100% - var(--dock-h, 0px) - 2px), transparent calc(100% - var(--dock-h, 0px) * 0.35))";
 // Stands for "before the first message" when counting what's new below the screen.
 const START = "\u0000start";
 
@@ -1356,10 +1360,11 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                   linkLine={linkLine}
                   still={reduceMotion || covered}
                   back={() => goBack(router, chat.communityId ? [`/communities/${chat.communityId}`, "/chats"] : "/chats")}
-                  onOpen={({ avatar, name, onPicture }) => {
+                  onOpen={({ onPicture }) => {
                     if (safety) return;
                     if (storyRing && partner && onPicture) return router.push(`/updates?story=${encodeURIComponent(partner.id)}`);
-                    morphToInfo({ avatar, name }, chat.id, () => router.push(`/chats/${chat.id}/info`), calm || matchMedia("(prefers-reduced-motion: reduce)").matches);
+                    // The info simply comes in from the side, as any screen does: the portrait's picture stays where it is.
+                    router.push(`/chats/${chat.id}/info`);
                   }}
                   call={canCall && partner ? { voice: () => callNow(partner, "voice"), video: () => callNow(partner, "video") } : null}
                   groupCall={canGroupCall ? <GroupCallMenu chat={chat} portrait /> : null}
@@ -1482,63 +1487,89 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               <motion.div
                 key="chat-search"
                 data-chat-search-wrap
-                initial={{ opacity: 0, transform: "translateY(-14px)" }}
-                animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                exit={{ opacity: 0, transform: "translateY(-14px)", transition: { duration: 0.18, ease: [0.32, 0.72, 0, 1] } }}
-                transition={{ duration: 0.26, ease: [0.32, 0.72, 0, 1] }}
-                className="relative -z-[1]"
+                initial={{ opacity: 0, transform: "translateY(-10px) scale(0.97)" }}
+                animate={{ opacity: 1, transform: "translateY(0px) scale(1)", transitionEnd: { transform: "none" } }}
+                exit={{ opacity: 0, transform: "translateY(-10px) scale(0.97)", transition: { duration: 0.18, ease: [0.32, 0.72, 0, 1] } }}
+                transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
+                className="relative -z-[1] origin-top"
               >
-                <div data-chat-search className="glass-strong border-x-0! border-t-0! bg-[color-mix(in_oklab,var(--card)_95%,transparent)]! px-3 pt-2 pb-2.5">
-                  <div className="flex items-center gap-1.5">
-                    <Search size={16} className="ms-1 shrink-0 text-muted-foreground" />
-                    <input
-                      autoFocus
-                      // Opened from the menu's Search: the keys come up with it (lib/focus-gate.ts).
-                      data-focus-free
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      placeholder={t("thread.search.placeholder")}
-                      className="min-w-0 flex-1 bg-transparent py-1 text-[15px] outline-none placeholder:text-muted-foreground"
-                      aria-label={t("thread.search.placeholder")}
-                      onKeyDown={(e) => {
-                        if (e.key === "Escape") {
-                          setSearch(null);
-                          setSearchKind("all");
-                        }
-                      }}
-                    />
-                    {(search.trim() || searchKind !== "all") && <span aria-live="polite" className="shrink-0 text-[12px] text-muted-foreground tabular-nums">{t("thread.search.found", { count: visible.length })}</span>}
-                    <IconButton label={t("thread.search.byDate")} icon={CalendarSearch} size="sm" tone="ghost" onClick={() => setDateOpen(true)} />
-                    <IconButton
-                      label={t("thread.search.close")}
-                      icon={X}
-                      size="sm"
-                      tone="ghost"
+                {/* No band across the chat: a floating field of glass over the wallpaper, a round key beside it to close it, and
+                    the kinds of message to look for as glass pills under it, each coming in after the field. */}
+                <div data-chat-search className="mx-auto w-full max-w-[800px] px-3 pt-1.5 pb-1 md:px-5">
+                  <div className="flex items-center gap-2">
+                    <label data-search-field className="glass solid-face flex h-11 min-w-0 flex-1 items-center gap-2 rounded-full ps-3.5 pe-1 shadow-[0_10px_26px_-16px_rgb(0_0_0/0.45)]">
+                      <Search size={17} strokeWidth={2} className="shrink-0 text-muted-foreground" aria-hidden />
+                      <input
+                        autoFocus
+                        // Opened from the menu's Search: the keys come up with it (lib/focus-gate.ts).
+                        data-focus-free
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder={t("thread.search.placeholder")}
+                        className="min-w-0 flex-1 bg-transparent py-1 text-[15.5px] outline-none placeholder:text-muted-foreground"
+                        aria-label={t("thread.search.placeholder")}
+                        onKeyDown={(e) => {
+                          if (e.key === "Escape") {
+                            setSearch(null);
+                            setSearchKind("all");
+                          }
+                        }}
+                      />
+                      <AnimatePresence initial={false}>
+                        {(search.trim() || searchKind !== "all") && (
+                          <motion.span
+                            key="found"
+                            aria-live="polite"
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.12 } }}
+                            transition={spring}
+                            className="shrink-0 rounded-full bg-foreground/[0.07] px-2 py-0.5 text-[12px] font-medium text-muted-foreground tabular-nums"
+                          >
+                            {t("thread.search.found", { count: visible.length })}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                      <IconButton label={t("thread.search.byDate")} icon={CalendarSearch} size="sm" tone="ghost" className="shrink-0" onClick={() => setDateOpen(true)} />
+                    </label>
+                    <motion.button
+                      type="button"
+                      aria-label={t("thread.search.close")}
+                      title={t("thread.search.close")}
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ ...spring, delay: 0.04 }}
                       onClick={() => {
                         setSearch(null);
                         setSearchKind("all");
                       }}
-                    />
+                      className="glass solid-face press-quiet hit-area relative grid size-11 shrink-0 place-items-center rounded-full text-foreground shadow-[0_10px_26px_-16px_rgb(0_0_0/0.45)] active:scale-[0.92]"
+                    >
+                      <X size={19} strokeWidth={2.1} aria-hidden />
+                    </motion.button>
                   </div>
                   {/* What kind of message to look for, as WhatsApp's search filters: one at a time, a second tap lets go. */}
-                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="mt-1.5 flex flex-wrap gap-1.5">
-                    {SEARCH_KINDS.map((k) => {
+                  <div role="radiogroup" aria-label={t("thread.search.filters")} className="no-scrollbar -mx-3 mt-2 flex gap-1.5 overflow-x-auto px-3 md:-mx-5 md:px-5">
+                    {SEARCH_KINDS.map((k, i) => {
                       const on = searchKind === k.kind;
                       return (
-                        <button
+                        <motion.button
                           key={k.kind}
                           type="button"
                           role="radio"
                           aria-checked={on}
                           onClick={() => setSearchKind(on ? "all" : k.kind)}
+                          initial={{ opacity: 0, y: -6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ ...spring, delay: 0.05 + i * 0.03 }}
                           className={cn(
-                            "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-[background-color,color] duration-150",
-                            on ? "metal" : "bg-foreground/[0.06] text-foreground/80 hover:bg-foreground/[0.09]",
+                            "relative inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-[13.5px] font-medium shadow-[0_6px_16px_-12px_rgb(0_0_0/0.45)] transition-[background-color,color,transform] duration-150 active:scale-[0.96]",
+                            on ? "metal" : "glass solid-face text-foreground/85",
                           )}
                         >
-                          <k.icon size={14} strokeWidth={1.9} aria-hidden />
+                          <k.icon size={15} strokeWidth={1.9} aria-hidden />
                           {t(k.label)}
-                        </button>
+                        </motion.button>
                       );
                     })}
                   </div>
@@ -1581,7 +1612,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
           className="no-scrollbar relative min-h-0 flex-1 select-none overflow-x-hidden overflow-y-auto overscroll-contain px-3 [--dock-h:inherit] [--head-h:inherit] pb-[calc(var(--dock-h,0px)+12px)] [scroll-padding-top:calc(var(--head-h,64px)+var(--search-h,0px)+8px)] [--search-h:inherit] md:px-[6%]"
           // The composer floats over the foot of the chat. The messages scroll on under it and fade out as they reach
           // it, so the only thing at the bottom of the screen is the floating dock itself, over the chat's own background.
-          style={{ maskImage: portrait ? PORTRAIT_FADE : DOCK_FADE, WebkitMaskImage: portrait ? PORTRAIT_FADE : DOCK_FADE } as CSSProperties}
+          style={{ maskImage: search !== null ? SEARCH_FADE : portrait ? PORTRAIT_FADE : DOCK_FADE, WebkitMaskImage: search !== null ? SEARCH_FADE : portrait ? PORTRAIT_FADE : DOCK_FADE } as CSSProperties}
         >
           {/* Room for the header floating over the top. A spacer rather than padding, so the sticky banners and day
               labels below measure from the top of the scroll area in every browser. */}
@@ -2782,15 +2813,15 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
   );
 }
 
-// The pinned messages at the top of the chat, the newest pin first: a small white card floating just under the header,
-// over the chat, rather than a band across it. One pin shows at a time; with more than one, a segment for each down its
-// side marks which, a tap goes to that message and moves the card on to the next pin, and the list button shows them all.
-// The pinned messages. On a phone they wait as a small tab at the end edge under the header, so the chat keeps its room;
-// a tap opens the tab into the bar across the chat (the one shape grows into the other, corners and all), and the bar's
-// own arrow folds it back into the tab. On a computer, with room to spare, the bar starts open. A tap on the bar goes to
-// the pin it shows and moves on to the next one.
+// The pinned messages at the top of the chat, the newest pin first. Folded, they wait as one round glass key at the end edge
+// under the header (the pin, and how many), taking no room from the chat. A tap grows the key into a floating glass card
+// across the chat, the one shape stretching into the other on a soft spring, what it holds fading in once it has room; the
+// card's own arrow folds it back the same way. On a computer, with room to spare, the card starts open. A tap on the card
+// goes to the pin it shows and moves on to the next one; with more than one, a segment for each down its side marks which.
+const PIN_MORPH = { type: "spring", visualDuration: 0.42, bounce: 0.14 } as const;
 function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void; startOpen: boolean }) {
-  const { t, dir, format } = useI18n();
+  const { t, format } = useI18n();
+  const reduce = usePrefersReducedMotion();
   const [shownId, setShownId] = useState<Id | null>(null);
   const [open, setOpen] = useState(startOpen);
   const index = Math.max(0, pins.findIndex((p) => p.id === shownId));
@@ -2801,117 +2832,112 @@ function PinnedBar({ pins, state, onJump, onList, startOpen }: { pins: Message[]
   const line = current.kind === "text" ? previewBody(current, t) : captionOf(current) || previewBody(current, t);
   const label = many ? t("thread.pinned.of", { index: index + 1, total: pins.length }) : t("thread.pinned.one");
   const who = own ? t("common.you") : (state.users[current.senderId]?.name.split(" ")[0] ?? "");
-  const rtl = dir === "rtl";
-  // The tab's rounded side faces the chat; the side against the screen's edge is square.
-  const tabCorners = rtl
-    ? { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderTopRightRadius: 18, borderBottomRightRadius: 18 }
-    : { borderTopLeftRadius: 18, borderBottomLeftRadius: 18, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
-  const barCorners = { borderTopLeftRadius: 0, borderBottomLeftRadius: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
-  // Inside the moving shape, what it holds changes at once and fades in as the shape grows or shrinks to it, so the shape
-  // never shows empty while it moves.
-  const swap = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.2, delay: 0.05 } } };
-  // The pin shows once the bar has nearly folded into the tab, not while the shape is still wide.
-  const tabSwap = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: 0.16, delay: 0.2 } } };
+  const morph = reduce ? { duration: 0 } : PIN_MORPH;
+  // What the moving shape holds changes at once and fades in as it reaches its new size, so it never shows squeezed.
+  const swapIn = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: reduce ? 0 : 0.2, delay: reduce ? 0 : 0.12 } } };
   return (
-    // Folded into its tab, the pin takes no room in the chat: the tab hangs at the side over the top of the conversation, so
-    // the encryption notice and the first messages stay exactly where they are without a pin. Opened into the bar, it takes
-    // the bar's height, growing into it as the bar does.
+    // Folded into its key, the pin takes no room in the chat: the key hangs over the top of the conversation, so the first
+    // messages stay exactly where they are. Opened into the card, it takes the card's height, growing into it as it opens.
     <motion.div
       data-pinned-bar
       initial={{ opacity: 0, transform: "translateY(-8px)", height: open ? "auto" : 0 }}
       animate={{ opacity: 1, transform: "translateY(0px)", height: open ? "auto" : 0, transitionEnd: { transform: "none" } }}
       exit={{ opacity: 0, transform: "translateY(-8px)", height: 0 }}
-      transition={spring}
-      className="pointer-events-none flex w-full items-start justify-end"
+      transition={morph}
+      className="pointer-events-none flex w-full items-start justify-end px-3 md:px-[6%]"
     >
       <motion.div
         layout
         initial={false}
-        animate={open ? barCorners : tabCorners}
-        transition={spring}
+        style={{ borderRadius: open ? 22 : 24 }}
+        transition={morph}
         data-open={open ? "" : undefined}
         className={cn(
-          "pointer-events-auto overflow-hidden bg-surface",
-          open
-            ? "w-full border-b border-foreground/[0.07] px-1.5 md:px-[6%]"
-            : "mt-3.5 border border-e-0 border-foreground/[0.07] shadow-[0_8px_22px_-10px_rgb(0_0_0/0.35)] transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--surface)_94%,var(--foreground))]",
+          "glass solid-face pointer-events-auto overflow-hidden shadow-[0_12px_30px_-18px_rgb(0_0_0/0.5)]",
+          open ? "mt-2 mb-1 w-full md:mx-auto md:max-w-[760px]" : "mt-3 transition-[background-color] duration-150",
         )}
       >
         {open ? (
-            <motion.div key="bar" layout="position" {...swap} className="mx-auto flex h-[52px] w-full max-w-[860px] items-center gap-1 ps-1.5 pe-0.5">
-              <button
-                type="button"
-                onClick={() => {
-                  onJump(current.id);
-                  if (many) setShownId(pins[(index + 1) % pins.length].id);
-                }}
-                aria-label={`${label}. ${t("thread.pinned.go")}`}
-                className="flex h-[42px] min-w-0 flex-1 items-center gap-2.5 rounded-[12px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.065] active:bg-foreground/[0.1]"
-              >
-                {many ? (
-                  <span aria-hidden className="flex h-[30px] w-[3px] shrink-0 flex-col gap-[3px]">
-                    {pins.map((p, i) => (
-                      <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-foreground" : "bg-foreground/15")} />
-                    ))}
-                  </span>
-                ) : (
-                  <Pin aria-hidden size={15} strokeWidth={2} className="shrink-0 rotate-45 text-muted-foreground" />
-                )}
-                {/* Its own height from the words (any text size), so a "g" or a "y" is never cut off at the foot. */}
-                <span className="relative block min-h-[34px] min-w-0 flex-1 overflow-hidden py-px">
-                  <AnimatePresence initial={false} mode="popLayout">
-                    <motion.span
-                      key={current.id}
-                      initial={{ opacity: 0, transform: "translateY(12px)" }}
-                      animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
-                      exit={{ opacity: 0, transform: "translateY(-12px)" }}
-                      transition={spring}
-                      className="block"
-                    >
-                      <span className="block truncate text-[11.5px] leading-[1.35] font-semibold text-muted-foreground">
-                        <span>{label}</span>
-                        {who && <span> · {who}</span>}
-                      </span>
-                      <span dir="auto" className="block truncate pb-px text-start text-[14px] leading-[1.4]">
-                        {line}
-                      </span>
-                    </motion.span>
-                  </AnimatePresence>
-                </span>
-                {thumb && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img ref={revealWhenLoaded} src={thumb} alt="" className="size-8 shrink-0 rounded-[8px] object-cover" />
-                )}
-              </button>
-              {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
-              {/* Folding the bar away: the arrow alone, no circle behind it. */}
-              <button
-                type="button"
-                aria-label={t("common.close")}
-                title={t("common.close")}
-                aria-expanded
-                onClick={() => setOpen(false)}
-                className="hit-area relative grid size-9 shrink-0 place-items-center text-foreground/55 transition-[color,scale] duration-150 hover:text-foreground active:scale-[0.92]"
-              >
-                <ChevronRight size={20} strokeWidth={1.9} className="rtl:-scale-x-100" />
-              </button>
-            </motion.div>
-          ) : (
-            <motion.button
-              key="tab"
+          <motion.div key="card" layout="position" {...swapIn} className="flex h-[58px] w-full items-center gap-1 ps-1.5 pe-1">
+            <button
               type="button"
-              layout="position"
-              {...tabSwap}
-              onClick={() => setOpen(true)}
-              aria-label={label}
-              aria-expanded={false}
-              className="flex h-[52px] w-[48px] flex-col items-center justify-center gap-0.5 ps-1 text-foreground"
+              onClick={() => {
+                onJump(current.id);
+                if (many) setShownId(pins[(index + 1) % pins.length].id);
+              }}
+              aria-label={`${label}. ${t("thread.pinned.go")}`}
+              className="flex h-[48px] min-w-0 flex-1 items-center gap-2.5 rounded-[16px] ps-2 pe-1.5 text-start transition-colors duration-150 hover:bg-foreground/[0.05] active:bg-foreground/[0.09]"
             >
-              <Pin aria-hidden size={18} strokeWidth={2} className="rotate-45" />
-              {/* How many pins, small under the pin. */}
-              {many && <span aria-hidden className="text-[10.5px] leading-none font-bold tabular-nums">{format.number(pins.length)}</span>}
-            </motion.button>
-          )}
+              {many ? (
+                <span aria-hidden className="flex h-[34px] w-[3px] shrink-0 flex-col gap-[3px]">
+                  {pins.map((p, i) => (
+                    <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-(--metal-mid)" : "bg-foreground/15")} />
+                  ))}
+                </span>
+              ) : (
+                <span aria-hidden className="metal grid size-8 shrink-0 place-items-center rounded-full">
+                  <Pin size={14} strokeWidth={2.2} className="rotate-45" />
+                </span>
+              )}
+              {/* Its own height from the words (any text size), so a "g" or a "y" is never cut off at the foot. */}
+              <span className="relative block min-h-[36px] min-w-0 flex-1 overflow-hidden py-px">
+                <AnimatePresence initial={false} mode="popLayout">
+                  <motion.span
+                    key={current.id}
+                    initial={{ opacity: 0, transform: "translateY(14px)" }}
+                    animate={{ opacity: 1, transform: "translateY(0px)", transitionEnd: { transform: "none" } }}
+                    exit={{ opacity: 0, transform: "translateY(-14px)" }}
+                    transition={spring}
+                    className="block"
+                  >
+                    <span className="block truncate text-[12px] leading-[1.35] font-semibold text-(--metal-mid) dark:text-(--metal-top)">
+                      <span>{label}</span>
+                      {who && <span className="text-muted-foreground"> · {who}</span>}
+                    </span>
+                    <span dir="auto" className="block truncate pb-px text-start text-[14.5px] leading-[1.4]">
+                      {line}
+                    </span>
+                  </motion.span>
+                </AnimatePresence>
+              </span>
+              {thumb && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img ref={revealWhenLoaded} src={thumb} alt="" className="size-9 shrink-0 rounded-[10px] object-cover shadow-[0_2px_6px_-3px_rgb(0_0_0/0.4)]" />
+              )}
+            </button>
+            {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" onClick={onList} />}
+            {/* Folding the card back into its key. */}
+            <button
+              type="button"
+              aria-label={t("common.close")}
+              title={t("common.close")}
+              aria-expanded
+              onClick={() => setOpen(false)}
+              className="hit-area relative grid size-9 shrink-0 place-items-center rounded-full text-foreground/55 transition-[color,background-color,scale] duration-150 hover:bg-foreground/[0.06] hover:text-foreground active:scale-[0.92]"
+            >
+              <ChevronRight size={20} strokeWidth={2} className="rtl:-scale-x-100" />
+            </button>
+          </motion.div>
+        ) : (
+          <motion.button
+            key="key"
+            type="button"
+            layout="position"
+            {...swapIn}
+            onClick={() => setOpen(true)}
+            aria-label={label}
+            aria-expanded={false}
+            className="relative grid size-12 place-items-center text-foreground hover:bg-foreground/[0.04]"
+          >
+            <Pin aria-hidden size={19} strokeWidth={2} className="rotate-45" />
+            {/* How many pins, as a small metal badge on the key. */}
+            {many && (
+              <span aria-hidden className="metal absolute end-0.5 top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full px-1 text-[10.5px] leading-none font-bold tabular-nums">
+                {format.number(pins.length)}
+              </span>
+            )}
+          </motion.button>
+        )}
       </motion.div>
     </motion.div>
   );

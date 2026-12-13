@@ -1,7 +1,7 @@
 "use client";
 
-// Parley Plus's stickers (lib/stickers.ts, PLUS_STICKERS): Ziggy, a baby dragon, drawn in three frames a sticker and moved
-// as every built-in sticker is (sticker-sprite.tsx). What each plays over the whole chat is plus-moment.ts.
+// Parley Plus's stickers (lib/stickers.ts, PLUS_SETS): Ziggy the baby dragon, Bao the red panda and Kiko the koala, sixteen
+// frames a sticker like every built-in one (sticker-sprite.tsx). What each plays over the whole chat is plus-moment.ts.
 
 import { plusSticker } from "@/lib/stickers";
 import { cn } from "@/lib/cn";

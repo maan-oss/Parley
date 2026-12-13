@@ -7,38 +7,43 @@
 // particles a frame is canvas work. The canvas under the sticker holds what is behind it (a glow, rays, the sky); the one over
 // it holds what flies in front.
 
-import { stickerSrc } from "@/lib/stickers";
+import { plusSetOf, plusSticker, stickerSrc } from "@/lib/stickers";
 
-// Each Plus sticker's moment (lib/stickers.ts, PLUS_STICKERS), by id.
+// Each Plus sticker's moment (lib/stickers.ts, PLUS_STICKERS), by its face: the same face in each of the three sets has the
+// same moment ("plus-hi", "plus-bao-hi" and "plus-kiko-hi" all wave).
 type PlusMoment = "wave" | "laugh" | "hearts" | "hug" | "confetti" | "balloons" | "rain" | "night" | "thumbs" | "stars" | "boo" | "cool";
 const MOMENTS: Record<string, PlusMoment> = {
-  "plus-hi": "wave",
-  "plus-laughing": "laugh",
-  "plus-inLove": "hearts",
-  "plus-hug": "hug",
-  "plus-partyFace": "confetti",
-  "plus-balloon": "balloons",
-  "plus-crying": "rain",
-  "plus-sleeping": "night",
-  "plus-thumbsUp": "thumbs",
-  "plus-starStruck": "stars",
-  "plus-shocked": "boo",
-  "plus-cool": "cool",
+  hi: "wave",
+  laughing: "laugh",
+  inLove: "hearts",
+  hug: "hug",
+  partyFace: "confetti",
+  balloon: "balloons",
+  crying: "rain",
+  sleeping: "night",
+  thumbsUp: "thumbs",
+  starStruck: "stars",
+  shocked: "boo",
+  cool: "cool",
+};
+const momentOf = (id: string): PlusMoment | undefined => {
+  const face = plusSticker(id)?.name;
+  return face && plusSetOf(id) ? MOMENTS[face] : undefined;
 };
 
-// A Plus sticker's frames drawn large (512 px a frame where the chat's are 384), for its moment in the middle of the screen.
-const bigStickerSrc = (id: string) => `/stickers/big/${id}.webp`;
+// A Plus sticker's frames drawn large (448 px a frame where the chat's are 320), for its moment in the middle of the screen.
+const bigStickerSrc = (id: string) => stickerSrc(id, false, true);
 
 const TAU = Math.PI * 2;
 const LIFT = 0.48;
 const BACK = 2.42;
 const RETURN = 0.52;
 const END = BACK + RETURN + 0.12;
-// Each sticker is six frames drawn as one loop (design/stickers/README.md), a little over eight frames a second, as in the chat.
-const FRAMES = 6;
-const FRAME = 0.125;
-// The rhythm the effects keep (a wave's sparkles, a laugh's kicks): every other frame.
-const BEAT = FRAME * 2;
+// Each sticker is sixteen frames drawn as one loop (design/stickers/README.md), twelve a second, as in the chat.
+const FRAMES = 16;
+const FRAME = 1 / 12;
+// The rhythm the effects keep (a wave's sparkles, a laugh's kicks): every third frame, a quarter second as before.
+const BEAT = FRAME * 3;
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T>(xs: readonly T[]): T => xs[Math.floor(Math.random() * xs.length)];
@@ -444,7 +449,7 @@ function drawPart(ctx: CanvasRenderingContext2D, p: Part, age: number) {
     g.addColorStop(0, withAlpha(p.color, 0));
     g.addColorStop(1, withAlpha(p.color, 0.95 * a));
     ctx.strokeStyle = g;
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 3.2;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(p.x - (p.vx / p.vy) * len, p.y - len);
@@ -582,14 +587,26 @@ function drawPart(ctx: CanvasRenderingContext2D, p: Part, age: number) {
   const path = p.kind === "heart" ? sh.heart : p.kind === "star" || p.kind === "streak" ? sh.star : p.kind === "drop" ? sh.drop : sh.spark;
   const k = size / 20;
   ctx.scale(k, k);
-  ctx.fillStyle = p.color;
+  // Drawn as the stickers are: a white die-cut edge round it, then the shape shaded from light at its upper left to deep at
+  // its foot, so what flies round a sticker looks cut from the same sheet.
+  if (size >= 11) {
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(255,255,255,0.96)";
+    ctx.lineWidth = p.kind === "spark" ? 3.4 : 4;
+    ctx.stroke(path);
+  }
+  const fill = ctx.createLinearGradient(-8, -10, 6, 10);
+  fill.addColorStop(0, p.kind === "drop" ? "#d8f1ff" : shade(p.color, 0.32));
+  fill.addColorStop(0.45, p.color);
+  fill.addColorStop(1, shade(p.color, -0.22));
+  ctx.fillStyle = fill;
   ctx.fill(path);
   if (p.kind === "heart" || p.kind === "drop" || p.kind === "star" || p.kind === "streak") {
     // A highlight on its upper left, so it reads as a shiny thing rather than a flat cut-out.
-    ctx.globalAlpha = a * 0.55;
+    ctx.globalAlpha = a * 0.75;
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
-    ctx.ellipse(p.kind === "drop" ? -2 : -4, p.kind === "drop" ? 1 : -3.6, 1.6, 2.6, -0.6, 0, TAU);
+    ctx.ellipse(p.kind === "drop" ? -2.2 : -4, p.kind === "drop" ? 1.5 : -3.4, 1.5, 2.6, -0.6, 0, TAU);
     ctx.fill();
   }
   ctx.restore();
@@ -620,6 +637,88 @@ function drawBalloon(ctx: CanvasRenderingContext2D, w: number, color: string, ag
   ctx.lineTo(0, h / 2 + 6);
   ctx.closePath();
   ctx.fill();
+}
+
+// A rain cloud as the stickers draw things: puffs over a flat foot, a white die-cut edge and a soft slate line round it,
+// lit from above with a highlight on each puff and the shade of rain gathering under it, and a soft shadow below. Drawn
+// once into a canvas of its own (at the screen's density) and then only placed, so a moment with three of them stays light.
+const CLOUD_PUFFS: readonly (readonly [number, number, number])[] = [[-78, 4, 40], [-36, -22, 50], [14, -40, 60], [64, -16, 48], [104, 8, 36], [-112, 16, 30]];
+const cloudSprites = new Map<string, HTMLCanvasElement>();
+function cloudSprite(k: number, dpr: number, storm: number): HTMLCanvasElement {
+  const key = `${k.toFixed(2)}:${dpr}:${storm}`;
+  const kept = cloudSprites.get(key);
+  if (kept) return kept;
+  const W = 300;
+  const H = 190;
+  const c = document.createElement("canvas");
+  c.width = Math.ceil(W * k * dpr);
+  c.height = Math.ceil(H * k * dpr);
+  const x = c.getContext("2d") as CanvasRenderingContext2D;
+  x.scale(k * dpr, k * dpr);
+  x.translate(W / 2, 112);
+  const body = (ctx: CanvasRenderingContext2D) => {
+    ctx.beginPath();
+    for (const [dx, dy, r] of CLOUD_PUFFS) {
+      ctx.moveTo(dx + r, dy);
+      ctx.arc(dx, dy, r, 0, TAU);
+    }
+    ctx.roundRect(-128, -4, 252, 46, 23);
+    ctx.fill();
+  };
+  // The shadow under it.
+  x.save();
+  x.filter = "blur(9px)";
+  x.fillStyle = `rgba(28, 36, 64, ${0.26 + storm * 0.1})`;
+  x.translate(0, 16);
+  body(x);
+  x.restore();
+  // The die-cut edge, then the line, each the body drawn all round at a distance.
+  for (const [r, color] of [[10, "#ffffff"], [3.6, storm ? "#4a5470" : "#64708c"]] as const) {
+    x.fillStyle = color;
+    for (let i = 0; i < 20; i++) {
+      const a = (i / 20) * TAU;
+      x.save();
+      x.translate(Math.cos(a) * r, Math.sin(a) * r);
+      body(x);
+      x.restore();
+    }
+  }
+  // The body, lit from above.
+  const g = x.createLinearGradient(0, -100, 0, 44);
+  g.addColorStop(0, storm ? "#e6eaf3" : "#ffffff");
+  g.addColorStop(0.55, storm ? "#c4cddd" : "#eef2f8");
+  g.addColorStop(1, storm ? "#97a3bb" : "#c9d3e4");
+  x.fillStyle = g;
+  body(x);
+  // Each puff catches the light on its upper left; the rain's shade gathers along the foot.
+  x.globalCompositeOperation = "source-atop";
+  for (const [dx, dy, r] of CLOUD_PUFFS) {
+    const h = x.createRadialGradient(dx - r * 0.32, dy - r * 0.38, r * 0.05, dx - r * 0.2, dy - r * 0.25, r * 0.95);
+    h.addColorStop(0, "rgba(255,255,255,0.9)");
+    h.addColorStop(1, "rgba(255,255,255,0)");
+    x.fillStyle = h;
+    x.beginPath();
+    x.arc(dx, dy, r, 0, TAU);
+    x.fill();
+  }
+  const foot = x.createLinearGradient(0, 4, 0, 44);
+  foot.addColorStop(0, "rgba(70, 84, 120, 0)");
+  foot.addColorStop(1, `rgba(70, 84, 120, ${0.3 + storm * 0.12})`);
+  x.fillStyle = foot;
+  x.fillRect(-140, 0, 280, 50);
+  cloudSprites.set(key, c);
+  return c;
+}
+// Where the rain's clouds are at a moment: one dropping in behind over the middle, two in from the sides (the right one the
+// other way round), each bobbing a little. Sized to the screen, so a phone sees whole clouds and not their feet.
+function rainClouds(s: Scene) {
+  const slide = easeOut((s.t - 0.1) / 0.7);
+  const k = Math.max(0.62, Math.min(1.2, s.w / 520));
+  return [
+    { x: s.w * 0.54, y: lerp(-160, s.h * 0.075, slide) + Math.sin(s.t * 1.9 + 2) * 3, k: k * 0.82, storm: 1, flip: false },
+    { x: lerp(-260, s.w * 0.24, slide), y: s.h * 0.125 + Math.sin(s.t * 1.7) * 4, k, storm: 1, flip: false },
+    { x: lerp(s.w + 260, s.w * 0.8, slide), y: s.h * 0.105 + Math.sin(s.t * 1.5 + 1) * 4, k: k * 1.1, storm: 0, flip: true },
+  ];
 }
 
 // A crescent moon, cut once into a canvas of its own: the full disc less a disc moved up and over.
@@ -708,7 +807,8 @@ function scene0(m: Moment) {
 // ----- Each sticker's moment -----
 
 const LOOKS: Record<PlusMoment, Look> = {
-  // Hi: rings of colour roll out of the wave, and sparkles fly off the waving hand each time it moves.
+  // Hi: rings of colour roll out of the wave, sparkles fly off the waving hand each time it moves, and soft pastel swishes
+  // follow the hand back and forth.
   wave: {
     glow: "#c8b2ff",
     start(m) {
@@ -718,7 +818,31 @@ const LOOKS: Record<PlusMoment, Look> = {
       for (let i = 0; i < 16; i++) m.add(part({ kind: "bubble", x: rand(0, s.w), y: s.h + rand(20, 160), vy: -rand(0.22, 0.4) * s.h, size: rand(14, 34), color: pick(LAVENDER), born: rand(0.3, 1.1), life: 2.4, fadeIn: 0.2, fadeOut: 0.4, sway: rand(8, 18), swayFreq: rand(2, 3.5) }));
     },
     tick(m, s) {
-      if (s.frameChanged && s.frame % 3 === 0 && s.t > 0.3 && s.t < 2.1) sparkle(m, s.cx + s.size * 0.3, s.cy - s.size * 0.26, s.t, 12, ["#ffd24a", "#ff9ad5", "#ffffff", "#b79cff", "#7fd8ff"], [220, 560], [0.7, 1.2]);
+      if (s.frameChanged && s.frame % 4 === 0 && s.t > 0.3 && s.t < 2.1) sparkle(m, s.cx + s.size * 0.3, s.cy - s.size * 0.26, s.t, 10, ["#ffd24a", "#ff9ad5", "#ffffff", "#b79cff", "#7fd8ff"], [220, 520], [0.7, 1.2]);
+    },
+    over(m, ctx, s) {
+      const a = env(s.t, 0.35, 0.55, 2.05, 2.3);
+      if (a <= 0) return;
+      // Three arcs beside the hand, swinging with it: a white edge and a pastel line each, fading at their tails.
+      const hx = s.cx + s.size * 0.36;
+      const hy = s.cy - s.size * 0.2;
+      const swing = Math.sin(s.t * 7);
+      ctx.save();
+      ctx.lineCap = "round";
+      ["#b99cff", "#ff9ccf", "#7fd8ff"].forEach((color, i) => {
+        const R = s.size * (0.2 + i * 0.09);
+        const mid = -0.9 + swing * 0.45;
+        const span = 0.5 - i * 0.06;
+        for (const [width, stroke] of [[11, "rgba(255,255,255,0.95)"], [5.5, color]] as const) {
+          ctx.globalAlpha = a * (1 - i * 0.18);
+          ctx.strokeStyle = stroke;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          ctx.arc(hx, hy, R, mid - span, mid + span);
+          ctx.stroke();
+        }
+      });
+      ctx.restore();
     },
     idle: (s) => ({ r: Math.sin(s.t * 7) * 4, y: Math.sin(s.t * 14) * 3 }),
   },
@@ -727,10 +851,11 @@ const LOOKS: Record<PlusMoment, Look> = {
     glow: "#ffd76a",
     tick(m, s) {
       if (s.t < 0.42 || s.t > 2.15) return;
-      const n = Math.random() < s.dt * 22 ? 1 : 0;
-      for (let i = 0; i < n; i++) {
-        for (const side of [-1, 1]) {
-          m.add(part({ kind: "drop", x: s.cx + side * s.size * 0.22, y: s.cy - s.size * 0.08, vx: side * rand(220, 520), vy: rand(-620, -320), ay: 1500, size: rand(14, 24), color: pick(["#6cc4ff", "#8fd3ff", "#4fb0f5"]), born: s.t, life: 1.4, fadeIn: 0.02, toVel: true, floor: s.h + 30 }));
+      // A pair of tears from each eye on every laugh, in arcs, the second smaller and a moment behind.
+      if (!s.frameChanged || s.frame % 4 !== 0) return;
+      for (const side of [-1, 1]) {
+        for (const [k, late] of [[1, 0], [0.7, 0.05]] as const) {
+          m.add(part({ kind: "drop", x: s.cx + side * s.size * 0.22, y: s.cy - s.size * 0.08, vx: side * rand(260, 520), vy: rand(-680, -420), ay: 1600, size: rand(22, 30) * k, color: pick(["#5cbcff", "#79c8ff", "#45a8f2"]), born: s.t + late, life: 1.4, fadeIn: 0.02, toVel: true, floor: s.h + 30 }));
         }
       }
     },
@@ -739,18 +864,21 @@ const LOOKS: Record<PlusMoment, Look> = {
       if (a <= 0) return;
       const kick = Math.exp(-((s.t % BEAT) / BEAT) * 5);
       ctx.save();
-      ctx.strokeStyle = withAlpha("#ffb000", 0.9 * a);
       ctx.lineCap = "round";
-      ctx.lineWidth = 5;
-      for (let i = 0; i < 10; i++) {
-        const ang = (i / 10) * TAU + 0.3;
-        if (Math.abs(Math.sin(ang)) > 0.86) continue;
-        const r0 = s.size * (0.56 + 0.06 * kick);
-        const r1 = r0 + s.size * (0.1 + 0.06 * kick);
-        ctx.beginPath();
-        ctx.moveTo(s.cx + Math.cos(ang) * r0, s.cy + Math.sin(ang) * r0);
-        ctx.lineTo(s.cx + Math.cos(ang) * r1, s.cy + Math.sin(ang) * r1);
-        ctx.stroke();
+      // Each line twice: a white edge, then the gold, as the stickers draw them.
+      for (const [width, color] of [[11, `rgba(255,255,255,${0.95 * a})`], [5.5, withAlpha("#ffb000", a)]] as const) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        for (let i = 0; i < 10; i++) {
+          const ang = (i / 10) * TAU + 0.3;
+          if (Math.abs(Math.sin(ang)) > 0.86) continue;
+          const r0 = s.size * (0.56 + 0.06 * kick);
+          const r1 = r0 + s.size * (0.1 + 0.06 * kick);
+          ctx.beginPath();
+          ctx.moveTo(s.cx + Math.cos(ang) * r0, s.cy + Math.sin(ang) * r0);
+          ctx.lineTo(s.cx + Math.cos(ang) * r1, s.cy + Math.sin(ang) * r1);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     },
@@ -767,14 +895,14 @@ const LOOKS: Record<PlusMoment, Look> = {
         const v = rand(380, 980);
         const front = i % 3 === 0;
         const r = s.size * (front ? 0.46 : 0.18);
-        m.add(part({ kind: "heart", x: s.cx + Math.cos(a) * r, y: s.cy + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: 2.6, ay: -90, vr: rand(-1.5, 1.5), size: rand(22, 52), color: pick(PINKS), born: 0.38 + rand(0, 0.08), life: rand(1.8, 2.4), sway: rand(6, 16), swayFreq: rand(2, 4), under: !front }));
+        m.add(part({ kind: "heart", x: s.cx + Math.cos(a) * r, y: s.cy + Math.sin(a) * r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, drag: 2.2, ay: -120, vr: rand(-1.2, 1.2), size: rand(24, 54), color: pick(PINKS), born: 0.38 + rand(0, 0.12), life: rand(2, 2.5), fadeIn: 0.06, sway: rand(6, 14), swayFreq: rand(1.6, 3), under: !front }));
       }
     },
     tick(m, s) {
-      if (s.t > 0.6 && s.t < 2.2 && Math.random() < s.dt * 9) m.add(part({ kind: "heart", x: rand(0, s.w), y: s.h + 30, vy: rand(-320, -200), size: rand(18, 40), color: pick(PINKS), born: s.t, life: 2.6, sway: rand(10, 24), swayFreq: rand(1.5, 3), fadeOut: 0.6 }));
+      if (s.t > 0.6 && s.t < 2.2 && Math.random() < s.dt * 10) m.add(part({ kind: "heart", x: rand(0, s.w), y: s.h + 30, vy: rand(-300, -190), size: rand(20, 42), color: pick(PINKS), born: s.t, life: 2.6, sway: rand(10, 22), swayFreq: rand(1.2, 2.4), fadeIn: 0.1, fadeOut: 0.7 }));
     },
     idle: (s) => {
-      const beat = (at: number) => Math.exp(-(((s.t - at) * 9) ** 2));
+      const beat = (at: number) => Math.exp(-(((s.t - at) * 7.5) ** 2));
       const b = beat(0.62) + beat(0.86) * 0.7 + beat(1.42) + beat(1.66) * 0.7;
       return { sx: 1 + b * 0.09, sy: 1 + b * 0.09 };
     },
@@ -865,42 +993,41 @@ const LOOKS: Record<PlusMoment, Look> = {
     },
     idle: (s) => ({ y: Math.sin(s.t * 3.2) * 10 - 8, r: Math.sin(s.t * 2.2) * 4 }),
   },
-  // Crying: clouds roll in over the top, rain falls and splashes at the bottom, tears stream out of both eyes.
+  // Crying: rain clouds roll in over the top, rain falls from under them and splashes at the bottom, and tears stream out
+  // of both eyes.
   rain: {
     glow: "#8fb3d9",
-    dim: 0.32,
+    dim: 0.34,
     tick(m, s) {
-      if (s.t > 0.45 && s.t < 2.3) {
-        const n = Math.floor(s.dt * 130 + Math.random());
+      if (s.t > 0.5 && s.t < 2.3) {
+        const clouds = rainClouds(s);
+        const n = Math.floor(s.dt * 150 + Math.random());
         for (let i = 0; i < n; i++) {
-          const len = rand(24, 40);
-          m.add(part({ kind: "dot", x: rand(-20, s.w + 40), y: rand(s.h * 0.08, s.h * 0.16), vx: -110, vy: rand(1250, 1650), size: 0, aspect: len, color: "#4f9fe8", born: s.t, life: 1.4, fadeIn: 0.05, fadeOut: 0, floor: s.h - rand(4, 40), stroke: true }));
+          const c = pick(clouds);
+          const len = rand(26, 44);
+          m.add(part({ kind: "dot", x: c.x + rand(-118, 118) * c.k, y: c.y + 46 * c.k, vx: -90, vy: rand(1250, 1650), size: 0, aspect: len, color: pick(["#4f9fe8", "#6fb4f2", "#3f8fdc"]), born: s.t, life: 1.4, fadeIn: 0.04, fadeOut: 0, floor: s.h - rand(4, 40), stroke: true }));
         }
       }
-      if (s.t > 0.45 && s.t < 2.2 && Math.random() < s.dt * 18) {
-        for (const side of [-1, 1]) m.add(part({ kind: "drop", x: s.cx + side * s.size * 0.18, y: s.cy - s.size * 0.04, vx: side * rand(60, 200), vy: rand(-260, -120), ay: 1300, size: rand(12, 20), color: "#5eb6f7", born: s.t, life: 1.3, fadeIn: 0, toVel: true, floor: s.h + 20 }));
+      if (s.t > 0.45 && s.t < 2.2 && Math.random() < s.dt * 16) {
+        for (const side of [-1, 1]) m.add(part({ kind: "drop", x: s.cx + side * s.size * 0.18, y: s.cy - s.size * 0.04, vx: side * rand(60, 200), vy: rand(-260, -120), ay: 1300, size: rand(16, 24), color: "#5eb6f7", born: s.t, life: 1.3, fadeIn: 0, toVel: true, floor: s.h + 20 }));
       }
     },
     over(m, ctx, s) {
-      const a = env(s.t, 0.15, 0.6, 2.3, 2.75);
+      const a = env(s.t, 0.1, 0.5, 2.3, 2.75);
       if (a <= 0) return;
-      const slide = easeOut((s.t - 0.1) / 0.6);
-      const cloud = (x: number, y: number, k: number, dark: number) => {
-        const g = ctx.createLinearGradient(0, y - 60 * k, 0, y + 40 * k);
-        g.addColorStop(0, `rgba(${210 - dark}, ${218 - dark}, ${232 - dark}, ${a})`);
-        g.addColorStop(1, `rgba(${150 - dark}, ${162 - dark}, ${184 - dark}, ${a})`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        for (const [dx, dy, r] of [[-70, 10, 42], [-30, -18, 52], [20, -28, 58], [68, -6, 46], [100, 18, 34], [-100, 22, 30], [30, 20, 48], [-40, 26, 40]] as const) {
-          ctx.moveTo(x + dx * k + r * k, y + dy * k);
-          ctx.arc(x + dx * k, y + dy * k, r * k, 0, TAU);
-        }
-        ctx.fill();
-      };
-      const k = Math.min(1.3, s.w / 420);
-      cloud(lerp(-200, s.w * 0.22, slide), s.h * 0.08, k, 20);
-      cloud(lerp(s.w + 200, s.w * 0.78, slide), s.h * 0.06, k * 1.1, 0);
-      cloud(lerp(s.w / 2, s.w * 0.5, slide), lerp(-120, s.h * 0.03, slide), k * 0.9, 35);
+      ctx.save();
+      ctx.globalAlpha = a;
+      for (const c of rainClouds(s)) {
+        const sprite = cloudSprite(c.k, m.dpr, c.storm);
+        const w = sprite.width / m.dpr;
+        const h = sprite.height / m.dpr;
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        if (c.flip) ctx.scale(-1, 1);
+        ctx.drawImage(sprite, -w / 2, -(112 / 190) * h, w, h);
+        ctx.restore();
+      }
+      ctx.restore();
     },
     idle: (s) => ({ x: Math.sin(s.t * 40) * 2.2 * env(s.t, 0.5, 0.6, 2, 2.2), y: 4 }),
   },
@@ -1090,7 +1217,7 @@ const LOOKS: Record<PlusMoment, Look> = {
 // Plays a Plus sticker's moment from the element it is drawn in (in the message whose id is `message`). Returns a stop that fades it out early. Calls onDone when it
 // is over (played out, stopped, or the page went to the background).
 export function playPlusMoment(id: string, message: string, el: HTMLElement, onDone: () => void): () => void {
-  const kind = MOMENTS[id];
+  const kind = momentOf(id);
   if (!kind) {
     onDone();
     return () => {};

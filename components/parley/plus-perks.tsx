@@ -12,6 +12,7 @@ import { BellRing, Film, Folders, Gem, MessageCircle, Palette, PanelTop, Pin, Pl
 import type { Key } from "@/lib/i18n";
 import { cn } from "@/lib/cn";
 import { PLUS_APP_ICONS } from "@/lib/billing-rules";
+import { stickerSrc } from "@/lib/stickers";
 import type { RingtoneName } from "@/lib/ringtones";
 import { inPhoneApp } from "@/lib/native/plugin";
 import { useT } from "./i18n";
@@ -74,7 +75,8 @@ export function PlusIncluded({ className }: { className?: string }) {
 
 // One thing Plus gives, on its own. `onGet`: what its button does for someone without Plus (on the Plus page, down to the
 // plans); elsewhere it opens the Plus page. `member`: the account has Plus, and the button goes to the thing itself (`onOpen`).
-export function PerkSheet({ perk, onClose, onGet, member = false, onOpen }: { perk: PerkKey | null; onClose: () => void; onGet?: () => void; member?: boolean; onOpen?: (perk: PerkKey) => void }) {
+// `getLabel`: the button's words for someone without Plus, when the Plus page has better ones (the free month).
+export function PerkSheet({ perk, onClose, onGet, getLabel, member = false, onOpen }: { perk: PerkKey | null; onClose: () => void; onGet?: () => void; getLabel?: string; member?: boolean; onOpen?: (perk: PerkKey) => void }) {
   const t = useT();
   const router = useRouter();
   // Kept while the sheet slides away, so its words don't empty as it goes.
@@ -104,7 +106,7 @@ export function PerkSheet({ perk, onClose, onGet, member = false, onOpen }: { pe
             }}
           >
             <Gem size={16} strokeWidth={2.2} aria-hidden />
-            {member ? t("settings.plus.done") : t("settings.plus.getPlus")}
+            {member ? t("settings.plus.done") : (getLabel ?? t("settings.plus.getPlus"))}
           </Button>
         </div>
       )}
@@ -305,16 +307,17 @@ export function warmPlusArt() {
   if (warmed || typeof window === "undefined") return;
   warmed = true;
   const stills = ["colours", "lists", "pins"].map((id) => `/plus-art/still/${id}.webp`);
-  const stickers = ["hi", "starStruck", "cool", "inLove"].map((id) => `plus-${id}`);
+  // The stack's first card plays these, one from each set.
+  const stickers = ["plus-hi", "plus-bao-laughing", "plus-kiko-inLove", "plus-starStruck"];
   const covers: RingtoneName[] = ["marimba", "lantern", "kite"];
   const icons = ["neon", "gloss", "velvet", "sunset", "tide", "ember", "fern", "dusk", "rose"];
   const urls = [
     ...stills,
-    ...stickers.map((id) => `/stickers/still/${id}.webp`),
+    ...stickers.map((id) => stickerSrc(id, true)),
     ...covers.map((id) => `/ringtones/still/${id}.webp`),
     ...icons.map((id) => iconSrc(id)),
     ...["colours", "lists", "pins"].map((id) => `/plus-art/${id}.webp`),
-    ...stickers.map((id) => `/stickers/${id}.webp`),
+    ...stickers.map((id) => stickerSrc(id)),
     ...covers.map((id) => `/ringtones/${id}.webp`),
   ];
   for (const url of urls) {

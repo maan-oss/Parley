@@ -68,25 +68,31 @@ try {
 
   await page.goto(`${BASE}/settings/plus`);
   await page.getByRole("heading", { name: "Parley Plus", level: 2 }).waitFor({ timeout: T });
-  const monthly = page.getByRole("radio", { name: /Monthly/ });
-  const once = page.getByRole("radio", { name: /One time/ });
-  log((await monthly.getAttribute("aria-checked")) === "true", "monthly is the default plan");
+  // As WhatsApp Plus: the stack of what Plus gives at the top, and the way in under it, the free month for an account that
+  // never had Plus, its price after the month, and the one-time payment beside it.
+  log(await page.locator("[data-plus-deck] [data-front]").isVisible(), "the page opens on the stack of what Plus gives");
+  const tryFree = page.getByRole("button", { name: "Try Parley Plus free for 1 month", exact: true }).first();
+  log(await tryFree.waitFor({ timeout: T }).then(() => true, () => false), "a new account is offered the first month free");
   // The price comes from the server after the panel opens, so wait for it rather than look once.
-  const monthlyPrice = await page.getByText(/₹99\.00 a month|₹99 a month/).first().waitFor({ timeout: T }).then(() => true, () => false);
-  log(monthlyPrice, "the monthly price is shown in rupees (9900 minor units)");
+  const monthlyPrice = await page.getByText(/then ₹99\.00 a month/).first().waitFor({ timeout: T }).then(() => true, () => false);
+  log(monthlyPrice, "the monthly price after the free month is shown in rupees (9900 minor units)");
   log((await page.getByText(/Save \d+%/).count()) === 0, "no plan is advertised with a saving");
+  log(await page.getByRole("button", { name: /Or pay ₹499(\.00)? once/ }).isVisible(), "the one-time payment is offered beside it");
+  log((await page.locator("[data-plus-perk-row]").count()) >= 10, "every way to make Parley yours is listed, a row each");
   await shot(page, "1-plus-panel-monthly.png");
+  // A row opens its drawer, with the same way in.
+  await page.locator('[data-plus-perk-row="stickers"]').click();
+  const perkSheet = page.locator('[data-plus-perk="stickers"]');
+  await perkSheet.waitFor({ timeout: T });
+  log(await perkSheet.getByRole("button", { name: "Try Parley Plus free for 1 month" }).isVisible(), "a row opens its drawer, with the free month in it");
+  await page.keyboard.press("Escape");
+  await perkSheet.waitFor({ state: "detached", timeout: T }).catch(() => {});
 
-  // The one-time choice is a real choice: its price and its no-renewals note replace the monthly ones.
-  await once.click();
-  log(await page.getByText(/₹499(\.00)?, once\. No renewals\./).first().isVisible(), "the one-time price is shown, with no renewals");
-  log((await once.getAttribute("aria-checked")) === "true", "one time shows as chosen");
-  await monthly.click();
-
-  await page.getByRole("button", { name: "Continue to payment", exact: true }).click();
+  await tryFree.click();
   await page.waitForURL(/\/__stripe\/checkout\//, { timeout: T });
-  log(page.url().includes("/__stripe/checkout/"), "continue goes to the hosted payment page");
+  log(page.url().includes("/__stripe/checkout/"), "the free month goes to the hosted payment page");
   const last = await lastSession();
+  log(last?.form?.["subscription_data[trial_period_days]"] === "30", "the subscription starts with thirty free days");
   log(last?.form?.["line_items[0][price]"] === "price_mock_monthly", "the checkout session carries the monthly price the server chose");
   log(last?.form?.mode === "subscription", "the monthly checkout session is a subscription");
   log(last?.form?.["subscription_data[metadata][userId]"] === piaId, "the subscription is tagged with the user it belongs to");
@@ -112,14 +118,18 @@ try {
   log(await page.getByRole("button", { name: "Manage subscription", exact: true }).isVisible(), "a monthly subscriber can manage the subscription");
   await shot(page, "4-active.png");
 
-  // Plus unlocks the looks: a colour set takes effect on the spot, and the choice shows as chosen.
-  log(await page.getByRole("heading", { name: "Looks", exact: true }).isVisible(), "the active panel offers the looks");
+  // Plus unlocks the looks, in their drawer: a colour set takes effect on the spot, and the choice shows as chosen.
+  await page.locator('[data-plus-perk-row="looks"]').click();
+  await page.locator('[data-plus-sheet="looks"]').waitFor({ timeout: T });
+  log(await page.getByRole("dialog", { name: "Apply a complete look" }).isVisible(), "the looks open in their drawer");
   const tide = page.getByRole("radio", { name: /Tide/ }).first();
   await tide.click();
   await page.waitForTimeout(400);
   log((await page.evaluate(() => document.documentElement.dataset.plusTheme ?? null)) === "tide", "a colour set takes effect at once");
   log((await tide.getAttribute("aria-checked")) === "true", "the chosen colour shows as chosen");
   await shot(page, "4b-looks.png");
+  await page.keyboard.press("Escape");
+  await page.locator('[data-plus-sheet="looks"]').waitFor({ state: "detached", timeout: T }).catch(() => {});
 
   const rows = await subsOf(piaId);
   log(rows.length === 1, "exactly one subscription row for the user", `rows=${rows.length}`);
@@ -173,8 +183,7 @@ try {
   const ninaId = await userIdOf(NO.handle);
   await nina.goto(`${BASE}/settings/plus`);
   await nina.getByRole("heading", { name: "Parley Plus", level: 2 }).waitFor({ timeout: T });
-  await nina.getByRole("radio", { name: /One time/ }).click();
-  await nina.getByRole("button", { name: "Continue to payment", exact: true }).click();
+  await nina.getByRole("button", { name: /Or pay ₹499(\.00)? once/ }).click();
   await nina.waitForURL(/\/__stripe\/checkout\//, { timeout: T });
   const onceSession = await lastSession();
   log(onceSession?.form?.["line_items[0][price]"] === "price_mock_once" && onceSession?.form?.mode === "payment", "a one-time payment is a payment session on the one-time price");

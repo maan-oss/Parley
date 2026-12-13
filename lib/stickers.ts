@@ -1,11 +1,12 @@
 // The built-in stickers: Parley's own characters, drawn for Parley, in four free packs and Parley Plus's (lib/billing-rules
-// gates sending those). Each is a few frames drawn by hand and a motion the app plays over them (StickerArt in
+// gates sending those). Each is drawn once and moved through sixteen frames that start and end on its pose (StickerArt in
 // components/parley/sticker-art.tsx), served by Parley itself from public/stickers/:
 //
-//   /stickers/<id>.webp        the frames side by side, 384 px each: the sprite the app steps through
+//   /stickers/<id>.webp        the sixteen frames side by side, 320 px each: the sprite the app steps through
 //   /stickers/still/<id>.webp  the first frame, 256 px: the panel before a sticker plays, previews, reduced motion
+//   /stickers/big/<id>.webp    a Plus sticker's frames at 448 px, for its moment in the middle of the screen
 //
-// design/stickers/ has the drawn sheets and slice.py, which cuts them into those files.
+// design/stickers/ has the drawn sheets and the rig that cuts and animates them into those files.
 //
 // A sticker's id is "<character>-<name>" ("mochi-hi"; Plus's are "plus-<name>"). A message carries only that id
 // (meta.sticker), never the picture, so it stays a few bytes. `glyph` is the emoji it means, as code points: the chat
@@ -13,8 +14,8 @@
 // its emoji) shows as the sticker that means the same, or as the emoji itself, large.
 //
 // `name` is the sticker's key in the media namespace (media.sticker.name.<name>); `tags` are more English words the
-// sticker search matches, besides its name in the reader's language. `frames` is how many it has; `motion` how it moves
-// (app/globals.css, .stk-m-*).
+// sticker search matches, besides its name in the reader's language. `frames` is how many it has; `motion` is the motion an
+// older two-frame drawing had laid over it (app/globals.css, .stk-m-*), kept for anything still drawn that way.
 
 // A sticker of one's own is this many pixels square (components/parley/sticker-maker.tsx).
 export const STICKER_SIDE = 512;
@@ -51,7 +52,9 @@ interface StickerPack {
   stickers: PackSticker[];
 }
 
-const s = (pack: string, name: string, glyph: string, motion: StickerMotion, tags = "", frames = 2): PackSticker => ({ id: `${pack}-${name}`, name, tags, glyph, frames, motion });
+// Every built-in sticker is sixteen frames drawn as one loop, starting and ending on its pose (design/stickers/README.md).
+export const STICKER_FRAMES = 16;
+const s = (pack: string, name: string, glyph: string, motion: StickerMotion, tags = "", frames = STICKER_FRAMES): PackSticker => ({ id: `${pack}-${name}`, name, tags, glyph, frames, motion });
 
 export const STICKER_PACKS: StickerPack[] = [
   {
@@ -163,8 +166,11 @@ function packStickerForGlyph(glyph: string | undefined): PackSticker | undefined
   return glyph ? BY_GLYPH.get(bare(glyph.trim())) : undefined;
 }
 
-export function stickerSrc(id: string, still = false): string {
-  return still ? `/stickers/still/${id}.webp` : `/stickers/${id}.webp`;
+// The drawings' round: the files keep their names when they are drawn again, so a copy kept by the browser or the service
+// worker from an earlier round (two frames, not sixteen) is never shown with this round's frame count.
+const STICKER_ROUND = 16;
+export function stickerSrc(id: string, still = false, big = false): string {
+  return `/stickers/${still ? "still/" : big ? "big/" : ""}${id}.webp?r=${STICKER_ROUND}`;
 }
 
 // The sticker a message shows: a built-in one by id (meta.sticker), one from before the packs by its emoji (meta.glyph),
@@ -172,28 +178,59 @@ export function stickerSrc(id: string, still = false): string {
 // Null when it's none of those.
 export type StickerLook = { kind: "pack"; sticker: PackSticker } | { kind: "plus"; sticker: PlusSticker } | { kind: "custom"; src: string; anim?: boolean; clip?: boolean } | { kind: "glyph"; glyph: string };
 
-// Parley Plus's stickers (as WhatsApp Plus has premium packs): Ziggy, a baby dragon, each drawn as a six-frame loop where the
-// free packs have two frames and a motion laid over them. A message carries only the id ("plus-hi"). Every one has a moment of its own (components/parley/plus-moment.ts):
-// the sticker leaves its place, grows to fill the middle of the screen and plays over the whole chat (hearts, confetti, a
-// night sky), then goes back. It plays the first time the sticker is seen, for the person who sends it and the people who
-// get it alike, and again on a tap. Anyone can see them, only Plus can send them.
+// Parley Plus's stickers (as WhatsApp Plus has premium packs): three sets of twelve, Ziggy the baby dragon, Bao the red panda and
+// Kiko the koala, each a sixteen-frame loop like every built-in sticker, on a background of its own where a set is shown on
+// its own (the Plus page, the panel's tab). A message carries only the id ("plus-hi", "plus-bao-hi"). Every one has a moment
+// of its own (components/parley/plus-moment.ts), the same for the same face in each set: the sticker leaves its place, grows
+// to fill the middle of the screen and plays over the whole chat (hearts, confetti, a night sky), then goes back. It plays
+// the first time the sticker is seen, for the person who sends it and the people who get it alike, and again on a tap.
+// Anyone can see them, only Plus can send them.
 export type PlusSticker = PackSticker;
 export const PLUS_STICKER_PREFIX = "plus-";
-const p = (name: string, glyph: string, motion: StickerMotion, tags: string): PlusSticker => s("plus", name, glyph, motion, `${tags} dragon ziggy`, 6);
-export const PLUS_STICKERS: PlusSticker[] = [
-  p("hi", "1f44b", "sway", "hello wave"),
-  p("laughing", "1f602", "bounce", "lol haha"),
-  p("inLove", "1f970", "pulse", "love hearts"),
-  p("hug", "1f917", "squeeze", "love heart"),
-  p("partyFace", "1f973", "hop", "party birthday celebrate"),
-  p("balloon", "1f388", "float", "party birthday float"),
-  p("crying", "1f62d", "shake", "sad tears"),
-  p("sleeping", "1f634", "breathe", "night tired zzz"),
-  p("thumbsUp", "1f44d", "nod", "yes ok good like"),
-  p("starStruck", "1f929", "pulse", "wow amazing stars"),
-  p("shocked", "1f631", "shake", "scared omg"),
-  p("cool", "1f60e", "nod", "sunglasses chill"),
+export type PlusSetId = "ziggy" | "bao" | "kiko";
+export interface PlusSet {
+  id: PlusSetId;
+  // The character's name: the set's name everywhere, the same in every language.
+  title: string;
+  // Ids are `${prefix}${name}`; Ziggy's, the first set, kept the plain "plus-" its stickers always had.
+  prefix: string;
+  icon: string;
+  // The set's own ground: a soft light in its character's colours, for the set shown on its own.
+  bg: string;
+  stickers: PlusSticker[];
+}
+const PLUS_FACES: [name: string, glyph: string, motion: StickerMotion, tags: string][] = [
+  ["hi", "1f44b", "sway", "hello wave"],
+  ["laughing", "1f602", "bounce", "lol haha"],
+  ["inLove", "1f970", "pulse", "love hearts"],
+  ["hug", "1f917", "squeeze", "love heart"],
+  ["partyFace", "1f973", "hop", "party birthday celebrate"],
+  ["balloon", "1f388", "float", "party birthday float"],
+  ["crying", "1f62d", "shake", "sad tears"],
+  ["sleeping", "1f634", "breathe", "night tired zzz"],
+  ["thumbsUp", "1f44d", "nod", "yes ok good like"],
+  ["starStruck", "1f929", "pulse", "wow amazing stars"],
+  ["shocked", "1f631", "shake", "scared omg"],
+  ["cool", "1f60e", "nod", "sunglasses chill"],
 ];
+const plusSet = (id: PlusSetId, title: string, prefix: string, tags: string, bg: string): PlusSet => ({
+  id,
+  title,
+  prefix,
+  icon: `${prefix}hi`,
+  bg,
+  stickers: PLUS_FACES.map(([name, glyph, motion, more]) => ({ id: `${prefix}${name}`, name, tags: `${more} ${tags}`, glyph, frames: STICKER_FRAMES, motion })),
+});
+export const PLUS_SETS: PlusSet[] = [
+  plusSet("ziggy", "Ziggy", "plus-", "dragon ziggy", "radial-gradient(120% 90% at 50% 100%, #f6d3ff 0%, transparent 60%), radial-gradient(90% 70% at 15% 10%, #ffe1f2 0%, transparent 65%), linear-gradient(160deg, #efe4ff, #d9c6ff 55%, #b9a2f5)"),
+  plusSet("bao", "Bao", "plus-bao-", "red panda bao", "radial-gradient(120% 90% at 50% 100%, #ffe0b8 0%, transparent 60%), radial-gradient(90% 70% at 85% 10%, #fff1dc 0%, transparent 65%), linear-gradient(160deg, #ffe9d6, #ffc9a3 55%, #f3a273)"),
+  plusSet("kiko", "Kiko", "plus-kiko-", "koala kiko", "radial-gradient(120% 90% at 50% 100%, #dff5e4 0%, transparent 60%), radial-gradient(90% 70% at 15% 10%, #eef6ff 0%, transparent 65%), linear-gradient(160deg, #e7f2ff, #c9e2f0 55%, #9fc6c8)"),
+];
+export const PLUS_STICKERS: PlusSticker[] = PLUS_SETS.flatMap((set) => set.stickers);
+// The set a Plus sticker is from, by its id.
+export function plusSetOf(id: string): PlusSet | undefined {
+  return PLUS_SETS.slice().reverse().find((set) => id.startsWith(set.prefix));
+}
 const PLUS_BY_ID = new Map(PLUS_STICKERS.map((st) => [st.id, st]));
 export function plusSticker(id: string | undefined): PlusSticker | undefined {
   return id ? PLUS_BY_ID.get(id) : undefined;

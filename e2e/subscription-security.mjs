@@ -415,7 +415,7 @@ try {
   await sleep(800);
   log((await subsOf(cId)).find((r) => r.billing_interval === "once")?.status === "canceled", "a repeat of the paid event does not bring a refunded payment back");
   await C.goto(`${BASE}/settings/plus`);
-  log(await C.getByRole("button", { name: "Continue to payment", exact: true }).isVisible({ timeout: T }).catch(() => false), "after a full refund the account can choose a plan again");
+  log(await C.locator("[data-plus-try]").filter({ hasText: "Get Parley Plus" }).waitFor({ timeout: T }).then(() => true, () => false), "after a full refund the account can choose a plan again (with no second free month)");
   await ctxC.close();
 
   // ----- a one-time and a monthly checkout open together: the one-time payment ends the monthly subscription -----

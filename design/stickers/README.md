@@ -1,27 +1,46 @@
 # Parley's stickers
 
 Parley's own characters, drawn for Parley: four free packs (Mochi the kitten, Capy the capybara, Pip the songbird and
-Chai the clay tea cup) and Parley Plus's (Ziggy the baby dragon). They replace Google's Noto emoji stickers.
+Chai the clay tea cup, nine stickers each) and Parley Plus's three sets (Ziggy the baby dragon, Bao the red panda and Kiko
+the koala, twelve each, the same twelve faces in every set).
 
-`sheets/` holds the drawn sheets, one per line of `cuts.txt`. Each was drawn with ChatGPT's image model as a 1536 x 1024
-picture on a transparent ground, a grid of 3 columns by 2 rows:
+Every sticker is sixteen frames drawn as one loop, played at twelve frames a second with nothing laid over them. The loop
+starts and ends on the sticker's drawn pose, so it never jumps as it goes round, and the still (its first frame) is that
+pose too.
 
-- the free packs: each column is one sticker, row 1 its first frame and row 2 its second
-- Plus: the whole sheet is one sticker, its six cells six frames of one smooth loop in reading order (`grid`), played
-  straight through at eight frames a second with no motion laid over them
+## How they are made
 
-`slice.py` cuts a sheet into the app's files, in `public/stickers/`:
+1. **The drawing.** `sheets/` holds the drawn sheets, two per character (`<name>-a`, `<name>-b`). Each was drawn with
+   ChatGPT's image model as a 1536 x 1024 picture on a transparent ground, a grid of 3 columns by 2 rows, one sticker a
+   cell (a `-b` sheet of a free pack fills only its top row). They are drawn without any effects (no tears, hearts, Z's,
+   lines or sparkles) and at one size and baseline, so every sticker of a character matches.
+2. **The cut.** `rig/cut.py` cuts a sheet into its stickers, each on a 1024 px working canvas at the same scale and with
+   its feet on the same line, so all of a character's stickers stand the same way (`base/<character>-<id>.png`).
+3. **The motion.** `rig/specs.py` says, for each sticker, where its parts are on that canvas (eyes, mouth, neck, a
+   waving arm, a held prop) and how it moves; `rig/moves.py` moves it, frame by frame: the whole body (a bounce with its
+   squash, a sway, a breath, a jolt), parts of it by soft local warps (an arm that waves, a mouth that opens, eyes that
+   swell, a prop that tips), and the effects drawn over and behind it in the stickers' own style, a white die-cut edge and
+   a dark line round each (tears that stream and drop, hearts, Z's, confetti, steam, a sun, a moon, rings, notes).
+   `rig/anim.py` holds the drawing: the canvas, the warps and the effects' shapes. Every motion is at rest at the start of
+   the loop and comes back to it at the end.
+4. **The files.** `rig/run.py` renders the frames; `rig/export.py` writes the app's files, in `public/stickers/`:
+   - `<id>.webp`, the sixteen frames side by side, 320 px each, the sprite the app steps through
+   - `still/<id>.webp`, the first frame, 256 px, for the panel, previews and reduced motion
+   - `big/<id>.webp`, a Plus sticker's frames at 448 px, for its moment in the middle of the screen
+     (`components/parley/plus-moment.ts`)
 
-- `<id>.webp`, the frames side by side, 384 px each, the sprite the app steps through
-- `still/<id>.webp`, the first frame, 256 px, for the panel, previews and reduced motion
+The app's ids are the free packs' `<character>-<name>` as here; Plus's are `plus-<name>` for Ziggy (the first set, whose
+ids came first), `plus-bao-<name>` and `plus-kiko-<name>`. The emoji each stands for, and each Plus set's ground, are in
+`lib/stickers.ts`.
 
-It lines a sticker's frames up on the character (the bottom of its body; `:fit` lines them up on its middle at one size,
-for Ziggy's balloon, who floats), so nothing jumps as they swap. The motion each one plays over its frames, and the
-emoji it stands for, are in `lib/stickers.ts`; the motions themselves are in `app/globals.css` (`.stk-m-*`).
+## Doing it again
 
-Each Plus sticker also has its frames at 512 px in `public/stickers/big/`, for its moment in the middle of the screen
-(`components/parley/plus-moment.ts`): the same cut with `SIDE=512`, the strips copied there.
+Python 3 with Pillow, NumPy, SciPy and pycairo. From a working folder with `base/`, `out/` and `preview/` in it:
 
-To cut them again (Python 3 with Pillow, NumPy and SciPy), for each line of `cuts.txt`:
+    python3 rig/cut.py sheets/ziggy-a.webp ziggy hi laughing inLove hug crying sleeping
+    python3 rig/run.py ziggy-hi ziggy-laughing ...           # out/, and preview/<id>.gif to look at
+    python3 rig/review.py check.png ziggy-hi ziggy-laughing  # every other frame of each, side by side
+    python3 rig/export.py <the repository>
 
-    python3 slice.py <the sheet as a PNG> <layout> public/stickers <ids...>
+`cut.py` takes the ids in the sheet's reading order. `zgrid.py` draws a grid with the canvas's coordinates over a few
+stickers, for reading where a part is when a new sticker's spec is written.

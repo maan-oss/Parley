@@ -255,12 +255,20 @@ export async function plusFor(userId: string, now = Date.now()): Promise<boolean
   return (await grantFor(userId, now)) !== undefined;
 }
 
-export type StatusView = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean };
+// `trial`: without Plus, whether the monthly plan would start with its free month (an account that never had Plus, by any plan).
+export type StatusView = { enabled: boolean; plus: boolean; interval?: Interval; status?: string; endsAt?: number; cancelAtEnd?: boolean; trial?: boolean };
+
+// The first month of the monthly plan is free, once per account: an account that has had Plus before (a subscription of any
+// state, a one-time payment, a grant) pays from the first day.
+export const TRIAL_DAYS = 30;
+async function trialOpen(userId: string): Promise<boolean> {
+  return !(await one<{ id: string }>("SELECT id FROM subscriptions WHERE user_id = ? LIMIT 1", [userId]));
+}
 
 export async function statusFor(userId: string, now = Date.now()): Promise<StatusView> {
   const enabled = billingEnabled();
   const row = await grantFor(userId, now);
-  if (!row || !isInterval(row.billing_interval)) return { enabled, plus: false };
+  if (!row || !isInterval(row.billing_interval)) return { enabled, plus: false, trial: enabled && (await trialOpen(userId)) };
   return { enabled, plus: true, interval: row.billing_interval, status: row.status, endsAt: Number(row.period_end), cancelAtEnd: row.cancel_at_end };
 }
 
@@ -308,6 +316,7 @@ export async function startCheckout(userId: string, plan: Interval): Promise<Out
       if (await plusFor(userId)) return fail("billing.alreadyPlus", 409);
       const customer = await customerFor(cfg, userId);
       if (await stripeHasLiveSubscription(cfg, customer)) return fail("billing.alreadyPlus", 409);
+      const trial = plan === "monthly" && (await trialOpen(userId));
       // One key per account, plan and minute: a double tap gets the same session, and a later attempt gets a new one.
       const minute = Math.floor(Date.now() / 60_000);
       const session = await stripe<StripeCheckoutSession>(
@@ -323,12 +332,12 @@ export async function startCheckout(userId: string, plan: Interval): Promise<Out
           metadata: { app: APP, userId, plan },
           ...(plan === "once"
             ? { payment_intent_data: { metadata: { app: APP, userId } } }
-            : { subscription_data: { metadata: { app: APP, userId } } }),
+            : { subscription_data: { metadata: { app: APP, userId }, ...(trial ? { trial_period_days: TRIAL_DAYS } : {}) } }),
           success_url: `${cfg.publicUrl}/settings/plus?checkout=success&session={CHECKOUT_SESSION_ID}`,
           cancel_url: `${cfg.publicUrl}/settings/plus?checkout=cancelled`,
           allow_promotion_codes: false,
         },
-        { idempotencyKey: `checkout:${userId}:${plan}:${minute}` },
+        { idempotencyKey: `checkout:${userId}:${plan}:${trial ? "trial" : "paid"}:${minute}` },
       );
       if (typeof session.url !== "string" || !safeStripeUrl(cfg, session.url)) return fail("billing.stripeFailed", 502);
       return { ok: true, url: session.url };

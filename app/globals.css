@@ -4985,6 +4985,10 @@ html[data-reduce-motion="true"] .perk-float {
 .stk-f6 {
   animation: stk-f6 calc(var(--stk-b) * 6) steps(6, end) infinite;
 }
+/* Sixteen (every built-in sticker): the same, one beat a frame, starting and ending on the drawn pose. */
+.stk-f16 {
+  animation: stk-f6 calc(var(--stk-b) * 16) steps(16, end) infinite;
+}
 @keyframes stk-f6 {
   to {
     translate: -100%;
@@ -5269,5 +5273,61 @@ html[data-reduce-motion="true"] .icon-shine::before {
   .icon-shine::before {
     animation: none;
     display: none;
+  }
+}
+
+/* The Plus page's stack of cards (components/parley/plus-deck.tsx). The name under it comes in with each card; a sticker pops
+   in as the last one goes; the one bubble eases from one style to the next; the ringtones' bars move while it plays. */
+.deck-caption {
+  animation: deck-caption 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes deck-caption {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.deck-pop {
+  animation: deck-pop 0.5s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+@keyframes deck-pop {
+  from {
+    opacity: 0;
+    scale: 0.82;
+    translate: 0 8%;
+  }
+}
+.deck-bubble {
+  transition:
+    border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.55s ease,
+    box-shadow 0.55s ease,
+    border-color 0.55s ease;
+}
+.deck-fade {
+  animation: deck-caption 0.8s ease both;
+}
+.deck-eq > span {
+  transform-origin: 50% 100%;
+  scale: 1 0.35;
+  transition: scale 0.4s ease;
+}
+.deck-eq-on > span {
+  animation: deck-eq 0.9s ease-in-out infinite alternate;
+}
+@keyframes deck-eq {
+  from {
+    scale: 1 0.3;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+html[data-reduce-motion="true"] :is(.deck-caption, .deck-pop, .deck-fade, .deck-eq-on > span) {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.deck-caption, .deck-pop, .deck-fade, .deck-eq-on > span) {
+    animation: none;
   }
 }
