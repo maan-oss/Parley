@@ -73,7 +73,9 @@ object Calls {
 
     private val _view = MutableStateFlow<View?>(null)
     val view: StateFlow<View?> = _view
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    // Everything about the call runs one step at a time, in the order it came: signals, taps and WebRTC's callbacks never race.
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1))
     private val engine get() = ParleyApp.instance.repo.engine
     private val context: Context get() = ParleyApp.instance
 
@@ -167,22 +169,26 @@ object Calls {
     fun decline() {
         val v = _view.value ?: return
         stopRinging()
-        scope.launch { try { engine.answerCall(v.callId, false, null) } catch (e: Exception) {} }
-        end("Declined", quiet = true)
+        scope.launch {
+            end("Declined", quiet = true)
+            try { engine.answerCall(v.callId, false, null) } catch (e: Exception) {}
+        }
     }
 
     fun hangUp() {
         val v = _view.value ?: return
         if (v.callId.isNotEmpty()) engine.hangUp(v.callId)
-        end("Call ended")
+        scope.launch { end("Call ended") }
     }
 
     fun toggleMute() {
         val v = _view.value ?: return
         val muted = !v.muted
-        audioTrack?.setEnabled(!muted)
         update { it.copy(muted = muted) }
-        if (v.callId.isNotEmpty()) scope.launch { signal(v.callId, JSONObject().put("kind", "mic").put("muted", muted)) }
+        scope.launch {
+            audioTrack?.setEnabled(!muted)
+            if (v.callId.isNotEmpty()) signal(v.callId, JSONObject().put("kind", "mic").put("muted", muted))
+        }
     }
 
     fun toggleSpeaker() {
@@ -202,7 +208,7 @@ object Calls {
     }
 
     fun switchCamera() {
-        capturer?.switchCamera(null)
+        scope.launch { capturer?.switchCamera(null) }
     }
 
     /** Shows a call's screen without a call behind it (the screen tests draw it this way). */
@@ -219,6 +225,10 @@ object Calls {
     // ----- What the engine says -----
 
     fun onEvent(json: String) {
+        scope.launch { handle(json) }
+    }
+
+    private suspend fun handle(json: String) {
         val e = try { JSONObject(json) } catch (x: Exception) { return }
         val callId = e.optString("callId")
         val v = _view.value
@@ -251,7 +261,7 @@ object Calls {
                     },
                 )
             }
-            "signal" -> if (v != null && v.callId == callId) scope.launch { onSignal(callId, e.optJSONObject("payload") ?: return@launch) }
+            "signal" -> if (v != null && v.callId == callId) onSignal(callId, e.optJSONObject("payload") ?: return)
         }
     }
 
