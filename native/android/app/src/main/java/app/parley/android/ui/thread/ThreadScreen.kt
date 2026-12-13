@@ -179,7 +179,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             CircleButton(Lucide.arrowDown, "Newest", size = 42.dp) { scope.launch { list.animateScrollToItem(0) } }
         }
         picked?.let { uri -> PhotoSend(uri, chatId, replyTo?.id) { picked = null; replyTo = null; scope.launch { list.animateScrollToItem(0) } } }
-        viewing?.let { src -> PhotoViewer(src) { viewing = null } }
+        viewing?.let { src ->
+            if (src.startsWith("video:")) {
+                val parts = src.split(":", limit = 3)
+                VideoViewer(parts[1], parts[2]) { viewing = null }
+            } else PhotoViewer(src) { viewing = null }
+        }
         menuFor?.let { m ->
             MessageMenu(m, onDismiss = { menuFor = null }, onReact = { e ->
                 val mine = m.reactions.firstOrNull { it.mine }?.emoji
@@ -425,8 +430,8 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
             Modifier.height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(40.dp).press { }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp) }
-            Box(Modifier.size(40.dp).press { }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp) }
+            Box(Modifier.size(40.dp).press { app.parley.android.ui.components.Toasts.show("Calls come to the native app next. For now, call from the web app.") }, contentAlignment = Alignment.Center) { Icon(Lucide.video, c.foreground, size = 21.dp) }
+            Box(Modifier.size(40.dp).press { app.parley.android.ui.components.Toasts.show("Calls come to the native app next. For now, call from the web app.") }, contentAlignment = Alignment.Center) { Icon(Lucide.phone, c.foreground, size = 19.dp) }
         }
     }
 }
@@ -439,6 +444,19 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
     var text by rememberSaveable(chatId) { mutableStateOf("") }
     val focus = LocalFocusManager.current
     LaunchedEffect(editing?.id) { if (editing != null) text = editing.body }
+    val context = LocalContext.current
+    val recorder = remember { app.parley.android.data.VoiceRecorder(context) }
+    var recording by remember { mutableStateOf(false) }
+    val feel = LocalHapticFeedback.current
+    fun startRecording() {
+        if (recorder.start()) {
+            recording = true
+            feel.performHapticFeedback(HapticFeedbackType.LongPress)
+            repo.engine.typing(chatId, "recording")
+        }
+    }
+    val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> if (ok) startRecording() }
+    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { recorder.cancel() } }
     var lastTyping by remember { mutableLongStateOf(0L) }
     LaunchedEffect(text) {
         val now = System.currentTimeMillis()
@@ -467,6 +485,24 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                     Box(Modifier.size(36.dp).press(onClick = onCancelReply), contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp) }
                 }
             }
+        }
+        if (recording) {
+            RecordingBar(
+                recorder,
+                onCancel = {
+                    recorder.cancel()
+                    recording = false
+                    repo.typing(chatId, false)
+                },
+                onSend = {
+                    val done = recorder.finish()
+                    recording = false
+                    repo.typing(chatId, false)
+                    if (done != null) repo.sendVoice(chatId, done, replyTo?.id)
+                    onCancelReply()
+                },
+            )
+            return@Column
         }
         Row(verticalAlignment = Alignment.Bottom) {
             Box(Modifier.size(46.dp).shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).press(onClick = onAttach), contentAlignment = Alignment.Center) {
@@ -512,12 +548,59 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                                 if (e != null) onEdit(e.id, text.trim()) else onSend(text.trim())
                                 text = ""
                                 focus.clearFocus()
+                            } else if (editing == null) {
+                                if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) startRecording()
+                                else askMic.launch(android.Manifest.permission.RECORD_AUDIO)
                             }
                         },
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(if (editing != null) Lucide.check else if (canSend) Lucide.arrowUp else Lucide.mic, c.onPrimary, size = 20.dp, stroke = 2.2f)
                 }
+            }
+        }
+    }
+}
+
+/** Recording a voice message: how long so far, the voice as it is heard, and send or throw away. */
+@Composable
+private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCancel: () -> Unit, onSend: () -> Unit) {
+    val c = P.colors
+    val elapsed by recorder.elapsedMs.collectAsStateWithLifecycle()
+    val level by recorder.level.collectAsStateWithLifecycle()
+    val bars = remember { androidx.compose.runtime.mutableStateListOf<Float>() }
+    LaunchedEffect(elapsed) {
+        bars.add(level.coerceIn(0.08f, 1f))
+        if (bars.size > 40) bars.removeAt(0)
+    }
+    val pulse = androidx.compose.animation.core.rememberInfiniteTransition(label = "rec")
+    val dot by pulse.animateFloat(0.35f, 1f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(600), androidx.compose.animation.core.RepeatMode.Reverse), label = "dot")
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(46.dp).shadow(6.dp, CircleShape).clip(CircleShape).background(c.card).press(haptic = true, onClick = onCancel), contentAlignment = Alignment.Center) {
+            Icon(Lucide.trash, c.destructive, size = 21.dp)
+        }
+        Spacer(Modifier.width(8.dp))
+        Row(
+            Modifier.weight(1f).height(46.dp).shadow(6.dp, RoundedCornerShape(23.dp)).clip(RoundedCornerShape(23.dp)).background(c.card).padding(start = 14.dp, end = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(9.dp).graphicsLayer { alpha = dot }.clip(CircleShape).background(c.destructive))
+            Spacer(Modifier.width(8.dp))
+            Txt("%d:%02d".format(elapsed / 60000, (elapsed / 1000) % 60), P.type.callout, color = c.foreground)
+            Spacer(Modifier.width(10.dp))
+            androidx.compose.foundation.Canvas(Modifier.weight(1f).height(26.dp)) {
+                val n = 40
+                val gap = 2.dp.toPx()
+                val w = (size.width - gap * (n - 1)) / n
+                val start = n - bars.size
+                for ((k, v) in bars.withIndex()) {
+                    val h = v * size.height
+                    drawRoundRect(c.foreground.copy(alpha = 0.7f), topLeft = androidx.compose.ui.geometry.Offset((start + k) * (w + gap), (size.height - h) / 2), size = androidx.compose.ui.geometry.Size(w, h), cornerRadius = androidx.compose.ui.geometry.CornerRadius(w / 2))
+                }
+            }
+            Spacer(Modifier.width(8.dp))
+            Box(Modifier.size(40.dp).clip(CircleShape).background(c.primary).press(haptic = true, onClick = onSend), contentAlignment = Alignment.Center) {
+                Icon(Lucide.arrowUp, c.onPrimary, size = 20.dp, stroke = 2.2f)
             }
         }
     }

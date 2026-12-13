@@ -33,6 +33,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.composed
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
@@ -139,6 +142,10 @@ fun CircleButton(icon: LineIcon, label: String, modifier: Modifier = Modifier, s
     Box(
         modifier
             .size(size)
+            .semantics {
+                contentDescription = label
+                role = Role.Button
+            }
             .press(onClick = onClick)
             .clip(CircleShape)
             .background(if (dark) c.primary else c.muted),
@@ -339,5 +346,47 @@ object Overlays {
     }
     fun close() {
         current = null
+    }
+}
+
+/** A short note at the foot of the screen that goes by itself (no band behind it: a pill of its own). */
+object Toasts {
+    var text by mutableStateOf<String?>(null)
+        private set
+    private var seq by mutableStateOf(0)
+    fun show(message: String) {
+        text = message
+        seq++
+    }
+
+    @Composable
+    fun Host() {
+        val c = P.colors
+        val current = text
+        val shown by animateFloatAsState(if (current != null) 1f else 0f, Motion.snappy, label = "toast")
+        LaunchedEffect(seq) {
+            if (text != null) {
+                kotlinx.coroutines.delay(2600)
+                text = null
+            }
+        }
+        var last by remember { mutableStateOf("") }
+        if (current != null) last = current
+        if (shown > 0.01f) {
+            Box(Modifier.fillMaxSize().navigationBarsPadding().padding(bottom = 104.dp), contentAlignment = Alignment.BottomCenter) {
+                Box(
+                    Modifier
+                        .graphicsLayer {
+                            alpha = shown
+                            translationY = (1f - shown) * 40f
+                        }
+                        .padding(horizontal = 24.dp)
+                        .shadow(12.dp, CircleShape)
+                        .clip(CircleShape)
+                        .background(c.primary)
+                        .padding(horizontal = 18.dp, vertical = 12.dp),
+                ) { Txt(last, P.type.subhead, color = c.onPrimary, align = TextAlign.Center) }
+            }
+        }
     }
 }

@@ -35,7 +35,7 @@ import app.parley.android.ui.theme.P
 @Composable
 fun ConnectScreen(nav: Navigator) {
     var requests by rememberSaveable { mutableStateOf(false) }
-    TitledList("Connect", bottom = TabBarClearance, actions = { CircleButton(Lucide.ellipsis, "More") { } }) {
+    TitledList("Connect", bottom = TabBarClearance, actions = { CircleButton(Lucide.ellipsis, "More") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") } }) {
         item(key = "tabs") {
             androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp)) {
                 Chip("For you", !requests) { requests = false }

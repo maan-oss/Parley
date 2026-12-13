@@ -147,6 +147,34 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
         true
     }
 
+    /** Shares a text update. False when it couldn't go (no connection, or the server said no). */
+    suspend fun postStatus(kind: String, text: String, bg: String): Boolean = try {
+        engine.postStatus(kind, text, bg, ByteArray(0), "", "{}")
+        true
+    } catch (e: EngineException) {
+        false
+    }
+
+    /** Shares a photo as an update, sized for a full screen. */
+    suspend fun postPhotoStatus(p: Photos.Prepared, caption: String): Boolean = withContext(Dispatchers.Default) {
+        val meta = org.json.JSONObject().put("w", p.width).put("h", p.height).put("thumb", p.thumb)
+        if (caption.isNotEmpty()) meta.put("caption", caption)
+        try {
+            engine.postStatus("photo", "", "", p.bytes, p.mime, meta.toString())
+            true
+        } catch (e: EngineException) {
+            false
+        }
+    }
+
+    fun sendVoice(chatId: String, done: VoiceRecorder.Done, replyTo: String?): Boolean = try {
+        val meta = org.json.JSONObject().put("duration", done.durationS).put("wave", org.json.JSONArray(done.wave)).toString()
+        engine.sendMedia(chatId, "voice", done.bytes, "audio/mp4", meta, "", replyTo)
+        true
+    } catch (e: EngineException) {
+        false
+    }
+
     fun react(messageId: String, emoji: String) = engine.react(messageId, emoji)
     fun read(chatId: String) = engine.markRead(chatId)
     fun typing(chatId: String, on: Boolean) = engine.typing(chatId, if (on) "typing" else null)

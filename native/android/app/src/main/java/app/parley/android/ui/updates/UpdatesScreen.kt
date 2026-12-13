@@ -45,17 +45,19 @@ fun UpdatesScreen(nav: Navigator) {
     val people = remember(chats) { repo.engine.statusPeople() }
     val mine = people.firstOrNull { it.mine }
     val others = people.filter { !it.mine }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) nav.push(Route.NewPhotoStatus(uri.toString())) }
+    val pickPhoto = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     TitledList(
         "Updates",
         bottom = TabBarClearance,
         actions = {
-            CircleButton(Lucide.ellipsis, "More") { }
-            CircleButton(Lucide.camera, "New update") { }
+            CircleButton(Lucide.pencil, "Write an update") { nav.push(Route.NewTextStatus) }
+            CircleButton(Lucide.camera, "Share a photo") { pickPhoto() }
         },
     ) {
         item(key = "mine") {
             Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f, enabled = mine != null) { mine?.let { nav.push(Route.Status(it.userId)) } }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                     Ring(if (mine != null) 1 else 0, mine?.count ?: 0) { Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 58.dp) }
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
@@ -63,7 +65,17 @@ fun UpdatesScreen(nav: Navigator) {
                         Spacer(Modifier.height(2.dp))
                         Txt(if (mine != null) "${mine.count} shared, ${When.short(mine.latestAt)}" else "Share a photo, a video or a few words for a day", P.type.subhead, color = P.colors.mutedForeground, maxLines = 2)
                     }
-                    CircleButton(Lucide.plus, "Add", size = 40.dp) { }
+                    CircleButton(Lucide.plus, "Add an update", size = 40.dp) {
+                        app.parley.android.ui.components.Overlays.show {
+                            app.parley.android.ui.components.ActionSheet(
+                                null,
+                                listOf(
+                                    app.parley.android.ui.components.SheetAction("Write an update", Lucide.pencil) { nav.push(Route.NewTextStatus) },
+                                    app.parley.android.ui.components.SheetAction("Share a photo", Lucide.image) { pickPhoto() },
+                                ),
+                            ) { app.parley.android.ui.components.Overlays.close() }
+                        }
+                    }
                 }
             }
         }
@@ -74,11 +86,11 @@ fun UpdatesScreen(nav: Navigator) {
             val seen = others.filter { it.unseen == 0 }
             if (fresh.isNotEmpty()) {
                 item(key = "recent") { SectionLabel("Recent") }
-                items(fresh, key = { "f:" + it.userId }) { p -> PersonUpdates(p) { nav.push(Route.Person(p.userId)) } }
+                items(fresh, key = { "f:" + it.userId }) { p -> PersonUpdates(p) { nav.push(Route.Status(p.userId)) } }
             }
             if (seen.isNotEmpty()) {
                 item(key = "viewed") { SectionLabel("Viewed") }
-                items(seen, key = { "s:" + it.userId }) { p -> PersonUpdates(p) { nav.push(Route.Person(p.userId)) } }
+                items(seen, key = { "s:" + it.userId }) { p -> PersonUpdates(p) { nav.push(Route.Status(p.userId)) } }
             }
         }
     }

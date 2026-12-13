@@ -23,6 +23,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -71,7 +72,8 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
     val bg = if (mine) c.bubbleOut else c.bubbleIn
     val fg = if (mine) c.bubbleOutText else c.foreground
     val meta = if (mine) c.bubbleOutText.copy(alpha = 0.62f) else c.mutedForeground
-    val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting
+    val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
+    val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     Column(
         modifier
             .widthIn(max = maxWidth)
@@ -96,6 +98,7 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
         when {
             m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
+            isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
             else -> {
                 val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
                 if (body.isNotEmpty() || !hasMedia) {
@@ -181,6 +184,55 @@ fun ReplyQuote(name: String, text: String, mine: Boolean, modifier: Modifier = M
     }
 }
 
+/** A voice message: play, its bars filling as it plays, and how long it is. */
+@Composable
+private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, ticks: String?) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val now by app.parley.android.data.VoicePlayer.now.collectAsState()
+    val mine = now?.id == m.id
+    val media = m.media.first()
+    val wave = remember(m.metaJson) {
+        runCatching { org.json.JSONObject(m.metaJson).optJSONArray("wave")?.let { a -> (0 until a.length()).map { a.optDouble(it, 0.3).toFloat() } } }.getOrNull() ?: List(30) { 0.3f }
+    }
+    val progress = if (mine) now!!.progress else 0f
+    val total = media.durationMs
+    Row(Modifier.padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 6.dp).width(250.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(40.dp).clip(CircleShape).background(fg.copy(alpha = 0.12f)).pointerInput(m.id) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.toggle(context, m.id, media.src, media.mime) }) },
+            contentAlignment = Alignment.Center,
+        ) {
+            when {
+                mine && now!!.loading -> app.parley.android.ui.components.Spinner(fg, 18.dp)
+                mine && now!!.playing -> Icon(app.parley.android.ui.icons.LineIcon("pause", "M8 5h3v14H8z", "M13 5h3v14h-3z"), fg, size = 20.dp, filled = true, stroke = 1f)
+                else -> Icon(app.parley.android.ui.icons.LineIcon("play", "M8 5.5v13l10.5-6.5z"), fg, size = 20.dp, filled = true, stroke = 1.2f)
+            }
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(28.dp)) {
+                val n = wave.size
+                val gap = 2.5.dp.toPx()
+                val w = ((size.width - gap * (n - 1)) / n).coerceAtLeast(1.5f)
+                for ((k, v) in wave.withIndex()) {
+                    val h = (v.coerceIn(0.12f, 1f)) * size.height
+                    val on = (k + 0.5f) / n <= progress
+                    drawRoundRect(
+                        if (on) fg else fg.copy(alpha = 0.32f),
+                        topLeft = androidx.compose.ui.geometry.Offset(k * (w + gap), (size.height - h) / 2),
+                        size = androidx.compose.ui.geometry.Size(w, h),
+                        cornerRadius = androidx.compose.ui.geometry.CornerRadius(w / 2),
+                    )
+                }
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                val shownMs = if (mine && (now!!.playing || now!!.progress > 0f)) now!!.positionMs.toLong() else total
+                Txt("%d:%02d".format(shownMs / 60000, (shownMs / 1000) % 60), P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = metaTint, modifier = Modifier.weight(1f))
+                MetaRow(time, metaTint, ticks, false)
+            }
+        }
+    }
+}
+
 /** A photo or a video's still: drawn from a tiny preview at once, then the real picture fades in when opened. */
 @Composable
 private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
@@ -188,8 +240,11 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     val repo = ParleyApp.instance.repo
     var bmp by remember(media.src) { mutableStateOf<Bitmap?>(repo.cachedPicture(media.src)) }
     val thumb = remember(media.thumb) { if (media.thumb.isNotEmpty()) app.parley.android.data.Photos.fromDataUrl(media.thumb) else null }
+    // A video shows its still (meta.poster, a picture of its own); a photo is itself the picture.
+    val poster = remember(m.metaJson) { runCatching { org.json.JSONObject(m.metaJson).optString("poster", "") }.getOrDefault("") }
     LaunchedEffect(media.src) {
         if (bmp == null && (m.kind == "image" || m.kind == "sticker" || m.kind == "album")) bmp = repo.picture(media.src)
+        if (bmp == null && m.kind == "video" && poster.isNotEmpty()) bmp = repo.picture(poster)
     }
     val shown by androidx.compose.animation.core.animateFloatAsState(if (bmp != null) 1f else 0f, androidx.compose.animation.core.tween(220), label = "photoIn")
     val ratio = if (media.width > 0 && media.height > 0) (media.width.toFloat() / media.height).coerceIn(0.56f, 1.8f) else 1f
@@ -199,7 +254,7 @@ private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
             .aspectRatio(ratio)
             .clip(RoundedCornerShape(15.dp))
             .background(P.colors.muted)
-            .then(if (bmp != null) Modifier.pointerInput(media.src) { detectTapGestures(onTap = { onOpen(media.src) }) } else Modifier),
+            .then(if (bmp != null || m.kind == "video") Modifier.pointerInput(media.src) { detectTapGestures(onTap = { onOpen(if (m.kind == "video") "video:${m.id}:${media.src}" else media.src) }) } else Modifier),
         contentAlignment = Alignment.Center,
     ) {
         if (thumb != null && shown < 1f) {

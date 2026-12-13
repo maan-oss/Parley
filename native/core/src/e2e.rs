@@ -574,6 +574,12 @@ impl E2e {
         self.seal(&mut st, &payload.to_string(), user_ids, None, false, no_others, None, None, 0).await
     }
 
+    /// Seals a payload for the devices the server listed for it (a status update's audience): an entry for each but this one.
+    pub async fn seal_to_devices(&self, payload: &Value, devices: Vec<Device>) -> R<String> {
+        let mut st = self.lock.lock().await;
+        self.seal(&mut st, &payload.to_string(), &[], None, false, true, Some(devices), None, 0).await
+    }
+
     /// Opens an envelope sent to this device, keeping what it read. `fresh` opens an edit, which replaces what was kept.
     pub async fn open_envelope(&self, message_id: &str, sender_id: &str, cipher: &str, fresh: bool) -> Option<Value> {
         let mut st = self.lock.lock().await;

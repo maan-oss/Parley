@@ -137,6 +137,29 @@ pub struct StatusPerson {
     pub mine: bool,
 }
 
+/// One status update, opened for the viewer.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct StatusView {
+    pub id: String,
+    pub user_id: String,
+    /// "text", "photo", "video" or "voice".
+    pub kind: String,
+    /// A text update's words.
+    pub text: String,
+    /// A text update's colour id ("teal", "violet"...).
+    pub bg: String,
+    /// The photo's or clip's file ("/media/<id>").
+    pub src: String,
+    pub poster: String,
+    pub caption: String,
+    pub at: i64,
+    pub viewed: bool,
+    pub mine: bool,
+    /// Sealed, and this device has no key for it yet.
+    pub waiting: bool,
+    pub duration_ms: i64,
+}
+
 #[derive(uniffi::Enum, Clone, Debug)]
 pub enum EngineEvent {
     /// The chat list should be read again.

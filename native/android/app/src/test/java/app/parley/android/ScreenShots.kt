@@ -2,8 +2,12 @@ package app.parley.android
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.centerRight
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
@@ -138,10 +142,11 @@ class ScreenShots {
         val out = java.io.ByteArrayOutputStream()
         bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
         ana.sendText(chat, "Look at this sky", null)
+        ana.sendMedia(chat, "voice", ByteArray(2000) { (it % 251).toByte() }, "audio/mp4", "{\"duration\":7.4,\"wave\":[0.2,0.4,0.7,1,0.6,0.3,0.5,0.8,0.9,0.4,0.2,0.3,0.6,0.7,0.5,0.4,0.8,1,0.7,0.3,0.2,0.4,0.6,0.5,0.3,0.2,0.4,0.3,0.2,0.16]}", "", null)
         ana.sendPhoto(chat, out.toByteArray(), "image/jpeg", 900, 600, app.parley.android.data.Photos.thumbOf(bmp), "Sunset at Bondi", null)
         waitFor("the photo") {
             runBlocking { repo.refresh() }
-            repo.engine.messages(chat, null, 50).any { it.kind == "image" && !it.waiting }
+            repo.engine.messages(chat, null, 50).let { ms -> ms.any { it.kind == "image" && !it.waiting } && ms.any { it.kind == "voice" && !it.waiting } }
         }
         // The picture itself, opened ahead so the shot shows it.
         val src = repo.engine.messages(chat, null, 50).first { it.kind == "image" }.media.first().src
@@ -154,6 +159,78 @@ class ScreenShots {
         compose.waitForIdle()
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
         shot("13-photo")
+    }
+
+    @Test
+    fun statuses() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Sam Rivera", "sam" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "Morning!", null)
+        waitFor("Ana's message") {
+            runBlocking { repo.refresh() }
+            repo.engine.chats().any { it.preview?.waiting == false }
+        }
+        repo.send(chat, "Morning Ana", null)
+        waitFor("Ana reads Sam") { ana.messages(chat, null, 20).any { it.body == "Morning Ana" } }
+        val bmp = android.graphics.Bitmap.createBitmap(720, 1280, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(28, 92, 150))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(250, 196, 70) }
+            drawCircle(360f, 520f, 150f, p)
+            p.color = android.graphics.Color.rgb(16, 60, 104)
+            drawRect(0f, 760f, 720f, 1280f, p)
+        }
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        runBlocking {
+            ana.postStatus("text", "Sunrise swim done. The water was perfect", "teal", ByteArray(0), "", "{}")
+            ana.postStatus("photo", "", "", out.toByteArray(), "image/jpeg", "{\"w\":720,\"h\":1280,\"caption\":\"Bondi this morning\"}")
+        }
+        runBlocking { check(repo.postStatus("text", "Back from Melbourne tonight", "indigo")) }
+        waitFor("the updates") {
+            runBlocking { repo.refresh() }
+            repo.engine.statusPeople().let { ps -> ps.any { !it.mine && it.count >= 2 } && ps.any { it.mine } }
+        }
+        val photo = runBlocking { repo.engine.statusesOf(ana.me()!!.id) }.first { it.kind == "photo" }
+        check(!photo.waiting) { "Ana's photo update didn't open" }
+        runBlocking { repo.picture(photo.src, maxSide = 2560) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Updates").performClick()
+        shot("14-updates")
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodesWithText("Ana Silva").filterToOne(!androidx.compose.ui.test.hasText("Morning", substring = true)).performClick()
+        val until = System.currentTimeMillis() + 10_000
+        while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Sunrise swim", substring = true).fetchSemanticsNodes().isEmpty()) {
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(30)
+        }
+        compose.mainClock.advanceTimeBy(1200)
+        compose.onRoot().captureRoboImage("$shots/15-status-text.png")
+        compose.mainClock.advanceTimeBy(4000)
+        repeat(20) {
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(20)
+        }
+        compose.mainClock.advanceTimeBy(1500)
+        compose.onRoot().captureRoboImage("$shots/16-status-photo.png")
+        compose.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun statusComposer() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Updates").performClick()
+        compose.onNodeWithContentDescription("Write an update").performClick()
+        shot("17-compose-empty")
+        compose.onNodeWithContentDescription("Colour").performClick()
+        compose.onNodeWithContentDescription("Colour").performClick()
+        compose.onNodeWithText("Type an update").performClick()
+        shot("18-compose-colour")
     }
 
     @Test

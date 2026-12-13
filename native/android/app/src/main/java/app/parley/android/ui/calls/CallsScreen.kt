@@ -56,7 +56,7 @@ fun CallsScreen(nav: Navigator) {
         "Calls",
         bottom = TabBarClearance,
         actions = {
-            CircleButton(Lucide.ellipsis, "More") { }
+            CircleButton(Lucide.ellipsis, "More") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
             CircleButton(Lucide.plus, "New call") { nav.push(Route.NewChat) }
         },
     ) {
@@ -70,9 +70,9 @@ fun CallsScreen(nav: Navigator) {
         item(key = "quick") {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                 Quick(Lucide.phone, "Call") { nav.push(Route.NewChat) }
-                Quick(Lucide.calendarClock, "Schedule") { }
-                Quick(Lucide.link, "Call link") { }
-                Quick(Lucide.star, "Favourites") { }
+                Quick(Lucide.calendarClock, "Schedule") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
+                Quick(Lucide.link, "Call link") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
+                Quick(Lucide.star, "Favourites") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
             }
         }
         if (shown.isEmpty()) {

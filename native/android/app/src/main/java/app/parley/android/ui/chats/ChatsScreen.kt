@@ -75,7 +75,7 @@ fun ChatsScreen(nav: Navigator) {
         state = rememberLazyListState(),
         bottom = TabBarClearance,
         actions = {
-            CircleButton(Lucide.ellipsis, "More") { }
+            CircleButton(Lucide.ellipsis, "More") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
             CircleButton(Lucide.plus, "New chat") { nav.push(Route.NewChat) }
         },
     ) {

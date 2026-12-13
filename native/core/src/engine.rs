@@ -328,6 +328,33 @@ impl Engine {
         self.rt.spawn(async move { inner.edit(&message_id, &body).await });
     }
 
+    /// Sends a file of any kind (a voice message, a video, a document): sealed here with a key of its own, put on the server, then
+    /// the message. `meta_json` is the message's details (duration, wave, w, h, name, size...); its `src` is filled in here.
+    pub fn send_media(&self, chat_id: String, kind: String, bytes: Vec<u8>, mime: String, meta_json: String, caption: String, reply_to: Option<String>) -> Result<String, EngineError> {
+        let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or_else(|| fail("media.seal"))?;
+        let media_id = crate::b64::random_id(16);
+        let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
+        std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
+        std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
+        self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+        let mut meta: Value = serde_json::from_str(&meta_json).unwrap_or(json!({}));
+        if !meta.is_object() {
+            meta = json!({});
+        }
+        meta["src"] = json!(format!("/media/{media_id}"));
+        let id = self.inner.queue_message_with(&chat_id, &kind, caption, meta, reply_to, Some(media_id))?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// Shares an update: words on a colour (`bg`), or a photo or clip (`bytes`, with `mime`) and its caption in `meta_json`
+    /// (caption, w, h, thumb, duration). Sealed here under a key of its own, which goes to everyone who may see it.
+    pub async fn post_status(&self, kind: String, text: String, bg: String, bytes: Vec<u8>, mime: String, meta_json: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
+    }
+
     /// Tries a message that failed to send again.
     pub fn retry(&self, message_id: String) {
         let inner = self.inner.clone();
@@ -443,6 +470,21 @@ impl Engine {
     pub async fn media(&self, src: String) -> Result<Vec<u8>, EngineError> {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.media(&src).await }).await.map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Someone's status updates, oldest first, opened with the keys sealed to this device.
+    pub async fn statuses_of(&self, user_id: String) -> Vec<StatusView> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.statuses_of(&user_id).await }).await.unwrap_or_default()
+    }
+
+    /// This person has seen a status update.
+    pub fn view_status(&self, id: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.api.commit(&json!({ "type": "viewStatus", "id": id }), &inner.client_id).await;
+            inner.want_sync();
+        });
     }
 
     /// The call history, newest first.
@@ -969,17 +1011,27 @@ impl Inner {
         m
     }
 
-    /// Messages that couldn't be opened, tried again (keys may have arrived since).
+    /// Messages that couldn't be opened, tried again (keys may have arrived since), newest first, a page at a time until a page
+    /// opens nothing more (a batch of earlier messages can bring thousands).
     async fn reopen_waiting(&self) {
-        let waiting = self.store.unopened(300);
-        if waiting.is_empty() {
-            return;
-        }
         let mut touched = HashSet::new();
-        for raw in waiting {
-            if let Some(opened) = self.open_message(&raw, false).await {
-                let _ = self.store.set_opened(s(&raw, "id"), &opened);
-                touched.insert(s(&raw, "chatId").to_string());
+        let mut tried: HashSet<String> = HashSet::new();
+        loop {
+            let waiting: Vec<Value> = self.store.unopened(500).into_iter().filter(|m| !tried.contains(s(m, "id"))).collect();
+            if waiting.is_empty() {
+                break;
+            }
+            let mut opened_any = false;
+            for raw in waiting {
+                tried.insert(s(&raw, "id").to_string());
+                if let Some(opened) = self.open_message(&raw, false).await {
+                    let _ = self.store.set_opened(s(&raw, "id"), &opened);
+                    touched.insert(s(&raw, "chatId").to_string());
+                    opened_any = true;
+                }
+            }
+            if !opened_any {
+                break;
             }
         }
         for chat in &touched {
@@ -1349,6 +1401,131 @@ impl Inner {
         Ok(json!({ "type": "insert", "message": wire, "bumpUnread": false }))
     }
 
+    /// As the website seals one (lib/e2e/flow.ts sealStatus): the content under a new key, the key in an envelope to the devices
+    /// the server lists for this person's audience, and only the file paths in the clear.
+    async fn post_status(&self, kind: &str, text: &str, bg: &str, bytes: Vec<u8>, mime: &str, meta_json: &str) -> Result<(), String> {
+        let net = |e: ApiError| match e {
+            ApiError::Network => "network".to_string(),
+            ApiError::SignedOut => "session.signInAgain".to_string(),
+            ApiError::Status(s) => format!("server.{s}"),
+            _ => "failed".to_string(),
+        };
+        if kind == "text" && text.trim().is_empty() {
+            return Err("status.empty".into());
+        }
+        if text.chars().count() > 700 {
+            return Err("status.tooLong".into());
+        }
+        let mut meta: Value = serde_json::from_str(meta_json).unwrap_or(json!({}));
+        if !meta.is_object() {
+            meta = json!({});
+        }
+        let mut media = Map::new();
+        let mut wire_meta = Map::new();
+        let mut body = text.to_string();
+        if kind != "text" {
+            let (sealed, record) = crate::media::seal_file(&bytes, mime).ok_or("media.seal")?;
+            let mid = crate::b64::random_id(16);
+            let res = self.api.put_media(&mid, sealed).await.map_err(net)?;
+            if let Some(code) = failure_code(&res) {
+                return Err(code);
+            }
+            let _ = self.store.set("media", &mid, &record);
+            media.insert(mid.clone(), record);
+            body = format!("/media/{mid}");
+            wire_meta.insert("src".into(), json!(body));
+        }
+        let key = secret::new_key();
+        let content = json!({ "body": body, "bg": bg, "meta": meta, "media": Value::Object(media) });
+        let cipher = secret::seal_with(&key, &content).ok_or("e2e.badEnvelope")?;
+        let res = self.api.call("statusAudienceDevices", json!(["rule"])).await.map_err(net)?;
+        if let Some(code) = failure_code(&res) {
+            return Err(code);
+        }
+        let devices: Vec<crate::e2e::Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
+        let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } });
+        let envelope = self.e2e.seal_to_devices(&payload, devices).await.map_err(|e| e.code)?;
+        let id = crate::b64::random_id(16);
+        self.e2e.remember_plain(&id, &payload);
+        let me = self.copy.read().unwrap().me_id();
+        let mut wire = json!({ "id": id, "userId": me, "kind": kind, "body": "", "bg": "", "createdAt": self.server_now(), "viewed": true, "cipher": cipher, "envelope": envelope });
+        if !wire_meta.is_empty() {
+            wire["meta"] = Value::Object(wire_meta);
+        }
+        let res = self.api.commit(&json!({ "type": "addStatus", "status": wire }), &self.client_id).await.map_err(net)?;
+        if let Some(code) = failure_code(&res) {
+            self.e2e.forget_plain(&id);
+            return Err(code);
+        }
+        self.want_sync();
+        Ok(())
+    }
+
+    async fn statuses_of(&self, user_id: &str) -> Vec<StatusView> {
+        let (list, me) = {
+            let c = self.copy.read().unwrap();
+            (c.statuses.iter().filter(|st| s(st, "userId") == user_id).cloned().collect::<Vec<_>>(), c.me_id())
+        };
+        let mut out = Vec::new();
+        for st in list {
+            let id = s(&st, "id").to_string();
+            let clear_meta = st.get("meta").cloned().unwrap_or(json!({}));
+            let mut view = StatusView {
+                id: id.clone(),
+                user_id: user_id.to_string(),
+                kind: s(&st, "kind").to_string(),
+                text: String::new(),
+                bg: String::new(),
+                src: s(&clear_meta, "src").to_string(),
+                poster: s(&clear_meta, "poster").to_string(),
+                caption: String::new(),
+                at: i(&st, "createdAt"),
+                viewed: b(&st, "viewed"),
+                mine: user_id == me,
+                waiting: false,
+                duration_ms: 0,
+            };
+            if st.get("cipher").is_none() {
+                // An update from before updates were sealed.
+                view.text = s(&st, "body").to_string();
+                view.bg = s(&st, "bg").to_string();
+                if view.kind != "text" && view.src.is_empty() {
+                    view.src = view.text.clone();
+                }
+                out.push(view);
+                continue;
+            }
+            let payload = self.e2e.open_envelope(&id, user_id, s(&st, "envelope"), false).await;
+            let key = payload.as_ref().and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(|k| k.to_string()));
+            let content = key.as_deref().and_then(|k| secret::open_with(k, s(&st, "cipher")));
+            match content {
+                Some(c) => {
+                    if let Some(Value::Object(media)) = c.get("media") {
+                        for (mid, rec) in media {
+                            let _ = self.store.set("media", mid, rec);
+                        }
+                    }
+                    let meta = c.get("meta").cloned().unwrap_or(json!({}));
+                    if view.kind == "text" {
+                        view.text = s(&c, "body").to_string();
+                    } else if view.src.is_empty() {
+                        view.src = s(&c, "body").to_string();
+                    }
+                    view.bg = s(&c, "bg").to_string();
+                    view.caption = s(&meta, "caption").to_string();
+                    if view.poster.is_empty() {
+                        view.poster = s(&meta, "poster").to_string();
+                    }
+                    view.duration_ms = (meta.get("duration").and_then(|d| d.as_f64()).unwrap_or(0.0) * 1000.0) as i64;
+                }
+                None => view.waiting = true,
+            }
+            out.push(view);
+        }
+        out.sort_by_key(|v| v.at);
+        out
+    }
+
     async fn load_older(&self, chat_id: &str) -> bool {
         let oldest = self.store.chat_messages(chat_id, None, 1_000_000).first().map(|(r, _)| i(r, "createdAt")).unwrap_or_else(|| self.server_now());
         let Ok(res) = self.api.call("olderMessages", json!([chat_id, oldest])).await else { return false };
@@ -1479,8 +1656,12 @@ impl Inner {
                 let other_user = other.as_ref().and_then(|o| copy.user(o));
                 let name = copy.names.get(&id).cloned().unwrap_or_else(|| {
                     let n = s(c, "name");
-                    if n.is_empty() {
-                        other_user.map(|u| s(u, "name").to_string()).unwrap_or_default()
+                    if kind == "direct" {
+                        // A one-to-one chat is named after the other person (yourself, in a chat with yourself).
+                        other_user.map(|u| s(u, "name").to_string()).filter(|x| !x.is_empty()).unwrap_or_else(|| n.to_string())
+                    } else if n.is_empty() || c.get("nameCipher").is_some() {
+                        // An encrypted group whose key hasn't reached this device yet.
+                        "Group".to_string()
                     } else {
                         n.to_string()
                     }

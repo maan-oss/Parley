@@ -33,6 +33,7 @@ fun AppRoot() {
             if (inside) SignedIn() else AuthFlow()
         }
         app.parley.android.ui.components.Overlays.current?.invoke()
+        app.parley.android.ui.components.Toasts.Host()
     }
 }
 
@@ -63,6 +64,9 @@ private fun SignedIn() {
             is Route.Person -> PersonScreen(nav, route.userId)
             Route.Profile -> ProfileScreen(nav)
             is Route.Info -> InfoScreen(nav, route.title, route.body)
+            is Route.Status -> app.parley.android.ui.updates.StatusViewer(nav, route.userId)
+            Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)
+            is Route.NewPhotoStatus -> app.parley.android.ui.updates.PhotoStatusComposer(nav, android.net.Uri.parse(route.uri))
         }
     }
 }
