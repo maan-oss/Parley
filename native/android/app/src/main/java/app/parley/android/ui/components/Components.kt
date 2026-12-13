@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -54,6 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import app.parley.android.ParleyApp
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.LineIcon
@@ -269,4 +272,72 @@ fun Spinner(color: Color, size: Dp = 22.dp) {
 @Composable
 fun RowSpaced(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) { content() }
+}
+
+/** A choice of actions that rises from the foot of the screen, over a dimmed page (iOS's action sheet, Parley's colours). */
+class SheetAction(val label: String, val icon: LineIcon, val danger: Boolean = false, val onClick: () -> Unit)
+
+@Composable
+fun ActionSheet(title: String?, actions: List<SheetAction>, onDismiss: () -> Unit) {
+    val c = P.colors
+    val rise = remember { androidx.compose.animation.core.Animatable(0f) }
+    var leaving by remember { mutableStateOf(false) }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    LaunchedEffect(Unit) { rise.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.86f, stiffness = 520f)) }
+    fun close(then: () -> Unit = {}) {
+        if (leaving) return
+        leaving = true
+        scope.launch {
+            rise.animateTo(0f, androidx.compose.animation.core.tween(180))
+            onDismiss()
+            then()
+        }
+    }
+    androidx.activity.compose.BackHandler { close() }
+    Box(
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer { alpha = rise.value.coerceIn(0f, 1f) }
+            .background(c.scrim)
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { close() },
+        contentAlignment = Alignment.BottomCenter,
+    ) {
+        androidx.compose.foundation.layout.Column(
+            Modifier
+                .navigationBarsPadding()
+                .padding(10.dp)
+                .graphicsLayer { translationY = (1f - rise.value) * 420f }
+                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
+        ) {
+            androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.card)) {
+                if (title != null) {
+                    Txt(title, P.type.footnote, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(14.dp), maxLines = 1)
+                    Divider()
+                }
+                actions.forEachIndexed { i, a ->
+                    Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f) { close(a.onClick) }.padding(horizontal = 20.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(a.icon, if (a.danger) c.destructive else c.foreground, size = 21.dp)
+                        Spacer(Modifier.width(14.dp))
+                        Txt(a.label, P.type.body, color = if (a.danger) c.destructive else c.foreground)
+                    }
+                    if (i < actions.lastIndex) Divider(start = 55.dp)
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Box(Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(18.dp)).background(c.card).press(scaleTo = 0.985f) { close() }, contentAlignment = Alignment.Center) {
+                Txt("Cancel", P.type.headline)
+            }
+        }
+    }
+}
+
+/** Things drawn over the whole app (action sheets), above the tab bar and every screen. */
+object Overlays {
+    var current by mutableStateOf<(@Composable () -> Unit)?>(null)
+    fun show(content: @Composable () -> Unit) {
+        current = content
+    }
+    fun close() {
+        current = null
+    }
 }

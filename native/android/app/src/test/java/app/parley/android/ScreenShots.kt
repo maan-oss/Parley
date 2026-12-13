@@ -2,8 +2,12 @@ package app.parley.android
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.longClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.parley.android.ui.AppRoot
 import app.parley.android.ui.theme.ParleyTheme
@@ -94,13 +98,62 @@ class ScreenShots {
             runBlocking { repo.refresh() }
             repo.engine.messages(chat1, null, 50).let { ms -> ms.any { it.body == "Perfect. See you there" } && ms.any { it.id == sent && it.reactions.isNotEmpty() } }
         }
-        Thread.sleep(300)
+        // A photo from Ana, sealed and uploaded by her engine.
+        val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(36, 110, 170))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(250, 196, 70); strokeWidth = 18f }
+            for (k in 0 until 900 step 60) drawLine(k.toFloat(), 0f, (900 - k).toFloat(), 600f, p)
+        }
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        ana.sendPhoto(chat2, out.toByteArray(), "image/jpeg", 900, 600, app.parley.android.data.Photos.thumbOf(bmp), "Sunset at Bondi", null)
+        waitFor("Ana's photo") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat2, null, 50).any { it.kind == "image" && !it.waiting }
+        }
+        ravi.typing(chat1, "typing")
+        Thread.sleep(600)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         shot("03-chats")
         compose.onNodeWithText("Ravi Kumar").performClick()
         shot("04-thread")
-        compose.onNodeWithText("Back", useUnmergedTree = true).let { }
-        compose.runOnIdle { }
+        compose.onNodeWithText("Bring Leo if he's free", substring = true).performTouchInput { longClick() }
+        shot("04b-menu")
+    }
+
+    @Test
+    fun photoAndSheet() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Noor Haddad", "noor" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        val bmp = android.graphics.Bitmap.createBitmap(900, 600, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(36, 110, 170))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.rgb(250, 196, 70); strokeWidth = 18f }
+            for (k in 0 until 900 step 60) drawLine(k.toFloat(), 0f, (900 - k).toFloat(), 600f, p)
+        }
+        val out = java.io.ByteArrayOutputStream()
+        bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, out)
+        ana.sendText(chat, "Look at this sky", null)
+        ana.sendPhoto(chat, out.toByteArray(), "image/jpeg", 900, 600, app.parley.android.data.Photos.thumbOf(bmp), "Sunset at Bondi", null)
+        waitFor("the photo") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).any { it.kind == "image" && !it.waiting }
+        }
+        // The picture itself, opened ahead so the shot shows it.
+        val src = repo.engine.messages(chat, null, 50).first { it.kind == "image" }.media.first().src
+        runBlocking { repo.picture(src) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ana Silva").performTouchInput { longClick() }
+        shot("12-chat-actions")
+        compose.onNodeWithText("Cancel").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
+        shot("13-photo")
     }
 
     @Test

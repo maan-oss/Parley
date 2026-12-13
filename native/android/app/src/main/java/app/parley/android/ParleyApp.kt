@@ -13,6 +13,9 @@ import uniffi.parley_core.Engine
 class ParleyApp : Application() {
     lateinit var repo: Repo
         private set
+    /** Whether the app is on screen (alerts are drawn only while it isn't). */
+    @Volatile var foreground = false
+        private set
 
     override fun onCreate() {
         super.onCreate()
@@ -21,8 +24,14 @@ class ParleyApp : Application() {
         val engine = Engine(filesDir.absolutePath, System.getProperty("parley.server") ?: BuildConfig.SERVER)
         repo = Repo(engine, CoroutineScope(SupervisorJob() + Dispatchers.Default))
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) = repo.foreground(true)
-            override fun onStop(owner: LifecycleOwner) = repo.foreground(false)
+            override fun onStart(owner: LifecycleOwner) {
+                foreground = true
+                repo.foreground(true)
+            }
+            override fun onStop(owner: LifecycleOwner) {
+                foreground = false
+                repo.foreground(false)
+            }
         })
     }
 

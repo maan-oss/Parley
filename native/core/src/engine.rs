@@ -12,7 +12,7 @@ use crate::util::{now_ms, uuid};
 use serde_json::{json, Map, Value};
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
-use std::sync::{Arc, Mutex, RwLock};
+use std::sync::{Arc, RwLock};
 use std::time::Duration;
 use tokio::sync::{Mutex as AsyncMutex, Notify};
 
@@ -35,8 +35,6 @@ struct Copy {
     cursor: String,
     /// Opened names of encrypted groups, by chat id.
     names: HashMap<String, String>,
-    /// Chats with a pending local change to show (drafts), by id.
-    typing: HashMap<(String, String), (String, i64)>,
 }
 
 impl Copy {
@@ -65,6 +63,7 @@ fn strs(v: &Value, k: &str) -> Vec<String> {
 }
 
 pub struct Inner {
+    pub dir: String,
     pub store: Arc<Store>,
     pub api: Arc<Api>,
     pub e2e: Arc<E2e>,
@@ -78,8 +77,6 @@ pub struct Inner {
     started: AtomicBool,
     away: AtomicBool,
     typing_seq: AtomicU64,
-    /// Server time minus device time, from the server's Date header (ms).
-    clock_skew: Mutex<i64>,
 }
 
 #[uniffi::export(with_foreign)]
@@ -128,6 +125,7 @@ impl Engine {
             }
         };
         let inner = Arc::new(Inner {
+            dir: data_dir.clone(),
             store,
             api,
             e2e,
@@ -141,7 +139,6 @@ impl Engine {
             started: AtomicBool::new(false),
             away: AtomicBool::new(false),
             typing_seq: AtomicU64::new(1),
-            clock_skew: Mutex::new(0),
         });
         inner.load_copy();
         Arc::new(Engine { rt, inner })
@@ -279,6 +276,56 @@ impl Engine {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
+    }
+
+    /// Sends a photo (already sized and encoded by the app: WebP or JPEG). It is sealed here with a key of its own, which travels
+    /// inside the message; the sealed file goes up before the message does. Shows at once. Returns the message's id.
+    pub fn send_photo(&self, chat_id: String, bytes: Vec<u8>, mime: String, width: i32, height: i32, thumb: String, caption: String, reply_to: Option<String>) -> Result<String, EngineError> {
+        let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or_else(|| fail("media.seal"))?;
+        let media_id = crate::b64::random_id(16);
+        let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
+        std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
+        std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
+        self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+        let mut meta = json!({ "src": format!("/media/{media_id}"), "w": width, "h": height });
+        if !thumb.is_empty() {
+            meta["thumb"] = json!(thumb);
+        }
+        let id = self.inner.queue_message_with(&chat_id, "image", caption, meta, reply_to, Some(media_id))?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// Older messages of a chat from the server, a page at a time (as the chat is scrolled up). Returns whether more remain.
+    pub async fn load_older(&self, chat_id: String) -> bool {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.load_older(&chat_id).await }).await.unwrap_or(false)
+    }
+
+    /// Pins, archives or mutes a chat (None leaves that as it is).
+    pub fn set_chat(&self, chat_id: String, pinned: Option<bool>, archived: Option<bool>, muted: Option<bool>) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let mut patch = Map::new();
+            if let Some(p) = pinned {
+                patch.insert("pinned".into(), json!(p));
+            }
+            if let Some(a) = archived {
+                patch.insert("archived".into(), json!(a));
+            }
+            if let Some(m) = muted {
+                patch.insert("mutedUntil".into(), if m { json!("always") } else { json!(0) });
+            }
+            let _ = inner.api.commit(&json!({ "type": "chat", "chatId": chat_id, "patch": Value::Object(patch) }), &inner.client_id).await;
+            inner.sync().await;
+        });
+    }
+
+    /// Changes the words of one of this person's messages. The edit is sealed like the message was.
+    pub fn edit_message(&self, message_id: String, body: String) {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.edit(&message_id, &body).await });
     }
 
     /// Tries a message that failed to send again.
@@ -456,6 +503,13 @@ impl Engine {
         by
     }
 
+    /// This install's push token (Firebase on Android, APNs on iPhone), for alerts while the app is closed. `seal_key` is the
+    /// install's own 32-byte key (base64): the server seals each alert's words with it, so Google and Apple can't read them.
+    pub async fn register_push(&self, platform: String, token: String, seal_key: String) -> bool {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { matches!(inner.api.call("registerNativePush", json!([platform, token, seal_key])).await, Ok(v) if failure_code(&v).is_none()) }).await.unwrap_or(false)
+    }
+
     /// Asks the account's other devices again for the messages from before this one.
     pub async fn ask_for_earlier(&self) -> bool {
         let inner = self.inner.clone();
@@ -476,7 +530,7 @@ impl Inner {
     }
 
     pub fn server_now(&self) -> i64 {
-        now_ms() + *self.clock_skew.lock().unwrap()
+        now_ms() + self.api.skew.load(Ordering::Relaxed)
     }
 
     // ----- The copy -----
@@ -1093,6 +1147,10 @@ impl Inner {
     // ----- Sending -----
 
     fn queue_message(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>) -> Result<String, EngineError> {
+        self.queue_message_with(chat_id, kind, body, meta, reply_to, None)
+    }
+
+    fn queue_message_with(&self, chat_id: &str, kind: &str, body: String, meta: Value, reply_to: Option<String>, upload: Option<String>) -> Result<String, EngineError> {
         let me = self.copy.read().unwrap().me_id();
         if me.is_empty() {
             return Err(fail("session.signInAgain"));
@@ -1121,7 +1179,11 @@ impl Inner {
             "reactions": {},
         });
         let id = s(&message, "id").to_string();
-        self.store.set("kv", &format!("outbox:{id}"), &message).map_err(|_| fail("store"))?;
+        let mut queued = message.clone();
+        if let Some(u) = upload {
+            queued["_upload"] = json!(u);
+        }
+        self.store.set("kv", &format!("outbox:{id}"), &queued).map_err(|_| fail("store"))?;
         let _ = self.store.set_meta("outbox", &{
             let mut list: Vec<String> = self.store.meta("outbox").and_then(|l| serde_json::from_str(&l).ok()).unwrap_or_default();
             list.push(id.clone());
@@ -1171,6 +1233,27 @@ impl Inner {
     }
 
     async fn deliver(&self, message: &Value) -> Result<(), String> {
+        let mut message = message.clone();
+        if let Some(upload) = message.get("_upload").and_then(|u| u.as_str()).map(|u| u.to_string()) {
+            let path = format!("{}/outbox/{upload}", self.dir.trim_end_matches('/'));
+            let bytes = std::fs::read(&path).map_err(|_| "media.lost".to_string())?;
+            let res = self.api.put_media(&upload, bytes).await.map_err(|e| match e {
+                ApiError::Network => "network".to_string(),
+                ApiError::Status(s) => format!("server.{s}"),
+                ApiError::SignedOut => "session.signInAgain".to_string(),
+                _ => "failed".to_string(),
+            })?;
+            if let Some(code) = failure_code(&res) {
+                return Err(code);
+            }
+            let _ = std::fs::remove_file(&path);
+            if let Value::Object(m) = &mut message {
+                m.remove("_upload");
+            }
+            let id = s(&message, "id").to_string();
+            let _ = self.store.set("kv", &format!("outbox:{id}"), &message);
+        }
+        let message = &message;
         let mut refresh = false;
         for _attempt in 0..3 {
             let op = self.seal_insert(message, refresh).await?;
@@ -1211,7 +1294,29 @@ impl Inner {
         for k in SERVER_META {
             kept.remove(*k);
         }
-        let payload = json!({ "v": ENVELOPE_VERSION, "body": message.get("body").cloned().unwrap_or(json!("")), "meta": Value::Object(kept), "media": {} });
+        // The keys of the files the message points to, so the people it goes to can open them.
+        let mut media = Map::new();
+        let mut srcs: Vec<String> = Vec::new();
+        for k in ["src", "poster", "motionClip"] {
+            if let Some(v) = meta.get(k).and_then(|x| x.as_str()) {
+                srcs.push(v.to_string());
+            }
+        }
+        if let Some(Value::Array(items)) = meta.get("items") {
+            srcs.extend(items.iter().filter_map(|it| it.get("src").and_then(|x| x.as_str()).map(|s| s.to_string())));
+        }
+        let once = meta.get("viewOnce").map(sync::truthy).unwrap_or(false);
+        for src in srcs {
+            if let Some(mid) = src.strip_prefix("/media/") {
+                if let Some(mut rec) = self.store.get("media", mid) {
+                    if once {
+                        rec["once"] = json!(true);
+                    }
+                    media.insert(mid.to_string(), rec);
+                }
+            }
+        }
+        let payload = json!({ "v": ENVELOPE_VERSION, "body": message.get("body").cloned().unwrap_or(json!("")), "meta": Value::Object(kept), "media": Value::Object(media) });
         let members = strs(&chat, "memberIds");
         let alone = members.iter().all(|m| m == &me);
         let kind = s(&chat, "kind");
@@ -1235,10 +1340,85 @@ impl Inner {
             }
         }
         let mut wire = message.clone();
+        if let Value::Object(m) = &mut wire {
+            m.remove("_upload");
+        }
         wire["body"] = json!("");
         wire["meta"] = Value::Object(clear);
         wire["cipher"] = json!(cipher);
         Ok(json!({ "type": "insert", "message": wire, "bumpUnread": false }))
+    }
+
+    async fn load_older(&self, chat_id: &str) -> bool {
+        let oldest = self.store.chat_messages(chat_id, None, 1_000_000).first().map(|(r, _)| i(r, "createdAt")).unwrap_or_else(|| self.server_now());
+        let Ok(res) = self.api.call("olderMessages", json!([chat_id, oldest])).await else { return false };
+        if failure_code(&res).is_some() {
+            return false;
+        }
+        let msgs = res.get("messages").and_then(|m| m.as_array()).cloned().unwrap_or_default();
+        if !msgs.is_empty() {
+            self.open_and_store(msgs).await;
+            self.notify(EngineEvent::MessagesChanged { chat_id: chat_id.to_string() });
+        }
+        res.get("more").and_then(|m| m.as_bool()).unwrap_or(false)
+    }
+
+    async fn edit(&self, message_id: &str, body: &str) {
+        let Some((raw, opened)) = self.store.message(message_id) else { return };
+        let m = opened.clone().unwrap_or(raw.clone());
+        let chat_id = s(&m, "chatId").to_string();
+        let (chat, me, sender_keys) = {
+            let c = self.copy.read().unwrap();
+            let Some(chat) = c.chat(&chat_id).cloned() else { return };
+            (chat, c.me_id(), c.singles.get("senderKeys").map(sync::truthy).unwrap_or(false))
+        };
+        if s(&m, "senderId") != me {
+            return;
+        }
+        let mut meta = m.get("meta").and_then(|x| x.as_object()).cloned().unwrap_or_default();
+        if let Some(rk) = self.reaction_key(&m) {
+            meta.insert("rk".into(), json!(rk));
+        }
+        for k in SERVER_META {
+            meta.remove(*k);
+        }
+        let media = self.e2e.plain_for(message_id).and_then(|p| p.get("media").cloned()).unwrap_or(json!({}));
+        let payload = json!({ "v": ENVELOPE_VERSION, "body": body, "meta": Value::Object(meta), "media": media });
+        let members = strs(&chat, "memberIds");
+        let alone = members.iter().all(|x| x == &me);
+        for refresh in [false, true] {
+            let cipher = if sender_keys && s(&chat, "kind") != "direct" {
+                self.e2e.seal_for_group(&chat_id, message_id, &payload, refresh, Some(&members)).await
+            } else {
+                self.e2e.seal_for(&payload, &members, alone).await
+            };
+            let Ok(cipher) = cipher else { return };
+            let before = self.e2e.plain_for(message_id);
+            self.e2e.remember_plain(message_id, &payload);
+            let res = self.api.commit(&json!({ "type": "edit", "messageId": message_id, "body": "", "cipher": cipher }), &self.client_id).await;
+            match res.as_ref().ok().and_then(failure_code) {
+                None if res.is_ok() => break,
+                Some(code) if RESEAL.contains(&code.as_str()) => {
+                    if let Some(b) = before {
+                        self.e2e.remember_plain(message_id, &b);
+                    }
+                    continue;
+                }
+                _ => {
+                    if let Some(b) = before {
+                        self.e2e.remember_plain(message_id, &b);
+                    }
+                    break;
+                }
+            }
+        }
+        // Shown at once with the new words; the server's copy follows with the next sync.
+        let mut shown = m.clone();
+        shown["body"] = json!(body);
+        shown["edited"] = json!(true);
+        let _ = self.store.set_opened(message_id, &shown);
+        self.notify(EngineEvent::MessagesChanged { chat_id: chat_id.clone() });
+        self.want_sync();
     }
 
     async fn react(&self, message_id: &str, emoji: &str) {
@@ -1255,7 +1435,12 @@ impl Inner {
 
     async fn media(&self, src: &str) -> Result<Vec<u8>, EngineError> {
         let id = src.rsplit('/').next().unwrap_or_default().to_string();
-        let bytes = self.api.get_bytes(src).await.map_err(api_err)?;
+        // A file of this device's still on its way up opens from the copy kept for sending.
+        let local = format!("{}/outbox/{id}", self.dir.trim_end_matches('/'));
+        let bytes = match std::fs::read(&local) {
+            Ok(b) => b,
+            Err(_) => self.api.get_bytes(src).await.map_err(api_err)?,
+        };
         let Some(record) = self.store.get("media", &id) else { return Ok(bytes) };
         crate::media::open_file(&record, &bytes).ok_or_else(|| fail("media.badKey"))
     }

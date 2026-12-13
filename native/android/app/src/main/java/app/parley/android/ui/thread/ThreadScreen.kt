@@ -6,6 +6,7 @@ import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -101,6 +102,7 @@ private sealed interface Item {
 
     data class Msg(val m: MessageRow, val run: Run, val time: String) : Item { override val key = m.id }
     data class Day(val label: String, val at: Long) : Item { override val key = "day:$at" }
+    data class Waiting(val count: Int, val first: String) : Item { override val key = "waiting:$first" }
     data object Lock : Item { override val key = "lock" }
 }
 
@@ -116,7 +118,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val typing = typingAll[chatId].orEmpty()
     val group = chat?.kind != "direct"
     var replyTo by remember { mutableStateOf<MessageRow?>(null) }
+    var editing by remember { mutableStateOf<MessageRow?>(null) }
     var menuFor by remember { mutableStateOf<MessageRow?>(null) }
+    var viewing by remember { mutableStateOf<String?>(null) }
+    var picked by remember { mutableStateOf<android.net.Uri?>(null) }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) picked = uri }
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val items = remember(messages) { buildItems(messages) }
@@ -124,6 +130,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     // Everything here has been seen: the chat's unread count goes, and the other side's ticks turn read.
     LaunchedEffect(messages.size, chat?.unread) { if ((chat?.unread ?: 0) > 0) repo.read(chatId) }
     // A new message of mine, or one arriving while at the bottom, keeps the newest in view.
+    // Scrolled up near the oldest message kept here: the server's older page comes in.
+    var more by remember(chatId) { mutableStateOf(true) }
+    val nearTop by remember { derivedStateOf { val info = list.layoutInfo; info.totalItemsCount > 0 && (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 6 } }
+    LaunchedEffect(nearTop, more) { if (nearTop && more) more = repo.engine.loadOlder(chatId) }
     val newest = messages.lastOrNull()?.id
     LaunchedEffect(newest) {
         if (newest != null && (list.firstVisibleItemIndex <= 2 || messages.lastOrNull()?.mine == true)) list.animateScrollToItem(0)
@@ -138,10 +148,12 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 contentPadding = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 64.dp, bottom = 10.dp),
             ) {
+                if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") { TypingBubble() }
                 items(items, key = { it.key }, contentType = { it::class }) { item ->
                     when (item) {
-                        is Item.Msg -> MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) })
+                        is Item.Msg -> MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
                         is Item.Day -> DayLabel(item.label)
+                        is Item.Waiting -> WaitingCard(item.count)
                         Item.Lock -> LockNotice()
                     }
                 }
@@ -150,6 +162,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 chatId = chatId,
                 replyTo = replyTo,
                 onCancelReply = { replyTo = null },
+                editing = editing,
+                onCancelEdit = { editing = null },
+                onEdit = { id, text -> repo.engine.editMessage(id, text); editing = null },
+                onAttach = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 onSend = { text ->
                     repo.send(chatId, text, replyTo?.id)
                     replyTo = null
@@ -162,12 +178,14 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         AnimatedVisibility(!atBottom, Modifier.align(Alignment.BottomEnd).imePadding().navigationBarsPadding().padding(end = 14.dp, bottom = 84.dp), enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
             CircleButton(Lucide.arrowDown, "Newest", size = 42.dp) { scope.launch { list.animateScrollToItem(0) } }
         }
+        picked?.let { uri -> PhotoSend(uri, chatId, replyTo?.id) { picked = null; replyTo = null; scope.launch { list.animateScrollToItem(0) } } }
+        viewing?.let { src -> PhotoViewer(src) { viewing = null } }
         menuFor?.let { m ->
             MessageMenu(m, onDismiss = { menuFor = null }, onReact = { e ->
                 val mine = m.reactions.firstOrNull { it.mine }?.emoji
                 repo.react(m.id, if (mine == e) "" else e)
                 menuFor = null
-            }, onReply = { replyTo = m; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null })
+            }, onReply = { replyTo = m; menuFor = null }, onEdit = { editing = m; replyTo = null; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null })
         }
     }
 }
@@ -181,6 +199,18 @@ private fun buildItems(messages: List<MessageRow>): List<Item> {
             out.add(Item.Day(When.day(m.createdAt), day))
             lastDay = day
         }
+        // A run of messages this phone can't open yet shows as one card, not a bubble each.
+        if (m.waiting && !m.mine) {
+            val lastItem = out.lastOrNull()
+            if (lastItem is Item.Waiting) {
+                out[out.lastIndex] = lastItem.copy(count = lastItem.count + 1)
+                continue
+            }
+            if (messages.getOrNull(i + 1)?.waiting == true) {
+                out.add(Item.Waiting(1, m.id))
+                continue
+            }
+        }
         val prev = messages.getOrNull(i - 1)
         val next = messages.getOrNull(i + 1)
         val first = prev == null || prev.senderId != m.senderId || When.dayKey(prev.createdAt) != day || m.createdAt - prev.createdAt > 5 * 60_000
@@ -193,7 +223,7 @@ private fun buildItems(messages: List<MessageRow>): List<Item> {
 }
 
 @Composable
-private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, onReply: () -> Unit, onHold: () -> Unit, onRetry: () -> Unit) {
+private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, onReply: () -> Unit, onHold: () -> Unit, onRetry: () -> Unit, onOpenMedia: (String) -> Unit) {
     val m = item.m
     val feel = LocalHapticFeedback.current
     val drag = remember { Animatable(0f) }
@@ -244,7 +274,8 @@ private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, onReply: 
                     group,
                     item.time,
                     bubbleMax,
-                    Modifier.pointerInput(m.id) {
+                    onOpenMedia = onOpenMedia,
+                    modifier = Modifier.pointerInput(m.id) {
                         detectTapGestures(
                             onLongPress = {
                                 feel.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -284,6 +315,32 @@ private fun Reactions(m: MessageRow, modifier: Modifier) {
     }
 }
 
+/** Three dots that rise and fall while someone writes, in an incoming bubble. */
+@Composable
+private fun TypingBubble() {
+    val c = P.colors
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "typing")
+    val phase by t.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(1100, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "phase",
+    )
+    Box(Modifier.fillMaxWidth().padding(start = 10.dp, top = 6.dp, bottom = 2.dp)) {
+        Row(
+            Modifier.clip(RoundedCornerShape(18.dp)).background(c.bubbleIn).padding(horizontal = 14.dp, vertical = 13.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            for (k in 0 until 3) {
+                val local = ((phase - k * 0.16f) % 1f + 1f) % 1f
+                val lift = if (local < 0.4f) kotlin.math.sin(local / 0.4f * Math.PI).toFloat() else 0f
+                Box(Modifier.size(7.dp).graphicsLayer { translationY = -lift * 5f; alpha = 0.45f + 0.55f * lift }.clip(CircleShape).background(c.mutedForeground))
+            }
+        }
+    }
+}
+
 @Composable
 private fun DayLabel(label: String) {
     val c = P.colors
@@ -297,11 +354,34 @@ private fun DayLabel(label: String) {
 @Composable
 private fun LockNotice() {
     val c = P.colors
-    Box(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
         Row(Modifier.clip(RoundedCornerShape(14.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f)
             Spacer(Modifier.width(6.dp))
             Txt("Messages and calls are end-to-end encrypted.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+    }
+}
+
+/** Messages from before this phone joined the account, or ones whose key hasn't reached it: one card, with a way to ask again. */
+@Composable
+private fun WaitingCard(count: Int) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val scope = rememberCoroutineScope()
+    var asked by remember { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 10.dp), contentAlignment = Alignment.Center) {
+        Column(Modifier.clip(RoundedCornerShape(18.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(18.dp)).padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Txt(
+                "$count earlier messages are on your other devices. Open Parley on one of them and tap Share to read them here.",
+                P.type.subhead,
+                color = c.mutedForeground,
+                align = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+            Spacer(Modifier.height(10.dp))
+            Box(Modifier.clip(CircleShape).background(c.muted).press(enabled = !asked) { asked = true; scope.launch { repo.engine.askForEarlier() } }.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Txt(if (asked) "Asked" else "Ask again", P.type.subhead, weight = FontWeight.SemiBold)
+            }
         }
     }
 }
@@ -353,11 +433,12 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */
 @Composable
-private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> Unit, onSend: (String) -> Unit) {
+private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     var text by rememberSaveable(chatId) { mutableStateOf("") }
     val focus = LocalFocusManager.current
+    LaunchedEffect(editing?.id) { if (editing != null) text = editing.body }
     var lastTyping by remember { mutableLongStateOf(0L) }
     LaunchedEffect(text) {
         val now = System.currentTimeMillis()
@@ -371,6 +452,14 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
         }
     }
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 10.dp, end = 10.dp, bottom = 8.dp, top = 4.dp)) {
+        AnimatedVisibility(editing != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            editing?.let { e ->
+                Row(Modifier.fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(16.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(16.dp)).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.weight(1f)) { ReplyQuote("Edit message", e.body, false) }
+                    Box(Modifier.size(36.dp).press { onCancelEdit(); text = "" }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp) }
+                }
+            }
+        }
         AnimatedVisibility(replyTo != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             replyTo?.let { r ->
                 Row(Modifier.fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(16.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(16.dp)).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -380,7 +469,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
             }
         }
         Row(verticalAlignment = Alignment.Bottom) {
-            Box(Modifier.size(46.dp).shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).press { }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(46.dp).shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).press(onClick = onAttach), contentAlignment = Alignment.Center) {
                 Icon(Lucide.plus, c.foreground, size = 22.dp, stroke = 2f)
             }
             Spacer(Modifier.width(8.dp))
@@ -419,14 +508,15 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                         .background(c.primary)
                         .press(haptic = canSend) {
                             if (canSend) {
-                                onSend(text.trim())
+                                val e = editing
+                                if (e != null) onEdit(e.id, text.trim()) else onSend(text.trim())
                                 text = ""
                                 focus.clearFocus()
                             }
                         },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(if (canSend) Lucide.arrowUp else Lucide.mic, c.onPrimary, size = 20.dp, stroke = 2.2f)
+                    Icon(if (editing != null) Lucide.check else if (canSend) Lucide.arrowUp else Lucide.mic, c.onPrimary, size = 20.dp, stroke = 2.2f)
                 }
             }
         }
@@ -435,7 +525,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
 
 /** Held on a message: a bar of reactions and what can be done with it, over a dimmed chat. */
 @Composable
-private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit) {
+private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onEdit: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit) {
     val c = P.colors
     val context = LocalContext.current
     val appear = remember { Animatable(0f) }
@@ -473,6 +563,7 @@ private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) 
                     (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("message", m.body))
                     onDismiss()
                 }
+                if (m.mine && m.kind == "text" && !m.deleted && System.currentTimeMillis() - m.createdAt < 15 * 60_000) MenuRow("Edit", Lucide.pencil, onClick = onEdit)
                 MenuRow(if (m.starred) "Unstar" else "Star", Lucide.star, onClick = onStar)
                 MenuRow("Delete for me", Lucide.trash, danger = true) { onDelete(false) }
                 if (m.mine && !m.deleted) MenuRow("Delete for everyone", Lucide.trash, danger = true) { onDelete(true) }

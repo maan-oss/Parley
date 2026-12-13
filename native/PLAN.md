@@ -75,3 +75,20 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   live loop, outbox, rows for screens), model (UniFFI records). Cross-compiles for aarch64-linux-android (NDK r27c).
 - Tests: `cargo test --lib` (pq, secret, hashes); `cargo test --test live` (two native devices: DMs, reply, sealed reaction,
   10 messages) all pass on :3100; probe `$S/probe/interop.mjs` (examples/agent.rs + website): native<->web both ways, 0 undecryptable.
+- 2026-12-14 01:50 — Android app (native/android, applicationId app.parley.messenger.beta, "Parley Native"): Kotlin + Compose
+  (AGP 9.5.3, Gradle 9.9.4, compileSdk 37.1, Compose BOM 2026.12.00, Kotlin 2.5). Screens: welcome/sign in/create account (+
+  Turnstile WebView only when the server has a site key), Chats (filters, long-press actions), chat (bubbles, replies, sealed
+  reactions, swipe to reply, hold menu with react/reply/copy/edit/star/delete, typing bubble, photos with blurred previews,
+  full-screen viewer, photo send with caption, waiting card with Ask again, older pages on scroll), New chat, Updates (who has
+  updates), Connect, Calls (log), Settings, profile, person + safety number. iOS push/pop + edge swipe + predictive back.
+- Engine additions: history sharing for a new device (tested: website taps Share, native reads the earlier messages), photos both
+  ways (tested with the website), edits, pin/archive/mute, older pages (olderMessages), server time skew from Date headers.
+- Screen tests (Robolectric NATIVE graphics + Roborazzi, real engine on :3100): `./gradlew testDebugUnitTest`; shots in native/shots.
+
+## Not done yet (next sessions)
+- Alerts while the app is closed: FCM needs this app id registered in Firebase (user's console), then the server's push to it.
+- Voice messages (record/play), video (Media3), documents, stickers/GIFs, polls/events/locations drawn natively.
+- Status viewing/posting, calls (libwebrtc + SFU frame encryption), group creation/admin, Plus, backup restore.
+- Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
+- iOS app (SwiftUI over the same engine via UniFFI Swift).
+- Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.

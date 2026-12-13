@@ -29,6 +29,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -54,7 +58,7 @@ import kotlin.math.max
 data class Run(val first: Boolean, val last: Boolean)
 
 @Composable
-fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier = Modifier) {
+fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier = Modifier, onOpenMedia: (String) -> Unit = {}) {
     val c = P.colors
     val mine = m.mine
     val big = 18.dp
@@ -87,8 +91,8 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
                 Txt("Forwarded", P.type.footnote.copy(fontStyle = FontStyle.Italic), color = meta)
             }
         }
-        m.reply?.let { r -> ReplyQuote(r.senderName.ifEmpty { if (r.mine) "You" else "" }, r.text.ifEmpty { previewText(r.kind, "") }, mine, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp)) }
-        if (hasMedia) MediaBlock(m, maxWidth)
+        m.reply?.let { r -> ReplyQuote(if (r.mine) "You" else r.senderName, r.text.ifEmpty { previewText(r.kind, "") }, mine, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp)) }
+        if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
         when {
             m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
@@ -179,20 +183,33 @@ fun ReplyQuote(name: String, text: String, mine: Boolean, modifier: Modifier = M
 
 /** A photo or a video's still: drawn from a tiny preview at once, then the real picture fades in when opened. */
 @Composable
-private fun MediaBlock(m: MessageRow, maxWidth: Dp) {
+private fun MediaBlock(m: MessageRow, maxWidth: Dp, onOpen: (String) -> Unit) {
     val media = m.media.first()
     val repo = ParleyApp.instance.repo
     var bmp by remember(media.src) { mutableStateOf<Bitmap?>(repo.cachedPicture(media.src)) }
+    val thumb = remember(media.thumb) { if (media.thumb.isNotEmpty()) app.parley.android.data.Photos.fromDataUrl(media.thumb) else null }
     LaunchedEffect(media.src) {
         if (bmp == null && (m.kind == "image" || m.kind == "sticker" || m.kind == "album")) bmp = repo.picture(media.src)
     }
+    val shown by androidx.compose.animation.core.animateFloatAsState(if (bmp != null) 1f else 0f, androidx.compose.animation.core.tween(220), label = "photoIn")
     val ratio = if (media.width > 0 && media.height > 0) (media.width.toFloat() / media.height).coerceIn(0.56f, 1.8f) else 1f
-    Box(Modifier.width(maxWidth - 6.dp).aspectRatio(ratio).clip(RoundedCornerShape(15.dp)).background(P.colors.muted), contentAlignment = Alignment.Center) {
+    Box(
+        Modifier
+            .width(maxWidth - 6.dp)
+            .aspectRatio(ratio)
+            .clip(RoundedCornerShape(15.dp))
+            .background(P.colors.muted)
+            .then(if (bmp != null) Modifier.pointerInput(media.src) { detectTapGestures(onTap = { onOpen(media.src) }) } else Modifier),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (thumb != null && shown < 1f) {
+            Image(thumb.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().blur(14.dp))
+        } else if (bmp == null) {
+            Icon(if (m.kind == "video") Lucide.video else Lucide.image, P.colors.mutedForeground, size = 28.dp, stroke = 1.6f)
+        }
         val b = bmp
         if (b != null) {
-            Image(b.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize())
-        } else {
-            Icon(if (m.kind == "video") Lucide.video else Lucide.image, P.colors.mutedForeground, size = 28.dp, stroke = 1.6f)
+            Image(b.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.matchParentSize().graphicsLayer { alpha = shown })
         }
         if (m.kind == "video") {
             Box(Modifier.size(52.dp).clip(CircleShape).background(Color.Black.copy(alpha = 0.45f)), contentAlignment = Alignment.Center) {

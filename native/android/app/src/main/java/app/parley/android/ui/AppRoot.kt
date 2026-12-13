@@ -32,12 +32,29 @@ fun AppRoot() {
         AnimatedContent(signedIn, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
         }
+        app.parley.android.ui.components.Overlays.current?.invoke()
     }
 }
 
 @Composable
 private fun SignedIn() {
     val nav = rememberNavigator()
+    val repo = ParleyApp.instance.repo
+    val open by repo.openRequest.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(open) {
+        open?.let {
+            nav.push(Route.Thread(it))
+            repo.openRequest.value = null
+        }
+    }
+    // Alerts need the phone's permission (Android 13 and later): asked once, when there is a way to deliver them.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        if (android.os.Build.VERSION.SDK_INT >= 33 && app.parley.android.push.Alerts.available(context) &&
+            androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) ask.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
     NavHost(nav) { route ->
         when (route) {
             Route.Main -> MainScreen(nav)

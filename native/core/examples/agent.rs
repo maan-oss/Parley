@@ -46,8 +46,19 @@ fn main() {
                 Ok(id) => json!({ "ok": true, "id": id }),
                 Err(err) => json!({ "ok": false, "code": err.to_string() }),
             },
+            "photo" => {
+                let bytes = std::fs::read(g("path")).unwrap_or_default();
+                match e.send_photo(g("chat"), bytes, g("mime"), c.get("w").and_then(|x| x.as_i64()).unwrap_or(0) as i32, c.get("h").and_then(|x| x.as_i64()).unwrap_or(0) as i32, String::new(), g("caption"), None) {
+                    Ok(id) => json!({ "ok": true, "id": id }),
+                    Err(err) => json!({ "ok": false, "code": err.to_string() }),
+                }
+            }
+            "media" => match rt.block_on(e.media(g("src"))) {
+                Ok(b) => json!({ "ok": true, "bytes": b.len(), "head": b.iter().take(4).map(|x| format!("{x:02x}")).collect::<String>() }),
+                Err(err) => json!({ "ok": false, "code": err.to_string() }),
+            },
             "chats" => json!(e.chats().iter().map(|c| json!({ "id": c.id, "kind": c.kind, "name": c.name, "unread": c.unread, "preview": c.preview.as_ref().map(|p| p.text.clone()) })).collect::<Vec<_>>()),
-            "messages" => json!(e.messages(g("chat"), None, 200).iter().map(|m| json!({ "id": m.id, "body": m.body, "mine": m.mine, "ticks": m.ticks, "waiting": m.waiting, "kind": m.kind })).collect::<Vec<_>>()),
+            "messages" => json!(e.messages(g("chat"), None, 200).iter().map(|m| json!({ "id": m.id, "body": m.body, "mine": m.mine, "ticks": m.ticks, "waiting": m.waiting, "kind": m.kind, "media": m.media.iter().map(|x| json!({ "src": x.src, "mime": x.mime, "w": x.width })).collect::<Vec<_>>() })).collect::<Vec<_>>()),
             "wait" => {
                 let start = Instant::now();
                 let timeout = c.get("timeout").and_then(|x| x.as_u64()).unwrap_or(20_000);

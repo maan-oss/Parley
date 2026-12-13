@@ -87,6 +87,8 @@ impl CookieStore for Cookies {
 }
 
 pub struct Api {
+    /// Server time minus this device's time, in ms, from the server's Date header (messages are stamped in server time).
+    pub skew: std::sync::atomic::AtomicI64,
     pub base: String,
     http: reqwest::Client,
     stream_http: reqwest::Client,
@@ -116,7 +118,7 @@ impl Api {
             }
             b.build().expect("an HTTP client")
         };
-        Api { base: base.trim_end_matches('/').to_string(), http: build(Some(Duration::from_secs(45))), stream_http: build(None), cookies }
+        Api { skew: std::sync::atomic::AtomicI64::new(0), base: base.trim_end_matches('/').to_string(), http: build(Some(Duration::from_secs(45))), stream_http: build(None), cookies }
     }
 
     fn url(&self, path: &str) -> String {
@@ -171,6 +173,13 @@ impl Api {
             Ok(r) => r,
             Err(_) => return SyncAnswer::Failed,
         };
+        if let Some(date) = res.headers().get("date").and_then(|d| d.to_str().ok()).and_then(|d| httpdate::parse_http_date(d).ok()) {
+            if let Ok(server) = date.duration_since(std::time::UNIX_EPOCH) {
+                // The Date header is to the second; a skew under two seconds is left alone.
+                let skew = server.as_millis() as i64 + 500 - crate::util::now_ms();
+                self.skew.store(if skew.abs() < 2000 { 0 } else { skew }, std::sync::atomic::Ordering::Relaxed);
+            }
+        }
         match res.status().as_u16() {
             200 => match res.json::<Value>().await {
                 Ok(v) => SyncAnswer::Delta(v),
@@ -251,6 +260,27 @@ impl Api {
                 }
             }
         }
+    }
+
+    /// Puts a sealed file on the server (app/media/[id], PUT): up to 12 MB in one request.
+    pub async fn put_media(&self, id: &str, bytes: Vec<u8>) -> Result<Value, ApiError> {
+        let res = self
+            .stream_http
+            .put(self.url(&format!("/media/{id}")))
+            .header("Content-Type", "application/octet-stream")
+            .body(bytes)
+            .timeout(std::time::Duration::from_secs(120))
+            .send()
+            .await
+            .map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status >= 500 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
     }
 
     /// A file's bytes (sealed media, a photo).

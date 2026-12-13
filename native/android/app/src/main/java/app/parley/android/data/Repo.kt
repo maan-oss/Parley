@@ -40,6 +40,8 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
     private val _typing = MutableStateFlow<Map<String, Map<String, String>>>(emptyMap())
     val typing: StateFlow<Map<String, Map<String, String>>> = _typing.asStateFlow()
     private val versions = MutableStateFlow<Map<String, Long>>(emptyMap())
+    /** A chat to open, from an alert that was tapped. */
+    val openRequest = MutableStateFlow<String?>(null)
     private val chatsDirty = Channel<Unit>(Channel.CONFLATED)
     private val startLock = Mutex()
 
@@ -79,6 +81,7 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
             engine.start()
             _me.value = engine.me()
             _chats.value = engine.chats()
+            app.parley.android.push.Alerts.register(app.parley.android.ParleyApp.instance)
         } catch (e: EngineException) {
             if (e.code() == "session.signInAgain") _signedIn.value = false
         }
@@ -133,6 +136,15 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
         engine.sendText(chatId, text, replyTo)
     } catch (e: EngineException) {
         null
+    }
+
+    /** Sends a photo picked from the phone: sized and sealed off the main thread; it shows in the chat at once. */
+    suspend fun sendPhoto(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?): Boolean = withContext(Dispatchers.Default) {
+        val p = Photos.prepare(context, uri) ?: return@withContext false
+        val id = try { engine.sendPhoto(chatId, p.bytes, p.mime, p.width, p.height, p.thumb, caption, replyTo) } catch (e: EngineException) { return@withContext false }
+        engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.firstOrNull()?.let { pictures.put(it.src, p.bitmap) }
+        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        true
     }
 
     fun react(messageId: String, emoji: String) = engine.react(messageId, emoji)

@@ -69,6 +69,12 @@ fn direct_messages_between_two_native_devices() {
         let bm = b.messages(chat.clone(), None, 100);
         (0..5).all(|n| am.iter().any(|m| m.body == format!("b{n}")) && bm.iter().any(|m| m.body == format!("a{n}")))
     });
+    // An edit, sealed again, reaches the other side.
+    a.edit_message(sent.clone(), "Hello from native Ana (edited)".into());
+    wait_for(&rt, "Ben sees the edit", || b.messages(chat.clone(), None, 100).iter().any(|m| m.id == sent && m.body == "Hello from native Ana (edited)" && m.edited));
+    // Pinning a chat.
+    b.set_chat(chat.clone(), Some(true), None, None);
+    wait_for(&rt, "Ben's chat pinned", || b.chats().iter().any(|c| c.id == chat && c.pinned));
     let _ = SignInOutcome::Done;
     drop(rt);
 }

@@ -17,9 +17,22 @@ import app.parley.android.ui.theme.Light
 import app.parley.android.ui.theme.ParleyTheme
 
 class MainActivity : ComponentActivity() {
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    /** An alert that was tapped opens its chat. */
+    private fun handle(intent: android.content.Intent?) {
+        val url = intent?.getStringExtra("url") ?: return
+        val chat = url.removePrefix("/chats/").takeIf { url.startsWith("/chats/") && it.isNotEmpty() } ?: return
+        ParleyApp.instance.repo.openRequest.value = android.net.Uri.decode(chat)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        handle(intent)
         setContent {
             val dark = isSystemInDarkTheme()
             LaunchedEffect(dark) {

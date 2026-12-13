@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -59,6 +60,7 @@ fun ChatsScreen(nav: Navigator) {
     val typing by repo.typing.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     var filter by rememberSaveable { mutableStateOf(Filter.All) }
+    var held by remember { mutableStateOf<ChatRow?>(null) }
     val shown = remember(chats, query, filter) {
         chats.filter { c ->
             !c.locked &&
@@ -89,22 +91,44 @@ fun ChatsScreen(nav: Navigator) {
             item(key = "empty", contentType = "empty") { EmptyChats(query.isNotBlank() || filter != Filter.All) { nav.push(Route.NewChat) } }
         }
         items(shown, key = { it.id }, contentType = { "chat" }) { chat ->
-            ChatRowItem(chat, typing[chat.id].orEmpty()) { nav.push(Route.Thread(chat.id)) }
+            ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { held = chat }) { nav.push(Route.Thread(chat.id)) }
+        }
+    }
+    androidx.compose.runtime.LaunchedEffect(held) {
+        val chat = held ?: return@LaunchedEffect
+        app.parley.android.ui.components.Overlays.show {
+        app.parley.android.ui.components.ActionSheet(
+            chat.name,
+            listOfNotNull(
+                app.parley.android.ui.components.SheetAction(if (chat.pinned) "Unpin" else "Pin", Lucide.pin) { repo.engine.setChat(chat.id, !chat.pinned, null, null) },
+                app.parley.android.ui.components.SheetAction(if (chat.muted) "Unmute" else "Mute", Lucide.bellOff) { repo.engine.setChat(chat.id, null, null, !chat.muted) },
+                if (chat.unread > 0) app.parley.android.ui.components.SheetAction("Mark as read", Lucide.checkCheck) { repo.read(chat.id) } else null,
+                app.parley.android.ui.components.SheetAction(if (chat.archived) "Unarchive" else "Archive", Lucide.archive) { repo.engine.setChat(chat.id, null, !chat.archived, null) },
+            ),
+        ) {
+            held = null
+            app.parley.android.ui.components.Overlays.close()
+        }
         }
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onOpen: () -> Unit) {
+private fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () -> Unit, onOpen: () -> Unit) {
     val c = P.colors
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
     val bg by animateColorAsState(if (pressed) c.muted else c.background, label = "rowPress")
+    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
     Row(
         Modifier
             .fillMaxWidth()
             .background(bg)
-            .clickable(interactionSource = source, indication = null, onClick = onOpen)
+            .combinedClickable(interactionSource = source, indication = null, onLongClick = {
+                feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                onHold()
+            }, onClick = onOpen)
             .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -165,8 +189,8 @@ private fun PreviewLine(chat: ChatRow, typing: Map<String, String>) {
 }
 
 fun previewText(kind: String, text: String): String = when (kind) {
-    "image" -> if (text.isNotBlank()) "Photo · $text" else "Photo"
-    "video" -> if (text.isNotBlank()) "Video · $text" else "Video"
+    "image" -> text.ifBlank { "Photo" }
+    "video" -> text.ifBlank { "Video" }
     "album" -> "Photos"
     "voice" -> "Voice message"
     "document" -> "Document"

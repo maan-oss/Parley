@@ -3,6 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Alerts while the app is closed need this app's Firebase file (from the Firebase console, for app.parley.messenger.beta).
+// Without it the app builds and runs the same, with no alerts.
+if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
+
 repositories {
     google()
     mavenCentral()
@@ -80,6 +84,7 @@ dependencies {
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("net.java.dev.jna:jna:5.19.1@aar")
+    implementation("com.google.firebase:firebase-messaging:26.0.3")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")
