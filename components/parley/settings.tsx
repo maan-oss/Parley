@@ -10,7 +10,7 @@ import { useRouter } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ComponentProps, type FormEvent, type ReactNode } from "react";
 import { Bell, Check, ChevronDown, PhoneIncoming, CircleHelp, ScrollText, Contrast, Database, Download, FileUp, Lock, Compass, LogOut, MessageCircle, Palette, PhoneOff, Smartphone, ShieldCheck, WandSparkles, Trash2, Type, User, Wallpaper, Zap, Sparkles, KeyRound, Timer, History, Image as ImageIcon, Archive, Link2, LockOpen, Eye, Play, Keyboard, QrCode, SmilePlus, Vibrate, Store, Mic, EyeOff, Clock3, MoonStar, ShieldHouse, UserRoundX, ImageOff, Globe, Link2Off, Ban, BellRing, CircleDashed, CircleUserRound, Clock, Info, Users, Volume2, AudioLines, UserPlus, MessageSquare, FileText, RotateCcw, HardDrive, Signal, Wifi, Headphones, ImageUp, BadgeCheck, type LucideIcon, Settings2, LockKeyhole, Fingerprint, LifeBuoy } from "lucide-react";
 import { Send, StrictShield } from "./glyphs";
-import { PlusGiftButton, PlusPanel, usePlusPlace } from "./plus";
+import { PlusPanel, usePlusPlace } from "./plus";
 import { PlusColourPage, PlusIconPage, RingtoneSheet, ringtoneName } from "./plus-pages";
 import { PhoneGlyph as Phone, VideoGlyph as Video } from "./call-glyphs";
 import { TimeField } from "./time-field";
@@ -405,7 +405,7 @@ function SettingsSection({ section }: { section: string }) {
     <>
       <SubHeader
         title={t(title ?? "settings.section.notFound")}
-        trailing={seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : section === "plus" ? <PlusGiftButton /> : undefined}
+        trailing={seal ? <LockChip inline label={t("info.encryption.title")} title={t("info.encryption.title")} text={seal} /> : undefined}
       />
       <ScrollPage>
         {title ? <SectionBody section={section} /> : <BackToSettings />}

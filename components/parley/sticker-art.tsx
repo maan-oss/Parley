@@ -45,12 +45,36 @@ function watch(el: Element, onChange: (on: boolean) => void): () => void {
   };
 }
 
+// While the keys or the emoji panel are moving (lib/keyboard-viewport.ts, composer.tsx). A sticker that comes into view then
+// starts once they have settled: its frames loading and decoding in the middle of the move, a panel's worth at once, were
+// what made the panel's rise and the message box riding the keys stutter.
+const MOVING = "[data-keyboard-move], [data-emoji-move], [data-emoji-swap]";
+
+// Off screen only once it has stayed off a moment: a tap in the panel's empty space, a row tucking away or the keyboard
+// moving can take a sticker out of view and back within a frame or two, and each time it dropped its frames for its still
+// and picked them up again, so the stickers flickered.
 function useOnScreen(ref: RefObject<Element | null>, enabled: boolean): boolean {
   const [on, setOn] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!enabled || !el) return;
-    return watch(el, setOn);
+    let off = 0;
+    let wait = 0;
+    const start = () => {
+      if (document.documentElement.matches(MOVING)) wait = window.setTimeout(start, 120);
+      else setOn(true);
+    };
+    const stop = watch(el, (now) => {
+      window.clearTimeout(off);
+      window.clearTimeout(wait);
+      if (now) start();
+      else off = window.setTimeout(() => setOn(false), 500);
+    });
+    return () => {
+      window.clearTimeout(off);
+      window.clearTimeout(wait);
+      stop();
+    };
   }, [ref, enabled]);
   return enabled && on;
 }

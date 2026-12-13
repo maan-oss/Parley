@@ -8,6 +8,16 @@ import { DEFAULT_APP_ICON, DEFAULT_APP_THEME, isAppIcon, isAppTheme, isCustomApp
 // is worked out in plus-custom.ts, loaded the first time someone has a colour of their own; until it has loaded, the page keeps
 // the colours it had. Resolves once the colour is on the page.
 let latest: string | null = null;
+// Every colour on the page changes in the same frame (globals.css, data-theme-switch, as a change of light or dark does): the
+// page's many fades, each of its own length, had the new colour arriving in patches, which read as a flicker. What marks itself
+// data-keep-motion (the chosen colour's ring, the mixer's knob) moves as ever.
+let snapFrame = 0;
+function snap(): void {
+  const root = document.documentElement;
+  root.setAttribute("data-theme-switch", "");
+  cancelAnimationFrame(snapFrame);
+  snapFrame = requestAnimationFrame(() => (snapFrame = requestAnimationFrame(() => root.removeAttribute("data-theme-switch"))));
+}
 export async function setCustomTheme(id: string | null): Promise<void> {
   if (typeof document === "undefined") return;
   latest = id;
@@ -24,7 +34,10 @@ export async function setCustomTheme(id: string | null): Promise<void> {
     document.head.append(el);
   }
   const css = customThemeCss(id);
-  if (el.textContent !== css) el.textContent = css;
+  if (el.textContent !== css) {
+    snap();
+    el.textContent = css;
+  }
 }
 
 let settled = "";
@@ -38,8 +51,11 @@ export function applyPlusLook(theme: unknown, icon: unknown, look?: unknown): vo
   const colours = custom ? "custom" : chosen;
   const show = () => {
     if (colours === DEFAULT_APP_THEME) {
-      if (root.dataset.plusTheme !== undefined) delete root.dataset.plusTheme;
+      if (root.dataset.plusTheme === undefined) return;
+      snap();
+      delete root.dataset.plusTheme;
     } else if (root.dataset.plusTheme !== colours) {
+      snap();
       root.dataset.plusTheme = colours;
     }
   };
@@ -51,6 +67,7 @@ export function applyPlusLook(theme: unknown, icon: unknown, look?: unknown): vo
   }
   const want = isPlusLook(look) ? look : undefined;
   if (look !== undefined && root.dataset.plusLook !== want) {
+    snap();
     if (want) root.dataset.plusLook = want;
     else delete root.dataset.plusLook;
     // The browser's bar follows the look's page colour (lib/theme.ts reads it off the page).

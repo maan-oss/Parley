@@ -2324,8 +2324,10 @@ export function PhotoEditor({
                   >
                     <span aria-hidden className="block size-full rounded-full ring-[2.5px] ring-white" style={{ background: pen.color }} />
                   </button>                </div>
+                <AnimatePresence initial={false}>
                 {colourShown && (
                   <ColourPopover
+                    key="pen-colours"
                     value={pen.color}
                     labels={{ dialog: t("media.editor.colour") }}
                     rtl={rtl}
@@ -2333,6 +2335,7 @@ export function PhotoEditor({
                     onClose={closeColour}
                   />
                 )}
+                </AnimatePresence>
               </div>
               {/* The stroke size sits under the tools for every ink and for the eraser: thin at the start, thick at the end. */}
               <SizeSlider

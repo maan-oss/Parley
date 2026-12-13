@@ -17,7 +17,7 @@ import type { RingtoneName } from "@/lib/ringtones";
 import { inPhoneApp } from "@/lib/native/plugin";
 import { useT } from "./i18n";
 import { Button, IconButton, Sheet, usePrefersReducedMotion } from "./ui";
-import { useInView } from "./plus-showcase";
+import { LOOKS, LookPhone, useInView } from "./plus-showcase";
 import { PlusStickerArt } from "./plus-sticker-art";
 import { ArtSprite } from "./sticker-sprite";
 import { PERK_ART, type PicturedPerk } from "./plus-art";
@@ -94,7 +94,8 @@ export function PerkSheet({ perk, onClose, onGet, getLabel, member = false, onOp
           </div>
           <p className="mt-3 text-[13.5px] font-semibold text-(--metal-mid) dark:text-(--metal-top)">{t("settings.plus.title")}</p>
           <h2 className="mt-1 text-[24px] leading-tight font-bold tracking-[-0.02em] text-balance">{t(p.row)}</h2>
-          <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t(p.text)}</p>
+          {/* Someone who has Plus already knows what it is: the drawer is the picture, the name and the way in. */}
+          {!member && <p className="mt-2 max-w-[340px] text-[15px] leading-snug text-pretty text-muted-foreground">{t(p.text)}</p>}
           <Button
             className="mt-6 w-full"
             data-plus-perk-go
@@ -122,7 +123,23 @@ export function PerkArt({ perk }: { perk: PerkKey }) {
   if (perk === "stickers") return <StickersArt />;
   if (perk === "icon") return <IconsArt />;
   if (perk === "ringtones") return <RingtonesArt />;
+  if (perk === "moving") return <MovingArt />;
   return <RenderedArt id={perk} />;
+}
+
+// A moving profile picture as it is in a chat: the top of a phone in the portrait header, the picture in it moving smoothly
+// (drawn by the page at the screen's own rate, not frames swapped).
+function MovingArt() {
+  const [ref, on] = useInView<HTMLDivElement>(0.3);
+  const reduce = usePrefersReducedMotion();
+  return (
+    <div ref={ref} className="relative h-full w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_72%,transparent)]">
+      <Glow />
+      <div className="absolute top-3 left-1/2 origin-top -translate-x-1/2 scale-[0.9]">
+        <LookPhone look={{ ...LOOKS[3], head: "portrait", moving: true }} on={on && !reduce} />
+      </div>
+    </div>
+  );
 }
 
 function Glow({ className }: { className?: string }) {
@@ -293,7 +310,9 @@ export function PerkMini({ perk, big = false }: { perk: PerkKey; big?: boolean }
     );
   else art = <ArtSprite art={PERK_ART[perk as PicturedPerk]} playing={false} className={big ? "size-[62px]" : "size-[40px]"} />;
   return (
-    <span aria-hidden className={cn("grid shrink-0 place-items-center bg-[color-mix(in_oklab,var(--metal-mid)_10%,transparent)]", big ? "size-[68px] rounded-[20px]" : "size-11 rounded-[14px]")}>
+    // A solid tile with a hairline edge, as an app's icon sits in a settings list (it was a pale tint of the metal, which read as
+    // a smudge behind the picture on the glass).
+    <span aria-hidden className={cn("crisp-face grid shrink-0 place-items-center overflow-hidden", big ? "size-[68px] rounded-[20px]" : "size-11 rounded-[14px]")}>
       {art}
     </span>
   );

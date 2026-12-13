@@ -6,7 +6,7 @@ import { goBack, useAppRouter } from "./app-nav";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-m";
-import { AtSign, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Globe, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Server, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, Languages, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
+import { AtSign, FolderInput, CalendarClock, Zap, Ellipsis, Bell, BellOff, Copy, Download, Share, Eraser, Eye, EyeOff, Pin, PinOff, Flag, Image as ImageIcon, ImageDown, Images, Link2, Mic, Lock, LockOpen, Palette, LogOut, Plus, QrCode, RotateCw, Search, Share2, Star, Timer, Trash2, UserCheck, UserX, Wallpaper, Users, FileText, Pencil, SlidersHorizontal, MessageCircle, ShieldCheck, ShieldOff, UserMinus, UserPlus, Heart, Tag, Tags, BellRing, ChevronDown, Radio, type LucideIcon } from "lucide-react";
 import { LiveNowSheet, liveNowLine, useLiveSharesIn } from "./live-now";
 import { Send } from "./glyphs";
 import { ChatMediaSheet, chatMediaSummary } from "./chat-media";
@@ -20,7 +20,6 @@ import { cleanTag, sealTag, useMemberTags } from "./member-tags";
 import { MEMBER_TAG_MAX, groupsInCommon, mayTag } from "@/lib/groups";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { useToggleFavorite } from "./favorite-toggle";
-import { nativeName } from "@/lib/meet";
 import { cn } from "@/lib/cn";
 import { copyToClipboard } from "@/lib/clipboard";
 import { isMuted, muteSummary } from "@/lib/mute";
@@ -43,7 +42,6 @@ import { chatBubble } from "@/lib/bubbles";
 import { PhotoViewer, type ViewerItem } from "./viewer";
 import { JoinRequestsSheet } from "./join-requests";
 import { VoiceNote, mediaItems } from "./messages";
-import { rememberServerAnswer, translationTarget, useTranslates } from "./translation";
 import { partnerOf } from "./thread";
 import { ScheduleSheet } from "./schedule";
 import { EditableBanner, EditablePhoto, ExpandLook, bannerTone, loadExpand } from "./profile-photo";
@@ -114,9 +112,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   // The group's invite link while its sheet is open.
   // The invite link's address, as shown and copied (with its key after #, for an encrypted group).
   const [invite, setInvite] = useState<string | null>(null);
-  const [translating, setTranslating] = useState(false);
-  // Translating is offered only where something here can do it (translation.tsx).
-  const translates = useTranslates();
   const [bannerOpen, setBannerOpen] = useState(false);
   // A band with no picture, its colour opened large all the same (expand-look.tsx).
   const [bandOpen, setBandOpen] = useState(false);
@@ -266,7 +261,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
   const canInvite = chat.kind === "group" && !chat.exited && canAddPeople;
   const canExport = !chat.advancedPrivacy;
   const first = partner?.name.split(" ")[0] ?? chat.name;
-  const language = nativeName(translationTarget(state));
   // A person's banner, as their privacy lets this viewer see it. A group's is its own banner picture, and its band takes the
   // group's colour unless the group has chosen one (chat.bannerHue).
   const banner = isGroup ? chat.banner ?? "" : partner?.banner || (selfChat ? state.me.banner : "") || "";
@@ -725,16 +719,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
             subtitle={disappearingOn ? <OneLine>{t("info.disappearing.rowOn", { length: disappearingLength(chat.disappearing as Exclude<Chat["disappearing"], "off">, locale) })}</OneLine> : undefined}
             onClick={() => setDis(true)}
           />
-          {!selfChat && translates && (
-            <Row
-              icon={Languages}
-              title={t("meet.translate.autoTitle")}
-              subtitle={chat.autoTranslate ? <OneLine>{language}</OneLine> : undefined}
-              trailing={<Switch checked={!!chat.autoTranslate} onChange={(v) => act({ type: "chat", chatId: chat.id, patch: { autoTranslate: v } })} label={t("meet.translate.autoTitle")} />}
-              chevron={false}
-              onClick={() => setTranslating(true)}
-            />
-          )}
           <Row icon={Wallpaper} title={t("thread.wallpaper.title")} subtitle={<OneLine>{wallLabel === bubbleLabel ? wallLabel : t("thread.wallpaper.summary", { wall: wallLabel, bubble: bubbleLabel })}</OneLine>} onClick={() => setWall(true)} />
         </Group>
 
@@ -893,7 +877,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
       </Sheet>
       <ScheduleSheet open={scheduling} onClose={() => setScheduling(false)} presetUserId={partner?.id} />
       <DisappearingSheet open={dis} onClose={() => setDis(false)} chat={chat} />
-      <TranslateSheet open={translating} onClose={() => setTranslating(false)} chat={chat} language={language} />
       <WallpaperSheet open={wall} onClose={() => setWall(false)} chat={chat} />
       <LiveNowSheet open={liveOpen} onClose={() => setLiveOpen(false)} chatId={chat.id} />
       {chat.kind === "direct" && partner && <SafetyNumberSheet open={safety} onClose={() => setSafety(false)} name={first} userIds={[state.me.id, partner.id]} />}
@@ -1036,39 +1019,6 @@ export function InfoScreen({ chatId, className }: { chatId: Id; className?: stri
 
 // How long new messages stay: off, a day, a week or three months. The current one is ticked; a tap sets it.
 // ----- Translation -----
-
-// Translating this chat: the switch for new messages, the language they come out in (from Meet people), whether Parley's
-// server may translate what this device can't, and how translating works, so nothing about it is a surprise.
-function TranslateSheet({ open, onClose, chat, language }: { open: boolean; onClose: () => void; chat: Chat; language: string }) {
-  const { act } = useApp();
-  const { t } = useI18n();
-  const on = !!chat.autoTranslate;
-  const toggle = (v: boolean) => act({ type: "chat", chatId: chat.id, patch: { autoTranslate: v } });
-  // The answer to "Translate with Parley's server?", given here or when it was asked (translation.tsx).
-  const server = chat.serverTranslate;
-  const toggleServer = (v: boolean) => {
-    rememberServerAnswer(chat.id, v);
-    act({ type: "chat", chatId: chat.id, patch: { serverTranslate: v } });
-  };
-  return (
-    <Sheet open={open} onClose={onClose} title={t("info.translate.title")}>
-      <div className="flex flex-col gap-4 px-5 pt-0.5 pb-6">
-        <Group className="mb-0">
-          <Row icon={Languages} title={t("meet.translate.autoTitle")} trailing={<Switch checked={on} onChange={toggle} label={t("meet.translate.autoTitle")} />} chevron={false} onClick={() => toggle(!on)} />
-          <Row icon={Globe} title={t("info.translate.into")} value={language} href="/settings/meet" />
-          <Row
-            icon={Server}
-            title={t("info.translate.server")}
-            subtitle={server === true ? t("info.translate.serverOn") : undefined}
-            trailing={<Switch checked={server === true} onChange={toggleServer} label={t("info.translate.server")} />}
-            chevron={false}
-            onClick={() => toggleServer(server !== true)}
-          />
-        </Group>
-      </div>
-    </Sheet>
-  );
-}
 
 // ----- Sharing: QR codes, a person's card, a group's invite link -----
 

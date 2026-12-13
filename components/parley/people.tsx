@@ -119,10 +119,11 @@ function PeopleView() {
       live = false;
     };
   });
+  // Asked whichever tab shows, so For you is ready to come back to at once (it no longer asks again on every switch).
   useEffect(() => {
-    if (tab !== "for-you" || pickingInterest) return;
+    if (pickingInterest) return;
     return askSuggested();
-  }, [tab, pickingInterest, key]);
+  }, [pickingInterest, key]);
 
   useEffect(() => {
     let live = true;
@@ -366,7 +367,8 @@ function PeopleView() {
   const holding = awaiting && !slow && held !== null;
   const sig = `${forYouKeyNow}|${pickingInterest ? "pick" : ""}`;
   if (!holding && forYou && held?.sig !== sig) setHeld({ key: forYouKeyNow, sig, status: forYouStatus });
-  const status = forYou ? (holding ? held.status : forYouStatus) : requestsStatus;
+  const forYouShown = holding ? held.status : forYouStatus;
+  const status = forYou ? forYouShown : requestsStatus;
   const cardsNode = forYou ? forYouCards : requestsCards;
   // A change of filter or tab fades what's shown over what was there. The status keeps one place in the page: its box holds
   // the height of a screen's empty picture, so moving between filters never moves the picture up and down, and on a phone it
@@ -380,15 +382,34 @@ function PeopleView() {
 
   // Where the page is along its choices (the tab, then the filter, then the interest), so a change of what it shows comes
   // in from the side of what was picked: measured each time the screen shown changes, from where it was the last time.
-  const at = forYou ? 1 + filters.findIndex((x) => x.value === filter) * 100 + (filter === "interests" && interest ? INTEREST_ORDER.indexOf(interest) + 1 : 0) : 10_000;
+  const forYouAt = 1 + filters.findIndex((x) => x.value === filter) * 100 + (filter === "interests" && interest ? INTEREST_ORDER.indexOf(interest) + 1 : 0);
+  const at = forYou ? forYouAt : 10_000;
   // How much stands over the list: no filters (Requests, or before setup), the filters, or the filters with the interests'
   // row. When that changes, the list moves up or down with it as it folds, so the next screen only fades in where it lands:
   // a slide from the side as well made it come in on a slant (from the top corner, then down) and judder.
   const over = forYou && hasProfile ? (filter === "interests" ? 2 : 1) : 0;
-  const [swap, setSwap] = useState({ key: shownKey, at, over, dx: 0 });
-  if (swap.key !== shownKey) setSwap({ key: shownKey, at, over, dx: swap.over === over ? swapShift(swap.at, at, dir === "rtl") : 0 });
-  else if (swap.over !== over) setSwap({ ...swap, over });
+  // On a phone the two tabs are two panes, both kept (below): what changes in place is For you's own screen, as its filters
+  // change. On a computer the side and the cards follow the tab and the filter together.
+  const swapKey = split ? shownKey : forYouKey;
+  const swapAt = split ? at : forYouAt;
+  const swapOver = split ? over : hasProfile ? (filter === "interests" ? 2 : 1) : 0;
+  const [swap, setSwap] = useState({ key: swapKey, at: swapAt, over: swapOver, dx: 0 });
+  if (swap.key !== swapKey) setSwap({ key: swapKey, at: swapAt, over: swapOver, dx: swap.over === swapOver ? swapShift(swap.at, swapAt, dir === "rtl") : 0 });
+  else if (swap.over !== swapOver) setSwap({ ...swap, over: swapOver });
   const still = useReduceMotion();
+
+  // A tab picked on a phone: its pane comes in a short way from the side it sits on, as it fades up (compositor only).
+  const forYouPane = useRef<HTMLDivElement>(null);
+  const requestsPane = useRef<HTMLDivElement>(null);
+  const tabWas = useRef(tab);
+  useLayoutEffect(() => {
+    if (tabWas.current === tab) return;
+    tabWas.current = tab;
+    const pane = (tab === "for-you" ? forYouPane : requestsPane).current;
+    if (!pane || still) return;
+    const dx = (tab === "for-you" ? -1 : 1) * (dir === "rtl" ? -1 : 1) * 18;
+    pane.animate([{ opacity: 0, transform: `translateX(${dx}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
+  }, [tab, still, dir]);
 
   const segmented = (
     <div className="px-4 md:px-6">
@@ -402,7 +423,7 @@ function PeopleView() {
   // from where it was to its new place on the compositor (below), while the chips fade in or out where they are: no height
   // eased frame by frame on the page's own thread, which stuttered (and kinked near the end) whenever For you's cards were
   // being drawn at the same time. The same for the interests' own row under the chips.
-  const showFilters = forYou && hasProfile;
+  const showFilters = (split ? forYou : true) && hasProfile;
   const showInterests = showFilters && filter === "interests";
   const filtersBox = useRef<HTMLDivElement>(null);
   const interestsBox = useRef<HTMLDivElement>(null);
@@ -519,8 +540,16 @@ function PeopleView() {
           <PageTitle title={t("meet.people.title")} trailing={titleButtons} />
           <ScrollPage drop="people">
             {segmented}
-            {filtersNode}
-            <div ref={under} className={cn("relative mt-4", status && "min-h-[min(62dvh,520px)] pb-28")}>{fade(shownKey, status ?? <div className="px-4">{cardsNode}</div>)}</div>
+            {/* For you and Requests are two panes, both kept: a tab shows its own at once (it fades in from its side on the
+                compositor), with nothing built again and nothing folding over it. Before, each switch built the other tab
+                afresh, its filters folding away over it, and quick switches piled up and stuck. */}
+            <div ref={forYouPane} hidden={!forYou} data-meet-pane="for-you">
+              {filtersNode}
+              <div ref={under} className={cn("relative mt-4", forYouShown && "min-h-[min(62dvh,520px)] pb-28")}>{fade(forYouKey, forYouShown ?? <div className="px-4">{forYouCards}</div>)}</div>
+            </div>
+            <div ref={requestsPane} hidden={forYou} data-meet-pane="requests">
+              <div className={cn("relative mt-4", requestsStatus && "min-h-[min(62dvh,520px)] pb-28")}>{requestsStatus ?? <div className="px-4">{requestsCards}</div>}</div>
+            </div>
           </ScrollPage>
         </>
       )}

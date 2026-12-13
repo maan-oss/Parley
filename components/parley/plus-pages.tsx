@@ -25,9 +25,10 @@ import { SubHeader } from "./settings";
 import { Button, RadioMark, Sheet, Unfold, useMounted } from "./ui";
 import { PlusIncluded } from "./plus-perks";
 import { TONES, previewTone } from "./tone-preview";
-import { wallpaperName } from "./pickers";
+// The mixer comes with the pickers this page already loads (wallpaperName), so it is there in the fold's first frame: loaded
+// on demand, the fold opened an empty box and the mixer popped in after it.
+import { ColourMixer, wallpaperName } from "./pickers";
 
-const ColourMixer = lazyPart(() => import("./pickers").then((m) => m.ColourMixer));
 const FolderSheet = lazyPart(() => import("./folders").then((m) => m.FolderSheet));
 
 // Whether this account has Plus (as its copy last said), and whether Plus is sold here.
@@ -58,7 +59,7 @@ const COLOUR_NAME = (id: string): Key => `settings.plus.colour.${id}` as Key;
 // The colours and the mixer: the App colour page's, and the drawer's on the Plus page.
 export function ColourChooser() {
   const t = useT();
-  const { state, act, toast } = useApp();
+  const { state, act } = useApp();
   const saved = state.settings.plusTheme;
   const [colour, show] = useQuickPick(saved);
   const [mixing, setMixing] = useState(false);
@@ -68,7 +69,6 @@ export function ColourChooser() {
     show(id);
     applyPlusLook(id, icon);
     startTransition(() => act({ type: "settings", patch: { plusTheme: id } }));
-    toast(t("settings.plus.colourApplied"));
   };
   return (
     <>
@@ -84,10 +84,11 @@ export function ColourChooser() {
               aria-label={t(COLOUR_NAME(id))}
               title={t(COLOUR_NAME(id))}
               data-plus-colour={id}
+              data-keep-motion
               onClick={() => pick(id)}
               className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
             >
-              <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_transparent]")} />
+              <span aria-hidden data-keep-motion className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", on ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_transparent]")} />
               <span aria-hidden className="relative grid size-[56px] place-items-center rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.1),inset_0_1px_0_rgb(255_255_255/0.25),inset_0_-8px_14px_-8px_rgb(0_0_0/0.25)]" style={{ background: THEME_DOTS[id] }}>
               </span>
             </button>
@@ -103,7 +104,7 @@ export function ColourChooser() {
           onClick={() => setMixing((m) => !m)}
           className="relative grid size-[68px] place-items-center rounded-full transition-transform duration-150 active:scale-[0.94]"
         >
-          <span aria-hidden className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", custom ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_var(--foreground)]")} />
+          <span aria-hidden data-keep-motion className={cn("absolute inset-0 rounded-full transition-[box-shadow] duration-200", custom ? "shadow-[0_0_0_2.5px_var(--foreground)]" : "shadow-[0_0_0_0_var(--foreground)]")} />
           <span
             aria-hidden
             data-plus-theme={custom ? "custom" : undefined}
@@ -225,7 +226,7 @@ function IconPlaces({ id }: { id: string }) {
 // The places the icon shows and the icons to pick: the App icon page's, and the drawer's on the Plus page.
 export function IconChooser() {
   const t = useT();
-  const { state, act, toast } = useApp();
+  const { state, act } = useApp();
   const [icon, show] = useQuickPick(state.settings.appIcon);
   const ids = [DEFAULT_APP_ICON, ...PLUS_APP_ICONS];
   // An icon chosen before the list changed (Fern) still shows, chosen, at the end.
@@ -234,7 +235,6 @@ export function IconChooser() {
     show(id);
     applyPlusLook(state.settings.plusTheme, id);
     startTransition(() => act({ type: "settings", patch: { appIcon: id } }));
-    toast(t("settings.plus.iconApplied"));
   };
   return (
     <>

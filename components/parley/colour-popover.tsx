@@ -137,12 +137,12 @@ export function ColourPanel({ open, onClose, title, header, light, children }: {
           role="dialog"
           aria-label={title}
           className={cn("absolute inset-x-2 bottom-[max(8px,env(safe-area-inset-bottom))] z-40 mx-auto max-w-[420px] origin-bottom rounded-[28px] px-3.5 pt-3 pb-4 backdrop-blur-2xl backdrop-saturate-150", surface)}
-          // It rises out of the card's foot and grows to its size on a spring with no bounce, its controls settling in just
-          // behind it; it goes back the way it came, quicker.
-          initial={{ opacity: 0, y: 56, scale: 0.94 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 44, scale: 0.95, transition: { type: "spring", visualDuration: 0.26, bounce: 0 } }}
-          transition={PANEL_RISE}
+          // It opens upward out of the card's foot, its top edge travelling up to its place (not grown like a circle from a
+          // point), its controls settling in just behind it; it folds back down the way it came, quicker.
+          initial={{ opacity: 0, y: 16, clipPath: "inset(100% 0% 0% 0% round 28px)" }}
+          animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 28px)" }}
+          exit={{ opacity: 0, y: 12, clipPath: "inset(100% 0% 0% 0% round 28px)", transition: { type: "spring", visualDuration: 0.26, bounce: 0 } }}
+          transition={{ ...PANEL_RISE, opacity: { duration: 0.16 } }}
           data-colour-panel
         >
           <div className="flex h-9 items-center justify-between gap-3">
@@ -533,9 +533,11 @@ export function ColourPopover({
       ref={root}
       role="dialog"
       aria-label={labels.dialog}
-      initial={{ opacity: 0, scale: 0.92, y: 8 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={spring}
+      // It unfolds upward from the pen, its top edge travelling up to its place, rather than growing out of a point.
+      initial={{ opacity: 0, y: 8, clipPath: "inset(100% 0% 0% 0% round 26px)" }}
+      animate={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 26px)" }}
+      exit={{ opacity: 0, y: 6, clipPath: "inset(100% 0% 0% 0% round 26px)", transition: { type: "spring", visualDuration: 0.22, bounce: 0 } }}
+      transition={{ ...PANEL_RISE, opacity: { duration: 0.14 } }}
       className={cn("absolute z-30 w-[min(340px,calc(100vw-24px))] origin-bottom rounded-[26px] bg-[#1b1a18]/92 px-3.5 pt-3 pb-4 text-white shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7),inset_0_0_0_1px_rgb(255_255_255/0.12)] backdrop-blur-2xl backdrop-saturate-150 select-none", placement)}
       data-pen-colours
     >

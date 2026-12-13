@@ -1,15 +1,12 @@
 "use client";
 
-// The top of the Plus page, as WhatsApp Plus opens its own: a stack of cards, one for each thing Plus gives, the front one
-// playing and the next two fanned out behind it. Every few seconds the front card is dealt away to the side and the next one
-// comes forward; a swipe deals them by hand, and a tap opens that thing's drawer. Each card is its own small moving picture
-// made of the real thing: the sticker sets taking turns on their own grounds, a phone going from the portrait header to the
-// bar to a chat, a chat turning through the bubble styles (in the reader's language), the icons, the colours, the ringtones'
-// covers. Under reduced motion nothing moves by itself.
+// The top of the Plus page: a stack of cards, one for each thing Plus gives, turned by a swipe or by itself every few seconds,
+// a tap opening that thing's drawer (PlusDeck). Each card is its own small moving picture made of the real thing: the sticker
+// sets taking turns on their own grounds, a phone going through the looks, a chat turning through the bubble styles (in the
+// reader's language), the icons, the colours, the ringtones' covers. Under reduced motion nothing moves by itself.
 
 import { useMemo, useEffect, useRef, useState } from "react";
 import { lazyPart } from "./lazy";
-import { motion, type PanInfo } from "motion/react";
 import { CheckCheck } from "lucide-react";
 import { findWallpaper } from "@/lib/look";
 import { PLUS_SETS, plusSetOf } from "@/lib/stickers";
@@ -29,126 +26,116 @@ import { livingSceneOf } from "./living-scene";
 
 const LivingWallpaper = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingWallpaper));
 
-// The order of the stack: what Plus is best known for first.
-export const DECK: PerkKey[] = ["stickers", "looks", "bubbles", "icon", "colours", "ringtones", "wallpapers", "lists", "pins"];
+// The order of the stack: what Plus is best known for first. Only what can be shown working: the chat lists and the pins,
+// which were only a still picture each, are in the rows under it.
+export const DECK: PerkKey[] = ["stickers", "looks", "bubbles", "icon", "colours", "ringtones", "wallpapers"];
 
-// How long the front card stays before the next is dealt.
+// How long a card stays in front before the next one comes by itself.
 const DEAL_MS = 4200;
-const SPRING = { type: "spring", stiffness: 260, damping: 30, mass: 0.9 } as const;
+// After a finger or the pointer has been on it, it waits this long before turning by itself again.
+const REST_MS = 6000;
 
-// Where a card sits by its place in the stack: 0 in front, then fanned out behind, the last one just dealt away to the side.
-function placeOf(rel: number, n: number, dealtLeft: boolean) {
-  if (rel === 0) return { x: "0%", y: 0, rotate: 0, scale: 1, opacity: 1, zIndex: n + 2 };
-  if (rel === 1) return { x: "7%", y: -10, rotate: 4.5, scale: 0.93, opacity: 1, zIndex: n + 1 };
-  if (rel === 2) return { x: "-7%", y: -16, rotate: -4.5, scale: 0.87, opacity: 1, zIndex: n };
-  if (rel === n - 1) return { x: dealtLeft ? "-132%" : "132%", y: 26, rotate: dealtLeft ? -14 : 14, scale: 0.96, opacity: 0, zIndex: n + 3 };
-  return { x: "0%", y: -18, rotate: 0, scale: 0.8, opacity: 0, zIndex: 1 };
-}
-
-export function PlusDeck({ onOpen, keys = DECK, className }: { onOpen: (key: PerkKey) => void; keys?: PerkKey[]; className?: string }) {
+// The top of the Plus page: one card, with two more under it showing at its foot, so the stack reads as one piece. The cards
+// sit side by side inside it and turn by the browser's own scrolling (snapped one to a card), so a flick follows the finger
+// and settles the way every list on the phone does, on the compositor, whatever else the page is doing. Every few seconds the
+// next card comes by itself, never while a finger is on it, while one of its drawers is open (`paused`) or off the screen.
+// A tap opens the card's drawer at once. Only the card in front plays; the ones beside it are drawn ready, still.
+export function PlusDeck({ onOpen, keys = DECK, className, paused = false }: { onOpen: (key: PerkKey) => void; keys?: PerkKey[]; className?: string; paused?: boolean }) {
   const t = useT();
+  const { dir } = useI18n();
+  const rtl = dir === "rtl";
   const reduce = usePrefersReducedMotion();
   const [ref, seen] = useInView<HTMLDivElement>(0.35);
+  const track = useRef<HTMLDivElement>(null);
   const n = keys.length;
-  const [front, setFront] = useState(0);
-  // Which way the last card went, so a card dealt by a swipe to the right leaves to the right.
-  const [left, setLeft] = useState(true);
-  const [held, setHeld] = useState(false);
-  const dragged = useRef(false);
-  // As the page opens, the stack is dealt onto the table: the front card rises into place and the two behind it fan out
-  // from under it, a beat apart. Only the first time; after that the cards move only to deal.
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    const id = window.setTimeout(() => setEntered(true), 900);
-    return () => window.clearTimeout(id);
-  }, []);
-  const deal = (step: 1 | -1) => {
-    setLeft(step === 1);
-    setFront((f) => (f + step + n) % n);
+  const [at, setAt] = useState(0);
+  // How far along the stack has been: every card up to one past it stays drawn, so a flick back or a run along the dots
+  // never passes a blank card whose picture is only then being built.
+  const [reach, setReach] = useState(1);
+  if (at + 1 > reach) setReach(at + 1);
+  const touched = useRef(0);
+  const [resting, setResting] = useState(false);
+  // Which card is in front, read from where the strip has scrolled to (once a frame at most).
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  const onScroll = () => {
+    if (frame.current) return;
+    frame.current = requestAnimationFrame(() => {
+      frame.current = 0;
+      const el = track.current;
+      if (!el || !el.clientWidth) return;
+      const i = Math.round(Math.abs(el.scrollLeft) / el.clientWidth);
+      setAt(Math.max(0, Math.min(n - 1, i)));
+    });
   };
-  // Dealt by itself while it can be seen, not while a finger or the pointer is on it.
+  const go = (i: number, smooth = true) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({ left: (rtl ? -1 : 1) * i * el.clientWidth, behavior: smooth && !reduce ? "smooth" : "auto" });
+  };
+  // A finger or the pointer on the stack holds it still, and for a while after it lets go.
+  const hold = () => {
+    touched.current = Date.now();
+    setResting(true);
+  };
   useEffect(() => {
-    if (!seen || reduce || held) return;
-    const id = window.setTimeout(() => deal(1), DEAL_MS);
+    if (!resting) return;
+    const id = window.setTimeout(() => setResting(false), REST_MS);
+    return () => window.clearTimeout(id);
+  }, [resting]);
+  // By itself, while it can be seen and nothing else wants it still; from the last card it goes back to the first.
+  useEffect(() => {
+    if (!seen || reduce || paused || resting || n < 2) return;
+    const id = window.setTimeout(() => go(at + 1 >= n ? 0 : at + 1), DEAL_MS);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [seen, reduce, held, front]);
-  const key = keys[front];
+  }, [seen, reduce, paused, resting, at, n]);
   return (
     <div className={cn("flex flex-col items-center", className)} data-plus-deck>
-      <div
-        ref={ref}
-        role="group"
-        aria-roledescription="carousel"
-        aria-label={t("settings.plus.title")}
-        className="relative aspect-[5/6] w-[min(76vw,296px)] @[40rem]/plus:w-[340px]"
-        onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
-      >
-        {keys.map((k, i) => {
-          const rel = (i - front + n) % n;
-          const top = rel === 0;
-          const place = placeOf(rel, n, left);
-          // The card being dealt away keeps its picture and stays solid as it flies off to the side, only fading once it is
-          // nearly clear of the stack: fading all the way, it was a see-through ghost over the card coming forward, and it had
-          // already gone blank the moment it left the front.
-          const leaving = rel === n - 1 && n > 2;
-          return (
-            <motion.button
-              key={k}
-              type="button"
-              tabIndex={top ? 0 : -1}
-              aria-hidden={!top || undefined}
-              aria-label={t(PERKS[k].row)}
-              data-plus-deck-card={k}
-              data-front={top ? "" : undefined}
-              className="absolute inset-0 origin-[50%_85%] touch-pan-y overflow-hidden rounded-[34px] text-start shadow-[0_26px_50px_-26px_rgb(15_12_30/0.6),0_0_0_1px_rgb(255_255_255/0.07)_inset] outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              // Its fade is a variable of its own (--deck-o), moved frame by frame with its place: an opacity the browser ran on
-              // its own clock finished early whenever the page was busy, and the card went see-through before it had moved.
-              style={{ zIndex: place.zIndex, pointerEvents: top ? "auto" : "none", opacity: "var(--deck-o)" }}
-              initial={reduce || rel > 2 ? false : { x: "0%", y: 28, rotate: 0, scale: rel === 0 ? 0.92 : 0.88, "--deck-o": 0 }}
-              animate={{ x: place.x, y: place.y, rotate: place.rotate, scale: place.scale, "--deck-o": place.opacity }}
-              transition={
-                reduce
-                  ? { duration: 0 }
-                  : !entered && rel <= 2
-                    ? { ...SPRING, delay: rel === 0 ? 0.04 : 0.14 + rel * 0.06, "--deck-o": { duration: 0.22, delay: rel === 0 ? 0.04 : 0.14 + rel * 0.06 } }
-                    : leaving
-                      ? { ...SPRING, "--deck-o": { duration: 0.16, delay: 0.24, ease: "easeIn" } }
-                      : SPRING
-              }
-              drag={top && n > 1 ? "x" : false}
-              dragSnapToOrigin
-              dragElastic={0.55}
-              onDragStart={() => {
-                dragged.current = true;
-                setHeld(true);
-              }}
-              onDragEnd={(_, info: PanInfo) => {
-                setHeld(false);
-                if (info.offset.x < -64 || info.velocity.x < -420) deal(1);
-                else if (info.offset.x > 64 || info.velocity.x > 420) deal(-1);
-                window.setTimeout(() => (dragged.current = false), 0);
-              }}
-              onClick={() => {
-                if (!dragged.current) onOpen(k);
-              }}
-            >
-              <DeckCard perk={k} on={(top || leaving) && seen && !reduce} near={rel <= 2 || rel === n - 1} />
-              {/* The cards behind sink back a touch, no more: darker, they read as grey mud round the front card. */}
-              <motion.span aria-hidden className="pointer-events-none absolute inset-0 bg-black" initial={false} animate={{ opacity: rel === 0 || leaving ? 0 : rel === 1 ? 0.05 : 0.1 }} transition={reduce ? { duration: 0 } : SPRING} />
-            </motion.button>
-          );
-        })}
-      </div>
-      {/* What the front card is, and where it is in the stack. */}
-      <div className="mt-5 flex flex-col items-center gap-2.5" aria-live="polite">
-        <p key={key} className="deck-caption text-[14px] font-semibold text-foreground/80">{t(PERKS[key].row)}</p>
-        <div className="flex items-center gap-1.5" aria-hidden>
-          {keys.map((k, i) => (
-            <span key={k} className={cn("h-1.5 rounded-full bg-foreground transition-all duration-500 ease-out", i === front ? "w-5 opacity-80" : "w-1.5 opacity-20")} />
-          ))}
+      <div ref={ref} className="relative w-[min(78vw,300px)] pb-3 @[40rem]/plus:w-[340px]">
+        {/* The two cards under the front one, showing a little at its foot: one stack, not loose cards. */}
+        <span aria-hidden className="absolute inset-x-[9%] top-6 bottom-0 rounded-[30px] bg-[color-mix(in_oklab,var(--foreground)_7%,var(--surface))] shadow-[0_14px_28px_-22px_rgb(15_12_30/0.5)]" />
+        <span aria-hidden className="absolute inset-x-[4.5%] top-3 bottom-1.5 rounded-[32px] bg-[color-mix(in_oklab,var(--foreground)_4%,var(--surface))] shadow-[0_14px_28px_-22px_rgb(15_12_30/0.5)]" />
+        <div
+          ref={track}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label={t("settings.plus.title")}
+          onScroll={onScroll}
+          onPointerDown={hold}
+          onPointerEnter={(e) => e.pointerType === "mouse" && hold()}
+          onWheel={hold}
+          className="relative isolate flex aspect-[5/6] w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-[34px] shadow-[0_26px_50px_-26px_rgb(15_12_30/0.6),0_0_0_1px_rgb(255_255_255/0.07)_inset] [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden"
+          data-plus-deck-track
+        >
+          {keys.map((k, i) => {
+            const front = i === at;
+            return (
+              <button
+                key={k}
+                type="button"
+                tabIndex={front ? 0 : -1}
+                aria-label={t(PERKS[k].row)}
+                aria-current={front || undefined}
+                data-plus-deck-card={k}
+                data-front={front ? "" : undefined}
+                onClick={() => onOpen(k)}
+                onFocus={() => i !== at && go(i)}
+                className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden text-start outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-inset"
+              >
+                <DeckCard perk={k} on={front && seen && !reduce && !paused} near={i <= reach || i === n - 1} />
+              </button>
+            );
+          })}
         </div>
+      </div>
+      {/* Where it is in the stack; a dot takes it there. */}
+      <div className="mt-3 flex items-center gap-1" role="tablist" aria-label={t("settings.plus.title")}>
+        {keys.map((k, i) => (
+          <button key={k} type="button" role="tab" aria-selected={i === at} aria-label={t(PERKS[k].row)} tabIndex={-1} onClick={() => { hold(); go(i); }} className="grid h-5 place-items-center px-[3px]">
+            <span className={cn("block h-[5px] rounded-full bg-foreground transition-[width,opacity] duration-300 ease-out", i === at ? "w-4 opacity-75" : "w-[5px] opacity-20")} />
+          </button>
+        ))}
       </div>
     </div>
   );
@@ -204,8 +191,12 @@ function LooksCard({ on }: { on: boolean }) {
   const at = useCycle(LOOK_TURNS.length, 1500, on);
   const look = LOOK_TURNS[at];
   return (
-    <span className="absolute inset-0 overflow-hidden" data-plus-theme={look.colour}>
-      <span className="absolute inset-0 bg-[linear-gradient(165deg,color-mix(in_oklab,var(--metal-top)_38%,var(--background)),color-mix(in_oklab,var(--metal-bottom)_58%,var(--background)))] transition-[background] duration-700" />
+    <span className="absolute inset-0 isolate overflow-hidden" data-plus-theme={look.colour}>
+      {/* The look's own wallpaper under the phone, softened; the next one fades in over the last, which stays solid under it. */}
+      {LOOK_TURNS.map((l, i) => (
+        <span key={l.id} className={cn("absolute inset-0 transition-opacity", i === at ? "z-0 opacity-100 duration-700" : "-z-10 opacity-0 delay-700 duration-0")} style={{ background: findWallpaper(l.wallpaper)?.css }} />
+      ))}
+      <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.18),rgb(0_0_0/0.18))]" />
       <span className="absolute top-[7%] left-1/2 block origin-top -translate-x-1/2 scale-[0.78] @[40rem]/plus:scale-[0.9]">
         <LookPhone look={look} on={on} />
       </span>
@@ -289,7 +280,7 @@ function IconCard({ on }: { on: boolean }) {
       {/* The home screen's row the icon sits in. */}
       <span className="absolute inset-x-[16%] bottom-[11%] flex justify-between">
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="size-[13%] rounded-[24%] bg-white/12" style={{ aspectRatio: "1" }} />
+          <span key={i} className="aspect-square w-[13%] rounded-[24%] bg-white/12" />
         ))}
       </span>
     </span>
@@ -304,14 +295,16 @@ function ColoursCard({ on }: { on: boolean }) {
   return (
     <span className="absolute inset-0 bg-(--surface)">
       <span className="absolute inset-0 transition-[background] duration-700" style={{ background: `radial-gradient(70% 55% at 50% 45%, color-mix(in oklab, ${colour} 42%, transparent), transparent 75%)` }} />
+      {/* Round, whatever the card's shape (a width and a height both in % of a card taller than it is wide drew ovals), and
+          clear of its edges even when lifted. */}
       {COLOUR_TURNS.map((c, i) => {
         const a = (i / COLOUR_TURNS.length) * Math.PI * 2 - Math.PI / 2;
         const lift = i === at;
         return (
           <span
             key={c}
-            className="absolute size-[17%] rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-8px_14px_-8px_rgb(0_0_0/0.3),0_10px_18px_-10px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
-            style={{ left: `${50 + Math.cos(a) * 32}%`, top: `${45 + Math.sin(a) * 27}%`, background: THEME_DOTS[c], transform: `translate(-50%, -50%) scale(${lift ? 1.32 : 1})`, boxShadow: lift ? `0 0 0 3px var(--surface), 0 0 0 5.5px ${THEME_DOTS[c]}` : undefined }}
+            className="absolute aspect-square w-[14%] rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.3),inset_0_-8px_14px_-8px_rgb(0_0_0/0.3),0_10px_18px_-10px_rgb(0_0_0/0.5)] transition-transform duration-500 ease-[cubic-bezier(0.34,1.4,0.64,1)]"
+            style={{ left: `${50 + Math.cos(a) * 30}%`, top: `${45 + Math.sin(a) * 25}%`, background: THEME_DOTS[c], transform: `translate(-50%, -50%) scale(${lift ? 1.28 : 1})`, boxShadow: lift ? `0 0 0 3px var(--surface), 0 0 0 5.5px ${THEME_DOTS[c]}` : undefined }}
           />
         );
       })}

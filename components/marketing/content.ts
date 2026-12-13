@@ -142,7 +142,6 @@ export interface DetailTile {
 export const DETAIL_TILES: DetailTile[] = [
   { title: "Schedule a message", body: "Pick a day and a time up to a year ahead. It's sealed on your device before it leaves." },
   { title: "Share where you are", body: "Send your location once, or share it live for 15 minutes, an hour or eight hours." },
-  { title: "Translate on request", body: "Translate one message, or turn translation on for a chat. Translations are machine-assisted." },
   { title: "Keep unsent text", body: "A text that hasn't reached the server waits on your device, even across a reload, and sends when you're back online." },
   { title: "Keep your own copy", body: "Download your chats, media and settings as one ZIP. Encrypted text comes without its words, since the server can't read it." },
   { title: "Use the keyboard", body: "Ctrl+K searches chats and messages, Ctrl+Alt+N starts a new chat, and Ctrl+B, Ctrl+I, Ctrl+Shift+X and Ctrl+Shift+M mark up the words you select." },

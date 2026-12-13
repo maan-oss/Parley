@@ -24,7 +24,7 @@ import { usePhase } from "./bump-store";
 import { usePermissionAsk } from "./permission-store";
 import { PermissionSheet } from "./permission-sheet";
 import { lazyPart, useLatch, whenIdle } from "./lazy";
-import { Unfold, Avatar, DUR, EASE_CSS, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, FRESH_EVENT, useRootMark, useFirstDrop, morphTitle, useHoverGlide, Skeleton, afterGone } from "./ui";
+import { Unfold, Avatar, DUR, EASE_CSS, Spinner, Toasts, spring, useIsDesktop, useIsSplit, usePrefersReducedMotion, useReduceMotion, PopBadge, FitText, useRootMark, useFirstDrop, morphTitle, useHoverGlide, Skeleton, afterGone } from "./ui";
 import { FeedbackSheet } from "./chat-controls";
 import { Tooltip } from "./tooltip";
 import { isQuiet } from "@/lib/requests";
@@ -38,7 +38,7 @@ import { WaitingSheet, type WaitingMessage } from "./waiting-sheet";
 import type { Key, Translate } from "@/lib/i18n";
 import { SECTION_TITLES } from "./settings-sections";
 import { useI18n } from "./i18n";
-import { SPLIT_QUERY, matchesAtWidth } from "@/lib/viewport";
+import { matchesAtWidth } from "@/lib/viewport";
 import { useServerHint } from "./viewport";
 import { useSelectBarUp } from "./select-bars";
 import { pushedOnPhone } from "./screen-push";
@@ -185,19 +185,25 @@ export function AppShell({ children }: { children: ReactNode }) {
   const selectUp = useSelectBarUp();
   const { dir } = useI18n();
   const pathname = usePathname();
-  const onRoot = ROOT_PATHS.has(pathname);
+  // The phone's bar shows on its own five tabs only: Channels, opened from Chats on a phone, is a page of its own there (it
+  // is a place on a computer's rail), and the bar used to stay over it.
+  const onRoot = PHONE_BAR.has(pathname);
   // Why the bar goes or comes, so it moves the right way: a screen pushed over a tab (a chat, a settings page) carries it off
   // sideways with the screen beneath, under the one coming in, as an iPhone's does, and brings it back the same way; the
-  // select bar taking its place sends it down and back up.
+  // select bar taking its place sends it down and back up. A page that isn't pushed but takes the whole screen at once
+  // (Communities or Channels from Chats) takes the bar with it at once: slid away over the page coming in, it was still to be
+  // seen there for a moment.
   const [barWay, setBarWay] = useState<BarWay>("side");
   const [selectWas, setSelectWas] = useState(selectUp);
   const [rootWas, setRootWas] = useState(onRoot);
+  const [pathWas, setPathWas] = useState(pathname);
+  if (pathWas !== pathname) setPathWas(pathname);
   if (selectWas !== selectUp) {
     setSelectWas(selectUp);
     setBarWay("down");
   } else if (rootWas !== onRoot) {
     setRootWas(onRoot);
-    setBarWay("side");
+    setBarWay(!onRoot && !pushedOnPhone(pathWas, pathname) ? "cut" : "side");
   }
   const barMove = { way: barWay, rtl: dir === "rtl" };
 
@@ -226,7 +232,6 @@ export function AppShell({ children }: { children: ReactNode }) {
   useLayoutEffect(() => screensDrawn(pathname), [pathname]);
   // Links inside the chats area move in place; without a network, a tab opens from this device (app-nav.ts).
   useInPlaceLinks();
-  useFreshAfterAway(router);
 
   useEffect(() => {
     if (needsSetup) router.replace(pathname === "/chats" ? "/setup" : `/setup?next=${encodeURIComponent(pathname)}`);
@@ -292,7 +297,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     );
   }
 
-  const showTabs = ROOT_PATHS.has(pathname);
+  const showTabs = onRoot;
 
   return (
     <MotionConfig reducedMotion={reducedMotion}>
@@ -327,45 +332,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 }
 
-// Back on a phone after a minute or more away, Parley opens fresh, as a phone's app does: on Chats, with whatever was left
-// open put away (FRESH_EVENT: a sheet, a menu, a held message, an update being watched). A quick look at another app comes
-// back to just where it was. Not on a computer, where a window is left and come back to all day; not during a call; not when
-// a photo was being taken or picked (the camera puts Parley away); and not when something else moved it meanwhile (an alert
-// tapped opens its chat).
-const AWAY_FRESH_MS = 60_000;
-function useFreshAfterAway(router: { replace: (href: string) => void }) {
-  useEffect(() => {
-    let hiddenAt: number | null = null;
-    let hiddenPath = "";
-    let picking = 0;
-    const onPick = (e: Event) => {
-      if (e.target instanceof HTMLInputElement && e.target.type === "file") picking = Date.now();
-    };
-    const onVisibility = () => {
-      if (document.visibilityState === "hidden") {
-        hiddenAt = Date.now();
-        hiddenPath = window.location.pathname;
-        return;
-      }
-      const away = hiddenAt === null ? 0 : Date.now() - hiddenAt;
-      hiddenAt = null;
-      if (away < AWAY_FRESH_MS || Date.now() - picking < 10 * 60_000) return;
-      if (window.matchMedia(SPLIT_QUERY).matches || !window.matchMedia("(pointer: coarse)").matches) return;
-      window.setTimeout(() => {
-        const path = window.location.pathname;
-        if (path !== hiddenPath || /^\/(call|group-call|call-room|setup)(\/|$)/.test(path)) return;
-        window.dispatchEvent(new Event(FRESH_EVENT));
-        if (path !== "/chats") router.replace("/chats");
-      }, 350);
-    };
-    document.addEventListener("visibilitychange", onVisibility);
-    document.addEventListener("click", onPick, true);
-    return () => {
-      document.removeEventListener("visibilitychange", onVisibility);
-      document.removeEventListener("click", onPick, true);
-    };
-  }, [router]);
-}
+// Coming back to Parley shows the screen it was left on, whatever the time away, as WhatsApp does. (It used to go to Chats
+// after a minute away, which read as Parley forgetting where it was.)
 
 export type ScreenMove = "forward" | "back" | "fade" | "swap" | "tab-forward" | "tab-back";
 
@@ -1021,14 +989,18 @@ const BAR_DRAG = 8; // how far a finger moves sideways before it is a drag rathe
 // The bar's way off and back (AppShell): with a pushed screen, sideways with the screen beneath, by as much and on the same
 // curve (screen-push.tsx: 28% of the width, 340 ms in and 290 ms back; gone a beat before the push ends, so it is never left
 // standing over the new screen once that drops back into the page); with the select bar, down out of sight.
-type BarWay = "side" | "down";
+type BarWay = "side" | "down" | "cut";
 type BarMove = { way: BarWay; rtl: boolean };
 const PUSH_EASE = [0.32, 0.72, 0, 1] as const;
 const BAR_MOVES = {
   out: ({ way, rtl }: BarMove) =>
-    way === "side" ? { transform: `translateX(${rtl ? 28 : -28}%)`, transition: { duration: 0.32, ease: PUSH_EASE } } : { transform: "translateY(115%)", transition: spring },
+    way === "cut"
+      ? { transform: "translateY(115%)", transition: { duration: 0 } }
+      : way === "side"
+        ? { transform: `translateX(${rtl ? 28 : -28}%)`, transition: { duration: 0.32, ease: PUSH_EASE } }
+        : { transform: "translateY(115%)", transition: spring },
   in: ({ way }: BarMove) =>
-    way === "side"
+    way !== "down"
       ? { transform: "translateX(0%)", transitionEnd: { transform: "none" }, transition: { duration: 0.29, ease: PUSH_EASE } }
       : { transform: "translateY(0%)", transitionEnd: { transform: "none" }, transition: spring },
 };

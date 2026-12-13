@@ -9,7 +9,7 @@ import { startTransition, useCallback, useEffect, useEffectEvent, useLayoutEffec
 import { createPortal } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useAppRouter } from "./app-nav";
-import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, Languages, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
+import { AtSign, BarChart3, Camera, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Contact, FileText, Headphones, Images, Keyboard, MapPin, MicOff, Pencil, Plus, ScanLine, ShoppingBag, Smile, Tag, Trash2, VideoOff, X, Zap, type LucideIcon } from "lucide-react";
 import { quickMatches, type QuickReply } from "@/lib/business";
 import { AwayBar, ItemPicture, PriceText, SendItemSheet, setAsk, useAsk } from "./business-view";
 import { Send } from "./glyphs";
@@ -33,8 +33,6 @@ import { useTooltip } from "./tooltip";
 import { useEventReminder } from "./reminders";
 import { REPEAT_KEY, ScheduleMessageSheet } from "./schedule";
 import type { Repeat } from "@/lib/repeat";
-import { DraftTranslateSheet } from "./draft-translate";
-import { useTranslates } from "./translation";
 import { ScheduledBar } from "./scheduled-bar";
 import { useSendGuard } from "./send-guard";
 import { SlowCountdown } from "./slow-countdown";
@@ -383,7 +381,7 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   // The dock's two icon-only buttons say what they do on hover or focus, above them (tooltip.tsx).
   const attachTip = useTooltip(panel === "attach" ? t("thread.composer.closeAttach") : t("thread.composer.attach"), "top");
   const emojiTip = useTooltip(panel === "emoji" && !keys ? t("thread.composer.keyboard") : t("thread.composer.emoji"), "top");
-  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue" | "translate">(null);
+  const [sheet, setSheet] = useState<null | "contact" | "poll" | "event" | "location" | "schedule" | "catalogue">(null);
   // A catalogue item the person is asking about (business-view.tsx): it waits over the box, as a reply's quote does, and goes
   // with the next words, sealed in the message.
   const ask = useAsk(chat.id);
@@ -1770,8 +1768,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
   };
 
   const disabled = chat.exited;
-  // The words in the box are translated on this device only, so the key shows only where this device can.
-  const draftTranslates = useTranslates(true);
 
   // The emoji, sticker and GIF panel is drawn once and kept: it doesn't draw again with each letter typed (its callbacks are
   // read from a ref that follows them), which made every key in the box redraw the whole panel behind it.
@@ -2381,26 +2377,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
               </>
             )}
             <AnimatePresence>{holding && (recState.phase === "recording" || noteState.phase === "recording") && <LockPill key="lock" dragY={dragY} />}</AnimatePresence>
-            {/* Translates the words in the box before they go (draft-translate.tsx). Only while there are words to send. */}
-            <AnimatePresence initial={false} mode="popLayout">
-              {hasWords && draftTranslates && !editing && !reviewing && !lockedRec && !noteLocked && (
-                <motion.button
-                  key="translate"
-                  type="button"
-                  aria-label={t("meet.translate.action")}
-                  title={t("meet.translate.action")}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => setSheet("translate")}
-                  initial={{ opacity: 0, transform: "scale(0.6)" }}
-                  animate={{ opacity: 1, transform: "scale(1)" }}
-                  exit={{ opacity: 0, transform: "scale(0.6)" }}
-                  transition={spring}
-                  className="hit-area relative grid size-10 shrink-0 place-items-center rounded-full text-muted-foreground transition-[background-color,color] duration-150 hover:text-foreground active:scale-[0.92] active:bg-foreground/[0.1]"
-                >
-                  <Languages size={20} strokeWidth={1.8} />
-                </motion.button>
-              )}
-            </AnimatePresence>
             <AnimatePresence initial={false} mode="popLayout">
               {lockedRec ? (
                 <SendVoiceButton key="send-voice" autoFocus={focusSend} onClick={() => voice.stop("send")} />
@@ -2484,16 +2460,6 @@ export function Composer({ chat, replyTo, replyPart, onCancelReply, editing, onC
       )}
       {guard.sheet}
       <ScheduleMessageSheet open={sheet === "schedule"} words={text.trim()} online={chat.kind === "direct"} chat={chat} onClose={() => setSheet(null)} onSchedule={scheduleLater} />
-      <DraftTranslateSheet
-        open={sheet === "translate"}
-        words={text.trim()}
-        onClose={() => setSheet(null)}
-        onUse={(translated) => {
-          setText(translated);
-          setSheet(null);
-          window.setTimeout(() => taRef.current?.focus(), 0);
-        }}
-      />
       <LocationSheet open={sheet === "location"} onClose={() => setSheet(null)} onSendPin={sendPin} onShareLive={shareLive} />
       {sheetsUsed.maker && <StickerMaker file={stickerPhoto} onClose={() => setStickerPhoto(null)} onDone={(made) => void sendMadeSticker(made)} />}
       {sheetsUsed.gif && <GifMaker file={gifVideo} onClose={() => setGifVideo(null)} onDone={sendMadeGif} />}

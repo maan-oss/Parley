@@ -835,6 +835,7 @@ export function ColourMixer({ hex, onLive, onCommit, onDone }: { hex: string; on
         <span
           ref={knob}
           aria-hidden
+          data-keep-motion
           className="pointer-events-none absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white shadow-[0_0_0_1px_rgb(0_0_0/0.22),0_3px_10px_rgb(0_0_0/0.3)] transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.34,1.4,0.64,1)] data-held:scale-[1.28] data-held:shadow-[0_0_0_1px_rgb(0_0_0/0.18),0_8px_18px_rgb(0_0_0/0.32)]"
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: current }}
         />

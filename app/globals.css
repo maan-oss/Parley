@@ -5011,6 +5011,11 @@ html[data-reduce-motion="true"] .perk-float {
 .stk-shadow {
   filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.16));
 }
+/* Held on the frame they are at while the keys or the emoji panel move (lib/keyboard-viewport.ts, composer.tsx): the chat and
+   the panel then only slide, with nothing in them to draw again each frame. */
+html:is([data-keyboard-move], [data-emoji-move], [data-emoji-swap]) :is(.stk, .stk-strip) {
+  animation-play-state: paused;
+}
 .stk {
   transform-origin: 50% 90%;
 }
@@ -5271,6 +5276,9 @@ html[data-look-reveal]::view-transition-old(root) {
 }
 html[data-look-reveal]::view-transition-new(root) {
   z-index: 1;
+  /* Held at a dot where it opens until the circle's own animation starts (lib/theme-reveal.ts), so no frame ever shows the
+     whole new look at once and then the circle starting over it: that was a flash at the start of each change. */
+  clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
 }
 /* Nothing on the page moves on its own while the new colours open out: a segmented control's thumb, say, would otherwise be
    drawn in the new colours at once, outside the circle. */
@@ -5348,12 +5356,16 @@ html[data-reduce-motion="true"] .icon-shine::before {
     translate: 0 8%;
   }
 }
+/* The frost eases in and out with the rest (Glass's): switched on or off at once, the wallpaper showed sharp through a bubble
+   still clearing, or blurred behind one still solid, for a moment, a flicker at each change. */
 .deck-bubble {
   transition:
     border-radius 0.55s cubic-bezier(0.22, 1, 0.36, 1),
     background-color 0.55s ease,
     box-shadow 0.55s ease,
-    border-color 0.55s ease;
+    border-color 0.55s ease,
+    backdrop-filter 0.55s ease,
+    -webkit-backdrop-filter 0.55s ease;
 }
 .deck-fade {
   animation: deck-caption 0.8s ease both;
@@ -5381,4 +5393,43 @@ html[data-reduce-motion="true"] :is(.deck-caption, .deck-pop, .deck-fade, .deck-
   :is(.deck-caption, .deck-pop, .deck-fade, .deck-eq-on > span) {
     animation: none;
   }
+}
+
+/* The portrait header's mini preview (Parley Plus, Chat header): the call key opens into voice and video and folds back, a
+   beat open and a beat shut, while its drawer shows it. */
+[data-mini-portrait="on"] .mini-call-pill {
+  animation: mini-call-pill 3.2s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+  transform-origin: top;
+}
+[data-mini-portrait="on"] .mini-call-video {
+  animation: mini-call-video 3.2s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+@keyframes mini-call-pill {
+  0%,
+  22%,
+  88%,
+  100% {
+    height: 24px;
+  }
+  36%,
+  72% {
+    height: 50px;
+  }
+}
+@keyframes mini-call-video {
+  0%,
+  26%,
+  80%,
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.85);
+  }
+  40%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+}
+html[data-reduce-motion="true"] :is(.mini-call-pill, .mini-call-video) {
+  animation: none !important;
 }

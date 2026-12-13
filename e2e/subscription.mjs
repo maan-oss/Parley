@@ -136,15 +136,9 @@ try {
   log(rows[0]?.status === "active" && rows[0]?.billing_interval === "monthly" && rows[0]?.price_id === "price_mock_monthly", "the stored subscription is active, monthly, on the monthly price", JSON.stringify(rows[0] ?? null));
   log(rows[0]?.cancel_at_end === false, "the subscription is not set to end");
 
-  // The gift in the title row lists what Plus gives, ticked as theirs.
-  await page.getByRole("button", { name: "What you have", exact: true }).click();
-  const perks = page.getByRole("dialog", { name: "What you have" });
-  await perks.waitFor({ timeout: T });
-  log(await perks.getByText("Apply a complete look").isVisible(), "the gift opens what the member has");
-  log(await perks.getByText(/Renews on/).isVisible(), "and says when it renews");
-  await shot(page, "4c-gift.png");
-  await page.keyboard.press("Escape");
-  await perks.waitFor({ state: "detached", timeout: T }).catch(() => {});
+  // No gift in the title row: what Plus gives is the page itself, and the plan is at its end.
+  log((await page.getByRole("button", { name: "What you have", exact: true }).count()) === 0, "there is no gift key over the page");
+  log(await page.locator("[data-plus-renewal]").getByText("Monthly", { exact: true }).isVisible(), "the page ends on the plan");
 
   // Cancelling, from the end of the page: it asks, then the subscription runs to the end of its period and says so.
   await page.getByRole("button", { name: "Cancel subscription", exact: true }).click();

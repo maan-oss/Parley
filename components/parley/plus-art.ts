@@ -10,7 +10,9 @@ import type { StickerMotion } from "@/lib/stickers";
 import type { SpriteArt } from "./sticker-sprite";
 
 // Slower than a sticker: a picture to look at, not a reaction.
-const art = (dir: string, id: string, motion: StickerMotion): SpriteArt => ({ key: `${dir}-${id}`, src: `/${dir}/${id}.webp`, still: `/${dir}/still/${id}.webp`, frames: 2, motion, beat: 620 });
+// Held on its first frame (sticker-sprite.tsx, `hold`): the two drawn frames swapping read as choppy, low-frame animation.
+// The picture moves by its motion alone, slowly; a bounce is a float here (a bounce a beat looked busy on a still).
+const art = (dir: string, id: string, motion: StickerMotion): SpriteArt => ({ key: `${dir}-${id}`, src: `/${dir}/${id}.webp`, still: `/${dir}/still/${id}.webp`, frames: 2, motion: motion === "bounce" ? "float" : motion, beat: 1500, hold: true });
 
 // "yours" is the tile that makes a ringtone from a video or a song.
 export const COVER_ART: Record<RingtoneName | "yours", SpriteArt> = {

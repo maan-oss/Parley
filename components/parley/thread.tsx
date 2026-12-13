@@ -15,7 +15,7 @@ import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, Languages, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -60,7 +60,6 @@ import { useRequestActions } from "./requests";
 import { GroupSafetyCard, RequestPanel } from "./request-cards";
 import { MessageRow, TypingBubble, captionOf, previewBody, quoteThumb, retryable, useRowState } from "./messages";
 import { ActivityMark, activityLine, nameList } from "./activity";
-import { ServerTranslateQuestion, requestTranslation, setTranslationOpen, translationEntry, translationTarget, useTranslates } from "./translation";
 import { transcribeNote } from "./voice-transcribe";
 import { localTranscript, useLocalTranscripts } from "./voice-words";
 import { MessageInfoSheet } from "./message-info";
@@ -892,8 +891,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
   const photoWall = usePhotoAccent(chat ? findWallpaper(chatWallpaperId(chat, state.settings.wallpaperDefault, state.folders)) : undefined);
   // A group's other call choices (voice chat, select people, call link, schedule) are in the header's … menu (canGroupCall).
   const groupCallExtras = useGroupCallExtras(chat, !!chat && chat.kind === "group" && !chat.exited && !safety);
-  // Translate is offered only where something here can do it (translation.tsx).
-  const translates = useTranslates();
   if (!chat) return <MissingChat key={chatId} />;
 
   if (gated) {
@@ -1187,21 +1184,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         },
       });
     if (m.kind === "text") items.push({ key: "copy", label: t("common.copy"), icon: Copy, onSelect: () => void copyToClipboard(m.body).then((ok) => (toast(t(ok ? "common.copied" : "common.copyFailed")), ok && glintMessage(m.id))) });
-    // Someone else's words can be shown in the reader's language. Showing or hiding it is the menu's own toggle.
-    if (m.kind === "text" && !mine && m.body && translates) {
-      const target = translationTarget(state);
-      const shown = translationEntry(m.id);
-      const open = shown?.phase === "done" && shown.target === target && shown.open;
-      items.push({
-        key: "translate",
-        label: open ? t("meet.translate.showOriginal") : t("meet.translate.action"),
-        icon: Languages,
-        onSelect: () => {
-          if (open) setTranslationOpen(m.id, false);
-          else void requestTranslation({ chatId: chat.id, messageId: m.id, target, manual: true, text: m.body, server: chat.serverTranslate });
-        },
-      });
-    }
     // A voice message that came without words can be written down here, on this device only (voice-transcribe.tsx).
     if (m.kind === "voice" && m.meta.src && !m.meta.transcript && !m.meta.undecryptable && !localTranscript(m.id)) {
       const src = m.meta.src;
@@ -1629,7 +1611,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
               <ScamWarning key={`scam-${chat.id}-${risk.kind}`} chat={chat} risk={risk} name={state.users[risk.from].name} onCheckNumber={() => setCryptoOpen(true)} />
             )}
             <AnimatePresence initial={false}>
-              {pinnedList.length > 0 && search === null && <PinnedBar key="pins" pins={pinnedList} state={state} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
+              {pinnedList.length > 0 && search === null && <PinnedBar key="pins" pins={pinnedList} state={state} compact={portrait} onJump={(id) => jump(id)} onList={() => setPinsOpen(true)} />}
               {liveShares.length > 0 && <LiveNowBand key="live-now" shares={liveShares} onOpen={() => setLiveOpen(true)} />}
               {nextCall && now !== null && (
                 <Band key={`next-${nextCall.id}`} onClick={() => setEditCall({ open: true, call: nextCall })} onMenu={(x, y) => callMenu.open(nextCall, x, y)} label={t("thread.scheduled.edit")}>
@@ -1954,7 +1936,6 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
       />
       <ConfirmSheet state={searching ? { title: t("thread.searchWeb.title"), body: t("thread.searchWeb.body"), label: t("thread.searchWeb.go"), run: () => window.open(webSearchUrl(searching), "_blank", "noopener,noreferrer") } : null} onClose={() => setSearching(null)} />
       {/* Asked once for this chat, when this device can't translate a message and Parley's server could. */}
-      <ServerTranslateQuestion chatId={chat.id} />
       <MessageInfoSheet
         message={infoMsg}
         state={state}
@@ -2838,7 +2819,8 @@ function PinSheet({ open, full, onClose, onPin }: { open: boolean; full: boolean
 // with more than one, a segment for each down its side marks which, and the list of them all opens from the key at its end.
 // It comes in by opening room for itself under the header and goes the same way.
 const PIN_IN = { type: "spring", visualDuration: 0.38, bounce: 0.1 } as const;
-function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: State; onJump: (id: Id) => void; onList: () => void }) {
+// `compact`: under the portrait header (Plus), already tall, it is a narrower, lower card with one line less of room.
+function PinnedBar({ pins, state, compact = false, onJump, onList }: { pins: Message[]; state: State; compact?: boolean; onJump: (id: Id) => void; onList: () => void }) {
   const { t } = useI18n();
   const reduce = usePrefersReducedMotion();
   const [shownId, setShownId] = useState<Id | null>(null);
@@ -2858,9 +2840,9 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
       exit={{ opacity: 0, height: 0 }}
       transition={reduce ? { duration: 0 } : PIN_IN}
       // Room inside for the card's shadow, so the height it opens with never cuts it.
-      className="pointer-events-none w-full overflow-hidden px-3 pt-2 pb-2 md:px-[6%]"
+      className={cn("pointer-events-none w-full overflow-hidden px-3 md:px-[6%]", compact ? "pt-1 pb-1.5" : "pt-2 pb-2")}
     >
-      <div data-pinned-card className="crisp-face pointer-events-auto mx-auto flex h-[54px] w-full max-w-[720px] items-center gap-0.5 rounded-[18px] ps-1 pe-1">
+      <div data-pinned-card={compact ? "compact" : ""} className={cn("crisp-face pointer-events-auto mx-auto flex w-full items-center gap-0.5 ps-1 pe-1", compact ? "h-11 max-w-[400px] rounded-[15px]" : "h-[54px] max-w-[720px] rounded-[18px]")}>
         <button
           type="button"
           onClick={() => {
@@ -2868,20 +2850,20 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
             if (many) setShownId(pins[(index + 1) % pins.length].id);
           }}
           aria-label={`${label}. ${t("thread.pinned.go")}`}
-          className="flex h-[46px] min-w-0 flex-1 items-center gap-2.5 rounded-[14px] ps-2 pe-1.5 text-start transition-[background-color,scale] duration-150 hover:bg-foreground/[0.04] active:scale-[0.99] active:bg-foreground/[0.07]"
+          className={cn("flex min-w-0 flex-1 items-center rounded-[12px] ps-2 pe-1.5 text-start transition-[background-color,scale] duration-150 hover:bg-foreground/[0.04] active:scale-[0.99] active:bg-foreground/[0.07]", compact ? "h-9 gap-2" : "h-[46px] gap-2.5")}
         >
           {many && (
-            <span aria-hidden className="flex h-[34px] w-[3px] shrink-0 flex-col gap-[3px]">
+            <span aria-hidden className={cn("flex w-[3px] shrink-0 flex-col gap-[3px]", compact ? "h-[26px]" : "h-[34px]")}>
               {pins.map((p, i) => (
                 <span key={p.id} className={cn("min-h-0 flex-1 rounded-full transition-colors duration-200", i === index ? "bg-(--metal-mid)" : "bg-foreground/[0.14]")} />
               ))}
             </span>
           )}
-          <span aria-hidden className="metal grid size-[30px] shrink-0 place-items-center rounded-full">
-            <Pin size={14} strokeWidth={2.2} />
+          <span aria-hidden className={cn("metal grid shrink-0 place-items-center rounded-full", compact ? "size-6" : "size-[30px]")}>
+            <Pin size={compact ? 12 : 14} strokeWidth={2.2} />
           </span>
           {/* Its own height from the words (any text size), so a "g" or a "y" is never cut off at the foot. */}
-          <span className="relative block min-h-[36px] min-w-0 flex-1 overflow-hidden py-px">
+          <span className={cn("relative block min-w-0 flex-1 overflow-hidden py-px", compact ? "min-h-[30px]" : "min-h-[36px]")}>
             <AnimatePresence initial={false} mode="popLayout">
               <motion.span
                 key={current.id}
@@ -2891,11 +2873,11 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
                 transition={spring}
                 className="block"
               >
-                <span className="block truncate text-[12px] leading-[1.35] font-semibold text-(--metal-mid) dark:text-(--metal-top)">
+                <span className={cn("block truncate leading-[1.3] font-semibold text-(--metal-mid) dark:text-(--metal-top)", compact ? "text-[11px]" : "text-[12px]")}>
                   <span>{label}</span>
                   {who && <span className="font-medium text-muted-foreground"> · {who}</span>}
                 </span>
-                <span dir="auto" className="block truncate pb-px text-start text-[14.5px] leading-[1.4]">
+                <span dir="auto" className={cn("block truncate pb-px text-start", compact ? "text-[13px] leading-[1.3]" : "text-[14.5px] leading-[1.4]")}>
                   {line}
                 </span>
               </motion.span>
@@ -2903,10 +2885,10 @@ function PinnedBar({ pins, state, onJump, onList }: { pins: Message[]; state: St
           </span>
           {thumb && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img ref={revealWhenLoaded} src={thumb} alt="" className="size-9 shrink-0 rounded-[10px] object-cover" />
+            <img ref={revealWhenLoaded} src={thumb} alt="" className={cn("shrink-0 object-cover", compact ? "size-7 rounded-[8px]" : "size-9 rounded-[10px]")} />
           )}
         </button>
-        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" className="shrink-0 text-foreground/70" onClick={onList} />}
+        {many && <IconButton label={t("thread.pinned.all")} icon={List} tone="ghost" size="sm" className={cn("shrink-0 text-foreground/70", compact && "size-9")} onClick={onList} />}
       </div>
     </motion.div>
   );

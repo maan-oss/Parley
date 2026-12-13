@@ -14,8 +14,11 @@ export function circleReveal(at: { x: number; y: number } | null, change: () => 
     return;
   }
   running?.skipTransition();
-  if (at) root.dataset.lookReveal = "";
-  else delete root.dataset.lookReveal;
+  if (at) {
+    root.style.setProperty("--reveal-x", `${at.x}px`);
+    root.style.setProperty("--reveal-y", `${at.y}px`);
+    root.dataset.lookReveal = "";
+  } else delete root.dataset.lookReveal;
   const vt = doc.startViewTransition(change);
   running = vt;
   if (at) {

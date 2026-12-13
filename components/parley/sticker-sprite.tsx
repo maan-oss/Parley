@@ -14,8 +14,9 @@ import { stickerSrc, type PackSticker, type StickerMotion } from "@/lib/stickers
 // nothing is laid over them.
 const BEAT_MS = { 2: 440, 3: 300, 6: 125, 16: 83 } as const;
 
-// `sticker`: a sticker (data-sticker-id), not a picture (data-art).
-export type SpriteArt = { key: string; src: string; still: string; frames: number; motion: StickerMotion; beat?: number; sticker?: boolean };
+// `sticker`: a sticker (data-sticker-id), not a picture (data-art). `hold`: drawn in two frames that read as a flicker when they
+// swap (Plus's pictures, the ringtones' covers): it shows its first frame only, and moves by its motion alone, slowly.
+export type SpriteArt = { key: string; src: string; still: string; frames: number; motion: StickerMotion; beat?: number; sticker?: boolean; hold?: boolean };
 
 export function ArtSprite({ art, playing, alt = "", className, shadow = true }: { art: SpriteArt; playing: boolean; alt?: string; className?: string; shadow?: boolean }) {
   const [loaded, setLoaded] = useState<string | null>(null);
@@ -23,7 +24,40 @@ export function ArtSprite({ art, playing, alt = "", className, shadow = true }: 
   const [was, setWas] = useState(playing);
   if (was !== playing) {
     setWas(playing);
-    if (!playing) setLoaded(null);
+    if (!playing && !art.hold) setLoaded(null);
+  }
+  // A held picture plays by its motion over its still: nothing to load, nothing to step through.
+  if (art.hold) {
+    return (
+      <span role={alt ? "img" : undefined} aria-label={alt || undefined} data-art={art.key} data-playing={playing ? "" : undefined} className={cn(shadow && "stk-shadow", "relative block aspect-square select-none [-webkit-touch-callout:none]", className)}>
+        <span aria-hidden className={cn("stk absolute inset-0", playing && `stk-m-${art.motion}`)} style={{ "--stk-t": `${(art.beat ?? 1600) * 2}ms`, "--stk-b": `${art.beat ?? 1600}ms` } as CSSProperties}>
+          {/* The small still while the full-size frame comes; then the first frame of the strip, sharp at any size. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={art.still} alt="" draggable={false} decoding="async" fetchPriority="high" className={cn("absolute inset-0 block size-full", loaded === art.src && "opacity-0")} />
+          {/* Only once it plays (a tile in a list stays on the small still), and kept after. */}
+          {(playing || loaded === art.src) && (
+          <span className="stk-win">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={art.src}
+              alt=""
+              draggable={false}
+              decoding="async"
+              onLoad={(e) => {
+                const src = art.src;
+                void e.currentTarget
+                  .decode()
+                  .catch(() => {})
+                  .then(() => setLoaded(src));
+              }}
+              className={cn("stk-strip", loaded !== art.src && "invisible")}
+              style={{ width: `${Math.max(1, art.frames) * 100}%` }}
+            />
+          </span>
+          )}
+        </span>
+      </span>
+    );
   }
   const ready = playing && loaded === art.src;
   const frames = art.frames === 16 ? 16 : art.frames === 6 ? 6 : art.frames === 3 ? 3 : 2;

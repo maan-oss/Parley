@@ -7,7 +7,8 @@
 
 import { startTransition, useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronRight, Gem, Gift, Sparkles } from "lucide-react";
+import { ArrowLeft, ChevronRight, Ellipsis, Gem, Sparkles } from "lucide-react";
+import { PhoneGlyph, VideoGlyph } from "./call-glyphs";
 import { CHAT_STYLES, formatPrice, type ChatStyle, type Interval } from "@/lib/billing-rules";
 import { lazyPart } from "./lazy";
 import { findWallpaper } from "@/lib/look";
@@ -20,14 +21,15 @@ import type { ErrorCode } from "@/lib/i18n/errors";
 import type { Key } from "@/lib/i18n";
 import { useI18n, useT } from "./i18n";
 import { useApp } from "./provider";
-import { Button, FitText, IconButton, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
+import { Button, FitText, SectionLabel, Spinner, Sheet, useMounted, usePrefersReducedMotion } from "./ui";
 import { spring } from "./motion";
 import { playAppSound } from "./tones";
 import { MAIN_PERKS, MORE_PERKS, PERKS, PerkMini, PerkSheet, shownPerks, type PerkKey } from "./plus-perks";
 import { FoldersSheet, PlusColourSheet, PlusIconSheet, RingtoneSheet } from "./plus-pages";
 import { BubbleChat, DECK, PlusDeck } from "./plus-deck";
 import { PlusLooks } from "./plus-looks";
-import { PlusSticker, stickerName } from "./sticker-art";
+import { stickerName } from "./sticker-art";
+import { PlusStickerArt } from "./plus-sticker-art";
 
 // Plus's living scenes: a still of each on its tile. Loaded only here.
 export const LivingStill = lazyPart(() => import("./living-wallpaper").then((m) => m.LivingStill));
@@ -333,7 +335,7 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           the left while the list goes on at the right. */}
       <div className="grid grid-cols-1 gap-x-10 @[40rem]/plus:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] @[40rem]/plus:items-start">
         <div className="flex flex-col items-center pt-5 text-center @[40rem]/plus:sticky @[40rem]/plus:top-2 @[40rem]/plus:overflow-x-clip @[40rem]/plus:pt-8" data-plus-hero>
-          <PlusDeck keys={deck} onOpen={openPerk} />
+          <PlusDeck keys={deck} onOpen={openPerk} paused={open !== null || perk !== null || asking} />
           <h2 className="mt-6 text-[28px] leading-tight font-bold tracking-[-0.024em] text-balance">{plusNow ? t("settings.plus.activeTitle") : t("settings.plus.title")}</h2>
           {plusNow ? (
             <>
@@ -360,23 +362,42 @@ function PlusPanelBody({ onClose, selling }: { onClose?: () => void; selling: bo
           {cancelled && <p className="px-1 text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.cancelledNote")}</p>}
           {error && <p role="alert" className="px-1 text-[13.5px] leading-snug text-(--danger)">{errorText({ error: "", code: error as ErrorCode })}</p>}
 
-          {/* A member's page ends on the way to manage a monthly plan, and its way out (it runs to the end of the period it is
-              in) or, once set to end, the way to keep it after all. */}
-          {plusNow && !forever && selling && (
-            <div className="flex flex-col gap-2.5" data-plus-renewal>
-              <Button className="w-full" onClick={() => void manage()} disabled={busy}>
-                {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
-              </Button>
-              {status?.cancelAtEnd ? (
-                <Button variant="glass" className="w-full" onClick={() => void renewal(true)} disabled={busy}>
-                  {busy ? <Spinner size={16} /> : t("settings.plus.keep")}
-                </Button>
-              ) : (
-                <Button variant="glass" className="w-full text-(--danger)" onClick={() => setAsking(true)} disabled={busy}>
-                  {busy ? <Spinner size={16} /> : t("settings.plus.cancel")}
-                </Button>
+          {/* A member's page ends on their plan: what it is and how long it runs, and for a monthly plan the way out (it runs to
+              the end of the period it is in) or, once set to end, the way to keep it after all. Managing the payment itself is on
+              the web only, where Plus is sold. */}
+          {plusNow && (
+            <section className="glass flex flex-col gap-3 rounded-[24px] p-4" data-plus-renewal>
+              <div className="flex items-center gap-3">
+                <span className="metal grid size-10 shrink-0 place-items-center rounded-full">
+                  <Gem size={17} strokeWidth={2.1} aria-hidden />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[15.5px] font-semibold">{t("settings.plus.title")}</span>
+                  <span className="block text-[13.5px] leading-snug text-muted-foreground" suppressHydrationWarning>
+                    {/* The plan, not its dates again: they stand under the page's title. */}
+                    {forever ? t("settings.plus.once") : t("settings.plus.monthly")}
+                  </span>
+                </span>
+              </div>
+              {!forever && (
+                <div className="flex flex-col gap-2">
+                  {selling && (
+                    <Button variant="glass" className="w-full" onClick={() => void manage()} disabled={busy}>
+                      {busy ? <Spinner size={16} /> : t("settings.plus.manage")}
+                    </Button>
+                  )}
+                  {status?.cancelAtEnd ? (
+                    <Button variant="glass" className="w-full" onClick={() => void renewal(true)} disabled={busy}>
+                      {busy ? <Spinner size={16} /> : t("settings.plus.keep")}
+                    </Button>
+                  ) : (
+                    <Button variant="glass" className="w-full text-(--danger)" onClick={() => setAsking(true)} disabled={busy}>
+                      {busy ? <Spinner size={16} /> : t("settings.plus.cancel")}
+                    </Button>
+                  )}
+                </div>
               )}
-            </div>
+            </section>
           )}
         </div>
       </div>
@@ -513,23 +534,31 @@ function StickersSheet({ open, onClose }: { open: boolean; onClose: () => void }
             );
           })}
         </div>
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
-            key={set.id}
-            role="tabpanel"
-            className="grid grid-cols-4 gap-1.5 rounded-[26px] p-2.5"
-            style={{ background: set.bg }}
-            initial={reduce ? false : { opacity: 0, transform: "translateY(10px) scale(0.98)" }}
-            animate={{ opacity: 1, transform: "translateY(0px) scale(1)" }}
-            exit={reduce ? undefined : { opacity: 0, transform: "translateY(-6px) scale(0.98)", transition: { duration: 0.14 } }}
-            transition={spring}
-          >
-            {set.stickers.map((st) => (
-              <PlusSticker key={st.id} id={st.id} alt={stickerName(st, t)} className="size-full p-[5%]" />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-        <p className="px-1 text-center text-[14px] leading-snug text-muted-foreground">{t("settings.plus.stickersWhere")}</p>
+        {/* All three sets are drawn from the first open, one over the other, and a tap on a name only shows its own: switching
+            never waits for a set's pictures (they flashed empty, then popped in), and the one going and the one coming cross
+            over on the compositor. Only the set shown plays. */}
+        <div className="grid">
+          {PLUS_SETS.map((s) => {
+            const on = s.id === set.id;
+            return (
+              <div
+                key={s.id}
+                role="tabpanel"
+                aria-hidden={!on || undefined}
+                inert={!on || undefined}
+                className={cn("col-start-1 row-start-1 grid grid-cols-4 gap-1.5 rounded-[26px] p-2.5 transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]", on ? "z-[1] opacity-100" : reduce ? "opacity-0" : "scale-[0.985] opacity-0")}
+                style={{ background: s.bg }}
+                data-plus-set-panel={s.id}
+              >
+                {s.stickers.map((st) => (
+                  <span key={st.id} className="block size-full p-[5%]">
+                    <PlusStickerArt id={st.id} playing={on && open && !reduce} alt={stickerName(st, t)} />
+                  </span>
+                ))}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </Sheet>
   );
@@ -542,64 +571,6 @@ function LooksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
     <Sheet open={open} onClose={onClose} title={t("settings.plus.row.looks")}>
       <div className="px-4 pb-6 md:px-5" data-plus-sheet="looks">
         <PlusLooks premium />
-      </div>
-    </Sheet>
-  );
-}
-
-// The gift in the Plus page's title row: what Plus gives, and for a member that it is theirs, in a sheet.
-export function PlusGiftButton() {
-  const t = useT();
-  const { state } = useApp();
-  const offered = usePlusOffered();
-  const mounted = useMounted();
-  const [open, setOpen] = useState(false);
-  const member = !!state.plusOn && !!state.plus?.plus;
-  if (!mounted || !(offered || member)) return null;
-  return (
-    <>
-      <IconButton label={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")} icon={Gift} tone="bar" onClick={() => setOpen(true)} data-plus-gift />
-      <PlusPerksSheet open={open} onClose={() => setOpen(false)} />
-    </>
-  );
-}
-
-// Everything Plus adds, as a grid of its pictures with their names. A member's sheet opens with a big thank-you (and, for a
-// monthly plan, when it renews or ends); anyone else's is simply what they would get.
-function PlusPerksSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const t = useT();
-  const { lang } = useI18n();
-  const { status } = usePlus(open);
-  const { state } = useApp();
-  const member = status ? !!status.plus : !!state.plus?.plus;
-  const perks = [...shownPerks(MAIN_PERKS), ...MORE_PERKS];
-  const lasts =
-    member && status && status.interval !== "once"
-      ? status.cancelAtEnd
-        ? t("settings.plus.endsOn", { date: dateText(status.endsAt, lang) })
-        : t("settings.plus.renewsOn", { date: dateText(status.endsAt, lang) })
-      : undefined;
-  return (
-    <Sheet open={open} onClose={onClose} title={t(member ? "settings.plus.whatYouHave" : "settings.plus.whatYouGet")}>
-      <div className="flex flex-col px-5 pb-6" data-plus-perks>
-        {member && (
-          <div className="flex flex-col items-center px-2 pt-1 pb-6 text-center">
-            <p className="text-[25px] leading-[1.15] font-bold tracking-[-0.022em] text-balance">{t("settings.plus.forever")}</p>
-            {lasts && (
-              <p className="mt-1.5 text-[14px] text-muted-foreground" suppressHydrationWarning>
-                {lasts}
-              </p>
-            )}
-          </div>
-        )}
-        <ul className="grid grid-cols-3 gap-x-2 gap-y-5">
-          {perks.map((key) => (
-            <li key={key} className="flex flex-col items-center gap-2 text-center">
-              <PerkMini perk={key} big />
-              <span className="text-[13px] leading-[1.2] font-medium text-balance">{t(PERKS[key].row)}</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </Sheet>
   );
@@ -674,50 +645,26 @@ function BubbleSheet({ open, onClose, choice: saved, wallpaper }: { open: boolea
             );
           })}
         </div>
-        <p className="px-1 text-center text-[13.5px] leading-snug text-muted-foreground">{t("thread.wallpaper.bubbleHint")}</p>
       </div>
     </Sheet>
   );
 }
 
-// The chat header, in its drawer: the top of a chat as it will look, going from the bar to the portrait as it is picked.
+// The chat header, in its drawer: the two styles side by side, each the top of a chat as it will look, with Parley itself as
+// the person (its icon as the picture, "Parley" and online). The bar is the classic header; the portrait one has the picture
+// large, the name tile under it, and its round keys, the call key opening into voice and video and folding back by itself.
+// The one in use is ringed; a tap takes the other.
 const STYLE_NAME = { classic: "settings.plus.chatStyle.classic", portrait: "settings.plus.chatStyle.portrait" } as const satisfies Record<ChatStyle, Key>;
 function HeaderSheet({ open, onClose, style: saved }: { open: boolean; onClose: () => void; style: string }) {
   const t = useT();
-  const { act } = useApp();
-  const reduce = usePrefersReducedMotion();
+  const { act, state } = useApp();
   const [style, show] = useQuickPick(saved);
   const current: ChatStyle = style === "portrait" ? "portrait" : "classic";
-  const look = findWallpaper("plus-lagoon");
-  const fade = reduce ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] as const };
+  const icon = state.settings.appIcon === "default" || !state.settings.appIcon ? "/icon-192.png" : `/plus-icons/${state.settings.appIcon}-192.png`;
   return (
     <Sheet open={open} onClose={onClose} title={t("settings.plus.chatStyle")}>
-      <div className="flex flex-col gap-4 px-5 pt-1 pb-6" data-plus-sheet="portrait">
-        <div aria-hidden className="relative h-[210px] overflow-hidden rounded-[26px]" style={{ background: look?.css }}>
-          <AnimatePresence initial={false}>
-            {current === "classic" ? (
-              <motion.span key="classic" className="absolute inset-x-3 top-3 flex h-12 items-center gap-2.5 rounded-[18px] bg-(--surface)/90 px-3 shadow-[0_1px_0_var(--glass-line),0_8px_18px_-12px_rgb(0_0_0/0.4)] backdrop-blur-md" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={fade}>
-                <span className="size-8 shrink-0 rounded-full bg-[linear-gradient(150deg,#ffd7a8,#e98d6b)]" />
-                <span className="flex flex-col gap-1.5">
-                  <span className="h-[7px] w-20 rounded-full bg-foreground/45" />
-                  <span className="h-[5px] w-12 rounded-full bg-foreground/20" />
-                </span>
-                <span className="ms-auto h-6 w-14 rounded-full bg-foreground/[0.08]" />
-              </motion.span>
-            ) : (
-              <motion.span key="portrait" className="absolute inset-x-0 top-3 flex flex-col items-center" initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={fade}>
-                <span className="size-[58px] rounded-full bg-[linear-gradient(150deg,#ffd7a8,#e98d6b)] shadow-[0_0_0_2.5px_var(--metal-mid),0_10px_20px_-10px_rgb(0_0_0/0.5)]" />
-                <span className="mt-2 flex flex-col items-center gap-[5px] rounded-[11px] bg-(--field) px-3.5 pt-2 pb-1.5 shadow-[0_2px_8px_-4px_rgb(0_0_0/0.5)]">
-                  <span className="h-[7px] w-20 rounded-full bg-foreground/45" />
-                  <span className="h-[5px] w-10 rounded-full bg-(--fresh)" />
-                </span>
-              </motion.span>
-            )}
-          </AnimatePresence>
-          <span className="absolute start-4 bottom-[52px] h-8 w-[52%] rounded-[16px] rounded-es-[6px] bg-background/90" />
-          <span className="absolute end-4 bottom-3.5 h-8 w-[44%] rounded-[16px] rounded-ee-[6px] bg-(--bubble-out)" />
-        </div>
-        <div role="radiogroup" aria-label={t("settings.plus.chatStyle")} className="glass grid grid-cols-2 gap-1 rounded-full p-1">
+      <div className="px-4 pt-1 pb-6" data-plus-sheet="portrait">
+        <div role="radiogroup" aria-label={t("settings.plus.chatStyle")} className="grid grid-cols-2 gap-3">
           {CHAT_STYLES.map((id) => {
             const on = current === id;
             return (
@@ -731,17 +678,86 @@ function HeaderSheet({ open, onClose, style: saved }: { open: boolean; onClose: 
                   show(id);
                   later(() => act({ type: "settings", patch: { chatStyle: id } }));
                 }}
-                className="relative h-10 rounded-full text-[14px] font-medium"
+                className="group flex flex-col items-stretch gap-2 text-start"
               >
-                {on && <motion.span layoutId="plus-head-on" transition={reduce ? { duration: 0 } : spring} aria-hidden className="metal absolute inset-0 rounded-full" />}
-                <span className={on ? "relative text-(--metal-text)" : "relative text-muted-foreground"}>{t(STYLE_NAME[id])}</span>
+                <span
+                  aria-hidden
+                  className={cn(
+                    "relative block h-[208px] overflow-hidden rounded-[24px] transition-[box-shadow,transform] duration-200 group-active:scale-[0.97]",
+                    on ? "shadow-[0_0_0_2.5px_var(--background),0_0_0_4.5px_var(--foreground),0_14px_28px_-18px_rgb(0_0_0/0.5)]" : "shadow-[0_0_0_1px_var(--border),0_0_0_0_var(--foreground),0_14px_28px_-18px_rgb(0_0_0/0.4)]",
+                  )}
+                  style={{ background: findWallpaper("plus-lagoon")?.css }}
+                >
+                  {id === "classic" ? <MiniClassic icon={icon} online={t("common.presence.online")} /> : <MiniPortrait icon={icon} online={t("common.presence.online")} play={open && on} />}
+                  <span className="absolute inset-x-2.5 bottom-3 flex flex-col gap-1.5">
+                    <span className="h-6 w-[62%] self-start rounded-[12px] rounded-es-[4px] bg-white/90 shadow-[0_1px_1px_rgb(0_0_0/0.06)]" />
+                    <span className="h-6 w-[52%] self-end rounded-[12px] rounded-ee-[4px] bg-(--bubble-out)" />
+                  </span>
+                </span>
+                <span className={cn("text-center text-[14px] transition-colors duration-200", on ? "font-semibold text-foreground" : "font-medium text-muted-foreground")}>{t(STYLE_NAME[id])}</span>
               </button>
             );
           })}
         </div>
-        <p className="px-1 text-center text-[13.5px] leading-snug text-muted-foreground">{t("settings.plus.perkText.portrait")}</p>
       </div>
     </Sheet>
+  );
+}
+
+// The bar: back, the picture, the name with online under it, and the call keys at its end.
+function MiniClassic({ icon, online }: { icon: string; online: string }) {
+  return (
+    <span className="absolute inset-x-0 top-0 flex h-[46px] items-center gap-1.5 bg-(--surface)/92 px-2 shadow-[0_1px_0_var(--glass-line)] backdrop-blur-md">
+      <ArrowLeft size={14} strokeWidth={2.2} className="shrink-0 rtl:-scale-x-100" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={icon} alt="" width={26} height={26} draggable={false} className="size-[26px] shrink-0 rounded-full" />
+      <span className="flex min-w-0 flex-1 flex-col leading-none">
+        <span className="truncate text-[12px] font-semibold text-foreground">Parley</span>
+        <span className="mt-[3px] truncate text-[9.5px] font-medium text-(--live-ink)">{online}</span>
+      </span>
+      <VideoGlyph size={14} className="shrink-0 text-foreground" />
+      <PhoneGlyph size={13} className="shrink-0 text-foreground" />
+    </span>
+  );
+}
+
+// The portrait: a round back key, the picture large with the name tile under it, and the call key and … at the other side;
+// the call key opens into its two calls and folds back, again and again, while the drawer shows it.
+function MiniPortrait({ icon, online, play }: { icon: string; online: string; play: boolean }) {
+  const key = "glass solid-face grid size-6 shrink-0 place-items-center rounded-full text-foreground shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]";
+  return (
+    <span className="absolute inset-x-0 top-0 grid grid-cols-[1fr_auto_1fr] items-start gap-1 px-2 pt-2" data-mini-portrait={play ? "on" : undefined}>
+      <span className="flex justify-start">
+        <span className={key}>
+          <ArrowLeft size={12} strokeWidth={2.2} className="rtl:-scale-x-100" />
+        </span>
+      </span>
+      <span className="flex flex-col items-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={icon} alt="" width={44} height={44} draggable={false} className="size-11 rounded-full shadow-[0_8px_18px_-10px_rgb(0_0_0/0.6)] ring-2 ring-[color-mix(in_oklab,var(--background)_78%,transparent)]" />
+        <span className="glass solid-face mt-1.5 flex flex-col items-center rounded-[10px] px-2 pt-[3px] pb-1 leading-none shadow-[0_6px_14px_-10px_rgb(0_0_0/0.55)]">
+          <span className="text-[11px] font-semibold text-foreground">Parley</span>
+          <span className="mt-[2px] flex items-center gap-[3px] text-[8.5px] font-medium text-(--live-ink)">
+            <span className="size-[4px] rounded-full bg-(--live)" />
+            {online}
+          </span>
+        </span>
+      </span>
+      <span className="flex items-start justify-end gap-1">
+        <span className="relative block size-6 shrink-0">
+          <span className="mini-call-pill glass solid-face absolute start-0 top-0 block h-6 w-6 rounded-full shadow-[0_4px_10px_-6px_rgb(0_0_0/0.5)]" />
+          <span className="relative z-[1] grid size-6 place-items-center text-foreground">
+            <PhoneGlyph size={11} />
+          </span>
+          <span className="mini-call-video absolute start-0 top-[26px] z-[1] grid size-6 place-items-center text-foreground opacity-0">
+            <VideoGlyph size={12} />
+          </span>
+        </span>
+        <span className={key}>
+          <Ellipsis size={12} strokeWidth={2} />
+        </span>
+      </span>
+    </span>
   );
 }
 
