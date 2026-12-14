@@ -609,7 +609,8 @@ impl Engine {
         let op: Value = serde_json::from_str(&op).map_err(|_| fail("failed"))?;
         let kind = s(&op, "type").to_string();
         match kind.as_str() {
-            "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" => {}
+            // Booked calls (calls.tsx, schedule.tsx) carry no sealed note from here: the server keeps them as they are.
+            "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" | "schedule" | "reschedule" | "unschedule" => {}
             "chat" => {
                 // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
                 let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked"].contains(&k.as_str()))).unwrap_or(false);
@@ -921,7 +922,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 32] = [
+        const ALLOWED: [&str; 36] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -959,6 +960,11 @@ impl Engine {
             // Report a bug (components/parley/feedback.tsx), and the person's own contact link for inviting someone (invite.tsx).
             "sendFeedback",
             "myContactLink",
+            // Calls (calls.tsx, call-link.tsx): a new call link, taking one back, what one is, and whether someone can be called.
+            "newCallLink",
+            "revokeCallLink",
+            "peekCallLink",
+            "callableUser",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));

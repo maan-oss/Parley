@@ -1544,7 +1544,7 @@ private fun askPin(chatId: String, messageId: String, pinned: () -> Unit) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 app.parley.android.ui.components.Button(t("common.cancel"), Modifier.weight(1f), app.parley.android.ui.components.ButtonKind.Glass) { close() }
                 app.parley.android.ui.components.Button(t("thread.msg.pin"), Modifier.weight(1f), icon = Lucide.pin) {
-                    try { repo.engine.pinMessage(chatId, messageId, true, span); pinned() } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.generic")) }
+                    try { repo.engine.pinMessage(chatId, messageId, true, span); pinned() } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
                     close()
                 }
             }
