@@ -623,15 +623,127 @@ object Tones {
 fun ChatSettingsScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
     val s by repo.settings.collectAsStateWithLifecycle()
-    SettingsPage(nav, "Chats") {
+    val set = { patch: JSONObject -> repo.changeSettings(patch) }
+    val timers = listOf("off", "24h", "7d", "90d")
+    val timerName = { v: String -> t("settings.timer.$v") }
+    val startsWith = { v: String -> t("settings.chats.timerOn", "length" to timerName(v).lowercase(app.parley.android.data.Fmt.javaLocale)) }
+    val callLogs = listOf("off" to t("settings.chats.callLogKeep"), "24h" to t("settings.chats.callLogDay"), "7d" to t("settings.chats.callLogWeek"), "90d" to t("settings.chats.callLogQuarter"))
+    // settings.tsx ChatsSection, as a phone shows it (Enter sends is a computer keyboard's choice).
+    SettingsPage(nav, t("settings.section.chats")) {
+        SectionLabel(t("settings.chats.listOpensOn"))
+        app.parley.android.ui.components.Segmented(
+            listOf("all" to t("chats.filter.all"), "unread" to t("chats.filter.unread"), "groups" to t("chats.filter.groups"), "personal" to t("chats.filter.personal")),
+            s.optString("listFilter", "all"), Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
+        ) { set(JSONObject().put("listFilter", it)) }
+        SectionLabel(t("settings.chats.newChats"))
         Group {
-            ToggleRow("Enter key sends", "The keyboard's return key sends instead of starting a new line.", s.optBoolean("enterToSend", false), icon = Lucide.keyboard) { repo.changeSettings(JSONObject().put("enterToSend", it)) }
-            ToggleRow("Keep chats archived", "Archived chats stay archived when a new message comes.", s.optBoolean("keepArchived", true), icon = Lucide.archive) { repo.changeSettings(JSONObject().put("keepArchived", it)) }
-            ToggleRow("Full quality photos", "Photos go up as they were taken, not made smaller.", s.optBoolean("fullQualityPhotos", false), icon = Lucide.image) { repo.changeSettings(JSONObject().put("fullQualityPhotos", it)) }
-            ToggleRow("Link previews", "A card with the page's title and picture, for links you send and get. Parley's server fetches the page for the link alone.", s.optBoolean("linkPreviews", true), last = true, icon = Lucide.link) { repo.changeSettings(JSONObject().put("linkPreviews", it)) }
+            val v = s.optString("defaultDisappearing", "7d")
+            SettingRow(Lucide.timer, t("settings.chats.timer"), if (v == "off") t("settings.timer.off") else startsWith(v), last = true) {
+                app.parley.android.ui.components.Sheets.show(t("settings.chats.timer")) { close ->
+                    app.parley.android.ui.components.RadioCard(timers.map { Triple(it, timerName(it), null) }, v) { pick ->
+                        set(JSONObject().put("defaultDisappearing", pick)); close()
+                        app.parley.android.ui.components.Toasts.show(if (pick == "off") t("settings.chats.timerOff") else startsWith(pick))
+                    }
+                }
+            }
         }
+        Group { ToggleRow(t("settings.chats.fullQuality"), on = s.optBoolean("fullQualityPhotos"), icon = Lucide.image, last = true) { set(JSONObject().put("fullQualityPhotos", it)) } }
         Group {
-            SettingRow(Lucide.clock, "Default message timer", timerLabel(s.optString("defaultDisappearing", "7d")), last = true) { nav.push(Route.Timer(null)) }
+            val keep = s.optString("callLogKeep", "off")
+            SettingRow(Lucide.history, t("settings.chats.callLog"), callLogs.firstOrNull { it.first == keep }?.second ?: t("settings.chats.callLogKeep"), last = true) {
+                app.parley.android.ui.components.Sheets.show(t("settings.chats.callLog")) { close ->
+                    app.parley.android.ui.components.RadioCard(callLogs.map { Triple(it.first, it.second, null) }, keep) { pick ->
+                        set(JSONObject().put("callLogKeep", pick)); close()
+                        app.parley.android.ui.components.Toasts.show(if (pick == "off") t("settings.chats.callLogOff") else t("settings.chats.callLogOn", "length" to (callLogs.first { it.first == pick }.second).lowercase(app.parley.android.data.Fmt.javaLocale)))
+                    }
+                }
+            }
+        }
+        SectionLabel(t("settings.chats.archive"))
+        Group { ToggleRow(t("settings.chats.keepArchived"), on = s.optBoolean("keepArchived", true), icon = Lucide.archive, last = true) { set(JSONObject().put("keepArchived", it)) } }
+        Group { ToggleRow(t("settings.chats.showUpdates"), on = s.optBoolean("showUpdates", true), icon = Lucide.circleDashed, last = true) { set(JSONObject().put("showUpdates", it)) } }
+        Group { ToggleRow(t("settings.chats.voiceTranscripts"), on = s.optBoolean("voiceTranscripts", true), icon = Lucide.mic, last = true) { set(JSONObject().put("voiceTranscripts", it)) } }
+        SectionLabel(t("settings.chats.links"))
+        Group {
+            val strict = s.optBoolean("strictMode")
+            ToggleRow(t("settings.chats.linkPreviews"), if (strict) t("settings.strict.heldShort") else null, s.optBoolean("linkPreviews", true), icon = Lucide.link2, enabled = !strict, last = true) { set(JSONObject().put("linkPreviews", it)) }
+        }
+        LockedChatsSettings(nav, s)
+        SectionLabel(t("settings.chats.history"))
+        Group {
+            SettingRow(Lucide.trash2, t("settings.chats.clearAll"), danger = true, chevron = false, last = true) {
+                app.parley.android.ui.components.Confirm.show(t("settings.chats.clearAllTitle"), t("settings.chats.clearAllBody"), t("settings.chats.clearAllAction"), danger = true) {
+                    repo.scope.launch {
+                        for (c in repo.chats.value) runCatching { repo.engine.chatOp(c.id, "clear") }
+                        app.parley.android.ui.components.Toasts.show(t("settings.chats.cleared"))
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** settings.tsx LockedChatsSettings: open them, show or hide their row in Chats, change the PIN, or turn chat lock off. */
+@Composable
+private fun LockedChatsSettings(nav: Navigator, s: JSONObject) {
+    val repo = ParleyApp.instance.repo
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val count = chats.count { it.locked }
+    var hasPin by remember { mutableStateOf<Boolean?>(null) }
+    LaunchedEffect(Unit) { hasPin = repo.action("chatLockStatus", "[]")?.optBoolean("hasPin") }
+    SectionLabel(t("chats.locked"))
+    Group {
+        SettingRow(Lucide.lock, t("chats.locked"), if (count > 0) t("settings.locked.count", "count" to count) else if (hasPin == true) t("settings.locked.none") else null, chevron = count > 0) { if (count > 0) nav.push(Route.LockedChats) }
+        ToggleRow(t("settings.locked.show"), on = s.optBoolean("lockedChatsInList"), icon = Lucide.eye, last = hasPin != true) { repo.changeSettings(JSONObject().put("lockedChatsInList", it)) }
+        if (hasPin == true) {
+            SettingRow(Lucide.keyRound, t("settings.locked.changePin"), chevron = false) { changePin() }
+            SettingRow(Lucide.lockOpen, t("settings.locked.turnOff"), danger = true, chevron = false, last = true) { turnOffLock { hasPin = false } }
+        }
+    }
+}
+
+/** Change PIN: the current one, then the new one twice. */
+private fun changePin() {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("settings.locked.changePin")) { close ->
+        var step by remember { mutableStateOf(0) }
+        var current by remember { mutableStateOf("") }
+        var next by remember { mutableStateOf("") }
+        var error by remember { mutableStateOf<String?>(null) }
+        var busy by remember { mutableStateOf(false) }
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        when (step) {
+            0 -> app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), "", error, busy) { pin -> current = pin; error = null; step = 1 }
+            1 -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPin"), t("settings.locked.newPinHint"), error, busy) { pin -> next = pin; error = null; step = 2 }
+            else -> app.parley.android.ui.chats.PinPad(t("settings.locked.newPinAgain"), "", error, busy) { pin ->
+                if (pin != next) { error = t("settings.locked.newPinAgain"); step = 1; return@PinPad }
+                busy = true
+                scope.launch {
+                    val res = repo.action("changeChatLockPin", org.json.JSONArray().put(current).put(next).toString())
+                    busy = false
+                    if (res?.optBoolean("ok") == true) { app.parley.android.ui.components.Toasts.show(t("settings.locked.pinChanged")); close() }
+                    else { error = t("errors.network"); step = 0 }
+                }
+            }
+        }
+    }
+}
+
+/** Turn off chat lock: the PIN once more; every locked chat goes back to Chats. */
+private fun turnOffLock(done: () -> Unit) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("settings.locked.turnOff")) { close ->
+        var error by remember { mutableStateOf<String?>(null) }
+        var busy by remember { mutableStateOf(false) }
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        app.parley.android.ui.chats.PinPad(t("settings.locked.currentPin"), t("settings.locked.turnOffHint"), error, busy) { pin ->
+            busy = true
+            scope.launch {
+                val res = repo.action("turnOffChatLock", org.json.JSONArray().put(pin).toString())
+                busy = false
+                if (res?.optBoolean("ok") == true) { repo.refresh(); app.parley.android.ui.components.Toasts.show(t("settings.locked.turnedOff")); done(); close() }
+                else error = t("errors.network")
+            }
         }
     }
 }
