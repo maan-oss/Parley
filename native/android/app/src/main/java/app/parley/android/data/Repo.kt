@@ -113,12 +113,16 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         if (_signedIn.value) engine.setAway(!on)
     }
 
+    /** This phone has just signed in to an account (not opened one): the account's chat backup is offered once. */
+    @Volatile var justSignedIn = false
+
     /** Signs in. Returns null when done, "code" when a two-step code is needed, or the failure's code. */
     suspend fun signIn(handle: String, password: String, code: String?, botToken: String?): String? = try {
         when (engine.signIn(handle, password, code, botToken)) {
             SignInOutcome.NEEDS_CODE -> "code"
             SignInOutcome.DONE -> {
                 afterSignIn()
+                justSignedIn = true
                 null
             }
         }

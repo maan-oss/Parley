@@ -130,6 +130,17 @@ impl Store {
             .unwrap_or(0)
     }
 
+    /// One page of a namespace's entries in key order, after `after` (from the start when None), within `prefix`.
+    pub fn entries_page(&self, ns: &str, after: Option<&str>, limit: i64, prefix: &str) -> Vec<(String, Value)> {
+        let from = after.map(|a| format!("{a}\u{0}")).unwrap_or_else(|| prefix.to_string());
+        self.with(|c| {
+            let mut stmt = c.prepare_cached("SELECT k, v FROM kv WHERE ns = ?1 AND k >= ?2 AND k < ?3 ORDER BY k LIMIT ?4")?;
+            let rows = stmt.query_map(params![ns, from, format!("{prefix}\u{10ffff}"), limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))?;
+            Ok(rows.filter_map(|r| r.ok()).filter_map(|(k, v)| serde_json::from_str(&v).ok().map(|v| (k, v))).collect())
+        })
+        .unwrap_or_default()
+    }
+
     /// Everything this device keeps for an account, gone (sign-out, or another account signing in).
     pub fn clear_all(&self) -> Result<(), StoreError> {
         self.with(|c| c.execute_batch("DELETE FROM kv; DELETE FROM items; DELETE FROM single; DELETE FROM messages; DELETE FROM meta;"))

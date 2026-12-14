@@ -996,6 +996,96 @@ impl Engine {
         self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json, None).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
     }
 
+    // ----- Chat backup (cloud_backup.rs, lib/e2e/cloud-backup.ts) -----
+
+    /// The account's backup as the server has it ({backup, settings, device, maxBytes}), with whether this device holds its key
+    /// (`held`), has one at all (`protected`), and the last one it made (`last`).
+    pub async fn backup_status(&self) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let me = inner.copy.read().unwrap().me_id();
+                crate::cloud_backup::status(&inner.store, &inner.api, &me).await.map(|v| v.to_string())
+            })
+            .await
+            .map_err(|_| fail("failed"))?
+            .map_err(|c| fail(&c))
+    }
+
+    /// Changes how often backups are made, whether videos' keys go in, Wi-Fi only, or takes making them over to this device.
+    pub async fn backup_settings(&self, patch_json: String) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let patch: Value = serde_json::from_str(&patch_json).unwrap_or(json!({}));
+                crate::cloud_backup::save_settings(&inner.api, &patch).await.map(|v| v.to_string())
+            })
+            .await
+            .map_err(|_| fail("failed"))?
+            .map_err(|c| fail(&c))
+    }
+
+    /// Turns backup off: every backup of the account goes, and this device forgets its key.
+    pub async fn backup_off(&self) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { crate::cloud_backup::turn_off(&inner.store, &inner.api).await }).await.map_err(|_| fail("failed"))?.map_err(|c| fail(&c))
+    }
+
+    /// A new recovery key: 64 digits, the last 4 a check.
+    pub fn backup_new_key(&self) -> String {
+        crate::cloud_backup::new_recovery_key()
+    }
+
+    /// Protects backups with a recovery key the person has written down and typed back.
+    pub fn backup_protect(&self, key: String) -> Result<(), EngineError> {
+        let me = self.inner.copy.read().unwrap().me_id();
+        crate::cloud_backup::protect_with_key(&self.inner.store, &me, &key).map_err(|c| fail(&c))
+    }
+
+    /// Opens the account's backup (`meta_json`, from backup_status) with a recovery key as typed.
+    pub fn backup_unlock(&self, meta_json: String, key: String) -> Result<(), EngineError> {
+        let me = self.inner.copy.read().unwrap().me_id();
+        let meta: Value = serde_json::from_str(&meta_json).map_err(|_| fail("cloudBackup.damaged"))?;
+        crate::cloud_backup::unlock_with_key(&self.inner.store, &me, &meta, &key).map_err(|c| fail(&c))
+    }
+
+    /// Makes a backup now and sends it. Answers the backup as the server lists it.
+    pub async fn backup_now(&self, videos: bool, settings_json: String) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let me = inner.copy.read().unwrap().me_id();
+                let settings: Value = serde_json::from_str(&settings_json).unwrap_or(Value::Null);
+                crate::cloud_backup::back_up(&inner.store, &inner.api, &inner.e2e, &me, videos, &settings).await.map(|v| v.to_string())
+            })
+            .await
+            .map_err(|_| fail("failed"))?
+            .map_err(|c| fail(&c))
+    }
+
+    /// Restores the account's backup (`meta_json`) with the key this device holds; then the messages it couldn't open are tried
+    /// again with what came back. Answers {messages, sessions, madeAt}.
+    pub async fn backup_restore(&self, meta_json: String) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let me = inner.copy.read().unwrap().me_id();
+                let meta: Value = serde_json::from_str(&meta_json).map_err(|_| "cloudBackup.damaged".to_string())?;
+                let out = crate::cloud_backup::restore(&inner.store, &inner.api, &inner.e2e, &me, &meta).await?;
+                inner.reopen_waiting().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok::<String, String>(out.to_string())
+            })
+            .await
+            .map_err(|_| fail("failed"))?
+            .map_err(|c| fail(&c))
+    }
+
+    /// How far a backup or a restore has got: {kind, phase, fraction, bytes, total}, or "" when none is running.
+    pub fn backup_progress(&self) -> String {
+        crate::cloud_backup::PROGRESS.lock().unwrap().as_ref().map(|v| v.to_string()).unwrap_or_default()
+    }
+
     /// GIF search through Parley's GIPHY proxy (/api/gifs): `query_json` is {list: "trending"|"search"|"categories", q, offset}.
     /// Answers the page as JSON ({gifs, next}), or "" when this server has no GIF search.
     pub async fn gifs(&self, query_json: String) -> Result<String, EngineError> {

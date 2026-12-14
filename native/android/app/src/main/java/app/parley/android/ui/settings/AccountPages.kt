@@ -229,7 +229,7 @@ private fun SaveReveal(show: Boolean, content: @Composable () -> Unit) {
 /** Parts of the Account page that come with their own features (Bump to share, Chat backup), set where those live. */
 object AccountExtras {
     var bump: (() -> Unit)? = null
-    var backupRow: (@Composable (Navigator) -> Unit)? = null
+    var backupRow: (@Composable (Navigator) -> Unit)? = { ChatBackupRow(it) }
 }
 
 @Composable

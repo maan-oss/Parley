@@ -3,6 +3,7 @@ uniffi::setup_scaffolding!();
 
 pub mod api;
 pub mod b64;
+pub mod cloud_backup;
 pub mod e2e;
 pub mod engine;
 pub mod media;

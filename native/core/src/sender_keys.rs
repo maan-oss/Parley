@@ -109,6 +109,61 @@ impl E2e {
         Some((key, serde_json::to_value(record).ok()?))
     }
 
+    /// One page of the sessions to read with, exported for a backup (lib/e2e/sender-keys.ts exportInbound): each one's sender,
+    /// device, chat, id and key from its first known message. Returns the page, the key to go on from (None at the end), and how
+    /// many entries were looked at.
+    pub async fn export_inbound(&self, after: Option<&str>, limit: i64) -> (Vec<Value>, Option<String>, usize) {
+        let me = {
+            let mut st = self.lock.lock().await;
+            match self.identity(&mut st).await {
+                Ok(me) => me,
+                Err(_) => return (Vec::new(), None, 0),
+            }
+        };
+        let page = self.store.entries_page("sessions", after, limit, "mg-in:");
+        let mut rows = Vec::new();
+        for (key, value) in &page {
+            let s = key.rsplit(':').next().unwrap_or_default();
+            let Ok(held) = serde_json::from_value::<Inbound>(value.clone()) else { continue };
+            if !is_session_id(s) {
+                continue;
+            }
+            let Ok(pickle) = InboundGroupSessionPickle::from_encrypted(&held.pickle, &pk(&me.pickle_key)) else { continue };
+            let mut session = InboundGroupSession::from_pickle(pickle);
+            let Some(k) = session.export_at(session.first_known_index()) else { continue };
+            rows.push(serde_json::json!({ "sender": held.sender, "sd": held.sd, "chat": held.chat, "s": s, "k": k.to_base64() }));
+        }
+        let next = if (page.len() as i64) < limit { None } else { page.last().map(|(k, _)| k.clone()) };
+        (rows, next, page.len())
+    }
+
+    /// Keeps the sessions a restored backup carried (importInbound): each must be the session it says, filed under the sender,
+    /// device and chat it came with. Returns how many were new or wider here.
+    pub async fn import_inbound(&self, rows: &[Value]) -> usize {
+        let me = {
+            let mut st = self.lock.lock().await;
+            match self.identity(&mut st).await {
+                Ok(me) => me,
+                Err(_) => return 0,
+            }
+        };
+        let mut writes = Vec::new();
+        for r in rows {
+            let (Some(sender), Some(sd), Some(chat), Some(s), Some(k)) = (r.get("sender").and_then(|v| v.as_str()), r.get("sd").and_then(|v| v.as_str()), r.get("chat").and_then(|v| v.as_str()), r.get("s").and_then(|v| v.as_str()), r.get("k").and_then(|v| v.as_str())) else { continue };
+            if !is_session_id(s) {
+                continue;
+            }
+            if let Some(entry) = self.inbound_entry(&me.pickle_key, k, true, chat, sender, sd, s) {
+                writes.push(entry);
+            }
+        }
+        let kept = writes.len();
+        if kept > 0 {
+            let _ = self.store.together(vec![crate::store::Write::set("sessions", writes)]);
+        }
+        kept
+    }
+
     /// Seals a group message (or an edit) once, with this device's session for the chat. Returns the group envelope.
     pub async fn seal_for_group(&self, chat_id: &str, message_id: &str, payload: &Value, refresh: bool, members: Option<&[String]>) -> R<String> {
         let mut st = self.lock.lock().await;

@@ -641,6 +641,8 @@ fun ChatSettingsScreen(nav: Navigator) {
             listOf("all" to t("chats.filter.all"), "unread" to t("chats.filter.unread"), "groups" to t("chats.filter.groups"), "personal" to t("chats.filter.personal")),
             s.optString("listFilter", "all"), Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         ) { set(JSONObject().put("listFilter", it)) }
+        // Chat backup has a page of its own, near the top, where it is found (settings.tsx ChatsSection).
+        Group { ChatBackupRow(nav) }
         app.parley.android.ui.components.GroupTitle(t("settings.chats.newChats"))
         Group {
             val v = s.optString("defaultDisappearing", "7d")

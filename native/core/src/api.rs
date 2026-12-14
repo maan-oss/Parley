@@ -302,6 +302,19 @@ impl Api {
         res.json::<Value>().await.map_err(|_| ApiError::Decode)
     }
 
+    /// A JSON GET from one of the website's routes, answered with JSON (a refusal's body too, below 500).
+    pub async fn get_json(&self, path: &str) -> Result<Value, ApiError> {
+        let res = self.http.get(self.url(path)).send().await.map_err(|_| ApiError::Network)?;
+        let status = res.status().as_u16();
+        if status == 401 {
+            return Err(ApiError::SignedOut);
+        }
+        if status >= 500 {
+            return Err(ApiError::Status(status));
+        }
+        res.json::<Value>().await.map_err(|_| ApiError::Decode)
+    }
+
     /// A JSON request to one of the website's routes (POST, DELETE...), answered with JSON.
     pub async fn send_json(&self, method: reqwest::Method, path: &str, body: &Value) -> Result<Value, ApiError> {
         let res = self.http.request(method, self.url(path)).json(body).send().await.map_err(|_| ApiError::Network)?;

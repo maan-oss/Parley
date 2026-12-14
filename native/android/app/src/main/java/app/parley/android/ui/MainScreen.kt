@@ -108,6 +108,12 @@ fun MainScreen(nav: Navigator) {
     androidx.compose.runtime.LaunchedEffect(Tabs.asked) {
         Tabs.asked?.let { if (it !in opened) opened.add(it); tab = it; Tabs.asked = null }
     }
+    // Chat backup's start: the restore offered on a phone just signed in, and automatic backups when one is due.
+    val bootContext = androidx.compose.ui.platform.LocalContext.current
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(if (app.parley.android.ParleyApp.instance.repo.justSignedIn) 1200 else 4000)
+        app.parley.android.ui.settings.Backup.boot(bootContext)
+    }
     val holder = rememberSaveableStateHolder()
     Box(Modifier.fillMaxSize()) {
         for (t in opened) {

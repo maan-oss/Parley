@@ -135,6 +135,7 @@ private fun SignedIn() {
             is Route.Visibility -> app.parley.android.ui.settings.VisibilityScreen(nav, route.setting, route.title)
             Route.Notifications -> app.parley.android.ui.settings.NotificationsScreen(nav)
             Route.ChatSettings -> app.parley.android.ui.settings.ChatSettingsScreen(nav)
+            Route.ChatBackup -> app.parley.android.ui.settings.ChatBackupScreen(nav)
             Route.Devices -> app.parley.android.ui.settings.DevicesScreen(nav)
             Route.DeleteAccount -> app.parley.android.ui.settings.AccountScreen(nav)
             Route.Help -> app.parley.android.ui.settings.HelpScreen(nav)

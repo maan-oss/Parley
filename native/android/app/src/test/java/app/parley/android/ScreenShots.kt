@@ -1589,6 +1589,53 @@ class ScreenShots {
         compose.mainClock.autoAdvance = true
     }
 
+    /**
+     * Chat backup end to end: Maya turns it on with a recovery key and backs up; her messages' text comes back on a new phone
+     * signed in to her account, opened with the key, as the website's restore does.
+     */
+    @Test
+    fun chatBackup() {
+        val repo = ParleyApp.instance.repo
+        val handle = "maya" + UUID.randomUUID().toString().take(6)
+        runBlocking { repo.signUp("Maya Fernandes", handle, "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "The boat leaves at nine from pier 3", null)
+        waitFor("Ravi's message opened") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Settings").performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithText("Chats").filterToOne(androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.hasScrollAction())).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Chat backup").performClick()
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Turn on backup").fetchSemanticsNodes().isNotEmpty() }
+        shot("70-backup-off")
+        compose.onNodeWithText("Turn on backup").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("71-backup-key")
+        // Made and sent straight from the engine, with a key of its own.
+        val key = repo.engine.backupNewKey()
+        repo.engine.backupProtect(key)
+        val made = org.json.JSONObject(runBlocking { repo.engine.backupNow(true, org.json.JSONObject().put("frequency", "daily").put("videos", true).put("wifiOnly", false).toString()) })
+        check(made.optString("id").isNotEmpty()) { "no backup made" }
+        app.parley.android.ui.components.Sheets.clear()
+        runBlocking { app.parley.android.ui.settings.Backup.refresh() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("72-backup-on")
+        // A new phone: signed in afresh, the key opens the backup and the text comes back.
+        val dir = File.createTempFile("maya2", "").apply { delete(); mkdirs() }
+        val second = Engine(dir.absolutePath, server)
+        second.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
+        runBlocking { second.signIn(handle, "correct horse battery", null, null); second.start() }
+        val status = org.json.JSONObject(runBlocking { second.backupStatus() })
+        val meta = status.getJSONObject("backup")
+        second.backupUnlock(meta.toString(), key.chunked(4).joinToString(" "))
+        val restored = org.json.JSONObject(runBlocking { second.backupRestore(meta.toString()) })
+        check(restored.optInt("messages") >= 1) { "nothing restored: $restored" }
+        waitFor("the text on the new phone") { runBlocking { second.refresh() }; second.messages(chat, null, 20).any { it.body.contains("pier 3") } }
+    }
+
     @Test
     fun motion() {
         val repo = ParleyApp.instance.repo
