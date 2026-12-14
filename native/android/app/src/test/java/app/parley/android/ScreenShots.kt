@@ -510,6 +510,39 @@ class ScreenShots {
     }
 
     @Test
+    fun videoEditor() {
+        val ctx = ParleyApp.instance
+        val f = java.io.File(ctx.cacheDir, "clip.mp4").apply { writeBytes(ByteArray(4096)) }
+        val uri = android.net.Uri.fromFile(f)
+        val ds = org.robolectric.shadows.util.DataSource.toDataSource(ctx, uri)
+        val M = android.media.MediaMetadataRetriever::class.java
+        org.robolectric.shadows.ShadowMediaMetadataRetriever.addMetadata(ds, android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH, "1280")
+        org.robolectric.shadows.ShadowMediaMetadataRetriever.addMetadata(ds, android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT, "720")
+        org.robolectric.shadows.ShadowMediaMetadataRetriever.addMetadata(ds, android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_ROTATION, "0")
+        org.robolectric.shadows.ShadowMediaMetadataRetriever.addMetadata(ds, android.media.MediaMetadataRetriever.METADATA_KEY_DURATION, "12000")
+        org.robolectric.shadows.ShadowMediaMetadataRetriever.addMetadata(ds, android.media.MediaMetadataRetriever.METADATA_KEY_BITRATE, "2900000")
+        for (k in 0 until 10) {
+            val bmp = javaClass.getResourceAsStream("/vframe$k.png")!!.use { android.graphics.BitmapFactory.decodeStream(it) }
+            val us = ((k + 0.5) / 10 * 12.0 * 1_000_000).toLong()
+            org.robolectric.shadows.ShadowMediaMetadataRetriever.addScaledFrame(ds, us, 160, 160, bmp)
+        }
+        @Suppress("UNUSED_VARIABLE") val unused = M
+        compose.setContent {
+            ParleyTheme(false) {
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val nav = androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) }
+                app.parley.android.ui.updates.VideoStatusEditor(nav, uri)
+            }
+        }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Crop and zoom").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(1200)
+        shot("100-video-editor")
+        compose.onNodeWithContentDescription("Crop and zoom").performClick()
+        compose.mainClock.advanceTimeBy(1200)
+        shot("101-video-crop")
+    }
+
+    @Test
     fun plans() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

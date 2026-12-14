@@ -246,11 +246,11 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     val preparing = MutableStateFlow<Map<String, Int>>(emptyMap())
 
     /** Starts a video on its way and returns at once; the work goes on if the chat is closed. */
-    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false) {
+    fun startVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false, hd: Boolean = false, gif: Boolean = false) {
         val appContext = context.applicationContext
         preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 0) + 1))
         scope.launch {
-            val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo, once) } finally {
+            val ok = try { sendVideo(appContext, chatId, uri, caption, replyTo, once, hd, gif) } finally {
                 preparing.value = preparing.value + (chatId to ((preparing.value[chatId] ?: 1) - 1))
             }
             if (!ok) app.parley.android.ui.components.Toasts.show("That video couldn't be sent. Try another one.")
@@ -259,10 +259,17 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     /** Sends a video picked from the phone: made smaller on the phone when it is larger than a chat needs, then sealed and sent
      * in parts. */
-    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false): Boolean {
-        val v = Videos.prepare(context, uri) ?: return false
+    suspend fun sendVideo(context: android.content.Context, chatId: String, uri: android.net.Uri, caption: String, replyTo: String?, once: Boolean = false, hd: Boolean = false, gif: Boolean = false): Boolean {
+        val v = when {
+            gif || hd -> {
+                val dur = withContext(Dispatchers.IO) { Videos.info(context, uri) }?.durationS ?: return false
+                Videos.prepareEdited(context, uri, Videos.Edit(0.0, if (gif) minOf(dur, 6.0) else dur, 0, false, null, false), hd = hd && !gif, gif = gif)
+            }
+            else -> Videos.prepare(context, uri)
+        } ?: return false
         return withContext(Dispatchers.IO) {
             val meta = org.json.JSONObject().put("duration", v.durationS).put("w", v.width).put("h", v.height)
+            if (gif) meta.put("gif", true)
             // A view once video goes without its still frame or thumbnail: nothing of it shows before it is opened.
             if (once) meta.put("viewOnce", true) else if (v.thumb.isNotEmpty()) meta.put("thumb", v.thumb)
             try {
@@ -432,6 +439,22 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             true
         } catch (e: EngineException) {
             false
+        }
+    }
+
+    /** Shares a video update made in the video editor: already cut and made; `extra` is what goes with it (decor, who sees it). */
+    suspend fun postEditedVideoStatus(v: Videos.Prepared, caption: String, extra: org.json.JSONObject): String? = withContext(Dispatchers.IO) {
+        try {
+            if (v.file.length() > 16L * 1024 * 1024) return@withContext t("errors.status.videoTooBig", "mb" to 16)
+            val meta = org.json.JSONObject().put("w", v.width).put("h", v.height).put("duration", v.durationS).put("thumb", v.thumb)
+            if (caption.isNotEmpty()) meta.put("caption", caption)
+            extra.keys().forEach { meta.put(it, extra.get(it)) }
+            engine.postVideoStatus(v.file.absolutePath, v.poster ?: ByteArray(0), if (android.os.Build.VERSION.SDK_INT >= 30) "image/webp" else "image/jpeg", meta.toString())
+            null
+        } catch (e: EngineException) {
+            if (e.code() == "status.videoTooBig") t("errors.status.videoTooBig", "mb" to 16) else t("errors.status.cantShare")
+        } finally {
+            v.file.delete()
         }
     }
 

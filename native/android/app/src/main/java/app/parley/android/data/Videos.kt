@@ -87,6 +87,112 @@ object Videos {
         return Prepared(out, w, h, info.durationS, poster, thumb)
     }
 
+    /**
+     * status-video-editor.tsx's edit (lib/media/video-plan.ts VideoEdit): the stretch kept (seconds), a turn clockwise and a
+     * mirror as the editor shows them, a crop in the turned picture's own pixels, and the sound left out.
+     */
+    class Edit(val start: Double, val end: Double, val rotate: Int, val flip: Boolean, val crop: android.graphics.RectF?, val mute: Boolean)
+
+    /** The target a clip is made at (video-plan.ts VIDEO_TARGETS): its longer side, and the bitrate for a full-size picture. */
+    fun targetSize(w: Int, h: Int, hd: Boolean): Pair<Int, Int> {
+        val side = if (hd) 1920 else 1280
+        val k = minOf(1.0, side.toDouble() / maxOf(w, h).coerceAtLeast(1))
+        val even = { v: Int -> maxOf(2, (Math.round(v * k / 2) * 2).toInt()) }
+        return even(w) to even(h)
+    }
+
+    fun bitrateFor(w: Int, h: Int, hd: Boolean): Int {
+        val side = if (hd) 1920 else 1280
+        val bps = if (hd) 4_500_000 else 1_200_000
+        val full = side.toDouble() * Math.round(side * 9.0 / 16)
+        return (bps * (w.toDouble() * h / full).coerceIn(0.35, 1.0)).toInt()
+    }
+
+    /** About how many bytes a second of the edited clip takes (video-plan.ts editedBytes, for one second). */
+    fun bytesPerSecond(w: Int, h: Int, hd: Boolean): Double {
+        val (tw, th) = targetSize(w, h, hd)
+        return (bitrateFor(tw, th, hd) + if (hd) 96_000 else 64_000) / 8.0 * 1.04
+    }
+
+    /** The clip as edited: cut to its stretch, turned, mirrored, cropped, quieted, and made at its target size. */
+    @OptIn(UnstableApi::class)
+    suspend fun prepareEdited(context: Context, uri: Uri, edit: Edit, hd: Boolean, gif: Boolean = false): Prepared? {
+        val info = withContext(Dispatchers.IO) { info(context, uri) } ?: return null
+        val sideways = edit.rotate % 180 != 0
+        val rw = if (sideways) info.height else info.width
+        val rh = if (sideways) info.width else info.height
+        val crop = edit.crop
+        val cw = (crop?.width()?.toInt() ?: rw).coerceAtLeast(2)
+        val ch = (crop?.height()?.toInt() ?: rh).coerceAtLeast(2)
+        // A GIF (lib/media/gif-clip.ts): 480 on its longer side, silent.
+        val (w, h) = if (gif) { val k = minOf(1.0, 480.0 / maxOf(cw, ch)); val even = { v: Int -> maxOf(2, (Math.round(v * k / 2) * 2).toInt()) }; even(cw) to even(ch) } else targetSize(cw, ch, hd)
+        val rate = if (gif) 900_000 else bitrateFor(w, h, hd)
+        val dir = File(context.cacheDir, "outgoing").apply { mkdirs() }
+        val out = File(dir, "clip-${System.nanoTime()}.mp4")
+        val effects = ArrayList<androidx.media3.common.Effect>()
+        if (edit.rotate != 0) effects.add(androidx.media3.effect.ScaleAndRotateTransformation.Builder().setRotationDegrees(-edit.rotate.toFloat()).build())
+        if (edit.flip) effects.add(androidx.media3.effect.ScaleAndRotateTransformation.Builder().setScale(-1f, 1f).build())
+        if (crop != null) {
+            val l = -1f + 2f * crop.left / rw; val r = -1f + 2f * crop.right / rw
+            val t = 1f - 2f * crop.top / rh; val b = 1f - 2f * crop.bottom / rh
+            effects.add(androidx.media3.effect.Crop(l.coerceIn(-1f, 1f), r.coerceIn(-1f, 1f), b.coerceIn(-1f, 1f), t.coerceIn(-1f, 1f)))
+        }
+        effects.add(Presentation.createForWidthAndHeight(w, h, Presentation.LAYOUT_SCALE_TO_FIT))
+        val made = withContext(Dispatchers.Main) {
+            suspendCancellableCoroutine { cont ->
+                val transformer = Transformer.Builder(context)
+                    .setVideoMimeType(MimeTypes.VIDEO_H264)
+                    .setAudioMimeType(MimeTypes.AUDIO_AAC)
+                    .setEncoderFactory(DefaultEncoderFactory.Builder(context).setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(rate).build()).build())
+                    .addListener(object : Transformer.Listener {
+                        override fun onCompleted(composition: Composition, exportResult: ExportResult) {
+                            if (cont.isActive) cont.resume(out.length() > 0)
+                        }
+
+                        override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
+                            out.delete()
+                            if (cont.isActive) cont.resume(false)
+                        }
+                    })
+                    .build()
+                val item = MediaItem.Builder().setUri(uri)
+                    .setClippingConfiguration(MediaItem.ClippingConfiguration.Builder().setStartPositionMs((edit.start * 1000).toLong()).setEndPositionMs((edit.end * 1000).toLong()).build())
+                    .build()
+                val edited = EditedMediaItem.Builder(item).setRemoveAudio(edit.mute || gif).setEffects(Effects(listOf(), effects)).build()
+                transformer.start(edited, out.absolutePath)
+                cont.invokeOnCancellation { transformer.cancel() }
+            }
+        }
+        if (!made) return null
+        // The still frame: the first of the stretch, turned, mirrored and cropped as the clip is.
+        val still = withContext(Dispatchers.IO) {
+            runCatching {
+                MediaMetadataRetriever().use { r ->
+                    r.setDataSource(context, uri)
+                    val us = (edit.start * 1_000_000).toLong()
+                    if (Build.VERSION.SDK_INT >= 27) r.getScaledFrameAtTime(us, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, info.width.coerceAtLeast(1), info.height.coerceAtLeast(1)) else r.getFrameAtTime(us)
+                }
+            }.getOrNull()
+        }?.let { f ->
+            val m = android.graphics.Matrix()
+            m.postRotate(edit.rotate.toFloat())
+            if (edit.flip) m.postScale(-1f, 1f)
+            val turned = Bitmap.createBitmap(f, 0, 0, f.width, f.height, m, true)
+            val k = turned.width.toFloat() / rw.coerceAtLeast(1)
+            if (crop == null) turned else Bitmap.createBitmap(turned, (crop.left * k).toInt().coerceIn(0, turned.width - 1), (crop.top * k).toInt().coerceIn(0, turned.height - 1),
+                (crop.width() * k).toInt().coerceIn(1, turned.width - (crop.left * k).toInt().coerceIn(0, turned.width - 1)), (crop.height() * k).toInt().coerceIn(1, turned.height - (crop.top * k).toInt().coerceIn(0, turned.height - 1)))
+        }
+        val poster = still?.let { frame ->
+            withContext(Dispatchers.Default) {
+                val bytes = ByteArrayOutputStream()
+                @Suppress("DEPRECATION")
+                frame.compress(if (Build.VERSION.SDK_INT >= 30) Bitmap.CompressFormat.WEBP_LOSSY else Bitmap.CompressFormat.JPEG, 82, bytes)
+                bytes.toByteArray()
+            }
+        }
+        return Prepared(out, w, h, Math.round((edit.end - edit.start) * 10) / 10.0, poster, still?.let { Photos.thumbOf(it) } ?: "")
+    }
+
     private fun scaled(info: Info): Pair<Int, Int> {
         val short = minOf(info.width, info.height)
         if (short <= SHORT_SIDE) return info.width to info.height

@@ -207,25 +207,25 @@ private const val MAX_HISTORY = 200
 private const val MAX_TEXT = 300
 private const val PEN_MIN = 3f
 private const val PEN_MAX = 36f
-private const val TEXT_MIN = 16f
-private const val TEXT_MAX = 96f
-private const val TEXT_START = 34f
-private const val LINE_EM = 1.25f
-private const val WRAP_EM = 11f
-private const val OUTLINE_EM = 0.16f
-private const val BOX_X = 0.42f
-private const val BOX_Y = 0.2f
-private const val BOX_R = 0.36f
-private const val PLAIN_X = 0.12f
-private const val PLAIN_Y = 0.06f
-private const val INK = "#161514"
+internal const val TEXT_MIN = 16f
+internal const val TEXT_MAX = 96f
+internal const val TEXT_START = 34f
+internal const val LINE_EM = 1.25f
+internal const val WRAP_EM = 11f
+internal const val OUTLINE_EM = 0.16f
+internal const val BOX_X = 0.42f
+internal const val BOX_Y = 0.2f
+internal const val BOX_R = 0.36f
+internal const val PLAIN_X = 0.12f
+internal const val PLAIN_Y = 0.06f
+internal const val INK = "#161514"
 private const val HIGHLIGHT_ALPHA = 0.45f
 private val NIB_ANGLE = -Math.PI.toFloat() / 4.5f
 private const val NIB_THICK = 0.16f
 private val INK_WIDTH = mapOf("pen" to 1f, "marker" to 2.2f, "highlighter" to 3.2f, "ruler" to 1f)
 private val DRAW_TOOLS = listOf("pen", "marker", "highlighter", "ruler", "eraser")
 private val STAGE = Color(0xFF0D0D0C)
-private val SWATCHES = listOf("white" to "#ffffff", "black" to "#161514", "red" to "#f03e3e", "orange" to "#ff8a1c", "green" to "#2fb36d", "blue" to "#2f74f0", "purple" to "#9452f0")
+internal val SWATCHES = listOf("white" to "#ffffff", "black" to "#161514", "red" to "#f03e3e", "orange" to "#ff8a1c", "green" to "#2fb36d", "blue" to "#2f74f0", "purple" to "#9452f0")
 private val TEXT_FONTS = listOf("sans", "serif", "rounded", "mono", "impact", "hand")
 private val TEXT_STYLES = listOf("plain", "box", "outline")
 private val RAINBOW = listOf(0xFFFF3B30, 0xFFFF9500, 0xFFFFCC00, 0xFF34C759, 0xFF5AC8FA, 0xFF007AFF, 0xFFAF52DE, 0xFFFF2D55, 0xFFFF3B30).map { Color(it) }
@@ -300,7 +300,7 @@ private fun fit(w: Float, h: Float, maxW: Float, maxH: Float): Pair<Float, Float
 // ----- Painting, in the photo's own pixels -----
 
 /** The faces a text can be set in, as the website's TEXT_FONTS: the app's own files where it has them. */
-private object Faces {
+internal object Faces {
     private val cache = HashMap<String, Typeface>()
     fun of(context: Context, font: String): Typeface = cache.getOrPut(font) {
         fun res(id: Int) = runCatching { ResourcesCompat.getFont(context, id) }.getOrNull()
@@ -319,8 +319,8 @@ private fun argb(hex: String): Int = (inkOf(hex) ?: Color.White).toArgb()
 private fun isSwatch(c: String) = SWATCHES.any { it.second.equals(c, ignoreCase = true) }
 
 // The ink that reads on a colour: dark on white and on light colours of your own, white on the rest.
-private fun contrastOf(c: String): String = if (c.equals("#ffffff", true) || (!isSwatch(c) && lightness(inkOf(c) ?: Color.Black) > 0.5f)) INK else "#ffffff"
-private fun inkFor(style: String, color: String) = if (style == "box") contrastOf(color) else color
+internal fun contrastOf(c: String): String = if (c.equals("#ffffff", true) || (!isSwatch(c) && lightness(inkOf(c) ?: Color.Black) > 0.5f)) INK else "#ffffff"
+internal fun inkFor(style: String, color: String) = if (style == "box") contrastOf(color) else color
 
 private class Layout(val lines: List<String>, val lineH: Float, val w: Float, val h: Float, val outerW: Float, val outerH: Float)
 
@@ -476,7 +476,7 @@ private fun distanceTo(s: InkStroke, p: Pt): Float {
 
 // ----- The editor's state -----
 
-private class Typing(val id: Int?, initial: String, color: String, style: String, font: String, px: Float, val startPx: Float) {
+internal class Typing(val id: Int?, initial: String, color: String, style: String, font: String, px: Float, val startPx: Float) {
     var value by mutableStateOf(TextFieldValue(initial, TextRange(initial.length)))
     var color by mutableStateOf(color)
     var style by mutableStateOf(style)
@@ -1414,7 +1414,7 @@ private fun DrawDock(st: Editor) {
 // ----- Writing on the photo -----
 
 @Composable
-private fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
+internal fun TextWriter(ty: Typing, stageWdp: Float, onDone: () -> Unit) {
     val context = LocalContext.current
     val density = LocalDensity.current
     val keysUp = WindowInsets.ime.getBottom(density) > 0
@@ -1577,5 +1577,31 @@ private fun Swatches(value: String, onChange: (String) -> Unit) {
                 if (open) Box(Modifier.size(28.dp).clip(CircleShape).background(Color.White), contentAlignment = Alignment.Center) { Icon(Lucide.x, Color(0xFF1B1A18), size = 16.dp, stroke = 2.6f) }
             }
         }
+    }
+}
+
+/** status-place.tsx TextArt: words put on an update, in their look and face, `size` on a 360-wide card. */
+@Composable
+internal fun TextArt(text: String, color: String, look: String, font: String, size: Float, wrap: Float) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val boxed = look == "box"
+    val padX = if (boxed) BOX_X else PLAIN_X
+    val padY = if (boxed) BOX_Y else PLAIN_Y
+    val sans = font.isEmpty() || font == "sans" || font !in TEXT_FONTS
+    val family = remember(font) { if (sans) Inter else FontFamily(Faces.of(context, font)) }
+    val fs = with(density) { size.dp.toSp() }
+    val ink = inkOf(inkFor(look, color)) ?: Color.White
+    val style = TextStyle(
+        fontFamily = family, fontWeight = if (sans) FontWeight.Bold else null, fontSize = fs, lineHeight = fs * LINE_EM, textAlign = TextAlign.Center, color = ink,
+        shadow = if (look == "plain" && !color.equals(INK, true)) Shadow(Color(0x59000000), Offset(0f, size * 0.03f * density.density), size * 0.18f * density.density) else null,
+    )
+    Box(
+        Modifier.widthIn(max = ((wrap + padX * 2) * size).dp)
+            .then(if (boxed) Modifier.clip(RoundedCornerShape((BOX_R * size).dp)).background(inkOf(color) ?: Color.White) else Modifier)
+            .padding(horizontal = (padX * size).dp, vertical = (padY * size).dp),
+    ) {
+        if (look == "outline") androidx.compose.foundation.text.BasicText(text, style = style.copy(color = inkOf(contrastOf(color)) ?: Color.Black, shadow = null, drawStyle = Stroke(size * OUTLINE_EM * density.density, join = androidx.compose.ui.graphics.StrokeJoin.Round)))
+        androidx.compose.foundation.text.BasicText(text, style = style)
     }
 }

@@ -1,5 +1,7 @@
 package app.parley.android.ui.updates
 
+import app.parley.android.ui.thread.TextArt
+
 import android.content.Context
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -150,9 +152,24 @@ internal class Decor(val key: String, val kind: String, val e: String = "", val 
     var dy by mutableFloatStateOf(0f)
     var s by mutableFloatStateOf(1f)
     var r by mutableFloatStateOf(0f)
+    /** Words put on a video (kind "text"): what they say, their colour, look and face, size on a 360-wide card, and wrap. */
+    var text by mutableStateOf("")
+    var color by mutableStateOf("#ffffff")
+    var look by mutableStateOf("plain")
+    var font by mutableStateOf("sans")
+    var size by mutableFloatStateOf(34f)
+    var wrap by mutableFloatStateOf(11f)
     fun json(): JSONObject {
         val o = JSONObject().put("kind", kind)
-        if (kind == "emoji") o.put("e", e) else o.put("id", id).put("name", name)
+        when (kind) {
+            "emoji" -> o.put("e", e)
+            "text" -> {
+                o.put("text", text).put("color", color).put("size", Math.round(size * 100) / 100.0).put("wrap", Math.round(wrap * 100) / 100.0)
+                if (look != "plain") o.put("look", look)
+                if (font != "sans") o.put("font", font)
+            }
+            else -> o.put("id", id).put("name", name)
+        }
         o.put("x", Math.round(x * 1000) / 1000.0).put("dy", Math.round(dy * 1000) / 1000.0)
         if (Math.abs(s - 1) > 0.005f) o.put("s", Math.round(s * 1000) / 1000.0)
         if (Math.abs(r) >= 0.5f) o.put("r", Math.round(r))
@@ -400,7 +417,7 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
     val d = LocalDensity.current
     val W = cardW * d.density
     val lim = cardH * 0.46f / cardW
-    val (min, max) = when (item.kind) { "emoji" -> 0.4f to 3.6f; "question", "poll" -> 0.6f to 1.6f; else -> 0.6f to 2.4f }
+    val (min, max) = when (item.kind) { "emoji" -> 0.4f to 3.6f; "text" -> 0.35f to 3.5f; "question", "poll" -> 0.6f to 1.6f; else -> 0.6f to 2.4f }
     Box(
         Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer {
             translationX = item.x * W
@@ -424,7 +441,8 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
             if (st != null) {
                 if (item.kind == "question") QuestionSticker(st.sticker.optString("prompt"), StickerMode.Compose)
                 else PollSticker(st.sticker, StickerMode.Compose)
-            } else if (item.kind == "emoji") EmojiArt(item.e) else NameTag(item.name, ParleyApp.instance.repo.person(item.id)?.hue ?: 0, ParleyApp.instance.repo.person(item.id)?.photo ?: "")
+            } else if (item.kind == "text") TextArt(item.text, item.color, item.look, item.font, item.size, item.wrap)
+            else if (item.kind == "emoji") EmojiArt(item.e) else NameTag(item.name, ParleyApp.instance.repo.person(item.id)?.hue ?: 0, ParleyApp.instance.repo.person(item.id)?.photo ?: "")
             if (picked) {
                 Box(Modifier.matchParentSize().border(2.dp, Color.White.copy(alpha = 0.9f), RoundedCornerShape(if (st != null) 28.dp else 14.dp)))
                 Box(
@@ -756,7 +774,7 @@ internal fun DateTimeCard(value: Long, min: Long, max: Long, onChange: (Long) ->
 }
 
 /** status-place.tsx StickerTray: emoji to put on the card, and a name tag for someone who may see it. */
-private fun stickerTray(bg: String, mentionOff: Boolean, onPick: (String) -> Unit) {
+internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = true, onPick: (String) -> Unit) {
     val repo = ParleyApp.instance.repo
     Sheets.show(t("thread.emoji.stickers")) { close ->
         val onLight = isLightStatus(bg)
@@ -767,7 +785,7 @@ private fun stickerTray(bg: String, mentionOff: Boolean, onPick: (String) -> Uni
         ) {
             val me = repo.me.value
             // A question and a poll (status-place.tsx StickerTray): a white tile each with its own drawn sign.
-            for ((kind, label) in listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll"))) {
+            for ((kind, label) in if (stickers) listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll")) else emptyList()) {
                 Column(
                     Modifier.width(72.dp).press(scaleTo = 0.93f) { close(); onPick("?$kind") },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -970,14 +988,15 @@ internal fun DecorView(list: JSONArray?, cardW: Float, cardH: Float) {
     for (i in 0 until minOf(list.length(), 24)) {
         val o = list.optJSONObject(i) ?: continue
         val kind = o.optString("kind")
-        if (kind != "emoji" && kind != "mention") continue
+        if (kind != "emoji" && kind != "mention" && kind != "text") continue
         val x = o.optDouble("x", 0.5).toFloat().coerceIn(0f, 1f)
         val dy = o.optDouble("dy", 0.0).toFloat().coerceIn(-2f, 2f)
         val s = o.optDouble("s", 1.0).toFloat().coerceIn(0.3f, 4f)
         val r = o.optDouble("r", 0.0).toFloat().coerceIn(-180f, 180f)
         Box(Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer { translationX = x * W; translationY = cardH * density / 2 + dy.coerceIn(-lim, lim) * W }) {
             Box(Modifier.wrapContentSize(unbounded = true).requiredSize(0.dp).wrapContentSize(unbounded = true).graphicsLayer { val k = s * cardW / 360f; scaleX = k; scaleY = k; rotationZ = r }) {
-                if (kind == "emoji") EmojiArt(o.optString("e")) else {
+                if (kind == "text") TextArt(o.optString("text"), o.optString("color", "#ffffff"), o.optString("look", "plain"), o.optString("font", "sans"), o.optDouble("size", 34.0).toFloat(), o.optDouble("wrap", 11.0).toFloat())
+                else if (kind == "emoji") EmojiArt(o.optString("e")) else {
                     val p = repo.person(o.optString("id"))
                     NameTag(p?.name ?: o.optString("name"), p?.hue ?: 0, p?.photo ?: "")
                 }
