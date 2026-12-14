@@ -95,6 +95,9 @@ import uniffi.parley_core.StatusView
 /** status.ts STATUS_REACTIONS: the quick reactions under someone's update. */
 private val STATUS_REACTIONS = listOf("❤️", "😂", "😮", "😢", "👏", "🔥")
 
+/** Bumped each time an update is seen here, so the lists that show who has something new read it again. */
+object StatusSeen { var tick by androidx.compose.runtime.mutableIntStateOf(0) }
+
 private fun metaOf(s: StatusView): JSONObject = runCatching { JSONObject(s.meta) }.getOrNull() ?: JSONObject()
 
 /**
@@ -162,7 +165,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
         if (progressFor != c.id) {
             progress.snapTo(0f)
             progressFor = c.id
-            if (!c.mine && !c.viewed) repo.engine.viewStatus(c.id)
+            if (!c.mine && !c.viewed) { repo.engine.viewStatus(c.id); StatusSeen.tick++ }
         }
         if (holding) return@LaunchedEffect
         // A voice update's segment follows its sound (below).

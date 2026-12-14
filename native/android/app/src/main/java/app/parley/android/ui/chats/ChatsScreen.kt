@@ -201,7 +201,7 @@ fun ChatsScreen(nav: Navigator) {
     val business = remember(me) { runCatching { JSONObject(repo.engine.single("me")).optJSONObject("business") != null }.getOrDefault(false) }
     val shortcutIds = remember(all) { stringsOf(repo.engine.single("shortcuts")) }
     val calls = remember(all) { lastCalls(repo.engine.calls()) }
-    val rings = app.parley.android.ui.rememberRead(all) { repo.engine.statusPeople().filter { !it.mine }.associateBy { it.userId } }
+    val rings = app.parley.android.ui.rememberRead(all, app.parley.android.ui.updates.StatusSeen.tick) { repo.engine.statusPeople().filter { !it.mine }.associateBy { it.userId } }
 
     val lockedChats = all.filter { it.locked }
     val view = if (ChatsView.view == "locked" && !ChatsView.lockedOpen) "chats" else ChatsView.view

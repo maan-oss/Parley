@@ -192,6 +192,11 @@ fun TextStatusComposer(nav: Navigator) {
     val decor = remember { mutableStateListOf<Decor>() }
     // The one question or poll this update may carry, placed as the rest are (status-stickers.tsx).
     var stuck by remember { mutableStateOf<Decor?>(null) }
+    // The update's one sound (status-composer.tsx): music from the phone's files or a voice note, its record (or capsule)
+    // placed like a sticker; music can instead only play, with its name in the top bar.
+    var music by remember { mutableStateOf<MusicPick?>(null) }
+    var voice by remember { mutableStateOf<VoicePick?>(null) }
+    val sound = remember { Decor("sound", "music").apply { x = 0.5f; dy = -0.6f } }
     var decorKey by remember { mutableIntStateOf(0) }
     var picked by remember { mutableStateOf<String?>(null) }
     var colourOpen by remember { mutableStateOf(false) }
@@ -209,7 +214,7 @@ fun TextStatusComposer(nav: Navigator) {
     LaunchedEffect(flash) { if (flash > 0) { kotlinx.coroutines.delay(1100); flash = 0 } }
 
     val text = body.trim()
-    val ready = text.isNotEmpty() || decor.isNotEmpty() || stuck != null
+    val ready = text.isNotEmpty() || decor.isNotEmpty() || stuck != null || music != null || voice != null
     val send = send@{
         if (!ready) return@send
         shared[0] = true
@@ -231,8 +236,20 @@ fun TextStatusComposer(nav: Navigator) {
         if (text.isNotEmpty() && wordsInk != null) meta.put("ink", wordsInk)
         val later = choice.at
         choice.into(meta)
+        val at = JSONObject().put("x", Math.round(sound.x * 1000) / 1000.0).put("dy", Math.round(sound.dy * 1000) / 1000.0)
+        if (Math.abs(sound.s - 1) > 0.005f) at.put("s", Math.round(sound.s * 1000) / 1000.0)
+        if (Math.abs(sound.r) >= 0.5f) at.put("r", Math.round(sound.r))
+        val song = music
+        val note = voice
         nav.pop()
         scope.launch {
+            // The sound goes with it: its file named for the engine to seal and send, its place on the card.
+            val extra = when {
+                note != null -> voiceMeta(note, at)
+                song != null -> soundMeta(context, song, at) ?: run { Toasts.show(t("errors.media.uploadFailed")); return@launch }
+                else -> null
+            }
+            extra?.keys()?.forEach { meta.put(it, extra.get(it)) }
             val ok = repo.postStatusMeta("text", text, bg, meta)
             when {
                 ok != null -> Toasts.show(app.parley.android.ui.settings.failText(ok))
@@ -300,6 +317,18 @@ fun TextStatusComposer(nav: Navigator) {
             decor.forEach { item ->
                 Placed(item, stageW, stageH, picked == item.key, onPick = { picked = if (picked == item.key) null else item.key }, onRemove = { decor.remove(item); picked = null })
             }
+            // The music's record or the voice note's capsule, where it was put; a second tap opens it to change.
+            val song = music
+            val note = voice
+            if ((song != null && song.shown) || note != null) Placed(sound, stageW, stageH, picked == sound.key, onPick = {
+                if (picked == sound.key) {
+                    picked = null
+                    if (note != null) voiceNoteSheet(note) { voice = it } else musicSheet(song, true) { music = it }
+                } else picked = sound.key
+            }, onRemove = { music = null; voice = null; picked = null }) {
+                if (note != null) VoiceNoteArt(note.wave, note.seconds, { 1f }, false)
+                else if (song != null) { val art = remember(song.art) { songArtOf(song.art) }; MusicRecord(song.title, art, false) { 0.0 } }
+            }
             stuck?.let { item ->
                 Placed(item, stageW, stageH, picked == item.key, onPick = {
                     // A second tap on the picked sticker opens it to change its words.
@@ -340,6 +369,8 @@ fun TextStatusComposer(nav: Navigator) {
                         picked = null
                         colourOpen = false
                         stickerTray(bg, mentionOff = decor.count { it.kind == "mention" } >= 10) { pick ->
+                            if (pick == "?music") { musicSheet(music, true) { music = it; voice = null }; return@stickerTray }
+                            if (pick == "?voice") { voiceNoteSheet(voice) { voice = it; music = null }; return@stickerTray }
                             if (pick == "?question" || pick == "?poll") {
                                 val kind = pick.substring(1)
                                 val now = stuck
@@ -379,6 +410,8 @@ fun TextStatusComposer(nav: Navigator) {
                     topLeft = Offset(0f, top), size = androidx.compose.ui.geometry.Size(this.size.width, this.size.height - top),
                 )
             }.navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                // Music that only plays (its record turned off) shows as a chip to change or take off.
+                music?.takeIf { !it.shown }?.let { song -> MusicChip(song, light, onEdit = { musicSheet(song, true) { music = it } }, onRemove = { music = null }) }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     AudienceChips(choice, light, Modifier.weight(1f))
                     ShareButton(t("status.compose.share"), ready, light, later = choice.at != null, onClick = send)
@@ -414,11 +447,11 @@ private fun spotFor(kind: String, list: List<Decor>, top: Float, bottom: Float, 
 
 /** status-place.tsx PlaceLayer, for one thing: where it was put, grown with the card; dragged, pinched and turned; picked with a tap. */
 @Composable
-internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, onPick: () -> Unit, onRemove: () -> Unit) {
+internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, onPick: () -> Unit, onRemove: () -> Unit, art: (@Composable () -> Unit)? = null) {
     val d = LocalDensity.current
     val W = cardW * d.density
     val lim = cardH * 0.46f / cardW
-    val (min, max) = when (item.kind) { "emoji" -> 0.4f to 3.6f; "text" -> 0.35f to 3.5f; "question", "poll" -> 0.6f to 1.6f; else -> 0.6f to 2.4f }
+    val (min, max) = when (item.kind) { "emoji" -> 0.4f to 3.6f; "text" -> 0.35f to 3.5f; "question", "poll" -> 0.6f to 1.6f; "music" -> 0.6f to 1.8f; else -> 0.6f to 2.4f }
     Box(
         Modifier.fillMaxSize().wrapContentSize(Alignment.TopStart).graphicsLayer {
             translationX = item.x * W
@@ -439,7 +472,8 @@ internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, on
                 .pointerInput(item.key) { detectTapGestures { onPick() } },
         ) {
             val st = item.sticker
-            if (st != null) {
+            if (art != null) art()
+            else if (st != null) {
                 if (item.kind == "question") QuestionSticker(st.sticker.optString("prompt"), StickerMode.Compose)
                 else PollSticker(st.sticker, StickerMode.Compose)
             } else if (item.kind == "text") TextArt(item.text, item.color, item.look, item.font, item.size, item.wrap)
@@ -786,13 +820,13 @@ internal fun stickerTray(bg: String, mentionOff: Boolean, stickers: Boolean = tr
         ) {
             val me = repo.me.value
             // A question and a poll (status-place.tsx StickerTray): a white tile each with its own drawn sign.
-            for ((kind, label) in if (stickers) listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll")) else emptyList()) {
+            for ((kind, label) in if (stickers) listOf("question" to t("status.sticker.question"), "poll" to t("status.sticker.poll"), "music" to t("status.music.title"), "voice" to t("status.compose.mode.voice")) else emptyList()) {
                 Column(
                     Modifier.width(72.dp).press(scaleTo = 0.93f) { close(); onPick("?$kind") },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Box(Modifier.size(56.dp).dropShadow(RoundedCornerShape(17.dp), Shadow(radius = 20.dp, spread = (-12).dp, color = Color.Black.copy(alpha = 0.6f), offset = DpOffset(0.dp, 10.dp))).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) {
-                        if (kind == "question") QuestionSign() else PollSign()
+                        when (kind) { "question" -> QuestionSign(); "poll" -> PollSign(); "music" -> MusicSign(); else -> VoiceSign() }
                     }
                     Txt(label, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = if (onLight) INK_DARK else Color.White, weight = FontWeight.SemiBold, maxLines = 1)
                 }

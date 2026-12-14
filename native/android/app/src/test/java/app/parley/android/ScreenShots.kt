@@ -238,7 +238,7 @@ class ScreenShots {
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ana Silva").performTouchInput { longClick() }
         shot("12-chat-actions")
-        compose.onNodeWithText("Cancel").performClick()
+        app.parley.android.ui.components.Menus.close()
         compose.mainClock.advanceTimeBy(600)
         compose.waitForIdle()
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
@@ -817,7 +817,11 @@ class ScreenShots {
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
         shot("30-rich")
-        compose.onNodeWithContentDescription("Stickers").performClick()
+        // Ana isn't a contact yet: accepted first, so the message box is there.
+        if (compose.onAllNodesWithText("Accept").fetchSemanticsNodes().isNotEmpty()) { compose.onNodeWithText("Accept").performClick(); repeat(20) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) } }
+        compose.onNodeWithContentDescription("Emoji and stickers").performClick()
+        repeat(10) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
+        compose.onNodeWithText("Stickers").performClick()
         repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
         shot("31-sticker-panel")
     }
@@ -970,7 +974,8 @@ class ScreenShots {
         // Lock Ravi's chat from his page: the PIN, twice.
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
-        compose.onNodeWithText("Lock chat").performScrollTo().performClick()
+        compose.onAllNodes(androidx.compose.ui.test.hasScrollAction()).filterToOne(androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Starred messages"))).performScrollToNode(androidx.compose.ui.test.hasText("Chat lock"))
+        compose.onNodeWithText("Chat lock").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Choose a PIN").fetchSemanticsNodes().isNotEmpty() }
         for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
         shot("39-pin")
@@ -978,17 +983,24 @@ class ScreenShots {
         for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
         compose.onNodeWithContentDescription("OK").performClick()
         // Locked: the PIN screen closes itself, back to his page; back twice more to the chat list.
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Unlock chat").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { runBlocking { repo.refresh() }; repo.engine.chats().any { it.locked } && compose.onAllNodesWithText("Choose a PIN").fetchSemanticsNodes().isEmpty() }
         compose.waitForIdle()
-        compose.onAllNodesWithContentDescription("Back").onLast().performClick()
-        compose.waitForIdle()
-        compose.onAllNodesWithContentDescription("Back").onLast().performClick()
-        compose.waitForIdle()
+        // A chat just locked closes itself; back out of anything still open to the chat list.
+        repeat(2) {
+            if (compose.onAllNodesWithText("Locked chats").fetchSemanticsNodes().isEmpty() && compose.onAllNodesWithContentDescription("Back").fetchSemanticsNodes().isNotEmpty()) {
+                compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+                compose.waitForIdle()
+            }
+        }
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Locked chats").fetchSemanticsNodes().isNotEmpty() }
         shot("40-locked-row")
         compose.onNodeWithText("Locked chats").performClick()
-        for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
-        compose.onNodeWithContentDescription("OK").performClick()
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        // Just locked, they stay open for this visit; otherwise the PIN first.
+        if (compose.onAllNodesWithContentDescription("2").fetchSemanticsNodes().isNotEmpty()) {
+            for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
+            compose.onNodeWithContentDescription("OK").performClick()
+        }
         try {
             compose.waitUntil(25_000) {
                 org.robolectric.shadows.ShadowLooper.idleMainLooper()
@@ -1108,6 +1120,22 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Who can see this", substring = true).performClick()
         compose.waitForIdle()
         shot("18c-compose-who")
+        app.parley.android.ui.components.Sheets.clear()
+        compose.waitForIdle()
+        // The sticker tray: a question, a poll, music and a voice note, and a name tag.
+        compose.onNodeWithContentDescription("Stickers").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("18d-compose-tray")
+        app.parley.android.ui.components.Sheets.clear()
+        // The music drawer with a song picked: its shape, the window over it, and whether its record shows.
+        val song = tone(40.0)
+        app.parley.android.ui.updates.musicSheet(app.parley.android.ui.updates.MusicPick(song, "audio/wav", "Golden Hour", 12.0, 40.0, null, true), true) { }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        shot("18e-compose-music")
+        app.parley.android.ui.components.Sheets.clear()
+        app.parley.android.ui.updates.voiceNoteSheet(null) { }
+        compose.mainClock.advanceTimeBy(800)
+        shot("18f-compose-voice")
     }
 
     @Test
@@ -1454,7 +1482,8 @@ class ScreenShots {
         compose.onNodeWithText("Pin").performClick()
         compose.waitForIdle()
         shot("66-pin-how-long")
-        compose.onNodeWithText("7 days").performClick()
+        compose.onNodeWithText("For 7 days").performClick()
+        compose.onAllNodesWithText("Pin").onLast().performClick()
         pumpUntil("two pins") { repo.engine.pinned(chat).size == 2 && compose.onAllNodesWithContentDescription("Pinned message, 1 of 2").fetchSemanticsNodes().isNotEmpty() }
         shot("67-two-pins")
         waitFor("Ravi sees Maya's pin") { runBlocking { ravi.refresh() }; ravi.pinned(chat).size == 2 }
@@ -1479,7 +1508,7 @@ class ScreenShots {
         waitFor("noted") { runBlocking { repo.engine.checkDevices(listOf(raviId)) }; repo.engine.keyNotices(raviId).isNotEmpty() }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
-        pumpUntil("the line") { compose.onAllNodesWithText("Ravi's safety number changed. Tap to check it.").fetchSemanticsNodes().isNotEmpty() }
+        pumpUntil("the line") { compose.onAllNodesWithText("safety number changed", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("68-safety-changed")
     }
 
@@ -1491,8 +1520,8 @@ class ScreenShots {
         val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Settings").performClick()
-        compose.onNodeWithText("Privacy").performClick()
-        compose.onNodeWithText("App lock").performScrollTo().performClick()
+        compose.onNodeWithText("Safety").performScrollTo().performClick()
+        compose.waitForIdle()
         lock.set(context, true, 0L)
         compose.waitForIdle()
         shot("69-app-lock-settings")

@@ -31,6 +31,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -310,6 +311,8 @@ fun NavHost(nav: Navigator, content: @Composable (Route) -> Unit) {
                     } else {
                         Modifier
                             .fillMaxSize()
+                            // Out of sight under the top screen: nothing in it is read out or found by a screen reader.
+                            .clearAndSetSemantics { }
                             .graphicsLayer { translationX = -0.28f * width * nav.shown.value }
                             .drawWithContent {
                                 // Hidden under the top screen except while one is moving; the shade between them dims it.

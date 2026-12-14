@@ -8,6 +8,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -71,17 +73,39 @@ import kotlinx.coroutines.withContext
 @Composable
 fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
     val repo = ParleyApp.instance.repo
+    val context = androidx.compose.ui.platform.LocalContext.current
     val choice = remember { ShareChoice() }
+    // Music on a photo update (status-composer.tsx PhotoComposer): it plays while the photo is up, its name in the top bar.
+    var music by remember { androidx.compose.runtime.mutableStateOf<MusicPick?>(null) }
     app.parley.android.ui.thread.PhotoEditor(
         uri,
         allowViewOnce = false,
         sendLabel = t("status.compose.sharePhoto"),
         maxCaption = 700,
-        footer = { AudienceChips(choice, false) },
+        footer = {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AudienceChips(choice, false)
+                androidx.compose.animation.AnimatedContent(music, transitionSpec = { (androidx.compose.animation.fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.9f)) togetherWith (androidx.compose.animation.fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.9f)) }, label = "musicChip") { song ->
+                    if (song != null) MusicChip(song, false, onEdit = { musicSheet(song, false) { music = it } }, onRemove = { music = null })
+                    else Row(
+                        Modifier.height(36.dp).glassDark(CircleShape).press(scaleTo = 0.96f) { musicSheet(null, false) { music = it } }.padding(start = 12.dp, end = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Icon(Lucide.music, Color.White, size = 14.dp, stroke = 2f)
+                        Txt(t("status.music.add"), P.type.footnote.copy(fontSize = 13.sp), color = Color.White, weight = androidx.compose.ui.text.font.FontWeight.Medium)
+                    }
+                }
+            }
+        },
         onCancel = { nav.pop() },
     ) { e ->
         val later = choice.at
-        if (repo.postPhotoStatus(e.photo, e.caption, choice.into(org.json.JSONObject()))) {
+        val share = choice.into(org.json.JSONObject())
+        music?.let { song ->
+            val extra = soundMeta(context, song, null) ?: run { Toasts.show(t("errors.media.uploadFailed")); return@PhotoEditor }
+            extra.keys().forEach { share.put(it, extra.get(it)) }
+        }
+        if (repo.postPhotoStatus(e.photo, e.caption, share)) {
             nav.pop()
             if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
         } else Toasts.show(t("errors.status.cantShare"))

@@ -2279,6 +2279,17 @@ impl Engine {
 
     /// This person has seen a status update.
     pub fn view_status(&self, id: String) {
+        // Seen at once here, as the website marks it: the person's ring and the Updates list move it to Viewed straight away
+        // rather than after the next sync.
+        {
+            let mut copy = self.inner.copy.write().unwrap();
+            for st in copy.statuses.iter_mut() {
+                if s(st, "id") == id {
+                    st["viewed"] = json!(true);
+                }
+            }
+        }
+        self.inner.notify(EngineEvent::ChatsChanged);
         let inner = self.inner.clone();
         self.rt.spawn(async move {
             let _ = inner.api.commit(&json!({ "type": "viewStatus", "id": id }), &inner.client_id).await;
@@ -3628,15 +3639,20 @@ impl Inner {
             ApiError::Status(s) => format!("server.{s}"),
             _ => "failed".to_string(),
         };
-        if kind == "text" && text.trim().is_empty() {
-            return Err("status.empty".into());
-        }
         if text.chars().count() > 700 {
             return Err("status.tooLong".into());
         }
         let mut meta: Value = serde_json::from_str(meta_json).unwrap_or(json!({}));
         if !meta.is_object() {
             meta = json!({});
+        }
+        // A text update needs something on it: words, or what was put on the card (emoji, name tags, a sticker, its sound).
+        let placed = meta.get("decor").and_then(|d| d.as_array()).map(|d| !d.is_empty()).unwrap_or(false)
+            || meta.get("sticker").map(|v| v.is_object()).unwrap_or(false)
+            || meta.get("music").map(|v| v.is_object()).unwrap_or(false)
+            || meta.get("$sound").is_some();
+        if kind == "text" && text.trim().is_empty() && !placed {
+            return Err("status.empty".into());
         }
         // Who it goes to and when (status-composer.tsx useShareStatus): "$audience" close, group or channel (with "$scope"),
         // and "$at" to book it for later (status-schedule.tsx bookStatus). Taken out here: they are not the update's content.
