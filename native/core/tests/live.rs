@@ -446,3 +446,25 @@ fn live_location_natively() {
         b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.meta_json.contains("\"ended\""))
     });
 }
+
+#[test]
+fn channels_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, _idb) = fresh(&rt, "ben");
+    let made = rt.block_on(a.call_action("createChannelAction".into(), r#"[{"name":"Harbour Walks","description":"Walks around the harbour","visibility":"discoverable"}]"#.into())).unwrap();
+    let made: serde_json::Value = serde_json::from_str(&made).unwrap();
+    let id = made["channelId"].as_str().unwrap_or_else(|| panic!("{made}")).to_string();
+    let posted = rt.block_on(a.call_action("postToChannel".into(), serde_json::json!([id, "First walk: Saturday 8am at the ferry wharf"]).to_string())).unwrap();
+    assert!(posted.contains("\"ok\":true"), "{posted}");
+    let followed = rt.block_on(b.call_action("followChannelAction".into(), serde_json::json!([id, true]).to_string())).unwrap();
+    assert!(followed.contains("\"ok\":true"), "{followed}");
+    let view = rt.block_on(b.call_action("channelView".into(), serde_json::json!([id]).to_string())).unwrap();
+    let view: serde_json::Value = serde_json::from_str(&view).unwrap();
+    let post = &view["view"]["posts"][0];
+    assert_eq!(post["body"], "First walk: Saturday 8am at the ferry wharf");
+    let reacted = rt.block_on(b.call_action("reactToPost".into(), serde_json::json!([post["id"], "\u{1F44D}", true]).to_string())).unwrap();
+    assert!(reacted.contains("\"count\":1"), "{reacted}");
+    let overview = rt.block_on(b.call_action("channelOverview".into(), "[]".into())).unwrap();
+    assert!(overview.contains("Harbour Walks"), "{overview}");
+}

@@ -611,7 +611,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 13] = [
+        const ALLOWED: [&str; 28] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -626,6 +626,22 @@ impl Engine {
             "unlockChat",
             "changeChatLockPin",
             "turnOffChatLock",
+            // Channels (app/channel-actions.ts): public, so plain JSON both ways.
+            "channelOverview",
+            "channelView",
+            "followChannelAction",
+            "setChannelMuted",
+            "markChannelSeen",
+            "reactToPost",
+            "voteInPoll",
+            "channelComments",
+            "commentOnPost",
+            "deleteChannelComment",
+            "postToChannel",
+            "createChannelAction",
+            "deleteChannelPost",
+            "editChannelPost",
+            "reportChannelAction",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));

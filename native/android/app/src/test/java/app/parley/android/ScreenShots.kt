@@ -600,6 +600,27 @@ class ScreenShots {
     }
 
     @Test
+    fun channels() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val ana = friend("Ana Silva")
+        val name = "Bondi Swim Club " + UUID.randomUUID().toString().take(4)
+        val made = org.json.JSONObject(runBlocking { ana.callAction("createChannelAction", org.json.JSONArray().put(org.json.JSONObject().put("name", name).put("description", "Ocean swims every weekend").put("visibility", "discoverable")).toString()) })
+        val id = made.getString("channelId")
+        runBlocking { ana.callAction("postToChannel", org.json.JSONArray().put(id).put("Saturday swim moves to 7am. Water is 21 degrees, see you at the north end.").toString()) }
+        runBlocking { repo.action("followChannelAction", org.json.JSONArray().put(id).put(true).toString()) }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Updates").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText(name).fetchSemanticsNodes().isNotEmpty() }
+        shot("44-channels")
+        compose.onNodeWithText(name).performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Saturday swim", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("👍").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("1").fetchSemanticsNodes().isNotEmpty() }
+        shot("45-channel")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

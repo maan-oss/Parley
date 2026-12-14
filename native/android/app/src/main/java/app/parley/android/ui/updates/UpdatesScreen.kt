@@ -14,6 +14,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -44,6 +48,14 @@ fun UpdatesScreen(nav: Navigator) {
     // The status list changes with the same syncs that change the chat list.
     val people = remember(chats) { repo.engine.statusPeople() }
     val mine = people.firstOrNull { it.mine }
+    // Channels: read again each time the tab shows (they aren't in the sync).
+    var channels by remember { mutableStateOf<org.json.JSONObject?>(null) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(Unit) {
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
+            repo.action("channelOverview", "[]")?.optJSONObject("overview")?.let { channels = it }
+        }
+    }
     val others = people.filter { !it.mine }
     val context = androidx.compose.ui.platform.LocalContext.current
     val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -99,6 +111,7 @@ fun UpdatesScreen(nav: Navigator) {
                 items(seen, key = { "s:" + it.userId }) { p -> PersonUpdates(p) { nav.push(Route.Status(p.userId)) } }
             }
         }
+        channelsSection(nav, channels)
     }
 }
 
