@@ -147,6 +147,16 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     }
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
+    // Location: the phone's permission first, then the choice of now or live.
+    var locationNext by remember { mutableStateOf(false) }
+    val askWhere = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions()) { got ->
+        if (got.values.any { it }) locationNext = true else app.parley.android.ui.components.Toasts.show("Parley needs your location to share it.")
+    }
+    LaunchedEffect(locationNext) {
+        if (!locationNext) return@LaunchedEffect
+        locationNext = false
+        showLocationSheet(context, chatId)
+    }
     val items = remember(messages) { buildItems(messages) }
 
     // Everything here has been seen: the chat's unread count goes, and the other side's ticks turn read.
@@ -255,6 +265,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                 app.parley.android.ui.components.SheetAction("Photos and videos", Lucide.image) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
                                 app.parley.android.ui.components.SheetAction("Document", Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) },
                                 app.parley.android.ui.components.SheetAction("GIF", Lucide.sparkles) { nav.push(Route.Gifs(chatId, replyTo?.id)); replyTo = null },
+                                app.parley.android.ui.components.SheetAction("Location", Lucide.mapPin) {
+                                    if (app.parley.android.data.Where.allowed(context)) locationNext = true
+                                    else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
+                                },
                                 app.parley.android.ui.components.SheetAction("Poll", Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) },
                             ),
                         ) { app.parley.android.ui.components.Overlays.close() }
@@ -939,5 +953,47 @@ private fun MenuRow(label: String, icon: LineIcon, danger: Boolean = false, onCl
     Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f, onClick = onClick).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
         Txt(label, P.type.callout, color = if (danger) c.destructive else c.foreground, modifier = Modifier.weight(1f))
         Icon(icon, if (danger) c.destructive else c.foreground, size = 19.dp)
+    }
+}
+
+/** Where to share from: this spot once, or live for a while (15 minutes, an hour, 8 hours, as the website offers). */
+private fun showLocationSheet(context: android.content.Context, chatId: String) {
+    val repo = ParleyApp.instance.repo
+    val sheets = app.parley.android.ui.components.Overlays
+    val toast = app.parley.android.ui.components.Toasts
+    val shareLive = { minutes: Int ->
+        repo.scope.launch {
+            toast.show("Finding where you are…")
+            val at = app.parley.android.data.Where.now(context)
+            if (at == null) toast.show("Your location isn't available. Check that location is on.")
+            else try {
+                val id = repo.engine.shareLiveLocation(chatId, at.latitude, at.longitude, minutes.toUInt())
+                app.parley.android.data.LiveLocationService.start(context, id, System.currentTimeMillis() + minutes * 60_000L)
+            } catch (e: Exception) {
+                toast.show("Live location couldn't be shared.")
+            }
+        }
+    }
+    sheets.show {
+        app.parley.android.ui.components.ActionSheet(
+            "Share location",
+            listOf(
+                app.parley.android.ui.components.SheetAction("Send where I am now", Lucide.mapPin) {
+                    repo.scope.launch {
+                        toast.show("Finding where you are…")
+                        val at = app.parley.android.data.Where.now(context)
+                        if (at == null) toast.show("Your location isn't available. Check that location is on.")
+                        else try {
+                            repo.engine.sendKind(chatId, "location", "", org.json.JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), null)
+                        } catch (e: Exception) {
+                            toast.show("Your location couldn't be sent.")
+                        }
+                    }
+                },
+                app.parley.android.ui.components.SheetAction("Live for 15 minutes", Lucide.radio) { shareLive(15) },
+                app.parley.android.ui.components.SheetAction("Live for 1 hour", Lucide.radio) { shareLive(60) },
+                app.parley.android.ui.components.SheetAction("Live for 8 hours", Lucide.radio) { shareLive(480) },
+            ),
+        ) { sheets.close() }
     }
 }

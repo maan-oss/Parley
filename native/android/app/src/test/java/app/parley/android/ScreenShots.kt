@@ -582,6 +582,24 @@ class ScreenShots {
     }
 
     @Test
+    fun liveLocation() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "On my way, follow along", null)
+        ravi.shareLiveLocation(chat, -27.4698, 153.0251, 60u)
+        waitFor("Ravi's live share") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { it.kind == "location" && !it.waiting } }
+        repo.send(chat, "See you soon", null)
+        repo.engine.shareLiveLocation(chat, -27.4710, 153.0300, 15u)
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Stop sharing").fetchSemanticsNodes().isNotEmpty() }
+        shot("43-live-location")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

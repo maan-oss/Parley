@@ -50,6 +50,7 @@ import app.parley.android.ui.chats.TickMark
 import app.parley.android.ui.chats.previewText
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
+import app.parley.android.ui.components.When
 import kotlinx.coroutines.launch
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
@@ -442,7 +443,13 @@ private fun LocationBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
     val info = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson) } catch (e: Exception) { org.json.JSONObject() } }
     val lat = info.optDouble("lat", Double.NaN)
     val lng = info.optDouble("lng", Double.NaN)
-    val live = info.has("live")
+    val liveInfo = info.optJSONObject("live")
+    val live = liveInfo != null
+    val until = liveInfo?.optLong("until") ?: 0L
+    val ended = liveInfo?.has("ended") == true
+    var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(until) { while (live && !ended && now < until) { kotlinx.coroutines.delay(30_000); now = System.currentTimeMillis() } }
+    val active = live && !ended && now < until
     Column(Modifier.widthIn(min = 230.dp).padding(6.dp)) {
         Row(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).press(enabled = !lat.isNaN()) {
@@ -458,8 +465,17 @@ private fun LocationBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
             Spacer(Modifier.width(10.dp))
             Column(Modifier.weight(1f)) {
                 Txt(if (live) "Live location" else info.optString("place").ifBlank { "Location" }, P.type.callout, color = fg, maxLines = 2, weight = FontWeight.Medium)
+                if (live) Txt(if (active) "Live until ${When.clock(until)}" else "Live location ended", P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
                 if (!lat.isNaN()) Txt("%.4f, %.4f".format(lat, lng), P.type.caption.copy(fontWeight = FontWeight.Normal), color = meta)
             }
+        }
+        if (m.mine && active) {
+            Box(
+                Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(12.dp)).background(fg.copy(alpha = 0.07f)).press {
+                    app.parley.android.data.LiveLocationService.stop(context, m.id)
+                }.padding(vertical = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) { Txt("Stop sharing", P.type.callout, color = P.colors.destructive, weight = FontWeight.Medium) }
         }
         Box(Modifier.align(Alignment.End).padding(top = 4.dp, end = 4.dp)) { MetaRow(time, meta, ticks, m.edited) }
     }

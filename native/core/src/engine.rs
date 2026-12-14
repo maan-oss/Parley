@@ -766,6 +766,56 @@ impl Engine {
         Ok(id)
     }
 
+    /// Starts sharing this phone's live location in a chat for 15, 60 or 480 minutes (lib/message-meta.ts LIVE_DURATIONS): a
+    /// location message whose later positions are sealed with a key of its own that the message carries. Returns its id.
+    pub fn share_live_location(&self, chat_id: String, lat: f64, lng: f64, minutes: u32) -> Result<String, EngineError> {
+        if ![15, 60, 480].contains(&minutes) || !lat.is_finite() || !lng.is_finite() || lat.abs() > 90.0 || lng.abs() > 180.0 {
+            return Err(fail("location.liveLength"));
+        }
+        let now = self.inner.server_now();
+        let meta = json!({ "place": "Live location", "lat": lat, "lng": lng, "live": { "until": now + minutes as i64 * 60_000, "at": now }, "key": secret::new_key() });
+        let id = self.inner.queue_message_with(&chat_id, "location", String::new(), meta, None, vec![])?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// A new position for one of this phone's live shares, sealed with the share's key (the server keeps only the sealed text).
+    pub async fn live_position(&self, message_id: String, lat: f64, lng: f64) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let (raw, opened) = inner.store.message(&message_id).ok_or_else(|| fail("location.notLive"))?;
+                let m = opened.as_ref().unwrap_or(&raw);
+                let key = m.get("meta").and_then(|x| x.get("key")).and_then(|x| x.as_str()).ok_or_else(|| fail("location.notLive"))?.to_string();
+                let cipher = secret::seal_with(&key, &json!({ "lat": lat, "lng": lng })).ok_or_else(|| fail("e2e.badEnvelope"))?;
+                let res = inner.api.commit(&json!({ "type": "liveLocation", "messageId": message_id, "cipher": cipher, "at": inner.server_now() }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.want_sync();
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Stops one of this phone's live shares early.
+    pub async fn stop_live(&self, message_id: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.commit(&json!({ "type": "liveStop", "messageId": message_id, "at": inner.server_now() }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Sends a poll: its question and options sealed in the message, with a key of its own for the ballots.
     pub fn send_poll(&self, chat_id: String, question: String, options: Vec<String>, multi: bool) -> Result<String, EngineError> {
         let opts: Vec<Value> = options.iter().map(|o| o.trim()).filter(|o| !o.is_empty()).take(12).map(|o| json!({ "text": o.chars().take(100).collect::<String>(), "votes": [] })).collect();
@@ -2209,6 +2259,10 @@ impl Inner {
                 clear.insert(k.to_string(), v.clone());
             }
         }
+        // A live share's length goes in the clear (lib/e2e/flow.ts wireMetaOf): the server keeps its timer.
+        if let Some(v) = meta.get("live") {
+            clear.insert("live".into(), v.clone());
+        }
         let mut wire = message.clone();
         if let Value::Object(m) = &mut wire {
             m.remove("_upload");
@@ -2921,7 +2975,14 @@ impl Inner {
                 }
             }
         }
-        let meta = m.get("meta").cloned().unwrap_or(json!({}));
+        let mut meta = m.get("meta").cloned().unwrap_or(json!({}));
+        // A live share's latest position, sealed with the share's key: opened here for the screens.
+        if let (Some(c), Some(k)) = (meta.get("liveCipher").and_then(|x| x.as_str()).map(|x| x.to_string()), meta.get("key").and_then(|x| x.as_str()).map(|x| x.to_string())) {
+            if let Some(pos) = secret::open_with(&k, &c) {
+                meta["lat"] = pos.get("lat").cloned().unwrap_or(Value::Null);
+                meta["lng"] = pos.get("lng").cloned().unwrap_or(Value::Null);
+            }
+        }
         // A view once file is fetched only when it is opened (the server serves it that one time): never listed to draw.
         let raw_meta = raw.get("meta").cloned().unwrap_or(json!({}));
         let view_once = meta.get("viewOnce").map(sync::truthy).unwrap_or(false) || raw_meta.get("viewOnce").map(sync::truthy).unwrap_or(false);

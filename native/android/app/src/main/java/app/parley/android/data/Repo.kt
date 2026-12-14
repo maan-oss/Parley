@@ -27,7 +27,7 @@ import uniffi.parley_core.Person
 import uniffi.parley_core.SignInOutcome
 
 /** Everything the screens read and do, over the engine. Lists are snapshots: a new list for every change. */
-class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListener {
+class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     private val _chats = MutableStateFlow(engine.chats())
     val chats: StateFlow<List<ChatRow>> = _chats.asStateFlow()
     private val _me = MutableStateFlow(engine.me())

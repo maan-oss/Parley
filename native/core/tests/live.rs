@@ -423,3 +423,26 @@ fn gifs_natively() {
     let m = b.messages(chat.clone(), None, 20).into_iter().find(|m| m.id == sent).unwrap();
     assert_eq!(rt.block_on(b.media(m.media[0].src.clone())).expect("opens"), bytes);
 }
+
+#[test]
+fn live_location_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    assert!(a.share_live_location(chat.clone(), -27.47, 153.02, 20).is_err(), "only 15, 60 or 480 minutes");
+    let sent = a.share_live_location(chat.clone(), -27.4698, 153.0251, 15).unwrap();
+    wait_for(&rt, "sent", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks != "sending" && m.ticks != "failed"));
+    wait_for(&rt, "Ben has it", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && !m.waiting && m.meta_json.contains("\"live\"")));
+    std::thread::sleep(Duration::from_millis(5200));
+    rt.block_on(a.live_position(sent.clone(), -27.4710, 153.0300)).expect("position");
+    wait_for(&rt, "Ben sees it move", || {
+        rt.block_on(b.refresh());
+        b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.meta_json.contains("153.03") && m.meta_json.contains("liveCipher"))
+    });
+    rt.block_on(a.stop_live(sent.clone())).expect("stop");
+    wait_for(&rt, "Ben sees it end", || {
+        rt.block_on(b.refresh());
+        b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.meta_json.contains("\"ended\""))
+    });
+}
