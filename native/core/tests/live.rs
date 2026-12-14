@@ -351,3 +351,23 @@ fn message_info_times() {
     println!("  delivered {} read {}", m.delivered_at, m.read_at);
     assert!(m.read_at >= m.created_at);
 }
+
+#[test]
+fn chat_lock_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (_b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let status = rt.block_on(a.call_action("chatLockStatus".into(), "[]".into())).unwrap();
+    assert!(status.contains("\"hasPin\":false"), "{status}");
+    let locked = rt.block_on(a.call_action("lockChat".into(), format!("[\"{chat}\",\"2468\"]"))).unwrap();
+    assert!(locked.contains("\"ok\":true"), "{locked}");
+    wait_for(&rt, "locked", || a.chats().iter().any(|c| c.id == chat && c.locked));
+    let wrong = rt.block_on(a.call_action("openLockedChats".into(), "[\"1111\"]".into())).unwrap();
+    assert!(wrong.contains("\"ok\":false"), "{wrong}");
+    let right = rt.block_on(a.call_action("openLockedChats".into(), "[\"2468\"]".into())).unwrap();
+    assert!(right.contains("\"ok\":true"), "{right}");
+    let unlocked = rt.block_on(a.call_action("unlockChat".into(), format!("[\"{chat}\",\"2468\"]"))).unwrap();
+    assert!(unlocked.contains("\"ok\":true"), "{unlocked}");
+    wait_for(&rt, "unlocked", || a.chats().iter().any(|c| c.id == chat && !c.locked));
+}

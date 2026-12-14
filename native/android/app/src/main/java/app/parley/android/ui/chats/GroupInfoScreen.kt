@@ -79,7 +79,8 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
         Group {
             SettingRow(Lucide.search, "Search in this group") { nav.toThread(chatId, find = true) }
             SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chatId)) }
-            SettingRow(Lucide.clock, "Disappearing messages", app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off"), last = true) { nav.push(Route.Timer(chatId)) }
+            SettingRow(Lucide.clock, "Disappearing messages", app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off")) { nav.push(Route.Timer(chatId)) }
+            SettingRow(Lucide.lockKeyhole, if (chat?.locked == true) "Unlock chat" else "Lock chat", if (chat?.locked == true) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chatId, chat?.locked != true)) }
         }
         if (info?.iAmAdmin == true) Group {
             SettingRow(Lucide.pencil, "Name and description") { nav.push(Route.EditGroup(chatId)) }

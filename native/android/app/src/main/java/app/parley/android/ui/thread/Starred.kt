@@ -60,7 +60,12 @@ fun StarredScreen(nav: Navigator, chatId: String?) {
     val repo = ParleyApp.instance.repo
     val versions by repo.versionsFlow.collectAsStateWithLifecycle()
     var rows by remember(chatId) { mutableStateOf<List<MessageRow>?>(null) }
-    LaunchedEffect(chatId, versions) { rows = withContext(Dispatchers.Default) { repo.engine.starred(chatId) } }
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    LaunchedEffect(chatId, versions, chats) {
+        // Everywhere's list leaves out locked chats; one chat's list is reached from its own info.
+        val locked = chats.filter { it.locked }.map { it.id }.toSet()
+        rows = withContext(Dispatchers.Default) { repo.engine.starred(chatId) }.filter { chatId != null || it.chatId !in locked }
+    }
     var held by remember { mutableStateOf<MessageRow?>(null) }
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
         BackHeader("Starred messages", onBack = { nav.pop() })

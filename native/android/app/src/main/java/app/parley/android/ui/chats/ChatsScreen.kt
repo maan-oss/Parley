@@ -43,6 +43,8 @@ import app.parley.android.ui.components.SearchField
 import app.parley.android.ui.components.TitledList
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.When
+import app.parley.android.ui.components.press
+import androidx.compose.ui.draw.clip
 import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
 import app.parley.android.ui.icons.Lucide
@@ -95,6 +97,10 @@ fun ChatsScreen(nav: Navigator) {
             }
         }
         val searching = query.isNotBlank()
+        val lockedCount = chats.count { it.locked }
+        if (lockedCount > 0 && !searching && filter == Filter.All) {
+            item(key = "locked", contentType = "locked") { LockedRow(lockedCount) { nav.push(Route.LockedChats) } }
+        }
         if (shown.isEmpty() && foundMessages.isEmpty()) {
             item(key = "empty", contentType = "empty") { EmptyChats(searching || filter != Filter.All) { nav.push(Route.NewChat) } }
         }
@@ -130,7 +136,7 @@ fun ChatsScreen(nav: Navigator) {
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () -> Unit, onOpen: () -> Unit) {
+internal fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () -> Unit, onOpen: () -> Unit) {
     val c = P.colors
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -250,5 +256,20 @@ private fun EmptyChats(filtered: Boolean, onNew: () -> Unit) {
             Spacer(Modifier.height(20.dp))
             app.parley.android.ui.components.PrimaryButton("Start a chat", Modifier.width(200.dp), onClick = onNew)
         }
+    }
+}
+
+/** The way into Locked chats, at the top of the list while any chat is locked. */
+@Composable
+private fun LockedRow(count: Int, onOpen: () -> Unit) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f, onClick = onOpen).padding(horizontal = 16.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.card), contentAlignment = Alignment.Center) { Icon(Lucide.lockKeyhole, c.foreground, size = 24.dp) }
+        Spacer(Modifier.width(13.dp))
+        Column(Modifier.weight(1f)) {
+            Txt("Locked chats", P.type.headline)
+            Txt(if (count == 1) "1 chat" else "$count chats", P.type.subhead, color = c.mutedForeground)
+        }
+        Icon(Lucide.chevronRight, c.mutedForeground, size = 18.dp)
     }
 }

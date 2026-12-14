@@ -569,7 +569,22 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 7] = ["getDevices", "removeDevice", "signOutOtherDevices", "usernameStatus", "changeUsername", "deleteAccount", "handleTaken"];
+        const ALLOWED: [&str; 13] = [
+            "getDevices",
+            "removeDevice",
+            "signOutOtherDevices",
+            "usernameStatus",
+            "changeUsername",
+            "deleteAccount",
+            "handleTaken",
+            // Chat lock (lib/server/chat-lock.ts): one PIN for every locked chat, checked on the server.
+            "chatLockStatus",
+            "openLockedChats",
+            "lockChat",
+            "unlockChat",
+            "changeChatLockPin",
+            "turnOffChatLock",
+        ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));
         }
@@ -583,6 +598,9 @@ impl Engine {
                 } else if name == "changeUsername" && failure_code(&res).is_none() {
                     inner.sync().await;
                     inner.notify(EngineEvent::MeChanged);
+                } else if ["lockChat", "unlockChat", "turnOffChatLock"].contains(&name.as_str()) && failure_code(&res).is_none() {
+                    inner.sync().await;
+                    inner.notify(EngineEvent::ChatsChanged);
                 }
                 Ok(res.to_string())
             })

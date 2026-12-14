@@ -263,7 +263,9 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
     suspend fun setPhoto(jpeg: ByteArray): Boolean = try { engine.setPhoto(jpeg, "image/jpeg"); _me.value = engine.me(); true } catch (e: EngineException) { false }
 
     /** One of the plain account calls (devices, username, deleting the account), its answer as JSON. */
-    suspend fun action(name: String, argsJson: String): org.json.JSONObject? = try { org.json.JSONObject(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
+    suspend fun action(name: String, argsJson: String): org.json.JSONObject? = withContext(Dispatchers.IO) {
+        try { org.json.JSONObject(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
+    }
 
     /** Votes in a poll (all the choices at once; none takes the vote back). */
     fun vote(messageId: String, choices: List<Int>) {

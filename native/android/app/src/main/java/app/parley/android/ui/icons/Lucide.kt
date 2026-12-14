@@ -12,6 +12,7 @@ object Lucide {
     val chevronRight = LineIcon("chevron-right", "m9 18 6-6-6-6")
     val chevronDown = LineIcon("chevron-down", "m6 9 6 6 6-6")
     val chevronUp = LineIcon("chevron-up", "m18 15-6-6-6 6")
+    val delete = LineIcon("delete", "M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z", "m12 9 6 6", "m18 9-6 6")
     val video = LineIcon("video", "m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5", "M4,6h10a2,2 0 0 1 2,2v8a2,2 0 0 1 -2,2h-10a2,2 0 0 1 -2,-2v-8a2,2 0 0 1 2,-2Z")
     val mic = LineIcon("mic", "M12 19v3", "M19 10v2a7 7 0 0 1-14 0v-2", "M12,2h0a3,3 0 0 1 3,3v7a3,3 0 0 1 -3,3h0a3,3 0 0 1 -3,-3v-7a3,3 0 0 1 3,-3Z")
     val sendHorizontal = LineIcon("send-horizontal", "M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z", "M6 12h16")

@@ -155,7 +155,8 @@ fun PersonScreen(nav: Navigator, userId: String) {
             if (chat != null) {
                 Group {
                     SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chat.id)) }
-                    SettingRow(Lucide.clock, "Disappearing messages", timerLabel(chat.disappearing), last = true) { nav.push(Route.Timer(chat.id)) }
+                    SettingRow(Lucide.clock, "Disappearing messages", timerLabel(chat.disappearing)) { nav.push(Route.Timer(chat.id)) }
+                    SettingRow(Lucide.lockKeyhole, if (chat.locked) "Unlock chat" else "Lock chat", if (chat.locked) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                 }
             }
             if (!person?.about.isNullOrEmpty()) {

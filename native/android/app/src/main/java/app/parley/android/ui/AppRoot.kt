@@ -64,6 +64,8 @@ private fun SignedIn() {
             Route.Main -> MainScreen(nav)
             is Route.Thread -> ThreadScreen(nav, route.chatId)
             is Route.Starred -> app.parley.android.ui.thread.StarredScreen(nav, route.chatId)
+            Route.LockedChats -> app.parley.android.ui.chats.LockedChatsScreen(nav)
+            is Route.LockChat -> app.parley.android.ui.chats.LockChatScreen(nav, route.chatId, route.lock)
             is Route.MessageInfo -> app.parley.android.ui.thread.MessageInfoScreen(nav, route.chatId, route.messageId)
             is Route.Timer -> app.parley.android.ui.settings.TimerScreen(nav, route.chatId)
             Route.NewChat -> NewChatScreen(nav)

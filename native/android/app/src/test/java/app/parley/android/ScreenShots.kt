@@ -13,6 +13,8 @@ import androidx.compose.ui.test.filterToOne
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.longClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -519,6 +521,44 @@ class ScreenShots {
         compose.onNodeWithText("Info").performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Message info").fetchSemanticsNodes().isNotEmpty() }
         shot("38-message-info")
+    }
+
+    @Test
+    fun chatLock() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Surprise party plans, don't tell Leo", null)
+        val ana = friend("Ana Silva")
+        val chat2 = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat2, "See you at lunch", null)
+        waitFor("two chats") { runBlocking { repo.refresh() }; repo.engine.chats().count { it.preview?.waiting == false } >= 2 }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        // Lock Ravi's chat from his page: the PIN, twice.
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.onNodeWithText("Lock chat").performScrollTo().performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Choose a PIN").fetchSemanticsNodes().isNotEmpty() }
+        for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
+        shot("39-pin")
+        compose.onNodeWithContentDescription("OK").performClick()
+        for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
+        compose.onNodeWithContentDescription("OK").performClick()
+        // Locked: the PIN screen closes itself, back to his page; back twice more to the chat list.
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Unlock chat").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+        compose.waitForIdle()
+        compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+        compose.waitForIdle()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Locked chats").fetchSemanticsNodes().isNotEmpty() }
+        shot("40-locked-row")
+        compose.onNodeWithText("Locked chats").performClick()
+        for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
+        compose.onNodeWithContentDescription("OK").performClick()
+        try { compose.waitUntil(25_000) { compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isNotEmpty() } } finally { shot("41-locked-chats") }
     }
 
     @Test
