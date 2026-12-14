@@ -1417,6 +1417,78 @@ impl Engine {
         rows.into_iter().map(|o| self.inner.row_of(&o, Some(&o), &copy, &me)).collect()
     }
 
+    /// Pins or unpins a message for everyone in its chat, for a day, a week, a month or always. The pin travels as a message of
+    /// its own (kind "pin"), sealed like any other, so the server never learns which message is pinned (lib/pins.ts).
+    pub fn pin_message(&self, chat_id: String, message_id: String, value: bool, span: String) -> Result<String, EngineError> {
+        let pin = if value {
+            let span = if ["day", "week", "month", "always"].contains(&span.as_str()) { span } else { "always".to_string() };
+            json!({ "target": message_id, "value": true, "span": span })
+        } else {
+            json!({ "target": message_id, "value": false })
+        };
+        let id = self.inner.queue_message(&chat_id, "pin", String::new(), json!({ "pin": pin }), None)?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
+    /// The messages pinned in a chat now, newest pin first, at most ten (lib/pins.ts pinnedNow): the latest change to each
+    /// message wins, a timed pin ends by itself, and a deleted message is no longer pinned.
+    pub fn pinned(&self, chat_id: String) -> Vec<MessageRow> {
+        const MAX_PINS: usize = 10;
+        let day = 24 * 3_600_000i64;
+        let now = self.inner.server_now();
+        let mut all: HashMap<String, (i64, Option<i64>)> = HashMap::new();
+        let rows = self.inner.store.pins(&chat_id);
+        for (raw, opened) in &rows {
+            let m = opened.as_ref().unwrap_or(raw);
+            let at = i(raw, "pinnedAt");
+            if at > 0 && !b(m, "deleted") && s(m, "kind") != "pin" {
+                let until = raw.get("pinnedUntil").and_then(|x| x.as_i64());
+                all.insert(s(m, "id").to_string(), (at, until));
+            }
+        }
+        for (raw, opened) in &rows {
+            let Some(m) = opened.as_ref() else { continue };
+            if s(m, "kind") != "pin" || b(m, "deleted") {
+                continue;
+            }
+            let Some(pin) = m.get("meta").and_then(|x| x.get("pin")) else { continue };
+            let target = s(pin, "target");
+            if target.is_empty() || target.len() > 64 {
+                continue;
+            }
+            let at = i(raw, "createdAt");
+            if b(pin, "value") {
+                let until = match s(pin, "span") {
+                    "day" => Some(at + day),
+                    "week" => Some(at + 7 * day),
+                    "month" => Some(at + 30 * day),
+                    _ => None,
+                };
+                all.insert(target.to_string(), (at, until));
+            } else {
+                all.remove(target);
+            }
+        }
+        let copy = self.inner.copy.read().unwrap();
+        let me = copy.me_id();
+        let mut live: Vec<(i64, MessageRow)> = all
+            .into_iter()
+            .filter(|(_, (_, until))| until.map(|u| u > now).unwrap_or(true))
+            .filter_map(|(id, (at, _))| {
+                let (raw, opened) = self.inner.store.message(&id)?;
+                let m = opened.as_ref().unwrap_or(&raw);
+                if b(m, "deleted") || s(m, "chatId") != chat_id {
+                    return None;
+                }
+                Some((at, self.inner.row_of(&raw, opened.as_ref(), &copy, &me)))
+            })
+            .collect();
+        live.sort_by(|a, b| b.0.cmp(&a.0));
+        live.into_iter().take(MAX_PINS).map(|(_, r)| r).collect()
+    }
+
     /// A chat's media, links, docs or audio (`tab`), newest first, for the chat info's gallery. Gone ones (the chat's timer)
     /// are left out.
     pub fn shared(&self, chat_id: String, tab: String) -> Vec<MessageRow> {

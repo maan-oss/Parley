@@ -238,7 +238,8 @@ impl Store {
     pub fn last_messages(&self) -> HashMap<String, (Value, Option<Value>)> {
         self.with(|c| {
             let mut stmt = c.prepare(
-                "SELECT m.chat_id, m.raw, m.opened FROM messages m JOIN (SELECT chat_id, MAX(created_at) AS at FROM messages GROUP BY chat_id) l ON l.chat_id = m.chat_id AND l.at = m.created_at",
+                // A pin message never shows as a chat's latest (lib/pins.ts lastShown).
+                "SELECT m.chat_id, m.raw, m.opened FROM messages m JOIN (SELECT chat_id, MAX(created_at) AS at FROM messages WHERE COALESCE(json_extract(opened, '$.kind'), '') != 'pin' GROUP BY chat_id) l ON l.chat_id = m.chat_id AND l.at = m.created_at",
             )?;
             let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get::<_, Option<String>>(2)?)))?;
             Ok(rows
@@ -312,6 +313,21 @@ impl Store {
         self.with(|c| {
             let mut stmt = c.prepare_cached(&sql)?;
             let rows = stmt.query_map(params![chat_id, limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
+            Ok(rows
+                .filter_map(|r| r.ok())
+                .filter_map(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))
+                .collect())
+        })
+        .unwrap_or_default()
+    }
+
+    /// A chat's pin messages and the messages pinned the old way (pinnedAt), oldest first, to work out what is pinned now.
+    pub fn pins(&self, chat_id: &str) -> Vec<(Value, Option<Value>)> {
+        self.with(|c| {
+            let mut stmt = c.prepare_cached(
+                "SELECT raw, opened FROM messages WHERE chat_id = ?1 AND (json_extract(opened, '$.kind') = 'pin' OR json_extract(raw, '$.pinnedAt') IS NOT NULL) ORDER BY created_at ASC",
+            )?;
+            let rows = stmt.query_map(params![chat_id], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
             Ok(rows
                 .filter_map(|r| r.ok())
                 .filter_map(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))

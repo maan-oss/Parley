@@ -650,3 +650,23 @@ fn album_natively() {
     }
     assert!(b.chats().iter().any(|c| c.id == chat && c.preview.as_ref().map(|p| p.text == "Saturday at the falls").unwrap_or(false)));
 }
+
+/// A pin goes to everyone in the chat as a sealed message of its own; both sides work out the same pinned message, a timed
+/// one included, and an unpin takes it away. The chat list never shows the pin message as the latest.
+#[test]
+fn pins_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    let first = a.send_text(chat.clone(), "Meet at gate 4".into(), None).unwrap();
+    let second = a.send_text(chat.clone(), "Bring the tickets".into(), None).unwrap();
+    wait_for(&rt, "both arrive", || b.messages(chat.clone(), None, 20).iter().filter(|m| m.id == first || m.id == second).count() == 2);
+    a.pin_message(chat.clone(), first.clone(), true, "week".into()).unwrap();
+    wait_for(&rt, "Ben sees the pin", || b.pinned(chat.clone()).first().map(|m| m.id == first).unwrap_or(false));
+    b.pin_message(chat.clone(), second.clone(), true, "day".into()).unwrap();
+    wait_for(&rt, "Ana sees both, newest first", || a.pinned(chat.clone()).iter().map(|m| m.id.clone()).collect::<Vec<_>>() == vec![second.clone(), first.clone()]);
+    assert!(a.chats().iter().any(|c| c.id == chat && c.preview.as_ref().map(|p| p.kind != "pin").unwrap_or(false)));
+    a.pin_message(chat.clone(), first.clone(), false, String::new()).unwrap();
+    wait_for(&rt, "Ben sees the unpin", || b.pinned(chat.clone()).iter().map(|m| m.id.clone()).collect::<Vec<_>>() == vec![second.clone()]);
+}

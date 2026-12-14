@@ -936,4 +936,31 @@ class ScreenShots {
         pumpUntil("viewer") { compose.onAllNodesWithText("4 of 6").fetchSemanticsNodes().isNotEmpty() }
         shot("64-album-viewer")
     }
+
+    @Test
+    fun pins() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val gate = ravi.sendText(chat, "Meet at gate 4, Roma Street station, 7:40", null)
+        ravi.sendText(chat, "Bring the tickets and a jacket", null)
+        ravi.sendText(chat, "Running five minutes late", null)
+        waitFor("three") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).count { !it.waiting } >= 3 }
+        ravi.pinMessage(chat, gate, true, "week")
+        waitFor("pinned here") { runBlocking { repo.refresh() }; repo.engine.pinned(chat).any { it.id == gate } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        pumpUntil("bar") { compose.onAllNodesWithContentDescription("Pinned message").fetchSemanticsNodes().isNotEmpty() }
+        shot("65-pinned")
+        compose.onAllNodesWithText("Bring the tickets", substring = true).onLast().performTouchInput { longClick() }
+        compose.onNodeWithText("Pin").performClick()
+        compose.waitForIdle()
+        shot("66-pin-how-long")
+        compose.onNodeWithText("7 days").performClick()
+        pumpUntil("two pins") { repo.engine.pinned(chat).size == 2 && compose.onAllNodesWithContentDescription("Pinned message, 1 of 2").fetchSemanticsNodes().isNotEmpty() }
+        shot("67-two-pins")
+        waitFor("Ravi sees Maya's pin") { runBlocking { ravi.refresh() }; ravi.pinned(chat).size == 2 }
+    }
 }

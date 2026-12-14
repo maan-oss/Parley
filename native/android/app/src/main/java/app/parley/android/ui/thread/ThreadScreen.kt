@@ -166,6 +166,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         showLocationSheet(context, chatId)
     }
     val items = remember(messages) { buildItems(messages) }
+    // The messages pinned here now, newest pin first (worked out from the sealed pin messages, as every device does).
+    val pins by androidx.compose.runtime.produceState(emptyList<MessageRow>(), messages) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.pinned(chatId) }
+    }
+    var pinShown by remember(chatId) { mutableStateOf(0) }
 
     // Everything here has been seen: the chat's unread count goes, and the other side's ticks turn read.
     LaunchedEffect(messages.size, chat?.unread) { if ((chat?.unread ?: 0) > 0) repo.read(chatId) }
@@ -240,13 +245,13 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 state = list,
                 reverseLayout = true,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
-                contentPadding = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 64.dp, bottom = 10.dp),
+                contentPadding = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + if (pins.isNotEmpty()) 122.dp else 64.dp, bottom = 10.dp),
             ) {
                 if (typing.isNotEmpty()) item(key = "typing", contentType = "typing") { TypingBubble() }
                 if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                 items(items, key = { it.key }, contentType = { it::class }) { item ->
                     when (item) {
-                        is Item.Msg -> if (item.m.kind == "system") SystemLine(item.m.body) else MessageLine(item, group, bubbleMax, flash == item.m.id, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
+                        is Item.Msg -> if (item.m.kind == "system") SystemLine(item.m.body) else if (item.m.kind == "pin") PinLine(item.m) { jumpTo(it) } else MessageLine(item, group, bubbleMax, flash == item.m.id, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
                         is Item.Day -> DayLabel(item.label)
                         is Item.Waiting -> WaitingCard(item.count)
                         Item.Lock -> LockNotice(chat?.disappearing ?: "off")
@@ -300,7 +305,23 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
         val callView by app.parley.android.calls.GroupCalls.view.collectAsStateWithLifecycle()
         val liveHere = liveCalls[chatId]
-        AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+        AnimatedVisibility(pins.isNotEmpty() && !searching, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+            val k = if (pins.isEmpty()) 0 else pinShown % pins.size
+            pins.getOrNull(k)?.let { p ->
+                PinnedBar(p, k, pins.size, onTap = {
+                    jumpTo(p.id)
+                    pinShown = k + 1
+                }, onHold = {
+                    app.parley.android.ui.components.Overlays.show {
+                        app.parley.android.ui.components.ActionSheet(null, listOf(
+                            app.parley.android.ui.components.SheetAction("Go to message", Lucide.messageCircle) { jumpTo(p.id) },
+                            app.parley.android.ui.components.SheetAction("Unpin", Lucide.pin) { try { repo.engine.pinMessage(chatId, p.id, false, "") } catch (e: Exception) {} },
+                        )) { app.parley.android.ui.components.Overlays.close() }
+                    }
+                })
+            }
+        }
+        AnimatedVisibility(liveHere != null && !searching && callView?.chatId != chatId, Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = if (pins.isNotEmpty() && !searching) 120.dp else 62.dp), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
             val l = liveHere ?: return@AnimatedVisibility
             Row(
                 Modifier.padding(horizontal = 16.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.12f)).clip(CircleShape).background(P.colors.online)
@@ -343,7 +364,24 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 val mine = m.reactions.firstOrNull { it.mine }?.emoji
                 repo.react(m.id, if (mine == e) "" else e)
                 menuFor = null
-            }, onReply = { replyTo = m; menuFor = null }, onEdit = { editing = m; replyTo = null; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null }, onForward = { menuFor = null; nav.push(Route.Forward(m.id)) }, onInfo = { menuFor = null; nav.push(Route.MessageInfo(chatId, m.id)) })
+            }, onReply = { replyTo = m; menuFor = null }, onEdit = { editing = m; replyTo = null; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null }, onForward = { menuFor = null; nav.push(Route.Forward(m.id)) }, onInfo = { menuFor = null; nav.push(Route.MessageInfo(chatId, m.id)) }, pinned = pins.any { it.id == m.id }, onPin = {
+                menuFor = null
+                if (pins.any { it.id == m.id }) {
+                    try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {}
+                } else app.parley.android.ui.components.Overlays.show {
+                    // How long it stays pinned, as WhatsApp asks; anyone in the chat can unpin it sooner.
+                    val pin = { span: String -> try { repo.engine.pinMessage(chatId, m.id, true, span); pinShown = 0 } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be pinned.") } }
+                    app.parley.android.ui.components.ActionSheet(
+                        "Choose how long your pin lasts",
+                        listOf(
+                            app.parley.android.ui.components.SheetAction("24 hours", Lucide.clock) { pin("day") },
+                            app.parley.android.ui.components.SheetAction("7 days", Lucide.clock) { pin("week") },
+                            app.parley.android.ui.components.SheetAction("30 days", Lucide.clock) { pin("month") },
+                        ),
+                        message = "Anyone in the chat can unpin it sooner.",
+                    ) { app.parley.android.ui.components.Overlays.close() }
+                }
+            })
         }
     }
 }
@@ -955,7 +993,7 @@ private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCanc
 
 /** Held on a message: a bar of reactions and what can be done with it, over a dimmed chat. */
 @Composable
-private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onEdit: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit, onForward: () -> Unit, onInfo: () -> Unit) {
+private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onEdit: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit, onForward: () -> Unit, onInfo: () -> Unit, pinned: Boolean = false, onPin: () -> Unit = {}) {
     val c = P.colors
     val context = LocalContext.current
     val appear = remember { Animatable(0f) }
@@ -996,6 +1034,7 @@ private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) 
                 if (!m.deleted && !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "poll", "event")) MenuRow("Forward", Lucide.forward, onClick = onForward)
                 if (m.mine && m.kind == "text" && !m.deleted && System.currentTimeMillis() - m.createdAt < 15 * 60_000) MenuRow("Edit", Lucide.pencil, onClick = onEdit)
                 MenuRow(if (m.starred) "Unstar" else "Star", Lucide.star, onClick = onStar)
+                if (!m.deleted && !m.waiting && m.kind !in setOf("system", "pin")) MenuRow(if (pinned) "Unpin" else "Pin", Lucide.pin, onClick = onPin)
                 if (m.mine && !m.deleted && m.kind != "system") MenuRow("Info", Lucide.info, onClick = onInfo)
                 MenuRow("Delete for me", Lucide.trash, danger = true) { onDelete(false) }
                 if (m.mine && !m.deleted) MenuRow("Delete for everyone", Lucide.trash, danger = true) { onDelete(true) }
