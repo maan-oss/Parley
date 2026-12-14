@@ -76,7 +76,9 @@ fun GroupInfoScreen(nav: Navigator, chatId: String) {
             Txt("Group, ${info?.members?.size ?: 0} members", P.type.subhead, color = P.colors.mutedForeground)
             if (!info?.description.isNullOrEmpty()) Txt(info!!.description, P.type.body, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp, vertical = 10.dp))
         }
+        val shared by androidx.compose.runtime.produceState(0, chatId, chat?.lastAt) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sharedCount(chatId) } }
         Group {
+            SettingRow(Lucide.image, "Media, links and docs", if (shared > 0) shared.toString() else "None yet") { nav.push(Route.SharedMedia(chatId)) }
             SettingRow(Lucide.search, "Search in this group") { nav.toThread(chatId, find = true) }
             SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chatId)) }
             SettingRow(Lucide.clock, "Disappearing messages", app.parley.android.ui.settings.timerLabel(chat?.disappearing ?: "off")) { nav.push(Route.Timer(chatId)) }

@@ -821,4 +821,51 @@ class ScreenShots {
         compose.waitForIdle()
         shot("55-link-card")
     }
+
+    @Test
+    fun sharedMedia() {
+        val port = cardSite()
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val colours = listOf(intArrayOf(36, 110, 170), intArrayOf(31, 111, 92), intArrayOf(200, 120, 60), intArrayOf(120, 80, 160), intArrayOf(230, 190, 80))
+        for ((k, rgb) in colours.withIndex()) {
+            val bmp = android.graphics.Bitmap.createBitmap(800, 600, android.graphics.Bitmap.Config.ARGB_8888)
+            android.graphics.Canvas(bmp).apply {
+                drawColor(android.graphics.Color.rgb(rgb[0], rgb[1], rgb[2]))
+                val p = android.graphics.Paint().apply { color = android.graphics.Color.argb(90, 255, 255, 255) }
+                drawCircle(200f + k * 90f, 300f, 160f, p)
+            }
+            val out = java.io.ByteArrayOutputStream().also { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) }
+            ravi.sendPhoto(chat, out.toByteArray(), "image/jpeg", 800, 600, app.parley.android.data.Photos.thumbOf(bmp), "", null)
+        }
+        ravi.sendText(chat, "This one for Saturday? http://localhost:$port/lamington", null)
+        val doc = File.createTempFile("doc", ".pdf").apply { writeBytes(ByteArray(64_000) { (it % 241).toByte() }) }
+        ravi.sendFile(chat, "document", doc.absolutePath, "application/pdf", "{\"name\":\"Track notes.pdf\",\"size\":64000}", "", null, null, "")
+        waitFor("everything") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).let { ms -> ms.count { it.kind == "image" && !it.waiting } == 5 && ms.any { it.kind == "document" && !it.waiting } && ms.any { it.metaJson.contains("Lamington") } }
+        }
+        check(repo.engine.sharedCount(chat) == 7)
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.waitForIdle()
+        shot("56-person-media-row")
+        compose.onNodeWithText("Media, links and docs").performClick()
+        pumpUntil("tiles") { compose.onAllNodesWithText("This month").fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(1200)
+        pumpUntil("pictures") { true }
+        shot("57-shared-media")
+        compose.onNodeWithText("Links").performClick()
+        pumpUntil("links") { compose.onAllNodesWithText("The Lamington loop: a full day in the rainforest").fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(600)
+        pumpUntil("link picture") { true }
+        shot("58-shared-links")
+        compose.onNodeWithText("Docs").performClick()
+        pumpUntil("docs") { compose.onAllNodesWithText("Track notes.pdf").fetchSemanticsNodes().isNotEmpty() }
+        shot("59-shared-docs")
+    }
 }

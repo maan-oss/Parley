@@ -1361,6 +1361,44 @@ impl Engine {
         rows.into_iter().map(|o| self.inner.row_of(&o, Some(&o), &copy, &me)).collect()
     }
 
+    /// A chat's media, links, docs or audio (`tab`), newest first, for the chat info's gallery. Gone ones (the chat's timer)
+    /// are left out.
+    pub fn shared(&self, chat_id: String, tab: String) -> Vec<MessageRow> {
+        let (kinds, links): (&[&str], bool) = match tab.as_str() {
+            "media" => (&["image", "video", "album"], false),
+            "docs" => (&["document"], false),
+            "audio" => (&["voice"], false),
+            "links" => (&[], true),
+            _ => return Vec::new(),
+        };
+        let ttl = self.inner.chat_timer(&chat_id);
+        let now = self.inner.server_now();
+        let rows = self.inner.store.shared(&chat_id, kinds, links, 1000);
+        let copy = self.inner.copy.read().unwrap();
+        let me = copy.me_id();
+        rows.into_iter()
+            .filter(|(raw, opened)| !expired(opened.as_ref().unwrap_or(raw), ttl, now))
+            .filter(|(raw, opened)| !links || first_link(s(opened.as_ref().unwrap_or(raw), "body")).is_some())
+            .map(|(raw, opened)| self.inner.row_of(&raw, opened.as_ref(), &copy, &me))
+            .collect()
+    }
+
+    /// How many photos, videos, links and documents a chat holds, for the row that opens its gallery.
+    pub fn shared_count(&self, chat_id: String) -> i32 {
+        let ttl = self.inner.chat_timer(&chat_id);
+        let now = self.inner.server_now();
+        let live = |rows: Vec<(Value, Option<Value>)>, links: bool| {
+            rows.iter()
+                .filter(|(raw, opened)| {
+                    let m = opened.as_ref().unwrap_or(raw);
+                    !expired(m, ttl, now) && (!links || first_link(s(m, "body")).is_some())
+                })
+                .map(|(raw, opened)| if links { 1 } else { opened.as_ref().unwrap_or(raw).get("meta").and_then(|x| x.get("items")).and_then(|x| x.as_array()).map(|a| a.len().max(1)).unwrap_or(1) })
+                .sum::<usize>() as i32
+        };
+        live(self.inner.store.shared(&chat_id, &["image", "video", "album", "document"], false, 5000), false) + live(self.inner.store.shared(&chat_id, &[], true, 5000), true)
+    }
+
     /// How far back a message sits from its chat's newest (1 for the newest), for jumping to it; None if it isn't kept here.
     pub fn position(&self, chat_id: String, message_id: String) -> Option<i64> {
         self.inner.store.position(&chat_id, &message_id)

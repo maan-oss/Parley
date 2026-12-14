@@ -296,6 +296,30 @@ impl Store {
         .unwrap_or_default()
     }
 
+    /// A chat's shared things, newest first, as the chat info gathers them: messages of these kinds, or (with `links`) any whose
+    /// words hold a web link. Not deleted ones, nor view once.
+    pub fn shared(&self, chat_id: &str, kinds: &[&str], links: bool, limit: i64) -> Vec<(Value, Option<Value>)> {
+        let which = if links {
+            "json_extract(opened, '$.body') LIKE '%http%'".to_string()
+        } else {
+            format!("json_extract(opened, '$.kind') IN ({})", kinds.iter().map(|k| format!("'{}'", k.replace('\'', ""))).collect::<Vec<_>>().join(","))
+        };
+        let sql = format!(
+            "SELECT raw, opened FROM messages WHERE chat_id = ?1 AND opened IS NOT NULL AND {which} \
+             AND COALESCE(json_extract(opened, '$.deleted'), 0) = 0 AND COALESCE(json_extract(opened, '$.meta.viewOnce'), 0) = 0 \
+             ORDER BY created_at DESC LIMIT ?2"
+        );
+        self.with(|c| {
+            let mut stmt = c.prepare_cached(&sql)?;
+            let rows = stmt.query_map(params![chat_id, limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
+            Ok(rows
+                .filter_map(|r| r.ok())
+                .filter_map(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))
+                .collect())
+        })
+        .unwrap_or_default()
+    }
+
     /// How many of a chat's kept messages are at or after this one: how far back it sits from the newest.
     pub fn position(&self, chat_id: &str, id: &str) -> Option<i64> {
         self.with(|c| {

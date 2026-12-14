@@ -153,7 +153,9 @@ fun PersonScreen(nav: Navigator, userId: String) {
                 if (chat != null) Action(Lucide.search, "Search") { nav.toThread(chat.id, find = true) }
             }
             if (chat != null) {
+                val shared by androidx.compose.runtime.produceState(0, chat.id, chat.lastAt) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sharedCount(chat.id) } }
                 Group {
+                    SettingRow(Lucide.image, "Media, links and docs", if (shared > 0) shared.toString() else "None yet") { nav.push(Route.SharedMedia(chat.id)) }
                     SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chat.id)) }
                     SettingRow(Lucide.clock, "Disappearing messages", timerLabel(chat.disappearing)) { nav.push(Route.Timer(chat.id)) }
                     SettingRow(Lucide.lockKeyhole, if (chat.locked) "Unlock chat" else "Lock chat", if (chat.locked) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
