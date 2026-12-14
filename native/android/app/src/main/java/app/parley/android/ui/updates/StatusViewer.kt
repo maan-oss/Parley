@@ -144,7 +144,13 @@ fun StatusViewer(nav: Navigator, userId: String) {
     var started by remember(current?.id) { mutableStateOf(current?.kind != "video") }
     var burst by remember { mutableStateOf<Pair<String, Long>?>(null) }
     val isVideo = current?.kind == "video"
+    val isVoice = current?.kind == "voice"
     val waiting = current?.waiting == true
+    // A text or photo update with music plays it, and lasts as long as the music does (3 to 15 seconds); a voice update is
+    // its own sound and lasts as long as it runs. Muted, both stay quiet (and a clip with them), for the rest of the visit.
+    val musicMeta = remember(current?.id, current?.meta) { current?.takeIf { !isVideo && !isVoice }?.let { runCatching { JSONObject(it.meta) }.getOrNull() }?.takeIf { !it.optBoolean("undecryptable") }?.optJSONObject("music") }
+    val music = remember(musicMeta) { StatusMusic.of(musicMeta) }
+    var muted by remember { mutableStateOf(false) }
     val holding = held || stopped || replying || typing || reactOpen || moreOpen || answering || sheetOpen || (isVideo && !started)
     val pausedLook = stopped || reactOpen || moreOpen || (isVideo && !started)
     LaunchedEffect(Sheets.open) { if (!Sheets.open) sheetOpen = false }
@@ -159,9 +165,27 @@ fun StatusViewer(nav: Navigator, userId: String) {
             if (!c.mine && !c.viewed) repo.engine.viewStatus(c.id)
         }
         if (holding) return@LaunchedEffect
-        val total = if (c.kind == "video" && c.durationMs > 0) c.durationMs.toInt().coerceAtMost(60_000) else 5000
+        // A voice update's segment follows its sound (below).
+        if (c.kind == "voice" && !c.waiting) return@LaunchedEffect
+        val total = when {
+            c.kind == "video" && c.durationMs > 0 -> c.durationMs.toInt().coerceAtMost(60_000)
+            music != null -> (music.dur.coerceIn(3.0, 15.0) * 1000).toInt()
+            else -> 5000
+        }
         progress.animateTo(1f, tween(((1f - progress.value) * total).toInt().coerceAtLeast(1), easing = LinearEasing))
         goNext()
+    }
+
+    val sound = rememberStatusSound(current?.id ?: "", if (waiting) null else if (isVoice) current?.src else music?.src, music?.start ?: 0.0, playing = current != null && !holding, muted = muted)
+    // The voice update's segment fills as it plays, and the next comes when it ends.
+    LaunchedEffect(sound, isVoice) {
+        if (!isVoice || sound == null) return@LaunchedEffect
+        while (true) {
+            androidx.compose.runtime.withFrameNanos { }
+            val total = sound.player.duration.takeIf { it > 0 }?.toFloat() ?: ((runCatching { JSONObject(current?.meta ?: "{}").optDouble("duration", 0.0) }.getOrDefault(0.0) * 1000).toFloat())
+            if (total > 0f) progress.snapTo((sound.player.currentPosition / total).coerceIn(0f, 1f))
+            if (sound.ended) { goNext(); break }
+        }
     }
 
     val person = remember(userId) { repo.person(userId) }
@@ -253,7 +277,11 @@ fun StatusViewer(nav: Navigator, userId: String) {
             when {
                 list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
                 current == null -> LaunchedEffect(Unit) { nav.pop() }
-                else -> StatusBody(current, holding, started, onStart = { started = true })
+                current.kind == "voice" && !current.waiting -> {
+                    val vm = remember(current.meta) { metaOf(current) }
+                    VoiceStoryBody(waveOf(vm.optJSONArray("wave")), vm.optDouble("duration", 0.0), isLightStatus(current.bg)) { sound?.position() ?: 0.0 }
+                }
+                else -> StatusBody(current, holding, started, muted, onStart = { started = true })
             }
             if (current != null && !coloured) {
                 Box(Modifier.fillMaxWidth().height(160.dp).background(Brush.verticalGradient(listOf(Color.Black.copy(alpha = 0.65f), Color.Transparent))))
@@ -316,6 +344,16 @@ fun StatusViewer(nav: Navigator, userId: String) {
             if (current != null && !waiting) {
                 // What was put on a text update, where it was put; the question or poll takes its own taps.
                 if (current.kind == "text") DecorView(meta.optJSONArray("decor"), cardW, cardH)
+                // The music's record (or a voice note's), where the poster put it; its bars move while it plays.
+                val record = music?.takeIf { current.kind == "text" && it.at != null }
+                if (record != null) PlacedSticker(record.at!!, cardW, cardH) {
+                    val playingNow = !holding && sound?.ready == true
+                    if (record.voice) VoiceNoteArt(record.wave, record.dur, { val total = record.dur.coerceIn(3.0, 15.0); (((sound?.position() ?: 0.0) - record.start) / total).toFloat().coerceIn(0f, 1f) }, playingNow)
+                    else {
+                        val art = remember(record.art) { songArtOf(record.art) }
+                        MusicRecord(record.title, art, playingNow) { sound?.position() ?: 0.0 }
+                    }
+                }
                 meta.optJSONObject("sticker")?.let { st ->
                     PlacedSticker(st, cardW, cardH) {
                         if (st.optString("kind") == "question") QuestionSticker(st.optString("prompt"), if (own) StickerMode.Own else StickerMode.Other, first, onAnswer = { sendReply(it, st.optString("prompt")) }, onTyping = { answering = it })
@@ -344,10 +382,10 @@ fun StatusViewer(nav: Navigator, userId: String) {
             Column(Modifier.fillMaxWidth().statusBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     list?.forEachIndexed { k, st ->
-                        val fill = when { k < index -> 1f; k == index -> progress.value; else -> 0f }
                         val on = if (st.audience == "close") Color(0xFF34C46B) else if (light) INK_DARK else Color.White
                         Box(Modifier.weight(1f).height(3.dp).clip(CircleShape).background(if (light) INK_DARK.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.3f))) {
-                            Box(Modifier.fillMaxSize().graphicsLayer { translationX = (fill - 1f) * size.width }.clip(CircleShape).background(on))
+                            // The fill is read as each frame is drawn, so the bar runs without the header being composed again.
+                            Box(Modifier.fillMaxSize().graphicsLayer { val fill = when { k < index -> 1f; k == index -> progress.value; else -> 0f }; translationX = (fill - 1f) * size.width }.clip(CircleShape).background(on))
                         }
                     }
                 }
@@ -362,6 +400,17 @@ fun StatusViewer(nav: Navigator, userId: String) {
                         Txt(if (own) t("status.mine.title") else person?.name ?: "", P.type.headline.copy(fontSize = 15.sp, lineHeight = 18.75.sp, shadow = shade), color = ink, weight = FontWeight.SemiBold, maxLines = 1)
                         Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Txt(current?.let { statusTime(it.at) } ?: "", P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.6.sp, shadow = shade), color = ink.copy(alpha = 0.85f), maxLines = 1)
+                            // The music's name (a voice note's word), after a dot: its cover small, or a note.
+                            if (music != null) Row(Modifier.weight(1f, fill = false), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Txt("·", P.type.footnote.copy(fontSize = 12.5.sp, shadow = shade), color = ink.copy(alpha = 0.85f))
+                                val art = remember(music.art) { songArtOf(music.art) }
+                                when {
+                                    music.voice -> Icon(Lucide.mic, ink.copy(alpha = 0.85f), size = 12.dp, stroke = 2.2f)
+                                    art != null -> androidx.compose.foundation.Image(art.asImageBitmap(), null, contentScale = ContentScale.Crop, modifier = Modifier.size(16.dp).clip(RoundedCornerShape(4.dp)))
+                                    else -> Icon(Lucide.music, ink.copy(alpha = 0.85f), size = 12.dp, stroke = 2.2f)
+                                }
+                                Txt(if (music.voice) t("status.compose.mode.voice") else music.title, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 15.6.sp, shadow = shade), color = ink.copy(alpha = 0.85f), maxLines = 1)
+                            }
                             AnimatedVisibility(stopped, enter = fadeIn() + scaleIn(initialScale = 0.9f), exit = fadeOut() + scaleOut(targetScale = 0.9f)) {
                                 Box(Modifier.clip(CircleShape).background(ink.copy(alpha = 0.15f)).padding(horizontal = 6.dp)) {
                                     Txt(t("status.story.paused"), P.type.caption.copy(fontSize = 11.sp, lineHeight = 15.sp), color = ink, weight = FontWeight.Medium)
@@ -376,6 +425,7 @@ fun StatusViewer(nav: Navigator, userId: String) {
                             else -> stopped = !stopped
                         }
                     }.let { _ -> }
+                    if (!waiting && (isVoice || music != null || (isVideo && started))) ViewerButton(if (muted) t("status.story.unmute") else t("status.story.mute"), ink, icon = if (muted) Lucide.volumeX else Lucide.volume2) { muted = !muted }
                     var anchor by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
                     Box(Modifier.onGloballyPositioned { anchor = it.boundsInWindow() }) {
                         ViewerButton(t("status.story.more"), ink, icon = Lucide.ellipsis) { openMenu(anchor) }
@@ -579,7 +629,7 @@ private fun viewersSheet(s: StatusView) {
 }
 
 @Composable
-private fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, onStart: () -> Unit) {
+private fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, muted: Boolean, onStart: () -> Unit) {
     val repo = ParleyApp.instance.repo
     when {
         s.waiting -> Box(Modifier.fillMaxSize().padding(horizontal = 32.dp, vertical = 112.dp), contentAlignment = Alignment.Center) {
@@ -591,7 +641,7 @@ private fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, onStart
             val grow = maxWidth.value / 360f
             StatusWords(s.text, s.bg, m.optString("font"), m.optString("ink").takeIf { it.startsWith("#") }, maxWidth, maxHeight, Modifier.padding(horizontal = (STATUS_TEXT_INSET * grow).dp, vertical = 112.dp))
         }
-        s.kind == "video" -> StatusVideo(s, paused, started)
+        s.kind == "video" -> StatusVideo(s, paused, started, muted)
         else -> {
             val src = if (s.kind == "photo") s.src else s.poster
             var bmp by remember(src) { mutableStateOf<Bitmap?>(if (src.isNotEmpty()) repo.cachedPicture(src) else null) }
@@ -613,7 +663,7 @@ private fun StatusBody(s: StatusView, paused: Boolean, started: Boolean, onStart
 /** A clip: its still frame until the clip itself is opened on the phone, then played, held while the update is held. */
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 @Composable
-private fun StatusVideo(s: StatusView, paused: Boolean, started0: Boolean) {
+private fun StatusVideo(s: StatusView, paused: Boolean, started0: Boolean, muted: Boolean) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val repo = ParleyApp.instance.repo
     var file by remember(s.id) { mutableStateOf<java.io.File?>(null) }
@@ -643,6 +693,7 @@ private fun StatusVideo(s: StatusView, paused: Boolean, started0: Boolean) {
         started = true
     }
     LaunchedEffect(paused) { player.playWhenReady = !paused }
+    LaunchedEffect(muted) { player.volume = if (muted) 0f else 1f }
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         if (started) androidx.media3.ui.compose.PlayerSurface(player = player, modifier = Modifier.fillMaxSize())
         else still?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) } ?: Spinner(Color.White)

@@ -26,6 +26,8 @@ class ParleyApp : Application() {
         // Each account on this phone keeps its own folder (data/Accounts.kt); the one in use opens.
         val engine = Engine(app.parley.android.data.Accounts.dir(this), System.getProperty("parley.server") ?: BuildConfig.SERVER)
         repo = Repo(engine, CoroutineScope(SupervisorJob() + Dispatchers.Default))
+        // The emoji the phone can draw, worked out in the background before the panel first opens.
+        app.parley.android.ui.thread.EmojiSet.warm()
         ProcessLifecycleOwner.get().lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 foreground = true

@@ -15,7 +15,7 @@ import { posterTone } from "./banner-tone";
 import { answered } from "@/lib/i18n/errors";
 import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { onChatSearch, takeChatSearch } from "./chat-search";
-import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play } from "lucide-react";
+import { ArrowLeft, BellOff, Bell, Check, ChevronDown, Download, Eraser, Ellipsis, Flag, Forward, List, Lock, LogOut, Pencil, Pin, PinOff, Plus, Reply, RotateCw, Search, Smile, Star, StarOff, Timer, Trash2, Wallpaper, X, Copy, Info, UserX, UserCheck, Megaphone, ListChecks, ShieldCheck, CalendarClock, MessageCircleX, FolderDown, FolderOpen, MessageCircle, Heart, HeartOff, AlarmClock, CalendarSearch, Image as ImageIcon, Link2, FileText, Mic, Captions, Pause, Play } from "lucide-react";
 import { messageText } from "./search-results";
 import { canFavorite, isFavorite } from "@/lib/favorites";
 import { firstLink } from "@/lib/message-meta";
@@ -1270,12 +1270,16 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
     // Laid out short, as the chat's … menu is: Reply, Copy, Forward and Star as small tiles across the top; what this
     // message alone offers (reply privately, react, translate, edit) under them; the rest folded into More; Delete last.
     const STRIP = ["reply", "copy", "forward", "star"];
-    const FOLD = new Set(["searchWeb", "saveFiles", "remind", "favouriteSticker", "favouriteGif", "pin", "select", "minfo"]);
+    // Select stays out of More, first under the tiles: picking several to act on at once is used often.
+    const FOLD = new Set(["searchWeb", "saveFiles", "remind", "favouriteSticker", "favouriteGif", "pin", "minfo"]);
     const tiles = items.filter((i) => STRIP.includes(i.key)).map((i) => ({ ...i, strip: true, divider: false }));
     const folded = items.filter((i) => FOLD.has(i.key)).map((i) => ({ ...i, divider: false }));
     // Folded into More on a phone only: a computer's menu lists them all.
     const fold = !pc && folded.length > 1;
-    const main = items.filter((i) => !STRIP.includes(i.key) && i.key !== "delete" && (!fold || !FOLD.has(i.key))).map((i) => ({ ...i, divider: false }));
+    const main = items
+      .filter((i) => !STRIP.includes(i.key) && i.key !== "delete" && (!fold || !FOLD.has(i.key)))
+      .sort((a, b) => Number(b.key === "select") - Number(a.key === "select"))
+      .map((i) => ({ ...i, divider: false }));
     const del = items.filter((i) => i.key === "delete").map((i) => ({ ...i, divider: true }));
     return [...tiles, ...main, ...(fold ? [{ key: "more", label: t("common.more"), icon: Ellipsis, onSelect: () => {}, divider: main.length > 0, children: folded }] : []), ...del];
   };
@@ -1342,9 +1346,30 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
                 className="glass-strong relative flex items-center gap-2 border-x-0! border-t-0! bg-surface! [backdrop-filter:none]! [-webkit-backdrop-filter:none]! px-2 pt-[calc(env(safe-area-inset-top)+8px)] pb-2 md:h-[69px] md:px-4 md:py-0"
               >
                 <IconButton label={t("thread.select.cancel")} icon={X} tone="ghost" onClick={endPick} />
-                <p className="min-w-0 flex-1 truncate text-[16px] font-semibold tabular-nums" aria-live="polite">
+                <p className="min-w-0 flex-1 truncate text-[17px] font-semibold tabular-nums" aria-live="polite">
                   {t("chats.selected", { count: picked.length })}
                 </p>
+                {!safety && (
+                  <PickActions
+                    canReply={pickedMsgs.length === 1 && canReply && pickedMsgs[0].ticks !== "sending"}
+                    canStar={pickedMsgs.some((m) => !m.meta.viewOnce)}
+                    allStarred={pickedMsgs.length > 0 && pickedMsgs.filter((m) => !m.meta.viewOnce).every((m) => m.starred)}
+                    hasText={pickedMsgs.some((m) => m.kind === "text")}
+                    canForward={!chat.advancedPrivacy && pickedMsgs.length > 0 && pickedMsgs.every(forwardable)}
+                    onReply={() => {
+                      const m = pickedMsgs[0];
+                      endPick();
+                      if (m) replyWith(m);
+                    }}
+                    onStar={starPicked}
+                    onCopy={copyPicked}
+                    onForward={() => setForwardMsgs(pickedMsgs)}
+                    onDelete={() => {
+                      const at = now ?? nowAtMount;
+                      setDeleting({ messages: pickedMsgs, everyone: pickedMsgs.length > 0 && pickedMsgs.every((m) => everyoneOk(m, at)), fromPick: true });
+                    }}
+                  />
+                )}
               </motion.header>
             ) : portrait ? (
               <motion.header
@@ -1893,23 +1918,7 @@ export function ThreadScreen({ chatId, className, covered = false }: { chatId: I
         )}
       </div>
 
-      {safety ? null : picked ? (
-        <SelectionBar
-          allStarred={pickedMsgs.length > 0 && pickedMsgs.every((m) => m.starred)}
-          hasText={pickedMsgs.some((m) => m.kind === "text")}
-          empty={pickedMsgs.length === 0}
-          onCopy={copyPicked}
-          onStar={starPicked}
-          canForward={!chat.advancedPrivacy}
-          onForward={() => {
-            setForwardMsgs(pickedMsgs);
-          }}
-          onDelete={() => {
-            const at = now ?? nowAtMount;
-            setDeleting({ messages: pickedMsgs, everyone: pickedMsgs.length > 0 && pickedMsgs.every((m) => everyoneOk(m, at)), fromPick: true });
-          }}
-        />
-      ) : blocked ? (
+      {safety ? null : blocked ? (
         <div className="glass-strong flex items-center justify-between gap-3 border-x-0! border-b-0! px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+14px)] md:pb-5">
           <p className="text-[14px] text-muted-foreground">{t("thread.youBlocked", { name: partner?.name ?? "" })}</p>
           <Button size="sm" variant="metal" onClick={() => act({ type: "block", userId: partner!.id, value: false })}>{t("thread.unblock")}</Button>
@@ -2720,57 +2729,72 @@ function ReactionsSheet({ message, state, onRemove, onClose }: { message: Messag
   );
 }
 
-// The bar that replaces the composer while messages are selected.
-function SelectionBar({
+// The header's keys while messages are picked (WhatsApp's way): Reply (one message), Star, Copy (words) and Forward on one round
+// face, as the call keys sit, and Delete apart on the soft red. Each key comes and goes on the spring as the picks change what
+// can be done to them.
+function PickActions({
+  canReply,
+  canStar,
   allStarred,
   hasText,
-  empty,
-  onCopy,
-  onStar,
   canForward,
+  onReply,
+  onStar,
+  onCopy,
   onForward,
   onDelete,
 }: {
+  canReply: boolean;
+  canStar: boolean;
   allStarred: boolean;
   hasText: boolean;
-  empty: boolean;
-  onCopy: () => void;
-  onStar: () => void;
   canForward: boolean;
+  onReply: () => void;
+  onStar: () => void;
+  onCopy: () => void;
   onForward: () => void;
   onDelete: () => void;
 }) {
   const { t } = useI18n();
-  const actions = [
-    { key: "copy", label: t("common.copy"), icon: Copy, run: onCopy, disabled: !hasText, danger: false },
-    { key: "star", label: allStarred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: Star, run: onStar, disabled: empty, danger: false },
-    ...(canForward ? [{ key: "forward", label: t("thread.msg.forward"), icon: Forward, run: onForward, disabled: empty, danger: false }] : []),
-    { key: "delete", label: t("common.delete"), icon: Trash2, run: onDelete, disabled: empty, danger: true },
-  ];
+  const keys = [
+    canReply && { key: "reply", label: t("thread.msg.reply"), icon: Reply, run: onReply },
+    canStar && { key: "star", label: allStarred ? t("thread.msg.unstar") : t("thread.msg.star"), icon: allStarred ? StarOff : Star, run: onStar },
+    hasText && { key: "copy", label: t("common.copy"), icon: Copy, run: onCopy },
+    canForward && { key: "forward", label: t("thread.msg.forward"), icon: Forward, run: onForward },
+  ].filter(Boolean) as { key: string; label: string; icon: typeof Reply; run: () => void }[];
   return (
-    <motion.div
-      data-selection-bar
-      initial={{ transform: "translateY(24px)", opacity: 0 }}
-      animate={{ transform: "translateY(0px)", opacity: 1, transitionEnd: { transform: "none" } }}
-      transition={spring}
-      className="glass-strong flex items-stretch justify-around gap-1 px-2 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] md:pb-3"
-    >
-      {actions.map((a) => (
-        <button
-          key={a.key}
-          type="button"
-          onClick={a.run}
-          disabled={a.disabled}
-          className={cn(
-            "flex min-w-[64px] flex-col items-center gap-1 rounded-2xl px-3 py-1.5 text-[12px] font-medium transition-[background-color,transform] duration-150 hover:bg-foreground/[0.065] active:scale-[0.96] disabled:opacity-35",
-            a.danger ? "text-(--danger)" : "text-foreground",
-          )}
-        >
-          <a.icon size={20} strokeWidth={1.8} />
-          {a.label}
-        </button>
-      ))}
-    </motion.div>
+    <div className="flex shrink-0 items-center gap-2">
+      <div className="head-key flex h-10 items-center rounded-full">
+        <AnimatePresence initial={false} mode="popLayout">
+          {keys.map((k) => (
+            <motion.button
+              key={k.key}
+              layout="position"
+              type="button"
+              aria-label={k.label}
+              title={k.label}
+              onClick={k.run}
+              initial={{ opacity: 0, scale: 0.4 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.4 }}
+              transition={spring}
+              className="grid size-10 place-items-center rounded-full text-foreground transition-[background-color] duration-150 hover:bg-foreground/[0.07] active:scale-[0.88]"
+            >
+              <k.icon size={20} strokeWidth={1.8} aria-hidden />
+            </motion.button>
+          ))}
+        </AnimatePresence>
+      </div>
+      <button
+        type="button"
+        aria-label={t("common.delete")}
+        title={t("common.delete")}
+        onClick={onDelete}
+        className="grid size-10 place-items-center rounded-full text-(--danger) transition-[background-color,transform] duration-150 [background:color-mix(in_oklab,var(--danger)_11%,var(--card))] hover:[background:color-mix(in_oklab,var(--danger)_18%,var(--card))] active:scale-[0.9]"
+      >
+        <Trash2 size={19} strokeWidth={1.9} aria-hidden />
+      </button>
+    </div>
   );
 }
 

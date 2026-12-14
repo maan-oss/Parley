@@ -71,16 +71,28 @@ class EmojiEntry(val char: String, val words: String, val tone: Boolean)
 
 object EmojiSet {
     val categories = listOf("smileys", "gestures", "hearts", "nature", "food", "travel", "activities", "objects")
+    /**
+     * The emoji, by category. Only those this phone's emoji font can draw: an emoji newer than the phone's font showed as an
+     * empty box or a bar (a 2025 emoji on a 2023 phone), so it isn't offered.
+     */
     val all: Map<String, List<EmojiEntry>> by lazy {
+        val paint = android.graphics.Paint()
         EMOJI_RAW.associate { (k, list) ->
-            k to list.map { line ->
+            k to list.mapNotNull { line ->
                 val tone = line.startsWith("~")
                 val body = if (tone) line.substring(1) else line
                 val sp = body.indexOf(' ')
-                EmojiEntry(body.substring(0, sp), body.substring(sp + 1), tone)
+                val char = body.substring(0, sp)
+                if (!drawable(paint, char)) null else EmojiEntry(char, body.substring(sp + 1), tone)
             }
         }
     }
+
+    /** Whether the phone's font draws this emoji as one picture (hasGlyph says no for a box or a sequence it splits up). */
+    private fun drawable(paint: android.graphics.Paint, e: String): Boolean = try { paint.hasGlyph(e) } catch (t: Throwable) { true }
+
+    /** Warms the list off the main thread, so the panel's first opening doesn't wait on the font checks. */
+    fun warm() { Thread { all.size }.apply { isDaemon = true; priority = Thread.MIN_PRIORITY }.start() }
 
     /** The five skin tone modifiers (Fitzpatrick 1-2 to 6); 0 is the default yellow. */
     private val tones = listOf("", "🏻", "🏼", "🏽", "🏾", "🏿")

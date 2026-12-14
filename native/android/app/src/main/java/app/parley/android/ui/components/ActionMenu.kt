@@ -125,6 +125,11 @@ object Menus {
         private set
 
     fun show(spec: MenuSpec) {
+        // With nothing to open from (no button, nothing held), it's one of the app's drawers, drawn as every other is.
+        if (spec.anchor == null && spec.preview == null && spec.lift == null) {
+            menuDrawer(spec.title, spec.items, spec.note)
+            return
+        }
         this.spec = spec
         leaving = false
         shownSeq = ++seq
@@ -132,6 +137,12 @@ object Menus {
 
     fun close() {
         if (spec != null) leaving = true
+    }
+
+    /** Takes the menu away at once (a fresh start). */
+    fun clear() {
+        spec = null
+        leaving = false
     }
 
     internal fun gone(at: Int) {

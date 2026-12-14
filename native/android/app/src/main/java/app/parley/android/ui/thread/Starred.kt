@@ -90,7 +90,7 @@ fun StarredScreen(nav: Navigator, chatId: String?) {
     LaunchedEffect(held) {
         val m = held ?: return@LaunchedEffect
         Overlays.show {
-            ActionSheet(null, listOf(SheetAction("Unstar", Lucide.star) { repo.star(m.id, false) })) {
+            ActionSheet(null, listOf(SheetAction(app.parley.android.data.t("thread.msg.unstar"), Lucide.starOff) { repo.star(m.id, false) })) {
                 held = null
                 Overlays.close()
             }

@@ -92,6 +92,9 @@ object Sheets {
 
     val open: Boolean get() = stack.any { !it.leaving }
 
+    /** Drops every drawer at once, with no way out drawn (a fresh start: signing out, a new window). */
+    fun clear() = stack.clear()
+
     @Composable
     fun Host() {
         val top = stack.lastOrNull() ?: return

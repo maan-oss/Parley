@@ -3675,6 +3675,27 @@ impl Inner {
             meta["poster"] = json!(format!("/media/{pid}"));
             wire_meta.insert("poster".into(), json!(format!("/media/{pid}")));
         }
+        // The update's sound (status-music.tsx uploadMusic, status-voice-note.tsx): a song's picked stretch or a voice note, made
+        // on the phone and named here by its file ("$sound", with "$soundMime"). It goes up sealed as a file of its own, its key
+        // beside the update's others, its path in the sealed meta (music.src) and the wire meta (musicSrc).
+        let sound = meta.as_object_mut().and_then(|m| m.remove("$sound")).and_then(|v| v.as_str().map(str::to_string)).filter(|v| !v.is_empty());
+        let sound_mime = meta.as_object_mut().and_then(|m| m.remove("$soundMime")).and_then(|v| v.as_str().map(str::to_string)).unwrap_or_else(|| "audio/mp4".to_string());
+        if let Some(path) = sound {
+            let bytes = std::fs::read(&path).map_err(|_| "media.uploadFailed".to_string())?;
+            let (sealed, record) = crate::media::seal_file(&bytes, &sound_mime).ok_or("media.seal")?;
+            let sid = crate::b64::random_id(16);
+            let res = self.api.put_media(&sid, sealed).await.map_err(net)?;
+            if let Some(code) = failure_code(&res) {
+                return Err(code);
+            }
+            let _ = self.store.set("media", &sid, &record);
+            media.insert(sid.clone(), record);
+            if !meta.get("music").map(|m| m.is_object()).unwrap_or(false) {
+                meta["music"] = json!({});
+            }
+            meta["music"]["src"] = json!(format!("/media/{sid}"));
+            wire_meta.insert("musicSrc".into(), json!(format!("/media/{sid}")));
+        }
         // A poll sticker's private key (poll.rs) is not part of the content: only the poster's own devices get it, in their entries.
         let poll_key = meta.as_object_mut().and_then(|m| m.remove("pollKey")).and_then(|v| v.as_str().map(str::to_string)).filter(|_| meta.pointer("/sticker/kind").and_then(|k| k.as_str()) == Some("poll"));
         let key = secret::new_key();

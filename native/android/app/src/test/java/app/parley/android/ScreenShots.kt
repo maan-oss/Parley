@@ -55,8 +55,20 @@ class ScreenShots {
         app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
         app.parley.android.ui.Tabs.opened.clear()
         app.parley.android.ui.Tabs.opened.add(app.parley.android.ui.Tab.Chats)
+        // Nothing a test before left open (a drawer, a menu, a notice) is carried into this one.
+        app.parley.android.ui.components.Sheets.clear()
+        app.parley.android.ui.components.Menus.clear()
+        app.parley.android.ui.components.Toasts.clear()
+        app.parley.android.ui.components.Overlays.close()
     }
     private val server = System.getProperty("parley.server") ?: "http://localhost:3100"
+
+    /** A test that fails leaves a picture of where it stood (fail-<name>.png), so the failure can be seen, not guessed at. */
+    @get:Rule val onFail = object : org.junit.rules.TestWatcher() {
+        override fun failed(e: Throwable?, d: org.junit.runner.Description) {
+            runCatching { compose.onRoot().captureRoboImage("$shots/fail-${d.methodName}.png"); rows("fail-${d.methodName}") }
+        }
+    }
 
     private fun shot(name: String) {
         compose.waitForIdle()
@@ -780,6 +792,10 @@ class ScreenShots {
         compose.onNode(androidx.compose.ui.test.hasScrollAction() and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Exit group"))).performScrollToNode(androidx.compose.ui.test.hasText("Exit group"))
         compose.mainClock.advanceTimeBy(500)
         shot("29b-group-info-foot")
+        // Its … menu: one of the app's drawers, quick actions as tiles and the rest on cards.
+        compose.onAllNodesWithContentDescription("More").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("29c-info-menu")
     }
 
     @Test
@@ -924,18 +940,18 @@ class ScreenShots {
         compose.onNodeWithText("Message info").performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Read", substring = true).fetchSemanticsNodes().isNotEmpty() }
         shot("38-message-info")
-        // Select (thread.tsx pick): from a message's menu, then a tap on another; the bar at the foot acts on both.
+        // Select: straight from a message's menu, then a tap on another; the header turns into what can be done to both.
         androidx.test.espresso.Espresso.pressBack()
         compose.waitForIdle()
         compose.onAllNodesWithText("Yes, two for Friday", substring = true).onLast().performTouchInput { longClick() }
-        compose.waitForIdle()
-        compose.onNodeWithText("More").performClick()
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(900)
+        shot("38a-menu-select")
         compose.onNodeWithText("Select").performClick()
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(700)
+        shot("38b-select-one")
         compose.onAllNodesWithText("Did you get the tickets?", substring = true).onLast().performClick()
-        compose.waitForIdle()
-        shot("38b-select")
+        compose.mainClock.advanceTimeBy(700)
+        shot("38c-select-two")
     }
 
     @Test
@@ -988,14 +1004,25 @@ class ScreenShots {
         runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
         val me = repo.engine.me()!!.id
         val ravi = friend("Ravi Kumar")
-        val chat = runBlocking { ravi.openDirect(me) }
+        // Maya wrote first, so there's no request in the way of the message box.
+        val chat = runBlocking { repo.engine.openDirect(ravi.me()!!.id) }
+        repo.send(chat, "Hi Ravi", null)
+        waitFor("Ravi reads Maya") { ravi.messages(chat, null, 20).any { it.body == "Hi Ravi" } }
         ravi.sendText(chat, "Friday drinks?", null)
-        waitFor("Ravi's message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        waitFor("Ravi's message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting && !it.mine } }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.waitForIdle()
+        // The + menu first: its grid of ways to add something, each in its own colour.
         compose.onNodeWithContentDescription("Attach").performClick()
-        compose.onNodeWithText("GIF").performClick()
+        compose.mainClock.advanceTimeBy(700)
+        shot("41b-attach")
+        compose.onNodeWithContentDescription("Close attachments").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        // GIFs are in the emoji panel, as on the website.
+        compose.onNodeWithContentDescription("Emoji and stickers").performClick()
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithText("GIFs").performClick()
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Search GIFs").fetchSemanticsNodes().isNotEmpty() }
         Thread.sleep(1500)
         compose.waitForIdle()
@@ -1421,6 +1448,9 @@ class ScreenShots {
         pumpUntil("bar") { compose.onAllNodesWithContentDescription("Pinned message").fetchSemanticsNodes().isNotEmpty() }
         shot("65-pinned")
         compose.onAllNodesWithText("Bring the tickets", substring = true).onLast().performTouchInput { longClick() }
+        compose.waitForIdle()
+        // Pin is folded under More on a phone, with the other choices used less often.
+        if (compose.onAllNodesWithText("Pin").fetchSemanticsNodes().isEmpty()) { compose.onNodeWithText("More").performClick(); compose.waitForIdle() }
         compose.onNodeWithText("Pin").performClick()
         compose.waitForIdle()
         shot("66-pin-how-long")
@@ -1477,6 +1507,59 @@ class ScreenShots {
     }
 
     /** The motion, frame by frame: a chat pushed in, words flying out of the box into the chat, a reply rising in, and back. */
+    /** A second of a soft tone as a WAV file, for an update's music or a voice update. */
+    private fun tone(seconds: Double = 2.0): File {
+        val rate = 22050
+        val n = (rate * seconds).toInt()
+        val pcm = java.nio.ByteBuffer.allocate(n * 2).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        for (i in 0 until n) pcm.putShort((Math.sin(2 * Math.PI * 440 * i / rate) * 6000).toInt().toShort())
+        val head = java.nio.ByteBuffer.allocate(44).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        head.put("RIFF".toByteArray()).putInt(36 + n * 2).put("WAVE".toByteArray()).put("fmt ".toByteArray()).putInt(16).putShort(1).putShort(1)
+            .putInt(rate).putInt(rate * 2).putShort(2).putShort(16).put("data".toByteArray()).putInt(n * 2)
+        return File.createTempFile("tone", ".wav").apply { writeBytes(head.array() + pcm.array()) }
+    }
+
+    @Test
+    fun statusMusic() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        // Ana writes first and Maya answers, so each is in the other's circle (Ana's updates reach her).
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "Hi!", null)
+        waitFor("Ana's message") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.preview?.waiting == false } }
+        repo.send(chat, "Hi Ana", null)
+        waitFor("Ana reads Maya") { ana.messages(chat, null, 20).any { it.body == "Hi Ana" } }
+        // A text update with a song on its record, and a voice update.
+        val song = org.json.JSONObject().put("\$sound", tone().absolutePath).put("\$soundMime", "audio/wav")
+            .put("music", org.json.JSONObject().put("title", "Golden Hour").put("start", 0).put("dur", 12).put("at", org.json.JSONObject().put("x", 0.5).put("dy", 0.32).put("s", 1).put("r", -4)))
+        val wave = org.json.JSONArray().apply { repeat(36) { put(0.25 + 0.7 * Math.abs(Math.sin(it * 0.55))) } }
+        runBlocking {
+            ana.postStatus("text", "Beach day playlist", "violet", ByteArray(0), "", song.toString())
+            ana.postStatus("voice", "", "teal", tone(3.0).readBytes(), "audio/wav", org.json.JSONObject().put("duration", 3).put("wave", wave).toString())
+        }
+        waitFor("Ana's updates") { runBlocking { repo.refresh() }; repo.engine.statusPeople().any { !it.mine && it.count >= 2 } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Updates").performClick()
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
+        val until = System.currentTimeMillis() + 10_000
+        while (System.currentTimeMillis() < until && compose.onAllNodesWithText("Beach day", substring = true).fetchSemanticsNodes().isEmpty()) {
+            compose.mainClock.advanceTimeBy(50)
+            Thread.sleep(30)
+        }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        compose.onRoot().captureRoboImage("$shots/15m-status-music.png")
+        rows("15m-status-music")
+        // On to the voice update (a tap on the right side).
+        compose.onRoot().performTouchInput { click(androidx.compose.ui.geometry.Offset(width * 0.9f, height * 0.5f)) }
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(20) }
+        compose.onRoot().captureRoboImage("$shots/15v-status-voice.png")
+        compose.mainClock.autoAdvance = true
+    }
+
     @Test
     fun motion() {
         val repo = ParleyApp.instance.repo

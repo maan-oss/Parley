@@ -207,6 +207,29 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             replyTo = null
         }
     }
+    // An audio file from the phone, sent to play in the chat (composer.tsx onAudioFile).
+    val pickAudio = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            repo.startAudio(context, chatId, uri, replyTo?.id)
+            replyTo = null
+        }
+    }
+    // A photo taken now: seen full size in the editor before it goes, as a picked one is.
+    val took = remember { arrayOfNulls<android.net.Uri>(1) }
+    val camera = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.TakePicture()) { ok -> took[0]?.let { if (ok) picked = it } }
+    val shoot = {
+        val file = java.io.File(java.io.File(context.cacheDir, "camera").apply { mkdirs() }, "take-${System.currentTimeMillis()}.jpg")
+        val uri = androidx.core.content.FileProvider.getUriForFile(context, context.packageName + ".files", file)
+        took[0] = uri
+        try { camera.launch(uri) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
+    }
+    val askCamera = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) shoot() else app.parley.android.ui.components.Toasts.show(t("media.permission.cameraBlocked"))
+    }
+    // The + menu (composer.tsx): open or not, and the + it grows out of.
+    var attachOpen by remember(chatId) { mutableStateOf(false) }
+    val plusAt = remember { arrayOfNulls<androidx.compose.ui.layout.LayoutCoordinates>(1) }
+    androidx.activity.compose.BackHandler(attachOpen) { attachOpen = false }
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     // Location: the phone's permission first, then the choice of now or live.
@@ -434,7 +457,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     onJump = { r?.let { jumpTo(it.messageId) } },
                                     onPerson = { nav.push(Route.Person(item.m.senderId)) },
                                     picking = choosing != null, isPicked = choosing?.contains(item.m.id) == true,
-                                    onPick = { choosing = choosing?.let { p -> if (item.m.id in p) p - item.m.id else p + item.m.id } },
+                                    onPick = { choosing = choosing?.let { p -> (if (item.m.id in p) p - item.m.id else p + item.m.id).ifEmpty { null } } },
                                     arrivals = arrivals,
                                 )
                             }
@@ -510,18 +533,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
 
             // The composer floats over the foot of the chat; the messages scroll on under it and fade out as they reach it.
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().onSizeChanged { dockH = it.height }.liftsToasts()) {
-                val pickedNow = choosing
-                if (pickedNow != null) {
-                    val msgs = pickedNow.mapNotNull { byId[it] }.filter { !it.deleted }
-                    SelectionBar(
-                        allStarred = msgs.isNotEmpty() && msgs.all { it.starred }, hasText = msgs.any { it.kind == "text" }, empty = msgs.isEmpty(),
-                        canForward = chat?.rawJson?.contains("\"advancedPrivacy\":true") != true,
-                        onCopy = { copyWords(msgs.filter { it.kind == "text" }.sortedBy { it.createdAt }.joinToString("\n") { it.body }) },
-                        onStar = { val v = !msgs.all { it.starred }; msgs.filter { it.starred != v && !it.viewOnce }.forEach { repo.star(it.id, v) } },
-                        onForward = { nav.push(Route.Forward(msgs.sortedBy { it.createdAt }.joinToString(",") { it.id })); choosing = null },
-                        onDelete = { askDeleteMany(msgs) { choosing = null } },
-                    )
-                } else if (searching) SearchSteps(query.isBlank(), found.size, foundAt, onOlder = {
+                if (searching) SearchSteps(query.isBlank(), found.size, foundAt, onOlder = {
                     if (foundAt < found.lastIndex) { foundAt += 1; jumpTo(found[foundAt].id) }
                 }, onNewer = {
                     if (foundAt > 0) { foundAt -= 1; jumpTo(found[foundAt].id) }
@@ -534,24 +546,9 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                     editing = editing,
                     onCancelEdit = { editing = null },
                     onEdit = { id, text -> repo.engine.editMessage(id, text); editing = null },
-                    onAttach = if (listMode) ({ pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }) else ({
-                        app.parley.android.ui.components.Overlays.show {
-                            app.parley.android.ui.components.ActionSheet(
-                                null,
-                                listOf(
-                                    app.parley.android.ui.components.SheetAction("Photos and videos", Lucide.image) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
-                                    app.parley.android.ui.components.SheetAction("Document", Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) },
-                                    app.parley.android.ui.components.SheetAction("GIF", Lucide.sparkles) { nav.push(Route.Gifs(chatId, replyTo?.id)); replyTo = null },
-                                    app.parley.android.ui.components.SheetAction("Location", Lucide.mapPin) {
-                                        if (app.parley.android.data.Where.allowed(context)) locationNext = true
-                                        else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
-                                    },
-                                    app.parley.android.ui.components.SheetAction("Poll", Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) },
-                                    app.parley.android.ui.components.SheetAction("Event", Lucide.calendarClock) { nav.push(Route.NewEvent(chatId)) },
-                                ) + (if (iAmBusiness) listOf(app.parley.android.ui.components.SheetAction(t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null }) else emptyList()),
-                            ) { app.parley.android.ui.components.Overlays.close() }
-                        }
-                    }),
+                    onAttach = if (listMode) ({ pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }) else ({ attachOpen = !attachOpen }),
+                    attachOpen = attachOpen,
+                    plusAt = plusAt,
                     members = groupPeople,
                     canEveryone = iAmAdmin,
                     partnerBusiness = partnerBusiness,
@@ -573,10 +570,66 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 )
             }
         }
-        if (choosing != null) SelectHeader(choosing!!.size) { choosing = null }
-        else if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
-        else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
-        else ThreadHeader(nav, chat, typing, group)
+        if (!listMode) {
+            val meId = meNow?.id
+            val payable = chat?.kind == "group" || (chat?.kind == "direct" && chat.otherId != meId)
+            val attachItems = buildList {
+                add(AttachItem("gallery", t("media.attach.gallery"), Lucide.images) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) })
+                add(AttachItem("camera", t("media.attach.camera"), Lucide.camera) {
+                    if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) shoot()
+                    else askCamera.launch(android.Manifest.permission.CAMERA)
+                })
+                add(AttachItem("location", t("thread.preview.location"), Lucide.mapPin) {
+                    if (app.parley.android.data.Where.allowed(context)) locationNext = true
+                    else askWhere.launch(arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION, android.Manifest.permission.ACCESS_COARSE_LOCATION))
+                })
+                add(AttachItem("contact", t("thread.preview.contact"), Lucide.contact) {
+                    val reply = replyTo?.id
+                    app.parley.android.ui.components.PersonPicker.show(t("thread.contactSheet.title")) { p ->
+                        try { repo.engine.sendKind(chatId, "contact", "", org.json.JSONObject().put("contactId", p.id).toString(), reply) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.network")) }
+                    }
+                    replyTo = null
+                })
+                add(AttachItem("document", t("thread.preview.document"), Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) })
+                add(AttachItem("audio", t("media.attach.audio"), Lucide.headphones) { pickAudio.launch(arrayOf("audio/*")) })
+                add(AttachItem("poll", t("thread.preview.poll"), Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) })
+                if (payable) add(AttachItem("event", t("media.attach.event"), Lucide.calendarDays) { nav.push(Route.NewEvent(chatId)) })
+                if (iAmBusiness) add(AttachItem("catalogue", t("thread.business.attach"), Lucide.shoppingBag) { sendItemSheet(nav, chatId, replyTo?.id); replyTo = null })
+            }
+            AttachPanel(attachOpen, attachItems, with(androidx.compose.ui.platform.LocalDensity.current) { dockH.toDp() }, plusAt) { attachOpen = false }
+        }
+        Box(Modifier.fillMaxWidth()) {
+            if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
+            else if (listMode) app.parley.android.ui.chats.BroadcastHeader(nav, blist)
+            else ThreadHeader(nav, chat, typing, group)
+            // Choosing: the header turns into what can be done to the messages picked (WhatsApp's way). It comes over the
+            // chat's own on the spring, and the picks it acts on stay drawn while it goes.
+            val pickedNow = choosing
+            val shownPick = remember { arrayOf(emptyList<String>()) }
+            if (pickedNow != null) shownPick[0] = pickedNow
+            val selK = remember { Animatable(0f) }
+            LaunchedEffect(pickedNow != null) { selK.animateTo(if (pickedNow != null) 1f else 0f, if (pickedNow != null) Motion.springOf(0.3f) else androidx.compose.animation.core.tween(Motion.Fast, easing = Motion.Ease)) }
+            val drawSel by remember { derivedStateOf { selK.value > 0.002f } }
+            if (pickedNow != null || drawSel) {
+                val msgs = shownPick[0].mapNotNull { byId[it] }.filter { !it.deleted }
+                val closed = chat?.exited == true || chat?.blocked == true
+                SelectHeader(
+                    count = shownPick[0].size,
+                    canReply = msgs.size == 1 && !closed && msgs[0].ticks != "sending" && msgs[0].ticks != "failed",
+                    hasText = msgs.any { it.kind == "text" },
+                    allStarred = msgs.isNotEmpty() && msgs.filter { !it.viewOnce }.all { it.starred },
+                    canStar = msgs.any { !it.viewOnce },
+                    canForward = chat?.rawJson?.contains("\"advancedPrivacy\":true") != true && msgs.none { it.viewOnce || it.waiting },
+                    shown = { selK.value },
+                    onCancel = { choosing = null },
+                    onReply = { msgs.firstOrNull()?.let { replyTo = it }; choosing = null },
+                    onStar = { val v = !msgs.filter { !it.viewOnce }.all { it.starred }; msgs.filter { it.starred != v && !it.viewOnce }.forEach { repo.star(it.id, v) }; choosing = null },
+                    onCopy = { copyWords(msgs.filter { it.kind == "text" }.sortedBy { it.createdAt }.joinToString("\n") { it.body }); choosing = null },
+                    onForward = { nav.push(Route.Forward(msgs.sortedBy { it.createdAt }.joinToString(",") { it.id })); choosing = null },
+                    onDelete = { askDeleteMany(msgs) { choosing = null } },
+                )
+            }
+        }
         val liveCalls by app.parley.android.calls.GroupCalls.live.collectAsStateWithLifecycle()
         val callView by app.parley.android.calls.GroupCalls.view.collectAsStateWithLifecycle()
         val liveHere = liveCalls[chatId]
@@ -589,8 +642,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 }, onHold = {
                     app.parley.android.ui.components.Overlays.show {
                         app.parley.android.ui.components.ActionSheet(null, listOf(
-                            app.parley.android.ui.components.SheetAction("Go to message", Lucide.messageCircle) { jumpTo(p.id) },
-                            app.parley.android.ui.components.SheetAction("Unpin", Lucide.pin) { try { repo.engine.pinMessage(chatId, p.id, false, "") } catch (e: Exception) {} },
+                            app.parley.android.ui.components.SheetAction(t("chats.reminder.open"), Lucide.messageCircle) { jumpTo(p.id) },
+                            app.parley.android.ui.components.SheetAction(t("thread.msg.unpin"), Lucide.pinOff) { try { repo.engine.pinMessage(chatId, p.id, false, "") } catch (e: Exception) {} },
                         )) { app.parley.android.ui.components.Overlays.close() }
                     }
                 })
@@ -852,7 +905,7 @@ private fun MessageLine(
             }
         }
         // While choosing, a tap anywhere on the row picks it or lets it go (over the bubble, which takes no taps of its own then).
-        if (picking && !m.deleted) Box(Modifier.matchParentSize().pointerInput(m.id) { detectTapGestures { onPick() } }.semantics { contentDescription = m.body.take(40); selected = isPicked })
+        if (picking && !m.deleted) Box(Modifier.matchParentSize().pointerInput(m.id) { detectTapGestures(onLongPress = { onPick() }) { onPick() } }.semantics { contentDescription = m.body.take(40); selected = isPicked })
     }
 }
 
@@ -1366,7 +1419,7 @@ private fun threadMore(nav: Navigator, chat: uniffi.parley_core.ChatRow, anchor:
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */
 @Composable
-private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
+private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, attachOpen: Boolean = false, plusAt: Array<androidx.compose.ui.layout.LayoutCoordinates?> = arrayOfNulls(1), members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, partnerBusiness: org.json.JSONObject? = null, partnerName: String = "", iAmBusiness: Boolean = false, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
     // The words and where the cursor is (a name picked for an @ goes in with the cursor after it).
@@ -1459,12 +1512,14 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
             return@Column
         }
         Row(verticalAlignment = Alignment.Bottom) {
+            // The + turns into a × as its menu opens, on a spring with a little life (composer.tsx TURN).
+            val turn by animateFloatAsState(if (attachOpen) 45f else 0f, Motion.springOf(0.3f, 0.32f), label = "plusTurn")
             Box(
-                Modifier.size(48.dp).dockLift(CircleShape).clip(CircleShape).background(c.surface)
-                    .semantics { contentDescription = t("thread.composer.attach"); role = androidx.compose.ui.semantics.Role.Button }
-                    .press(scaleTo = 0.92f, onClick = onAttach),
+                Modifier.size(48.dp).onGloballyPositioned { plusAt[0] = it }.dockLift(CircleShape).clip(CircleShape).background(c.surface)
+                    .semantics { contentDescription = if (attachOpen) t("thread.composer.closeAttach") else t("thread.composer.attach"); role = androidx.compose.ui.semantics.Role.Button }
+                    .press(scaleTo = 0.92f) { if (!attachOpen) { focus.clearFocus(); keyboard?.hide(); panel = false }; onAttach() },
                 contentAlignment = Alignment.Center,
-            ) { Icon(Lucide.plus, c.foreground, size = 24.dp, stroke = 1.9f) }
+            ) { Icon(Lucide.plus, c.foreground, Modifier.graphicsLayer { rotationZ = turn }, size = 24.dp, stroke = 1.9f) }
             Spacer(Modifier.width(8.dp))
             val pill = RoundedCornerShape(24.dp)
             Column(Modifier.weight(1f).heightIn(min = 48.dp).onGloballyPositioned { pillAt[0] = it }.dockLift(pill).clip(pill).background(c.surface).padding(4.dp)) {
@@ -1757,59 +1812,100 @@ private fun messageItems(
     if (m.mine) add("minfo", t("thread.msg.info"), Lucide.info, run = info)
     add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m) }
     val strip = listOf("reply", "copy", "forward", "star")
-    val foldKeys = setOf("remind", "pin", "select", "minfo")
+    val foldKeys = setOf("remind", "pin", "minfo")
     val tiles = items.filter { it.key in strip }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, it.danger, null, null, false, true, emptyList(), it.onSelect) }
     val folded = items.filter { it.key in foldKeys }
     val fold = folded.size > 1
-    val main = items.filter { it.key !in strip && it.key != "delete" && (!fold || it.key !in foldKeys) }
+    val main = items.filter { it.key !in strip && it.key != "delete" && (!fold || it.key !in foldKeys) }.sortedBy { if (it.key == "select") 0 else 1 }
     val del = items.filter { it.key == "delete" }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, true, null, null, true, false, emptyList(), it.onSelect) }
     val more = if (fold) listOf(app.parley.android.ui.components.MenuItem("more", t("common.more"), Lucide.ellipsis, false, null, null, main.isNotEmpty(), false, folded) {}) else emptyList()
     return tiles + main + more + del
 }
 
-/** thread.tsx: the header while choosing: Cancel, and how many are picked. */
+/**
+ * The chat's header while choosing (WhatsApp's way): close and how many on the left; on the right, on one round face like the
+ * call keys, Reply (one message), Star, Copy (words) and Forward; Delete apart, on Apple's soft red. Each key comes and goes on
+ * the spring as the picks change what can be done; the count rolls up or down as messages are picked or let go.
+ */
 @Composable
-private fun SelectHeader(count: Int, onCancel: () -> Unit) {
+private fun SelectHeader(
+    count: Int,
+    canReply: Boolean,
+    hasText: Boolean,
+    allStarred: Boolean,
+    canStar: Boolean,
+    canForward: Boolean,
+    shown: () -> Float,
+    onCancel: () -> Unit,
+    onReply: () -> Unit,
+    onStar: () -> Unit,
+    onCopy: () -> Unit,
+    onForward: () -> Unit,
+    onDelete: () -> Unit,
+) {
     val c = P.colors
-    Row(
-        Modifier.fillMaxWidth().background(c.surface).statusBarsPadding().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
+    val density = androidx.compose.ui.platform.LocalDensity.current.density
+    Box(
+        Modifier.fillMaxWidth()
+            .graphicsLayer { alpha = shown().coerceIn(0f, 1f) }
+            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .dropShadow(androidx.compose.ui.graphics.RectangleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 50.dp, spread = (-28).dp, color = c.glassShadow, offset = androidx.compose.ui.unit.DpOffset(0.dp, 24.dp)))
+            .background(c.card)
+            .statusBarsPadding()
+            // Taps stop here while it shows, so none reach the chat's own header under it.
+            .pointerInput(Unit) { detectTapGestures { } },
     ) {
-        Box(Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("thread.select.cancel"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.92f, onClick = onCancel), contentAlignment = Alignment.Center) {
-            Icon(Lucide.x, c.foreground, size = 20.dp, stroke = 2f)
+        Row(
+            Modifier.fillMaxWidth().height(62.dp).padding(start = 2.dp, end = 10.dp)
+                // Its keys settle down into place from a little above as it comes in.
+                .graphicsLayer { translationY = (1f - shown().coerceIn(0f, 1f)) * -6f * density },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = t("thread.select.cancel"); role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.9f, onClick = onCancel), contentAlignment = Alignment.Center) {
+                Icon(Lucide.x, c.foreground, size = 22.dp, stroke = 2f)
+            }
+            Spacer(Modifier.width(6.dp))
+            androidx.compose.animation.AnimatedContent(
+                count, Modifier.weight(1f),
+                transitionSpec = {
+                    val up = targetState > initialState
+                    (fadeIn(androidx.compose.animation.core.tween(160)) + androidx.compose.animation.slideInVertically(Motion.springOf(0.3f)) { if (up) it / 2 else -it / 2 }) togetherWith
+                        (fadeOut(androidx.compose.animation.core.tween(110)) + androidx.compose.animation.slideOutVertically(Motion.springOf(0.3f)) { if (up) -it / 2 else it / 2 }) using
+                        androidx.compose.animation.SizeTransform(clip = false)
+                },
+                contentAlignment = Alignment.CenterStart,
+                label = "picked",
+            ) { n ->
+                Txt(t("chats.selected", "count" to n), P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 1)
+            }
+            Row(Modifier.height(40.dp).clip(CircleShape).background(c.chrome), verticalAlignment = Alignment.CenterVertically) {
+                PickKey(canReply, Lucide.reply, t("thread.msg.reply"), onReply)
+                PickKey(canStar, if (allStarred) Lucide.starOff else Lucide.star, if (allStarred) t("thread.msg.unstar") else t("thread.msg.star"), onStar)
+                PickKey(hasText, Lucide.copy, t("common.copy"), onCopy)
+                PickKey(canForward, Lucide.forward, t("thread.msg.forward"), onForward)
+            }
+            Spacer(Modifier.width(8.dp))
+            Box(
+                Modifier.size(40.dp).semantics { contentDescription = t("common.delete"); role = androidx.compose.ui.semantics.Role.Button }
+                    .press(scaleTo = 0.9f, onClick = onDelete)
+                    .clip(CircleShape).background(androidx.compose.ui.graphics.lerp(c.card, c.danger, 0.11f)),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Lucide.trash2, c.danger, size = 19.dp, stroke = 1.9f) }
         }
-        Txt(t("chats.selected", "count" to count), P.type.headline.copy(fontSize = 16.sp, lineHeight = 22.sp, fontFeatureSettings = "tnum"), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.weight(1f))
     }
 }
 
-/** thread.tsx SelectionBar: in the composer's place while choosing: Copy, Star, Forward and Delete. */
+/** One key on the choosing header's round face: it grows in from nothing on the spring when it can be used, and goes the same way. */
 @Composable
-private fun SelectionBar(allStarred: Boolean, hasText: Boolean, empty: Boolean, canForward: Boolean, onCopy: () -> Unit, onStar: () -> Unit, onForward: () -> Unit, onDelete: () -> Unit) {
+private fun PickKey(on: Boolean, icon: app.parley.android.ui.icons.LineIcon, label: String, run: () -> Unit) {
     val c = P.colors
-    val actions = buildList {
-        add(listOf("copy", t("common.copy"), Lucide.copy, onCopy, !hasText, false))
-        add(listOf("star", if (allStarred) t("thread.msg.unstar") else t("thread.msg.star"), Lucide.star, onStar, empty, false))
-        if (canForward) add(listOf("forward", t("thread.msg.forward"), Lucide.forward, onForward, empty, false))
-        add(listOf("delete", t("common.delete"), Lucide.trash2, onDelete, empty, true))
-    }
-    Row(
-        Modifier.fillMaxWidth().glass(c, androidx.compose.ui.graphics.RectangleShape, floating = true).navigationBarsPadding().padding(start = 8.dp, end = 8.dp, top = 8.dp, bottom = 10.dp),
-        horizontalArrangement = Arrangement.SpaceAround,
+    AnimatedVisibility(
+        on,
+        enter = fadeIn(androidx.compose.animation.core.tween(140)) + scaleIn(Motion.springOf(0.3f), initialScale = 0.4f) + androidx.compose.animation.expandHorizontally(Motion.springOf(0.3f), expandFrom = Alignment.Start),
+        exit = fadeOut(androidx.compose.animation.core.tween(100)) + scaleOut(androidx.compose.animation.core.tween(160), targetScale = 0.4f) + androidx.compose.animation.shrinkHorizontally(Motion.springOf(0.3f), shrinkTowards = Alignment.Start),
     ) {
-        actions.forEach { a ->
-            @Suppress("UNCHECKED_CAST") val run = a[3] as () -> Unit
-            val off = a[4] as Boolean
-            val danger = a[5] as Boolean
-            val ink = if (danger) c.danger else c.foreground
-            Column(
-                Modifier.widthIn(min = 64.dp).clip(RoundedCornerShape(16.dp)).graphicsLayer { alpha = if (off) 0.35f else 1f }
-                    .semantics { contentDescription = a[1] as String; role = androidx.compose.ui.semantics.Role.Button }
-                    .press(enabled = !off, scaleTo = 0.96f, onClick = run).padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Icon(a[2] as app.parley.android.ui.icons.LineIcon, ink, size = 20.dp, stroke = 1.8f)
-                Txt(a[1] as String, P.type.caption.copy(fontSize = 12.sp, lineHeight = 15.sp), color = ink, weight = FontWeight.Medium, maxLines = 1)
-            }
+        Box(Modifier.size(40.dp).clip(CircleShape).semantics { contentDescription = label; role = androidx.compose.ui.semantics.Role.Button }.press(scaleTo = 0.88f, onClick = run), contentAlignment = Alignment.Center) {
+            Icon(icon, c.foreground, size = 20.dp, stroke = 1.8f)
         }
     }
 }
@@ -1949,46 +2045,48 @@ private fun reactSheet(messageId: String) {
     }
 }
 
-/** Where to share from: this spot once, or live for a while (15 minutes, an hour, 8 hours, as the website offers). */
+/** Where to share from: this spot once, or live for a while (15 minutes, an hour, 8 hours, as the website offers), in a drawer. */
 private fun showLocationSheet(context: android.content.Context, chatId: String) {
     val repo = ParleyApp.instance.repo
-    val sheets = app.parley.android.ui.components.Overlays
     val toast = app.parley.android.ui.components.Toasts
+    // location-sheet.tsx liveLength: "15 minutes", "1 hour", "8 hours", in the app's language.
+    fun length(minutes: Int): String {
+        val locale = java.util.Locale.forLanguageTag(app.parley.android.data.Words.language)
+        val (n, unit) = if (minutes % 60 == 0) (minutes / 60) to android.icu.util.MeasureUnit.HOUR else minutes to android.icu.util.MeasureUnit.MINUTE
+        return android.icu.text.MeasureFormat.getInstance(locale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))
+    }
     val shareLive = { minutes: Int ->
         repo.scope.launch {
-            toast.show("Finding where you are…")
+            toast.show(t("thread.location.finding"))
             val at = app.parley.android.data.Where.now(context)
-            if (at == null) toast.show("Your location isn't available. Check that location is on.")
+            if (at == null) toast.show(t("thread.location.unavailableTitle"))
             else try {
                 val id = repo.engine.shareLiveLocation(chatId, at.latitude, at.longitude, minutes.toUInt())
                 app.parley.android.data.LiveLocationService.start(context, id, System.currentTimeMillis() + minutes * 60_000L)
             } catch (e: Exception) {
-                toast.show("Live location couldn't be shared.")
+                toast.show(t("errors.network"))
             }
         }
     }
-    sheets.show {
-        app.parley.android.ui.components.ActionSheet(
-            "Share location",
-            listOf(
-                app.parley.android.ui.components.SheetAction("Send where I am now", Lucide.mapPin) {
-                    repo.scope.launch {
-                        toast.show("Finding where you are…")
-                        val at = app.parley.android.data.Where.now(context)
-                        if (at == null) toast.show("Your location isn't available. Check that location is on.")
-                        else try {
-                            repo.engine.sendKind(chatId, "location", "", org.json.JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), null)
-                        } catch (e: Exception) {
-                            toast.show("Your location couldn't be sent.")
-                        }
+    app.parley.android.ui.components.menuDrawer(
+        t("thread.location.share"),
+        listOf(
+            app.parley.android.ui.components.MenuItem("now", t("thread.location.sendCurrent"), Lucide.mapPin) {
+                repo.scope.launch {
+                    toast.show(t("thread.location.finding"))
+                    val at = app.parley.android.data.Where.now(context)
+                    if (at == null) toast.show(t("thread.location.unavailableTitle"))
+                    else try {
+                        repo.engine.sendKind(chatId, "location", "", org.json.JSONObject().put("lat", at.latitude).put("lng", at.longitude).toString(), null)
+                    } catch (e: Exception) {
+                        toast.show(t("errors.network"))
                     }
-                },
-                app.parley.android.ui.components.SheetAction("Live for 15 minutes", Lucide.radio) { shareLive(15) },
-                app.parley.android.ui.components.SheetAction("Live for 1 hour", Lucide.radio) { shareLive(60) },
-                app.parley.android.ui.components.SheetAction("Live for 8 hours", Lucide.radio) { shareLive(480) },
-            ),
-        ) { sheets.close() }
-    }
+                }
+            },
+        ) + listOf(15, 60, 480).mapIndexed { i, m ->
+            app.parley.android.ui.components.MenuItem("live$m", length(m), Lucide.radio, detail = t("thread.location.shareLive"), divider = i == 0) { shareLive(m) }
+        },
+    )
 }
 
 /**

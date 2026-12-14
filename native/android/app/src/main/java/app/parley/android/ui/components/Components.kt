@@ -119,15 +119,28 @@ fun Txt(text: String, style: TextStyle, color: Color = P.colors.foreground, modi
 fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier = Modifier, online: Boolean = false, shape: androidx.compose.ui.graphics.Shape = CircleShape) {
     val repo = ParleyApp.instance.repo
     var bmp by remember(photo) { mutableStateOf<Bitmap?>(if (photo.isNotEmpty()) repo.cachedPicture(photo) else null) }
+    var failed by remember(photo) { mutableStateOf(false) }
+    // A photo still on its way fades in when it arrives (ui.tsx revealWhenLoaded, 200 ms); one already kept is simply there.
+    val reveal = remember(photo) { androidx.compose.animation.core.Animatable(if (bmp != null) 1f else 0f) }
     LaunchedEffect(photo) {
-        if (photo.isNotEmpty() && bmp == null) bmp = repo.picture(photo, maxSide = 256)
+        if (photo.isNotEmpty() && bmp == null) {
+            val got = repo.picture(photo, maxSide = 256)
+            if (got == null) failed = true
+            else {
+                bmp = got
+                reveal.animateTo(1f, androidx.compose.animation.core.tween(200, easing = app.parley.android.ui.theme.Motion.Ease))
+            }
+        }
     }
     // As the website's Avatar (ui.tsx): the photo, or the initials on the hue's two colours at 135°, with a soft white sheen
-    // over the top half (stronger on the colour than on a photo) and a hairline ring round a photo. Whether someone is online is
-    // said in words under their name, never as a dot on the picture.
+    // over the top half (stronger on the colour than on a photo) and a hairline ring round a photo. With a photo, a quiet circle
+    // holds its place until it arrives, not the initials on a colour that the photo would then replace; only a photo that
+    // can't be shown falls back to them. Whether someone is online is said in words under their name, never as a dot.
+    val waiting = photo.isNotEmpty() && !failed
     Box(modifier.size(size).clip(shape)) {
-        if (bmp != null) {
-            Image(bmp!!.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size))
+        if (waiting) {
+            Box(Modifier.size(size).background(if (P.colors.dark) Color(0x1AF3EFE6) else Color(0x171F1D1A)))
+            bmp?.let { b -> Image(b.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).graphicsLayer { alpha = reveal.value }) }
         } else {
             val (a, b) = hueColors(hue)
             Box(Modifier.size(size).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
@@ -144,8 +157,8 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
                 )
             }
         }
-        Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (bmp != null) 0.12f else 0.35f), Color.Transparent))))
-        if (bmp != null) Box(Modifier.matchParentSize().border(1.dp, Color.Black.copy(alpha = 0.08f), shape))
+        Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (waiting) 0.12f else 0.35f), Color.Transparent))))
+        if (waiting) Box(Modifier.matchParentSize().border(1.dp, Color.Black.copy(alpha = 0.08f), shape))
     }
 }
 
@@ -297,69 +310,18 @@ fun RowSpaced(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
 /** A choice of actions that rises from the foot of the screen, over a dimmed page (iOS's action sheet, Parley's colours). */
 class SheetAction(val label: String, val icon: LineIcon, val danger: Boolean = false, val onClick: () -> Unit)
 
+/**
+ * Kept for the places that still open it as an overlay: it hands its actions to the app's drawer (actionDrawer) at once and
+ * takes itself away, so every list of actions looks and moves the same.
+ */
 @Composable
 fun ActionSheet(title: String?, actions: List<SheetAction>, message: String? = null, onDismiss: () -> Unit) {
-    val c = P.colors
-    val rise = remember { androidx.compose.animation.core.Animatable(0f) }
-    var leaving by remember { mutableStateOf(false) }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
-    LaunchedEffect(Unit) { rise.animateTo(1f, androidx.compose.animation.core.spring(dampingRatio = 0.86f, stiffness = 520f)) }
-    fun close(then: () -> Unit = {}) {
-        if (leaving) return
-        leaving = true
-        scope.launch {
-            rise.animateTo(0f, androidx.compose.animation.core.tween(180))
-            onDismiss()
-            then()
-        }
-    }
-    androidx.activity.compose.BackHandler { close() }
-    Box(
-        Modifier
-            .fillMaxSize()
-            .graphicsLayer { alpha = rise.value.coerceIn(0f, 1f) }
-            .background(c.scrim)
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { close() },
-        contentAlignment = Alignment.BottomCenter,
-    ) {
-        androidx.compose.foundation.layout.Column(
-            Modifier
-                .navigationBarsPadding()
-                .padding(10.dp)
-                .graphicsLayer { translationY = (1f - rise.value) * 420f }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
-        ) {
-            androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(c.card)) {
-                if (title != null && message != null) {
-                    // A question with what it means under it, as iOS asks before something that can't be taken back.
-                    androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Txt(title, P.type.subhead, color = c.foreground, align = TextAlign.Center, weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
-                        Spacer(Modifier.height(4.dp))
-                        Txt(message, P.type.footnote, color = c.mutedForeground, align = TextAlign.Center)
-                    }
-                    Divider()
-                } else if (title != null) {
-                    Txt(title, P.type.footnote, color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(14.dp), maxLines = 1)
-                    Divider()
-                }
-                actions.forEachIndexed { i, a ->
-                    Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f) { close(a.onClick) }.padding(horizontal = 20.dp, vertical = 15.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(a.icon, if (a.danger) c.destructive else c.foreground, size = 21.dp)
-                        Spacer(Modifier.width(14.dp))
-                        Txt(a.label, P.type.body, color = if (a.danger) c.destructive else c.foreground)
-                    }
-                    if (i < actions.lastIndex) Divider(start = 55.dp)
-                }
-            }
-            Spacer(Modifier.height(8.dp))
-            Box(Modifier.fillMaxWidth().height(54.dp).clip(RoundedCornerShape(18.dp)).background(c.card).press(scaleTo = 0.985f) { close() }, contentAlignment = Alignment.Center) {
-                Txt("Cancel", P.type.headline)
-            }
-        }
+    LaunchedEffect(Unit) {
+        actionDrawer(title, actions, message)
+        onDismiss()
     }
 }
 
-/** Things drawn over the whole app (action sheets), above the tab bar and every screen. */
 object Overlays {
     var current by mutableStateOf<(@Composable () -> Unit)?>(null)
     fun show(content: @Composable () -> Unit) {
@@ -397,6 +359,12 @@ object Toasts {
 
     fun dismiss(id: Long) {
         list.firstOrNull { it.id == id }?.leaving = true
+    }
+
+    /** Takes every notice away at once (a fresh start). */
+    fun clear() {
+        list.clear()
+        lifts.clear()
     }
 
     @Composable
