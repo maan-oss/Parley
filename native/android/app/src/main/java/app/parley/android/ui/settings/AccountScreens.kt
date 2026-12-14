@@ -302,7 +302,8 @@ fun PrivacyScreen(nav: Navigator) {
         }
         Group {
             ToggleRow("Read receipts", "When off, you won't send or see blue ticks. Groups always send them.", s.optBoolean("readReceipts", true)) { repo.changeSettings(JSONObject().put("readReceipts", it)) }
-            ToggleRow("Typing indicator", "Show others when you're typing, and see when they are.", s.optBoolean("typingIndicator", true), last = true) { repo.changeSettings(JSONObject().put("typingIndicator", it)) }
+            ToggleRow("Typing indicator", "Show others when you're typing, and see when they are.", s.optBoolean("typingIndicator", true)) { repo.changeSettings(JSONObject().put("typingIndicator", it)) }
+            ToggleRow("Security notifications", "Say in a chat when the person's safety number changes, as when they sign in on a new phone.", s.optBoolean("securityAlerts", true), last = true) { repo.changeSettings(JSONObject().put("securityAlerts", it)) }
         }
         Group {
             val blocked = remember(s) { repo.engine.blocked().size }

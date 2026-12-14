@@ -1390,6 +1390,20 @@ impl Engine {
         self.rt.spawn(async move { inner.e2e.safety_number(&user_ids).await.map_err(|e| fail(&e.code)) }).await.map_err(|_| fail("engine.stopped"))?
     }
 
+    /// When someone's safety number changed, as this device saw it (their devices' keys changed), oldest first.
+    pub fn key_notices(&self, user_id: String) -> Vec<i64> {
+        if user_id == self.inner.copy.read().unwrap().me_id() {
+            return Vec::new();
+        }
+        self.inner.e2e.key_notices(&user_id)
+    }
+
+    /// Looks at someone's devices again now (as a chat with them opens), so a change of keys shows soon.
+    pub async fn check_devices(&self, user_ids: Vec<String>) {
+        let inner = self.inner.clone();
+        let _ = self.rt.spawn(async move { inner.e2e.check_devices(&user_ids).await }).await;
+    }
+
     /// Asks the server for what changed, now.
     pub async fn refresh(&self) {
         let inner = self.inner.clone();

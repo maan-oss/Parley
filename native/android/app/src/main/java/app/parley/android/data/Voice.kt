@@ -30,6 +30,33 @@ object VoicePlayer {
     val now: StateFlow<Playing?> = _now.asStateFlow()
     private var player: MediaPlayer? = null
     private var ticker: Job? = null
+    /** How fast voice messages play: 1, 1.5 or 2 times, kept for the next one too (as WhatsApp does). */
+    private val _speed = MutableStateFlow(1f)
+    val speed: StateFlow<Float> = _speed.asStateFlow()
+
+    fun cycleSpeed() {
+        _speed.value = when (_speed.value) { 1f -> 1.5f; 1.5f -> 2f; else -> 1f }
+        player?.let { applySpeed(it) }
+    }
+
+    private fun applySpeed(p: MediaPlayer) {
+        try {
+            val playing = p.isPlaying
+            p.playbackParams = p.playbackParams.setSpeed(_speed.value)
+            // Setting the speed starts a paused player; it stays paused.
+            if (!playing) p.pause()
+        } catch (_: Exception) {}
+    }
+
+    /** Moves the message being played (or paused) to a point along it, 0 to 1. */
+    fun seek(id: String, fraction: Float) {
+        val p = player ?: return
+        val cur = _now.value ?: return
+        if (cur.id != id) return
+        val to = (p.duration * fraction.coerceIn(0f, 1f)).toInt()
+        p.seekTo(to)
+        _now.value = cur.copy(progress = fraction.coerceIn(0f, 1f), positionMs = to)
+    }
 
     fun toggle(context: Context, id: String, src: String, mime: String) {
         val cur = _now.value
@@ -72,6 +99,7 @@ object VoicePlayer {
                 p.setOnCompletionListener { stop() }
                 p.prepare()
                 p.start()
+                if (_speed.value != 1f) applySpeed(p)
                 player = p
                 _now.value = Playing(id, 0f, true, false, 0)
                 tick()

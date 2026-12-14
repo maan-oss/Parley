@@ -1,5 +1,8 @@
 package app.parley.android.ui.thread
 
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -255,7 +258,16 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().height(28.dp)) {
+            // While it plays or is paused, a tap or drag along the wave moves to that point.
+            androidx.compose.foundation.Canvas(
+                Modifier.fillMaxWidth().height(28.dp).then(
+                    if (mine) Modifier.pointerInput(m.id) {
+                        detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.seek(m.id, it.x / size.width) })
+                    }.pointerInput(m.id + ":drag") {
+                        detectHorizontalDragGestures { change, _ -> change.consume(); app.parley.android.data.VoicePlayer.seek(m.id, change.position.x / size.width) }
+                    } else Modifier,
+                ),
+            ) {
                 val n = wave.size
                 val gap = 2.5.dp.toPx()
                 val w = ((size.width - gap * (n - 1)) / n).coerceAtLeast(1.5f)
@@ -272,7 +284,16 @@ private fun VoiceBlock(m: MessageRow, fg: Color, metaTint: Color, time: String, 
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 val shownMs = if (mine && (now!!.playing || now!!.progress > 0f)) now!!.positionMs.toLong() else total
-                Txt("%d:%02d".format(shownMs / 60000, (shownMs / 1000) % 60), P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = metaTint, modifier = Modifier.weight(1f))
+                Txt("%d:%02d".format(shownMs / 60000, (shownMs / 1000) % 60), P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = metaTint)
+                // The speed, while this one is playing: 1, 1.5 or 2 times, tapped to change.
+                if (mine && !now!!.loading) {
+                    val speed by app.parley.android.data.VoicePlayer.speed.collectAsState()
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        Modifier.clip(CircleShape).background(fg.copy(alpha = 0.14f)).semantics { contentDescription = "Playback speed" }.pointerInput(Unit) { detectTapGestures(onTap = { app.parley.android.data.VoicePlayer.cycleSpeed() }) }.padding(horizontal = 7.dp, vertical = 1.dp),
+                    ) { Txt(if (speed == 1.5f) "1.5×" else "${speed.toInt()}×", P.type.caption.copy(fontSize = 11.sp), color = fg, weight = FontWeight.SemiBold) }
+                }
+                Spacer(Modifier.weight(1f))
                 MetaRow(time, metaTint, ticks, false)
             }
         }

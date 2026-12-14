@@ -111,6 +111,7 @@ private sealed interface Item {
     data class Day(val label: String, val at: Long) : Item { override val key = "day:$at" }
     data class Waiting(val count: Int, val first: String) : Item { override val key = "waiting:$first" }
     data object Lock : Item { override val key = "lock" }
+    data class KeyChange(val at: Long) : Item { override val key = "keys:$at" }
 }
 
 val REACTIONS = listOf("👍", "❤️", "😂", "😮", "😢", "🙏")
@@ -165,7 +166,18 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         locationNext = false
         showLocationSheet(context, chatId)
     }
-    val items = remember(messages) { buildItems(messages) }
+    // When the other person's safety number changed (their devices' keys), looked at again as the chat opens. Off with
+    // Security notifications off, as on the website.
+    val other = chat?.otherId?.takeIf { chat.kind == "direct" }
+    val alerts = repo.settings.collectAsStateWithLifecycle().value.optBoolean("securityAlerts", true)
+    var keyChanges by remember(chatId) { mutableStateOf(emptyList<Long>()) }
+    LaunchedEffect(other, alerts) {
+        if (other == null || !alerts) { keyChanges = emptyList(); return@LaunchedEffect }
+        keyChanges = repo.engine.keyNotices(other)
+        repo.engine.checkDevices(listOf(other))
+        keyChanges = repo.engine.keyNotices(other)
+    }
+    val items = remember(messages, keyChanges) { buildItems(messages, keyChanges) }
     // The messages pinned here now, newest pin first (worked out from the sealed pin messages, as every device does).
     val pins by androidx.compose.runtime.produceState(emptyList<MessageRow>(), messages) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.pinned(chatId) }
@@ -255,6 +267,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         is Item.Day -> DayLabel(item.label)
                         is Item.Waiting -> WaitingCard(item.count)
                         Item.Lock -> LockNotice(chat?.disappearing ?: "off")
+                        is Item.KeyChange -> KeyChangeLine((chat?.name ?: "").substringBefore(' ')) { other?.let { nav.push(Route.Person(it)) } }
                     }
                 }
             }
@@ -386,10 +399,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     }
 }
 
-private fun buildItems(messages: List<MessageRow>): List<Item> {
+private fun buildItems(messages: List<MessageRow>, keyChanges: List<Long> = emptyList()): List<Item> {
     val out = ArrayList<Item>(messages.size + 8)
     var lastDay = -1L
+    var k = 0
+    // Only the changes from the oldest message shown on, each where it happened among the messages.
+    val oldest = messages.firstOrNull()?.createdAt ?: Long.MAX_VALUE
+    val changes = keyChanges.filter { it >= oldest }.sorted()
     for ((i, m) in messages.withIndex()) {
+        while (k < changes.size && changes[k] <= m.createdAt) out.add(Item.KeyChange(changes[k++]))
         val day = When.dayKey(m.createdAt)
         if (day != lastDay) {
             out.add(Item.Day(When.day(m.createdAt), day))
@@ -413,6 +431,7 @@ private fun buildItems(messages: List<MessageRow>): List<Item> {
         val last = next == null || next.senderId != m.senderId || When.dayKey(next.createdAt) != day || next.createdAt - m.createdAt > 5 * 60_000
         out.add(Item.Msg(m, Run(first, last), When.clock(m.createdAt)))
     }
+    while (k < changes.size) out.add(Item.KeyChange(changes[k++]))
     out.add(0, Item.Lock)
     out.reverse()
     return out
@@ -549,6 +568,22 @@ private fun TypingBubble() {
                 val lift = if (local < 0.4f) kotlin.math.sin(local / 0.4f * Math.PI).toFloat() else 0f
                 Box(Modifier.size(7.dp).graphicsLayer { translationY = -lift * 5f; alpha = 0.45f + 0.55f * lift }.clip(CircleShape).background(c.mutedForeground))
             }
+        }
+    }
+}
+
+/** Where the other person's safety number changed (a new phone or browser of theirs): tapping opens their page to check it. */
+@Composable
+private fun KeyChangeLine(first: String, onOpen: () -> Unit) {
+    val c = P.colors
+    Box(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+        Row(
+            Modifier.clip(RoundedCornerShape(12.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(12.dp)).press(scaleTo = 0.97f, onClick = onOpen).padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Lucide.shieldCheck, c.mutedForeground, size = 13.dp, stroke = 2f)
+            Spacer(Modifier.width(6.dp))
+            Txt("$first's safety number changed. Tap to check it.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
         }
     }
 }

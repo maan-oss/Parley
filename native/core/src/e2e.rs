@@ -308,6 +308,42 @@ impl E2e {
         }
     }
 
+    /// Safety numbers over time (lib/e2e/key-notices.ts): a fingerprint of each person's device keys is kept, and when it changes
+    /// (a new phone or browser, or one removed) the time is noted, so their chat can say their safety number changed. The first
+    /// list only sets the starting point.
+    fn note_keys(&self, user_id: &str, devices: &[Device]) {
+        if devices.is_empty() {
+            return;
+        }
+        let mut keys: Vec<&str> = devices.iter().map(|d| d.ed25519.as_str()).collect();
+        keys.sort();
+        keys.dedup();
+        let now = keys.join(",");
+        let before = self.store.get("kv", &format!("keys:{user_id}")).and_then(|v| v.as_str().map(|s| s.to_string()));
+        if before.as_deref() == Some(now.as_str()) {
+            return;
+        }
+        let _ = self.store.set("kv", &format!("keys:{user_id}"), &json!(now));
+        if before.is_none() {
+            return;
+        }
+        let mut list: Vec<i64> = self.store.get("kv", &format!("keyNotices:{user_id}")).and_then(|v| serde_json::from_value(v).ok()).unwrap_or_default();
+        list.push(now_ms());
+        let keep = list.len().saturating_sub(20);
+        let _ = self.store.set("kv", &format!("keyNotices:{user_id}"), &json!(list[keep..].to_vec()));
+    }
+
+    /// When a person's safety number changed, as this device saw it, oldest first.
+    pub fn key_notices(&self, user_id: &str) -> Vec<i64> {
+        self.store.get("kv", &format!("keyNotices:{user_id}")).and_then(|v| serde_json::from_value(v).ok()).unwrap_or_default()
+    }
+
+    /// Asks the server for some people's devices now, so a change of keys is noticed even when nothing was sent to them.
+    pub async fn check_devices(&self, user_ids: &[String]) -> R<()> {
+        let mut st = self.lock.lock().await;
+        self.devices(&mut st, user_ids, true, 0).await.map(|_| ())
+    }
+
     /// The devices of some people, cached for `max_age`. `fresh` asks the server again.
     pub async fn devices(&self, st: &mut State, user_ids: &[String], fresh: bool, max_age: i64) -> R<Vec<Device>> {
         let now = now_ms();
@@ -325,7 +361,9 @@ impl E2e {
             let res = self.call_ok("e2eDevices", json!([missing])).await?;
             let list: Vec<Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
             for id in &missing {
-                st.devices.insert(id.clone(), (now, list.iter().filter(|d| &d.user_id == id).cloned().collect()));
+                let theirs: Vec<Device> = list.iter().filter(|d| &d.user_id == id).cloned().collect();
+                self.note_keys(id, &theirs);
+                st.devices.insert(id.clone(), (now, theirs));
             }
         }
         Ok(user_ids.iter().flat_map(|id| st.devices.get(id).map(|(_, l)| l.clone()).unwrap_or_default()).collect())

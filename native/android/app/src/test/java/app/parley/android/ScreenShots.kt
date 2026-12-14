@@ -963,4 +963,27 @@ class ScreenShots {
         shot("67-two-pins")
         waitFor("Ravi sees Maya's pin") { runBlocking { ravi.refresh() }; ravi.pinned(chat).size == 2 }
     }
+
+    @Test
+    fun safetyChange() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val raviId = ravi.me()!!.id
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "New phone tomorrow", null)
+        waitFor("Ravi's message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        runBlocking { repo.engine.checkDevices(listOf(raviId)) }
+        // Ravi signs in on a second phone: his keys change.
+        val dir = File.createTempFile("ravi2", "").apply { delete(); mkdirs() }
+        val second = Engine(dir.absolutePath, server)
+        second.setListener(object : EngineListener { override fun onEvent(event: EngineEvent) {} })
+        runBlocking { second.signIn(ravi.me()!!.handle, "correct horse battery", null, null); second.start() }
+        waitFor("noted") { runBlocking { repo.engine.checkDevices(listOf(raviId)) }; repo.engine.keyNotices(raviId).isNotEmpty() }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        pumpUntil("the line") { compose.onAllNodesWithText("Ravi's safety number changed. Tap to check it.").fetchSemanticsNodes().isNotEmpty() }
+        shot("68-safety-changed")
+    }
 }

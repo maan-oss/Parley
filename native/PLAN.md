@@ -120,6 +120,13 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   comments, posting), events (sealed answers), group calls: the app joins as a participant that doesn't frame-encrypt,
   so the server runs the call as mesh for everyone (the website's own mode); tests/groupcall.mjs connects website <->
   native in 1.3 s with audio. 0.7.0.
+- 2026-12-14 13:25 — Block, report (the website's reasons; sendReportReason reachable from /api/app once deployed), clear,
+  delete and exit, with a Blocked list in Privacy. Sync fix: a delta list with ids is exactly those ids (removed chats and
+  gone updates no longer come back). 0.8.0 built and sent.
+- 2026-12-14 14:00 — Link cards (linkPreviewFor for the link alone, warmed while typing, sealed in the message; Link
+  previews switch), tappable links, media/links/docs/audio gallery, mentions in groups (sealed; @ marker in the chat
+  list), albums (multi-pick, website form, grid + swipe viewer; website captions in meta now show), pinned messages
+  (sealed pin messages, card under the header). live.rs: 24 tests.
 
 ## Not done yet (next sessions)
 - Group calls through the media server (mediasoup + frame encryption) for calls bigger than mesh allows; Plus (Play Billing for

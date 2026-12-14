@@ -670,3 +670,28 @@ fn pins_natively() {
     a.pin_message(chat.clone(), first.clone(), false, String::new()).unwrap();
     wait_for(&rt, "Ben sees the unpin", || b.pinned(chat.clone()).iter().map(|m| m.id.clone()).collect::<Vec<_>>() == vec![second.clone()]);
 }
+
+/// When someone signs in on another phone, their keys change: the people who talk to them note when, for the chat's line
+/// saying their safety number changed. The first look only sets the starting point.
+#[test]
+fn safety_number_changes_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    a.send_text(chat.clone(), "hi".into(), None).unwrap();
+    wait_for(&rt, "the hello", || b.messages(chat.clone(), None, 5).iter().any(|m| m.body == "hi"));
+    rt.block_on(a.check_devices(vec![idb.clone()]));
+    assert!(a.key_notices(idb.clone()).is_empty(), "the first look is the starting point");
+    // Ben on a second phone.
+    let dir = std::env::temp_dir().join(format!("parley-test-ben2-{}", uuid::Uuid::new_v4()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let b2 = Engine::new(dir.to_string_lossy().to_string(), server());
+    b2.set_listener(Arc::new(Quiet));
+    rt.block_on(b2.sign_in(hb.clone(), "correct horse battery".into(), None, None)).expect("second phone signs in");
+    rt.block_on(b2.start()).expect("start");
+    wait_for(&rt, "Ana notes the change", || {
+        rt.block_on(a.check_devices(vec![idb.clone()]));
+        a.key_notices(idb.clone()).len() == 1
+    });
+}
