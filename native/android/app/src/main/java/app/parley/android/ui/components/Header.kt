@@ -31,11 +31,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
@@ -49,8 +54,11 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * A tab's list with its big title. The title is big and plain at the top; once it has scrolled out of view, it comes back as a
- * small centred pill at the top middle. No band sits behind either: the pill and the buttons each have their own background.
+ * A tab's page as the website's PageTitle draws it on a phone: the tab's name big at the start of its row, its buttons at the
+ * end, and under them what stays put (the search); the list runs up under all of it (their room is the list's own padding), so
+ * what scrolls up passes beneath them with nothing behind them but each one's own face, fading out by the title row's middle.
+ * Scrolled past 24, the big name travels to the middle of its row as it shrinks onto a small pill (morphTitle, 440 ms on iOS's
+ * curve), the buttons staying where they are; back under 8, it travels back.
  */
 @Composable
 fun TitledList(
@@ -59,27 +67,99 @@ fun TitledList(
     state: LazyListState = rememberLazyListState(),
     bottom: Dp = 0.dp,
     actions: @Composable RowScope.() -> Unit = {},
+    under: (@Composable () -> Unit)? = null,
     content: LazyListScope.() -> Unit,
 ) {
-    val scrolled by remember { derivedStateOf { state.firstVisibleItemIndex > 0 || state.firstVisibleItemScrollOffset > 70 } }
-    val shown by animateFloatAsState(if (scrolled) 1f else 0f, Motion.snappy, label = "pill")
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var headH by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(0) }
+    val small = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val offset by remember { derivedStateOf { if (state.firstVisibleItemIndex > 0) Int.MAX_VALUE else state.firstVisibleItemScrollOffset } }
+    val px24 = with(density) { 24.dp.toPx() }
+    val px8 = with(density) { 8.dp.toPx() }
+    if (!small.value && offset > px24) small.value = true else if (small.value && offset < px8) small.value = false
+    val morph by animateFloatAsState(if (small.value) 1f else 0f, androidx.compose.animation.core.tween(440, easing = Motion.Push), label = "morph")
+    val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     Box(modifier.fillMaxSize()) {
         LazyColumn(
             state = state,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding(), bottom = bottom),
-        ) {
-            item(key = "title", contentType = "title") {
-                Row(Modifier.fillMaxWidth().padding(start = 18.dp, end = 14.dp, top = 8.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Txt(title, P.type.largeTitle, modifier = Modifier.weight(1f), maxLines = 1)
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
-                }
-            }
-            content()
+            modifier = Modifier.fillMaxSize().edgeTop(statusTop),
+            contentPadding = PaddingValues(top = with(density) { headH.toDp() }, bottom = bottom),
+            content = content,
+        )
+        androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().onSizeChanged { headH = it.height }) {
+            PageTitleRow(title, morph, actions)
+            under?.invoke()
         }
-        if (shown > 0.01f) TitlePill(title, shown, Modifier.align(Alignment.TopCenter))
     }
 }
+
+/** What scrolls up under the floating title is gone by the title row's middle (globals.css, data-over-page: 30 to 63). */
+fun Modifier.edgeTop(statusTop: Dp): Modifier = this
+    .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+    .drawWithContent {
+        drawContent()
+        val a = (statusTop + 30.dp).toPx()
+        val b = (statusTop + 63.dp).toPx()
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, (a / size.height) to Color.Transparent, (b / size.height) to Color.Black, 1f to Color.Black),
+            blendMode = androidx.compose.ui.graphics.BlendMode.DstIn,
+        )
+    }
+
+/** PageTitle's row: px 16, the status bar plus 14 over it and 12 under; the name 34 bold at -0.022em; the buttons 40 high, 8 apart. */
+@Composable
+fun PageTitleRow(title: String, morph: Float, actions: @Composable RowScope.() -> Unit) {
+    val c = P.colors
+    var bigBox by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    var pillBox by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    Box(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().statusBarsPadding().height(66.dp).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // The pill's words are 15.5 to the big name's 34.
+            val s = 15.5f / 34f
+            Box(Modifier.weight(1f)) {
+                Txt(
+                    title,
+                    P.type.largeTitle.copy(lineHeight = 34.sp, letterSpacing = (-0.748).sp),
+                    maxLines = 1,
+                    modifier = Modifier
+                        .androidx_bounds { bigBox = it }
+                        .graphicsLayer {
+                            transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                            val dx = pillBox.left + 16.dp.toPx() - bigBox.left
+                            val dy = pillBox.center.y - bigBox.center.y
+                            translationX = dx * morph
+                            translationY = dy * morph
+                            val k = 1f + (s - 1f) * morph
+                            scaleX = k
+                            scaleY = k
+                            alpha = leaveAlpha(morph)
+                        },
+                )
+            }
+            Row(Modifier.height(40.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+        }
+        // The small name on its pill, in the middle of the row at the status bar plus 16 (SHEET_TITLE_PILL).
+        Box(
+            Modifier
+                .align(Alignment.TopCenter)
+                .statusBarsPadding()
+                .padding(top = 16.dp)
+                .androidx_bounds { pillBox = it }
+                .graphicsLayer { alpha = comeAlpha(morph) }
+                .glass(c, CircleShape)
+                .padding(horizontal = 16.dp, vertical = 6.dp),
+        ) { Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold, maxLines = 1) }
+    }
+}
+
+/** morphTitle's leave and come keyframes: the big name gone between 12% and 50%, the small one in between 30% and 68%. */
+fun leaveAlpha(p: Float) = when { p <= 0.12f -> 1f; p >= 0.5f -> 0f; else -> 1f - (p - 0.12f) / 0.38f }
+fun comeAlpha(p: Float) = when { p <= 0.3f -> 0f; p >= 0.68f -> 1f; else -> (p - 0.3f) / 0.38f }
+
+private fun Modifier.androidx_bounds(f: (androidx.compose.ui.geometry.Rect) -> Unit) = this.onGloballyPositioned { f(it.boundsInRoot()) }
 
 @Composable
 fun TitlePill(title: String, shown: Float, modifier: Modifier = Modifier) {
@@ -124,46 +204,20 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
     Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.mutedForeground, modifier = modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
 }
 
+/** The website's times and days (lib/i18n/format.ts), through Fmt, under the names the screens already use. */
 object When {
-    private fun sameDay(a: Calendar, b: Calendar) = a.get(Calendar.YEAR) == b.get(Calendar.YEAR) && a.get(Calendar.DAY_OF_YEAR) == b.get(Calendar.DAY_OF_YEAR)
+    fun clock(ms: Long): String = app.parley.android.data.Fmt.clock(ms)
 
-    fun clock(ms: Long): String = SimpleDateFormat("h:mm a", Locale.getDefault()).format(Date(ms)).lowercase(Locale.getDefault())
-
-    /** For the chat list: a time today, "Yesterday", a weekday this week, or a date. */
-    fun short(ms: Long): String {
-        if (ms <= 0) return ""
-        val now = Calendar.getInstance()
-        val at = Calendar.getInstance().apply { timeInMillis = ms }
-        val yesterday = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }
-        return when {
-            sameDay(now, at) -> clock(ms)
-            sameDay(yesterday, at) -> "Yesterday"
-            System.currentTimeMillis() - ms < 6L * 86_400_000 -> SimpleDateFormat("EEEE", Locale.getDefault()).format(Date(ms))
-            else -> SimpleDateFormat("d/M/yy", Locale.getDefault()).format(Date(ms))
-        }
-    }
+    /** For the chat list: a time today, "Yesterday", a weekday this week, else the date. */
+    fun short(ms: Long): String = app.parley.android.data.Fmt.listTime(ms)
 
     /** For the day labels in a chat. */
-    fun day(ms: Long): String {
-        val now = Calendar.getInstance()
-        val at = Calendar.getInstance().apply { timeInMillis = ms }
-        val yesterday = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, -1) }
-        return when {
-            sameDay(now, at) -> "Today"
-            sameDay(yesterday, at) -> "Yesterday"
-            System.currentTimeMillis() - ms < 6L * 86_400_000 -> SimpleDateFormat("EEEE", Locale.getDefault()).format(Date(ms))
-            now.get(Calendar.YEAR) == at.get(Calendar.YEAR) -> SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(ms))
-            else -> SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(ms))
-        }
-    }
+    fun day(ms: Long): String = app.parley.android.data.Fmt.dayLabel(ms)
 
     fun dayKey(ms: Long): Long {
         val at = Calendar.getInstance().apply { timeInMillis = ms }
         return at.get(Calendar.YEAR) * 1000L + at.get(Calendar.DAY_OF_YEAR)
     }
 
-    fun lastSeen(ms: Long?): String {
-        if (ms == null || ms <= 0) return ""
-        return "last seen ${day(ms).lowercase(Locale.getDefault()).let { if (it == "today" || it == "yesterday") it else "on $it" }} at ${clock(ms)}"
-    }
+    fun lastSeen(ms: Long?): String = app.parley.android.data.Fmt.lastSeenText(false, ms)
 }

@@ -52,6 +52,19 @@ data class Palette(
     val metalText: Color,
     /** A round control's own fill in a header (more, new, back). */
     val chrome: Color,
+    /** The website's state colours (globals.css): an iPhone red for what deletes, the swipe actions' fills, the read blue, and
+     *  "fresh" (news: a chat's time and count when it has something unread). */
+    val danger: Color,
+    val readFill: Color,
+    val readText: Color,
+    val fresh: Color,
+    val freshInk: Color,
+    val badge: Color,
+    val badgeText: Color,
+    val swipePin: Color,
+    val swipeMute: Color,
+    /** --live: what's happening now (typing dots, a live location). */
+    val live: Color,
 )
 
 val Light = Palette(
@@ -70,7 +83,7 @@ val Light = Palette(
     bubbleIn = Color(0xFFFFFFFF),
     bubbleOut = Color(0xFF1F1D1A),
     bubbleOutText = Color(0xFFF5F1E8),
-    read = Color(0xFF5BB8F0),
+    read = Color(0xFF3D6DF2),
     scrim = Color(0x66000000),
     field = Color(0xFFF9F6EF),
     glass = Color(0xB3FBF8F2),
@@ -81,6 +94,16 @@ val Light = Palette(
     metalBottom = Color(0xFF12110F),
     metalText = Color(0xFFF5F1E8),
     chrome = Color(0xFFE7E3DB),
+    danger = Color(0xFFD70015),
+    readFill = Color(0xFF3D6DF2),
+    readText = Color(0xFFFFFFFF),
+    fresh = Color(0xFF1F1D1A),
+    freshInk = Color(0xFF1F1D1A),
+    badge = Color(0xFF1F1D1A),
+    badgeText = Color(0xFFFBF8F2),
+    swipePin = Color(0xFF77716A),
+    swipeMute = Color(0xFF5A554E),
+    live = Color(0xFF1FAE63),
 )
 
 val Dark = Palette(
@@ -99,7 +122,7 @@ val Dark = Palette(
     bubbleIn = Color(0xFF23211D),
     bubbleOut = Color(0xFFF2EDE3),
     bubbleOutText = Color(0xFF1A1916),
-    read = Color(0xFF6CC4FF),
+    read = Color(0xFF7EA2FF),
     scrim = Color(0x99000000),
     field = Color(0xFF211F1C),
     glass = Color(0xB8262420),
@@ -110,6 +133,16 @@ val Dark = Palette(
     metalBottom = Color(0xFFCDC6B7),
     metalText = Color(0xFF1F1D1A),
     chrome = Color(0xFF26241F),
+    danger = Color(0xFFFF453A),
+    readFill = Color(0xFF7EA2FF),
+    readText = Color(0xFF10131A),
+    fresh = Color(0xFFF3EFE6),
+    freshInk = Color(0xFFF3EFE6),
+    badge = Color(0xFFF3EFE6),
+    badgeText = Color(0xFF1B1A17),
+    swipePin = Color(0xFF5F5950),
+    swipeMute = Color(0xFF48433C),
+    live = Color(0xFF3ED283),
 )
 
 /** Inter, one variable file for every weight (the same face the website uses on Android). */
@@ -161,6 +194,22 @@ object Motion {
     val snappy = spring<Float>(dampingRatio = 0.86f, stiffness = 700f)
     val gentle = spring<Float>(dampingRatio = 1f, stiffness = Spring.StiffnessMediumLow)
     val press = spring<Float>(dampingRatio = 0.6f, stiffness = 900f)
+
+    /** motion.ts: `spring` (everything that moves into place), `popSpring` (small things that pop), `sheetSpring`. */
+    val webSpring = springOf<Float>(0.28f, 0f)
+    val popSpring = springOf<Float>(0.26f, 0.25f)
+    val sheetSpring = springOf<Float>(0.34f, 0f)
+    /** The curve behind every timed fade (EASE), and its durations (DUR). */
+    val Ease = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
+    const val Fast = 100
+    const val Base = 160
+    const val Slow = 220
+
+    /** The website's springs (motion's visualDuration and bounce, ui.tsx `spring`, springCss) in Compose's terms. */
+    fun <T> springOf(visualDuration: Float, bounce: Float = 0f): androidx.compose.animation.core.SpringSpec<T> {
+        val root = (2.0 * Math.PI / (visualDuration * 1.2)).toFloat()
+        return androidx.compose.animation.core.spring(dampingRatio = (1f - bounce).coerceIn(0.05f, 1f), stiffness = root * root)
+    }
 }
 
 val LocalPalette = staticCompositionLocalOf { Light }

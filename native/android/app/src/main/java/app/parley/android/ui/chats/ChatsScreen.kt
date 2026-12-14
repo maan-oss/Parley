@@ -1,10 +1,25 @@
 package app.parley.android.ui.chats
 
-import kotlinx.coroutines.launch
-import androidx.compose.ui.unit.sp
-import androidx.compose.animation.animateColorAsState
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -13,332 +28,1143 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.parley.android.ParleyApp
-import app.parley.android.ui.TabBarClearance
+import app.parley.android.data.Fmt
+import app.parley.android.data.t
 import app.parley.android.ui.components.Avatar
-import app.parley.android.ui.components.Badge
-import app.parley.android.ui.components.Chip
 import app.parley.android.ui.components.CircleButton
-import app.parley.android.ui.components.SearchField
+import app.parley.android.ui.components.MenuItem
+import app.parley.android.ui.components.MenuSpec
+import app.parley.android.ui.components.Menus
+import app.parley.android.ui.components.Sheets
 import app.parley.android.ui.components.TitledList
+import app.parley.android.ui.components.Toasts
 import app.parley.android.ui.components.Txt
-import app.parley.android.ui.components.When
-import app.parley.android.ui.components.press
-import androidx.compose.ui.draw.clip
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.metal
 import app.parley.android.ui.icons.Glyphs
 import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.LineIcon
 import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.nav.Navigator
 import app.parley.android.ui.nav.Route
+import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import uniffi.parley_core.ChatRow
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
-private enum class Filter(val label: String) { All("All"), Unread("Unread"), Unanswered("Unanswered"), Favourites("Favourites"), Groups("Groups"), Personal("Personal") }
+// The website's chat list (components/parley/chat-list.tsx) on a phone, part by part: the title with More and New chat, the
+// search, the shortcut tiles, the filters (and the person's lists), the pinned people, the rows (each swipes for its actions
+// and lifts with its last messages when held), and the views a step in from Chats: Archived, Locked chats, Message requests.
+
+/** What the list is showing (the website's listView), and whether Locked chats has been opened with the PIN this time. */
+object ChatsView {
+    var view by mutableStateOf("chats")
+    var lockedOpen by mutableStateOf(false)
+}
+
+private val FILTERS = listOf("all" to "chats.filter.all", "unread" to "chats.filter.unread", "unanswered" to "chats.filter.unanswered", "favorites" to "chats.filter.favorites", "groups" to "chats.filter.groups", "personal" to "chats.filter.personal")
+private const val MAX_SHORTCUTS = 6
+private const val SWIPE_W = 76
+
+/** A list the person made (lib/folders.ts ChatFolder), and whether a chat is in it: picked for it, or taken in by its rules. */
+private class Folder(val id: String, val name: String, val chatIds: Set<String>, val rules: JSONObject?) {
+    fun has(c: ChatRow, now: Long): Boolean {
+        val r = rules
+        val taken = c.id in chatIds || (r?.optBoolean("groups") == true && c.kind != "direct") || (r?.optBoolean("direct") == true && c.kind == "direct") || (r?.optBoolean("unread") == true && c.unread > 0)
+        if (!taken) return false
+        if (r?.optBoolean("excludeRead") == true && c.unread == 0) return false
+        if (r?.optBoolean("excludeMuted") == true && (c.mutedUntil == -1L || c.mutedUntil > now)) return false
+        return true
+    }
+}
+
+private fun foldersOf(json: String): List<Folder> = try {
+    val a = JSONArray(json)
+    (0 until a.length()).map { i ->
+        val o = a.getJSONObject(i)
+        val ids = o.optJSONArray("chatIds")
+        Folder(o.optString("id"), o.optString("name"), (0 until (ids?.length() ?: 0)).map { ids!!.optString(it) }.toSet(), o.optJSONObject("rules"))
+    }
+} catch (e: Exception) { emptyList() }
+
+private fun stringsOf(json: String): List<String> = try { JSONArray(json).let { a -> (0 until a.length()).map { a.optString(it) } } } catch (e: Exception) { emptyList() }
+
+private fun muted(c: ChatRow, now: Long) = c.screen == "group" || c.mutedUntil == -1L || c.mutedUntil > now
+
+/** How many of the six columns a shortcut tile takes, so rows are always full (chat-list.tsx tileSpan). */
+private fun tileSpan(count: Int, index: Int): Int = when {
+    count == 1 -> 6
+    count == 2 || count == 4 -> 3
+    count % 3 == 2 && index >= count - 2 -> 3
+    count % 3 == 1 && index >= count - 4 -> 3
+    else -> 2
+}
+
+private class Tile(val key: String, val icon: LineIcon, val stroke: Float, val label: String, val short: String?, val badge: Pair<Int, Boolean>? = null, val dot: Boolean = false, val onClick: () -> Unit)
 
 @Composable
 fun ChatsScreen(nav: Navigator) {
     val repo = ParleyApp.instance.repo
-    val chats by repo.chats.collectAsStateWithLifecycle()
+    val c = P.colors
+    val all by repo.chats.collectAsStateWithLifecycle()
     val typing by repo.typing.collectAsStateWithLifecycle()
-    var query by rememberSaveable { mutableStateOf("") }
-    var filter by rememberSaveable { mutableStateOf(Filter.All) }
-    var held by remember { mutableStateOf<ChatRow?>(null) }
-    // The website's filters (chat-list.tsx). Message requests stay out of the list, under their own heading.
-    val shown = remember(chats, query, filter) {
-        chats.filter { c ->
-            !c.locked && !c.archived && c.screen != "request" &&
-                when (filter) {
-                    Filter.All -> true
-                    Filter.Unread -> c.unread > 0
-                    Filter.Unanswered -> c.preview?.let { !it.mine && it.kind != "system" && !it.deleted } == true
-                    Filter.Favourites -> c.favorite
-                    Filter.Groups -> c.kind != "direct"
-                    Filter.Personal -> c.kind == "direct"
-                } &&
-                (query.isBlank() || c.name.contains(query.trim(), ignoreCase = true) || (c.preview?.text?.contains(query.trim(), ignoreCase = true) == true))
+    val me by repo.me.collectAsStateWithLifecycle()
+    val settings by repo.settings.collectAsStateWithLifecycle()
+    val meId = me?.id.orEmpty()
+    val scope = rememberCoroutineScope()
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) { while (true) { delay(30_000); now = System.currentTimeMillis() } }
+    var query by remember { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf(settings.optString("listFilter", "all").ifEmpty { "all" }) }
+    var selection by remember { mutableStateOf<Set<String>?>(null) }
+    var swiped by remember { mutableStateOf<String?>(null) }
+    val folders by produceState(emptyList<Folder>(), all) { value = foldersOf(repo.engine.ownList("folders")) }
+    val shortcutIds = remember(all) { stringsOf(repo.engine.single("shortcuts")) }
+    val calls = remember(all) { lastCalls(repo.engine.calls()) }
+    val rings = remember(all) { repo.engine.statusPeople().filter { !it.mine }.associateBy { it.userId } }
+
+    val lockedChats = all.filter { it.locked }
+    val view = if (ChatsView.view == "locked" && !ChatsView.lockedOpen) "chats" else ChatsView.view
+    val searching = query.trim().isNotEmpty()
+    val q = query.trim().lowercase()
+    BackHandler(view != "chats") { ChatsView.view = "chats" }
+    BackHandler(searching) { query = "" }
+    val requests = remember(all) { all.filter { it.screen == "request" }.sortedByDescending { it.lastAt } }
+    LaunchedEffect(requests.size) { if (ChatsView.view == "requests" && requests.isEmpty()) ChatsView.view = "chats" }
+    val archived = all.filter { it.archived && !it.locked && it.screen != "request" }
+    val folder = folders.firstOrNull { filter == "folder:${it.id}" }
+    val liveFilter = if (folder != null || FILTERS.any { it.first == filter }) filter else "all"
+    val activeFilter = if (view == "chats") liveFilter else "all"
+    // Leaving the view, the filter or a search ends select mode.
+    val selectKey = "$view|$liveFilter|$searching"
+    var selectKeySeen by remember { mutableStateOf(selectKey) }
+    if (selectKeySeen != selectKey) { selectKeySeen = selectKey; selection = null }
+    val selecting = selection != null
+    BackHandler(selecting) { selection = null }
+
+    fun matches(chat: ChatRow, f: String): Boolean = when (f) {
+        "all" -> true
+        "unread" -> chat.unread > 0
+        "unanswered" -> chat.awaitsReply
+        "favorites" -> chat.favorite
+        "groups" -> chat.kind != "direct"
+        "personal" -> chat.kind == "direct"
+        else -> folders.firstOrNull { "folder:${it.id}" == f }?.has(chat, now) ?: false
+    }
+    val scoped = all
+        .filter { if (view == "requests") it.screen == "request" else it.screen != "request" }
+        .filter { view == "requests" || (if (view == "locked") it.locked else !it.locked && (if (view == "archived") it.archived else searching || !it.archived)) }
+        .filter { matches(it, activeFilter) }
+    val lastAtOf = { chat: ChatRow -> maxOf(chat.lastAt, lastCallIn(chat.id, chat.kind, chat.otherId, calls)?.at ?: 0) }
+    val chats = scoped
+        .filter { chat -> !searching || chat.name.lowercase().contains(q) || (chat.otherId?.let { repo.person(it) }?.handle?.lowercase()?.contains(q) == true) }
+        .let { list -> if (activeFilter == "favorites" && !searching) list else list.sortedWith(compareByDescending<ChatRow> { it.pinned }.thenByDescending { lastAtOf(it) }) }
+    val hasChats = all.any { !it.locked && it.screen != "request" }
+    val shelfOpen = view == "chats" && !searching
+    var found by remember { mutableStateOf(emptyList<uniffi.parley_core.MessageRow>()) }
+    LaunchedEffect(q) {
+        if (q.isEmpty()) { found = emptyList(); return@LaunchedEffect }
+        delay(120)
+        found = withContext(Dispatchers.Default) { repo.engine.search(q) }.filter { m -> scoped.any { it.id == m.chatId && it.screen.isEmpty() } }.take(50)
+    }
+
+    val tiles = buildList {
+        if (requests.isNotEmpty() && view == "chats" && !searching) add(Tile("requests", Glyphs.requests, 1.6f, t("chats.requests.title"), t("meet.people.requests"), requests.size to true) { ChatsView.view = "requests" })
+        if (lockedChats.isNotEmpty() && settings.optBoolean("lockedChatsInList", true) && view == "chats" && !searching) add(Tile("locked", Lucide.lock, 1.8f, t("chats.locked"), null, dot = lockedChats.any { it.unread > 0 }) { if (ChatsView.lockedOpen) ChatsView.view = "locked" else nav.push(Route.LockedChats) })
+        if (archived.isNotEmpty()) add(Tile("archived", Lucide.archive, 1.8f, t("chats.archived"), null, archived.count { it.unread > 0 }.let { u -> if (u > 0) u to true else archived.size to false }) { ChatsView.view = "archived" })
+        add(Tile("communities", Glyphs.communities, 1.6f, t("groups.community.title"), null) { nav.push(Route.Communities) })
+        add(Tile("channels", Glyphs.channels, 1.5f, t("channels.navLabel"), null) { nav.push(Route.ChannelsDirectory) })
+    }
+    val tabs = remember(all, folders, now) {
+        val listed = all.filter { !it.archived && !it.locked && it.screen.isEmpty() }
+        FILTERS.map { (value, key) -> Triple(value, t(key), if (value == "all") 0 else listed.count { it.unread > 0 && matches(it, value) }) } +
+            folders.map { f -> Triple("folder:${f.id}", f.name, listed.count { it.unread > 0 && f.has(it, now) }) }
+    }
+    val shortcutChats = shortcutIds.mapNotNull { id -> all.firstOrNull { it.id == id } }.filter { !it.exited && !it.archived && !it.locked }
+
+    fun toggleShortcut(chat: ChatRow) {
+        val on = chat.id in shortcutIds
+        if (!on && shortcutIds.size >= MAX_SHORTCUTS) return Toasts.show(t("errors.chats.shortcutsFull", "max" to MAX_SHORTCUTS))
+        scope.launch {
+            try {
+                repo.engine.act(JSONObject().put("type", "shortcut").put("chatId", chat.id).put("value", !on).toString())
+                Toasts.show(if (on) t("chats.shortcut.removed") else t("chats.shortcut.added"))
+            } catch (e: Exception) { Toasts.show(t("errors.generic")) }
         }
     }
-    val requests = remember(chats) { requestsOf(chats) }
-    val archivedCount = remember(chats) { chats.count { it.archived && !it.locked } }
-    // Words in messages, as well as chats by name, once something is typed.
-    var foundMessages by remember { mutableStateOf(emptyList<uniffi.parley_core.MessageRow>()) }
-    androidx.compose.runtime.LaunchedEffect(query) {
-        if (query.isBlank()) { foundMessages = emptyList(); return@LaunchedEffect }
-        kotlinx.coroutines.delay(200)
-        foundMessages = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.engine.search(query) }.filter { m -> chats.any { it.id == m.chatId && !it.locked } }
+    fun patch(chat: ChatRow, patch: JSONObject) = scope.launch { try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", patch).toString()) } catch (e: Exception) { Toasts.show(t("errors.generic")) } }
+    val actions = RowActions(
+        pin = { chat -> patch(chat, JSONObject().put("pinned", !chat.pinned)) },
+        mute = { chat -> if (muted(chat, System.currentTimeMillis())) { patch(chat, JSONObject().put("mutedUntil", 0)); Toasts.show(t("info.mute.unmuted")) } else askMute(chat) },
+        read = { chat -> if (chat.unread > 0) repo.read(chat.id) else patch(chat, JSONObject().put("unread", 1)) },
+        archive = { chat -> patch(chat, JSONObject().put("archived", !chat.archived)) },
+        remove = { chat -> askDelete(chat, nav) },
+    )
+    fun chatItems(chat: ChatRow): List<MenuItem> = buildList {
+        val isMuted = muted(chat, System.currentTimeMillis())
+        add(MenuItem("pin", if (chat.pinned) t("chats.row.unpin") else t("chats.row.pin"), if (chat.pinned) Lucide.pinOff else Lucide.pin, strip = true) { actions.pin(chat) })
+        add(MenuItem("mute", if (isMuted) t("chats.select.unmute") else t("chats.select.mute"), if (isMuted) Lucide.bell else Lucide.bellOff, strip = true) { actions.mute(chat) })
+        add(MenuItem("read", if (chat.unread > 0) t("chats.swipe.read") else t("chats.swipe.unread"), if (chat.unread > 0) Lucide.eye else Lucide.eyeOff, strip = true) { actions.read(chat) })
+        val selfChat = chat.kind == "direct" && chat.otherId == meId
+        if (chat.screen.isEmpty() && !chat.exited && !selfChat) add(MenuItem("favorite", if (chat.favorite) t("chats.favorites.remove") else t("chats.favorites.add"), if (chat.favorite) Lucide.heartOff else Lucide.heart) {
+            scope.launch { try { repo.engine.setFavorite(chat.id, !chat.favorite) } catch (e: Exception) { Toasts.show(t("errors.generic")) } }
+        })
+        if (!chat.locked && !chat.exited) add(MenuItem("folder", t("chats.folders.addTo"), Lucide.folderInput) { addToFolder(chat, folders, scope) })
+        add(MenuItem("shortcut", if (chat.id in shortcutIds) t("chats.shortcut.remove") else t("chats.shortcut.add"), Lucide.zap) { toggleShortcut(chat) })
+        if (!chat.locked) add(MenuItem("archive", if (chat.archived) t("chats.row.unarchive") else t("chats.row.archive"), if (chat.archived) Lucide.archiveRestore else Lucide.archive, divider = true) { actions.archive(chat) })
+        add(MenuItem("delete", t("chats.row.delete"), Lucide.trash2, danger = true) { actions.remove(chat) })
     }
-    TitledList(
-        title = "Chats",
-        state = rememberLazyListState(),
-        bottom = TabBarClearance,
-        actions = {
-            CircleButton(Lucide.ellipsis, "More") {
-                // The website's phone menu: read all, starred, archived (and locked chats while any are).
-                app.parley.android.ui.components.Overlays.show {
-                    app.parley.android.ui.components.ActionSheet(null, listOfNotNull(
-                        app.parley.android.ui.components.SheetAction("Mark all as read", Lucide.checkCheck) {
-                            val unread = chats.filter { it.unread > 0 }
-                            unread.forEach { repo.read(it.id) }
-                            app.parley.android.ui.components.Toasts.show(if (unread.isEmpty()) "You’re all caught up" else "All chats marked as read")
-                        },
-                        app.parley.android.ui.components.SheetAction("Starred", Lucide.star) { nav.push(Route.Starred(null)) },
-                        app.parley.android.ui.components.SheetAction("Archived chats", Lucide.archive) { nav.push(Route.Archived) },
-                        if (chats.any { it.locked }) app.parley.android.ui.components.SheetAction("Locked chats", Lucide.lockKeyhole) { nav.push(Route.LockedChats) } else null,
-                    )) { app.parley.android.ui.components.Overlays.close() }
+    val unreadChats = all.count { it.unread > 0 && !it.locked }
+    fun headerItems(): List<MenuItem> {
+        data class E(val item: MenuItem, val section: Int)
+        val entries = buildList {
+            add(E(MenuItem("newFolder", t("chats.folders.new"), Lucide.folderPlus) { editFolder(null, folders, scope) }, 1))
+            add(E(MenuItem("read", t("chats.menu.markAllRead"), Lucide.checkCheck, hint = if (unreadChats > 0) Fmt.number(unreadChats) else null) {
+                all.filter { it.unread > 0 && !it.locked }.forEach { repo.read(it.id) }
+                Toasts.show(if (unreadChats > 0) t("chats.menu.allReadDone") else t("chats.menu.allReadAlready"))
+            }, 1))
+            if (view == "chats" && hasChats && !searching) add(E(MenuItem("select", t("chats.select.start"), Lucide.checkSquare) { swiped = null; selection = emptySet() }, 1))
+            folder?.let { f -> add(E(MenuItem("editFolder", t("chats.folders.edit"), Lucide.folderPen) { editFolder(f, folders, scope) }, 2)) }
+            if (lockedChats.isNotEmpty() && !settings.optBoolean("lockedChatsInList", true)) add(E(MenuItem("locked", if (view == "locked") t("chats.backToChats") else t("chats.locked"), Lucide.lock) {
+                if (view == "locked") ChatsView.view = "chats" else if (ChatsView.lockedOpen) ChatsView.view = "locked" else nav.push(Route.LockedChats)
+            }, 2))
+            add(E(MenuItem("starred", t("chats.starred"), Lucide.star) { nav.push(Route.Starred(null)) }, 2))
+            add(E(MenuItem("feedback", t("chats.feedback.title"), Lucide.bug) { FeedbackSheet.open() }, 3))
+        }
+        return entries.mapIndexed { i, e -> MenuItem(e.item.key, e.item.label, e.item.icon, hint = e.item.hint, divider = i > 0 && entries[i - 1].section != e.section, onSelect = e.item.onSelect) }
+    }
+    var moreBox by remember { mutableStateOf(Rect.Zero) }
+    val more: @Composable () -> Unit = {
+        CircleButton(Lucide.ellipsis, t("common.more"), Modifier.onGloballyPositioned { moreBox = it.boundsInWindow() }) {
+            Menus.show(MenuSpec(headerItems(), anchor = moreBox))
+        }
+    }
+
+    val listState = rememberLazyListState()
+    LaunchedEffect(listState.isScrollInProgress) { if (listState.isScrollInProgress) swiped = null }
+    Box(Modifier.fillMaxSize()) {
+        val header: @Composable () -> Unit = {
+            SearchBar(
+                query,
+                { query = it; swiped = null },
+                when (view) { "locked" -> t("chats.search.locked"); "archived" -> t("chats.search.archived"); "requests" -> t("chats.requests.search"); else -> t("chats.search.placeholder") },
+                Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
+            )
+        }
+        val body: androidx.compose.foundation.lazy.LazyListScope.() -> Unit = {
+            if (shelfOpen && tiles.isNotEmpty()) item(key = "shelf", contentType = "shelf") { Shelf(tiles) }
+            if (view == "chats") item(key = "filters", contentType = "filters") {
+                FilterRow(tabs, liveFilter, onPick = { value ->
+                    val own = if (value == liveFilter) folders.firstOrNull { "folder:${it.id}" == value } else null
+                    if (own != null) editFolder(own, folders, scope) else { filter = value; swiped = null }
+                }, onNewFolder = { editFolder(null, folders, scope) })
+            } else item(key = "gap", contentType = "gap") { Spacer(Modifier.height(12.dp)) }
+            if (shortcutChats.isNotEmpty() && view == "chats" && !searching) item(key = "people", contentType = "people") {
+                LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 4.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    items(shortcutChats, key = { it.id }) { chat ->
+                        Column(
+                            Modifier.width(64.dp).semantics { contentDescription = t("chats.shortcut.open", "name" to chat.name) }
+                                .clickable(interactionSource = null, indication = null) { nav.push(Route.Thread(chat.id)) },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Avatar(chat.name, chat.hue, chat.photo, 54.dp)
+                            Txt(chat.name.substringBefore(' '), P.type.caption.copy(fontSize = 12.sp), maxLines = 1, align = TextAlign.Center)
+                        }
+                    }
                 }
             }
-            CircleButton(Lucide.plus, "New chat") { nav.push(Route.NewChat) }
-        },
-    ) {
-        item(key = "search", contentType = "search") {
-            SearchField(query, { query = it }, "Search or start a new chat", Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
-        }
-        val searching = query.isNotBlank()
-        if (!searching) item(key = "cards", contentType = "cards") {
-            TopCards(requests.size, onRequests = { nav.push(Route.Requests) }, onCommunities = { nav.push(Route.Communities) }, onChannels = { nav.push(Route.ChannelsDirectory) })
-        }
-        item(key = "filters", contentType = "filters") {
-            LazyRow(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(Filter.entries, key = { it.name }) { f -> Chip(f.label, filter == f) { filter = f } }
+            if (searching && chats.isNotEmpty() && view != "requests") item(key = "h-chats", contentType = "heading") { ResultsHeading(t("chats.title")) }
+            items(chats, key = { it.id }, contentType = { "chat" }) { chat ->
+                val other = chat.otherId?.takeIf { it != meId }
+                val ring = other?.let { rings[it] }
+                val typers = typing[chat.id].orEmpty().mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
+                ChatRowView(
+                    chat, meId, me?.name.orEmpty(), now, typers,
+                    call = lastCallIn(chat.id, chat.kind, chat.otherId, calls),
+                    ring = ring?.let { if (it.unseen > 0) "new" else "seen" },
+                    pieces = ring?.let { r -> (0 until r.count).map { it < r.count - r.unseen } } ?: emptyList(),
+                    query = q,
+                    open = swiped == chat.id,
+                    onSwipe = { on -> swiped = if (on) chat.id else if (swiped == chat.id) null else swiped },
+                    select = selection?.let { it.contains(chat.id) },
+                    actions = actions,
+                    onHold = { box -> Menus.show(MenuSpec(chatItems(chat), title = chat.name, anchor = box, preview = { ChatPeek(chat, meId) }, onPreview = { nav.push(Route.Thread(chat.id)) })) },
+                    onOpen = {
+                        val sel = selection
+                        if (sel != null) selection = if (chat.id in sel) sel - chat.id else sel + chat.id
+                        else { repo.read(chat.id); nav.push(Route.Thread(chat.id)) }
+                    },
+                )
+            }
+            if (view == "chats" && activeFilter == "favorites" && !searching && chats.isNotEmpty()) item(key = "fav-edit", contentType = "button") {
+                Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp), contentAlignment = Alignment.Center) {
+                    SmallButton(t("chats.favorites.edit"), Lucide.heart, metal = false) { EditFavorites.open() }
+                }
+            }
+            if (found.isNotEmpty()) {
+                item(key = "h-messages", contentType = "heading") { ResultsHeading(t("chats.search.messages"), top = 16.dp) }
+                items(found, key = { "m:" + it.id }, contentType = { "found" }) { m -> app.parley.android.ui.thread.FoundMessageRow(m, q) { nav.toThread(m.chatId, focus = m.id) } }
+            }
+            if (!hasChats && view == "chats" && !searching && activeFilter == "all" && lockedChats.isEmpty() && requests.isNotEmpty()) {
+                item(key = "h-waiting", contentType = "heading") { ResultsHeading(t("chats.requests.title")) }
+                items(requests, key = { "w:" + it.id }, contentType = { "chat" }) { chat -> RequestRow(chat, meId, now) { repo.read(chat.id); nav.push(Route.Thread(chat.id)) } }
+                item(key = "w-note", contentType = "note") { Txt(t("chats.requests.emptyText"), P.type.footnote.copy(lineHeight = 21.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(start = 44.dp, end = 44.dp, top = 12.dp)) }
+            }
+            if (!hasChats && view == "chats" && !searching && activeFilter == "all" && (lockedChats.isNotEmpty() || requests.isEmpty())) item(key = "empty", contentType = "empty") {
+                app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Chats, if (lockedChats.isNotEmpty()) t("chats.nav.newChat") else t("chats.empty.title"), t("chats.empty.text"), tight = true) {
+                    Spacer(Modifier.height(22.dp))
+                    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        SmallButton(t("chats.empty.action"), null, metal = true, big = true) { nav.push(Route.NewChat) }
+                        if (lockedChats.isEmpty()) SmallButton(t("settings.invite.someone"), Lucide.userPlus, metal = false, ghost = true, big = true) { InviteSheet.open() }
+                    }
+                }
+            }
+            if (searching && chats.isEmpty() && found.isEmpty()) item(key = "nomatch", contentType = "empty") {
+                app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Search, t("chats.empty.noMatch", "query" to query), t("chats.empty.noMatchText"), compact = true)
+            }
+            if (!searching && chats.isEmpty() && hasChats && view == "chats" && activeFilter == "favorites") item(key = "fav-empty", contentType = "empty") {
+                app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Favourites, t("chats.favorites.none"), t("chats.favorites.noneText"), compact = true) {
+                    Spacer(Modifier.height(18.dp))
+                    SmallButton(t("chats.favorites.emptyAction"), Lucide.heart, metal = true) { EditFavorites.open() }
+                }
+            } else if (!searching && chats.isEmpty() && (hasChats || view == "requests" || (view == "chats" && activeFilter != "all"))) item(key = "view-empty", contentType = "empty") {
+                val art = when (view) { "archived" -> app.parley.android.ui.components.Art.Archived; "requests" -> app.parley.android.ui.components.Art.Requests; "locked" -> app.parley.android.ui.components.Art.Locked; else -> app.parley.android.ui.components.Art.Filter }
+                val title = when (view) { "archived" -> t("chats.empty.archived"); "locked" -> t("chats.empty.locked"); "requests" -> t("chats.requests.empty"); else -> t("chats.empty.filter") }
+                val text = when (view) { "archived" -> t("chats.empty.archivedText"); "requests" -> t("chats.requests.emptyText"); else -> null }
+                app.parley.android.ui.components.EmptyState(art, title, text, compact = true) {
+                    if (view == "chats" && activeFilter != "all") {
+                        Spacer(Modifier.height(18.dp))
+                        SmallButton(t("chats.empty.showAll"), null, metal = false) { filter = "all" }
+                    }
+                }
             }
         }
-        if (archivedCount > 0 && !searching && filter == Filter.All) {
-            item(key = "archived", contentType = "locked") { ArchivedRow(archivedCount) { nav.push(Route.Archived) } }
-        }
-        val lockedCount = chats.count { it.locked }
-        if (lockedCount > 0 && !searching && filter == Filter.All) {
-            item(key = "locked", contentType = "locked") { LockedRow(lockedCount) { nav.push(Route.LockedChats) } }
-        }
-        if (shown.isEmpty() && foundMessages.isEmpty() && (requests.isEmpty() || searching || filter != Filter.All)) {
-            item(key = "empty", contentType = "empty") { EmptyChats(searching, if (searching) null else filter.takeIf { it != Filter.All }) { nav.push(Route.NewChat) } }
-        }
-        if (searching && shown.isNotEmpty()) item(key = "chats-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Chats") }
-        items(shown, key = { it.id }, contentType = { "chat" }) { chat ->
-            ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { held = chat }) { nav.push(Route.Thread(chat.id)) }
-        }
-        if (!searching && filter == Filter.All && requests.isNotEmpty()) {
-            item(key = "requests-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Message requests") }
-            items(requests, key = { "r:" + it.id }, contentType = { "chat" }) { chat ->
-                ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { held = chat }) { nav.push(Route.Thread(chat.id)) }
+        if (view == "chats" && !selecting) {
+            TitledList(
+                title = t("chats.title"),
+                state = listState,
+                bottom = 112.dp,
+                actions = {
+                    more()
+                    CircleButton(Lucide.plus, t("chats.newChat"), size = 40.dp, iconSize = 22.dp) { nav.push(Route.NewChat) }
+                },
+                under = header,
+                content = body,
+            )
+        } else {
+            Column(Modifier.fillMaxSize()) {
+                SubHeader(
+                    if (selecting) t("chats.select.count", "count" to (selection?.size ?: 0)) else when (view) { "archived" -> t("chats.archived"); "requests" -> t("chats.requests.title"); else -> t("chats.locked") },
+                    lead = if (selecting) Lucide.x else null,
+                    leadLabel = if (selecting) t("chats.select.cancel") else t("chats.backToChats"),
+                    onLead = { if (selecting) selection = null else ChatsView.view = "chats" },
+                ) {
+                    if (!selecting && view == "locked") CircleButton(Lucide.lock, t("chats.lockAgain")) {
+                        ChatsView.lockedOpen = false
+                        ChatsView.view = "chats"
+                        Toasts.show(t("chats.lockedHidden"))
+                    }
+                    if (!selecting) more()
+                }
+                header()
+                androidx.compose.foundation.lazy.LazyColumn(state = listState, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = 112.dp), content = body)
             }
-            item(key = "requests-note", contentType = "note") {
-                Txt("Messages from people you don’t know wait here until you accept them.", P.type.footnote.copy(lineHeight = 21.sp), color = P.colors.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(horizontal = 44.dp, vertical = 14.dp))
-            }
         }
-        if (searching && foundMessages.isNotEmpty()) {
-            item(key = "messages-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Messages") }
-            items(foundMessages, key = { "m:" + it.id }, contentType = { "found" }) { m ->
-                app.parley.android.ui.thread.FoundMessageRow(m, query) { nav.toThread(m.chatId, focus = m.id) }
-            }
-        }
-    }
-    androidx.compose.runtime.LaunchedEffect(held) {
-        val chat = held ?: return@LaunchedEffect
-        app.parley.android.ui.components.Overlays.show {
-        app.parley.android.ui.components.ActionSheet(
-            chat.name,
-            listOfNotNull(
-                app.parley.android.ui.components.SheetAction(if (chat.pinned) "Unpin" else "Pin", Lucide.pin) { repo.engine.setChat(chat.id, !chat.pinned, null, null) },
-                app.parley.android.ui.components.SheetAction(if (chat.muted) "Unmute" else "Mute", Lucide.bellOff) { repo.engine.setChat(chat.id, null, null, !chat.muted) },
-                if (chat.unread > 0) app.parley.android.ui.components.SheetAction("Mark as read", Lucide.checkCheck) { repo.read(chat.id) } else null,
-                app.parley.android.ui.components.SheetAction(if (chat.archived) "Unarchive" else "Archive", Lucide.archive) { repo.engine.setChat(chat.id, null, !chat.archived, null) },
-                if (chat.screen.isEmpty() && !chat.exited) app.parley.android.ui.components.SheetAction(if (chat.favorite) "Remove from favourites" else "Add to favourites", Lucide.heart) {
-                    repo.scope.launch { try { repo.engine.setFavorite(chat.id, !chat.favorite) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be changed.") } }
-                } else null,
-                app.parley.android.ui.components.SheetAction(if (chat.kind == "direct" || chat.exited) "Delete chat" else "Leave and delete", Lucide.trash, danger = true) { askDelete(chat, nav) },
-            ),
-        ) {
-            held = null
-            app.parley.android.ui.components.Overlays.close()
-        }
+        AnimatedVisibility(selecting, enter = slideInVertically(Motion.springOf(0.28f)) { it } + fadeIn(), exit = slideOutVertically(Motion.springOf(0.28f)) { it } + fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
+            SelectBar(all.filter { it.id in selection.orEmpty() }, onExit = { selection = null }, onDelete = { picked -> askDeleteMany(picked) { selection = null } })
         }
     }
 }
 
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+/** What can be done to a chat: the row menu and the swipe actions both use these, so the two always agree. */
+class RowActions(val pin: (ChatRow) -> Unit, val mute: (ChatRow) -> Unit, val read: (ChatRow) -> Unit, val archive: (ChatRow) -> Unit, val remove: (ChatRow) -> Unit)
+
+/** ResultsHeading (search-results.tsx): a section's name over search results. */
 @Composable
-internal fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () -> Unit, onOpen: () -> Unit) {
+fun ResultsHeading(text: String, top: androidx.compose.ui.unit.Dp = 0.dp) {
+    Txt(text, P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = top + 4.dp, bottom = 6.dp))
+}
+
+/** SUB_HEADER: a step in from a tab (Archived, a selection): a back chevron or an X, the name at 17 semibold, its own keys. */
+@Composable
+fun SubHeader(title: String, lead: LineIcon? = null, leadLabel: String, onLead: () -> Unit, actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {}) {
+    Row(
+        Modifier.fillMaxWidth().statusBarsPadding().heightIn(min = 62.dp).padding(start = 6.dp, end = 12.dp, top = 10.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Box(Modifier.size(40.dp).semantics { contentDescription = leadLabel }.clickable(interactionSource = null, indication = null, onClick = onLead), contentAlignment = Alignment.Center) {
+            if (lead != null) Icon(lead, P.colors.foreground, size = 20.dp, stroke = 2f) else Icon(Lucide.chevronLeft, P.colors.foreground, size = 27.dp, stroke = 2.1f)
+        }
+        Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 22.1.sp, letterSpacing = (-0.204).sp), maxLines = 1, modifier = Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+    }
+}
+
+/** The search field (search-fold.tsx SearchBar): 44 high, round, the field's face, a search mark at 17 and the words at 15. */
+@Composable
+fun SearchBar(value: String, onValue: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
+    val c = P.colors
+    Row(
+        modifier.fillMaxWidth().height(44.dp).clip(CircleShape).background(c.field).border(1.dp, c.glassLine, CircleShape).padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(Lucide.search, c.mutedForeground, size = 17.dp, stroke = 2f)
+        Box(Modifier.weight(1f)) {
+            if (value.isEmpty()) Txt(placeholder, P.type.body.copy(fontSize = 15.sp), color = c.mutedForeground, maxLines = 1)
+            androidx.compose.foundation.text.BasicTextField(
+                value, onValue,
+                singleLine = true,
+                textStyle = P.type.body.copy(fontSize = 15.sp, color = c.foreground),
+                cursorBrush = androidx.compose.ui.graphics.SolidColor(c.foreground),
+                keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = t("chats.search.label") },
+            )
+        }
+        AnimatedVisibility(value.isNotEmpty(), enter = fadeIn(tween(160)) + androidx.compose.animation.scaleIn(tween(160), 0.6f), exit = fadeOut(tween(160)) + androidx.compose.animation.scaleOut(tween(160), 0.6f)) {
+            Box(Modifier.size(24.dp).clip(CircleShape).background(c.foreground.copy(alpha = 0.1f)).clickable(interactionSource = null, indication = null) { onValue("") }.semantics { contentDescription = t("chats.search.clear") }, contentAlignment = Alignment.Center) {
+                Icon(Lucide.x, c.mutedForeground, size = 13.dp, stroke = 2f)
+            }
+        }
+    }
+}
+
+/** The shortcut tiles: three to a row (an icon over its short name) when there are three or more, two to a row when two or four. */
+@Composable
+private fun Shelf(tiles: List<Tile>) {
+    val c = P.colors
+    Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        var i = 0
+        while (i < tiles.size) {
+            val start = i
+            var used = 0
+            val row = mutableListOf<Pair<Tile, Int>>()
+            while (i < tiles.size && used + tileSpan(tiles.size, i) <= 6) { row += tiles[i] to tileSpan(tiles.size, i); used += tileSpan(tiles.size, i); i++ }
+            if (row.isEmpty()) { row += tiles[i] to 6; i++ }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                row.forEach { (tile, span) -> ShelfTile(tile, span, Modifier.weight(span.toFloat())) }
+            }
+            if (start == i) break
+        }
+    }
+}
+
+@Composable
+private fun ShelfTile(tile: Tile, span: Int, modifier: Modifier) {
     val c = P.colors
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
-    val bg by animateColorAsState(if (pressed) c.muted else c.background, label = "rowPress")
-    val feel = androidx.compose.ui.platform.LocalHapticFeedback.current
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .background(bg)
-            .combinedClickable(interactionSource = source, indication = null, onLongClick = {
-                feel.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                onHold()
-            }, onClick = onOpen)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // The website's row: a 52 picture, the name at 15.5 semibold, the time at 12, the last message at 14.
-        Avatar(chat.name, chat.hue, chat.photo, 52.dp, online = chat.online)
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Txt(chat.name, P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp, letterSpacing = (-0.155).sp), modifier = Modifier.weight(1f), maxLines = 1)
-                Spacer(Modifier.width(8.dp))
-                Txt(When.short(chat.lastAt), P.type.caption.copy(fontWeight = FontWeight.Normal), color = if (chat.unread > 0) c.foreground else c.mutedForeground, weight = if (chat.unread > 0) FontWeight.SemiBold else null)
+    val scale by animateFloatAsState(if (pressed) 0.96f else 1f, tween(150), label = "tile")
+    val face = Modifier.graphicsLayer { scaleX = scale; scaleY = scale }.glass(c, RoundedCornerShape(18.dp))
+        .clickable(interactionSource = source, indication = null, onClick = tile.onClick)
+        .semantics { contentDescription = if (tile.key == "requests" && tile.badge != null) t("chats.requests.row", "count" to tile.badge.first) else tile.label }
+    val square: @Composable () -> Unit = {
+        Box(Modifier.size(32.dp).clip(RoundedCornerShape(11.dp)).background(c.foreground.copy(alpha = 0.06f)), contentAlignment = Alignment.Center) {
+            Icon(tile.icon, c.foreground.copy(alpha = 0.75f), size = 18.dp, stroke = if (tile.stroke < 1.8f) tile.stroke * 18f / 22f * 22f / 18f else 1.8f)
+        }
+    }
+    val badge: @Composable () -> Unit = {
+        when {
+            tile.badge != null -> CountChip(tile.badge.first, tile.badge.second)
+            tile.dot -> Box(Modifier.size(10.dp).clip(CircleShape).background(c.fresh))
+        }
+    }
+    if (span == 2) {
+        Box(modifier.height(76.dp).then(face)) {
+            Column(Modifier.fillMaxSize().padding(horizontal = 6.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
+                square()
+                Txt(tile.short ?: tile.label, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 15.sp, letterSpacing = (-0.125).sp), maxLines = 1, align = TextAlign.Center)
             }
-            Spacer(Modifier.height(1.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f)) { PreviewLine(chat, typing) }
-                if (chat.muted) {
-                    Spacer(Modifier.width(6.dp))
-                    Icon(Lucide.bellOff, c.mutedForeground, size = 15.dp)
-                }
-                if (chat.pinned) {
-                    Spacer(Modifier.width(6.dp))
-                    Icon(Lucide.pin, c.mutedForeground, size = 15.dp)
-                }
-                if (chat.mentioned) {
-                    // Someone named this person in a message not read yet (WhatsApp's @ beside the count).
-                    Spacer(Modifier.width(8.dp))
-                    Box(Modifier.size(20.dp).clip(androidx.compose.foundation.shape.CircleShape).background(if (chat.muted) c.mutedForeground else c.primary), contentAlignment = Alignment.Center) {
-                        Txt("@", P.type.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = c.onPrimary)
+            Box(Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 8.dp)) { badge() }
+        }
+    } else {
+        Row(modifier.height(52.dp).then(face).padding(start = 8.dp, end = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            square()
+            Txt(tile.label, P.type.body.copy(fontSize = 14.sp, lineHeight = 16.8.sp, letterSpacing = (-0.14).sp), weight = FontWeight.Medium, maxLines = 2, modifier = Modifier.weight(1f))
+            badge()
+        }
+    }
+}
+
+/** A count on a shortcut tile: the badge's ink when it needs you, a quiet grey otherwise. */
+@Composable
+private fun CountChip(n: Int, loud: Boolean) {
+    val c = P.colors
+    Box(Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(if (loud) c.badge else c.foreground.copy(alpha = 0.07f)).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+        Txt(Fmt.number(n), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = if (loud) c.badgeText else c.mutedForeground, weight = FontWeight.Bold)
+    }
+}
+
+/** The filters, then the person's lists, each with how many of its chats are unread; a metal pill slides to the one picked. */
+@Composable
+private fun FilterRow(tabs: List<Triple<String, String, Int>>, picked: String, onPick: (String) -> Unit, onNewFolder: () -> Unit) {
+    val c = P.colors
+    val density = LocalDensity.current
+    val state = rememberLazyListState()
+    // The pill follows the picked chip where the row has it (its place in the row, as the row scrolls), gliding on the spring.
+    val pickedAt = tabs.indexOfFirst { it.first == picked }
+    val info = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == pickedAt }
+    val x = remember { Animatable(Float.NaN) }
+    val w = remember { Animatable(0f) }
+    val scroll = state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset
+    LaunchedEffect(picked, info?.offset, info?.size) {
+        val i = info ?: return@LaunchedEffect
+        if (x.value.isNaN() || state.isScrollInProgress) { x.snapTo(i.offset.toFloat()); w.snapTo(i.size.toFloat()) }
+        else { launch { x.animateTo(i.offset.toFloat(), Motion.springOf(0.28f)) }; w.animateTo(i.size.toFloat(), Motion.springOf(0.28f)) }
+    }
+    LaunchedEffect(picked) {
+        if (pickedAt >= 0 && state.layoutInfo.visibleItemsInfo.none { it.index == pickedAt && it.offset >= 0 && it.offset + it.size <= state.layoutInfo.viewportEndOffset - with(density) { 16.dp.roundToPx() } }) state.animateScrollToItem(pickedAt)
+    }
+    // pt-3 pb-7 -mb-2: room above and under the chips for their shadows, inside the row's own clip, and the list under it 8 closer.
+    Box(Modifier.fillMaxWidth().layout { m, cons -> val p = m.measure(cons); layout(p.width, p.height - 8.dp.roundToPx()) { p.place(0, 0) } }) {
+        if (!x.value.isNaN() && w.value > 0f) Box(
+            Modifier.padding(top = 12.dp).offset { IntOffset(x.value.roundToInt() + state.layoutInfo.beforeContentPadding, 0) }.width(with(density) { w.value.toDp() }).height(32.dp).metal(c, CircleShape),
+        )
+        LazyRow(state = state, contentPadding = PaddingValues(start = 16.dp, end = 32.dp, top = 12.dp, bottom = 28.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            items(tabs, key = { it.first }) { (value, label, unread) ->
+                val on = value == picked
+                Row(
+                    Modifier.height(32.dp)
+                        .then(if (on) Modifier else Modifier.glass(c, CircleShape))
+                        .clip(CircleShape)
+                        .clickable(interactionSource = null, indication = null) { onPick(value) }
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Txt(label, P.type.footnote.copy(fontSize = 13.sp), color = if (on) c.metalText else c.mutedForeground, weight = FontWeight.Medium, maxLines = 1)
+                    if (unread > 0) {
+                        Spacer(Modifier.width(6.dp))
+                        Box(Modifier.widthIn(min = 17.6.dp).clip(CircleShape).background(if (on) c.metalText.copy(alpha = 0.15f) else c.badge).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                            Txt(Fmt.number(unread), P.type.caption.copy(fontSize = 11.sp, lineHeight = 16.8.sp), color = if (on) c.metalText else c.badgeText, weight = FontWeight.SemiBold)
+                        }
                     }
                 }
-                if (chat.unread > 0) {
-                    Spacer(Modifier.width(if (chat.mentioned) 4.dp else 8.dp))
-                    Badge(chat.unread, muted = chat.muted)
+            }
+            item(key = "_new") {
+                Box(
+                    Modifier.size(30.dp).glass(c, CircleShape).clickable(interactionSource = null, indication = null, onClick = onNewFolder).semantics { contentDescription = t("chats.folders.new") },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(Lucide.plus, c.mutedForeground, size = 16.dp, stroke = 2.2f) }
+            }
+        }
+    }
+}
+
+private fun androidx.compose.ui.layout.LayoutCoordinates.positionInParent(): Offset = parentLayoutCoordinates?.localPositionOf(this, Offset.Zero) ?: Offset.Zero
+
+/** ui.tsx Button: metal, glass or ghost, small (sm) or not (md). */
+@Composable
+fun SmallButton(label: String, icon: LineIcon?, metal: Boolean, ghost: Boolean = false, big: Boolean = false, onClick: () -> Unit) =
+    app.parley.android.ui.components.Button(label, kind = if (metal) app.parley.android.ui.components.ButtonKind.Metal else if (ghost) app.parley.android.ui.components.ButtonKind.Ghost else app.parley.android.ui.components.ButtonKind.Glass, small = !big, icon = icon, onClick = onClick)
+
+/**
+ * One chat in the list (chat-list.tsx ChatRowView): the picture on the 16 column with the person's update ring, the name, its
+ * time, the last line under it, a pin, an @ and the count. A finger swipes it aside for its actions (two at its start, three at
+ * its end); held, it sinks a touch and lifts with its last messages over the frosted list.
+ */
+@Composable
+private fun ChatRowView(
+    chat: ChatRow,
+    meId: String,
+    meName: String,
+    now: Long,
+    typers: List<Pair<String, String>>,
+    call: uniffi.parley_core.CallRow?,
+    ring: String?,
+    pieces: List<Boolean>,
+    query: String,
+    open: Boolean,
+    onSwipe: (Boolean) -> Unit,
+    select: Boolean?,
+    actions: RowActions,
+    onHold: (Rect) -> Unit,
+    onOpen: () -> Unit,
+    swipes: Boolean = true,
+) {
+    val c = P.colors
+    val density = LocalDensity.current
+    val feel = LocalHapticFeedback.current
+    val scope = rememberCoroutineScope()
+    val startW = with(density) { (SWIPE_W * 2).dp.toPx() }
+    val endW = with(density) { (SWIPE_W * 3).dp.toPx() }
+    val x = remember { Animatable(0f) }
+    LaunchedEffect(open) { if (!open && x.value != 0f) x.animateTo(0f, Motion.webSpring) }
+    val sink = remember { Animatable(1f) }
+    var box by remember { mutableStateOf(Rect.Zero) }
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val isMuted = muted(chat, now)
+    val selfChat = chat.kind == "direct" && chat.otherId == meId
+    val safety = chat.screen == "group"
+    val close = { scope.launch { x.animateTo(0f, Motion.webSpring) }; onSwipe(false) }
+    val run = { f: (ChatRow) -> Unit -> { close(); f(chat) } }
+    Box(Modifier.fillMaxWidth().onGloballyPositioned { box = it.boundsInWindow() }) {
+        if (select == null && swipes) {
+            if (x.value > 0f) Row(Modifier.matchParentSize()) {
+                SwipeButton(c.readFill, c.readText, if (chat.unread > 0) Lucide.eye else Lucide.eyeOff, if (chat.unread > 0) t("chats.swipe.read") else t("chats.swipe.unread"), run(actions.read))
+                SwipeButton(c.swipePin, Color.White, if (chat.pinned) Lucide.pinOff else Lucide.pin, if (chat.pinned) t("chats.swipe.unpin") else t("chats.swipe.pin"), run(actions.pin))
+            }
+            if (x.value < 0f) Row(Modifier.matchParentSize(), horizontalArrangement = Arrangement.End) {
+                SwipeButton(c.swipeMute, Color.White, if (isMuted) Lucide.bell else Lucide.bellOff, if (isMuted) t("chats.swipe.unmute") else t("chats.swipe.mute"), run(actions.mute))
+                SwipeButton(c.danger, Color.White, Lucide.trash2, t("common.delete"), run(actions.remove))
+                if (chat.locked) SwipeButton(null, c.metalText, Lucide.lock, t("chats.locked"), { close() })
+                else SwipeButton(null, c.metalText, if (chat.archived) Lucide.archiveRestore else Lucide.archive, if (chat.archived) t("chats.swipe.restore") else t("chats.swipe.archive"), run(actions.archive))
+            }
+        }
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .graphicsLayer { translationX = x.value; scaleX = sink.value; scaleY = sink.value }
+                .background(if (pressed) c.foreground.copy(alpha = 0.1f).compositeOverBg(c.background) else if (x.value != 0f) c.background else Color.Transparent)
+                .then(
+                    if (select == null && swipes) Modifier.draggable(
+                        rememberDraggableState { d -> scope.launch { x.snapTo((x.value + d).let { v -> if (v > startW) startW + (v - startW) * 0.08f else if (v < -endW) -endW + (v + endW) * 0.08f else v }) } },
+                        Orientation.Horizontal,
+                        onDragStarted = { if (!open) onSwipe(true) },
+                        onDragStopped = { v ->
+                            val at = x.value
+                            val projected = at + v * 0.12f
+                            val stops = if (at < 0 && !open) listOf(-endW, 0f) else if (at > 0 && !open) listOf(0f, startW) else listOf(-endW, 0f, startW)
+                            val to = stops.minByOrNull { abs(it - projected) } ?: 0f
+                            x.animateTo(to, Motion.webSpring)
+                            onSwipe(to != 0f)
+                        },
+                    ) else Modifier,
+                )
+                .pointerInput(select) {
+                    // A held touch sinks the row a touch, and at 460 ms opens its menu with the lifted chat.
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false)
+                        if (select != null) return@awaitEachGesture
+                        val sinking = scope.launch { sink.animateTo(0.985f, tween(420, easing = androidx.compose.animation.core.FastOutSlowInEasing)) }
+                        val lifted = withTimeoutOrNullUp(460)
+                        sinking.cancel()
+                        scope.launch { sink.animateTo(1f, tween(180)) }
+                        if (!lifted && x.value == 0f) {
+                            feel.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onHold(box)
+                            consumeUntilUp()
+                        }
+                    }
+                }
+                .clickable(interactionSource = source, indication = null) {
+                    if (x.value != 0f) { close(); return@clickable }
+                    onOpen()
+                }
+                .semantics { contentDescription = chat.name }
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            AnimatedVisibility(select != null, enter = androidx.compose.animation.expandHorizontally(Motion.springOf(0.28f)) + fadeIn() + androidx.compose.animation.scaleIn(initialScale = 0.4f), exit = androidx.compose.animation.shrinkHorizontally(Motion.springOf(0.28f)) + fadeOut() + androidx.compose.animation.scaleOut(targetScale = 0.4f)) {
+                app.parley.android.ui.components.PickMark(select == true)
+            }
+            StatusHalo(if (selfChat) null else ring, pieces) { Avatar(if (selfChat) meName else chat.name, chat.hue, chat.photo, 52.dp) }
+            Column(Modifier.weight(1f).offset(y = (-4).dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        androidx.compose.foundation.text.BasicText(highlighted(chat.name, query), style = P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp, letterSpacing = (-0.155).sp, color = c.foreground), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        if (selfChat) Box(Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(horizontal = 6.dp, vertical = 1.dp)) {
+                            Txt(t("common.you"), P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 16.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
+                        }
+                        if (safety) Icon(Lucide.shieldQuestion, c.mutedForeground, size = 14.dp, stroke = 1.9f)
+                        else if (isMuted) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Icon(Lucide.bellOff, c.mutedForeground, size = 13.dp, stroke = 2f)
+                            muteLeftShort(chat.mutedUntil, now)?.let { Txt(it, P.type.caption.copy(fontSize = 11.sp), color = c.mutedForeground, weight = FontWeight.Medium) }
+                        }
+                    }
+                    val lastAt = maxOf(chat.lastAt, call?.at ?: 0)
+                    if (lastAt > 0) {
+                        Spacer(Modifier.width(8.dp))
+                        val fresh = chat.unread > 0 && !isMuted
+                        Txt(Fmt.listTime(lastAt), P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.5.sp), color = if (fresh) c.freshInk else c.mutedForeground, weight = if (fresh) FontWeight.SemiBold else FontWeight.Normal)
+                    }
+                }
+                Spacer(Modifier.height(2.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Box(Modifier.weight(1f)) { RowLine(chat, meId, meName, now, typers, call, safety, selfChat) }
+                    if (chat.pinned) Icon(Lucide.pin, c.mutedForeground, size = 14.dp, stroke = 1.8f, filled = true, modifier = Modifier.graphicsLayer { rotationZ = 45f })
+                    if (chat.mentioned && !safety) Box(Modifier.size(21.dp).clip(CircleShape).background(if (isMuted) c.mutedForeground else c.badge), contentAlignment = Alignment.Center) {
+                        Txt("@", P.type.caption.copy(fontSize = 12.sp), color = if (isMuted) c.background else c.badgeText, weight = FontWeight.Bold)
+                    }
+                    PopBadge(chat.unread, isMuted)
                 }
             }
         }
     }
 }
 
+private fun Color.compositeOverBg(bg: Color) = this.compositeOver(bg)
+
+private suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.withTimeoutOrNullUp(ms: Long): Boolean =
+    withTimeoutOrNull(ms) {
+        while (true) {
+            val e = awaitPointerEvent()
+            if (e.changes.all { !it.pressed }) return@withTimeoutOrNull true
+            if (e.changes.any { it.isConsumed }) return@withTimeoutOrNull true
+        }
+        @Suppress("UNREACHABLE_CODE") true
+    } ?: false
+
+private suspend fun androidx.compose.ui.input.pointer.AwaitPointerEventScope.consumeUntilUp() {
+    while (true) {
+        val e = awaitPointerEvent()
+        e.changes.forEach { it.consume() }
+        if (e.changes.all { !it.pressed }) break
+    }
+}
+
+/** The second line: a safety card's "added by", who is typing, or the last message with its ticks, sender and icon. */
 @Composable
-private fun PreviewLine(chat: ChatRow, typing: Map<String, String>) {
+private fun RowLine(chat: ChatRow, meId: String, meName: String, now: Long, typers: List<Pair<String, String>>, call: uniffi.parley_core.CallRow?, safety: Boolean, selfChat: Boolean) {
     val c = P.colors
-    if (typing.isNotEmpty()) {
-        val who = if (chat.kind == "direct") "" else (ParleyApp.instance.repo.person(typing.keys.first())?.name?.substringBefore(' ')?.plus(" is ") ?: "")
-        Txt(if (typing.values.first() == "recording") "${who}recording…" else "${who}typing…", P.type.subhead, color = c.online, maxLines = 1, weight = FontWeight.Medium)
-        return
+    val style = P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.25.sp)
+    if (safety) {
+        val by = metaOf(chat.rawJson).optJSONObject("screen")?.optString("by").orEmpty()
+        val first = (ParleyApp.instance.repo.person(by)?.name ?: t("common.unknown")).substringBefore(' ')
+        return Txt(t("chats.requests.addedBy", "name" to first), style, color = c.mutedForeground, maxLines = 1)
+    }
+    val activity = activityLine(typers, chat.kind == "direct", list = true)
+    if (activity != null) {
+        return Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TypingDots(c.live)
+            Txt(activity.second, style, color = c.freshInk, weight = FontWeight.Medium, maxLines = 1)
+        }
     }
     val p = chat.preview
-    if (p == null) {
-        Txt(if (chat.kind == "direct") "Say hello" else "No messages yet", P.type.subhead, color = c.mutedForeground, maxLines = 1)
-        return
+    val callLast = call != null && (p == null || call.at > p.at)
+    if (p == null && !callLast) {
+        return Txt(if (selfChat) t("chats.messageYourselfHint") else t("chats.palette.noMessages"), style, color = c.mutedForeground.copy(alpha = 0.75f), maxLines = 1)
     }
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        if (p.mine) {
-            TickMark(p.ticks, c.mutedForeground)
-            Spacer(Modifier.width(4.dp))
+    val line: PreviewLine
+    val fromMe: Boolean
+    val ticks: String
+    val sender: String?
+    if (callLast) {
+        line = callPreview(metaOf(call!!.rawJson))
+        fromMe = call.direction == "out"
+        ticks = ""
+        sender = null
+    } else {
+        val meta = metaOf(p!!.metaJson)
+        line = if (p.waiting) PreviewLine(text = t("thread.waiting")) else previewOf(p.kind, p.text, meta, p.deleted, p.mine, p.senderName.substringBefore(' '), meId, meName, { id -> ParleyApp.instance.repo.person(id)?.name.orEmpty() }, now)
+        fromMe = p.mine
+        ticks = if (p.kind == "system") "" else p.ticks
+        sender = if (!p.mine && chat.kind != "direct" && p.kind != "system") p.senderName.substringBefore(' ').ifEmpty { null } else null
+    }
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        if (ticks == "failed") Icon(Lucide.circleAlert, c.danger, size = 14.dp, stroke = 2f)
+        else if (fromMe && ticks.isNotEmpty()) Ticks(ticks, c.mutedForeground)
+        val text = buildAnnotatedString {
+            sender?.let { withStyle(SpanStyle(color = c.foreground.copy(alpha = 0.7f))) { append("$it: ") } }
+            if (line.you != null) {
+                val parts = line.text.split(line.you)
+                parts.forEachIndexed { i, part ->
+                    if (i > 0) withStyle(SpanStyle(fontWeight = FontWeight.SemiBold, color = c.foreground)) { append(t("chats.mentionYou")) }
+                    append(part)
+                }
+            } else append(line.text)
         }
-        val who = if (!p.mine && chat.kind != "direct" && p.senderName.isNotEmpty()) "${p.senderName.substringBefore(' ')}: " else ""
-        val text = when {
-            p.deleted -> "This message was deleted"
-            p.waiting -> "Waiting for this message"
-            else -> previewText(p.kind, p.text)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            line.icon?.let { Icon(it, if (line.missed) c.danger else c.mutedForeground, size = 14.dp, stroke = 2f, modifier = Modifier.padding(end = 4.dp)) }
+            androidx.compose.foundation.text.BasicText(text, style = style.copy(color = c.mutedForeground), maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Txt(who + text, P.type.subhead, color = c.mutedForeground, maxLines = 1)
     }
 }
 
-fun previewText(kind: String, text: String): String = when (kind) {
-    "image" -> text.ifBlank { "Photo" }
-    "video" -> text.ifBlank { "Video" }
-    "album" -> text.ifBlank { "Photos" }
-    "voice" -> "Voice message"
-    "document" -> "Document"
-    "sticker" -> "Sticker"
-    "location" -> "Location"
-    "contact" -> "Contact"
-    "poll" -> "Poll: $text"
-    "event" -> "Event: $text"
-    "pin" -> "Pinned a message"
-    else -> text.replace('\n', ' ')
-}
-
-/** The message's state as the web app draws it: a clock while sending, one tick sent, two delivered, two in colour read. */
+/** ui.tsx Ticks: a clock while sending, a tick sent, two delivered, two in the read blue; lucide's, at 14. */
 @Composable
-fun TickMark(ticks: String, tint: androidx.compose.ui.graphics.Color, size: androidx.compose.ui.unit.Dp = 16.dp) {
+fun Ticks(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp) {
     val c = P.colors
     when (ticks) {
-        "sending" -> Icon(Lucide.clock, tint, size = size * 0.85f, stroke = 2f)
-        "failed" -> Icon(Lucide.circleAlert, c.destructive, size = size * 0.9f, stroke = 2f)
-        "sent" -> Icon(Glyphs.tick, tint, size = size, stroke = 2.2f)
-        "delivered" -> Icon(Glyphs.ticks, tint, size = size, stroke = 2.2f)
-        "read" -> Icon(Glyphs.ticks, c.read, size = size, stroke = 2.2f)
+        "sending" -> Icon(Lucide.clock, tint, size = size, stroke = 2f)
+        "sent" -> Icon(Lucide.check, tint, size = size, stroke = 2f)
+        "delivered" -> Icon(Lucide.checkCheck, tint, size = size, stroke = 2f)
+        "read" -> Icon(Lucide.checkCheck, c.read, size = size, stroke = 2f)
         else -> {}
     }
 }
 
+/** activity.tsx TypingDots: three dots of 5 that rise in turn, 160 ms apart. */
 @Composable
-private fun EmptyChats(searching: Boolean, filter: Filter?, onNew: () -> Unit) {
-    when {
-        searching -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Search, "No chats found", "Try another name, or a word from the message.")
-        filter == Filter.Favourites -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Favourites, "No favourites yet", "Hold a chat and choose Add to favourites to keep it here.")
-        filter == Filter.Unread -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Filter, "No unread chats", "You’re all caught up.")
-        filter != null -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Filter, "Nothing here", "No chats fit this filter yet.")
-        else -> app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Chats, "No chats yet", "Find people by name or username to start talking.") {
-            Spacer(Modifier.height(22.dp))
-            app.parley.android.ui.components.PrimaryButton("Find someone", Modifier.width(140.dp), onClick = onNew)
+fun TypingDots(color: Color) {
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "dots")
+    Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+        repeat(3) { d ->
+            val y by t.animateFloat(0f, 0f, androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.keyframes { durationMillis = 1200; 0f at 0; -3f at 240 + d * 160; 0f at 560 + d * 160 }), label = "d$d")
+            Box(Modifier.size(5.dp).graphicsLayer { translationY = y * density }.clip(CircleShape).background(color))
         }
     }
 }
 
-/** The way into Archived, at the top of the list while any chat is archived. */
+/** The count: the badge's ink, or grey when the chat is muted (and then it stays out of the Chats badge). It pops in and out. */
 @Composable
-private fun ArchivedRow(count: Int, onOpen: () -> Unit) {
+private fun PopBadge(n: Int, mutedTone: Boolean) {
     val c = P.colors
-    Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f, onClick = onOpen).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { Icon(Lucide.archive, c.foreground, size = 22.dp, stroke = 1.8f) }
-        Spacer(Modifier.width(14.dp))
-        Txt("Archived", P.type.headline.copy(fontSize = 15.5.sp), modifier = Modifier.weight(1f))
-        Txt(count.toString(), P.type.caption.copy(fontWeight = FontWeight.Normal), color = c.mutedForeground)
+    AnimatedVisibility(n > 0, enter = androidx.compose.animation.scaleIn(Motion.popSpring) + fadeIn(), exit = androidx.compose.animation.scaleOut() + fadeOut()) {
+        Box(Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(if (mutedTone) c.mutedForeground else c.badge).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+            Txt(Fmt.number(n), P.type.caption.copy(fontSize = 11.5.sp, lineHeight = 14.sp), color = if (mutedTone) c.background else c.badgeText, weight = FontWeight.Bold)
+        }
     }
 }
 
-/** The way into Locked chats, at the top of the list while any chat is locked. */
+/** A swipe action, 76 wide: its icon at 19 over its name at 11.5. Archive is metal. */
 @Composable
-private fun LockedRow(count: Int, onOpen: () -> Unit) {
+private fun SwipeButton(fill: Color?, ink: Color, icon: LineIcon, label: String, onClick: () -> Unit) {
     val c = P.colors
-    Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f, onClick = onOpen).padding(horizontal = 16.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(56.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.card), contentAlignment = Alignment.Center) { Icon(Lucide.lockKeyhole, c.foreground, size = 24.dp) }
-        Spacer(Modifier.width(13.dp))
+    Column(
+        Modifier.width(SWIPE_W.dp).fillMaxHeight()
+            .then(if (fill == null) Modifier.metal(c, androidx.compose.ui.graphics.RectangleShape, lifted = false) else Modifier.background(fill))
+            .clickable(interactionSource = null, indication = null, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+    ) {
+        Icon(icon, ink, size = 19.dp, stroke = 1.9f)
+        Txt(label, P.type.caption.copy(fontSize = 11.5.sp), color = ink, weight = FontWeight.Medium, maxLines = 1, modifier = Modifier.padding(horizontal = 4.dp))
+    }
+}
+
+/** status-strip.tsx StatusHalo: a 2 band 4 outside the picture, the update's ink when there's something new, grey once seen. */
+@Composable
+fun StatusHalo(ring: String?, pieces: List<Boolean>, content: @Composable () -> Unit) {
+    val c = P.colors
+    Box(contentAlignment = Alignment.Center) {
+        content()
+        if (ring != null) Canvas(Modifier.matchParentSize().graphicsLayer { scaleX = 1f; scaleY = 1f }) {
+            val w = 2.dp.toPx()
+            val r = size.minDimension / 2 + 4.dp.toPx() - w / 2
+            val grey = c.foreground.copy(alpha = 0.22f)
+            val live = Brush.linearGradient(listOf(c.fresh, c.freshInk))
+            val tl = Offset(center.x - r, center.y - r)
+            if (pieces.size > 1) {
+                val around = 2 * Math.PI * r
+                val each = 360f / pieces.size
+                val gapDeg = ((3.4.dp.toPx() + w) / around * 360f).toFloat()
+                pieces.forEachIndexed { i, seen ->
+                    val start = -90f + i * each + gapDeg / 2
+                    val sweep = (each - gapDeg).coerceAtLeast(0.5f)
+                    if (seen) drawArc(grey, start, sweep, false, tl, Size(r * 2, r * 2), style = Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                    else drawArc(live, start, sweep, false, tl, Size(r * 2, r * 2), style = Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                }
+            } else if (ring == "seen") drawCircle(grey, r, style = Stroke(w))
+            else drawCircle(live, r, style = Stroke(w))
+        }
+    }
+}
+
+/** A name with the searched words picked out (search-results.tsx Highlight). */
+private fun highlighted(text: String, query: String) = buildAnnotatedString {
+    if (query.isEmpty()) return@buildAnnotatedString append(text)
+    val at = text.lowercase().indexOf(query)
+    if (at < 0) return@buildAnnotatedString append(text)
+    append(text.substring(0, at))
+    withStyle(SpanStyle(background = Color(0x33FFC83D))) { append(text.substring(at, at + query.length)) }
+    append(text.substring(at + query.length))
+}
+
+/** A message request's row (RequestRow): the picture, the name and time, a scam or copied-name tag, the line and a grey count. */
+@Composable
+private fun RequestRow(chat: ChatRow, meId: String, now: Long, onOpen: () -> Unit) {
+    val c = P.colors
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    Row(
+        Modifier.fillMaxWidth().background(if (pressed) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
+            .clickable(interactionSource = source, indication = null, onClick = onOpen).padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Avatar(chat.name, chat.hue, chat.photo, 52.dp)
         Column(Modifier.weight(1f)) {
-            Txt("Locked chats", P.type.headline)
-            Txt(if (count == 1) "1 chat" else "$count chats", P.type.subhead, color = c.mutedForeground)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Txt(chat.name, P.type.headline.copy(fontSize = 15.5.sp, letterSpacing = (-0.155).sp), maxLines = 1, modifier = Modifier.weight(1f))
+                if (chat.lastAt > 0) Txt(Fmt.listTime(chat.lastAt), P.type.caption.copy(fontSize = 12.sp), color = c.mutedForeground, weight = FontWeight.Normal)
+            }
+            Spacer(Modifier.height(2.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (metaOf(chat.rawJson).optJSONObject("screen")?.optJSONObject("sender")?.optBoolean("flagged") == true) Row(
+                    Modifier.clip(CircleShape).background(c.danger.copy(alpha = 0.1f)).padding(horizontal = 6.dp, vertical = 1.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Icon(Lucide.shieldAlert, c.danger, size = 11.dp, stroke = 2.2f)
+                    Txt(t("chats.requests.scam"), P.type.caption.copy(fontSize = 11.sp, lineHeight = 16.sp), color = c.danger, weight = FontWeight.SemiBold)
+                }
+                val p = chat.preview
+                val line = p?.let { if (it.waiting) PreviewLine(text = t("thread.waiting")) else previewOf(it.kind, it.text, metaOf(it.metaJson), it.deleted, it.mine, it.senderName, meId, "", { "" }, now) }
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    line?.icon?.let { Icon(it, c.mutedForeground, size = 14.dp, stroke = 2f, modifier = Modifier.padding(end = 4.dp)) }
+                    Txt(line?.text.orEmpty(), P.type.subhead, color = c.mutedForeground, maxLines = 1)
+                }
+                if (chat.unread > 0) Box(Modifier.height(21.dp).widthIn(min = 21.dp).clip(CircleShape).background(c.mutedForeground).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+                    Txt(Fmt.number(chat.unread), P.type.caption.copy(fontSize = 11.5.sp), color = c.background, weight = FontWeight.Bold)
+                }
+            }
         }
-        Icon(Lucide.chevronRight, c.mutedForeground, size = 18.dp)
     }
 }
 
-/** Archived chats, out of the list until unarchived (or, unless Keep chats archived is on, until a new message comes). */
+/**
+ * chat-peek.tsx ChatPeek: what a held chat shows over the blurred list, above its menu: who it is and its last four messages as
+ * small bubbles. Looking here opens nothing, so nothing is marked read. A locked chat shows no messages.
+ */
+@Composable
+private fun ChatPeek(chat: ChatRow, meId: String) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val messages by produceState(emptyList<uniffi.parley_core.MessageRow>(), chat.id) {
+        value = if (chat.locked) emptyList() else withContext(Dispatchers.Default) { repo.engine.messages(chat.id, null, 40) }.filter { it.kind != "system" && it.kind != "pin" && !it.deleted }.takeLast(4)
+    }
+    val conf = androidx.compose.ui.platform.LocalConfiguration.current
+    Column(Modifier.width(minOf(340, (conf.screenWidthDp * 0.88f).toInt()).dp).clip(RoundedCornerShape(22.dp)).background(c.background)) {
+        Row(Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Avatar(chat.name, chat.hue, chat.photo, 44.dp)
+            Column(Modifier.weight(1f)) {
+                Txt(chat.name, P.type.headline.copy(fontSize = 16.sp, lineHeight = 20.sp, letterSpacing = (-0.16).sp), maxLines = 1)
+                if (chat.lastAt > 0) Txt(Fmt.listTime(chat.lastAt), P.type.caption.copy(fontSize = 12.5.sp), color = c.mutedForeground, weight = FontWeight.Normal, modifier = Modifier.padding(top = 2.dp))
+            }
+        }
+        if (messages.isNotEmpty()) {
+            Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.08f)))
+            Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                messages.forEach { m ->
+                    val mine = m.senderId == meId
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = if (mine) Arrangement.End else Arrangement.Start) {
+                        val shape = if (mine) RoundedCornerShape(16.dp, 16.dp, 6.dp, 16.dp) else RoundedCornerShape(16.dp, 16.dp, 16.dp, 6.dp)
+                        Column(
+                            Modifier.widthIn(max = 260.dp).clip(shape).background(if (mine) c.bubbleOut else c.bubbleIn)
+                                .then(if (mine) Modifier else Modifier.border(1.dp, Color(0x0D1F1D1A), shape))
+                                .padding(horizontal = 12.dp, vertical = 6.dp),
+                        ) {
+                            if (chat.kind != "direct" && !mine) Txt(m.senderName.substringBefore(' '), P.type.caption.copy(fontSize = 11.5.sp), color = (if (mine) c.bubbleOutText else c.foreground).copy(alpha = 0.7f), weight = FontWeight.SemiBold)
+                            val meta = metaOf(m.metaJson)
+                            val text = when {
+                                m.waiting -> t("thread.waiting")
+                                m.kind == "text" -> plainMarks(m.body)
+                                else -> previewOf(m.kind, m.body, meta, m.deleted, mine, m.senderName, meId, "", { "" }, System.currentTimeMillis()).text
+                            }
+                            Txt(text, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 19.25.sp), color = if (mine) c.bubbleOutText else c.foreground, maxLines = 3)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The selection bar at the foot (chat-select.tsx SelectBar): Read, Archive, Favourite, Mute and Delete on every chat picked. */
+@Composable
+private fun SelectBar(picked: List<ChatRow>, onExit: () -> Unit, onDelete: (List<ChatRow>) -> Unit) {
+    val c = P.colors
+    val repo = ParleyApp.instance.repo
+    val scope = rememberCoroutineScope()
+    val none = picked.isEmpty()
+    val unread = picked.filter { it.unread > 0 }
+    val toArchive = picked.filter { !it.locked && !it.archived }
+    val favouritable = picked.filter { it.screen.isEmpty() && !it.exited }
+    val allFavourite = favouritable.isNotEmpty() && favouritable.all { it.favorite }
+    val now = System.currentTimeMillis()
+    val toMute = picked.filter { !muted(it, now) }
+    val allMuted = picked.isNotEmpty() && toMute.isEmpty()
+    fun act(op: JSONObject) = scope.launch { try { repo.engine.act(op.toString()) } catch (e: Exception) { } }
+    val items = listOf(
+        Triple(t("chats.select.read"), Lucide.eye, (none || unread.isEmpty()) to {
+            unread.forEach { repo.read(it.id) }
+            Toasts.show(t("chats.select.marked", "count" to unread.size))
+        }),
+        Triple(t("chats.select.archive"), Lucide.archive, (none || toArchive.isEmpty()) to {
+            toArchive.forEach { act(JSONObject().put("type", "chat").put("chatId", it.id).put("patch", JSONObject().put("archived", true))) }
+            if (toArchive.isNotEmpty()) Toasts.show(t("chats.select.archived", "count" to toArchive.size))
+            onExit()
+        }),
+        Triple(if (allFavourite) t("chats.select.unfavourite") else t("chats.select.favourite"), if (allFavourite) Lucide.heartOff else Lucide.heart, (none || favouritable.isEmpty()) to {
+            val on = !allFavourite
+            val change = favouritable.filter { it.favorite != on }
+            scope.launch { change.forEach { try { repo.engine.setFavorite(it.id, on) } catch (e: Exception) { } } }
+            if (change.isNotEmpty()) Toasts.show(t(if (on) "chats.select.favourited" else "chats.select.unfavourited", "count" to change.size))
+        }),
+        Triple(if (allMuted) t("chats.select.unmute") else t("chats.select.mute"), if (allMuted) Lucide.bell else Lucide.bellOff, none to {
+            if (!allMuted) {
+                toMute.forEach { act(JSONObject().put("type", "chat").put("chatId", it.id).put("patch", JSONObject().put("mutedUntil", "always"))) }
+                Toasts.show(t("chats.select.muted", "count" to toMute.size))
+            } else {
+                picked.forEach { act(JSONObject().put("type", "chat").put("chatId", it.id).put("patch", JSONObject().put("mutedUntil", 0))) }
+                Toasts.show(t("chats.select.unmuted", "count" to picked.size))
+            }
+        }),
+        Triple(t("chats.select.delete"), Lucide.trash2, none to { onDelete(picked) }),
+    )
+    Row(
+        Modifier.navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 10.dp).widthIn(max = 400.dp).fillMaxWidth()
+            .glass(c, RoundedCornerShape(28.dp), floating = true).padding(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        items.forEachIndexed { i, (label, icon, state) ->
+            val (disabled, run) = state
+            val danger = i == items.lastIndex
+            Column(
+                Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).graphicsLayer { alpha = if (disabled) 0.4f else 1f }
+                    .clickable(enabled = !disabled, interactionSource = null, indication = null) { run() }.padding(horizontal = 4.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                val ink = if (danger) c.danger else c.foreground
+                Icon(icon, ink, size = 19.dp, stroke = 1.8f)
+                Txt(label, P.type.tab.copy(fontSize = 11.sp, lineHeight = 13.sp), color = ink, maxLines = 2, align = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/** The mute choices (chat-sheets.tsx MuteSheet): Off, 8 hours, 1 week, Always, one tick on where the chat is now. */
+fun askMute(chat: ChatRow) {
+    val repo = ParleyApp.instance.repo
+    Sheets.show(t("info.mute.title")) { close ->
+        val now = System.currentTimeMillis()
+        val current = when { chat.mutedUntil == -1L -> "always"; chat.mutedUntil <= now -> "off"; chat.mutedUntil - now <= 8 * 3_600_000L + 60_000 -> "8h"; else -> "1w" }
+        var picked by remember { mutableStateOf(current) }
+        val scope = rememberCoroutineScope()
+        app.parley.android.ui.components.RadioCard(
+            listOf(
+                Triple("off", t("info.mute.summaryOff"), null),
+                Triple("8h", t("info.mute.choice.8h"), null),
+                Triple("1w", t("info.mute.choice.1w"), null),
+                Triple("always", t("info.mute.choice.always"), null),
+            ),
+            picked,
+        ) { key ->
+            if (key == current) return@RadioCard close()
+            picked = key
+            scope.launch {
+                val until: Any = when (key) { "off" -> 0; "8h" -> System.currentTimeMillis() + 8 * 3_600_000L; "1w" -> System.currentTimeMillis() + 7 * 86_400_000L; else -> "always" }
+                try { repo.engine.act(JSONObject().put("type", "chat").put("chatId", chat.id).put("patch", JSONObject().put("mutedUntil", until)).toString()) } catch (e: Exception) { }
+                Toasts.show(when (key) { "off" -> t("info.mute.unmuted"); "always" -> t("info.mute.muted"); else -> t("info.mute.mutedFor", "length" to t(if (key == "8h") "info.mute.choice.8h" else "info.mute.choice.1w")) })
+                delay(260)
+                close()
+            }
+        }
+    }
+}
+
+/** Deleting the picked chats, asked first (chats.select.delete*). */
+private fun askDeleteMany(chats: List<ChatRow>, done: () -> Unit) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Confirm.show(t("chats.select.deleteTitle"), t("chats.select.deleteBody"), t("chats.select.deleteAction"), danger = true) {
+        repo.scope.launch {
+            for (chat in chats) {
+                try {
+                    if (chat.kind != "direct" && !chat.exited) repo.engine.groupChange(chat.id, "exit", "", false)
+                    repo.engine.chatOp(chat.id, "remove")
+                } catch (e: Exception) { }
+            }
+            Toasts.show(t("chats.select.deleted", "count" to chats.size))
+        }
+        done()
+    }
+}
+
+/** A new list, or one of the person's lists to rename, pick chats for, or delete (folders.tsx FolderSheet). */
+private fun editFolder(folder: Folder?, all: List<Folder>, scope: kotlinx.coroutines.CoroutineScope) {
+    FolderEditor.open(folder?.id, folder?.name.orEmpty(), folder?.chatIds.orEmpty(), folder?.rules)
+}
+
+/** Which of the person's lists a chat is in (folders.tsx AddToFolderSheet). */
+private fun addToFolder(chat: ChatRow, all: List<Folder>, scope: kotlinx.coroutines.CoroutineScope) {
+    FolderEditor.addTo(chat.id)
+}
+
+/** Archived is a view of Chats, as on the website: opened from elsewhere, it shows there. */
 @Composable
 fun ArchivedScreen(nav: Navigator) {
-    val repo = ParleyApp.instance.repo
-    val chats by repo.chats.collectAsStateWithLifecycle()
-    val typing by repo.typing.collectAsStateWithLifecycle()
-    val list = remember(chats) { chats.filter { it.archived && !it.locked } }
-    app.parley.android.ui.settings.SettingsPage(nav, "Archived") {
-        if (list.isEmpty()) app.parley.android.ui.components.EmptyState(app.parley.android.ui.components.Art.Archived, "No archived chats", "Chats you archive wait here, out of your list.")
-        list.forEach { chat -> ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { repo.engine.setChat(chat.id, null, false, null) }) { nav.push(Route.Thread(chat.id)) } }
+    LaunchedEffect(Unit) {
+        ChatsView.view = "archived"
+        nav.pop()
     }
+}
+
+/** A chat's row outside the main list (Locked chats, Requests): the same row, without swipe actions. */
+@Composable
+internal fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () -> Unit, onOpen: () -> Unit) {
+    val repo = ParleyApp.instance.repo
+    val me by repo.me.collectAsStateWithLifecycle()
+    val typers = typing.mapNotNull { (id, kind) -> repo.person(id)?.name?.substringBefore(' ')?.let { it to kind } }
+    ChatRowView(chat, me?.id.orEmpty(), me?.name.orEmpty(), System.currentTimeMillis(), typers, null, null, emptyList(), "", false, {}, null, RowActions({}, {}, {}, {}, {}), { onHold() }, onOpen, swipes = false)
+}
+
+/** A message's kind in a word or its words (lib/preview.ts messagePreview), for a quoted reply, a pinned card, Starred. */
+fun previewText(kind: String, text: String, metaJson: String = "{}"): String =
+    previewOf(kind, text, metaOf(metaJson), false, false, "", "", "", { "" }, System.currentTimeMillis()).text
+
+/** The message's state, as Ticks draws it. */
+@Composable
+fun TickMark(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp) {
+    if (ticks == "failed") Icon(Lucide.circleAlert, P.colors.danger, size = size, stroke = 2f) else Ticks(ticks, tint, size)
 }

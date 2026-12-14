@@ -271,6 +271,23 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
 
     private fun readSettings(): org.json.JSONObject = try { org.json.JSONObject(engine.settings()) } catch (e: Exception) { org.json.JSONObject() }
 
+    /** The language the screens are drawn in; the root redraws when it changes. */
+    val language = MutableStateFlow(Words.language)
+
+    init {
+        // Menus and labels in the account's language (Settings, Language), as the website shows them.
+        scope.launch {
+            settings.collect { s ->
+                val lang = s.optString("language", "")
+                if (lang.isNotEmpty() && lang != Words.language) {
+                    Words.use(lang)
+                    ParleyAppPrefs.saveLanguage(Words.language)
+                    language.value = Words.language
+                }
+            }
+        }
+    }
+
     /** Changes some settings: shown at once, sent, and put back if the server says no. */
     fun changeSettings(patch: org.json.JSONObject) {
         val before = settings.value

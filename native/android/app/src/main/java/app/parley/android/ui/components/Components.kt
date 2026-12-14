@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -42,6 +43,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -107,34 +109,35 @@ fun Avatar(name: String, hue: Int, photo: String, size: Dp, modifier: Modifier =
     LaunchedEffect(photo) {
         if (photo.isNotEmpty() && bmp == null) bmp = repo.picture(photo, maxSide = 256)
     }
-    Box(modifier.size(size)) {
+    // As the website's Avatar (ui.tsx): the photo, or the initials on the hue's two colours at 135°, with a soft white sheen
+    // over the top half (stronger on the colour than on a photo) and a hairline ring round a photo. Whether someone is online is
+    // said in words under their name, never as a dot on the picture.
+    Box(modifier.size(size).clip(shape)) {
         if (bmp != null) {
-            Image(bmp!!.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size).clip(shape))
+            Image(bmp!!.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(size))
         } else {
             val (a, b) = hueColors(hue)
-            // The hue's two colours across, a soft white sheen over the top half (as the website draws it).
-            Box(Modifier.size(size).clip(shape).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
-                Box(Modifier.matchParentSize().background(sheen()))
-                Txt(initials(name), P.type.headline.copy(fontSize = (size.value * 0.365f).sp, lineHeight = (size.value * 0.42f).sp, letterSpacing = 0.sp), color = Color.White, weight = FontWeight.SemiBold)
+            Box(Modifier.size(size).background(Brush.linearGradient(listOf(a, b))), contentAlignment = Alignment.Center) {
+                Txt(
+                    initials(name),
+                    P.type.headline.copy(
+                        fontSize = Math.round(size.value * 0.36f).sp,
+                        lineHeight = (size.value * 0.42f).sp,
+                        letterSpacing = 0.sp,
+                        shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.25f), androidx.compose.ui.geometry.Offset(0f, 1f), 1f),
+                    ),
+                    color = Color.White,
+                    weight = FontWeight.SemiBold,
+                )
             }
         }
-        if (online) {
-            val dot = (size.value * 0.26f).dp
-            Box(
-                Modifier.align(Alignment.BottomEnd).size(dot).clip(CircleShape).background(P.colors.background).padding((dot.value * 0.18f).dp).clip(CircleShape).background(P.colors.online),
-            )
-        }
+        Box(Modifier.fillMaxWidth().fillMaxHeight(0.5f).background(Brush.verticalGradient(listOf(Color.White.copy(alpha = if (bmp != null) 0.12f else 0.35f), Color.Transparent))))
+        if (bmp != null) Box(Modifier.matchParentSize().border(1.dp, Color.Black.copy(alpha = 0.08f), shape))
     }
 }
 
-fun initials(name: String): String {
-    val parts = name.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
-    return when {
-        parts.isEmpty() -> "?"
-        parts.size == 1 -> parts[0].take(2).uppercase()
-        else -> (parts[0].take(1) + parts[1].take(1)).uppercase()
-    }
-}
+/** lib/format.ts initials: the first letter of each of the first two words. */
+fun initials(name: String): String = name.split(" ").filter { it.isNotEmpty() }.take(2).joinToString("") { it.substring(0, it.offsetByCodePoints(0, 1)).uppercase() }
 
 /** A round button with its own solid background (header and footer controls never sit on a band). */
 @Composable
@@ -395,3 +398,62 @@ object Toasts {
         }
     }
 }
+
+/**
+ * ui.tsx Button, as the website draws it: a full pill, 44 high with 15 words at 500 (size md) or 36 with 14 (sm), pressed to
+ * 0.96. Metal (the main action), glass, ghost (words only), danger (red words) or destructive (red on a red tint, at 600, as
+ * Apple draws the button that confirms a deletion). Disabled: a faint wash and faint words, nothing lit.
+ */
+enum class ButtonKind { Metal, Glass, Ghost, Danger, Destructive }
+
+@Composable
+fun Button(
+    text: String,
+    modifier: Modifier = Modifier,
+    kind: ButtonKind = ButtonKind.Metal,
+    small: Boolean = false,
+    icon: LineIcon? = null,
+    enabled: Boolean = true,
+    busy: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val c = P.colors
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val scale by animateFloatAsState(if (pressed && enabled) 0.96f else 1f, androidx.compose.animation.core.tween(Motion.Base, easing = Motion.Ease), label = "btn")
+    val danger = c.danger
+    val ink = when {
+        !enabled && (kind == ButtonKind.Metal || kind == ButtonKind.Destructive) -> c.foreground.copy(alpha = 0.4f)
+        kind == ButtonKind.Metal -> c.metalText
+        kind == ButtonKind.Danger || kind == ButtonKind.Destructive -> danger
+        else -> c.foreground
+    }
+    val face = when {
+        !enabled && (kind == ButtonKind.Metal || kind == ButtonKind.Destructive) -> Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.08f))
+        kind == ButtonKind.Metal -> Modifier.metal(c, CircleShape)
+        kind == ButtonKind.Glass -> Modifier.glass(c, CircleShape)
+        kind == ButtonKind.Destructive -> Modifier.clip(CircleShape).background(danger.copy(alpha = if (pressed) 0.2f else 0.11f).compositeOver(c.card))
+        kind == ButtonKind.Danger -> Modifier.clip(CircleShape).background(if (pressed) danger.copy(alpha = 0.1f) else Color.Transparent)
+        else -> Modifier.clip(CircleShape).background(if (pressed) c.foreground.copy(alpha = 0.06f) else Color.Transparent)
+    }
+    Row(
+        modifier
+            .height(if (small) 36.dp else 44.dp)
+            .graphicsLayer { scaleX = scale; scaleY = scale; alpha = if (!enabled && kind != ButtonKind.Metal && kind != ButtonKind.Destructive) 0.4f else 1f }
+            .then(face)
+            .clickable(enabled = enabled && !busy, interactionSource = source, indication = null, onClick = onClick)
+            .semantics { role = Role.Button }
+            .padding(horizontal = if (small) 16.dp else 20.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+    ) {
+        if (busy) Spinner(ink, size = 16.dp)
+        else {
+            icon?.let { app.parley.android.ui.icons.Icon(it, ink, size = if (small) 15.dp else 17.dp, stroke = 1.9f) }
+            Txt(text, P.type.body.copy(fontSize = if (small) 14.sp else 15.sp, lineHeight = 20.sp), color = ink, weight = if (kind == ButtonKind.Destructive) FontWeight.SemiBold else FontWeight.Medium, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+fun DestructiveButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) = Button(text, modifier, ButtonKind.Destructive, onClick = onClick)

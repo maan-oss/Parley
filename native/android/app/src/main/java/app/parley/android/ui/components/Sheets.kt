@@ -1,0 +1,296 @@
+package app.parley.android.ui.components
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.parley.android.data.t
+import app.parley.android.ui.icons.Icon
+import app.parley.android.ui.icons.Lucide
+import app.parley.android.ui.theme.Motion
+import app.parley.android.ui.theme.P
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+
+/**
+ * The website's Sheet (ui.tsx) on a phone: a drawer from the foot of the screen over a dimmed one, rounded 28 at its top. A
+ * titled one shows its name big and plain at the start of its content beside a round close, and once that name has gone up
+ * under the top, a small pill with the name comes in in the middle; it follows a finger down and goes past 100 (or a flick).
+ * One drawer at a time: a sheet opened from inside another takes its place.
+ */
+class SheetSpec(val title: String?, val description: String? = null, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
+
+object Sheets {
+    private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false) }
+    private val stack = mutableStateListOf<Entry>()
+    private var seq = 0
+
+    fun show(spec: SheetSpec) {
+        stack.lastOrNull()?.leaving = true
+        stack.add(Entry(spec, ++seq))
+    }
+
+    fun show(title: String?, description: String? = null, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = show(SheetSpec(title, description, content))
+
+    /** Closes the top drawer. */
+    fun close() {
+        stack.lastOrNull { !it.leaving }?.leaving = true
+    }
+
+    val open: Boolean get() = stack.any { !it.leaving }
+
+    @Composable
+    fun Host() {
+        val top = stack.lastOrNull() ?: return
+        BackHandler(enabled = !top.leaving) { close() }
+        stack.toList().forEach { entry -> androidx.compose.runtime.key(entry.id) { Panel(entry) } }
+    }
+
+    @Composable
+    private fun Panel(entry: Entry) {
+        val c = P.colors
+        val density = LocalDensity.current
+        val window = LocalWindowInfo.current.containerSize
+        val rise = remember { Animatable(1f) }
+        val shade = remember { Animatable(0f) }
+        val pull = remember { Animatable(0f) }
+        var tall by remember { mutableStateOf(0) }
+        val scope = rememberCoroutineScope()
+        LaunchedEffect(Unit) {
+            launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
+            rise.animateTo(0f, Motion.springOf(0.36f, 0f))
+        }
+        LaunchedEffect(entry.leaving) {
+            if (!entry.leaving) return@LaunchedEffect
+            coroutineScope {
+                launch { shade.animateTo(0f, tween(220)) }
+                rise.animateTo(1f, tween(280, easing = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)))
+            }
+            stack.remove(entry)
+        }
+        val over = entry.spec.title != null
+        val statusTop = with(density) { WindowInsets.statusBars.getTop(this).toDp() }
+        val maxH = with(density) { window.height.toDp() } - maxOf(if (over) 76.dp else 10.dp, statusTop + if (over) 56.dp else 0.dp)
+        val drop = { if (tall > 0) tall.toFloat() else 3000f }
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+            // Pulled down, the screen behind brightens as the sheet goes.
+            val brighten = if (tall > 0) 1f - (pull.value / tall).coerceIn(0f, 1f) * 0.85f else 1f
+            Box(
+                Modifier.fillMaxSize()
+                    .graphicsLayer { alpha = shade.value * brighten }
+                    .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
+                    .pointerInput(Unit) { detectTapGestures { if (!entry.leaving) entry.leaving = true } },
+            )
+            val scroll = rememberScrollState()
+            val bigGone by remember { derivedStateOf { scroll.value > 30 } }
+            val pillOn by androidx.compose.animation.core.animateFloatAsState(if (over && bigGone) 1f else 0f, Motion.springOf(0.3f, 0f), label = "pill")
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = maxH)
+                    .onSizeChanged { tall = it.height }
+                    .graphicsLayer { translationY = rise.value * drop() + pull.value }
+                    .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
+                    .background(if (c.dark) Color(0xFF211F1C) else Color(0xFFF0EDE7))
+                    // Only the top of the sheet starts a drag, so its own lists still scroll with a finger.
+                    .pointerInput(Unit) {
+                        val tracker = VelocityTracker()
+                        detectVerticalDragGestures(
+                            onDragStart = { tracker.resetTracking() },
+                            onVerticalDrag = { change, dy ->
+                                if (scroll.value > 0 && pull.value <= 0f) return@detectVerticalDragGestures
+                                tracker.addPosition(change.uptimeMillis, change.position)
+                                change.consume()
+                                scope.launch { pull.snapTo((pull.value + if (pull.value + dy < 0) dy * 0.06f else dy).coerceAtLeast(-12f)) }
+                            },
+                            onDragEnd = {
+                                val v = tracker.calculateVelocity().y
+                                val dp = with(density) { pull.value.toDp().value }
+                                if (dp > 100 || (v > 600 * density.density && dp > 36)) entry.leaving = true
+                                else scope.launch { pull.animateTo(0f, Motion.springOf(0.3f, 0f)) }
+                            },
+                        )
+                    },
+            ) {
+                Column(Modifier.fillMaxWidth().verticalScroll(scroll).navigationBarsPadding()) {
+                    if (over) {
+                        Txt(
+                            entry.spec.title!!,
+                            P.type.title.copy(fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.52).sp),
+                            modifier = Modifier.padding(start = 20.dp, end = 64.dp, top = 14.dp, bottom = 12.dp).graphicsLayer { alpha = 1f - pillOn },
+                        )
+                        entry.spec.description?.let { Txt(it, P.type.subhead.copy(lineHeight = 19.25.sp), color = c.mutedForeground, modifier = Modifier.padding(start = 20.dp, end = 32.dp, bottom = 12.dp)) }
+                    } else Spacer(Modifier.height(16.dp))
+                    entry.spec.content(this) { if (!entry.leaving) entry.leaving = true }
+                }
+                if (over) {
+                    Box(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 10.dp)) {
+                        if (pillOn > 0.01f) Box(
+                            Modifier.align(Alignment.Center).padding(horizontal = 48.dp)
+                                .graphicsLayer { alpha = pillOn; val s = 0.86f + 0.14f * pillOn; scaleX = s; scaleY = s; translationY = (1f - pillOn) * 8.dp.toPx() }
+                                .glass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
+                        ) { Txt(entry.spec.title!!, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = FontWeight.SemiBold, maxLines = 1) }
+                        CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** ui.tsx CloseX, round: a glass circle of 36 with an X of 18 at 2.1, the words at 70%. */
+@Composable
+fun CloseX(modifier: Modifier = Modifier, label: String = t("common.close"), onClick: () -> Unit) {
+    val c = P.colors
+    val source = remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+    val scale by androidx.compose.animation.core.animateFloatAsState(if (pressed) 0.92f else 1f, tween(Motion.Base), label = "x")
+    Box(
+        modifier
+            .size(36.dp)
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .glass(c, CircleShape)
+            .clickable(interactionSource = source, indication = null, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) { Icon(Lucide.x, c.foreground.copy(alpha = 0.7f), size = 18.dp, stroke = 2.1f) }
+}
+
+/** A sheet's card of choices with one tick that travels to the one picked (chat-sheets.tsx MuteSheet's list, RadioMark). */
+@Composable
+fun RadioCard(rows: List<Triple<String, String, String?>>, picked: String?, onPick: (String) -> Unit) {
+    val c = P.colors
+    Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp).fillMaxWidth().glass(c, RoundedCornerShape(22.dp))) {
+        rows.forEachIndexed { i, (key, label, hint) ->
+            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
+            val source = remember { MutableInteractionSource() }
+            val pressed by source.collectIsPressedAsState()
+            androidx.compose.foundation.layout.Row(
+                Modifier.fillMaxWidth().heightIn(min = 60.dp).background(if (pressed) c.foreground.copy(alpha = 0.065f) else Color.Transparent)
+                    .clickable(interactionSource = source, indication = null) { onPick(key) }.padding(horizontal = 16.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Txt(label, P.type.bodyMedium)
+                    hint?.let { Txt(it, P.type.footnote, color = c.mutedForeground) }
+                }
+                RadioMark(picked == key)
+            }
+        }
+    }
+}
+
+/**
+ * ui.tsx PickMark (and RadioMark): an empty ring of 1.5 at 30%, filled with a metal disc and a tick drawn in for the one picked.
+ * A new pick fills in where it is (the disc springs up from 0.4 with a little overshoot, the tick draws after it, the ring goes).
+ */
+@Composable
+fun PickMark(on: Boolean, size: androidx.compose.ui.unit.Dp = 22.dp) {
+    val c = P.colors
+    val disc = remember { Animatable(if (on) 1f else 0f) }
+    val tick = remember { Animatable(if (on) 1f else 0f) }
+    val ring = remember { Animatable(if (on) 0f else 1f) }
+    LaunchedEffect(on) {
+        coroutineScope {
+            if (on) {
+                launch { disc.animateTo(1f, tween(360, easing = CubicBezierEasing(0.3f, 1.4f, 0.5f, 1f))) }
+                launch { kotlinx.coroutines.delay(110); tick.animateTo(1f, tween(260, easing = CubicBezierEasing(0.65f, 0f, 0.35f, 1f))) }
+                launch { kotlinx.coroutines.delay(170); ring.animateTo(0f, tween(120)) }
+            } else {
+                launch { ring.snapTo(1f) }
+                launch { tick.animateTo(0f, tween(110, easing = CubicBezierEasing(0.4f, 0f, 1f, 1f))) }
+                disc.animateTo(0f, tween(200, easing = CubicBezierEasing(0.4f, 0f, 1f, 1f)))
+            }
+        }
+    }
+    Box(Modifier.size(size), contentAlignment = Alignment.Center) {
+        if (ring.value > 0f) Box(Modifier.size(size).graphicsLayer { alpha = ring.value }.clip(CircleShape).border(1.5.dp, c.foreground.copy(alpha = 0.3f), CircleShape))
+        if (disc.value > 0f) {
+            val s = 0.4f + 0.6f * disc.value
+            Box(Modifier.size(size).graphicsLayer { scaleX = s; scaleY = s; alpha = disc.value.coerceIn(0f, 1f) }.metal(c, CircleShape, lifted = false), contentAlignment = Alignment.Center) {
+                val stroke = if (size >= 22.dp) 2.7f else 2.9f
+                androidx.compose.foundation.Canvas(Modifier.size(size * 0.66f)) {
+                    val k = this.size.width / 24f
+                    val path = androidx.compose.ui.graphics.Path().apply { moveTo(5.5f * k, 12.6f * k); lineTo(9.8f * k, 16.8f * k); lineTo(18.5f * k, 7.6f * k) }
+                    val measure = androidx.compose.ui.graphics.PathMeasure().apply { setPath(path, false) }
+                    val part = androidx.compose.ui.graphics.Path()
+                    measure.getSegment(0f, measure.length * tick.value, part, true)
+                    drawPath(part, c.metalText, style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke * k, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RadioMark(on: Boolean) = PickMark(on)
+
+/**
+ * ui.tsx ConfirmSheet: a question before something that can't be undone: what it does, then Cancel and the button that does
+ * it (a red one for what deletes).
+ */
+object Confirm {
+    fun show(title: String, body: String, label: String, danger: Boolean = false, run: () -> Unit) {
+        Sheets.show(title) { close ->
+            val c = P.colors
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 2.dp, bottom = 24.dp)) {
+                Txt(body, P.type.callout.copy(lineHeight = 23.5.sp), color = c.mutedForeground)
+                Spacer(Modifier.height(16.dp))
+                androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(10.dp)) {
+                    SecondaryButton(t("common.cancel"), Modifier.weight(1f)) { close() }
+                    if (danger) DestructiveButton(label, Modifier.weight(1f)) { run(); close() }
+                    else PrimaryButton(label, Modifier.weight(1f)) { run(); close() }
+                }
+            }
+        }
+    }
+}

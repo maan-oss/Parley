@@ -86,6 +86,9 @@ pub struct Inner {
     profile_lock: tokio::sync::Mutex<()>,
     /// Link cards by address (lib/e2e/flow.ts cardFor), asked for as a link is typed and kept ten minutes.
     cards: std::sync::Mutex<HashMap<String, (std::time::Instant, Arc<tokio::sync::OnceCell<Option<Value>>>)>>,
+    /// Own-sealed values as this device has seen them (lib/e2e/own.ts): words → cipher, and cipher → words, so sealing words
+    /// already held gives the same cipher back and an unchanged list hashes as the server's does.
+    own: std::sync::Mutex<(HashMap<String, String>, HashMap<String, Value>)>,
 }
 
 /// The first web link in some words, as the website finds it (lib/message-meta.ts firstLink): http or https, up to a space or
@@ -202,6 +205,7 @@ impl Engine {
             calls: std::sync::Mutex::new(HashMap::new()),
             profile_lock: tokio::sync::Mutex::new(()),
             cards: std::sync::Mutex::new(HashMap::new()),
+            own: std::sync::Mutex::new((HashMap::new(), HashMap::new())),
         });
         inner.load_copy();
         Arc::new(Engine { rt, inner })
@@ -599,6 +603,76 @@ impl Engine {
         });
     }
 
+    /// One of the website's own changes, as act() sends it (lib/ops.ts), for those that carry nothing sealed: a chat's pin,
+    /// mute, archive or unread mark, a shortcut, the Favourites order. Sent, then the copy is synced and the list redrawn.
+    pub async fn act(&self, op: String) -> Result<(), EngineError> {
+        let op: Value = serde_json::from_str(&op).map_err(|_| fail("failed"))?;
+        let kind = s(&op, "type").to_string();
+        match kind.as_str() {
+            "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" => {}
+            "chat" => {
+                // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
+                let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked"].contains(&k.as_str()))).unwrap_or(false);
+                if !ok {
+                    return Err(fail("sync.notAllowed"));
+                }
+            }
+            _ => return Err(fail("sync.notAllowed")),
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.commit(&op, &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// The person's folders, labels or broadcast lists ("folders", "labels", "broadcasts") with their names opened (lib/e2e/own.ts):
+    /// sealed under the account's vault key, so the server keeps "" and a cipher. One this device can't open yet keeps "".
+    pub async fn own_list(&self, key: String) -> String {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.own_list(&key).await.to_string() }).await.unwrap_or_else(|_| "[]".into())
+    }
+
+    /// Saves the person's folders or labels, each name sealed for their own devices before it goes (lib/e2e/own.ts sealName).
+    pub async fn set_own_list(&self, key: String, list: String) -> Result<(), EngineError> {
+        if key != "folders" && key != "labels" {
+            return Err(fail("sync.notAllowed"));
+        }
+        let list: Value = serde_json::from_str(&list).map_err(|_| fail("failed"))?;
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let vault = inner.account_key(true).await.ok_or_else(|| fail("own.locked"))?;
+                let mut sealed = Vec::new();
+                for item in list.as_array().cloned().unwrap_or_default() {
+                    let mut item = item;
+                    let name = s(&item, "name").trim().to_string();
+                    let cipher = inner.own_seal(&vault, &json!(name)).ok_or_else(|| fail("failed"))?;
+                    item["name"] = json!("");
+                    item["nameCipher"] = json!(cipher);
+                    sealed.push(item);
+                }
+                let op = if key == "folders" { json!({ "type": "folders", "folders": sealed }) } else { json!({ "type": "labels", "labels": sealed }) };
+                let res = inner.api.commit(&op, &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Changes the words of one of this person's messages. The edit is sealed like the message was.
     pub fn edit_message(&self, message_id: String, body: String) {
         let inner = self.inner.clone();
@@ -847,7 +921,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 30] = [
+        const ALLOWED: [&str; 32] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -882,6 +956,9 @@ impl Engine {
             "sendReportReason",
             // Accept on a message request, Stay on a group's safety card.
             "decideChatScreen",
+            // Report a bug (components/parley/feedback.tsx), and the person's own contact link for inviting someone (invite.tsx).
+            "sendFeedback",
+            "myContactLink",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));
@@ -924,6 +1001,13 @@ impl Engine {
             })
             .await
             .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// One of the account's own lists as the server keeps it (JSON, "null" when there is none): "shortcuts", "folders",
+    /// "labels", "favorites", "broadcasts", "mutedUpdates", "communities", "plus"... The screens read it as the website's
+    /// state does (State in lib/types.ts), so what they show is worked out the same way.
+    pub fn single(&self, key: String) -> String {
+        self.inner.copy.read().unwrap().singles.get(&key).map(|v| v.to_string()).unwrap_or_else(|| "null".into())
     }
 
     /// This person's settings as the server keeps them (JSON), for the settings screens.
@@ -1677,6 +1761,8 @@ impl Engine {
                     at: i(c, "at"),
                     duration_s: i(c, "duration"),
                     user_id: uid,
+                    chat_id: s(c, "chatId").to_string(),
+                    raw_json: c.to_string(),
                 }
             })
             .collect();
@@ -3035,6 +3121,48 @@ impl Inner {
     /// The account's own key, which the account's devices share (lib/import/vault.ts accountKey): kept here, or opened from the
     /// copy one of the other devices sealed to this one. With `create`, an account with no vault yet gets one, made here.
     /// Whenever this device holds the key, the account's devices still waiting for it are sent it.
+    fn own_seal(&self, vault: &str, value: &Value) -> Option<String> {
+        let plain = value.to_string();
+        if let Some(c) = self.own.lock().unwrap().0.get(&plain) {
+            return Some(c.clone());
+        }
+        let cipher = secret::seal_with(vault, value)?;
+        let mut own = self.own.lock().unwrap();
+        own.0.insert(plain, cipher.clone());
+        own.1.insert(cipher.clone(), value.clone());
+        Some(cipher)
+    }
+
+    fn own_open(&self, vault: &str, cipher: &str) -> Option<Value> {
+        if let Some(v) = self.own.lock().unwrap().1.get(cipher) {
+            return Some(v.clone());
+        }
+        let value = secret::open_with(vault, cipher)?;
+        let mut own = self.own.lock().unwrap();
+        own.0.insert(value.to_string(), cipher.to_string());
+        own.1.insert(cipher.to_string(), value.clone());
+        Some(value)
+    }
+
+    /// A list of the person's own with each sealed name opened (lib/e2e/own.ts openName).
+    async fn own_list(&self, key: &str) -> Value {
+        let list = self.copy.read().unwrap().singles.get(key).and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let sealed = list.iter().any(|x| !s(x, "nameCipher").is_empty());
+        let vault = if sealed { self.account_key(false).await } else { None };
+        Value::Array(
+            list.into_iter()
+                .map(|mut item| {
+                    let cipher = s(&item, "nameCipher").to_string();
+                    if !cipher.is_empty() {
+                        let name = vault.as_deref().and_then(|v| self.own_open(v, &cipher)).and_then(|n| n.as_str().map(String::from)).unwrap_or_default();
+                        item["name"] = json!(name);
+                    }
+                    item
+                })
+                .collect(),
+        )
+    }
+
     async fn account_key(&self, create: bool) -> Option<String> {
         let kept = self.e2e.plain_for("vault:key").and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from));
         let bytes = self.api.get_bytes("/api/vault").await.ok();
@@ -3577,11 +3705,32 @@ impl Inner {
                         at: i(m, "createdAt"),
                         waiting: opened.is_none(),
                         deleted: b(m, "deleted"),
+                        meta_json: m.get("meta").map(|x| x.to_string()).unwrap_or_else(|| "{}".into()),
                     }
                 });
-                let muted = match c.get("mutedUntil") {
-                    Some(Value::String(s)) => s == "always",
-                    Some(v) => v.as_i64().map(|t| t > now_ms()).unwrap_or(false),
+                let muted_until = match c.get("mutedUntil") {
+                    Some(Value::String(s)) if s == "always" => -1,
+                    Some(v) => v.as_i64().or_else(|| v.as_f64().map(|f| f as i64)).unwrap_or(0),
+                    None => 0,
+                };
+                let muted = muted_until == -1 || muted_until > now_ms();
+                // As awaitsReply in chat-list.tsx: the newest message that isn't a notice, a pin or deleted.
+                let awaits_reply = match last.get(&id) {
+                    Some((raw, opened)) => {
+                        let m = opened.as_ref().unwrap_or(raw);
+                        if !matches!(s(m, "kind"), "system" | "pin") && !b(m, "deleted") {
+                            s(m, "senderId") != me
+                        } else {
+                            self.store
+                                .chat_messages(&id, None, 40)
+                                .iter()
+                                .rev()
+                                .map(|(raw, opened)| opened.as_ref().unwrap_or(raw))
+                                .find(|m| !matches!(s(m, "kind"), "system" | "pin") && !b(m, "deleted"))
+                                .map(|m| s(m, "senderId") != me)
+                                .unwrap_or(false)
+                        }
+                    }
                     None => false,
                 };
                 let last_at = i(c, "lastAt").max(preview.as_ref().map(|p| p.at).unwrap_or(0));
@@ -3621,6 +3770,9 @@ impl Inner {
                     mentioned,
                     screen,
                     favorite,
+                    muted_until,
+                    awaits_reply,
+                    raw_json: c.to_string(),
                     id,
                     kind,
                     name,

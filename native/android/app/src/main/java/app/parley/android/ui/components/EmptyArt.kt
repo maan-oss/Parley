@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -49,16 +50,23 @@ fun EmptyArt(art: Art, size: Dp = 216.dp, modifier: Modifier = Modifier) {
     )
 }
 
-/** An empty screen: its picture, what is missing (17 semibold), what to do (14.5), and what can be done about it. */
+/**
+ * ui.tsx Empty: a picture, what is missing (17 semibold; 16 when compact), what to do (14.5, relaxed), and one way on. Compact
+ * (a filter with nothing in it) is smaller and closer; tight sits closer to the top.
+ */
 @Composable
-fun EmptyState(art: Art, title: String, text: String, modifier: Modifier = Modifier, artSize: Dp = 216.dp, actions: @Composable () -> Unit = {}) {
+fun EmptyState(art: Art, title: String, text: String?, modifier: Modifier = Modifier, artSize: Dp? = null, compact: Boolean = false, tight: Boolean = false, actions: @Composable () -> Unit = {}) {
     val c = P.colors
-    Column(modifier.fillMaxWidth().padding(horizontal = 36.dp, vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        EmptyArt(art, artSize)
-        Spacer(Modifier.height(12.dp))
-        Txt(title, P.type.headline.copy(fontSize = 17.sp, lineHeight = 25.5.sp, letterSpacing = (-0.17).sp), align = TextAlign.Center)
-        Spacer(Modifier.height(6.dp))
-        Txt(text, P.type.callout.copy(lineHeight = 23.5.sp), color = c.mutedForeground, align = TextAlign.Center)
+    val conf = androidx.compose.ui.platform.LocalConfiguration.current
+    val size = artSize ?: if (compact) 152.dp else (conf.screenWidthDp * 0.48f).coerceIn(168f, 208f).dp
+    Column(modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = if (compact) 40.dp else if (tight) 32.dp else 56.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        EmptyArt(art, size)
+        Spacer(Modifier.height(if (compact) 14.dp else 20.dp))
+        Txt(title, P.type.headline.copy(fontSize = if (compact) 16.sp else 17.sp, lineHeight = if (compact) 22.sp else 23.sp, letterSpacing = (if (compact) -0.16f else -0.17f).sp), align = TextAlign.Center)
+        if (text != null) {
+            Spacer(Modifier.height(6.dp))
+            Txt(text, P.type.callout.copy(lineHeight = 23.5.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.widthIn(max = 260.dp))
+        }
         actions()
     }
 }

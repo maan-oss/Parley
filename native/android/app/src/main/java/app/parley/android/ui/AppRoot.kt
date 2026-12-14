@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -35,11 +36,15 @@ import app.parley.android.ui.theme.P
 fun AppRoot() {
     val repo = ParleyApp.instance.repo
     val signedIn by repo.signedIn.collectAsStateWithLifecycle()
+    // Under a held thing's card the screen is frosted (held-veil: blur(24px)), as an iPhone's is.
+    val frost by androidx.compose.animation.core.animateDpAsState(if (app.parley.android.ui.components.Menus.frosted) 24.dp else 0.dp, androidx.compose.animation.core.tween(200), label = "frost")
     Box(Modifier.fillMaxSize().background(P.colors.background)) {
-        AnimatedContent(signedIn, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
+        AnimatedContent(signedIn, modifier = if (frost > 0.dp) Modifier.blur(frost) else Modifier, transitionSpec = { fadeIn(tween(260)) togetherWith fadeOut(tween(200)) }, label = "root") { inside ->
             if (inside) SignedIn() else AuthFlow()
         }
         app.parley.android.ui.components.Overlays.current?.invoke()
+        app.parley.android.ui.components.Sheets.Host()
+        app.parley.android.ui.components.Menus.Host()
         if (signedIn && app.parley.android.data.AppLock.locked) LockCover()
         if (signedIn) app.parley.android.calls.CallOverlay()
         app.parley.android.calls.CallPermissions.Host()

@@ -169,7 +169,7 @@ private fun say(code: String) = ERRORS[code] ?: ERRORS.entries.firstOrNull { cod
  * has words or is being typed in.
  */
 @Composable
-private fun FloatField(
+fun FloatField(
     value: String,
     onChange: (String) -> Unit,
     label: String,

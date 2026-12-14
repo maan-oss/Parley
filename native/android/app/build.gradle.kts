@@ -61,7 +61,18 @@ android {
     packaging {
         jniLibs { useLegacyPackaging = false }
     }
+    // The website's own words (public/i18n, written from lib/i18n by scripts/i18n-json.mjs), so every label reads exactly as
+    // it does there, in every language the website has.
+    sourceSets["main"].assets.srcDir(file("build/generated/words"))
 }
+
+// public/i18n/<lang>.<hash>.json → assets/i18n/<lang>.json
+val copyWords by tasks.registering(Copy::class) {
+    from(rootProject.file("../../public/i18n")) { include("*.json") }
+    into(layout.buildDirectory.dir("generated/words/i18n"))
+    rename { name -> name.substringBefore('.') + ".json" }
+}
+tasks.named("preBuild") { dependsOn(copyWords) }
 
 composeCompiler {
     stabilityConfigurationFiles.add(project.layout.projectDirectory.file("stability.conf"))

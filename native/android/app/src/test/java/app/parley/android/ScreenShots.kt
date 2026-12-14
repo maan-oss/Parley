@@ -1,6 +1,7 @@
 package app.parley.android
 
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.click
@@ -49,6 +50,28 @@ class ScreenShots {
     private fun shot(name: String) {
         compose.waitForIdle()
         compose.onRoot().captureRoboImage("$shots/$name.png")
+        rows(name)
+    }
+
+    /** Every piece of text on screen, top to bottom, with where it sits in dp: compared line by line with the website's page. */
+    private fun rows(name: String) {
+        val density = compose.density.density
+        val out = mutableListOf<String>()
+        fun walk(n: androidx.compose.ui.semantics.SemanticsNode) {
+            val c = n.config
+            val b = n.boundsInRoot
+            val texts = buildList<String> {
+                c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.forEach { add(it.text) }
+                c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.EditableText)?.let { if (it.text.isNotEmpty()) add(it.text) }
+                if (isEmpty()) c.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription)?.forEach { add("[$it]") }
+            }
+            if (texts.isNotEmpty() && b.width > 1 && b.bottom > 0 && b.top < 852 * density) {
+                out += "${(b.top / density).toInt()}\t${(b.left / density).toInt()}\t${texts.joinToString(" ").replace("\n", " ").take(80)}"
+            }
+            n.children.forEach { walk(it) }
+        }
+        walk(compose.onRoot(useUnmergedTree = true).fetchSemanticsNode())
+        File("$shots/$name.txt").writeText(out.distinct().joinToString("\n"))
     }
 
     private fun friend(name: String): Engine {
@@ -128,6 +151,18 @@ class ScreenShots {
         Thread.sleep(600)
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         shot("03-chats")
+        // Held, the chat lifts with its last messages over the frosted list, its menu under it.
+        compose.onNodeWithText("Ravi Kumar").performTouchInput { longClick() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("03b-chat-held")
+        app.parley.android.ui.components.Menus.close()
+        compose.mainClock.advanceTimeBy(600)
+        // The More menu, a card hung under its button.
+        compose.onNodeWithContentDescription("More").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("03c-chats-more")
+        app.parley.android.ui.components.Menus.close()
+        compose.mainClock.advanceTimeBy(600)
         compose.onNodeWithText("Ravi Kumar").performClick()
         shot("04-thread")
         compose.onNodeWithText("Bring Leo if he's free", substring = true).performTouchInput { longClick() }

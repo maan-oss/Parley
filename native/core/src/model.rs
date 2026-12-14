@@ -48,6 +48,12 @@ pub struct ChatRow {
     pub screen: String,
     /// In this person's Favourites (the other person for a one-to-one chat, the chat for a group).
     pub favorite: bool,
+    /// When the mute ends: 0 not muted, -1 always, else a time in ms.
+    pub muted_until: i64,
+    /// The last message that counts (calls, notices, pins and deleted ones aside) came from someone else: it waits on a reply.
+    pub awaits_reply: bool,
+    /// The chat as the server keeps it (JSON), for what the list reads straight from it (its safety card's details, say).
+    pub raw_json: String,
 }
 
 /// The newest message of a chat, as the chat list shows it.
@@ -63,6 +69,8 @@ pub struct Preview {
     pub at: i64,
     pub waiting: bool,
     pub deleted: bool,
+    /// The message's details (JSON), as the website's previewOf reads them: a voice note's length, a file's name, a call.
+    pub meta_json: String,
 }
 
 #[derive(uniffi::Record, Clone, Debug)]
@@ -142,6 +150,10 @@ pub struct CallRow {
     pub result: String,
     pub at: i64,
     pub duration_s: i64,
+    /// A group's call: the group. "" for a one-to-one call.
+    pub chat_id: String,
+    /// The call as the log keeps it (JSON: a call link's `link`, a voice chat's `voiceChat`...), as CallLog in lib/types.ts.
+    pub raw_json: String,
 }
 
 /// One person's status updates, as the Updates tab lists them.

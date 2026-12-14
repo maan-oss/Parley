@@ -48,3 +48,23 @@ fun Modifier.metal(c: Palette, shape: Shape, lifted: Boolean = true): Modifier =
 /** The soft top-half sheen over a coloured avatar (a white wash fading out by the middle). */
 fun sheen(): Brush = Brush.verticalGradient(0f to Color.White.copy(alpha = 0.35f), 0.5f to Color.Transparent, startY = 0f)
 
+
+/**
+ * crisp-face (globals.css): what stands over the chat and a held thing's card: a solid face, a hairline edge and a short shadow
+ * close under it (0 0 0 .5px black .08, 0 1px 2px black .06, 0 6px 14px -8px black .22; at night a white hairline and deeper
+ * shadows).
+ */
+fun Modifier.crisp(c: Palette, shape: Shape): Modifier = this
+    .dropShadow(shape, Shadow(radius = if (c.dark) 18.dp else 14.dp, spread = (-8).dp, color = Color.Black.copy(alpha = if (c.dark) 0.55f else 0.22f), offset = DpOffset(0.dp, if (c.dark) 8.dp else 6.dp)))
+    .dropShadow(shape, Shadow(radius = 2.dp, color = Color.Black.copy(alpha = if (c.dark) 0.35f else 0.06f), offset = DpOffset(0.dp, 1.dp)))
+    .dropShadow(shape, Shadow(radius = 0.dp, spread = 0.5.dp, color = if (c.dark) Color.White.copy(alpha = 0.08f) else Color.Black.copy(alpha = 0.08f)))
+    .clip(shape)
+    .background(c.surface)
+
+/** menu-surface: a sheet's and a computer menu's face (the surface, a glass line, a long soft shadow). */
+fun Modifier.menuSurface(c: Palette, shape: Shape): Modifier = this
+    .dropShadow(shape, Shadow(radius = 2.dp, color = Color.Black.copy(alpha = 0.05f), offset = DpOffset(0.dp, 1.dp)))
+    .dropShadow(shape, Shadow(radius = 48.dp, spread = (-22).dp, color = Color.Black.copy(alpha = 0.45f), offset = DpOffset(0.dp, 22.dp)))
+    .clip(shape)
+    .background(c.surface)
+    .border(1.dp, c.glassLine, shape)

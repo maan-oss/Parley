@@ -1,5 +1,13 @@
 package app.parley.android.ui
 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.sp
 import app.parley.android.ui.components.glass
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.animation.core.animateDpAsState
@@ -55,12 +63,14 @@ import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.updates.UpdatesScreen
 
-enum class Tab(val label: String, val icon: LineIcon) {
-    Chats("Chats", Lucide.messageCircle),
-    Updates("Updates", Glyphs.updates),
-    Connect("Connect", Glyphs.connect),
-    Calls("Calls", Lucide.phone),
-    Settings("Settings", Lucide.settings),
+enum class Tab(val key: String, val icon: LineIcon) {
+    Chats("chats.nav.chats", Lucide.messageCircle),
+    Updates("chats.nav.updates", Glyphs.updates),
+    Connect("chats.nav.people", Glyphs.connect),
+    Calls("chats.nav.calls", Glyphs.phone),
+    Settings("chats.nav.settings", Lucide.settings);
+
+    val label: String get() = app.parley.android.data.t(key)
 }
 
 /** Space the floating tab bar takes at the foot of a tab's list, so its last row can scroll clear of it. */
@@ -114,53 +124,75 @@ fun MainScreen(nav: Navigator) {
     }
 }
 
-/** The floating bar of tabs: a rounded card of its own, no band behind it. The open tab sits in a pill that slides across. */
+/**
+ * The phone's tab bar (shell.tsx TabBarView): strong glass, 28 round, 6 inside it and 12 from the sides and 10 above the
+ * phone's own bar; each tab 54 high, its icon (22, at 1.7) over its name (11, at 500) 2 apart. The open tab is the lens's:
+ * a soft ink pill that slides across, the icon there in its solid form. Chats carries the unread count.
+ */
 @Composable
 private fun TabBar(current: Tab, modifier: Modifier, onPick: (Tab) -> Unit) {
     val c = P.colors
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val unread = chats.count { it.unread > 0 && !it.locked && it.screen.isEmpty() && !(it.mutedUntil == -1L || it.mutedUntil > System.currentTimeMillis()) }
     var width by remember { mutableStateOf(0) }
     val density = LocalDensity.current
-    val slot = with(density) { (width / Tab.entries.size).toDp() }
-    val pillX by animateDpAsState(slot * current.ordinal, Motion.snappy.let { androidx.compose.animation.core.spring(dampingRatio = 0.8f, stiffness = 600f) }, label = "pill")
-    Box(
-        modifier
-            .navigationBarsPadding()
-            .padding(horizontal = 12.dp, vertical = 6.dp)
-            .fillMaxWidth()
-            .height(68.dp)
-            // The website's tab bar: glass (a touch see-through) with its fine line and soft shadow, 28 round.
-            .glass(c, RoundedCornerShape(28.dp), floating = true)
-            .background(c.card.copy(alpha = 0.6f))
-            .onSizeChanged { width = it.width },
-    ) {
-        if (width > 0) {
-            Box(
-                Modifier
-                    .offset(x = pillX)
-                    .width(slot)
-                    .fillMaxHeight()
-                    .padding(horizontal = 6.dp, vertical = 7.dp)
-                    .clip(CircleShape)
-                    .background(c.foreground.copy(alpha = 0.09f)),
-            )
-        }
-        Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-            for (t in Tab.entries) {
-                val on = t == current
-                val pop by animateFloatAsState(if (on) 1f else 0.94f, Motion.press, label = "pop")
-                Column(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .press(scaleTo = 0.9f, haptic = true) { onPick(t) },
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Icon(t.icon, if (on) c.foreground else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop; scaleY = pop }, size = 22.dp, stroke = 1.7f, filled = on && (t == Tab.Chats || t == Tab.Calls))
-                    Spacer(Modifier.height(4.dp))
-                    Txt(t.label, P.type.tab, color = if (on) c.foreground else c.mutedForeground)
+    val cell = with(density) { ((width - 12.dp.roundToPx()).coerceAtLeast(0) / Tab.entries.size).toDp() }
+    val lensX by animateDpAsState(cell * current.ordinal, androidx.compose.animation.core.spring(dampingRatio = 40f / (2f * kotlin.math.sqrt(620f)), stiffness = 620f), label = "lens")
+    Box(modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, bottom = 10.dp), contentAlignment = Alignment.BottomCenter) {
+        Box(
+            Modifier
+                .widthIn(max = 400.dp)
+                .fillMaxWidth()
+                .height(66.dp)
+                .dropShadow(RoundedCornerShape(28.dp), androidx.compose.ui.graphics.shadow.Shadow(radius = 44.dp, spread = (-18).dp, color = Color.Black.copy(alpha = 0.5f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 18.dp)))
+                .clip(RoundedCornerShape(28.dp))
+                .background(if (c.dark) Color(0xE624221E) else Color(0xE0FBF8F2))
+                .border(1.dp, c.glassLine, RoundedCornerShape(28.dp))
+                .onSizeChanged { width = it.width }
+                .padding(6.dp),
+        ) {
+            if (width > 0) Box(Modifier.offset(x = lensX).width(cell).fillMaxHeight().clip(CircleShape).background(c.foreground.copy(alpha = 0.09f)))
+            Row(Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
+                for (t in Tab.entries) {
+                    val on = t == current
+                    Column(
+                        Modifier.weight(1f).height(54.dp).clickable(interactionSource = null, indication = null) { onPick(t) }
+                            .semantics { contentDescription = if (t == Tab.Chats && unread > 0) app.parley.android.data.t("chats.nav.badgeChats", "count" to unread).let { w -> if (w.startsWith("chats.")) t.label else w } else t.label },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                    ) {
+                        Box {
+                            TabIcon(t, on, if (on) c.foreground else c.mutedForeground)
+                            if (t == Tab.Chats && unread > 0) Box(
+                                Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-6).dp).border(2.dp, c.background, CircleShape).padding(2.dp)
+                                    .height(17.dp).widthIn(min = 17.dp).clip(CircleShape).background(c.badge).padding(horizontal = 4.dp),
+                                contentAlignment = Alignment.Center,
+                            ) { Txt(if (unread > 99) "99+" else app.parley.android.data.Fmt.number(unread), P.type.tab.copy(fontSize = 10.sp, lineHeight = 17.sp), color = c.badgeText, weight = androidx.compose.ui.text.font.FontWeight.Bold) }
+                        }
+                        Txt(t.label, P.type.tab.copy(lineHeight = 13.75.sp), color = if (on) c.foreground else c.mutedForeground, maxLines = 1)
+                    }
                 }
             }
         }
+    }
+}
+
+/** A tab's icon: the outline at 1.7, or in the open tab its solid form (shell.tsx TabIcon). */
+@Composable
+private fun TabIcon(t: Tab, on: Boolean, tint: Color) {
+    val s = 22.dp
+    when (t) {
+        Tab.Chats -> Icon(Lucide.messageCircle, tint, size = s, stroke = if (on) 2f else 1.7f, filled = on)
+        Tab.Updates -> Box {
+            Icon(Glyphs.updatesRing, tint, size = s, stroke = if (on) 2.3f else 1.7f)
+            Icon(Glyphs.updatesPerson, tint, size = s, stroke = if (on) 2.3f else 1.7f, filled = true)
+        }
+        Tab.Connect -> Box {
+            Icon(Glyphs.connectHand, tint, size = s, stroke = if (on) 2.3f else 1.7f)
+            Icon(Glyphs.connectSwish, tint, size = s, stroke = if (on) 2.3f else 1.7f)
+        }
+        Tab.Calls -> Icon(Glyphs.phone, tint, size = s, stroke = if (on) 2f else 1.7f, filled = on)
+        Tab.Settings -> if (on) Icon(Glyphs.gearSolid, tint, size = s, stroke = 1f, filled = true) else Icon(Lucide.settings, tint, size = s, stroke = 1.7f)
     }
 }
