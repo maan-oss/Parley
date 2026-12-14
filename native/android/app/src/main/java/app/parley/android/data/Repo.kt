@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import android.util.LruCache
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -152,6 +153,25 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         engine.sendText(chatId, text, replyTo)
     } catch (e: EngineException) {
         null
+    }
+
+    /**
+     * Sends photos picked together as one album (one photo goes as a photo): each sized off the main thread, three at a time,
+     * then sealed and sent. It shows in the chat at once. False when none could be read.
+     */
+    suspend fun sendAlbum(context: android.content.Context, chatId: String, uris: List<android.net.Uri>, caption: String, replyTo: String?): Boolean = withContext(Dispatchers.Default) {
+        val full = settings.value.optBoolean("fullQualityPhotos", false)
+        val prepared = kotlinx.coroutines.coroutineScope {
+            uris.chunked(3).flatMap { batch -> batch.map { u -> async { Photos.prepare(context, u, if (full) 4096 else Photos.STANDARD) } }.map { it.await() } }
+        }.filterNotNull()
+        if (prepared.isEmpty()) return@withContext false
+        val id = try {
+            engine.sendAlbum(chatId, prepared.map { uniffi.parley_core.AlbumPhoto(it.bytes, it.mime, it.width, it.height, it.thumb) }, caption, replyTo)
+        } catch (e: EngineException) { return@withContext false }
+        // The pictures just made are the ones the album shows: kept, so it draws at once without opening them again.
+        engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.forEachIndexed { k, m -> prepared.getOrNull(k)?.let { pictures.put(m.src, it.bitmap) } }
+        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        true
     }
 
     /** Sends a photo picked from the phone: sized and sealed off the main thread; it shows in the chat at once. */

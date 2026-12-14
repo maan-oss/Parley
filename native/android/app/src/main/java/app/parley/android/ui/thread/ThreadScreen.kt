@@ -142,7 +142,11 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     var menuFor by remember { mutableStateOf<MessageRow?>(null) }
     var viewing by remember { mutableStateOf<String?>(null) }
     var picked by remember { mutableStateOf<android.net.Uri?>(null) }
-    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia()) { uri -> if (uri != null) picked = uri }
+    // Photos and videos: one is seen full size before it goes; several go as an album (the photos) and videos of their own.
+    var pickedMany by remember { mutableStateOf<List<android.net.Uri>>(emptyList()) }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(30)) { uris ->
+        if (uris.size == 1) picked = uris[0] else if (uris.size > 1) pickedMany = uris
+    }
     val pickDoc = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
             repo.startDocument(context, chatId, uri, replyTo?.id)
@@ -318,8 +322,15 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
             val isVideo = remember(uri) { context.contentResolver.getType(uri)?.startsWith("video/") == true }
             if (isVideo) VideoSend(uri, chatId, replyTo?.id, done) else PhotoSend(uri, chatId, replyTo?.id, done)
         }
+        if (pickedMany.isNotEmpty()) AlbumSend(pickedMany, chatId, replyTo?.id) {
+            pickedMany = emptyList(); replyTo = null; scope.launch { list.animateScrollToItem(0) }
+        }
         viewing?.let { src ->
-            if (src.startsWith("once:")) {
+            if (src.startsWith("album:")) {
+                val parts = src.split(":", limit = 3)
+                val album = remember(src) { repo.engine.messages(chatId, null, 400).firstOrNull { it.id == parts[1] }?.media.orEmpty() }
+                if (album.isEmpty()) viewing = null else AlbumViewer(album, parts[2].toIntOrNull() ?: 0) { viewing = null }
+            } else if (src.startsWith("once:")) {
                 val parts = src.split(":", limit = 3)
                 OnceViewer(parts[1], parts[2] == "video") { viewing = null }
             } else if (src.startsWith("video:")) {

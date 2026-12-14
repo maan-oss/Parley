@@ -901,4 +901,39 @@ class ScreenShots {
         compose.onNodeWithContentDescription("Send").performClick()
         waitFor("sent with Ravi named") { repo.engine.messages(g, null, 20).any { it.mine && it.body == "Yes! @Ravi Kumar bring the map" && it.metaJson.contains(ids[1]) } }
     }
+
+    private fun photo(rgb: IntArray, k: Int): uniffi.parley_core.AlbumPhoto {
+        val bmp = android.graphics.Bitmap.createBitmap(900, 900, android.graphics.Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(bmp).apply {
+            drawColor(android.graphics.Color.rgb(rgb[0], rgb[1], rgb[2]))
+            val p = android.graphics.Paint().apply { color = android.graphics.Color.argb(80, 255, 255, 255) }
+            drawCircle(250f + k * 100f, 450f, 220f, p)
+        }
+        val out = java.io.ByteArrayOutputStream().also { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 85, it) }
+        return uniffi.parley_core.AlbumPhoto(out.toByteArray(), "image/jpeg", 900, 900, app.parley.android.data.Photos.thumbOf(bmp))
+    }
+
+    @Test
+    fun albums() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val colours = listOf(intArrayOf(36, 110, 170), intArrayOf(31, 111, 92), intArrayOf(200, 120, 60), intArrayOf(120, 80, 160), intArrayOf(230, 190, 80), intArrayOf(90, 90, 90))
+        ravi.sendAlbum(chat, colours.take(3).mapIndexed { k, c -> photo(c, k) }, "", null)
+        ravi.sendAlbum(chat, colours.mapIndexed { k, c -> photo(c, k) }, "Saturday at Purling Brook Falls", null)
+        waitFor("two albums") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).count { it.kind == "album" && !it.waiting } == 2 }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitForIdle()
+        Thread.sleep(1500)
+        pumpUntil("pictures") { true }
+        shot("63-albums")
+        compose.onNodeWithText("+2").performClick()
+        compose.waitForIdle()
+        Thread.sleep(800)
+        pumpUntil("viewer") { compose.onAllNodesWithText("4 of 6").fetchSemanticsNodes().isNotEmpty() }
+        shot("64-album-viewer")
+    }
 }

@@ -628,3 +628,25 @@ fn mentions_natively() {
     let all = a.send_text_mentioning(group.clone(), "@everyone meeting moved".into(), None, vec![], true).unwrap();
     wait_for(&rt, "everyone", || b.messages(group.clone(), None, 20).iter().any(|m| m.id == all && m.meta_json.contains("mentionAll")));
 }
+
+/// Photos picked together go as one album, in the website's form: each photo sealed with its own key, the caption in the
+/// meta. The person it goes to opens every photo, and sees the caption as the album's words.
+#[test]
+fn album_natively() {
+    use parley_core::model::AlbumPhoto;
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    let photos: Vec<AlbumPhoto> = (0..3u8).map(|k| AlbumPhoto { bytes: vec![k; 4000 + k as usize], mime: "image/jpeg".into(), width: 800, height: 600, thumb: format!("data:image/webp;base64,AAA{k}") }).collect();
+    let sent = a.send_album(chat.clone(), photos, "Saturday at the falls".into(), None).unwrap();
+    wait_for(&rt, "Ana's album sent", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.ticks != "sending" && m.ticks != "failed"));
+    wait_for(&rt, "Ben's album", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.kind == "album" && m.media.len() == 3 && m.body == "Saturday at the falls"));
+    let row = b.messages(chat.clone(), None, 20).into_iter().find(|m| m.id == sent).unwrap();
+    assert_eq!(row.media[2].thumb, "data:image/webp;base64,AAA2");
+    for (k, r) in row.media.iter().enumerate() {
+        let bytes = rt.block_on(b.media(r.src.clone())).expect("open a photo");
+        assert_eq!(bytes, vec![k as u8; 4000 + k]);
+    }
+    assert!(b.chats().iter().any(|c| c.id == chat && c.preview.as_ref().map(|p| p.text == "Saturday at the falls").unwrap_or(false)));
+}

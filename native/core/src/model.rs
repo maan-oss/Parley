@@ -283,3 +283,13 @@ pub struct EventView {
     /// This person's answer: "yes", "maybe", "no" or "".
     pub mine: String,
 }
+
+/// One photo of an album being sent: already sized and encoded by the app, with its tiny preview.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct AlbumPhoto {
+    pub bytes: Vec<u8>,
+    pub mime: String,
+    pub width: i32,
+    pub height: i32,
+    pub thumb: String,
+}

@@ -220,7 +220,7 @@ private fun PreviewLine(chat: ChatRow, typing: Map<String, String>) {
 fun previewText(kind: String, text: String): String = when (kind) {
     "image" -> text.ifBlank { "Photo" }
     "video" -> text.ifBlank { "Video" }
-    "album" -> "Photos"
+    "album" -> text.ifBlank { "Photos" }
     "voice" -> "Voice message"
     "document" -> "Document"
     "sticker" -> "Sticker"

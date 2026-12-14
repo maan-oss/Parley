@@ -385,6 +385,46 @@ impl Engine {
         Ok(id)
     }
 
+    /// Sends several photos as one album (lib/types.ts: kind "album", meta.items in the clear for the server, the first four
+    /// photos' tiny previews and the caption sealed), as the website does. Each photo is sealed with a key of its own; they go up
+    /// before the message does. One photo goes as a photo. Shows at once. Returns the message's id.
+    pub fn send_album(&self, chat_id: String, photos: Vec<crate::model::AlbumPhoto>, caption: String, reply_to: Option<String>) -> Result<String, EngineError> {
+        if photos.is_empty() || photos.len() > 100 {
+            return Err(fail("media.tooManyPhotos"));
+        }
+        if photos.len() == 1 {
+            let p = photos.into_iter().next().unwrap();
+            return self.send_photo(chat_id, p.bytes, p.mime, p.width, p.height, p.thumb, caption, reply_to);
+        }
+        let dir = format!("{}/outbox", self.inner.dir.trim_end_matches('/'));
+        std::fs::create_dir_all(&dir).map_err(|_| fail("store"))?;
+        let mut items = Vec::new();
+        let mut thumbs = Vec::new();
+        let mut files = Vec::new();
+        for (k, p) in photos.iter().enumerate() {
+            let (sealed, record) = crate::media::seal_file(&p.bytes, &p.mime).ok_or_else(|| fail("media.seal"))?;
+            let media_id = crate::b64::random_id(16);
+            std::fs::write(format!("{dir}/{media_id}"), &sealed).map_err(|_| fail("store"))?;
+            self.inner.store.set("media", &media_id, &record).map_err(|_| fail("store"))?;
+            items.push(json!({ "src": format!("/media/{media_id}"), "w": p.width, "h": p.height }));
+            if k < 4 {
+                thumbs.push(p.thumb.clone());
+            }
+            files.push(json!({ "id": media_id }));
+        }
+        let mut meta = json!({ "items": items });
+        if thumbs.iter().all(|t| !t.is_empty()) {
+            meta["thumbs"] = json!(thumbs);
+        }
+        if !caption.trim().is_empty() {
+            meta["caption"] = json!(caption.trim());
+        }
+        let id = self.inner.queue_message_with(&chat_id, "album", String::new(), meta, reply_to, files)?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
     /// Older messages of a chat from the server, a page at a time (as the chat is scrolled up). Returns whether more remain.
     pub async fn load_older(&self, chat_id: String) -> bool {
         let inner = self.inner.clone();
@@ -3306,6 +3346,8 @@ impl Inner {
                             (None, _) => String::new(),
                             (Some(_), "poll") => m.get("meta").map(|x| s(x, "question").to_string()).unwrap_or_default(),
                             (Some(_), "event") => m.get("meta").map(|x| s(x, "title").to_string()).unwrap_or_default(),
+                            // A caption the website put in the meta (its photos, albums and videos have no words of their own).
+                            (Some(_), "image" | "album" | "video") if s(m, "body").is_empty() => m.get("meta").map(|x| s(x, "caption").to_string()).unwrap_or_default(),
                             _ => s(m, "body").to_string(),
                         },
                         mine: sender == me,
@@ -3411,7 +3453,14 @@ impl Inner {
             mine: sender == me,
             sender_id: sender,
             kind: s(m, "kind").to_string(),
-            body: if opened.is_some() { s(m, "body").to_string() } else { String::new() },
+            // A photo, album or video's caption is in its meta when the website sent it (the words are empty).
+            body: if opened.is_some() {
+                let body = s(m, "body");
+                let caption = m.get("meta").map(|x| s(x, "caption")).unwrap_or("");
+                if body.is_empty() && !caption.is_empty() && ["image", "album", "video", "document"].contains(&s(m, "kind")) { caption.to_string() } else { body.to_string() }
+            } else {
+                String::new()
+            },
             created_at: i(m, "createdAt"),
             ticks: s(m, "ticks").to_string(),
             edited: b(m, "edited"),

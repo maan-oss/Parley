@@ -117,7 +117,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             }
         }
         m.reply?.let { r -> ReplyQuote(if (r.mine) "You" else r.senderName, r.text.ifEmpty { previewText(r.kind, "") }, mine, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp)) }
-        if (isGif) GifBlock(m, maxWidth) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
+        if (isGif) GifBlock(m, maxWidth) else if (hasMedia && m.kind == "album" && m.media.size > 1) AlbumBlock(m, maxWidth, onOpenMedia) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
         when {
             m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)

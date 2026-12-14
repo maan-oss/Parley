@@ -126,7 +126,7 @@ fn media_id(src: &str) -> Option<&str> {
 pub fn refs_of(kind: &str, meta: &Value, plain: Option<&Value>) -> Vec<MediaRef> {
     let keys = plain.and_then(|p| p.get("media"));
     let get_i = |v: &Value, k: &str| v.get(k).and_then(|x| x.as_f64()).unwrap_or(0.0);
-    let one = |src: &str, w: f64, h: f64| -> MediaRef {
+    let one = |src: &str, w: f64, h: f64, thumb: &str| -> MediaRef {
         let record = media_id(src).and_then(|id| keys.and_then(|k| k.get(id)));
         MediaRef {
             src: src.to_string(),
@@ -134,7 +134,7 @@ pub fn refs_of(kind: &str, meta: &Value, plain: Option<&Value>) -> Vec<MediaRef>
             width: w as i32,
             height: h as i32,
             duration_ms: (get_i(meta, "duration") * 1000.0) as i64,
-            thumb: meta.get("thumb").and_then(|t| t.as_str()).unwrap_or("").to_string(),
+            thumb: thumb.to_string(),
             size: get_i(meta, "size") as i64,
         }
     };
@@ -142,10 +142,18 @@ pub fn refs_of(kind: &str, meta: &Value, plain: Option<&Value>) -> Vec<MediaRef>
         "album" => meta
             .get("items")
             .and_then(|x| x.as_array())
-            .map(|items| items.iter().filter_map(|it| Some(one(it.get("src")?.as_str()?, get_i(it, "w"), get_i(it, "h")))).collect())
+            // An album's first four photos have tiny previews (meta.thumbs), in order.
+            .map(|items| {
+                let thumbs = meta.get("thumbs").and_then(|t| t.as_array());
+                items
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(k, it)| Some(one(it.get("src")?.as_str()?, get_i(it, "w"), get_i(it, "h"), thumbs.and_then(|t| t.get(k)).and_then(|t| t.as_str()).unwrap_or(""))))
+                    .collect()
+            })
             .unwrap_or_default(),
         _ => match meta.get("src").and_then(|x| x.as_str()) {
-            Some(src) if !src.is_empty() => vec![one(src, get_i(meta, "w"), get_i(meta, "h"))],
+            Some(src) if !src.is_empty() => vec![one(src, get_i(meta, "w"), get_i(meta, "h"), meta.get("thumb").and_then(|t| t.as_str()).unwrap_or(""))],
             _ => vec![],
         },
     }

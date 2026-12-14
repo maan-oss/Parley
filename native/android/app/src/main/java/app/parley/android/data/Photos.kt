@@ -32,7 +32,7 @@ object Photos {
     }
 
     /** Decoded at the size it is sent at, in hardware where the phone can (ImageDecoder reads the camera's rotation itself). */
-    private fun decode(context: Context, uri: Uri, maxSide: Int): Bitmap? = try {
+    fun decode(context: Context, uri: Uri, maxSide: Int): Bitmap? = try {
         if (Build.VERSION.SDK_INT >= 28) {
             ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
                 val w = info.size.width
