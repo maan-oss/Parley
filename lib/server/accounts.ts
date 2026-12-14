@@ -201,7 +201,8 @@ export async function cookieSecure(): Promise<boolean> {
 export function deviceLabel(userAgent: string): string {
   const ua = userAgent;
   const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : /Mac OS X/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "Unknown device";
-  const browser = /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
+  // The Android app (native/core/src/api.rs USER_AGENT) is Parley itself, not a browser.
+  const browser = /ParleyApp/.test(ua) ? "Parley" : /Edg\//.test(ua) ? "Edge" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "Browser";
   return `${browser} on ${os}`;
 }
 

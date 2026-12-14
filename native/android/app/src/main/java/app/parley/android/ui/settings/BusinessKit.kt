@@ -422,7 +422,7 @@ internal fun BusinessDetails(userId: String, card: JSONObject, preview: Boolean,
                     Txt(t("info.business.catalogueFailed"), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground)
                     Button(t("common.tryAgain"), kind = ButtonKind.Glass, small = true) { tries++ }
                 }
-                list == null -> Box(Modifier.fillMaxWidth().height(120.dp), contentAlignment = Alignment.Center) { Spinner(c.mutedForeground) }
+                list == null -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 3)
                 list.isEmpty() -> Txt(t("info.business.catalogueEmpty"), P.type.body.copy(fontSize = 14.sp), color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 24.dp))
                 else -> CatalogueGrid(list, 6) { itemSheet(it, if (preview) null else onAsk?.let { a -> { a(it) } }) }
             }

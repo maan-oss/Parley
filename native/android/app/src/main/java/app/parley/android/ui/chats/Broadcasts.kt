@@ -357,7 +357,7 @@ private fun RecipientPicker(people: List<uniffi.parley_core.Person>?, picked: Li
         SearchField(q, { q = it }, t("groups.broadcast.search"))
         LazyColumn(Modifier.fillMaxWidth().padding(top = 8.dp), contentPadding = PaddingValues(bottom = 8.dp)) {
             if (people == null) item(key = "loading") {
-                Row(Modifier.fillMaxWidth().padding(24.dp), horizontalArrangement = Arrangement.Center) { Spinner(c.mutedForeground) }
+                app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 3)
             }
             items(shown, key = { it.id }) { u ->
                 val on = u.id in picked

@@ -241,7 +241,7 @@ fun ConnectScreen(nav: Navigator) {
                         }
                         pickingInterest -> EmptyState(Art.People, t("meet.people.interestPick"), null, tight = true)
                         cardsFailed -> EmptyState(Art.Offline, t("meet.people.loadFailed"), null, tight = true) { Spacer(Modifier.height(20.dp)); Button(t("meet.people.retry"), kind = ButtonKind.Glass, onClick = bump) }
-                        cards == null -> Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.mutedForeground) }
+                        cards == null -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Cards, 3)
                         cards!!.isEmpty() -> EmptyState(Art.People, t("meet.people.emptyTitle"), null, tight = true) { Spacer(Modifier.height(20.dp)); Button(t("meet.people.emptyButton"), kind = ButtonKind.Glass, onClick = setup) }
                         else -> Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             cards!!.forEach { card ->
@@ -261,7 +261,7 @@ fun ConnectScreen(nav: Navigator) {
             Box(Modifier.padding(top = 16.dp)) {
                 when {
                     listsFailed -> EmptyState(Art.Offline, t("meet.people.loadFailed"), null, tight = true) { Spacer(Modifier.height(20.dp)); Button(t("meet.people.retry"), kind = ButtonKind.Glass, onClick = bump) }
-                    l == null -> Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.mutedForeground) }
+                    l == null -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 4)
                     l.first.isEmpty() && l.second.isEmpty() -> EmptyState(Art.Requests, t("meet.requests.emptyTitle"), t("meet.requests.emptyText"), tight = true)
                     else -> Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(28.dp)) {
                         if (l.first.isNotEmpty()) Column {

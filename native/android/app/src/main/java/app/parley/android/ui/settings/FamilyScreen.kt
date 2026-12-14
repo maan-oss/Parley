@@ -272,7 +272,7 @@ private fun codeSheet() {
             Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                 when (f) {
                     "arrived" -> arrived?.let { ConfirmPanel(it, card = false) { close() } }
-                    "loading" -> Box(Modifier.fillMaxWidth().height(420.dp), contentAlignment = Alignment.Center) { Spinner(c.mutedForeground) }
+                    "loading" -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Cards, 2)
                     "error" -> Outcome(Lucide.shieldHouse, t("settings.family.code.failed"), failText(p)) { Button(t("common.close"), kind = ButtonKind.Glass) { close() } }
                     "expired" -> Outcome(Lucide.hourglass, t("settings.family.code.expiredTitle"), null) { Button(t("settings.family.code.new")) { round++ } }
                     else -> {

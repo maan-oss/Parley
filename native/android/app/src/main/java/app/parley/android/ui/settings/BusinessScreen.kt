@@ -206,7 +206,7 @@ fun BusinessScreen(nav: Navigator) {
                 if (failed) {
                     Txt(t("settings.business.cantLoad"), P.type.body.copy(fontSize = 14.sp, lineHeight = 22.sp), color = c.mutedForeground, align = TextAlign.Center)
                     Button(t("common.tryAgain"), kind = ButtonKind.Glass, small = true) { tries++ }
-                } else Spinner(c.mutedForeground)
+                } else app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 4)
             }
             return@SettingsPage
         }

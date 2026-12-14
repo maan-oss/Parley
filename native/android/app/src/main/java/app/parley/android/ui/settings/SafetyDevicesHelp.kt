@@ -256,7 +256,7 @@ fun DevicesScreen(nav: Navigator) {
         }
         app.parley.android.ui.components.GroupTitle(t("settings.devices.signedIn"))
         Group {
-            if (!loaded) Box(Modifier.fillMaxWidth().padding(28.dp), contentAlignment = Alignment.Center) { Spinner(c.mutedForeground) }
+            if (!loaded) app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 2)
             devices.forEachIndexed { k, d ->
                 val name = deviceName(d.optString("device"))
                 val current = d.optBoolean("current")
@@ -373,7 +373,7 @@ object LinkDevice {
         val expired = phase == "code" && cx != null && cx.optLong("expiresAt") <= now
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
             when {
-                phase == "loading" -> Box(Modifier.fillMaxWidth().height(420.dp), contentAlignment = Alignment.Center) { Spinner(c.mutedForeground) }
+                phase == "loading" -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Block)
                 phase == "code" && cx != null && !expired -> {
                     val qr = cx.optJSONObject("qr")
                     Box(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 232.dp).fillMaxWidth(0.64f).aspectRatio(1f).clip(RoundedCornerShape(22.dp)).background(c.card).padding(6.dp)) {

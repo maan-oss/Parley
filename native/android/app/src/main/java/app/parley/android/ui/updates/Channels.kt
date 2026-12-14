@@ -90,7 +90,7 @@ fun LazyListScope.channelsSection(nav: Navigator, overview: JSONObject?) {
     }
     val following = overview?.list("following").orEmpty()
     if (overview == null) {
-        item(key = "channels-loading") { Box(Modifier.fillMaxWidth().padding(20.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.mutedForeground) } }
+        item(key = "channels-loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 3) }
         return
     }
     if (following.isEmpty()) {
@@ -204,7 +204,7 @@ fun ChannelsDirectoryScreen(nav: Navigator) {
                 }
             }
             val o = overview
-            if (o == null) item(key = "loading") { Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.mutedForeground) } }
+            if (o == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Rows, 4) }
             else {
                 val following = o.list("following")
                 if (following.isNotEmpty()) {
@@ -285,7 +285,7 @@ fun ChannelScreen(nav: Navigator, channelId: String) {
         }
         when {
             failed -> Txt("This channel couldn't be opened.", P.type.callout, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(40.dp))
-            view == null -> Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.foreground) }
+            view == null -> app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 6)
             else -> LazyColumn(Modifier.weight(1f).fillMaxWidth(), reverseLayout = true, contentPadding = PaddingValues(vertical = 10.dp)) {
                 items(posts.reversed(), key = { it.optString("id") }) { p -> PostCard(p, nav) }
                 item(key = "head") { ChannelHead(ch!!, following, posts.isEmpty()) }
@@ -438,7 +438,7 @@ fun ChannelCommentsScreen(nav: Navigator, postId: String) {
     Column(Modifier.fillMaxSize().background(P.colors.background).imePadding()) {
         BackHeader("Comments", onBack = { nav.pop() })
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(vertical = 8.dp)) {
-            if (thread == null) item(key = "loading") { Box(Modifier.fillMaxWidth().padding(30.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.mutedForeground) } }
+            if (thread == null) item(key = "loading") { app.parley.android.ui.components.Skeleton(app.parley.android.ui.components.SkeletonKind.Bubbles, 4) }
             else if (comments.isEmpty()) item(key = "none") { Txt("No comments yet. Be the first.", P.type.subhead, color = P.colors.mutedForeground, align = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(30.dp)) }
             items(comments, key = { it.optString("id") }) { cm ->
                 val who = cm.optJSONObject("author") ?: JSONObject()
