@@ -67,62 +67,24 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** A photo from the phone, with a caption, shared as an update. */
+/** A photo from the phone, opened in the photo editor (status-composer.tsx PhotoComposer), shared as an update. */
 @Composable
 fun PhotoStatusComposer(nav: Navigator, uri: Uri) {
-    val context = LocalContext.current
     val repo = ParleyApp.instance.repo
-    val scope = rememberCoroutineScope()
-    var prepared by remember(uri) { mutableStateOf<Photos.Prepared?>(null) }
-    var failed by remember { mutableStateOf(false) }
-    var caption by remember { mutableStateOf("") }
-    var sending by remember { mutableStateOf(false) }
     val choice = remember { ShareChoice() }
-    LaunchedEffect(uri) {
-        prepared = withContext(Dispatchers.Default) { Photos.prepare(context, uri, Photos.HD) }
-        if (prepared == null) failed = true
-    }
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        val bmp: Bitmap? = prepared?.bitmap
-        when {
-            bmp != null -> Image(bmp.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-            failed -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Txt("This photo couldn't be opened.", P.type.callout, color = Color.White) }
-            else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
-        }
-        Box(Modifier.statusBarsPadding().padding(12.dp)) { StageButton(t("status.compose.close"), false, onClick = { nav.pop() }) { Icon(Lucide.x, it, size = 20.dp, stroke = 2f) } }
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        AudienceChips(choice, false)
-        Row(verticalAlignment = Alignment.Bottom) {
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).background(Color(0xFF2A2A2C)).padding(horizontal = 18.dp, vertical = 13.dp)) {
-                if (caption.isEmpty()) Txt(t("media.editor.caption"), P.type.body, color = Color.White.copy(alpha = 0.6f))
-                BasicTextField(
-                    caption,
-                    { if (it.length <= 700) caption = it },
-                    textStyle = P.type.body.copy(color = Color.White),
-                    cursorBrush = SolidColor(Color.White),
-                    maxLines = 4,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
-            Spacer(Modifier.width(10.dp))
-            if (sending) Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) { Spinner(Color.White, 22.dp) }
-            else ShareButton(t("status.compose.sharePhoto"), prepared != null, false, later = choice.at != null) {
-                val p = prepared ?: return@ShareButton
-                sending = true
-                val later = choice.at
-                scope.launch {
-                    if (repo.postPhotoStatus(p, caption.trim(), choice.into(org.json.JSONObject()))) {
-                        nav.pop()
-                        if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
-                    } else {
-                        sending = false
-                        Toasts.show(t("errors.status.cantShare"))
-                    }
-                }
-            }
-        }
-        }
+    app.parley.android.ui.thread.PhotoEditor(
+        uri,
+        allowViewOnce = false,
+        sendLabel = t("status.compose.sharePhoto"),
+        maxCaption = 700,
+        footer = { AudienceChips(choice, false) },
+        onCancel = { nav.pop() },
+    ) { e ->
+        val later = choice.at
+        if (repo.postPhotoStatus(e.photo, e.caption, choice.into(org.json.JSONObject()))) {
+            nav.pop()
+            if (later != null) Toasts.show(t("status.schedule.booked", "when" to scheduleWhen(later)))
+        } else Toasts.show(t("errors.status.cantShare"))
     }
 }
 

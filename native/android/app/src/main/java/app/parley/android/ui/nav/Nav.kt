@@ -95,6 +95,7 @@ sealed interface Route {
     data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }
     data class NewPhotoStatus(val uri: String) : Route { override val key = "new-photo-status:$uri" }
     data class NewVideoStatus(val uri: String) : Route { override val key = "new-video-status:$uri" }
+    data class NewCollage(val uris: List<String>) : Route { override val key = "new-collage:${uris.hashCode()}" }
 }
 
 /**

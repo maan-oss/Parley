@@ -20,6 +20,7 @@ import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.swipe
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import app.parley.android.ui.AppRoot
 import app.parley.android.ui.theme.ParleyTheme
@@ -445,6 +446,67 @@ class ScreenShots {
         compose.mainClock.advanceTimeBy(1200)
         compose.onRoot().captureRoboImage("$shots/91-status-poll-own.png")
         compose.mainClock.autoAdvance = true
+    }
+
+    @Test
+    fun photoEditor() {
+        val ctx = ParleyApp.instance
+        val file = java.io.File(ctx.cacheDir, "editor-photo.jpg")
+        javaClass.getResourceAsStream("/editor-photo.jpg")!!.use { input -> file.outputStream().use { input.copyTo(it) } }
+        compose.setContent {
+            ParleyTheme(false) {
+                app.parley.android.ui.thread.PhotoEditor(android.net.Uri.fromFile(file), allowViewOnce = true, sendLabel = "Send photo", maxCaption = 1000, allowOriginal = true, onCancel = {}) { }
+            }
+        }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Draw").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("92-editor")
+        compose.onNodeWithContentDescription("Draw").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onRoot().performTouchInput { swipe(androidx.compose.ui.geometry.Offset(width * 0.2f, height * 0.42f), androidx.compose.ui.geometry.Offset(width * 0.75f, height * 0.5f), 400) }
+        compose.mainClock.advanceTimeBy(800)
+        shot("93-editor-draw")
+        compose.onNodeWithText("Done").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        compose.onNodeWithContentDescription("Add text").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        compose.onNodeWithContentDescription("Text").performTextInput("Bondi at dusk")
+        compose.mainClock.advanceTimeBy(800)
+        shot("94-editor-text")
+        compose.onNodeWithText("Done").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("95-editor-texted")
+        compose.onNodeWithContentDescription("Crop and zoom").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("96-editor-crop")
+    }
+
+    @Test
+    fun collage() {
+        val ctx = ParleyApp.instance
+        val repo = ctx.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val uris = listOf("col1.jpg", "col2.jpg", "col3.jpg").map { name ->
+            val f = java.io.File(ctx.cacheDir, name)
+            javaClass.getResourceAsStream("/$name")!!.use { input -> f.outputStream().use { input.copyTo(it) } }
+            android.net.Uri.fromFile(f)
+        }
+        compose.setContent {
+            ParleyTheme(false) {
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val nav = androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) }
+                app.parley.android.ui.updates.CollageComposer(nav, uris)
+            }
+        }
+        compose.waitUntil(10_000) { compose.onAllNodesWithContentDescription("Photo 3 of 3").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("97-collage")
+        compose.onNodeWithContentDescription("Photo 1 of 3").performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("98-collage-picked")
+        compose.onNodeWithContentDescription("Three rows").performClick()
+        compose.mainClock.advanceTimeBy(1000)
+        shot("99-collage-rows")
     }
 
     @Test

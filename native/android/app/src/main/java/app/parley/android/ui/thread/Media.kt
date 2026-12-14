@@ -133,38 +133,22 @@ fun PhotoViewer(src: String, onClose: () -> Unit) {
     }
 }
 
-/** A photo picked to send: seen full size first, with a caption, then sent. */
+/** A photo picked to send: opened in the photo editor (crop, turn, draw, write, view once), then sent. */
 @Composable
 fun PhotoSend(uri: Uri, chatId: String, replyTo: String?, onDone: () -> Unit) {
-    val context = LocalContext.current
     val repo = ParleyApp.instance.repo
-    val scope = rememberCoroutineScope()
-    var preview by remember(uri) { mutableStateOf<Bitmap?>(null) }
-    var caption by remember { mutableStateOf("") }
-    var sending by remember { mutableStateOf(false) }
-    var once by remember { mutableStateOf(false) }
-    LaunchedEffect(uri) { preview = withContext(Dispatchers.Default) { Photos.prepare(context, uri)?.bitmap } }
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        preview?.let { Image(it.asImageBitmap(), null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) } ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Spinner(Color.White) }
-        Box(Modifier.statusBarsPadding().padding(12.dp).size(42.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.16f)).press(onClick = onDone), contentAlignment = Alignment.Center) {
-            Icon(Lucide.x, Color.White, size = 20.dp, stroke = 2f)
-        }
-        Row(Modifier.align(Alignment.BottomCenter).fillMaxWidth().imePadding().navigationBarsPadding().padding(12.dp), verticalAlignment = Alignment.Bottom) {
-            OnceCaption(caption, { caption = it }, once, { once = !once }, Modifier.weight(1f))
-            Spacer(Modifier.width(10.dp))
-            Box(
-                Modifier.size(48.dp).clip(CircleShape).background(Color.White).press(enabled = !sending && preview != null, haptic = true) {
-                    sending = true
-                    scope.launch {
-                        if (once) repo.sendPhotoOnce(context, chatId, uri) else repo.sendPhoto(context, chatId, uri, caption.trim(), replyTo)
-                        onDone()
-                    }
-                },
-                contentAlignment = Alignment.Center,
-            ) {
-                if (sending) Spinner(Color.Black, 20.dp) else Icon(Lucide.arrowUp, Color.Black, size = 22.dp, stroke = 2.2f)
-            }
-        }
+    PhotoEditor(
+        uri,
+        allowViewOnce = true,
+        sendLabel = app.parley.android.data.t("media.editor.send"),
+        maxCaption = 1000,
+        allowOriginal = true,
+        keepOriginal = repo.settings.value.optBoolean("fullQualityPhotos", false),
+        initialHd = repo.settings.value.optString("mediaQuality", "standard") == "hd",
+        onCancel = onDone,
+    ) { e ->
+        repo.sendEditedPhoto(chatId, e.photo, e.caption, replyTo, e.viewOnce)
+        onDone()
     }
 }
 

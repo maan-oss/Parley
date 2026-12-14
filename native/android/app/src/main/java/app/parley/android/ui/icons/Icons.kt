@@ -117,6 +117,10 @@ object Glyphs {
     val whatsappBubble = LineIcon("whatsapp-bubble", "M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z")
     val whatsappPhone = LineIcon("whatsapp-phone", "M12 4.6a7.4 7.4 0 0 0-6.3 11.3l.2.3-.7 2.6 2.7-.7.3.2A7.4 7.4 0 1 0 12 4.6Zm4.3 10.4c-.2.5-1 1-1.5 1-.4.1-.9.1-1.4-.1a12 12 0 0 1-5.4-4.4c-.5-.7-.9-1.6-.9-2.4 0-.9.5-1.3.7-1.5.2-.2.4-.2.5-.2h.4c.1 0 .3 0 .4.3l.6 1.4c.1.1.1.3 0 .4l-.2.4-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.6-.7c.1-.2.3-.2.5-.1l1.4.7c.2.1.4.2.4.3.1.1.1.6-.1 1.1Z")
     val telegram = LineIcon("telegram", "m5.2 11.6 11.6-4.5c.5-.2 1 .1.8 1l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.7-.6.1-.9Z")
+    /** ui.tsx HdIcon: HD in a rounded frame. */
+    val hd = LineIcon("hd", "M6,5h12a3.5,3.5 0 0 1 3.5,3.5v7a3.5,3.5 0 0 1 -3.5,3.5h-12a3.5,3.5 0 0 1 -3.5,-3.5v-7a3.5,3.5 0 0 1 3.5,-3.5Z", "M7 9.25v5.5M7 12h3.6M10.6 9.25v5.5M13.6 9.25v5.5h1.3a2.75 2.75 0 0 0 0-5.5Z")
+    /** colour-popover.tsx StrokeIcon: a squiggle, drawn thin and thick at the ends of a size slider (on a 28 by 20 box). */
+    val squiggle = LineIcon("squiggle", "M3.5 13.5C7 6.5 9.5 6.5 11.5 12.5S16 17 19 9.5 22.5 6 24.5 6.5")
     /** Parley's single tick and double tick, drawn for message status at 16 units. */
     val tick = LineIcon("tick", "M4 12.5l4.2 4.2L19 6")
     val ticks = LineIcon("ticks", "M1.5 12.5l4.2 4.2L16.5 6", "M11 16.2l.5.5L22.3 6")

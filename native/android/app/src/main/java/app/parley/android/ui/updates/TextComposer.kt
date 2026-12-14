@@ -396,7 +396,7 @@ private fun spotFor(kind: String, list: List<Decor>, top: Float, bottom: Float, 
 
 /** status-place.tsx PlaceLayer, for one thing: where it was put, grown with the card; dragged, pinched and turned; picked with a tap. */
 @Composable
-private fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, onPick: () -> Unit, onRemove: () -> Unit) {
+internal fun Placed(item: Decor, cardW: Float, cardH: Float, picked: Boolean, onPick: () -> Unit, onRemove: () -> Unit) {
     val d = LocalDensity.current
     val W = cardW * d.density
     val lim = cardH * 0.46f / cardW
@@ -896,7 +896,7 @@ private fun PanelSwitch(options: List<Pair<String, String>>, value: String, ligh
 
 /** ColourPicker: the colour itself, how dark it is, and (with `alpha`) how see-through, each slider drawn in what it changes. */
 @Composable
-private fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, onMix: (String) -> Unit) {
+internal fun ColourPicker(hex: String, alpha: Boolean, light: Boolean, onMix: (String) -> Unit) {
     var mix by remember { mutableStateOf(toMix(inkOf(hex) ?: Color.White)) }
     var seen by remember { mutableStateOf(hex) }
     var ownDark by remember { mutableStateOf(false) }

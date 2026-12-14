@@ -205,6 +205,30 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         true
     }
 
+    /**
+     * Sends a photo made in the photo editor, and returns at once (the editor closes as the website's does): the picture as
+     * edited, its caption, or view once (no thumbnail or caption travels with it then).
+     */
+    fun sendEditedPhoto(chatId: String, p: Photos.Prepared, caption: String, replyTo: String?, once: Boolean) {
+        scope.launch(Dispatchers.Default) {
+            val ok = try {
+                if (once) {
+                    val meta = org.json.JSONObject().put("w", p.width).put("h", p.height).put("viewOnce", true)
+                    engine.sendMedia(chatId, "image", p.bytes, p.mime, meta.toString(), "", null)
+                } else {
+                    val id = engine.sendPhoto(chatId, p.bytes, p.mime, p.width, p.height, p.thumb, caption, replyTo)
+                    engine.messages(chatId, null, 8).firstOrNull { it.id == id }?.media?.firstOrNull()?.let { pictures.put(it.src, p.bitmap) }
+                }
+                Usage.mediaOut(app.parley.android.ParleyApp.instance, p.bytes.size.toLong())
+                versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+                true
+            } catch (e: EngineException) {
+                false
+            }
+            if (!ok) app.parley.android.ui.components.Toasts.show(t("errors.media.uploadFailed"))
+        }
+    }
+
     /** Sends a photo that opens once: no thumbnail or caption travels with it, so nothing of it shows until it is opened. */
     suspend fun sendPhotoOnce(context: android.content.Context, chatId: String, uri: android.net.Uri): Boolean = withContext(Dispatchers.Default) {
         val p = Photos.prepare(context, uri) ?: return@withContext false

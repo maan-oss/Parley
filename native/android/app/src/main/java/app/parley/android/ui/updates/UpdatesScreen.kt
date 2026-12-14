@@ -96,9 +96,21 @@ fun UpdatesScreen(nav: Navigator) {
             nav.push(if (video) Route.NewVideoStatus(uri.toString()) else Route.NewPhotoStatus(uri.toString()))
         }
     }
-    val pickPhoto = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
+    // updates.tsx choose: one picker for photos and videos; two or more photos picked together make a collage.
+    val pickMany = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.PickMultipleVisualMedia(6)) { uris ->
+        val photos = uris.filter { context.contentResolver.getType(it)?.startsWith("image/") == true }
+        when {
+            photos.size >= 2 -> nav.push(Route.NewCollage(photos.map { it.toString() }))
+            uris.isNotEmpty() -> {
+                val first = uris.first()
+                val video = context.contentResolver.getType(first)?.startsWith("video/") == true
+                nav.push(if (video) Route.NewVideoStatus(first.toString()) else Route.NewPhotoStatus(first.toString()))
+            }
+        }
+    }
+    val pickPhoto = { pickMany.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) }
     // The composer's Photo and Video open these pickers (status-composer.tsx ModeBar).
-    UpdatesPick.photo = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    UpdatesPick.photo = { pickMany.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     UpdatesPick.video = { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.VideoOnly)) }
     var moreAt by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
     // updates.tsx: … (who sees your updates, a new channel) and, at the far end, the camera for a photo or video update.
