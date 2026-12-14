@@ -430,6 +430,52 @@ class ScreenShots {
     }
 
     @Test
+    fun businessAndFamily() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        // A shop: Business tools on, with a description, hours, an away note and one item.
+        val ravi = friend("Ravi Kumar")
+        runBlocking {
+            ravi.callAction("setBusinessAccount", "[true]")
+            ravi.callAction("saveBusinessProfile", org.json.JSONArray().put(org.json.JSONObject().put("category", "food").put("description", "Wood-fired pizza in Fitzroy. Order by message.")
+                .put("address", "12 Brunswick St, Fitzroy").put("website", "https://ravis.example").put("greeting", "Hi! Ask us anything about tonight's menu.").put("greetingOn", true)
+                .put("hours", org.json.JSONObject().put("tz", "Australia/Melbourne").put("days", org.json.JSONArray().apply { repeat(7) { put(org.json.JSONObject().put("open", 11 * 60).put("close", 22 * 60)) } }))).toString())
+            ravi.callAction("saveCatalogueItem", org.json.JSONArray().put(org.json.JSONObject().put("name", "Margherita").put("price", 1800).put("currency", "AUD").put("description", "San Marzano tomato, fior di latte, basil.").put("photos", org.json.JSONArray()).put("link", "")).toString())
+        }
+        val me = repo.engine.me()!!.id
+        val chat = runBlocking { ravi.openDirect(me) }
+        waitFor("the shop's chat") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.id == chat } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Settings").performClick()
+        compose.waitForIdle()
+        shot("50-settings-rows")
+        compose.onNodeWithText("Family").performClick()
+        compose.mainClock.advanceTimeBy(600)
+        shot("51-family")
+        androidx.test.espresso.Espresso.pressBack()
+        compose.waitForIdle()
+        compose.onNodeWithText("Business tools").performClick()
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("Business account").fetchSemanticsNodes().isNotEmpty() }
+        shot("52-business-off")
+        compose.onNodeWithText("Business account").performClick()
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("Hours").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(800)
+        shot("53-business-on")
+        androidx.test.espresso.Espresso.pressBack()
+        compose.waitForIdle()
+        // The shop's chat: its mark and line, the greeting card.
+        compose.runOnUiThread { app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats }
+        compose.waitForIdle()
+        compose.runOnUiThread { repo.openRequest.value = chat }
+        compose.mainClock.advanceTimeBy(1200)
+        shot("54-business-chat")
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.waitUntil(8_000) { compose.onAllNodesWithText("Margherita").fetchSemanticsNodes().isNotEmpty() }
+        compose.mainClock.advanceTimeBy(600)
+        shot("55-business-info")
+    }
+
+    @Test
     fun privacyScreens() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Nina Park", "nina" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
