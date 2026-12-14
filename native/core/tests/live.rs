@@ -558,3 +558,47 @@ fn block_clear_and_remove_natively() {
         !a.chats().iter().any(|c| c.id == chat)
     });
 }
+
+/// A page with a card, served here: http://localhost is the one host the test server's link fetcher may reach.
+fn card_site() -> u16 {
+    let listener = std::net::TcpListener::bind("[::]:0").or_else(|_| std::net::TcpListener::bind("127.0.0.1:0")).unwrap();
+    let port = listener.local_addr().unwrap().port();
+    std::thread::spawn(move || {
+        use std::io::{Read, Write};
+        for stream in listener.incoming() {
+            let Ok(mut s) = stream else { continue };
+            let mut buf = [0u8; 4096];
+            let n = s.read(&mut buf).unwrap_or(0);
+            let head = String::from_utf8_lossy(&buf[..n]).to_string();
+            let page = format!(
+                "<!doctype html><html><head><title>Plain title</title>\
+                 <meta property=\"og:title\" content=\"Parley native test page\">\
+                 <meta property=\"og:description\" content=\"A page the native engine makes a card for\">\
+                 <meta property=\"og:site_name\" content=\"Test Site\"></head><body>hi {}</body></html>",
+                head.len()
+            );
+            let _ = write!(s, "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", page.len(), page);
+        }
+    });
+    port
+}
+
+/// A message with a link carries its card, fetched for the link alone and sealed inside: the sender sees it, and so does the
+/// person it goes to. An invite link (its key after #) gets none.
+#[test]
+fn link_card_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let port = card_site();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let text = format!("Have a look: http://localhost:{port}/page.");
+    a.warm_link(text.clone());
+    let sent = a.send_text(chat.clone(), text.clone(), None).unwrap();
+    wait_for(&rt, "Ana's card", || a.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.meta_json.contains("Parley native test page")));
+    wait_for(&rt, "Ben's card", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && m.meta_json.contains("Parley native test page") && m.meta_json.contains("Test Site")));
+    assert_eq!(parley_core::engine::first_link(&text).as_deref(), Some(format!("http://localhost:{port}/page").as_str()));
+    let invite = a.send_text(chat.clone(), format!("Join us http://localhost:{port}/join/abc#secretkey"), None).unwrap();
+    wait_for(&rt, "invite delivered", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == invite));
+    assert!(!b.messages(chat.clone(), None, 20).iter().any(|m| m.id == invite && m.meta_json.contains("preview")));
+}

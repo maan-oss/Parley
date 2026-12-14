@@ -84,6 +84,48 @@ pub struct Inner {
     calls: std::sync::Mutex<HashMap<String, String>>,
     /// One profile-key run at a time (two would both seal a profile for the first time).
     profile_lock: tokio::sync::Mutex<()>,
+    /// Link cards by address (lib/e2e/flow.ts cardFor), asked for as a link is typed and kept ten minutes.
+    cards: std::sync::Mutex<HashMap<String, (std::time::Instant, Arc<tokio::sync::OnceCell<Option<Value>>>)>>,
+}
+
+/// The first web link in some words, as the website finds it (lib/message-meta.ts firstLink): http or https, up to a space or
+/// a quote or angle bracket, without the punctuation that ends a sentence or a bracket it didn't open.
+pub fn first_link(body: &str) -> Option<String> {
+    let lower = body.to_ascii_lowercase();
+    let start = [lower.find("https://"), lower.find("http://")].into_iter().flatten().min()?;
+    let rest = &body[start..];
+    let end = rest.find(|c: char| c.is_whitespace() || c == '<' || c == '>' || c == '"').unwrap_or(rest.len());
+    let mut url = &rest[..end];
+    loop {
+        let Some(last) = url.chars().last() else { return None };
+        if ".,;:!?'".contains(last) {
+            url = &url[..url.len() - 1];
+        } else if last == ')' && url.matches('(').count() < url.matches(')').count() {
+            url = &url[..url.len() - 1];
+        } else if last == ']' && !url.contains('[') {
+            url = &url[..url.len() - 1];
+        } else {
+            break;
+        }
+    }
+    let after = url.split_once("://").map(|(_, r)| r).unwrap_or("");
+    if url.len() > 2048 || after.is_empty() || after.starts_with('/') {
+        return None;
+    }
+    Some(url.to_string())
+}
+
+/// The link a card is made for: not an invite or a plan, whose key rides after # and must not reach the server.
+fn card_link(body: &str) -> Option<String> {
+    let url = first_link(body)?;
+    for part in ["/join/", "/plan/"] {
+        if let Some(i) = url.find(part) {
+            if url[i + part.len()..].contains('#') {
+                return None;
+            }
+        }
+    }
+    Some(url)
 }
 
 #[uniffi::export(with_foreign)]
@@ -159,6 +201,7 @@ impl Engine {
             typing_seq: AtomicU64::new(1),
             calls: std::sync::Mutex::new(HashMap::new()),
             profile_lock: tokio::sync::Mutex::new(()),
+            cards: std::sync::Mutex::new(HashMap::new()),
         });
         inner.load_copy();
         Arc::new(Engine { rt, inner })
@@ -296,6 +339,15 @@ impl Engine {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.deliver_pending().await });
         Ok(id)
+    }
+
+    /// Starts on the card for the first link in words being written, so the message doesn't wait for it when it's sent.
+    pub fn warm_link(&self, text: String) {
+        let Some(url) = card_link(&text) else { return };
+        let inner = self.inner.clone();
+        self.rt.spawn(async move {
+            let _ = inner.link_card(&url).await;
+        });
     }
 
     /// Sends a photo (already sized and encoded by the app: WebP or JPEG). It is sealed here with a key of its own, which travels
@@ -2229,6 +2281,30 @@ impl Inner {
     }
 
     /// Sends what is waiting in the outbox, in order. One at a time, so messages arrive in the order they were written.
+    /// The card for a link: the server fetches the page for the link alone (linkPreviewFor), keeping nothing. A link that had
+    /// no card can be asked again; one that had is kept ten minutes. Off when the sender's Link previews setting is off.
+    async fn link_card(&self, url: &str) -> Option<Value> {
+        let cell = {
+            let mut cards = self.cards.lock().unwrap();
+            cards.retain(|_, (at, cell)| at.elapsed() < std::time::Duration::from_secs(600) && !matches!(cell.get(), Some(None)));
+            if cards.len() > 50 {
+                if let Some(k) = cards.iter().min_by_key(|(_, (at, _))| *at).map(|(k, _)| k.clone()) {
+                    cards.remove(&k);
+                }
+            }
+            cards.entry(url.to_string()).or_insert_with(|| (std::time::Instant::now(), Arc::new(tokio::sync::OnceCell::new()))).1.clone()
+        };
+        cell.get_or_init(|| async {
+            let res = tokio::time::timeout(std::time::Duration::from_secs(8), self.api.call("linkPreviewFor", json!([url]))).await;
+            match res {
+                Ok(Ok(card)) if card.get("url").and_then(|u| u.as_str()).is_some() && card.get("title").is_some() => Some(card),
+                _ => None,
+            }
+        })
+        .await
+        .clone()
+    }
+
     async fn deliver_pending(&self) {
         let _one = self.send_lock.lock().await;
         loop {
@@ -2314,6 +2390,29 @@ impl Inner {
                 }
             }
             let _ = self.store.set("kv", &format!("outbox:{mid}"), &message);
+        }
+        // The card for its first link, sealed inside it so the people it goes to see it too. Asked for once, for at most five
+        // seconds (usually ready from typing), so the message isn't held up by a slow page.
+        if s(&message, "kind") == "text" && message.pointer("/meta/preview").is_none() && !b(&message, "_cardTried") {
+            if let Some(url) = card_link(s(&message, "body")) {
+                let card = tokio::time::timeout(std::time::Duration::from_secs(5), self.link_card(&url)).await.ok().flatten();
+                message["_cardTried"] = json!(true);
+                if let Some(card) = card {
+                    if !message.get("meta").map(|m| m.is_object()).unwrap_or(false) {
+                        message["meta"] = json!({});
+                    }
+                    message["meta"]["preview"] = card;
+                    let mut shown = message.clone();
+                    if let Value::Object(m) = &mut shown {
+                        for k in ["_files", "_upload", "_cardTried"] {
+                            m.remove(k);
+                        }
+                    }
+                    let _ = self.store.put_messages(&[(shown.clone(), Some(shown))]);
+                    self.notify(EngineEvent::MessagesChanged { chat_id: s(&message, "chatId").to_string() });
+                }
+                let _ = self.store.set("kv", &format!("outbox:{mid}"), &message);
+            }
         }
         let message = &message;
         let mut refresh = false;
@@ -2442,6 +2541,10 @@ impl Inner {
         let mut kept = meta.clone();
         for k in SERVER_META {
             kept.remove(*k);
+        }
+        // A link card travels sealed, inside the message (lib/e2e/flow.ts payloadFor).
+        if let Some(card) = meta.get("preview") {
+            kept.insert("preview".into(), card.clone());
         }
         // The keys of the files the message points to, so the people it goes to can open them.
         let mut media = Map::new();

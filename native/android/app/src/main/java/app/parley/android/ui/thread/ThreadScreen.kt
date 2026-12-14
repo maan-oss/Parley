@@ -727,6 +727,11 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
             lastTyping = 0L
             repo.typing(chatId, false)
         }
+        // A link's card is asked for while the rest is typed, so sending doesn't wait for it.
+        if (text.contains("http", ignoreCase = true)) {
+            kotlinx.coroutines.delay(500)
+            repo.engine.warmLink(text)
+        }
     }
     Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 10.dp, end = 10.dp, bottom = 8.dp, top = 4.dp)) {
         AnimatedVisibility(editing != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {

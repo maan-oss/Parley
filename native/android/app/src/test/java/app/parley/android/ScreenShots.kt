@@ -768,4 +768,57 @@ class ScreenShots {
         runBlocking { repo.engine.block(raviId, false) }
         waitFor("unblocked") { raviId !in repo.engine.blocked() }
     }
+
+    /** A small site on this machine with a card: the test server's link fetcher may reach http://localhost only. */
+    private fun cardSite(): Int {
+        val server = java.net.ServerSocket(0)
+        val port = server.localPort
+        val img = java.awt.image.BufferedImage(1200, 630, java.awt.image.BufferedImage.TYPE_INT_RGB)
+        val g = img.createGraphics()
+        g.paint = java.awt.GradientPaint(0f, 0f, java.awt.Color(0x1F, 0x6F, 0x5C), 1200f, 630f, java.awt.Color(0xE8, 0xC1, 0x5A))
+        g.fillRect(0, 0, 1200, 630)
+        g.dispose()
+        val png = java.io.ByteArrayOutputStream().also { javax.imageio.ImageIO.write(img, "png", it) }.toByteArray()
+        val page = """<!doctype html><html><head><title>Trail guide</title>
+            <meta property="og:title" content="The Lamington loop: a full day in the rainforest">
+            <meta property="og:description" content="21 km through ancient beech forest, with waterfalls most of the way.">
+            <meta property="og:site_name" content="Queensland Walks">
+            <meta property="og:image" content="http://localhost:$port/cover.png">
+            <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+            </head><body>Trail</body></html>""".toByteArray()
+        Thread {
+            while (true) {
+                val sock = try { server.accept() } catch (e: Exception) { break }
+                Thread {
+                    sock.use { s ->
+                        val head = s.getInputStream().bufferedReader().readLine().orEmpty()
+                        val (type, body) = if (head.contains(".png")) "image/png" to png else "text/html; charset=utf-8" to page
+                        val out = s.getOutputStream()
+                        out.write("HTTP/1.1 200 OK\r\nContent-Type: $type\r\nContent-Length: ${body.size}\r\nConnection: close\r\n\r\n".toByteArray())
+                        out.write(body)
+                        out.flush()
+                    }
+                }.start()
+            }
+        }.apply { isDaemon = true }.start()
+        return port
+    }
+
+    @Test
+    fun linkCard() {
+        val port = cardSite()
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "This one for Saturday? http://localhost:$port/lamington", null)
+        waitFor("Ravi's card") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { it.metaJson.contains("Lamington loop") } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitForIdle()
+        Thread.sleep(1500)
+        compose.waitForIdle()
+        shot("55-link-card")
+    }
 }

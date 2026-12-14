@@ -130,6 +130,12 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
             else -> {
                 val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
+                // The card for its link, unless this person has Link previews off (then cards they get are hidden too, as on the website).
+                val card = if (m.kind == "text" && m.metaJson.contains("\"preview\"")) {
+                    val show = app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle().value.optBoolean("linkPreviews", true)
+                    remember(m.metaJson, show) { if (show) linkCardOf(m.metaJson) else null }
+                } else null
+                if (card != null) LinkCard(card, fg, meta, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp))
                 if (body.isNotEmpty() || !hasMedia) {
                     BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp))
                 } else {
@@ -174,7 +180,7 @@ private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String,
         modifier = modifier,
         content = {
             val find = LocalFind.current
-            val shown = remember(body, find) { marks(body, find) }
+            val shown = remember(body, find) { linked(body, find) }
             BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it })
             MetaRow(time, metaTint, ticks, edited)
         },
@@ -577,18 +583,6 @@ fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Mod
 }
 
 /** The text with every place the searched-for words appear marked, as a highlighter would. */
-private fun marks(body: String, find: String): androidx.compose.ui.text.AnnotatedString {
-    val needle = find.trim()
-    if (needle.isEmpty()) return androidx.compose.ui.text.AnnotatedString(body)
-    return androidx.compose.ui.text.buildAnnotatedString {
-        append(body)
-        var at = body.indexOf(needle, ignoreCase = true)
-        while (at >= 0) {
-            addStyle(androidx.compose.ui.text.SpanStyle(background = Color(0x80FFD54F)), at, at + needle.length)
-            at = body.indexOf(needle, at + needle.length, ignoreCase = true)
-        }
-    }
-}
 
 /**
  * A view once photo or video: never drawn in the chat. The one it was sent to taps it to open it, once; after that, and on the

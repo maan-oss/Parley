@@ -355,7 +355,8 @@ fun ChatSettingsScreen(nav: Navigator) {
         Group {
             ToggleRow("Enter key sends", "The keyboard's return key sends instead of starting a new line.", s.optBoolean("enterToSend", false)) { repo.changeSettings(JSONObject().put("enterToSend", it)) }
             ToggleRow("Keep chats archived", "Archived chats stay archived when a new message comes.", s.optBoolean("keepArchived", true)) { repo.changeSettings(JSONObject().put("keepArchived", it)) }
-            ToggleRow("Full quality photos", "Photos go up as they were taken, not made smaller.", s.optBoolean("fullQualityPhotos", false), last = true) { repo.changeSettings(JSONObject().put("fullQualityPhotos", it)) }
+            ToggleRow("Full quality photos", "Photos go up as they were taken, not made smaller.", s.optBoolean("fullQualityPhotos", false)) { repo.changeSettings(JSONObject().put("fullQualityPhotos", it)) }
+            ToggleRow("Link previews", "A card with the page's title and picture, for links you send and get. Parley's server fetches the page for the link alone.", s.optBoolean("linkPreviews", true), last = true) { repo.changeSettings(JSONObject().put("linkPreviews", it)) }
         }
         Group {
             SettingRow(Lucide.clock, "Default message timer", timerLabel(s.optString("defaultDisappearing", "7d")), last = true) { nav.push(Route.Timer(null)) }
