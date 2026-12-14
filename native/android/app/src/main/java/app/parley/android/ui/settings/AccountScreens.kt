@@ -962,22 +962,100 @@ fun AppearanceScreen(nav: Navigator) {
 /** Your data: what this phone keeps, and clearing the copies of media it can fetch again. */
 @Composable
 fun YourDataScreen(nav: Navigator) {
+    val repo = ParleyApp.instance.repo
     val context = androidx.compose.ui.platform.LocalContext.current
-    var size by remember { mutableStateOf<Long?>(null) }
+    val s by repo.settings.collectAsStateWithLifecycle()
+    val set = { patch: JSONObject -> repo.changeSettings(patch) }
+    var kept by remember { mutableStateOf<Long?>(null) }
     var tick by remember { mutableStateOf(0) }
-    LaunchedEffect(tick) { size = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { context.cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() } } }
-    SettingsPage(nav, "Your data") {
-        SectionLabel("This phone")
+    LaunchedEffect(tick) { kept = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { context.cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() } } }
+    val kinds = listOf("photos", "audio", "videos", "documents")
+    val auto = s.optJSONObject("mediaAutoDownload") ?: JSONObject()
+    val on = { kind: String, network: String ->
+        if (network == "roaming") (s.optJSONArray("mediaRoaming")?.let { a -> (0 until a.length()).any { a.optString(it) == kind } } ?: false)
+        else when (auto.optString(kind, if (kind == "photos") "cellular" else "wifi")) { "cellular" -> true; "wifi" -> network == "wifi"; "mobileOnly" -> network == "mobile"; else -> false }
+    }
+    val listOf = { network: String ->
+        val list = kinds.filter { on(it, network) }
+        when (list.size) { 0 -> t("settings.autoDownload.none"); kinds.size -> t("settings.autoDownload.all"); else -> list.joinToString(", ") { t("settings.autoDownload.$it") } }
+    }
+    // settings.tsx StorageSection: this device's media, what downloads by itself where, quality, the network, and what's saved.
+    SettingsPage(nav, t("settings.section.storage")) {
+        SectionLabel(t("settings.storage.device"))
         Group {
-            SettingRow(Lucide.hardDrive, "Saved media", size?.let { app.parley.android.data.Documents.sizeText(it) } ?: "Working it out…", last = true) {}
-        }
-        Group {
-            SettingRow(Lucide.trash, "Clear saved media", danger = true, last = true) {
-                context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
-                tick++
-                app.parley.android.ui.components.Toasts.show("Saved media cleared. It downloads again when you open it.")
+            SettingRow(Lucide.hardDrive, t("settings.storage.manage"), kept?.let { if (it > 0) t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(it)) else t("settings.storage.manageSubNone") } ?: "\u00a0") {
+                app.parley.android.ui.components.Confirm.show(t("settings.storage.manage"), t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(kept ?: 0)), t("common.delete"), danger = true) {
+                    context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+                    tick++
+                }
+            }
+            val cleanup = s.optString("mediaCleanup", "off")
+            SettingRow(Lucide.history, t("settings.cleanup.title"), t("settings.cleanup.$cleanup"), last = true) {
+                app.parley.android.ui.components.Sheets.show(t("settings.cleanup.title")) { close ->
+                    app.parley.android.ui.components.RadioCard(listOf("off", "30d", "90d", "1y").map { Triple(it, t("settings.cleanup.$it"), null) }, cleanup) { v -> set(JSONObject().put("mediaCleanup", v)); close() }
+                }
             }
         }
-        Txt("Messages stay. Photos, videos and voice messages are fetched again, still end-to-end encrypted, when you open them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+        SectionLabel(t("settings.autoDownload.title"))
+        Group {
+            for ((network, icon) in listOf("mobile" to Lucide.signal, "wifi" to Lucide.wifi, "roaming" to Lucide.globe)) {
+                SettingRow(icon, t("settings.autoDownload.$network"), listOf(network)) {
+                    app.parley.android.ui.components.Sheets.show(t("settings.autoDownload.$network")) { _ ->
+                        var picked by remember { mutableStateOf(kinds.filter { on(it, network) }) }
+                        Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 24.dp).fillMaxWidth().glass(P.colors, RoundedCornerShape(22.dp))) {
+                            kinds.forEachIndexed { i, k ->
+                                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).press(scaleTo = 0.99f) {
+                                    picked = if (k in picked) picked - k else picked + k
+                                    if (network == "roaming") set(JSONObject().put("mediaRoaming", org.json.JSONArray(picked)))
+                                    else {
+                                        val other = if (network == "wifi") "mobile" else "wifi"
+                                        val mob = if (network == "mobile") k in picked else on(k, other)
+                                        val wifi = if (network == "wifi") k in picked else on(k, other)
+                                        val choice = if (mob && wifi) "cellular" else if (wifi) "wifi" else if (mob) "mobileOnly" else "never"
+                                        set(JSONObject().put("mediaAutoDownload", JSONObject(auto.toString()).put(k, choice)))
+                                    }
+                                }.padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f)) {
+                                        Txt(t("settings.autoDownload.$k"), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp))
+                                        if (k == "audio" || k == "documents") Txt(t("settings.autoDownload.${k}Sub"), P.type.footnote.copy(fontSize = 13.sp), color = P.colors.mutedForeground)
+                                    }
+                                    app.parley.android.ui.components.PickMark(k in picked)
+                                }
+                                if (i < kinds.lastIndex) Divider(start = 16.dp)
+                            }
+                        }
+                        Txt(if (network == "roaming") t("settings.autoDownload.roamingNote") else t("settings.autoDownload.sheetNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 36.dp, end = 36.dp, bottom = 20.dp).offset(y = (-14).dp))
+                    }
+                }
+            }
+            val strict = s.optBoolean("strictMode")
+            ToggleRow(t("settings.autoDownload.strangers"), if (strict) t("settings.strict.held") else null, s.optBoolean("mediaStrangersTap"), icon = Lucide.userX, enabled = !strict, last = true) { set(JSONObject().put("mediaStrangersTap", it)) }
+        }
+        SectionLabel(t("settings.quality.title"))
+        Group {
+            val q = s.optString("mediaQuality", "standard")
+            SettingRow(Lucide.imageUp, t("settings.quality.row"), t("settings.quality.$q"), last = true) {
+                app.parley.android.ui.components.Sheets.show(t("settings.quality.title")) { close ->
+                    app.parley.android.ui.components.RadioCard(listOf("standard", "hd").map { Triple(it, t("settings.quality.$it"), null) }, q) { v -> set(JSONObject().put("mediaQuality", v)); close() }
+                }
+            }
+        }
+        SectionLabel(t("settings.storage.network"))
+        Group { ToggleRow(t("settings.storage.lessData"), on = s.optBoolean("lessDataCalls"), icon = Lucide.phone, last = true) { set(JSONObject().put("lessDataCalls", it)) } }
+        SectionLabel(t("settings.storage.saved"))
+        Group {
+            val chats by repo.chats.collectAsStateWithLifecycle()
+            val rows = listOf(
+                t("settings.storage.chats") to app.parley.android.data.Fmt.number(chats.size),
+                t("settings.storage.calls") to app.parley.android.data.Fmt.number(repo.engine.calls().size),
+            )
+            rows.forEachIndexed { i, (label, value) ->
+                Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Txt(label, P.type.body.copy(fontSize = 15.sp), weight = androidx.compose.ui.text.font.FontWeight.Medium, modifier = Modifier.weight(1f))
+                    Txt(value, P.type.subhead.copy(fontSize = 14.sp, fontFeatureSettings = "tnum"), color = P.colors.mutedForeground)
+                }
+                if (i < rows.lastIndex) Divider(start = 16.dp)
+            }
+        }
     }
 }
