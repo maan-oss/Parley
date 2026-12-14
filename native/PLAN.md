@@ -128,7 +128,22 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   list), albums (multi-pick, website form, grid + swipe viewer; website captions in meta now show), pinned messages
   (sealed pin messages, card under the header). live.rs: 24 tests.
 
+- 2026-12-14 18:20 — Ported screen by screen from the website's own code, each compared against a capture of the website:
+  Settings (Account, Safety, Linked devices, Help, Appearance with chat themes and the wallpapers), Contact and Group info,
+  Updates (Recent/Viewed/Muted cards, rings in pieces, thumbs, hold menu with the update lifted), the status composer
+  (the five faces as the website's own fonts, colour panel, emoji and name-tag stickers placed by hand, who it goes to:
+  privacy/close friends/a group/a channel, booked for later), the viewer's fitted words, Connect (For you, Requests, the
+  four-step setup), New chat and the QR code sheet (scan from camera or photo with zxing), the search fold (title folds,
+  Cancel), Select messages, the chat's … menu, and the website's clear/delete/exit/block sheets everywhere. Engine:
+  post_status takes "$audience"/"$scope"/"$at"; StatusView carries meta and audience; meet op; 62 callable functions.
+  0.9.0 built (native/Parley-0.9.0.apk).
+
 ## Not done yet (next sessions)
+- Website parts still to port natively: Remind me on a message (sealed with the account key; needs an engine call and a local
+  alarm), reaction scrub, tab-bar notices, the sticky day's settle; status stickers beyond emoji and name tags (question,
+  poll, music, voice note), the video editor, collages; Bump to share; chat backup; Plus, Family and Business pages; Add
+  account; network usage and imports rows; the app-lock PIN (only the device lock now). New broadcast list and New plan open
+  the website for now.
 - Group calls through the media server (mediasoup + frame encryption) for calls bigger than mesh allows; Plus (Play Billing for
   the Play build), backup restore.
 - Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
