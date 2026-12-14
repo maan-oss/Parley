@@ -88,6 +88,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
     val fg = if (mine) c.bubbleOutText else c.foreground
     val meta = if (mine) c.bubbleOutText.copy(alpha = 0.62f) else c.mutedForeground
     val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
+    val isGif = hasMedia && (m.kind == "video" || m.kind == "image") && remember(m.metaJson) { m.metaJson.contains("\"gif\":true") }
     val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     val isDoc = m.kind == "document" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     val isPoll = m.kind == "poll" && !m.deleted && !m.waiting
@@ -114,7 +115,7 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
             }
         }
         m.reply?.let { r -> ReplyQuote(if (r.mine) "You" else r.senderName, r.text.ifEmpty { previewText(r.kind, "") }, mine, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp)) }
-        if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
+        if (isGif) GifBlock(m, maxWidth) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
         when {
             m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
@@ -371,7 +372,7 @@ private fun DocumentBlock(m: MessageRow, fg: Color, meta: Color, time: String, t
 
 /** A file of mine going up: a ring that fills as its parts land (a turning one until the first part is counted). */
 @Composable
-private fun UploadRing(messageId: String) {
+internal fun UploadRing(messageId: String) {
     val ups by app.parley.android.ParleyApp.instance.repo.uploads.collectAsStateWithLifecycle()
     val f = ups[messageId]
     val shown by androidx.compose.animation.core.animateFloatAsState(f ?: 0f, label = "upload")

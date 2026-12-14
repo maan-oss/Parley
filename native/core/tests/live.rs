@@ -400,3 +400,26 @@ fn video_status_natively() {
     assert_eq!(rt.block_on(b.media(v.src.clone())).expect("clip"), clip);
     assert_eq!(rt.block_on(b.media(v.poster.clone())).expect("still"), still);
 }
+
+#[test]
+fn gifs_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let page = rt.block_on(a.gifs(r#"{"list":"search","q":"cat"}"#.into())).expect("search");
+    let v: serde_json::Value = serde_json::from_str(&page).expect("json");
+    let first = &v["gifs"][0];
+    println!("  first gif {} {}x{} send {}", first["id"], first["w"], first["h"], first["send"]["type"]);
+    let src = first["send"]["src"].as_str().expect("send src").to_string();
+    let bytes = rt.block_on(a.gif_file(src)).expect("file");
+    assert!(!bytes.is_empty());
+    let tile = rt.block_on(a.gif_file(first["preview"].as_str().unwrap().to_string())).expect("tile");
+    assert!(!tile.is_empty());
+    let kind = if first["send"]["type"].as_str().unwrap_or("").starts_with("video/") { "video" } else { "image" };
+    let meta = serde_json::json!({ "w": first["w"], "h": first["h"], "gif": true }).to_string();
+    let sent = a.send_media(chat.clone(), kind.into(), bytes.clone(), first["send"]["type"].as_str().unwrap().into(), meta, String::new(), None).unwrap();
+    wait_for(&rt, "Ben has the GIF", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == sent && !m.waiting && m.meta_json.contains("\"gif\":true")));
+    let m = b.messages(chat.clone(), None, 20).into_iter().find(|m| m.id == sent).unwrap();
+    assert_eq!(rt.block_on(b.media(m.media[0].src.clone())).expect("opens"), bytes);
+}

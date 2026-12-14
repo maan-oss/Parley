@@ -254,6 +254,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             listOf(
                                 app.parley.android.ui.components.SheetAction("Photos and videos", Lucide.image) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
                                 app.parley.android.ui.components.SheetAction("Document", Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) },
+                                app.parley.android.ui.components.SheetAction("GIF", Lucide.sparkles) { nav.push(Route.Gifs(chatId, replyTo?.id)); replyTo = null },
                                 app.parley.android.ui.components.SheetAction("Poll", Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) },
                             ),
                         ) { app.parley.android.ui.components.Overlays.close() }
@@ -726,7 +727,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
             return@Column
         }
         Row(verticalAlignment = Alignment.Bottom) {
-            Box(Modifier.size(46.dp).shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).press(onClick = onAttach), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(46.dp).shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).semantics { contentDescription = "Attach"; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onAttach), contentAlignment = Alignment.Center) {
                 Icon(Lucide.plus, c.foreground, size = 22.dp, stroke = 2f)
             }
             Spacer(Modifier.width(8.dp))

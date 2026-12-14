@@ -344,6 +344,46 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
 
     fun cachedPicture(src: String): Bitmap? = pictures.get(src)
 
+    // ----- GIFs (Parley's GIPHY proxy, /api/gifs; nothing is asked of GIPHY by the phone) -----
+
+    class Gif(val id: String, val title: String, val w: Int, val h: Int, val preview: String, val still: String, val src: String, val type: String)
+
+    /** A page of GIFs: trending when `query` is blank, else a search. Null when this server has no GIF search or can't reach it. */
+    suspend fun gifPage(query: String, offset: Int): Pair<List<Gif>, Int?>? = withContext(Dispatchers.IO) {
+        val q = org.json.JSONObject().put("list", if (query.isBlank()) "trending" else "search").put("offset", offset)
+        if (query.isNotBlank()) q.put("q", query.trim())
+        val text = try { engine.gifs(q.toString()) } catch (e: EngineException) { return@withContext null }
+        if (text.isBlank()) return@withContext null
+        val o = org.json.JSONObject(text)
+        if (o.has("configured") && !o.optBoolean("configured")) return@withContext null
+        val arr = o.optJSONArray("gifs") ?: org.json.JSONArray()
+        val list = (0 until arr.length()).mapNotNull { k ->
+            val g = arr.optJSONObject(k) ?: return@mapNotNull null
+            val send = g.optJSONObject("send") ?: return@mapNotNull null
+            Gif(g.optString("id"), g.optString("title"), g.optInt("w"), g.optInt("h"), g.optString("preview"), g.optString("still"), send.optString("src"), send.optString("type"))
+        }
+        list to (if (o.isNull("next")) null else o.optInt("next"))
+    }
+
+    private val gifFiles = object : LruCache<String, ByteArray>(24 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: ByteArray) = value.size
+    }
+
+    /** A GIF tile's or still's bytes, kept a while. */
+    suspend fun gifBytes(path: String): ByteArray? = gifFiles.get(path) ?: withContext(Dispatchers.IO) {
+        try { engine.gifFile(path).also { gifFiles.put(path, it) } } catch (e: EngineException) { null }
+    }
+
+    /** Sends a GIF as the website does: its file fetched through Parley, sealed and uploaded, marked gif inside the message. */
+    suspend fun sendGif(chatId: String, gif: Gif, replyTo: String?): Boolean = withContext(Dispatchers.IO) {
+        val bytes = try { engine.gifFile(gif.src) } catch (e: EngineException) { return@withContext false }
+        val kind = if (gif.type.startsWith("video/")) "video" else "image"
+        val meta = org.json.JSONObject().put("w", gif.w).put("h", gif.h).put("gif", true)
+        try { engine.sendMedia(chatId, kind, bytes, gif.type, meta.toString(), "", replyTo) } catch (e: EngineException) { return@withContext false }
+        versions.value = versions.value + (chatId to ((versions.value[chatId] ?: 0L) + 1))
+        true
+    }
+
     suspend fun picture(src: String, maxSide: Int = 1600): Bitmap? = withContext(Dispatchers.IO) {
         pictures.get(src)?.let { return@withContext it }
         val bytes = try { engine.media(src) } catch (e: Exception) { return@withContext null }

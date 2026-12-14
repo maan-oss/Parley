@@ -424,6 +424,32 @@ impl Engine {
         self.rt.spawn(async move { inner.post_status(&kind, &text, &bg, bytes, &mime, &meta_json, None).await }).await.map_err(|_| fail("failed"))?.map_err(|code| fail(&code))
     }
 
+    /// GIF search through Parley's GIPHY proxy (/api/gifs): `query_json` is {list: "trending"|"search"|"categories", q, offset}.
+    /// Answers the page as JSON ({gifs, next}), or "" when this server has no GIF search.
+    pub async fn gifs(&self, query_json: String) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let body: Value = serde_json::from_str(&query_json).map_err(|_| fail("failed"))?;
+                match inner.api.send_json(reqwest::Method::POST, "/api/gifs", &body).await {
+                    Ok(v) => Ok(v.to_string()),
+                    Err(ApiError::Status(404)) => Ok(String::new()),
+                    Err(e) => Err(api_err(e)),
+                }
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// A GIF's file from Parley's proxy (/api/gifs/<id>/<file>): a tile, its still, or the clip that goes into a chat.
+    pub async fn gif_file(&self, path: String) -> Result<Vec<u8>, EngineError> {
+        if !path.starts_with("/api/gifs/") {
+            return Err(fail("failed"));
+        }
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.api.get_bytes(&path).await.map_err(api_err) }).await.map_err(|_| fail("engine.stopped"))?
+    }
+
     /// Shares a video update (at most a minute, 16 MB): the clip and its still frame, each sealed under a key of its own that
     /// goes inside the update's sealed content, as the website's status composer sends them. `meta_json` holds w, h, duration,
     /// thumb and caption.

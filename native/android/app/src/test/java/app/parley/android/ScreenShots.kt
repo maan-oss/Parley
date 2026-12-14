@@ -562,6 +562,26 @@ class ScreenShots {
     }
 
     @Test
+    fun gifs() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        ravi.sendText(chat, "Friday drinks?", null)
+        waitFor("Ravi's message") { runBlocking { repo.refresh() }; repo.engine.messages(chat, null, 20).any { !it.waiting } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onNodeWithText("Ravi Kumar").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Attach").performClick()
+        compose.onNodeWithText("GIF").performClick()
+        compose.waitUntil(20_000) { compose.onAllNodesWithText("Search GIFs").fetchSemanticsNodes().isNotEmpty() }
+        Thread.sleep(1500)
+        compose.waitForIdle()
+        shot("42-gif-picker")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

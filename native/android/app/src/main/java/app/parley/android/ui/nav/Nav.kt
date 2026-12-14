@@ -67,6 +67,7 @@ sealed interface Route {
     data class Starred(val chatId: String?) : Route { override val key = "starred:${chatId ?: "all"}" }
     data class MessageInfo(val chatId: String, val messageId: String) : Route { override val key = "info:$messageId" }
     data object LockedChats : Route { override val key = "locked-chats" }
+    data class Gifs(val chatId: String, val replyTo: String?) : Route { override val key = "gifs:$chatId" }
     data class LockChat(val chatId: String, val lock: Boolean) : Route { override val key = "lock-chat:$chatId" }
     /** A chat's disappearing-messages timer; null for the one new chats start with. */
     data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }
