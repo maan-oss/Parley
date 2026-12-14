@@ -148,13 +148,22 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   network usage, what this device keeps. Engine: reminders/set_reminder/open_own, route (Plus), business_of, saved_counts,
   send_kind product/text, the bump event, any synced single tells the screens. 0.10.0 built.
 
+- 2026-12-14 23:30 — Broadcast lists, Add account (up to five, one store each), New group as the website's. The status
+  viewer as the website's (pause, menus, replies, reactions, seen-by); question and poll stickers (votes sealed as the
+  website seals them, poll.rs); New plan and plan cards (the engine now sends an Origin header, as the plans routes need).
+  The photo editor (crop and zoom, turns, pen/marker/highlighter/ruler/eraser, words in six faces and three looks, emoji,
+  HD, view once, send original with metadata stripped) for chats and photo updates. Status collages (2 to 6 photos, the
+  website's twelve layouts). The video update editor (filmstrip trim, mute, HD where it fits, crop shapes, turn, mirror,
+  words/emoji/name tags; made with Media3 at Share) and words on videos in the viewer. The chat video sender (loop, length
+  and size, HD, Send as GIF). The Plus page's deck of cards and the benefits' own pictures. 0.11.0 built.
+
 ## Not done yet (next sessions)
-- Website parts still to port natively: status stickers beyond emoji and name tags (question, poll, music, voice note), the
-  video editor, collages; chat backup (the website's sealed backup format); Add account (needs one store per account); chat
-  imports (the export parsers); Plus's perk drawers (stickers, colours, ringtones, looks); labels on the chat list. New
-  broadcast list, New plan and Import chats open the website for now.
+- Website parts still to port natively: chat backup (the website's sealed backup format, lib/e2e/cloud-backup*); chat imports
+  (the export parsers and the vault sync, lib/import/*; Import chats opens the website for now); music and voice-note
+  stickers on updates; Plus's perk drawers (stickers, colours, ringtones, looks: the rows open the nearest native page);
+  labels on the chat list; mention picking in captions.
 - Group calls through the media server (mediasoup + frame encryption) for calls bigger than mesh allows; Plus (Play Billing for
   the Play build), backup restore.
-- Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
+- Key directory (key transparency) checks and safety-number change notices; SQLCipher for the database.
 - iOS app (SwiftUI over the same engine via UniFFI Swift).
 - Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.

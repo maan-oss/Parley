@@ -67,6 +67,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.input.pointer.pointerInput
@@ -507,7 +508,7 @@ internal fun StageButton(label: String, light: Boolean, pressed: Boolean = false
 private fun ColourButtonFace(colour: Color, light: Boolean) {
     val all = STATUS_COLOURS.values.map { Color(it) }
     val shown by animateColorAsState(colour, tween(250), label = "face")
-    Box(Modifier.size(24.dp).drawBehind { drawCircle(Brush.sweepGradient(all + all.first())) }, contentAlignment = Alignment.Center) {
+    Box(Modifier.size(24.dp).drawBehind { rotate(-90f) { drawCircle(Brush.sweepGradient(all + all.first())) } }, contentAlignment = Alignment.Center) {
         Box(Modifier.size(18.dp).clip(CircleShape).background(if (light) Color(0xFFF4EEE2) else Color.White).padding(2.dp).clip(CircleShape).background(shown))
     }
 }

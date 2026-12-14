@@ -543,6 +543,24 @@ class ScreenShots {
     }
 
     @Test
+    fun plusPage() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        // The pictures come from the website's own files.
+        runBlocking { listOf("/stickers/still/plus-hi.webp?r=16", "/plus-art/still/colours.webp", "/plus-art/still/lists.webp", "/plus-art/still/pins.webp", "/plus-art/still/looks.webp", "/plus-art/still/wallpapers.webp", "/plus-art/still/bubbles.webp", "/plus-art/still/portrait.webp", "/plus-art/still/moving.webp", "/ringtones/still/lantern.webp").forEach { repo.picture(it, maxSide = 512) } }
+        compose.setContent {
+            ParleyTheme(false) {
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val nav = androidx.compose.runtime.remember { app.parley.android.ui.nav.Navigator(scope) }
+                app.parley.android.ui.settings.PlusScreen(nav)
+            }
+        }
+        compose.mainClock.autoAdvance = false
+        repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(30) }
+        shot("102-plus")
+    }
+
+    @Test
     fun plans() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Lena Brooks", "lena" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

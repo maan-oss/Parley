@@ -1,6 +1,10 @@
 package app.parley.android.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.widthIn
+import app.parley.android.ui.components.press
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -89,25 +93,62 @@ fun PlusScreen(nav: Navigator) {
         status.optBoolean("cancelAtEnd") -> t("settings.plus.endsOn", "date" to dateText(status.optLong("endsAt")))
         else -> t("settings.plus.renewsOn", "date" to dateText(status.optLong("endsAt")))
     }
-    SettingsPage(nav, t("settings.section.plus")) {
-        Column(Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.size(84.dp).metal(c, RoundedCornerShape(26.dp)), contentAlignment = Alignment.Center) { Icon(Lucide.gem, c.metalText, size = 38.dp, stroke = 1.6f) }
-            Txt(if (plusNow) t("settings.plus.activeTitle") else t("settings.plus.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 33.sp, letterSpacing = (-0.67).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 24.dp))
-            if (plusNow) Txt(if (pastDue) t("settings.plus.pastDue") else dates, P.type.body.copy(fontSize = if (pastDue) 13.5.sp else 14.sp, lineHeight = 19.sp), color = if (pastDue) c.danger else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
-        }
-        GroupTitle(t("settings.plus.offerTitle"), Modifier.fillMaxWidth().padding(top = 24.dp))
-        Group {
-            PERKS.forEachIndexed { i, (_, icon, words) ->
-                SettingRow(icon, t(words.first), last = i == PERKS.lastIndex) {
-                    Sheets.show(t(words.first)) { _ ->
-                        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Box(Modifier.size(64.dp).metal(c, RoundedCornerShape(22.dp)), contentAlignment = Alignment.Center) { Icon(icon, c.metalText, size = 28.dp, stroke = 1.7f) }
-                            Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 23.sp), color = c.mutedForeground, align = TextAlign.Center)
-                        }
+    // What each benefit opens, where the app has it: themes and bubbles, the app's look, its sounds.
+    fun openPerk(key: String) {
+        val words = PERKS.firstOrNull { it.first == key }?.third ?: return
+        Sheets.show(null) { close ->
+            Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                PerkArt(key)
+                Txt(t("settings.plus.title"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = if (c.dark) c.metalTop else c.metalMid, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 12.dp))
+                Txt(t(words.first), P.type.title.copy(fontSize = 24.sp, lineHeight = 29.sp, letterSpacing = (-0.48).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 4.dp))
+                Txt(t(words.second), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).widthIn(max = 340.dp))
+                Button(t("settings.plus.done"), Modifier.fillMaxWidth().padding(top = 24.dp), icon = Lucide.gem) {
+                    close()
+                    when (key) {
+                        "looks", "wallpapers", "bubbles" -> app.parley.android.ui.thread.Wallpapers.open()
+                        "colours" -> nav.push(app.parley.android.ui.nav.Route.Appearance)
+                        "ringtones" -> nav.push(app.parley.android.ui.nav.Route.Notifications)
+                        "portrait" -> nav.push(app.parley.android.ui.nav.Route.ChatSettings)
                     }
                 }
             }
         }
+    }
+    SettingsPage(nav, t("settings.section.plus")) {
+        // As WhatsApp Plus opens: the stack of what Plus gives, its name, and how long it runs.
+        Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            PlusDeck(DECK, ::openPerk)
+            Txt(if (plusNow) t("settings.plus.activeTitle") else t("settings.plus.title"), P.type.largeTitle.copy(fontSize = 28.sp, lineHeight = 33.sp, letterSpacing = (-0.67).sp), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.padding(top = 24.dp))
+            if (plusNow) Txt(if (pastDue) t("settings.plus.pastDue") else dates, P.type.body.copy(fontSize = if (pastDue) 13.5.sp else 14.sp, lineHeight = 19.sp), color = if (pastDue) c.danger else c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp))
+            else {
+                Txt(t("settings.plus.offerText"), P.type.body.copy(fontSize = 15.sp, lineHeight = 20.sp), color = c.mutedForeground, align = TextAlign.Center, modifier = Modifier.padding(top = 6.dp).widthIn(max = 340.dp))
+                // In the phone app Plus isn't sold: that it is coming, in its place.
+                Row(Modifier.padding(top = 24.dp).widthIn(max = 380.dp).fillMaxWidth().glass(c, RoundedCornerShape(20.dp)).padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Box(Modifier.size(40.dp).metal(c, CircleShape), contentAlignment = Alignment.Center) { Icon(Lucide.sparkles, c.metalText, size = 18.dp, stroke = 1.9f) }
+                    Column {
+                        Txt(t("settings.plus.soon"), P.type.bodyMedium.copy(fontSize = 16.sp), weight = FontWeight.SemiBold)
+                        Txt(t("settings.plus.soonText"), P.type.footnote.copy(fontSize = 13.5.sp, lineHeight = 18.sp), color = c.mutedForeground)
+                    }
+                }
+            }
+        }
+        GroupTitle(if (plusNow) t("settings.plus.offerTitle") else t("settings.plus.moreWays"), Modifier.fillMaxWidth().padding(top = 32.dp))
+        Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp))) {
+            PERKS.forEachIndexed { i, (key, _, words) ->
+                Box {
+                    Row(
+                        Modifier.fillMaxWidth().press(scaleTo = 1f) { openPerk(key) }.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        PerkMini(key)
+                        Txt(t(words.first), P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 20.sp), weight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                        Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.7f), size = 17.dp, stroke = 2.1f)
+                    }
+                    if (i < PERKS.lastIndex) Box(Modifier.align(Alignment.BottomStart).padding(start = 72.dp).fillMaxWidth().height(1.dp).background(c.glassLine))
+                }
+            }
+        }
+        Spacer(Modifier.height(24.dp))
         error?.let { Txt(it, P.type.footnote.copy(fontSize = 13.5.sp), color = c.danger, modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)) }
         // A member's page ends on their plan: what it is, and for a monthly plan the way out or, once set to end, the way to keep it.
         if (plusNow) Column(Modifier.padding(horizontal = 16.dp).fillMaxWidth().glass(c, RoundedCornerShape(24.dp)).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
