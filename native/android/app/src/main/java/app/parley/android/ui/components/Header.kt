@@ -1,5 +1,10 @@
 package app.parley.android.ui.components
 
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.sp
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -101,10 +106,14 @@ fun TitlePill(title: String, shown: Float, modifier: Modifier = Modifier) {
 /** A pushed screen's top: the back arrow with the big name beside it in the same row, and its own buttons. */
 @Composable
 fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier, actions: @Composable RowScope.() -> Unit = {}) {
-    Row(modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 14.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        CircleButton(Lucide.chevronLeft, "Back", iconSize = 22.dp, onClick = onBack)
-        Spacer(Modifier.width(10.dp))
-        Txt(title, P.type.title, modifier = Modifier.weight(1f), maxLines = 1)
+    // The website's page header: a plain back arrow, the page's name large beside it (28 bold), its own keys at the end.
+    Row(modifier.fillMaxWidth().statusBarsPadding().padding(start = 6.dp, end = 6.dp, top = 10.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.size(40.dp).semantics { contentDescription = "Back"; role = androidx.compose.ui.semantics.Role.Button }.press(onClick = onBack),
+            contentAlignment = Alignment.Center,
+        ) { app.parley.android.ui.icons.Icon(Lucide.chevronLeft, P.colors.foreground, size = 24.dp, stroke = 2f) }
+        Spacer(Modifier.width(6.dp))
+        Txt(title, P.type.title.copy(fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.56).sp), modifier = Modifier.weight(1f), maxLines = 1)
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
     }
 }
@@ -112,7 +121,7 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
 /** Section label above a group of rows. */
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {
-    Txt(text, P.type.footnote, color = P.colors.mutedForeground, modifier = modifier.padding(start = 22.dp, end = 22.dp, top = 18.dp, bottom = 8.dp), weight = androidx.compose.ui.text.font.FontWeight.Medium)
+    Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.mutedForeground, modifier = modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
 }
 
 object When {

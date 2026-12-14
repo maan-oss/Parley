@@ -1,5 +1,11 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import app.parley.android.ui.components.SectionLabel
+import app.parley.android.ui.components.glass
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -60,33 +66,48 @@ fun SettingsScreen(nav: Navigator) {
         item(key = "me") {
             Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Profile) }.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 72.dp)
+                    Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 76.dp)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
-                        Txt(me?.name ?: "", P.type.title, maxLines = 1)
-                        Txt(me?.about?.ifEmpty { "Add an about line" } ?: "", P.type.subhead, color = P.colors.mutedForeground, maxLines = 1)
-                        Txt("@" + (me?.handle ?: ""), P.type.subhead, color = P.colors.mutedForeground, maxLines = 1)
+                        Txt(me?.name ?: "", P.type.headline.copy(fontSize = 18.sp, lineHeight = 22.5.sp, letterSpacing = 0.sp), maxLines = 1)
+                        Spacer(Modifier.height(4.dp))
+                        Txt(me?.about?.ifEmpty { "Add an about line" } ?: "", P.type.subhead.copy(lineHeight = 21.sp), color = P.colors.mutedForeground, maxLines = 1)
+                        Txt("@" + (me?.handle ?: ""), P.type.footnote.copy(lineHeight = 19.5.sp), color = P.colors.mutedForeground, maxLines = 1)
                     }
                     Icon(Lucide.qrCode, P.colors.foreground, size = 22.dp)
                 }
             }
         }
-        item(key = "starred") {
-            Group { SettingRow(Lucide.star, "Starred messages", last = true) { nav.push(Route.Starred(null)) } }
-        }
+        // The website's Settings, in its order (components/parley/settings.tsx).
         item(key = "main") {
             Group {
                 SettingRow(Lucide.user, "Account") { nav.push(Route.Account) }
-                SettingRow(Lucide.sparkles, "Parley Plus", "Manage it on the web for now") { nav.push(Route.Info("Parley Plus", "Parley Plus works in this app too. Buying and managing it comes to the native app next; for now it's under Settings on parleymessenger.com.")) }
+                SettingRow(Lucide.sparkles, "Parley Plus") { nav.push(Route.Info("Parley Plus", "Parley Plus works in this app too. Buying and managing it comes to the native app next; for now it's under Settings on parleymessenger.com.")) }
                 SettingRow(Lucide.lock, "Privacy") { nav.push(Route.Privacy) }
-                SettingRow(Lucide.messageCircle, "Chats") { nav.push(Route.ChatSettings) }
-                SettingRow(Lucide.bell, "Notifications", last = true) { nav.push(Route.Notifications) }
+                SettingRow(Lucide.shieldCheck, "Safety") { nav.push(Route.Safety) }
+                SettingRow(Lucide.hand, "Connect", last = true) { app.parley.android.ui.Tabs.asked = app.parley.android.ui.Tab.Connect }
             }
         }
-        item(key = "device") {
+        item(key = "chats") {
             Group {
-                SettingRow(Lucide.smartphone, "This device", if (online) "Connected" else "Connecting…") { nav.push(Route.Info("This device", deviceText(repo.engine.deviceId()))) }
-                SettingRow(Lucide.circleQuestionMark, "Help", last = true) { nav.push(Route.Info("Help", "Questions or something not working? Tell us from Settings, Help on parleymessenger.com.")) }
+                SettingRow(Lucide.messageCircle, "Chats") { nav.push(Route.ChatSettings) }
+                SettingRow(Lucide.bell, "Notifications") { nav.push(Route.Notifications) }
+                SettingRow(Lucide.database, "Your data", last = true) { nav.push(Route.YourData) }
+            }
+        }
+        item(key = "look") {
+            Group { SettingRow(Lucide.palette, "Appearance", last = true) { nav.push(Route.Appearance) } }
+        }
+        item(key = "help") {
+            val context = androidx.compose.ui.platform.LocalContext.current
+            Group {
+                SettingRow(Lucide.circleQuestionMark, "Help and about") { nav.push(Route.Info("Help and about", "Parley ${BuildConfig.VERSION_NAME}, native.\n\nQuestions or something not working? Tell us from Settings, Help on parleymessenger.com.\n\n" + deviceText(repo.engine.deviceId()))) }
+                SettingRow(Lucide.laptop, "Linked devices", if (online) "This phone is connected" else "Connecting…") { nav.push(Route.Devices) }
+                SettingRow(Lucide.userPlus, "Invite a friend", last = true) {
+                    // The phone's own share sheet, with a link to this person on Parley.
+                    val text = "Let's talk on Parley. Find me as @${me?.handle ?: ""}: https://parleymessenger.com"
+                    context.startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain").putExtra(android.content.Intent.EXTRA_TEXT, text), "Invite a friend").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
             }
         }
         item(key = "out") {
@@ -106,89 +127,89 @@ private fun deviceText(id: String?) = "This phone is a device of its own on your
 
 @Composable
 fun Group(content: @Composable () -> Unit) {
-    Card(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { Column { content() } }
+    Card(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) { Column { content() } }
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, onClick: () -> Unit) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, onClick: () -> Unit) {
     val c = P.colors
     Column {
-        Row(Modifier.fillMaxWidth().press(scaleTo = 0.985f, onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, if (danger) c.destructive else c.foreground, size = 22.dp)
-            Spacer(Modifier.width(14.dp))
+        // The website's row: 60 high, the icon at 22 with 16 after it, the words at 15.5.
+        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).press(scaleTo = 0.985f, onClick = onClick).padding(horizontal = 17.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, if (danger) c.destructive else c.foreground, size = 22.dp, stroke = 1.8f)
+            Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 Txt(title, P.type.bodyMedium, color = if (danger) c.destructive else c.foreground)
                 if (sub != null) Txt(sub, P.type.footnote, color = c.mutedForeground)
             }
-            if (!danger) Icon(Lucide.chevronRight, c.mutedForeground, size = 18.dp)
+            if (value != null) { Txt(value, P.type.subhead.copy(lineHeight = 21.sp), color = c.mutedForeground); Spacer(Modifier.width(8.dp)) }
+            if (!danger) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), size = 18.dp)
         }
-        if (!last) Divider(start = 52.dp)
+        if (!last) Divider(start = 55.dp)
     }
 }
 
 @Composable
 fun PersonScreen(nav: Navigator, userId: String) {
     val repo = ParleyApp.instance.repo
+    val c = P.colors
     val chats by repo.chats.collectAsStateWithLifecycle()
     val person = remember(chats, userId) { repo.person(userId) }
-    var safety by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(userId) { safety = try { repo.engine.safetyNumber(listOf(userId)) } catch (e: Exception) { null } }
     val chat = chats.firstOrNull { it.otherId == userId }
-    Column(Modifier.fillMaxSize().background(P.colors.background)) {
-        BackHeader("", onBack = { nav.pop() })
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 120.dp)
-            Spacer(Modifier.height(14.dp))
-            Txt(person?.name ?: "", P.type.title)
-            Txt(
-                "@" + (person?.handle ?: "") + "  " + if (person?.online == true) "online" else When.lastSeen(person?.lastSeen),
-                P.type.subhead,
-                color = P.colors.mutedForeground,
-            )
-            Spacer(Modifier.height(18.dp))
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Action(Lucide.messageCircle, "Message") { chat?.let { nav.toThread(it.id) } }
-                Action(Lucide.phone, "Voice") { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }
-                Action(Lucide.video, "Video") { app.parley.android.calls.CallPermissions.ask(true) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, true) } }
-                if (chat != null) Action(Lucide.search, "Search") { nav.toThread(chat.id, find = true) }
-            }
-            if (chat != null) {
-                val shared by androidx.compose.runtime.produceState(0, chat.id, chat.lastAt) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sharedCount(chat.id) } }
-                Group {
-                    SettingRow(Lucide.image, "Media, links and docs", if (shared > 0) shared.toString() else "None yet") { nav.push(Route.SharedMedia(chat.id)) }
-                    SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chat.id)) }
-                    SettingRow(Lucide.clock, "Disappearing messages", timerLabel(chat.disappearing)) { nav.push(Route.Timer(chat.id)) }
-                    SettingRow(Lucide.lockKeyhole, if (chat.locked) "Unlock chat" else "Lock chat", if (chat.locked) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
+    val first = person?.name?.substringBefore(' ')?.ifEmpty { null } ?: person?.name ?: ""
+    val starred by androidx.compose.runtime.produceState(0, chat?.id, chat?.lastAt) { value = chat?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.starred(it.id).size } } ?: 0 }
+    val shared by androidx.compose.runtime.produceState(0, chat?.id, chat?.lastAt) { value = chat?.let { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { repo.engine.sharedCount(it.id) } } ?: 0 }
+    val blocked = chat?.blocked ?: (userId in remember(chats) { repo.engine.blocked() })
+    // The website's Contact info: a banner in the person's colours with their picture over its edge, their name and handle,
+    // four keys, then the chat's things in cards.
+    Column(Modifier.fillMaxSize().background(c.background)) {
+        app.parley.android.ui.components.BackHeader("Contact info", onBack = { nav.pop() })
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(172.dp)) {
+                val (a, b) = app.parley.android.ui.theme.hueColors(person?.hue ?: 0)
+                Box(
+                    Modifier.fillMaxWidth().height(120.dp).clip(androidx.compose.foundation.shape.RoundedCornerShape(24.dp))
+                        .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(a.copy(alpha = 0.22f).compositeOverCompat(c.card), b.copy(alpha = 0.6f).compositeOverCompat(c.card))))
+                        .background(androidx.compose.ui.graphics.Brush.verticalGradient(0.5f to androidx.compose.ui.graphics.Color.Transparent, 1f to androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.12f))),
+                )
+                Box(Modifier.align(Alignment.BottomCenter).size(116.dp).clip(androidx.compose.foundation.shape.CircleShape).background(c.background), contentAlignment = Alignment.Center) {
+                    Avatar(person?.name ?: "", person?.hue ?: 0, person?.photo ?: "", 104.dp)
                 }
             }
-            if (!person?.about.isNullOrEmpty()) {
-                Group { Txt(person!!.about, P.type.body, modifier = Modifier.padding(16.dp)) }
+            Spacer(Modifier.height(10.dp))
+            Txt(person?.name ?: "", P.type.title, align = TextAlign.Center, modifier = Modifier.padding(horizontal = 24.dp))
+            Txt("@" + (person?.handle ?: ""), P.type.callout, color = c.mutedForeground)
+            Txt(if (person?.online == true) "online" else When.lastSeen(person?.lastSeen), P.type.caption.copy(fontSize = 12.5.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.Normal), color = c.mutedForeground)
+            Spacer(Modifier.height(26.dp))
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Action(Lucide.phone, "Audio") { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }
+                Action(Lucide.video, "Video") { app.parley.android.calls.CallPermissions.ask(true) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, true) } }
+                Action(Lucide.messageCircle, "Message") { chat?.let { nav.toThread(it.id) } ?: scopeOpen(nav, userId) }
+                Action(Lucide.search, "Search") { chat?.let { nav.toThread(it.id, find = true) } }
             }
-            Group {
-                Column(Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Lucide.lock, P.colors.foreground, size = 20.dp)
-                        Spacer(Modifier.width(10.dp))
-                        Txt("Safety number", P.type.bodyMedium)
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    val s = safety
-                    Txt(
-                        if (s == null) "Working it out…" else s.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") },
-                        P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 15.sp, lineHeight = 24.sp),
-                        color = P.colors.foreground,
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    Txt("Compare these numbers with ${person?.name?.substringBefore(' ') ?: "them"} in person. If they match, your chat is sealed between your devices and theirs.", P.type.footnote, color = P.colors.mutedForeground)
+            Spacer(Modifier.height(8.dp))
+            if (chat != null) {
+                Group {
+                    SettingRow(Lucide.image, "Media, links and docs", value = if (shared > 0) shared.toString() else "None") { nav.push(Route.SharedMedia(chat.id)) }
+                    SettingRow(Lucide.star, "Starred messages", value = if (starred > 0) starred.toString() else "None", last = true) { nav.push(Route.Starred(chat.id)) }
+                }
+                SectionLabel("Chat settings", Modifier.fillMaxWidth())
+                Group {
+                    app.parley.android.ui.settings.ToggleRow("Favourite", null, chat.favorite, icon = Lucide.heart) { on -> repo.scope.launch { try { repo.engine.setFavorite(chat.id, on) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be changed.") } } }
+                    app.parley.android.ui.settings.ToggleRow("Mute notifications", null, chat.muted, icon = Lucide.bell) { on -> repo.engine.setChat(chat.id, null, null, on) }
+                    SettingRow(Lucide.clock, "Disappearing messages", if (chat.disappearing == "off") "Off" else "Messages go after ${timerLabel(chat.disappearing).lowercase()}", last = true) { nav.push(Route.Timer(chat.id)) }
+                }
+                SectionLabel("Privacy and security", Modifier.fillMaxWidth())
+                Group {
+                    SettingRow(Lucide.lock, "Encryption", "Messages and calls are end-to-end encrypted. Tap to check.") { nav.push(Route.SafetyNumber(userId)) }
+                    SettingRow(Lucide.lockKeyhole, if (chat.locked) "Unlock chat" else "Chat lock", if (chat.locked) null else "Hide it behind your PIN", last = true) { nav.push(Route.LockChat(chat.id, !chat.locked)) }
                 }
             }
             if (person != null && !person.isMe) {
-                val first = person.name.substringBefore(' ').ifEmpty { person.name }
-                val blocked = chat?.blocked ?: (userId in remember(chats) { repo.engine.blocked() })
                 Group {
-                    if (chat != null) SettingRow(Lucide.eraser, "Clear chat", danger = true) { app.parley.android.ui.chats.askClear(chat.id) }
                     SettingRow(Lucide.ban, if (blocked) "Unblock $first" else "Block $first", danger = !blocked) { app.parley.android.ui.chats.askBlock(userId, person.name, !blocked) }
-                    if (chat != null) SettingRow(Lucide.flag, "Report $first", danger = true) { nav.push(Route.Report(chat.id)) }
+                    if (chat != null) SettingRow(Lucide.flag, "Report contact", danger = true) { nav.push(Route.Report(chat.id)) }
+                    if (chat != null) SettingRow(Lucide.eraser, "Clear chat", danger = true) { app.parley.android.ui.chats.askClear(chat.id) }
                     if (chat != null) SettingRow(Lucide.trash, "Delete chat", danger = true, last = true) { app.parley.android.ui.chats.askDelete(chat, nav) }
                 }
             }
@@ -196,14 +217,50 @@ fun PersonScreen(nav: Navigator, userId: String) {
     }
 }
 
+private fun scopeOpen(nav: Navigator, userId: String) {
+    val repo = ParleyApp.instance.repo
+    repo.scope.launch {
+        val id = repo.openDirect(userId) ?: return@launch
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { nav.toThread(id) }
+    }
+}
+
+private fun androidx.compose.ui.graphics.Color.compositeOverCompat(under: androidx.compose.ui.graphics.Color) = this.compositeOver(under)
+
+/** A person's safety number, to compare with them in person (the website's Encryption sheet). */
+@Composable
+fun SafetyNumberScreen(nav: Navigator, userId: String) {
+    val repo = ParleyApp.instance.repo
+    val person = remember(userId) { repo.person(userId) }
+    var safety by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(userId) { safety = try { repo.engine.safetyNumber(listOf(userId)) } catch (e: Exception) { null } }
+    SettingsPage(nav, "Encryption") {
+        Group {
+            Column(Modifier.padding(18.dp)) {
+                Txt("Safety number", P.type.headline)
+                Spacer(Modifier.height(10.dp))
+                val s = safety
+                Txt(
+                    if (s == null) "Working out the number…" else s.chunked(5).chunked(4).joinToString("\n") { it.joinToString("  ") },
+                    P.type.callout.copy(fontFamily = FontFamily.Monospace, fontSize = 16.sp, lineHeight = 26.sp),
+                )
+                Spacer(Modifier.height(10.dp))
+                Txt("Compare these numbers with ${person?.name?.substringBefore(' ') ?: "them"} on their phone. If they match, only the two of you can read this chat.", P.type.subhead, color = P.colors.mutedForeground)
+            }
+        }
+    }
+}
+
 @Composable
 private fun androidx.compose.foundation.layout.RowScope.Action(icon: LineIcon, label: String, onClick: () -> Unit) {
-    Column(Modifier.weight(1f).press(scaleTo = 0.95f, onClick = onClick).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().height(58.dp).background(P.colors.card, androidx.compose.foundation.shape.RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
-            Icon(icon, P.colors.foreground, size = 22.dp)
-        }
+    Column(
+        Modifier.weight(1f).height(72.dp).press(scaleTo = 0.95f, onClick = onClick).glass(P.colors, androidx.compose.foundation.shape.RoundedCornerShape(20.dp)),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(icon, P.colors.foreground, size = 22.dp, stroke = 1.8f)
         Spacer(Modifier.height(6.dp))
-        Txt(label, P.type.footnote)
+        Txt(label, P.type.footnote, weight = androidx.compose.ui.text.font.FontWeight.Medium)
     }
 }
 

@@ -94,7 +94,21 @@ fun ChatsScreen(nav: Navigator) {
         state = rememberLazyListState(),
         bottom = TabBarClearance,
         actions = {
-            CircleButton(Lucide.ellipsis, "More") { app.parley.android.ui.components.Toasts.show("Coming to the native app next") }
+            CircleButton(Lucide.ellipsis, "More") {
+                // The website's phone menu: read all, starred, archived (and locked chats while any are).
+                app.parley.android.ui.components.Overlays.show {
+                    app.parley.android.ui.components.ActionSheet(null, listOfNotNull(
+                        app.parley.android.ui.components.SheetAction("Mark all as read", Lucide.checkCheck) {
+                            val unread = chats.filter { it.unread > 0 }
+                            unread.forEach { repo.read(it.id) }
+                            app.parley.android.ui.components.Toasts.show(if (unread.isEmpty()) "You’re all caught up" else "All chats marked as read")
+                        },
+                        app.parley.android.ui.components.SheetAction("Starred", Lucide.star) { nav.push(Route.Starred(null)) },
+                        app.parley.android.ui.components.SheetAction("Archived chats", Lucide.archive) { nav.push(Route.Archived) },
+                        if (chats.any { it.locked }) app.parley.android.ui.components.SheetAction("Locked chats", Lucide.lockKeyhole) { nav.push(Route.LockedChats) } else null,
+                    )) { app.parley.android.ui.components.Overlays.close() }
+                }
+            }
             CircleButton(Lucide.plus, "New chat") { nav.push(Route.NewChat) }
         },
     ) {

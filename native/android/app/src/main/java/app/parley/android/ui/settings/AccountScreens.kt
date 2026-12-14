@@ -1,5 +1,7 @@
 package app.parley.android.ui.settings
 
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.foundation.layout.heightIn
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
@@ -95,25 +97,34 @@ fun SettingsPage(nav: Navigator, title: String, content: @Composable () -> Unit)
 @Composable
 fun Toggle(on: Boolean, modifier: Modifier = Modifier) {
     val c = P.colors
-    val track by animateColorAsState(if (on) c.foreground else c.muted, label = "track")
+    // The website's switch: an ink-tinted track off, metal on; a white knob with a soft shadow that slides across.
+    val track by animateColorAsState(if (on) c.metalMid else c.foreground.copy(alpha = 0.2f), label = "track")
     val x by animateDpAsState(if (on) 20.dp else 0.dp, spring(dampingRatio = 0.72f, stiffness = 700f), label = "knob")
     Box(modifier.size(width = 51.dp, height = 31.dp).clip(CircleShape).background(track).padding(2.dp)) {
-        Box(Modifier.offset(x = x).size(27.dp).clip(CircleShape).background(if (on) c.background else c.card).border(0.5.dp, c.border, CircleShape))
+        Box(
+            Modifier.offset(x = x).size(27.dp)
+                .dropShadow(CircleShape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.18f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .clip(CircleShape).background(if (c.dark && on) c.metalText else androidx.compose.ui.graphics.Color.White),
+        )
     }
 }
 
 /** A setting that is on or off: the whole row flips it. */
 @Composable
-fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = false, onChange: (Boolean) -> Unit) {
+fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = false, icon: app.parley.android.ui.icons.LineIcon? = null, onChange: (Boolean) -> Unit) {
     val c = P.colors
     Column {
         Row(
             Modifier.fillMaxWidth().semantics {
                 role = Role.Switch
                 stateDescription = if (on) "On" else "Off"
-            }.press(scaleTo = 0.99f) { onChange(!on) }.padding(horizontal = 16.dp, vertical = 12.dp),
+            }.heightIn(min = 60.dp).press(scaleTo = 0.99f) { onChange(!on) }.padding(horizontal = 17.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (icon != null) {
+                Icon(icon, c.foreground, size = 22.dp, stroke = 1.8f)
+                Spacer(Modifier.width(16.dp))
+            }
             Column(Modifier.weight(1f)) {
                 Txt(title, P.type.bodyMedium)
                 if (sub != null) Txt(sub, P.type.footnote, color = c.mutedForeground)
@@ -121,7 +132,7 @@ fun ToggleRow(title: String, sub: String? = null, on: Boolean, last: Boolean = f
             Spacer(Modifier.width(12.dp))
             Toggle(on)
         }
-        if (!last) Divider(start = 16.dp)
+        if (!last) Divider(start = if (icon != null) 55.dp else 17.dp)
     }
 }
 
@@ -301,15 +312,13 @@ fun PrivacyScreen(nav: Navigator) {
             SettingRow(Lucide.info, "About", visibilityLabel(s.optString("aboutVisibility")), last = true) { nav.push(Route.Visibility("aboutVisibility", "About")) }
         }
         Group {
-            ToggleRow("Read receipts", "When off, you won't send or see blue ticks. Groups always send them.", s.optBoolean("readReceipts", true)) { repo.changeSettings(JSONObject().put("readReceipts", it)) }
-            ToggleRow("Typing indicator", "Show others when you're typing, and see when they are.", s.optBoolean("typingIndicator", true)) { repo.changeSettings(JSONObject().put("typingIndicator", it)) }
-            ToggleRow("Security notifications", "Say in a chat when the person's safety number changes, as when they sign in on a new phone.", s.optBoolean("securityAlerts", true), last = true) { repo.changeSettings(JSONObject().put("securityAlerts", it)) }
+            ToggleRow("Read receipts", "When off, you won't send or see blue ticks. Groups always send them.", s.optBoolean("readReceipts", true), icon = Lucide.checkCheck) { repo.changeSettings(JSONObject().put("readReceipts", it)) }
+            ToggleRow("Typing indicator", "Show others when you're typing, and see when they are.", s.optBoolean("typingIndicator", true), last = true, icon = Lucide.messageCircleMore) { repo.changeSettings(JSONObject().put("typingIndicator", it)) }
         }
         Group {
             val blocked = remember(s) { repo.engine.blocked().size }
             SettingRow(Lucide.ban, "Blocked", if (blocked == 0) "None" else if (blocked == 1) "1 person" else "$blocked people") { nav.push(Route.Blocked) }
-            val lock = app.parley.android.data.AppLock
-            SettingRow(Lucide.lockKeyhole, "App lock", if (lock.enabled) lock.AFTER.firstOrNull { it.first == lock.after }?.second ?: "On" else "Off") { nav.push(Route.AppLock) }
+
             SettingRow(Lucide.shieldCheck, "Encryption", "End-to-end, post-quantum", last = true) { nav.push(Route.Info("Encryption", ENCRYPTION_TEXT)) }
         }
     }
@@ -336,15 +345,15 @@ fun NotificationsScreen(nav: Navigator) {
     SettingsPage(nav, "Notifications") {
         SectionLabel("Alerts")
         Group {
-            ToggleRow("Messages", on = n.optBoolean("messages", true)) { set("messages", it) }
-            ToggleRow("Groups", on = n.optBoolean("groups", true)) { set("groups", it) }
-            ToggleRow("Calls", on = n.optBoolean("calls", true)) { set("calls", it) }
-            ToggleRow("Reactions", on = n.optBoolean("reactions", true)) { set("reactions", it) }
-            ToggleRow("Mentions in updates", on = n.optBoolean("status", true), last = true) { set("status", it) }
+            ToggleRow("Messages", on = n.optBoolean("messages", true), icon = Lucide.messageCircle) { set("messages", it) }
+            ToggleRow("Groups", on = n.optBoolean("groups", true), icon = Lucide.users) { set("groups", it) }
+            ToggleRow("Calls", on = n.optBoolean("calls", true), icon = Lucide.phone) { set("calls", it) }
+            ToggleRow("Reactions", on = n.optBoolean("reactions", true), icon = Lucide.heart) { set("reactions", it) }
+            ToggleRow("Mentions in updates", on = n.optBoolean("status", true), last = true, icon = Lucide.atSign) { set("status", it) }
         }
         Group {
-            ToggleRow("Show previews", "The message itself in the alert, opened on this phone.", n.optBoolean("previews", true)) { set("previews", it) }
-            ToggleRow("Sounds", on = n.optBoolean("sounds", true), last = true) { set("sounds", it) }
+            ToggleRow("Show previews", "The message itself in the alert, opened on this phone.", n.optBoolean("previews", true), icon = Lucide.eye) { set("previews", it) }
+            ToggleRow("Sounds", on = n.optBoolean("sounds", true), last = true, icon = Lucide.volume2) { set("sounds", it) }
         }
         Txt("Alerts are sealed end to end: Parley's server sends them without being able to read them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 6.dp))
     }
@@ -356,10 +365,10 @@ fun ChatSettingsScreen(nav: Navigator) {
     val s by repo.settings.collectAsStateWithLifecycle()
     SettingsPage(nav, "Chats") {
         Group {
-            ToggleRow("Enter key sends", "The keyboard's return key sends instead of starting a new line.", s.optBoolean("enterToSend", false)) { repo.changeSettings(JSONObject().put("enterToSend", it)) }
-            ToggleRow("Keep chats archived", "Archived chats stay archived when a new message comes.", s.optBoolean("keepArchived", true)) { repo.changeSettings(JSONObject().put("keepArchived", it)) }
-            ToggleRow("Full quality photos", "Photos go up as they were taken, not made smaller.", s.optBoolean("fullQualityPhotos", false)) { repo.changeSettings(JSONObject().put("fullQualityPhotos", it)) }
-            ToggleRow("Link previews", "A card with the page's title and picture, for links you send and get. Parley's server fetches the page for the link alone.", s.optBoolean("linkPreviews", true), last = true) { repo.changeSettings(JSONObject().put("linkPreviews", it)) }
+            ToggleRow("Enter key sends", "The keyboard's return key sends instead of starting a new line.", s.optBoolean("enterToSend", false), icon = Lucide.keyboard) { repo.changeSettings(JSONObject().put("enterToSend", it)) }
+            ToggleRow("Keep chats archived", "Archived chats stay archived when a new message comes.", s.optBoolean("keepArchived", true), icon = Lucide.archive) { repo.changeSettings(JSONObject().put("keepArchived", it)) }
+            ToggleRow("Full quality photos", "Photos go up as they were taken, not made smaller.", s.optBoolean("fullQualityPhotos", false), icon = Lucide.image) { repo.changeSettings(JSONObject().put("fullQualityPhotos", it)) }
+            ToggleRow("Link previews", "A card with the page's title and picture, for links you send and get. Parley's server fetches the page for the link alone.", s.optBoolean("linkPreviews", true), last = true, icon = Lucide.link) { repo.changeSettings(JSONObject().put("linkPreviews", it)) }
         }
         Group {
             SettingRow(Lucide.clock, "Default message timer", timerLabel(s.optString("defaultDisappearing", "7d")), last = true) { nav.push(Route.Timer(null)) }
@@ -523,7 +532,7 @@ fun AppLockScreen(nav: Navigator) {
     val lock = app.parley.android.data.AppLock
     SettingsPage(nav, "App lock") {
         Group {
-            ToggleRow("Lock Parley", "Ask for your fingerprint, face or screen lock to open Parley. Calls can still be answered.", lock.enabled, last = true) { on ->
+            ToggleRow("Lock Parley", "Ask for your fingerprint, face or screen lock to open Parley. Calls can still be answered.", lock.enabled, last = true, icon = Lucide.lockKeyhole) { on ->
                 if (on && !lock.possible(context)) app.parley.android.ui.components.Toasts.show("Set a screen lock on this phone first.")
                 else {
                     lock.set(context, on)
@@ -536,5 +545,67 @@ fun AppLockScreen(nav: Navigator) {
             Group { ChoiceRows(lock.AFTER.map { it.first.toString() to it.second }, lock.after.toString()) { lock.set(context, true, it.toLong()) } }
         }
         Txt("This is set on this phone only. Your other devices keep their own.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
+    }
+}
+
+/** Safety (the website's): app lock, security notifications and linked devices. */
+@Composable
+fun SafetyScreen(nav: Navigator) {
+    val repo = ParleyApp.instance.repo
+    val s by repo.settings.collectAsStateWithLifecycle()
+    val lock = app.parley.android.data.AppLock
+    SettingsPage(nav, "Safety") {
+        SectionLabel("App lock")
+        Group { SettingRow(Lucide.lockKeyhole, "App lock", if (lock.enabled) lock.AFTER.firstOrNull { it.first == lock.after }?.second ?: "On" else "Off", last = true) { nav.push(Route.AppLock) } }
+        SectionLabel("Encryption")
+        Group {
+            ToggleRow("Security notifications", "Say in a chat when the person's safety number changes, as when they sign in on a new phone.", s.optBoolean("securityAlerts", true), last = true, icon = Lucide.shieldCheck) { repo.changeSettings(JSONObject().put("securityAlerts", it)) }
+        }
+        Group {
+            SettingRow(Lucide.ban, "Blocked") { nav.push(Route.Blocked) }
+            SettingRow(Lucide.laptop, "Linked devices", last = true) { nav.push(Route.Devices) }
+        }
+    }
+}
+
+/** Appearance (the website's): light, dark or automatic, and the size of the words. */
+@Composable
+fun AppearanceScreen(nav: Navigator) {
+    val repo = ParleyApp.instance.repo
+    val s by repo.settings.collectAsStateWithLifecycle()
+    SettingsPage(nav, "Appearance") {
+        SectionLabel("Theme")
+        app.parley.android.ui.components.Segmented(listOf("light" to "Light", "dark" to "Dark", "auto" to "Automatic"), s.optString("theme", "light").let { if (it == "schedule") "auto" else it }, Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+            repo.changeSettings(JSONObject().put("theme", it))
+        }
+        SectionLabel("Text size")
+        val scale = s.optDouble("textScale", 1.0)
+        app.parley.android.ui.components.Segmented(listOf("1" to "Default", "1.12" to "Larger", "1.25" to "Largest"), if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+            repo.changeSettings(JSONObject().put("textScale", it.toDouble()))
+        }
+        Txt("Set on your account, so your other devices look the same.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
+    }
+}
+
+/** Your data: what this phone keeps, and clearing the copies of media it can fetch again. */
+@Composable
+fun YourDataScreen(nav: Navigator) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    var size by remember { mutableStateOf<Long?>(null) }
+    var tick by remember { mutableStateOf(0) }
+    LaunchedEffect(tick) { size = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { context.cacheDir.walkBottomUp().filter { it.isFile }.sumOf { it.length() } } }
+    SettingsPage(nav, "Your data") {
+        SectionLabel("This phone")
+        Group {
+            SettingRow(Lucide.hardDrive, "Saved media", size?.let { app.parley.android.data.Documents.sizeText(it) } ?: "Working it out…", last = true) {}
+        }
+        Group {
+            SettingRow(Lucide.trash, "Clear saved media", danger = true, last = true) {
+                context.cacheDir.listFiles()?.forEach { it.deleteRecursively() }
+                tick++
+                app.parley.android.ui.components.Toasts.show("Saved media cleared. It downloads again when you open it.")
+            }
+        }
+        Txt("Messages stay. Photos, videos and voice messages are fetched again, still end-to-end encrypted, when you open them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
     }
 }

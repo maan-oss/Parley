@@ -730,13 +730,15 @@ class ScreenShots {
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         compose.onNodeWithText("Ravi Kumar").performClick()
         compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.waitForIdle()
+        shot("49a-person")
         compose.onNodeWithText("Block Ravi").performScrollTo()
         shot("49-person-safety")
         // Block, asked first.
         compose.onNodeWithText("Block Ravi").performClick()
         compose.waitForIdle()
         shot("50-block-ask")
-        compose.onNodeWithText("Block").performClick()
+        compose.onAllNodesWithText("Block").onLast().performClick()
         pumpUntil("blocked") { compose.onAllNodesWithText("Unblock Ravi").fetchSemanticsNodes().isNotEmpty() }
         check(raviId in repo.engine.blocked())
         // Back in the chat, the message box gives way to a line that unblocks.
@@ -745,7 +747,7 @@ class ScreenShots {
         shot("51-blocked-thread")
         // Report: why, then a note, then send.
         compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
-        compose.onNodeWithText("Report Ravi").performScrollTo().performClick()
+        compose.onNodeWithText("Report contact").performScrollTo().performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Scam or fraud").fetchSemanticsNodes().isNotEmpty() }
         shot("52-report-reasons")
         compose.onNodeWithText("Spam").performClick()

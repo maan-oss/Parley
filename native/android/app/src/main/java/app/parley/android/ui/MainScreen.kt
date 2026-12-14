@@ -70,10 +70,18 @@ val TabBarClearance = 96.dp
  * The five tabs. Every tab opened once stays composed (only the open one is placed and drawn), so switching is instant and each
  * keeps its scroll position, with no work on the switch but a draw.
  */
+/** A tab another screen asks for (Settings' Connect row opens the Connect tab). */
+object Tabs {
+    var asked by mutableStateOf<Tab?>(null)
+}
+
 @Composable
 fun MainScreen(nav: Navigator) {
     var tab by rememberSaveable { mutableStateOf(Tab.Chats) }
     val opened = remember { mutableStateListOf(Tab.Chats) }
+    androidx.compose.runtime.LaunchedEffect(Tabs.asked) {
+        Tabs.asked?.let { if (it !in opened) opened.add(it); tab = it; Tabs.asked = null }
+    }
     val holder = rememberSaveableStateHolder()
     Box(Modifier.fillMaxSize()) {
         for (t in opened) {

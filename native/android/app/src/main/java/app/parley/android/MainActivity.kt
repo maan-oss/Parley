@@ -64,14 +64,21 @@ class MainActivity : ComponentActivity() {
         if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!app.parley.android.data.AppLock.enabled)
         handle(intent)
         setContent {
-            val dark = isSystemInDarkTheme()
+            // The account's Appearance (as on the website): light by default, dark, or the phone's own; and the text size.
+            val settings by ParleyApp.instance.repo.settings.collectAsStateWithLifecycle()
+            val system = isSystemInDarkTheme()
+            val dark = when (settings.optString("theme", "light")) { "dark" -> true; "auto", "schedule" -> system; else -> false }
+            val scale = settings.optDouble("textScale", 1.0).toFloat().coerceIn(1f, 1.25f)
+            val base = androidx.compose.ui.platform.LocalDensity.current
             LaunchedEffect(dark) {
                 // The bars stay transparent: the app draws behind them, and their icons follow the theme.
                 val bar = if (dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, Light.foreground.toArgb())
                 enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = if (dark) SystemBarStyle.dark(0) else SystemBarStyle.light(0, Dark.background.toArgb()))
                 window.isNavigationBarContrastEnforced = false
             }
-            ParleyTheme(dark) { AppRoot() }
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(base.density, base.fontScale * scale)) {
+                ParleyTheme(dark) { AppRoot() }
+            }
         }
     }
 }
