@@ -64,6 +64,9 @@ sealed interface Route {
     data class Status(val userId: String) : Route { override val key = "status:$userId" }
     data object NewTextStatus : Route { override val key = "new-text-status" }
     data object NewGroup : Route { override val key = "new-group" }
+    data class Starred(val chatId: String?) : Route { override val key = "starred:${chatId ?: "all"}" }
+    /** A chat's disappearing-messages timer; null for the one new chats start with. */
+    data class Timer(val chatId: String?) : Route { override val key = "timer:${chatId ?: "default"}" }
     data class NewPhotoStatus(val uri: String) : Route { override val key = "new-photo-status:$uri" }
 }
 
@@ -72,6 +75,8 @@ sealed interface Route {
  * and dims; popping reverses it. The back button, the predictive back gesture, and a swipe from the left edge all pop, and the
  * gesture follows the finger. The screen below stays composed, so going back shows it at once, scrolled where it was.
  */
+data class ThreadAsk(val chatId: String, val focus: String?, val find: Boolean)
+
 @Stable
 class Navigator(private val scope: CoroutineScope) {
     val stack = mutableStateListOf<Route>(Route.Main)
@@ -128,6 +133,23 @@ class Navigator(private val scope: CoroutineScope) {
             stack.removeAt(stack.lastIndex - 1)
             busy = false
         }
+    }
+
+    /** What a chat should do when it shows: jump to a message, or open its search. Taken (set to null) by that chat. */
+    var threadAsk by mutableStateOf<ThreadAsk?>(null)
+
+    /**
+     * Opens a chat at a message (starred, found) or with its search open. A chat already on the stack is gone back to, with the
+     * screens above it closed, so back from it leads where it did before; otherwise it is pushed.
+     */
+    fun toThread(chatId: String, focus: String? = null, find: Boolean = false) {
+        if (busy) return
+        threadAsk = ThreadAsk(chatId, focus, find)
+        val at = stack.indexOfLast { it is Route.Thread && it.chatId == chatId }
+        if (at < 0) return push(Route.Thread(chatId))
+        if (at == stack.lastIndex) return
+        while (stack.size - 2 > at) stack.removeAt(stack.lastIndex - 1)
+        pop()
     }
 
     /** Replaces the whole stack (signing in or out). */

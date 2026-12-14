@@ -35,6 +35,8 @@ pub struct ChatRow {
     pub last_at: i64,
     pub preview: Option<Preview>,
     pub draft: String,
+    /// This person's disappearing-messages timer for the chat: "off", "24h", "7d" or "90d".
+    pub disappearing: String,
 }
 
 /// The newest message of a chat, as the chat list shows it.

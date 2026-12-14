@@ -268,6 +268,62 @@ impl Store {
         .unwrap_or_default()
     }
 
+    /// Sets a true/false field on a kept message, sealed and opened copies both (a star shows before the server's echo).
+    pub fn set_flag(&self, id: &str, field: &str, value: bool) -> Result<(), StoreError> {
+        let path = format!("$.{field}");
+        let v = if value { "true" } else { "false" };
+        self.with(|c| {
+            c.execute(
+                "UPDATE messages SET raw = json_set(raw, ?2, json(?3)), opened = CASE WHEN opened IS NULL THEN NULL ELSE json_set(opened, ?2, json(?3)) END WHERE id = ?1",
+                params![id, path, v],
+            )
+            .map(|_| ())
+        })
+    }
+
+    /// Starred messages, newest first: every chat's, or one chat's.
+    pub fn starred(&self, chat_id: Option<&str>, limit: i64) -> Vec<(Value, Option<Value>)> {
+        self.with(|c| {
+            let mut stmt = c.prepare_cached(
+                "SELECT raw, opened FROM messages WHERE json_extract(raw, '$.starred') = 1 AND (?1 IS NULL OR chat_id = ?1) ORDER BY created_at DESC LIMIT ?2",
+            )?;
+            let rows = stmt.query_map(params![chat_id, limit], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Option<String>>(1)?)))?;
+            Ok(rows
+                .filter_map(|r| r.ok())
+                .filter_map(|(raw, opened)| Some((serde_json::from_str(&raw).ok()?, opened.and_then(|o| serde_json::from_str(&o).ok()))))
+                .collect())
+        })
+        .unwrap_or_default()
+    }
+
+    /// How many of a chat's kept messages are at or after this one: how far back it sits from the newest.
+    pub fn position(&self, chat_id: &str, id: &str) -> Option<i64> {
+        self.with(|c| {
+            c.query_row(
+                "SELECT COUNT(*) FROM messages WHERE chat_id = ?1 AND created_at >= (SELECT created_at FROM messages WHERE id = ?2)",
+                params![chat_id, id],
+                |r| r.get::<_, i64>(0),
+            )
+            .optional()
+        })
+        .ok()
+        .flatten()
+    }
+
+    /// Opened messages whose words hold `needle`, newest first: in one chat, or in all.
+    pub fn search_in(&self, chat_id: Option<&str>, needle: &str, limit: i64) -> Vec<Value> {
+        let like = format!("%{}%", needle.replace('%', "").replace('_', ""));
+        self.with(|c| {
+            let mut stmt = c.prepare_cached(
+                "SELECT opened FROM messages WHERE opened IS NOT NULL AND (?1 IS NULL OR chat_id = ?1) AND json_extract(opened, '$.body') LIKE ?2 \
+                 AND COALESCE(json_extract(opened, '$.deleted'), 0) = 0 AND COALESCE(json_extract(opened, '$.kind'), '') != 'system' ORDER BY created_at DESC LIMIT ?3",
+            )?;
+            let rows = stmt.query_map(params![chat_id, like, limit], |r| r.get::<_, String>(0))?;
+            Ok(rows.filter_map(|r| r.ok()).filter_map(|s| serde_json::from_str(&s).ok()).collect())
+        })
+        .unwrap_or_default()
+    }
+
     /// Full-text-free search over opened bodies (small accounts); replaced by FTS5 later.
     pub fn search(&self, needle: &str, limit: i64) -> Vec<Value> {
         let like = format!("%{}%", needle.replace('%', "").replace('_', ""));

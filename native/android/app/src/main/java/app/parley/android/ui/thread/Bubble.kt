@@ -61,8 +61,19 @@ import kotlin.math.max
 /** Where a message sits in a run of messages from one sender: its corners tuck in on the side of the run. */
 data class Run(val first: Boolean, val last: Boolean)
 
+/** Whether the message being drawn is starred: its time shows a small star (MetaRow). */
+val LocalStarred = androidx.compose.runtime.compositionLocalOf { false }
+
+/** Words being searched for in the chat: they're marked in the bubbles' text. */
+val LocalFind = androidx.compose.runtime.compositionLocalOf { "" }
+
 @Composable
 fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier = Modifier, onOpenMedia: (String) -> Unit = {}) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalStarred provides m.starred) { BubbleBody(m, run, group, time, maxWidth, modifier, onOpenMedia) }
+}
+
+@Composable
+private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier, onOpenMedia: (String) -> Unit) {
     if (m.kind == "sticker" && !m.deleted && !m.waiting) return StickerBubble(m, time, modifier)
     val c = P.colors
     val mine = m.mine
@@ -138,6 +149,7 @@ private fun Notice(icon: app.parley.android.ui.icons.LineIcon, text: String, tin
 @Composable
 fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        if (LocalStarred.current) Icon(Lucide.star, tint, size = 11.dp, stroke = 2.2f)
         if (edited) Txt("Edited", P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = tint)
         Txt(time, P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = tint)
         if (ticks != null) TickMark(ticks, tint, 15.dp)
@@ -156,7 +168,9 @@ private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String,
     Layout(
         modifier = modifier,
         content = {
-            BasicText(body, style = style.copy(color = fg), onTextLayout = { info[0] = it })
+            val find = LocalFind.current
+            val shown = remember(body, find) { marks(body, find) }
+            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it })
             MetaRow(time, metaTint, ticks, edited)
         },
     ) { measurables, constraints ->
@@ -539,5 +553,19 @@ fun StickerSprite(sheet: androidx.compose.ui.graphics.ImageBitmap, modifier: Mod
             dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt(), size.height.toInt()),
             filterQuality = androidx.compose.ui.graphics.FilterQuality.High,
         )
+    }
+}
+
+/** The text with every place the searched-for words appear marked, as a highlighter would. */
+private fun marks(body: String, find: String): androidx.compose.ui.text.AnnotatedString {
+    val needle = find.trim()
+    if (needle.isEmpty()) return androidx.compose.ui.text.AnnotatedString(body)
+    return androidx.compose.ui.text.buildAnnotatedString {
+        append(body)
+        var at = body.indexOf(needle, ignoreCase = true)
+        while (at >= 0) {
+            addStyle(androidx.compose.ui.text.SpanStyle(background = Color(0x80FFD54F)), at, at + needle.length)
+            at = body.indexOf(needle, at + needle.length, ignoreCase = true)
+        }
     }
 }

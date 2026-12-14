@@ -91,6 +91,8 @@ pub trait EngineListener: Send + Sync {
     fn on_event(&self, event: EngineEvent);
 }
 
+const PUSH_LEVEL: i64 = 2;
+
 #[derive(uniffi::Object)]
 pub struct Engine {
     rt: tokio::runtime::Runtime,
@@ -319,6 +321,27 @@ impl Engine {
     pub async fn load_older(&self, chat_id: String) -> bool {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.load_older(&chat_id).await }).await.unwrap_or(false)
+    }
+
+    /// This person's disappearing-messages timer for a chat: "off", "24h", "7d" or "90d". New messages and the ones already
+    /// there go once they are older than it (starred ones stay), on this person's side, as on the website.
+    pub async fn set_chat_timer(&self, chat_id: String, timer: String) -> Result<(), EngineError> {
+        if !["off", "24h", "7d", "90d"].contains(&timer.as_str()) {
+            return Err(fail("settings.timerUnavailable"));
+        }
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let res = inner.api.commit(&json!({ "type": "chat", "chatId": chat_id, "patch": { "disappearing": timer } }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::MessagesChanged { chat_id });
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
     }
 
     /// Pins, archives or mutes a chat (None leaves that as it is).
@@ -866,6 +889,12 @@ impl Engine {
 
     pub fn star(&self, message_id: String, value: bool) {
         let inner = self.inner.clone();
+        // Shown at once; the server's copy follows with the next sync.
+        if self.inner.store.set_flag(&message_id, "starred", value).is_ok() {
+            if let Some((raw, _)) = self.inner.store.message(&message_id) {
+                self.inner.notify(EngineEvent::MessagesChanged { chat_id: s(&raw, "chatId").to_string() });
+            }
+        }
         self.rt.spawn(async move {
             let _ = inner.api.commit(&json!({ "type": "star", "messageId": message_id, "value": value }), &inner.client_id).await;
             inner.want_sync();
@@ -919,9 +948,39 @@ impl Engine {
         let _ = self.rt.spawn(async move { inner.sync().await }).await;
     }
 
+    /// Starred messages, newest first: every chat's (None) or one chat's.
+    pub fn starred(&self, chat_id: Option<String>) -> Vec<MessageRow> {
+        let rows = self.inner.store.starred(chat_id.as_deref(), 500);
+        let copy = self.inner.copy.read().unwrap();
+        let me = copy.me_id();
+        rows.into_iter().map(|(raw, opened)| self.inner.row_of(&raw, opened.as_ref(), &copy, &me)).collect()
+    }
+
+    /// Words found in one chat's messages, newest first.
+    pub fn search_chat(&self, chat_id: String, text: String) -> Vec<MessageRow> {
+        if text.trim().is_empty() {
+            return Vec::new();
+        }
+        let ttl = self.inner.chat_timer(&chat_id);
+        let now = self.inner.server_now();
+        let rows: Vec<Value> = self.inner.store.search_in(Some(&chat_id), text.trim(), 500).into_iter().filter(|m| !expired(m, ttl, now)).collect();
+        let copy = self.inner.copy.read().unwrap();
+        let me = copy.me_id();
+        rows.into_iter().map(|o| self.inner.row_of(&o, Some(&o), &copy, &me)).collect()
+    }
+
+    /// How far back a message sits from its chat's newest (1 for the newest), for jumping to it; None if it isn't kept here.
+    pub fn position(&self, chat_id: String, message_id: String) -> Option<i64> {
+        self.inner.store.position(&chat_id, &message_id)
+    }
+
     /// Text search over the messages opened on this device.
     pub fn search(&self, text: String) -> Vec<MessageRow> {
-        let rows = self.inner.store.search(&text, 100);
+        if text.trim().is_empty() {
+            return Vec::new();
+        }
+        let now = self.inner.server_now();
+        let rows: Vec<Value> = self.inner.store.search_in(None, text.trim(), 100).into_iter().filter(|m| !expired(m, self.inner.chat_timer(s(m, "chatId")), now)).collect();
         let copy = self.inner.copy.read().unwrap();
         let me = copy.me_id();
         rows.into_iter().map(|o| self.inner.row_of(&o, Some(&o), &copy, &me)).collect()
@@ -1008,9 +1067,10 @@ impl Engine {
 
     /// This install's push token (Firebase on Android, APNs on iPhone), for alerts while the app is closed. `seal_key` is the
     /// install's own 32-byte key (base64): the server seals each alert's words with it, so Google and Apple can't read them.
+    /// `PUSH_LEVEL` tells the server what this app does with a push (lib/server/native-push.ts): 2 stops a ring when its call is over.
     pub async fn register_push(&self, platform: String, token: String, seal_key: String) -> bool {
         let inner = self.inner.clone();
-        self.rt.spawn(async move { matches!(inner.api.call("registerNativePush", json!([platform, token, seal_key])).await, Ok(v) if failure_code(&v).is_none()) }).await.unwrap_or(false)
+        self.rt.spawn(async move { matches!(inner.api.call("registerNativePush", json!([platform, token, seal_key, PUSH_LEVEL])).await, Ok(v) if failure_code(&v).is_none()) }).await.unwrap_or(false)
     }
 
     /// Asks the account's other devices again for the messages from before this one.
@@ -2734,6 +2794,7 @@ impl Inner {
                     last_at,
                     preview,
                     draft: String::new(),
+                    disappearing: { let t = s(c, "disappearing"); if t.is_empty() { "off".to_string() } else { t.to_string() } },
                     id,
                     kind,
                     name,
@@ -2798,6 +2859,58 @@ impl Inner {
         let rows = self.store.chat_messages(chat_id, before, limit);
         let copy = self.copy.read().unwrap();
         let me = copy.me_id();
-        rows.iter().map(|(raw, opened)| self.row_of(raw, opened.as_ref(), &copy, &me)).collect()
+        let ttl = copy.chats.iter().find(|c| s(c, "id") == chat_id).and_then(|c| timer_ms(s(c, "disappearing")));
+        let now = self.server_now();
+        rows.iter()
+            .filter(|(raw, _)| !expired(raw, ttl, now))
+            .map(|(raw, opened)| self.row_of(raw, opened.as_ref(), &copy, &me))
+            .collect()
+    }
+
+    /// A chat's disappearing timer, as the copy has it (None when it is off or the chat isn't known).
+    fn chat_timer(&self, chat_id: &str) -> Option<i64> {
+        let copy = self.copy.read().unwrap();
+        copy.chats.iter().find(|c| s(c, "id") == chat_id).and_then(|c| timer_ms(s(c, "disappearing")))
+    }
+}
+
+/// How long messages last under a disappearing timer (lib/server/retention.ts TIMER_MS); None for off.
+fn timer_ms(timer: &str) -> Option<i64> {
+    const DAY: i64 = 24 * 60 * 60 * 1000;
+    match timer {
+        "24h" => Some(DAY),
+        "7d" => Some(7 * DAY),
+        "90d" => Some(90 * DAY),
+        _ => None,
+    }
+}
+
+/// Past its chat's timer, as the server hides it (lib/sync-merge.ts prune): starred ones and ones still sending stay.
+fn expired(m: &Value, ttl: Option<i64>, now: i64) -> bool {
+    match ttl {
+        Some(t) => !b(m, "starred") && s(m, "ticks") != "sending" && now - i(m, "createdAt") >= t,
+        None => false,
+    }
+}
+
+#[cfg(test)]
+mod timer_tests {
+    use super::*;
+
+    #[test]
+    fn messages_past_the_timer_go_but_starred_and_sending_stay() {
+        let now = 10 * 24 * 60 * 60 * 1000;
+        let old = json!({ "createdAt": now - 2 * 24 * 60 * 60 * 1000, "ticks": "read" });
+        let fresh = json!({ "createdAt": now - 60_000, "ticks": "read" });
+        let starred = json!({ "createdAt": 0, "ticks": "read", "starred": true });
+        let sending = json!({ "createdAt": 0, "ticks": "sending" });
+        let day = timer_ms("24h");
+        assert!(expired(&old, day, now));
+        assert!(!expired(&fresh, day, now));
+        assert!(!expired(&starred, day, now));
+        assert!(!expired(&sending, day, now));
+        assert!(!expired(&old, timer_ms("7d"), now));
+        assert!(!expired(&old, timer_ms("off"), now));
+        assert_eq!(timer_ms("90d"), Some(90 * 24 * 60 * 60 * 1000));
     }
 }

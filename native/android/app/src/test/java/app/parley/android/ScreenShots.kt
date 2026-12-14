@@ -412,6 +412,56 @@ class ScreenShots {
     }
 
     @Test
+    fun searchAndStarred() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Maya Fernandes", "maya" + UUID.randomUUID().toString().take(6), "correct horse battery", "1995-05-05", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ravi = friend("Ravi Kumar")
+        val chat = runBlocking { ravi.openDirect(me) }
+        val lines = listOf(
+            "The ferry leaves Circular Quay at 9:40",
+            "Bring a jacket, it gets cold on the water",
+            "I'll grab coffee near the ferry wharf",
+            "Lunch at Manly after?",
+            "Sounds good",
+        )
+        for (t in lines) ravi.sendText(chat, t, null)
+        waitFor("Ravi's messages") {
+            runBlocking { repo.refresh() }
+            repo.engine.messages(chat, null, 50).count { !it.waiting } >= lines.size
+        }
+        val first = repo.engine.messages(chat, null, 50).first { it.body.startsWith("The ferry") }
+        repo.star(first.id, true)
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onFirst().performTextInput("ferry")
+        Thread.sleep(400)
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Messages").fetchSemanticsNodes().isNotEmpty() }
+        shot("32-search-everywhere")
+        // A found message opens its chat there; the chat's search is in the person's page.
+        compose.onNodeWithText("Circular Quay", substring = true).performClick()
+        compose.waitForIdle()
+        shot("dbg1")
+        compose.onAllNodesWithText("Ravi Kumar").onLast().performClick()
+        compose.waitForIdle()
+        shot("dbg2")
+        compose.onNodeWithText("Search").performClick()
+        compose.waitForIdle()
+        shot("dbg3")
+        compose.onNodeWithContentDescription("Search this chat").performTextInput("ferry")
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("1 of 2").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Older match").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("2 of 2").fetchSemanticsNodes().isNotEmpty() }
+        shot("33-search-in-chat")
+        compose.onNodeWithContentDescription("Close search").performClick()
+        compose.onNodeWithContentDescription("Back").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Settings").performClick()
+        compose.onNodeWithText("Starred messages").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Circular Quay", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        shot("34-starred")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

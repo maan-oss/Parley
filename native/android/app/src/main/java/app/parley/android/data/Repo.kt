@@ -42,6 +42,9 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
     private val versions = MutableStateFlow<Map<String, Long>>(emptyMap())
 
     /** A number that moves each time a chat's messages change (a poll's votes, say). */
+    /** Every chat's change count: changes when any chat's messages do (lists across chats, like Starred). */
+    val versionsFlow: kotlinx.coroutines.flow.StateFlow<Map<String, Long>> get() = versions
+
     fun version(chatId: String): kotlinx.coroutines.flow.Flow<Long> = versions.map { it[chatId] ?: 0L }.distinctUntilChanged()
     /** A chat to open, from an alert that was tapped. */
     val openRequest = MutableStateFlow<String?>(null)

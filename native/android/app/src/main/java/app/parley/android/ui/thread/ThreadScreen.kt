@@ -99,6 +99,7 @@ import app.parley.android.ui.theme.Motion
 import app.parley.android.ui.theme.P
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.lifecycle.repeatOnLifecycle
 import uniffi.parley_core.MessageRow
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -119,7 +120,13 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val repo = ParleyApp.instance.repo
     val chats by repo.chats.collectAsStateWithLifecycle()
     val chat = remember(chats, chatId) { chats.firstOrNull { it.id == chatId } ?: repo.chat(chatId) }
-    val messages by remember(chatId) { repo.messages(chatId) }.collectAsStateWithLifecycle(initialValue = remember(chatId) { repo.engine.messages(chatId, null, 400) })
+    // The newest `limit` messages kept on the phone; scrolling up (or jumping back to one) raises it.
+    var limit by remember(chatId) { mutableLongStateOf(400L) }
+    var messages by remember(chatId) { mutableStateOf(repo.engine.messages(chatId, null, 400)) }
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(chatId, limit) {
+        lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.STARTED) { repo.messages(chatId, limit).collect { messages = it } }
+    }
     val typingAll by repo.typing.collectAsStateWithLifecycle()
     val typing = typingAll[chatId].orEmpty()
     val preparingAll by repo.preparing.collectAsStateWithLifecycle()
@@ -146,9 +153,62 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     LaunchedEffect(messages.size, chat?.unread) { if ((chat?.unread ?: 0) > 0) repo.read(chatId) }
     // A new message of mine, or one arriving while at the bottom, keeps the newest in view.
     // Scrolled up near the oldest message kept here: the server's older page comes in.
+    // Older ones kept here come first; when they run out, the server's older page.
     var more by remember(chatId) { mutableStateOf(true) }
     val nearTop by remember { derivedStateOf { val info = list.layoutInfo; info.totalItemsCount > 0 && (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 6 } }
-    LaunchedEffect(nearTop, more) { if (nearTop && more) more = repo.engine.loadOlder(chatId) }
+    LaunchedEffect(nearTop, more, messages.size >= limit) {
+        if (!nearTop) return@LaunchedEffect
+        if (messages.size >= limit) limit += 300 else if (more) more = repo.engine.loadOlder(chatId)
+    }
+
+    // Jumping to a message (starred, found): more history is read in until it's there, then it's brought to the middle and
+    // lit for a moment.
+    var target by remember { mutableStateOf<String?>(null) }
+    var flash by remember { mutableStateOf<String?>(null) }
+    val jumpTo = { id: String ->
+        val pos = repo.engine.position(chatId, id)
+        if (pos == null) app.parley.android.ui.components.Toasts.show("That message isn't on this phone.")
+        else {
+            if (pos + 40 > limit) limit = pos + 120
+            target = id
+        }
+    }
+    val lead = (if (typing.isNotEmpty()) 1 else 0) + (if (preparingHere > 0) 1 else 0)
+    LaunchedEffect(target, items) {
+        val t = target ?: return@LaunchedEffect
+        val at = items.indexOfFirst { it is Item.Msg && it.m.id == t }
+        if (at < 0) return@LaunchedEffect
+        target = null
+        list.scrollToItem(at + lead, -(list.layoutInfo.viewportSize.height / 3))
+        flash = t
+        delay(1600)
+        if (flash == t) flash = null
+    }
+
+    // Search in this chat: matches newest first; up goes to older ones.
+    var searching by rememberSaveable(chatId) { mutableStateOf(false) }
+    var query by rememberSaveable(chatId) { mutableStateOf("") }
+    var found by remember { mutableStateOf(emptyList<MessageRow>()) }
+    var foundAt by remember { mutableStateOf(0) }
+    LaunchedEffect(searching, query) {
+        if (!searching || query.isBlank()) { found = emptyList(); foundAt = 0; return@LaunchedEffect }
+        delay(200)
+        found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.engine.searchChat(chatId, query) }
+        foundAt = 0
+        found.firstOrNull()?.let { jumpTo(it.id) }
+    }
+    androidx.activity.compose.BackHandler(searching) { searching = false; query = "" }
+
+    // Asked for from elsewhere: a starred or found message, or this chat's search. Taken once this chat is the top screen
+    // (a screen moving from below to the top is composed afresh, so anything set while below would be lost).
+    val onTop = nav.stack.lastOrNull()?.key == Route.Thread(chatId).key
+    LaunchedEffect(nav.threadAsk, onTop) {
+        val ask = nav.threadAsk ?: return@LaunchedEffect
+        if (ask.chatId != chatId || !onTop) return@LaunchedEffect
+        nav.threadAsk = null
+        if (ask.find) searching = true
+        ask.focus?.let { jumpTo(it) }
+    }
     val newest = messages.lastOrNull()?.id
     LaunchedEffect(newest) {
         if (newest != null && (list.firstVisibleItemIndex <= 2 || messages.lastOrNull()?.mine == true)) list.animateScrollToItem(0)
@@ -157,6 +217,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     BoxWithConstraints(Modifier.fillMaxSize().background(P.colors.background)) {
         val bubbleMax = maxWidth * 0.8f
         Column(Modifier.fillMaxSize().imePadding()) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalFind provides if (searching) query else "") {
             LazyColumn(
                 state = list,
                 reverseLayout = true,
@@ -167,14 +228,19 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 if (preparingHere > 0) item(key = "preparing", contentType = "preparing") { PreparingRow(preparingHere) }
                 items(items, key = { it.key }, contentType = { it::class }) { item ->
                     when (item) {
-                        is Item.Msg -> if (item.m.kind == "system") SystemLine(item.m.body) else MessageLine(item, group, bubbleMax, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
+                        is Item.Msg -> if (item.m.kind == "system") SystemLine(item.m.body) else MessageLine(item, group, bubbleMax, flash == item.m.id, onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it })
                         is Item.Day -> DayLabel(item.label)
                         is Item.Waiting -> WaitingCard(item.count)
-                        Item.Lock -> LockNotice()
+                        Item.Lock -> LockNotice(chat?.disappearing ?: "off")
                     }
                 }
             }
-            Composer(
+            }
+            if (searching) SearchSteps(query.isBlank(), found.size, foundAt, onOlder = {
+                if (foundAt < found.lastIndex) { foundAt += 1; jumpTo(found[foundAt].id) }
+            }, onNewer = {
+                if (foundAt > 0) { foundAt -= 1; jumpTo(found[foundAt].id) }
+            }) else Composer(
                 chatId = chatId,
                 replyTo = replyTo,
                 onCancelReply = { replyTo = null },
@@ -200,7 +266,8 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 },
             )
         }
-        ThreadHeader(nav, chat, typing, group)
+        if (searching) SearchHeader(query, { query = it }, onClose = { searching = false; query = "" })
+        else ThreadHeader(nav, chat, typing, group)
         val atBottom by remember { derivedStateOf { list.firstVisibleItemIndex <= 1 } }
         AnimatedVisibility(!atBottom, Modifier.align(Alignment.BottomEnd).imePadding().navigationBarsPadding().padding(end = 14.dp, bottom = 84.dp), enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
             CircleButton(Lucide.arrowDown, "Newest", size = 42.dp) { scope.launch { list.animateScrollToItem(0) } }
@@ -259,8 +326,10 @@ private fun buildItems(messages: List<MessageRow>): List<Item> {
 }
 
 @Composable
-private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, onReply: () -> Unit, onHold: () -> Unit, onRetry: () -> Unit, onOpenMedia: (String) -> Unit) {
+private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, flashing: Boolean, onReply: () -> Unit, onHold: () -> Unit, onRetry: () -> Unit, onOpenMedia: (String) -> Unit) {
     val m = item.m
+    val glow by animateFloatAsState(if (flashing) 1f else 0f, androidx.compose.animation.core.tween(if (flashing) 180 else 900), label = "flash")
+    val glowColor = P.colors.read
     val feel = LocalHapticFeedback.current
     val drag = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
@@ -269,6 +338,7 @@ private fun MessageLine(item: Item.Msg, group: Boolean, bubbleMax: Dp, onReply: 
     Box(
         Modifier
             .fillMaxWidth()
+            .then(if (glow > 0f) Modifier.background(glowColor.copy(alpha = 0.16f * glow)) else Modifier)
             .padding(top = if (item.run.first) 6.dp else 1.5.dp, bottom = if (m.reactions.isNotEmpty()) 14.dp else 0.dp)
             .pointerInput(m.id) {
                 detectHorizontalDragGestures(
@@ -412,13 +482,20 @@ private fun DayLabel(label: String) {
 }
 
 @Composable
-private fun LockNotice() {
+private fun LockNotice(timer: String) {
     val c = P.colors
-    Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), contentAlignment = Alignment.Center) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.clip(RoundedCornerShape(14.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Lucide.lock, c.mutedForeground, size = 13.dp, stroke = 2f)
             Spacer(Modifier.width(6.dp))
             Txt("Messages and calls are end-to-end encrypted.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+        }
+        if (timer != "off") {
+            Row(Modifier.clip(RoundedCornerShape(14.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Lucide.clock, c.mutedForeground, size = 13.dp, stroke = 2f)
+                Spacer(Modifier.width(6.dp))
+                Txt("Messages here disappear after ${app.parley.android.ui.settings.timerLabel(timer).lowercase()}.", P.type.footnote, color = c.mutedForeground, align = androidx.compose.ui.text.style.TextAlign.Center)
+            }
         }
     }
 }
@@ -447,6 +524,81 @@ private fun WaitingCard(count: Int) {
 }
 
 /** The top of a chat: back, who it is with (on its own pill), and the call buttons; no band behind them. */
+/** The header while searching the chat: close, and the field (the keyboard opens when it's tapped). */
+@Composable
+private fun SearchHeader(query: String, onQuery: (String) -> Unit, onClose: () -> Unit) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 8.dp, end = 10.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        CircleButton(Lucide.x, "Close search", size = 42.dp, iconSize = 20.dp, onClick = onClose)
+        Spacer(Modifier.width(8.dp))
+        Row(
+            Modifier
+                .weight(1f)
+                .height(48.dp)
+                .shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f))
+                .clip(CircleShape)
+                .background(c.card)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Lucide.search, c.mutedForeground, size = 18.dp)
+            Spacer(Modifier.width(10.dp))
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                if (query.isEmpty()) Txt("Search this chat", P.type.body, color = c.mutedForeground, maxLines = 1)
+                BasicTextField(
+                    value = query,
+                    onValueChange = onQuery,
+                    singleLine = true,
+                    textStyle = P.type.body.copy(color = c.foreground),
+                    cursorBrush = SolidColor(c.foreground),
+                    keyboardOptions = KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Search this chat" },
+                )
+            }
+            if (query.isNotEmpty()) {
+                Box(Modifier.size(32.dp).press { onQuery("") }.semantics { contentDescription = "Clear" }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 16.dp) }
+            }
+        }
+    }
+}
+
+/** In place of the message box while searching: where the match is, and older / newer. */
+@Composable
+private fun SearchSteps(empty: Boolean, count: Int, at: Int, onOlder: () -> Unit, onNewer: () -> Unit) {
+    val c = P.colors
+    Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(
+            Modifier.weight(1f).height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 18.dp),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Txt(
+                when {
+                    empty -> "Type to find words in this chat"
+                    count == 0 -> "No messages found"
+                    else -> "${at + 1} of $count"
+                },
+                P.type.callout,
+                color = if (count == 0) c.mutedForeground else c.foreground,
+                maxLines = 1,
+            )
+        }
+        Spacer(Modifier.width(8.dp))
+        Row(
+            Modifier.height(48.dp).shadow(8.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.10f), spotColor = Color.Black.copy(alpha = 0.10f)).clip(CircleShape).background(c.card).padding(horizontal = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val canOlder = at < count - 1
+            val canNewer = at > 0 && count > 0
+            Box(Modifier.size(40.dp).semantics { contentDescription = "Older match"; role = androidx.compose.ui.semantics.Role.Button }.press(enabled = canOlder, onClick = onOlder), contentAlignment = Alignment.Center) {
+                Icon(Lucide.chevronUp, if (canOlder) c.foreground else c.mutedForeground.copy(alpha = 0.5f), size = 22.dp)
+            }
+            Box(Modifier.size(40.dp).semantics { contentDescription = "Newer match"; role = androidx.compose.ui.semantics.Role.Button }.press(enabled = canNewer, onClick = onNewer), contentAlignment = Alignment.Center) {
+                Icon(Lucide.chevronDown, if (canNewer) c.foreground else c.mutedForeground.copy(alpha = 0.5f), size = 22.dp)
+            }
+        }
+    }
+}
+
 @Composable
 private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typing: Map<String, String>, group: Boolean) {
     val c = P.colors

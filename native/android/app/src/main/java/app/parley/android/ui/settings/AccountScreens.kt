@@ -355,6 +355,54 @@ fun ChatSettingsScreen(nav: Navigator) {
             ToggleRow("Keep chats archived", "Archived chats stay archived when a new message comes.", s.optBoolean("keepArchived", true)) { repo.changeSettings(JSONObject().put("keepArchived", it)) }
             ToggleRow("Full quality photos", "Photos go up as they were taken, not made smaller.", s.optBoolean("fullQualityPhotos", false), last = true) { repo.changeSettings(JSONObject().put("fullQualityPhotos", it)) }
         }
+        Group {
+            SettingRow(Lucide.clock, "Default message timer", timerLabel(s.optString("defaultDisappearing", "7d")), last = true) { nav.push(Route.Timer(null)) }
+        }
+    }
+}
+
+// ----- Disappearing messages -----
+
+val TIMERS = listOf("off" to "Off", "24h" to "24 hours", "7d" to "7 days", "90d" to "90 days")
+
+fun timerLabel(timer: String): String = TIMERS.firstOrNull { it.first == timer }?.second ?: "Off"
+
+/**
+ * How long messages last: in one chat (the person's own side of it, as on the website), or for chats started from now on.
+ * Starred messages stay.
+ */
+@Composable
+fun TimerScreen(nav: Navigator, chatId: String?) {
+    val repo = ParleyApp.instance.repo
+    val scope = rememberCoroutineScope()
+    val chats by repo.chats.collectAsStateWithLifecycle()
+    val s by repo.settings.collectAsStateWithLifecycle()
+    var chosen by remember(chats, s, chatId) {
+        mutableStateOf(if (chatId == null) s.optString("defaultDisappearing", "7d").ifEmpty { "7d" } else chats.firstOrNull { it.id == chatId }?.disappearing ?: "off")
+    }
+    SettingsPage(nav, if (chatId == null) "Default message timer" else "Disappearing messages") {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(Lucide.clock, P.colors.foreground, size = 40.dp, stroke = 1.6f)
+            Spacer(Modifier.height(12.dp))
+            Txt(
+                if (chatId == null) "Chats you start from now on begin with this timer. Each chat can still have its own."
+                else "Messages in this chat go once they're older than the time you choose. Starred messages stay. It changes what this phone and your other devices keep, not what the other person keeps.",
+                P.type.subhead,
+                color = P.colors.mutedForeground,
+                align = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+        Group {
+            ChoiceRows(TIMERS, chosen) { value ->
+                val was = chosen
+                chosen = value
+                if (chatId == null) repo.changeSettings(JSONObject().put("defaultDisappearing", value))
+                else scope.launch {
+                    val ok = try { repo.engine.setChatTimer(chatId, value); true } catch (e: Exception) { false }
+                    if (!ok) { chosen = was; app.parley.android.ui.components.Toasts.show("The timer couldn't be changed. Check your connection.") }
+                }
+            }
+        }
     }
 }
 

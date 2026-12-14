@@ -265,3 +265,47 @@ fn group_admin_natively() {
     wait_for(&rt, "Dev reads it", || d.messages(g.clone(), None, 10).iter().any(|m| m.id == sent && m.body == "Just us now"));
     drop(rt);
 }
+
+#[test]
+fn star_search_and_find_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    let first = a.send_text(chat.clone(), "The Lighthouse at noon".into(), None).unwrap();
+    for n in 0..5 {
+        a.send_text(chat.clone(), format!("filler {n}"), None).unwrap();
+    }
+    wait_for(&rt, "all sent", || a.messages(chat.clone(), None, 50).iter().filter(|m| m.ticks != "sending").count() >= 6);
+    // A star shows at once, and stays once the server has it.
+    a.star(first.clone(), true);
+    assert!(a.starred(None).iter().any(|m| m.id == first), "starred at once");
+    assert!(a.messages(chat.clone(), None, 50).iter().any(|m| m.id == first && m.starred));
+    rt.block_on(a.refresh());
+    wait_for(&rt, "star kept after sync", || a.starred(Some(chat.clone())).iter().any(|m| m.id == first));
+    // Search, either case, in the chat and everywhere; the system line and fillers don't match.
+    let found = a.search_chat(chat.clone(), "lighthouse".into());
+    assert_eq!(found.iter().map(|m| m.id.clone()).collect::<Vec<_>>(), vec![first.clone()]);
+    assert!(a.search("LIGHTHOUSE".into()).iter().any(|m| m.id == first));
+    assert!(a.search_chat(chat.clone(), "   ".into()).is_empty());
+    // It sits sixth from the newest.
+    assert_eq!(a.position(chat.clone(), first.clone()), Some(6));
+    // Ben finds it too, once it has come.
+    wait_for(&rt, "Ben finds it", || b.search_chat(chat.clone(), "noon".into()).len() == 1);
+    a.star(first.clone(), false);
+    assert!(a.starred(None).is_empty());
+}
+
+#[test]
+fn disappearing_timer_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (_b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).expect("open direct");
+    // A new chat starts with the account's default timer (Settings, Chats); here it is changed and put back.
+    rt.block_on(a.set_chat_timer(chat.clone(), "24h".into())).expect("timer on");
+    wait_for(&rt, "timer kept", || a.chats().iter().any(|c| c.id == chat && c.disappearing == "24h"));
+    assert!(rt.block_on(a.set_chat_timer(chat.clone(), "1h".into())).is_err());
+    rt.block_on(a.set_chat_timer(chat.clone(), "off".into())).expect("timer off");
+    wait_for(&rt, "timer off", || a.chats().iter().any(|c| c.id == chat && c.disappearing == "off"));
+}

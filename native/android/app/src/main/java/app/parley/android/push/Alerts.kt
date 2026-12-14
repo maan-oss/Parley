@@ -119,8 +119,9 @@ object Ring {
         }
         val tag = fields.optString("tag", "call")
         val callId = tag.removePrefix("call-")
-        val caller = fields.optString("caller").ifBlank { fields.optString("title", "Parley") }
-        val video = fields.optBoolean("video")
+        // The server's ring (lib/server/native-push.ts androidFields): name, video "1"/"0", accept/decline labels.
+        val caller = fields.optString("name").ifBlank { fields.optString("caller") }.ifBlank { fields.optString("title", "Parley") }
+        val video = fields.optString("video").let { it == "1" || it == "true" }
         val open = { accept: Boolean, code: Int ->
             PendingIntent.getActivity(
                 context, code,

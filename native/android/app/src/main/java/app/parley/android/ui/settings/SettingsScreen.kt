@@ -71,6 +71,9 @@ fun SettingsScreen(nav: Navigator) {
                 }
             }
         }
+        item(key = "starred") {
+            Group { SettingRow(Lucide.star, "Starred messages", last = true) { nav.push(Route.Starred(null)) } }
+        }
         item(key = "main") {
             Group {
                 SettingRow(Lucide.user, "Account") { nav.push(Route.Account) }
@@ -143,10 +146,17 @@ fun PersonScreen(nav: Navigator, userId: String) {
                 color = P.colors.mutedForeground,
             )
             Spacer(Modifier.height(18.dp))
-            Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Action(Lucide.messageCircle, "Message") { chat?.let { nav.push(Route.Thread(it.id)) } }
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Action(Lucide.messageCircle, "Message") { chat?.let { nav.toThread(it.id) } }
                 Action(Lucide.phone, "Voice") { app.parley.android.calls.CallPermissions.ask(false) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, false) } }
                 Action(Lucide.video, "Video") { app.parley.android.calls.CallPermissions.ask(true) { ok -> if (ok) app.parley.android.calls.Calls.start(userId, true) } }
+                if (chat != null) Action(Lucide.search, "Search") { nav.toThread(chat.id, find = true) }
+            }
+            if (chat != null) {
+                Group {
+                    SettingRow(Lucide.star, "Starred messages") { nav.push(Route.Starred(chat.id)) }
+                    SettingRow(Lucide.clock, "Disappearing messages", timerLabel(chat.disappearing), last = true) { nav.push(Route.Timer(chat.id)) }
+                }
             }
             if (!person?.about.isNullOrEmpty()) {
                 Group { Txt(person!!.about, P.type.body, modifier = Modifier.padding(16.dp)) }
@@ -174,8 +184,8 @@ fun PersonScreen(nav: Navigator, userId: String) {
 }
 
 @Composable
-private fun Action(icon: LineIcon, label: String, onClick: () -> Unit) {
-    Column(Modifier.width(96.dp).press(scaleTo = 0.95f, onClick = onClick).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+private fun androidx.compose.foundation.layout.RowScope.Action(icon: LineIcon, label: String, onClick: () -> Unit) {
+    Column(Modifier.weight(1f).press(scaleTo = 0.95f, onClick = onClick).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(58.dp).background(P.colors.card, androidx.compose.foundation.shape.RoundedCornerShape(18.dp)), contentAlignment = Alignment.Center) {
             Icon(icon, P.colors.foreground, size = 22.dp)
         }

@@ -70,6 +70,13 @@ fun ChatsScreen(nav: Navigator) {
                 (query.isBlank() || c.name.contains(query.trim(), ignoreCase = true) || (c.preview?.text?.contains(query.trim(), ignoreCase = true) == true))
         }
     }
+    // Words in messages, as well as chats by name, once something is typed.
+    var foundMessages by remember { mutableStateOf(emptyList<uniffi.parley_core.MessageRow>()) }
+    androidx.compose.runtime.LaunchedEffect(query) {
+        if (query.isBlank()) { foundMessages = emptyList(); return@LaunchedEffect }
+        kotlinx.coroutines.delay(200)
+        foundMessages = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { repo.engine.search(query) }.filter { m -> chats.any { it.id == m.chatId && !it.locked } }
+    }
     TitledList(
         title = "Chats",
         state = rememberLazyListState(),
@@ -87,11 +94,19 @@ fun ChatsScreen(nav: Navigator) {
                 items(Filter.entries, key = { it.name }) { f -> Chip(f.label, filter == f) { filter = f } }
             }
         }
-        if (shown.isEmpty()) {
-            item(key = "empty", contentType = "empty") { EmptyChats(query.isNotBlank() || filter != Filter.All) { nav.push(Route.NewChat) } }
+        val searching = query.isNotBlank()
+        if (shown.isEmpty() && foundMessages.isEmpty()) {
+            item(key = "empty", contentType = "empty") { EmptyChats(searching || filter != Filter.All) { nav.push(Route.NewChat) } }
         }
+        if (searching && shown.isNotEmpty()) item(key = "chats-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Chats") }
         items(shown, key = { it.id }, contentType = { "chat" }) { chat ->
             ChatRowItem(chat, typing[chat.id].orEmpty(), onHold = { held = chat }) { nav.push(Route.Thread(chat.id)) }
+        }
+        if (searching && foundMessages.isNotEmpty()) {
+            item(key = "messages-label", contentType = "label") { app.parley.android.ui.components.SectionLabel("Messages") }
+            items(foundMessages, key = { "m:" + it.id }, contentType = { "found" }) { m ->
+                app.parley.android.ui.thread.FoundMessageRow(m, query) { nav.toThread(m.chatId, focus = m.id) }
+            }
         }
     }
     androidx.compose.runtime.LaunchedEffect(held) {

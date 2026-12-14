@@ -104,10 +104,19 @@ v1: show Turnstile in a small WebView sheet at sign-in only. Upgrade: Play Integ
   call screen (incoming, live, video tiles). Tested: tests/call.mjs connects website->native and native->website (a plain
   WebRTC page stands in for org.webrtc), ~2.3-2.8 s to connected.
 
+- 2026-12-14 10:30 — Website's /api/app route deployed (his yes at 10:25).
+- 2026-12-14 11:00 — Sealed profiles (vault account key, profile key grants, about/photo sealed and opened), settings pages
+  (account, privacy, visibility, notifications, chats, devices, username, delete account), forwarding (forwarded / many
+  times), polls (seal ballots, vote, results), groups admin (info, edit, add, remove, admin, exit), stickers (animated
+  16-frame sprites, panel in the keyboard's place), locations and contacts drawn. 0.4.0. Tested native<->native in live.rs.
+- 2026-12-14 11:35 — Ring from push (CallStyle full-screen ring, decline action, accept opens the call). Firebase: Android app
+  app.parley.messenger.beta added to parley-359ac (Parley account); native/android/app/google-services.json carries both
+  clients. 0.5.0 built and sent.
+
 ## Not done yet (next sessions)
-- Alerts while the app is closed: FCM needs this app id registered in Firebase (user's console), then the server's push to it.
-- Documents, stickers/GIFs, polls/events/locations drawn natively; video status posting; upload progress on bubbles.
-- Group calls (mediasoup SFU + frame encryption), ringing while the app is closed (FCM + full-screen intent), Plus, backup restore.
+- GIFs, events, live location; video status posting; channels; starred messages and chat search; disappearing and view-once;
+  message info; chat lock.
+- Group calls (mediasoup SFU + frame encryption), Plus (Play Billing for the Play build), backup restore.
 - Key directory (key transparency) checks and safety-number change notices; app lock; SQLCipher for the database.
 - iOS app (SwiftUI over the same engine via UniFFI Swift).
 - Baseline profile (needs a device run), Play release under app.parley.messenger with the upload key.
