@@ -60,6 +60,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -518,6 +521,9 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
     val askMic = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> if (ok) startRecording() }
     androidx.compose.runtime.DisposableEffect(Unit) { onDispose { recorder.cancel() } }
     var lastTyping by remember { mutableLongStateOf(0L) }
+    // The sticker panel opens in the keyboard's place (and the keyboard in its place), as WhatsApp's does.
+    var panel by remember { mutableStateOf(false) }
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
     LaunchedEffect(text) {
         val now = System.currentTimeMillis()
         if (text.isNotBlank() && now - lastTyping > 2500) {
@@ -579,8 +585,13 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                     .padding(start = 12.dp, end = 5.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(Lucide.faceSlightlySmiling, c.mutedForeground, size = 21.dp)
-                Spacer(Modifier.width(10.dp))
+                Box(
+                    Modifier.size(32.dp).semantics { contentDescription = if (panel) "Keyboard" else "Stickers"; role = androidx.compose.ui.semantics.Role.Button }.press {
+                        if (panel) { panel = false; keyboard?.show() } else { focus.clearFocus(); keyboard?.hide(); panel = true }
+                    },
+                    contentAlignment = Alignment.Center,
+                ) { Icon(if (panel) Lucide.keyboard else Lucide.faceSlightlySmiling, if (panel) c.foreground else c.mutedForeground, size = 21.dp) }
+                Spacer(Modifier.width(6.dp))
                 Box(Modifier.weight(1f).padding(vertical = 11.dp)) {
                     if (text.isEmpty()) Txt("Message", P.type.body, color = c.mutedForeground)
                     BasicTextField(
@@ -590,7 +601,7 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                         cursorBrush = SolidColor(c.foreground),
                         maxLines = 6,
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth().onFocusChanged { if (it.isFocused) panel = false },
                     )
                 }
                 val canSend = text.isNotBlank()
@@ -619,6 +630,55 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                 }
             }
         }
+        AnimatedVisibility(panel, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
+            StickerPanel { id ->
+                try { repo.engine.sendKind(chatId, "sticker", "", org.json.JSONObject().put("sticker", id).toString(), replyTo?.id) } catch (e: Exception) {
+                    app.parley.android.ui.components.Toasts.show("That sticker couldn't be sent.")
+                }
+                onCancelReply()
+            }
+        }
+    }
+}
+
+/** Parley's stickers, pack by pack: a row of pack tabs, and the pack's stickers (their first frames) to tap and send. */
+@Composable
+private fun StickerPanel(onPick: (String) -> Unit) {
+    val c = P.colors
+    var pack by rememberSaveable { mutableStateOf(0) }
+    val packs = Stickers.packs
+    Column(Modifier.fillMaxWidth().height(300.dp).padding(top = 8.dp)) {
+        androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
+            items(packs.size) { k ->
+                val p = packs[k]
+                Box(
+                    Modifier.clip(RoundedCornerShape(14.dp)).background(if (k == pack) c.foreground else c.card).press { pack = k }.padding(horizontal = 14.dp, vertical = 7.dp),
+                    contentAlignment = Alignment.Center,
+                ) { Txt(p.title, P.type.subhead, color = if (k == pack) c.background else c.foreground) }
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        androidx.compose.foundation.lazy.grid.LazyVerticalGrid(androidx.compose.foundation.lazy.grid.GridCells.Fixed(4), Modifier.fillMaxSize()) {
+            val ids = packs[pack].ids
+            items(ids.size) { k -> StillSticker(ids[k]) { onPick(ids[k]) } }
+        }
+    }
+}
+
+@Composable
+private fun StillSticker(id: String, onClick: () -> Unit) {
+    val repo = ParleyApp.instance.repo
+    var bmp by remember(id) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+    LaunchedEffect(id) {
+        bmp = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                val bytes = repo.engine.media("/stickers/still/$id.webp?r=16")
+                android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+            } catch (e: Exception) { null }
+        }
+    }
+    Box(Modifier.aspectRatio(1f).padding(6.dp).press(scaleTo = 0.9f, haptic = true, onClick = onClick), contentAlignment = Alignment.Center) {
+        bmp?.let { androidx.compose.foundation.Image(it, null, Modifier.fillMaxSize()) }
     }
 }
 

@@ -406,6 +406,9 @@ class ScreenShots {
         compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
         repeat(30) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
         shot("30-rich")
+        compose.onNodeWithContentDescription("Stickers").performClick()
+        repeat(40) { compose.mainClock.advanceTimeBy(50); Thread.sleep(40) }
+        shot("31-sticker-panel")
     }
 
     @Test
