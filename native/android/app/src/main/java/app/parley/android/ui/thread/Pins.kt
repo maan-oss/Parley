@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -26,6 +27,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.parley.android.ui.chats.previewText
 import app.parley.android.ui.components.Txt
 import app.parley.android.ui.components.press
@@ -42,14 +44,18 @@ fun PinLine(m: MessageRow, onGo: (String) -> Unit) {
     if (pin == null || !pin.optBoolean("value")) return
     val target = pin.optString("target")
     val c = P.colors
-    Box(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 6.dp), contentAlignment = Alignment.Center) {
+    // thread.tsx: a quiet pill, foreground at 5%, a pin of 12 and the words at 12.5, my-2; a tap goes to the pinned message.
+    Box(Modifier.fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         Row(
-            Modifier.clip(RoundedCornerShape(12.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(12.dp)).press(scaleTo = 0.97f) { onGo(target) }.padding(horizontal = 12.dp, vertical = 6.dp),
+            Modifier.fillMaxWidth(0.86f).wrapContentWidth().clip(androidx.compose.foundation.shape.CircleShape).background(c.foreground.copy(alpha = 0.05f)).press(scaleTo = 0.97f) { onGo(target) }.padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Lucide.pin, c.mutedForeground, size = 13.dp, stroke = 2f)
+            Icon(Lucide.pin, c.mutedForeground, size = 12.dp, stroke = 2.2f)
             Spacer(Modifier.width(6.dp))
-            Txt((if (m.mine) "You" else m.senderName.substringBefore(' ').ifEmpty { "Someone" }) + " pinned a message", P.type.footnote, color = c.mutedForeground, align = TextAlign.Center)
+            Txt(
+                if (m.mine) app.parley.android.data.t("thread.pinNoticeYou") else app.parley.android.data.t("thread.pinNotice", "name" to m.senderName.substringBefore(' ').ifEmpty { app.parley.android.data.t("common.unknown") }),
+                P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = c.mutedForeground, maxLines = 1,
+            )
         }
     }
 }

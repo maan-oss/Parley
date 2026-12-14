@@ -63,8 +63,11 @@ data class Palette(
     val badgeText: Color,
     val swipePin: Color,
     val swipeMute: Color,
-    /** --live: what's happening now (typing dots, a live location). */
+    /** --live: what's happening now (typing dots, a live location); --live-ink its words ("online", "typing…"). */
     val live: Color,
+    val liveInk: Color,
+    /** --read-on-out: the read ticks on a sent bubble. */
+    val readOnOut: Color,
 )
 
 val Light = Palette(
@@ -104,6 +107,8 @@ val Light = Palette(
     swipePin = Color(0xFF77716A),
     swipeMute = Color(0xFF5A554E),
     live = Color(0xFF1FAE63),
+    liveInk = Color(0xFF137A43),
+    readOnOut = Color(0xFF3F86FF),
 )
 
 val Dark = Palette(
@@ -119,7 +124,7 @@ val Dark = Palette(
     onPrimary = Color(0xFF1A1916),
     destructive = Color(0xFFF2836F),
     online = Color(0xFF3DD07F),
-    bubbleIn = Color(0xFF23211D),
+    bubbleIn = Color(0xFF262420),
     bubbleOut = Color(0xFFF2EDE3),
     bubbleOutText = Color(0xFF1A1916),
     read = Color(0xFF7EA2FF),
@@ -143,6 +148,8 @@ val Dark = Palette(
     swipePin = Color(0xFF5F5950),
     swipeMute = Color(0xFF48433C),
     live = Color(0xFF3ED283),
+    liveInk = Color(0xFF5FE29B),
+    readOnOut = Color(0xFF1F5FD8),
 )
 
 /** Inter, one variable file for every weight (the same face the website uses on Android). */
@@ -166,8 +173,15 @@ data class Type(
     val tab: TextStyle,
 )
 
+// Line boxes as CSS draws them: exactly the line height, the letters centred in it (half the leading above, half below), and
+// nothing trimmed off the first line's top or the last line's foot, so every padding measured on the website lands the same.
+private val CssLines = androidx.compose.ui.text.style.LineHeightStyle(
+    androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center,
+    androidx.compose.ui.text.style.LineHeightStyle.Trim.None,
+)
+
 private fun style(size: Number, weight: Int, line: Float = size.toFloat() * 1.3f, tracking: Float = 0f) =
-    TextStyle(fontFamily = Inter, fontSize = size.toFloat().sp, fontWeight = FontWeight(weight), lineHeight = line.sp, letterSpacing = tracking.sp)
+    TextStyle(fontFamily = Inter, fontSize = size.toFloat().sp, fontWeight = FontWeight(weight), lineHeight = line.sp, letterSpacing = tracking.sp, lineHeightStyle = CssLines)
 
 // The website's sizes at a phone's width (CSS px = dp): the large page titles, 15.5 for a row's words, 15 for a message, 14 for
 // the line under a name, 13 for notes and chips, 12 for times, 11 for the tab bar.
@@ -227,3 +241,31 @@ fun ParleyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -
 
 /** The avatar gradient for a hue, as lib/hues.ts draws it: hsl(h 70% 62%) to hsl(h+40 65% 42%). */
 fun hueColors(hue: Int): Pair<Color, Color> = Color.hsl(((hue % 360) + 360f) % 360f, 0.70f, 0.62f) to Color.hsl(((hue + 40) % 360 + 360f) % 360f, 0.65f, 0.42f)
+
+/** globals.css name-ink: a person's name in their colour, oklch(0.5 0.13 h+25), and oklch(0.79 0.11 h+25) in the dark. */
+fun nameInk(hue: Int, dark: Boolean): Color = if (dark) oklch(0.79, 0.11, hue + 25.0) else oklch(0.5, 0.13, hue + 25.0)
+
+/** name-ink-bright: a name quoted inside one of your own (dark) bubbles. */
+fun nameInkBright(hue: Int): Color = oklch(0.86, 0.09, hue + 25.0)
+
+/** CSS oklch() to sRGB, clipped to the gamut as a browser does. */
+fun oklch(l: Double, c: Double, hDeg: Double): Color {
+    val h = Math.toRadians(hDeg)
+    val a = c * Math.cos(h)
+    val b = c * Math.sin(h)
+    val l1 = l + 0.3963377774 * a + 0.2158037573 * b
+    val m1 = l - 0.1055613458 * a - 0.0638541728 * b
+    val s1 = l - 0.0894841775 * a - 1.2914855480 * b
+    val lc = l1 * l1 * l1
+    val mc = m1 * m1 * m1
+    val sc = s1 * s1 * s1
+    fun enc(x: Double): Float {
+        val v = x.coerceIn(0.0, 1.0)
+        return (if (v <= 0.0031308) 12.92 * v else 1.055 * Math.pow(v, 1 / 2.4) - 0.055).toFloat()
+    }
+    return Color(
+        enc(4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc),
+        enc(-1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc),
+        enc(-0.0041960863 * lc - 0.7034186147 * mc + 1.7076147010 * sc),
+    )
+}

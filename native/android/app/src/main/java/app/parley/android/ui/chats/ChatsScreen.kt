@@ -729,8 +729,9 @@ private fun ChatRowView(
             }
             StatusHalo(if (selfChat) null else ring, pieces) { Avatar(if (selfChat) meName else chat.name, chat.hue, chat.photo, 52.dp) }
             Column(Modifier.weight(1f).offset(y = (-4).dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                // chat-list.tsx: the name and the time share a baseline (items-baseline).
+                Row {
+                    Row(Modifier.weight(1f).alignByBaseline(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         androidx.compose.foundation.text.BasicText(highlighted(chat.name, query), style = P.type.headline.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp, letterSpacing = (-0.155).sp, color = c.foreground), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                         if (selfChat) Box(Modifier.clip(CircleShape).background(c.foreground.copy(alpha = 0.07f)).padding(horizontal = 6.dp, vertical = 1.dp)) {
                             Txt(t("common.you"), P.type.caption.copy(fontSize = 10.5.sp, lineHeight = 16.sp), color = c.mutedForeground, weight = FontWeight.SemiBold)
@@ -745,7 +746,7 @@ private fun ChatRowView(
                     if (lastAt > 0) {
                         Spacer(Modifier.width(8.dp))
                         val fresh = chat.unread > 0 && !isMuted
-                        Txt(Fmt.listTime(lastAt), P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.5.sp), color = if (fresh) c.freshInk else c.mutedForeground, weight = if (fresh) FontWeight.SemiBold else FontWeight.Normal)
+                        Txt(Fmt.listTime(lastAt), P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.5.sp), color = if (fresh) c.freshInk else c.mutedForeground, weight = if (fresh) FontWeight.SemiBold else FontWeight.Normal, modifier = Modifier.alignByBaseline())
                     }
                 }
                 Spacer(Modifier.height(2.dp))
@@ -842,13 +843,12 @@ private fun RowLine(chat: ChatRow, meId: String, meName: String, now: Long, type
 
 /** ui.tsx Ticks: a clock while sending, a tick sent, two delivered, two in the read blue; lucide's, at 14. */
 @Composable
-fun Ticks(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp) {
-    val c = P.colors
+fun Ticks(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp, read: Color = P.colors.read) {
     when (ticks) {
         "sending" -> Icon(Lucide.clock, tint, size = size, stroke = 2f)
         "sent" -> Icon(Lucide.check, tint, size = size, stroke = 2f)
         "delivered" -> Icon(Lucide.checkCheck, tint, size = size, stroke = 2f)
-        "read" -> Icon(Lucide.checkCheck, c.read, size = size, stroke = 2f)
+        "read" -> Icon(Lucide.checkCheck, read, size = size, stroke = 2f)
         else -> {}
     }
 }
@@ -1165,6 +1165,6 @@ fun previewText(kind: String, text: String, metaJson: String = "{}"): String =
 
 /** The message's state, as Ticks draws it. */
 @Composable
-fun TickMark(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp) {
-    if (ticks == "failed") Icon(Lucide.circleAlert, P.colors.danger, size = size, stroke = 2f) else Ticks(ticks, tint, size)
+fun TickMark(ticks: String, tint: Color, size: androidx.compose.ui.unit.Dp = 14.dp, read: Color = P.colors.read) {
+    if (ticks == "failed") Icon(Lucide.circleAlert, P.colors.danger, size = size, stroke = 2f) else Ticks(ticks, tint, size, read)
 }

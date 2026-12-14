@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -61,20 +62,94 @@ import app.parley.android.ui.icons.Lucide
 import app.parley.android.ui.theme.P
 import app.parley.android.ui.theme.hueColors
 import uniffi.parley_core.MessageRow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.graphics.takeOrElse
+import app.parley.android.data.t
+import app.parley.android.ui.theme.nameInk
 import kotlin.math.max
 
-/** Where a message sits in a run of messages from one sender: its corners tuck in on the side of the run. */
+/** Where a message sits in a run of messages from one sender: the first of a run has the square corner on the sender's side. */
 data class Run(val first: Boolean, val last: Boolean)
 
-/** Whether the message being drawn is starred: its time shows a small star (MetaRow). */
+/** Whether the message being drawn is starred: its stamp shows a small star (MetaRow). */
 val LocalStarred = androidx.compose.runtime.compositionLocalOf { false }
+
+/** Whether the message being drawn is pinned in its chat: its stamp shows a small pin. */
+val LocalPinned = androidx.compose.runtime.compositionLocalOf { false }
+
+/** The read ticks' blue where the stamp sits: --read-on-out on a sent bubble, the page's --read elsewhere. */
+val LocalReadTone = androidx.compose.runtime.compositionLocalOf { Color.Unspecified }
 
 /** Words being searched for in the chat: they're marked in the bubbles' text. */
 val LocalFind = androidx.compose.runtime.compositionLocalOf { "" }
 
+/** A message's words, as the website sets them (text-[0.9375rem] leading-[1.42]): line boxes of exactly 21.3, as CSS draws them. */
 @Composable
-fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier = Modifier, onOpenMedia: (String) -> Unit = {}) {
-    androidx.compose.runtime.CompositionLocalProvider(LocalStarred provides m.starred) { BubbleBody(m, run, group, time, maxWidth, modifier, onOpenMedia) }
+fun messageText(): androidx.compose.ui.text.TextStyle = P.type.body.copy(
+    lineHeightStyle = androidx.compose.ui.text.style.LineHeightStyle(
+        androidx.compose.ui.text.style.LineHeightStyle.Alignment.Center,
+        androidx.compose.ui.text.style.LineHeightStyle.Trim.None,
+    ),
+)
+
+@Composable
+fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, modifier: Modifier = Modifier, onOpenMedia: (String) -> Unit = {}, pinned: Boolean = false) {
+    androidx.compose.runtime.CompositionLocalProvider(LocalStarred provides m.starred, LocalPinned provides (pinned && !m.deleted)) { BubbleBody(m, run, group, time, maxWidth, modifier, onOpenMedia) }
+}
+
+/** messages.tsx emojiCount: a text of one to three emoji and nothing else is drawn large, with no bubble. */
+fun jumboCount(m: MessageRow): Int {
+    if (m.kind != "text" || m.deleted || m.waiting || m.viewOnce) return 0
+    val s = m.body.trim()
+    if (s.isEmpty() || s.length > 48) return 0
+    val it = android.icu.text.BreakIterator.getCharacterInstance()
+    it.setText(s)
+    var n = 0
+    var start = it.first()
+    var end = it.next()
+    while (end != android.icu.text.BreakIterator.DONE) {
+        val cluster = s.substring(start, end)
+        if (cluster.isNotBlank()) {
+            val cp = cluster.codePointAt(0)
+            val emoji = cp >= 0x1F000 || (cp in 0x2190..0x2BFF && Character.getType(cp) == Character.OTHER_SYMBOL.toInt()) || cp == 0xA9 || cp == 0xAE || cluster.contains('⃣')
+            if (!emoji) return 0
+            n++
+            if (n > 3) return 0
+        }
+        start = end
+        end = it.next()
+    }
+    return n
+}
+
+/**
+ * The bubble itself (messages.tsx Bubble, the "plain" style in app/globals.css): 22 round, the first of a run with a 6 corner on
+ * the sender's side at the top. Received: white with a fine ring and a hairline shadow; sent: ink with a soft shadow.
+ */
+@Composable
+fun BubbleFace(mine: Boolean, tail: Boolean, modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    val c = P.colors
+    val big = 22.dp
+    val corner = if (tail) 6.dp else big
+    val shape = if (mine) RoundedCornerShape(topStart = big, topEnd = corner, bottomEnd = big, bottomStart = big)
+    else RoundedCornerShape(topStart = corner, topEnd = big, bottomEnd = big, bottomStart = big)
+    val drop = when {
+        mine && c.dark -> Color.Black.copy(alpha = 0.3f)
+        mine -> Color(0x381F1D1A)
+        c.dark -> Color.Transparent
+        else -> Color(0x0F1F1D1A)
+    }
+    val ring = if (mine) Color.Transparent else if (c.dark) Color(0x0DFFF8EB) else Color(0x121F1D1A)
+    Column(
+        modifier
+            .then(if (drop.alpha > 0f) Modifier.dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = drop, offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp))) else Modifier)
+            .clip(shape)
+            .background(if (mine) c.bubbleOut else c.bubbleIn)
+            .then(if (ring.alpha > 0f) Modifier.border(1.dp, ring, shape) else Modifier),
+        content = content,
+    )
 }
 
 @Composable
@@ -82,108 +157,143 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
     if (m.kind == "sticker" && !m.deleted && !m.waiting) return StickerBubble(m, time, modifier)
     val c = P.colors
     val mine = m.mine
-    // The website's bubble (app/globals.css): 22 round, with a 6 corner on the sender's side of the first of a run only.
-    val big = 22.dp
-    val small = 6.dp
-    val shape = if (mine) {
-        RoundedCornerShape(topStart = big, topEnd = if (run.first) small else big, bottomEnd = big, bottomStart = big)
-    } else {
-        RoundedCornerShape(topStart = if (run.first) small else big, topEnd = big, bottomEnd = big, bottomStart = big)
-    }
-    val bg = if (mine) c.bubbleOut else c.bubbleIn
+    val tail = run.first
     val fg = if (mine) c.bubbleOutText else c.foreground
-    val meta = if (mine) c.bubbleOutText.copy(alpha = 0.62f) else c.mutedForeground
-    val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
-    val isGif = hasMedia && (m.kind == "video" || m.kind == "image") && remember(m.metaJson) { m.metaJson.contains("\"gif\":true") }
-    val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
-    val isDoc = m.kind == "document" && m.media.isNotEmpty() && !m.deleted && !m.waiting
-    val isPoll = m.kind == "poll" && !m.deleted && !m.waiting
-    val isLocation = m.kind == "location" && !m.deleted && !m.waiting
-    val isContact = m.kind == "contact" && !m.deleted && !m.waiting
-    val isEvent = m.kind == "event" && !m.deleted && !m.waiting
-    Column(
-        modifier
-            .widthIn(max = maxWidth)
-            // Received: a fine ring and a hairline shadow; sent: the shadow alone (--bubble-in-shadow, --bubble-out-shadow).
-            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 2.dp, color = if (mine) c.glassShadow else c.foreground.copy(alpha = 0.06f), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
-            .clip(shape)
-            .background(bg)
-            .then(if (!mine) Modifier.border(1.dp, c.foreground.copy(alpha = 0.07f), shape) else Modifier)
-            .padding(if (hasMedia) 3.dp else 0.dp),
-    ) {
-        if (group && !mine && run.first) {
-            val (a, _) = hueColors(m.senderHue)
-            Txt(m.senderName, P.type.footnote, color = if (c.dark) a else hueColors(m.senderHue).second, weight = FontWeight.SemiBold, modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 7.dp), maxLines = 1)
-        }
-        if (m.forwarded) {
-            Row(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Lucide.forward, meta, size = 13.dp)
-                Spacer(Modifier.width(4.dp))
-                val many = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson).optInt("forwards") >= 5 } catch (e: Exception) { false } }
-                Txt(if (many) "Forwarded many times" else "Forwarded", P.type.footnote.copy(fontStyle = FontStyle.Italic), color = meta)
+    // The stamp on a sent bubble is its words at 70%; on a received one, the muted grey.
+    val meta = if (mine) c.bubbleOutText.copy(alpha = 0.7f) else c.mutedForeground
+    val jumbo = remember(m.body, m.kind, m.deleted) { jumboCount(m) }
+    val showName = group && !mine && run.first && jumbo == 0
+    val header: (@Composable () -> Unit)? = if (showName || m.forwarded) {
+        { BubbleHeader(m, showName, mine) }
+    } else null
+    androidx.compose.runtime.CompositionLocalProvider(LocalReadTone provides if (mine) c.readOnOut else c.read) {
+        if (jumbo > 0) return@CompositionLocalProvider JumboBody(m, jumbo, time, header, modifier)
+        val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
+        val isGif = hasMedia && (m.kind == "video" || m.kind == "image") && remember(m.metaJson) { m.metaJson.contains("\"gif\":true") }
+        val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
+        val isDoc = m.kind == "document" && m.media.isNotEmpty() && !m.deleted && !m.waiting
+        val isPoll = m.kind == "poll" && !m.deleted && !m.waiting
+        val isLocation = m.kind == "location" && !m.deleted && !m.waiting
+        val isContact = m.kind == "contact" && !m.deleted && !m.waiting
+        val isEvent = m.kind == "event" && !m.deleted && !m.waiting
+        val plainText = m.deleted || m.waiting || (!hasMedia && !isVoice && !isDoc && !isPoll && !isLocation && !isContact && !isEvent && !m.viewOnce)
+        BubbleFace(mine, tail, modifier.widthIn(max = maxWidth).padding(0.dp)) {
+            if (plainText) {
+                // Words: px 12, pt 6, pb 6, the name or "Forwarded" over them, the time floated at the end of the last line.
+                Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 6.dp)) {
+                    if (!m.deleted) header?.invoke()
+                    when {
+                        m.deleted -> BodyWithMeta(
+                            if (mine) t("thread.preview.deletedYou") else t("thread.preview.deleted"),
+                            if (mine) fg.copy(alpha = 0.65f) else c.mutedForeground, meta, time, null, false, Modifier, italic = true, lead = Lucide.circleSlash,
+                        )
+                        m.waiting -> BodyWithMeta(t("thread.waiting"), c.mutedForeground, meta, time, if (mine) m.ticks else null, false, Modifier, italic = true)
+                        else -> {
+                            val body = if (m.kind == "text") m.body else previewText(m.kind, m.body)
+                            val card = if (m.kind == "text" && m.metaJson.contains("\"preview\"")) {
+                                val show = app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle().value.optBoolean("linkPreviews", true)
+                                remember(m.metaJson, show) { if (show) linkCardOf(m.metaJson) else null }
+                            } else null
+                            if (card != null) LinkCard(card, fg, meta, Modifier.padding(bottom = 6.dp))
+                            val mentions = if (group && m.kind == "text") remember(m.metaJson) { mentionLabels(m.metaJson) } else emptyList()
+                            BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier, mentions, mine)
+                        }
+                    }
+                }
+                return@BubbleFace
             }
-        }
-        m.reply?.let { r -> ReplyQuote(if (r.mine) "You" else r.senderName, r.text.ifEmpty { previewText(r.kind, "") }, mine, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp)) }
-        if (isGif) GifBlock(m, maxWidth) else if (hasMedia && m.kind == "album" && m.media.size > 1) AlbumBlock(m, maxWidth, onOpenMedia) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
-        when {
-            m.deleted -> Notice(Lucide.circleAlert, if (mine) "You deleted this message" else "This message was deleted", meta, time)
-            m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
-            m.viewOnce -> ViewOnceBlock(m, fg, meta, time, if (mine) m.ticks else null, onOpenMedia)
-            isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
-            isDoc -> DocumentBlock(m, fg, meta, time, if (mine) m.ticks else null)
-            isPoll -> PollBlock(m, fg, meta, time, if (mine) m.ticks else null)
-            isLocation -> LocationBlock(m, fg, meta, time, if (mine) m.ticks else null)
-            isContact -> ContactBlock(m, fg, meta, time, if (mine) m.ticks else null)
-            isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
-            else -> {
-                val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
-                // The card for its link, unless this person has Link previews off (then cards they get are hidden too, as on the website).
-                val card = if (m.kind == "text" && m.metaJson.contains("\"preview\"")) {
-                    val show = app.parley.android.ParleyApp.instance.repo.settings.collectAsStateWithLifecycle().value.optBoolean("linkPreviews", true)
-                    remember(m.metaJson, show) { if (show) linkCardOf(m.metaJson) else null }
-                } else null
-                if (card != null) LinkCard(card, fg, meta, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp))
-                if (body.isNotEmpty() || !hasMedia) {
-                    val mentions = if (group && m.kind == "text") remember(m.metaJson) { mentionLabels(m.metaJson) } else emptyList()
-                    BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp), mentions, mine)
-                } else {
-                    Box(Modifier.align(Alignment.End).padding(end = 8.dp, bottom = 5.dp, top = 4.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
+            if (header != null) Box(Modifier.padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 2.dp)) { header() }
+            Column(Modifier.padding(if (hasMedia) 3.dp else 0.dp)) {
+                if (isGif) GifBlock(m, maxWidth) else if (hasMedia && m.kind == "album" && m.media.size > 1) AlbumBlock(m, maxWidth, onOpenMedia) else if (hasMedia) MediaBlock(m, maxWidth, onOpenMedia)
+                when {
+                    m.viewOnce -> ViewOnceBlock(m, fg, meta, time, if (mine) m.ticks else null, onOpenMedia)
+                    isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    isDoc -> DocumentBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    isPoll -> PollBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    isLocation -> LocationBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    isContact -> ContactBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    isEvent -> EventBlock(m, fg, meta, time, if (mine) m.ticks else null)
+                    m.body.isNotEmpty() -> BodyWithMeta(m.body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 5.dp, end = 5.dp, top = 3.dp, bottom = 1.dp), mine = mine)
+                    else -> Box(Modifier.align(Alignment.End).padding(end = 5.dp, bottom = 3.dp, top = 5.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }
             }
         }
     }
 }
 
+/** A group's sender name in their colour, and "Forwarded" (or "Forwarded many times") over a message's body. */
 @Composable
-private fun Notice(icon: app.parley.android.ui.icons.LineIcon, text: String, tint: Color, time: String) {
-    Row(Modifier.padding(start = 12.dp, end = 10.dp, top = 8.dp, bottom = 7.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, tint, size = 15.dp, stroke = 2f)
-        Spacer(Modifier.width(6.dp))
-        Txt(text, P.type.callout.copy(fontStyle = FontStyle.Italic), color = tint, modifier = Modifier.weight(1f, fill = false))
-        Spacer(Modifier.width(8.dp))
-        Txt(time, P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = tint)
+private fun BubbleHeader(m: MessageRow, showName: Boolean, mine: Boolean) {
+    val c = P.colors
+    if (showName) Txt(m.senderName, P.type.caption.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = nameInk(m.senderHue, c.dark), weight = FontWeight.SemiBold, maxLines = 1, modifier = Modifier.padding(bottom = 2.dp))
+    if (m.forwarded) {
+        val many = remember(m.metaJson) { try { org.json.JSONObject(m.metaJson).optInt("forwards") >= 5 } catch (e: Exception) { false } }
+        val tone = (if (mine) c.bubbleOutText else c.foreground).copy(alpha = if (many) 0.75f else 0.7f)
+        Row(Modifier.padding(bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(Lucide.forward, tone, size = if (many) 13.dp else 12.dp, stroke = 2f)
+            Spacer(Modifier.width(4.dp))
+            Txt(if (many) t("thread.forwardedMany") else t("thread.forwarded"), P.type.caption.copy(fontSize = 12.sp, lineHeight = 18.sp, fontStyle = FontStyle.Italic, fontWeight = if (many) FontWeight.Medium else FontWeight.Normal), color = tone)
+        }
     }
 }
 
+/** One to three emoji: large and bare, the time on a small light pill at their bottom-end corner (BareStamp). */
+@Composable
+private fun JumboBody(m: MessageRow, n: Int, time: String, header: (@Composable () -> Unit)?, modifier: Modifier) {
+    val c = P.colors
+    val size = when (n) { 1 -> 52f; 2 -> 44f; else -> 36f }
+    Column(modifier, horizontalAlignment = if (m.mine) Alignment.End else Alignment.Start) {
+        if (header != null) Box(Modifier.padding(bottom = 4.dp).widthIn(max = 260.dp)) { header() }
+        Column(horizontalAlignment = Alignment.End) {
+            BasicText(m.body.trim(), style = P.type.body.copy(fontSize = size.sp, lineHeight = (size * 1.12f).sp, letterSpacing = (size * 0.02f).sp, color = c.foreground))
+            Box(Modifier.offset(y = (-10).dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, m.edited) }
+        }
+    }
+}
+
+/** The light pill a stamp stands on over the chat itself (a sticker, large emoji). */
+@Composable
+fun SoftStamp(time: String, ticks: String?, edited: Boolean) {
+    val c = P.colors
+    val shape = CircleShape
+    Box(
+        Modifier
+            .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 3.dp, color = Color(0x1A1F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+            .clip(shape)
+            .background(c.bubbleIn.copy(alpha = 0.88f))
+            .border(1.dp, Color(0x0F1F1D1A), shape)
+            .height(22.dp)
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalReadTone provides c.read) { MetaRow(time, c.mutedForeground, ticks, edited) }
+    }
+}
+
+/** messages.tsx Stamp: pinned, starred, "Edited", the time and the ticks, 11 px on a 14 px line, 4 apart. */
 @Composable
 fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-        if (LocalStarred.current) Icon(Lucide.star, tint, size = 11.dp, stroke = 2.2f)
-        if (edited) Txt("Edited", P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = tint)
-        Txt(time, P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp), color = tint)
-        if (ticks != null) TickMark(ticks, tint, 15.dp)
+    val read = LocalReadTone.current.takeOrElse { P.colors.read }
+    Row(Modifier.height(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        val style = P.type.caption.copy(fontWeight = FontWeight.Normal, fontSize = 11.sp, lineHeight = 11.sp)
+        if (LocalPinned.current) Icon(Lucide.pin, tint.copy(alpha = tint.alpha * 0.8f), Modifier.graphicsLayer { rotationZ = 45f }, size = 10.dp, stroke = 2.2f, filled = true)
+        if (LocalStarred.current) Icon(Lucide.star, tint.copy(alpha = tint.alpha * 0.8f), size = 10.dp, stroke = 2f, filled = true)
+        if (edited) Txt(t("thread.edited"), style, color = tint)
+        Txt(time, style.copy(fontFeatureSettings = "tnum"), color = tint)
+        if (ticks != null && ticks != "failed") TickMark(ticks, tint, 14.dp, read)
     }
 }
 
 /**
- * The text and, tucked into its last line when it fits, the time and ticks (as WhatsApp lays them out); otherwise they go on a
- * line of their own under the text.
+ * The words with the stamp floated at the end of the last line, as CSS floats it (float-end, ms 10, mt 6, h 14, nudged 3
+ * down): on the last line when it fits there, otherwise on a line of its own under the words, and then the bubble takes its
+ * full width, as a block with a float that doesn't fit does.
  */
 @Composable
-private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false) {
+private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false, italic: Boolean = false, lead: app.parley.android.ui.icons.LineIcon? = null) {
     val info = remember { arrayOf<TextLayoutResult?>(null) }
-    val emojiOnly = remember(body) { body.length <= 8 && body.isNotEmpty() && body.codePoints().allMatch { Character.getType(it) == Character.OTHER_SYMBOL.toInt() || it == 0x200D || it == 0xFE0F || Character.getType(it) == Character.SURROGATE.toInt() } }
-    val style = if (emojiOnly) P.type.body.copy(fontSize = 40.sp, lineHeight = 48.sp) else P.type.body
+    val style = messageText().let { if (italic) it.copy(fontStyle = FontStyle.Italic) else it }
+    val density = androidx.compose.ui.platform.LocalDensity.current
     Layout(
         modifier = modifier,
         content = {
@@ -191,48 +301,119 @@ private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String,
             val nav = app.parley.android.ui.nav.LocalNav.current
             val dark = P.colors.dark
             // A mention in someone else's message wears the named person's colour, as a sender's name does; in one's own, bold alone.
-            val shown = remember(body, find, mentions, dark) {
-                linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else hueColors(m.hue).let { if (dark) it.first else it.second } }) { id ->
+            val shown = remember(body, find, mentions, dark, lead) {
+                val words = linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else nameInk(m.hue, dark) }) { id ->
                     nav?.push(app.parley.android.ui.nav.Route.Person(id))
                 }
+                if (lead == null) words else androidx.compose.ui.text.buildAnnotatedString {
+                    appendInlineContent("lead", "○")
+                    append(words)
+                }
             }
-            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it })
+            val inline = if (lead == null) emptyMap() else mapOf(
+                "lead" to androidx.compose.foundation.text.InlineTextContent(
+                    androidx.compose.ui.text.Placeholder(20.sp, 14.sp, androidx.compose.ui.text.PlaceholderVerticalAlign.TextCenter),
+                ) { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) { Icon(lead, fg, size = 14.dp, stroke = 2f) } },
+            )
+            BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it }, inlineContent = inline)
             MetaRow(time, metaTint, ticks, edited)
         },
     ) { measurables, constraints ->
         val text = measurables[0].measure(constraints.copy(minWidth = 0))
-        val meta = measurables[1].measure(constraints.copy(minWidth = 0))
-        val gap = 8.dp.roundToPx()
+        val meta = measurables[1].measure(androidx.compose.ui.unit.Constraints())
+        val gap = 10.dp.roundToPx()
+        val drop = 9.dp.roundToPx()
         val layout = info[0]
+        val line = with(density) { style.lineHeight.toPx() }.toInt()
         val lastRight = layout?.let { it.getLineRight(it.lineCount - 1).toInt() } ?: text.width
         val fitsInline = lastRight + gap + meta.width <= constraints.maxWidth
         val width: Int
         val height: Int
+        val metaY: Int
         if (fitsInline) {
             width = max(text.width, lastRight + gap + meta.width)
-            height = max(text.height, meta.height)
+            height = text.height
+            metaY = text.height - line + drop
         } else {
-            width = max(text.width, meta.width)
-            height = text.height + meta.height
+            width = if (constraints.hasBoundedWidth) constraints.maxWidth else max(text.width, meta.width)
+            height = text.height + 20.dp.roundToPx()
+            metaY = text.height + drop
         }
         layout(width, height) {
             text.place(0, 0)
-            meta.place(width - meta.width, height - meta.height + if (fitsInline) 2 else 0)
+            meta.place(width - meta.width, metaY)
         }
     }
 }
 
+/**
+ * The message a reply answers, as iMessage draws it (messages.tsx ReplyQuote): a smaller bubble of its own above the reply, in
+ * the colours of whoever sent it, set in 22 from the outer edge. A thin line leaves its outer side, turns down on a soft curve
+ * and runs into the top of the reply. Up to two lines of it, and a thumbnail for a photo or video.
+ */
 @Composable
-fun ReplyQuote(name: String, text: String, mine: Boolean, modifier: Modifier = Modifier) {
+fun ReplyQuote(r: uniffi.parley_core.ReplyRef, rowMine: Boolean, hue: Int, thumb: Bitmap?, onJump: () -> Unit) {
     val c = P.colors
-    val bar = if (mine) c.bubbleOutText.copy(alpha = 0.8f) else c.foreground.copy(alpha = 0.55f)
-    val bg = if (mine) c.bubbleOutText.copy(alpha = 0.12f) else c.foreground.copy(alpha = 0.06f)
-    val fg = if (mine) c.bubbleOutText else c.foreground
-    Row(modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(bg).heightIn(min = 44.dp)) {
-        Box(Modifier.width(3.dp).height(48.dp).background(bar))
-        Column(Modifier.padding(horizontal = 9.dp, vertical = 6.dp)) {
-            if (name.isNotEmpty()) Txt(name, P.type.footnote, color = fg, weight = FontWeight.SemiBold, maxLines = 1)
-            Txt(text.ifEmpty { "Message" }, P.type.footnote, color = fg.copy(alpha = 0.75f), maxLines = 2)
+    val own = r.mine
+    val name = if (own) t("common.you") else r.senderName.ifEmpty { t("common.unknown") }
+    val line = r.text.ifEmpty { previewText(r.kind, "") }
+    val shape = RoundedCornerShape(16.dp)
+    val face = if (own) c.bubbleOut else c.bubbleIn
+    val ink = if (own) c.bubbleOutText else c.foreground
+    val lineColor = c.foreground.copy(alpha = 0.25f)
+    val kindIcon = when (r.kind) { "video" -> Lucide.video; "image", "album" -> Lucide.camera; "voice" -> Lucide.mic; else -> null }
+    Box(
+        Modifier
+            .padding(start = if (rowMine) 0.dp else 22.dp, end = if (rowMine) 22.dp else 0.dp, bottom = 5.dp)
+            .drawBehind {
+                // Out of the quote's outer side at its middle, a curve of 11, then down 4 past the bottom into the reply.
+                val w = 1.5.dp.toPx()
+                val top = size.height / 2f - 2.5.dp.toPx() + w / 2
+                val bottom = size.height + 5.dp.toPx() + 4.dp.toPx()
+                val outer = if (rowMine) size.width + 22.dp.toPx() - 10.dp.toPx() - w / 2 else -22.dp.toPx() + 10.dp.toPx() + w / 2
+                val inner = if (rowMine) outer - 12.dp.toPx() + w / 2 else outer + 12.dp.toPx() - w / 2
+                val rr = 11.dp.toPx()
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    moveTo(inner, top)
+                    if (rowMine) {
+                        lineTo(outer - rr, top)
+                        quadraticTo(outer, top, outer, top + rr)
+                    } else {
+                        lineTo(outer + rr, top)
+                        quadraticTo(outer, top, outer, top + rr)
+                    }
+                    lineTo(outer, bottom)
+                }
+                drawPath(path, lineColor, style = androidx.compose.ui.graphics.drawscope.Stroke(width = w))
+            },
+    ) {
+        Row(
+            Modifier
+                .widthIn(max = 260.dp)
+                .graphicsLayer { alpha = 0.86f }
+                .dropShadow(shape, androidx.compose.ui.graphics.shadow.Shadow(radius = 1.dp, color = if (c.dark) Color.Black.copy(alpha = 0.25f) else Color(0x121F1D1A), offset = androidx.compose.ui.unit.DpOffset(0.dp, 1.dp)))
+                .clip(shape)
+                .background(face)
+                .then(if (!own) Modifier.border(1.dp, c.foreground.copy(alpha = 0.05f), shape) else Modifier)
+                .press(scaleTo = 0.98f, onClick = onJump)
+                .padding(start = 12.dp, end = if (thumb != null) 7.dp else 12.dp, top = 7.dp, bottom = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f, fill = false)) {
+                Txt(name, P.type.caption.copy(fontSize = 12.sp, lineHeight = 16.sp), color = if (own) ink.copy(alpha = 0.75f) else nameInk(hue, c.dark), weight = FontWeight.SemiBold, maxLines = 1)
+                Row(verticalAlignment = Alignment.Top) {
+                    val tone = if (own) ink.copy(alpha = 0.85f) else c.foreground.copy(alpha = 0.8f)
+                    if (kindIcon != null) {
+                        Icon(kindIcon, tone, Modifier.padding(top = 3.dp), size = 12.dp, stroke = 2f)
+                        Spacer(Modifier.width(4.dp))
+                    }
+                    Txt(line, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 18.sp), color = tone, maxLines = 2)
+                }
+            }
+            if (thumb != null) {
+                Spacer(Modifier.width(10.dp))
+                Image(thumb.asImageBitmap(), null, Modifier.size(36.dp).clip(RoundedCornerShape(10.dp)), contentScale = ContentScale.Crop)
+            }
         }
     }
 }
@@ -584,9 +765,7 @@ private fun StickerBubble(m: MessageRow, time: String, modifier: Modifier) {
                 else -> app.parley.android.ui.components.Spinner(c.mutedForeground, 20.dp)
             }
         }
-        Box(Modifier.padding(top = 2.dp).clip(RoundedCornerShape(10.dp)).background(c.card.copy(alpha = 0.9f)).padding(horizontal = 7.dp, vertical = 2.dp)) {
-            MetaRow(time, c.mutedForeground, if (m.mine) m.ticks else null, false)
-        }
+        Box(Modifier.offset(y = (-10).dp).padding(end = 2.dp)) { SoftStamp(time, if (m.mine) m.ticks else null, false) }
     }
 }
 
@@ -657,7 +836,7 @@ private fun EventBlock(m: MessageRow, fg: Color, meta: Color, time: String, tick
     val version by repo.version(m.chatId).collectAsState(0L)
     var e by remember(m.id) { mutableStateOf(repo.engine.event(m.id)) }
     LaunchedEffect(version, m.metaJson) { e = repo.engine.event(m.id) }
-    val ev = e ?: return Notice(Lucide.calendarClock, "Event", meta, time)
+    val ev = e ?: return BodyWithMeta(previewText("event", ""), fg, meta, time, ticks, false, Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
     val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault())
     Column(Modifier.widthIn(min = 250.dp).padding(6.dp)) {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(13.dp)).background(fg.copy(alpha = 0.07f)).padding(12.dp), verticalAlignment = Alignment.Top) {
