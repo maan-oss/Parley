@@ -571,7 +571,13 @@ class ScreenShots {
         compose.onNodeWithText("Locked chats").performClick()
         for (d in "2468") compose.onNodeWithContentDescription(d.toString()).performClick()
         compose.onNodeWithContentDescription("OK").performClick()
-        try { compose.waitUntil(25_000) { compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isNotEmpty() } } finally { shot("41-locked-chats") }
+        try {
+            compose.waitUntil(25_000) {
+                org.robolectric.shadows.ShadowLooper.idleMainLooper()
+                compose.mainClock.advanceTimeByFrame()
+                compose.onAllNodesWithText("Ravi Kumar").fetchSemanticsNodes().isNotEmpty()
+            }
+        } finally { shot("41-locked-chats") }
     }
 
     @Test
