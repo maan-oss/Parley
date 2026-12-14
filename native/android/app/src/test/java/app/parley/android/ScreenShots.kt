@@ -340,6 +340,30 @@ class ScreenShots {
     }
 
     @Test
+    fun poll() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Leo Grant", "leo" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val chat = runBlocking { ana.openDirect(me) }
+        ana.sendText(chat, "Quick vote for Friday", null)
+        val id = ana.sendPoll(chat, "Dinner on Friday?", listOf("Thai on James St", "Pizza at home", "Ramen in the city"), false)
+        waitFor("the poll") {
+            runBlocking { repo.refresh() }
+            repo.engine.poll(id) != null
+        }
+        runBlocking { ana.vote(id, listOf(0u)); repo.engine.vote(id, listOf(2u)) }
+        waitFor("both votes") {
+            runBlocking { repo.refresh() }
+            repo.engine.poll(id)?.voters == 2u
+        }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.onAllNodesWithText("Ana Silva").onFirst().performClick()
+        compose.mainClock.advanceTimeBy(800)
+        shot("28-poll")
+    }
+
+    @Test
     fun statusComposer() {
         val repo = ParleyApp.instance.repo
         runBlocking { repo.signUp("Kai Moana", "kai" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }

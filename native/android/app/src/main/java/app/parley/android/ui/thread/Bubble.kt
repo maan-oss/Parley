@@ -78,6 +78,7 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
     val hasMedia = m.media.isNotEmpty() && !m.deleted && !m.waiting && m.kind in setOf("image", "video", "sticker", "album")
     val isVoice = m.kind == "voice" && m.media.isNotEmpty() && !m.deleted && !m.waiting
     val isDoc = m.kind == "document" && m.media.isNotEmpty() && !m.deleted && !m.waiting
+    val isPoll = m.kind == "poll" && !m.deleted && !m.waiting
     Column(
         modifier
             .widthIn(max = maxWidth)
@@ -105,6 +106,7 @@ fun Bubble(m: MessageRow, run: Run, group: Boolean, time: String, maxWidth: Dp, 
             m.waiting -> Notice(Lucide.clock, "Waiting for this message. This may take a while.", meta, time)
             isVoice -> VoiceBlock(m, fg, meta, time, if (mine) m.ticks else null)
             isDoc -> DocumentBlock(m, fg, meta, time, if (mine) m.ticks else null)
+            isPoll -> PollBlock(m, fg, meta, time, if (mine) m.ticks else null)
             else -> {
                 val body = if (m.kind == "text" || hasMedia) m.body else previewText(m.kind, m.body)
                 if (body.isNotEmpty() || !hasMedia) {
@@ -359,6 +361,55 @@ private fun UploadRing(messageId: String) {
             val w = 3.dp.toPx()
             drawArc(Color.White.copy(alpha = 0.25f), 0f, 360f, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
             drawArc(Color.White, -90f, 360f * shown, false, style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round))
+        }
+    }
+}
+
+/** A poll: its question, each option with a bar for its share of the votes, and a tap to vote. */
+@Composable
+private fun PollBlock(m: MessageRow, fg: Color, meta: Color, time: String, ticks: String?) {
+    val repo = app.parley.android.ParleyApp.instance.repo
+    val version by repo.version(m.chatId).collectAsStateWithLifecycle(0L)
+    val poll = remember(m.id, version) { repo.engine.poll(m.id) } ?: return
+    val total = poll.options.sumOf { it.count.toInt() }.coerceAtLeast(1)
+    Column(Modifier.widthIn(min = 240.dp).padding(start = 12.dp, end = 12.dp, top = 9.dp, bottom = 6.dp)) {
+        Txt(poll.question, P.type.headline, color = fg)
+        Txt(if (poll.ended) "Poll ended" else if (poll.multi) "Choose one or more" else "Choose one", P.type.footnote, color = meta, modifier = Modifier.padding(top = 2.dp, bottom = 6.dp))
+        poll.options.forEachIndexed { k, o ->
+            val share by androidx.compose.animation.core.animateFloatAsState(o.count.toFloat() / total, label = "share")
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).press(enabled = !poll.ended, scaleTo = 0.98f, haptic = true) {
+                    val mine = poll.options.mapIndexedNotNull { i, x -> if (x.mine) i else null }
+                    val next = when {
+                        o.mine -> mine - k
+                        poll.multi -> mine + k
+                        else -> listOf(k)
+                    }
+                    repo.vote(m.id, next)
+                }.padding(vertical = 7.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.size(22.dp).clip(if (poll.multi) RoundedCornerShape(6.dp) else CircleShape).background(if (o.mine) fg else Color.Transparent).border(1.6.dp, if (o.mine) fg else meta, if (poll.multi) RoundedCornerShape(6.dp) else CircleShape), contentAlignment = Alignment.Center) {
+                    if (o.mine) Icon(Lucide.check, if (fg == Color.White) Color.Black else Color.White, size = 13.dp, stroke = 2.8f)
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(Modifier.weight(1f)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Txt(o.text, P.type.callout, color = fg, modifier = Modifier.weight(1f))
+                        if (poll.quizAnswer == k && poll.options.any { it.mine }) Icon(Lucide.circleCheck, fg, size = 15.dp)
+                        Spacer(Modifier.width(6.dp))
+                        Txt(o.count.toString(), P.type.footnote, color = meta)
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Box(Modifier.fillMaxWidth().height(5.dp).clip(CircleShape).background(fg.copy(alpha = 0.12f))) {
+                        Box(Modifier.fillMaxWidth(share).height(5.dp).clip(CircleShape).background(fg.copy(alpha = if (o.mine) 0.9f else 0.45f)))
+                    }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Txt(if (poll.voters == 1u) "1 vote" else "${poll.voters} votes", P.type.footnote, color = meta, modifier = Modifier.weight(1f))
+            MetaRow(time, meta, ticks, m.edited)
         }
     }
 }

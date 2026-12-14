@@ -40,6 +40,9 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
     private val _typing = MutableStateFlow<Map<String, Map<String, String>>>(emptyMap())
     val typing: StateFlow<Map<String, Map<String, String>>> = _typing.asStateFlow()
     private val versions = MutableStateFlow<Map<String, Long>>(emptyMap())
+
+    /** A number that moves each time a chat's messages change (a poll's votes, say). */
+    fun version(chatId: String): kotlinx.coroutines.flow.Flow<Long> = versions.map { it[chatId] ?: 0L }.distinctUntilChanged()
     /** A chat to open, from an alert that was tapped. */
     val openRequest = MutableStateFlow<String?>(null)
     private val chatsDirty = Channel<Unit>(Channel.CONFLATED)
@@ -248,6 +251,15 @@ class Repo(val engine: Engine, private val scope: CoroutineScope) : EngineListen
 
     /** One of the plain account calls (devices, username, deleting the account), its answer as JSON. */
     suspend fun action(name: String, argsJson: String): org.json.JSONObject? = try { org.json.JSONObject(engine.callAction(name, argsJson)) } catch (e: Exception) { null }
+
+    /** Votes in a poll (all the choices at once; none takes the vote back). */
+    fun vote(messageId: String, choices: List<Int>) {
+        scope.launch {
+            try { engine.vote(messageId, choices.map { it.toUInt() }) } catch (e: EngineException) {
+                app.parley.android.ui.components.Toasts.show("Your vote couldn't be sent. Check your connection.")
+            }
+        }
+    }
 
     /** Shares a text update. False when it couldn't go (no connection, or the server said no). */
     suspend fun postStatus(kind: String, text: String, bg: String): Boolean = try {

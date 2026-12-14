@@ -576,6 +576,85 @@ impl Engine {
         self.rt.spawn(async move { inner.set_photo(bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
     }
 
+    /// A poll, opened: its question and options, and every ballot opened with its key and counted.
+    pub fn poll(&self, message_id: String) -> Option<PollView> {
+        let (raw, opened) = self.inner.store.message(&message_id)?;
+        let m = opened.unwrap_or(raw.clone());
+        let meta = m.get("meta")?;
+        let key = s(meta, "key").to_string();
+        let me = self.inner.copy.read().unwrap().me_id();
+        let options: Vec<String> = meta.get("options").and_then(|o| o.as_array()).map(|a| a.iter().map(|o| s(o, "text").to_string()).collect()).unwrap_or_default();
+        let hide = b(meta, "hideVoters");
+        let votes = raw.get("meta").and_then(|x| x.get("votes")).or_else(|| meta.get("votes")).and_then(|v| v.as_object()).cloned().unwrap_or_default();
+        let mut out: Vec<PollOption> = options.iter().map(|t| PollOption { text: t.clone(), count: 0, mine: false, voter_ids: vec![] }).collect();
+        let mut voters = 0;
+        for (voter, cipher) in votes {
+            let Some(ballot) = cipher.as_str().filter(|_| !key.is_empty()).and_then(|c| secret::open_with(&key, c)) else { continue };
+            let Some(choices) = ballot.get("choices").and_then(|c| c.as_array()) else { continue };
+            let mut counted = false;
+            let mut seen = HashSet::new();
+            for c in choices.iter().filter_map(|c| c.as_u64()) {
+                let Some(o) = out.get_mut(c as usize) else { continue };
+                if !seen.insert(c) {
+                    continue;
+                }
+                o.count += 1;
+                counted = true;
+                if voter == me {
+                    o.mine = true;
+                }
+                if !hide {
+                    o.voter_ids.push(voter.clone());
+                }
+            }
+            if counted {
+                voters += 1;
+            }
+        }
+        let ends = meta.get("endsAt").and_then(|e| e.as_i64()).unwrap_or(0);
+        Some(PollView {
+            question: s(meta, "question").to_string(),
+            multi: b(meta, "multi"),
+            options: out,
+            voters,
+            ended: ends > 0 && crate::util::now_ms() > ends,
+            quiz_answer: meta.get("quiz").and_then(|q| q.get("answer")).and_then(|a| a.as_i64()).map(|a| a as i32).unwrap_or(-1),
+        })
+    }
+
+    /// Votes in a poll: this person's whole choice (empty takes the vote back), sealed under the poll's key.
+    pub async fn vote(&self, message_id: String, choices: Vec<u32>) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let (raw, opened) = inner.store.message(&message_id).ok_or_else(|| fail("chats.gone"))?;
+                let key = opened.unwrap_or(raw).get("meta").map(|m| s(m, "key").to_string()).filter(|k| !k.is_empty()).ok_or_else(|| fail("message.notPoll"))?;
+                let cipher = secret::seal_with(&key, &json!({ "choices": choices })).ok_or_else(|| fail("e2e.badKeys"))?;
+                let me = inner.copy.read().unwrap().me_id();
+                let res = inner.api.commit(&json!({ "type": "vote", "messageId": message_id, "cipher": cipher, "userId": me, "at": crate::util::now_ms() }), &inner.client_id).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Sends a poll: its question and options sealed in the message, with a key of its own for the ballots.
+    pub fn send_poll(&self, chat_id: String, question: String, options: Vec<String>, multi: bool) -> Result<String, EngineError> {
+        let opts: Vec<Value> = options.iter().map(|o| o.trim()).filter(|o| !o.is_empty()).take(12).map(|o| json!({ "text": o.chars().take(100).collect::<String>(), "votes": [] })).collect();
+        if question.trim().is_empty() || opts.len() < 2 {
+            return Err(fail("thread.poll.needOptions"));
+        }
+        let meta = json!({ "question": question.trim().chars().take(255).collect::<String>(), "multi": multi, "options": opts, "key": secret::new_key() });
+        let id = self.inner.queue_message_with(&chat_id, "poll", String::new(), meta, None, vec![])?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
     /// A message's details as this device opened them (JSON), "{}" when it isn't here.
     pub fn message_meta(&self, message_id: String) -> String {
         self.inner.store.message(&message_id).map(|(raw, opened)| opened.unwrap_or(raw).get("meta").cloned().unwrap_or(json!({})).to_string()).unwrap_or_else(|| "{}".into())

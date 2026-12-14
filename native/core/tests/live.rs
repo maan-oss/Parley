@@ -205,3 +205,26 @@ fn forward_a_photo() {
     assert!(m.meta_json.contains("\"forwards\":1"), "{}", m.meta_json);
     drop(rt);
 }
+
+/// A poll made natively: its question opens for the other person, their sealed vote counts on both devices.
+#[test]
+fn poll_between_native_devices() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    let id = a.send_poll(chat.clone(), "Dinner where?".into(), vec!["Thai".into(), "Pizza".into(), "Ramen".into()], false).unwrap();
+    wait_for(&rt, "Ben has the poll", || b.poll(id.clone()).is_some_and(|p| p.question == "Dinner where?"));
+    rt.block_on(b.vote(id.clone(), vec![2])).expect("vote");
+    wait_for(&rt, "Ana sees Ben's vote", || {
+        let _ = rt.block_on(a.refresh());
+        a.poll(id.clone()).is_some_and(|p| p.options[2].count == 1 && p.voters == 1 && p.options[2].voter_ids.contains(&idb))
+    });
+    assert!(b.poll(id.clone()).unwrap().options[2].mine);
+    rt.block_on(a.vote(id.clone(), vec![2])).expect("Ana votes too");
+    wait_for(&rt, "both votes", || {
+        let _ = rt.block_on(b.refresh());
+        b.poll(id.clone()).is_some_and(|p| p.options[2].count == 2)
+    });
+    drop(rt);
+}

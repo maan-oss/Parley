@@ -207,3 +207,27 @@ impl EngineError {
         EngineError::Failed { code: code.to_string() }
     }
 }
+
+/// One answer of a poll, with how it stands.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct PollOption {
+    pub text: String,
+    pub count: u32,
+    pub mine: bool,
+    /// Who chose it (empty when the poll hides voters).
+    pub voter_ids: Vec<String>,
+}
+
+/// A poll as this device opened it: its question and options sealed in the message, each vote opened with the poll's key.
+#[derive(uniffi::Record, Clone, Debug)]
+pub struct PollView {
+    pub question: String,
+    pub multi: bool,
+    pub options: Vec<PollOption>,
+    /// How many people have voted.
+    pub voters: u32,
+    /// Past its end time (ms since 1970, 0 for none): no more votes.
+    pub ended: bool,
+    /// A quiz's right answer (an index into options), or -1.
+    pub quiz_answer: i32,
+}

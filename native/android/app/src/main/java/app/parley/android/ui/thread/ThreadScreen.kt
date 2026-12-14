@@ -185,6 +185,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                             listOf(
                                 app.parley.android.ui.components.SheetAction("Photos and videos", Lucide.image) { pick.launch(androidx.activity.result.PickVisualMediaRequest(androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
                                 app.parley.android.ui.components.SheetAction("Document", Lucide.fileText) { pickDoc.launch(arrayOf("*/*")) },
+                                app.parley.android.ui.components.SheetAction("Poll", Lucide.chartColumn) { nav.push(Route.NewPoll(chatId)) },
                             ),
                         ) { app.parley.android.ui.components.Overlays.close() }
                     }
