@@ -302,6 +302,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         info = { nav.push(Route.MessageInfo(chatId, m.id)) },
                         privately = { scope.launch { try { nav.toThread(repo.engine.openDirect(m.senderId)) } catch (e: Exception) {} } },
                         pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
+                        react = { reactSheet(m.id) },
                     ),
                     lift = app.parley.android.ui.components.Lift(
                         key = m.id,
@@ -310,7 +311,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
                         reactions = if (chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
                             val live = latest.value[m.id] ?: m
-                            ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji) { e ->
+                            ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji, onMore = { app.parley.android.ui.components.Menus.close(); reactSheet(m.id) }) { e ->
                                 val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
                                 repo.react(m.id, if (mineNow == e) "" else e)
                                 scope.launch { delay(160); app.parley.android.ui.components.Menus.close() }
@@ -1188,7 +1189,15 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
         }
     }
     // composer.tsx: px 12, pt 8, pb 10 over the system bar; the + and the pill each a solid surface with a soft shadow under it.
-    Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp)) {
+    val nav = app.parley.android.ui.nav.LocalNav.current
+    // An emoji picked goes in where the cursor is.
+    val insert = { e: String ->
+        val sel = field.selection
+        val words = field.text.replaceRange(sel.min, sel.max, e)
+        field = androidx.compose.ui.text.input.TextFieldValue(words, androidx.compose.ui.text.TextRange(sel.min + e.length))
+    }
+    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().then(if (panel) Modifier else Modifier.navigationBarsPadding()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 10.dp)) {
         // In a group, an @ being typed lists who can be named; picking one writes their full name.
         val asking = if (members.isEmpty() && !canEveryone) null else mentionQuery(text)
         if (asking != null && editing == null) MentionList(asking, members, canEveryone) { name ->
@@ -1293,12 +1302,23 @@ private fun Composer(chatId: String, replyTo: MessageRow?, replyHue: Int, onCanc
                 }
             }
         }
-        AnimatedVisibility(panel, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
-            StickerPanel { id ->
-                try { repo.engine.sendKind(chatId, "sticker", "", org.json.JSONObject().put("sticker", id).toString(), replyTo?.id) } catch (e: Exception) {
-                    app.parley.android.ui.components.Toasts.show("That sticker couldn't be sent.")
-                }
-                onCancelReply()
+    }
+        // The emoji panel opens in the keyboard's place (composer.tsx, the keyboard-high dock): solid, along the foot of the
+        // screen, square at the top as a keyboard is.
+        AnimatedVisibility(panel, enter = expandVertically(Motion.springOf(0.3f)), exit = shrinkVertically(Motion.springOf(0.3f))) {
+            Column(Modifier.fillMaxWidth().background(c.surface).navigationBarsPadding()) {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(c.glassLine))
+                EmojiPanel(
+                    onPick = insert,
+                    onSticker = { id ->
+                        try { repo.engine.sendKind(chatId, "sticker", "", org.json.JSONObject().put("sticker", id).toString(), replyTo?.id) } catch (e: Exception) {
+                            app.parley.android.ui.components.Toasts.show("That sticker couldn't be sent.")
+                        }
+                        onCancelReply()
+                    },
+                    onGifs = { nav?.push(Route.Gifs(chatId, replyTo?.id)); onCancelReply() },
+                    height = 300.dp,
+                )
             }
         }
     }
@@ -1341,11 +1361,11 @@ private fun ComposerQuote(q: MessageRow, editing: Boolean, hue: Int, onCancel: (
 
 /** Parley's stickers, pack by pack: a row of pack tabs, and the pack's stickers (their first frames) to tap and send. */
 @Composable
-private fun StickerPanel(onPick: (String) -> Unit) {
+internal fun StickerPage(onPick: (String) -> Unit) {
     val c = P.colors
     var pack by rememberSaveable { mutableStateOf(0) }
     val packs = Stickers.packs
-    Column(Modifier.fillMaxWidth().height(300.dp).padding(top = 8.dp)) {
+    Column(Modifier.fillMaxSize().padding(top = 8.dp)) {
         androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(6.dp)) {
             items(packs.size) { k ->
                 val p = packs[k]
@@ -1439,6 +1459,7 @@ private fun messageItems(
     info: () -> Unit,
     privately: () -> Unit,
     pin: () -> Unit,
+    react: () -> Unit,
 ): List<app.parley.android.ui.components.MenuItem> {
     val repo = ParleyApp.instance.repo
     if (m.deleted) return emptyList()
@@ -1457,6 +1478,8 @@ private fun messageItems(
     }
     if (!exited) add("reply", t("thread.msg.reply"), Lucide.reply, run = reply)
     if (group && !m.mine && chat?.exited != true) add("private", t("thread.msg.privately"), Lucide.messageCircle, run = privately)
+    // On a phone the row of quick reactions is already showing over the message, so this opens every emoji.
+    if (chat?.exited != true) add("react", t("thread.react.open"), Lucide.smile, run = react)
     if (m.kind == "text") add("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) }
     val forwardable = !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "pin") && chat?.kind != "announcement" || (chat?.kind == "announcement" && !m.viewOnce)
     if (forwardable && !m.waiting) add("forward", t("thread.msg.forward"), Lucide.forward, run = forward)
@@ -1531,7 +1554,7 @@ private fun askPin(chatId: String, messageId: String, pinned: () -> Unit) {
 
 /** The quick reactions over a held message: six emoji, 40 each, 2 apart, on a crisp pill; one's own is lit. */
 @Composable
-private fun ReactionBar(mine: String?, onReact: (String) -> Unit) {
+private fun ReactionBar(mine: String?, onMore: () -> Unit, onReact: (String) -> Unit) {
     val c = P.colors
     Row(
         Modifier.crisp(c, CircleShape).padding(6.dp),
@@ -1550,6 +1573,24 @@ private fun ReactionBar(mine: String?, onReact: (String) -> Unit) {
                 contentAlignment = Alignment.Center,
             ) { BasicText(e, style = P.type.body.copy(fontSize = 24.sp, lineHeight = 28.sp)) }
         }
+        // More reactions: every emoji, in a sheet.
+        val inn = remember { Animatable(0f) }
+        LaunchedEffect(Unit) { delay(170); inn.animateTo(1f, Motion.webSpring) }
+        Box(
+            Modifier.size(40.dp).graphicsLayer { alpha = inn.value.coerceIn(0f, 1f); val s = 0.6f + 0.4f * inn.value; scaleX = s; scaleY = s }
+                .clip(CircleShape).background(c.foreground.copy(alpha = 0.06f))
+                .semantics { contentDescription = t("thread.react.more"); role = androidx.compose.ui.semantics.Role.Button }
+                .press(scaleTo = 0.92f, onClick = onMore),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Lucide.plus, c.mutedForeground, size = 20.dp, stroke = 1.9f) }
+    }
+}
+
+/** Every emoji to react with (thread.tsx, More reactions): the emoji panel in a sheet; one tap reacts and closes it. */
+private fun reactSheet(messageId: String) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("thread.react.more")) { close ->
+        EmojiPanel(onPick = { e -> repo.react(messageId, e); close() }, height = 340.dp)
     }
 }
 

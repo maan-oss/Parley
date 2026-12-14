@@ -168,6 +168,11 @@ class ScreenShots {
         compose.onNodeWithText("Bring Leo if he's free", substring = true).performTouchInput { longClick() }
         compose.mainClock.advanceTimeBy(900)
         shot("04b-menu")
+        app.parley.android.ui.components.Menus.close()
+        compose.mainClock.advanceTimeBy(700)
+        compose.onNodeWithContentDescription("Emoji and stickers").performClick()
+        compose.mainClock.advanceTimeBy(900)
+        shot("04c-emoji")
     }
 
     @Test
