@@ -41,6 +41,8 @@ pub struct ChatRow {
     pub exited: bool,
     /// The other person in a one-to-one chat is blocked by this person.
     pub blocked: bool,
+    /// An unread message in this group mentions this person (by name, or @everyone).
+    pub mentioned: bool,
 }
 
 /// The newest message of a chat, as the chat list shows it.

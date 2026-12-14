@@ -173,8 +173,15 @@ internal fun ChatRowItem(chat: ChatRow, typing: Map<String, String>, onHold: () 
                     Spacer(Modifier.width(6.dp))
                     Icon(Lucide.pin, c.mutedForeground, size = 15.dp)
                 }
-                if (chat.unread > 0) {
+                if (chat.mentioned) {
+                    // Someone named this person in a message not read yet (WhatsApp's @ beside the count).
                     Spacer(Modifier.width(8.dp))
+                    Box(Modifier.size(20.dp).clip(androidx.compose.foundation.shape.CircleShape).background(if (chat.muted) c.mutedForeground else c.primary), contentAlignment = Alignment.Center) {
+                        Txt("@", P.type.caption.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold), color = c.onPrimary)
+                    }
+                }
+                if (chat.unread > 0) {
+                    Spacer(Modifier.width(if (chat.mentioned) 4.dp else 8.dp))
                     Badge(chat.unread, muted = chat.muted)
                 }
             }

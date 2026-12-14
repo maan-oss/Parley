@@ -868,4 +868,37 @@ class ScreenShots {
         pumpUntil("docs") { compose.onAllNodesWithText("Track notes.pdf").fetchSemanticsNodes().isNotEmpty() }
         shot("59-shared-docs")
     }
+
+    @Test
+    fun mentions() {
+        val repo = ParleyApp.instance.repo
+        runBlocking { repo.signUp("Iris Lane", "iris" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
+        val me = repo.engine.me()!!.id
+        val ana = friend("Ana Silva")
+        val ravi = friend("Ravi Kumar")
+        val ids = listOf(ana, ravi).map { f ->
+            val chat = runBlocking { f.openDirect(me) }
+            f.sendText(chat, "Hi Iris", null)
+            f.me()!!.id
+        }
+        waitFor("two chats") { runBlocking { repo.refresh() }; repo.engine.chats().count { it.preview?.waiting == false } >= 2 }
+        val g = runBlocking { repo.engine.newGroup("Trail runners", "Saturdays, 6 am at the river", ids) }
+        waitFor("Ravi has the group") { runBlocking { ravi.refresh() }; ravi.chats().any { it.id == g } }
+        ravi.sendTextMentioning(g, "@Iris Lane are you in for the 21 km on Saturday?", null, listOf(me), false)
+        waitFor("Iris is named") { runBlocking { repo.refresh() }; repo.engine.chats().any { it.id == g && it.mentioned } }
+        compose.setContent { ParleyTheme(false) { AppRoot() } }
+        compose.waitForIdle()
+        shot("60-chats-mentioned")
+        compose.onAllNodesWithText("Trail runners").onFirst().performClick()
+        compose.waitForIdle()
+        shot("61-mention-in-thread")
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("Yes! @Ra")
+        compose.waitForIdle()
+        shot("62-mention-picker")
+        compose.onAllNodesWithText("Ravi Kumar", substring = true).onLast().performClick()
+        compose.onAllNodes(androidx.compose.ui.test.hasSetTextAction()).onLast().performTextInput("bring the map")
+        compose.waitForIdle()
+        compose.onNodeWithContentDescription("Send").performClick()
+        waitFor("sent with Ravi named") { repo.engine.messages(g, null, 20).any { it.mine && it.body == "Yes! @Ravi Kumar bring the map" && it.metaJson.contains(ids[1]) } }
+    }
 }

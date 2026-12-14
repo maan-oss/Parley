@@ -602,3 +602,29 @@ fn link_card_natively() {
     wait_for(&rt, "invite delivered", || b.messages(chat.clone(), None, 20).iter().any(|m| m.id == invite));
     assert!(!b.messages(chat.clone(), None, 20).iter().any(|m| m.id == invite && m.meta_json.contains("preview")));
 }
+
+/// A mention in a group travels sealed: the person named sees who was named, and the chat is marked for them while unread.
+#[test]
+fn mentions_natively() {
+    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().unwrap();
+    let (a, _ha, _ida) = fresh(&rt, "ana");
+    let (b, _hb, idb) = fresh(&rt, "ben");
+    let chat = rt.block_on(a.open_direct(idb.clone())).unwrap();
+    a.send_text(chat.clone(), "hi".into(), None).unwrap();
+    wait_for(&rt, "the hello", || b.messages(chat.clone(), None, 5).iter().any(|m| m.body == "hi"));
+    b.send_text(chat.clone(), "hey".into(), None).unwrap();
+    let group = rt.block_on(a.new_group("Book club".into(), String::new(), vec![idb.clone()])).expect("new group");
+    wait_for(&rt, "Ben has the group", || {
+        let _ = rt.block_on(b.refresh());
+        b.chats().iter().any(|ch| ch.id == group)
+    });
+    let sent = a.send_text_mentioning(group.clone(), "@Native ben can you bring the book?".into(), None, vec![idb.clone()], false).unwrap();
+    wait_for(&rt, "Ben is named", || b.messages(group.clone(), None, 20).iter().any(|m| m.id == sent && m.meta_json.contains(&idb)));
+    wait_for(&rt, "the chat is marked", || {
+        let _ = rt.block_on(b.refresh());
+        b.chats().iter().any(|ch| ch.id == group && ch.mentioned)
+    });
+    // Everyone, from the group's admin.
+    let all = a.send_text_mentioning(group.clone(), "@everyone meeting moved".into(), None, vec![], true).unwrap();
+    wait_for(&rt, "everyone", || b.messages(group.clone(), None, 20).iter().any(|m| m.id == all && m.meta_json.contains("mentionAll")));
+}

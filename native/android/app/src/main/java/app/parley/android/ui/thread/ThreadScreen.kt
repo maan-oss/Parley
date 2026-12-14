@@ -133,6 +133,10 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val preparingHere = preparingAll[chatId] ?: 0
     val context = androidx.compose.ui.platform.LocalContext.current
     val group = chat?.kind != "direct"
+    // Who can be named with @ here (everyone else in the group), and whether this person may name everyone (admins).
+    val groupInfo = remember(chatId, group, chats) { if (group) repo.engine.groupInfo(chatId) else null }
+    val groupPeople = remember(groupInfo) { groupInfo?.members?.map { it.person }?.filter { !it.isMe }.orEmpty() }
+    val iAmAdmin = groupInfo?.iAmAdmin == true
     var replyTo by remember { mutableStateOf<MessageRow?>(null) }
     var editing by remember { mutableStateOf<MessageRow?>(null) }
     var menuFor by remember { mutableStateOf<MessageRow?>(null) }
@@ -275,8 +279,13 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                         ) { app.parley.android.ui.components.Overlays.close() }
                     }
                 },
+                members = groupPeople,
+                canEveryone = iAmAdmin,
                 onSend = { text ->
-                    repo.send(chatId, text, replyTo?.id)
+                    val (ids, all) = if (group) mentionsIn(text, groupPeople, iAmAdmin) else emptyList<String>() to false
+                    if (ids.isNotEmpty() || all) {
+                        try { repo.engine.sendTextMentioning(chatId, text, replyTo?.id, ids, all) } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That message couldn't be sent.") }
+                    } else repo.send(chatId, text, replyTo?.id)
                     replyTo = null
                     scope.launch { list.animateScrollToItem(0) }
                 },
@@ -694,12 +703,15 @@ private fun ThreadHeader(nav: Navigator, chat: uniffi.parley_core.ChatRow?, typi
 
 /** The message box. The keyboard never opens by itself; it closes once a message is sent. */
 @Composable
-private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, onSend: (String) -> Unit) {
+private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> Unit, editing: MessageRow?, onCancelEdit: () -> Unit, onEdit: (String, String) -> Unit, onAttach: () -> Unit, members: List<uniffi.parley_core.Person> = emptyList(), canEveryone: Boolean = false, onSend: (String) -> Unit) {
     val c = P.colors
     val repo = ParleyApp.instance.repo
-    var text by rememberSaveable(chatId) { mutableStateOf("") }
+    // The words and where the cursor is (a name picked for an @ goes in with the cursor after it).
+    var field by rememberSaveable(chatId, stateSaver = androidx.compose.ui.text.input.TextFieldValue.Saver) { mutableStateOf(androidx.compose.ui.text.input.TextFieldValue("")) }
+    val text by remember { androidx.compose.runtime.derivedStateOf { field.text } }
+    fun setText(v: String) { field = androidx.compose.ui.text.input.TextFieldValue(v, androidx.compose.ui.text.TextRange(v.length)) }
     val focus = LocalFocusManager.current
-    LaunchedEffect(editing?.id) { if (editing != null) text = editing.body }
+    LaunchedEffect(editing?.id) { if (editing != null) setText(editing.body) }
     val context = LocalContext.current
     val recorder = remember { app.parley.android.data.VoiceRecorder(context) }
     var recording by remember { mutableStateOf(false) }
@@ -738,9 +750,14 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
             editing?.let { e ->
                 Row(Modifier.fillMaxWidth().padding(bottom = 6.dp).clip(RoundedCornerShape(16.dp)).background(c.card).border(0.5.dp, c.border, RoundedCornerShape(16.dp)).padding(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) { ReplyQuote("Edit message", e.body, false) }
-                    Box(Modifier.size(36.dp).press { onCancelEdit(); text = "" }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp) }
+                    Box(Modifier.size(36.dp).press { onCancelEdit(); setText("") }, contentAlignment = Alignment.Center) { Icon(Lucide.x, c.mutedForeground, size = 18.dp) }
                 }
             }
+        }
+        // In a group, an @ being typed lists who can be named; picking one writes their full name.
+        val asking = if (members.isEmpty() && !canEveryone) null else mentionQuery(text)
+        if (asking != null && editing == null) MentionList(asking, members, canEveryone) { name ->
+            setText(text.dropLast(asking.length + 1) + "@" + name + " ")
         }
         AnimatedVisibility(replyTo != null, enter = expandVertically() + fadeIn(), exit = shrinkVertically() + fadeOut()) {
             replyTo?.let { r ->
@@ -793,8 +810,8 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                 Box(Modifier.weight(1f).padding(vertical = 11.dp)) {
                     if (text.isEmpty()) Txt("Message", P.type.body, color = c.mutedForeground)
                     BasicTextField(
-                        value = text,
-                        onValueChange = { text = it },
+                        value = field,
+                        onValueChange = { field = it },
                         textStyle = P.type.body.copy(color = c.foreground),
                         cursorBrush = SolidColor(c.foreground),
                         maxLines = 6,
@@ -811,11 +828,12 @@ private fun Composer(chatId: String, replyTo: MessageRow?, onCancelReply: () -> 
                         .graphicsLayer { scaleX = sendScale; scaleY = sendScale }
                         .clip(CircleShape)
                         .background(c.primary)
+                        .semantics { contentDescription = if (editing != null) "Save" else if (canSend) "Send" else "Record a voice message"; role = androidx.compose.ui.semantics.Role.Button }
                         .press(haptic = canSend) {
                             if (canSend) {
                                 val e = editing
                                 if (e != null) onEdit(e.id, text.trim()) else onSend(text.trim())
-                                text = ""
+                                setText("")
                                 focus.clearFocus()
                             } else if (editing == null) {
                                 if (androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) startRecording()

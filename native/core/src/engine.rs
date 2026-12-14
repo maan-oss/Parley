@@ -341,6 +341,22 @@ impl Engine {
         Ok(id)
     }
 
+    /// Sends a text to a group naming people in it with @ (their ids) or everyone (admins only; the server says no otherwise).
+    /// The mentions travel sealed in the message, as the website's do, so only the group sees who was named.
+    pub fn send_text_mentioning(&self, chat_id: String, body: String, reply_to: Option<String>, mentions: Vec<String>, mention_all: bool) -> Result<String, EngineError> {
+        let mut meta = json!({});
+        if !mentions.is_empty() {
+            meta["mentions"] = json!(mentions.into_iter().take(64).collect::<Vec<_>>());
+        }
+        if mention_all {
+            meta["mentionAll"] = json!(true);
+        }
+        let id = self.inner.queue_message(&chat_id, "text", body, meta, reply_to)?;
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.deliver_pending().await });
+        Ok(id)
+    }
+
     /// Starts on the card for the first link in words being written, so the message doesn't wait for it when it's sent.
     pub fn warm_link(&self, text: String) {
         let Some(url) = card_link(&text) else { return };
@@ -3308,6 +3324,15 @@ impl Inner {
                 };
                 let last_at = i(c, "lastAt").max(preview.as_ref().map(|p| p.at).unwrap_or(0));
                 let is_blocked = other.as_deref().map(|o| o != me && blocked.contains(&o)).unwrap_or(false);
+                // Whether one of the unread messages names this person (the chat list marks it with @).
+                let unread = i(c, "unread");
+                let mentioned = kind != "direct"
+                    && unread > 0
+                    && self.store.chat_messages(&id, None, unread.min(200)).iter().any(|(raw, opened)| {
+                        let m = opened.as_ref().unwrap_or(raw);
+                        s(m, "senderId") != me
+                            && m.get("meta").map(|x| strs(x, "mentions").contains(&me) || b(x, "mentionAll")).unwrap_or(false)
+                    });
                 ChatRow {
                     hue: i(c, "hue") as i32,
                     member_ids: members,
@@ -3324,6 +3349,7 @@ impl Inner {
                     disappearing: { let t = s(c, "disappearing"); if t.is_empty() { "off".to_string() } else { t.to_string() } },
                     exited: b(c, "exited"),
                     blocked: is_blocked,
+                    mentioned,
                     id,
                     kind,
                     name,

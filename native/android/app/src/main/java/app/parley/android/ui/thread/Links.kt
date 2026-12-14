@@ -67,14 +67,34 @@ fun linkRanges(body: String): List<IntRange> {
     return out
 }
 
-/** Words with their links made tappable (underlined, opened in the browser) and, when searching, the found words marked. */
-fun linked(body: String, find: String): AnnotatedString {
+/**
+ * Words with their links made tappable (underlined, opened in the browser), the people they mention in bold (tapping one opens
+ * them), and, when searching, the found words marked.
+ */
+fun linked(body: String, find: String, mentions: List<Mention> = emptyList(), tone: (Mention) -> Color? = { null }, onMention: (String) -> Unit = {}): AnnotatedString {
     val needle = find.trim()
     val links = linkRanges(body)
-    if (needle.isEmpty() && links.isEmpty()) return AnnotatedString(body)
+    if (needle.isEmpty() && links.isEmpty() && mentions.isEmpty()) return AnnotatedString(body)
     return buildAnnotatedString {
         append(body)
         for (r in links) addLink(LinkAnnotation.Url(body.substring(r), TextLinkStyles(SpanStyle(textDecoration = TextDecoration.Underline))), r.first, r.last + 1)
+        // Each mention where it is written, longest label first, so "@Ben Pinto" isn't read as "@Ben Pin".
+        val taken = mutableListOf<IntRange>()
+        val lower = body.lowercase()
+        for (m in mentions) {
+            var at = lower.indexOf(m.label.lowercase())
+            while (at >= 0) {
+                val range = at until at + m.label.length
+                val after = lower.getOrElse(range.last + 1) { ' ' }
+                if (!(after.isLetterOrDigit() || after == '_') && taken.none { it.first <= range.last && range.first <= it.last } && links.none { it.first <= range.last && range.first <= it.last }) {
+                    taken += range
+                    val style = SpanStyle(fontWeight = FontWeight.SemiBold, color = tone(m) ?: Color.Unspecified)
+                    if (m.id == EVERYONE) addStyle(style, range.first, range.last + 1)
+                    else addLink(LinkAnnotation.Clickable("mention:" + m.id, TextLinkStyles(style)) { onMention(m.id) }, range.first, range.last + 1)
+                }
+                at = lower.indexOf(m.label.lowercase(), at + 1)
+            }
+        }
         if (needle.isNotEmpty()) {
             var at = body.indexOf(needle, ignoreCase = true)
             while (at >= 0) {

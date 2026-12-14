@@ -137,7 +137,8 @@ private fun BubbleBody(m: MessageRow, run: Run, group: Boolean, time: String, ma
                 } else null
                 if (card != null) LinkCard(card, fg, meta, Modifier.padding(start = 4.dp, end = 4.dp, top = 4.dp))
                 if (body.isNotEmpty() || !hasMedia) {
-                    BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp))
+                    val mentions = if (group && m.kind == "text") remember(m.metaJson) { mentionLabels(m.metaJson) } else emptyList()
+                    BodyWithMeta(body, fg, meta, time, if (mine) m.ticks else null, m.edited, Modifier.padding(start = 12.dp, end = 10.dp, top = 6.dp, bottom = 6.dp), mentions, mine)
                 } else {
                     Box(Modifier.align(Alignment.End).padding(end = 8.dp, bottom = 5.dp, top = 4.dp)) { MetaRow(time, meta, if (mine) m.ticks else null, m.edited) }
                 }
@@ -172,7 +173,7 @@ fun MetaRow(time: String, tint: Color, ticks: String?, edited: Boolean) {
  * line of their own under the text.
  */
 @Composable
-private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier) {
+private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String, ticks: String?, edited: Boolean, modifier: Modifier, mentions: List<Mention> = emptyList(), mine: Boolean = false) {
     val info = remember { arrayOf<TextLayoutResult?>(null) }
     val emojiOnly = remember(body) { body.length <= 8 && body.isNotEmpty() && body.codePoints().allMatch { Character.getType(it) == Character.OTHER_SYMBOL.toInt() || it == 0x200D || it == 0xFE0F || Character.getType(it) == Character.SURROGATE.toInt() } }
     val style = if (emojiOnly) P.type.body.copy(fontSize = 40.sp, lineHeight = 48.sp) else P.type.body
@@ -180,7 +181,14 @@ private fun BodyWithMeta(body: String, fg: Color, metaTint: Color, time: String,
         modifier = modifier,
         content = {
             val find = LocalFind.current
-            val shown = remember(body, find) { linked(body, find) }
+            val nav = app.parley.android.ui.nav.LocalNav.current
+            val dark = P.colors.dark
+            // A mention in someone else's message wears the named person's colour, as a sender's name does; in one's own, bold alone.
+            val shown = remember(body, find, mentions, dark) {
+                linked(body, find, mentions, tone = { m -> if (mine || m.id == EVERYONE) null else hueColors(m.hue).let { if (dark) it.first else it.second } }) { id ->
+                    nav?.push(app.parley.android.ui.nav.Route.Person(id))
+                }
+            }
             BasicText(shown, style = style.copy(color = fg), onTextLayout = { info[0] = it })
             MetaRow(time, metaTint, ticks, edited)
         },
