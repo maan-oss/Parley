@@ -617,9 +617,12 @@ impl Engine {
         match kind.as_str() {
             // Booked calls (calls.tsx, schedule.tsx) carry no sealed note from here: the server keeps them as they are.
             "shortcut" | "favorite" | "favorites" | "read" | "star" | "removeCall" | "clearCalls" | "schedule" | "reschedule" | "unschedule" => {}
+            // A chat's info (info.tsx): advanced chat privacy, join approval, a group's rules, a contact taken off or put back,
+            // and a member's tag (sealed here first, member_tag_cipher).
+            "chatPrivacy" | "joinApproval" | "groupPermissions" | "slowMode" | "removeContact" | "memberTag" | "chatTone" => {}
             "chat" => {
                 // Only the list's own marks: what else a chat holds (its draft, timer, wallpaper) has exports of its own.
-                let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked", "wallpaper", "bubble"].contains(&k.as_str()))).unwrap_or(false);
+                let ok = op.get("patch").and_then(|p| p.as_object()).map(|p| p.keys().all(|k| ["pinned", "archived", "mutedUntil", "unread", "locked", "wallpaper", "bubble", "tone", "vibrate", "mediaDownload"].contains(&k.as_str()))).unwrap_or(false);
                 if !ok {
                     return Err(fail("sync.notAllowed"));
                 }
@@ -928,7 +931,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 48] = [
+        const ALLOWED: [&str; 49] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -985,6 +988,8 @@ impl Engine {
             "startDeviceLink",
             "cancelDeviceLink",
             "decideDeviceLink",
+            // A group's pending join requests (join-requests.tsx); deciding one goes through decide_join_request.
+            "joinRequests",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));
@@ -1051,6 +1056,133 @@ impl Engine {
     pub async fn set_photo(&self, bytes: Vec<u8>, mime: String) -> Result<(), EngineError> {
         let inner = self.inner.clone();
         self.rt.spawn(async move { inner.set_picture("photo", bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
+    /// A group's photo or banner, changed by whoever may edit its info (info.tsx): an encrypted group's goes as an encrypted file
+    /// with its reference sealed under the group's key (lib/e2e/group.ts sealGroupPhoto, sealGroupBanner); a legacy group's plain.
+    /// Empty bytes take it away. `field` is "photo" or "banner".
+    pub async fn set_chat_picture(&self, chat_id: String, field: String, bytes: Vec<u8>, mime: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let kind = if field == "banner" { "chatBanner" } else { "chatPhoto" };
+                let of = if field == "banner" { format!("group-banner:{chat_id}") } else { format!("group:{chat_id}") };
+                let encrypted = inner.copy.read().unwrap().chat(&chat_id).map(|c| c.get("nameCipher").is_some()).unwrap_or(false);
+                let mut op = json!({ "type": kind, "chatId": chat_id, "src": "" });
+                if kind == "chatPhoto" {
+                    op["message"] = Value::Null;
+                }
+                if bytes.is_empty() {
+                    if encrypted {
+                        op["cipher"] = json!("");
+                    }
+                } else if encrypted {
+                    let key = inner.group_key(&chat_id).ok_or("e2e.badKeys")?;
+                    let (sealed, record) = crate::media::seal_file(&bytes, &mime).ok_or("media.seal")?;
+                    let mid = crate::b64::random_id(16);
+                    let res = inner.api.put_media(&mid, sealed).await.map_err(net_code)?;
+                    if let Some(code) = failure_code(&res) {
+                        return Err(code);
+                    }
+                    let _ = inner.store.set("media", &mid, &record);
+                    let src = format!("/media/{mid}");
+                    let cipher = secret::seal_with(&key, &json!({ "v": 1, "of": of, "src": src, "k": s(&record, "k"), "t": mime })).ok_or("e2e.badKeys")?;
+                    op["src"] = json!(src);
+                    op["cipher"] = json!(cipher);
+                } else {
+                    let mid = crate::b64::random_id(16);
+                    let res = inner.api.put_media_as(&mid, bytes, &mime).await.map_err(net_code)?;
+                    if let Some(code) = failure_code(&res) {
+                        return Err(code);
+                    }
+                    op["src"] = json!(format!("/media/{mid}"));
+                }
+                let res = inner.api.commit(&op, &inner.client_id).await.map_err(net_code)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(code);
+                }
+                inner.sync().await;
+                inner.notify(EngineEvent::ChatsChanged);
+                Ok(())
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+            .map_err(|c: String| fail(&c))
+    }
+
+    /// A group's banner as this device opens it: an encrypted group's sealed reference opened with its key, a legacy group's
+    /// plain path, or "" when it has none (its colour is drawn).
+    pub fn chat_banner(&self, chat_id: String) -> String {
+        let chat = match self.inner.copy.read().unwrap().chat(&chat_id) {
+            Some(c) => c.clone(),
+            None => return String::new(),
+        };
+        match chat.get("bannerCipher").and_then(|c| c.as_str()) {
+            Some("") => String::new(),
+            Some(cipher) => self.inner.group_key(&chat_id).and_then(|k| self.inner.open_photo_ref(&k, &format!("group-banner:{chat_id}"), cipher)).unwrap_or_default(),
+            None => s(&chat, "banner").to_string(),
+        }
+    }
+
+    /// A group's member tags (member-tags.tsx), each opened with the group's key: a JSON object of user id to tag.
+    pub fn member_tags(&self, chat_id: String) -> String {
+        let chat = match self.inner.copy.read().unwrap().chat(&chat_id) {
+            Some(c) => c.clone(),
+            None => return "{}".into(),
+        };
+        let Some(key) = self.inner.group_key(&chat_id) else { return "{}".into() };
+        let mut out = Map::new();
+        if let Some(Value::Object(tags)) = chat.get("tagCiphers") {
+            for (user, cipher) in tags {
+                if let Some(Value::String(text)) = cipher.as_str().and_then(|c| secret::open_with(&key, c)) {
+                    out.insert(user.clone(), json!(text));
+                }
+            }
+        }
+        Value::Object(out).to_string()
+    }
+
+    /// A member's tag sealed under the group's key (member-tags.tsx sealTag): "" clears it. Fails when this device doesn't hold
+    /// the group's key yet. The cipher then goes in a "memberTag" op through act().
+    pub fn member_tag_cipher(&self, chat_id: String, text: String) -> Result<String, EngineError> {
+        let clean: String = text.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(30).collect::<String>().trim().to_string();
+        if clean.is_empty() {
+            return Ok(String::new());
+        }
+        let key = self.inner.group_key(&chat_id).ok_or_else(|| fail("groups.tags.noKey"))?;
+        secret::seal_with(&key, &json!(clean)).ok_or_else(|| fail("e2e.badKeys"))
+    }
+
+    /// A group's invite link as the website shows it (lib/e2e/group.ts inviteLinkOf): /join/<token>, and for an encrypted group
+    /// also #<link key>. `reset` makes a new one, and the old one stops working.
+    pub async fn invite_link(&self, chat_id: String, reset: bool) -> Result<String, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let encrypted = inner.copy.read().unwrap().chat(&chat_id).map(|c| c.get("nameCipher").is_some()).unwrap_or(false);
+                let origin = inner.api.origin().to_string();
+                if !encrypted {
+                    let res = inner.api.call("inviteLink", json!([chat_id, reset])).await.map_err(net_code)?;
+                    if let Some(code) = failure_code(&res) {
+                        return Err(code);
+                    }
+                    return Ok(format!("{origin}/join/{}", s(&res, "token")));
+                }
+                let key = inner.group_key(&chat_id).ok_or("e2e.badKeys")?;
+                let link_key = secret::new_key();
+                let key_cipher = secret::seal_with(&link_key, &json!(key)).ok_or("e2e.badKeys")?;
+                let link_cipher = secret::seal_with(&key, &json!(link_key)).ok_or("e2e.badKeys")?;
+                let res = inner.api.call("inviteLink", json!([chat_id, reset, { "keyCipher": key_cipher, "linkCipher": link_cipher }])).await.map_err(net_code)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(code);
+                }
+                let shown = secret::open_with(&key, s(&res, "linkCipher")).and_then(|v| v.as_str().map(String::from)).ok_or("e2e.badKeys")?;
+                let fragment = shown.replace('+', "-").replace('/', "_").trim_end_matches('=').to_string();
+                Ok(format!("{origin}/join/{}#{fragment}", s(&res, "token")))
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+            .map_err(|c: String| fail(&c))
     }
 
     /// One of the website's chat-theme pictures (public/wallpapers): its WebP, as the server serves it to anyone.
@@ -1427,6 +1559,35 @@ impl Engine {
                 }
                 inner.sync().await;
                 Ok(strs(&res, "added"))
+            })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+    }
+
+    /// Approves or declines someone asking to join a group (join-requests.tsx): approving seals an encrypted group's key to their
+    /// devices, as adding them does.
+    pub async fn decide_join_request(&self, chat_id: String, user_id: String, approve: bool) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move {
+                let mut args = vec![json!(chat_id), json!(user_id), json!(approve)];
+                if approve {
+                    if let Some(key) = inner.group_key(&chat_id) {
+                        let res = inner.api.call("groupDevices", json!([chat_id, [user_id]])).await.map_err(api_err)?;
+                        if let Some(code) = failure_code(&res) {
+                            return Err(fail(&code));
+                        }
+                        let devices: Vec<crate::e2e::Device> = serde_json::from_value(res.get("devices").cloned().unwrap_or(json!([]))).unwrap_or_default();
+                        let payload = json!({ "v": ENVELOPE_VERSION, "body": "", "meta": { "key": key } });
+                        args.push(json!(inner.e2e.seal_group_key(&payload, devices, Some(chat_id.clone())).await.map_err(|e| fail(&e.code))?));
+                    }
+                }
+                let res = inner.api.call("decideJoinRequest", Value::Array(args)).await.map_err(api_err)?;
+                if let Some(code) = failure_code(&res) {
+                    return Err(fail(&code));
+                }
+                inner.sync().await;
+                Ok(())
             })
             .await
             .map_err(|_| fail("engine.stopped"))?
@@ -3355,6 +3516,11 @@ impl Inner {
             self.notify(EngineEvent::ChatsChanged);
             self.notify(EngineEvent::MeChanged);
         }
+    }
+
+    /// A group's key as this device holds it (lib/e2e/group.ts groupKeyOf, from its copy only).
+    fn group_key(&self, chat_id: &str) -> Option<String> {
+        self.e2e.plain_for(&format!("group:{chat_id}")).and_then(|p| p.get("meta").and_then(|m| m.get("key")).and_then(|k| k.as_str()).map(String::from))
     }
 
     /// A sealed photo reference (lib/e2e/photo-ref.ts): its file's key is kept for the file, and its path returned.

@@ -101,12 +101,19 @@ private fun SignedIn() {
             is Route.MessageInfo -> app.parley.android.ui.thread.MessageInfoScreen(nav, route.chatId, route.messageId)
             is Route.Timer -> app.parley.android.ui.settings.TimerScreen(nav, route.chatId)
             Route.NewChat -> NewChatScreen(nav)
-            is Route.Person -> PersonScreen(nav, route.userId)
+            // info.tsx: a person's info is their chat's (Contact info); someone with no chat yet shows as before.
+            is Route.Person -> {
+                val repo = app.parley.android.ParleyApp.instance.repo
+                val chats by repo.chats.collectAsStateWithLifecycle()
+                val me = repo.me.value?.id
+                val direct = chats.firstOrNull { it.kind == "direct" && (it.otherId == route.userId || (route.userId == me && it.memberIds.all { m -> m == me })) }
+                if (direct != null) app.parley.android.ui.chats.InfoScreen(nav, direct.id) else PersonScreen(nav, route.userId)
+            }
             Route.Profile -> ProfileScreen(nav)
             Route.Account -> app.parley.android.ui.settings.AccountScreen(nav)
             is Route.Forward -> app.parley.android.ui.thread.ForwardScreen(nav, route.messageId)
             is Route.NewPoll -> app.parley.android.ui.thread.PollComposer(nav, route.chatId)
-            is Route.GroupInfo -> app.parley.android.ui.chats.GroupInfoScreen(nav, route.chatId)
+            is Route.GroupInfo -> app.parley.android.ui.chats.InfoScreen(nav, route.chatId)
             is Route.EditGroup -> app.parley.android.ui.chats.EditGroupScreen(nav, route.chatId)
             is Route.AddMembers -> app.parley.android.ui.chats.AddMembersScreen(nav, route.chatId)
             Route.Username -> app.parley.android.ui.settings.UsernameScreen(nav)

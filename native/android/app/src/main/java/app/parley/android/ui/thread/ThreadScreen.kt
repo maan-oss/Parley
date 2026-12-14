@@ -943,6 +943,9 @@ private fun IntroCard(chat: uniffi.parley_core.ChatRow?, onOpen: () -> Unit) {
 }
 
 /** pickers.tsx disappearingLength: "24 hours", "7 days", "90 days", in the reader's language. */
+/** pickers.tsx disappearingLength: 24 hours, 7 days, 90 days, in the language's own words. */
+internal fun disappearingLengthOf(value: String): String = disappearingLength(value)
+
 private fun disappearingLength(value: String): String {
     val (n, unit) = when (value) { "24h" -> 24 to android.icu.util.MeasureUnit.HOUR; "7d" -> 7 to android.icu.util.MeasureUnit.DAY; else -> 90 to android.icu.util.MeasureUnit.DAY }
     return android.icu.text.MeasureFormat.getInstance(app.parley.android.data.Fmt.javaLocale, android.icu.text.MeasureFormat.FormatWidth.WIDE).format(android.icu.util.Measure(n, unit))

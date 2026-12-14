@@ -456,8 +456,12 @@ class ScreenShots {
         compose.onAllNodesWithText("Trail runners").onFirst().performClick()
         compose.mainClock.advanceTimeBy(800)
         compose.onAllNodesWithText("Trail runners").onLast().performClick()
+        Thread.sleep(800)
         compose.mainClock.advanceTimeBy(800)
         shot("29-group-info")
+        compose.onNode(androidx.compose.ui.test.hasScrollAction() and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Exit group"))).performScrollToNode(androidx.compose.ui.test.hasText("Exit group"))
+        compose.mainClock.advanceTimeBy(500)
+        shot("29b-group-info-foot")
     }
 
     @Test
@@ -830,8 +834,9 @@ class ScreenShots {
         compose.waitForIdle()
         shot("53-report-send")
         compose.onNodeWithText("Send report").performClick()
-        pumpUntil("report sent") { compose.onAllNodesWithText("Spam").fetchSemanticsNodes().isEmpty() }
-        compose.waitForIdle()
+        pumpUntil("report sent") { compose.onAllNodesWithText("Report sent").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Done").performClick()
+        compose.mainClock.advanceTimeBy(800)
         // Clear chat: every message goes from this copy.
         compose.onNodeWithText("Clear chat").performScrollTo().performClick()
         compose.waitForIdle()

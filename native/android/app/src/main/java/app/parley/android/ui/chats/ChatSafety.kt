@@ -55,7 +55,7 @@ import uniffi.parley_core.ChatRow
 private fun first(name: String) = name.substringBefore(' ').ifEmpty { name }
 
 /** Bumped when someone is blocked or unblocked here, so the Blocked list reads again (a person with no chat changes no row). */
-private var blockedVersion by androidx.compose.runtime.mutableIntStateOf(0)
+internal var blockedVersion by androidx.compose.runtime.mutableIntStateOf(0)
 
 /** Runs an engine call off the main thread, then says how it went (on the main thread, where the screens are). */
 private fun run(failed: String, done: String?, then: () -> Unit = {}, call: suspend () -> Unit) {

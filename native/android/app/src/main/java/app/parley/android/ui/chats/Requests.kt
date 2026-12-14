@@ -163,7 +163,7 @@ fun RequestBar(chat: ChatRow, nav: Navigator) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (request) {
                 BarButton("Block", danger = true) { chat.otherId?.let { askBlock(it, chat.name, true) } }
-                BarButton("Report") { nav.push(Route.Report(chat.id)) }
+                BarButton(app.parley.android.data.t("info.report.action")) { ReportSheet.open(chat, null, nav) }
                 BarButton("Delete") { askDelete(chat, nav) }
                 BarButton("Accept", primary = true, onClick = decide)
             } else {

@@ -101,6 +101,8 @@ dependencies {
     implementation("androidx.media3:media3-transformer:1.11.1")
     implementation("io.getstream:stream-webrtc-android:1.3.10")
     implementation("androidx.media3:media3-effect:1.11.1")
+    // QR codes drawn here (Share contact, an invite link), as the website draws them with qrcode at level Q.
+    implementation("com.google.zxing:core:3.5.3")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.18.1")

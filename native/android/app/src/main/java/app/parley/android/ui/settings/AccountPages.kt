@@ -349,11 +349,12 @@ fun ProfileCard() {
             Modifier.fillMaxWidth().layout { m, k -> val p = m.measure(k); val up = 42.dp.roundToPx(); layout(p.width, p.height - up) { p.place(0, -up) } }.padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(Modifier.size(110.dp)) {
-                Box(Modifier.size(110.dp).clip(CircleShape).background(c.background).padding(5.dp).press(scaleTo = 0.96f) { menu("photo") }) {
+            // ring-[5px] ring-background: drawn outside the photo, taking no room.
+            Box(Modifier.size(100.dp).drawBehind { drawCircle(c.background, size.minDimension / 2 + 5.dp.toPx()) }) {
+                Box(Modifier.size(100.dp).press(scaleTo = 0.96f) { menu("photo") }) {
                     app.parley.android.ui.components.Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 100.dp)
                 }
-                Box(Modifier.align(Alignment.BottomEnd).offset(x = (-4).dp, y = (-4).dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { menu("photo") }, contentAlignment = Alignment.Center) {
+                Box(Modifier.align(Alignment.BottomEnd).offset(x = 10.dp, y = 10.dp).size(44.dp).clip(CircleShape).background(c.background).padding(4.dp).metal(c, CircleShape).press(scaleTo = 0.92f) { menu("photo") }, contentAlignment = Alignment.Center) {
                     if (busy == "photo") Spinner(c.metalText, 15.dp) else Icon(Lucide.camera, c.metalText, size = 16.dp, stroke = 2f)
                 }
             }

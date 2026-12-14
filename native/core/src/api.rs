@@ -126,6 +126,11 @@ impl Api {
         format!("{}{}", self.base, path)
     }
 
+    /// The server's own address ("https://parleymessenger.com"), for links made here (an invite link).
+    pub fn origin(&self) -> &str {
+        &self.base
+    }
+
     /// One of the website's server actions, by name (app/api/app/[fn]). `args` is the list of its arguments.
     pub async fn call(&self, name: &str, args: Value) -> Result<Value, ApiError> {
         let res = self
