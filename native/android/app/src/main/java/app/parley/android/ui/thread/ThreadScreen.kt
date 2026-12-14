@@ -112,6 +112,10 @@ import androidx.compose.animation.togetherWith
 import app.parley.android.data.t
 import app.parley.android.ui.components.metal
 import androidx.compose.foundation.text.appendInlineContent
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.semantics.selected
+import app.parley.android.ui.components.glass
+import app.parley.android.ui.components.crisp
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -151,7 +155,6 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
     val iAmAdmin = groupInfo?.iAmAdmin == true
     var replyTo by remember { mutableStateOf<MessageRow?>(null) }
     var editing by remember { mutableStateOf<MessageRow?>(null) }
-    var menuFor by remember { mutableStateOf<MessageRow?>(null) }
     var viewing by remember { mutableStateOf<String?>(null) }
     var picked by remember { mutableStateOf<android.net.Uri?>(null) }
     // Photos and videos: one is seen full size before it goes; several go as an album (the photos) and videos of their own.
@@ -284,6 +287,43 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
         // thread.tsx: a bubble is at most 84% of the chat's width inside its 12 a side.
         val bubbleMax = (maxWidth - 24.dp) * 0.84f
         val density = androidx.compose.ui.platform.LocalDensity.current
+        // Held on a message (thread.tsx FocusLayer and messageItems): it lifts where it is over the frosted chat, the quick
+        // reactions over it and its card under it.
+        val latest = androidx.compose.runtime.rememberUpdatedState(byId)
+        val holdMessage = { item: Item.Msg, rect: androidx.compose.ui.geometry.Rect, quoteHue: Int, quoted: MessageRow? ->
+            val m = item.m
+            val pinnedNow = pins.any { it.id == m.id }
+            app.parley.android.ui.components.Menus.show(
+                app.parley.android.ui.components.MenuSpec(
+                    items = messageItems(m, chat, pinnedNow, group,
+                        reply = { replyTo = m },
+                        edit = { editing = m; replyTo = null },
+                        forward = { nav.push(Route.Forward(m.id)) },
+                        info = { nav.push(Route.MessageInfo(chatId, m.id)) },
+                        privately = { scope.launch { try { nav.toThread(repo.engine.openDirect(m.senderId)) } catch (e: Exception) {} } },
+                        pin = { if (pinnedNow) { try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {} } else askPin(chatId, m.id) { pinShown = 0 } },
+                    ),
+                    lift = app.parley.android.ui.components.Lift(
+                        key = m.id,
+                        rect = rect,
+                        atRight = m.mine,
+                        below = if (m.reactions.isNotEmpty()) 30f * density.density else 0f,
+                        reactions = if (chat?.exited == true || m.ticks == "sending" || m.ticks == "failed") null else ({
+                            val live = latest.value[m.id] ?: m
+                            ReactionBar(live.reactions.firstOrNull { it.mine }?.emoji) { e ->
+                                val mineNow = live.reactions.firstOrNull { it.mine }?.emoji
+                                repo.react(m.id, if (mineNow == e) "" else e)
+                                scope.launch { delay(160); app.parley.android.ui.components.Menus.close() }
+                            }
+                        }),
+                        copy = {
+                            val live = latest.value[m.id] ?: m
+                            MessageColumn(live, item.run, group, bubbleMax, pins.any { it.id == m.id }, quoteHue, quoted, {}, {}, {}, {}, Modifier, item.time)
+                        },
+                    ),
+                ),
+            )
+        }
         var dockH by remember { mutableStateOf(0) }
         val dock = with(density) { dockH.toDp() }
         val status = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
@@ -314,7 +354,7 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                                     item, group, bubbleMax, flash == item.m.id, pins.any { it.id == item.m.id },
                                     quoteHue = when { r == null -> 0; r.mine -> 0; quoted != null -> quoted.senderHue; else -> chat?.hue ?: 0 },
                                     quoteThumb = quoted,
-                                    onReply = { replyTo = item.m }, onHold = { menuFor = item.m }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
+                                    onReply = { replyTo = item.m }, onHold = { rect -> holdMessage(item, rect, when { r == null -> 0; r.mine -> repo.me.value?.hue ?: 0; quoted != null -> quoted.senderHue; else -> chat?.hue ?: 0 }, quoted) }, onRetry = { repo.retry(item.m.id) }, onOpenMedia = { viewing = it },
                                     onJump = { r?.let { jumpTo(it.messageId) } },
                                     onPerson = { nav.push(Route.Person(item.m.senderId)) },
                                 )
@@ -473,30 +513,6 @@ fun ThreadScreen(nav: Navigator, chatId: String) {
                 VideoViewer(parts[1], parts[2]) { viewing = null }
             } else PhotoViewer(src) { viewing = null }
         }
-        menuFor?.let { m ->
-            MessageMenu(m, onDismiss = { menuFor = null }, onReact = { e ->
-                val mine = m.reactions.firstOrNull { it.mine }?.emoji
-                repo.react(m.id, if (mine == e) "" else e)
-                menuFor = null
-            }, onReply = { replyTo = m; menuFor = null }, onEdit = { editing = m; replyTo = null; menuFor = null }, onDelete = { everyone -> repo.delete(m.id, everyone); menuFor = null }, onStar = { repo.star(m.id, !m.starred); menuFor = null }, onForward = { menuFor = null; nav.push(Route.Forward(m.id)) }, onInfo = { menuFor = null; nav.push(Route.MessageInfo(chatId, m.id)) }, pinned = pins.any { it.id == m.id }, onPin = {
-                menuFor = null
-                if (pins.any { it.id == m.id }) {
-                    try { repo.engine.pinMessage(chatId, m.id, false, "") } catch (e: Exception) {}
-                } else app.parley.android.ui.components.Overlays.show {
-                    // How long it stays pinned, as WhatsApp asks; anyone in the chat can unpin it sooner.
-                    val pin = { span: String -> try { repo.engine.pinMessage(chatId, m.id, true, span); pinShown = 0 } catch (e: Exception) { app.parley.android.ui.components.Toasts.show("That couldn't be pinned.") } }
-                    app.parley.android.ui.components.ActionSheet(
-                        "Choose how long your pin lasts",
-                        listOf(
-                            app.parley.android.ui.components.SheetAction("24 hours", Lucide.clock) { pin("day") },
-                            app.parley.android.ui.components.SheetAction("7 days", Lucide.clock) { pin("week") },
-                            app.parley.android.ui.components.SheetAction("30 days", Lucide.clock) { pin("month") },
-                        ),
-                        message = "Anyone in the chat can unpin it sooner.",
-                    ) { app.parley.android.ui.components.Overlays.close() }
-                }
-            })
-        }
     }
 }
 
@@ -565,13 +581,16 @@ private fun MessageLine(
     quoteHue: Int,
     quoteThumb: MessageRow?,
     onReply: () -> Unit,
-    onHold: () -> Unit,
+    onHold: (androidx.compose.ui.geometry.Rect) -> Unit,
     onRetry: () -> Unit,
     onOpenMedia: (String) -> Unit,
     onJump: () -> Unit,
     onPerson: () -> Unit,
 ) {
     val m = item.m
+    var bounds by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
+    // While its lifted copy is up over the chat, the message itself is hidden, so there is only ever one of it.
+    val lifted = app.parley.android.ui.components.Menus.liftedKey == m.id
     val c = P.colors
     val mine = m.mine
     val feel = LocalHapticFeedback.current
@@ -618,10 +637,11 @@ private fun MessageLine(
             Box(
                 Modifier
                     .widthIn(max = bubbleMax)
+                    .onGloballyPositioned { bounds = it.boundsInWindow() }
                     .graphicsLayer {
                         translationX = drag.value
                         val r = rise.value
-                        alpha = r.coerceIn(0f, 1f) * faded
+                        alpha = if (lifted) 0f else r.coerceIn(0f, 1f) * faded
                         translationY = (1f - r) * 10f * density.density
                         val sc = 0.86f + 0.14f * r
                         scaleX = sc
@@ -649,45 +669,21 @@ private fun MessageLine(
                         }
                     }),
             ) {
-                Column(horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
-                    QuoteAndBubble(
-                        mine,
-                        quote = m.reply?.takeIf { !m.deleted }?.let { r ->
-                            {
-                                val thumb = quoteThumb?.let { q -> if (q.deleted || q.viewOnce) null else q.media.firstOrNull()?.takeIf { q.kind in setOf("image", "video", "album") } }
-                                val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(thumb?.let { ParleyApp.instance.repo.cachedPicture(it.src) }, thumb?.src) {
-                                    if (value == null && thumb != null) value = if (quoteThumb.kind == "video") null else ParleyApp.instance.repo.picture(thumb.src)
+                MessageColumn(
+                    m, item.run, group, bubbleMax, pinned, quoteHue, quoteThumb, onOpenMedia, onJump, onPerson, onRetry,
+                    Modifier.pointerInput(m.id) {
+                        detectTapGestures(
+                            onLongPress = {
+                                if (!inert) {
+                                    feel.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    onHold(bounds)
                                 }
-                                ReplyQuote(r, mine, quoteHue, bmp, onJump)
-                            }
-                        },
-                    ) {
-                        Box {
-                            Bubble(
-                                m, item.run, group, item.time, bubbleMax,
-                                onOpenMedia = onOpenMedia,
-                                pinned = pinned,
-                                modifier = Modifier.pointerInput(m.id) {
-                                    detectTapGestures(
-                                        onLongPress = {
-                                            if (!inert) {
-                                                feel.performHapticFeedback(HapticFeedbackType.LongPress)
-                                                onHold()
-                                            }
-                                        },
-                                        onTap = { if (m.ticks == "failed") onRetry() },
-                                    )
-                                },
-                            )
-                            // In a group, the sender's photo beside the first bubble of their run, level with its top.
-                            if (!mine && group && item.run.first) Box(Modifier.offset(x = (-36).dp).size(28.dp).clip(CircleShape).press(scaleTo = 0.92f, onClick = onPerson)) {
-                                val who = remember(m.senderId) { ParleyApp.instance.repo.person(m.senderId) }
-                                Avatar(m.senderName, m.senderHue, who?.photo ?: "", 28.dp)
-                            }
-                        }
-                    }
-                    if (m.ticks == "failed") FailedLine(mine, onRetry)
-                }
+                            },
+                            onTap = { if (m.ticks == "failed") onRetry() },
+                        )
+                    },
+                    item.time,
+                )
                 // The reply arrow: 36 out from the bubble's side, filling and popping once letting go would reply.
                 val pulled = (drag.value / line).coerceIn(0f, 1f)
                 if (pulled > 0.01f) Box(
@@ -696,9 +692,55 @@ private fun MessageLine(
                         .size(28.dp).clip(CircleShape).background(if (armed) c.foreground else c.foreground.copy(alpha = 0.08f)),
                     contentAlignment = Alignment.Center,
                 ) { Icon(Lucide.reply, if (armed) c.background else c.mutedForeground, Modifier.graphicsLayer { scaleX = pop.value; scaleY = pop.value }, size = 15.dp, stroke = 2f) }
-                if (m.reactions.isNotEmpty()) ReactionChip(m, Modifier.align(Alignment.BottomStart).offset(x = 10.dp, y = 30.dp))
             }
         }
+    }
+}
+
+/** A message as the chat draws it: the quote it answers, its bubble (with a group sender's photo), Not sent, and its reactions. */
+@Composable
+private fun MessageColumn(
+    m: MessageRow,
+    run: Run,
+    group: Boolean,
+    bubbleMax: Dp,
+    pinned: Boolean,
+    quoteHue: Int,
+    quoteThumb: MessageRow?,
+    onOpenMedia: (String) -> Unit,
+    onJump: () -> Unit,
+    onPerson: () -> Unit,
+    onRetry: () -> Unit,
+    bubbleModifier: Modifier,
+    time: String,
+) {
+    val mine = m.mine
+    Box {
+        Column(horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
+            QuoteAndBubble(
+                mine,
+                quote = m.reply?.takeIf { !m.deleted }?.let { r ->
+                    {
+                        val thumb = quoteThumb?.let { q -> if (q.deleted || q.viewOnce) null else q.media.firstOrNull()?.takeIf { q.kind in setOf("image", "album") } }
+                        val bmp by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(thumb?.let { ParleyApp.instance.repo.cachedPicture(it.src) }, thumb?.src) {
+                            if (value == null && thumb != null) value = ParleyApp.instance.repo.picture(thumb.src)
+                        }
+                        ReplyQuote(r, mine, quoteHue, bmp, onJump)
+                    }
+                },
+            ) {
+                Box {
+                    Bubble(m, run, group, time, bubbleMax, onOpenMedia = onOpenMedia, pinned = pinned, modifier = bubbleModifier)
+                    // In a group, the sender's photo beside the first bubble of their run, level with its top.
+                    if (!mine && group && run.first) Box(Modifier.offset(x = (-36).dp).size(28.dp).clip(CircleShape).press(scaleTo = 0.92f, onClick = onPerson)) {
+                        val who = remember(m.senderId) { ParleyApp.instance.repo.person(m.senderId) }
+                        Avatar(m.senderName, m.senderHue, who?.photo ?: "", 28.dp)
+                    }
+                }
+            }
+            if (m.ticks == "failed") FailedLine(mine, onRetry)
+        }
+        if (m.reactions.isNotEmpty()) ReactionChip(m, Modifier.align(Alignment.BottomStart).offset(x = 10.dp, y = 30.dp))
     }
 }
 
@@ -1382,64 +1424,132 @@ private fun RecordingBar(recorder: app.parley.android.data.VoiceRecorder, onCanc
     }
 }
 
-/** Held on a message: a bar of reactions and what can be done with it, over a dimmed chat. */
-@Composable
-private fun MessageMenu(m: MessageRow, onDismiss: () -> Unit, onReact: (String) -> Unit, onReply: () -> Unit, onEdit: () -> Unit, onDelete: (Boolean) -> Unit, onStar: () -> Unit, onForward: () -> Unit, onInfo: () -> Unit, pinned: Boolean = false, onPin: () -> Unit = {}) {
-    val c = P.colors
-    val context = LocalContext.current
-    val appear = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { appear.animateTo(1f, spring(dampingRatio = 0.78f, stiffness = 520f)) }
-    Box(
-        Modifier
-            .fillMaxSize()
-            .graphicsLayer { alpha = appear.value.coerceIn(0f, 1f) }
-            .background(c.scrim)
-            .pointerInput(Unit) { detectTapGestures { onDismiss() } },
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            Modifier.padding(horizontal = 24.dp).graphicsLayer { val s = 0.9f + 0.1f * appear.value; scaleX = s; scaleY = s },
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Row(
-                Modifier.shadow(16.dp, CircleShape).clip(CircleShape).background(c.card).padding(horizontal = 8.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                val mine = m.reactions.firstOrNull { it.mine }?.emoji
-                for (e in REACTIONS) {
-                    Box(
-                        Modifier.size(46.dp).clip(CircleShape).background(if (mine == e) c.muted else Color.Transparent).press(scaleTo = 0.8f, haptic = true) { onReact(e) },
-                        contentAlignment = Alignment.Center,
-                    ) { BasicText(e, style = P.type.title.copy(fontSize = 26.sp)) }
+/**
+ * thread.tsx messageItems, laid out short as on a phone: Reply, Copy, Forward and Star as small tiles across the top; what this
+ * message alone offers (message privately, edit) under them; the rest folded into More; Delete last.
+ */
+private fun messageItems(
+    m: MessageRow,
+    chat: uniffi.parley_core.ChatRow?,
+    pinned: Boolean,
+    group: Boolean,
+    reply: () -> Unit,
+    edit: () -> Unit,
+    forward: () -> Unit,
+    info: () -> Unit,
+    privately: () -> Unit,
+    pin: () -> Unit,
+): List<app.parley.android.ui.components.MenuItem> {
+    val repo = ParleyApp.instance.repo
+    if (m.deleted) return emptyList()
+    val exited = chat?.exited == true || chat?.blocked == true
+    // Still going, or not sent: only what can be done with it here.
+    if (m.ticks == "sending" || m.ticks == "failed") {
+        val out = mutableListOf<app.parley.android.ui.components.MenuItem>()
+        if (m.ticks == "failed") out += app.parley.android.ui.components.MenuItem("retry", t("thread.send.retry"), Lucide.rotateCw, false, null, null, false, false, emptyList()) { repo.retry(m.id) }
+        if (m.kind == "text") out += app.parley.android.ui.components.MenuItem("copy", t("common.copy"), Lucide.copy, false, null, null, false, false, emptyList()) { copyWords(m.body) }
+        out += app.parley.android.ui.components.MenuItem("delete", t("common.delete"), Lucide.trash2, true, null, null, out.isNotEmpty(), false, emptyList()) { repo.delete(m.id, false) }
+        return out
+    }
+    val items = mutableListOf<app.parley.android.ui.components.MenuItem>()
+    fun add(key: String, label: String, icon: app.parley.android.ui.icons.LineIcon, danger: Boolean = false, run: () -> Unit) {
+        items += app.parley.android.ui.components.MenuItem(key, label, icon, danger, null, null, false, false, emptyList(), run)
+    }
+    if (!exited) add("reply", t("thread.msg.reply"), Lucide.reply, run = reply)
+    if (group && !m.mine && chat?.exited != true) add("private", t("thread.msg.privately"), Lucide.messageCircle, run = privately)
+    if (m.kind == "text") add("copy", t("common.copy"), Lucide.copy) { copyWords(m.body) }
+    val forwardable = !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "pin") && chat?.kind != "announcement" || (chat?.kind == "announcement" && !m.viewOnce)
+    if (forwardable && !m.waiting) add("forward", t("thread.msg.forward"), Lucide.forward, run = forward)
+    if (!m.viewOnce) add("star", if (m.starred) t("thread.msg.unstar") else t("thread.msg.star"), Lucide.star) { repo.star(m.id, !m.starred) }
+    if (!exited) add("pin", if (pinned) t("thread.msg.unpin") else t("thread.msg.pin"), Lucide.pin, run = pin)
+    val editable = m.kind == "text" || (m.kind in setOf("image", "album", "video") && !m.viewOnce && m.body.isNotBlank())
+    if (m.mine && editable && System.currentTimeMillis() - m.createdAt < 15 * 60_000 && !exited) add("edit", t("thread.msg.edit"), Lucide.pencil, run = edit)
+    if (m.mine) add("minfo", t("thread.msg.info"), Lucide.info, run = info)
+    add("delete", t("common.delete"), Lucide.trash2, danger = true) { askDelete(m) }
+    val strip = listOf("reply", "copy", "forward", "star")
+    val foldKeys = setOf("pin", "minfo")
+    val tiles = items.filter { it.key in strip }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, it.danger, null, null, false, true, emptyList(), it.onSelect) }
+    val folded = items.filter { it.key in foldKeys }
+    val fold = folded.size > 1
+    val main = items.filter { it.key !in strip && it.key != "delete" && (!fold || it.key !in foldKeys) }
+    val del = items.filter { it.key == "delete" }.map { app.parley.android.ui.components.MenuItem(it.key, it.label, it.icon, true, null, null, true, false, emptyList(), it.onSelect) }
+    val more = if (fold) listOf(app.parley.android.ui.components.MenuItem("more", t("common.more"), Lucide.ellipsis, false, null, null, main.isNotEmpty(), false, folded) {}) else emptyList()
+    return tiles + main + more + del
+}
+
+private fun copyWords(words: String) {
+    val context = ParleyApp.instance
+    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("message", words))
+    app.parley.android.ui.components.Toasts.show(t("common.copied"))
+}
+
+/** thread.tsx DeleteSheet: Delete for everyone (one's own, while it still can be), Delete for me, Cancel. */
+private fun askDelete(m: MessageRow) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("thread.deleteOne")) { close ->
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            val tall = Modifier.fillMaxWidth().height(48.dp)
+            if (m.mine && !m.deleted) app.parley.android.ui.components.Button(t("thread.msg.deleteForEveryone"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, true); close() }
+            app.parley.android.ui.components.Button(t("thread.msg.deleteForMe"), tall, app.parley.android.ui.components.ButtonKind.Danger) { repo.delete(m.id, false); close() }
+            app.parley.android.ui.components.Button(t("common.cancel"), tall, app.parley.android.ui.components.ButtonKind.Glass) { close() }
+        }
+    }
+}
+
+/** thread.tsx PinSheet: how long it stays at the top (24 hours, 7 days, 30 days, until unpinned), then Pin. */
+private fun askPin(chatId: String, messageId: String, pinned: () -> Unit) {
+    val repo = ParleyApp.instance.repo
+    app.parley.android.ui.components.Sheets.show(t("thread.pinSheet.title")) { close ->
+        var span by remember { mutableStateOf("week") }
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            val c = P.colors
+            Column(Modifier.fillMaxWidth().glass(c, RoundedCornerShape(20.dp))) {
+                val choices = listOf("day", "week", "month", "always")
+                choices.forEachIndexed { i, choice ->
+                    Row(
+                        Modifier.fillMaxWidth().height(52.dp).press(scaleTo = 0.99f) { span = choice }
+                            .semantics { role = androidx.compose.ui.semantics.Role.RadioButton; selected = span == choice }
+                            .padding(horizontal = 16.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Txt(t("thread.pinSheet.$choice"), P.type.body.copy(fontSize = 15.sp), modifier = Modifier.weight(1f))
+                        app.parley.android.ui.components.PickMark(span == choice)
+                    }
+                    if (i < choices.lastIndex) Box(Modifier.fillMaxWidth().height(1.dp).background(c.foreground.copy(alpha = 0.07f)))
                 }
             }
-            Spacer(Modifier.height(12.dp))
-            Box(Modifier.widthIn(max = 320.dp)) { Bubble(m, Run(true, true), false, When.clock(m.createdAt), 300.dp) }
-            Spacer(Modifier.height(12.dp))
-            Column(Modifier.width(250.dp).shadow(16.dp, RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp)).background(c.card)) {
-                MenuRow("Reply", Lucide.reply, onClick = onReply)
-                if (m.body.isNotEmpty() && !m.waiting) MenuRow("Copy", Lucide.copy) {
-                    (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("message", m.body))
-                    onDismiss()
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                app.parley.android.ui.components.Button(t("common.cancel"), Modifier.weight(1f), app.parley.android.ui.components.ButtonKind.Glass) { close() }
+                app.parley.android.ui.components.Button(t("thread.msg.pin"), Modifier.weight(1f), icon = Lucide.pin) {
+                    try { repo.engine.pinMessage(chatId, messageId, true, span); pinned() } catch (e: Exception) { app.parley.android.ui.components.Toasts.show(t("errors.generic")) }
+                    close()
                 }
-                if (!m.deleted && !m.waiting && !m.viewOnce && m.kind !in setOf("system", "call", "poll", "event")) MenuRow("Forward", Lucide.forward, onClick = onForward)
-                if (m.mine && m.kind == "text" && !m.deleted && System.currentTimeMillis() - m.createdAt < 15 * 60_000) MenuRow("Edit", Lucide.pencil, onClick = onEdit)
-                MenuRow(if (m.starred) "Unstar" else "Star", Lucide.star, onClick = onStar)
-                if (!m.deleted && !m.waiting && m.kind !in setOf("system", "pin")) MenuRow(if (pinned) "Unpin" else "Pin", Lucide.pin, onClick = onPin)
-                if (m.mine && !m.deleted && m.kind != "system") MenuRow("Info", Lucide.info, onClick = onInfo)
-                MenuRow("Delete for me", Lucide.trash, danger = true) { onDelete(false) }
-                if (m.mine && !m.deleted) MenuRow("Delete for everyone", Lucide.trash, danger = true) { onDelete(true) }
             }
         }
     }
 }
 
+/** The quick reactions over a held message: six emoji, 40 each, 2 apart, on a crisp pill; one's own is lit. */
 @Composable
-private fun MenuRow(label: String, icon: LineIcon, danger: Boolean = false, onClick: () -> Unit) {
+private fun ReactionBar(mine: String?, onReact: (String) -> Unit) {
     val c = P.colors
-    Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f, onClick = onClick).padding(horizontal = 16.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-        Txt(label, P.type.callout, color = if (danger) c.destructive else c.foreground, modifier = Modifier.weight(1f))
-        Icon(icon, if (danger) c.destructive else c.foreground, size = 19.dp)
+    Row(
+        Modifier.crisp(c, CircleShape).padding(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        REACTIONS.forEachIndexed { i, e ->
+            val inn = remember { Animatable(0f) }
+            LaunchedEffect(Unit) { delay(20L + i * 25L); inn.animateTo(1f, Motion.webSpring) }
+            Box(
+                Modifier.size(40.dp)
+                    .graphicsLayer { alpha = inn.value.coerceIn(0f, 1f); translationY = (1f - inn.value) * 8f * density; val s = 0.6f + 0.4f * inn.value; scaleX = s; scaleY = s }
+                    .clip(CircleShape).background(if (mine == e) c.foreground.copy(alpha = 0.1f) else Color.Transparent)
+                    .semantics { contentDescription = t("thread.react.with", "emoji" to e); role = androidx.compose.ui.semantics.Role.Button }
+                    .press(scaleTo = 0.92f, haptic = true) { onReact(e) },
+                contentAlignment = Alignment.Center,
+            ) { BasicText(e, style = P.type.body.copy(fontSize = 24.sp, lineHeight = 28.sp)) }
+        }
     }
 }
 

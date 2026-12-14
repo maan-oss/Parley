@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
@@ -94,6 +96,22 @@ class MenuSpec(
     val preview: (@Composable () -> Unit)? = null,
     val onPreview: (() -> Unit)? = null,
     val note: String? = null,
+    val lift: Lift? = null,
+)
+
+/**
+ * A held message (thread.tsx FocusLayer): drawn again (`copy`) where it sits, lifted a little (1.03) and moved up only as far
+ * as the card under it needs, with the reactions row (`reactions`) over it, both lined up with its outer edge (the right for
+ * one's own). `rect`: the message in the window; `below`: the room its reaction chip takes under its foot. `key`: the message,
+ * hidden in the chat while its copy is up.
+ */
+class Lift(
+    val key: String,
+    val rect: Rect,
+    val atRight: Boolean,
+    val below: Float,
+    val reactions: (@Composable () -> Unit)?,
+    val copy: @Composable () -> Unit,
 )
 
 object Menus {
@@ -124,7 +142,10 @@ object Menus {
     }
 
     /** The screen under a held thing's card is frosted (held-veil): the root blurs while this is true. */
-    val frosted: Boolean get() = spec?.preview != null && !leaving
+    val frosted: Boolean get() = (spec?.preview != null || spec?.lift != null) && !leaving
+
+    /** The message lifted over the chat now (or settling back): the chat hides its own while the copy is up. */
+    val liftedKey: String? get() = spec?.lift?.key
 
     private const val CARD_W = 254
 
@@ -134,6 +155,7 @@ object Menus {
         val at = shownSeq
         BackHandler { close() }
         when {
+            spec.lift != null -> Lifted(spec, at)
             spec.preview != null -> Context(spec, at)
             spec.anchor != null -> Pull(spec, at)
             else -> Sheet(spec, at)
@@ -268,6 +290,105 @@ object Menus {
                     ) { spec.preview!!.invoke() }
                     Column(Modifier.width(CARD_W.dp).crisp(c, RoundedCornerShape(20.dp))) { CardBody(spec) }
                 }
+            }
+        }
+    }
+
+    /** thread.tsx FocusLayer and focusLayout, on a phone: the message lifted in place, the reactions over it, the card under it. */
+    @Composable
+    private fun Lifted(spec: MenuSpec, at: Int) {
+        val c = P.colors
+        val lift = spec.lift!!
+        val density = LocalDensity.current
+        val window = LocalWindowInfo.current.containerSize
+        var cardH by remember { mutableStateOf(0) }
+        val shade = remember { Animatable(0f) }
+        val up = remember { Animatable(0f) }
+        val pop = remember { Animatable(0.55f) }
+        val fade = remember { Animatable(0f) }
+        val ease = CubicBezierEasing(0.32f, 0.72f, 0f, 1f)
+        LaunchedEffect(Unit) {
+            launch { shade.animateTo(1f, tween(220, easing = Motion.Ease)) }
+            launch { fade.animateTo(1f, tween(120)) }
+            launch { pop.animateTo(1f, Motion.springOf(0.36f, 0.14f)) }
+            up.animateTo(1f, Motion.springOf(0.34f, 0.18f))
+        }
+        LaunchedEffect(leaving) {
+            if (!leaving) return@LaunchedEffect
+            coroutineScope {
+                launch { shade.animateTo(0f, tween(260, easing = CubicBezierEasing(0.4f, 0f, 0.2f, 1f))) }
+                launch { fade.animateTo(0f, tween(150, easing = ease)) }
+                launch { pop.animateTo(0.6f, tween(240, easing = ease)) }
+                up.animateTo(0f, Motion.springOf(0.3f, 0f))
+            }
+            gone(at)
+        }
+        val status = androidx.compose.foundation.layout.WindowInsets.statusBars.getTop(density).toFloat()
+        val nav = navBar()
+        Box(Modifier.fillMaxSize()) {
+            Shade(if (c.dark) Color.Black.copy(alpha = 0.4f) else c.background.copy(alpha = if (Build.VERSION.SDK_INT >= 31) 0.46f else 0.82f), shade.value)
+            with(density) {
+                val r = lift.rect
+                val vh = window.height - nav
+                // The card's height with the gap over it and the margin under it; a guess until it has been measured.
+                val menuH = if (cardH > 0) cardH + 20.dp.toPx() else (12 + 8 + 70 + 44 * 5).dp.toPx()
+                val top = status + 72.dp.toPx()
+                val ceiling = top + 52.dp.toPx() + 8.dp.toPx()
+                val limit = vh - menuH - 12.dp.toPx() - lift.below
+                var shift = 0f
+                if (r.bottom > limit) shift = limit - r.bottom
+                if (r.top + shift < ceiling) shift = ceiling - r.top
+                val room = maxOf(64.dp.toPx(), vh - menuH - 12.dp.toPx() - lift.below - (r.top + shift))
+                val tall = r.height > room
+                val barW = 304.dp.toPx()
+                val barH = 52.dp.toPx()
+                val left = (if (lift.atRight) r.right - barW else r.left).coerceIn(12.dp.toPx(), maxOf(12.dp.toPx(), window.width - barW - 12.dp.toPx()))
+                var barTop = r.top + shift - barH - 8.dp.toPx()
+                if (barTop < top - 12.dp.toPx()) barTop = top - 12.dp.toPx()
+                val cardW = CARD_W.dp.toPx()
+                val cardX = (if (lift.atRight) r.right - cardW else r.left).coerceIn(8.dp.toPx(), window.width - cardW - 8.dp.toPx())
+                val cardY = r.top + shift + minOf(r.height, room) + lift.below + 10.dp.toPx()
+                // The copy: lifted on a spring with a little give, set back down exactly on its place as it closes.
+                Box(
+                    Modifier
+                        .offset { IntOffset(r.left.toInt(), (r.top + shift * up.value).toInt()) }
+                        .width(r.width.toDp())
+                        .then(if (tall) Modifier.height((room + lift.below).toDp()).clip(androidx.compose.ui.graphics.RectangleShape) else Modifier)
+                        .graphicsLayer {
+                            val sc = 1f + 0.03f * up.value
+                            scaleX = sc
+                            scaleY = sc
+                            transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0.5f)
+                        },
+                ) { lift.copy() }
+                // The reactions row rides up with the message from over where it starts, and sinks back into it.
+                lift.reactions?.let { bar ->
+                    Box(
+                        Modifier
+                            .offset { IntOffset(left.toInt(), (barTop - shift * (1f - up.value)).toInt()) }
+                            .graphicsLayer {
+                                alpha = fade.value
+                                val sc = 0.7f + 0.3f * up.value.coerceIn(0f, 1.1f)
+                                scaleX = sc
+                                scaleY = sc
+                                transformOrigin = TransformOrigin(if (lift.atRight) 0.9f else 0.1f, 1f)
+                            },
+                    ) { bar() }
+                }
+                Column(
+                    Modifier
+                        .offset { IntOffset(cardX.toInt(), cardY.toInt()) }
+                        .width(CARD_W.dp)
+                        .onSizeChanged { cardH = it.height }
+                        .graphicsLayer {
+                            scaleX = pop.value
+                            scaleY = pop.value
+                            alpha = fade.value
+                            transformOrigin = TransformOrigin(if (lift.atRight) 1f else 0f, 0f)
+                        }
+                        .crisp(c, RoundedCornerShape(20.dp))
+                        .heightIn(max = (vh - cardY - 12.dp.toPx()).coerceAtLeast(120f).toDp()),
+                ) { CardBody(spec) }
             }
         }
     }

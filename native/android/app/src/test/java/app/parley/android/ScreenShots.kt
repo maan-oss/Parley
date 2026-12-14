@@ -166,6 +166,7 @@ class ScreenShots {
         compose.onNodeWithText("Ravi Kumar").performClick()
         shot("04-thread")
         compose.onNodeWithText("Bring Leo if he's free", substring = true).performTouchInput { longClick() }
+        compose.mainClock.advanceTimeBy(900)
         shot("04b-menu")
     }
 
