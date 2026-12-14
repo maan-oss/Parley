@@ -83,12 +83,15 @@ val TabBarClearance = 96.dp
 /** A tab another screen asks for (Settings' Connect row opens the Connect tab). */
 object Tabs {
     var asked by mutableStateOf<Tab?>(null)
+    /** The tab showing, kept here so coming back from a page (Settings → Account → Back) lands on the tab it was opened from. */
+    var current by mutableStateOf(Tab.Chats)
+    val opened = androidx.compose.runtime.mutableStateListOf(Tab.Chats)
 }
 
 @Composable
 fun MainScreen(nav: Navigator) {
-    var tab by rememberSaveable { mutableStateOf(Tab.Chats) }
-    val opened = remember { mutableStateListOf(Tab.Chats) }
+    var tab by Tabs::current
+    val opened = Tabs.opened
     androidx.compose.runtime.LaunchedEffect(Tabs.asked) {
         Tabs.asked?.let { if (it !in opened) opened.add(it); tab = it; Tabs.asked = null }
     }

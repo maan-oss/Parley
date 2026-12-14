@@ -70,7 +70,6 @@ import app.parley.android.ui.components.Divider
 import app.parley.android.ui.components.Field
 import app.parley.android.ui.components.Overlays
 import app.parley.android.ui.components.PrimaryButton
-import app.parley.android.ui.components.SectionLabel
 import app.parley.android.ui.components.SheetAction
 import app.parley.android.ui.components.Spinner
 import app.parley.android.ui.components.Toasts
@@ -97,7 +96,7 @@ import java.io.ByteArrayOutputStream
 fun SettingsPage(nav: Navigator, title: String, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxSize().background(P.colors.background)) {
         BackHeader(title, onBack = { nav.pop() })
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding().padding(bottom = 28.dp)) { content() }
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().imePadding().padding(top = 4.dp, bottom = 28.dp)) { content() }
     }
 }
 
@@ -217,9 +216,9 @@ fun ProfileScreen(nav: Navigator) {
             Spacer(Modifier.height(8.dp))
             Txt("@" + (me?.handle ?: ""), P.type.subhead, color = P.colors.mutedForeground)
         }
-        SectionLabel("Name")
+        app.parley.android.ui.components.GroupTitle("Name")
         Field(name, { if (it.length <= 40) name = it }, "Your name", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Next)
-        SectionLabel("About")
+        app.parley.android.ui.components.GroupTitle("About")
         Field(about, { if (it.length <= 140) about = it }, "A line about you", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done)
         Txt("Your photo and about line are encrypted. Only the people your privacy choices let in can see them.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp))
         if (changed) {
@@ -289,7 +288,7 @@ fun UsernameScreen(nav: Navigator) {
         note = if (taken) "That username is taken." else "That username is free."
     }
     SettingsPage(nav, "Username") {
-        SectionLabel("Username")
+        app.parley.android.ui.components.GroupTitle("Username")
         Field(handle, { handle = it.lowercase().filter { ch -> ch.isLetterOrDigit() || ch == '_' || ch == '.' }.take(30) }, "username", Modifier.fillMaxWidth().padding(horizontal = 16.dp), ime = ImeAction.Done, lead = Lucide.atSign)
         note?.let { Txt(it, P.type.footnote, color = if (free) P.colors.foreground else P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp)) }
         next?.let { Txt("You can change it again ${When.lastSeen(it).removePrefix("last seen ")}.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp)) }
@@ -320,24 +319,24 @@ fun PrivacyScreen(nav: Navigator) {
         Column(Modifier.padding(horizontal = 16.dp)) {
             StrictCard(strict) { on -> if (on) askStrict(s) else { set(strictOff(s)); app.parley.android.ui.components.Toasts.show(t("settings.strict.turnedOff")) } }
         }
-        SectionLabel(t("settings.privacy.seen"))
+        app.parley.android.ui.components.GroupTitle(t("settings.privacy.seen"))
         Group {
             SettingRow(Lucide.clock, t("settings.privacy.lastSeen"), shown[s.optString("lastSeen", "contacts")]) { held { pickVisibility(t("settings.privacy.lastSeen"), "lastSeen", s) }() }
             SettingRow(Lucide.circleUserRound, t("settings.privacy.photo"), shown[s.optString("photoVisibility", "contacts")]) { held { pickVisibility(t("settings.privacy.photo"), "photoVisibility", s) }() }
             SettingRow(Lucide.info, t("settings.privacy.about"), shown[s.optString("aboutVisibility", "contacts")]) { held { pickVisibility(t("settings.privacy.about"), "aboutVisibility", s) }() }
             SettingRow(Lucide.circleDashed, t("status.privacy.title"), statusAudienceLabel(s), last = true) { pickStatusAudience(s) }
         }
-        SectionLabel(t("settings.privacy.messages"))
+        app.parley.android.ui.components.GroupTitle(t("settings.privacy.messages"))
         Group {
             SettingRow(Lucide.lock, t("settings.privacy.messagesQuestion"), shown[s.optString("messagesFrom", "everyone")]) { held { pickVisibility(t("settings.privacy.messagesQuestion"), "messagesFrom", s) }() }
             ToggleRow(t("settings.privacy.readReceipts"), on = s.optBoolean("readReceipts", true), icon = Lucide.check) { set(JSONObject().put("readReceipts", it)) }
             ToggleRow(t("settings.privacy.typing"), on = s.optBoolean("typingIndicator", true), icon = Lucide.messageCircle, last = true) { set(JSONObject().put("typingIndicator", it)) }
         }
-        SectionLabel(t("settings.privacy.groups"))
+        app.parley.android.ui.components.GroupTitle(t("settings.privacy.groups"))
         Group {
             SettingRow(Lucide.users, t("settings.privacy.groupsQuestion"), shown[s.optString("groupsAdd", "everyone")], last = true) { held { pickVisibility(t("settings.privacy.groupsQuestion"), "groupsAdd", s) }() }
         }
-        SectionLabel(t("settings.privacy.calls"))
+        app.parley.android.ui.components.GroupTitle(t("settings.privacy.calls"))
         Group {
             val filtering = s.optString("callScreening").takeIf { it in setOf("never", "ask", "silence") } ?: if (s.optBoolean("silenceUnknownCalls")) "silence" else "never"
             val filterShown = mapOf("never" to t("settings.privacy.filterNever"), "ask" to t("settings.privacy.filterAsk"), "silence" to t("settings.privacy.silenceCalls"))
@@ -354,7 +353,7 @@ fun PrivacyScreen(nav: Navigator) {
             ToggleRow(t("settings.privacy.cameraEffects"), on = s.optBoolean("allowCameraEffects", true), icon = Lucide.wandSparkles, last = true) { set(JSONObject().put("allowCameraEffects", it)) }
         }
         val blockedIds = remember(s) { repo.engine.blocked() }
-        SectionLabel(if (blockedIds.isNotEmpty()) t("settings.privacy.blocked", "count" to blockedIds.size) else t("settings.privacy.blockedTitle"))
+        app.parley.android.ui.components.GroupTitle(if (blockedIds.isNotEmpty()) t("settings.privacy.blocked", "count" to blockedIds.size) else t("settings.privacy.blockedTitle"))
         Group {
             if (blockedIds.isEmpty()) SettingRow(Lucide.ban, t("settings.privacy.noneBlocked"), chevron = false, last = true) {}
             blockedIds.forEachIndexed { i, id ->
@@ -501,7 +500,7 @@ fun VisibilityScreen(nav: Navigator, key: String, title: String) {
     val repo = ParleyApp.instance.repo
     val s by repo.settings.collectAsStateWithLifecycle()
     SettingsPage(nav, title) {
-        SectionLabel("Who can see it")
+        app.parley.android.ui.components.GroupTitle("Who can see it")
         Group { ChoiceRows(VISIBILITY, s.optString(key, "contacts")) { repo.changeSettings(JSONObject().put(key, it)) } }
         if (key == "lastSeen") Txt("If you don't share your last seen, you won't see other people's.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp))
     }
@@ -541,7 +540,7 @@ fun NotificationsScreen(nav: Navigator) {
                 }
             }) {}
         }
-        SectionLabel(t("settings.notify.sendFor"))
+        app.parley.android.ui.components.GroupTitle(t("settings.notify.sendFor"))
         Group {
             ToggleRow(t("settings.notify.messages"), on = n.optBoolean("messages", true), icon = Lucide.messageCircle) { set("messages", it) }
             ToggleRow(t("settings.notify.groups"), on = n.optBoolean("groups", true), icon = Lucide.users) { set("groups", it) }
@@ -549,14 +548,14 @@ fun NotificationsScreen(nav: Navigator) {
             ToggleRow(t("settings.notify.reactions"), on = n.optBoolean("reactions", true), icon = Lucide.smilePlus) { set("reactions", it) }
             ToggleRow(t("settings.notify.status"), on = n.optBoolean("status", true), last = true, icon = Lucide.circleDashed) { set("status", it) }
         }
-        SectionLabel(t("settings.notify.style"))
+        app.parley.android.ui.components.GroupTitle(t("settings.notify.style"))
         Group {
             ToggleRow(t("settings.notify.previews"), on = n.optBoolean("previews", true), icon = Lucide.eye) { set("previews", it) }
             ToggleRow(t("settings.notify.sounds"), on = n.optBoolean("sounds", true), icon = Lucide.volume2) { set("sounds", it) }
             ToggleRow(t("settings.notify.appSounds"), on = n.optBoolean("appSounds", true), icon = Lucide.audioLines) { set("appSounds", it) }
             ToggleRow(t("settings.notify.outgoingSound"), on = n.optBoolean("outgoingSound", true), last = true, icon = app.parley.android.ui.icons.Glyphs.send) { set("outgoingSound", it) }
         }
-        SectionLabel(t("settings.notify.tone"))
+        app.parley.android.ui.components.GroupTitle(t("settings.notify.tone"))
         Group {
             val tones = listOf("glass", "pop", "chime", "drop", "silent")
             val current = s.optString("tone", "glass")
@@ -630,12 +629,12 @@ fun ChatSettingsScreen(nav: Navigator) {
     val callLogs = listOf("off" to t("settings.chats.callLogKeep"), "24h" to t("settings.chats.callLogDay"), "7d" to t("settings.chats.callLogWeek"), "90d" to t("settings.chats.callLogQuarter"))
     // settings.tsx ChatsSection, as a phone shows it (Enter sends is a computer keyboard's choice).
     SettingsPage(nav, t("settings.section.chats")) {
-        SectionLabel(t("settings.chats.listOpensOn"))
+        app.parley.android.ui.components.GroupTitle(t("settings.chats.listOpensOn"))
         app.parley.android.ui.components.Segmented(
             listOf("all" to t("chats.filter.all"), "unread" to t("chats.filter.unread"), "groups" to t("chats.filter.groups"), "personal" to t("chats.filter.personal")),
             s.optString("listFilter", "all"), Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
         ) { set(JSONObject().put("listFilter", it)) }
-        SectionLabel(t("settings.chats.newChats"))
+        app.parley.android.ui.components.GroupTitle(t("settings.chats.newChats"))
         Group {
             val v = s.optString("defaultDisappearing", "7d")
             SettingRow(Lucide.timer, t("settings.chats.timer"), if (v == "off") t("settings.timer.off") else startsWith(v), last = true) {
@@ -659,17 +658,17 @@ fun ChatSettingsScreen(nav: Navigator) {
                 }
             }
         }
-        SectionLabel(t("settings.chats.archive"))
+        app.parley.android.ui.components.GroupTitle(t("settings.chats.archive"))
         Group { ToggleRow(t("settings.chats.keepArchived"), on = s.optBoolean("keepArchived", true), icon = Lucide.archive, last = true) { set(JSONObject().put("keepArchived", it)) } }
         Group { ToggleRow(t("settings.chats.showUpdates"), on = s.optBoolean("showUpdates", true), icon = Lucide.circleDashed, last = true) { set(JSONObject().put("showUpdates", it)) } }
         Group { ToggleRow(t("settings.chats.voiceTranscripts"), on = s.optBoolean("voiceTranscripts", true), icon = Lucide.mic, last = true) { set(JSONObject().put("voiceTranscripts", it)) } }
-        SectionLabel(t("settings.chats.links"))
+        app.parley.android.ui.components.GroupTitle(t("settings.chats.links"))
         Group {
             val strict = s.optBoolean("strictMode")
             ToggleRow(t("settings.chats.linkPreviews"), if (strict) t("settings.strict.heldShort") else null, s.optBoolean("linkPreviews", true), icon = Lucide.link2, enabled = !strict, last = true) { set(JSONObject().put("linkPreviews", it)) }
         }
         LockedChatsSettings(nav, s)
-        SectionLabel(t("settings.chats.history"))
+        app.parley.android.ui.components.GroupTitle(t("settings.chats.history"))
         Group {
             SettingRow(Lucide.trash2, t("settings.chats.clearAll"), danger = true, chevron = false, last = true) {
                 app.parley.android.ui.components.Confirm.show(t("settings.chats.clearAllTitle"), t("settings.chats.clearAllBody"), t("settings.chats.clearAllAction"), danger = true) {
@@ -691,7 +690,7 @@ private fun LockedChatsSettings(nav: Navigator, s: JSONObject) {
     val count = chats.count { it.locked }
     var hasPin by remember { mutableStateOf<Boolean?>(null) }
     LaunchedEffect(Unit) { hasPin = repo.action("chatLockStatus", "[]")?.optBoolean("hasPin") }
-    SectionLabel(t("chats.locked"))
+    app.parley.android.ui.components.GroupTitle(t("chats.locked"))
     Group {
         SettingRow(Lucide.lock, t("chats.locked"), if (count > 0) t("settings.locked.count", "count" to count) else if (hasPin == true) t("settings.locked.none") else null, chevron = count > 0) { if (count > 0) nav.push(Route.LockedChats) }
         ToggleRow(t("settings.locked.show"), on = s.optBoolean("lockedChatsInList"), icon = Lucide.eye, last = hasPin != true) { repo.changeSettings(JSONObject().put("lockedChatsInList", it)) }
@@ -793,108 +792,6 @@ fun TimerScreen(nav: Navigator, chatId: String?) {
     }
 }
 
-// ----- Account -----
-
-@Composable
-fun AccountScreen(nav: Navigator) {
-    SettingsPage(nav, "Account") {
-        Group {
-            SettingRow(Lucide.user, "Profile") { nav.push(Route.Profile) }
-            SettingRow(Lucide.atSign, "Username") { nav.push(Route.Username) }
-            SettingRow(Lucide.smartphone, "Devices", "Where you're signed in", last = true) { nav.push(Route.Devices) }
-        }
-        Group {
-            SettingRow(Lucide.trash, "Delete account", danger = true, last = true) { nav.push(Route.DeleteAccount) }
-        }
-    }
-}
-
-/** Where this account is signed in, each one removable, and this phone marked. */
-@Composable
-fun DevicesScreen(nav: Navigator) {
-    val repo = ParleyApp.instance.repo
-    val scope = rememberCoroutineScope()
-    val devices = remember { mutableStateListOf<JSONObject>() }
-    var loaded by remember { mutableStateOf(false) }
-    suspend fun load() {
-        val res = repo.action("getDevices", "[]")
-        val arr = res?.optJSONArray("devices") ?: JSONArray()
-        devices.clear()
-        for (k in 0 until arr.length()) devices.add(arr.getJSONObject(k))
-        loaded = true
-    }
-    LaunchedEffect(Unit) { load() }
-    SettingsPage(nav, "Devices") {
-        if (!loaded) Box(Modifier.fillMaxWidth().padding(40.dp), contentAlignment = Alignment.Center) { Spinner(P.colors.foreground) }
-        else Group {
-            devices.forEachIndexed { k, d ->
-                val current = d.optBoolean("current")
-                Column {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(if (d.optString("device").contains("Android", true) || d.optString("device").contains("iPhone", true)) Lucide.smartphone else Lucide.monitor, P.colors.foreground, size = 22.dp)
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Txt(d.optString("device").ifBlank { "A device" }, P.type.bodyMedium, maxLines = 1)
-                            Txt(if (current) "This phone" else "Last active " + When.short(d.optLong("lastSeen")), P.type.footnote, color = P.colors.mutedForeground)
-                        }
-                        if (!current) Txt("Sign out", P.type.subhead, color = P.colors.destructive, modifier = Modifier.press {
-                            scope.launch {
-                                repo.action("removeDevice", JSONArray().put(d.optString("id")).toString())
-                                load()
-                            }
-                        }.padding(8.dp))
-                    }
-                    if (k < devices.lastIndex) Divider(start = 52.dp)
-                }
-            }
-        }
-        if (devices.size > 1) Group {
-            SettingRow(Lucide.logOut, "Sign out of all other devices", danger = true, last = true) {
-                scope.launch {
-                    repo.action("signOutOtherDevices", "[]")
-                    load()
-                }
-            }
-        }
-    }
-}
-
-/** Deleting the account, for good, behind its password. */
-@Composable
-fun DeleteAccountScreen(nav: Navigator) {
-    val repo = ParleyApp.instance.repo
-    val scope = rememberCoroutineScope()
-    var password by remember { mutableStateOf("") }
-    var busy by remember { mutableStateOf(false) }
-    var problem by remember { mutableStateOf<String?>(null) }
-    SettingsPage(nav, "Delete account") {
-        Txt(
-            "This deletes your account, your profile and your messages from Parley's server, on every device. It can't be undone.",
-            P.type.body,
-            modifier = Modifier.padding(horizontal = 22.dp, vertical = 10.dp),
-        )
-        SectionLabel("Your password")
-        Field(password, { password = it }, "Password", Modifier.fillMaxWidth().padding(horizontal = 16.dp), password = true, ime = ImeAction.Done)
-        problem?.let { Txt(it, P.type.subhead, color = P.colors.destructive, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp)) }
-        Spacer(Modifier.height(12.dp))
-        Box(
-            Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(52.dp).clip(RoundedCornerShape(16.dp)).background(if (password.isNotEmpty()) P.colors.destructive else P.colors.muted)
-                .press(enabled = password.isNotEmpty() && !busy) {
-                    busy = true
-                    problem = null
-                    scope.launch {
-                        val res = repo.action("deleteAccount", JSONArray().put(password).toString())
-                        busy = false
-                        if (res?.optBoolean("ok") != true) problem = "That password isn't right, or the account couldn't be deleted. Try again."
-                    }
-                },
-            contentAlignment = Alignment.Center,
-        ) {
-            if (busy) Spinner(P.colors.background, 20.dp) else Txt("Delete my account", P.type.headline, color = if (password.isNotEmpty()) androidx.compose.ui.graphics.Color.White else P.colors.mutedForeground)
-        }
-    }
-}
-
 const val ENCRYPTION_TEXT = "Every message, reaction and call key is sealed on this phone before it leaves, with Olm and Megolm (the double ratchet), and sealed again with ML-KEM-1024, so it stays closed even to a future quantum computer. Your photo and about line are sealed too, under a key only the people you let in hold. Parley's servers carry only sealed copies."
 
 /** App lock: on or off, and how long Parley may be away before it asks again. This phone's own setting. */
@@ -913,30 +810,10 @@ fun AppLockScreen(nav: Navigator) {
             }
         }
         if (lock.enabled) {
-            SectionLabel("Lock after")
-            Group { ChoiceRows(lock.AFTER.map { it.first.toString() to it.second }, lock.after.toString()) { lock.set(context, true, it.toLong()) } }
+            app.parley.android.ui.components.GroupTitle(t("settings.appLock.after"))
+            Group { ChoiceRows(lock.AFTER.map { it.toString() to lock.label(it) }, lock.after.toString()) { lock.set(context, true, it.toLong()) } }
         }
         Txt("This is set on this phone only. Your other devices keep their own.", P.type.footnote, color = P.colors.mutedForeground, modifier = Modifier.padding(horizontal = 22.dp, vertical = 8.dp))
-    }
-}
-
-/** Safety (the website's): app lock, security notifications and linked devices. */
-@Composable
-fun SafetyScreen(nav: Navigator) {
-    val repo = ParleyApp.instance.repo
-    val s by repo.settings.collectAsStateWithLifecycle()
-    val lock = app.parley.android.data.AppLock
-    SettingsPage(nav, "Safety") {
-        SectionLabel("App lock")
-        Group { SettingRow(Lucide.lockKeyhole, "App lock", if (lock.enabled) lock.AFTER.firstOrNull { it.first == lock.after }?.second ?: "On" else "Off", last = true) { nav.push(Route.AppLock) } }
-        SectionLabel("Encryption")
-        Group {
-            ToggleRow("Security notifications", "Say in a chat when the person's safety number changes, as when they sign in on a new phone.", s.optBoolean("securityAlerts", true), last = true, icon = Lucide.shieldCheck) { repo.changeSettings(JSONObject().put("securityAlerts", it)) }
-        }
-        Group {
-            SettingRow(Lucide.ban, "Blocked") { nav.push(Route.Blocked) }
-            SettingRow(Lucide.laptop, "Linked devices", last = true) { nav.push(Route.Devices) }
-        }
     }
 }
 
@@ -951,7 +828,7 @@ fun AppearanceScreen(nav: Navigator) {
     val clockOf = { m: Int -> app.parley.android.data.Fmt.clock(java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, m / 60); set(java.util.Calendar.MINUTE, m % 60) }.timeInMillis) }
     // settings.tsx AppearanceSection: the theme, pure black and a dark schedule, text size, motion and contrast, haptics, language.
     SettingsPage(nav, t("settings.section.appearance")) {
-        SectionLabel(t("settings.appearance.theme"))
+        app.parley.android.ui.components.GroupTitle(t("settings.appearance.theme"))
         app.parley.android.ui.components.Segmented(
             listOf("light" to t("settings.appearance.themeLight"), "dark" to t("settings.appearance.themeDark"), "auto" to t("settings.appearance.themeAuto")),
             if (theme == "schedule") "auto" else theme, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 24.dp),
@@ -979,14 +856,14 @@ fun AppearanceScreen(nav: Navigator) {
                 }
             }
         }
-        SectionLabel(t("settings.a11y.textSize"))
+        app.parley.android.ui.components.GroupTitle(t("settings.a11y.textSize"))
         val scale = s.optDouble("textScale", 1.0)
         app.parley.android.ui.components.Segmented(
             listOf("1" to t("settings.a11y.sizeDefault"), "1.12" to t("settings.a11y.sizeLarger"), "1.25" to t("settings.a11y.sizeLargest")),
             if (scale >= 1.2) "1.25" else if (scale >= 1.1) "1.12" else "1", Modifier.padding(start = 16.dp, end = 16.dp),
         ) { set(JSONObject().put("textScale", it.toDouble())) }
         Txt(t("settings.a11y.textNote"), P.type.footnote.copy(fontSize = 13.sp, lineHeight = 21.sp), color = P.colors.mutedForeground, modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 24.dp))
-        SectionLabel(t("settings.a11y.motion"))
+        app.parley.android.ui.components.GroupTitle(t("settings.a11y.motion"))
         Group {
             ToggleRow(t("settings.a11y.reduceMotion"), on = s.optBoolean("reduceMotion"), icon = Lucide.zap) { set(JSONObject().put("reduceMotion", it)) }
             ToggleRow(t("settings.a11y.highContrast"), on = s.optBoolean("highContrast"), icon = Lucide.contrast) { set(JSONObject().put("highContrast", it)) }
@@ -1052,7 +929,7 @@ fun YourDataScreen(nav: Navigator) {
     }
     // settings.tsx StorageSection: this device's media, what downloads by itself where, quality, the network, and what's saved.
     SettingsPage(nav, t("settings.section.storage")) {
-        SectionLabel(t("settings.storage.device"))
+        app.parley.android.ui.components.GroupTitle(t("settings.storage.device"))
         Group {
             SettingRow(Lucide.hardDrive, t("settings.storage.manage"), kept?.let { if (it > 0) t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(it)) else t("settings.storage.manageSubNone") } ?: "\u00a0") {
                 app.parley.android.ui.components.Confirm.show(t("settings.storage.manage"), t("settings.storage.manageSub", "size" to app.parley.android.data.Fmt.bytes(kept ?: 0)), t("common.delete"), danger = true) {
@@ -1067,7 +944,7 @@ fun YourDataScreen(nav: Navigator) {
                 }
             }
         }
-        SectionLabel(t("settings.autoDownload.title"))
+        app.parley.android.ui.components.GroupTitle(t("settings.autoDownload.title"))
         Group {
             for ((network, icon) in listOf("mobile" to Lucide.signal, "wifi" to Lucide.wifi, "roaming" to Lucide.globe)) {
                 SettingRow(icon, t("settings.autoDownload.$network"), listOf(network)) {
@@ -1102,7 +979,7 @@ fun YourDataScreen(nav: Navigator) {
             val strict = s.optBoolean("strictMode")
             ToggleRow(t("settings.autoDownload.strangers"), if (strict) t("settings.strict.held") else null, s.optBoolean("mediaStrangersTap"), icon = Lucide.userX, enabled = !strict, last = true) { set(JSONObject().put("mediaStrangersTap", it)) }
         }
-        SectionLabel(t("settings.quality.title"))
+        app.parley.android.ui.components.GroupTitle(t("settings.quality.title"))
         Group {
             val q = s.optString("mediaQuality", "standard")
             SettingRow(Lucide.imageUp, t("settings.quality.row"), t("settings.quality.$q"), last = true) {
@@ -1111,9 +988,9 @@ fun YourDataScreen(nav: Navigator) {
                 }
             }
         }
-        SectionLabel(t("settings.storage.network"))
+        app.parley.android.ui.components.GroupTitle(t("settings.storage.network"))
         Group { ToggleRow(t("settings.storage.lessData"), on = s.optBoolean("lessDataCalls"), icon = Lucide.phone, last = true) { set(JSONObject().put("lessDataCalls", it)) } }
-        SectionLabel(t("settings.storage.saved"))
+        app.parley.android.ui.components.GroupTitle(t("settings.storage.saved"))
         Group {
             val chats by repo.chats.collectAsStateWithLifecycle()
             val rows = listOf(

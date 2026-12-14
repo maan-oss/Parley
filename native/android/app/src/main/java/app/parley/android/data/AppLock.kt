@@ -18,8 +18,10 @@ import androidx.compose.runtime.setValue
  * nothing of it goes to the server. Calls still ring and can be answered while it is locked.
  */
 object AppLock {
-    /** Immediately, after a minute, after half an hour. */
-    val AFTER = listOf(0L to "Immediately", 60_000L to "After 1 minute", 30 * 60_000L to "After 30 minutes")
+    /** Right away, a minute away, five minutes away (app-lock.tsx LOCK_AFTER). */
+    val AFTER = listOf(0L, 60_000L, 300_000L)
+
+    fun label(ms: Long): String = when (ms) { 0L -> t("settings.appLock.now"); 60_000L -> t("settings.appLock.oneMinute"); else -> t("settings.appLock.fiveMinutes") }
 
     var enabled by mutableStateOf(false)
         private set

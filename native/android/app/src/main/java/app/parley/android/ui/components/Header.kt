@@ -201,6 +201,15 @@ fun BackHeader(title: String, onBack: () -> Unit, modifier: Modifier = Modifier,
     }
 }
 
+/**
+ * ui.tsx SectionLabel as a Group's title on a settings page: 16 in from the card's edge (32 from the screen's), 8 above the
+ * card, nothing above it (the group before it keeps its own 24 under it), 12.5 at 600 in the muted colour.
+ */
+@Composable
+fun GroupTitle(text: String, modifier: Modifier = Modifier) {
+    Txt(text, P.type.footnote.copy(fontSize = 12.5.sp, lineHeight = 18.75.sp), color = P.colors.mutedForeground, modifier = modifier.padding(start = 32.dp, end = 32.dp, bottom = 8.dp), weight = androidx.compose.ui.text.font.FontWeight.SemiBold)
+}
+
 /** Section label above a group of rows. */
 @Composable
 fun SectionLabel(text: String, modifier: Modifier = Modifier) {

@@ -35,8 +35,8 @@ struct Copy {
     cursor: String,
     /// Opened names of encrypted groups, by chat id.
     names: HashMap<String, String>,
-    /// Sealed profiles as opened here, by user id: (what they were opened from, about line, photo path).
-    profiles: HashMap<String, (String, String, String)>,
+    /// Sealed profiles as opened here, by user id: (what they were opened from, about line, photo path, banner path).
+    profiles: HashMap<String, (String, String, String, String)>,
 }
 
 impl Copy {
@@ -338,6 +338,12 @@ impl Engine {
     pub fn me(&self) -> Option<Person> {
         let copy = self.inner.copy.read().unwrap();
         copy.me.as_ref().map(|m| self.inner.person_of(m, &copy))
+    }
+
+    /// The account's own phone number as the server keeps it (Settings → Account → Phone number), or "".
+    pub fn my_phone(&self) -> String {
+        let copy = self.inner.copy.read().unwrap();
+        copy.me.as_ref().map(|m| s(m, "phone").to_string()).unwrap_or_default()
     }
 
     pub fn person(&self, id: String) -> Option<Person> {
@@ -922,7 +928,7 @@ impl Engine {
     /// account calls the settings screens make (devices, username, deleting the account). An account deleted here is
     /// forgotten on this device too.
     pub async fn call_action(&self, name: String, args_json: String) -> Result<String, EngineError> {
-        const ALLOWED: [&str; 36] = [
+        const ALLOWED: [&str; 48] = [
             "getDevices",
             "removeDevice",
             "signOutOtherDevices",
@@ -965,6 +971,20 @@ impl Engine {
             "revokeCallLink",
             "peekCallLink",
             "callableUser",
+            // Account (settings.tsx, account-security.tsx): the password, the phone, two-step, passkeys and the recovery code.
+            "changePassword",
+            "setPhone",
+            "securityStatus",
+            "setupTwoStep",
+            "confirmTwoStep",
+            "disableTwoStep",
+            "passkeysList",
+            "passkeyRemove",
+            "regenerateRecoveryCode",
+            // Linking a computer (device-link.tsx): its code, taking it back, and allowing or refusing the browser that used it.
+            "startDeviceLink",
+            "cancelDeviceLink",
+            "decideDeviceLink",
         ];
         if !ALLOWED.contains(&name.as_str()) {
             return Err(fail("failed"));
@@ -1030,7 +1050,23 @@ impl Engine {
     /// Sets this person's profile photo (a small square JPEG), or removes it with empty bytes.
     pub async fn set_photo(&self, bytes: Vec<u8>, mime: String) -> Result<(), EngineError> {
         let inner = self.inner.clone();
-        self.rt.spawn(async move { inner.set_photo(bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+        self.rt.spawn(async move { inner.set_picture("photo", bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
+    }
+
+    /// Everything the account holds, as the website's Download your data builds it (app/api/export/route.ts): a ZIP.
+    pub async fn export_data(&self) -> Result<Vec<u8>, EngineError> {
+        let inner = self.inner.clone();
+        self.rt
+            .spawn(async move { inner.api.get_bytes("/api/export").await.map_err(|e| net_code(e)) })
+            .await
+            .map_err(|_| fail("engine.stopped"))?
+            .map_err(|c: String| fail(&c))
+    }
+
+    /// Sets the wide banner above the profile photo (a 3:1 JPEG), or removes it with empty bytes. Sealed as the photo is.
+    pub async fn set_banner(&self, bytes: Vec<u8>, mime: String) -> Result<(), EngineError> {
+        let inner = self.inner.clone();
+        self.rt.spawn(async move { inner.set_picture("banner", bytes, &mime).await }).await.map_err(|_| fail("engine.stopped"))?.map_err(|c| fail(&c))
     }
 
     /// A poll, opened: its question and options, and every ballot opened with its key and counted.
@@ -1328,7 +1364,7 @@ impl Engine {
             .map(|id| {
                 let person = if *id == me { copy.me.as_ref().map(|u| self.inner.person_of(u, &copy)) } else { copy.user(id).map(|u| self.inner.person_of(u, &copy)) };
                 Member {
-                    person: person.unwrap_or(Person { id: id.clone(), name: "Someone".into(), handle: String::new(), hue: 0, photo: String::new(), about: String::new(), online: false, last_seen: None, is_me: *id == me }),
+                    person: person.unwrap_or(Person { id: id.clone(), name: "Someone".into(), handle: String::new(), hue: 0, photo: String::new(), banner: String::new(), about: String::new(), online: false, last_seen: None, is_me: *id == me }),
                     admin: admins.contains(id),
                     maker: *id == maker,
                 }
@@ -2493,6 +2529,12 @@ impl Inner {
                     self.call_event(event).await;
                 }
             }
+            // Linking a device (lib/server/device-link.ts): the code was used, the new session exists, or the request closed.
+            "link" => {
+                if let Some(event) = ev.get("event") {
+                    self.notify(EngineEvent::Link { json: event.to_string() });
+                }
+            }
             "group" => {
                 if let Some(mut event) = ev.get("event").cloned() {
                     // A mesh call's offer or answer is sealed to this person's devices by the one who sent it: opened here.
@@ -3256,7 +3298,7 @@ impl Inner {
             let id = s(&u, "id").to_string();
             let sealed = u.get("sealed").cloned().unwrap_or(Value::Null);
             let sig = sealed.to_string();
-            if self.copy.read().unwrap().profiles.get(&id).is_some_and(|(was, _, _)| *was == sig) {
+            if self.copy.read().unwrap().profiles.get(&id).is_some_and(|(was, _, _, _)| *was == sig) {
                 continue;
             }
             let Some(key) = self.profile_key(&id, &sealed).await else { continue };
@@ -3271,7 +3313,11 @@ impl Inner {
                 "" => String::new(),
                 c => self.open_photo_ref(&key, &format!("photo:{id}"), c).unwrap_or_default(),
             };
-            self.copy.write().unwrap().profiles.insert(id, (sig, about, photo));
+            let banner = match s(&sealed, "banner") {
+                "" => String::new(),
+                c => self.open_photo_ref(&key, &format!("banner:{id}"), c).unwrap_or_default(),
+            };
+            self.copy.write().unwrap().profiles.insert(id, (sig, about, photo, banner));
             changed = true;
         }
         if changed {
@@ -3330,7 +3376,7 @@ impl Inner {
 
     /// A new profile photo (a JPEG made square and small on the phone), or none for empty bytes. Sent as an encrypted file
     /// whose reference is sealed under the profile key, as the website sends one.
-    async fn set_photo(&self, bytes: Vec<u8>, mime: &str) -> Result<(), String> {
+    async fn set_picture(&self, field: &str, bytes: Vec<u8>, mime: &str) -> Result<(), String> {
         let _one = self.profile_lock.lock().await;
         self.sync().await;
         let me = self.copy.read().unwrap().me.clone().ok_or("session.signInAgain")?;
@@ -3342,7 +3388,7 @@ impl Inner {
         }
         let Some((key, _)) = self.my_profile_key().await else { return Err("profile.locked".into()) };
         let op = if bytes.is_empty() {
-            json!({ "type": "photo", "src": "", "cipher": "" })
+            json!({ "type": field, "src": "", "cipher": "" })
         } else {
             let (sealed, record) = crate::media::seal_file(&bytes, mime).ok_or("media.seal")?;
             let mid = crate::b64::random_id(16);
@@ -3352,8 +3398,8 @@ impl Inner {
             }
             let _ = self.store.set("media", &mid, &record);
             let src = format!("/media/{mid}");
-            let cipher = secret::seal_with(&key, &json!({ "v": 1, "of": format!("photo:{id}"), "src": src, "k": s(&record, "k"), "t": mime })).ok_or("e2e.badKeys")?;
-            json!({ "type": "photo", "src": src, "cipher": cipher })
+            let cipher = secret::seal_with(&key, &json!({ "v": 1, "of": format!("{field}:{id}"), "src": src, "k": s(&record, "k"), "t": mime })).ok_or("e2e.badKeys")?;
+            json!({ "type": field, "src": src, "cipher": cipher })
         };
         let res = self.api.commit(&op, &self.client_id).await.map_err(net_code)?;
         if let Some(code) = failure_code(&res) {
@@ -3435,40 +3481,48 @@ impl Inner {
         let Some(me) = self.copy.read().unwrap().me.clone() else { return false };
         let id = s(&me, "id").to_string();
         let opened = self.copy.read().unwrap().profiles.get(&id).cloned();
-        let (about, photo_src) = match (&opened, me.get("sealed")) {
-            (Some((_, a, p)), Some(_)) => (a.clone(), p.clone()),
+        let (about, photo_src, banner_src) = match (&opened, me.get("sealed")) {
+            (Some((_, a, p, bn)), Some(_)) => (a.clone(), p.clone(), bn.clone()),
             (_, Some(_)) => return false,
-            _ => (s(&me, "about").to_string(), s(&me, "photo").to_string()),
+            _ => (s(&me, "about").to_string(), s(&me, "photo").to_string(), s(&me, "banner").to_string()),
         };
-        let mut photo = json!({ "media": null, "cipher": "" });
-        if !photo_src.is_empty() && !photo_src.contains("?motion") {
-            let path = if upload {
-                // The plain photo, encrypted and sent again as a file of its own.
-                let Ok(plain) = self.api.get_bytes(&photo_src).await else { return false };
-                let mime = if plain.starts_with(&[0x89, b'P', b'N', b'G']) { "image/png" } else if plain.starts_with(b"RIFF") { "image/webp" } else { "image/jpeg" };
-                let Some((sealed, record)) = crate::media::seal_file(&plain, mime) else { return false };
-                let mid = crate::b64::random_id(16);
-                match self.api.put_media(&mid, sealed).await {
-                    Ok(r) if failure_code(&r).is_none() => {}
-                    _ => return false,
-                }
-                let _ = self.store.set("media", &mid, &record);
-                format!("/media/{mid}")
-            } else {
-                photo_src.clone()
-            };
-            let mid = path.trim_start_matches("/media/").to_string();
-            let Some(record) = self.store.get("media", &mid) else { return false };
-            let Some(cipher) = secret::seal_with(key, &json!({ "v": 1, "of": format!("photo:{id}"), "src": path, "k": s(&record, "k"), "t": s(&record, "t") })) else { return false };
-            photo = json!({ "media": mid, "cipher": cipher });
-        }
+        // The photo and the banner each go as a sealed file under the new key; one that can't is the whole sealing failing,
+        // so a banner set on the website is never dropped by a new key made here.
+        let Some(photo) = self.seal_side(key, &id, "photo", &photo_src, upload).await else { return false };
+        let Some(banner) = self.seal_side(key, &id, "banner", &banner_src, upload).await else { return false };
         let about = about.trim().chars().take(140).collect::<String>();
         let about_cipher = if about.is_empty() { String::new() } else { secret::seal_with(key, &json!({ "v": 1, "of": format!("about:{id}"), "text": about })).unwrap_or_default() };
         let held = json!({ "v": 1, "of": format!("profile:{id}"), "epoch": epoch, "key": key });
         self.e2e.remember_plain(&format!("profile:{id}:{epoch}"), &json!({ "v": ENVELOPE_VERSION, "body": "", "meta": held }));
         let Some(vault_cipher) = secret::seal_with(&vault, &held) else { return false };
-        let input = json!({ "epoch": epoch, "vault": vault_cipher, "about": about_cipher, "photo": photo, "banner": { "media": null, "cipher": "" } });
+        let input = json!({ "epoch": epoch, "vault": vault_cipher, "about": about_cipher, "photo": photo, "banner": banner });
         matches!(self.api.call("sealMyProfile", json!([input])).await, Ok(r) if failure_code(&r).is_none())
+    }
+
+    /// One picture of a profile (its photo or banner) sealed under `key` (lib/e2e/profile.ts sealWhole's side): `upload` makes
+    /// an encrypted copy of a plain one first. None when it couldn't be done; an empty side is {media: null, cipher: ""}.
+    async fn seal_side(&self, key: &str, id: &str, field: &str, src: &str, upload: bool) -> Option<Value> {
+        if src.is_empty() || src.contains("?motion") {
+            return Some(json!({ "media": null, "cipher": "" }));
+        }
+        let path = if upload {
+            let plain = self.api.get_bytes(src).await.ok()?;
+            let mime = if plain.starts_with(&[0x89, b'P', b'N', b'G']) { "image/png" } else if plain.starts_with(b"RIFF") { "image/webp" } else { "image/jpeg" };
+            let (sealed, record) = crate::media::seal_file(&plain, mime)?;
+            let mid = crate::b64::random_id(16);
+            match self.api.put_media(&mid, sealed).await {
+                Ok(r) if failure_code(&r).is_none() => {}
+                _ => return None,
+            }
+            let _ = self.store.set("media", &mid, &record);
+            format!("/media/{mid}")
+        } else {
+            src.to_string()
+        };
+        let mid = path.trim_start_matches("/media/").to_string();
+        let record = self.store.get("media", &mid)?;
+        let cipher = secret::seal_with(key, &json!({ "v": 1, "of": format!("{field}:{id}"), "src": path, "k": s(&record, "k"), "t": s(&record, "t") }))?;
+        Some(json!({ "media": mid, "cipher": cipher }))
     }
 
     async fn statuses_of(&self, user_id: &str) -> Vec<StatusView> {
@@ -3641,12 +3695,13 @@ impl Inner {
         let id = s(u, "id").to_string();
         let (online, last) = copy.presence.get(&id).cloned().unwrap_or((b(u, "online"), u.get("lastSeen").cloned().unwrap_or(Value::Null)));
         // A sealed profile shows its about line and photo as opened here, or none until its key comes.
-        let (photo, about) = match (u.get("sealed"), copy.profiles.get(&id)) {
-            (Some(_), Some((_, about, photo))) => (photo.clone(), about.clone()),
-            (Some(_), None) => (String::new(), String::new()),
-            _ => (s(u, "photo").to_string(), s(u, "about").to_string()),
+        let (photo, about, banner) = match (u.get("sealed"), copy.profiles.get(&id)) {
+            (Some(_), Some((_, about, photo, banner))) => (photo.clone(), about.clone(), banner.clone()),
+            (Some(_), None) => (String::new(), String::new(), String::new()),
+            _ => (s(u, "photo").to_string(), s(u, "about").to_string(), s(u, "banner").to_string()),
         };
         Person {
+            banner,
             name: s(u, "name").to_string(),
             handle: s(u, "handle").to_string(),
             hue: i(u, "hue") as i32,

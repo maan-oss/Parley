@@ -8,6 +8,8 @@ import androidx.compose.ui.test.click
 import androidx.compose.ui.test.centerRight
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.filterToOne
@@ -737,6 +739,7 @@ class ScreenShots {
     @Test
     fun tabs() {
         val repo = ParleyApp.instance.repo
+        app.parley.android.ui.Tabs.current = app.parley.android.ui.Tab.Chats
         runBlocking { repo.signUp("Iris Chen", "iris" + UUID.randomUUID().toString().take(6), "correct horse battery", "1990-01-01", "AU", "en", null) }
         compose.setContent { ParleyTheme(false) { AppRoot() } }
         shot("07-chats-empty")
@@ -748,6 +751,16 @@ class ScreenShots {
         shot("10-calls")
         compose.onNodeWithText("Settings").performClick()
         shot("11-settings")
+        // The settings pages ported from settings.tsx, each opened from Settings and closed again.
+        for ((row, name) in listOf("Account" to "11a-account", "Safety" to "11b-safety", "Linked devices" to "11c-devices", "Help and about" to "11d-help", "Appearance" to "11e-appearance", "Privacy" to "11f-privacy", "Notifications" to "11g-notifications", "Your data" to "11h-data")) {
+            compose.onNode(androidx.compose.ui.test.hasScrollAction() and androidx.compose.ui.test.hasAnyDescendant(androidx.compose.ui.test.hasText("Parley Plus"))).performScrollToNode(androidx.compose.ui.test.hasText(row))
+            // The row may sit under the floating tab bar once scrolled to: tapped by its action, not by a touch there.
+            compose.onAllNodes(androidx.compose.ui.test.hasClickAction() and androidx.compose.ui.test.hasText(row)).onFirst().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            compose.mainClock.advanceTimeBy(1500)
+            shot(name)
+            compose.onAllNodesWithContentDescription("Back").onLast().performClick()
+            compose.mainClock.advanceTimeBy(1200)
+        }
     }
 
     /** Waits with the main looper turning, for work that finishes on Dispatchers.Main (toasts, navigation). */

@@ -67,7 +67,8 @@ import kotlinx.coroutines.launch
  * under the top, a small pill with the name comes in in the middle; it follows a finger down and goes past 100 (or a flick).
  * One drawer at a time: a sheet opened from inside another takes its place.
  */
-class SheetSpec(val title: String?, val description: String? = null, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
+/** `held`: closes only from its own button (not Back, a drag or a tap outside), as the recovery code's sheet does. */
+class SheetSpec(val title: String?, val description: String? = null, val held: Boolean = false, val content: @Composable ColumnScope.(close: () -> Unit) -> Unit)
 
 object Sheets {
     private class Entry(val spec: SheetSpec, val id: Int) { var leaving by mutableStateOf(false) }
@@ -79,7 +80,7 @@ object Sheets {
         stack.add(Entry(spec, ++seq))
     }
 
-    fun show(title: String?, description: String? = null, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = show(SheetSpec(title, description, content))
+    fun show(title: String?, description: String? = null, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) = show(SheetSpec(title, description, content = content))
 
     /** Closes the top drawer. */
     fun close() {
@@ -91,7 +92,7 @@ object Sheets {
     @Composable
     fun Host() {
         val top = stack.lastOrNull() ?: return
-        BackHandler(enabled = !top.leaving) { close() }
+        BackHandler(enabled = !top.leaving) { if (!top.spec.held) close() }
         stack.toList().forEach { entry -> androidx.compose.runtime.key(entry.id) { Panel(entry) } }
     }
 
@@ -128,7 +129,7 @@ object Sheets {
                 Modifier.fillMaxSize()
                     .graphicsLayer { alpha = shade.value * brighten }
                     .background(Color.Black.copy(alpha = if (c.dark) 0.55f else 0.35f))
-                    .pointerInput(Unit) { detectTapGestures { if (!entry.leaving) entry.leaving = true } },
+                    .pointerInput(Unit) { detectTapGestures { if (!entry.leaving && !entry.spec.held) entry.leaving = true } },
             )
             val scroll = rememberScrollState()
             val bigGone by remember { derivedStateOf { scroll.value > 30 } }
@@ -155,7 +156,7 @@ object Sheets {
                             onDragEnd = {
                                 val v = tracker.calculateVelocity().y
                                 val dp = with(density) { pull.value.toDp().value }
-                                if (dp > 100 || (v > 600 * density.density && dp > 36)) entry.leaving = true
+                                if (!entry.spec.held && (dp > 100 || (v > 600 * density.density && dp > 36))) entry.leaving = true
                                 else scope.launch { pull.animateTo(0f, Motion.springOf(0.3f, 0f)) }
                             },
                         )
@@ -179,7 +180,7 @@ object Sheets {
                                 .graphicsLayer { alpha = pillOn; val s = 0.86f + 0.14f * pillOn; scaleX = s; scaleY = s; translationY = (1f - pillOn) * 8.dp.toPx() }
                                 .glass(c, CircleShape).padding(horizontal = 16.dp, vertical = 6.dp),
                         ) { Txt(entry.spec.title!!, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = (-0.155).sp), weight = FontWeight.SemiBold, maxLines = 1) }
-                        CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
+                        if (!entry.spec.held) CloseX(Modifier.align(Alignment.TopEnd)) { entry.leaving = true }
                     }
                 }
             }

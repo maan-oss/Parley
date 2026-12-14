@@ -36,6 +36,8 @@ import app.parley.android.ui.theme.P
 fun AppRoot() {
     val repo = ParleyApp.instance.repo
     val signedIn by repo.signedIn.collectAsStateWithLifecycle()
+    // Each account starts on Chats: the tab kept across pages is let go when the account is.
+    androidx.compose.runtime.LaunchedEffect(signedIn) { if (!signedIn) { Tabs.current = Tab.Chats; Tabs.opened.retainAll(listOf(Tab.Chats)) } }
     // Under a held thing's card the screen is frosted (held-veil: blur(24px)), as an iPhone's is.
     val frost by androidx.compose.animation.core.animateDpAsState(if (app.parley.android.ui.components.Menus.frosted) 24.dp else 0.dp, androidx.compose.animation.core.tween(200), label = "frost")
     Box(Modifier.fillMaxSize().background(P.colors.background)) {
@@ -113,7 +115,8 @@ private fun SignedIn() {
             Route.Notifications -> app.parley.android.ui.settings.NotificationsScreen(nav)
             Route.ChatSettings -> app.parley.android.ui.settings.ChatSettingsScreen(nav)
             Route.Devices -> app.parley.android.ui.settings.DevicesScreen(nav)
-            Route.DeleteAccount -> app.parley.android.ui.settings.DeleteAccountScreen(nav)
+            Route.DeleteAccount -> app.parley.android.ui.settings.AccountScreen(nav)
+            Route.Help -> app.parley.android.ui.settings.HelpScreen(nav)
             is Route.Info -> InfoScreen(nav, route.title, route.body)
             is Route.Status -> app.parley.android.ui.updates.StatusViewer(nav, route.userId)
             Route.NewTextStatus -> app.parley.android.ui.updates.TextStatusComposer(nav)

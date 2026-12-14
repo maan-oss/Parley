@@ -10,7 +10,8 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-pub const USER_AGENT: &str = "Parley/0.1 (native; ParleyApp)";
+// "Android" in it, so Linked devices names this phone as an Android one (deviceLabel in lib/server/accounts.ts).
+pub const USER_AGENT: &str = "Parley/0.9 (Android; native; ParleyApp)";
 
 #[derive(Debug, thiserror::Error, Clone)]
 pub enum ApiError {

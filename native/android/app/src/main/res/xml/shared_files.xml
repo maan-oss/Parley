@@ -2,4 +2,6 @@
 <!-- Files opened from chats (documents), shared with the app that shows them, read-only, for that one view. -->
 <paths>
     <cache-path name="docs" path="docs/" />
+    <!-- A photo taken for the profile (Take photo), handed to the camera app to write into. -->
+    <cache-path name="camera" path="camera/" />
 </paths>

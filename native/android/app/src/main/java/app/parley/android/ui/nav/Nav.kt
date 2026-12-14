@@ -82,6 +82,7 @@ sealed interface Route {
     data object Communities : Route { override val key = "communities" }
     data object Archived : Route { override val key = "archived" }
     data object Safety : Route { override val key = "safety" }
+    data object Help : Route { override val key = "help" }
     data object Appearance : Route { override val key = "appearance" }
     data object YourData : Route { override val key = "your-data" }
     data class SafetyNumber(val userId: String) : Route { override val key = "safety-number:$userId" }

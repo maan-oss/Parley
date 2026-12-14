@@ -73,6 +73,7 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
             is EngineEvent.Connection -> _online.value = event.online
             is EngineEvent.Call -> app.parley.android.calls.Calls.onEvent(event.json)
             is EngineEvent.Group -> app.parley.android.calls.GroupCalls.onEvent(event.json)
+            is EngineEvent.Link -> try { linkEvents.tryEmit(org.json.JSONObject(event.json)) } catch (e: Exception) {}
             is EngineEvent.Upload -> {
                 val f = if (event.total > 0uL) (event.sent.toDouble() / event.total.toDouble()).toFloat() else 0f
                 uploads.value = if (f >= 1f) uploads.value - event.messageId else uploads.value + (event.messageId to f)
@@ -155,6 +156,15 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
         engine.signOut()
         _signedIn.value = false
     }
+
+    /** After the account is gone (deleted): this phone forgets it, as signing out does, whatever the server says to the goodbye. */
+    suspend fun signedOutHere() {
+        try { engine.signOut() } catch (e: Exception) {}
+        _signedIn.value = false
+    }
+
+    /** The account's own phone number, as Settings → Account shows it. */
+    fun myPhone(): String = try { engine.myPhone() } catch (e: Exception) { "" }
 
     fun send(chatId: String, text: String, replyTo: String?): String? = try {
         engine.sendText(chatId, text, replyTo)
@@ -306,6 +316,12 @@ class Repo(val engine: Engine, val scope: CoroutineScope) : EngineListener {
     suspend fun setProfile(name: String, about: String): Boolean = try { engine.setProfile(name, about); true } catch (e: EngineException) { false }
 
     suspend fun setPhoto(jpeg: ByteArray): Boolean = try { engine.setPhoto(jpeg, "image/jpeg"); _me.value = engine.me(); true } catch (e: EngineException) { false }
+
+    /** The wide banner above the profile photo (3:1), or none with empty bytes. */
+    suspend fun setBanner(jpeg: ByteArray): Boolean = try { engine.setBanner(jpeg, "image/jpeg"); _me.value = engine.me(); true } catch (e: EngineException) { false }
+
+    /** Linking a device (device-link.tsx LINK_EVENT): the code was used, the new session exists, or the request closed. */
+    val linkEvents = kotlinx.coroutines.flow.MutableSharedFlow<org.json.JSONObject>(extraBufferCapacity = 8)
 
     /** One of the plain account calls (devices, username, deleting the account), its answer as JSON. */
     suspend fun action(name: String, argsJson: String): org.json.JSONObject? = withContext(Dispatchers.IO) {

@@ -9,6 +9,8 @@ pub struct Person {
     pub hue: i32,
     /// A picture path on the server ("/media/<id>" or a plain URL), or "".
     pub photo: String,
+    /// The wide picture above the photo, as photo is, or "" for the person's own colours.
+    pub banner: String,
     pub about: String,
     pub online: bool,
     pub last_seen: Option<i64>,
@@ -213,6 +215,8 @@ pub enum EngineEvent {
     Group { json: String },
     /// How far a message's files have gone up, 0 to 1 (`sent` of `total` bytes), while it sends.
     Upload { message_id: String, sent: u64, total: u64 },
+    /// Linking a device (lib/server/device-link.ts LinkEvent) as JSON: {kind: "claimed"|"linked"|"closed", id, device, at, reason}.
+    Link { json: String },
 }
 
 /// A call placed: its id, and whether it rings ("ringing"), waits for the other person to come online ("waiting"), or can't

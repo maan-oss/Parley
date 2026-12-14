@@ -70,7 +70,7 @@ fun SettingsScreen(nav: Navigator) {
         // Who is signed in, at a glance (settings.tsx): p 20, the picture at 76, the name 18, the about line 14, the handle 13.
         item(key = "me") {
             Card(Modifier.padding(horizontal = 16.dp)) {
-                Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Profile) }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().press(scaleTo = 0.98f) { nav.push(Route.Account) }.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Avatar(me?.name ?: "", me?.hue ?: 0, me?.photo ?: "", 76.dp)
                     Spacer(Modifier.width(16.dp))
                     Column(Modifier.weight(1f)) {
@@ -107,7 +107,7 @@ fun SettingsScreen(nav: Navigator) {
         }
         item(key = "help") {
             Group {
-                SettingRow(Lucide.circleHelp, t("settings.section.help")) { nav.push(Route.Info(t("settings.section.help"), "Parley ${BuildConfig.VERSION_NAME}, native.\n\nQuestions or something not working? Tell us from Settings, Help on parleymessenger.com.\n\n" + deviceText(repo.engine.deviceId()))) }
+                SettingRow(Lucide.circleHelp, t("settings.section.help")) { nav.push(Route.Help) }
                 SettingRow(Lucide.smartphone, t("settings.section.devices")) { nav.push(Route.Devices) }
                 SettingRow(Lucide.userPlus, t("settings.home.invite"), chevron = false, last = true) { app.parley.android.ui.chats.InviteSheet.open() }
             }
@@ -133,7 +133,7 @@ fun Group(content: @Composable () -> Unit) {
 }
 
 @Composable
-fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, onClick: () -> Unit) {
+fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boolean = false, last: Boolean = false, value: String? = null, chevron: Boolean = true, trailingButton: Pair<String, () -> Unit>? = null, trailing: (@Composable () -> Unit)? = null, subLines: Int = 2, onClick: () -> Unit) {
     val c = P.colors
     Column {
         // ui.tsx Row: at least 60 high, px 16, py 12, 14 between its parts; the icon 22 in a 24 x 36 box; the words 15.5 medium.
@@ -148,11 +148,12 @@ fun SettingRow(icon: LineIcon, title: String, sub: String? = null, danger: Boole
             Box(Modifier.width(24.dp).height(36.dp), contentAlignment = Alignment.Center) { Icon(icon, if (danger) c.danger else c.foreground, size = 22.dp, stroke = 1.8f) }
             Column(Modifier.weight(1f)) {
                 Txt(title, P.type.bodyMedium.copy(fontSize = 15.5.sp, lineHeight = 21.3.sp), color = if (danger) c.danger else c.foreground)
-                if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
+                if (sub != null) Txt(sub, P.type.footnote.copy(fontSize = 13.sp, lineHeight = 17.9.sp), color = c.mutedForeground, maxLines = subLines, modifier = Modifier.padding(top = 2.dp))
             }
             if (value != null) Txt(value, P.type.subhead.copy(fontSize = 14.sp, lineHeight = 21.sp), color = c.mutedForeground)
             if (trailingButton != null) app.parley.android.ui.components.Button(trailingButton.first, small = true, onClick = trailingButton.second)
-            if (chevron && !danger && trailingButton == null) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
+            trailing?.invoke()
+            if (chevron && !danger && trailingButton == null && trailing == null) Icon(Lucide.chevronRight, c.mutedForeground.copy(alpha = 0.6f), Modifier.offset(x = 4.dp), size = 18.dp)
         }
     }
 }
