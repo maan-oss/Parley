@@ -23,8 +23,8 @@ android {
         applicationId = "app.parley.messenger.beta"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
-        versionName = "0.7.0"
+        versionCode = 8
+        versionName = "0.8.0"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
         buildConfigField("String", "SERVER", "\"" + (project.findProperty("parleyServer") ?: "https://parleymessenger.com") + "\"")
     }
